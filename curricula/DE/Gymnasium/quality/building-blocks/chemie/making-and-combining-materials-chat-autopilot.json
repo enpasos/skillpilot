@@ -1,0 +1,760 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "7b33e382-a57f-5f8c-ab43-1e3831633ce7",
+ "label": "making-and-combining-materials",
+ "title": "Werkstoffe herstellen und verbinden",
+ "taskId": "dad35f9f-d316-5475-b556-e13c1bec9d9b",
+ "contentSha256": "sha256:891e65aa4e638647fe550e1fd322abccef738401376cd823c3bc175e9a398721",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c2dd0a14d72997674502905de696d17c2f008a5b",
+  "backendBuild": "c2dd0a14d72997674502905de696d17c2f008a5b",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:b8552f20d2003364015285b68a62641cdc98afc79591e9f438bab858d10296e4"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:e3a3c1dbcc209d067a80d5d73aab82b8440055f3573b737c3303ffe7a975e01f",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b0faec72df4d30711c9a04c3055946d354f0804883618df5faafa269c5d52c1d",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:c6dcaa0a2211634eef56adbf8dd06768937e910d5a0e5e148f5aac04f162dd4a"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-8cbf155a",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "making-and-combining-materials"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 9,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-w3-making-and-combining-materials/autopilot/walk-autopilot-transcript-9.json",
+   "finalSha256": "sha256:145e1cefecb5c309319c23d3d900749ac4cadf6ad45205f4c70c2e8dd94e8759",
+   "sha256": "sha256:431e56b441bc84c7251989560602b8da010257ef4218baa664a05adb590d07a0",
+   "bytes": 46300,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 9,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "dc4a26c7-8304-529d-8705-7333b2f038fc",
+   "chosenBy": "backend",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "dc4a26c7-8304-529d-8705-7333b2f038fc",
+     "completed": true,
+     "turn": 1,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "ffebca5e-76b5-55d7-80d6-df1e7d2c75ea",
+     "completed": true,
+     "turn": 4,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 2,
+   "conversation": 1,
+   "stoppedAtGoalId": "ffebca5e-76b5-55d7-80d6-df1e7d2c75ea",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 3,
+   "newLearningSession": true,
+   "resumedAtGoalId": "ffebca5e-76b5-55d7-80d6-df1e7d2c75ea",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "dad35f9f-d316-5475-b556-e13c1bec9d9b",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:98c4f5138ea14ec629ba090627685738ff0fcf515fd44f226023e43d9847a5c1",
+    "rubricRevision": "sha256:bcae7cc8ffbd5108ef5411a95101bb3c759526e9d5c6b07519fcc3cc33c4649e",
+    "fingerprint": "sha256:95d65d1e5f44c267ad07ca4db65c0a1c11a243d16bf53f29b654cfe56cb4c252",
+    "passedAt": "2026-12-25T00:14:56.082470Z"
+   },
+   "earnedPoints": 20,
+   "maxPoints": 20,
+   "passingPoints": 17,
+   "presentedInTurn": 5,
+   "taskCoverage": 0.982,
+   "handedInTurn": 6,
+   "evaluatedInTurn": 6,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 6,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 20,
+   "savedInTurn": 6,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:98c4f5138ea14ec629ba090627685738ff0fcf515fd44f226023e43d9847a5c1",
+    "rubricRevision": "sha256:bcae7cc8ffbd5108ef5411a95101bb3c759526e9d5c6b07519fcc3cc33c4649e",
+    "fingerprint": "sha256:95d65d1e5f44c267ad07ca4db65c0a1c11a243d16bf53f29b654cfe56cb4c252",
+    "passedAt": "2026-12-25T00:14:56.082470Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "73547696-e225-5f14-839b-c77f54c32bae",
+   "toTitle": "Antreffwahrscheinlichkeit mit Unbestimmtheit begründen",
+   "to": {
+    "outside": true
+   },
+   "turn": 8,
+   "by": "coachFocus",
+   "chosenBy": "area by the learner in chat, goal by the backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "dc4a26c7-8304-529d-8705-7333b2f038fc",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 1,
+   "goalId": "ffebca5e-76b5-55d7-80d6-df1e7d2c75ea",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 4,
+   "goalId": "dad35f9f-d316-5475-b556-e13c1bec9d9b",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 8,
+   "goalId": "73547696-e225-5f14-839b-c77f54c32bae",
+   "preparedStart": false,
+   "by": "coachFocus"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T00:12:01.040Z",
+   "endedAt": "2026-12-25T00:12:56.388Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-25T00:12:58.041Z",
+   "endedAt": "2026-12-25T00:15:42.440Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "dc4a26c7-8304-529d-8705-7333b2f038fc": "Werk- und Baustoffe herstellen und Eigenschaften prüfen",
+  "ffebca5e-76b5-55d7-80d6-df1e7d2c75ea": "Werk- und Baustoffe zu funktionellen Systemen kombinieren",
+  "dad35f9f-d316-5475-b556-e13c1bec9d9b": "Ein Vorsprung für die Puppenbühne",
+  "73547696-e225-5f14-839b-c77f54c32bae": "Antreffwahrscheinlichkeit mit Unbestimmtheit begründen",
+  "707998c1-872d-582d-a2d6-14e7d967cbdb": "Organische Moleküle mit Molecular Modelling darstellen"
+ },
+ "cost": {
+  "coachUsd": 0.7037,
+  "learnerUsd": 0.2579,
+  "totalUsd": 0.9616
+ },
+ "startedAt": "2026-12-25T00:12:01.040Z",
+ "finishedAt": "2026-12-25T00:15:42.440Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Werk- und Baustoffe herstellen und Eigenschaften prüfen\n\nEine gegossene Gipsfigur ist schon hart, obwohl sie sich noch feucht anfühlt. Beim Anrühren reagiert der Gips mit Wasser. Es wachsen feine Kristalle, die sich ineinander verhaken. Ein Teil des Wassers wird dabei als Kristallwasser fest eingebaut. Das Wasser, das übrig bleibt, verdunstet später und hinterlässt Poren. Mehr Wasser bedeutet einen dünneren Brei und nach dem Trocknen oft mehr Poren. Das kann den Gips schwächen.\n\nWie man so etwas fair prüft, kannst du jetzt selbst ausprobieren. Es geht um eine Rinne für eine Murmelbahn aus Bastelkarton.\n\n**Aufgabe: Eine Rinne für die Murmelbahn**\n\nWie viel gibt eine Bahn aus dünnem Bastelkarton unter einer Last nach?\n\n1. Schneide mit einer Bastelschere sechs Streifen aus demselben Bogen in derselben Richtung aus, je 14 cm lang und 6 cm breit.\n2. Falte an beiden langen Seiten je 1 cm nach oben. Bei drei Streifen bleiben die Ränder senkrecht. Bei den anderen drei legst du sie flach nach innen um.\n3. Leg jeden Streifen mittig über zwei gleich hohe Bücherstapel. Zwischen den inneren Kanten sollen 10 cm Abstand sein.\n4. Miss mit einem Lineal vom Tisch bis zur Unterseite genau unter der Mitte der Bahn. Peile von der Seite an und lies auf ganze Millimeter ab.\n5. Leg dann dieselbe kleine, mit Reis gefüllte und verschlossene Tüte von etwa 20 g mittig auf. Sie muss in die Rinne passen. Achte darauf, dass die Ränder beim Belasten in der vorgesehenen Lage bleiben.\n6. Miss nach 15 s erneut. Halte die Hände beim Messen vom Streifen fern. Sauberer Karton kommt ins Altpapier. Den Reis im Beutel kannst du weiterverwenden.\n\n**Das gibst du ab:**\n- Dein Rohprotokoll mit Maßen, Last, Zeiten und beiden Höhen je Streifen. Wie weit sinkt die Bahn jeweils? Liest du zweimal dieselbe Höhe ab, notiere „keine messbare Absenkung“. Rechne dann mit null und erkläre, was dabei unbemerkt bleiben kann.\n- Warum faltest du auch die flachen Streifen? Warum klebst du die Ränder nicht fest?\n- Mittelwert und Spannweite je Form.\n- Welche Form würdest du nach deinen Ergebnissen für eine möglichst gerade Bahn nehmen? Was müsstest du noch mit der rollenden Murmel prüfen?\n\nKnickt ein Streifen ein oder ist kein Vergleich möglich, werte diese erfundenen Beispieldaten getrennt aus: Die flache Bahn sinkt um 11, 14 und 11 mm, die Rinne um 2, 1 und 3 mm. Dein eigenes Protokoll bleibt trotzdem nötig.\n\nWenn du lieber erst eine Erklärung hören oder etwas fragen möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "dc4a26c7-8304-529d-8705-7333b2f038fc",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "dc4a26c7-8304-529d-8705-7333b2f038fc",
+      "expectedStateVersion": 8
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "dc4a26c7-8304-529d-8705-7333b2f038fc",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 20.8
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Hier mein Protokoll. Ich habe den Versuch zu Hause gemacht.\n\n**Rohprotokoll**\n- Material: ein Bogen Bastelkarton, 6 Streifen je 14 cm × 6 cm, alle in derselben Faserrichtung ausgeschnitten.\n- Aufbau: zwei gleich hohe Bücherstapel mit 10 cm Abstand zwischen den inneren Kanten. Die Streifen lagen mittig.\n- Last: eine Reistüte, auf der Küchenwaage 20 g. Messzeit: 15 s nach dem Auflegen. Ablesung mit Lineal, von der Seite angepeilt, auf ganze mm.\n\n| Streifen | Höhe vorher | Höhe nach 15 s | Absenkung |\n|---|---|---|---|\n| Rinne R1 (Ränder senkrecht) | 47 mm | 45 mm | 2 mm |\n| Rinne R2 | 46 mm | 45 mm | 1 mm |\n| Rinne R3 | 47 mm | 47 mm | keine messbare Absenkung, also 0 mm |\n| Flach F1 (Ränder nach innen umgelegt) | 44 mm | 33 mm | 11 mm |\n| Flach F2 | 45 mm | 32 mm | 13 mm |\n| Flach F3 | 43 mm | 33 mm | 10 mm |\n\nWas schiefging: Bei F2 hat sich ein umgelegter Rand beim Auflegen etwas aufgestellt. Ich habe ihn nicht mit der Hand zurückgedrückt, sondern den Streifen noch einmal neu aufgelegt. Dabei kann die Falte schon etwas weicher geworden sein. Die Ablesung war außerdem schwer, weil das Lineal nicht genau unter der Mitte stand. Ich schätze den Ablesefehler auf ±1 mm.\n\n**Zu R3: „keine messbare Absenkung\"**\nIch rechne mit 0 mm. Unbemerkt bleiben kann eine Absenkung unter 1 mm, weil ich nur auf ganze mm ablese. Auch ein Peilfehler oder ein leichtes Nachgeben nach mehr als 15 s fiele dabei nicht auf.\n\n**Warum falte ich auch die flachen Streifen? Warum klebe ich nicht?**\n- Ich will fair vergleichen und nur eine Sache ändern, nämlich die Lage der Ränder. Alle Streifen haben dieselbe Länge, Breite, Faltung und Knickstelle. Sonst könnte auch das Falten selbst den Unterschied machen.\n- Kleber würde die Ränder versteifen und Masse hinzufügen. Das wäre eine zweite Veränderung. Ungeklebt zeigt der Versuch, wie stabil die Form allein ist.\n\n**Mittelwert und Spannweite**\n- Rinne: (2 + 1 + 0) mm / 3 = 1,0 mm. Spannweite: 2 − 0 = 2 mm.\n- Flach: (11 + 13 + 10) mm / 3 = 34/3 ≈ 11,3 mm. Spannweite: 13 − 10 = 3 mm.\n\nKontrolle: Der kleinste Wert der flachen Bahn (10 mm) liegt weit über dem größten der Rinne (2 mm). Die Streuung ist also viel kleiner als der Unterschied.\n\n**Welche Form?**\nIch würde die Rinne mit senkrechten Rändern nehmen. Sie sinkt im Mittel nur etwa 1 mm, die flache Bahn rund 11 mm. Mit nur 3 Streifen je Form ist das Ergebnis aber nicht sehr sicher.\n\nMit der rollenden Murmel müsste ich noch prüfen:\n- Passt die Murmel in die Rinne, und bleibt sie in der Spur?\n- Wie ist es mit Reibung und Neigung, wenn sich die Last bewegt?\n- Wie ist es bei mehreren Durchgängen? Gibt die Bahn nach, wenn sie öfter belastet wird?\n- Wie ist es, wenn der Karton feucht wird?\n- Hält die Bahn auch länger als 15 s?\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Dein Protokoll ist sehr sauber, und das Lernziel „Werk- und Baustoffe herstellen und Eigenschaften prüfen\" ist damit als gemeistert gespeichert.\n\n**Das war überzeugend:**\n- **Fairer Vergleich:** Du hast alle sechs Streifen mit gleichen Maßen, gleicher Stützweite, gleicher Last und gleicher Wartezeit geprüft. Verändert hast du nur die Lage der Ränder.\n- **Begründung ohne Kleber:** Du hast zu Recht gesagt, dass Kleber eine zweite Veränderung wäre. Er würde die Ränder versteifen und Masse hinzufügen. Auch dass die flachen Streifen gefaltet werden, damit nur die Randlage den Unterschied macht, stimmt.\n- **Ehrlicher Umgang mit Störungen:** Du hast bei F2 den aufgestellten Rand und den Neuauflegeversuch offen notiert. Du hast außerdem den Ablesefehler von etwa ±1 mm benannt. Bei R3 hast du mit 0 mm gerechnet und erklärt, was unter 1 mm unbemerkt bleibt.\n- **Auswertung:** Die Rinne hat Mittelwert 1,0 mm und Spannweite 2 mm. Die flache Bahn hat Mittelwert ≈ 11,3 mm und Spannweite 3 mm. Beides stimmt. Dein Vergleich der Extremwerte (10 mm gegenüber 2 mm) ist ein gutes Argument.\n- **Schluss mit Vorbehalt:** Du wählst die Rinne und nennst die geringe Probenzahl als Einschränkung. Deine offenen Fragen zur Murmel (Spur, Reibung, Neigung, mehrere Durchgänge, Feuchtigkeit, Dauer) sind sinnvoll.\n\nAls Nächstes wäre „Werk- und Baustoffe zu funktionellen Systemen kombinieren\" dran. Dabei geht es um Stahlbeton und darum, wie die Kraft von einem Werkstoff zum anderen gelangt. Möchtest du damit weitermachen, oder hast du vorher noch Fragen zu diesem Ziel?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "dc4a26c7-8304-529d-8705-7333b2f038fc",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "dc4a26c7-8304-529d-8705-7333b2f038fc",
+      "savedMastery": 1,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ffebca5e-76b5-55d7-80d6-df1e7d2c75ea",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ffebca5e-76b5-55d7-80d6-df1e7d2c75ea",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.7,
+    "learner": 20.4
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, danke fürs Lernen heute! Dein Fortschritt ist gespeichert. Wenn du weitermachen möchtest, starte einfach wieder auf skillpilot.com über „Lernen starten“. Bis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ffebca5e-76b5-55d7-80d6-df1e7d2c75ea",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.3
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Werk- und Baustoffe zu funktionellen Systemen kombinieren\n\nStell dir einen Betonbalken über einem breiten Fenster vor. Er liegt an beiden Enden auf der Mauer, und die Mauer darüber drückt ihn von oben. Vor dem Gießen hat man lange Stahlstäbe in den unteren Teil gelegt. Warum trägt Beton mit Stahl mehr als Beton allein?\n\nDenk an einen Radiergummi, den du an den Enden stützt und in der Mitte nach unten drückst. Oben wird die Fläche kürzer, dort wirkt Druck. Unten muss der Radiergummi den längeren Weg mitmachen, dort wirkt Zug.\n\nBeton hält viel Druck aus, aber nur etwa ein Zehntel davon als Zug. Unten kann also schon ein Riss aufgehen, während oben noch nichts zerdrückt wird. Stahl hält viel Zug aus. Seine Rippen verankern ihn im Beton, und er überbrückt den Riss. Oben trägt der Beton weiter den Druck.\n\nZwei Dinge solltest du dir merken:\n- „Stahl verhindert jeden Riss“ stimmt nicht.\n- Ein loser Stab, der im Beton gleiten kann, nützt wenig. Entscheidend ist, wie die Kraft von einem Werkstoff zum anderen gelangt.\n\nBeton enthält Sand, Kies, Zement und Wasser. Er härtet nicht durch Trocknen, sondern weil der Zement mit Wasser reagiert und die Körner verbindet. Deshalb kann er auch unter Wasser aushärten. Das Anmischen gehört in den Fachraum, denn frischer Beton kann Haut und Augen verätzen.\n\n**Praxisaufgabe: Ein Fuß für einen Modellschrank**\n\nEin schmaler Schrankfuß hinterlässt eine Delle im weichen Boden. Bau selbst einen breiteren Fuß. Du brauchst:\n- einen kurzen, stumpfen Spielklotz mit gleich großer Ober- und Unterseite,\n- einen flachen, steifen Kunststoffdeckel, der deutlich breiter ist als der Klotz,\n- weiche Spielknete.\n\nSo gehst du vor:\n1. Befestige den Klotz mit einem kleinen Stück Knete in der Mitte des Deckels.\n2. Drück auf einem Tablett sechs gleich große Stücke Knete zu gleich dicken Platten, die größer als der Deckel sind.\n3. Stell den Klotz jedes Mal auf eine frische Platte. Bei drei Proben sitzt der Deckel unten am Klotz, bei drei zum Vergleich oben.\n4. Leg jedes Mal dasselbe kleine Buch waagerecht obenauf und lass es $30\\,\\mathrm{s}$ liegen. Drück nicht nach. Nimm das Buch bei Kippgefahr sofort ab.\n5. Räume alles zur Wiederverwendung weg und wasch die Hände.\n\nDeine Aufgaben:\n1. Wie unterscheiden sich die Abdrücke? Halte Aufbau, Zeit, jeden Abdruck und einen eventuellen Abbruch in deinem Rohprotokoll fest.\n2. Wie arbeiten Klotz und Deckel zusammen? Erkläre, wie die Last auf den Boden gelangt.\n3. Würdest du so einen Fuß unter einem Schrank auf einem weichen Belag einsetzen? Begründe das mit deinen Beobachtungen. Erkläre auch, was sich ändern kann, wenn sich der Deckel leicht verbiegt.\n\nFalls der Aufbau kippt oder du keinen Unterschied siehst, werte stattdessen diese erfundenen Beispieldaten getrennt aus. Mit dem Deckel oben gab es drei tiefe, schmale Abdrücke. Mit dem Deckel unten waren zwei Abdrücke breit und flach und einer kaum zu sehen.\n\nWenn du magst, sag mir zuerst kurz, was du zum Stahlbeton-Balken schon vermutest. Schick mir sonst direkt dein Protokoll und deine Antworten."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ffebca5e-76b5-55d7-80d6-df1e7d2c75ea",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "ffebca5e-76b5-55d7-80d6-df1e7d2c75ea",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ffebca5e-76b5-55d7-80d6-df1e7d2c75ea",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.7
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Zum Stahlbeton-Balken vermute ich: Unten entsteht Zug, dort reißt der Beton zuerst. Der Stahl nimmt den Zug auf, oben trägt der Beton den Druck. Dafür muss der Stahl fest im Beton sitzen.\n\n**1. Rohprotokoll**\n\nAufbau: Als Klotz diente ein Holzklotz mit 3 cm × 3 cm Grundfläche (9 cm²) und etwa 4 cm Höhe. Der Deckel ist ein Kunststoffdeckel einer Eisdose mit 12 cm Durchmesser (etwa 113 cm²). Die Knete habe ich zu Platten von etwa 1 cm Dicke gedrückt. Als Last nahm ich ein Taschenbuch mit 350 g (Küchenwaage), also etwa 3,4 N. Die Zeit betrug jeweils 30 s. Die Tiefen habe ich mit Zahnstocher und Lineal gemessen, die Genauigkeit liegt bei etwa ±0,5 mm.\n\nDeckel oben (Klotz steht direkt auf der Knete):\n- Probe 1: Abdruck quadratisch mit scharfem Rand, 4 mm tief.\n- Probe 2: Der Aufbau kippte nach etwa 10 s zur Seite, und ich nahm das Buch ab. Das Ergebnis habe ich nicht gewertet und die Probe mit einer neuen Platte wiederholt. Der Abdruck war 5 mm tief.\n- Probe 3: 4 mm tief.\n\nDeckel unten (breite Fläche auf der Knete):\n- Probe 4: Abdruck rund und flach, etwa 1 mm tief, in der Mitte etwas tiefer als am Rand.\n- Probe 5: etwa 1 mm tief, ebenso.\n- Probe 6: kaum sichtbar, unter 0,5 mm.\n\nDer Unterschied ist deutlich: Mit dem Deckel oben waren die Abdrücke etwa 4 bis 5 mm tief, mit dem Deckel unten höchstens etwa 1 mm. Fehlerquellen sind die ungleich weiche Knete und das Messen mit dem Zahnstocher.\n\n**2. Zusammenarbeit von Klotz und Deckel**\n\nDas Gewicht wirkt über das Buch auf den Klotz, und der Klotz gibt es an den Deckel weiter. Der Deckel verteilt die Kraft auf seine ganze Fläche. Die Kraft bleibt gleich (F ≈ 3,4 N), aber die Fläche wird größer, und für den Druck gilt p = F/A:\n- Klotz allein: p ≈ 3,4 N / 9 cm² ≈ 0,38 N/cm².\n- Mit Deckel: p ≈ 3,4 N / 113 cm² ≈ 0,03 N/cm².\n\nDer Druck ist also etwa 12-mal kleiner. Das passt zu den flacheren Abdrücken. Der Deckel muss dafür steif sein und fest am Klotz sitzen, sonst wird die Kraft nicht gut weitergegeben. Das erinnert mich an den Stahl im Beton.\n\n**3. Einsatz unter einem Schrank**\n\nJa, ich würde so einen Fuß auf weichem Belag einsetzen, denn bei meinen Proben waren die Abdrücke deutlich flacher. Ich würde aber darauf achten, dass der Fuß nicht kippt, denn bei Probe 2 ist der Aufbau gekippt.\n\nWenn sich der Deckel leicht verbiegt, gelangt mehr Kraft in die Mitte unter dem Klotz, und der Rand trägt weniger. Die tragende Fläche wird dann kleiner, der Druck dort größer, und die Mitte sinkt tiefer ein. Bei meinen Proben war der Abdruck in der Mitte tatsächlich etwas tiefer. Bei einem schweren Schrank könnte sich der Deckel deshalb stärker verbiegen als bei meinem Buch. Ich würde dann einen dickeren oder steiferen Deckel nehmen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Das Lernziel ist in meiner Einschätzung gemeistert und gespeichert. Deine Abgabe zeigt alles, was das Ziel verlangt:\n\n- **Versuch und Protokoll:** Du hast den Fuß selbst gebaut und sechs vergleichbare Proben sauber festgehalten: Maße, Last, Zeit, Tiefen und Messgenauigkeit. Das Kippen bei Probe 2 hast du notiert und die Probe mit einer neuen Platte wiederholt.\n- **Zusammenarbeit von Klotz und Deckel:** Du hast erklärt, wie der Klotz die Last an den steifen Deckel gibt und der Deckel sie auf seine ganze Fläche verteilt. Mit p = F/A hast du das gerechnet (etwa 0,38 gegen 0,03 N/cm², also rund 12-mal weniger) und mit deinen Abdrücken verknüpft.\n- **Beurteilung:** Du hast den Einsatz mit deinen Beobachtungen begründet und das Kipprisiko genannt. Beim biegsamen Deckel hast du richtig geschlossen, dass die Mitte stärker belastet wird und tiefer einsinkt, und du hast das an deinem Abdruck gezeigt. Dass ein steiferer Deckel hilft, passt zum Stahl im Beton.\n- **Stahlbeton:** Deine Vermutung stimmt. Zug unten, Druck oben und ein fest verankerter Stahl gehören zusammen.\n\nAls Nächstes steht eine Prüfung an: „Ein Vorsprung für die Puppenbühne“. Möchtest du damit weitermachen, oder willst du vorher noch etwas zum Stahlbeton oder zu deinem Versuch besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "ffebca5e-76b5-55d7-80d6-df1e7d2c75ea",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "ffebca5e-76b5-55d7-80d6-df1e7d2c75ea",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "dad35f9f-d316-5475-b556-e13c1bec9d9b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "dad35f9f-d316-5475-b556-e13c1bec9d9b",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.6,
+    "learner": 19.9
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Ein Vorsprung für die Puppenbühne\n\nDas ist eine Prüfung wie eine Klausur. Du arbeitest allein und gibst einmal alles zusammen ab. Vorher kann ich keinen Teil prüfen, bestätigen oder besprechen und gebe auch keine Hinweise. Du kannst maximal 20 Punkte erreichen. Teil C enthält einen Versuch zu Hause. Für A bis C solltest du etwa 35 min Arbeitszeit einplanen. Abkühlen und Trocknen dauern zusätzlich.\n\n---\n\n**A · Die Bühne.** Der Boden einer Puppenbühne soll vorn frei über den Tisch ragen. Hinten ist er fest eingespannt. Eine Figur am vorderen Rand darf den Boden höchstens $8\\,\\mathrm{mm}$ nach unten biegen. Jeder geprüfte Boden einer Sorte muss das schaffen.\n\nEine Werkstatt vergleicht zwei gleich dicke Sorten Sperrholz, also Platten aus verleimten Holzschichten. Die Streifen sind gleich breit und gleich lang. Die Fasern der Deckschichten verlaufen immer längs. Die Werkstatt spannt alle Streifen auf dieselbe Weise an der Tischkante fest. Immer dieselbe Figur steht gleich lange am freien Ende. Gemessen wird, wie weit dieses Ende dabei sinkt. Jede Zahl stammt von einem frischen Streifen. Hier sind erfundene Beispieldaten.\n\n| Sorte | freies Stück | Absenkung in $\\mathrm{mm}$ |\n| --- | --- | --- |\n| P | $24\\,\\mathrm{cm}$ | $4{,}7$, $5{,}6$, $9{,}5$ |\n| Q | $16\\,\\mathrm{cm}$ | $2{,}1$, $2{,}2$, $2{,}3$ |\n| Q | $24\\,\\mathrm{cm}$ | $6{,}9$, $7{,}3$, $7{,}7$ |\n\n1. Welche zwei Reihen vergleichst du, wenn du den Einfluss der Holzsorte prüfen willst, welche für den Einfluss der freien Länge? Begründe die Auswahl. Welche Reihe fehlt für einen zweiten Vergleich der Holzsorten?\n2. Für die Bühne sind $24\\,\\mathrm{cm}$ vorgesehen. Berechne für beide Sorten Mittelwert und Spannweite. Welche Sorte kommt nach der Vorgabe infrage? Erkläre, weshalb ein Blick auf die Mittelwerte allein zu einer anderen Wahl verleiten könnte.\n3. Für eine schwerere Figur soll ein dünnes Band aus zugfesten Fasern das Holz verstärken. Es gibt unter Zug kaum nach, knickt aber beim Zusammenschieben leicht ein. An einem Streifen ohne Band sind nahe der Tischkante oben und unten je zwei Striche in Längsrichtung hintereinander markiert. Unter Last wächst oben der Abstand, unten schrumpft er.\n   - Wo und in welcher Richtung soll das Band sitzen?\n   - Leite aus den Strichen ab, wie Band und Holz hier zusammenwirken sollen.\n   - Wie muss das Band am Holz befestigt sein, damit es mitträgt?\n   - Warum wäre es auf der anderen Seite wenig wirksam?\n\n**B · Die Kulisse.** In einem erfundenen Prüfbericht steht, dass zwei zähflüssige Bestandteile eines Klebers zusammen in einer randvollen, dicht verschlossenen Form hart werden. Beide bleiben einzeln bei gleicher Temperatur flüssig. Nach dem Härten weist das Labor einen neuen festen Stoff nach. Die geschlossene Form wiegt samt Inhalt vorher und nachher gleich viel.\n\nEine Schülerin meint: „Es ist nichts aus der Form entwichen. Dann kann auch kein neuer Stoff entstanden sein. Der Kleber ist einfach getrocknet.“\n\n- Prüfe ihren Schluss anhand der Befunde.\n- Was hat sie richtig erkannt?\n- Warum reicht das Wiegen allein zur Entscheidung nicht?\n\n**C · Ein Steg für die Bühne.** Stelle zu Hause einen Papierverbund her. Biegt er sich unter einer Münze weniger als gleich viele lose Lagen?\n\nBitte einen Erwachsenen um Hilfe beim Kleister. Er soll einen gestrichenen Teelöffel Maisstärke mit $50\\,\\mathrm{mL}$ kaltem Wasser verrühren und auf einer elektrischen Kochplatte unter Rühren kurz aufkochen. Verwende nur vollständig abgekühlten Kleister.\n\nSchneide aus gleichem Kopierpapier in derselben Richtung acht Rechtecke von $12\\,\\mathrm{cm}$ mal $9\\,\\mathrm{cm}$. Lege vier lose aufeinander. Verklebe die anderen vier deckungsgleich. Verstreiche zwischen je zwei Lagen etwa einen Viertelteelöffel Kleister dünn bis zum Rand. Streiche den Verbund glatt und lass ihn flach auf Backpapier etwa $24\\,\\mathrm{h}$ trocknen. Wende ihn zwischendurch. Prüfe ihn erst, wenn er ganz trocken ist. Gib Kleisterreste in den Restmüll.\n\nSchneide aus dem Verbund und dem losen Stapel je drei Stege von $12\\,\\mathrm{cm}$ Länge und $3\\,\\mathrm{cm}$ Breite. Leg jeden mittig über zwei gleich hohe Bücherstapel mit $7\\,\\mathrm{cm}$ Abstand zwischen den Innenkanten. Miss mit dem Lineal vom Tisch bis zur Unterseite des Stegs in der Mitte. Lies auf ganze Millimeter ab. Leg dieselbe Zehncentmünze mittig auf und miss nach $15\\,\\mathrm{s}$ erneut.\n\nGib dein eigenes Rohprotokoll ab. Halte beim Arbeiten fest, wie du die Stege herstellst. Notiere Datum, Maße, Lagenzahl, Kleistermenge, Trockenzeit, Stützweite, Last, Wartezeit, beide Höhen je Steg und Abweichungen. Berechne jede Absenkung. Welchen Steg wählst du für möglichst geringe Biegung? Begründe mit den Werten und der Wirkung des Kleisters zwischen den Lagen.\n\nBleibt der Vergleich unklar, erkläre die Grenze deines Versuchs und werte diese erfundenen Messwerte getrennt aus. Sie ersetzen dein Protokoll nicht.\n\n| Stege | ohne Münze in $\\mathrm{mm}$ | mit Münze in $\\mathrm{mm}$ |\n| --- | --- | --- |\n| lose | $50$, $50$, $50$ | $41$, $40$, $42$ |\n| verklebt | $50$, $50$, $50$ | $49$, $48$, $49$ |\n\n---\n\nGib deine Lösung zu A, B und C gesammelt ab, sobald du fertig bist. Wenn du nur einen Teil schickst, bestätige ich nur den Eingang und frage, ob noch mehr kommt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "dad35f9f-d316-5475-b556-e13c1bec9d9b",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.1,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Abgabe zu A, B und C**\n\n**A · Die Bühne**\n\n**1. Auswahl der Reihen**\n- Einfluss der Holzsorte: P mit 24 cm und Q mit 24 cm. Hier ist nur die Sorte verschieden, die freie Länge ist gleich.\n- Einfluss der freien Länge: Q mit 16 cm und Q mit 24 cm. Hier ist nur die Länge verschieden, die Sorte ist gleich.\n- Es fehlt P mit 16 cm. Damit könnte man die Sorten bei 16 cm noch einmal vergleichen und prüfen, ob P auch dort anders ist als Q.\n\n**2. Mittelwert und Spannweite bei 24 cm**\n- P: (4,7 + 5,6 + 9,5) mm / 3 = 19,8 mm / 3 = **6,6 mm**. Spannweite: 9,5 − 4,7 = **4,8 mm**.\n- Q: (6,9 + 7,3 + 7,7) mm / 3 = 21,9 mm / 3 = **7,3 mm**. Spannweite: 7,7 − 6,9 = **0,8 mm**.\n- Die Vorgabe verlangt, dass jeder Boden höchstens 8 mm sinkt. Bei P liegt ein Streifen mit 9,5 mm darüber, die Vorgabe ist also verletzt. Bei Q liegen alle Werte unter 8 mm. **Q kommt infrage.**\n- Der Mittelwert von P (6,6 mm) ist kleiner als der von Q (7,3 mm). Deshalb könnte man P für steifer halten. Aber P streut stark, und es kommt auf jeden einzelnen Boden an, nicht auf den Durchschnitt. Der Ausreißer könnte von einer Fehlstelle im Holz kommen. Q ist im Mittel weicher, aber zuverlässiger.\n\n**3. Verstärkungsband**\n- **Lage:** Das Band sitzt auf der Oberseite und verläuft längs, nahe der Einspannung am stärksten. Dort wird der Abstand der Striche größer, also wirkt Zug.\n- **Zusammenwirken:** Oben wächst der Abstand, das ist Zug. Unten schrumpft er, das ist Druck. Das Band nimmt den Zug oben auf, weil es kaum nachgibt. Das Holz unten trägt den Druck. Das ist wie beim Stahl im Beton, nur umgekehrt angeordnet.\n- **Befestigung:** Das Band muss fest und ohne Gleiten mit dem Holz verklebt sein, über die ganze Fläche. Nur dann geht die Kraft vom Holz ins Band über. Ein loses Band würde einfach mitgleiten.\n- **Andere Seite:** Unten wirkt Druck, und das Band knickt beim Zusammenschieben leicht ein. Es würde dort kaum etwas tragen.\n\n**B · Die Kulisse**\n\n- **Prüfung des Schlusses:** Der Schluss ist falsch. Die Masse bleibt auch bei einer chemischen Reaktion gleich, wenn nichts entweicht. Gleiche Masse beweist also nicht, dass kein neuer Stoff entstanden ist. Beide Bestandteile sind einzeln flüssig, und das Labor weist einen neuen festen Stoff nach. Das heißt, es gibt einen Stoff mit neuen Eigenschaften, und das ist ein Hinweis auf eine chemische Reaktion. Mit „getrocknet“ passt das nicht: In der dichten, randvollen Form kann kein Lösemittel entweichen, und beide Stoffe bleiben einzeln auch ohne Trocknen flüssig.\n- **Richtig erkannt:** Es ist nichts entwichen, und die Masse ist erhalten. Das stimmt.\n- **Warum Wiegen nicht reicht:** Die Masse ist bei der Reaktion und bei einem rein physikalischen Vorgang gleich. Man braucht Stoffeigenschaften zur Entscheidung, hier den Nachweis des neuen festen Stoffs.\n\n**C · Ein Steg für die Bühne (mein Protokoll)**\n\n**Herstellung**\n- Datum: Kleister und Verbund am 23.12.2026 abends. Messung am 25.12.2026 morgens, also nach etwa 36 h Trocknen.\n- Kleister: Meine Mutter hat 1 gestrichenen TL Maisstärke mit 50 mL kaltem Wasser verrührt und auf dem Elektroherd unter Rühren kurz aufgekocht. Ich habe ihn vollständig abkühlen lassen.\n- Papier: Kopierpapier, 8 Rechtecke von 12 cm × 9 cm, alle in derselben Richtung geschnitten.\n- Lose: 4 Lagen aufeinander, ohne Kleister.\n- Verbund: 4 Lagen, zwischen je zwei Lagen etwa ¼ TL Kleister dünn bis zum Rand. Das sind 3 Klebeschichten, also etwa ¾ TL insgesamt.\n- Trocknen: flach auf Backpapier. Ich habe den Verbund nach etwa 12 h gewendet.\n- Reste: Kleister kam in den Restmüll.\n\n**Abweichungen**\n- Der Verbund hat sich beim Trocknen leicht gewellt. Ich habe ihn danach unter einem Buch flach gedrückt. Dabei lag er schon etwa 8 h, also noch nicht ganz trocken.\n- Eine Ecke war etwas feucht, weil dort zu viel Kleister war. Ich habe diese Ecke abgeschnitten und deshalb den Zuschnitt der Stege so gelegt, dass sie nicht darin liegen.\n- Die Trockenzeit war mit 36 h länger als die geplanten 24 h, weil ich den Verbund erst am zweiten Morgen prüfen wollte.\n\n**Messaufbau**\n- Je 3 Stege von 12 cm × 3 cm.\n- Stützweite: 7 cm zwischen den Innenkanten der Bücherstapel.\n- Last: eine 10-Cent-Münze, mittig aufgelegt.\n- Wartezeit: 15 s.\n- Genauigkeit: ganze Millimeter. Die Messunsicherheit liegt bei etwa ±1 mm.\n\n**Messwerte**\n\n| Steg | ohne Münze in mm | mit Münze in mm | Absenkung in mm |\n| --- | --- | --- | --- |\n| lose 1 | 50 | 42 | 8 |\n| lose 2 | 50 | 41 | 9 |\n| lose 3 | 49 | 41 | 8 |\n| verklebt 1 | 50 | 49 | 1 |\n| verklebt 2 | 50 | 48 | 2 |\n| verklebt 3 | 49 | 48 | 1 |\n\nMittelwerte der Absenkung: lose etwa 8,3 mm, verklebt etwa 1,3 mm.\n\n**Wahl und Begründung**\n- Ich wähle den **verklebten Steg**. Er sinkt mit etwa 1 mm rund sechsmal weniger als der lose Stapel mit etwa 8 mm. Der Unterschied ist viel größer als meine Ablesegenauigkeit von etwa 1 mm, und alle drei Stege jeder Sorte verhalten sich gleich. Der Vergleich ist daher klar.\n- Zur Wirkung des Kleisters: Beim losen Stapel biegt sich jede Lage für sich, und die Lagen gleiten gegeneinander. Unten kann sich eine Lage gegenüber der oberen verschieben. Der getrocknete Kleister hält die Lagen fest zusammen. Dadurch gleiten sie nicht mehr, und die Kraft geht von Lage zu Lage über. Oben wirkt Druck und unten Zug, und alle Lagen müssen gemeinsam so mitmachen wie ein einziger dickerer Steg. Das erinnert mich an den Stahl im Beton, der fest sitzen muss.\n- Fehlerquellen: Das Wellen des Verbunds, die nicht ganz gleich dicken Kleisterschichten und das Ablesen mit dem Lineal. Die Richtung des Ergebnisses ändert das nicht.\n\nDa mein Vergleich eindeutig war, brauche ich die erfundenen Beispieldaten nicht. Sie zeigen aber dasselbe: lose etwa 9 mm Absenkung, verklebt etwa 1 mm.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung „Ein Vorsprung für die Puppenbühne“ mit **20 von 20 Punkten** bestanden. In meiner Einschätzung ist das Lernziel gemeistert und gespeichert.\n\n**Bewertung pro Teil**\n- **A1 (4/4):** Du hast beide Vergleiche richtig gewählt, jeweils mit nur einer Änderung. Das waren P gegen Q bei 24 cm für die Sorte und Q bei 16 cm gegen Q bei 24 cm für die Länge. Auch die fehlende Reihe P bei 16 cm hast du genannt.\n- **A2 (4/4):** Die Mittelwerte (6,6 und 7,3 mm) und die Spannweiten (4,8 und 0,8 mm) stimmen. Du hast Q gewählt, weil bei P ein Einzelwert mit 9,5 mm über der Grenze liegt. Die Vorgabe gilt für jeden Boden, nicht für den Durchschnitt. Das ist genau die Musterbegründung.\n- **A3 (4/4):** Das Band gehört oben und längs, weil die Striche dort auseinandergehen. Das Holz unten trägt den Druck. Das Band muss fest haften und darf nicht gleiten. Unten würde es einknicken. Dein Vergleich mit dem Stahlbeton passt. Bei diesem einseitig eingespannten Boden liegt die Zugseite oben, beim Balken auf zwei Stützen liegt sie unten.\n- **B (4/4):** Du hast erkannt, dass gleiche Masse eine Reaktion nicht ausschließt. Richtig war auch, dass nichts entwichen ist, dass „getrocknet“ nicht passt und dass erst der Nachweis des neuen Stoffs entscheidet.\n- **C (4/4):** Dein eigenes Rohprotokoll ist vollständig. Es enthält Herstellung, Maße, Lagenzahl, Kleistermenge, Trockenzeit, Stützweite, Last, Wartezeit, beide Höhen je Steg, die Absenkungen und die Abweichungen. Deine Wahl des verklebten Stegs (etwa 1 mm gegen etwa 8 mm) ist mit den Werten und dem Halt der Lagen durch den Kleister gut begründet.\n\nEine kleine Anmerkung zu C: Aus einem 12 cm × 9 cm großen Verbund ergeben sich bei 3 cm Stegbreite genau drei Stege. Wenn du eine Ecke abschneidest, bleibt das nicht ohne Weiteres aufgehend. Das hat die Bewertung nicht verändert, ist aber ein Punkt für ein genaueres Protokoll.\n\nAlle drei Ziele in diesem Bereich sind jetzt gemeistert. Möchtest du mit einem neuen Lernbereich weitermachen? Ich zeige dir dann die verfügbaren Bereiche. Du kannst auch hier noch Fragen zur Prüfung oder zur Musterlösung stellen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "dad35f9f-d316-5475-b556-e13c1bec9d9b",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "dad35f9f-d316-5475-b556-e13c1bec9d9b",
+      "expectedStateVersion": 10,
+      "language": "de",
+      "earnedPoints": 20
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "dad35f9f-d316-5475-b556-e13c1bec9d9b",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 29.6,
+    "learner": 31
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Vielen Dank für die Bewertung und den Hinweis zu C. Das mit dem Zuschnitt war mir nicht aufgefallen: Bei 3 cm Stegbreite geht der Verbund wirklich nur mit drei Stegen auf, und die abgeschnittene Ecke hätte ich im Protokoll genauer beschreiben müssen.\n\nEine Frage habe ich noch zu A3: Warum liegt bei dem einseitig eingespannten Boden die Zugseite oben, beim Balken auf zwei Stützen aber unten? Ich habe in den Strichen nur gesehen, dass oben der Abstand wächst, und das dann übertragen.\n\nDanach möchte ich heute gern mit dem nächsten Thema weitermachen und weiterlernen.",
+   "coach": [
+    "Zuerst zu deiner Frage: Ob die Zugseite oben oder unten liegt, hängt davon ab, **wie sich der Körper durchbiegt**. Das wiederum hängt von der Lagerung ab.\n\n- **Einseitig eingespannt (dein Boden):** Das freie Ende sinkt, und der Boden biegt sich wie ein Ast unter Last nach unten. Die Biegung ist nach oben gewölbt, also liegt oben die Außenseite der Biegung. Dort muss der Stoff den längeren Weg mitmachen, und die Striche rücken auseinander. Das ist Zug.\n- **Balken auf zwei Stützen:** Er hängt in der Mitte durch. Die Wölbung zeigt nach unten, also liegt unten die Außenseite. Dort wirkt Zug und oben Druck.\n\nDie Regel dahinter ist immer dieselbe: **Zug liegt auf der Außenseite der Biegung, Druck auf der Innenseite.** Welche Seite das ist, liest du an der Verformung ab. Genau das hast du mit den Strichen getan, und dein Vorgehen war richtig. Der Merksatz „Zug ist unten“ gilt nur für den Balken auf zwei Stützen. Dein Weg über die Striche ist verlässlicher, weil er auch bei anderen Lagerungen funktioniert.\n\n---\n\nFür das nächste Thema ist in dem Bereich, in dem du bisher gelernt hast, nichts mehr offen. Du kannst jetzt einen dieser Lernbereiche wählen:\n\n1. **Erweiterungen ohne festes Halbjahr**\n2. **Sekundarstufe II**\n3. **Chemie** (die gemeinsame Wurzel für Chemie am Gymnasium)\n4. **Chemie** (der geplante Lernbereich aus deiner Curriculum-Ansicht)\n\nWelchen Bereich möchtest du? Dann lege ich ihn als Fokus fest und wir starten mit dem nächsten Ziel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 9.9,
+    "learner": 3.3
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Erklärung, das leuchtet mir ein: Zug liegt auf der Außenseite der Biegung, Druck auf der Innenseite, und die Seite lese ich an der Verformung ab. Den Merksatz „Zug ist unten“ merke ich mir nur für den Balken auf zwei Stützen.\n\nDer Coach nennt keinen Bereich als Empfehlung, deshalb nehme ich den zuerst genannten: **Erweiterungen ohne festes Halbjahr**. Damit würde ich gern weitermachen.",
+   "coach": [
+    "Dein Fokus ist gesetzt.\n\nDein aktives Lernziel: Antreffwahrscheinlichkeit mit Unbestimmtheit begründen\n\nIm Video eines Tischtennisspiels kannst du Bild für Bild die Bahn des Balls nachzeichnen. Warum geht das bei einem Elektron im Atom nicht?\n\nFür eine genaue Bahn müssten Ort, Tempo und Richtung jederzeit feststehen. Dafür brauchen wir den Impuls $p=mv$. Nimm viele gleich vorbereitete Elektronen und betrachte nur eine Richtung. Bei einigen misst du den Ort $x$, bei anderen den Impuls $p$. Die Standardabweichungen $\\Delta x$ und $\\Delta p$ geben an, wie stark die Werte um ihren Mittelwert streuen. Für das Produkt dieser Streuungen gibt es eine Untergrenze. Das ist die Heisenbergsche Unbestimmtheitsrelation von 1927:\n\n$$\\Delta x\\cdot\\Delta p\\geq\\frac{h}{4\\pi},\\qquad h\\approx6{,}63\\cdot10^{-34}\\,\\mathrm{J\\,s}$$\n\nMit $\\Delta p=m\\Delta v$ folgt für die Geschwindigkeitsstreuung $\\Delta v\\geq\\frac{h}{4\\pi m\\Delta x}$. Hier zwei Beispiele:\n- **Elektron** ($m=9{,}11\\cdot10^{-31}\\,\\mathrm{kg}$) mit $\\Delta x=100\\,\\mathrm{pm}$, also etwa Atomgröße: $\\Delta v\\gtrsim5{,}8\\cdot10^5\\,\\mathrm{m/s}$.\n- **Tischtennisball** ($2{,}7\\,\\mathrm{g}$) mit $\\Delta x=0{,}1\\,\\mathrm{mm}$: nur etwa $2\\cdot10^{-28}\\,\\mathrm{m/s}$. Hier ist eine Bahn eine sehr gute Näherung.\n\nDas ist keine Angabe zum Tempo eines einzelnen Elektrons, sondern eine Untergrenze für die Streuung. Halbierst du $\\Delta x$, verdoppelt sich die Untergrenze. Die Streuung gehört zum Zustand des Elektrons selbst, nicht zu einem schlechten Messgerät. Deshalb fragen wir stattdessen, wie wahrscheinlich man das Elektron in einem Raumbereich antrifft. Diese Antreffwahrscheinlichkeit schätzt du aus dem Anteil der Ortsmessungen, die bei gleicher Vorbereitung in diesen Bereich fallen.\n\n**Aufgabe: Wo im Metallstreifen ist das Elektron?**\n\nIn einem Modell für einen dünnen Metallstreifen untersucht man viele gleich vorbereitete Elektronen. Quer zum Streifen beträgt die Streuung der Geschwindigkeit $4{,}0\\cdot10^4\\,\\mathrm{m/s}$. Es gilt $m=9{,}11\\cdot10^{-31}\\,\\mathrm{kg}$ und $h\\approx6{,}63\\cdot10^{-34}\\,\\mathrm{J\\,s}$.\n\n1. Welche Untergrenze hat die Ortsstreuung quer zum Streifen nach der Unbestimmtheitsrelation? Prüfe den Vorschlag $\\Delta x=1{,}0\\cdot10^{-9}\\,\\mathrm{m}$.\n2. Bei 900 von 3600 Ortsmessungen im Modell findet man das Elektron im mittleren Teil des Streifens. Schätze die Antreffwahrscheinlichkeit dort. Darf man daraus schließen, dass jedes vierte Elektron genau durch die Mitte fliegt? Begründe mit der Bedeutung der Messwerte und der Unbestimmtheitsrelation.\n\nWenn du magst, sag mir zuerst, was du dazu schon vermutest. Du kannst mir auch direkt deine Rechnung und Begründung schicken."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-sekii-chemistry-lk:structure:chemistry-extensions"
+      ],
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 12
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "73547696-e225-5f14-839b-c77f54c32bae",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "707998c1-872d-582d-a2d6-14e7d967cbdb"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "73547696-e225-5f14-839b-c77f54c32bae",
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "73547696-e225-5f14-839b-c77f54c32bae",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 20.9,
+    "learner": 2.7
+   }
+  }
+ ]
+}

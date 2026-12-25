@@ -1,0 +1,923 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "6e147d28-547f-5111-888d-5cec954630e8",
+ "label": "separating-amino-acids-in-an-electric-field",
+ "title": "Aminosäuren im elektrischen Feld trennen",
+ "taskId": "4dccf3f3-3336-5300-ae6a-cbd5abeddebf",
+ "contentSha256": "sha256:d1eff94ba4ba7b6e470a533600cbaa88294a42feb116fec0be436db425c9b7eb",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "feedback separating-amino-acids-in-an-electric-field: 19 of 20 points"
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c2dd0a14d72997674502905de696d17c2f008a5b",
+  "backendBuild": "c2dd0a14d72997674502905de696d17c2f008a5b",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:1a18575a44eb8ab16b8b25ab03e8d6b0cccfc9cde646367cfb6989799fb7f9fd"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:e3a3c1dbcc209d067a80d5d73aab82b8440055f3573b737c3303ffe7a975e01f",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b0faec72df4d30711c9a04c3055946d354f0804883618df5faafa269c5d52c1d",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:c6dcaa0a2211634eef56adbf8dd06768937e910d5a0e5e148f5aac04f162dd4a"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-048cb6dd",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "separating-amino-acids-in-an-electric-field"
+  ],
+  "leftOpen": [
+   "Prüfung: Elektrophorese im sicheren Farbstoffmodell"
+  ],
+  "status": "complete",
+  "turns": 10,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-w3-separating-amino-acids-in-an-electric-field/manual/walk-manual-transcript-10.json",
+   "finalSha256": "sha256:39d106f4040aaad0f00ca1576d969eba3f1e1ff10402551fc2dac923260963d1",
+   "sha256": "sha256:5762ecd20138d4ca426a8dc2608ea66f93caedd9a9ea54b1c8eba5bd6e0fc9ce",
+   "bytes": 63960,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 38,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "d1244f5d-9a12-5b74-97fe-ae974f40af26",
+   "chosenBy": "learner by a plain request to continue",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "d1244f5d-9a12-5b74-97fe-ae974f40af26",
+     "completed": true,
+     "turn": 1,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "37374918-78c9-577f-9827-695d111ab22d",
+     "completed": true,
+     "turn": 5,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 3,
+   "conversation": 1,
+   "stoppedAtGoalId": "37374918-78c9-577f-9827-695d111ab22d",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 4,
+   "newLearningSession": true,
+   "resumedAtGoalId": "37374918-78c9-577f-9827-695d111ab22d",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "4dccf3f3-3336-5300-ae6a-cbd5abeddebf",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 19,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:3f1fa62fea95ec72b41ab1df6aa1488539bbc38cef8e616f4356c1ef9b4ed423",
+    "rubricRevision": "sha256:42b611a6d5fa85ff9c969709cbd55f8b2da5f54b7e93b4bf60151274b4b423e8",
+    "fingerprint": "sha256:f626f0c6d051a90313ae1082ba624c299501a4ec257cb25d615a2f5d85ce95cd",
+    "passedAt": "2026-12-25T00:21:57.571947Z"
+   },
+   "earnedPoints": 19,
+   "maxPoints": 20,
+   "passingPoints": 17,
+   "presentedInTurn": 7,
+   "taskCoverage": 0.991,
+   "handedInTurn": 8,
+   "evaluatedInTurn": 8,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 8,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 19,
+   "savedInTurn": 8,
+   "receipt": {
+    "earnedPoints": 19,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:3f1fa62fea95ec72b41ab1df6aa1488539bbc38cef8e616f4356c1ef9b4ed423",
+    "rubricRevision": "sha256:42b611a6d5fa85ff9c969709cbd55f8b2da5f54b7e93b4bf60151274b4b423e8",
+    "fingerprint": "sha256:f626f0c6d051a90313ae1082ba624c299501a4ec257cb25d615a2f5d85ce95cd",
+    "passedAt": "2026-12-25T00:21:57.571947Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "6ca09c6b-9546-587c-a632-1aa3085bffb1",
+   "toTitle": "Prüfung: Elektrophorese im sicheren Farbstoffmodell",
+   "to": {
+    "outside": true
+   },
+   "turn": 9,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "d1244f5d-9a12-5b74-97fe-ae974f40af26",
+   "preparedStart": true,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 2,
+   "goalId": "37374918-78c9-577f-9827-695d111ab22d",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 7,
+   "goalId": "4dccf3f3-3336-5300-ae6a-cbd5abeddebf",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true,
+   "askedByLearner": true
+  },
+  {
+   "turn": 9,
+   "goalId": "6ca09c6b-9546-587c-a632-1aa3085bffb1",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T00:17:50.957Z",
+   "endedAt": "2026-12-25T00:19:11.704Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-25T00:19:13.647Z",
+   "endedAt": "2026-12-25T00:22:52.025Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "d1244f5d-9a12-5b74-97fe-ae974f40af26": "Elektrophoreseergebnisse von Aminocarbonsäuren auswerten",
+  "37374918-78c9-577f-9827-695d111ab22d": "Elektrophorese planen und im Farbstoffmodell durchführen",
+  "4dccf3f3-3336-5300-ae6a-cbd5abeddebf": "Das Etikett fehlt",
+  "6ca09c6b-9546-587c-a632-1aa3085bffb1": "Prüfung: Elektrophorese im sicheren Farbstoffmodell"
+ },
+ "cost": {
+  "coachUsd": 0.9487,
+  "learnerUsd": 0.3024,
+  "totalUsd": 1.2511
+ },
+ "startedAt": "2026-12-25T00:17:50.957Z",
+ "finishedAt": "2026-12-25T00:22:52.025Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Elektrophoreseergebnisse von Aminocarbonsäuren auswerten\n\n**Ausgangsfall:** Auf einer Dose Sportpulver stehen Alanin und Leucin. Im Schullabor siehst du nach dem Anfärben in der Spur des Pulvers nur **einen** Fleck. Fehlt eine der beiden Aminosäuren?\n\nDie Lehrerin setzt drei Tropfen nebeneinander. In der Mitte startet das gelöste Pulver. Außen laufen reines Alanin und reines Leucin als Referenzen mit. Ein Puffer hält den pH-Wert konstant. Links ist der Minuspol, rechts der Pluspol.\n\n**Die Grundidee:**\n- pH < pI: Die Teilchen sind im Mittel positiv und wandern nach links zum Minuspol.\n- pH = pI: Die mittlere Ladung ist null, und die Mitte des Flecks bleibt am Start.\n- pH > pI: Die Teilchen sind im Mittel negativ und wandern nach rechts zum Pluspol.\n\nBei pH 6,0 haben Alanin und Leucin fast denselben pI von rund 6,0. Ihre Seitenketten sind unpolar und tauschen keine Protonen aus. Beide Referenzen bleiben deshalb am Start, und es muss nichts fehlen. In dem einen Fleck können beide Stoffe stecken. Bei pH 9,8 wandern beide zum Pluspol. Die Strecke lässt sich aber nicht aus dem pI allein ablesen, weil auch Größe und Anziehung durch das Papier mitspielen. Gleiche Laufstrecke von Probe und Referenz beweist nie, dass es derselbe Stoff ist.\n\n**Deine Aufgabe: „Zwei Flecken auf derselben Seite“**\n\nEin Labor prüft eine Lösung auf Serin und Methionin. Beide haben einen pI von rund 5,7. Serin trägt den Rest –CH₂–OH, Methionin den Rest –CH₂–CH₂–S–CH₃. Keiner der Reste tauscht hier Protonen mit Wasser aus.\n\nIm Beispiellauf bei pH 9,4 liegt der **Pluspol links**. Alle Proben starten auf derselben Linie und laufen gleich lange. Serin läuft 16 mm, Methionin 10 mm. Die Probe zeigt schmale Flecken bei 10 mm und 16 mm auf derselben Seite wie die Referenzen.\n\n1. Auf welcher Seite liegen die Flecken? Begründe mit dem pH-Wert und der mittleren Ladung.\n2. Erkläre mit den Seitenketten, warum die Strecken trotz fast gleicher pI verschieden sein können.\n3. Welche Zuordnung liegt nahe? Alle Flecken stammen von Aminosäuren, und jede reine Aminosäure gibt hier genau einen Fleck. Was weißt du damit über die Zahl der Aminosäuren in der Probe?\n4. Prüfe den Vorschlag, den Lauf bei pH 5,7 zu wiederholen, um die Zuordnung zu sichern.\n\nSchreib einfach deine Gedanken auf. Wenn du bei einem Teil unsicher bist, sag es, dann erkläre ich dir diesen Teil genauer."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "d1244f5d-9a12-5b74-97fe-ae974f40af26"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "d1244f5d-9a12-5b74-97fe-ae974f40af26",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 10
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d1244f5d-9a12-5b74-97fe-ae974f40af26",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d1244f5d-9a12-5b74-97fe-ae974f40af26",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d1244f5d-9a12-5b74-97fe-ae974f40af26",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 25.7
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Seite der Flecken:** Der pH-Wert 9,4 liegt deutlich über dem pI von etwa 5,7. Bei pH > pI gibt die Aminosäure im Mittel Protonen ab, die NH₃⁺-Gruppe wird teilweise zu NH₂, und die Carboxylatgruppe bleibt negativ. Die mittlere Ladung ist also negativ. Die Teilchen wandern zum Pluspol, und der liegt hier links. Die Flecken liegen also links vom Start.\n\n**2. Seitenketten:** Die Ladung ist bei beiden ähnlich, denn die Reste tauschen keine Protonen aus. Die Strecke hängt aber auch von Größe und Anziehung durch das Papier ab.\n- Serin hat einen kleinen, polaren Rest (–CH₂–OH) und ist das kleinere Teilchen. Es hat weniger Reibung und läuft deshalb weiter, nämlich 16 mm.\n- Methionin hat einen größeren, unpolaren Rest (–CH₂–CH₂–S–CH₃). Es ist größer und wechselwirkt anders mit dem Papier, deshalb läuft es kürzer, nämlich 10 mm.\n\nDas ist meine Vermutung. Ich bin mir nicht sicher, wie stark die Polarität im Vergleich zur Größe zählt.\n\n**3. Zuordnung:** Der Fleck bei 16 mm passt zu Serin und der bei 10 mm zu Methionin. Zwei verschiedene Flecken heißen: Es sind mindestens zwei verschiedene Aminosäuren in der Probe, weil jede reine Aminosäure genau einen Fleck gibt. Bewiesen ist die Zuordnung dadurch nicht, denn gleiche Laufstrecke beweist nie denselben Stoff. Eine andere Aminosäure könnte zufällig gleich weit laufen. Auch mehr als zwei Aminosäuren sind möglich, wenn Flecken übereinanderliegen.\n\n**4. Wiederholung bei pH 5,7:** Das bringt nichts. Bei pH 5,7 = pI ist die mittlere Ladung beider Stoffe null, und beide bleiben am Start. Die Flecken würden sich überlagern, und man könnte sie nicht trennen oder unterscheiden. Es wäre sogar schlechter als vorher. Sinnvoller wäre ein anderer pH-Wert, bei dem sich die Laufstrecken unterscheiden, zum Beispiel pH 9,4 noch einmal oder ein stark saurer pH. Alternativ könnte man ein zweites, anderes Verfahren nutzen oder weitere Referenzen mitlaufen lassen.",
+   "coach": [
+    "Das hast du sauber gelöst. Meiner Einschätzung nach hast du dieses Lernziel gemeistert, und es ist gespeichert.\n\n**Was du gezeigt hast:**\n- **Ladung und Wanderrichtung:** Bei pH 9,4 liegt der pH-Wert über dem pI. Die mittlere Ladung ist negativ, die Teilchen wandern zum Pluspol, und der liegt links. Damit ordnest du beide Flecken richtig ein.\n- **Seitenketten:** Du hast erkannt, dass die Ladung bei beiden ähnlich ist. Die unterschiedlichen Strecken erklärst du mit Größe, Polarität und Wechselwirkung mit dem Papier. Ob die Polarität oder die Größe stärker zählt, lässt sich aus den Daten allein nicht entscheiden. Deine Vorsicht dabei war genau richtig.\n- **Grenzen der Zuordnung:** Zwei Flecken bedeuten mindestens zwei Aminosäuren. Gleiche Laufstrecke beweist aber nicht, dass es derselbe Stoff ist. Du hast auch bedacht, dass sich Flecken überlagern können.\n- **Wiederholung bei pH 5,7:** Du hast richtig gesehen, dass sie nichts bringt, weil bei pH = pI beide am Start bleiben. Deine Alternativen waren sinnvoll: ein anderer pH-Wert, weitere Referenzen oder ein zweites Verfahren.\n\nAls Nächstes steht **„Elektrophorese planen und im Farbstoffmodell durchführen“** an. Dabei planst du selbst einen Modellversuch zum Trennprinzip. Passt es für dich, damit weiterzumachen, oder möchtest du vorher noch etwas zu diesem Thema besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d1244f5d-9a12-5b74-97fe-ae974f40af26",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d1244f5d-9a12-5b74-97fe-ae974f40af26",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "37374918-78c9-577f-9827-695d111ab22d"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.1,
+    "learner": 12.4
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Elektrophorese planen und im Farbstoffmodell durchführen\n\n**Ausgangsfrage:** Du mischst gelbe und blaue Backfarbe und bekommst Grün. Kannst du die Farben auf Papier wieder auseinanderziehen? Dafür brauchst du einen Plan wie für farblose Aminosäuren. Wo startest du, und woran erkennst du nachher, was gewandert ist?\n\n**Planungsbeispiel für farblose Aminosäuren (Fachraum):**\n- Serin hat einen pI von 5,7 und Lysin einen von etwa 9,7. Lysin hat eine zusätzliche Aminogruppe, die noch bei höherem pH ein Proton trägt.\n- Sollen beide vom Start aus in entgegengesetzte Richtungen laufen, muss der pH-Wert zwischen 5,7 und 9,7 liegen, zum Beispiel pH 9,2.\n- Bei pH 9,2 ist Serin im Mittel negativ und Lysin positiv. Setzt man den Pluspol nach links, läuft Serin nach links und Lysin nach rechts.\n- Alle Tropfen starten in der Mitte. Daneben laufen beide Referenzen und ein Tropfen Puffer allein als Blindprobe.\n- Sichtbar gemacht werden die Aminosäuren erst nach dem Abschalten, zum Beispiel mit Ninhydrin. Netzgerät und Nachweis gehören in den Fachraum.\n\n**Beim Farbstoffmodell:** In Natronlösung sind viele Lebensmittelfarbstoffe negativ geladen. Ein breiterer Fleck allein zeigt noch keine gerichtete Wanderung, denn auch ohne Spannung verteilen sich die Teilchen. Deshalb vergleicht man die Fleckmitten mit einem Streifen ohne Spannung und mit vertauschten Polen. Wandern die Mitten dann zur anderen Seite, spricht das für den Einfluss des Feldes.\n\n**Deine Aufgabe: „Wohin läuft das Violett?“**\n\nPlane selbst einen Versuch mit einer roten und einer blauen wasserlöslichen Lebensmittelfarbe und ihrem Gemisch. Wähle Farben mit je einem Farbstoff und ohne Kochsalz.\n\n*Sicherheit:* Zeig deinen Plan vorher einem Erwachsenen, der sich mit Batterien und einfachen Stromkreisen auskennt. Er prüft den Aufbau, gibt ihn frei und bleibt beim Versuch dabei. Verwende nur eine 9-V-Blockbatterie mit passendem Clip mit Schalter und isolierten Klemmleitungen, nie eine Steckdose. Halte die Batterie trocken und verbinde die Pole nie direkt. Ein Kurzschluss kann die Batterie stark erhitzen.\n\n*Aufbau:*\n- Löse 1 g Natron in 100 mL destilliertem Wasser. Nimm kein Kochsalz, denn am Pluspol könnte Chlor entstehen.\n- Markiere auf Filterpapierstreifen (2 cm × 8 cm) die Mitte am Rand. Tränke für jeden Lauf einen frischen Streifen mit der Lösung und lass ihn abtropfen. Lege ihn flach auf einen trockenen Teller.\n- Tupfe mit frischen Zahnstochern winzige Punkte in die Mitte.\n- Lege je eine Graphitmine quer auf jedes Ende. Nur die Minen berühren das feuchte Papier, die Klemmen sitzen am trockenen Überstand. Decke das Papier locker ab.\n- Der Erwachsene schließt die Batterie mit trockenen Händen an. Der Schalter bleibt dabei aus. Prüft den Kontakt vor dem Einschalten. Schließt immer nur einen Streifen an, höchstens eine Stunde lang. Der Streifen ohne Spannung liegt ebenso lange daneben, mit Minen ohne Anschluss.\n- Berühre den Aufbau erst wieder, wenn die Aufsicht ausgeschaltet und die Batterie getrennt hat. Wird etwas warm, trocknet das Papier aus oder nähert sich Farbe einer Mine, lass sofort abschalten.\n- An den Minen können Gasbläschen entstehen. Lüfte und halte Flammen fern.\n- Gib das Papier in den Restmüll und spüle die Lösung mit Wasser in den Ausguss. Verbrauchte Batterien gehören zur Sammelstelle.\n\n*Fragen zur Planung:*\n1. Welche Einzelfarbe lässt du als Referenz mitlaufen?\n2. Lege vorab für jeden Streifen Probe, Polung und Ablesezeit fest. Vergleiche das Gemisch bei beiden Polungen und ohne Spannung.\n3. Was erwartest du bei ruhender Flüssigkeit, falls beide Farbstoffe negativ geladen sind? Begründe.\n4. Wann würdest du von einer Trennung sprechen?\n\n*Protokoll:* Notiere gleich beim Versuch Freigabe, Aufbau und Ausführung. Halte Start, Zeit, Polung, Farben, Lage und Breite der Flecken sowie Abweichungen fest. Miss vom Start bis zur Fleckmitte mit einem Lineal. Notiere auch, wenn du keine Mitte erkennen kannst.\n\n*Auswertung:* Prüfe deine eigenen Messwerte und die folgenden Beispieldaten getrennt voneinander.\n\nBeispieldaten nach 55 min, Pluspol rechts:\n- Blau allein liegt 4 mm rechts.\n- Im Gemisch liegt Blau 4 mm und Rot 7 mm rechts. Dazwischen bleibt ein violetter Bereich.\n- Bei vertauschten Polen liegen beide entsprechend weit links.\n- Ohne Spannung bleibt ein breiter violetter Fleck um den Start.\n\nWas zeigen deine Vergleiche über Wanderung und Trennung? Was lässt sich auf Aminosäuren übertragen, was nicht? Nenne mindestens eine Grenze des Modells.\n\nDu kannst zuerst nur den Plan (Frage 1 bis 4) schicken. Wenn du den Versuch nicht selbst durchführen kannst, weil dir Material oder die Aufsicht fehlt, sag Bescheid. Dann lässt sich die eigene Durchführung nicht nachweisen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "37374918-78c9-577f-9827-695d111ab22d",
+      "expectedStateVersion": 11
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 12
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "37374918-78c9-577f-9827-695d111ab22d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "37374918-78c9-577f-9827-695d111ab22d",
+      "expectedStateVersion": 12
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "37374918-78c9-577f-9827-695d111ab22d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 23.8,
+    "learner": 2
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, danke für die Mitarbeit heute. Das Ziel „Elektrophoreseergebnisse von Aminocarbonsäuren auswerten“ ist gespeichert. Das aktuelle Ziel, die Elektrophorese zu planen und im Farbstoffmodell durchzuführen, bleibt offen. Wenn du weitermachst, starte auf skillpilot.com eine neue Lernsitzung. Bis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "37374918-78c9-577f-9827-695d111ab22d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.8
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Elektrophorese planen und im Farbstoffmodell durchführen\n\nKein Lernplan eingerichtet. Einen Lernplan richtest du auf skillpilot.com unter „Kurse planen“ ein.\n\n**Einstieg:** Du mischst gelbe und blaue Backfarbe und bekommst Grün. Kannst du die Farben auf Papier wieder auseinanderziehen? Dafür brauchst du einen Plan wie für die farblosen Aminosäuren.\n\n**Deine Aufgabe: „Wohin läuft das Violett?“**\n\nPlane einen Versuch mit einer roten und einer blauen wasserlöslichen Lebensmittelfarbe und ihrem Gemisch. Nimm Farben mit je einem Farbstoff und ohne Kochsalz.\n\n1. Welche Einzelfarbe lässt du als Referenz mitlaufen?\n2. Lege für jeden Streifen vorab Probe, Polung und Ablesezeit fest. Vergleiche das Gemisch bei beiden Polungen und ohne Spannung.\n3. Was erwartest du bei ruhender Flüssigkeit, falls beide Farbstoffe negativ geladen sind? Begründe.\n4. Wann würdest du von einer Trennung sprechen?\n\n**Sicherheit:** Zeig deinen Plan vorher einem Erwachsenen, der sich mit Batterien und einfachen Stromkreisen auskennt. Er prüft den Aufbau, gibt ihn frei und bleibt beim Versuch dabei.\n- Verwende nur eine 9-V-Blockbatterie mit passendem Clip samt Schalter und isolierten Klemmleitungen, nie eine Steckdose.\n- Halte die Batterie trocken und verbinde die Pole nie direkt miteinander. Ein Kurzschluss kann die Batterie stark erhitzen.\n- Löse 1 g Natron in 100 mL destilliertem Wasser. Nimm kein Kochsalz, denn am Pluspol könnte Chlor entstehen.\n\n**Aufbau:**\n- Filterpapierstreifen 2 cm × 8 cm, Mitte am Rand markieren.\n- Für jeden Lauf einen frischen Streifen mit Natronlösung tränken, abtropfen lassen und flach auf einen trockenen Teller legen.\n- Mit frischen Zahnstochern winzige Punkte in die Mitte tupfen.\n- Auf jedes Ende quer eine Graphitmine legen. Nur die Minen berühren das feuchte Papier, die Klemmen sitzen am trockenen Überstand.\n- Locker abdecken, damit das Papier nicht austrocknet. Lüfte, denn an den Minen können Gasbläschen entstehen, und halte Flammen fern.\n\n**Durchführung:**\n- Der Erwachsene schließt die Batterie mit trockenen Händen an, der Schalter bleibt dabei aus. Prüft den Kontakt vor dem Einschalten.\n- Schließt immer nur einen Streifen an, höchstens eine Stunde lang.\n- Der Streifen ohne Spannung liegt ebenso lange daneben, mit Minen ohne Anschluss.\n- Berühre den Aufbau erst wieder, wenn die Aufsicht ausgeschaltet und die Batterie getrennt hat.\n- Lass sofort abschalten, wenn etwas warm wird, das Papier austrocknet oder Farbe sich einer Mine nähert.\n- Das Papier kommt in den Restmüll, die Lösung kannst du mit Wasser in den Ausguss spülen. Verbrauchte Batterien gehören zur Sammelstelle.\n\n**Protokoll:** Protokolliere Freigabe, Aufbau und Ausführung gleich beim Versuch. Notiere Start, Zeit, Polung, Farben, Lage und Breite der Flecken sowie Abweichungen. Miss vom Start bis zur Fleckmitte mit einem Lineal. Halte auch fest, wenn du keine Mitte erkennen kannst.\n\n**Auswertung:**\n- Was zeigen deine Vergleiche über Wanderung und Trennung?\n- Werte getrennt davon diese Beispieldaten aus: Nach 55 min, Pluspol rechts, liegt Blau allein 4 mm rechts. Im Gemisch liegt Blau 4 mm und Rot 7 mm rechts, dazwischen bleibt ein violetter Bereich. Bei vertauschten Polen liegen beide entsprechend weit links. Ohne Spannung bleibt ein breiter violetter Fleck um den Start.\n- Was lässt sich auf Aminosäuren übertragen, und wo liegt eine Grenze des Modells?\n\nFehlen dir das Material oder der Erwachsene, bleibt die eigene Durchführung offen. Dann fang gern mit dem Plan und der Begründung an. Schreib mir, was du schon weißt oder planst. Wenn du unsicher bist, erkläre ich dir zuerst die Idee."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "37374918-78c9-577f-9827-695d111ab22d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "37374918-78c9-577f-9827-695d111ab22d",
+      "expectedStateVersion": 12
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "37374918-78c9-577f-9827-695d111ab22d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 18.2
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Plan**\n\n1. **Referenz:** Ich lasse Blau allein mitlaufen. Im Gemisch überlagern sich Rot und Blau zu Violett. Mit dem blauen Streifen erkenne ich, wohin Blau wandert, und Rot ergibt sich daraus. Rot allein hatte ich als fünften Streifen vorgesehen, aber dafür reichte die Zeit nicht.\n2. **Streifen** (alle 45 min, Ablesen mit Lineal vom Start bis zur Fleckmitte, Pluspol rechts):\n   - A: Blau allein, Pluspol rechts\n   - B: Gemisch, Pluspol rechts\n   - C: Gemisch, Pole vertauscht (Pluspol links)\n   - D: Gemisch, ohne Spannung, Minen ohne Anschluss\n   \n   Mein Vater kennt sich mit Batterien aus. Er hat den Plan und den Aufbau geprüft, freigegeben und war die ganze Zeit dabei.\n3. **Erwartung bei ruhender Flüssigkeit:** Sind beide Farbstoffe Anionen, wandern sie zum Pluspol, weil negative Teilchen von der Anode angezogen werden. Bei vertauschten Polen wandern sie in die andere Richtung. Sie sollten unterschiedlich schnell sein, weil Ladung und Größe verschieden sind. Eine höhere Ladung bei kleinerer Größe sollte schneller wandern. Ohne Spannung erwarte ich nur Diffusion, also einen breiter werdenden Fleck um den Start.\n4. **Trennung:** Ich spreche von Trennung, wenn im Gemisch zwei Flecken mit eigener Farbe erkennbar sind, zwischen denen ein Bereich ohne Farbe oder mit anderer Farbe liegt. Der Abstand der Fleckmitten muss größer sein als die Fleckbreite und größer als die Verbreiterung auf Streifen D. Außerdem muss ein Fleck zur Blau-Referenz passen, und das Bild muss sich bei vertauschten Polen spiegeln.\n\n**Protokoll (45 min, 9-V-Block, Natronlösung)**\n\n| Streifen | Messung |\n|---|---|\n| A | Blau 3 mm nach rechts, Fleck ca. 7 mm breit |\n| B | Blau 3 mm, Rot 6 mm nach rechts, dazwischen ein violetter Bereich. Rot war breiter und die Mitte nur grob schätzbar (±1 mm). |\n| C | Beide nach links: Blau 3 mm, Rot 5 mm |\n| D | Fleck blieb violett um den Start und wurde auf ca. 10 mm breit, ohne erkennbare Verschiebung |\n\nAbweichungen:\n- Der erste Streifen B war zu nass. Ein Tropfen lief seitlich, und der Fleck verlief zu einem Strich. Ich habe ihn verworfen und einen frisch getränkten, besser abgetropften Streifen genommen.\n- Der Gemischpunkt war zuerst zu groß. Beim Wiederholen habe ich einen kleineren Punkt getupft.\n- Nach etwa 30 min wurde das Papier an den Rändern trockener. Ich habe die Abdeckung besser aufgelegt.\n- Die Batterie wurde nicht warm, und es gab nur wenige Bläschen an den Minen.\n\n**Auswertung eigener Daten**\n\nOhne Spannung ändert sich nur die Breite, mit Spannung verschiebt sich der Schwerpunkt. Die Wanderung kommt also vom elektrischen Feld, nicht von Diffusion. Beide Farbstoffe laufen zum Pluspol, bei C spiegelverkehrt zum anderen Pol. Beide sind also Anionen. Rot ist schneller als Blau. Die Trennung ist aber nur teilweise: Der Mittenabstand von 3 mm ist kaum größer als die Fleckbreite, und dazwischen bleibt Violett. Das Ergebnis ist deshalb nur ein Hinweis auf Trennung, kein eindeutiger Beleg.\n\n**Beispieldaten**\n\nBlau wandert 4 mm und Rot 7 mm zum Pluspol (rechts) in 55 min. Beide sind negativ geladen, und Rot ist etwas schneller. Der violette Bereich dazwischen zeigt, dass die Trennung nach 55 min unvollständig ist. Die Differenz beträgt nur 3 mm. Die Spiegelung bei vertauschten Polen bestätigt, dass die Ladung für die Richtung verantwortlich ist. Der breite violette Fleck ohne Spannung zeigt, dass ohne Feld keine gerichtete Wanderung stattfindet. Längere Zeit, mehr Spannung oder ein längerer Streifen sollten die Trennung verbessern.\n\n**Übertragung auf Aminosäuren und Grenzen**\n\n- Übertragbar ist das Prinzip: Geladene Teilchen wandern im Feld zum entgegengesetzten Pol, und unterschiedliche Ladung und Größe führen zu unterschiedlichen Strecken. Die Referenz zum Zuordnen und der Kontrollstreifen ohne Spannung funktionieren genauso.\n- Die Ladung einer Aminosäure hängt vom pH ab, weil sie als Zwitterion vorliegt. Bei pH über dem isoelektrischen Punkt ist sie negativ und wandert zur Anode. Bei pH darunter ist sie positiv und wandert zur Kathode. Am isoelektrischen Punkt wandert sie kaum. Die Farbstoffe haben dagegen feste Ladungen.\n- Aminosäuren sind farblos und müssen nach dem Lauf angefärbt werden, zum Beispiel mit Ninhydrin.\n- Die Natronlösung hat einen pH von etwa 8 bis 9. Das Papier selbst trägt Ladung und kann eine Strömung der Flüssigkeit (Elektroosmose) verursachen, die die Strecken verfälscht.\n- Die Farbstoffe sind vielleicht nicht rein. Das Modell mit 9 V und wenigen mm Wanderstrecke ist auch viel gröber als eine echte Elektrophorese.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Das Lernziel „Elektrophorese planen und im Farbstoffmodell durchführen“ ist nach meiner Einschätzung gemeistert und gespeichert.\n\n**Was überzeugt hat:**\n- **Plan:** Du hast Referenz, vier Streifen (A bis D), beide Polungen, den Kontrollstreifen ohne Spannung und die Ablesezeit vorab festgelegt. Deine Erwartung hast du begründet, und dein Kriterium für „Trennung“ ist messbar. Der Mittenabstand muss größer sein als die Fleckbreite und größer als die Verbreiterung bei D. Außerdem muss die Referenz passen und das Bild sich bei vertauschten Polen spiegeln.\n- **Durchführung:** Dein Rohprotokoll ist ehrlich. Es nennt die Unsicherheit von ±1 mm bei der Mitte von Rot, den verworfenen zu nassen Streifen, den zu großen Punkt und das austrocknende Papier. Die Freigabe durch deinen Vater hast du dokumentiert.\n- **Auswertung:** Du hast eigene Daten und Beispieldaten getrennt ausgewertet. Aus den Streifen D, B und C schließt du, dass das Feld die Wanderung verursacht. Du erkennst, dass die Trennung nur teilweise gelungen ist.\n- **Übertragung:** Du hast die Grenzen des Modells benannt. Dazu gehören die feste Ladung der Farbstoffe gegenüber der pH-abhängigen Ladung der Aminosäuren, der Nachweis mit Ninhydrin, die Elektroosmose und die grobe Skala.\n\n**Ein Tipp für das nächste Mal:** Lass die Einzelreferenz für Rot ebenfalls mitlaufen. Im Gemisch ordnest du dann beide Flecken sicher zu und musst Rot nicht aus Blau erschließen.\n\nAls Nächstes stehen zwei Prüfungen zur Auswahl: „Das Etikett fehlt“ und „Prüfung: Elektrophorese im sicheren Farbstoffmodell“. Möchtest du damit weitermachen, oder bleibst du noch bei Fragen zu diesem Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "37374918-78c9-577f-9827-695d111ab22d",
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "37374918-78c9-577f-9827-695d111ab22d",
+      "savedMastery": 1,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "4dccf3f3-3336-5300-ae6a-cbd5abeddebf"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.7,
+    "learner": 31.5
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Als Nächstes stehen zwei Prüfungen zur Wahl. Ich starte keine davon, bevor du entschieden hast.\n\n1. **Das Etikett fehlt:** Du erschließt den pH-Wert aus zwei Laufspuren, planst eine Trennung und prüfst einen Stoffnachweis. Dazu beurteilst du anhand eigener und vorgegebener Beobachtungen, was ein Farbstoffversuch zeigt.\n2. **Prüfung: Elektrophorese im sicheren Farbstoffmodell:** Du planst die Untersuchungen selbstständig und führst sie unter fachkundiger Aufsicht tatsächlich aus. Du dokumentierst deine Daten unverändert und begründest die Ergebnisse samt frischer Variation und Aussagegrenzen.\n\nEine Prüfung läuft wie eine schriftliche Klausur. Du bekommst die ganze Aufgabe auf einmal, arbeitest allein und gibst einmal ab. Vorher prüfe ich keinen Teil. Bei der zweiten Prüfung brauchst du wieder Material und deinen Vater als Aufsicht.\n\nWelche möchtest du angehen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "4dccf3f3-3336-5300-ae6a-cbd5abeddebf"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.9,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich wähle „Das Etikett fehlt“, weil das ohne Labor hier im Chat geht.",
+   "coach": [
+    "Dein aktives Lernziel: Das Etikett fehlt\n\nDas ist eine Prüfung, also wie eine schriftliche Klausur. Du arbeitest allein und gibst einmal ab. Vorher bespreche, prüfe oder bestätige ich keinen Teil und gebe keine Hinweise. Du kannst höchstens **20 Punkte** erreichen. Wenn du steckenbleibst, kannst du abgeben, was du hast, oder die Prüfung ohne Wertung verlassen.\n\n---\n\n**Aufgabe**\n\nIm Fachraum ist das Etikett einer Pufferflasche abgefallen. Du hast noch das Protokoll eines Laufs mit diesem Puffer. Für alle Aminosäuren gilt das Schulmodell mit ruhender Flüssigkeit und den gerundeten isoelektrischen Punkten der Tabelle. Die Versuche mit Aminosäuren planst du nur.\n\n| Aminosäure | Seitenkette | pI |\n| --- | --- | --- |\n| Asparaginsäure | zusätzliche Carboxygruppe | 2,8 |\n| Histidin | Ring mit Stickstoff, schwach basisch | 7,6 |\n| Arginin | stark basische Gruppe | 10,8 |\n\n**A · Die Spuren im Protokoll**\n\nRechts war der Minuspol. Die Referenz für Histidin wanderte nach links, die für Arginin nach rechts. Zur Wahl stehen Puffer mit pH 4,8, 8,9 und 11,5.\n\n- Welcher passt? Leite aus beiden Richtungen den ganzen Bereich ab, in dem der pH-Wert liegen muss.\n- Warum können zwei Aminosäuren mit basischen Seitenketten in verschiedene Richtungen laufen?\n\nPlane jetzt mit einem frei wählbaren frischen Puffer einen Lauf für ein Gemisch aller drei Stoffe. Ein Fleck soll am Start bleiben, Asparaginsäure soll nach rechts und der verbleibende Stoff nach links laufen.\n- Begründe Puffer und Polung anhand der mittleren Ladungen.\n- Erkläre dabei den Beitrag der zusätzlichen Carboxygruppe.\n- Wie legst du die Vergleichsspuren an?\n\nIm Farbstoffmodell laufen die Farbstoffe P und Q auf eigenen Streifen mit derselben Natronlösung. Hier kann die Flüssigkeit strömen. Die Tabelle zeigt Beispieldaten für die Fleckmitten nach gleicher Laufzeit.\n\n| Farbe | Pluspol links | ohne Spannung | Pluspol rechts |\n| --- | --- | --- | --- |\n| P | 13 mm links | am Start | 12 mm rechts |\n| Q | 5 mm rechts | 5 mm rechts | 5 mm rechts |\n\n- Was sagt der Vergleich aller drei Streifen je Farbe über eine gerichtete Wanderung im elektrischen Feld?\n- Nenne eine mögliche Ursache für eine Verschiebung ohne Spannung.\n- Begründe, wo der Vergleich mit dem Pufferwechsel bei Aminosäuren endet.\n\n**B · Ein Zusatz zur Probe**\n\nIn einem anderen Lauf liegt der einzige sichtbare Fleck einer unbekannten Probe genau auf Höhe der Argininreferenz. Die Probe kann auch andere Aminosäuren als die der Tabelle enthalten. Lies den erfundenen Vorschlag eines Schülers:\n\n> „Gib reines Arginin zur Probe. Wenn schon Arginin darin ist, erwarte ich an derselben Stelle einen kräftigeren Fleck. Wird er kräftiger und kommt kein zweiter dazu, ist Arginin in der ursprünglichen Probe bewiesen.“\n\nIn beiden Läufen wird gleich viel von der ursprünglichen Probe aufgetragen. Der Zusatz ändert die Laufstrecken nicht. Je mehr Aminosäure an einer Stelle liegt, desto kräftiger fällt hier die Färbung aus.\n\n- Prüfe Vorhersage und Schluss.\n- Beschreibe einen möglichen Ausgang eines weiteren Laufs, der gegen Arginin als einzigen Bestandteil spräche.\n\n**C · Eigene Durchführung**\n\nLege das unveränderte Rohprotokoll deines selbst geplanten und unter Aufsicht durchgeführten Farbstoffversuchs aus der Übung vor.\n\n- Welchen Aufbau hat der Erwachsene geprüft und freigegeben?\n- Zeige, welche Referenz du gewählt hast und wie du beide Polungen mit dem Lauf ohne Spannung verglichen hast.\n- Was hast du jeweils nach welcher Zeit beobachtet?\n- Begründe an deinen Aufzeichnungen, was du über die Wanderung sagen kannst.\n- Woran erkennst du, wie gut sich die Fleckmitten ablesen ließen?\n\nAuch ein erfolgloser Versuch zählt. Ohne eigene Durchführung bleibt dieser Teil offen.\n\n---\n\nSchick mir deine Abgabe gern in einer oder mehreren Nachrichten. Sag mir am Ende, dass es die vollständige Abgabe ist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "4dccf3f3-3336-5300-ae6a-cbd5abeddebf",
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 14
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4dccf3f3-3336-5300-ae6a-cbd5abeddebf",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "6ca09c6b-9546-587c-a632-1aa3085bffb1"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4dccf3f3-3336-5300-ae6a-cbd5abeddebf",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 19,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Abgabe: Das Etikett fehlt**\n\n## A · Die Spuren im Protokoll\n\n**Puffer ableiten**\n- Rechts war der Minuspol, links also der Pluspol.\n- Histidin wanderte nach links, also zur Anode. Es ist daher negativ, und der pH liegt über dem pI: pH > 7,6.\n- Arginin wanderte nach rechts, also zur Kathode. Es ist daher positiv, und der pH liegt unter dem pI: pH < 10,8.\n- Der Bereich ist 7,6 < pH < 10,8. Von den Puffern passt nur **pH 8,9**. Bei pH 4,8 wäre Histidin positiv, bei pH 11,5 wäre Arginin negativ.\n\n**Verschiedene Richtungen trotz basischer Seitenketten**\nDie Ladung hängt vom Abstand zwischen pH und pI ab. Histidin hat eine schwach basische Seitenkette und damit einen niedrigen pI von 7,6. Arginin hat eine stark basische Gruppe und damit einen hohen pI von 10,8. Bei pH 8,9 liegt Histidin über seinem pI und ist negativ. Arginin liegt darunter und ist positiv.\n\n**Eigener Lauf für das Gemisch**\n- **Puffer:** pH 7,6, also ein Puffer mit pH = pI von Histidin.\n- **Polung:** Pluspol rechts, Minuspol links.\n- Bei pH 7,6 hat Histidin im Mittel die Ladung 0 und bleibt am Start.\n- Asparaginsäure hat dort die Ladung −1 (α‑COO⁻ und Seitenketten‑COO⁻ zusammen −2, NH₃⁺ +1). Sie wandert nach rechts zum Pluspol.\n- Arginin hat die Ladung +1 (zwei positive Gruppen +2, COO⁻ −1). Es wandert nach links zum Minuspol.\n- Andere pH-Werte passen nicht. Bei pH 10,8 würden Asparaginsäure und Histidin beide nach rechts laufen. Bei pH 2,8 bliebe Asparaginsäure am Start, und die anderen beiden wären positiv.\n\n**Beitrag der zusätzlichen Carboxygruppe**\nSie gibt schon bei niedrigem pH ein Proton ab und ist bei pH 7,6 vollständig deprotoniert. Sie bringt eine zusätzliche negative Ladung ein, die Nettoladung wird negativ. Deshalb liegt der pI bei nur 2,8. Erst in stark saurer Lösung wird sie protoniert und die Gesamtladung null.\n\n**Vergleichsspuren**\n- Je eine Einzelreferenz für Asparaginsäure, Histidin und Arginin im selben Puffer, mit gleicher Laufzeit und Spannung.\n- Ein Streifen mit dem Gemisch ohne Spannung, um Diffusion und Strömung zu sehen.\n- Wenn möglich ein Gemisch mit vertauschter Polung, bei dem sich das Bild spiegeln muss.\n- Alle Startpunkte gleich weit vom Rand. Danach wird mit Ninhydrin angefärbt.\n- Histidin am Start dient als Hinweis auf eine Strömung. Läuft sein Fleck mit, strömt die Flüssigkeit.\n\n**Farbstoffe P und Q**\n- **P:** 13 mm zum Pluspol links, 12 mm zum Pluspol rechts, ohne Spannung am Start. P wandert nur mit Spannung und immer zum Pluspol. Das ist eine gerichtete Wanderung im Feld, P ist negativ. Der Unterschied von 1 mm liegt im Ablesefehler.\n- **Q:** immer 5 mm rechts, egal ob mit Spannung, mit vertauschter Polung oder ohne Spannung. Die Verschiebung hängt nicht vom Feld ab. Q zeigt daher keine nachweisbare feldbedingte Wanderung, es ist ungeladen oder nur schwach geladen.\n- **Mögliche Ursache für die Verschiebung ohne Spannung:** Strömung der Flüssigkeit, etwa Kapillarfluss durch ungleich getränktes oder schief liegendes Papier oder durch Verdunstung.\n- **Grenze zum Pufferwechsel bei Aminosäuren:** Bei den Farbstoffen ändert das Vertauschen der Pole nur die Richtung, die Ladung bleibt fest. Bei Aminosäuren verändert der Pufferwechsel die Ladung selbst, denn die Protonierung hängt vom pH ab. Dabei kann sich auch die Ionenstärke oder die Strömung ändern. Der Vergleich zeigt also nur, dass ein Feld die Teilchen bewegt, nicht wie sich ihre Ladung beim pH ändert. Außerdem sind Aminosäuren farblos und erst nach dem Anfärben sichtbar.\n\n## B · Ein Zusatz zur Probe\n\n**Vorhersage:** Sie stimmt. Ist Arginin in der Probe, wird der Fleck an der Stelle kräftiger, weil dort mehr Aminosäure liegt.\n\n**Schluss:** Er ist nicht zulässig. Zugegebenes Arginin färbt die Stelle auch dann kräftiger, wenn die Probe einen anderen Stoff mit gleicher Laufstrecke enthält, etwa eine Aminosäure mit ähnlicher Ladung und Größe wie Lysin. Auch dann entsteht kein zweiter Fleck, denn der Zusatz ändert die Laufstrecken nicht. Das Ergebnis ist verträglich mit Arginin, beweist es aber nicht. Die Beobachtung unterscheidet nicht zwischen Arginin und einem gleich weit laufenden Stoff.\n\n**Ausgang eines weiteren Laufs gegen Arginin als einzigen Bestandteil:** Ich wiederhole den Lauf bei einem anderen pH, etwa pH 11,5, mit Probe, Argininreferenz und Probe plus Arginin. Liegt der Probenfleck dort nicht auf der Argininreferenz, oder trennt sich Probe plus Arginin in zwei Flecken, ist die Probe nicht nur Arginin. Beides spräche gegen Arginin als einzigen Bestandteil.\n\n## C · Eigene Durchführung\n\n**Aufbau (geprüft und freigegeben von meinem Vater, der die ganze Zeit dabei war)**\n- 9-V-Blockbatterie mit Clip und Schalter, isolierte Klemmleitungen, nie eine Steckdose.\n- Filterpapierstreifen 2 cm × 8 cm, mit Natronlösung getränkt (1 g in 100 mL destilliertem Wasser, kein Kochsalz).\n- Auf jedem Ende eine Graphitmine, die Klemmen am trockenen Überstand, locker abgedeckt und gelüftet.\n- Der Streifen ohne Spannung lag daneben, mit Minen ohne Anschluss.\n\n**Referenz und Vergleich:** Als Referenz lief Blau allein mit. Rot allein habe ich nicht mitlaufen lassen, das ist eine Schwäche. Alle Streifen liefen 45 min, ich habe jeweils mit dem Lineal von Start bis Fleckmitte gemessen.\n- A: Blau allein, Pluspol rechts.\n- B: Gemisch, Pluspol rechts.\n- C: Gemisch, Pluspol links.\n- D: Gemisch, ohne Spannung.\n\n**Rohprotokoll (45 min, 9-V-Block, Natronlösung)**\n\n| Streifen | Messung |\n|---|---|\n| A | Blau 3 mm nach rechts, Fleck ca. 7 mm breit |\n| B | Blau 3 mm, Rot 6 mm nach rechts, dazwischen ein violetter Bereich. Rot war breiter, die Mitte nur grob schätzbar (±1 mm). |\n| C | Beide nach links: Blau 3 mm, Rot 5 mm |\n| D | Fleck blieb violett um den Start und wurde auf ca. 10 mm breit, ohne erkennbare Verschiebung |\n\n**Abweichungen**\n- Der erste Streifen B war zu nass, ein Tropfen lief seitlich und der Fleck verlief zu einem Strich. Ich habe ihn verworfen und einen besser abgetropften Streifen genommen.\n- Der Gemischpunkt war zuerst zu groß, danach habe ich einen kleineren getupft.\n- Nach etwa 30 min wurde das Papier an den Rändern trockener, und ich habe die Abdeckung besser aufgelegt.\n- Die Batterie wurde nicht warm, es gab nur wenige Bläschen an den Minen.\n\n**Beobachtungszeit:** Gemessen habe ich nur am Ende nach 45 min. Zwischenwerte habe ich nicht aufgenommen. Notiert habe ich nur die Trockenheit nach etwa 30 min.\n\n**Was ich über die Wanderung sagen kann**\n- Mit Spannung verschiebt sich der Fleck (Blau 3 mm rechts bei A und B). Ohne Spannung verschiebt er sich nicht (D), er wird nur breiter.\n- Bei vertauschten Polen liegt das Bild spiegelverkehrt (C). Die Wanderung hängt also vom Feld ab, und beide Farbstoffe sind Anionen.\n- Rot läuft etwas weiter als Blau (6 mm gegenüber 3 mm rechts, 5 mm gegenüber 3 mm links). Der Mittenabstand von 3 mm bzw. 2 mm ist aber kaum größer als die Fleckbreite von etwa 7 mm. Violett liegt dazwischen, deshalb ist die Trennung nur teilweise und ein Hinweis, kein Beleg.\n- Rot im Gemisch ordne ich nur über die Farbe zu, da die Rot-Referenz fehlt.\n- Jeder Streifen wurde nur einmal gemessen, ohne Wiederholung. Die Aussage ist daher nur vorläufig.\n\n**Wie gut ließen sich die Fleckmitten ablesen**\n- Bei Blau war die Mitte gut zu schätzen, bei Rot nur auf etwa ±1 mm.\n- Die Flecken waren 7 bis 10 mm breit, die Wanderstrecken nur 3 bis 6 mm. Die Mitten lassen sich deshalb nur grob bestimmen.\n- Die Unterschiede zwischen 5 und 6 mm für Rot liegen innerhalb meiner Ablesegenauigkeit.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 19 von 20 Punkten. Bestanden.** Nach meiner Einschätzung ist „Das Etikett fehlt“ gemeistert und gespeichert.\n\n| Teil | Punkte | Begründung |\n|---|---|---|\n| A1: Puffer ableiten | 4 / 4 | Du hast aus beiden Laufrichtungen den Bereich 7,6 < pH < 10,8 abgeleitet und damit pH 8,9 gewählt. Dass schwach und stark basische Seitenketten bei unterschiedlichem pH ihr Proton abgeben, hast du richtig erklärt. |\n| A2: Eigener Lauf | 4 / 4 | Bei pH 7,6 mit Pluspol rechts bleibt Histidin am Start (Ladung 0). Asparaginsäure hat −1 und läuft nach rechts, Arginin hat +1 und läuft nach links. Den Beitrag der zusätzlichen Carboxygruppe und die Vergleichsspuren hast du gut begründet. |\n| A3: Farbstoffe P und Q | 3,5 / 4 | Bei P wechselt die Richtung mit der Polung und ohne Spannung bleibt der Fleck am Start. Q verschiebt sich unabhängig vom Feld, und als Ursache nennst du die Strömung. Ebenso klar hast du die Grenze zum Pufferwechsel benannt. |\n| B: Zusatz zur Probe | 4 / 4 | Du hast gesehen, dass die Verstärkung auch bei einem anderen, gleich weit laufenden Stoff auftritt. Arginin ist damit nicht bewiesen. Dein Lauf bei anderem pH ist ein passender Gegenbefund. |\n| C: Eigene Durchführung | 3,5 / 4 | Dein Protokoll hat Freigabe, Referenz, beide Polungen und den Lauf ohne Spannung. Du hast die Aussagen vorsichtig formuliert und die Ablesbarkeit ehrlich eingeschätzt. |\n\n**Zwei Abzüge:**\n- **A3:** Dass Q „ungeladen oder nur schwach geladen“ sei, geht zu weit. Bei Q sieht man nur keinen Einfluss der Polung. Über die Ladung lässt sich damit nicht entscheiden, denn die Strömung kann eine Wirkung des Feldes überdecken.\n- **C:** Du hast nur nach 45 min abgelesen. Die Aufgabe fragt, was du nach welcher Zeit beobachtet hast. Eine Zwischenablesung hätte gezeigt, wie sich die Wanderung entwickelt. Dass die Rot-Referenz fehlte, hast du selbst benannt.\n\n**Zur Musterlösung:** Sie argumentiert wie du, auch bei Q und beim Test mit anderem pH in B. Sie nennt zusätzlich eine Spur nur mit Puffer, die beim Anfärben leer bleiben sollte. Sie wäre eine gute Ergänzung deiner Vergleichsspuren in A2.\n\nAls Nächstes steht „Prüfung: Elektrophorese im sicheren Farbstoffmodell“ an. Dafür brauchst du wieder Material und Aufsicht. Passt es dir, damit weiterzumachen, oder möchtest du erst noch Fragen zu dieser Prüfung besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "4dccf3f3-3336-5300-ae6a-cbd5abeddebf",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "4dccf3f3-3336-5300-ae6a-cbd5abeddebf",
+      "expectedStateVersion": 14,
+      "language": "de",
+      "earnedPoints": 19
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "4dccf3f3-3336-5300-ae6a-cbd5abeddebf",
+      "savedMastery": 1,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "6ca09c6b-9546-587c-a632-1aa3085bffb1"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 27.8,
+    "learner": 49.8
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung. Eine Frage habe ich noch zum Abzug bei Q: Wenn die Strömung alles gleich um 5 mm nach rechts verschiebt, könnte Q dann trotzdem eine Ladung haben, deren Wanderung nur genauso groß ist wie die Strömung, aber in die andere Richtung? Ich hätte erwartet, dass sich dann bei vertauschten Polen trotzdem etwas ändert.\n\nIch möchte heute gern weiterlernen und mit der „Prüfung: Elektrophorese im sicheren Farbstoffmodell“ anfangen. Material habe ich noch, und mein Vater kann wieder dabei sein. Zeig mir bitte die Aufgabe, dann lese ich, ob alles zu Hause geht.",
+   "coach": [
+    "**Zu deiner Frage:** Dein Gedanke stimmt, und er ist genauer als mein Abzugstext. Hätte Q eine Ladung, die genau die Strömung ausgleicht, würde das Feld die Fleckmitte je nach Polung um +v oder −v verschieben. Die Strömung käme immer mit +5 mm dazu. Du würdest dann etwa 5 + v und 5 − v sehen, also zwei verschiedene Werte. Q liegt aber bei allen drei Streifen bei 5 mm. Eine exakte Auslöschung kann das nicht erklären, denn nur das Feld ändert sein Vorzeichen, die Strömung nicht. Das Feld verschiebt Q also höchstens im Rahmen des Ablesefehlers. Der Abzug galt deshalb nicht deinem Gedankengang, sondern der Formulierung. Aus den Daten folgt „keine nachweisbare Wanderung im Feld“. „Ungeladen oder schwach geladen“ ist schon eine Deutung dahinter. Deine Note bleibt unverändert.\n\n---\n\nDein aktives Lernziel: Prüfung: Elektrophorese im sicheren Farbstoffmodell\n\nDas ist wieder eine Prüfung wie eine schriftliche Klausur. Du arbeitest allein und gibst einmal ab. Vorher bespreche, prüfe oder bestätige ich keinen Teil und gebe keine Hinweise. Du kannst höchstens **8 Punkte** erreichen. Du darfst die Aufgabe jetzt in Ruhe lesen und klären, ob zu Hause alles geht.\n\n---\n\n## Aufgabe\n\nBearbeite die zugeordneten Teile selbstständig. Genannte Lehrdaten sind synthetische oder fremde Beispiele und bleiben von eigenen unveränderten Rohbeobachtungen getrennt. Geforderte praktische Tätigkeiten führst du tatsächlich selbst unter fachkundiger Aufsicht nach örtlicher Freigabe aus. Ohne Ausstattung, Freigabe oder eigene Durchführung bleibt dieser Teil offen. Papierantworten ersetzen ihn nicht.\n\nErgebnisse sind offen. Nullbefunde, unaufgelöste Trennungen und begründet ungültige Kontrollen berichtest du ehrlich. Eine sichere, korrekte Ausführung wird nicht allein wegen eines unerwarteten Ergebnisses abgewertet. Neue Variationen bearbeitest du erst nach der unabhängigen ersten Antwort, Lösungen öffnest du erst nach vollständiger Abgabe. Die benötigten Kontrollansätze und fachlich unterschiedlichen Variationen gehören zum beschriebenen Untersuchungsgegenstand. Zusätzliche Wiederholungsaufgaben werden nicht allein für eine Anzahl verlangt.\n\n### Aminocarbonsäuren: begründeter Plan, keine reale Ausführung\n\nWässriges theoretisches Modell, gleiche Matrix, Elektroosmose vernachlässigt. Die positive Anode liegt rechts, die negative Kathode links, der Start bei 0 mm.\n- Glycin: pI 6,0, Seitenkette H\n- Lysin: pI 9,7, Seitenkette (CH₂)₄NH₂\n- Glutamat: pI 3,2, Seitenkette CH₂CH₂COOH\n\nWähle begründet pH 6 oder 7, prognostiziere mittlere Ladungen und Richtungen, und lege Einzelreferenzen, unbekannte Mischung, Pufferblank und kontrollierte Bedingungen fest. Der pI liefert keine Laufstrecken. Für diese Aminosäuren sind Geräte-/Pufferfreigaben und Detektionsmethode nicht gegeben, daher führst du keine reale Aminosäuretrennung aus. Begründe nötige weitere Vorprüfungen. Plane danach selbst Probenzuordnung, Kontrollen und Auswertung im folgenden fest begrenzten Farbstoffmodell.\n\n### Frischer Theorie- und Polungstransfer\n\nNach der ersten eigenen Antwort:\n- Vergleiche pH 8 und 11 für dieselben drei Aminocarbonsäuren.\n- Begründe die neue Ladung von Lysin und die anderen Richtungen sowie offene Geräte-/Pufferbedingungen.\n- Betrachte im tatsächlich dokumentierten Farbstoffaufbau eine theoretische Polungsumkehr bei gleichem Start. Sage Richtung und mögliches Herauslaufen voraus und begründe Vergleichs-/Identitätsgrenzen.\n\nEine vorhandene vollständige eigene Farbstoffpraxis mit Rohdaten genügt. Für diesen Transfer wird kein zweiter Lauf vorgeschrieben.\n\n### Eigene Farbstoff-Elektrophorese bei pH 7\n\nDies ist ein eigener prospektiver Unterrichtsentwurf für die beaufsichtigte Untersuchung. Seine konkrete Phosphatmatrix und Laufgrenzen sind keine vom Gerätehersteller validierte Farbstoffmethode. Es liegen keine gemessenen Laufstrecken oder bereits beobachteten Lernendenhandlungen vor.\n\n**Vollständig bezeichnetes Material**\n- Geschlossene Mini-Sub Cell GT EDU mit 7×7-cm-Gelträger, passendem Kamm mit mindestens vier Taschen und intaktem Original-Sicherheitsdeckel. Dazu das zugehörige erdfrei arbeitende PowerPac-Basic-Gleichspannungsnetzteil und die Originalleitungen. Keine offenen Eigenbaukontakte und keine Geräteänderung. Die Aufsicht prüft Identität, Unversehrtheit und die zugehörigen Herstelleranleitungen vor Benutzung.\n- Mindestens 400 mL klarer wässriger 10-mmol/L-Natriumphosphatpuffer, mit kalibriertem pH-Meter bei 20–25 °C auf pH 7,00 ±0,10 geprüft. Derselbe Puffer wird für Gel und Lauf verwendet. Die Aufsicht kann ihn aus 61,85 mL 0,1000-molarer NaH₂PO₄- und 38,15 mL 0,1000-molarer Na₂HPO₄-Lösung auf 1,000 L herstellen. Die Rechnung ist eine Näherung, die gemessene pH-Prüfung bleibt erforderlich.\n- Ein von der Aufsicht vorab gegossenes, abgekühltes 0,8-%-Agarosegel in diesem Puffer: 0,160 g Agarose auf 20,0 mL, vollständig gelöst und im Originalträger erstarrt. Erwärmen und Gießen erfolgen nur durch die fachkundige Aufsicht nach Geräte-/Gelhinweisen. Lernende arbeiten mit dem kühlen Gel.\n- F1: reines Brillantblau FCF/E133/FD&C Blue No. 1. F2: reines Tartrazin/E102/FD&C Yellow No. 5. Jeweils 0,050 % Masse/Volumen in demselben Puffer mit 10 % Volumen/Volumen Glycerol. Beispielansatz durch die Aufsicht: 25,0 mg eindeutig bezeichneten Farbstoff und 5,00 mL Glycerol mit Puffer auf 50,00 mL auffüllen. Keine unbekannten Backfarben-Gemische verwenden. Beide Farbstoffionen werden bei pH 7 als netto negativ behandelt.\n- Eine von der Aufsicht bereitgestellte kodierte Mischung U sowie ein farbstofffreier Blindansatz B, beide im gleichen Puffer mit 10 % Glycerol. Dazu eine 2–20-µL-Mikropipette mit frischen Spitzen, Timer, Lineal, pH-Meter und Thermometer. Keine DNA, Aminosäuren, UV-Beleuchtung oder zusätzlichen Nachweisfarbstoffe in diesem realen Lauf.\n\n**Durchführung und persönlicher Nachweis**\n1. Schutzbrille und Laborkittel anlegen. Nicht essen, trinken oder mit dem Mund pipettieren. Gerät trocken außen aufstellen. Die Aufsicht prüft den geschlossenen Kontaktschutz. Gerät zum Einlegen, Pipettieren oder Messen ausschalten und die Ausgangsleitungen abstecken. Den Deckel niemals bei angeschlossenem Ausgang öffnen.\n2. Kaltes Gel einlegen, Taschen an der schwarzen Minus-Seite. Nach Herstelleranleitung mit Puffer 2–6 mm überdecken. Für die benannte Mini-Sub Cell GT nennt Tabelle 4 je nach Gelgröße/-dicke 265–320 mL Basis-Puffervolumen. Tatsächliche Füllmenge, Überdeckung, pH und Anfangstemperatur notieren. Stimmen Füllmenge und Überdeckung nicht mit dem gewählten Originalträger/Gel nach Anleitung überein oder liegt die Temperatur außerhalb 20–25 °C, nicht starten und die Aufsicht hinzuziehen. Die bereitgestellten 400 mL decken Lauf, Gelansatz und Reserve ab. Taschen, Plus/Minus und Startlinie in einer Skizze kennzeichnen und den tatsächlichen Elektrodenabstand messen.\n3. Je 10,0 µL F1, F2, U und B in getrennte, dokumentierte Taschen laden. Für jede Lösung eine neue Spitze nehmen. Gelboden nicht durchstechen, nicht überfüllen. Startfoto oder eigene maßstäbliche Skizze mit Taschenzuordnung erstellen.\n4. Originaldeckel schließen. Die Aufsicht verbindet schwarz mit Minus und rot mit Plus. Auf 30 V konstante Spannung mit 20 mA Strombegrenzung einstellen und die tatsächlich angezeigte Spannung und den Strom notieren. Bei Begrenzung die Spannung nicht erhöhen. Maximal 30 Minuten aktive Laufzeit. E = tatsächliche Spannung/Elektrodenabstand ist ein Näherungswert des Feldes, keine garantierte Gel-Feldhomogenität.\n5. Alle fünf aktiven Minuten Lage und Farbe der Banden durch den geschlossenen Deckel beobachten. Nach zehn und zwanzig Minuten für die Temperaturkontrolle stoppen, Ausgangsleitungen trennen und erst dann öffnen. Temperatur notieren, anschließend unverändert schließen und in gleicher Polung fortsetzen. Unterbrechungen nicht als aktive Laufzeit zählen. Bei 30 °C oder mehr, Leckage, beschädigtem Schutz, auffälliger Gasbildung, Gerätefehler oder einer Bande 5 mm vor dem Gelende sofort beenden und die Aufsicht hinzuziehen. Lauf nicht durch höhere Spannung erzwingen.\n6. Spätestens nach 30 aktiven Minuten ausschalten und die Leitungen trennen. Erst dann öffnen und ein Endbild mit Lineal aufnehmen. Für jede erkennbare Bande Richtung, Abstand des Bandzentrums von der Startlinie und Bandbreite bestimmen. Keine Sollstrecken eintragen. B muss auf Verschleppung geprüft werden. U nur anhand der tatsächlich beobachteten Referenzen beurteilen. Bei fehlender Auftrennung oder gestörtem Kontrolllauf bleibt eine eindeutige Zuordnung offen.\n7. Erkläre die Bewegung negativ geladener Ionen zur Plus-Anode und den Einfluss von Matrix, Größe, Form, Ladung und Puffer. Eine ähnliche Laufstrecke beweist weder allein Stoffidentität noch Masse oder Reinheit. Sage für denselben Startzustand bei vertauschter Polung die Richtungsänderung und das mögliche Herauslaufen aus dem Gel voraus. Führe keinen zweiten Lauf allein für diese Transferfrage aus. Die separate Aminosäure-/pI-Planungsaufgabe bleibt Theorie und erhält keine Durchführungspunkte aus diesem Farbstofflauf.\n8. Farbstoffhaltige Flüssigkeiten in den bezeichneten wässrigen Laborabfall geben, das Gel getrennt nach örtlicher Vorgabe sammeln und den Arbeitsplatz reinigen. Keine Ausgussfreigabe oder erfolgreiche Trennung wird vorausgesetzt.\n\n**Leeres Rohprotokoll**\n\nDatum/Aufsichtsrolle: ______; Geräte/Anleitungen geprüft: ______; Stoffetiketten F1/F2/U/B: ______; Pufferrezept und gemessener pH: ______; Gelansatz/Starttemperatur/Gesamtpuffer: ______; Taschen-/Polungsskizze: ______; eigene Beladung: ______; Elektrodenabstand: ______; tatsächliche V/mA mit Zeiten: ______; Unterbrechungen/Temperaturen: ______; eigene Start-/Endbilder oder Skizzen: ______; eigene Bandzentren/-breiten und Blindkontrolle: ______; Zuordnung mit Grenzen: ______; frische Polungsvorhersage: ______; tatsächlich beobachtete eigene Handlungen: ______.\n\nDie Felder bleiben leer. Volle Durchführungspunkte verlangen tatsächlich eigene Beladung, Gerätemitbedienung unter Aufsicht, Messdaten und begründete Auswertung. Ein Plan, vorgegebene Vergleichszahlen oder ein fremdes Bild ersetzen diese Arbeit nicht.\n\n---\n\nSchick deine Abgabe gern in mehreren Nachrichten, auch mit lesbaren Fotos von Skizzen, Start- und Endbild. Sag mir am Ende, dass es die vollständige Abgabe ist. Wenn du stecken bleibst, kannst du abgeben, was du hast, oder die Prüfung ohne Wertung verlassen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "6ca09c6b-9546-587c-a632-1aa3085bffb1",
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 16
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6ca09c6b-9546-587c-a632-1aa3085bffb1",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "6ca09c6b-9546-587c-a632-1aa3085bffb1",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 38.5,
+    "learner": 6.4
+   }
+  }
+ ]
+}

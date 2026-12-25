@@ -1,0 +1,784 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "d35cba3c-950b-58cb-8454-97332e524192",
+ "label": "the-sugar-family-tree",
+ "title": "Der Stammbaum der Zucker",
+ "taskId": "5487c264-d111-53dd-894b-a877c4e29dc0",
+ "contentSha256": "sha256:7b72adda61fd250bc1221ad0e5fc456f60cc66e62f416168b1a99d2896b75d12",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c50a80e6a9f35ca29e5e25667070f50f9c06ff02",
+  "backendBuild": "c50a80e6a9f35ca29e5e25667070f50f9c06ff02",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:d74e57d9089afbb7d7c6435e9f359c1754c02e6fb3a99674e5e9b8ad58a0a6fb"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:e3a3c1dbcc209d067a80d5d73aab82b8440055f3573b737c3303ffe7a975e01f",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b0faec72df4d30711c9a04c3055946d354f0804883618df5faafa269c5d52c1d",
+    "scripts/config/claude-plugin-e2e.json": "sha256:b35c2bc41c76ef8b8c8cf26c8c97e66fea5d03286e0a82a679e49019e2e06284",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:c6dcaa0a2211634eef56adbf8dd06768937e910d5a0e5e148f5aac04f162dd4a"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-f31e32d0",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "the-sugar-family-tree"
+  ],
+  "leftOpen": [
+   "Aldosen im formalen Strukturstammbaum ordnen"
+  ],
+  "status": "complete",
+  "turns": 10,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-w3-the-sugar-family-tree/manual/walk-manual-transcript-10.json",
+   "finalSha256": "sha256:99cc26ab5e8a1241d468c090f179f972874c1f2dd04dbb5f5e678802277b00dc",
+   "sha256": "sha256:0b5bbd5746ad73c0cb587b7b197d7f5bb060dfb8dbb1886c19601bb2bd6653bf",
+   "bytes": 39185,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 26,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "ad135d28-2682-5b52-a9e2-ddae3e03bb05",
+   "chosenBy": "learner by a plain request to continue",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "ad135d28-2682-5b52-a9e2-ddae3e03bb05",
+     "completed": true,
+     "turn": 5,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 2,
+   "conversation": 1,
+   "stoppedAtGoalId": "ad135d28-2682-5b52-a9e2-ddae3e03bb05",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 3,
+   "newLearningSession": true,
+   "resumedAtGoalId": "ad135d28-2682-5b52-a9e2-ddae3e03bb05",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "5487c264-d111-53dd-894b-a877c4e29dc0",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:c56ce58aa5fa02c54a3f70245d3893bcf1b732c67d678f3fcf30a87f36d007f1",
+    "rubricRevision": "sha256:5ec7d1f120925fb0545626fe437aad5702183173fffc2cccaf4241ad503e5cc8",
+    "fingerprint": "sha256:d202625418ac51265abd86f25fbee8c4ed3fd4be3ccf6450f4ab171b22b3fbc4",
+    "passedAt": "2026-12-25T00:21:51.895535Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 7,
+   "taskCoverage": 0.974,
+   "handedInTurn": 8,
+   "evaluatedInTurn": 8,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 8,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 8,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:c56ce58aa5fa02c54a3f70245d3893bcf1b732c67d678f3fcf30a87f36d007f1",
+    "rubricRevision": "sha256:5ec7d1f120925fb0545626fe437aad5702183173fffc2cccaf4241ad503e5cc8",
+    "fingerprint": "sha256:d202625418ac51265abd86f25fbee8c4ed3fd4be3ccf6450f4ab171b22b3fbc4",
+    "passedAt": "2026-12-25T00:21:51.895535Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "987cebe4-9157-51f2-9939-f12bbb512c6e",
+   "toTitle": "Aldosen im formalen Strukturstammbaum ordnen",
+   "to": {
+    "outside": true
+   },
+   "turn": 9,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "ad135d28-2682-5b52-a9e2-ddae3e03bb05",
+   "preparedStart": true,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 7,
+   "goalId": "5487c264-d111-53dd-894b-a877c4e29dc0",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true,
+   "askedByLearner": true
+  },
+  {
+   "turn": 9,
+   "goalId": "987cebe4-9157-51f2-9939-f12bbb512c6e",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true,
+   "askedByLearner": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T00:18:50.791Z",
+   "endedAt": "2026-12-25T00:19:48.061Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-25T00:19:50.702Z",
+   "endedAt": "2026-12-25T00:22:17.812Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "ad135d28-2682-5b52-a9e2-ddae3e03bb05": "Gegebene Aldosen im formalen Zuckerstammbaum ordnen",
+  "5487c264-d111-53dd-894b-a877c4e29dc0": "Die Lücke in der Sammlung",
+  "987cebe4-9157-51f2-9939-f12bbb512c6e": "Aldosen im formalen Strukturstammbaum ordnen"
+ },
+ "cost": {
+  "coachUsd": 0.6526,
+  "learnerUsd": 0.209,
+  "totalUsd": 0.8616
+ },
+ "startedAt": "2026-12-25T00:18:50.791Z",
+ "finishedAt": "2026-12-25T00:22:17.812Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Gegebene Aldosen im formalen Zuckerstammbaum ordnen\n\nStell dir Karteikarten vor. Vorn steht der Name eines Zuckers, hinten seine Summenformel. Erythrose und Threose haben beide \\(\\mathrm{C_4H_8O_4}\\). Mit der Formel allein bekommt also kein Zucker seinen eigenen Platz.\n\n**Die Idee:** Beide sind Aldosen. In der Fischer-Projektion steht \\(\\mathrm{CHO}\\) oben an C1 und \\(\\mathrm{CH_2OH}\\) unten. Dazwischen zählt nur, auf welcher Seite die OH-Gruppen stehen. Das schreibst du als Code auf die Karte:\n\n- **D-Threose:** OH an C2 links, an C3 rechts, also **lr**.\n- **D-Erythrose:** beide OH rechts, also **rr**.\n\n**D oder L?** Es zählt nur das unterste Stereozentrum. Bei Glucose ist das C5, bei diesen C4-Zuckern C3. Rechts bedeutet D, links bedeutet L. Beim Spiegeln wechseln alle Stereozentren die Seite. Deshalb ist bei D-Threose nicht alles rechts, und trotzdem gehört sie zur D-Reihe.\n\n**Wie der Stammbaum wächst:** Du startest bei D-Glycerinaldehyd mit der OH-Gruppe rechts. Direkt unter CHO schiebst du eine neue Zeile ein. Das alte C2 wird zu C3, und seine OH-Gruppe bleibt rechts. Am neuen C2 kannst du rechts (**rr**) oder links (**lr**) wählen. Diese beiden Zucker sind **C2-Epimere**. Sie unterscheiden sich an genau einem Stereozentrum. So verdoppeln sich die Möglichkeiten mit jeder Stufe: 2, 4 und 8 D-Aldosen mit 4, 5 und 6 C-Atomen.\n\n**Was der Stammbaum nicht sagt:** Er ordnet nur nach dem Bau. Er zeigt nicht, wie die Zelle den Zucker bildet. Und am D kannst du die Drehrichtung des Lichts nicht ablesen. D-Fructose dreht die Ebene des Lichts zum Beispiel nach links.\n\n**Deine Aufgabe: „Ein Knick im Zweig“**\nAuf einem Plakat steht unter L-Glycerinaldehyd (**l**) links Erythrose (**ll**) und rechts Threose (**rl**). Darunter hängt Arabinose (**rll**) bei der Threose und Lyxose (**rrl**) bei der Erythrose. Die Buchstaben geben in der Fischer-Projektion die Seite der OH-Gruppen von C2 abwärts an. Oben steht \\(\\mathrm{CHO}\\), unten \\(\\mathrm{CH_2OH}\\).\n\n1. Wie musst du die beiden unteren Karten aufhängen? Verfolge die Nummern der Stereozentren. Begründe für alle Karten, ob sie zu D oder L gehören.\n2. Sind Arabinose und Lyxose an derselben Stelle Epimere wie Erythrose und Threose? Benenne beide Epimerenpaare nach der Stelle des Unterschieds. Zeig, wie sich diese Stelle verschiebt.\n3. Spiegle die drei Karten auf dem Weg vom Glycerinaldehyd zur Lyxose und gib die Muster an. Jemand vertauscht bei L-Lyxose nur die Gruppen am untersten Stereozentrum. Welches Muster entsteht? Ist der Zucker damit in der D-Reihe? Ist er das Spiegelbild der L-Lyxose? Begründe beides.\n\nFang gern mit deiner ersten Idee an. Wenn etwas unklar ist, frag einfach nach."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "ad135d28-2682-5b52-a9e2-ddae3e03bb05"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "ad135d28-2682-5b52-a9e2-ddae3e03bb05",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 10
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ad135d28-2682-5b52-a9e2-ddae3e03bb05",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "ad135d28-2682-5b52-a9e2-ddae3e03bb05",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ad135d28-2682-5b52-a9e2-ddae3e03bb05",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 22.6
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Aufhängen und D/L**\n\nEin neues C2 wird immer vorn im Code eingefügt, und die alten Zentren rutschen nach hinten. Die Kinder von Erythrose (**ll**) sind also **rll** und **lll**. Die Kinder von Threose (**rl**) sind **rrl** und **lrl**.\n\n- Arabinose (**rll**) gehört unter die Erythrose.\n- Lyxose (**rrl**) gehört unter die Threose.\n\nDie beiden unteren Karten hängen auf dem Plakat also vertauscht, die Zweige müssen sich kreuzen.\n\nD oder L steht im letzten Buchstaben, dem untersten Stereozentrum:\n- l, ll, rl, rll und rrl enden alle auf **l**.\n- Damit gehören alle fünf Karten zur **L-Reihe**.\n\n**2. Epimere**\n\n- Erythrose (**ll**) und Threose (**rl**) unterscheiden sich an der ersten Stelle, also an **C2**. Das sind C2-Epimere.\n- Arabinose (**rll**) und Lyxose (**rrl**) unterscheiden sich an der zweiten Stelle, also an **C3**. Das sind C3-Epimere.\n\nSie sind also nicht an derselben Stelle Epimere. Der Unterschied am alten C2 der Tetrosen rutscht beim Einschieben der neuen Zeile zu C3. Das neue C2 wäre die Stelle für die Epimere unter derselben Mutterkarte, zum Beispiel Lyxose (**rrl**) und Xylose (**lrl**) unter der Threose.\n\n**3. Spiegeln**\n\nBeim Spiegeln wechselt jeder Buchstabe die Seite:\n- L-Glycerinaldehyd **l** wird zu **r**, das ist D-Glycerinaldehyd.\n- L-Threose **rl** wird zu **lr**, das ist D-Threose.\n- L-Lyxose **rrl** wird zu **llr**, das ist D-Lyxose.\n\nVertauscht jemand bei L-Lyxose (**rrl**) nur das unterste Zentrum, entsteht **rrr**.\n- **D-Reihe?** Ja, denn das unterste Zentrum steht rechts. Das ist D-Ribose.\n- **Spiegelbild der L-Lyxose?** Nein. Das Spiegelbild wäre **llr**, also D-Lyxose. Bei **rrr** sind nur C4 getauscht, C2 und C3 nicht. Es ist ein Diastereomer, genauer ein C4-Epimer der L-Lyxose.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Das ist sauber gelöst. Hier mein Feedback zu deiner Abgabe:\n\n- **Aufhängen:** Richtig. Das neue C2 kommt vorn in den Code. Die Kinder von **ll** sind **rll** und **lll**, die von **rl** sind **rrl** und **lrl**. Arabinose gehört also unter die Erythrose und Lyxose unter die Threose. Auf dem Plakat hängen sie vertauscht.\n- **D oder L:** Richtig. Alle fünf Karten enden auf **l**, das unterste Stereozentrum steht also links. Damit gehören sie zur L-Reihe.\n- **Epimere:** Richtig. Erythrose und Threose sind C2-Epimere. Arabinose und Lyxose sind C3-Epimere, weil der Unterschied durch die eingeschobene Zeile eine Stelle nach unten rutscht. Dein Beispiel Lyxose und Xylose (**rrl** und **lrl**) zeigt gut, dass die neue Zeile wieder C2-Epimere erzeugt.\n- **Spiegeln:** Richtig. Die Muster sind **r**, **lr** und **llr**. Die Variante **rrr** gehört zur D-Reihe, es ist D-Ribose. Sie ist nicht das Spiegelbild der L-Lyxose, sondern ein C4-Epimer.\n\nEine Fähigkeit aus dem Lernziel hast du noch nicht selbst gezeigt: warum der Stammbaum nichts über die Entstehung in der Zelle oder über die Drehrichtung des Lichts aussagt. Dafür gibt es eine letzte kurze Aufgabe:\n\nEin Mitschüler sagt: „Im Stammbaum steht D-Fructose-Verwandtschaft ganz oben bei den D-Zuckern, also entsteht in der Zelle Ribose aus Xylose, und alle D-Zucker drehen das Licht nach rechts.\"\n\n1. Was am Stammbaum stimmt, und was folgt daraus **nicht**? Erkläre getrennt, warum er weder etwas über die Bildung in der Zelle noch über die Drehrichtung aussagt.\n2. Welche Information steckt im Buchstaben D, und welche nicht?\n3. Fructose ist keine Aldose. Warum kann sie das Licht trotzdem drehen?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ad135d28-2682-5b52-a9e2-ddae3e03bb05",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.4,
+    "learner": 19.3
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, kein Problem. Deine Lösung zum „Knick im Zweig“ war richtig. Es fehlt nur noch die kurze Aufgabe dazu, warum der Stammbaum weder die Entstehung in der Zelle noch die Drehrichtung angibt. Wenn du zurückkommst, machen wir damit weiter. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ad135d28-2682-5b52-a9e2-ddae3e03bb05",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.5
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Gegebene Aldosen im formalen Zuckerstammbaum ordnen\n\nDu hast in Chemie (Leistungskurs) schon die Zuckerkonfigurationen und Anomere gelernt. Darauf baut dieses Ziel auf.\n\n**Der Einstieg:** Stell dir Karteikarten vor. Vorne steht der Name eines Zuckers, hinten seine Summenformel. Erythrose und Threose haben beide \\(\\mathrm{C_4H_8O_4}\\). Die Formel unterscheidet sie also nicht. Was könntest du auf die Rückseite schreiben, damit jeder Zucker seinen eigenen Platz bekommt?\n\nSchreib mir gern deine erste Idee, auch wenn du unsicher bist. Wenn du lieber direkt eine Erklärung hören möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ad135d28-2682-5b52-a9e2-ddae3e03bb05",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "ad135d28-2682-5b52-a9e2-ddae3e03bb05",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ad135d28-2682-5b52-a9e2-ddae3e03bb05",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.4
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich würde die Strukturformel aufschreiben, also wie die Atome verbunden sind. Bei Erythrose und Threose ist die Reihenfolge der Atome gleich, aber vermutlich unterscheidet sich die räumliche Anordnung der OH-Gruppen an den Kohlenstoffatomen, zum Beispiel in der Fischer-Projektion rechts oder links.",
+   "coach": [
+    "Genau, das trifft es. Die Verknüpfung der Atome ist bei beiden gleich. Den Unterschied macht die Seite der OH-Gruppen in der Fischer-Projektion. Dafür gibt es eine Kurzschrift:\n\n- Man liest die Stereozentren von oben (C2) nach unten und schreibt für jede OH-Gruppe **r** (rechts) oder **l** (links).\n- D-Threose ist **lr**: C2 links, C3 rechts. D-Erythrose ist **rr**.\n- Beide gehören zur D-Reihe, weil nur das unterste Stereozentrum zählt. Dort steht die OH-Gruppe rechts. Das ist bei Glucose C5 und hier C3.\n- Beim Spiegeln wechseln alle Stereozentren die Seite. Aus D wird L, und aus rr wird ll.\n- Zwei Zucker, die sich an genau einem Stereozentrum unterscheiden, heißen Epimere. Erythrose und Threose sind C2-Epimere.\n- Der Stammbaum ordnet nur nach dem Bau. Zur Bildung in der Zelle oder zur Drehrichtung des Lichts sagt er nichts.\n\n**Aufgabe „Ein Knick im Zweig“:**\nAuf einem Plakat steht unter L-Glycerinaldehyd (**l**) links Erythrose (**ll**) und rechts Threose (**rl**). Darunter hängt Arabinose (**rll**) bei der Threose und Lyxose (**rrl**) bei der Erythrose. Die Buchstaben geben in der Fischer-Projektion die Seite der Hydroxygruppen von C2 abwärts an. Oben steht \\(\\mathrm{CHO}\\), unten \\(\\mathrm{CH_2OH}\\).\n\n1. Wie musst du die beiden unteren Karten aufhängen? Verfolge die Nummern der Stereozentren und begründe für alle Karten die Zuordnung zu D oder L.\n2. Sind Arabinose und Lyxose an derselben Stelle Epimere wie Erythrose und Threose? Benenne beide Epimerenpaare nach der Stelle des Unterschieds und zeige, wie sich diese Stelle verschiebt.\n3. Spiegle die drei Karten auf dem Weg vom Glycerinaldehyd zur Lyxose und gib die Muster an. Jemand vertauscht bei L-Lyxose nur die Gruppen am untersten Stereozentrum. Welches Muster entsteht? Ist der Zucker damit in der D-Reihe? Ist er das Spiegelbild der L-Lyxose? Begründe beides.\n\nNimm dir Zeit und schreib mir deine Lösung."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ad135d28-2682-5b52-a9e2-ddae3e03bb05",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.8,
+    "learner": 2.6
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Lösung zu „Ein Knick im Zweig“**\n\n**1. Aufhängen und D/L**\n\nBeim Kettenverlängern kommt oben ein neues Stereozentrum dazu. Das Muster der Vorgängerkarte steht dann unverändert unten. Das neue Zentrum ist das erste Zeichen der Kurzschrift.\n\n- Arabinose **rll**: Ohne das erste Zeichen bleibt **ll** übrig (C3 und C4). Das ist das Muster der Erythrose. Arabinose gehört also zur **Erythrose**, links.\n- Lyxose **rrl**: Ohne das erste Zeichen bleibt **rl** übrig. Das ist das Muster der Threose. Lyxose gehört also zur **Threose**, rechts.\n\nAuf dem Plakat sind die beiden unteren Karten also vertauscht.\n\nD oder L steht am untersten Stereozentrum:\n- Glycerinaldehyd **l** (C2): links, also L.\n- Erythrose **ll** (C3): links, also L.\n- Threose **rl** (C3): links, also L.\n- Arabinose **rll** (C4): links, also L.\n- Lyxose **rrl** (C4): links, also L.\n\nAlle fünf Karten gehören zur L-Reihe.\n\n**2. Epimere**\n\n- Erythrose **ll** und Threose **rl** unterscheiden sich im ersten Zeichen, also an C2. Sie sind C2-Epimere.\n- Arabinose **rll** und Lyxose **rrl** unterscheiden sich im zweiten Zeichen, also an C3. Sie sind C3-Epimere.\n\nNein, es ist nicht dieselbe Stelle. Die Stelle des Unterschieds liegt an demselben Zentrum wie vorher, nur hat es durch das neue Zentrum oben die Nummer um eins erhöht. Aus dem alten C2 wird C3.\n\n**3. Spiegeln**\n\nBeim Spiegeln wechseln alle Zeichen die Seite:\n- L-Glycerinaldehyd **l** wird zu D-Glycerinaldehyd **r**.\n- L-Threose **rl** wird zu D-Threose **lr**.\n- L-Lyxose **rrl** wird zu D-Lyxose **llr**.\n\nAlle drei Spiegelbilder haben unten **r** und gehören damit zur D-Reihe.\n\nVertauscht jemand bei L-Lyxose nur das unterste Zentrum, wird aus **rrl** das Muster **rrr**.\n- **In der D-Reihe?** Ja, denn das unterste Zentrum (C4) steht jetzt rechts.\n- **Spiegelbild der L-Lyxose?** Nein. Das Spiegelbild wäre **llr**. Bei **rrr** sind nur C4 vertauscht, C2 und C3 aber nicht. Der Zucker unterscheidet sich von L-Lyxose an genau einem Zentrum. Er ist ein C4-Epimer, also ein Diastereomer und kein Enantiomer. Ich vermute, dass **rrr** D-Ribose ist.",
+   "coach": [
+    "Das Ziel „Gegebene Aldosen im formalen Zuckerstammbaum ordnen“ ist in meiner Einschätzung gemeistert und gespeichert. Deine Lösung war durchgehend richtig.\n\n- **Einordnen:** Du hast gesehen, dass die beiden unteren Karten vertauscht hängen. Arabinose (**rll**) gehört unter Erythrose, weil nach dem Streichen des ersten Zeichens **ll** bleibt. Lyxose (**rrl**) gehört unter Threose, weil **rl** bleibt.\n- **D/L:** Du hast L jeweils am untersten Stereozentrum begründet.\n- **Epimere:** Du hast die Epimerenpaare richtig benannt. Erythrose und Threose sind C2-Epimere, Arabinose und Lyxose sind C3-Epimere. Du hast auch erklärt, dass sich die Stelle durch das neue Zentrum oben verschiebt.\n- **Spiegeln:** Du hast die Spiegelmuster richtig gebildet (**r**, **lr**, **llr**). Du hast auch erkannt, dass **rrr** zur D-Reihe gehört, aber nicht das Spiegelbild von L-Lyxose ist. Das Spiegelbild wäre **llr**. **rrr** ist ein C4-Epimer, also ein Diastereomer. Mit D-Ribose liegst du richtig.\n\nAls Nächstes stehen zwei Prüfungsaufgaben zur Wahl: „Aldosen im formalen Strukturstammbaum ordnen“ und „Die Lücke in der Sammlung“. Möchtest du weitermachen und eine davon wählen, oder hast du noch Fragen zu diesem Ziel?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "ad135d28-2682-5b52-a9e2-ddae3e03bb05",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "ad135d28-2682-5b52-a9e2-ddae3e03bb05",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "987cebe4-9157-51f2-9939-f12bbb512c6e"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.2,
+    "learner": 18.6
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Es gibt zwei Prüfungsaufgaben, mit denen du weitermachen kannst:\n\n1. **Aldosen im formalen Strukturstammbaum ordnen**: eine materialgestützte Abschlussaufgabe. Du bearbeitest sie selbstständig, mit begründeten Schlussfolgerungen und benannten Geltungsgrenzen.\n2. **Die Lücke in der Sammlung**: Du rekonstruierst aus Fischer-Projektionen fehlende Verzweigungen. Außerdem begründest du D und L und die Zuordnung von Epimeren und prüfst die Deutung eines Stammbaums.\n\nBeide laufen wie eine schriftliche Klausur. Du arbeitest allein und gibst einmal ab, ohne Hinweise vorher. Welche möchtest du angehen?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.2,
+    "learner": 2
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich nehme „Die Lücke in der Sammlung“, die geht ohne Labor.",
+   "coach": [
+    "Dein aktives Lernziel: Die Lücke in der Sammlung\n\nDas ist eine Prüfung wie eine schriftliche Klausur. Du arbeitest allein und gibst alles einmal ab. Vorher kann ich nichts prüfen, bestätigen oder andeuten. Du kannst höchstens **12 Punkte** erreichen. Die einzelnen Zeilen darfst du in Worten angeben.\n\n**Aufgabe**\n\nIn einer Ausstellung fehlen alle Karten der Aldosen mit sechs Kohlenstoffatomen. Erhalten sind zwei Karten für Ribose und sechs für Aldosen mit sieben Kohlenstoffatomen. Die Tabelle gibt die Fischer-Projektionen in Kurzform an. Oben steht \\(\\mathrm{CHO}\\), unten \\(\\mathrm{CH_2OH}\\). Dazwischen steht die Hydroxygruppe von oben nach unten jeweils rechts (r) oder links (l), das Wasserstoffatom gegenüber.\n\n| Karte | Muster |\n| --- | --- |\n| Ribose X | rrr |\n| Ribose Y | lll |\n| P | rlrrr |\n| Q | rrlll |\n| R | lrrrr |\n| S | llrrr |\n| T | lrlll |\n| U | rrrrr |\n\n**A · Die Karten einhängen.**\n- Ordne alle erhaltenen Karten der D- oder der L-Reihe zu. Begründe jeweils mit der Nummer und der Stellung am entscheidenden Stereozentrum.\n- Welche Karte mit sieben Kohlenstoffatomen zeigt das Spiegelbild von P? Zeige den Vergleich.\n- Welche Zwischenkarten brauchst du mindestens, um P bis U mit den Ribosen zu verbinden? Gib für jeden Ast die Folge der Karten samt fehlendem Muster an.\n- Erkläre an einem durchgehenden Ast, wo du die ursprünglichen Stereozentren der Ribose auf beiden Stufen wiederfindest. Schreib für die Zwischenkarte dieses Astes auch die vollständige Fischer-Projektion auf.\n- Finde unter P bis U alle Paare von C2-Epimeren. Belege die Zuordnung an sämtlichen Stereozentren.\n- Prüfe zum Vergleich S und U auf Epimerie und gib die Nummer jeder abweichenden Stelle an.\n\n**B · Die Bildunterschrift.**\nAn einer anderen Gabel stehen Gulose (rrlr) und Idose (lrlr). In einem erfundenen Forschungsbericht steht, dass beide Zucker in derselben Pflanze vorkommen. Eine Lösung von Gulose dreht im Beispiel die Schwingungsebene von Licht nach links. Auf einem Entwurf für das Schild steht:\n\n> „Die Gabel zeigt eine gemeinsame Anordnung im unteren Teil. Da beide Zucker in der Pflanze vorkommen, muss sie beide aus demselben kürzeren Zucker herstellen. Und da beide Muster auf r enden, muss Idose die Ebene genauso nach links drehen wie Gulose.“\n\n- Prüfe den Vorschlag.\n- Formuliere eine fachlich richtige Bildunterschrift, die das gemeinsame Muster nennt und die Aussagekraft der Gabel und der Befunde für beide Schlüsse erklärt.\n- Welche Belege bräuchte man dafür?\n\nSchick mir deine vollständige Lösung in einer Abgabe. Wenn du nur einen Teil schickst, bestätige ich nur den Eingang und frage, ob noch mehr kommt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "5487c264-d111-53dd-894b-a877c4e29dc0",
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 12
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5487c264-d111-53dd-894b-a877c4e29dc0",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "987cebe4-9157-51f2-9939-f12bbb512c6e"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5487c264-d111-53dd-894b-a877c4e29dc0",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.8,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Lösung zu „Die Lücke in der Sammlung\"**\n\n**A · Die Karten einhängen**\n\n**1. D/L-Zuordnung.** Entscheidend ist das letzte Zeichen, also das unterste Stereozentrum. Bei den Pentosen ist das C4, bei den Heptosen C6.\n- Ribose X (rrr): C4 rechts, also **D**.\n- Ribose Y (lll): C4 links, also **L**.\n- P (rlrrr): C6 rechts, also **D**.\n- Q (rrlll): C6 links, also **L**.\n- R (lrrrr): C6 rechts, also **D**.\n- S (llrrr): C6 rechts, also **D**.\n- T (lrlll): C6 links, also **L**.\n- U (rrrrr): C6 rechts, also **D**.\n\n**2. Spiegelbild von P.** Beim Spiegeln wechseln alle Zeichen die Seite. P = rlrrr wird zu lrlll. Das ist **T**. Alle fünf Zeichen sind vertauscht, und T ist L, P ist D. Das passt.\n\n**3. Zwischenkarten.** Eine Heptose minus das erste Zeichen ergibt die Hexose darunter. Diese minus das erste Zeichen ergibt die Pentose.\n- P (rlrrr) → Hexose **lrrr** → rrr = Ribose X\n- S (llrrr) → Hexose **lrrr** → rrr = Ribose X\n- R (lrrrr) → Hexose **rrrr** → rrr = Ribose X\n- U (rrrrr) → Hexose **rrrr** → rrr = Ribose X\n- Q (rrlll) → Hexose **rlll** → lll = Ribose Y\n- T (lrlll) → Hexose **rlll** → lll = Ribose Y\n\nIch brauche mindestens drei Zwischenkarten, weil sich je zwei Heptosen eine Hexose teilen:\n- Ast 1: Ribose X (rrr) → fehlt **lrrr** → P und S\n- Ast 2: Ribose X (rrr) → fehlt **rrrr** → R und U\n- Ast 3: Ribose Y (lll) → fehlt **rlll** → Q und T\n\n**4. Durchgehender Ast: X → rrrr → U (rrrrr).** Die drei Stereozentren der Ribose (C2, C3, C4) sind bei der Hexose C3, C4, C5. Bei der Heptose U sind sie C4, C5, C6. Sie stehen immer unten und bleiben unverändert rrr. Bei jeder Verlängerung kommt oben ein neues Zentrum dazu, und die Nummern steigen um 1. Die Hexose rrrr ist D (C5 rechts). Ihre Fischer-Projektion:\n\n```\n   CHO\nH–C–OH   (C2)\nH–C–OH   (C3)\nH–C–OH   (C4)\nH–C–OH   (C5)\n   CH2OH\n```\n\n**5. C2-Epimere unter P bis U.** C2-Epimere stimmen an C3 bis C6 überein und unterscheiden sich nur an C2.\n- **P (rlrrr) und S (llrrr):** C2 r/l (verschieden). C3 l/l, C4 r/r, C5 r/r, C6 r/r (gleich).\n- **R (lrrrr) und U (rrrrr):** C2 l/r (verschieden). C3 bis C6 jeweils r/r (gleich).\n- **Q (rrlll) und T (lrlll):** C2 r/l (verschieden). C3 r/r, C4 l/l, C5 l/l, C6 l/l (gleich).\n\nWeitere Paare gibt es nicht. Zum Beispiel unterscheiden sich P und R an mehreren Stellen.\n\n**6. S (llrrr) und U (rrrrr).** An C2 steht l gegen r (verschieden), an C3 steht l gegen r (verschieden). C4, C5 und C6 sind gleich (r). Es gibt also **zwei** abweichende Stellen, **C2 und C3**. S und U sind deshalb **keine Epimere**, sondern Diastereomere, die sich an zwei Zentren unterscheiden.\n\n**B · Die Bildunterschrift**\n\n**Prüfung des Vorschlags:**\n- **„Gemeinsame Anordnung im unteren Teil\":** Das stimmt. Gulose rrlr und Idose lrlr haben an C3 bis C5 das Muster **rlr**. Sie unterscheiden sich nur an C2 und sind damit C2-Epimere. Beide sind D, denn C5 steht rechts.\n- **„Muss beide aus demselben kürzeren Zucker herstellen\":** Das ist falsch. Der Stammbaum ordnet nur nach dem Bau. Er sagt nichts über die Bildung in der Zelle. Dass beide Zucker in einer Pflanze vorkommen, zeigt nur das Vorkommen. Es belegt keinen gemeinsamen Syntheseweg. Der gemeinsame Teil rlr ist formal gleich dem der Xylose, aber das ist keine Herkunftsaussage.\n- **„Beide enden auf r, also dreht Idose nach links\":** Das ist falsch. D und L beschreiben nur die Stellung am untersten Stereozentrum. Die Drehrichtung ist eine Messgröße und lässt sich nicht aus dem Muster ableiten. Gulose ist D und dreht im Beispiel nach links. Das zeigt schon, dass D nicht „rechtsdrehend\" heißt. Auch bei Epimeren kann die Drehung anders sein.\n\n**Bildunterschrift:** „Gulose (rrlr) und Idose (lrlr) sind D-Aldohexosen und C2-Epimere. Sie haben im unteren Teil (C3 bis C5) dasselbe Muster rlr. Die Gabel ordnet nur nach dem Bau. Über die Bildung in der Pflanze oder die Drehrichtung des Lichts sagt sie nichts.\"\n\n**Benötigte Belege:**\n- **Für eine gemeinsame Herkunft:** Stoffwechselnachweise, zum Beispiel Isotopenmarkierung eines Vorläufers, der Nachweis der beteiligten Enzyme (etwa Epimerasen) und der Nachweis der Zwischenprodukte in der Pflanze.\n- **Für die Drehrichtung der Idose:** eine Messung im Polarimeter mit bekannter Konzentration, Küvettenlänge, Temperatur und Wellenlänge, daraus die spezifische Drehung. Dabei ist zu beachten, dass sich die Drehung durch Mutarotation verändern kann.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast **12 von 12 Punkten** erreicht und die Prüfung „Die Lücke in der Sammlung“ bestanden. Das Ergebnis ist gespeichert. Die Bestehensgrenze lag bei 10 Punkten.\n\n**Bewertung nach Kriterien**\n\n- **A, D/L-Zuordnung (3/3):** Du hast alle Karten am letzten Stereozentrum zugeordnet, also an C4 bei den Ribosen und an C6 bei den Heptosen. Du hast auch gezeigt, dass T durch den Seitenwechsel an allen Stellen das Spiegelbild von P ist (rlrrr wird zu lrlll).\n- **A, Zwischenkarten (3/3):** Du hast die drei Äste hergeleitet: X über lrrr zu P und S, X über rrrr zu R und U, Y über rlll zu Q und T. Du hast gezeigt, wie die Nummern der Ribose-Zentren mit jeder Stufe um eins steigen. Die vollständige Fischer-Projektion von rrrr war richtig.\n- **A, Epimere (3/3):** Du hast genau die Paare P/S, R/U und Q/T gefunden, jeweils mit dem einzigen Unterschied an C2. S und U hast du zu Recht ausgeschlossen, weil sie sich an C2 und C3 unterscheiden.\n- **B, Bildunterschrift (3/3):** Du hast beide Schlüsse des Entwurfs zurückgewiesen. Das gemeinsame Vorkommen belegt keine gemeinsame Vorstufe, und das D-Muster legt die Drehrichtung nicht fest. Deine Bildunterschrift nennt das Muster rlr und die Grenzen der Gabel. Als Belege hast du Untersuchungen der Reaktionen in der Pflanze und eine eigene Messung an Idose genannt.\n\nDie Musterlösung deckt sich mit deiner Lösung. Du hast sie nur an einigen Stellen ausführlicher begründet, zum Beispiel mit Mutarotation und Messbedingungen im Polarimeter.\n\nEs bleibt eine Aufgabe im Stammbaum-Abschnitt: **„Aldosen im formalen Strukturstammbaum ordnen“**, die materialgestützte Abschlussaufgabe. Möchtest du mit ihr weitermachen, oder hast du noch Fragen zu dieser Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "5487c264-d111-53dd-894b-a877c4e29dc0",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "5487c264-d111-53dd-894b-a877c4e29dc0",
+      "expectedStateVersion": 12,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "5487c264-d111-53dd-894b-a877c4e29dc0",
+      "savedMastery": 1,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "987cebe4-9157-51f2-9939-f12bbb512c6e"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 21.1,
+    "learner": 29.2
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Vielen Dank für die Bewertung, das war eine gute Rückmeldung. Ich habe noch Zeit heute und möchte gern weiterlernen. Ich mache mit „Aldosen im formalen Strukturstammbaum ordnen“ weiter.",
+   "coach": [
+    "Dein aktives Lernziel: Aldosen im formalen Strukturstammbaum ordnen\n\nDas ist wieder eine Prüfung wie eine schriftliche Klausur. Du arbeitest allein und gibst alles einmal ab. Vorher kann ich nichts prüfen, bestätigen oder andeuten. Du kannst höchstens **12 BE** erreichen.\n\n---\n\n# Aldosen im formalen Strukturstammbaum ordnen\n\nBearbeite die Aufgaben selbstständig. Alle als Modell gekennzeichneten Daten sind Unterrichtsannahmen. Insgesamt 12 BE. Bestanden bei 12/12 BE: Alle dargestellten wesentlichen Aspekte müssen gezeigt werden. Für die fachliche Leistung je Aufgabe gibt es 4 BE nur bei vollständiger stimmiger Bearbeitung (0–3 BE bei Lücken), für die begründete Geltungsgrenze 2 BE (0–1 BE bei Lücken). Fehlende praktische Durchführung oder echte Gesprächsbeiträge können nicht durch Papierleistungen ausgeglichen werden.\n\n### Vollständige gebundene Materialkarte\n\nFischer-Konvention: CHO oben, CH₂OH unten; R/L hier nur OH rechts/links, keine CIP-Deskriptoren. Vollständige Muster (oberstes bis unterstes chirales C): D-Glycerinaldehyd R; D-Erythrose RR; D-Threose LR; D-Ribose RRR; D-Arabinose LRR; D-Xylose RLR; D-Lyxose LLR; D-Allose RRRR; D-Glucose RLRR; D-Mannose LLRR; D-Galactose RLLR.\n\nBeim formalen Stammbaum wird oben ein neues Stereozentrum eingefügt; der untere Musterrest bleibt erhalten. Dies ist eine Strukturordnung, keine behauptete Biosynthesekette.\n\nMaterialkarten:\n- Glucose = ein C6-Zucker mit vielen OH.\n- Stärke = lange alpha-glycosidisch verknüpfte Glucoseketten, in heißem Wasser quellfähig/viskos.\n- Cellulose = beta-1,4-verknüpfte Glucoseketten, wasserunlösliche zugfeste Fasern.\n\nModellbetriebe: A benötigt fermentierbaren Zucker als mikrobiellen Ausgangsstoff, B eine quellfähige Papierleimung, C eine Faser für Papier. Mikroorganismus A kann die bereitgestellte Glucose umsetzen; seine Cellulase-Ausstattung ist unbekannt.\n\n### Aufgabe 1 (6 BE)\n\nNutze die vollständig gegebenen OH-Muster und die erklärte formale Erweiterungsregel, um einen beschrifteten Aldosenstammbaum zu konstruieren. Verbinde D-Glucose und D-Mannose mit dem gemeinsamen Pentosemuster. Nummeriere die betreffenden C-Atome, bestimme ihren einzigen Konfigurationsunterschied und ordne D/L anhand des untersten Stereozentrums zu. Erläutere, weshalb der formale Elternpfeil weder eine organismische Biosynthese noch eine Drehungsrichtung behauptet.\n\nBegründe die fachlichen Aussagen und nenne eine konkrete Grenze der Schlussfolgerung.\n\n### Aufgabe 2 (6 BE)\n\nOrdne jetzt D-Galactose RLLR und D-Xylose RLR unabhängig ein. Widersprich „D bedeutet jedes OH rechts“ und „Stammbaum bedeutet Fotosynthesekette“. Kein neuer Ringschluss wird verlangt.\n\nBegründe die fachlichen Aussagen und nenne eine konkrete Grenze der Schlussfolgerung.\n\n---\n\nSchick mir deine vollständige Lösung in einer Abgabe. Wenn du nur einen Teil schickst, bestätige ich nur den Eingang und frage, ob noch mehr kommt. Wenn du nicht weiterkommst, kannst du auch abgeben, was du hast. Das wird dann so bewertet, wie es vorliegt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "987cebe4-9157-51f2-9939-f12bbb512c6e",
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 14
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "987cebe4-9157-51f2-9939-f12bbb512c6e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "987cebe4-9157-51f2-9939-f12bbb512c6e",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.9,
+    "learner": 2.6
+   }
+  }
+ ]
+}

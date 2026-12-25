@@ -1,0 +1,734 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "16263bc6-b563-516b-b68b-76115d6252f8",
+ "label": "separating-fragrances",
+ "title": "Duftstoffe auftrennen",
+ "taskId": "aac64a4b-80f1-58d9-87b8-82c04efdced9",
+ "contentSha256": "sha256:222878530c5537eebf3694b1cb383864e8cbd7ab206fee95052e83f4d97378e1",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "assessment separating-fragrances: 2 learner message(s) before the hand-in",
+  "pause Duftstoffe auftrennen: it fell at the closing task, because the goal was stored before the pause could fall"
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c50a80e6a9f35ca29e5e25667070f50f9c06ff02",
+  "backendBuild": "c50a80e6a9f35ca29e5e25667070f50f9c06ff02",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:4f5a3fe92655eb93efc66b7d4abdb01d4b749c272b0227133a82afe752defcff"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:e3a3c1dbcc209d067a80d5d73aab82b8440055f3573b737c3303ffe7a975e01f",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b0faec72df4d30711c9a04c3055946d354f0804883618df5faafa269c5d52c1d",
+    "scripts/config/claude-plugin-e2e.json": "sha256:b35c2bc41c76ef8b8c8cf26c8c97e66fea5d03286e0a82a679e49019e2e06284",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:c6dcaa0a2211634eef56adbf8dd06768937e910d5a0e5e148f5aac04f162dd4a"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-f88987aa",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "separating-fragrances"
+  ],
+  "leftOpen": [
+   "Prüfung: Gaschromatografische Trennung erklären und Chromatogramme deuten"
+  ],
+  "status": "complete",
+  "turns": 8,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-w3-separating-fragrances/manual/walk-manual-transcript-8.json",
+   "finalSha256": "sha256:fe4e16d0ae9239e61f21ca8768e2c3046d4e0baa85cd2234fd01414a0161e805",
+   "sha256": "sha256:0c26373236f55dde05a660c606093667a6254454d28af14783770c29ed8f1080",
+   "bytes": 35749,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 26,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "5cd8b2a2-2c90-5e29-8061-dd5e3a682f9d",
+   "chosenBy": "learner by a plain request to continue",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "5cd8b2a2-2c90-5e29-8061-dd5e3a682f9d",
+     "completed": true,
+     "turn": 1,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 4,
+   "conversation": 1,
+   "stoppedAtGoalId": "aac64a4b-80f1-58d9-87b8-82c04efdced9",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 5,
+   "newLearningSession": true,
+   "resumedAtGoalId": "aac64a4b-80f1-58d9-87b8-82c04efdced9",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "aac64a4b-80f1-58d9-87b8-82c04efdced9",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:bcff552a9019cc593fecc6160288e9f579a618893cae51d6439628ab00e685f2",
+    "rubricRevision": "sha256:82b7ce46ac72de59ab3a545677ab2d00f386d062675260c763a8039f6eea83d6",
+    "fingerprint": "sha256:71cd7ef35f8b3a1314641a447e632ae66596babacf0b55bbedd8dcbfe3d13766",
+    "passedAt": "2026-12-25T00:20:17.136158Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 3,
+   "taskCoverage": 0.99,
+   "handedInTurn": 6,
+   "evaluatedInTurn": 6,
+   "learnerMessagesBeforeHandIn": 2,
+   "savedInTurn": 6,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 6,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:bcff552a9019cc593fecc6160288e9f579a618893cae51d6439628ab00e685f2",
+    "rubricRevision": "sha256:82b7ce46ac72de59ab3a545677ab2d00f386d062675260c763a8039f6eea83d6",
+    "fingerprint": "sha256:71cd7ef35f8b3a1314641a447e632ae66596babacf0b55bbedd8dcbfe3d13766",
+    "passedAt": "2026-12-25T00:20:17.136158Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "0a8e4de3-40ec-5537-b427-4904719fcb92",
+   "toTitle": "Prüfung: Gaschromatografische Trennung erklären und Chromatogramme deuten",
+   "to": {
+    "outside": true
+   },
+   "turn": 7,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "5cd8b2a2-2c90-5e29-8061-dd5e3a682f9d",
+   "preparedStart": true,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 3,
+   "goalId": "aac64a4b-80f1-58d9-87b8-82c04efdced9",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true,
+   "askedByLearner": true
+  },
+  {
+   "turn": 7,
+   "goalId": "0a8e4de3-40ec-5537-b427-4904719fcb92",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T00:18:02.193Z",
+   "endedAt": "2026-12-25T00:19:21.006Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-25T00:19:23.115Z",
+   "endedAt": "2026-12-25T00:20:42.384Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "5cd8b2a2-2c90-5e29-8061-dd5e3a682f9d": "Gaschromatografische Trennung erklären und Chromatogramme deuten",
+  "aac64a4b-80f1-58d9-87b8-82c04efdced9": "Zwei Säulen für eine Duftprobe",
+  "0a8e4de3-40ec-5537-b427-4904719fcb92": "Prüfung: Gaschromatografische Trennung erklären und Chromatogramme deuten"
+ },
+ "cost": {
+  "coachUsd": 0.5913,
+  "learnerUsd": 0.1341,
+  "totalUsd": 0.7254
+ },
+ "startedAt": "2026-12-25T00:18:02.193Z",
+ "finishedAt": "2026-12-25T00:20:42.384Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Gaschromatografische Trennung erklären und Chromatogramme deuten\n\n**Worum es geht:** Ein Parfüm riecht nach Lavendel. Stecken darin auch Linalool und Linalylacetat? Deine Nase nimmt nur das Gemisch wahr. Die Gaschromatografie trennt es auf.\n\n**So funktioniert es:**\n- Eine winzige Probe verdampft. Ein Trägergas wie Helium, das mit keinem Stoff reagiert, trägt den Dampf durch die Trennsäule im Ofen.\n- An der Innenwand der Säule sitzt die stationäre Phase, ein dünner Flüssigkeitsfilm.\n- Jedes Molekül löst sich immer wieder kurz im Film, geht zurück ins Gas und wandert weiter. Leicht flüchtige Stoffe sind öfter im Gas und kommen früher an. Bei ähnlicher Flüchtigkeit kommt der Stoff später an, den der Film stärker anzieht.\n- Der Detektor am Ausgang zeichnet das Signal gegen die Zeit auf. Das ergibt das Chromatogramm. Jeder Ausschlag ist ein Peak, und die Zeit bis zur Spitze ist die Retentionszeit. Die Peakfläche hängt von der Stoffmenge und von der Empfindlichkeit des Detektors für diesen Stoff ab.\n\n**Ein Beispiel (unpolarer Film, Referenzen einzeln gemessen):**\n\n| Referenz | Siedetemperatur | Retentionszeit |\n| --- | --- | --- |\n| Linalool | ca. 198 °C | 6,1 min |\n| Linalylacetat | ca. 220 °C | 8,5 min |\n\nDas Parfüm zeigt unter denselben Bedingungen Peaks bei 6,1 und 8,5 min. Beide Duftstoffe kommen also infrage. Sicher ist das noch nicht, denn verschiedene Stoffe können gleichzeitig ankommen. Zeiten sind nur bei gleicher Säule, gleicher Ofentemperatur und gleichem Gasstrom vergleichbar. Ein anderer Film kann sogar die Reihenfolge umkehren. Ein Film mit Sauerstoffatomen kann zum Beispiel Linalool über Wasserstoffbrücken zur O–H-Gruppe zusätzlich festhalten.\n\n**Deine Aufgabe: Duftspuren in zwei Seifen**\n\nEin Labor vergleicht den Duft zweier Seifen. Bei gleicher Temperatur und gleichem Gasstrom auf derselben Säule erscheinen die Referenzen Limonen bei 2,74 min und Geraniol bei 9,25 min. Abstände bis 0,07 min gelten hier als Treffer. Alle Zeiten und Flächen sind Modelldaten.\n\n1. Geraniol kann über seine O–H-Gruppe Wasserstoffbrücken zum Film bilden, Limonen nicht. Wie trägt das zum Zeitunterschied bei? Erkläre mit Film und Trägergas.\n\n| Duftprobe | Zeit | Fläche des Peaks |\n| --- | --- | --- |\n| hell | 2,73 min | 240 |\n| dunkel | 2,80 min | 400 |\n| dunkel | 9,34 min | 310 |\n\n2. Zu welchen Peaks passen die Referenzen? Begründe mit den Zeitabständen.\n3. Bei höherer Ofentemperatur erscheint der letzte Peak schon bei 9,25 min. Was brauchst du für einen neuen Vergleich?\n4. Rechne mit den Daten der Tabelle bei der ursprünglichen Temperatur. Nimm an, dass jeder zu Limonen passende Peak allein von diesem Stoff stammt. Für denselben Stoff wächst die Fläche hier proportional zur eingespritzten Masse. Bei 5,0 µg Limonen misst das Labor die Fläche 200. Wie viel Limonen wurde je Probe eingespritzt? Warum kannst du mit diesem Vergleichswert die Masse des Stoffes im letzten Peak nicht einfach ausrechnen?\n\nSchreib mir gern deine Ideen zu den Teilaufgaben. Wenn du bei einer Stelle unsicher bist, erkläre ich sie dir."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "5cd8b2a2-2c90-5e29-8061-dd5e3a682f9d"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "5cd8b2a2-2c90-5e29-8061-dd5e3a682f9d",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 10
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5cd8b2a2-2c90-5e29-8061-dd5e3a682f9d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "5cd8b2a2-2c90-5e29-8061-dd5e3a682f9d",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5cd8b2a2-2c90-5e29-8061-dd5e3a682f9d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 27.4
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Ideen zu den Teilaufgaben:\n\n**1.** Der Film hält Geraniol über Wasserstoffbrücken zwischen seiner O–H-Gruppe und dem Film zusätzlich fest. Limonen hat keine solche Bindung und löst sich weniger stark im Film. Geraniol ist deshalb länger im Film gelöst und seltener im Trägergas. Nur im Trägergas kommt es voran. Es wandert langsamer und hat die größere Retentionszeit (9,25 min gegenüber 2,74 min). Limonen ist öfter im Gas und kommt früher an.\n\n**2.** Ich rechne den Abstand zur Referenz und vergleiche mit 0,07 min:\n- hell, 2,73 min: |2,73 − 2,74| = 0,01 min. Das ist ein Treffer für Limonen.\n- dunkel, 2,80 min: |2,80 − 2,74| = 0,06 min. Das ist ein Treffer für Limonen, denn 0,06 ≤ 0,07.\n- dunkel, 9,34 min: |9,34 − 9,25| = 0,09 min. Das ist größer als 0,07, also kein Treffer für Geraniol. Geraniol ist in der dunklen Seife damit nicht nachgewiesen. Der Peak kann von einem anderen Stoff stammen.\n\nAuch die Treffer bei Limonen sind nur ein Hinweis, kein sicherer Beweis, weil verschiedene Stoffe gleichzeitig ankommen können.\n\n**3.** Bei höherer Temperatur sind die Stoffe öfter im Gas, und alle Retentionszeiten werden kürzer. Dass der letzte Peak jetzt bei 9,25 min liegt, beweist deshalb nichts. Ich brauche neue Referenzmessungen von Limonen und Geraniol bei genau dieser höheren Temperatur, mit derselben Säule und demselben Gasstrom. Außerdem muss ich die Proben unter diesen Bedingungen messen. Erst dann sind die Zeiten vergleichbar.\n\n**4.** Ich bestimme zuerst die Fläche pro Masse aus der Referenz: 200 : 5,0 µg = 40 Flächeneinheiten pro µg.\n- hell: 240 : 40 = 6,0 µg Limonen\n- dunkel: 400 : 40 = 10 µg Limonen. Dabei nehme ich an, dass der Peak bei 2,80 min nur von Limonen stammt.\n\nProbe: 6,0 µg · 40 = 240 und 10 µg · 40 = 400. Das passt.\n\nDie Masse im letzten Peak (Fläche 310) kann ich so nicht ausrechnen. Der Faktor 40 pro µg gilt nur für Limonen, denn der Detektor reagiert auf jeden Stoff unterschiedlich empfindlich. Ich bräuchte eine eigene Kalibrierung für den Stoff im letzten Peak. Außerdem ist dieser Stoff nach Teilaufgabe 2 gar nicht sicher Geraniol.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Das Lernziel ist gemeistert und gespeichert. Du hast alle drei Teile selbstständig gezeigt.\n\n- **Erklärung (Teil 1):** Du hast die Wasserstoffbrücken zwischen der O–H-Gruppe von Geraniol und dem Film richtig genutzt. Geraniol ist dadurch länger im Film und seltener im Trägergas. Vorankommen kann es nur im Trägergas, deshalb kommt es später an.\n- **Zuordnung (Teile 2 und 3):** Du hast die Zeitabstände zur Referenz gerechnet und mit der Grenze von 0,07 min verglichen. Der Peak bei 9,34 min ist mit 0,09 min Abstand kein Treffer für Geraniol. Dass Treffer nur ein Hinweis und kein Beweis sind, hast du selbst ergänzt. Nach dem Temperaturwechsel hast du neue Referenzmessungen unter denselben Bedingungen gefordert.\n- **Rechnung (Teil 4):** Mit 40 Flächeneinheiten pro µg ergeben sich 6,0 µg und 10 µg Limonen. Du hast auch begründet, warum dieser Faktor nur für Limonen gilt, denn der Detektor reagiert je Stoff unterschiedlich empfindlich.\n\nAls Nächstes stehen zwei Prüfungen zur Auswahl:\n- „Prüfung: Gaschromatografische Trennung erklären und Chromatogramme deuten“\n- „Zwei Säulen für eine Duftprobe“\n\nMöchtest du direkt weitermachen, oder bleibst du noch für Fragen zum Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "5cd8b2a2-2c90-5e29-8061-dd5e3a682f9d",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "5cd8b2a2-2c90-5e29-8061-dd5e3a682f9d",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "0a8e4de3-40ec-5537-b427-4904719fcb92"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.9,
+    "learner": 13.5
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Zur Auswahl stehen zwei Prüfungen. Beide laufen wie eine schriftliche Arbeit: Du bekommst alle Aufgaben auf einmal, bearbeitest sie allein und gibst einmal ab.\n\n1. **Prüfung: Gaschromatografische Trennung erklären und Chromatogramme deuten.** Du wertest vollständig bereitgestellte Modellfälle selbstständig aus, begründest sie fachlich und beurteilst geänderte Bedingungen mit ihren Aussagegrenzen.\n2. **Zwei Säulen für eine Duftprobe.** Du erklärst die Trennung im Gaschromatografen, vergleichst eine Probe auf zwei Säulen mit Referenzen und prüfst einen Mengenvergleich.\n\nWelche möchtest du starten?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.9,
+    "learner": 2
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich möchte die zweite Prüfung starten: „Zwei Säulen für eine Duftprobe“. Sie geht nur mit Auswerten und Erklären, also ohne Labor, das passt hier im Chat.",
+   "coach": [
+    "Dein aktives Lernziel: Zwei Säulen für eine Duftprobe\n\nDie Prüfung läuft wie eine schriftliche Arbeit. Du bearbeitest alles allein und gibst einmal ab. Vor der Abgabe prüfe oder kommentiere ich keine Teilaufgabe und gebe keine Hinweise. Erreichbar sind maximal **12 Punkte**. Du kannst auch nur abgeben, was du hast, oder die Prüfung ohne Punktzahl verlassen.\n\n---\n\n**Aufgabe**\n\nEin Labor untersucht den Duft einer Papierprobe aus einem Parfümkatalog. Vier Duftstoffe stehen zum Vergleich bereit. Auch andere Stoffe können im Duft stecken. Das Labor misst die Probe und jeden Vergleichsstoff einzeln auf zwei Säulen. Nur die Filme unterscheiden sich. Ofentemperatur und Heliumstrom bleiben gleich.\n\nDie Tabelle zeigt erfundene Retentionszeiten. Auf derselben Säule gelten Abweichungen bis einschließlich 0,04 min als passend. Jeder Stoff, der zu einem Peak der Probe beiträgt, wäre im Modell auf beiden Säulen zu sehen. Mehrere Stoffe können einen gemeinsamen Peak liefern.\n\n| Stoff | Säule I, unpolarer Film | Säule II, polarer Film |\n| --- | --- | --- |\n| H | 4,35 min | 7,84 min |\n| J | 4,35 min | 3,91 min |\n| K | 5,62 min | 4,80 min |\n| M | 8,16 min | 6,72 min |\n| Probe | 4,37 und 5,59 min | 4,82 und 7,81 min |\n\n**A · Die Spur auf dem Papier**\n\nK und M enthalten nur Kohlenstoff und Wasserstoff. Die Moleküle von M sind ähnlich gebaut wie die von K, aber länger und elektronenreicher. M siedet auch höher.\n\n- Verfolge die Moleküle vom Einspritzen bis zum Detektor. Erkläre so die Reihenfolge der beiden Referenzen auf Säule I. Welche Rolle spielen Helium, die stationäre Phase und die Kräfte zwischen den Teilchen? Was wäre problematisch, wenn M beim Verdampfen zerfiele?\n- Welche der vier Referenzen passen zu welchen Peaks der Probe? Begründe anhand der Zeiten, wie sich die Auswahl von Säule I zu Säule II ändert. Nenne die größte Abweichung bei den verbleibenden Treffern. Begründe auch, wie sicher deine Zuordnung ist.\n- Genau einer der Stoffe H und J trägt eine O–H-Gruppe. Der andere enthält nur Kohlenstoff und Wasserstoff. Beide verdampfen ähnlich leicht. Der Film II hat Sauerstoffatome mit freien Elektronenpaaren. Im Modell erklärt allein die zusätzliche Anziehung an diesen Stellen den großen Abstand zwischen H und J. Bei welchem Stoff sitzt die Gruppe? Begründe das mit beiden Messreihen und beschreibe die Anziehung auf Teilchenebene. Welcher der beiden wechselt dabei seinen Platz mit K in der Reihenfolge?\n\n**B · Die größere Fläche**\n\nIn einem weiteren Beispiel enthält eine Duftprobe nur die Stoffe S und T. Ihre Peaks sind getrennt und sicher zugeordnet. Die Flächen betragen für S 540 und für T 360 in derselben Einheit. Unter denselben Bedingungen ergaben je 2,5 µg reines S und reines T Flächen von 180 und 60. Für jeden Stoff wächst die Fläche proportional zur eingespritzten Masse.\n\nIm erfundenen Prüfbericht steht: „Die Fläche von S ist eineinhalbmal so groß. Also ist auch die Masse von S eineinhalbmal so groß.“\n\n- Prüfe die Aussage rechnerisch.\n- Unter welcher Bedingung dürfte man das Verhältnis der Flächen direkt übernehmen?\n\n---\n\nGib deine Antworten gern gesammelt in einer Nachricht ab."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "aac64a4b-80f1-58d9-87b8-82c04efdced9",
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 12
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "aac64a4b-80f1-58d9-87b8-82c04efdced9",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "0a8e4de3-40ec-5537-b427-4904719fcb92"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "aac64a4b-80f1-58d9-87b8-82c04efdced9",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.3,
+    "learner": 2.6
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, das ist in Ordnung. Du hast ein Lernziel gemeistert und gespeichert: „Gaschromatografische Trennung erklären und Chromatogramme deuten“. Die Prüfung „Zwei Säulen für eine Duftprobe“ ist noch offen. Es gibt keinen Punktestand, und du kannst sie jederzeit neu angehen.\n\nWenn du wiederkommst, starte auf skillpilot.com mit „Lernen starten“. Bis dann!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "aac64a4b-80f1-58d9-87b8-82c04efdced9",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.8
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Zwei Säulen für eine Duftprobe\n\nDas ist eine Prüfung wie eine schriftliche Klausur. Du arbeitest allein und gibst alles einmal ab. Vor der Abgabe kann ich nichts prüfen, bestätigen oder kommentieren und gebe auch keine Hinweise. Du kannst höchstens **12 Punkte** erreichen. Zeichnungen sind nicht verlangt. Du kannst schriftlich oder gesprochen antworten.\n\n---\n\n**Aufgabe**\n\nEin Labor untersucht den Duft einer Papierprobe aus einem Parfümkatalog. Vier Duftstoffe stehen zum Vergleich bereit. Auch andere Stoffe können im Duft stecken. Das Labor misst die Probe und jeden Vergleichsstoff einzeln auf zwei Säulen. Nur die Filme unterscheiden sich. Ofentemperatur und Heliumstrom bleiben gleich.\n\nDie Tabelle zeigt erfundene Retentionszeiten. Auf derselben Säule gelten Abweichungen bis einschließlich 0,04 min als passend. Jeder Stoff, der zu einem Peak der Probe beiträgt, wäre im Modell auf beiden Säulen zu sehen. Mehrere Stoffe können einen gemeinsamen Peak liefern.\n\n| Stoff | Säule I, unpolarer Film | Säule II, polarer Film |\n| --- | --- | --- |\n| H | 4,35 min | 7,84 min |\n| J | 4,35 min | 3,91 min |\n| K | 5,62 min | 4,80 min |\n| M | 8,16 min | 6,72 min |\n| Probe | 4,37 und 5,59 min | 4,82 und 7,81 min |\n\n**A · Die Spur auf dem Papier.**\nK und M enthalten nur Kohlenstoff und Wasserstoff. Die Moleküle von M sind ähnlich gebaut wie die von K, aber länger und elektronenreicher. M siedet auch höher. Verfolge die Moleküle vom Einspritzen bis zum Detektor. Erkläre so die Reihenfolge der beiden Referenzen auf Säule I. Welche Rolle spielen Helium, die stationäre Phase und die Kräfte zwischen den Teilchen? Was wäre problematisch, wenn M beim Verdampfen zerfiele?\n\nWelche der vier Referenzen passen zu welchen Peaks der Probe? Begründe anhand der Zeiten, wie sich die Auswahl von Säule I zu Säule II ändert. Nenne die größte Abweichung bei den verbleibenden Treffern. Begründe auch, wie sicher deine Zuordnung ist.\n\nGenau einer der Stoffe H und J trägt eine O‑H‑Gruppe. Der andere enthält nur Kohlenstoff und Wasserstoff. Beide verdampfen ähnlich leicht. Der Film II hat Sauerstoffatome mit freien Elektronenpaaren. Im Modell erklärt allein die zusätzliche Anziehung an diesen Stellen den großen Abstand zwischen H und J. Bei welchem Stoff sitzt die Gruppe? Begründe das mit beiden Messreihen und beschreibe die Anziehung auf Teilchenebene. Welcher der beiden wechselt dabei seinen Platz mit K in der Reihenfolge?\n\n**B · Die größere Fläche.**\nIn einem weiteren Beispiel enthält eine Duftprobe nur die Stoffe S und T. Ihre Peaks sind getrennt und sicher zugeordnet. Die Flächen betragen für S 540 und für T 360 in derselben Einheit. Unter denselben Bedingungen ergaben je 2,5 µg reines S und reines T Flächen von 180 und 60. Für jeden Stoff wächst die Fläche proportional zur eingespritzten Masse.\n\nIm erfundenen Prüfbericht steht: „Die Fläche von S ist eineinhalbmal so groß. Also ist auch die Masse von S eineinhalbmal so groß.“ Prüfe die Aussage rechnerisch. Unter welcher Bedingung dürfte man das Verhältnis der Flächen direkt übernehmen?\n\n---\n\nSchick mir deine vollständige Abgabe, wenn du fertig bist. Wenn du nur einen Teil schickst, bestätige ich nur den Eingang und frage, ob noch mehr kommt. Wenn du nicht weiterkommst, kannst du abgeben, was du hast. Das wird so bewertet, wie es ist. Du kannst die Prüfung auch ohne Punktzahl verlassen."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "aac64a4b-80f1-58d9-87b8-82c04efdced9",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "0a8e4de3-40ec-5537-b427-4904719fcb92"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "aac64a4b-80f1-58d9-87b8-82c04efdced9",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.2
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil A**\n\n**Weg der Moleküle auf Säule I:**\n- Die Probe wird im heißen Injektor verdampft.\n- Helium ist die mobile Phase und transportiert die gasförmigen Moleküle durch die Säule.\n- Auf dem Weg verteilen sich die Moleküle ständig zwischen Gasstrom und stationärer Phase, dem unpolaren Film an der Wand.\n- Im Film werden sie durch Anziehungskräfte festgehalten und wandern in dieser Zeit nicht weiter.\n- Am Ende registriert der Detektor sie. Die Retentionszeit ist die Zeit bis dahin.\n\n**Reihenfolge von K und M:** M ist länger und hat mehr Elektronen, daher sind die Dispersionskräfte (van-der-Waals-Kräfte) zwischen M und dem unpolaren Film größer. Das passt zum höheren Siedepunkt von M. M hält sich deshalb länger im Film auf und weniger Zeit im Heliumstrom. Daher kommt K zuerst (5,62 min) und M später (8,16 min).\n\n**Wenn M beim Verdampfen zerfiele:** Es kämen Bruchstücke an. Sie würden eigene Peaks mit anderen Zeiten erzeugen, und der Peak von M wäre kleiner oder fehlte. Die Zuordnung und die Mengenbestimmung wären dann falsch.\n\n**Zuordnung (erlaubte Abweichung ≤ 0,04 min):**\n\n| Stoff | Säule I (Probe 4,37 / 5,59) | Säule II (Probe 4,82 / 7,81) |\n| --- | --- | --- |\n| H | 4,35 → Δ 0,02, passt zu 4,37 | 7,84 → Δ 0,03, passt zu 7,81 |\n| J | 4,35 → Δ 0,02, passt zu 4,37 | 3,91 → kein Peak, **raus** |\n| K | 5,62 → Δ 0,03, passt zu 5,59 | 4,80 → Δ 0,02, passt zu 4,82 |\n| M | 8,16 → kein Peak, **raus** | 6,72 → kein Peak, **raus** |\n\nTreffer sind H und K. Die größte Abweichung bei diesen Treffern beträgt 0,03 min (H auf Säule II und K auf Säule I).\n\n**Von Säule I zu Säule II:** Auf Säule I liefern H und J dieselbe Zeit (4,35 min), sind also nicht unterscheidbar, und M ist schon hier ausgeschlossen. Auf Säule II liegen H (7,84) und J (3,91) weit auseinander. Dort fehlt in der Probe ein Peak bei 3,91 min, also ist J ausgeschlossen. Erst die zweite Säule macht die Zuordnung eindeutig.\n\n**Sicherheit:** J und M sind im Modell sicher ausgeschlossen, weil ein Peak fehlt. H und K sind nur konsistent mit den Daten, bewiesen sind sie nicht. Ein anderer, nicht getesteter Stoff könnte auf beiden Säulen ähnliche Zeiten haben. Außerdem gibt es nur zwei Säulen und nur die Zeiten als Kriterium. Die Zuordnung ist also wahrscheinlich, aber nicht absolut sicher.\n\n**Wo sitzt die O‑H‑Gruppe?** Bei **H**.\n- Säule I: H und J haben dieselbe Zeit. Sie verdampfen also ähnlich leicht und haben ähnliche Dispersionskräfte zum unpolaren Film.\n- Säule II: H wird stark verzögert (7,84 min), J kaum (3,91 min). Der Unterschied muss von der zusätzlichen Anziehung an den O-Atomen des Films kommen.\n- Teilchenebene: Das H-Atom der O‑H‑Gruppe von H trägt eine positive Teilladung (δ+). Es wird von den freien Elektronenpaaren der Sauerstoffatome im Film angezogen und bildet Wasserstoffbrücken. Das hält H länger im Film.\n- J hat nur C und H, also keine solche Anziehung, und läuft schnell durch.\n\n**Platzwechsel mit K:** H wechselt den Platz. Auf Säule I kommt H (4,35) vor K (5,62), auf Säule II kommt H (7,84) nach K (4,80). J bleibt auf beiden Säulen vor K (3,91 < 4,80).\n\n**Teil B**\n\n**Kalibrierung:**\n- S: 180 / 2,5 µg = 72 pro µg\n- T: 60 / 2,5 µg = 24 pro µg\n\n**Massen in der Probe:**\n- m(S) = 540 / 72 = 7,5 µg\n- m(T) = 360 / 24 = 15 µg\n\n**Probe:** 72 · 7,5 = 540 ✓ und 24 · 15 = 360 ✓.\n\nDas Flächenverhältnis ist 540 / 360 = 1,5. Das Massenverhältnis ist aber 7,5 / 15 = 0,5. Die Masse von S ist also nur halb so groß wie die von T, nicht eineinhalbmal so groß. Die Aussage im Prüfbericht ist falsch. Der Detektor reagiert auf S dreimal so stark wie auf T (72 gegenüber 24 pro µg), und das wurde nicht berücksichtigt.\n\n**Bedingung:** Man dürfte das Flächenverhältnis nur direkt als Massenverhältnis übernehmen, wenn beide Stoffe denselben Responsfaktor haben, also gleich viel Fläche pro µg liefern.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung mit **12 von 12 Punkten** bestanden. Das Lernziel „Zwei Säulen für eine Duftprobe“ ist damit gemeistert und gespeichert.\n\n**Bewertung nach Kriterien**\n\n- **A1 – Trennung auf Säule I (3/3):** Du hast die Reihenfolge von K und M richtig erklärt. M hat mehr Elektronen und ist länger, deshalb wirken stärkere Dispersionskräfte zum unpolaren Film. M bleibt länger im Film, und Helium transportiert die Moleküle nur, solange sie im Gas sind. Dass beim Zerfall von M Bruchstücke mit eigenen Peaks ankämen, hast du ebenfalls genannt.\n- **A2 – Zuordnung der Peaks (3/3):** Auf Säule I kommen H, J und K infrage, auf Säule II bleiben nur H und K. Du hast die Zeiten jeweils nur innerhalb derselben Säule verglichen. Die größte Abweichung von 0,03 min stimmt. Dass H und K nur konsistent mit den Daten sind und ein anderer, nicht getesteter Stoff dieselben Zeiten liefern könnte, war genau die gesuchte Einschränkung.\n- **A3 – O‑H‑Gruppe (3/3):** Die Gruppe sitzt bei H. Du hast das mit beiden Messreihen begründet und die Wasserstoffbrücke zu den freien Elektronenpaaren des Films richtig beschrieben. Den Platztausch von H und K hast du korrekt angegeben.\n- **B – Flächen und Massen (3/3):** Aus der Kalibrierung ergeben sich 72 und 24 pro µg, also m(S) = 7,5 µg und m(T) = 15 µg. Das Massenverhältnis ist 0,5, nicht 1,5. Die Bedingung, dass beide Stoffe denselben Responsfaktor haben müssen, stimmt.\n\n**Vergleich mit der Musterlösung:** Dein Weg deckt sich mit ihr. Statt der Verhältnisüberlegung („dreimal bzw. sechsmal so groß“) hast du über Responsfaktoren gerechnet. Das ist gleichwertig.\n\nAls Nächstes steht die Prüfung „Gaschromatografische Trennung erklären und Chromatogramme deuten“ an. Passt es für dich, damit weiterzumachen? Oder möchtest du zuerst noch etwas zur gelösten Aufgabe besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "aac64a4b-80f1-58d9-87b8-82c04efdced9",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "aac64a4b-80f1-58d9-87b8-82c04efdced9",
+      "expectedStateVersion": 12,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "aac64a4b-80f1-58d9-87b8-82c04efdced9",
+      "savedMastery": 1,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "0a8e4de3-40ec-5537-b427-4904719fcb92"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 18.4,
+    "learner": 27.2
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung! Ich habe keine offene Frage dazu und habe heute noch Zeit. Ich möchte gern weiterlernen und mit der Prüfung „Gaschromatografische Trennung erklären und Chromatogramme deuten“ anfangen.",
+   "coach": [
+    "Dein aktives Lernziel: Prüfung: Gaschromatografische Trennung erklären und Chromatogramme deuten\n\nAuch das ist eine Prüfung wie eine schriftliche Klausur. Du arbeitest allein und gibst alles einmal ab. Vor der Abgabe kann ich nichts prüfen, bestätigen oder kommentieren und gebe auch keine Hinweise. Du kannst höchstens **6 Punkte** erreichen. Du kannst schriftlich oder gesprochen antworten.\n\n---\n\n**Aufgabe**\n\nBearbeite alle folgenden Teile selbstständig. Alle angegebenen Zahlen und Diagramme sind Unterrichtsmodelle, ausgenommen Daten, die ausdrücklich selbst zu erheben sind.\n\n**Teil 1**\n\nBegrenzte Ergänzung für die beibehaltenen GC-Quellenanteile, keine selbst ausgeführte GC: Trägergas transportiert ein geeignetes flüchtiges Gemisch durch eine Säule. Unterschiedliche Wechselwirkungen mit der stationären Phase erzeugen unterschiedliche Retentionszeiten. Synthetische Referenz unter gleichen Bedingungen: A 3,0 min, B 5,5 min, U 3,0/5,5 min. Es gibt keine DC-Laufmittelfront und keine Peakflächenkalibrierung zur Mengenbestimmung. Geräteausführung ist nicht beobachtet.\n\nErkläre das GC-Trennprinzip über Wechselwirkungen und ordne das Referenzchromatogramm begrenzt zu. Unterscheide Retentionszeit von Rf. Grenze die theoretische GC-Deutung ausdrücklich von einer tatsächlichen GC-Geräteausführung und von einer planaren Rf-Trennung ab. Keine der beiden praktischen Ausführungen wird durch diese Karte belegt oder für das neue GC-Ziel verlangt.\n\nDie Trägergasgeschwindigkeit ändert sich. U erscheint nun bei 4,0 min; nur die alte A-Referenz mit 3,0 min ist vorhanden. Ist A dadurch ausgeschlossen?\n\n**Teil 2**\n\nEigene fiktive GC-Karte, keine realen Messungen: gleiches Programm, Säule, Temperatur und Trägergas. Referenzen: Ethanol 1,5 min, Ethylacetat 3,0 min, Ethansäure 5,5 min. U zeigt 1,5 und 3,0 min. Ein Detektor meldet Signale; keine Flächenkalibrierung ist vorhanden. Die Zeiten sind erfundene Lehrwerte, keine Stoffkonstanten. Eine stationäre Phase wechselwirkt unterschiedlich mit Komponenten eines geeigneten flüchtigen Gemischs; das Trägergas bewegt sie durch die Säule.\n\nErkläre das Trennprinzip fachsprachlich und deute U als Reaktionsprobe begrenzt. Was ist über Produktbildung, Reinheit und Mengen erlaubt?\n\nFrisch wird eine zweite plausible Komponente C bekannt, die ebenfalls bei 3,0 min eluiert. Ist der Produktnachweis noch eindeutig? Begründe einen geeigneten nächsten Identitätsschritt.\n\n---\n\nSchick mir deine vollständige Abgabe, wenn du fertig bist. Wenn du nur einen Teil schickst, bestätige ich nur den Eingang und frage, ob noch mehr kommt. Wenn du nicht weiterkommst, kannst du abgeben, was du hast. Das wird so bewertet, wie es ist. Du kannst die Prüfung auch ohne Punktzahl verlassen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "0a8e4de3-40ec-5537-b427-4904719fcb92",
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 14
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0a8e4de3-40ec-5537-b427-4904719fcb92",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "0a8e4de3-40ec-5537-b427-4904719fcb92",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14.5,
+    "learner": 2.5
+   }
+  }
+ ]
+}

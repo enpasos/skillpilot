@@ -1,0 +1,1059 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "56b46694-52a0-55b2-9a83-5e95ae53c154",
+ "label": "modelling-molecules-by-computer",
+ "title": "Moleküle am Computer darstellen",
+ "taskId": "8572e6b3-3ce6-51a3-8c46-e6e237f716f7",
+ "contentSha256": "sha256:013b8a280a08e325dbd20763cf7113bc34b805908d6e819a99807d211181577e",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c50a80e6a9f35ca29e5e25667070f50f9c06ff02",
+  "backendBuild": "c50a80e6a9f35ca29e5e25667070f50f9c06ff02",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:8b634bc81ec98f0192d6c722f4b11fac5625fba0600f58d8d27721dfe922fc75"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:e3a3c1dbcc209d067a80d5d73aab82b8440055f3573b737c3303ffe7a975e01f",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b0faec72df4d30711c9a04c3055946d354f0804883618df5faafa269c5d52c1d",
+    "scripts/config/claude-plugin-e2e.json": "sha256:b35c2bc41c76ef8b8c8cf26c8c97e66fea5d03286e0a82a679e49019e2e06284",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:c6dcaa0a2211634eef56adbf8dd06768937e910d5a0e5e148f5aac04f162dd4a"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-c521629b",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "modelling-molecules-by-computer"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 12,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-w3-modelling-molecules-by-computer/manual/walk-manual-transcript-12.json",
+   "finalSha256": "sha256:b97f6ebb97b4823e52f4b5996969e2cdd9745be7ce71450518d81d5decc2c6b9",
+   "sha256": "sha256:9f45cdef2310906f1de5c0ff2b7f50a574c5bc81f0869d4827a5d9cae95d9b8c",
+   "bytes": 51517,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 27,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "707998c1-872d-582d-a2d6-14e7d967cbdb",
+   "chosenBy": "learner by a plain request to continue",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "707998c1-872d-582d-a2d6-14e7d967cbdb",
+     "completed": true,
+     "turn": 1,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "321d801d-28e4-54a2-bd31-8c07bda2f392",
+     "completed": true,
+     "turn": 5,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 3,
+   "conversation": 1,
+   "stoppedAtGoalId": "321d801d-28e4-54a2-bd31-8c07bda2f392",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 4,
+   "newLearningSession": true,
+   "resumedAtGoalId": "321d801d-28e4-54a2-bd31-8c07bda2f392",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "8572e6b3-3ce6-51a3-8c46-e6e237f716f7",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:62e637aadd24db1fc35f8f28117fab118126eeaf1b30231c538935d384690b13",
+    "rubricRevision": "sha256:5945073815e3b60b304090975877876c668fbdf082a5426a8a53278c9ae57fcf",
+    "fingerprint": "sha256:8c68ea125306a061a220bef4e2c4448f3d96577a2b3154953e1676b038114d60",
+    "passedAt": "2026-12-25T00:18:18.195431Z"
+   },
+   "earnedPoints": 20,
+   "maxPoints": 20,
+   "passingPoints": 17,
+   "presentedInTurn": 6,
+   "taskCoverage": 1,
+   "handedInTurn": 7,
+   "evaluatedInTurn": 7,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 7,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 20,
+   "savedInTurn": 7,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:62e637aadd24db1fc35f8f28117fab118126eeaf1b30231c538935d384690b13",
+    "rubricRevision": "sha256:5945073815e3b60b304090975877876c668fbdf082a5426a8a53278c9ae57fcf",
+    "fingerprint": "sha256:8c68ea125306a061a220bef4e2c4448f3d96577a2b3154953e1676b038114d60",
+    "passedAt": "2026-12-25T00:18:18.195431Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "e8ec00a8-48d4-5fa3-9f0e-2ae365328a2e",
+   "toTitle": "Räumlichen Bau organischer Moleküle modellgestützt begründen",
+   "to": {
+    "outside": true
+   },
+   "turn": 11,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "707998c1-872d-582d-a2d6-14e7d967cbdb",
+   "preparedStart": true,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 2,
+   "goalId": "321d801d-28e4-54a2-bd31-8c07bda2f392",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 6,
+   "goalId": "8572e6b3-3ce6-51a3-8c46-e6e237f716f7",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 11,
+   "goalId": "e8ec00a8-48d4-5fa3-9f0e-2ae365328a2e",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T00:15:18.017Z",
+   "endedAt": "2026-12-25T00:16:31.509Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-25T00:16:33.394Z",
+   "endedAt": "2026-12-25T00:19:39.536Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "707998c1-872d-582d-a2d6-14e7d967cbdb": "Organische Moleküle mit Molecular Modelling darstellen",
+  "321d801d-28e4-54a2-bd31-8c07bda2f392": "Hybridisierungsmodell und Molecular Modelling vergleichen",
+  "8572e6b3-3ce6-51a3-8c46-e6e237f716f7": "Zwei Löcher in der Grundplatte",
+  "e8ec00a8-48d4-5fa3-9f0e-2ae365328a2e": "Räumlichen Bau organischer Moleküle modellgestützt begründen",
+  "1e519951-9850-5a07-ac82-d9f0075e3d05": "Lernkarten - Atombau und Bindung"
+ },
+ "cost": {
+  "coachUsd": 0.9588,
+  "learnerUsd": 0.3069,
+  "totalUsd": 1.2657
+ },
+ "startedAt": "2026-12-25T00:15:18.017Z",
+ "finishedAt": "2026-12-25T00:19:39.536Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Organische Moleküle mit Molecular Modelling darstellen\n\n**Einstieg:** Auf der Gasflasche am Grill steht „Propan“, CH₃–CH₂–CH₃. Die drei C-Atome stehen in der Formel in einer Reihe. Wie weit sind die beiden äußeren im Raum wirklich voneinander entfernt? Die Formel allein verrät es dir nicht. Du kannst es aber am Computer berechnen lassen.\n\n**So gehst du vor** (zum Beispiel mit der kostenlosen Desktopversion von Avogadro):\n1. Wähle das Zeichenwerkzeug mit Kohlenstoff und Einfachbindungen. Setze drei C-Atome, das dritte schräg zum zweiten, und lass die Wasserstoffatome automatisch ergänzen („Adjust Hydrogens“). Zähle nach: Es müssen 8 H sein.\n2. Wähle die Kugel-Stab-Darstellung und dreh das Modell.\n3. Miss den Winkel am mittleren C-Atom. Der Wert hängt noch davon ab, wie du gezeichnet hast.\n4. Öffne unter „Extensions → Calculate → Configure“ das Kraftfeld UFF. Schalte dafür bei Bedarf „Autodetect“ aus. Starte dann „Optimize Geometry“. Das Programm verschiebt die Atome, bis die Energie nicht mehr sinkt. Ein Kraftfeld ist dabei ein Satz von Rechenregeln, ähnlich wie Federn für Bindungslängen und Winkel.\n5. Miss den Winkel und die Bindungslängen noch einmal. Miss dann den Abstand nur zwischen den beiden äußeren C-Atomen.\n\n**Zum Vergleich:** Eine Beispielrechnung mit UFF ergibt rund 111,3° und je 152,6 pm für die beiden Bindungen. Der Abstand der Enden beträgt etwa 252 pm. Addiere die beiden Bindungslängen nicht, denn die Kette hat einen Knick. Zeigt dein Programm Ångström an, gilt 1 Å = 100 pm.\n\n**Deine Aufgabe: Wie lang sind die beiden Bindungen?**\nBaue 3-Methylbut-1-en, CH₂=CH–CH(CH₃)–CH₃, selbst im Modellierprogramm.\n- Nummeriere die Hauptkette von links nach rechts. Kontrolliere an den Wasserstoffatomen, ob die Doppelbindung und die Seitenkette richtig sitzen. Zeige das Molekül räumlich an.\n- Miss vor der Minimierung den Winkel an C2 zwischen C1 und C3. Minimiere dann die Energie. Miss denselben Winkel und die beiden angrenzenden Bindungslängen.\n- Gib dein eigenes Rohprotokoll ab: Programm, Methode, Halbstrukturformel, Ansicht, Arbeitsschritte, Atome, Werte und Einheiten. Ein Bild brauchst du nicht.\n- Dreh das ganze Modell, bis die beiden Bindungen im Bild möglichst gleich lang aussehen. Lies die Längen erneut ab. Was hat sich geändert, was ist gleich geblieben? Begründe.\n\nOhne Programm kannst du die letzte Frage mit Beispieldaten bearbeiten: Vor dem Drehen beträgt eine Länge 133,8 pm, die andere 151,2 pm. Dann bleibt die eigene Durchführung offen.\n\nSchreib mir gern zuerst, was du schon über Molecular Modelling weißt. Wenn du an einer Stelle hängst, erkläre ich sie dir."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "707998c1-872d-582d-a2d6-14e7d967cbdb"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "707998c1-872d-582d-a2d6-14e7d967cbdb",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 10
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "707998c1-872d-582d-a2d6-14e7d967cbdb",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "707998c1-872d-582d-a2d6-14e7d967cbdb",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "707998c1-872d-582d-a2d6-14e7d967cbdb",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 21.8
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Rohprotokoll**\n\n**Programm und Methode:** Avogadro (Desktopversion, kostenlos). Kraftfeld UFF, „Optimize Geometry“ bis die Energie sich kaum noch änderte. Ansicht: Kugel-Stab, räumlich drehbar.\n\n**Halbstrukturformel:** CH₂=CH–CH(CH₃)–CH₃, also C₅H₁₀. Nummerierung der Hauptkette von links: C1 (CH₂), C2 (CH), C3 (CH), C4 (CH₃). Die Methylgruppe als Seitenkette sitzt an C3.\n\n**Arbeitsschritte:**\n1. Ich habe fünf C-Atome gezeichnet und die Bindung C1–C2 als Doppelbindung gesetzt. Beim ersten Versuch hatte ich sie nur als Einfachbindung gezeichnet. Dann ergänzte „Adjust Hydrogens“ 12 H, also C₅H₁₂, und das ist Pentan oder ein Isomer davon. Ich habe die Bindung auf Doppelbindung geändert und die H-Atome neu ergänzt.\n2. H-Kontrolle: C1 hat 2 H, C2 hat 1 H, C3 hat 1 H, die beiden CH₃-Gruppen haben je 3 H. Das sind 10 H, passt zu C₅H₁₀.\n3. Winkel C1–C2–C3 vor der Minimierung: etwa 118,4°. Das hängt von meiner Zeichnung ab.\n4. Nach der UFF-Minimierung: Winkel C1–C2–C3 ≈ 121,5°. Die Bindungslängen sind C1=C2 ≈ 133,4 pm (1,334 Å) und C2–C3 ≈ 151,0 pm (1,510 Å).\n5. Danach habe ich das Modell so gedreht, dass beide Bindungen im Bild ungefähr gleich lang aussahen. Beim erneuten Ablesen kamen wieder 133,4 pm und 151,0 pm heraus. Der Winkel blieb bei 121,5°.\n\n**Was sich geändert hat und was gleich geblieben ist:**\n- Geändert hat sich nur die Darstellung. Die Bindungen sehen im Bild (der Projektion auf den Bildschirm) unterschiedlich lang aus, je nachdem, aus welcher Richtung ich schaue.\n- Gleich geblieben sind die gemessenen Längen, der Winkel und die Energie. Drehen verschiebt alle Atome gemeinsam und ändert die Koordinaten relativ zueinander nicht. Die Abstände im Raum bleiben damit gleich.\n- Zum Vergleich mit den Beispieldaten: Dort bleiben 133,8 pm und 151,2 pm nach dem Drehen ebenfalls gleich.\n- Die Doppelbindung ist kürzer als die Einfachbindung, weil zwischen C1 und C2 mehr Bindungselektronen liegen (Bindungsordnung 2) und die Atome stärker zusammengezogen werden. Das gilt unabhängig vom Blickwinkel.\n- Ich habe nur im Modell und im Kraftfeld gerechnet. Das ist eine Näherung und liefert keine exakten Messwerte.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Das Lernziel **„Organische Moleküle mit Molecular Modelling darstellen“** ist gemeistert und gespeichert.\n\nDein Protokoll zeigt alles, was das Ziel verlangt:\n- **Aufbau:** Du hast 3-Methylbut-1-en selbst gebaut. Dein erster Versuch mit nur Einfachbindungen ergab C₅H₁₂. Das hast du an der H-Zahl erkannt und korrigiert. Deine Kontrolle mit 10 H, passend zu C₅H₁₀, war sauber.\n- **Protokoll:** Du hast Programm, Methode (UFF), Winkel vor und nach der Minimierung (≈ 118,4° und ≈ 121,5°) sowie beide Bindungslängen (133,4 pm und 151,0 pm) mit Atomen und Einheiten angegeben.\n- **Drehen:** Du hast die scheinbare Länge im Bild von der gerechneten Länge im Modell unterschieden. Dazu hast du richtig begründet, dass beim Drehen alle Atome gemeinsam bewegt werden und die Abstände im Raum gleich bleiben.\n- **Einordnung:** Auch dein Hinweis, dass ein Kraftfeld nur eine Näherung liefert, passt.\n\nDein Stand: 28 von 736 Zielen mit eigenem Nachweis.\n\nAls Nächstes steht **„Hybridisierungsmodell und Molecular Modelling vergleichen“** an. Dabei vergleichst du, was beide Darstellungen aussagen und wo ihre Vor- und Nachteile liegen. Möchtest du damit weitermachen, oder bleibst du noch bei Fragen zum Modellieren?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "707998c1-872d-582d-a2d6-14e7d967cbdb",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "707998c1-872d-582d-a2d6-14e7d967cbdb",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "321d801d-28e4-54a2-bd31-8c07bda2f392"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.4,
+    "learner": 14.9
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Hybridisierungsmodell und Molecular Modelling vergleichen\n\n**Worum es geht:** Für ein Referat über Propen (CH₂=CH–CH₃) hast du zwei Bilder. Das eine ist eine Orbitalzeichnung, das andere ein drehbares Modell am Bildschirm. Welches Bild sagt mehr aus? Das hängt von deiner Frage ab.\n\n- **Hybridisierungsmodell (Zeichnung):** Es erklärt die Bindung. An C2 zeigen drei sp²-Orbitale in einer Ebene auseinander, idealerweise mit 120°. Die 2p-Orbitale an C1 und C2 überlappen seitlich über und unter der Ebene (π-Bindung). Ein Verdrehen würde diese Überlappung verringern. Deshalb liegen die beiden C-Atome und ihre direkten Nachbarn in einer Ebene. Ein Stab-Bild zeigt das nicht.\n- **Molecular Modelling (UFF-Rechnung):** Es liefert Maße. Für C1=C2 liest du etwa 133,5 pm ab, für den Winkel an C2 etwa 121,1°. Der Idealwinkel war also eine Näherung. Auch die Rechnung ist eine Näherung, denn ein Kraftfeld berechnet die Elektronen nicht einzeln. Viele Nachkommastellen beweisen keine hohe Genauigkeit.\n- **Kalottenmodell:** Jedes Atom bekommt eine Kugel, die ungefähr seinen Raumbedarf zeigt. Von vorn kann eine Kugel eine weit entfernte verdecken, darum musst du das Modell drehen. Bei langen Ketten ist das leichter, als alle Orbitale zu zeichnen. Bei farbigen Oberflächen brauchst du eine Legende, die verrät, was die Farben bedeuten.\n\n**Deine Aufgabe: Zwei Formen derselben Kette**\nZwei UFF-Rechnungen beginnen mit verschieden gefalteten Ketten von Pentan, CH₃–CH₂–CH₂–CH₂–CH₃. Die Tabelle zeigt Beispieldaten nach der Minimierung. Der Winkel liegt am mittleren C-Atom C3 zwischen C2 und C4.\n\n| Rechnung | Winkel | Abstand der beiden äußeren C-Atome |\n| --- | --- | --- |\n| X | 111,0° | 504,7 pm |\n| Y | 112,6° | 457,3 pm |\n\n1. Welche Anordnung erwartest du am mittleren Atom nach dem Hybridisierungsmodell? Vergleiche beide Winkel damit. Kannst du mit dieser Zeichnung allein einen der beiden Abstände ausschließen?\n2. Erkläre, wie die Enden einander näher kommen können, obwohl sich der Winkel bei C3 sogar etwas öffnet. Unterscheide das Drehen des ganzen Modells vom Drehen eines Teils um eine Einfachbindung.\n3. Du willst auch den Platzbedarf der Wasserstoffatome an den Kettenenden zeigen. Welche Darstellung ergänzt die Zahlen sinnvoll? Begründe deine Wahl.\n4. Was kannst du aus den beiden Rechnungen über die häufigere Form sagen?\n\nSchreib gern zuerst, was dir dazu einfällt. Bei Fragen erkläre ich dir jeden Punkt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "321d801d-28e4-54a2-bd31-8c07bda2f392",
+      "expectedStateVersion": 11
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 12
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "321d801d-28e4-54a2-bd31-8c07bda2f392",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "321d801d-28e4-54a2-bd31-8c07bda2f392",
+      "expectedStateVersion": 12
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "321d801d-28e4-54a2-bd31-8c07bda2f392",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 19.2,
+    "learner": 2
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, danke fürs Lernen heute! Das Ziel „Organische Moleküle mit Molecular Modelling darstellen“ ist gespeichert. Beim nächsten Mal machst du mit „Hybridisierungsmodell und Molecular Modelling vergleichen“ weiter. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "321d801d-28e4-54a2-bd31-8c07bda2f392",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.3
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Hybridisierungsmodell und Molecular Modelling vergleichen\n\nDu hast die beiden Vorstufen schon gemeistert: Moleküle mit dem Hybridisierungsmodell darstellen und Moleküle mit Molecular Modelling darstellen. Jetzt vergleichst du beide Darstellungen.\n\n**Ausgangsfrage:** Du hältst ein Referat über Propen. Du hast ein Blatt mit eingezeichneten Orbitalen und ein Modell am Bildschirm, das du drehen kannst. Welches Bild sagt mehr aus? Das hängt von deiner Frage ab:\n- Die Orbitalzeichnung erklärt die Bindung. Die π-Überlappung der 2p-Orbitale zeigt, warum C1, C2 und ihre direkten Nachbarn in einer Ebene liegen.\n- Das gerechnete Modell liefert Maße, zum Beispiel etwa 133,5 pm für C1–C2 und 121,1° am C2. Du kannst es drehen und die Form von mehreren Seiten prüfen. Die Werte sind aber Näherungen. Viele Nachkommastellen beweisen keine hohe Genauigkeit.\n- Die Kalottenansicht zeigt den Platzbedarf. Von vorn kann eine Kugel eine andere verdecken, also dreh das Modell.\n\n**Aufgabe: „Zwei Formen derselben Kette“**\n\nZwei UFF-Rechnungen beginnen mit verschieden gefalteten Ketten von Pentan, CH₃–CH₂–CH₂–CH₂–CH₃. Die Tabelle zeigt Beispieldaten nach der Minimierung. Der Winkel liegt am mittleren Kohlenstoffatom C3 zwischen C2 und C4.\n\n| Rechnung | Winkel | Abstand der beiden äußeren Kohlenstoffatome |\n| --- | --- | --- |\n| X | 111,0° | 504,7 pm |\n| Y | 112,6° | 457,3 pm |\n\n1. Welche Anordnung erwartest du am mittleren Atom nach dem Hybridisierungsmodell? Vergleiche beide Winkel damit. Kannst du mit dieser Zeichnung allein einen der beiden Abstände ausschließen?\n2. Erkläre, wie die Enden einander näher kommen können, obwohl sich der Winkel bei C3 sogar etwas öffnet. Unterscheide dabei das Drehen des ganzen Modells vom Drehen eines Teils um eine Einfachbindung.\n3. Du willst auch den Platzbedarf der Wasserstoffatome an den Kettenenden zeigen. Welche Darstellung ergänzt die Zahlen sinnvoll? Begründe deine Wahl.\n4. Was kannst du aus den beiden Rechnungen über die häufigere Form sagen?\n\nSchreib mir einfach deine Gedanken dazu. Wenn du bei einem Punkt unsicher bist, erkläre ich ihn dir gern genauer."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "321d801d-28e4-54a2-bd31-8c07bda2f392",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "321d801d-28e4-54a2-bd31-8c07bda2f392",
+      "expectedStateVersion": 12
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "321d801d-28e4-54a2-bd31-8c07bda2f392",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.5
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1.** Nach dem Hybridisierungsmodell ist C3 sp³-hybridisiert, also tetraedrisch angeordnet mit einem Idealwinkel von 109,5°. Rechnung X (111,0°) weicht um 1,5° ab, Rechnung Y (112,6°) um 3,1°. Beide liegen nahe am Tetraederwinkel, Y etwas weiter weg. Einen der beiden Abstände kann ich mit dieser Zeichnung allein nicht ausschließen, denn sie legt nur den Winkel fest, nicht die Drehung um die Einfachbindungen. Beide Winkel passen zu sp³.\n\n**2.** Der Abstand der Enden hängt nicht nur vom Winkel bei C3 ab, sondern auch von den Torsionswinkeln um C1–C2 und C2–C3 bzw. C3–C4 und C4–C5. Dreht man das ganze Modell, ändern sich nur die Blickrichtung und keine Abstände, die Form bleibt gleich. Dreht man einen Teil um eine Einfachbindung, ändert sich die Form der Kette, ohne dass Bindungslängen oder Bindungswinkel sich ändern müssen. Rechnung X ist vermutlich eher gestreckt (anti-Anordnung), Y eher gewinkelt (gauche an einer Bindung). Dadurch rücken die Enden näher zusammen (457,3 statt 504,7 pm), obwohl sich der Winkel bei C3 um 1,6° öffnet. Der Torsionseffekt ist größer als die kleine Winkeländerung.\n\n**3.** Ich würde die Kalottenansicht nehmen, weil sie den Platzbedarf der H-Atome zeigt (van-der-Waals-Radien). Die Zahlen aus der Tabelle sagen dazu nichts. Ich drehe das Modell, weil von vorn eine Kugel eine andere verdecken kann.\n\n**4.** Aus den beiden Rechnungen allein kann ich über die Häufigkeit nicht viel sagen. Ich habe nur Winkel und Abstände, aber keine Energien. Die Werte sind außerdem Näherungen der UFF-Rechnung. Um zu sagen, welche Form häufiger ist, bräuchte ich die Energien beider Formen. Meine Vermutung: Die gestreckte Form X ist energieärmer, weil sich die Enden weniger stören, und damit häufiger. Das ist aber nur eine Vermutung und aus den Daten nicht belegt.",
+   "coach": [
+    "Das Lernziel „Hybridisierungsmodell und Molecular Modelling vergleichen“ ist gemeistert und gespeichert. Das ist meine Einschätzung nach deinen Antworten.\n\n- **Winkel:** Du hast beide Winkel mit dem Tetraederwinkel verglichen (1,5° und 3,1° Abweichung). Du hast auch gesehen, dass die Zeichnung allein keinen der beiden Abstände ausschließt, weil sie nur den Winkel festlegt und nicht die Drehung um Einfachbindungen.\n- **Drehung:** Du hast das Drehen des ganzen Modells (nur andere Blickrichtung) sauber vom Drehen eines Teils um eine Einfachbindung (Torsion, also anti oder gauche) unterschieden. So hast du erklärt, warum die Enden näher kommen, obwohl sich der Winkel bei C3 öffnet.\n- **Kalotten und Häufigkeit:** Du hast die Kalottenansicht mit dem Platzbedarf der H-Atome begründet. Bei der Häufigkeit hast du richtig gesehen, dass man dafür Energien braucht, und deine Vermutung ausdrücklich als Vermutung gekennzeichnet.\n\nAls Nächstes steht die Prüfung **„Zwei Löcher in der Grundplatte“** an. Dabei erschließt du eine Struktur aus Winkeln, wählst Darstellungen und Maße für den Modellbau und protokollierst eine eigene Modellrechnung.\n\nMöchtest du direkt damit weitermachen, oder bleibst du noch bei Fragen zu diesem Ziel?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "321d801d-28e4-54a2-bd31-8c07bda2f392",
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "321d801d-28e4-54a2-bd31-8c07bda2f392",
+      "savedMastery": 1,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "8572e6b3-3ce6-51a3-8c46-e6e237f716f7"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.4,
+    "learner": 7.2
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Zwei Löcher in der Grundplatte\n\nDas ist eine Prüfung mit höchstens **20 Punkten**. Du bearbeitest sie allein und gibst sie einmal komplett ab. Vorher prüfe oder bespreche ich keinen Teil und gebe keine Hinweise. Wenn du nur einzelne Teile schickst, bestätige ich nur den Eingang und frage, ob noch mehr kommt. Wenn du nicht weiterkommst, kannst du abgeben, was du hast, oder die Prüfung ohne Wertung verlassen.\n\n---\n\n**Aufgabe**\n\nFür den Chemieraum soll ein großes Molekülmodell auf zwei Stützen stehen. In der Werkstatt fehlt der Name der Datei. Die folgenden Beispieldaten wurden mit dem Kraftfeld UFF berechnet.\n\n**A · Die Bauzeichnung**\n\nIn der Datei steckt Hex-1-in, Hex-2-in oder Hex-3-in. Die sechs Kohlenstoffatome heißen der Reihe nach C1 bis C6. Zähle von dem Ende aus, das näher an der Dreifachbindung liegt. Bei gleichem Abstand ist das Ende frei wählbar. Der Winkel an C3 zwischen C2 und C4 beträgt rund 180°, der an C4 zwischen C3 und C5 nur 110,4°.\n\n1. Welcher Stoff steckt in der Datei? Leite die Lage der Dreifachbindung mit dem Hybridisierungsmodell aus beiden Winkeln her. Zeige, warum der Winkel an C3 allein nicht reicht. Gib die Halbstrukturformel in der Reihenfolge der Datei an.\n2. Die beiden gleich hohen, senkrechten Stützen sollen genau unter den Mittelpunkten von C1 und C6 sitzen. Ihre Verbindungslinie liegt parallel zur Platte. Im Protokoll stehen für denselben Bau zwei Längen:\n   - Entlang der Bindungen von C1 bis C6 sind es 719,2 pm.\n   - Direkt von C1 zu C6 sind es 636,2 pm.\n\n   Im großen Modell entsprechen 40 pm jeweils 1 cm. Welchen Abstand brauchen die Bohrungen? Begründe die Wahl der Länge mit der Gestalt der Kette. Um wie viel läge die Werkstatt mit dem anderen Wert daneben? Runde beide Ergebnisse auf einen Millimeter.\n3. Neben dem Modell soll ein Schild erklären, wie die drei gemeinsamen Elektronenpaare der Mehrfachbindung räumlich angeordnet sind. Vergleiche dafür eine Zeichnung der Orbitale mit dem Kugel-Stab-Bild der Kraftfeldrechnung. Welche Darstellung wählst du für das Schild? Begründe mit der Überlappung der Orbitale. Vergleiche beide Darstellungen auch für die Planung der Bohrungen. Was fehlt der Zeichnung dafür?\n\n**B · Überlappung auf dem Ausdruck**\n\nFür einen Ausdruck des Kalottenmodells blendet die Werkstatt alle Atome außer C2 und C5 aus. Auf dem Blatt verdeckt C2 einen Teil von C5. Beide Kugeln haben im Modell einen Radius von 170 pm. Das Programm gibt für ihre Mittelpunkte einen Abstand von 351,2 pm an.\n\nIm erfundenen Prüfbericht steht: „Für eine Berührung müssten wir beide Radien zusammenzählen. Auf dem Blatt überdecken sich die Kugeln sogar. Also muss der berechnete Abstand zu groß sein.\"\n\nPrüfe die Aussage rechnerisch und erkläre, wie Bild und Abstand zusammenpassen können. Beschreibe eine Blickrichtung, aus der sich das prüfen lässt.\n\n**C · Dein Modell für die Werkstatt**\n\nZeichne selbst 2-Methylpropen, CH₂=C(CH₃)–CH₃, in einem Modellierprogramm. Nummeriere die Hauptkette von links nach rechts mit C1, C2 und C3. Das Kohlenstoffatom der Seitenkette heißt C4. Zeige das Molekül räumlich an und lass das Programm die Energie minimieren.\n\nDie Werkstatt braucht die Längen der beiden Stäbe, die von C2 zu den beiden Methylgruppen führen, und den Winkel zwischen ihnen. Jeder Stab reicht von Kugelmitte zu Kugelmitte. Wähle die passenden Atome selbst aus und miss alle drei Größen am optimierten Modell. Reicht für beide Stäbe dieselbe Länge, wenn die Werkstatt auf ganze Pikometer rundet? Begründe mit deinen Ablesungen.\n\nGib dein eigenes Rohprotokoll in Worten ab. Nenne Programm, Rechenmethode, Halbstrukturformel und Darstellung. Halte die Arbeitsschritte und alle Ablesungen mit Atomen und Einheiten fest. Erkläre, was du am Modell abgelesen hast und wie das Programm zu den Werten kommt. Ein Bild ist nicht nötig.\n\nOhne Programm kannst du A und B bearbeiten. Die eigene Durchführung bleibt dann offen.\n\n---\n\nSchick mir deine Abgabe, wenn du fertig bist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "8572e6b3-3ce6-51a3-8c46-e6e237f716f7",
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 14
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8572e6b3-3ce6-51a3-8c46-e6e237f716f7",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8572e6b3-3ce6-51a3-8c46-e6e237f716f7",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 18.5,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil A · Die Bauzeichnung**\n\n**A1.** Winkel an C3 ≈ 180° bedeutet: C3 ist sp-hybridisiert (linear) und gehört deshalb zu einer Dreifachbindung. Winkel an C4 = 110,4° liegt nahe am Tetraederwinkel 109,5°, also ist C4 sp³-hybridisiert und hat keine Mehrfachbindung. Die Dreifachbindung kann damit nicht C3≡C4 sein, bleibt also C2≡C3.\n\nDer Winkel an C3 allein reicht nicht. C3 wäre auch bei C3≡C4 (Hex-3-in) linear. Ebenso wäre er bei C2≡C3 (Hex-2-in) linear. Nur Hex-1-in schließt er aus, denn dort wäre C3 sp³. Erst der Winkel an C4 trennt Hex-2-in von Hex-3-in, weil bei Hex-3-in auch C4 sp wäre und etwa 180° hätte.\n\nStoff: **Hex-2-in**, CH₃–C≡C–CH₂–CH₂–CH₃ (C1 bis C6 in dieser Reihenfolge).\n\n**A2.** Die Stützen sitzen unter C1 und C6, ihre Verbindungslinie ist die gerade Linie zwischen diesen Atomen. Also gilt die direkte Länge 636,2 pm. Die Länge entlang der Bindungen folgt der gewinkelten Kette und ist länger, weil die Kette um C4 und C5 geknickt ist.\n\n- Bohrungsabstand: 636,2 pm : 40 pm/cm = 15,905 cm ≈ **15,9 cm = 159 mm**\n- Anderer Wert: 719,2 : 40 = 17,98 cm ≈ 18,0 cm = 180 mm\n- Abweichung: 17,98 cm − 15,905 cm = 2,075 cm ≈ **21 mm** (die Werkstatt läge mit dem Bindungsweg 21 mm zu weit)\n\n**A3.** Ich wähle für das Schild die **Orbitalzeichnung**.\n- Die Dreifachbindung besteht aus einer σ-Bindung (Überlappung entlang der Achse) und zwei π-Bindungen.\n- Die π-Bindungen entstehen durch seitliche Überlappung zweier p-Orbital-Paare. Diese stehen senkrecht zueinander und senkrecht zur Achse.\n- Dadurch liegt die π-Elektronendichte rund um die Achse.\n- Das Kugel-Stab-Bild zeigt nur Atomlagen und Stäbe. Von Überlappung und Lage der Elektronenpaare sieht man dort nichts.\n\nFür die Planung der Bohrungen ist es umgekehrt: Das Kugel-Stab-Bild liefert Bindungslängen, Winkel und Abstände, aus denen ich 159 mm ablese. Der Orbitalzeichnung fehlen Maßstab und gemessene Zahlen. Sie zeigt auch nicht, wie die Kette gefaltet ist, also keine Torsionen und keinen Abstand C1–C6.\n\n**Teil B · Überlappung auf dem Ausdruck**\n\nSumme der Radien: 170 pm + 170 pm = 340 pm. Berührung hieße Mittelpunktabstand = 340 pm, Überlappung hieße < 340 pm. Der berechnete Abstand ist 351,2 pm, also 351,2 − 340 = 11,2 pm **größer** als 340 pm. Die Kugeln berühren sich im Raum nicht, zwischen ihnen bleibt eine Lücke von 11,2 pm.\n\nDie Aussage im Prüfbericht stimmt also nicht. Die Überdeckung auf dem Blatt ist ein Projektionseffekt: Der Ausdruck ist ein 2D-Bild. Blickt man ungefähr entlang der Linie C2→C5, liegt C5 hinter C2 und die Mittelpunkte erscheinen näher beieinander, als sie sind. Der Abstand im Bild ist nur der Anteil quer zur Blickrichtung und höchstens 351,2 pm. Deshalb kann sich das Bild überdecken, obwohl der echte Abstand größer als 340 pm ist.\n\nPrüfen lässt sich das mit einer Blickrichtung senkrecht zur Linie C2–C5 (Seitenansicht). Dann erscheint der volle Abstand 351,2 pm und die Kreise liegen sichtbar getrennt mit einer kleinen Lücke. Alternativ dreht man das Modell und sieht, dass sich die Überdeckung ändert.\n\n**Teil C · Mein Modell**\n\n**Protokoll (Rohprotokoll in Worten):**\n- Programm: Avogadro (kostenlos, am Computer). Methode: Kraftfeld UFF. Darstellung: Kugel-Stab, zum Prüfen von Berührungen kurz Kalotten.\n- Halbstrukturformel: CH₂=C(CH₃)–CH₃, also 2-Methylpropen. C1 = CH₂, C2 = mittleres C, C3 = Methylgruppe in der Hauptkette, C4 = Methylgruppe der Seitenkette.\n\nArbeitsschritte:\n1. C1 bis C4 gezeichnet, C1=C2 als Doppelbindung, Wasserstoffe automatisch ergänzt.\n2. Zuerst gemessen, **bevor** ich minimiert hatte. Das war mein Fehler. Gezeichnet waren C2–C3 etwa 147 pm und C2–C4 etwa 154 pm, die Werte waren also ungleich und ungeeignet.\n3. Dann UFF-Geometrieoptimierung gestartet, bis sich die Energie nicht mehr merklich änderte.\n4. Mit dem Messwerkzeug die Atome C2, C3, C4 angeklickt und abgelesen.\n\nAblesungen am optimierten Modell:\n- C2–C3: **150,6 pm**\n- C2–C4: **150,6 pm**\n- Winkel C3–C2–C4: **115,3°** (zur Kontrolle: C1=C2 etwa 133,5 pm)\n\nDie beiden Stäbe haben auf ganze pm gerundet beide **151 pm**, es reicht also dieselbe Länge. Das passt dazu, dass die beiden Methylgruppen gleichwertig sind (Symmetrie des Moleküls). Die Länge ist eine typische C(sp²)–C(sp³)-Einfachbindung und länger als C=C. Der Winkel ist größer als der Tetraederwinkel und liegt nahe bei 120° bei sp², wie das Hybridisierungsmodell erwarten lässt.\n\nWie das Programm zu den Werten kommt: UFF ordnet jedem Atom einen Atomtyp zu (hier C sp² und C sp³) und bildet daraus eine Energiefunktion. Sie enthält Terme für Bindungslänge, Winkel, Torsion und Wechselwirkungen zwischen nicht gebundenen Atomen. Die Minimierung verschiebt die Atome schrittweise, bis die Energie ein Minimum erreicht. Die angezeigten Werte sind daher berechnete Näherungen mit allgemeinen Parametern, keine Messungen. Die Nachkommastellen zeigen keine hohe Genauigkeit an.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 20 von 20 Punkten.** Zum Bestehen waren 17 nötig. In meiner Bewertung hast du die Prüfung „Zwei Löcher in der Grundplatte“ bestanden, und das Ergebnis ist gespeichert.\n\n| Teil | Punkte | Bewertung |\n| --- | --- | --- |\n| A1 | 4 von 4 | Du hast aus 180° an C3 (sp) und 110,4° an C4 (sp³) auf Hex-2-in geschlossen. Du hast auch erklärt, dass der Winkel an C3 allein nicht reicht. Die Formel CH₃–C≡C–CH₂–CH₂–CH₃ stimmt. |\n| A2 | 4 von 4 | Du hast die direkte Entfernung genommen, also 636,2 pm : 40 pm/cm ≈ 15,9 cm (159 mm). Mit der Kettenlänge läge die Werkstatt um etwa 21 mm daneben. |\n| A3 | 4 von 4 | Du hast die Orbitalzeichnung für das Schild gewählt, mit σ-Überlappung längs der Achse und zwei senkrechten π-Überlappungen. Für die Bohrungen fehlen ihr Maßstab und Abstände. |\n| B | 4 von 4 | 351,2 pm − 340 pm = 11,2 pm Lücke. Die Überdeckung ist ein Projektionseffekt. Die Seitenansicht senkrecht zur Linie C2–C5 zeigt die Lücke. |\n| C | 4 von 4 | Dein Rohprotokoll ist vollständig: Programm, UFF, Formel, Darstellung, Schritte und beide Längen mit Winkel. Du hast ehrlich vermerkt, dass die Werte berechnete Näherungen sind. Dein gemeinsames Maß von 151 pm ist begründet. |\n\n**Zur Musterlösung:**\n- Deine Lösungen zu A und B stimmen mit ihr überein.\n- Dein Winkel von 115,3° weicht vom Beispielwert 120,78° ab. Das ist in Ordnung, denn bei C zählt dein eigenes Protokoll. Nur den Satz „nahe bei 120°\" könntest du genauer fassen. Der Winkel ist kleiner als 120°, weil die Methylgruppen mehr Platz brauchen als die Doppelbindung.\n\nIm Moment ist in diesem Bereich kein weiteres Lernziel offen. Wenn du weitermachen willst, schauen wir, welche Lernbereiche du als Nächstes wählen kannst. Möchtest du das, oder soll es für heute genug sein?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "8572e6b3-3ce6-51a3-8c46-e6e237f716f7",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "8572e6b3-3ce6-51a3-8c46-e6e237f716f7",
+      "expectedStateVersion": 14,
+      "language": "de",
+      "earnedPoints": 20
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "8572e6b3-3ce6-51a3-8c46-e6e237f716f7",
+      "savedMastery": 1,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 23.3,
+    "learner": 34.4
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung! Eine Frage habe ich noch zu C: Du schreibst, mein Winkel von 115,3° sei kleiner als 120°, weil die Methylgruppen mehr Platz brauchen als die Doppelbindung. Müsste der Winkel zwischen den beiden Methylgruppen dann nicht eher kleiner werden, weil die Doppelbindung mehr Platz beansprucht und die Methylgruppen zusammendrückt? Ich verstehe die Begründung noch nicht ganz.\n\nDanach möchte ich gern weiterlernen und heute noch mit dem nächsten Thema anfangen.",
+   "coach": [
+    "Du hast recht, und meine Begründung war falsch herum. Danke für die Rückfrage.\n\nDie Doppelbindung C1=C2 beansprucht mit σ- und π-Bindung mehr Raum am C2 als eine Einfachbindung. Die beiden Methylgruppen werden deshalb zusammengedrückt, und der Winkel C3–C2–C4 wird kleiner als 120°. Dein Wert von 115,3° passt dazu. Die Winkel zur Doppelbindung hin (C1=C2–C3 und C1=C2–C4) sind entsprechend etwas größer als 120°.\n\nDas UFF-Beispiel mit 120,78° in der Musterlösung liegt daneben, weil UFF mit allgemeinen Parametern rechnet. Es setzt an sp²-Atomen tendenziell Winkel um 120° an und bildet diesen Effekt nur ungenau ab. Das passt zu dem, was du selbst geschrieben hast: Die Werte sind Näherungen.\n\nDu möchtest weiterlernen. Dazu schaue ich nach, welche Lernbereiche zur Auswahl stehen.",
+    "Für das nächste Thema kannst du einen dieser Lernbereiche wählen:\n\n1. **Molekülbau im Modell**: der Bereich, in dem du gerade gearbeitet hast. Hier steht noch „Der Blick entlang der Kette\" aus.\n2. **Erweiterungen ohne festes Halbjahr**\n3. **Sekundarstufe II**\n4. **Chemie**: der gesamte Fachbereich, einmal als gemeinsame Wurzel für Chemie am Gymnasium und einmal als geplanter Lernbereich.\n\nWenn du mir einen nennst, setze ich den Fokus darauf und wir starten dort mit dem nächsten Ziel. Da du gerade im Thema Molekülbau bist, wäre „Molekülbau im Modell\" ein naheliegender Anschluss. Welchen Bereich möchtest du?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15
+     }
+    }
+   ],
+   "order": [
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 10.8,
+    "learner": 3.4
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Erklärung, jetzt passt es für mich: Die Doppelbindung beansprucht mehr Raum, drückt die Methylgruppen zusammen, und 115,3° passt dazu.\n\nIch wähle **Molekülbau im Modell**, weil du das als naheliegenden Anschluss nennst. Ich möchte dort gern mit „Der Blick entlang der Kette\" weitermachen.",
+   "coach": [
+    "Der Fokus liegt jetzt auf „Molekülbau im Modell“.\n\n„Der Blick entlang der Kette“ kann ich noch nicht starten. Es ist eine Prüfung, und sie ist im Moment nicht freigegeben. Zuerst muss das Ziel dran sein, das in diesem Bereich als Nächstes offen ist:\n\n- **Räumlichen Bau organischer Moleküle modellgestützt begründen**: Du begründest aus der Strukturformel eines einfachen organischen Moleküls, wie seine Atome im Raum liegen. Aus der Hybridisierung der Kohlenstoffatome schließt du auf die Winkel. Zusammen mit der Bindungsart (Einfach-, Doppel- oder Dreifachbindung) schließt du auf die Reihenfolge der Bindungslängen zwischen gleichen Atomsorten.\n\nDazu passt, was du heute schon gemacht hast, etwa die Winkel bei 2-Methylpropen und Hex-2-in.\n\nIn diesem Bereich ist außerdem **1 Lernkarte** fällig. Möchtest du zuerst die Karte durchgehen und danach mit dem Ziel „Räumlichen Bau organischer Moleküle modellgestützt begründen“ starten? Oder lieber gleich mit dem Ziel beginnen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-sekii-chemistry-lk:structure:418203a1-c0d0-576a-a4a8-e49414f22fe6"
+      ],
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 16
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "e8ec00a8-48d4-5fa3-9f0e-2ae365328a2e"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13.9,
+    "learner": 3
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich möchte zuerst die Lernkarte durchgehen und danach mit dem Ziel „Räumlichen Bau organischer Moleküle modellgestützt begründen“ weitermachen.",
+   "coach": [
+    "Die Lernkarte ist bereit. Du siehst sie im Kartenfenster und bewertest sie dort selbst. Den Inhalt zeige ich hier im Chat nicht.\n\nSag mir einfach Bescheid, wenn du durch bist. Dann machen wir mit dem Ziel „Räumlichen Bau organischer Moleküle modellgestützt begründen“ weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "1e519951-9850-5a07-ac82-d9f0075e3d05",
+      "practiceScopeId": "418203a1-c0d0-576a-a4a8-e49414f22fe6",
+      "expectedStateVersion": 16,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 16,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 6.2,
+    "learner": 2.6
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich bin mit der Lernkarte durch. Lass uns jetzt mit dem Ziel „Räumlichen Bau organischer Moleküle modellgestützt begründen“ weitermachen.",
+   "coach": [
+    "Ich lade zuerst den aktuellen Stand neu, weil sich durch die Karte etwas geändert haben kann.",
+    "Dein aktives Lernziel: Räumlichen Bau organischer Moleküle modellgestützt begründen\n\nEin reifer Apfel gibt Ethen ab, und das Gas lässt Bananen schneller reifen. Vor dir liegt ein Modell von Ethan, CH₃–CH₃. Für Ethen, CH₂=CH₂, nimmst du an jedem Ende ein Wasserstoffatom weg. Warum musst du auch die Kohlenstoffatome näher zusammenrücken und die Winkel ändern?\n\n**Bindungslänge:**\n- Die Bindungslänge ist der Abstand zwischen den Kernen zweier verbundener Atome.\n- Im Ethan überlappen zwei sp³-Orbitale längs der Kernverbindung, und der C–C-Abstand beträgt rund 154 pm.\n- Im Ethen übernehmen zwei sp²-Orbitale diese Aufgabe. Dazu kommt durch seitliche Überlappung eine π-Bindung. Beide Kerne ziehen auch dieses gemeinsame Elektronenpaar an. Die Kerne rücken zusammen, bis sich Anziehung und Abstoßung ausgleichen. Man misst rund 134 pm.\n- Eine Dreifachbindung bringt noch eine π-Bindung dazu, der Abstand ist meist noch kleiner.\n\n**Winkel (EPA-Modell):**\n- Die Elektronengruppen stoßen einander ab und weichen sich möglichst weit aus.\n- Im Ethan sind es vier Gruppen an jedem C, dazu passt die tetraedrische Anordnung mit vier sp³-Orbitalen.\n- Im Ethen sind es drei Gruppen, dazu passen drei sp²-Orbitale in einer Ebene.\n- Es sind nicht überall genau 120°. Die Doppelbindung zählt als eine Gruppe, braucht aber mit zwei Elektronenpaaren mehr Raum. Sie drückt die beiden Bindungen zum Wasserstoff etwas zusammen. Dazwischen misst man etwa 117°. Für die beiden gleichen Winkel zur Doppelbindung bleiben je (360° − 117°) / 2 = 121,5°. Das ist derselbe Effekt wie bei deinem 2-Methylpropen.\n\n**Einfachbindungen können verschieden lang sein:**\n- Im Propen, CH₃–CH=CH₂, ist das linke C wie beim Ethan sp³-hybridisiert, das mittlere aber sp². Der s-Anteil verteilt sich dort auf drei statt vier Hybridorbitale, also ein Drittel statt ein Viertel. Bei sp ist es die Hälfte.\n- Faustregel: Je größer der s-Anteil, desto kürzer ist die Einfachbindung meist.\n- Der s-Anteil allein erklärt das nicht. Das mittlere C hat weniger Nachbarn, daher stoßen sich die Nachbargruppen weniger ab. Die genaue Länge liefert die Messung, hier rund 150 pm.\n\n**Deine Aufgabe: „Wo sitzt die Doppelbindung?\"**\n\nAuf dem Etikett eines Alkens steht „Hex-…-en\". Die Zahl ist verwischt. Die Kette ist unverzweigt. In der Mitte ist der Abstand benachbarter Kohlenstoffkerne besonders kurz. Auf beiden Seiten ist die Bindung gleich neben der Mitte etwas kürzer als die ganz außen.\n\n1. Wie viele Bindungsstriche bleiben bei C₆H₁₂ für die Bindungen zwischen Kohlenstoffatomen? Leite die Halbstrukturformel her. Warum passt Hex-2-en nicht?\n2. Vergleiche die Orbitale an den beiden längeren Bindungen auf jeder Seite. Wie passt der Längenunterschied zur Faustregel?\n3. Wo erwartest du den größeren Winkel zwischen den Bindungen zu den benachbarten Kohlenstoffatomen, am zweiten oder am dritten Atom von links? Begründe mit dem EPA-Modell. Wie sicher kennst du den Winkel damit?\n\nSchreib mir deine Überlegungen. Wenn dir ein Punkt unklar ist, erkläre ich ihn gern noch einmal."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "e8ec00a8-48d4-5fa3-9f0e-2ae365328a2e"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "e8ec00a8-48d4-5fa3-9f0e-2ae365328a2e",
+      "expectedStateVersion": 17,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 18
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 18,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e8ec00a8-48d4-5fa3-9f0e-2ae365328a2e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "e8ec00a8-48d4-5fa3-9f0e-2ae365328a2e",
+      "expectedStateVersion": 18,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "coach",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "e8ec00a8-48d4-5fa3-9f0e-2ae365328a2e",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 25.3,
+    "learner": 2.6
+   }
+  }
+ ]
+}

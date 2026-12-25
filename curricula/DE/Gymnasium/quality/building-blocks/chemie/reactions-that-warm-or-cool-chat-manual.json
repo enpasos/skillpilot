@@ -1,0 +1,903 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "61100b06-de80-5e16-b83c-97acbe60323f",
+ "label": "reactions-that-warm-or-cool",
+ "title": "Reaktionen mit und ohne Wärmeabgabe",
+ "taskId": "b4f37384-66bf-57d0-abad-bfed693e8b2d",
+ "contentSha256": "sha256:2b6b41f666e6a83efaad5ae5f0ead47f5419e63374a31ea3b2a88d6f05504d4b",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c50a80e6a9f35ca29e5e25667070f50f9c06ff02",
+  "backendBuild": "c50a80e6a9f35ca29e5e25667070f50f9c06ff02",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:84596b662da0c70874b721a4316a276473dd15828b5fc7c60135bdeadc4e6403"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:e3a3c1dbcc209d067a80d5d73aab82b8440055f3573b737c3303ffe7a975e01f",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b0faec72df4d30711c9a04c3055946d354f0804883618df5faafa269c5d52c1d",
+    "scripts/config/claude-plugin-e2e.json": "sha256:b35c2bc41c76ef8b8c8cf26c8c97e66fea5d03286e0a82a679e49019e2e06284",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:c6dcaa0a2211634eef56adbf8dd06768937e910d5a0e5e148f5aac04f162dd4a"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-e258626d",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "reactions-that-warm-or-cool"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 11,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-w3-reactions-that-warm-or-cool/manual/walk-manual-transcript-11.json",
+   "finalSha256": "sha256:7b250c92d1ba58dee4791e3214aea864e49016d1dc1e38c2e0484a6168f6c426",
+   "sha256": "sha256:e5fac764adcd188b713cfa69bc76496f0af38a290731b190a21f978c5acd19b6",
+   "bytes": 31944,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 6,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "1286f2fe-89b7-4454-8e11-85b6abd6e278",
+   "chosenBy": "learner by a plain request to continue",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "1286f2fe-89b7-4454-8e11-85b6abd6e278",
+     "completed": true,
+     "turn": 5,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 2,
+   "conversation": 1,
+   "stoppedAtGoalId": "1286f2fe-89b7-4454-8e11-85b6abd6e278",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 3,
+   "newLearningSession": true,
+   "resumedAtGoalId": "1286f2fe-89b7-4454-8e11-85b6abd6e278",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "b4f37384-66bf-57d0-abad-bfed693e8b2d",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:62a5b3020af04851ad729b8f5a6050485b12af9b6351ab2353baf2ca76296d79",
+    "rubricRevision": "sha256:438fa9a5e8de7efe21019c6f755bb8a1a3c7fc3700dd5970782667ddd063d95e",
+    "fingerprint": "sha256:083b84fe05099b598abe07890bde034ae53764ad8657276a21dc853d52b338e8",
+    "passedAt": "2026-12-25T00:17:50.346661Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 6,
+   "taskCoverage": 1,
+   "handedInTurn": 7,
+   "evaluatedInTurn": 7,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 7,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 7,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:62a5b3020af04851ad729b8f5a6050485b12af9b6351ab2353baf2ca76296d79",
+    "rubricRevision": "sha256:438fa9a5e8de7efe21019c6f755bb8a1a3c7fc3700dd5970782667ddd063d95e",
+    "fingerprint": "sha256:083b84fe05099b598abe07890bde034ae53764ad8657276a21dc853d52b338e8",
+    "passedAt": "2026-12-25T00:17:50.346661Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "542d88e9-4cd3-5f90-bd20-b50ab030d72a",
+   "toTitle": "Energieprofile chemischer Reaktionen deuten",
+   "to": {
+    "outside": true
+   },
+   "turn": 10,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "1286f2fe-89b7-4454-8e11-85b6abd6e278",
+   "preparedStart": true,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 6,
+   "goalId": "b4f37384-66bf-57d0-abad-bfed693e8b2d",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 10,
+   "goalId": "542d88e9-4cd3-5f90-bd20-b50ab030d72a",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 12,
+   "offeredWithoutBackendChoice": true,
+   "askedByLearner": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T00:16:18.451Z",
+   "endedAt": "2026-12-25T00:16:43.519Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-25T00:16:44.550Z",
+   "endedAt": "2026-12-25T00:18:36.113Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "1286f2fe-89b7-4454-8e11-85b6abd6e278": "Exotherme und endotherme Reaktionen unterscheiden",
+  "b4f37384-66bf-57d0-abad-bfed693e8b2d": "Reicht es für die Nacht?",
+  "542d88e9-4cd3-5f90-bd20-b50ab030d72a": "Energieprofile chemischer Reaktionen deuten",
+  "e81a4aed-9695-533e-8eb7-7a0c714346ea": "Angeleitete chemische Untersuchungen sicher durchführen"
+ },
+ "cost": {
+  "coachUsd": 0.6558,
+  "learnerUsd": 0.1429,
+  "totalUsd": 0.7987
+ },
+ "startedAt": "2026-12-25T00:16:18.451Z",
+ "finishedAt": "2026-12-25T00:18:36.113Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Exotherme und endotherme Reaktionen unterscheiden\n\nIch habe dein Lernziel geöffnet und das Bild dazu angezeigt. Jetzt starten wir.\n\n**Einstieg:** Du öffnest einen Handwärmer, und kurz darauf werden deine Finger warm. Eine frisch angerührte Brause im Glas fühlt sich dagegen kühl an. Was vermutest du: Woher kommt dieser Unterschied? Schreib einfach deine erste Idee auf. Wenn du unsicher bist, erkläre ich es dir gern an den beiden Beispielen."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "1286f2fe-89b7-4454-8e11-85b6abd6e278"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "1286f2fe-89b7-4454-8e11-85b6abd6e278",
+      "expectedStateVersion": 8
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 9
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1286f2fe-89b7-4454-8e11-85b6abd6e278",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "1286f2fe-89b7-4454-8e11-85b6abd6e278",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1286f2fe-89b7-4454-8e11-85b6abd6e278",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.7
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, dass beim Handwärmer bei der Reaktion Wärme frei wird und an meine Finger abgegeben wird. Bei der Brause wird dagegen vermutlich Wärme aus der Umgebung aufgenommen, deshalb fühlt sich das Glas kühl an.",
+   "coach": [
+    "Genau, das passt. Beim Handwärmer gibt die Reaktion insgesamt Energie als Wärme an die Umgebung ab. Das nennt man **exotherm**. Bei der Brause nimmt die Reaktion insgesamt Energie aus der Umgebung auf, deshalb kühlen Wasser und Glas ab. Das nennt man **endotherm**.\n\nWichtig ist das Wort „insgesamt“. Man rechnet Aufnahme und Abgabe gegeneinander. Ein Beispiel mit Energieniveaus: Liegen die Edukte bei 10 kJ und die Produkte bei 4 kJ, dann liegen die Produkte tiefer. Die Reaktion gibt 6 kJ ab und ist exotherm. Liegen die Produkte höher, ist sie endotherm.\n\n**Aufgabe: Was passiert im Brennofen?**\nIn einem erfundenen Fabrikmodell zerfällt ein Pulver im heißen Ofen in zwei neue Stoffe. Ein Brenner verbrennt Gas und heizt so den Ofen. Für beide Reaktionen gibt es Karten mit zwei Energiestufen. Die Werte sind Beispieldaten.\n\n| Reaktion | Edukte | Produkte |\n| --- | --- | --- |\n| Zerfall | 15 kJ | 85 kJ |\n| Verbrennung | 96 kJ | 16 kJ |\n\n1. Welche Reaktion ist exotherm, welche endotherm? Berechne jeweils den Abstand der Stufen und erkläre, wohin die Energie geht.\n2. Ein Stück Metall am Ofen wird ebenfalls heiß. Es bleibt dasselbe Metall. Warum gibt es dafür keine dritte Reaktionskarte?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1286f2fe-89b7-4454-8e11-85b6abd6e278",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.7,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann bis zum nächsten Mal. Die Aufgabe zum Brennofen kannst du dann in Ruhe lösen. Viel Erfolg bis dahin!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1286f2fe-89b7-4454-8e11-85b6abd6e278",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.2
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Exotherme und endotherme Reaktionen unterscheiden\n\nDu öffnest die Packung eines Handwärmers und kurz darauf werden deine Finger warm. Ein Glas mit frisch angerührter Brause fühlt sich dagegen kühl an. Woher kommt der Unterschied?\n\nHast du schon eine Idee, was in den beiden Fällen passiert? Wenn du magst, schreib sie mir kurz. Wenn nicht, erkläre ich es dir gern an den beiden Beispielen."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1286f2fe-89b7-4454-8e11-85b6abd6e278",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "1286f2fe-89b7-4454-8e11-85b6abd6e278",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1286f2fe-89b7-4454-8e11-85b6abd6e278",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.2
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich glaube, im Handwärmer läuft eine chemische Reaktion ab, bei der Wärme frei wird, deshalb wird es warm. Bei der Brause wird dagegen Wärme aus der Umgebung aufgenommen, darum fühlt sich das Glas kühl an.",
+   "coach": [
+    "Genau, das passt. Im Handwärmer reagiert Eisenpulver mit Sauerstoff zu Eisenoxid, ähnlich wie beim Rosten. Dabei geht Energie als Wärme an die Umgebung. Die Reaktion ist **exotherm**. In der Brause reagieren Natron und eine feste Säure, sobald Wasser dazukommt. Das Pulver nimmt insgesamt Energie aus Wasser und Glas auf, deshalb kühlen sie ab. Die Reaktion ist **endotherm**.\n\nWichtig ist das Wort „insgesamt“: Man rechnet Aufnahme und Abgabe gegeneinander. Im Modell nimmt eine Reaktion 5 kJ auf und gibt 8 kJ ab. Die Umgebung gewinnt dann (8 − 5) kJ = 3 kJ. Im Energieniveau-Bild liegen die Produkte 3 kJ tiefer als die Edukte, also ist die Reaktion exotherm. Bei einer endothermen Reaktion liegen die Produkte höher.\n\nJetzt bist du dran. Das Fabrikmodell ist erfunden, die Werte sind Beispieldaten:\n\nIn einem Brennofen zerfällt ein Pulver in zwei neue Stoffe. Ein Brenner verbrennt Gas und heizt so den Ofen. Für beide Reaktionen gibt es Karten mit zwei Energiestufen:\n\n| Reaktion | Edukte | Produkte |\n| --- | --- | --- |\n| Zerfall | 15 kJ | 85 kJ |\n| Verbrennung | 96 kJ | 16 kJ |\n\n1. Welche Reaktion ist exotherm, welche endotherm? Berechne jeweils den Abstand der Stufen und erkläre, wohin die Energie geht.\n2. Ein Stück Metall am Ofen wird ebenfalls heiß, bleibt aber dasselbe Metall. Warum gibt es dafür keine dritte Reaktionskarte?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1286f2fe-89b7-4454-8e11-85b6abd6e278",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.4,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Zerfall:** Die Edukte liegen bei 15 kJ, die Produkte bei 85 kJ. Abstand: 85 kJ − 15 kJ = 70 kJ. Die Produkte liegen 70 kJ höher, also nimmt die Reaktion Energie auf. Sie ist **endotherm**. Die Energie kommt aus dem Ofen, das Pulver nimmt also 70 kJ aus der Umgebung auf.\n\n**Verbrennung:** Die Edukte liegen bei 96 kJ, die Produkte bei 16 kJ. Abstand: 96 kJ − 16 kJ = 80 kJ. Die Produkte liegen 80 kJ tiefer, also gibt die Reaktion Energie ab. Sie ist **exotherm**. Die 80 kJ gehen als Wärme an die Umgebung, also an den Ofen.\n\nKontrolle: Der Brenner liefert 80 kJ, der Zerfall braucht 70 kJ. Es bleiben 10 kJ übrig, die den Ofen zusätzlich erwärmen oder verloren gehen.\n\n**2.** Eine Reaktionskarte gibt es nur, wenn sich Stoffe in neue Stoffe umwandeln. Beim Metall nimmt nur die Temperatur zu, weil es Wärme aus dem Ofen aufnimmt. Es bleibt dasselbe Metall, also gibt es keine Edukte und Produkte und keine Energiestufen für eine Reaktion. Es ist nur eine Wärmeübertragung, keine chemische Reaktion.",
+   "coach": [
+    "Sehr gut, das passt in allen Punkten.\n\n- **Zerfall:** Die Stufen liegen 70 kJ auseinander, und die Produkte liegen höher. Die Reaktion nimmt also Energie aus dem Ofen auf und ist endotherm. Dass es im Ofen heiß ist, ändert daran nichts.\n- **Verbrennung:** Die Produkte liegen 80 kJ tiefer. Die Reaktion gibt Wärme an die Umgebung ab und ist exotherm.\n- **Metall:** Es entsteht kein neuer Stoff, es gibt also keine Edukte und Produkte. Das Metall nimmt nur Wärme auf, und das ist keine chemische Reaktion.\n\nAuch deine Erklärung zu Handwärmer und Brause am Anfang war richtig. Nach meiner Einschätzung hast du dieses Lernziel („Exotherme und endotherme Reaktionen unterscheiden“) gemeistert, und es ist gespeichert.\n\nAls Nächstes steht eine Prüfung an: „Reicht es für die Nacht?“ Darin ordnest du Reaktionen in einem Wärmespeicher nach ihrem Energieaustausch ein. Passt das für dich, oder möchtest du zuerst noch bei diesem Thema bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "1286f2fe-89b7-4454-8e11-85b6abd6e278",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "1286f2fe-89b7-4454-8e11-85b6abd6e278",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "b4f37384-66bf-57d0-abad-bfed693e8b2d"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.1,
+    "learner": 4.8
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Reicht es für die Nacht?\n\nDas ist eine Prüfung. Du bearbeitest sie allein und gibst sie am Ende einmal komplett ab. Vorher kann ich keine Teile prüfen und keine Hinweise geben. Du kannst höchstens **12 Punkte** erreichen. Zu jedem Teil kannst du schriftlich antworten. Bei der Zeichnung in A reicht eine genaue Beschreibung der Stufen.\n\n**Aufgabe**\n\nIm Gewächshaus der Schule soll die Sonne auch nachts die jungen Pflanzen warm halten. In einem erfundenen Modell steckt unter dem Beet ein Wärmespeicher. Tagsüber verwandelt sich darin ein gelber Farbstoff in einen neuen, roten Farbstoff. Nachts entsteht daraus wieder der gelbe Farbstoff.\n\n**A · Ein Tag im Gewächshaus**\n\nDie Sonne liefert einer Platte im Speicher 53 kJ. Davon gibt die Platte 12 kJ direkt an den Raum ab. Der Rest geht in die Reaktion.\n\n- Ordne die Bildung des roten Farbstoffs als exotherm oder endotherm ein. Begründe mit einer Rechnung und nenne die direkte Energiequelle für die Reaktion.\n- Auf der Karte für die Reaktion am Tag ist die Angabe zum Energieniveau des Edukts verwischt. Der rote Farbstoff liegt bei 64 kJ. Rekonstruiere das fehlende Niveau. Zeichne beide Stufen mit Stoffnamen und Werten oder beschreibe sie. Wie groß ist der Abstand?\n- Nachts gelten für dieselben Stoffportionen dieselben Stufen. Der Speicher tauscht dann nur mit dem Beet und dem Boden daneben Wärme aus. Ordne die Rückreaktion anhand der Stufen ein. Reicht die Wärme für das Beet, wenn es 32 kJ braucht und 11 kJ am Beet vorbei in den Boden gehen? Gib an, wie viel fehlt oder übrig bleibt.\n\n**B · Die Anzeige bleibt stehen**\n\nIn einem anderen Test hält eine Heizung die Probe genau bei 38 °C. Ohne Reaktion muss sie dazu 17 kJ liefern, mit Reaktion im gleichen Zeitraum 26 kJ. Die Wärmeverluste sind gleich. Weitere Energiequellen oder Verluste gibt es nicht.\n\n„Die Probe bleibt gleich warm. Also nimmt die Reaktion insgesamt keine Energie auf“, steht im erfundenen Testbericht.\n\nWas stimmt? Prüfe den Schluss mit beiden Messwerten und erkläre, was die Heizung ausgleicht.\n\n**C · Zwei bekannte Vorgänge**\n\n- Ist das Verbrennen von Erdgas am Küchenherd exotherm oder endotherm?\n- Wie ist es beim Zerlegen von Wasser in Wasserstoff und Sauerstoff mit elektrischem Strom, das sofort aufhört, wenn man den Strom abschaltet?\n\nBegründe beide Zuordnungen kurz mit der Richtung der Energie.\n\nSchick mir deine Abgabe, wenn du fertig bist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "b4f37384-66bf-57d0-abad-bfed693e8b2d",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 11
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b4f37384-66bf-57d0-abad-bfed693e8b2d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b4f37384-66bf-57d0-abad-bfed693e8b2d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.2,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Ein Tag im Gewächshaus**\n\n**1. Einordnung:** Die Platte gibt 12 kJ direkt an den Raum ab. Für die Reaktion bleiben also 53 kJ − 12 kJ = 41 kJ. Diese 41 kJ nimmt die Reaktion auf, die Bildung des roten Farbstoffs ist also **endotherm**. Die direkte Energiequelle ist die Platte, die ihre Energie von der Sonne bekommt (Sonnenstrahlung).\n\n**2. Fehlendes Niveau:** Die Reaktion nimmt 41 kJ auf, also liegt das Produkt 41 kJ höher als das Edukt.\nEdukt = 64 kJ − 41 kJ = 23 kJ.\n- Untere Stufe: gelber Farbstoff (Edukt), 23 kJ.\n- Obere Stufe: roter Farbstoff (Produkt), 64 kJ.\n- Abstand: 64 − 23 = 41 kJ.\n\nKontrolle: 23 + 41 = 64. Das passt.\n\n**3. Nachts:** Bei der Rückreaktion geht es von rot (64 kJ) zu gelb (23 kJ). Das Produkt liegt 41 kJ tiefer, die Reaktion ist also **exotherm** und gibt 41 kJ ab.\nDavon gehen 11 kJ am Beet vorbei in den Boden. Beim Beet kommen 41 − 11 = 30 kJ an.\nDas Beet braucht 32 kJ, und 30 < 32. Die Wärme **reicht nicht**, es fehlen **2 kJ**.\n\n**B · Die Anzeige bleibt stehen**\n\nOhne Reaktion muss die Heizung 17 kJ liefern, mit Reaktion 26 kJ. Die Differenz ist 26 − 17 = 9 kJ. Die Verluste sind gleich und es gibt keine weiteren Quellen. Also nimmt die Reaktion 9 kJ auf, und die Heizung liefert genau diese 9 kJ zusätzlich.\nDer Schluss im Bericht ist **falsch**. Die Temperatur bleibt nur gleich, weil die Heizung die aufgenommene Energie ausgleicht. Die Reaktion ist **endotherm**.\nKontrolle: 17 + 9 = 26. Das stimmt.\n\n**C · Zwei bekannte Vorgänge**\n\n- **Erdgas verbrennen:** exotherm. Die Produkte (Kohlenstoffdioxid und Wasser) liegen energetisch tiefer als die Edukte, die Energie geht als Wärme und Licht an die Umgebung.\n- **Wasser mit Strom zerlegen:** endotherm. Die Produkte (Wasserstoff und Sauerstoff) liegen höher als das Wasser. Die Energie muss dauernd als elektrische Energie von außen zugeführt werden. Deshalb hört die Reaktion auf, sobald man den Strom abschaltet.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die volle Punktzahl erreicht: **12 von 12 Punkten**. Nach meiner Einschätzung ist die Prüfung „Reicht es für die Nacht?“ bestanden, und das Ergebnis ist gespeichert.\n\n**A (9 von 9 Punkten)**\n- Du hast 53 kJ − 12 kJ = 41 kJ gerechnet und die Bildung des roten Farbstoffs als endotherm eingeordnet. Die Platte hast du als direkte Energiequelle genannt.\n- Das fehlende Niveau hast du richtig rekonstruiert: gelb bei 23 kJ, rot bei 64 kJ, Abstand 41 kJ.\n- Die Rückreaktion ist exotherm. Am Beet kommen 41 − 11 = 30 kJ an, es fehlen also 2 kJ. Das stimmt mit der Musterlösung überein.\n\n**B (3 von 3 Punkten)**\nDu hast den Mehrbedarf von 26 − 17 = 9 kJ richtig gedeutet. Die Heizung gleicht die Energie aus, die die Reaktion aufnimmt. Der Schluss im Testbericht war falsch, und du hast das begründet. Dass die Temperatur gleich bleibt, hast du als richtige Beobachtung stehen lassen.\n\n**C**\nErdgasverbrennung ist exotherm. Die Wasserzerlegung ist endotherm, und dein Hinweis auf den Strom, der dauernd Energie liefert, erklärt gut, warum sie sofort aufhört, wenn man ihn abschaltet. Beides hast du mit der Richtung der Energie begründet.\n\nIm aktuellen Lernbereich ist nichts mehr offen. Möchtest du jetzt weitermachen und einen neuen Lernbereich auswählen? Oder möchtest du noch bei diesem Thema bleiben und Fragen zur Prüfung oder zur Lösung stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "b4f37384-66bf-57d0-abad-bfed693e8b2d",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "b4f37384-66bf-57d0-abad-bfed693e8b2d",
+      "expectedStateVersion": 11,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "b4f37384-66bf-57d0-abad-bfed693e8b2d",
+      "savedMastery": 1,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.6,
+    "learner": 11
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung, das hat mir geholfen. Ich habe heute noch Zeit und möchte gern mit dem nächsten Thema weitermachen und einen neuen Lernbereich auswählen.",
+   "coach": [
+    "Gern, du hast zur Auswahl diese Lernbereiche:\n\n1. **Klasse 8**\n2. **Sekundarstufe I**\n3. **Chemie** (gemeinsame Wurzel für Chemie am Gymnasium in Deutschland)\n4. **Chemie** (geplanter Lernbereich aus der Curriculum-Ansicht)\n\nKlasse 8 ist der Bereich, in dem du gerade gelernt hast. Sekundarstufe I und Chemie sind weiter gefasst. Welchen möchtest du?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 4.6,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich wähle **Klasse 8**, weil du sagst, dass das der Bereich ist, in dem ich gerade gelernt habe. Dort möchte ich mit dem nächsten Thema weitermachen.",
+   "coach": [
+    "Der Fokus steht jetzt auf **Klasse 8**. Du kannst als Nächstes eines dieser Themen wählen:\n\n1. **Energieprofile chemischer Reaktionen deuten** – das setzt das aktuelle Thema fort: Energieänderungen einordnen und Energieprofile auch für katalysierte Reaktionen zeichnen und deuten.\n2. Massenerhaltung bei Reaktionen erklären\n3. Luftzusammensetzung für Verbrennungen beschreiben\n4. Aggregatzustände mit dem Teilchenmodell beschreiben\n5. Reinstoffe und Gemische unterscheiden\n6. Löslichkeit und Sättigung aus Daten erklären\n7. Lösungen nach Arbeitsanweisung herstellen\n8. Gefahrstoffkennzeichnungen deuten\n9. Angeleitete chemische Untersuchungen sicher durchführen\n10. Chemische Daten nachvollziehbar dokumentieren\n11. Chemische Alltagsfragen und prüfbare Hypothesen formulieren\n12. Die fehlenden Etiketten im Kalkwerk (Prüfung)\n\nIch empfehle Nummer 1, weil es direkt an das anschließt, was du gerade gelernt hast. Welches Thema möchtest du?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-seki-chemistry:structure:chemistry-j8"
+      ],
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 13
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e81a4aed-9695-533e-8eb7-7a0c714346ea"
+       ],
+       "offered": 12
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 10.5,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich wähle Nummer 1: **Energieprofile chemischer Reaktionen deuten**, weil du es empfiehlst und es direkt an das anschließt, was ich gerade gelernt habe.",
+   "coach": [
+    "Dein aktives Lernziel: Energieprofile chemischer Reaktionen deuten\n\nDu wärmst dir am Lagerfeuer die Hände. Das Holz gibt beim Brennen Energie ab. Warum führt die Linie für so eine Reaktion dann erst einmal **bergauf**?\n\nDie Energieniveaus von Edukten und Produkten kennst du schon. Jetzt verbindest du sie mit einer Linie, dem **Energieprofil**. Nach rechts verfolgst du den Reaktionsweg, nach oben trägst du die Energie auf. Dazwischen liegt ein Energieberg. Der Anstieg von den Edukten bis zum Gipfel zeigt, wie viel Energie zum Start nötig ist. Das ist die **Aktivierungsenergie E_A**.\n\nEin Modell mit erfundenen Werten für eine Portion:\n- Die Höhe der Edukte ist der Nullpunkt. Die Linie beginnt links bei 0 kJ.\n- Sie steigt bis auf 50 kJ und fällt dann bis auf −90 kJ. Dort endet sie waagerecht. Das Minus heißt, dass die Produkte tiefer liegen als der Nullpunkt.\n- Die Aktivierungsenergie ist hier 50 kJ.\n- Die Energieänderung ΔE ist Endwert minus Startwert: −90 kJ − 0 kJ = −90 kJ. Das Ergebnis ist negativ, also ist die Reaktion exotherm, auch wenn es zuerst bergauf geht.\n\nEin **Katalysator** ermöglicht einen Weg über einen niedrigeren Gipfel. Eine zweite Linie startet am selben Punkt, hat den Gipfel bei 20 kJ und endet auf derselben Höhe. Gibt die Reaktion ohne Katalysator mehr Energie ab, weil der Berg höher ist? Nein. Auf beiden Wegen liegen die Produkte 90 kJ tiefer, ΔE ist gleich. Der Katalysator senkt nur die Aktivierungsenergie.\n\nJetzt bist du dran. Die Werte sind Modellwerte:\n\n**Ein Knick im Zeichenblatt:** Auf einem gefalteten Blatt fehlt die Mitte eines Energieprofils. Links stehen die Edukte bei 12 kJ, rechts die Produkte bei 46 kJ. Am Rand stehen zwei Gipfelhöhen, 78 kJ und 58 kJ. Das sind Werte für dieselbe Portion mit und ohne Katalysator.\n\n1. Zeichne beide Linien in ein beschriftetes Diagramm und ordne sie zu. Du kannst auch genau beschreiben, wie man sie zeichnet. Wie groß ist jeweils die Aktivierungsenergie?\n2. Ein Schüler misst vom höheren Gipfel bis zum Ende und hält diesen Abstand für die insgesamt abgegebene Energie. Prüfe mit einer Rechnung, ob die Reaktion insgesamt Energie abgibt oder aufnimmt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "542d88e9-4cd3-5f90-bd20-b50ab030d72a",
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 14
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "542d88e9-4cd3-5f90-bd20-b50ab030d72a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e81a4aed-9695-533e-8eb7-7a0c714346ea"
+       ],
+       "offered": 11
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "542d88e9-4cd3-5f90-bd20-b50ab030d72a",
+      "expectedStateVersion": 14,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "542d88e9-4cd3-5f90-bd20-b50ab030d72a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.6,
+    "learner": 2.3
+   }
+  }
+ ]
+}

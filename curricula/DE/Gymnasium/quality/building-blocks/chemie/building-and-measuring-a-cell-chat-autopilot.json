@@ -1,0 +1,540 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "f0c97af8-9da9-5cdc-9752-47f97da3c484",
+ "label": "building-and-measuring-a-cell",
+ "title": "Eine Zelle bauen und messen",
+ "taskId": "b12bf85d-c751-510a-a6db-11c8820e277d",
+ "contentSha256": "sha256:1fde641399e9b5b8aabdf6ee07fb93ff35d1371a81b4b8418b388bece60593ad",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "pause Eine Zelle bauen und messen: it fell at the closing task, because the goal was stored before the pause could fall"
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c2dd0a14d72997674502905de696d17c2f008a5b",
+  "backendBuild": "c2dd0a14d72997674502905de696d17c2f008a5b",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:9d437aea1b19393384e5888c2ea121e2a9a7fb4d12ad2f0c38495dd57072b4f3"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:e3a3c1dbcc209d067a80d5d73aab82b8440055f3573b737c3303ffe7a975e01f",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b0faec72df4d30711c9a04c3055946d354f0804883618df5faafa269c5d52c1d",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:c6dcaa0a2211634eef56adbf8dd06768937e910d5a0e5e148f5aac04f162dd4a"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-fdbc86c8",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "building-and-measuring-a-cell"
+  ],
+  "leftOpen": [
+   "Galvanische Leerlaufspannung praktisch messen und vergleichen"
+  ],
+  "status": "complete",
+  "turns": 5,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-w3-building-and-measuring-a-cell/autopilot/walk-autopilot-transcript-5.json",
+   "finalSha256": "sha256:3cad579c0662e217ff4731e98c33c3eb460ae0bee3389ff1410b15dec58f4a66",
+   "sha256": "sha256:2c49a1bc73214d63515554a172659a7f64851f1e932da7242229d8b855df7f7f",
+   "bytes": 27666,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 25,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "7b39fa19-fec3-575e-9324-a3226b703358",
+   "chosenBy": "backend",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "7b39fa19-fec3-575e-9324-a3226b703358",
+     "completed": true,
+     "turn": 1,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 2,
+   "conversation": 1,
+   "stoppedAtGoalId": "b12bf85d-c751-510a-a6db-11c8820e277d",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 3,
+   "newLearningSession": true,
+   "resumedAtGoalId": "b12bf85d-c751-510a-a6db-11c8820e277d",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "b12bf85d-c751-510a-a6db-11c8820e277d",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:4fe6426c0f41b6e80468e0a7dc7ea0c969fb7bd2fe01e5e54f2b3244305fe88c",
+    "rubricRevision": "sha256:8595b10fdd326ffc1ef939b3ea7693bf463ab2c3a0f76014bd39b070e145f499",
+    "fingerprint": "sha256:29eab632647bd3b71ab7c1289a071b22eec14dd704e24a0cb70c3f195712c67f",
+    "passedAt": "2026-12-25T00:05:37.193Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 3,
+   "taskCoverage": 0.983,
+   "handedInTurn": 4,
+   "evaluatedInTurn": 4,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 4,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 4,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:4fe6426c0f41b6e80468e0a7dc7ea0c969fb7bd2fe01e5e54f2b3244305fe88c",
+    "rubricRevision": "sha256:8595b10fdd326ffc1ef939b3ea7693bf463ab2c3a0f76014bd39b070e145f499",
+    "fingerprint": "sha256:29eab632647bd3b71ab7c1289a071b22eec14dd704e24a0cb70c3f195712c67f",
+    "passedAt": "2026-12-25T00:05:37.193Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "563f69ed-562f-5544-ab0c-bf0e481928d8",
+   "toTitle": "Galvanische Leerlaufspannung praktisch messen und vergleichen",
+   "to": {
+    "outside": true
+   },
+   "turn": 4,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "7b39fa19-fec3-575e-9324-a3226b703358",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 1,
+   "goalId": "b12bf85d-c751-510a-a6db-11c8820e277d",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 4,
+   "goalId": "563f69ed-562f-5544-ab0c-bf0e481928d8",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T00:03:36.198Z",
+   "endedAt": "2026-12-25T00:04:24.163Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-25T00:04:26.020Z",
+   "endedAt": "2026-12-25T00:05:46.928Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "7b39fa19-fec3-575e-9324-a3226b703358": "Leerlaufspannungen galvanischer Zellen experimentell ermitteln",
+  "b12bf85d-c751-510a-a6db-11c8820e277d": "Die Lücke im Messbuch",
+  "563f69ed-562f-5544-ab0c-bf0e481928d8": "Galvanische Leerlaufspannung praktisch messen und vergleichen"
+ },
+ "cost": {
+  "coachUsd": 0.4385,
+  "learnerUsd": 0.1074,
+  "totalUsd": 0.5459
+ },
+ "startedAt": "2026-12-25T00:03:36.198Z",
+ "finishedAt": "2026-12-25T00:05:46.928Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Leerlaufspannungen galvanischer Zellen experimentell ermitteln\n\nSchön, dass du weiterlernst! Das Ziel ist neu für mich. Ich kann nicht sehen, was du in einer früheren Sitzung schon gelöst hast. Falls du schon etwas dazu bearbeitet hast, sag mir kurz, was.\n\n**Ausgangsfrage vom Schulfest:** Du hast für eine Zelle aus Zink und Eisen \\(0{,}32\\,\\mathrm{V}\\) ausgerechnet. Das Messgerät zeigt aber weniger an. Im Fachraum baust du die Zelle unter Aufsicht und mit Schutzbrille auf. Zink steht in Zinksulfat-Lösung, Eisen in frischer Eisen(II)-sulfat-Lösung. Ein mit Kaliumnitrat-Lösung getränkter Papierstreifen verbindet die Becher. Der Spannungsmesser hat \\(10\\,\\mathrm{M\\Omega}\\) Eingangswiderstand.\n\n**Aufgabe (Zahlen aus dem Beispiel):**\nDas Gerät steht auf Gleichspannung bis \\(2\\,\\mathrm{V}\\). Du liest nach einer, zwei und drei Minuten ab: \\(+0{,}310\\,\\mathrm{V}\\), \\(+0{,}313\\,\\mathrm{V}\\) und \\(+0{,}313\\,\\mathrm{V}\\).\n\n1. Welches Kabel kommt an welches Metall, damit die Anzeige positiv ist? Begründe das kurz. Eisen hat das höhere Potenzial.\n2. Warum ist ein hochohmiges Messgerät wichtig, wenn du die Leerlaufspannung messen willst?\n3. Berechne den Mittelwert und die Spannweite der drei Werte. Gib außerdem die Abweichung vom Schildwert \\(0{,}32\\,\\mathrm{V}\\) in Volt und in Prozent an.\n4. Folgt aus der Abweichung, dass das Schild falsch ist? Nenne zwei mögliche andere Ursachen. Beschreibe, wie du eine davon allein prüfst.\n5. Was musst du im Protokoll außer den Messwerten noch festhalten?\n\nSchreib einfach deine Gedanken auf. Auch ein Teil der Aufgaben reicht für den Anfang."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7b39fa19-fec3-575e-9324-a3226b703358",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "7b39fa19-fec3-575e-9324-a3226b703358",
+      "expectedStateVersion": 8
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7b39fa19-fec3-575e-9324-a3226b703358",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.8
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Hier meine Antworten auf alle fünf Teile:\n\n**1. Polung:** Das rote Kabel (Buchse V) kommt an das Eisen, das schwarze (COM) an das Zink. Eisen hat das höhere Potenzial (E° Fe/Fe²⁺ = −0,44 V, E° Zn/Zn²⁺ = −0,76 V) und ist damit der Pluspol. Wäre es andersherum, stünde ein Minus vor dem Wert.\n\n**2. Hochohmiges Gerät:** Bei der Leerlaufspannung soll praktisch kein Strom fließen. Die Klemmenspannung ist U = U₀ − I·Rᵢ. Mit 10 MΩ ist I winzig, daher gibt es fast keinen Spannungsabfall am Innenwiderstand der Zelle. Außerdem läuft die Zellreaktion kaum ab, und die Konzentrationen ändern sich nicht. Bei einem niederohmigen Gerät wäre die Anzeige zu klein.\n\n**3. Auswertung:**\nMittelwert = (0,310 + 0,313 + 0,313) V / 3 = 0,936 V / 3 = **0,312 V**\nSpannweite = 0,313 V − 0,310 V = **0,003 V**\nAbweichung = 0,312 V − 0,32 V = **−0,008 V**, das sind 0,008/0,32 = **−2,5 %**\nKontrolle: 0,32 · 0,975 = 0,312. Das passt.\n\n**4. Schild falsch?** Nein, das folgt nicht. Das Schild gilt für Standardbedingungen (1 mol/L, 25 °C). Zwei andere Ursachen:\n- Die Konzentrationen sind nicht 1 mol/L. Nach Nernst ändert das jedes Elektrodenpotenzial, und die Spannung wird kleiner, wenn z. B. c(Fe²⁺) niedriger ist oder c(Zn²⁺) höher.\n- Die Metalloberflächen sind oxidiert oder verschmutzt. Auch Fe³⁺ in der Lösung, eine Diffusionsspannung an der Salzbrücke oder die Toleranz des Messgeräts kommen infrage.\n\nPrüfen würde ich allein die Oberfläche. Ich schleife beide Metalle mit Schmirgelpapier blank, spüle sie ab, baue neu auf und messe wieder nach 1, 2 und 3 Minuten. Ändert sich der Mittelwert deutlich, lag es an der Oberfläche. Bleibt er bei etwa 0,312 V, ist diese Ursache unwahrscheinlicher.\n\n**5. Protokoll:** Außer den Messwerten gehören hinein:\n- Datum und Raumtemperatur\n- Stoffe, Konzentrationen und Volumina der Lösungen (frisch angesetzt?)\n- Metalle und ihre Vorbehandlung\n- Aufbau mit Salzbrücke (Kaliumnitrat-Papierstreifen)\n- Messgerät, Messbereich, Eingangswiderstand und Ablesegenauigkeit\n- Polung der Kabel\n- Zeitpunkte der Ablesungen\n- Auffälligkeiten (z. B. Gasbläschen, Verfärbung)\n- Sicherheitshinweise (Schutzbrille, Aufsicht)\n- Auswertung mit Mittelwert, Spannweite und Abweichung",
+   "coach": [
+    "Die Evidenz reicht aus: Polung, Hochohmigkeit, Auswertung, Vergleich mit Begründung, eine kontrollierte Prüfung und das Protokoll sind alle selbstständig gezeigt.",
+    "Das Lernziel „Leerlaufspannungen galvanischer Zellen experimentell ermitteln“ ist nach meiner Einschätzung gemeistert und gespeichert.\n\n**Was du gezeigt hast:**\n- **Polung:** Das rote Kabel kommt ans Eisen, das schwarze ans Zink. Du hast das mit den Potenzialen begründet.\n- **Hochohmiges Gerät:** Du hast erklärt, dass fast kein Strom fließt. Deshalb gibt es kaum Spannungsabfall am Innenwiderstand und die Zellreaktion läuft kaum ab. Das ist genau das, was man für die Leerlaufspannung braucht.\n- **Auswertung:** Alle Werte stimmen. Der Mittelwert ist 0,312 V, die Spannweite 0,003 V und die Abweichung −0,008 V (−2,5 %).\n- **Vergleich mit dem Schildwert:** Du hast nicht auf ein falsches Schild geschlossen. Stattdessen hast du die Bedingungen (Konzentration, Temperatur) und Störungen (Oberfläche, Kontakt) als Ursachen genannt. Mit dem Blankschleifen hast du eine Gegenprobe geplant, bei der nur eine Größe geändert wird.\n- **Protokoll:** Deine Liste war vollständig und gut strukturiert.\n\nZum Aufbau noch ein Hinweis, den du jetzt nicht mehr beweisen musst: Die Leerlaufspannung hängt im Modell nicht von der Blechfläche ab. Die Fläche wirkt sich nur unter Last aus. Das brauchst du gleich wieder.\n\nAls Nächstes steht eine Abschlussaufgabe an: „Die Lücke im Messbuch“. Das ist eine Prüfung mit mehreren Teilen zu einer Zinn-Silber-Zelle. Du bearbeitest sie allein und gibst sie einmal komplett ab. Passt das für dich, oder möchtest du vorher noch etwas fragen oder wiederholen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "7b39fa19-fec3-575e-9324-a3226b703358",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "7b39fa19-fec3-575e-9324-a3226b703358",
+      "savedMastery": 1,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b12bf85d-c751-510a-a6db-11c8820e277d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b12bf85d-c751-510a-a6db-11c8820e277d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.4,
+    "learner": 17.5
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, danke für die Mitarbeit heute! Dein Fortschritt ist gespeichert. Wenn du das nächste Mal weitermachst, startest du bei „Die Lücke im Messbuch“. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b12bf85d-c751-510a-a6db-11c8820e277d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.4
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Die Lücke im Messbuch\n\nDas ist eine Prüfungsaufgabe. Du bearbeitest sie allein und gibst sie einmal vollständig ab. Vorher kann ich keinen Teil prüfen oder besprechen und gebe keine Hinweise. Du kannst maximal **12 Punkte** erreichen.\n\n---\n\n**Aufgabe**\n\nFür eine Ausstellung soll eine Zinn-Silber-Zelle zweimal aufgebaut werden. Im Messbuch stehen zwei Reihen. Bei beiden fehlt die Angabe zur Silberlösung. Vielleicht wurde sogar zweimal dieselbe Flasche benutzt. Du planst die Messung und wertest Beispieldaten aus. Mit Metallsalzen darfst du nur unter Aufsicht im Fachraum arbeiten. Die praktische Durchführung im Fachraum bleibt offen.\n\nDie Lehrkraft stellt saubere Bleche aus Zinn und Silber bereit. Es gibt eine frische, angesäuerte Zinn(II)-sulfat-Lösung mit 0,010 mol/L Zinn-Ionen und zwei Silbernitrat-Lösungen. Die Temperatur beträgt 22 °C. Für diesen Aufbau gelten folgende Modellwerte.\n\n| Silberlösung | Konzentration der Silber-Ionen | Vergleichswert im Leerlauf |\n| --- | --- | --- |\n| helles Etikett | 0,020 mol/L | 0,90 V |\n| dunkles Etikett | 0,0020 mol/L | 0,84 V |\n\nEin Mittelwert passt hier, wenn er höchstens 0,020 V vom jeweiligen Vergleichswert entfernt ist. Das Potenzial von Silber liegt bei beiden Lösungen höher als das von Zinn. In der Standardtabelle stehen für Ag/Ag⁺ und Sn/Sn²⁺ die Werte +0,80 V und −0,14 V.\n\n**A · Die beiden Aufbauten.**\nPlane eine Messung, die mit jeder der beiden Silberlösungen möglich ist. Du hast zwei Becher, Papier, Natriumnitrat-Lösung, Kabel und zwei Spannungsmesser. Beide haben einen Bereich bis 3 V Gleichspannung. Einer hat 20 MΩ Eingangswiderstand, der andere 3 kΩ. Ein Megaohm sind tausend Kiloohm. Beide Geräte zeigen Tausendstel Volt an.\n\n- Beschreibe einen sicheren Aufbau bis zur Messung und die Entsorgung.\n- Begründe die Verbindung zwischen den Bechern und die Gerätewahl.\n- Welche Polung erwartest du, und wie schließt du die Kabel für eine positive Anzeige an? Begründe mit den Potenzialen.\n\nBeide Aufbauten entsprechen deinem Plan. Nur die Silberlösung kann sich unterscheiden. Nach 40 s, 70 s und 100 s stehen für den ersten Aufbau nacheinander +0,879 V, +0,884 V und +0,883 V im Messbuch.\n\n- Halte für diesen Aufbau beide Lösungen, Temperatur, Gerätewahl, Messbereich, Anschlüsse und alle Werte mit Messzeiten im Protokoll fest. Lass zunächst Platz für die Konzentration der Silber-Ionen.\n- Bestimme die angenäherte Leerlaufspannung und die Spannweite dieser Reihe.\n\nBeim zweiten Aufbau liest du zu denselben Zeiten +0,850 V, +0,855 V und +0,851 V.\n\n- Ergänze das Protokoll für die zweite Reihe mit Messzeiten, Anzeigen, Mittelwert und Spannweite.\n- Welches Etikett passt zu welcher Reihe? Ergänze die Konzentrationen im Messbuch.\n- Prüfe für jede Reihe beide Möglichkeiten mit den Abweichungen in Volt und Prozent.\n- Begründe deine Wahl der Vergleichswerte im Hinblick auf die Bedingungen, für die die Standardpotenziale gelten.\n- Wie könntest du deine Zuordnung für die zweite Reihe mit einer bekannten Lösung prüfen? Sag vorher, was du dabei erwartest und warum.\n\n**B · Die Generalprobe.**\nBeim nächsten Aufbau mit dem hellen Etikett liegt der Mittelwert deutlich unter dem zulässigen Bereich. In einem erfundenen Kommentar steht: „Das passt nicht zu unserem Vergleichswert. Damit ist die Standardtabelle widerlegt. Nehmen wir ein doppelt so breites Silberblech, dann steigt die Leerlaufspannung bestimmt.\"\n\n- Prüfe die Aussage.\n- Welche Rolle spielt die Blechfläche unter Last und im Leerlauf?\n- Beschreibe eine Gegenprobe zu einer möglichen Störung. Was änderst du, was hältst du gleich, und welches Ergebnis würde deine Vermutung stützen?\n\n---\n\nDu kannst deine Antworten schriftlich oder gesprochen abgeben. Schick am besten alle Teile in einer Abgabe. Wenn du nur einen Teil schickst, frage ich nach, ob noch mehr kommt. Wenn du nicht weiterkommst, kannst du abgeben, was du hast, und es wird so bewertet. Du kannst die Prüfung auch ohne Wertung verlassen."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b12bf85d-c751-510a-a6db-11c8820e277d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "563f69ed-562f-5544-ab0c-bf0e481928d8"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b12bf85d-c751-510a-a6db-11c8820e277d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.9
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Abgabe: Die Lücke im Messbuch**\n\nDie Durchführung im Fachraum bleibt offen. Ich plane und werte nur aus.\n\n---\n\n## A · Die beiden Aufbauten\n\n**Sicherer Aufbau bis zur Messung (nur unter Aufsicht im Fachraum)**\n- Schutzbrille, Kittel und Handschuhe tragen. Silbernitrat ist ätzend, färbt die Haut schwarz und ist umweltgefährlich. Die angesäuerte Zinn(II)-sulfat-Lösung reizt.\n- Becher 1: Zinnblech in 0,010 mol/L Sn²⁺-Lösung. Becher 2: Silberblech in der Silbernitrat-Lösung.\n- Ein Papierstreifen, getränkt mit NaNO₃-Lösung, taucht als Salzbrücke in beide Becher. Die Bleche berühren ihn nicht.\n- Ich nehme das Gerät mit 20 MΩ und stelle 3 V Gleichspannung ein. Der Bereich ist der kleinste, der über 0,94 V liegt.\n- Ich messe nach 40 s, 70 s und 100 s und notiere die Temperatur (22 °C).\n\n**Entsorgung:** Alle Lösungen und das Papier kommen in den Sammelbehälter für Schwermetallabfälle (Silber, Zinn), nicht in den Abfluss. Die Bleche werden abgespült, das erste Spülwasser kommt ebenfalls in den Sammelbehälter. Danach Hände waschen.\n\n**Verbindung zwischen den Bechern:** Die Salzbrücke schließt den Stromkreis über Ionenwanderung und verhindert, dass sich die Lösungen mischen. Ohne sie gäbe es keine stabile Spannung. NaNO₃ nehme ich, weil Nitrat nicht mit Ag⁺ reagiert. Mit Chlorid würde AgCl ausfallen.\n\n**Gerätewahl:** Ich nehme das Gerät mit 20 MΩ, weil ich die Leerlaufspannung messen will, also fast ohne Strom. Das 3-kΩ-Gerät wäre eine Last. Bei etwa 0,9 V flösse rund 0,3 mA. Am Innenwiderstand von Zelle und Papierbrücke fiele Spannung ab, und die Anzeige läge unter der Leerlaufspannung. Außerdem würden sich die Konzentrationen und die Blechoberflächen verändern.\n\n**Polung:** Silber hat das höhere Potenzial (+0,80 V gegenüber −0,14 V). Silber wird reduziert (Kathode, Pluspol), Zinn wird oxidiert (Anode, Minuspol).\n- Das V-Kabel (+) kommt an das Silberblech.\n- Das COM-Kabel (−) kommt an das Zinnblech.\n- Damit ist die Anzeige positiv.\n\nDie Standardtabelle gibt 0,80 − (−0,14) = 0,94 V für Standardbedingungen.\n\n---\n\n**Protokoll Reihe 1**\n- Lösungen: Sn²⁺ 0,010 mol/L (angesäuert, frisch), Ag⁺ = (Platz frei, später ergänzen)\n- Temperatur: 22 °C\n- Gerät: 20 MΩ, Bereich 3 V DC. Anschluss: + an Ag, COM an Sn. Salzbrücke: Papier mit NaNO₃.\n\n| t / s | U / V |\n|---|---|\n| 40 | +0,879 |\n| 70 | +0,884 |\n| 100 | +0,883 |\n\nMittelwert: (0,879 + 0,884 + 0,883)/3 = 2,646/3 = **0,882 V**. Das ist die angenäherte Leerlaufspannung. Spannweite: 0,884 − 0,879 = **0,005 V**.\n\n**Protokoll Reihe 2** (gleicher Aufbau, Ag⁺ = Platz frei)\n\n| t / s | U / V |\n|---|---|\n| 40 | +0,850 |\n| 70 | +0,855 |\n| 100 | +0,851 |\n\nMittelwert: 2,556/3 = **0,852 V**. Spannweite: 0,855 − 0,850 = **0,005 V**.\n\n**Zuordnung mit Abweichungen**\n\n| Reihe | Vergleichswert | Abweichung in V | Abweichung in % | ≤ 0,020 V? |\n|---|---|---|---|---|\n| 1 (0,882 V) | hell (0,90 V) | 0,018 | 0,018/0,90 = 2,0 % | ja |\n| 1 (0,882 V) | dunkel (0,84 V) | 0,042 | 0,042/0,84 = 5,0 % | nein |\n| 2 (0,852 V) | hell (0,90 V) | 0,048 | 0,048/0,90 = 5,3 % | nein |\n| 2 (0,852 V) | dunkel (0,84 V) | 0,012 | 0,012/0,84 = 1,4 % | ja |\n\n**Ergebnis im Messbuch:**\n- Reihe 1 gehört zum hellen Etikett, **c(Ag⁺) = 0,020 mol/L**.\n- Reihe 2 gehört zum dunklen Etikett, **c(Ag⁺) = 0,0020 mol/L**.\n\nDie beiden Flaschen sind also verschieden. Auffällig ist, dass die Reihen nur 0,030 V auseinanderliegen. Bei einem Faktor 10 in c(Ag⁺) erwarte ich etwa 0,059 V. Beide Reihen liegen aber innerhalb der Toleranz.\n\n**Wahl der Vergleichswerte:** Die Standardpotenziale gelten für 1 mol/L, 25 °C und 1013 hPa. Hier sind c(Sn²⁺) = 0,010 mol/L, c(Ag⁺) = 0,020 bzw. 0,0020 mol/L und T = 22 °C. Deshalb nehme ich die Vergleichswerte aus der Aufgabe, die diese Bedingungen berücksichtigen, und nicht die 0,94 V aus der Tabelle. Die Nernst-Gleichung bestätigt die Werte:\n\nE = 0,94 V − (0,0586 V/2) · lg(c(Sn²⁺)/c(Ag⁺)²)\n\n- hell: lg(0,010/0,020²) = lg 25 = 1,40, also E ≈ 0,94 − 0,041 = 0,90 V\n- dunkel: lg(0,010/0,0020²) = lg 2500 = 3,40, also E ≈ 0,94 − 0,100 = 0,84 V\n\n**Prüfung der Zuordnung für Reihe 2:** Ich setze eine bekannte Lösung an, zum Beispiel 0,0020 mol/L AgNO₃ aus Einwaage oder einer exakten 1:10-Verdünnung der 0,020-mol/L-Lösung. Alles andere bleibt gleich: dieselbe Sn-Halbzelle, Bleche, Salzbrücke, Gerät, Zeiten, 22 °C. Ich erwarte etwa 0,84 V und einen Mittelwert innerhalb von 0,020 V um den Mittelwert aus Reihe 2 (0,852 V), weil die Nernst-Spannung nur von den Konzentrationen und der Temperatur abhängt. Wäre die Flasche in Wahrheit die helle, läge die Reihe bei etwa 0,06 V mehr. Als Kontrolle könnte ich zusätzlich die helle Lösung messen. Sie sollte rund 0,06 V höher liegen.\n\n---\n\n## B · Die Generalprobe\n\n**Prüfung der Aussage:**\n1. Ein Mittelwert, der unter dem zulässigen Bereich liegt, zeigt nur, dass etwas nicht stimmt. Er widerlegt die Standardtabelle nicht. Die Tabelle gilt für Standardbedingungen, und die Vergleichswerte sind daraus mit Nernst für die tatsächlichen Konzentrationen berechnet.\n2. Wahrscheinlicher ist eine Störung: verdünnte oder falsch etikettierte Silberlösung, oxidierte Zinn-Lösung (Sn²⁺ zu Sn⁴⁺), Chlorid im Papier oder Becher, belegte Bleche, schlechter Kontakt, falsches Gerät (3 kΩ) oder falsche Temperatur.\n3. Das doppelt so breite Blech hilft im Leerlauf nicht, denn die Leerlaufspannung hängt nicht von der Fläche ab. Sie hängt nur von den Potenzialen, also von Konzentrationen und Temperatur, ab. Die Vermutung „steigt bestimmt\" ist deshalb falsch.\n\n**Rolle der Blechfläche:**\n- Im Leerlauf (I ≈ 0): keine Wirkung auf die Spannung.\n- Unter Last: Eine größere Fläche senkt den Innenwiderstand und die Überspannung. Die Klemmenspannung sinkt dann weniger ab und der mögliche Strom ist größer. Sie bleibt aber immer unter der Leerlaufspannung.\n\n**Gegenprobe zu einer möglichen Störung** (Vermutung: die Silberlösung ist verdünnt oder falsch):\n- **Ändere ich:** nur die Silberlösung, ersetzt durch eine frisch angesetzte 0,020-mol/L-AgNO₃-Lösung.\n- **Halte ich gleich:** dieselbe Sn-Lösung, dieselben Bleche (gleich gereinigt), dieselbe Salzbrücke (neues Papier mit NaNO₃), dasselbe 20-MΩ-Gerät, Bereich, Anschlüsse, Messzeiten, 22 °C.\n- **Stützt die Vermutung:** Die frische Lösung liefert einen Mittelwert von etwa 0,90 V (± 0,020 V), während die Flaschenlösung deutlich darunter lag. Bleibt der Wert niedrig, liegt die Ursache woanders. Dann prüfe ich als Nächstes die Zinn-Lösung, die Kontakte und die Bleche.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast **12 von 12 Punkten** erreicht und die Prüfung bestanden. Nach meiner Bewertung ist „Die Lücke im Messbuch“ gemeistert, und das ist gespeichert.\n\n**Bewertung nach Kriterien**\n\n- **A1, Aufbau und Sicherheit (3/3):** Dein Aufbau misst im Leerlauf. Beide Metalle stehen in ihren Salzlösungen und sind über eine NaNO₃-Brücke verbunden. Die Bleche schließt du nicht kurz. Du wählst das 20-MΩ-Gerät und erklärst, warum das 3-kΩ-Gerät eine Last wäre. Die Polung begründest du mit den Potenzialen (Ag an +, Sn an COM). Die getrennte Entsorgung der Schwermetalle nennst du ebenfalls. Dass Chlorid AgCl ausfällen würde, ist ein guter Zusatz.\n- **A2, Protokoll und Auswertung (3/3):** Die Mittelwerte stimmen (0,882 V und 0,852 V), ebenso beide Spannweiten (0,005 V). Polung, Gerät, Bereich, Temperatur und Messzeiten stehen im Protokoll.\n- **A3, Zuordnung der Etiketten (3/3):** Deine Tabelle mit den Abweichungen in V und % ist vollständig und richtig. Reihe 1 gehört zum hellen Etikett (0,020 mol/L), Reihe 2 zum dunklen (0,0020 mol/L). Du wählst die Vergleichswerte statt der 0,94 V aus der Tabelle, weil die Standardwerte nur für 1 mol/L und 25 °C gelten. Deine Nernst-Rechnung bestätigt das. Die Kontrollmessung mit einer bekannten 0,0020-mol/L-Lösung und deine Erwartung dazu sind schlüssig.\n- **B, Prüfung der Aussage (3/3):** Du entkräftest den Schluss „Tabelle widerlegt“ richtig. Die Leerlaufspannung hängt nicht von der Blechfläche ab, unter Last senkt eine größere Fläche den Spannungsabfall. Deine Gegenprobe mit frischer Lösung ändert nur einen Faktor und hält alles andere gleich. Du sagst auch, welches Ergebnis die Vermutung stützt und was du sonst als Nächstes prüfst.\n\n**Zum Vergleich mit der Musterlösung:** Die Musterlösung vermutet bei B eine angetrocknete Salzbrücke und tauscht den Streifen aus. Du vermutest eine verdünnte Silberlösung und tauschst diese aus. Beide Wege sind gleichwertig, weil jeweils nur eine Größe geändert wird.\n\nEine Kleinigkeit zur Rechnung: Bei Faktor 10 in c(Ag⁺) erwartest du etwa 0,059 V. Nach Nernst mit zwei Elektronen und dem Quadrat der Ag⁺-Konzentration wären es etwa 0,12 V. Die Modellwerte liegen mit 0,06 V Abstand deutlich darunter, und das hast du richtig als auffällig bemerkt. Das hat keine Punkte gekostet.\n\nAls Nächstes steht im Plan **„Galvanische Leerlaufspannung praktisch messen und vergleichen“**. Das ist eine Praktikumsaufgabe, die eine tatsächlich beobachtete Durchführung im Fachraum verlangt. Soll ich damit weitermachen, oder möchtest du vorher noch Fragen zur Aufgabe oder zur Musterlösung klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "b12bf85d-c751-510a-a6db-11c8820e277d",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "b12bf85d-c751-510a-a6db-11c8820e277d",
+      "expectedStateVersion": 9,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "b12bf85d-c751-510a-a6db-11c8820e277d",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "563f69ed-562f-5544-ab0c-bf0e481928d8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "563f69ed-562f-5544-ab0c-bf0e481928d8",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 19.5,
+    "learner": 45.8
+   }
+  }
+ ]
+}

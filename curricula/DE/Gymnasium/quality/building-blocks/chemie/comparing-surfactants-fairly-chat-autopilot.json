@@ -1,0 +1,644 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "f7ab8f56-586b-5ff0-9e14-f20744f8e9df",
+ "label": "comparing-surfactants-fairly",
+ "title": "Tenside fair vergleichen",
+ "taskId": "fb408172-6393-58d2-8138-ab0b39703b7d",
+ "contentSha256": "sha256:c572c8096e97f38466aaec651287250a6a4c4c1d795ee6b0230f53d1c9408005",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "connector: turn 3: the coach mistyped the name of render_skillpilot_goal_visualization; the host refused the call, and the coach repeated it correctly in the same turn"
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c50a80e6a9f35ca29e5e25667070f50f9c06ff02",
+  "backendBuild": "c50a80e6a9f35ca29e5e25667070f50f9c06ff02",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:bcb7513fabd980b69a5003a9d9da7de0f8f7721ee73970ef0b400ff57a8f1a4a"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:e3a3c1dbcc209d067a80d5d73aab82b8440055f3573b737c3303ffe7a975e01f",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b0faec72df4d30711c9a04c3055946d354f0804883618df5faafa269c5d52c1d",
+    "scripts/config/claude-plugin-e2e.json": "sha256:b35c2bc41c76ef8b8c8cf26c8c97e66fea5d03286e0a82a679e49019e2e06284",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:c6dcaa0a2211634eef56adbf8dd06768937e910d5a0e5e148f5aac04f162dd4a"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-3ff60209",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "comparing-surfactants-fairly"
+  ],
+  "leftOpen": [
+   "Übung: Tenside – CMC, Schaum und Modellschmutz"
+  ],
+  "status": "complete",
+  "turns": 9,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-w3-comparing-surfactants-fairly/autopilot/walk-autopilot-transcript-9.json",
+   "finalSha256": "sha256:cba0c6a0b6ba8658eb589221f5037aabc6666f4967058090a8212fc75cf84077",
+   "sha256": "sha256:694bf945d388587f47e68a82c079e183683250644f38121513d8a6110960ed43",
+   "bytes": 44753,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 35,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "d742ecb0-0795-5446-a95d-9503d4618475",
+   "chosenBy": "backend",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "d742ecb0-0795-5446-a95d-9503d4618475",
+     "completed": true,
+     "turn": 6,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 2,
+   "conversation": 1,
+   "stoppedAtGoalId": "d742ecb0-0795-5446-a95d-9503d4618475",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 3,
+   "newLearningSession": true,
+   "resumedAtGoalId": "d742ecb0-0795-5446-a95d-9503d4618475",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "fb408172-6393-58d2-8138-ab0b39703b7d",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:1071b23c4808036e04bfd1d66be94818531c5dcd5a1c06ae9e4323f2d6e75f33",
+    "rubricRevision": "sha256:1db8f6998d674641179d21015b06bbc004a667ec3c2df3146f0365b5c31d4ed7",
+    "fingerprint": "sha256:d76ca69bb05926d8547ee4d0d85b284115d5fbfacdab3bd07fa1ae95e7eb4db9",
+    "passedAt": "2026-12-25T00:08:03.950636Z"
+   },
+   "earnedPoints": 20,
+   "maxPoints": 20,
+   "passingPoints": 17,
+   "presentedInTurn": 7,
+   "taskCoverage": 1,
+   "handedInTurn": 8,
+   "evaluatedInTurn": 8,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 8,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 20,
+   "savedInTurn": 8,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:1071b23c4808036e04bfd1d66be94818531c5dcd5a1c06ae9e4323f2d6e75f33",
+    "rubricRevision": "sha256:1db8f6998d674641179d21015b06bbc004a667ec3c2df3146f0365b5c31d4ed7",
+    "fingerprint": "sha256:d76ca69bb05926d8547ee4d0d85b284115d5fbfacdab3bd07fa1ae95e7eb4db9",
+    "passedAt": "2026-12-25T00:08:03.950636Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "f0ef9592-da31-59de-86a4-d2d3d7025a8b",
+   "toTitle": "Übung: Tenside – CMC, Schaum und Modellschmutz",
+   "to": {
+    "outside": true
+   },
+   "turn": 8,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "d742ecb0-0795-5446-a95d-9503d4618475",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 6,
+   "goalId": "fb408172-6393-58d2-8138-ab0b39703b7d",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 8,
+   "goalId": "f0ef9592-da31-59de-86a4-d2d3d7025a8b",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T00:04:32.405Z",
+   "endedAt": "2026-12-25T00:05:30.359Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-25T00:05:31.960Z",
+   "endedAt": "2026-12-25T00:08:12.818Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "d742ecb0-0795-5446-a95d-9503d4618475": "Tensid-Performance bewerten",
+  "fb408172-6393-58d2-8138-ab0b39703b7d": "Staub auf den Sieben",
+  "f0ef9592-da31-59de-86a4-d2d3d7025a8b": "Übung: Tenside – CMC, Schaum und Modellschmutz"
+ },
+ "cost": {
+  "coachUsd": 0.5987,
+  "learnerUsd": 0.26,
+  "totalUsd": 0.8587
+ },
+ "startedAt": "2026-12-25T00:04:32.405Z",
+ "finishedAt": "2026-12-25T00:08:12.818Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Tensid-Performance bewerten\n\nFalls du dieses Ziel schon einmal angefangen hast: Was hast du davon schon selbst gelöst? Ich kann nicht sehen, was du früher bearbeitet hast.\n\n**Einstieg:** Beim letzten fettigen Topf gibst du noch einen Spritzer Spülmittel ins Becken. Wäscht mehr Spülmittel wirklich besser?\n\nHier sind Modellwerte für ein Tensid (Hexadecyltrimethylammoniumbromid, reines Wasser, 25 °C):\n\n| Konzentration in g/L | 0,11 | 0,22 | 0,33 | 0,44 | 0,55 |\n| --- | --- | --- | --- | --- | --- |\n| Oberflächenspannung in mN/m | 51 | 41 | 36 | 36 | 36 |\n\nDie Spannung sinkt erst um 10, dann um 5 mN/m. Danach bleibt sie gleich. Die Kurve hat dort einen Knick. Lies beim ersten Punkt im flachen Stück die Konzentration ab. So schätzt du die kritische Micellbildungskonzentration (CMC). Im Beispiel sind das etwa 0,33 g/L. Der Knick kann auch schon zwischen 0,22 und 0,33 g/L liegen. Ein zusätzlicher Messwert dazwischen würde ihn eingrenzen. Ab der CMC ist die Oberfläche dicht besetzt. Weitere Teilchen bilden Micellen. Deren unpolares Inneres kann Fett einlagern.\n\nDie Aussage „Ab dem Knick ist jeder weitere Spritzer umsonst“ stimmt deshalb nicht. Bei viel Fett können mehr Micellen mehr Fett aufnehmen. Der Schaum verrät dir nicht, wie viel Fett abgeht. Seine Höhe hängt davon ab, wie viele Blasen entstehen und wie lange sie halten.\n\n**Aufgabe „Wann verschwindet das Kreuz?“:** Du kannst die Aufgabe selbst durchführen oder mit den Beispieldaten rechnen. Sie lautet so:\n\nDu untersuchst ein klares, farbloses Handspülmittel. Eine Reihe aus 7 Halbierungen geht von 10 g/L abwärts. Du misst drei Dinge:\n1. **Tropfenzahl.** Zähle dreimal je Probe die Tropfen pro 1 mL und schätze daraus die Oberflächenspannung mit σ ≈ 72 mN/m · N_W / N. Dabei ist N_W der Mittelwert für Wasser.\n2. **Schaum.** Miss die Schaumdicke nach 30 s und nach 5 min.\n3. **Schmutztragevermögen.** Trübe Kakaoprobe, Höhe über dem schwarzen Kreuz, bei der das Kreuz gerade verschwindet.\n\nDie Beispieldaten zum Rechnen:\n\n| Probe | Tropfen (3 Zählungen) |\n| --- | --- |\n| Wasser vorher / nachher | 19, 20, 21 / 20, 21, 19 |\n| Verdünnung 7 → 4 | 24, 23, 25 / 29, 31, 30 / 36, 36, 36 / 40, 41, 39 |\n| Verdünnung 3 → 1, dann Ausgangslösung | 44, 46, 45 / 45, 45, 45 / 46, 44, 45 / 45, 46, 44 |\n\n| Probe | Schaum früh | Schaum spät | Höhe über dem Kreuz |\n| --- | --- | --- | --- |\n| Wasser | 0 mm | 0 mm | 54 mm |\n| 5. Verdünnung | 21 mm | 9 mm | 31 mm |\n| 2. Verdünnung | 43 mm | 27 mm | 17 mm |\n\nBitte bearbeite diese Punkte:\n1. Notiere vor der Auswertung deine Vermutung.\n2. Berechne aus den Tropfenzahlen die Oberflächenspannungen. Prüfe dabei, ob sich die beiden Wassermittelwerte stärker unterscheiden als die Einzelwerte.\n3. Wo vermutest du einen Knick? Was sagt er bei diesem Gemisch aus? Begründe auch, wenn du keinen erkennst.\n4. Vergleiche Schaum und Sichttiefe. Bei welcher Probe bleibt vermutlich am meisten Kakao oben verteilt? Wie sicher ist dein Vergleich?\n\nWenn du etwas zuerst erklärt haben willst, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d742ecb0-0795-5446-a95d-9503d4618475",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d742ecb0-0795-5446-a95d-9503d4618475",
+      "expectedStateVersion": 8
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d742ecb0-0795-5446-a95d-9503d4618475",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.4
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich habe dieses Ziel noch nicht selbst bearbeitet und rechne mit den Beispieldaten.\n\n**1. Vermutung (vor der Auswertung)**\nDie Oberflächenspannung sinkt mit der Konzentration und wird ab einem Knick bei etwa 1 g/L flach. Schaum und Schmutztragevermögen nehmen vermutlich auch über den Knick hinaus noch zu. Am meisten Kakao bleibt dann bei der höchsten Konzentration oben.\n\n**2. Oberflächenspannung**\nWasser vorher: (19+20+21)/3 = 20. Wasser nachher: (20+21+19)/3 = 20.\nDie beiden Mittelwerte unterscheiden sich um 0, die Einzelwerte streuen um ±1. Die Mittelwerte unterscheiden sich also nicht stärker als die Einzelwerte, und es gibt keine Drift. Ich nehme N_W = 20.\nσ = 72 · 20 / N = 1440 / N\n\nDie Konzentrationen ergeben sich aus 10 g/L, jeweils halbiert. Die Ausgangslösung ist Verdünnung 0.\n\n| Probe | c in g/L | Mittel N | σ in mN/m |\n| --- | --- | --- | --- |\n| Verd. 7 | 0,078 | 24 | 60 |\n| Verd. 6 | 0,156 | 30 | 48 |\n| Verd. 5 | 0,31 | 36 | 40 |\n| Verd. 4 | 0,63 | 40 | 36 |\n| Verd. 3 | 1,25 | 45 | 32 |\n| Verd. 2 | 2,5 | 45 | 32 |\n| Verd. 1 | 5 | 45 | 32 |\n| Ausgang | 10 | 45 | 32 |\n\nProbe: 1440/45 = 32 ✓ und 1440/24 = 60 ✓.\n\n**3. Knick**\nDie Abnahme pro Halbierung beträgt 12, 8, 4, 4 und danach 0 mN/m. Der erste Punkt im flachen Stück ist Verdünnung 3 bei etwa 1,25 g/L. Der Knick liegt wahrscheinlich zwischen 0,63 und 1,25 g/L. Ein Zwischenwert bei etwa 0,9 g/L würde ihn eingrenzen.\nDie Streuung bei N = 45 ist ±1, also etwa ±2 %, das sind ±0,7 mN/m. Der Unterschied von 4 mN/m zwischen Verd. 4 und Verd. 3 ist größer und daher vermutlich echt.\nBei diesem Gemisch bedeutet der Knick nur eine ungefähre CMC. Ein Handspülmittel enthält mehrere Tenside und weitere Zusätze, und ich kenne nur die Produktkonzentration in g/L, nicht die des Tensids. Der Übergang ist eher abgerundet als scharf, deshalb ist 1,25 g/L nur eine grobe Schätzung. Ab dort ist die Oberfläche vermutlich dicht besetzt, und es bilden sich Micellen.\n\n**4. Schaum und Sichttiefe**\n\n| Probe | Schaum später / früher | Höhe über dem Kreuz |\n| --- | --- | --- |\n| Wasser | – | 54 mm |\n| 5. Verd. (0,31 g/L) | 9/21 ≈ 43 % | 31 mm |\n| 2. Verd. (2,5 g/L) | 27/43 ≈ 63 % | 17 mm |\n\nDas Kreuz verschwindet bei kleiner Höhe, wenn die Probe trüb ist, also viel Kakao verteilt bleibt. Das ist vermutlich bei der 2. Verdünnung der Fall (17 mm). Dort ist auch der Schaum am höchsten und am beständigsten.\nDer Vergleich ist nur mäßig sicher. Es gibt nur drei Proben mit je einer Messung, und die Kreuzablesung ist subjektiv. Außerdem ist Schaum kein direktes Maß für das Schmutztragevermögen. Die 5. Verdünnung liegt unter dem vermuteten Knick und verbessert die Sichttiefe trotzdem schon (54 → 31 mm). Das passt nicht ganz zur Idee, dass nur Micellen helfen. Vermutlich wirkt das Tensid auch einzeln als Netzmittel. Meine Vermutung stimmt grob. Ob mehr Spülmittel über dem Knick weiter hilft, zeigt erst eine Messung zwischen 1,25 und 10 g/L.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Deine Auswertung ist sehr gut.\n\n- **Oberflächenspannung:** Die Konzentrationen (0,078 bis 10 g/L), die Mittelwerte und σ = 1440/N stimmen alle.\n- **Wasserkontrolle:** Du hast sauber gezeigt, dass es keine Drift gibt. Die Mittelwerte vorher und nachher sind gleich, und die Einzelwerte streuen um ±1.\n- **Knick:** Deine Einordnung stimmt. Er liegt zwischen 0,63 und 1,25 g/L. Den Sprung von 4 mN/m hast du gegen die Streuung von etwa ±0,7 mN/m geprüft. Du hast auch begründet, warum das bei einem Gemisch nur eine grobe CMC ist.\n- **Schaum und Sichttiefe:** Du hast zu festen Zeiten verglichen. Dass die 5. Verdünnung die Sicht schon verbessert, obwohl sie unter dem Knick liegt, ist eine gute Beobachtung. Ebenso gut ist dein Hinweis, dass Schaum kein direktes Maß für das Schmutztragevermögen ist.\n\nNoch nicht gezeigt hast du den ersten Teil des Ziels, nämlich das **Planen eines kontrollierten Vergleichs**. Im Rohprotokoll sollen die Bedingungen und Abweichungen stehen. Die Beispieldaten haben dir das abgenommen. Deshalb speichere ich das Ziel noch nicht.\n\n**Aufgabe:** Schreibe einen kurzen Versuchsplan für deinen eigenen Durchlauf mit Handspülmittel. Er soll Folgendes enthalten:\n1. Welche Größen hältst du bei den drei Messungen (Tropfen, Schaum, Kakao) gleich, und wie stellst du das sicher?\n2. In welcher Reihenfolge misst du die Proben, und warum?\n3. Woran erkennst du im Versuch selbst einen Knick, und was würdest du tun, wenn die Kurve keinen zeigt?\n4. Was gehört in dein Rohprotokoll, damit ein anderer deine Messung nachvollziehen kann? Erfinde dazu zwei typische Abweichungen und sag, wie du sie festhältst und was sie für die Aussage bedeuten."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d742ecb0-0795-5446-a95d-9503d4618475",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.7,
+    "learner": 25.9
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir hören hier auf. Das war schon eine saubere Auswertung. Beim nächsten Mal fehlt nur noch der Versuchsplan. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d742ecb0-0795-5446-a95d-9503d4618475",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.2
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Ich habe den Namen falsch geschrieben und versuche es noch einmal mit dem richtigen.",
+    "Dein aktives Lernziel: Tensid-Performance bewerten\n\nBeim letzten fettigen Topf gibst du noch einen Spritzer Spülmittel ins Becken. Wäscht mehr Spülmittel wirklich besser? Dazu schauen wir uns an, wie du Tensidlösungen fair vergleichst.\n\nHier siehst du Modellwerte für ein Tensid (Hexadecyltrimethylammoniumbromid, 25 °C):\n\n| Konzentration (g/L) | 0,11 | 0,22 | 0,33 | 0,44 | 0,55 |\n| --- | --- | --- | --- | --- | --- |\n| Oberflächenspannung (mN/m) | 51 | 41 | 36 | 36 | 36 |\n\n**Erste Frage:** Was fällt dir an der Messreihe auf? Wo würdest du die kritische Micellbildungskonzentration (CMC) schätzen, und was bedeutet sie für die Frage, ob „mehr Spülmittel“ besser wäscht? Schreib einfach deine erste Idee auf. Wenn dir der Begriff neu ist, erkläre ich ihn dir gern mit einem Beispiel.\n\nDanach geht es um die Praxisaufgabe „Wann verschwindet das Kreuz?“. Du planst einen kontrollierten Vergleich mit Handspülmittel: Tropfenzahl, Schaum und Schmutztragevermögen von Kakao. Dazu gehören eine Vermutung vorab und ein Rohprotokoll. Wenn du die Versuche nicht selbst machen kannst, gebe ich dir Beispieldaten."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d742ecb0-0795-5446-a95d-9503d4618475",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "foreign",
+     "name": "[opaque:255054f0fedbd878]",
+     "input": {
+      "goalId": "d742ecb0-0795-5446-a95d-9503d4618475",
+      "expectedStateVersion": "8"
+     },
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d742ecb0-0795-5446-a95d-9503d4618475",
+      "expectedStateVersion": 8
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d742ecb0-0795-5446-a95d-9503d4618475",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Auffällig ist, dass die Oberflächenspannung erst stark sinkt (51 → 41 → 36 mN/m) und ab 0,33 g/L bei 36 mN/m gleich bleibt. Ich würde die CMC deshalb bei etwa 0,33 g/L schätzen, weil ab dort zusätzliches Tensid vermutlich Micellen bildet und die Oberfläche nicht mehr weiter verändert. Mehr Spülmittel wäscht also nur bis etwa zur CMC deutlich besser. Darüber bringt mehr vermutlich kaum noch etwas, außer dass mehr Micellen Fett aufnehmen könnten, aber das müsste man testen.",
+   "coach": [
+    "Das ist ein guter Anfang. Du liest die Messreihe richtig und schätzt die CMC bei etwa 0,33 g/L. Auch dein Zusatz stimmt: Mehr Tensid kann bei viel Fett noch helfen, weil mehr Micellen Fett aufnehmen können.\n\nZwei Dinge würde ich schärfen:\n- **Der Knick ist nur eine Eingrenzung.** Er kann auch schon zwischen 0,22 und 0,33 g/L liegen. Ein Zwischenwert würde das klären.\n- **Die Oberflächenspannung sagt nicht direkt, wie gut etwas wäscht.** „Bis zur CMC wäscht mehr deutlich besser, danach kaum“ ist deshalb zu stark. Wie viel Fett wirklich abgeht, zeigt erst ein Test mit Schmutz.\n\n**Nächste Aufgabe (mit den erfundenen Beispieldaten aus der Praxisaufgabe):**\n\nFür Wasser hast du vorher 19, 20, 21 und nachher 20, 21, 19 Tropfen gezählt. Für die Verdünnungen von der siebten bis zur vierten (dünn nach konzentriert) hast du je drei Zählungen:\n- 7. Verdünnung: 24, 23, 25\n- 6. Verdünnung: 29, 31, 30\n- 5. Verdünnung: 36, 36, 36\n- 4. Verdünnung: 40, 41, 39\n\nDie Verdünnungen 3, 2, 1 und die Ausgangslösung liegen bei etwa 45 Tropfen, nämlich 44 bis 46.\n\n1. Bilde die Mittelwerte. Prüfe, ob sich die beiden Wassermittelwerte stärker unterscheiden als die Einzelwerte innerhalb einer Reihe.\n2. Schätze mit σ ≈ 72 mN/m · N_W/N die Oberflächenspannungen. Wo vermutest du den Knick? Was sagt er bei diesem Spülmittelgemisch aus und was nicht? Begründe auch, wie sicher du dir bist.\n3. Zum Schaum und zum Kakao: Wasser hat 0 mm Schaum und 54 mm Höhe über dem Kreuz. Die fünfte Verdünnung hat 21 mm früh, 9 mm spät und 31 mm. Die zweite Verdünnung hat 43 mm früh, 27 mm spät und 17 mm. Bei welcher Probe bleibt vermutlich am meisten Kakao oben verteilt? Kannst du aus der Schaumhöhe auf die Waschwirkung schließen?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d742ecb0-0795-5446-a95d-9503d4618475",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.6,
+    "learner": 3.6
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Mittelwerte**\n- Wasser vorher: (19+20+21)/3 = 20. Wasser nachher: (20+21+19)/3 = 20.\n- Die beiden Wassermittelwerte unterscheiden sich um 0 Tropfen. Die Einzelwerte streuen dagegen um ±1. Der Unterschied zwischen den Reihen ist also nicht größer als die Streuung innerhalb einer Reihe. Es gibt keinen Hinweis auf eine systematische Drift, und N_W = 20 ist brauchbar.\n- Verdünnung 7: (24+23+25)/3 = 24\n- Verdünnung 6: (29+31+30)/3 = 30\n- Verdünnung 5: 36\n- Verdünnung 4: (40+41+39)/3 = 40\n- Verdünnungen 3, 2, 1 und Ausgangslösung: etwa 45 (44 bis 46)\n\n**2. Oberflächenspannung**\nσ ≈ 72 · 20/N = 1440/N\n- Wasser (N = 20): 72 mN/m\n- Verdünnung 7: 1440/24 = 60 mN/m\n- Verdünnung 6: 1440/30 = 48 mN/m\n- Verdünnung 5: 1440/36 = 40 mN/m\n- Verdünnung 4: 1440/40 = 36 mN/m\n- Verdünnungen 3, 2, 1 und Ausgangslösung: 1440/45 ≈ 32 mN/m (31,3 bis 32,7)\n\nDie Spannung fällt von 72 auf 36 mN/m und bleibt dann bei etwa 32 mN/m. Ich vermute den Knick bei Verdünnung 4 bis 3. Dort geht der steile Abfall ins Plateau über.\n\nWas der Knick aussagt: Ab etwa dieser Konzentration ist die Oberfläche mit Tensid belegt und zusätzliches Tensid bildet vermutlich Micellen. Ein Spülmittel ist aber ein Gemisch aus mehreren Tensiden und Zusätzen. Deshalb gibt es eher einen Übergangsbereich als eine scharfe CMC.\n\nWas er nicht aussagt: keinen exakten CMC-Wert in g/L, weil ich die Konzentration nicht kenne, und nicht, wie gut Fett oder Schmutz abgeht.\n\nWie sicher ich bin: nur mäßig. Die Tropfenzahlen sind ganze Zahlen mit ±1 Streuung, das sind bei N = 40 etwa ±1 mN/m. Das Plateau ist nur grob bestimmt. Außerdem nehme ich an, dass die Tropfenzahl-Methode (gleiches Volumen, gleiche Tropfengröße) hier gut genug stimmt. Mit einer Zwischenverdünnung zwischen 4 und 3 ließe sich der Knick besser eingrenzen.\n\n**3. Schaum und Kakao**\nIch gehe davon aus, dass eine kleinere Höhe bis zum Verschwinden des Kreuzes eine trübere Suspension bedeutet, also mehr verteilten Kakao. Bei Wasser sind es 54 mm, bei der 5. Verdünnung 31 mm und bei der 2. Verdünnung 17 mm. Bei der 2. Verdünnung bleibt vermutlich am meisten Kakao oben verteilt.\n\nVon der Schaumhöhe auf die Waschwirkung kann ich nicht sicher schließen. Hier gehen Schaum (43 mm statt 21 mm früh) und Kakaoverteilung zwar beide in dieselbe Richtung. Das kann aber auch nur daran liegen, dass beide mit der Konzentration steigen. Schaum hängt von Schaumbildnern und Stabilisatoren ab, und ein Tensid kann gut schäumen und trotzdem schlecht reinigen. Die Waschwirkung zeigt erst ein Test mit Schmutz. Die Schaumhöhe ist nur ein Hinweis.",
+   "coach": [
+    "Das ist sauber gerechnet, und die Begründungen stimmen. Der Wasservergleich, die Streuung von ±1 Tropfen und deine Grenzen für Schaum und Waschwirkung passen. Das Plateau beginnt bei der 3. Verdünnung. Die 4. Verdünnung (36 mN/m) liegt noch auf dem Abfall, dein „4 bis 3“ ist also genau richtig.\n\n**Eine Korrektur:** Die Konzentrationen kennst du, auch wenn nur die Masse des ganzen Gemischs zählt. Die Ausgangslösung hat 10 g/L und jede Verdünnung halbiert. Die 4. Verdünnung hat 0,63 g/L und die 3. etwa 1,25 g/L Spülmittel. Der Knick liegt also zwischen etwa 0,6 und 1,25 g/L Gemisch. Er gilt nur für dieses Produkt unter diesen Testbedingungen.\n\nFür das Lernziel fehlt mir noch der Planungsteil, den du bisher nicht selbst gemacht hast.\n\n**Aufgabe:** Du willst herausfinden, ob ein anderes klares Handspülmittel (Produkt B) „bei gleicher Dosis besser wäscht“ als das erste (Produkt A). Verwende dabei Tropfenzahl, Schaum und Kakao-Sichttiefe.\n\n1. Formuliere eine begründete Vermutung, bevor du misst.\n2. Lege fest, welche Bedingungen du gleich hältst (mindestens vier, jeweils mit Grund) und was du variierst.\n3. Sag, woran du im Messergebnis einen Knick erkennst und wie du prüfst, ob ein Unterschied echt ist und nicht nur Streuung.\n4. Skizziere dein Rohprotokoll: Welche Einzelwerte und Abweichungen hältst du fest? Eine Tabellenstruktur reicht.\n5. Nenne eine Schlussfolgerung, die du aus den Daten ziehen dürftest, und eine, die du nicht ziehen dürftest."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d742ecb0-0795-5446-a95d-9503d4618475",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.8,
+    "learner": 19.6
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "**1. Vermutung vorab**\nIch vermute, dass Produkt B bei gleicher Dosis nicht deutlich besser wäscht als A, wenn beide klare Handspülmittel mit ähnlichem Tensidgehalt sind. Begründung: Die Oberflächenspannung sinkt bei beiden bis zum Plateau auf etwa 32 bis 36 mN/m, und die Waschwirkung hängt von Tensidart, Menge und Zusätzen ab, die ich nicht kenne. Falls B mehr Tensid enthält, rechne ich mit einem früheren Knick und einer kleineren Sichttiefe bei gleicher Dosis. Das ist aber nur eine Vermutung, die die Daten prüfen sollen.\n\n**2. Bedingungen**\nGleich halte ich:\n- Dosis: gleiche Masse bzw. gleiche Tropfenzahl aus dem Gefäß, jeweils 10 g/L Ausgangslösung und dieselbe Verdünnungsreihe (Halbierung). Sonst vergleiche ich keine gleiche Dosis.\n- Wasser: gleiches Leitungswasser und gleiche Temperatur (z. B. 25 °C), weil Härte und Temperatur Oberflächenspannung und Schaum ändern.\n- Tropfenzählung: gleiche Pipette bzw. Spritze, gleiches Volumen, gleicher Winkel, gleiche Tropfgeschwindigkeit, weil sich sonst die Tropfengröße ändert.\n- Schaum: gleiches Gefäß, gleiche Menge Lösung, gleiche Schüttelzahl und Schüttelweise, gleiche Wartezeit bis zur Messung (früh und spät).\n- Kakao: gleiche Kakaomasse, gleiche Rührzeit, gleiche Wartezeit, gleiches Glas, gleiches Kreuz und gleiche Beleuchtung bei der Sichttiefe.\n- Reihenfolge: A und B abwechselnd messen und Wasser vorher und nachher, um Drift zu erkennen.\n\nVariiere: das Produkt (A oder B) und die Konzentration (Verdünnungsstufe). Alles andere bleibt gleich.\n\n**3. Knick und echter Unterschied**\nKnick: Bei der Tropfenzahl steigt N mit der Konzentration zuerst steil und bleibt dann auf einem Plateau. Ich rechne σ = 72 · N_W/N um und suche die Stelle, an der die Kurve vom Abfall ins Plateau übergeht. Bei der Sichttiefe erwarte ich einen ähnlichen Übergang, aber nicht unbedingt an derselben Stelle.\n\nEchter Unterschied: Ich messe jede Probe dreimal und bilde Mittelwerte. Wenn sich die Mittelwerte von A und B bei gleicher Verdünnung um deutlich mehr als die Streuung innerhalb der Dreierreihen unterscheiden (hier z. B. mehr als ±1 Tropfen bzw. ±1 mN/m), werte ich das als Hinweis auf einen echten Unterschied. Außerdem sollte der Unterschied bei mehreren Verdünnungen in dieselbe Richtung gehen, und ich wiederhole den Versuch an einem zweiten Tag. Die Wassermessungen vorher und nachher zeigen, ob eine Drift vorliegt.\n\n**4. Rohprotokoll (Struktur)**\n\nWasser:\n| Zeitpunkt | Tropfen 1 | Tropfen 2 | Tropfen 3 | Mittelwert |\n|---|---|---|---|---|\n| vorher | | | | |\n| nachher | | | | |\n\nPro Produkt (A und B) und pro Verdünnungsstufe (0 bis 7):\n| Produkt | Stufe | c (g/L) | N1 | N2 | N3 | Mittelwert N | σ (mN/m) | Schaum früh (mm) | Schaum spät (mm) | Sichttiefe (mm) | Bemerkung |\n|---|---|---|---|---|---|---|---|---|---|---|---|\n\nZusätzlich notiere ich Temperatur, Datum, Uhrzeit, Pipette, Gefäße und alle Auffälligkeiten (z. B. verschüttet, Luftblase, Kakao klumpt). Abweichungen halte ich ebenfalls fest, etwa ein Wert, der bei Wiederholung stark ausreißt.\n\n**5. Schlussfolgerungen**\nDie ich ziehen dürfte: \"Unter diesen Testbedingungen hat B bei gleicher Dosis (z. B. 1,25 g/L) eine kleinere Sichttiefe als A, der Unterschied ist größer als die Streuung. In diesem Kakao-Test hält B den Schmutz also besser verteilt.\" Ebenso dürfte ich sagen, bei welcher Verdünnung der Knick für A und B etwa liegt.\n\nDie ich nicht ziehen dürfte: \"B wäscht insgesamt besser\" oder \"B reinigt Fett besser\". Der Kakao-Test erfasst nur ein Schmutzmodell, und Schaum und Oberflächenspannung sagen nicht direkt, wie gut Fett oder Schmutz abgeht. Ich dürfte auch keinen exakten CMC-Wert nennen, weil es sich um ein Gemisch handelt und der Knick nur grob eingegrenzt ist.\n\nDas ist meine vollständige Abgabe zu dieser Aufgabe.",
+   "coach": [
+    "Das Lernziel „Tensid-Performance bewerten“ ist abgeschlossen und gespeichert. Das hast du allein gezeigt:\n\n- **Planung:** Du hattest eine begründete Vermutung vorab. Du hast die gleichen Bedingungen mit Gründen festgelegt (Dosis, Wasser und Temperatur, Tropfzählung, Schütteln und Wartezeit, Kakao). Und du hast Wasser vorher und nachher gemessen, um Drift zu erkennen.\n- **Rohprotokoll:** Deine Tabelle enthielt Einzelwerte, Mittelwerte, σ, Schaum, Sichttiefe und Bemerkungen zu Abweichungen.\n- **Auswertung:** Du hast σ aus den Tropfenzahlen berechnet, die Streuung gegen den Wasserunterschied geprüft und den Knick mit Unsicherheit eingegrenzt.\n- **Aussagekraft:** Du hast sauber getrennt, was Schaum, Sichttiefe und Oberflächenspannung aussagen und was sie offenlassen.\n\nAls Nächstes steht eine Prüfung an: „Staub auf den Sieben“. Sie ist ein schriftlicher Test, den du allein bearbeitest und einmal abgibst. Sie verbindet alles, was du eben geübt hast: Vergleich planen, CMC bestimmen, Schaum und Schmutztragevermögen auswerten und dein eigenes Rohprotokoll belegen.\n\nMöchtest du direkt damit weitermachen, oder bleibst du noch bei Fragen zu diesem Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d742ecb0-0795-5446-a95d-9503d4618475",
+      "expectedStateVersion": 8
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d742ecb0-0795-5446-a95d-9503d4618475",
+      "savedMastery": 1,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "fb408172-6393-58d2-8138-ab0b39703b7d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "fb408172-6393-58d2-8138-ab0b39703b7d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.5,
+    "learner": 14.1
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Staub auf den Sieben\n\nDas ist eine schriftliche Prüfung mit **höchstens 20 Punkten**. Du bearbeitest alles allein und gibst einmal ab. Vor der Abgabe kann ich keinen Teil prüfen, bestätigen oder kommentieren und gebe auch keine Hinweise. Wenn du nur einen Teil schickst, bestätige ich nur den Eingang und frage, ob noch mehr kommt. Wenn du nicht weiterkommst, kannst du abgeben, was du hast, oder die Prüfung ohne Punktzahl verlassen.\n\n---\n\n**Aufgabe**\n\nIn einem Steinbruch wird feiner Schieferstaub aus Sieben gespült. Die Teilchen sollen möglichst lange im Wasser verteilt bleiben. Zu viel Schaum stört die Pumpe. Alle Angaben zum Steinbruch sind erfundene Beispieldaten. Der Versuch mit den fertigen Staub-Wasser-Gemischen bleibt im Fachraum.\n\n**A · Zwei Tenside für die Siebe.**\nIm ersten Test schüttelt eine Gruppe eine Lösung von Tensid R kräftig. Die Lösung von Tensid S rührt sie kurz um. Für S nimmt sie wärmeres Wasser aus einer anderen Leitung. Plane einen fairen Vergleich bei gleicher Masse an reinem Tensid je Liter. Wie gewinnst du durch wiederholte Versuche getrennte Messwerte für die Schaumhöhe und den oben verteilten Staub? Begründe, welche Bedingungen du gleich hältst. Wie erkennst du, ob schon das Wasser allein die Teilchen verteilt hält?\n\nFür R hat ein Labor bei fester Temperatur die Oberflächenspannung gemessen. Die Werte sind auf ganze Einheiten gerundet. Bei zwei Proben sind die Etiketten abgefallen. Die Messwerte dieser beiden Proben sind 42 mN/m und 35 mN/m. Die Spannung nimmt in dieser Reihe mit steigender Konzentration nirgends zu.\n\n| Konzentration in g/L | 0,12 | 0,24 | 0,36 | 0,48 | 0,60 | 0,72 | 0,84 |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n| Spannung in mN/m | 58 | 49 | ? | 35 | ? | 35 | 35 |\n\nRekonstruiere aus dem Verlauf die fehlenden Zuordnungen und bestimme damit die kritische Micellbildungskonzentration von R näherungsweise. Begründe am Verlauf, wie genau du den Beginn des flachen Stücks kennst. Bei welcher Konzentration würdest du als Nächstes messen, um ihn genauer einzugrenzen? Begründe deine Wahl.\n\nDie Tabelle zeigt die Ergebnisse eines kontrollierten Vergleichs. Der Staubgehalt ist in Milligramm pro Liter (mg/L) angegeben. Zu Beginn ist der Staub gleichmäßig verteilt. Für die Entscheidung zählen die Mittelwerte.\n\n| Tensid | Schaum nach 45 s | Schaum nach 4 min | Staub zu Beginn | Staub oben nach 8 min |\n| --- | --- | --- | --- | --- |\n| R | 32 mm | 14 mm | 80 mg/L | 52 mg/L |\n| S | 26 mm | 18 mm | 80 mg/L | 68 mg/L |\n\nDie Pumpe startet nach 4 min. Dann darf höchstens die Hälfte der zuerst gemessenen Schaumhöhe übrig sein. Oben müssen nach 8 min noch mindestens drei Viertel des anfänglichen Staubgehalts vorliegen. Prüfe für beide Tenside mit Zahlen, ob sie beide Bedingungen erfüllen. Welches hätte Vorrang, wenn allein das Schmutztragevermögen zählt?\n\n**B · Öl am Sieb.**\nZwei gleiche Siebe tragen anfangs gleich viel Öl. Ein weiteres Tensid entfernt bei einfacher Dosis 63 % des Öls von einem Sieb. Die Oberflächenspannung liegt schon im flachen Bereich. Bei doppelter Dosis bleibt sie gleich, der Schaum steht doppelt so hoch. Im erfundenen Prüfbericht steht: „An der Wasseroberfläche bringt die zweite Portion kaum noch etwas. Der doppelte Schaum zeigt aber, dass jetzt doppelt so viel Öl vom Sieb abgeht.“ Was ist an dieser Vorhersage haltbar? Prüfe sie auch rechnerisch. Begründe auf Teilchenebene, was die zusätzliche Portion noch leisten kann und was die beiden Messungen offenlassen. Beschreibe eine Messung, die den tatsächlichen Unterschied zeigen würde.\n\n**C · Dein eigener Vergleich.**\nLege dein eigenes Rohprotokoll aus der Übung vor. Zeige an deinen Ansätzen und Einzelwerten, wie du die Tropfen gezählt und Schaum und Schmutztragevermögen unter vergleichbaren Bedingungen gemessen hast. Halte auch misslungene Messungen fest. Nenne eine Stelle in deinem Protokoll, an der du die Zuverlässigkeit deines Vergleichs prüfen kannst, und erläutere sie. Beispieldaten ersetzen das eigene Protokoll nicht.\n\n---\n\nSchick mir deine vollständige Abgabe, wenn du fertig bist."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fb408172-6393-58d2-8138-ab0b39703b7d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.8,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Zwei Tenside**\n\n**Fairer Vergleich:**\n- Ich setze beide Tenside mit derselben Masse an reinem Tensid je Liter an, z. B. 0,5 g/L. Dafür rechne ich bei Produkten mit Wirkstoffanteil auf reines Tensid um.\n- Gleich halte ich:\n  - Wasser: dieselbe Leitung und dieselbe Temperatur, weil Wärme und Härte Schaum und Oberflächenspannung ändern.\n  - Behandlung: gleiche Gefäße, gleiche Lösungsmenge, gleiche Schüttelzahl und -weise (z. B. 20-mal in 10 s) und für beide Tenside dieselbe Rührzeit. Die Gruppe hat R kräftig geschüttelt und S nur gerührt, das ist unfair.\n  - Staub: gleiche Staubmasse, gleiche Korngröße, gleiche Rührzeit.\n  - Zeiten: gleiche Wartezeiten (45 s, 4 min, 8 min).\n  - Ablesung: gleiche Entnahmetiefe und gleiche Ablesung.\n- Getrennte Messwerte:\n  - Schaumhöhe: Ansätze ohne Staub, Schaum mit Lineal nach 45 s und 4 min ablesen.\n  - Staub oben: eigene Ansätze mit Staub, nur gleichmäßig gerührt, nicht geschüttelt, damit Schaum die Verteilung nicht stört. Nach 8 min mit einer Pipette aus festgelegter Tiefe unter der Oberfläche eine Probe nehmen und den Staubgehalt bestimmen (Trübung oder Trockenmasse).\n- Jede Messung mache ich mindestens dreimal, bilde Mittelwerte und achte auf die Streuung. Die Reihenfolge wechsle ich ab (R, S, R, S).\n- Blindprobe: Wasser ohne Tensid mit Staub, gleich behandelt. Hält sich der Staub dort oben genauso wie mit Tensid, verteilt schon das Wasser allein. Nur der Mehrwert gegenüber der Blindprobe zählt als Tensidwirkung.\n\n**Rekonstruktion von R:** Die Spannung nimmt nirgends zu.\n- Bei 0,60 g/L muss der Wert zwischen 35 (bei 0,48) und 35 (bei 0,72) liegen, also 35 mN/m.\n- Dann bleibt für 0,36 g/L der Wert 42 mN/m. Das passt auch zwischen 49 und 35.\n\nDie Reihe lautet also 58, 49, 42, 35, 35, 35, 35.\n\n**CMC:** Der Abfall ist von 0,12 bis 0,48 g/L fast linear (−9, −7, −7). Bei 0,36 g/L (42) liegt noch keine Sättigung vor, bei 0,48 g/L (35) sicher schon. Die CMC liegt also zwischen 0,36 und 0,48 g/L, ich schätze etwa 0,48 g/L. Ob das flache Stück schon früher beginnt, weiß ich nicht. Der Beginn ist nur auf ein Intervall von 0,12 g/L bekannt, und die Werte sind auf ganze mN/m gerundet (±0,5).\n\n**Nächste Messung:** bei 0,42 g/L, der Mitte des Intervalls, denn sie halbiert die Unsicherheit. Bei etwa 35 mN/m liegt der Knick bei 0,42 g/L oder darunter, bei etwa 38 bis 39 mN/m zwischen 0,42 und 0,48 g/L.\n\n**Prüfung der Bedingungen** (Pumpe nach 4 min: Schaum höchstens die Hälfte, Staub oben nach 8 min mindestens 75 % von 80 mg/L = 60 mg/L):\n\n| | Schaum 4 min / 45 s | Bedingung ≤ 0,5 | Staub oben / Beginn | Bedingung ≥ 0,75 |\n|---|---|---|---|---|\n| R | 14/32 = 0,44 | erfüllt | 52/80 = 0,65 (52 < 60 mg/L) | nicht erfüllt |\n| S | 18/26 = 0,69 | nicht erfüllt | 68/80 = 0,85 (68 ≥ 60 mg/L) | erfüllt |\n\nKeines der beiden Tenside erfüllt beide Bedingungen. Zählt allein das Schmutztragevermögen, hat S Vorrang (68 statt 52 mg/L oben).\n\n**B · Öl am Sieb**\n\n**Haltbar:** Die Oberflächenspannung liegt schon im flachen Bereich, die Oberfläche ist also gesättigt. Dass die zweite Portion an der Wasseroberfläche kaum noch etwas bringt, stimmt.\n\n**Nicht haltbar:** Dass der doppelte Schaum doppelt so viel Öl bedeutet, ist falsch. Rechnerisch wären es 2 · 63 % = 126 %, und mehr als 100 % des Öls können nicht abgehen. Höchstens die restlichen 37 % könnten noch entfernt werden.\n\n**Teilchenebene:** Über der CMC bilden zusätzliche Tensidteilchen Micellen. Diese können Öl in ihrem Inneren aufnehmen und ablösen, auch wenn die Oberflächenspannung gleich bleibt. Die zweite Portion kann also noch etwas leisten, aber höchstens bis zu den restlichen 37 %. Der Schaumhöhe liegt dagegen die Stabilisierung von Luftblasen zugrunde, nicht die Ölmenge.\n\n**Offen:** Beide Messungen (Oberflächenspannung und Schaum) erfassen das Öl gar nicht. Wie viel mehr Öl abgeht, bleibt offen.\n\n**Messung:** Zwei gleiche Siebe tragen gleich viel Öl. Ich wiege sie vorher (m₀) und trockne sie nach dem Waschen mit einfacher bzw. doppelter Dosis unter gleichen Bedingungen (Temperatur, Zeit, Bewegung), dann wiege ich sie nachher. Der entfernte Anteil ist (m₀ − m)/(Ölmasse). Das wiederhole ich mehrfach und vergleiche die Mittelwerte mit der Streuung. Alternativ kann man das Öl aus der Waschlösung extrahieren und wiegen.\n\n**C · Mein eigenes Rohprotokoll** (zu Hause, Handspülmittel A, 10 g/L Ausgangslösung, jede Stufe halbiert, Leitungswasser 21 °C, 5-mL-Einwegspritze aus der Apotheke, immer 1 mL, gleicher Winkel, gleiches Tempo)\n\nWasser (Tropfen je 1 mL):\n\n| | N1 | N2 | N3 | Mittel |\n|---|---|---|---|---|\n| vorher | 18 | 19 | 18 | 18,33 |\n| nachher | 19 | 18 | 19 | 18,67 |\n\nN_W = 18,5. Der Unterschied vorher/nachher (0,33) ist kleiner als die Streuung von ±1 innerhalb einer Reihe, es gibt also keine Drift.\n\n| Stufe | c (g/L) | N1 | N2 | N3 | Mittel N | σ = 72·18,5/N (mN/m) |\n|---|---|---|---|---|---|---|\n| 7 | 0,08 | 23 | 24 | 23 | 23,3 | 57,2 |\n| 6 | 0,16 | 28 | 27 | 28 | 27,7 | 48,1 |\n| 5 | 0,31 | 33 | 33 | 34 | 33,3 | 40,0 |\n| 4 | 0,63 | 37 | 36 | 37 | 36,7 | 36,3 |\n| 3 | 1,25 | 40 | 41 | 40 | 40,3 | 33,0 |\n| 2 | 2,5 | 40 | 41 | 41 | 40,7 | 32,7 |\n| 1 | 5 | 41 | 40 | 41 | 40,7 | 32,7 |\n| 0 | 10 | 41 | 41 | 40 | 40,7 | 32,7 |\n\nDer Knick liegt zwischen Stufe 4 und 3, also zwischen etwa 0,6 und 1,25 g/L.\n\nSchaum und Kakao (je 1 TL Kakao in 200 mL Lösung, gleiches Glas, gleiche Rührzeit und Wartezeit, Handy-Lampe von oben, Höhe in mm bis das Kreuz verschwindet):\n\n| Probe | Schaum früh / spät (mm) | Höhe bis Kreuz weg, Einzelwerte (mm) | Mittel |\n|---|---|---|---|\n| Wasser | 0 / 0 | 52, 53, 51 | 52 |\n| Stufe 5 | 20 / 8 | 33, 31, 34 | 32,7 |\n| Stufe 3 | 34 / 19 | 24, 25, 23 | 24 |\n| Stufe 2 | 41 / 25 | 20, 19, 21 | 20 |\n\n**Misslungene Messungen:**\n- Stufe 5, Lauf 1: 31 Tropfen. Eine Luftblase in der Spritze hat den Wert verfälscht, ich habe ihn verworfen und die Messung wiederholt (33).\n- Ein Kakaoglas bei Stufe 3 ist umgekippt. Ich habe es neu angesetzt, die Wartezeit begann von vorn.\n- Bei Stufe 7 klumpte der Kakao anfangs, deshalb habe ich länger gerührt und das bei allen Gläsern so gemacht.\n\n**Zuverlässigkeit:** Eine Stelle ist der Wasservergleich vorher/nachher. Die Mittelwerte 18,33 und 18,67 unterscheiden sich um 0,33 Tropfen, weniger als die Streuung von ±1 Tropfen. Spritze und Handhabung waren also über die Messreihe stabil und N_W = 18,5 ist brauchbar. Auch die Dreierreihen streuen nur um ±1 Tropfen, das sind etwa ±1 mN/m. Das Plateau von Stufe 3 bis 0 (32,7 bis 33,0 mN/m) liegt innerhalb dieser Streuung, deshalb ist es ein echtes Plateau.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 20 von 20 Punkten, bestanden.** Nach meiner Bewertung ist „Staub auf den Sieben“ damit gemeistert, und das ist gespeichert.\n\n**Bewertung nach Teilaufgaben**\n- **A1, Versuchsplan (4/4):** Du hältst Wasser, Temperatur, Konzentration und Bewegung für beide Tenside gleich. Du misst Schaum und oben verteilten Staub getrennt und wiederholt. Die Blindprobe ohne Tensid hast du richtig begründet. Dass die Gruppe R schüttelt und S nur rührt, hast du als unfair erkannt.\n- **A2, CMC (4/4):** Du hast die Reihe richtig ergänzt (42 mN/m bei 0,36 g/L, 35 mN/m bei 0,60 g/L) und die CMC bei etwa 0,48 g/L geschätzt. Du hast gesagt, dass der Beginn des flachen Stücks nur auf ein Intervall bekannt ist. Dein nächster Messpunkt bei 0,42 g/L, der Intervallmitte, deckt sich mit der Musterlösung.\n- **A3, Grenzwerte (4/4):** R hält die Schaumgrenze ein, verfehlt aber den Staubwert (52 statt mindestens 60 mg/L). S erfüllt den Staubwert, verfehlt aber die Schaumgrenze. Beim Schmutztragevermögen allein hat S Vorrang.\n- **B, Ölprüfung (4/4):** Du hast die Oberfläche als gesättigt eingeordnet. Du hast gezeigt, dass eine Verdopplung 126 % ergäbe und deshalb unmöglich ist. Zusätzliche Micellen können noch Öl aufnehmen, und Schaum sagt nichts über die Ölmenge. Deine Wägemessung vor und nach dem Waschen passt.\n- **C, eigenes Protokoll (4/4):** Du hast Einzelwerte, σ-Berechnung und Fehlversuche (Luftblase, umgekipptes Glas, Kakaoklumpen) dokumentiert. Der Wasservergleich vorher und nachher ist eine gut begründete Zuverlässigkeitsprüfung.\n\nIm Vergleich zur Musterlösung hast du zusätzlich die Konzentrationen der Verdünnungsreihe genutzt und die Grenzen des Kakao-Modells klar benannt.\n\nAls Nächstes steht „Übung: Tenside – CMC, Schaum und Modellschmutz“ an. Das ist eine ausführliche Prüfung zur eigenen Durchführung im Labor mit freigegebenen Stoffen, Aufsicht und eigenen Messdaten. Sie umfasst drei Messkanäle und einen Wasserhärtevergleich.\n\nPasst es, damit weiterzumachen, oder möchtest du vorher noch Fragen zur Prüfung stellen oder pausieren?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "fb408172-6393-58d2-8138-ab0b39703b7d",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "fb408172-6393-58d2-8138-ab0b39703b7d",
+      "expectedStateVersion": 9,
+      "earnedPoints": 20
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "fb408172-6393-58d2-8138-ab0b39703b7d",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f0ef9592-da31-59de-86a4-d2d3d7025a8b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f0ef9592-da31-59de-86a4-d2d3d7025a8b",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 22.3,
+    "learner": 44.4
+   }
+  }
+ ]
+}

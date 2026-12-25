@@ -1,0 +1,1001 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "ff080a15-7b78-5a95-bd69-23c91822129c",
+ "label": "what-is-inside-a-black-felt-tip-pen",
+ "title": "Was im schwarzen Filzstift steckt",
+ "taskId": "3b88c3d3-421d-5d37-82ed-52649bc64d8c",
+ "contentSha256": "sha256:7d0e6e331dc9775a3cb4e48f05081ac21f7adabdb274d0bd0693fff31731ab80",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "order what-is-inside-a-black-felt-tip-pen: goals outside the block became active before its closing task: 8cab60cd-619a-5c20-8550-21a7a750aa1a"
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "067567d6a46eaba7b83519728d6a0dc8e52a883e",
+  "backendBuild": "067567d6a46eaba7b83519728d6a0dc8e52a883e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:07b17551557561cc84100f91db098593accf99d009b4eb8d3bdee508968497d4"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:e3a3c1dbcc209d067a80d5d73aab82b8440055f3573b737c3303ffe7a975e01f",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b0faec72df4d30711c9a04c3055946d354f0804883618df5faafa269c5d52c1d",
+    "scripts/config/claude-plugin-e2e.json": "sha256:937686e10d215faf73c999fa1123ae91ec199215096e5e1294bb9381ab6fa2a9",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:c6dcaa0a2211634eef56adbf8dd06768937e910d5a0e5e148f5aac04f162dd4a"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-1c921d3e",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "what-is-inside-a-black-felt-tip-pen"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 18,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-w3-what-is-inside-a-black-felt-tip-pen/manual/walk-manual-transcript-18.json",
+   "finalSha256": "sha256:96865b1a4b433f2eec0615f686fa1987d86df361d45a003e99c291007f069810",
+   "sha256": "sha256:4d2e53cf0112a473e45a76f146b8dab0f5906c5b7956b88dbf6d6f8769f59a19",
+   "bytes": 76292,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 26,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "5fdc4fb2-a23b-5949-8d6b-ad43009120dd",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 1
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "5fdc4fb2-a23b-5949-8d6b-ad43009120dd",
+     "completed": true,
+     "turn": 2,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "978a6f25-0601-5457-9211-aab206c95603",
+     "completed": true,
+     "turn": 6,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": [
+    "8cab60cd-619a-5c20-8550-21a7a750aa1a"
+   ]
+  },
+  "pause": {
+   "observed": true,
+   "turn": 4,
+   "conversation": 1,
+   "stoppedAtGoalId": "978a6f25-0601-5457-9211-aab206c95603",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 5,
+   "newLearningSession": true,
+   "resumedAtGoalId": "978a6f25-0601-5457-9211-aab206c95603",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "3b88c3d3-421d-5d37-82ed-52649bc64d8c",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:5f5d0844121c201758b7c8ace94b9f7ef041cbdcfbe9386f73ba90e89bb5e7f3",
+    "rubricRevision": "sha256:6f8a017806962a10e200b6ed54acc4f9f23e31fad649be3615eece1a4b4d96c5",
+    "fingerprint": "sha256:9d2669bf047154a2c202f6246fd8d0497ec6cf58aba17b5ce1a8a250d17ad0b8",
+    "passedAt": "2026-12-25T00:24:53.899126Z"
+   },
+   "earnedPoints": 20,
+   "maxPoints": 20,
+   "passingPoints": 17,
+   "presentedInTurn": 15,
+   "taskCoverage": 1,
+   "handedInTurn": 16,
+   "evaluatedInTurn": 16,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 16,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 20,
+   "savedInTurn": 16,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:5f5d0844121c201758b7c8ace94b9f7ef041cbdcfbe9386f73ba90e89bb5e7f3",
+    "rubricRevision": "sha256:6f8a017806962a10e200b6ed54acc4f9f23e31fad649be3615eece1a4b4d96c5",
+    "fingerprint": "sha256:9d2669bf047154a2c202f6246fd8d0497ec6cf58aba17b5ce1a8a250d17ad0b8",
+    "passedAt": "2026-12-25T00:24:53.899126Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "4cbcfc86-ae8c-5152-87cf-9dabd1a5f954",
+   "toTitle": "Planare Chromatografie mit eigenen Rohdaten praktisch abschließen",
+   "to": {
+    "outside": true
+   },
+   "turn": 17,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 1,
+   "goalId": "5fdc4fb2-a23b-5949-8d6b-ad43009120dd",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 3,
+   "goalId": "978a6f25-0601-5457-9211-aab206c95603",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 7,
+   "goalId": "8cab60cd-619a-5c20-8550-21a7a750aa1a",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 15,
+   "goalId": "3b88c3d3-421d-5d37-82ed-52649bc64d8c",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true,
+   "askedByLearner": true
+  },
+  {
+   "turn": 17,
+   "goalId": "4cbcfc86-ae8c-5152-87cf-9dabd1a5f954",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true,
+   "askedByLearner": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T00:19:38.280Z",
+   "endedAt": "2026-12-25T00:20:58.273Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-25T00:21:00.201Z",
+   "endedAt": "2026-12-25T00:25:33.165Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "5fdc4fb2-a23b-5949-8d6b-ad43009120dd": "Dünnschichtchromatographie erklären und auswerten",
+  "978a6f25-0601-5457-9211-aab206c95603": "Planare chromatografische Trennungen durchführen und auswerten",
+  "3b88c3d3-421d-5d37-82ed-52649bc64d8c": "Safran zum halben Preis",
+  "8cab60cd-619a-5c20-8550-21a7a750aa1a": "Prüfung: Dünnschichtchromatographie erklären und Rf-Daten deuten",
+  "4cbcfc86-ae8c-5152-87cf-9dabd1a5f954": "Planare Chromatografie mit eigenen Rohdaten praktisch abschließen"
+ },
+ "cost": {
+  "coachUsd": 0.9947,
+  "learnerUsd": 0.3623,
+  "totalUsd": 1.357
+ },
+ "startedAt": "2026-12-25T00:19:38.280Z",
+ "finishedAt": "2026-12-25T00:25:33.165Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Hallo! Dein Lernkontext ist geladen: Chemie, Leistungskurs, Gymnasiale Oberstufe.\n\nKein Lernplan eingerichtet. Einen Lernplan richtest du auf skillpilot.com unter „Kurse planen“ ein.\n\nZurzeit ist noch kein Lernziel aktiv. Du kannst mit einem dieser beiden Ziele starten:\n\n1. **Dünnschichtchromatographie erklären und auswerten**: Du erklärst das Trennprinzip mit den Wechselwirkungen von stationärer und mobiler Phase. Du ermittelst Rf-Werte aus gegebenen Laufstrecken. Außerdem begründest du Stoffvergleiche unter gleichen Bedingungen und deren Grenzen.\n2. **Planare chromatografische Trennungen durchführen und auswerten**: Du wählst stationäre Phase und Laufmittel begründet aus. Du dokumentierst Startlinie, Laufmittelfront und Rohdaten. Dann vergleichst du Chromatogramme und Rf-Werte mit Referenzen und ordnest Gemischbestandteile vorläufig zu.\n\nWelches möchtest du angehen? Wenn du ohne Vorwissen einsteigen willst, passt Nr. 1 als Grundlage gut."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "5fdc4fb2-a23b-5949-8d6b-ad43009120dd"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.2
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Dünnschichtchromatographie erklären und auswerten\n\n**Die Ausgangsfrage:** Im Herbst wird das grüne Blatt gelb. Entsteht das Gelb erst jetzt, oder steckt es schon im Sommer im Blatt? Um das zu klären, trennt man die Blattfarbstoffe mit Dünnschichtchromatographie.\n\n**Das Prinzip:**\n- Ein Tropfen Blattextrakt sitzt auf der Startlinie einer Kieselgelplatte. Das ist die **stationäre Phase**. Sie hat viele polare OH-Gruppen und bewegt sich nicht.\n- Das Laufmittel (Benzin mit etwas Propanon) saugt sich nach oben. Das ist die **mobile Phase**.\n- Jedes Molekül wechselt ständig zwischen „an der Schicht haftend“ und „im Laufmittel gelöst“. Es kommt nur voran, solange es gelöst ist.\n- **Carotin** (C₄₀H₅₆) ist rein Kohlenwasserstoff wie das Benzin. Es löst sich gut und haftet kaum am Kieselgel, also wandert es weit.\n- **Lutein** (C₄₀H₅₆O₂) ist fast gleich gebaut, hat aber zwei OH-Gruppen. Sie bilden Wasserstoffbrücken zum Kieselgel, also bleibt es zurück. Die Masse spielt dabei keine Rolle.\n\n**Der Rf-Wert:** Rf = Strecke Startlinie bis Fleckmitte ÷ Strecke Startlinie bis Front. Im Modelllauf liegt die Front bei 7,5 cm, Carotin bei 6,9 cm und Lutein bei 2,4 cm:\n\n6,9 / 7,5 = 0,92  und  2,4 / 7,5 = 0,32\n\nDas gelbe Herbstblatt zeigt gelbe Flecken bei 0,92 und 0,32. Das Gelb war also *wahrscheinlich* schon im Sommer da, nur vom Grün verdeckt.\n\n**Warum nur „wahrscheinlich“?**\n- Gleicher Rf-Wert heißt nicht automatisch gleicher Stoff, denn zwei Stoffe können zufällig gleich weit laufen. Sicher ist nur die Gegenrichtung: Was auf derselben Platte verschieden weit läuft, ist verschieden.\n- Ein zweiter Lauf mit anderem Laufmittel hilft. Trennen sich die Flecken dort, waren es zwei Stoffe.\n- Ein Rf-Wert gilt nur für diese Schicht, dieses Laufmittel und diese Temperatur. Mit mehr Propanon käme Lutein weiter, weil Propanon selbst OH-Gruppen am Kieselgel besetzt. Vergleiche deshalb nur Proben von derselben Platte.\n\n**Jetzt bist du dran:** Steckt Koffein im Kakao? Ein Labor tupft vier Proben auf dieselbe Kieselgelplatte: reines Koffein, reines Theobromin, Kakaoextrakt und Kaffeeextrakt. Das Laufmittel ist mäßig polar. Unter UV-Licht erscheinen die Stoffe als dunkle Flecken. Die Front kam 7,0 cm weit (Modellwerte ab der Startlinie).\n\n| Probe | Flecken |\n| --- | --- |\n| Koffein | 3,9 cm |\n| Theobromin | 2,5 cm |\n| Kakao | 2,5 cm kräftig, 3,9 cm schwach |\n| Kaffee | 3,9 cm kräftig |\n\n1. Berechne die Rf-Werte. Was steckt vermutlich im Kakao?\n2. Beide Moleküle sind fast gleich gebaut. Im Koffein trägt ein Stickstoffatom eine CH₃-Gruppe, im Theobromin ein Wasserstoffatom. Erkläre damit, warum Theobromin zurückbleibt.\n3. Auf einer zweiten Platte läuft entkoffeinierter Kaffee und zeigt keinen Fleck. Paul sagt: „Also null Koffein.“ In einem Buch findet er für Koffein den Wert 0,31 und meint: „Dann war das im normalen Kaffee gar kein Koffein.“ Was hältst du von beiden Schlüssen?\n\nSchreib mir gern deine Gedanken. Wenn du bei einem Teil unsicher bist, erkläre ich ihn dir."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "5fdc4fb2-a23b-5949-8d6b-ad43009120dd",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 10
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5fdc4fb2-a23b-5949-8d6b-ad43009120dd",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "978a6f25-0601-5457-9211-aab206c95603"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "5fdc4fb2-a23b-5949-8d6b-ad43009120dd",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5fdc4fb2-a23b-5949-8d6b-ad43009120dd",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 20,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Rf-Werte**\nFront = 7,0 cm.\n- Koffein: 3,9 / 7,0 = 0,557, also etwa 0,56\n- Theobromin: 2,5 / 7,0 = 0,357, also etwa 0,36\n- Kakao: 2,5 / 7,0 = 0,36 (kräftig) und 3,9 / 7,0 = 0,56 (schwach)\n- Kaffee: 3,9 / 7,0 = 0,56 (kräftig)\n\nIm Kakao steckt vermutlich viel Theobromin und wenig Koffein. Das ist aber nur \"vermutlich\", weil gleicher Rf auf derselben Platte noch kein Beweis für denselben Stoff ist.\n\n**2. Warum bleibt Theobromin zurück?**\nIm Theobromin trägt ein Stickstoffatom ein H-Atom (N-H). Dieses H kann eine Wasserstoffbrücke zu den polaren OH-Gruppen des Kieselgels bilden. Im Koffein sitzt dort eine CH₃-Gruppe, die keine Wasserstoffbrücke als Donator bilden kann. Das Koffein haftet also weniger am Kieselgel, ist mehr im mäßig polaren Laufmittel gelöst und wandert weiter. Theobromin haftet stärker, ist weniger Zeit gelöst und kommt weniger weit. Die Masse ist dabei nicht entscheidend.\n\n**3. Pauls Schlüsse**\n- \"Also null Koffein\": Das stimmt so nicht. Kein sichtbarer Fleck heißt nur, dass die Menge unter der Nachweisgrenze dieser Methode liegt (Menge zu klein für die UV-Auslöschung). Es kann noch Restkoffein drin sein. Man könnte mehr Extrakt auftragen oder aufkonzentrieren und es nochmal versuchen. \"Nicht nachgewiesen\" ist nicht dasselbe wie \"nicht vorhanden\".\n- \"Buchwert 0,31, also kein Koffein\": Das ist auch falsch. Der Rf-Wert hängt von Schicht, Laufmittel und Temperatur ab. Ein Buchwert gilt nur unter den Bedingungen im Buch, deshalb ist er mit unserer Platte nicht vergleichbar. Entscheidend ist der Vergleich mit reinem Koffein auf derselben Platte. Dort lief der Kaffeefleck genauso weit wie Koffein (0,56), das spricht für Koffein. Ein Beweis ist es noch nicht, dafür bräuchte man z. B. ein zweites Laufmittel.",
+   "coach": [
+    "Sehr gut gemacht. Nach meiner Einschätzung ist das Lernziel „Dünnschichtchromatographie erklären und auswerten“ damit gemeistert und gespeichert.\n\n**Das hast du selbstständig gezeigt:**\n- **Rf-Werte:** Deine Werte 0,56 und 0,36 stimmen, und du hast die Proben richtig zugeordnet. Im Kakao steckt vermutlich viel Theobromin und wenig Koffein. Dass du dabei „vermutlich“ geschrieben hast, war genau richtig.\n- **Trennprinzip:** Das N‑H im Theobromin kann Wasserstoffbrücken zum Kieselgel bilden, die CH₃-Gruppe im Koffein nicht. Deshalb haftet Theobromin länger an der Schicht, ist weniger Zeit gelöst und bleibt zurück. Dass die Masse keine Rolle spielt, hast du auch genannt.\n- **Grenzen der Methode:**\n  - „Kein Fleck“ heißt nur „unter der Nachweisgrenze“, nicht „null Koffein“.\n  - Ein Buchwert ist nicht mit deiner Platte vergleichbar, weil Rf von Schicht, Laufmittel und Temperatur abhängt. Entscheidend ist der Vergleich auf derselben Platte.\n  - Dazu kam der Hinweis auf ein zweites Laufmittel als Absicherung.\n\nAls nächstes steht „Planare chromatografische Trennungen durchführen und auswerten“ an. Dort wählst du Phase und Laufmittel selbst aus und dokumentierst eigene Rohdaten. Es gibt auch die Prüfung „Dünnschichtchromatographie erklären und Rf-Daten deuten“.\n\nMöchtest du weitermachen, oder bleiben wir noch kurz beim Thema und du hast Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "5fdc4fb2-a23b-5949-8d6b-ad43009120dd",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "5fdc4fb2-a23b-5949-8d6b-ad43009120dd",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "978a6f25-0601-5457-9211-aab206c95603"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.5,
+    "learner": 7.4
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Planare chromatografische Trennungen durchführen und auswerten\n\n**Die Frage:** Ein Wassertropfen fällt auf einen schwarzen Filzstiftstrich, und am Rand wird es blau und rosa. Woraus besteht schwarze Tinte? Das kannst du zu Hause mit Papier und Wasser trennen.\n\n**Aufbau:**\n- **Stationäre Phase:** Papier besteht aus Cellulose, deren Ketten viele OH-Gruppen tragen. Daran haften Farbstoffe verschieden fest.\n- **Laufmittel:** Wasser steigt zwischen den Fasern hoch. Es passt, weil sich die Farbstoffe auswaschbarer Stifte darin lösen. Eine Folie wäre ungeeignet, denn sie saugt nichts hoch.\n- **Startlinie:** Zieh sie mit Bleistift, 2 cm über dem unteren Rand. Tinte würde selbst mitlaufen. Setz Punkte darauf: den schwarzen Stift und daneben bunte Vergleichsstifte aus derselben Packung.\n- **Wasserstand:** Er muss unter der Startlinie liegen. Sonst lösen sich die Punkte im Glas auf, statt zu wandern.\n- **Durchführung:** Deck das Glas ab, damit das Papier nicht austrocknet. Nimm das Papier heraus, bevor das Wasser oben ankommt, und markiere sofort die Front.\n\n**Auswertung:**\n- Gemessen wird ab der Startlinie. Beispiel: Front 6,8 cm, roter Fleck 2,6 cm, also Rf = 2,6 : 6,8 = 0,38.\n- Wer ab dem Papierrand misst, rechnet 4,6 : 8,8 = 0,52 und ordnet falsch zu.\n- Der rote Stift daneben kommt ebenfalls auf 0,38. Im Schwarz kann also derselbe rote Farbstoff stecken. Ein Beweis ist das nicht, denn ein anderer Farbstoff könnte zufällig gleich weit wandern.\n\n**Laufmittel prüfen:** Ein Vorversuch zeigt, ob es taugt.\n- Läuft alles mit der Front, haften die Farben zu wenig.\n- Bleibt alles am Start, lösen sie sich zu schlecht.\n- Richtig ist es, wenn kleine Flecken getrennt dazwischen liegen.\n- Probier auch Wasser mit etwas Kochsalz. Dessen Ionen binden Wassermoleküle, manche Farbstoffe lösen sich dann schlechter und bleiben weiter zurück.\n\n**Die Antwort:** Schwarze Tinte ist meist ein Gemisch, oft aus Gelb, Rot oder Violett und Blau. Jeder Farbstoff verschluckt einen Teil des Lichts, zusammen fast das ganze. Bleibt etwas Schwarzes am Start liegen, ist es unlöslich, zum Beispiel Ruß.\n\n---\n\n**Aufgabe: Zwei schwarze Stifte im Vergleich**\n\n*Material:* zwei schwarze, auswaschbare Filzstifte verschiedener Hersteller und zwei bunte Stifte aus einer der Packungen. Dazu brauchst du große Kaffeefilter oder Löschpapier, zwei Gläser höher als 10 cm, zwei Untertassen zum Abdecken, Bleistift, Lineal, Büroklammern und Kochsalz. Wasserfeste Stifte, Alkohol und andere Lösemittel lässt du weg.\n\n*Durchführung:*\n1. Schneide zwei Rechtecke aus demselben Papier, 8 cm breit und 10 cm hoch. Zieh 2 cm über dem unteren Rand die Startlinie.\n2. Setz vier kleine Punkte im Abstand von 2 cm darauf: Schwarz 1, Schwarz 2 und die beiden bunten. Lass sie trocknen und tupf noch zweimal nach.\n3. Roll jedes Papier zu einer Röhre und klammere es nur oben zusammen, sodass sich die Ränder unten nicht berühren.\n4. In Glas 1 kommt 1 cm hoch Wasser. In Glas 2 kommt gleich hoch Salzwasser (ein gestrichener Teelöffel Kochsalz in 200 mL Wasser).\n5. Stell die Röhren hinein und deck ab. Steht die Front etwa 6 cm über der Startlinie, nimm das Papier heraus und markiere sie sofort. Das dauert je nach Papier etwa 10 bis 30 Minuten.\n6. Miss nach dem Trocknen. Das Papier kommt in den Restmüll, das Wasser in den Ausguss.\n\n*Rohprotokoll:* Schreib Papier, Laufmittel, Dauer, Front und für jeden Punkt Farbe und Strecke jedes Flecks auf. Auch was misslingt, gehört hinein.\n\n*Fragen:*\n1. Welches Laufmittel trennt besser? Begründe es mit deinen Flecken und berechne damit die Rf-Werte.\n2. Bestehen beide Schwarz aus denselben Farben? Welche Farbe darin könnte dieselbe sein wie in einem bunten Stift, welche ist es sicher nicht?\n3. Warum bleibt auch die beste Übereinstimmung nur ein Hinweis?\n\n*Falls du den Versuch nicht machen kannst:* Im Wasser liefen alle Farben als ein Streifen mit der Front. Im Salzwasser kam die Front 6,6 cm weit.\n\n| Punkt | Flecken im Salzwasser |\n| --- | --- |\n| Schwarz 1 | rot 2,3 cm, gelb 3,7 cm, blau 5,9 cm |\n| Schwarz 2 | violett 1,2 cm, gelb 3,7 cm, blau 5,9 cm |\n| Gelb | gelb 3,0 cm |\n| Blau | blau 5,9 cm |\n\nMit diesen Daten beantwortest du die Fragen. Die eigene Durchführung bleibt dann offen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "978a6f25-0601-5457-9211-aab206c95603",
+      "expectedStateVersion": 11
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 12
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "978a6f25-0601-5457-9211-aab206c95603",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "8cab60cd-619a-5c20-8550-21a7a750aa1a"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "978a6f25-0601-5457-9211-aab206c95603",
+      "expectedStateVersion": 12
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "978a6f25-0601-5457-9211-aab206c95603",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 22.7,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, bis zum nächsten Mal. Du hast heute das Ziel „Dünnschichtchromatographie erklären und auswerten“ gemeistert. Das Ziel mit den Filzstiften ist noch offen. Wenn du weitermachst, starte einfach eine neue Lernsitzung auf skillpilot.com. Bis dahin!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "978a6f25-0601-5457-9211-aab206c95603",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.3
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Planare chromatografische Trennungen durchführen und auswerten\n\nSchön, dass du weitermachst. Das Ziel ist der Versuch mit dem schwarzen Filzstift. Aus welchen Farben besteht schwarze Tinte, und wie weit sind wir dem auf die Spur gekommen?\n\n**Kurz zur Idee:** Das Papier (Cellulose mit vielen OH-Gruppen) ist die stationäre Phase. Wasser steigt als Laufmittel hoch. Jeder Farbstoff haftet unterschiedlich fest am Papier und löst sich unterschiedlich gut im Wasser. Deshalb wandern die Farbstoffe verschieden weit. Der R_f-Wert ist die Strecke des Flecks geteilt durch die Strecke der Front, beide ab der **Startlinie** gemessen.\n\n**Aufgabe: Zwei schwarze Stifte im Vergleich**\n\nDu brauchst zwei schwarze, auswaschbare Filzstifte von verschiedenen Herstellern und zwei bunte Stifte aus einer der beiden Packungen. Dazu kommen Kaffeefilter oder Löschpapier, zwei hohe Gläser (über 10 cm), zwei Untertassen zum Abdecken, Bleistift, Lineal, Büroklammern und Kochsalz. Wasserfeste Stifte und Lösemittel lässt du weg.\n\n1. Schneide zwei Papierrechtecke, 8 cm breit und 10 cm hoch. Zieh mit Bleistift 2 cm über dem unteren Rand die Startlinie.\n2. Setz vier kleine Punkte im Abstand von 2 cm auf die Linie: Schwarz 1, Schwarz 2 und die beiden bunten. Lass sie trocknen und tupf noch zweimal nach.\n3. Roll jedes Papier zu einer Röhre und klammere sie nur oben zusammen. Die Ränder dürfen sich unten nicht berühren.\n4. Glas 1 bekommt 1 cm hoch Wasser. Glas 2 bekommt gleich hoch Salzwasser (ein gestrichener Teelöffel Kochsalz in 200 mL Wasser). Das Wasser muss tiefer stehen als die Startlinie.\n5. Stell die Röhren hinein und deck die Gläser ab. Wenn die Front etwa 6 cm über der Startlinie steht (je nach Papier nach 10 bis 30 Minuten), nimmst du das Papier heraus und markierst die Front sofort.\n6. Miss nach dem Trocknen. Das Papier kommt in den Restmüll, das Wasser in den Ausguss.\n\n**Deine Abgabe:**\n- Ein Rohprotokoll mit Papier, Laufmittel, Dauer, Front und für jeden Punkt Farbe und Strecke jedes Flecks. Was misslingt, gehört auch hinein.\n- Welches Laufmittel trennt besser? Begründe es mit deinen Flecken und berechne die R_f-Werte.\n- Bestehen beide Schwarz aus denselben Farben? Welche Farbe könnte dieselbe sein wie in einem bunten Stift, und welche ist es sicher nicht?\n- Warum bleibt auch die beste Übereinstimmung nur ein Hinweis?\n\n**Falls du den Versuch nicht machen kannst:** Nimm diese Beispieldaten. Im Wasser liefen alle Farben als ein Streifen mit der Front. Im Salzwasser kam die Front 6,6 cm weit.\n\n| Punkt | Flecken im Salzwasser |\n| --- | --- |\n| Schwarz 1 | rot 2,3 cm, gelb 3,7 cm, blau 5,9 cm |\n| Schwarz 2 | violett 1,2 cm, gelb 3,7 cm, blau 5,9 cm |\n| Gelb | gelb 3,0 cm |\n| Blau | blau 5,9 cm |\n\nMit diesen Daten beantwortest du die Fragen. Die eigene Durchführung bleibt dann offen.\n\nFalls du an diesem Ziel schon früher gearbeitet hast, sag mir kurz, was du davon schon allein gelöst hast. Dann passe ich die Aufgabe an."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "978a6f25-0601-5457-9211-aab206c95603",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "8cab60cd-619a-5c20-8550-21a7a750aa1a"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "978a6f25-0601-5457-9211-aab206c95603",
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "978a6f25-0601-5457-9211-aab206c95603",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.5
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Frühere Arbeit an diesem Ziel: Ich habe bisher nichts dazu allein gelöst, das ist mein erster Versuch. Den Versuch habe ich zu Hause mit Kaffeefiltern gemacht.\n\n**Rohprotokoll**\n- Papier: Kaffeefilter, 8 cm × 10 cm, Startlinie mit Bleistift bei 2 cm. Stifte: Schwarz 1 und Schwarz 2 (zwei Hersteller, auswaschbar), dazu ein gelber und ein blauer Stift aus der Packung von Schwarz 1.\n- Glas 1: Wasser, 1 cm hoch. Dauer 18 min, Front 6,0 cm über der Startlinie.\n- Glas 2: Salzwasser (1 gestrichener TL in 200 mL), 1 cm hoch. Dauer 22 min, Front 6,2 cm über der Startlinie.\n- Was schiefging: Beim ersten Anlauf berührten sich die Papierränder unten. Dort lief die Front schief, also habe ich neu gerollt. Im Salzwasser war die Front trotzdem leicht schief, etwa 0,3 cm Unterschied. Ich habe in der Mitte der Fleckenbahn gemessen. Die Messung ist auf etwa ±0,1 cm genau.\n\nMesswerte Wasser (Front 6,0 cm):\n- Schwarz 1 und Schwarz 2: ein grauer, bläulicher Streifen, der von etwa 4,5 cm bis zur Front reichte. Keine saubere Trennung.\n- Gelb: Fleck bei 5,9 cm. Blau: Fleck bei 6,0 cm.\n\nMesswerte Salzwasser (Front 6,2 cm):\n\n| Punkt | Flecken |\n| --- | --- |\n| Schwarz 1 | rot 2,1 cm, gelb 3,5 cm, blau 5,6 cm |\n| Schwarz 2 | violett 1,2 cm, gelb 3,4 cm, blau 5,6 cm |\n| Gelb | gelb 3,3 cm |\n| Blau | blau 5,6 cm |\n\n**Welches Laufmittel trennt besser?**\nDas Salzwasser trennt besser. Dort bilden sich getrennte Flecken mit unterschiedlichen Strecken. Im Wasser wandern alle Farbstoffe fast mit der Front mit (R_f ≈ 1), und es entsteht nur ein Streifen. Vermutlich löst Wasser die Farbstoffe so gut, dass sie kaum am Papier haften. Im Salzwasser bleiben sie unterschiedlich stark am Papier hängen.\n\nR_f = Strecke des Flecks / Strecke der Front, mit Front 6,2 cm:\n- Schwarz 1: rot 2,1/6,2 = 0,34; gelb 3,5/6,2 = 0,56; blau 5,6/6,2 = 0,90\n- Schwarz 2: violett 1,2/6,2 = 0,19; gelb 3,4/6,2 = 0,55; blau 5,6/6,2 = 0,90\n- Gelber Stift: 3,3/6,2 = 0,53\n- Blauer Stift: 5,6/6,2 = 0,90\n\n**Gleiche Farben in beiden Schwarz?**\nNein, nicht ganz. Beide enthalten einen gelben und einen blauen Anteil mit fast gleichem R_f (0,55 bis 0,56 und 0,90). Schwarz 1 hat zusätzlich Rot (R_f 0,34), Schwarz 2 dagegen Violett (R_f 0,19). Rot und Violett sind sicher nicht dieselbe Farbe, weil Farbe und R_f deutlich abweichen. Außerdem tauchen beide in keinem der beiden bunten Stifte auf. Gelb und Blau könnten dieselben sein wie im gelben und im blauen Stift. Der R_f stimmt mit 0,53 bis 0,56 beim Gelb und mit 0,90 beim Blau überein, und die Farben passen.\n\n**Warum bleibt es nur ein Hinweis?**\n- Ein gleicher R_f im selben Laufmittel kann auch bei zwei verschiedenen Stoffen zufällig vorkommen.\n- Die Farbe ist nur ähnlich, kein Beweis für denselben Stoff.\n- Der R_f hängt von Papier, Laufmittel, Sättigung des Glases und Front ab. Dazu kommt meine Messunsicherheit von etwa ±0,1 cm bei schiefer Front.\n- Ich habe nur ein brauchbares Laufmittel verwendet. Mit einem zweiten Laufmittel oder einer Vergleichssubstanz auf demselben Papier wäre der Hinweis sicherer.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Das Lernziel „Planare chromatografische Trennungen durchführen und auswerten“ ist nach meiner Einschätzung gemeistert und gespeichert.\n\nDu hast alles selbstständig gezeigt:\n- **Durchführung und Protokoll:** Du hast zwei eigene Läufe gemacht. Das Rohprotokoll enthält Startlinie, Front und alle Strecken, auch das Misslungene (die sich berührenden Ränder, die schiefe Front) und die Messunsicherheit von ±0,1 cm.\n- **Laufmittel:** Du hast Salzwasser als das bessere Laufmittel mit deinen Flecken begründet. Im Wasser liefen alle Farben mit der Front mit (R_f ≈ 1), im Salzwasser ergaben sich getrennte Flecken.\n- **R_f-Werte:** Du hast sie richtig ab der Startlinie berechnet und dabei Front und Fleck konsistent gemessen.\n- **Zuordnung:** Gelb und Blau in den schwarzen Stiften könnten dieselben sein wie in den bunten Stiften, weil R_f und Farbe passen. Rot und Violett sind sicher nicht dieselbe Farbe und kommen in keinem bunten Stift vor.\n- **Grenzen:** Du hast sauber begründet, warum ein gleicher R_f nur ein Hinweis ist. Das liegt an möglichem Zufall, nur ähnlicher Farbe und den Bedingungen. Dein Vorschlag, ein zweites Laufmittel oder eine Vergleichssubstanz auf demselben Papier zu nutzen, ist genau der richtige nächste Schritt.\n\nWie geht es weiter? Im Curriculum liegen als Nächstes mehrere Prüfungen zur Chromatografie bereit, zum Beispiel „Prüfung: Dünnschichtchromatographie erklären und Rf-Daten deuten“. Sollen wir damit weitermachen, oder möchtest du noch bei Fragen zum Versuch bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "978a6f25-0601-5457-9211-aab206c95603",
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "978a6f25-0601-5457-9211-aab206c95603",
+      "savedMastery": 1,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "3b88c3d3-421d-5d37-82ed-52649bc64d8c"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.8,
+    "learner": 22.3
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Prüfung: Dünnschichtchromatographie erklären und Rf-Daten deuten\n\nDas ist eine Prüfung wie eine schriftliche Klausur. Du bearbeitest alle Teile allein und gibst einmal komplett ab. Vorher kann ich nichts prüfen, bestätigen oder andeuten. Wenn du nur einen Teil schickst, bestätige ich nur den Eingang und frage, ob noch etwas folgt. Du kannst jederzeit abgeben, was du hast, oder die Prüfung ohne Punkte verlassen. Du kannst höchstens **6 Punkte** erreichen. Erklärungen kannst du schriftlich oder gesprochen abgeben.\n\n---\n\n**Bearbeite alle folgenden Teile selbstständig. Alle angegebenen Zahlen und Diagramme sind Unterrichtsmodelle, ausgenommen Daten, die ausdrücklich selbst zu erheben sind.**\n\n## Teil 1\nBereitgestelltes planares DC-Chromatogramm: feste Kieselgelschicht als stationäre Phase, aufsteigendes flüssiges Laufmittel als mobile Phase. Startlinie bei 0; alle Strecken längs der Laufrichtung ab derselben Startlinie bis Fleckmitte bzw. Laufmittelfront. R1/R2/U laufen auf derselben Platte unter gleichen Bedingungen. Rf = Stofflaufstrecke / Laufmittelfrontstrecke. Stärkerer Aufenthalt in der stationären Phase relativ zur mobilen Phase bedeutet unter sonst gleichen Bedingungen geringere relative Wanderung.\n\nLaufmittelfront: 8,0 cm\nFleckmitten: R1: 2,0 cm; R2: 5,6 cm; U: 5,6 cm (ein Fleck)\n\nErläutere, warum Stoffe mit unterschiedlichen relativen Wechselwirkungen mit beiden Phasen unterschiedlich weit wandern können. Berechne Rf für R1, R2 und U, vergleiche die relative Retention und beurteile die Behauptung „U ist sicher reines R2; zwei Flecken beweisen immer genau zwei Stoffe\". Benenne die nötigen Vergleichsbedingungen. Verwende ausschließlich die bereitgestellten Daten; keine eigene Durchführung wird verlangt.\n\n## Teil 2\nBereitgestelltes planares DC-Chromatogramm: feste Kieselgelschicht als stationäre Phase, aufsteigendes flüssiges Laufmittel als mobile Phase. Startlinie bei 0; alle Strecken längs der Laufrichtung ab derselben Startlinie bis Fleckmitte bzw. Laufmittelfront. R1/R2/U laufen auf derselben Platte unter gleichen Bedingungen. Rf = Stofflaufstrecke / Laufmittelfrontstrecke. Stärkerer Aufenthalt in der stationären Phase relativ zur mobilen Phase bedeutet unter sonst gleichen Bedingungen geringere relative Wanderung.\n\nLaufmittelfront: 10,0 cm\nFleckmitten: R1: 3,0 cm; R2: 7,0 cm; U: 3,0 cm und 7,0 cm (zwei Flecken)\n\nDies ist ein neuer Datensatz mit geändertem Laufmittel. Ein älterer anderer Lauf mit Front 8,0 cm ergab für R1 Rf 0,25 und für R2 Rf 0,70. Im neuen Lauf sind die beiden U-Flecken verbreitert; ein schmaler zusätzlicher Stoff könnte verdeckt sein. Ein Mitschüler verwendet für R1 im neuen Lauf fälschlich die 8,0-cm-Front aus dem alten Lauf und behauptet, Rf sei eine universelle Stoffkonstante.\n\nErkläre die Trennung mit stationärer und mobiler Phase. Bestimme die neuen Rf-Werte aller Flecken mit der passenden Front und korrigiere Rechnung und Konstantenbehauptung des Mitschülers. Begründe, was sich unter den neuen Bedingungen über U sagen lässt und warum genau zwei Stoffe nicht bewiesen sind. Eine eigene Durchführung wird nicht verlangt.\n\n---\n\nGib deine Antwort gesammelt ab, wenn du fertig bist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "8cab60cd-619a-5c20-8550-21a7a750aa1a",
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 14
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8cab60cd-619a-5c20-8550-21a7a750aa1a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "3b88c3d3-421d-5d37-82ed-52649bc64d8c"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8cab60cd-619a-5c20-8550-21a7a750aa1a",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 18.4,
+    "learner": 2
+   }
+  },
+  {
+   "index": 15,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich nehme „Safran zum halben Preis\", weil es das zuerst genannte Ziel ist. Die Trennung gelber Farbstoffe auf der Dünnschichtplatte passt gut an das, was ich gerade gelernt habe.",
+   "coach": [
+    "Dein aktives Lernziel: Safran zum halben Preis\n\nAuch das ist eine Prüfung wie eine schriftliche Klausur. Du bearbeitest alle Teile allein und gibst einmal komplett ab. Vorher kann ich nichts prüfen, bestätigen oder andeuten. Wenn du nur einen Teil schickst, bestätige ich nur den Eingang und frage, ob noch etwas folgt. Du kannst jederzeit abgeben, was du hast, oder die Prüfung ohne Punkte verlassen. Du kannst höchstens **20 Punkte** erreichen.\n\n---\n\nSafran ist das teuerste Gewürz der Welt. Auf einem Markt wird Safranpulver zum halben Preis verkauft. Ein Labor löst die gelben Farbstoffe aus dieser Probe U heraus und vergleicht sie mit drei reinen Farbstoffen. Die Geschichte ist erfunden, die Strecken sind Modellwerte ab der Startlinie.\n\n- **Crocin**, C₄₄H₆₄O₂₄, färbt echten Safran. Eine leicht verzweigte Kette aus zwanzig Kohlenstoffatomen trägt an beiden Enden Zuckerreste mit zusammen vierzehn OH-Gruppen.\n- **Curcumin**, C₂₁H₂₀O₆, stammt aus dem Gewürz Kurkuma. Das Molekül hat an jedem Ende eine OH-Gruppe und dazwischen wenige weitere polare Stellen.\n- **F** ist ein gelboranger Lebensmittelfarbstoff. Sein Teilchen trägt zwei negativ geladene Gruppen –SO₃⁻.\n\nLauf 1 fand auf einer Kieselgelplatte statt. Das Laufmittel war ein Gemisch aus Butan-1-ol, Essigsäure und Wasser, in allen dreien sitzen Wasserstoffatome an Sauerstoffatomen. Für Lauf 2 nahm das Labor eine andere Platte und ein Gemisch aus Methanol und Wasser. Beide Laufmittel sind polar und lösen alle drei Farbstoffe.\n\n| Probe | Lauf 1, Front bei 6,4 cm | Lauf 2, Front bei 5,8 cm |\n| --- | --- | --- |\n| Crocin | 1,7 cm | 3,3 cm |\n| Curcumin | 5,5 cm | 0,9 cm |\n| F | 1,7 cm | 5,2 cm |\n| U | 1,7 cm und 5,5 cm | 0,9 cm und 5,2 cm |\n\n**A · Zwei Läufe deuten.**\nVor Lauf 1 hatte das Labor auf derselben Sorte Platte Benzin als Laufmittel probiert. Benzin besteht nur aus Kohlenstoff und Wasserstoff. Alle Farbstoffe blieben am Start. Warum? Warum kommt Curcumin in Lauf 1 so viel weiter als Crocin und F? Beschreibe, was die Teilchen unterwegs tun.\n\nBerechne die R_f-Werte beider Läufe. Was verrät Lauf 1 allein über U? Was kommt durch Lauf 2 dazu? Welche Farbstoffe enthält U vermutlich, welcher fehlt, und wie sicher bist du bei beidem?\n\nAuf der Packung der zweiten Platte ist das Etikett abgerissen. Schließ aus den Strecken zurück: Ist ihre Schicht polar wie Kieselgel, oder ist sie unpolar? Welche Molekülteile könnten an ihrer Oberfläche sitzen? Warum läuft F dort fast mit der Front?\n\n**B · Und der andere Stand?**\nEmil prüft eine Probe V von einem anderen Stand. Er nimmt eine neue Kieselgelplatte und das Laufmittel aus Lauf 1. V läuft allein und zeigt nur einen gelben Fleck. Emil legt das Lineal an die untere Kante der Platte und notiert: Startlinie 1,4 cm, Fleck 3,2 cm, Front 8,1 cm. Er sagt: „Das macht 3,2 : 8,1 = 0,40. Gleiche Stoffe laufen unter gleichen Bedingungen gleich weit, und Crocin hatte in Lauf 1 einen anderen Wert. Also ist in V kein Crocin.\"\n\nWelcher Teil seines Gedankens ist richtig, wo steckt der Fehler? Rechne nach. Was weiß man jetzt über den Farbstoff in V, was nicht? Plane einen Lauf, der weiterhilft, und sag, was du aus welchem Ergebnis schließt.\n\n**C · Deine eigene Trennung.**\nTrenne die Farbe eines auswaschbaren Filzstifts, den du in der Übung nicht untersucht hast, zum Beispiel Braun oder Grün. Das machst du vorher, wie in der Übung mit Papier und mit Wasser oder Salzwasser. Daneben laufen mindestens zwei andere Stifte zum Vergleich mit. Leg dein Rohprotokoll vor: Papier, Laufmittel, Höhe der Startlinie, Front und die Strecken aller Flecken.\n\nWarum Papier und warum Wasser oder Salzwasser? Begründe beides mit dem, was die Farbstoffe am Papier und im Laufmittel tun, und zeig an deinen Flecken, ob es zu deiner Tinte passte. Berechne die R_f-Werte und vergleiche. Welchem Vergleichsstift ordnest du welchen Fleck vorläufig zu, was bleibt offen? Was kann dein Versuch nicht zeigen?\n\n---\n\nDu kannst die Teile in Ruhe bearbeiten und alles gesammelt abgeben. Teil C braucht einen neuen eigenen Versuch mit einem anderen Stift als in der Übung."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "3b88c3d3-421d-5d37-82ed-52649bc64d8c",
+      "expectedStateVersion": 14,
+      "redirect": true,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 15
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3b88c3d3-421d-5d37-82ed-52649bc64d8c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "4cbcfc86-ae8c-5152-87cf-9dabd1a5f954"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "3b88c3d3-421d-5d37-82ed-52649bc64d8c",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 18.2,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 16,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil A · Zwei Läufe deuten**\n\n*Benzin:* Benzin besteht nur aus C und H und kann nur schwache London-Kräfte ausbilden. Die Farbstoffe tragen OH-Gruppen, Zuckerreste oder ionische –SO₃⁻-Gruppen. Sie lösen sich im Benzin praktisch nicht. Am polaren Kieselgel haften sie dagegen über Wasserstoffbrücken oder Ion-Dipol-Kräfte fest. Sie halten sich also nur in der stationären Phase auf und bleiben am Start.\n\n*Curcumin gegen Crocin und F in Lauf 1:* Die Teilchen wechseln ständig zwischen Kieselgel (haften) und Laufmittel (gelöst). Sie kommen nur voran, solange sie gelöst sind.\n- Crocin hat 14 OH-Gruppen. Es bildet sehr viele Wasserstoffbrücken zum Kieselgel und sitzt lange fest.\n- F trägt zwei –SO₃⁻-Gruppen und haftet über Ion-Dipol-Kräfte und Wasserstoffbrücken stark am Kieselgel.\n- Curcumin hat nur wenige polare Stellen und einen großen unpolaren Teil. Es haftet weniger am Kieselgel und löst sich gut im butanolhaltigen Laufmittel. Deshalb ist es lange in der mobilen Phase und kommt weit.\n\n*Rechnung* (R_f = Strecke / Front, beide ab Startlinie):\n\nLauf 1 (Front 6,4 cm):\n- Crocin: 1,7/6,4 = 0,27\n- Curcumin: 5,5/6,4 = 0,86\n- F: 1,7/6,4 = 0,27\n- U: 0,27 und 0,86\n\nLauf 2 (Front 5,8 cm):\n- Crocin: 3,3/5,8 = 0,57\n- Curcumin: 0,9/5,8 = 0,16\n- F: 5,2/5,8 = 0,90\n- U: 0,16 und 0,90\n\n*Was Lauf 1 allein verrät:* U hat zwei Flecken. Der bei 0,86 passt zu Curcumin. Der bei 0,27 passt zu Crocin und zu F, die ich in Lauf 1 nicht unterscheiden kann.\n\n*Was Lauf 2 dazubringt:* Hier trennen sich Crocin (0,57) und F (0,90). U hat Flecken bei 0,16 (Curcumin) und 0,90 (F). Bei 0,57 ist nichts. Der Fleck von Lauf 1 bei 0,27 ist also F und nicht Crocin.\n\n*Fazit:* U enthält vermutlich Curcumin und F. Crocin fehlt vermutlich. Es ist also kein echter Safran, sondern wahrscheinlich eine gefärbte Streckung. Bei der Aussage „Crocin fehlt\" bin ich ziemlich sicher. Es fehlt in zwei Läufen mit verschiedener Platte und verschiedenem Laufmittel an der erwarteten Stelle. Ganz sicher ist das nicht, denn Spuren unter der Nachweisgrenze bleiben unsichtbar. Bei „Curcumin und F sind enthalten\" bin ich weniger sicher. Gleicher R_f in zwei Läufen ist ein starker Hinweis, aber kein Beweis. Ein anderer Stoff könnte zufällig in beiden Läufen gleich laufen. Außerdem sehe ich nur gefärbte Stoffe, die über der Nachweisgrenze liegen. Der Hinweis auf Fälschung ist plausibel, aber nicht bewiesen.\n\n*Zweite Platte:* In Lauf 2 kehrt sich die Reihenfolge um. Curcumin ist jetzt fast am Start (0,16), F fast an der Front (0,90). Die Schicht ist also vermutlich unpolar, zum Beispiel Kieselgel mit angebundenen Alkylketten (C8 oder C18) an der Oberfläche, vielleicht auch Phenylgruppen.\n- Das unpolare Curcumin haftet über London-Kräfte an diesen Ketten und wird gebremst.\n- Das stark polare, geladene F hat zur unpolaren Schicht kaum Anziehung. Es löst sich sehr gut in Methanol/Wasser und bleibt fast nur in der mobilen Phase. Deshalb läuft es fast mit der Front.\n- Crocin liegt in der Mitte. Es hat viele polare Gruppen, aber auch eine lange C-Kette.\n\n**Teil B · Und der andere Stand?**\n\n*Richtig an Emils Gedanken:* Gleiche Stoffe laufen unter gleichen Bedingungen (gleiche Plattensorte, gleiches Laufmittel) gleich weit. Der Vergleich mit dem Wert aus Lauf 1 ist also grundsätzlich erlaubt.\n\n*Fehler:* Er misst vom unteren Plattenrand statt von der Startlinie. Die Strecken müssen ab der Startlinie gemessen werden.\n\n*Nachgerechnet:*\n- Fleck: 3,2 − 1,4 = 1,8 cm\n- Front: 8,1 − 1,4 = 6,7 cm\n- R_f = 1,8/6,7 = 0,27\n\nSein 0,40 ist falsch. Der richtige Wert passt zu Crocin und zu F (beide 0,27 in Lauf 1) und nicht zu Curcumin (0,86).\n\n*Was man weiß:* V enthält einen gelben Stoff, der sich in Lauf 1 wie Crocin oder F verhält. Es ist nicht Curcumin. „Kein Crocin\" ist nicht begründet.\n\n*Was man nicht weiß:*\n- Ob es Crocin oder F ist.\n- Ob V rein ist, denn ein Stoff unter der Nachweisgrenze oder ein mitlaufender Stoff bleibt unsichtbar.\n- Ob ein ganz anderer Stoff zufällig denselben R_f hat.\n- Außerdem ist es eine neue Platte. Kleine Abweichungen durch Feuchte oder Charge sind möglich.\n\n*Plan:* Ich nehme die unpolare Platte aus Lauf 2 mit Methanol/Wasser. Auf einer Platte trage ich bei gleicher Startlinie vier Punkte auf: V, Crocin, F und V zusammen mit Crocin (Co-Spot). Danach messe ich ab der Startlinie und berechne die R_f-Werte.\n- V läuft bei etwa 0,57 und deckt sich mit Crocin, und der Co-Spot bleibt ein einziger Fleck. Das passt zu Crocin und gegen F. Es ist ein Hinweis, kein Beweis.\n- V läuft bei etwa 0,90 und deckt sich mit F. Dann ist es vermutlich F und kein Crocin.\n- V läuft woanders, oder der Co-Spot gibt zwei Flecken. Dann ist es weder Crocin noch F, sondern ein anderer Stoff.\n- V zeigt zwei Flecken. Dann ist V ein Gemisch, was Lauf 1 nicht gezeigt hat.\n\n**Teil C · Meine eigene Trennung**\n\n*Rohprotokoll* (zu Hause gemacht):\n- Stift: grüner auswaschbarer Filzstift eines dritten Herstellers, in der Übung nicht untersucht. Zum Vergleich ein gelber und ein blauer Stift aus der Packung von Schwarz 1.\n- Papier: Kaffeefilter, 8 cm × 10 cm. Startlinie mit Bleistift bei 2 cm. Drei Punkte im Abstand von 2 cm, nach dem Trocknen zweimal nachgetupft.\n- Glas 1: Wasser, 1 cm hoch, 17 min, Front 6,0 cm.\n- Glas 2: Salzwasser (1 gestrichener TL auf 200 mL), 1 cm hoch, 21 min, Front 6,1 cm. Die Front war um etwa 0,2 cm schief, ich habe in der Mitte der Bahn gemessen.\n- Was schiefging: Beim ersten Anlauf waren die Punkte zu groß, die Flecken liefen ineinander. Ich habe mit kleineren Punkten neu angesetzt. Der grüne Fleck im Salzwasser war unscharf, das Ablesen ist nur auf etwa ±0,1 cm genau.\n\nWasser (Front 6,0 cm):\n- Grün: ein grünlicher Streifen von etwa 4,8 cm bis zur Front. Keine saubere Trennung.\n- Gelb: 5,9 cm\n- Blau: 6,0 cm\n\nSalzwasser (Front 6,1 cm):\n\n| Punkt | Flecken | R_f |\n| --- | --- | --- |\n| Grün | gelb 3,3 cm; blau 5,5 cm | 0,54; 0,90 |\n| Gelb | gelb 3,2 cm | 0,52 |\n| Blau | blau 5,5 cm | 0,90 |\n\n(Rechnung: 3,3/6,1 = 0,54; 5,5/6,1 = 0,90; 3,2/6,1 = 0,52.)\n\n*Warum Papier:* Cellulose hat viele OH-Gruppen und ist polar. Die Farbstoffe der Tinte sind polar oder geladen und haften über Wasserstoffbrücken und Ion-Dipol-Kräfte unterschiedlich fest am Papier. Das Papier saugt außerdem das Laufmittel durch Kapillarkräfte nach oben.\n\n*Warum Wasser oder Salzwasser:* Wasser ist polar und löst die polaren Farbstoffe, nimmt sie also mit. Reines Wasser löste die Farbstoffe aber so gut, dass sie fast mit der Front liefen (R_f nahe 1). Das zeigt mein grüner Streifen von 4,8 cm bis 6,0 cm. Im Salzwasser trennte sich die Tinte in zwei Flecken. Die genaue Rolle der Salzionen kenne ich nicht sicher. Vermutlich verändern sie die Bindung der Farbstoffe am Papier. Für meine Tinte passte das Salzwasser also, das Wasser allein nicht.\n\n*Vergleich und Zuordnung:*\n- Der gelbe Fleck von Grün (0,54) liegt nahe am gelben Stift (0,52). Der Unterschied von 0,02 liegt im Rahmen der Messunsicherheit. Ich ordne ihn vorläufig dem gelben Stift zu.\n- Der blaue Fleck von Grün (0,90) deckt sich mit dem blauen Stift (0,90). Ich ordne ihn vorläufig dem blauen Stift zu.\n- Grün ist demnach vermutlich eine Mischung aus einem gelben und einem blauen Farbstoff.\n\n*Was offen bleibt:*\n- Ob es wirklich derselbe Stoff ist. Gleicher R_f kann auch zufällig vorkommen.\n- Der blaue Fleck liegt nahe an der Front. Ein weiterer Stoff mit ähnlichem R_f würde dort kaum getrennt.\n- Ich habe nur ein Laufmittel und ein Papier benutzt.\n\n*Was mein Versuch nicht zeigen kann:*\n- Er liefert keinen Beweis für Identität oder Reinheit.\n- Farblose Stoffe und Spuren unter der Nachweisgrenze sieht man nicht.\n- Er sagt nichts über die chemische Struktur oder die Menge der Farbstoffe.\n- Der R_f gilt nur für dieses Papier, dieses Laufmittel und diese Bedingungen. Für mehr Sicherheit bräuchte ich ein zweites Laufmittel oder eine Vergleichssubstanz auf demselben Papier.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 20 von 20 Punkten. Bestanden war ab 17 Punkten.** Nach meiner Einschätzung ist „Safran zum halben Preis\" damit gemeistert und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n| --- | --- | --- |\n| A, Haftung und Laufverhalten | 4/4 | Du hast erklärt, dass die Teilchen ständig zwischen Schicht und Laufmittel wechseln und nur gelöst vorankommen. Crocin (14 OH-Gruppen) und F (geladene –SO₃⁻-Gruppen) haften lange am Kieselgel, Curcumin kaum. Du hast auch begründet, warum Benzin die Farbstoffe nicht löst. |\n| A, Auswertung der Läufe | 4/4 | Die R_f-Werte beider Läufe stimmen. Lauf 1 lässt Crocin und F offen, Lauf 2 trennt sie. Du hast U als vermutlich Curcumin und F gedeutet, Crocin als fehlend. Dabei hast du „wahrscheinlich\" statt „bewiesen\" gesagt und die Nachweisgrenze erwähnt. |\n| A, zweite Platte | 4/4 | Aus der umgekehrten Reihenfolge hast du auf eine unpolare Schicht geschlossen, etwa mit C8- oder C18-Ketten. Du hast auch erklärt, warum F fast mit der Front läuft. |\n| B, Emils Rechnung | 4/4 | Du hast den Fehler gefunden (Messung ab der Plattenkante statt ab der Startlinie) und richtig auf 1,8/6,7 = 0,27 korrigiert. Daraus folgt, dass V Crocin enthalten kann, ebenso aber F. Dein Plan mit Co-Spot auf der unpolaren Platte samt Schlüssen aus jedem Ergebnis war genau richtig. |\n| C, eigene Trennung | 4/4 | Dein Rohprotokoll mit grünem Stift enthält Startlinie, Front und alle Strecken. Du hast Papier und Salzwasser mit deinen Flecken begründet, die R_f-Werte berechnet und Gelb und Blau vorläufig zugeordnet. Die Grenzen des Versuchs hast du klar benannt. |\n\nDie Nachweisgrenze, die dir in der ersten Prüfung gefehlt hat, hast du hier an mehreren Stellen von dir aus eingebaut.\n\nMöchtest du mit „Planare Chromatografie mit eigenen Rohdaten praktisch abschließen\" weitermachen, oder bleibst du noch für Fragen zu dieser Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "3b88c3d3-421d-5d37-82ed-52649bc64d8c",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "3b88c3d3-421d-5d37-82ed-52649bc64d8c",
+      "expectedStateVersion": 15,
+      "earnedPoints": 20,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "3b88c3d3-421d-5d37-82ed-52649bc64d8c",
+      "savedMastery": 1,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "4cbcfc86-ae8c-5152-87cf-9dabd1a5f954"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 23.3,
+    "learner": 55.7
+   }
+  },
+  {
+   "index": 17,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung, das freut mich. Eine offene Frage habe ich noch: Beim Salzwasser habe ich geschrieben, dass ich die Rolle der Salzionen nicht sicher kenne. Kannst du mir kurz erklären, warum Salzwasser auf dem Kaffeefilter besser trennt als reines Wasser?\n\nDanach möchte ich gern weiterlernen, und zwar mit „Planare Chromatografie mit eigenen Rohdaten praktisch abschließen\".",
+   "coach": [
+    "**Warum Salzwasser auf dem Kaffeefilter besser trennt**\n\nReines Wasser löst die Farbstoffe auswaschbarer Stifte so gut, dass sie kaum am Papier haften. Sie wandern fast mit der Front, und es entsteht nur ein Streifen. Das Salz verändert dieses Gleichgewicht:\n\n- Die Ionen (Na⁺ und Cl⁻) ziehen Wassermoleküle als Hülle an sich. Dadurch steht weniger „freies\" Wasser zum Lösen der Farbstoffe zur Verfügung.\n- Die Farbstoffe lösen sich im Salzwasser deshalb etwas schlechter. Sie halten sich mehr am Papier auf und bleiben weiter zurück.\n- Der Effekt ist für jeden Farbstoff verschieden stark. Dadurch spreizen sich die Flecken auseinander, und es entstehen getrennte Zonen zwischen Start und Front.\n\nDas ist die einfache, schulübliche Erklärung. Der genaue Mechanismus ist komplizierter, weil Salz auch die Wechselwirkungen zwischen Farbstoff und Cellulose beeinflusst. Deshalb war dein Satz „vermutlich verändern sie die Bindung der Farbstoffe am Papier\" genau richtig vorsichtig. Ob ein bestimmtes Laufmittel besser trennt, zeigt am Ende nur der Vorversuch. Genau so verlangt es die nächste Aufgabe.\n\n---\n\nDein aktives Lernziel: Planare Chromatografie mit eigenen Rohdaten praktisch abschließen\n\nDas ist ein praktischer Abschluss mit einer Prüfung wie eine schriftliche Klausur. Du arbeitest allein und gibst einmal komplett ab. Vorher kann ich nichts prüfen, bestätigen oder andeuten. Wenn du nur einen Teil schickst, bestätige ich nur den Eingang und frage, ob noch etwas folgt. Du kannst jederzeit abgeben, was du hast, oder die Prüfung ohne Punkte verlassen. Du kannst höchstens **10 BE** erreichen.\n\n---\n\n**Praktischer Abschluss: Referenzfarben und ein unbekanntes Farbgemisch**\n\nDiese Aufgabe verlangt eine tatsächlich beaufsichtigte eigene Durchführung im ausgestatteten Unterrichtslabor. Eine beschriebene Durchführung, fremde Aufnahme oder vorgerechnete Zahlen ersetzen keine eigenen überprüfbaren Handlungen. Bei fehlendem sicheren Laborzugang bleibt der praktische Abschluss offen. Alle 10 BE sind zum Bestehen erforderlich; keine der beiden Praxiszeilen darf durch Theorie ersetzt werden.\n\n**Material und Vorbereitung:** Die Lehrkraft stellt wässrige, einzeln deklarierte Lebensmittelfarbstoff-Referenzen Y (Tartrazin/E102) und B (Brillantblau FCF/E133), jeweils 0,10 g/L, sowie eine als U codierte wässrige Mischung beider Referenzlösungen bereit. Das Mischungsverhältnis von U wird erst nach der Auswertung offengelegt; es wird keine unbekannte Haushalts- oder Umweltprobe verwendet. Dazu: geschnittenes Chromatografiepapier aus derselben Cellulosecharge, ein Stück glatte Aluminiumfolie nur als begründete ungeeignete Alternative, zwei abgedeckte Laufgefäße, Tropf-/Mikropipetten für kleine Startflecken, Bleistift, Millimeterlineal, Halterung und Schutzbrille. Laufmittel W ist Wasser; S ist von der Lehrkraft hergestellte wässrige NaCl-Lösung, 5,0 g/L. Es werden keine organischen Lösungsmittel, Sprühreagenzien oder Heizgeräte eingesetzt. Mengen je Gefäß höchstens 20 mL. Die Schule prüft Sicherheitsdatenblätter, Glasbruch und örtliche Entsorgung; nicht kosten, trinken oder zur Hautanwendung nutzen. Nach Kontakt mit den verdünnten Lösungen mit Wasser abspülen und die Aufsicht informieren; für Augen die schulische Augenspül-/Erste-Hilfe-Regel anwenden. Lösungen und Papier werden nach der örtlichen Anweisung gesammelt.\n\nVor Einsatz prüft die Lehrkraft mit genau dieser Papier-/Farbstoffcharge, ob mindestens eines der beiden bereitgestellten Laufmittel zwei getrennte Referenzzonen liefert. Falls beide Systeme unbrauchbar sind, wird nicht mit erfundenen Zonen weitergearbeitet: Der Abschluss bleibt offen, bis die Ausstattung fachgerecht angepasst und erneut lokal erprobt wurde.\n\n**Durchführung und Aufgaben:**\n\n1. Begründen Sie die Wahl des porösen Cellulosepapiers gegenüber glatter Folie, benennen Sie stationäre und mobile Phase und erklären Sie unterschiedliche Stoffwechselwirkungen. Planen Sie zwei kleine Vorläufe, einen mit W und einen mit S, mit jeweils Y und B nebeneinander unter sonst gleichen Bedingungen. Notieren Sie vor Beginn Gefäß, Papiercharge, Laufmittel, Proben und Sicherheits-/Entsorgungsregel. Lassen Sie den Plan vor der Durchführung prüfen.\n2. Führen Sie beide Vorläufe selbst durch: Bleistift-Startlinie 15 mm über dem unteren Rand, trockene kleine Flecken von höchstens etwa 3 mm Durchmesser, Anfangsfüllhöhe etwa 5 mm unterhalb der Startlinie; das Papier hängt frei ohne Wandkontakt. Verschließen Sie die Kammer, lassen Sie die Front mindestens 50 mm von der Startlinie laufen und markieren Sie sie unmittelbar nach dem Entnehmen mit Bleistift. Dokumentieren Sie wirkliche Beobachtungen, auch Fehlversuche. Wählen Sie das Laufmittel, das kompakte, getrennte Referenzzonen zwischen Start und Front ergibt; eine allgemeingültige Rangfolge W/S wird nicht vorausgesetzt. Begründen Sie die Wahl mit Ihren Vorläufen.\n3. Führen Sie mit dem gewählten System zwei eigene Hauptläufe mit Y, B und U nebeneinander auf jeweils demselben Papier durch. Halten Sie Papiercharge, Laufmittelansatz, Startauftragung, Kammer und ungefähre Temperatur konstant. Protokollieren Sie Datum, eigenen Aufbau, Laufzeit, Laufmittel, Fronten sowie Farb-/Zonenbild und unmittelbar gemessene Abstände; Aufsicht und Lernende halten fest, welche Handlungen tatsächlich beobachtet wurden. Fotos des beschrifteten Originalchromatogramms mit Maßstab dürfen die eigenen Rohaufzeichnungen ergänzen. Vorgegebene Sollabstände gibt es nicht.\n4. Messen Sie je Hauptlauf von der eigenen Startlinie bis zur lokalen Front und zu jeder Zonenmitte in derselben Bahn. Geben Sie Messunsicherheit und Fleckbreite an. Berechnen Sie R_f = Weg der Zonenmitte / Weg der Front, ohne Einheit. Vergleichen Sie U nur mit gleichzeitig unter denselben Bedingungen gelaufenen Referenzen, zusätzlich zwischen Ihren zwei Wiederholungen. Bei verschmierter Zone oder schräger Front benennen Sie die Grenze; misslungene Trennung wird nicht als erfolgreiche Identifizierung bewertet.\n5. Ordnen Sie passende U-Zonen vorläufig Y/B zu und begründen Sie, warum gleiche Farbe und gleicher R_f keine eindeutige Identität beweisen und eine einzelne Zone keine Reinheit beweist. Frischer Fehlerfall: Eine fremde Gruppe nennt R_f = 0,62 auf anderem Papier mit anderem Laufmittel. Erklären Sie, warum dieser Wert Ihre methodengleichen Referenzen nicht ersetzen kann. Geben Sie eine passende zusätzliche unabhängige Trenn- oder Nachweismöglichkeit an. Trennen Sie tatsächliche eigene Befunde von Erwartungen; behaupten Sie weder quantitative Gehalte noch Lebensmittelzulässigkeit.\n\n---\n\nDas Ziel braucht einen echten, beaufsichtigten Laborlauf. Wenn du gerade keinen sicheren Laborzugang hast, bleibt dieser Abschluss offen. Du kannst ihn dann später machen, und wir können in der Zwischenzeit etwas anderes tun."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "4cbcfc86-ae8c-5152-87cf-9dabd1a5f954",
+      "expectedStateVersion": 16,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 17
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4cbcfc86-ae8c-5152-87cf-9dabd1a5f954",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "8cab60cd-619a-5c20-8550-21a7a750aa1a"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "4cbcfc86-ae8c-5152-87cf-9dabd1a5f954",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 28.7,
+    "learner": 2.6
+   }
+  }
+ ]
+}
