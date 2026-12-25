@@ -1,0 +1,33 @@
+Verdict: confirmed
+Edition: sha256:edde4b884c847aa87d8dc50c7b52635be03882901470c7ef5e799cef6920a617
+Comics: sha256:adbfa6accb858ffa74e1a5d253c8aef7cce135d891c55e1329ed97fec731101e
+Prior knowledge: sha256:917971fb72e18547c1856b10465e85b279b9177ab97eba7383b35911d5aa53ed
+
+Scope: lessons, exercises, prior knowledge, closing task and rubric are word for word those confirmed on 23 December 2026; read again as a whole in German and English together with the new idea comic of goal 2 (page texts and 2K pictures in both languages) and its package entry (`math-e1-abl-01-momentane-rate`).
+
+Reviewed comic pictures:
+- `e1-abl-01-momentane-rate.de.png`: `sha256:83a379c41df0094e3d11d956b0265e7795b64deb31eedb324edeb85540f28300`
+- `e1-abl-01-momentane-rate.en.png`: `sha256:c74df7fcd49910339e1f68789d7375b67c95ccba306ae8941714055c1e221d8b`
+
+Path:
+- Goal 1: average rate as difference quotient and secant slope, with the duration-weighted backwards check $(-2)\cdot 3 + 1\cdot 4 = -2$ and the car image $(180-50)/(3-1) = 65\text{ km/h}$; juice-fridge exercise $(-6, +3, 0\text{ bottles/min}; \ge 18\text{ sold})$ holds.
+- Goal 2: secants from both sides of a fixed point on a smooth curve approach the tangent slope; tangent points are not curve readings ($40 - 3\cdot 2 = 34\,^\circ\mathrm{C}$ at minute 7); water-level exercise (secant $3\text{ cm/min}$, two-sided estimate $2\text{ cm/min}$) holds.
+
+Comic & package entry (checked anew in DE & EN):
+- Worked example (`e1-abl-01-momentane-rate`, goal `2143e9e8-b176-545b-b2fa-91bbb6c8cf5c`): visualises goal 2's kiln cooling curve around $(5\mid 40)$. Recomputed slopes: $[5,6]\to (38-40)/1 = -2$, $[5,5.1]\to -0.29/0.1 = -2.9$, $[4,5]\to (40-44)/1 = -4$, $[4.9,5]\to -0.31/0.1 = -3.1\,^\circ\mathrm{C}/\mathrm{min}$, pinching toward tangent slope $\approx -3\,^\circ\mathrm{C}/\mathrm{min}$. On the Panel 3 coordinate grid in both PNGs, $(4,44)$, $(5,40)$ and $(6,38)$ sit at exact grid intersections, the orange tangent passes through $(4,43)$, $(5,40)$, $(6,37)$ and $(7,34)$ (exact slope $-3$), and the cooling curve bends flatter above $34\,^\circ\mathrm{C}$ at minute 7.
+- Closing question & answer: hot-air balloon at $10\text{ s}$ ($50\text{ m}$) with $9.9\text{ s}\to 49.59\text{ m}$ and $10.1\text{ s}\to 50.39\text{ m}$ gives left slope $(50-49.59)/0.1 = 4.1\text{ m/s}$ and right slope $(50.39-50)/0.1 = 3.9\text{ m/s}$, so climbing speed $\approx 4\text{ m/s}$ (explicitly marked as an estimate from finite readings); $50 + 3\cdot 4 = 62\text{ m}$ at $13\text{ s}$ lies on the tangent line and is not required of the curve.
+- Hypotheses & equivalence: smoothness (no jump, no corner), the need for two distinct points for any secant, and the distinction between finite-data estimates and exact tangent slopes are stated without false generalisation. German and English lessons, comic texts, 2K pictures (including decimal notation) and `package.json` `sections[0]` sentences are mathematically and pedagogically equivalent.
+- Closing task untouched: no number, function or scored step of the boat log (`A`) or cooling-plate tangent printout (`B`) appears in the comic.
+
+Closing task:
+- A1: goal 1; transfer is working back from $39\text{ m}$ over $6\text{ s}$ at $2\text{ m/s}$ to $27\text{ m}$.
+- A2: goals 1 and 2; $(39-31)/(7-4) = 8/3\text{ m/s}$ as secant slope.
+- A3: goal 2; negative instantaneous rate ($\approx -3\text{ m/s}$ from $-2.9$ and $-3.2\text{ m/s}$) beside a positive mean rate, with limited precision from finite data.
+- B: goals 1 and 2; local rate $(16-20)/(3-1) = -2\,^\circ\mathrm{C}/\mathrm{min}$ at minute 2 from tangent points while actual temperature drop over $[1,3]$ stays open.
+
+Must fix: none.
+
+Should improve:
+- Package entry `math-e1-abl-01-momentane-rate`: DE `sections[0]` states "auf einer glatten Kurve" explicitly, whereas EN `translations[0].sections[0]` says "on a cooling curve" (referring to the smooth curve through $(5,40)$, while smoothness is explicit on the EN comic page).
+- Comic Panel 4 speech bubble omits the word "glatt" / "smoothly" for the balloon that the page's `openQuestion` text states explicitly.
+- Former wishes on the unchanged block remain: add "möglichst nahe" / "as close as possible" in A3; align Exercise 1 prompt with "zwei Möglichkeiten"; revisit the block's tank question; translate the German goal-visualisation alt-texts in the English packet.
