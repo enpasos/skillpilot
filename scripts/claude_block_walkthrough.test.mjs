@@ -192,6 +192,15 @@ test('formulas are compared without their typesetting, systems line by line, and
   assert.ok(!scoreStated(markov('Das ergibt 11/12.'), 12, 12))
   assert.ok(!scoreStated(markov('Bei Q ist die Spaltensumme 11/12, das ergibt 11/12.'), 12, 12))
   assert.ok(!scoreStated(markov('Die Spaltensummen sind $11/12$.', '# Ergebnis: 11 von 12 Punkten'), 12, 12))
+  // The observed gradings of the probability tasks: fractions in the explanation are probabilities, also with the denominator of the point scale.
+  for (const note of ['Du hast 9/13, 1/2 und den gemeinsamen Anteil 3/8 den richtigen Bezugsgruppen zugeordnet.', 'Alle 12 Züge sind richtig ausgewertet, Schätzwert 6/12.',
+    'Du hast die Anteile 3/13 und 5/17 ermittelt.', 'vollständiger Baum, zwei getrennte Pfadprodukte addiert, Ergebnis 13/38', 'Du hast das Ergebnis $5/12$ begründet.',
+    'für beide Ziehregeln richtig berichtigt: 374/465 und 765/961']) {
+    assert.ok(scoreStated(markov(note), 12, 12), note)
+    assert.ok(!scoreStated(markov(note, '# Ergebnis: 11 von 12 Punkten'), 12, 12), note)
+    assert.ok(!scoreStated(markov(note, '# Fertig'), 12, 12), note)
+  }
+  for (const note of ['Insgesamt 11/12.', 'Du hast 11/12 erreicht.', 'Du hast 11/12 Punkten.', 'Gesamtpunktzahl: **11/12**', 'Du hast 9/10 erreicht.']) assert.ok(!scoreStated(markov(note), 12, 12), note)
   assert.ok(!scoreStated('Gut gemacht!', 12, 11))
   assert.ok(!scoreStated('Du hast 111 Punkte.', 12, 11))
   assert.ok(scoreStated('Bestehensgrenze: 10 von 12. Du hast **11,50 / 12** Punkte.', 12, 11.5))

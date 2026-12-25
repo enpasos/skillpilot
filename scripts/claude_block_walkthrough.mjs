@@ -422,7 +422,11 @@ function scoreTableLines(value, maxPoints) {
 }
 
 /** A table row that gives its own mark, as "0,5 / 0,5", explains it in the other cells. A formula there such as
- * "$11/12$" is a column sum of the task, not a mark, and so is "die Spaltensumme 11/12" without TeX. A cell that speaks of a total or of points keeps its formulas. */
+ * "$11/12$" is a column sum of the task, not a mark. A cell that speaks of a total or of points keeps its formulas.
+ * A plain fraction such as "die Spaltensumme 11/12", "Schätzwert 6/12" or "Ergebnis 13/38" is a number of the task as well,
+ * unless the words right beside it speak of a total, of points or of a result reached. */
+const TOTAL_BEFORE = /(?:(?<!\p{L})(?:(?:ins)?gesamt\p{L}*|(?:Punkt|Teil)\p{L}*|Bewertung|total|score)|(?<!\p{L})(?:das|dies) (?:sind|ergibt|macht))\s*(?:ist|is|von|of)?\s*[:=]?\s*$/iu
+const MARK_AFTER = /^\s*(?:(?:Punkt|point)\p{L}*|(?:erreicht|erzielt|bekommen|geschafft|bestanden|earned|scored|passed)(?!\p{L}))/iu
 function withoutRowFormulas(text) {
   const mark = /^\**\$?\s*\d+(?:(?:[.,]|\{,\})\d+)?\s*\/\s*\d+(?:(?:[.,]|\{,\})\d+)?\s*\$?\**$/u
   return text.split('\n').map(line => {
@@ -430,9 +434,11 @@ function withoutRowFormulas(text) {
     const cells = line.split('|')
     const inner = cells.slice(1, -1)
     if (inner.length < 3 || inner.filter(cell => mark.test(cell.trim())).length !== 1) return line
-    return cells.map(cell => mark.test(cell.trim()) || /\b(?:gesamt|insgesamt|summe\b|ergebnis|punkt|total|score|result|points?\b)/iu.test(cell)
-      ? cell : cell.replace(/\$[^$]*\$/gu, '$F$')
-        .replace(/\b((?:Spalten|Zeilen)summen?|(?:column|row) sums?)\s+\d+\s*\/\s*\d+/giu, '$1 F')).join('|')
+    const words = part => part.replace(/[*$]/gu, '')
+    return cells.map(cell => mark.test(cell.trim()) ? cell
+      : (/\b(?:gesamt|insgesamt|summe\b|ergebnis|punkt|total|score|result|points?\b)/iu.test(cell) ? cell : cell.replace(/\$[^$]*\$/gu, '$F$'))
+        .replace(/(?<![\d.,/])\d+(?:[.,]\d+)?\s*\/\s*\d+(?:[.,]\d+)?(?![\d/])/gu, (fraction, at, whole) =>
+          TOTAL_BEFORE.test(words(whole.slice(0, at))) || MARK_AFTER.test(words(whole.slice(at + fraction.length))) ? fraction : 'F')).join('|')
   }).join('\n')
 }
 
