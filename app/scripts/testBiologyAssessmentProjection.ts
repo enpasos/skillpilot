@@ -79,7 +79,8 @@ const compiledProfile = {
 const measured = evaluateRouteProfile(landscape, compiledProfile, compilation).rules.find(rule => rule.id === 'CQR-104')!
 assert.equal(measured.status, 'fail', 'Restoring a collection must not hide the remaining applicability and state-view gaps.')
 // The four upper-stage views without a Land are read for each jurisdiction, the view of a Land only for its own.
-assert.equal(measured.metrics?.projectionScopesWithoutExpectedTerminalAutonomyGoals, 5 * (4 + 1),
+// Baden-Württemberg is one of the five and has a view for each of the two courses.
+assert.equal(measured.metrics?.projectionScopesWithoutExpectedTerminalAutonomyGoals, 5 * (4 + 1) + 1,
   'Five jurisdictions still lack a genuinely applicable endpoint; visibility is not applicability evidence.')
 assert(!measured.details?.some(detail => detail.includes('de-de-gym-biology-gk.view.json')
   && detail.includes('e8caebd4-57bc-5c2f-881d-0b1693777c64')),
