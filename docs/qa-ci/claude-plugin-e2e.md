@@ -354,9 +354,10 @@ Every evidence file states that layer and
   open and asks for planning, prediction or evaluation is worked on in full.
   An experiment that the task allows at home, with food, household goods,
   felt-tip pens or the phone as a light meter, is done there and reported with
-  its readings, also when it is part of an exam. The same holds for a free
-  program such as a molecular modeller in the browser. The learner model
-  imagines these readings; the evidence shows its words. After a passed closing task
+  its readings, also when it is part of an exam. The same holds in every
+  course for a free program in the browser, such as a molecular modeller,
+  geometry software or a spreadsheet. The learner model imagines these
+  readings; the evidence shows its words. After a passed closing task
   the learner asks for a new topic when the coach offers only repetition.
   `--model` and `--learner-model` choose the
   models of a walk. A host may answer single messages with another model than
@@ -379,6 +380,11 @@ Every evidence file states that layer and
   the learner can search and read the public web. The pages of this project,
   which carry the solutions, are blocked (`research.blockedDomains`). The
   evidence lists each look-up of a turn under `learnerResearch`.
+  A learner opens a PDF file its task links in the browser. The web tool of the
+  learner model cannot read one, so the course may name such files under
+  `linkedDocuments`. Their whole text lies in
+  `tmp/claude-block-walkthrough/documents/`, outside version control, and the
+  evidence lists each file as the look-up `Document`.
   The program rates the cards the coach opens in the same turn, including
   the last turn before a pause or the end of a conversation. A ready batch
   needs one stored rating per card (up to 20). An empty box needs none.

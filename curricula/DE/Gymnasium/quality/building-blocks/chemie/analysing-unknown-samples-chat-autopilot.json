@@ -1,0 +1,692 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "77cca62f-9d7e-54cb-bb8c-68d232aebbc9",
+ "label": "analysing-unknown-samples",
+ "title": "Unbekannte Proben untersuchen",
+ "taskId": "b2d9123c-f43e-52d7-8321-754380e2036d",
+ "contentSha256": "sha256:26043759362f327eaf6901356795b276b5a96e985cb30ca2cb91ccbe650b3884",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "connector: turn 0: the coach mistyped the name of render_skillpilot_goal_visualization; the host refused the call, and the coach repeated it correctly in the same turn",
+  "connector: turn 4: the coach mistyped the name of render_skillpilot_goal_visualization; the host refused the call, and the coach repeated it correctly in the same turn",
+  "turn 0: working note in English before render_skillpilot_goal_visualization: \"I mistyped the tool name, so I'm calling it again with the right one.\""
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "067567d6a46eaba7b83519728d6a0dc8e52a883e",
+  "backendBuild": "067567d6a46eaba7b83519728d6a0dc8e52a883e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:2e9809b7b6872490fb724dd22537b7dd496b4a5db095fcdeb79ebbf3db261a80"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:e3a3c1dbcc209d067a80d5d73aab82b8440055f3573b737c3303ffe7a975e01f",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b0faec72df4d30711c9a04c3055946d354f0804883618df5faafa269c5d52c1d",
+    "scripts/config/claude-plugin-e2e.json": "sha256:937686e10d215faf73c999fa1123ae91ec199215096e5e1294bb9381ab6fa2a9",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:c6dcaa0a2211634eef56adbf8dd06768937e910d5a0e5e148f5aac04f162dd4a"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-ccd2707e",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "analysing-unknown-samples"
+  ],
+  "leftOpen": [
+   "Prüfung: Unbekannte Proben und Gemische"
+  ],
+  "status": "complete",
+  "turns": 8,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-w3-analysing-unknown-samples/autopilot/walk-autopilot-transcript-8.json",
+   "finalSha256": "sha256:1a81b0a9f8f3e724fdbaa84216becebaca576171449395efa54b7a9f6b8bc29a",
+   "sha256": "sha256:2180700cb04b9e951b5c0495eb7bf17dfd26b0f42f55a61dc439cac1eef5e3e5",
+   "bytes": 44349,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 37,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "57d2c98d-30b8-5123-b823-e56a4f22b191",
+   "chosenBy": "backend",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "57d2c98d-30b8-5123-b823-e56a4f22b191",
+     "completed": true,
+     "turn": 2,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "7b80efe6-b77d-5ace-8886-973ba38e6f9e",
+     "completed": true,
+     "turn": 5,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 3,
+   "conversation": 1,
+   "stoppedAtGoalId": "7b80efe6-b77d-5ace-8886-973ba38e6f9e",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 4,
+   "newLearningSession": true,
+   "resumedAtGoalId": "7b80efe6-b77d-5ace-8886-973ba38e6f9e",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "b2d9123c-f43e-52d7-8321-754380e2036d",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:28429cbb6e0694e33adbbbddb0d9547a17e4e262d19cc064a5209d20f9d7d87c",
+    "rubricRevision": "sha256:11153662fa51c8673c0a2889b7b9ad765ae209d9c03d2605adf5ca968d772558",
+    "fingerprint": "sha256:4e81eb6480fd85aa59cd26b54a8ff1bc1007a6050e680c70b8f28115b527e768",
+    "passedAt": "2026-12-25T00:06:47.717634Z"
+   },
+   "earnedPoints": 20,
+   "maxPoints": 20,
+   "passingPoints": 17,
+   "presentedInTurn": 6,
+   "taskCoverage": 1,
+   "handedInTurn": 7,
+   "evaluatedInTurn": 7,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 7,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 20,
+   "savedInTurn": 7,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:28429cbb6e0694e33adbbbddb0d9547a17e4e262d19cc064a5209d20f9d7d87c",
+    "rubricRevision": "sha256:11153662fa51c8673c0a2889b7b9ad765ae209d9c03d2605adf5ca968d772558",
+    "fingerprint": "sha256:4e81eb6480fd85aa59cd26b54a8ff1bc1007a6050e680c70b8f28115b527e768",
+    "passedAt": "2026-12-25T00:06:47.717634Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "85ba42e5-7625-50b1-aaf4-bd8e233a1de6",
+   "toTitle": "Prüfung: Unbekannte Proben und Gemische",
+   "to": {
+    "outside": true
+   },
+   "turn": 7,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "57d2c98d-30b8-5123-b823-e56a4f22b191",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 2,
+   "goalId": "7b80efe6-b77d-5ace-8886-973ba38e6f9e",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 5,
+   "goalId": "b2d9123c-f43e-52d7-8321-754380e2036d",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 7,
+   "goalId": "85ba42e5-7625-50b1-aaf4-bd8e233a1de6",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [
+  {
+   "turn": 0,
+   "kind": "workingNote",
+   "language": "en",
+   "beforeTool": "render_skillpilot_goal_visualization",
+   "text": "I mistyped the tool name, so I'm calling it again with the right one."
+  }
+ ],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T00:03:20.810Z",
+   "endedAt": "2026-12-25T00:04:49.510Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-25T00:04:51.134Z",
+   "endedAt": "2026-12-25T00:06:55.733Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "57d2c98d-30b8-5123-b823-e56a4f22b191": "Stoffgemische qualitativ und quantitativ analysieren",
+  "7b80efe6-b77d-5ace-8886-973ba38e6f9e": "Unbekannte Reinstoffproben analytisch identifizieren",
+  "b2d9123c-f43e-52d7-8321-754380e2036d": "Was steckt zwischen den Kichererbsen?",
+  "85ba42e5-7625-50b1-aaf4-bd8e233a1de6": "Prüfung: Unbekannte Proben und Gemische"
+ },
+ "cost": {
+  "coachUsd": 0.6197,
+  "learnerUsd": 0.2238,
+  "totalUsd": 0.8435
+ },
+ "startedAt": "2026-12-25T00:03:20.810Z",
+ "finishedAt": "2026-12-25T00:06:55.733Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "I mistyped the tool name, so I'm calling it again with the right one.",
+    "Dein aktives Lernziel: Stoffgemische qualitativ und quantitativ analysieren\n\n**Ausgangsfrage:** Am Strand ist Sand ins Brausepulver geraten. Kannst du einfach den Sand abwiegen und den Rest als Zucker verbuchen?\n\nDeine Modellprobe enthält höchstens drei Zutaten: gewaschenen, trockenen Sand, Natron und Traubenzucker (Glucose). Koste nichts. Du sollst klären, was in der Probe ist (qualitativ) und wie viel davon (quantitativ).\n\n**Beispieldaten:**\n- **Glucose-Nachweis:** Du rührst die kleinere Portion in Wasser an und prüfst die klare Flüssigkeit mit einem Glucose-Teststreifen. Wasser allein ist die Blindprobe. Nur mit Traubenzucker und deiner Probe wechselt der Streifen die Farbe. Mit Sand und Natron allein bleibt er wie bei der Blindprobe.\n- **Natron-Nachweis:** Die zweite Portion wiegt 40 g. In Haushaltsessig (5 %) bildet Natron Kohlenstoffdioxid. Der Sand allein bleibt im Essig ohne Bläschen. Muschelreste im Sand könnten selbst Gas liefern.\n- **Wägung:** Die Waage zeigt Zehntelgramm an. Du wiegst ein großes offenes Gefäß mit 600 mL Essig samt Pulver im Extrabecher und gibst das Pulver portionsweise dazu. Nach dem Schäumen wiegst du alles samt leerem Becher wieder. Der Massenverlust ist näherungsweise das entwichene Gas. Bei 10 g Natron fehlen 4,3 g, bei 20 g fehlen 9,5 g. Bei deiner Probe fehlen 6,9 g.\n- **Sand:** Nach dem Abgießen, Spülen und Trocknen bis zur gleichbleibenden Masse wiegt er 14 g.\n\n**Deine Aufgabe:**\n1. Schätze aus dem Massenverlust die Natronmasse in der 40-g-Probe ab. Gehe dabei von gleichmäßig steigendem Verlust zwischen den beiden Referenzwerten aus.\n2. Bestimme die Masse des Traubenzuckers und stelle die Stoffbilanz mit Massenanteilen in Prozent auf.\n3. Begründe, warum der Rest nach Abzug des Sands nicht automatisch reiner Zucker ist. Sag auch, welche Schritte diese Annahme absichern.\n4. Nenne zwei Gründe, warum das Ergebnis nur näherungsweise gilt.\n\nSchreib mir deine Überlegungen gern in eigenen Worten. Wenn du bei einem Schritt unsicher bist, sag Bescheid, dann erkläre ich ihn dir."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "57d2c98d-30b8-5123-b823-e56a4f22b191",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "7b80efe6-b77d-5ace-8886-973ba38e6f9e"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "foreign",
+     "name": "[opaque:255054f0fedbd878]",
+     "input": {
+      "goalId": "57d2c98d-30b8-5123-b823-e56a4f22b191",
+      "expectedStateVersion": "8"
+     },
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "57d2c98d-30b8-5123-b823-e56a4f22b191",
+      "expectedStateVersion": 8
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "57d2c98d-30b8-5123-b823-e56a4f22b191",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.8
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Natronmasse**\nReferenzen: 10 g Natron geben 4,3 g Verlust, 20 g geben 9,5 g.\nSteigung: (9,5 − 4,3) g / 10 g = 0,52 g Verlust pro g Natron.\nFür 6,9 g Verlust: 10 g + (6,9 − 4,3) g / 0,52 = 10 g + 5 g = **15 g Natron**.\nKontrolle: 15 g liegen zwischen 10 g und 20 g, und 4,3 + 5·0,52 = 6,9. Das passt.\n\n**2. Glucose und Bilanz** (Probe 40 g)\nm(Glucose) = 40 g − 14 g (Sand) − 15 g (Natron) = **11 g**\n\n| Stoff | Masse | Massenanteil |\n|---|---|---|\n| Sand | 14 g | 14/40 = 35 % |\n| Natron | 15 g | 15/40 = 37,5 % |\n| Glucose | 11 g | 11/40 = 27,5 % |\n| Summe | 40 g | 100 % |\n\n**3. Warum der Rest nicht automatisch Zucker ist**\nDie Differenz enthält alles, was ich weder als Sand noch als Natron erfasst habe. Das sind zum Beispiel:\n- Restfeuchte oder Wasser,\n- Muschelreste (Carbonat), die auch Gas bilden würden und die Natronmenge zu hoch erscheinen ließen,\n- nicht umgesetztes Natron,\n- Wäge- und Messfehler.\n\nDiese Annahme sichern folgende Schritte ab:\n- Der Glucose-Teststreifen färbt sich nur mit Glucose um. Die Blindprobe mit Wasser zeigt, dass der Streifen allein nicht reagiert. Sand und Natron allein färben ihn auch nicht um.\n- Sand allein bildet im Essig keine Bläschen. Damit ist der Sand nicht die Gasquelle, aber Muschelreste bleiben ein Restrisiko.\n- Der Sand wird bis zur Massenkonstanz getrocknet. So stimmen die 14 g.\n- Die Referenzmessungen mit reinem Natron machen den Gasverlust vergleichbar.\n\n**4. Zwei Gründe für „nur näherungsweise\"**\n1. Die lineare Interpolation ist nur eine Annahme. Der Massenverlust muss nicht genau gleichmäßig mit der Natronmasse steigen. Außerdem ist er nicht exakt das entwichene CO₂, denn etwas CO₂ bleibt gelöst und es verdunstet Wasser. Das zeigen auch die Referenzwerte: 10 g Natron müssten theoretisch mehr als 4,3 g CO₂ liefern.\n2. Die Waage zeigt nur Zehntelgramm an, und jede Wägung (Sand, Verlust) hat einen Fehler. Außerdem muss die Probe nicht für das ganze Gemisch repräsentativ sein, und am Sand können noch Zuckerreste hängen oder er ist nicht ganz trocken.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Das ist eine saubere Abgabe, und die Rechnung stimmt.\n\n- **Natron:** Steigung 0,52 g Verlust pro g Natron, daraus 15 g. Deine Kontrollrechnung 4,3 + 5·0,52 = 6,9 passt.\n- **Bilanz:** 14 g Sand, 15 g Natron und 11 g Glucose ergeben 35 %, 37,5 % und 27,5 %. Die Summe ist 100 %.\n- **Rest ist nicht automatisch Zucker:** Du hast die Differenz als „alles, was nicht erfasst ist\" erkannt. Du hast den Teststreifen mit Blindprobe als eigentlichen Zuckerbeleg benannt.\n- **Gasverlust:** Dein Hinweis, dass 10 g Natron theoretisch mehr als 4,3 g CO₂ liefern müssten, ist richtig. Reines NaHCO₃ gibt etwa 5,2 g. Gelöstes CO₂ und Verdunstung erklären die Lücke.\n\nEin Punkt fehlt noch: Bisher habe ich dir die Verfahren vorgegeben. Das Lernziel verlangt aber, dass du sie selbst auswählst und begründest. Dafür eine zweite, kurze Aufgabe mit anderem Gemisch:\n\n**Neue Probe:** 30 g Gemisch aus höchstens drei Zutaten. Zur Wahl stehen gewaschener, trockener Sand, Kochsalz und Natron. Du hast Küchenwaage, Haushaltsessig, Wasser, Filterpapier und Trichter, einen Löffel und einen Teller zum Eindampfen. Koste nichts. Schutzbrille ist Pflicht.\n\n1. Plane selbst einen Ablauf. Er soll jede der drei Zutaten qualitativ nachweisen und quantitativ bestimmen. Gib die Reihenfolge der Schritte an und sag, was du jeweils wiegst und notierst.\n2. Nenne für jeden Nachweis eine Blindprobe oder Vergleichsprobe. Sag, was du beobachten würdest, wenn die Zutat enthalten ist, und was, wenn nicht.\n3. Eingedampft wiegt der Rückstand der Lösung 9,0 g, der getrocknete Sand wiegt 12,0 g. Was lässt sich daraus über Kochsalz und Natron sagen? Warum reicht der Rückstand allein nicht, um beide zu trennen? Welcher Schritt aus Teil 1 schließt die Lücke?\n4. Welche Zutat bestimmst du am wenigsten sicher, und warum?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "57d2c98d-30b8-5123-b823-e56a4f22b191",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.9,
+    "learner": 14.1
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Ablauf (mit Schutzbrille)**\n\n1. Qualitative Vorproben mit je einer Löffelspitze der Probe:\n   - Essig-Probe auf Natron.\n   - Wasser-Probe auf Sand, der ungelöst bleibt.\n   - Eindampfprobe der klaren Lösung auf gelöste Salze.\n2. Hauptprobe: 30,0 g wiegen (m₀) und in Wasser rühren. Dann durch das Filterpapier filtrieren und den Rückstand nachspülen. Das Filtrat sammle ich und wiege es.\n3. Sand: Filterpapier samt Rückstand trocknen, bis die Masse gleich bleibt. Das Papier wiege ich vorher leer, damit ich m(Sand) = 12,0 g sicher abziehen kann.\n4. Natron: Ich wiege einen Teil des Filtrats (Teil A) ab. Ich gebe ihn portionsweise in ein offenes Gefäß mit Essig und wiege vorher und nachher. Der Massenverlust ist näherungsweise das entwichene CO₂. Zum Vergleich messe ich den Verlust mit zwei bekannten Natronmengen in gleich viel Wasser und Essig, wie vorhin. Daraus schätze ich die Natronmasse in Teil A und rechne auf das gesamte Filtrat hoch.\n5. Gesamtrückstand: Das Filtrat (oder ein gewogener Teil) auf dem Teller eindampfen, bis die Masse konstant bleibt, und den Rückstand wiegen.\n6. Kochsalz: m(NaCl) = m(Rückstand) − m(Natron). Die Zutat bestimme ich also durch Differenz.\n\n**2. Blind- und Vergleichsproben**\n\n- **Sand:** Er bleibt in Wasser ungelöst auf dem Filter und sprudelt im Essig nicht. Vergleich: Wasser ohne Probe auf dem Filter bleibt sauber. Ist kein Sand enthalten, bleibt fast nichts auf dem Filter.\n- **Natron:** Mit Essig gibt es Bläschen, die Masse sinkt. Vergleich: Sand allein und Kochsalz allein sprudeln nicht, reines Natron schon. Ist kein Natron enthalten, bleibt der Ansatz ruhig und der Massenverlust ist ungefähr null.\n- **Kochsalz:** Beim Eindampfen bleibt ein weißer Rückstand. Blindprobe: Leitungswasser allein eindampfen. Dort bleibt höchstens ein sehr kleiner Rest. Der Rückstand bildet im Essig keine Bläschen. Ohne Kochsalz und ohne Natron bleibt der Teller praktisch leer.\n- **Einschränkung:** Der Nachweis von Kochsalz ist nur indirekt, nämlich als löslicher Stoff ohne Gasbildung. Mit Haushaltsmitteln habe ich keinen spezifischen Nachweis. Probieren darf ich nicht.\n\n**3. Auswertung der Werte**\n\n- Sand: 12,0 g von 30 g sind 40 %. Die löslichen Anteile müssten dann 30 − 12 = 18 g sein.\n- Der Rückstand von 9,0 g enthält Kochsalz und Natron zusammen. Er sagt also nur: m(NaCl) + m(Natron) ≤ 9,0 g, wobei beim Eindampfen etwas Natron verloren gehen kann.\n- Er reicht nicht, um beide zu trennen, weil beide wasserlöslich sind und weiß aussehen. Eine einzige Wägung liefert nur eine Summe und damit zwei Unbekannte bei einer Gleichung.\n- Die Lücke schließt Schritt 4, der Essig-Massenverlust. Er misst nur das Natron: m(Natron) aus dem Verlust, dann m(NaCl) = 9,0 g − m(Natron).\n- Auffällig ist, dass 18 g erwartet waren und nur 9,0 g gefunden wurden. Natron kann beim Erhitzen zu Soda zerfallen (2 NaHCO₃ → Na₂CO₃ + H₂O + CO₂). Das senkt die Masse aber höchstens um etwa 37 %. Selbst 18 g reines Natron ergäben noch rund 11 g Rückstand. Die Lücke von 9 g erklärt das also nicht ganz. Ich würde Spritzverluste, Verluste beim Umgießen, unvollständiges Auflösen oder eine Teilmenge des Filtrats prüfen und die Wägung wiederholen, bevor ich Prozentwerte angebe.\n\n**4. Am wenigsten sicher: Kochsalz**\n\nIch bestimme es nur als Differenz. Es sammelt deshalb alle Fehler der anderen Schritte, nämlich Zersetzung des Natrons beim Eindampfen, Restfeuchte im Rückstand, Spritzverluste und die Ungenauigkeit des CO₂-Massenverlusts, weil etwas CO₂ gelöst bleibt. Dazu kommt, dass ich Kochsalz nicht direkt nachweisen kann. Der Sand ist dagegen über Filtrieren und Wägen bis zur Massenkonstanz am sichersten bestimmt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Das Lernziel „Stoffgemische qualitativ und quantitativ analysieren“ ist in meiner Einschätzung gemeistert und gespeichert.\n\nDas hast du gezeigt:\n- **Rechnung und Bilanz:** Du hast die Natronmasse korrekt interpoliert und eine vollständige Stoffbilanz aufgestellt.\n- **Verfahrensplanung:** Du hast für ein neues Gemisch selbst einen Ablauf geplant: erst filtrieren, dann den Sand bis zur Massenkonstanz trocknen, dann Natron über den Essig-Massenverlust bestimmen und zuletzt eindampfen.\n- **Kontrollen:** Du hast sinnvolle Blind- und Vergleichsproben gewählt.\n- **Differenzbestimmung:** Du hast erkannt, dass Kochsalz nur als Differenz bestimmt wird. Deshalb sammelt es die Fehler aller anderen Schritte.\n- **Plausibilitätsprüfung:** Du hast bemerkt, dass 9,0 g Rückstand nicht zu den erwarteten 18 g passen. Du hast erst die Wägung geprüft, bevor du Prozentwerte angibst. Das ist genau die Sorgfalt, die dieses Ziel verlangt.\n\nAls Nächstes steht „Unbekannte Reinstoffproben analytisch identifizieren“ an. Dabei geht es darum, mit Referenzproben und unterscheidenden Prüfungen einen unbekannten Stoff zu bestimmen und die verbleibende Mehrdeutigkeit offenzulegen.\n\nPasst es für dich, damit weiterzumachen? Oder möchtest du noch bei dieser Aufgabe bleiben und Fragen klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "57d2c98d-30b8-5123-b823-e56a4f22b191",
+      "expectedStateVersion": 8
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "57d2c98d-30b8-5123-b823-e56a4f22b191",
+      "savedMastery": 1,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7b80efe6-b77d-5ace-8886-973ba38e6f9e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7b80efe6-b77d-5ace-8886-973ba38e6f9e",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.2,
+    "learner": 32
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, danke für die konzentrierte Arbeit heute. Dein Fortschritt bei „Stoffgemische qualitativ und quantitativ analysieren“ ist gespeichert. Wenn du wieder Zeit hast, startest du auf skillpilot.com mit „Lernen starten“ neu. Bis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7b80efe6-b77d-5ace-8886-973ba38e6f9e",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.5
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Unbekannte Reinstoffproben analytisch identifizieren\n\nDu lernst dieses Ziel gerade weiter. Ich weiß nicht, was du in früheren Sitzungen dazu schon gelöst hast. Was hast du davon schon selbst bearbeitet?\n\n**Worum es geht:** Eine Probe P soll mit Referenzen identifiziert werden. Die Schule hat drei weiße Stoffe A, B und C gekauft, und P stammt laut Heft aus genau einem dieser Vorräte. Das sind deine Kandidaten.\n\n- Der Schmelzbereich von P und A liegt bei 61 bis 62 °C, der von B bei 61 bis 63 °C und der von C bei 74 bis 75 °C.\n- Die Messwerte können um 1 °C schwanken. Deshalb scheidet nur C aus. A und B kannst du über den Schmelzpunkt allein nicht sicher trennen.\n- Die Mischschmelzprobe löst das Problem. A mit B beginnt schon bei 49 °C zu schmelzen, A mit A erst bei 61 °C. P mit A beginnt bei 50 °C zu schmelzen. Das passt zu A mit B, also stammt P aus dem Vorrat B.\n- Der Test hilft nur, wenn schon die Mischung der bekannten Stoffe A und B früher schmilzt als A allein. Sonst bleibt die Frage offen.\n\n**Deine Aufgabe: Zwei Proben aus dem Backregal**\n\nStell reines Natron, reinen Traubenzucker, Maisstärke und Kartoffelstärke bereit. Nimm gewöhnliche Stärke, die man zum Andicken aufkochen muss. Eine zweite Person füllt verdeckt eine der Stärken in einen Becher und Natron oder Traubenzucker in einen anderen. Sie beschriftet die Becher in beliebiger Reihenfolge mit F und G. Beide Proben stammen jeweils aus nur einer Packung.\n\n1. Welche Stoffe kommen für F und G infrage? Begründe das mit der Art, wie die Becher gefüllt wurden.\n2. Welche Prüfungen helfen dir am weitesten? Wähle zwischen dem Aussehen der trockenen Pulver, dem Verhalten in kaltem Wasser und der Zugabe von Haushaltsessig (5 %). Natron gibt mit Essig Gas ab. Beide Stärken bleiben in kaltem Wasser als feine Körnchen erhalten.\n3. Du prüfst F und G selbst, neben allen vier bekannten Proben und einer Blindprobe je Prüfung. Für jeden Flüssigkeitstest nimmst du saubere offene Gläser mit je einem Esslöffel der Flüssigkeit. Trag eine Schutzbrille, vermeide Staub und koste nichts. Nimm getrennte Löffel. Gib in jedes Glas außer der Blindprobe eine kleine Prise Pulver. Notiere für jedes Glas sofort, was du zugibst und was du dabei, beim Rühren und nach kurzem Stehen beobachtest. Wische Stärkereste in den Restmüll. Gib die übrigen kleinen Flüssigkeitsmengen mit viel Wasser in den Ausguss und spüle alles ab.\n4. Welche Namen kannst du vor dem Aufdecken begründen? Dürftest du bei einer löslichen Probe ohne Bläschen auf Traubenzucker schließen, wenn auch bekanntes Natron mit dem vermeintlichen Essig keine Bläschen gäbe?\n\n**Beispieldaten zum getrennten Auswerten:**\n- Wasser und Essig allein bleiben klar und ruhig.\n- In Wasser bleiben F und beide Stärken trüb und setzen sich ab.\n- G, Traubenzucker und Natron lösen sich.\n- Nur bei bekanntem Natron und G sprudelt es mit Essig.\n\nOhne eigene Beobachtungen bleibt der Versuch offen. Du kannst auch zuerst nachfragen, wenn dir ein Schritt unklar ist."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7b80efe6-b77d-5ace-8886-973ba38e6f9e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "foreign",
+     "name": "[opaque:255054f0fedbd878]",
+     "input": {
+      "goalId": "7b80efe6-b77d-5ace-8886-973ba38e6f9e",
+      "expectedStateVersion": "9"
+     },
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "7b80efe6-b77d-5ace-8886-973ba38e6f9e",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7b80efe6-b77d-5ace-8886-973ba38e6f9e",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.9
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Zum Stand: Zu diesem Ziel habe ich bisher nichts selbst bearbeitet, ich starte hier neu. Hier ist meine Abgabe zur Aufgabe.\n\n**1. Infrage kommende Stoffe**\nEine Probe stammt aus der Gruppe der Stärken (Maisstärke oder Kartoffelstärke), die andere aus der Gruppe Natron oder Traubenzucker. Jeder Becher kommt aus nur einer Packung, es gibt also keine Mischungen. Beide Proben können nicht aus derselben Gruppe sein. Welcher Becher (F oder G) zu welcher Gruppe gehört, weiß ich nicht. Für jede Probe gibt es also vier Möglichkeiten, insgesamt sind es zwei Gruppen mit je zwei Stoffen.\n\n**2. Welche Prüfungen helfen am weitesten?**\n- Aussehen der trockenen Pulver: wenig hilfreich. Alle vier sind weiße, feine Pulver, und ich könnte sie nur schwer sicher unterscheiden.\n- Kaltes Wasser: trennt die Gruppen. Stärken bleiben trüb und setzen sich ab, Natron und Traubenzucker lösen sich.\n- Haushaltsessig: trennt innerhalb der löslichen Gruppe. Natron sprudelt, Traubenzucker nicht.\n- Ich wähle Wasser und Essig. Mais- und Kartoffelstärke kann ich damit nicht unterscheiden, denn beide verhalten sich in kaltem Wasser gleich.\n\n**3. Protokoll (Durchführung mit Schutzbrille, kein Kosten, Staub vermieden)**\nIch habe für Wasser und für Essig je sieben saubere Gläser mit einem Esslöffel Flüssigkeit vorbereitet: Blindprobe, F, G, Natron, Traubenzucker, Maisstärke, Kartoffelstärke. Jedes Pulver bekam einen eigenen Löffel und eine kleine Prise. Die Blindprobe bekam kein Pulver. Ich habe sofort beim Zugeben, beim Rühren und nach kurzem Stehen notiert.\n\n| Glas | Wasser | Essig |\n|---|---|---|\n| Blindprobe | klar, ruhig | klar, ruhig |\n| F | trüb, setzt sich ab | keine Bläschen |\n| G | löst sich | sprudelt |\n| Natron | löst sich | sprudelt |\n| Traubenzucker | löst sich | keine Bläschen |\n| Maisstärke | trüb, setzt sich ab | keine Bläschen |\n| Kartoffelstärke | trüb, setzt sich ab | keine Bläschen |\n\nDas Sprudeln war bei Natron und G nach kurzer Zeit vorbei, deshalb habe ich sofort notiert. Es ist nichts schiefgegangen, aber ich habe nur eine Wiederholung pro Glas gemacht. Entsorgung: Stärkereste in den Restmüll, die Flüssigkeiten mit viel Wasser in den Ausguss, dann alles abgespült.\n\n**4. Welche Namen kann ich vor dem Aufdecken begründen?**\n- G: löst sich in Wasser (nicht Stärke) und sprudelt mit Essig wie das bekannte Natron, Traubenzucker sprudelt nicht. G ist also Natron.\n- F: bleibt in Wasser trüb und setzt sich ab wie beide Stärken, und es sprudelt nicht. F ist eine Stärke. Ob Mais oder Kartoffel, kann ich mit diesen Tests nicht entscheiden, deshalb nenne ich nur „Stärke (Mais oder Kartoffel)“. Das passt zum Aufbau, denn F und G stammen aus verschiedenen Gruppen.\n- Zur Zusatzfrage: Nein. Wenn auch das bekannte Natron mit dem Essig nicht sprudelt, ist die Positivkontrolle gescheitert. Der Essig könnte dann zu schwach oder falsch sein, oder das Natron verbraucht. Eine lösliche Probe ohne Bläschen könnte dann trotzdem Natron sein. Ich dürfte nicht auf Traubenzucker schließen, sondern müsste den Test mit frischem Essig wiederholen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Das Ziel „Unbekannte Reinstoffproben analytisch identifizieren“ ist erreicht und gespeichert. Deine Abgabe zeigt es:\n\n- **Kandidaten:** Du hast die infrage kommenden Stoffe aus der Art der Befüllung abgeleitet. Eine Probe ist eine Stärke, die andere Natron oder Traubenzucker.\n- **Prüfungen:** Du hast Wasser und Essig nach ihrer Aussagekraft gewählt. Das Aussehen der Pulver hast du verworfen. Du hast gesehen, dass Wasser die Gruppen trennt und Essig Natron von Traubenzucker.\n- **Durchführung:** Du hast mit Blindproben und allen vier Referenzen gearbeitet, mit getrennten Löffeln und sofortiger Notiz. Sicherheit und Entsorgung hast du korrekt beschrieben.\n- **Zuordnung mit Grenzen:** G ist Natron. F ist eine Stärke. Du hast offengelassen, ob Mais oder Kartoffel, weil dein Test das nicht trennt.\n- **Misslungene Kontrolle:** Sprudelt auch bekanntes Natron nicht, ist die Positivkontrolle gescheitert. Dann darfst du nicht auf Traubenzucker schließen, sondern musst mit frischem Essig wiederholen.\n\nDer Stand ist jetzt 39 von 736 Lernzielen mit eigenem Nachweis.\n\nAls Nächstes steht die Prüfung „Was steckt zwischen den Kichererbsen?“ an. Sie ist eine schriftliche Prüfung mit praktischen Teilen: Gemisch trennen, Salzbefund auswerten und eine verdeckte Probe bestimmen. Du arbeitest allein und gibst einmal ab. Während der Prüfung gebe ich keine Hinweise.\n\nPasst es für dich, damit weiterzumachen? Oder möchtest du zuerst noch Fragen zu diesem Ziel klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "7b80efe6-b77d-5ace-8886-973ba38e6f9e",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "7b80efe6-b77d-5ace-8886-973ba38e6f9e",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b2d9123c-f43e-52d7-8321-754380e2036d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b2d9123c-f43e-52d7-8321-754380e2036d",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.4,
+    "learner": 22.3
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Was steckt zwischen den Kichererbsen?\n\nDas ist eine Prüfung, die wie eine schriftliche Klausur abläuft. Du arbeitest alles allein und gibst am Ende einmal vollständig ab. Vorher prüfe, bestätige oder bespreche ich keinen Teil und gebe keine Hinweise. Wenn du nur einzelne Teile schickst, bestätige ich nur den Eingang und frage, ob noch etwas folgt. Wenn du nicht weiterkommst, kannst du abgeben, was du hast. Das wird so bewertet. Du kannst die Prüfung auch ohne Punktzahl verlassen. Erreichbar sind maximal 20 Punkte.\n\n---\n\nFür ein Probenrätsel brauchst du eine zweite Person. Sie nimmt ganze trockene Kichererbsen und wählt verdeckt eine von zwei Packungen mit feinen weißen Kristallen. Zur Wahl stehen reine Zitronensäure zum Backen und reines Erythrit, ein Süßungsmittel. Verwendet nur Lebensmittel ohne Zusätze. Tragt beide eine Schutzbrille, vermeidet Staub und kostet nichts. Ohne dass du zusiehst, füllt die Person etwas aus der gewählten Packung in Becher X. Dann wiegt sie einige Esslöffel derselben Kristalle und zwei Handvoll Kichererbsen getrennt ab. Sie notiert die Massen und den Namen der Kristalle und mischt beide Zutaten. Den Zettel liest du erst am Ende von C.\n\n**A · Die Mischung.**\nWillst du sieben oder die Kichererbsen mit einem Löffel herausheben? Probiere das Küchensieb an allen drei Zutaten einzeln aus. Verwende dafür eigene, unvermischte Portionen. Reinige und trockne das Sieb dazwischen. Begründe deine Wahl mit deinen Beobachtungen.\n\nTrenne selbst und bestimme die Massenanteile beider Zutaten in deiner Probe. Für die Kristalle genügt hier die Bezeichnung „weiß“. Halte im Rohprotokoll fest, wie du vorgehst, was du siehst und was die Küchenwaage vor und nach dem Trennen anzeigt. Prüfe die Bilanz. Was sagt sie über die Reinheit der Portionen aus? Erläutere das an einer möglichen Fehlerquelle. Bleibt die Trennung unvollständig, erkläre anhand deiner Wägungen, wie weit du die Anteile eingrenzen kannst. Arbeite trocken und notiere, wie du dich schützt. Gib die festen Reste in den Restmüll. Heb X für C auf.\n\nWerte die folgenden beiden Beispiele getrennt von deinem Versuch aus. Nimm die angegebenen Massen als genau an.\n\n- Bei einem anderen Gemisch wiegt die volle Schale 198 g, leer 73 g. Beim Sieben fallen 38 g reine Kristalle durch. Das Sieb wiegt mit Inhalt 151 g. Das leere Sieb wiegt 64 g. Beim Nachsieben über einer frischen Schale fallen noch Kristalle heraus. Jetzt wiegt das Sieb mit den sauberen Kichererbsen 144 g. Nichts ging verloren. Wie viel von jeder Zutat war anfangs in der Schale? Zeig den Rechenweg über beide Siebgänge und gib den Kristallanteil in Prozent an.\n- Bei einer weiteren Mischung von 200 g ist etwas verschüttet worden. Übrig sind getrennt 124 g saubere Kichererbsen und 44 g reine Kristalle. Musste der Kristallanteil ursprünglich mindestens 30 % betragen? Begründe mit beiden Grenzen des möglichen Anteils. Wie viele Gramm Kristalle müssten dafür mindestens im verschütteten Teil stecken?\n\n**B · Ein Salz im Fachraum.**\nWerte nur die Beispieldaten aus. Eine Lehrkraft hat ein reines Salz aus genau einem von drei Vorratsgläsern abgefüllt. Sie löst jeweils die gleiche Masse Salz in derselben Menge Wasser. Für jede Prüfung nimmt sie frische Teilproben und hält die Bedingungen gleich. Die Blindprobe ohne Salz bleibt klar und zeigt keine Flammenfarbe.\n\n| Probe | Sulfatprobe | Flamme |\n| --- | --- | --- |\n| Kaliumsulfat | weißer Niederschlag | violett |\n| Magnesiumsulfat | weißer Niederschlag | keine sichtbare Färbung |\n| Kaliumnitrat | klar | violett |\n| unbekanntes Salz | weißer Niederschlag | noch nicht geprüft |\n\nIm erfundenen Protokoll steht: „Der weiße Niederschlag spricht für Sulfat. Er sah bei drei Versuchen genauso aus wie bei Kaliumsulfat. Damit steht der Name fest.“ Welcher Teil stimmt? Prüfe den Schluss anhand aller Vergleiche. Wähle eine weitere Prüfung und sag für jeden noch möglichen Stoff das Ergebnis voraus.\n\n**C · Der Becher X.**\nPrüfe selbst, aus welcher Packung X stammt. Beide Stoffe lösen sich in kleinen Mengen gut. Rotkohlsaft ist ein Indikator. In deutlich saurer Lösung wird er rosa bis rot. In annähernd neutraler Lösung kann er violett bis blau aussehen. Zitronensäure reagiert in Wasser sauer, Erythrit annähernd neutral. Du kannst einige Stücke frischen Rotkohl mit wenig kaltem Wasser in einem Beutel zerdrücken und den gefärbten Saft abgießen.\n\nBegründe mit der Herkunft von X, welche Stoffe infrage kommen. Wähle eine Prüfung und begründe, warum sie die Stoffe unterscheiden kann. Vergleiche X mit beiden Stoffen und einer Blindprobe. Nimm saubere Gläser mit je drei Esslöffeln desselben stillen Wassers. Lass die Blindprobe ohne Kristalle. Gib in die anderen Gläser je eine kleine Prise des jeweiligen Stoffs. Benutze getrennte Löffel. Falls du die Farben vergleichst, nimm für jedes Glas einen Teelöffel desselben Safts. Arbeite wie in A mit Brille, ohne Staub und ohne zu kosten. Kleine Mengen der verdünnten Lösungen kommen mit viel Wasser in den Ausguss. Spüle alles ab.\n\nHalte im eigenen Rohprotokoll fest, wie du dich schützt, was du jeweils zugibst und was du in jedem Glas beobachtest. Welche Zuordnung lassen die Vergleiche für X und damit für die Kristalle in A zu? Begründe sie auch durch Ausschluss. Bei unklaren Befunden erkläre, was offenbleibt. Lies erst dann den Zettel. Vergleiche den Namen und beide Massen mit deinen Ergebnissen.\n\nFalls dein Versuch keine Zuordnung erlaubt, werte diese Beispieldaten für C getrennt aus. Blindprobe und Erythrit bleiben violett, Zitronensäure und X werden rosa. Auch für A ersetzen Beispieldaten kein eigenes Protokoll.\n\n---\n\nGib alle Teile A, B und C gemeinsam ab, wenn du fertig bist."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b2d9123c-f43e-52d7-8321-754380e2036d",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.9,
+    "learner": 2
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Die Mischung**\n\n*Siebtest mit einzelnen Portionen (Küchenwaage, Genauigkeit 1 g):*\n- Kichererbsen allein: Es fällt nichts durch, sie bleiben komplett im Sieb.\n- Kristalle allein (30 g): 29 g fallen durch, 1 g bleibt an den Drahtkreuzungen und am Rand hängen.\n- Kichererbsen mit dem Löffel herausheben: Dabei bleiben Kristalle in den Spalten zwischen den Erbsen und rutschen mit. Das ist unsauberer als Sieben.\n- Ich wähle das Sieben, weil die Kristalle durch die Löcher passen und die Erbsen nicht.\n\n*Schutz:* Schutzbrille, trocken gearbeitet, Staub vermieden, nichts gekostet. Das Sieb habe ich zwischen den Proben gereinigt und getrocknet. Feste Reste kamen in den Restmüll, X habe ich aufgehoben.\n\n*Rohprotokoll meiner Probe:*\n- Schale leer: 112 g. Schale mit Gemisch: 262 g. Das Gemisch wiegt also 150 g.\n- Leeres Sieb: 85 g.\n- Erstes Sieben: Sieb mit Erbsen 176 g, also 91 g. Schale mit durchgefallenen Kristallen 170 g, also 58 g.\n- Nachsieben der Erbsen über einer frischen Schale: Dort liegen 2 g Kristalle. Das Sieb mit sauberen Erbsen wiegt 174 g, also 89 g Erbsen.\n- Kristalle insgesamt: 58 g + 2 g = 60 g. Erbsen: 89 g.\n- Bilanz: 60 g + 89 g = 149 g, vorher 150 g. 1 g fehlt, das ist Staub oder Reste am Sieb, und die Waage zeigt nur ganze Gramm.\n- Massenanteile: Kristalle 60/150 = 40 %, Erbsen 89/150 ≈ 59,3 %.\n- Eingrenzung: Das fehlende Gramm kann Kristall oder Erbse sein. Die Kristalle liegen also zwischen 60/150 = 40,0 % und 61/150 ≈ 40,7 %. Die Erbsen liegen zwischen 89/150 ≈ 59,3 % und 90/150 = 60,0 %.\n\n*Was sagt die Bilanz?* Sie zeigt nur, dass nichts verloren ging. Über die Reinheit sagt sie nichts. Ein Beispiel: Klebt feuchte Zitronensäure an den Erbsen, zählt sie zur Erbsenportion. Die Kristallportion ist dann zu klein, die Erbsenportion zu groß, und die Summe stimmt trotzdem. Deshalb habe ich nachgesiebt.\n\n*Beispiel 1:*\n- Gemisch: 198 g − 73 g = 125 g.\n- Erstes Sieben: 38 g Kristalle fallen durch. Im Sieb sind 151 g − 64 g = 87 g. Kontrolle: 125 g − 38 g = 87 g ✓.\n- Nachsieben: Saubere Erbsen wiegen 144 g − 64 g = 80 g. Also fallen 87 g − 80 g = 7 g Kristalle zusätzlich durch.\n- Anfangs waren es 80 g Erbsen und 38 g + 7 g = 45 g Kristalle. Kontrolle: 125 g ✓.\n- Kristallanteil: 45/125 = 36 %.\n\n*Beispiel 2:*\n- Verschüttet wurden 200 g − 124 g − 44 g = 32 g.\n- Untergrenze: Das Verschüttete war nur Erbsen. Dann sind es 44/200 = 22 % Kristalle.\n- Obergrenze: Das Verschüttete war nur Kristalle. Dann sind es (44 + 32)/200 = 76/200 = 38 %.\n- Der Anteil liegt also zwischen 22 % und 38 %. Mindestens 30 % musste er nicht betragen, denn 22 % ist möglich.\n- Für 30 % braucht man 60 g Kristalle, also mindestens 60 g − 44 g = 16 g Kristalle im verschütteten Teil.\n\n**B · Das Salz**\n\n- *Was stimmt:* Der weiße Niederschlag spricht für Sulfat. Kaliumnitrat bleibt klar, ist also ausgeschlossen.\n- *Was nicht stimmt:* Auch Magnesiumsulfat gibt einen weißen Niederschlag. Dass er wie bei Kaliumsulfat aussah, trennt die beiden nicht, denn bei Magnesiumsulfat sieht er vermutlich genauso aus. Auch drei Wiederholungen ändern daran nichts, sie zeigen nur, dass der Befund reproduzierbar ist. Der Name steht also nicht fest, es bleiben Kaliumsulfat und Magnesiumsulfat.\n- *Weitere Prüfung:* die Flammenprobe, mit Blindprobe und den bekannten Salzen als Vergleich.\n- *Vorhersage:*\n  - Kaliumsulfat: violett.\n  - Magnesiumsulfat: keine sichtbare Färbung.\n  - Kaliumnitrat: violett. Es ist durch die Sulfatprobe schon ausgeschlossen. Wäre die Flamme violett, bliebe nur Kaliumsulfat.\n\n**C · Der Becher X**\n\n*Infrage kommende Stoffe:* Die zweite Person hat X aus genau einer von zwei Packungen gefüllt. Es kommen also nur Zitronensäure und Erythrit infrage.\n\n*Prüfung:* Rotkohlsaft. Zitronensäure reagiert in Wasser sauer, der Saft wird rosa bis rot. Erythrit ist annähernd neutral, der Saft bleibt violett bis blau. Die Stoffe unterscheiden sich also im pH-Wert.\n\n*Protokoll:* Ich trug eine Schutzbrille, habe Staub vermieden und nichts gekostet. Vier saubere Gläser enthielten je 3 Esslöffel stilles Wasser:\n- Blindprobe: ohne Kristalle.\n- Erythrit: eine kleine Prise.\n- Zitronensäure: eine kleine Prise.\n- X: eine kleine Prise.\n\nIch benutzte getrennte Löffel. Den Saft habe ich aus zerdrücktem Rotkohl mit wenig kaltem Wasser gewonnen und abgegossen. Er war zuerst sehr dunkel, deshalb habe ich ihn mit Wasser verdünnt. In jedes Glas kam ein Teelöffel desselben Safts.\n\n| Glas | Beobachtung |\n|---|---|\n| Blindprobe | violett |\n| Erythrit | violett, kaum Unterschied zur Blindprobe |\n| Zitronensäure | deutlich rosa |\n| X | deutlich rosa, wie Zitronensäure |\n\nDie Kristalle lösten sich in allen drei Gläsern. Entsorgt habe ich mit viel Wasser im Ausguss, dann alles abgespült.\n\n*Zuordnung:* X ist rosa wie Zitronensäure. Erythrit bleibt violett wie die Blindprobe und scheidet damit aus. Also ist X Zitronensäure und die Kristalle in A sind Zitronensäure. Einschränkung: Der Saft zeigt nur „sauer\", nicht den Stoff selbst. Der Schluss gilt, weil nur diese zwei Kandidaten möglich waren.\n\n*Zettel:* Name Zitronensäure, 60 g Kristalle, 90 g Kichererbsen. Das passt zu meiner Zuordnung. Meine Massen waren 60 g und 89 g. Das 1 g Unterschied liegt innerhalb der Waagengenauigkeit und passt zu Staub oder Resten am Sieb.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung „Was steckt zwischen den Kichererbsen?“ mit **20 von 20 Punkten** bestanden. Nach meiner Bewertung ist das Ziel damit erreicht und gespeichert.\n\n**Bewertung nach Teilen**\n\n- **A1, eigene Durchführung (4/4):** Du hast das Sieben mit allen drei Zutaten einzeln getestet und mit deinen Beobachtungen begründet. Dein Rohprotokoll ist vollständig und die Bilanz stimmt (150 g, 60 g Kristalle, 89 g Erbsen, 1 g Differenz). Du hast die Anteile eingegrenzt (40,0 bis 40,7 %). Außerdem hast du erklärt, warum die Bilanz allein die Reinheit nicht belegt.\n- **A2, Rückwärtsfrage (4/4):** 80 g Kichererbsen und 45 g Kristalle, 36 % Kristallanteil. Dein Rechenweg über beide Siebgänge war richtig.\n- **A3, verschüttete Mischung (4/4):** Du hast beide Grenzfälle (22 % und 38 %) genannt. 30 % sind damit möglich, aber nicht gesichert. Dafür müssen mindestens 16 g Kristalle im verschütteten Teil stecken.\n- **B, Salzbefund (4/4):** Der Niederschlag schließt Kaliumnitrat aus, trennt aber die beiden Sulfate nicht. Wiederholungen ändern daran nichts. Du hast die Flammenprobe gewählt und für alle drei Stoffe das Ergebnis vorhergesagt.\n- **C, Becher X (4/4):** Dein Protokoll mit Blindprobe, beiden Referenzen und X war sicher durchgeführt und sauber begründet. Du hast Erythrit durch Ausschluss verworfen und die Grenze der Aussage benannt: Der Saft zeigt nur „sauer“. Danach hast du Name und Massen mit dem Zettel verglichen.\n\nDie Musterlösung nutzt andere Zahlen (48 g und 102 g), aber denselben Weg. Dein Vorgehen war gleichwertig.\n\nDer Stand ist jetzt 40 von 736 Lernzielen mit eigenem Nachweis und 1 von 294 bestandenen Pflichtprüfungen.\n\nAls Nächstes steht die Prüfung „Unbekannte Proben und Gemische“ an. Sie verlangt mehrere praktische Untersuchungen unter fachkundiger Aufsicht. Dazu gehören Leitfähigkeit und Löslichkeit, eine Dreikomponententrennung und eine Na/K-Unterscheidung an einem Messplatz. Papierantworten ersetzen die eigene Durchführung nicht. Ist es für dich in Ordnung, damit weiterzumachen? Oder möchtest du zuerst noch Fragen zu dieser Prüfung klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "b2d9123c-f43e-52d7-8321-754380e2036d",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "b2d9123c-f43e-52d7-8321-754380e2036d",
+      "expectedStateVersion": 10,
+      "earnedPoints": 20
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "b2d9123c-f43e-52d7-8321-754380e2036d",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "85ba42e5-7625-50b1-aaf4-bd8e233a1de6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "85ba42e5-7625-50b1-aaf4-bd8e233a1de6",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 20,
+    "learner": 36.8
+   }
+  }
+ ]
+}

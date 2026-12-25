@@ -1,0 +1,772 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "1377898b-1d0e-51df-9b62-ebaf0cba719e",
+ "label": "plastic-from-lactic-acid",
+ "title": "Kunststoff aus Milchsäure",
+ "taskId": "3bb07c20-ee5a-5bde-aeca-5c36292f0169",
+ "contentSha256": "sha256:890c41bede34cb31fdf2e2ec01eab76e8ba78e3b9e3e81603e827d3ad23f5b12",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "connector: turn 3: the coach mistyped the name of render_skillpilot_goal_visualization; the host refused the call, and the coach repeated it correctly in the same turn",
+  "turn 1: working note in English before set_skillpilot_mastery: \"All three criteria are met, so I'm saving mastery now.\""
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "067567d6a46eaba7b83519728d6a0dc8e52a883e",
+  "backendBuild": "067567d6a46eaba7b83519728d6a0dc8e52a883e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:9362b7c3616eec4cd08d552bb6c7447228bc3fb0e98453e90fddca7c9d245483"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:e3a3c1dbcc209d067a80d5d73aab82b8440055f3573b737c3303ffe7a975e01f",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b0faec72df4d30711c9a04c3055946d354f0804883618df5faafa269c5d52c1d",
+    "scripts/config/claude-plugin-e2e.json": "sha256:937686e10d215faf73c999fa1123ae91ec199215096e5e1294bb9381ab6fa2a9",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:c6dcaa0a2211634eef56adbf8dd06768937e910d5a0e5e148f5aac04f162dd4a"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-1688478e",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "plastic-from-lactic-acid"
+  ],
+  "leftOpen": [
+   "Einen kontrollierten PLA-Biegeversuch selbst durchführen"
+  ],
+  "status": "complete",
+  "turns": 9,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-w3-plastic-from-lactic-acid/autopilot/walk-autopilot-transcript-9.json",
+   "finalSha256": "sha256:2255c2fd361b8a050ccc0c7032058010b776a73639995185e0b1de4f759a7f58",
+   "sha256": "sha256:cd9c94ccf8823014fab8d489886692926e3f1cab224c4207b029d7e0b12bbb7b",
+   "bytes": 48889,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 36,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "0278a515-8990-5a1c-8a1b-a03382a144a3",
+   "chosenBy": "backend",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "0278a515-8990-5a1c-8a1b-a03382a144a3",
+     "completed": true,
+     "turn": 1,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "6fa55d29-9d79-5b80-92f2-01f9bb64ef35",
+     "completed": true,
+     "turn": 4,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "e47b22ec-4443-5aae-bf38-71e3164b6b3e",
+     "completed": true,
+     "turn": 6,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 2,
+   "conversation": 1,
+   "stoppedAtGoalId": "6fa55d29-9d79-5b80-92f2-01f9bb64ef35",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 3,
+   "newLearningSession": true,
+   "resumedAtGoalId": "6fa55d29-9d79-5b80-92f2-01f9bb64ef35",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "3bb07c20-ee5a-5bde-aeca-5c36292f0169",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:d439746f99e48a8fa1f7b3de93d1e795caf14e4b1e715cb9ff7bc659d446ec22",
+    "rubricRevision": "sha256:b61b01108ff1ccbff61dd47c4baa3d833d22459f8313a7b03ca5d2f585e26577",
+    "fingerprint": "sha256:0e65f56ccefd3c1d6e97c21b349c25234fef257617dd2cc827137cb3b915289e",
+    "passedAt": "2026-12-25T00:19:16.943659Z"
+   },
+   "earnedPoints": 20,
+   "maxPoints": 20,
+   "passingPoints": 17,
+   "presentedInTurn": 7,
+   "taskCoverage": 1,
+   "handedInTurn": 8,
+   "evaluatedInTurn": 8,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 8,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 20,
+   "savedInTurn": 8,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:d439746f99e48a8fa1f7b3de93d1e795caf14e4b1e715cb9ff7bc659d446ec22",
+    "rubricRevision": "sha256:b61b01108ff1ccbff61dd47c4baa3d833d22459f8313a7b03ca5d2f585e26577",
+    "fingerprint": "sha256:0e65f56ccefd3c1d6e97c21b349c25234fef257617dd2cc827137cb3b915289e",
+    "passedAt": "2026-12-25T00:19:16.943659Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "8a281a5b-fa13-5873-a15a-a4a0c8d6cfa1",
+   "toTitle": "Einen kontrollierten PLA-Biegeversuch selbst durchführen",
+   "to": {
+    "outside": true
+   },
+   "turn": 8,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "0278a515-8990-5a1c-8a1b-a03382a144a3",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 1,
+   "goalId": "6fa55d29-9d79-5b80-92f2-01f9bb64ef35",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 4,
+   "goalId": "e47b22ec-4443-5aae-bf38-71e3164b6b3e",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 6,
+   "goalId": "3bb07c20-ee5a-5bde-aeca-5c36292f0169",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 8,
+   "goalId": "8a281a5b-fa13-5873-a15a-a4a0c8d6cfa1",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [
+  {
+   "turn": 1,
+   "kind": "workingNote",
+   "language": "en",
+   "beforeTool": "set_skillpilot_mastery",
+   "text": "All three criteria are met, so I'm saving mastery now."
+  }
+ ],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T00:15:41.530Z",
+   "endedAt": "2026-12-25T00:16:22.084Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-25T00:16:24.153Z",
+   "endedAt": "2026-12-25T00:19:26.967Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "0278a515-8990-5a1c-8a1b-a03382a144a3": "Biokunststoffe erläutern",
+  "6fa55d29-9d79-5b80-92f2-01f9bb64ef35": "Biobasierte PLA-Proben kontrolliert untersuchen",
+  "e47b22ec-4443-5aae-bf38-71e3164b6b3e": "Biopolymer-Abbau",
+  "3bb07c20-ee5a-5bde-aeca-5c36292f0169": "Klammern für die Gärtnerei",
+  "8a281a5b-fa13-5873-a15a-a4a0c8d6cfa1": "Einen kontrollierten PLA-Biegeversuch selbst durchführen"
+ },
+ "cost": {
+  "coachUsd": 0.7031,
+  "learnerUsd": 0.2672,
+  "totalUsd": 0.9703
+ },
+ "startedAt": "2026-12-25T00:15:41.530Z",
+ "finishedAt": "2026-12-25T00:19:26.967Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Biokunststoffe erläutern\n\nKein Lernplan eingerichtet. Einen Lernplan richtest du auf skillpilot.com unter „Kurse planen“ ein.\n\nDurch das Fenster einer Nudelschachtel siehst du eine klare Folie. Sie kann aus einer Pflanze stammen. Wie wird aus Zucker eine feste Folie?\n\n**Kurz erklärt:**\n- Milchsäurebakterien vergären Zucker zu Milchsäure, HO–CH(CH₃)–COOH. Das Molekül hat eine Hydroxygruppe und eine Carboxygruppe. Deshalb kann es mit sich selbst reagieren.\n- Bei der Polykondensation verbindet sich die Carboxygruppe des einen Moleküls mit der Hydroxygruppe des nächsten. Es entsteht eine Esterbindung und ein Wassermolekül wird frei. Bei 4 Molekülen entstehen 3 Esterbindungen und 3 H₂O.\n- In der Fabrik nutzt man oft einen Umweg über Dilactid. Das ist ein Ring aus zwei Milchsäurebausteinen. Er wird mit einem Katalysator geöffnet und zu langen Ketten verknüpft. Dabei wird kein Wasser frei. Das Ergebnis ist Polymilchsäure (PLA).\n- Gewöhnliches PLA ist bei Zimmertemperatur steif und kann durchsichtig sein. Die Glasübergangstemperatur liegt bei etwa 55–60 °C. Dort werden Kettenabschnitte in den ungeordneten Bereichen beweglicher, und die Folie verformt sich leichter. Die geordneten Bereiche schmelzen erst bei etwa 150–180 °C. „Weich“ heißt also nicht „geschmolzen“.\n\n**Deine Aufgabe: „Zwei Fäden für die Vitrine“**\n\nFür ein Mustertuch werden zwei Polyesterfäden geprüft. Einer besteht aus PLA. Nach vollständiger Hydrolyse in saurer Lösung findet das Labor als organisches Produkt bei X nur HO–CH₂–CH₂–COOH und bei Y nur CH₃–CH(OH)–COOH.\n\n1. Welcher Faden besteht aus PLA? Leite für beide Fäden die Einheit ab, die sich in der Kette wiederholt. Warum reicht es nicht, die Atome zu zählen?\n2. In einem Modell verbinden sich 27 Moleküle der passenden Säure durch direkte Polykondensation zu drei offenen Ketten. Kein Säuremolekül bleibt unverknüpft. Wie viele Wassermoleküle entstehen? Musst du dazu die Länge jeder Kette kennen?\n3. Das Tuch soll als durchsichtiger Vorhang vor einer kühlen Vitrine dienen. Was spricht bei gewöhnlichem PLA dafür? Was müsste man am gewebten Tuch noch prüfen?\n\nSchreib mir gern deine Überlegungen. Wenn du an einer Stelle unsicher bist, sag Bescheid, dann gehen wir sie gemeinsam durch."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0278a515-8990-5a1c-8a1b-a03382a144a3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "6fa55d29-9d79-5b80-92f2-01f9bb64ef35"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "0278a515-8990-5a1c-8a1b-a03382a144a3",
+      "expectedStateVersion": 8
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0278a515-8990-5a1c-8a1b-a03382a144a3",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.1
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Zu 1:** Faden Y besteht aus PLA, denn Milchsäure ist CH₃–CH(OH)–COOH.\nDie wiederholte Einheit bei Y ist –O–CH(CH₃)–CO–. Bei X (3-Hydroxypropansäure) ist sie –O–CH₂–CH₂–CO–.\nBeim Hydrolysieren werden die Esterbindungen gespalten, und es entsteht wieder die Hydroxycarbonsäure. Aus der Säure kann ich also die Einheit ablesen.\nAtome zählen reicht nicht, weil beide Säuren die Formel C₃H₆O₃ haben. Es sind Konstitutionsisomere, bei denen die OH-Gruppe an einem anderen C-Atom sitzt. Entscheidend ist also, wie die Atome verknüpft sind.\n\n**Zu 2:** Zur passenden Säure gehört Y, die Milchsäure.\nRechnung: Jede offene Kette aus n Molekülen hat n − 1 Esterbindungen. Bei 3 Ketten und insgesamt 27 Molekülen sind das 27 − 3 = 24 Esterbindungen.\nPro Esterbindung entsteht ein H₂O, also entstehen 24 Wassermoleküle.\nDie Länge der einzelnen Ketten muss ich nicht kennen. Es zählt nur die Gesamtzahl der Moleküle und die Anzahl der Ketten. Die Kontrolle mit Beispielketten (10 + 9 + 8 = 27 und 9 + 8 + 7 = 24 Bindungen) passt.\n\n**Zu 3:**\nDafür spricht:\n- Gewöhnliches PLA ist bei Zimmertemperatur steif und kann durchsichtig sein.\n- Die Glasübergangstemperatur liegt bei etwa 55–60 °C. Eine kühle Vitrine bleibt deutlich darunter, sodass sich die Fäden nicht verformen sollten.\n- Geschmolzen wird PLA erst bei etwa 150–180 °C.\n\nDas müsste man am gewebten Tuch noch prüfen:\n- Ob es wirklich durchsichtig ist. Ein Gewebe streut Licht an den Fadenoberflächen und kann trüb wirken, auch wenn die Folie klar ist. Auch geordnete (kristalline) Bereiche können trüben.\n- Wie warm es durch Beleuchtung oder Sonne wird, denn Spots in der Vitrine könnten 55–60 °C erreichen.\n- Wie der Vorhang fällt, weil PLA steif ist, und ob er bei Kälte spröde ist.\n- Ob Luftfeuchtigkeit die Esterbindungen langsam hydrolysiert und das Tuch über längere Zeit altert.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "All three criteria are met, so I'm saving mastery now.",
+    "Das Lernziel „Biokunststoffe erläutern“ ist nach meiner Einschätzung gemeistert und gespeichert. Das ist sauber gelöst.\n\n- **Aufgabe 1:** Du hast Y über die Stellung der OH-Gruppe als PLA erkannt. Du hast beide Wiederholeinheiten richtig abgeleitet. Außerdem hast du begründet, dass X und Y Konstitutionsisomere mit gleicher Summenformel C₃H₆O₃ sind. Deshalb reicht das Zählen von Atomen nicht.\n- **Aufgabe 2:** Mit n − 1 Esterbindungen pro Kette kommst du auf 27 − 3 = 24 Wassermoleküle. Du hast richtig begründet, dass die einzelnen Kettenlängen dafür keine Rolle spielen. Die Kontrolle mit Beispielketten war ein guter Zusatz.\n- **Aufgabe 3:** Du hast PLA-Eigenschaften genannt, die für den Vorhang sprechen: Steifigkeit, Durchsichtigkeit und eine Glasübergangstemperatur, die über der Vitrinentemperatur liegt. Dazu hast du sinnvolle offene Punkte benannt: Trübung durch das Gewebe und durch kristalline Bereiche, Wärme durch Beleuchtung, Fall und Sprödigkeit sowie Hydrolyse durch Feuchtigkeit.\n\nAls Nächstes steht „Biobasierte PLA-Proben kontrolliert untersuchen“ an. Dabei planst du einen kontrollierten Vergleich, dokumentierst Messwerte mit Unsicherheit und ziehst begrenzte Schlüsse.\n\nPasst es für dich, damit weiterzumachen? Oder möchtest du noch bei PLA bleiben und Fragen klären?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "0278a515-8990-5a1c-8a1b-a03382a144a3",
+      "expectedStateVersion": 8
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "0278a515-8990-5a1c-8a1b-a03382a144a3",
+      "savedMastery": 1,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6fa55d29-9d79-5b80-92f2-01f9bb64ef35",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6fa55d29-9d79-5b80-92f2-01f9bb64ef35",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.9,
+    "learner": 11.8
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, das ist kein Problem. Dein Fortschritt ist gespeichert. Mach es gut, und bis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6fa55d29-9d79-5b80-92f2-01f9bb64ef35",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.1
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Biobasierte PLA-Proben kontrolliert untersuchen\n\nZwei Schalen tragen den Aufdruck „PLA aus Weizen“, eine hell und eine dunkel getönt. Die helle gibt unter dem Daumen viel leichter nach. Hat die Fabrik dafür einen weicheren Kunststoff genommen?\n\n**Das Beispiel eines Prüflabors**\n\nDas Labor nimmt aus dem Boden jeder Schale einen ebenen Streifen. Beide Streifen sind gleich breit, trocken und haben seit gestern im selben Raum gelegen. Sie ragen gleich weit über die Tischkante. Dieselbe kleine Last hängt immer an derselben Stelle. Nach derselben Zeit liest das Labor die Durchbiegung ab. Das ist die Strecke, um die das Ende gegenüber der Lage ohne Last gesunken ist.\n\n| Streifen | Dicke | Durchbiegung (3 Durchgänge) |\n| --- | --- | --- |\n| hell | 0,40 mm | 9 mm, 8 mm, 9 mm |\n| dunkel | 0,80 mm | 1 mm, 1 mm, 2 mm |\n\nDas Lineal lässt sich auf etwa 0,5 mm ablesen. Für den Unterschied zweier Höhen rechnet das Labor mit ±1 mm. Mit der Streuung ergibt sich für den hellen Streifen ein Bereich von 7 bis 10 mm und für den dunklen von 0 bis 3 mm. Die Bereiche überschneiden sich nicht, der Unterschied ist also deutlich.\n\nDie Aussage „Dunkles PLA ist steifer“ geht trotzdem zu weit. Der dunkle Streifen ist doppelt so dick. Schon das kann bei kleiner Biegung desselben Materials die Durchbiegung auf etwa ein Achtel senken. Für einen Vergleich der Materialien brauchst du gleich dicke Streifen. Bisher weißt du nur, dass der helle Streifen bei dieser Belastung mehr nachgibt. Über die Wirkung der Farbe oder über Zusätze weißt du nichts.\n\n**Deine Aufgabe: Wie breit wird der Wassertropfen?**\n\nDu willst wissen, wie weit sich Wasser auf einer PLA-Verpackung ausbreitet. Nimm zwei gleiche, ebene, unbeschädigte Verpackungsflächen. Der Aufdruck oder das Datenblatt muss sowohl PLA als auch die pflanzliche Herkunft belegen. Die Verpackungen bleiben ganz. Du brauchst Leitungswasser, eine saubere Tropfpipette und ein Millimeterlineal.\n\nWie ändert sich die Breite der nassen Fläche, wenn du mehrere gleich große Tropfen an derselben Stelle zusammenlaufen lässt?\n\n1. Plane selbst zwei Wassermengen, den Zeitpunkt und die Richtung der Messung.\n2. Begründe, wie du Flächen und Tropfen vergleichbar hältst.\n3. Führe beide Reihen auf beiden Proben jeweils mehrmals durch.\n4. Halte in deinem Rohprotokoll fest:\n   - den Herkunftsbeleg,\n   - die Maße der ebenen Fläche und ihre Vorbehandlung,\n   - Angaben zu Zusätzen,\n   - die Tropfenzahlen,\n   - alle Breiten mit Einheit,\n   - wann und in welcher Richtung du gemessen hast,\n   - wie genau du ablesen kannst,\n   - Abweichungen vom Plan.\n5. Trockne die Verpackungen danach ab. Das Wasser kann in den Ausguss.\n6. Welche Aussage lassen die Messbereiche zu? Beziehe die Größe der Flächen, ihre Vorgeschichte und mögliche Zusätze ein.\n\n**Falls das Messen nicht klappt**, kannst du mit diesen Beispieldaten üben. Alle Breiten sind in mm, die Unsicherheit beträgt ±1 mm je Breite.\n\n| Probe | ein Tropfen | acht Tropfen zusammen |\n| --- | --- | --- |\n| M | 5, 6, 5 | 12, 12, 13 |\n| N | 6, 6, 5 | 13, 12, 12 |\n\nOhne passende Proben bleibt die eigene Durchführung offen.\n\nSchick mir deinen Plan und deine Auswertung, sobald du so weit bist. Wenn du magst, erzähl mir vorher, was du zu diesem Ziel schon selbst gemacht hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6fa55d29-9d79-5b80-92f2-01f9bb64ef35",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e47b22ec-4443-5aae-bf38-71e3164b6b3e"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "foreign",
+     "name": "[opaque:255054f0fedbd878]",
+     "input": {
+      "goalId": "6fa55d29-9d79-5b80-92f2-01f9bb64ef35",
+      "expectedStateVersion": "9"
+     },
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "6fa55d29-9d79-5b80-92f2-01f9bb64ef35",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6fa55d29-9d79-5b80-92f2-01f9bb64ef35",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 18.2
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Zu dem Ziel habe ich bisher nur das Beispiel mit den Streifen durchgedacht. Ich habe den Versuch zu Hause gemacht. Hier sind Plan, Rohprotokoll und Auswertung.\n\n**Plan**\n- Wassermengen: 1 Tropfen und 8 Tropfen, beide an derselben Stelle.\n- Messzeitpunkt: 60 s nach dem letzten Tropfen.\n- Messrichtung: Das Lineal liegt immer parallel zur langen Kante der Probe. Ich messe die größte Breite des nassen Flecks in dieser Richtung.\n- Vergleichbarkeit: Ich nehme dieselbe Pipette, halte sie immer etwa 1 cm über die Fläche und tropfe langsam. Das Wasser ist dasselbe Leitungswasser bei Zimmertemperatur. Beide Proben liegen waagerecht auf dem Tisch, ich prüfe das mit einer Wasserwaage-App. Jeder Durchgang findet auf einer neuen, trockenen Stelle statt. Es gibt 3 Durchgänge pro Menge und Probe.\n\n**Rohprotokoll**\n- Herkunftsbeleg:\n  - Probe A ist ein Obstbecherdeckel mit dem Aufdruck „PLA, aus Maisstärke“.\n  - Probe B ist eine Gemüseschale mit dem Aufdruck „PLA biobasiert, aus Zuckerrohr“.\n  - Ein Datenblatt habe ich nicht.\n- Fläche und Vorbehandlung:\n  - A hat eine ebene Fläche von 6 cm × 4 cm, B eine von 5 cm × 4 cm.\n  - Beide habe ich nur mit einem trockenen Tuch abgewischt. Gespült habe ich sie nicht.\n  - A lag vorher in der Küche, B im Flur.\n- Zusätze: Dazu steht nichts auf der Verpackung, sie sind also unbekannt.\n- Ablesegenauigkeit: Ich lese auf etwa 0,5 mm ab. Weil der Rand unscharf ist, rechne ich mit ±1 mm.\n\n| Probe | 1 Tropfen (mm) | 8 Tropfen (mm) |\n| --- | --- | --- |\n| A | 5,5; 6; 5,5 | 11; 12; 11,5 |\n| B | 6; 6,5; 6 | 13; 12,5; 14 |\n\n- Abweichungen vom Plan:\n  - Der erste Durchgang mit 8 Tropfen auf B ist zur Kante gelaufen, weil die Fläche dort leicht gewölbt war. Ich habe ihn verworfen und an einer anderen Stelle wiederholt.\n  - Ein Tropfen auf A lag auf einem Staubkorn. Auch den habe ich wiederholt.\n  - Ich wollte nach 30 s messen, der Fleck wackelte aber noch. Deshalb habe ich nach 60 s gemessen.\n- Danach habe ich beide Verpackungen abgetrocknet. Das Wasser kam in den Ausguss.\n\n**Auswertung**\nMit ±1 mm ergeben sich diese Bereiche:\n- 1 Tropfen: A 4,5 bis 7 mm, B 5 bis 7,5 mm.\n- 8 Tropfen: A 10 bis 13 mm, B 11,5 bis 15 mm.\n\nDie Aussagen, die die Bereiche zulassen:\n1. Innerhalb jeder Probe ist der Unterschied zwischen 1 und 8 Tropfen deutlich. Die Bereiche überschneiden sich nicht. Acht Tropfen machen den Fleck etwa doppelt so breit, nicht achtmal so breit.\n2. Zwischen A und B sehe ich keinen sicheren Unterschied. Die Bereiche überlappen sich bei 1 Tropfen und bei 8 Tropfen (11,5 bis 13 mm). B liegt zwar leicht höher, das ist aber nicht belegt.\n\nDass die Aussage zu A und B nicht weiter geht, hat drei Gründe:\n- Die Flächen sind unterschiedlich groß.\n- Ihre Vorgeschichte war verschieden: Küche gegen Flur, möglicherweise Fett oder Staub.\n- Zusätze oder Beschichtungen sind unbekannt.\n\nÜber „PLA breitet Wasser unterschiedlich aus“ oder über die Wirkung des Rohstoffs Mais oder Zuckerrohr weiß ich deshalb nichts. Dafür bräuchte ich gleich vorbehandelte Flächen, mehr Durchgänge und Angaben zu den Zusätzen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Das Lernziel „Biobasierte PLA-Proben kontrolliert untersuchen“ ist gemeistert und gespeichert. Du hast den Versuch selbst geplant und durchgeführt, und deine Abgabe deckt alles ab, was das Ziel verlangt.\n\n- **Kontrollierter Vergleich:** Du hast zwei Wassermengen (1 und 8 Tropfen) auf zwei Proben verglichen. Deinen Plan hast du begründet: gleiche Pipette und Höhe, Messung nach 60 s, feste Messrichtung, waagerechte Lage und jedes Mal eine neue trockene Stelle.\n- **Dokumentation:** Dein Rohprotokoll enthält den Herkunftsbeleg, die Maße der Flächen, die Vorbehandlung, die Zusätze (unbekannt), alle Einzelwerte mit Einheit und eine begründete Unsicherheit von ±1 mm. Auch die Abweichungen hast du ehrlich festgehalten, etwa die verworfenen Durchgänge und den geänderten Messzeitpunkt.\n- **Begrenzte Schlüsse:** Deine Bereiche stimmen (z. B. A bei 8 Tropfen: 10 bis 13 mm, B: 11,5 bis 15 mm). Du schließt nur, dass 8 Tropfen deutlich breiter sind als 1 Tropfen. Zwischen A und B siehst du keinen sicheren Unterschied, weil sich die Bereiche überlappen. Dass du diese Aussage durch die unterschiedlichen Flächen, die verschiedene Vorgeschichte und die unbekannten Zusätze begrenzt hast, war genau der Kern.\n\nDas nächste Ziel ist **Biopolymer-Abbau**. Dabei geht es darum, wie Bindungen in den Ketten gespalten werden, wie Mikroorganismen die Bruchstücke umsetzen und wie Temperatur und Feuchtigkeit das beeinflussen.\n\nPasst es für dich, damit weiterzumachen, oder möchtest du vorher noch etwas zum PLA-Versuch fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "6fa55d29-9d79-5b80-92f2-01f9bb64ef35",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "6fa55d29-9d79-5b80-92f2-01f9bb64ef35",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e47b22ec-4443-5aae-bf38-71e3164b6b3e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e47b22ec-4443-5aae-bf38-71e3164b6b3e",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.5,
+    "learner": 20.3
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Biopolymer-Abbau\n\nIm Frühjahr findest du beim Umsetzen des Komposts einen fast unversehrten Becher vom letzten Sommer. Auf dem Boden steht „PLA aus Pflanzen“. Verrottet so ein Becher wirklich im Gartenkompost?\n\n**Was in der Kette passiert**\n\nWasser spaltet die Kette an einer Estergruppe. Die beiden übrigen Kettenstücke nennen wir R und R′:\n\nR–CO–O–R′ + H₂O → R–COOH + HO–R′\n\nAus einer Kette werden zwei. An den neuen Enden sitzen eine Carboxygruppe und eine alkoholische Hydroxygruppe. Die Waage kann kaum eine Änderung zeigen, obwohl viele Ketten schon kürzer sind. Enzyme können die Spaltung beschleunigen. Auch dann reagiert Wasser mit der Estergruppe.\n\nNach vielen Spaltungen entstehen kleine Bruchstücke bis hin zur Milchsäure. Bakterien und Pilze nehmen sie auf. Bei guter Luftzufuhr bilden sie daraus mit Sauerstoff Kohlenstoffdioxid und Wasser. Einen Teil des Kohlenstoffs bauen sie in neue Biomasse ein.\n\nIn einer Kompostieranlage bleibt der Kompost längere Zeit feucht und etwa 50 bis 60 °C warm. Die Hydrolyse läuft dort schneller. Auch die Dicke der Wand und die Zeit in der Anlage spielen eine Rolle. Im meist kühleren Gartenkompost kann der Becher lange erhalten bleiben. Der Fund im Frühjahr beweist aber nicht, dass die Ketten noch alle intakt sind.\n\n**Deine Aufgabe: Nähgarn im Wasserbad**\n\nEin Labor prüft, ob ein Enzym die Spaltung von PLA-Nähgarn beschleunigt. Es vergleicht gleich lange und gleich dicke Stücke derselben Rolle in gleich viel Wasser. Die Lösungen sind gleich sauer. In einer ist das Enzym aktiv, in der anderen ist die gleiche Menge davon unwirksam. Die Tabelle zeigt erfundene Beispieldaten für die mittlere Zahl der Bausteine pro Kette nach gleicher Zeit. Zu Beginn waren es jeweils 1200.\n\n| Wasserbad | Enzym aktiv | Enzym unwirksam |\n| --- | --- | --- |\n| 25 °C | 940 | 1180 |\n| 45 °C | 360 | 810 |\n\n1. Welche Vergleiche sprechen für eine Wirkung des Enzyms? Wie erkennst du einen Einfluss der Temperatur auch ohne aktives Enzym?\n2. Beschreibe an einer Estergruppe, was das Enzym beschleunigt.\n3. Warum wäre es falsch, aus dem kleinsten Tabellenwert zu schließen, der größte Teil des Kohlenstoffs habe das Garn schon als Gas verlassen?\n4. Ein dicker Strang aus demselben Garn soll in einem trockenen Lager liegen. Was spricht dagegen, die Werte aus dem wärmeren Bad auf ihn zu übertragen?\n\nSchreib mir deine Antworten in eigenen Worten. Wenn dir etwas unklar ist, erkläre ich es dir gern."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "e47b22ec-4443-5aae-bf38-71e3164b6b3e",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e47b22ec-4443-5aae-bf38-71e3164b6b3e",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.6,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Vergleiche für eine Enzymwirkung und Temperatureinfluss**\n\nBei gleicher Temperatur vergleiche ich aktiv mit unwirksam:\n- 25 °C: 940 gegen 1180. Das sind 260 Bausteine weniger bei aktivem Enzym (1200 − 940 = 260 gegen 1200 − 1180 = 20).\n- 45 °C: 360 gegen 810. Das sind 840 Bausteine Abnahme gegen 390.\n\nIn beiden Fällen sind die Ketten mit aktivem Enzym kürzer, das Enzym wirkt also. Bei 45 °C ist der Unterschied größer.\n\nDen Temperatureinfluss ohne Enzym sehe ich in der Spalte „unwirksam“: Bei 25 °C sinkt die Kettenlänge nur auf 1180, bei 45 °C auf 810. Die Hydrolyse läuft also in der Wärme schneller, auch ohne Enzym.\n\n**2. Was das Enzym an einer Estergruppe beschleunigt**\n\nDas Enzym beschleunigt die Reaktion von Wasser mit der Estergruppe R–CO–O–R′. Dabei wird die Kette gespalten, und es entstehen R–COOH und HO–R′. Das Enzym ändert nichts am Ergebnis, die Spaltung läuft nur schneller ab, weil es die Aktivierungsenergie senkt (so habe ich es in Erinnerung).\n\n**3. Warum der kleinste Wert nichts über das Gas aussagt**\n\nDer Wert 360 sagt nur, dass die Ketten im Mittel kürzer sind. Das heißt, dass viele Estergruppen gespalten wurden. Die Hydrolyse erzeugt zunächst nur kürzere Stücke, noch kein CO₂. Gas entsteht erst, wenn Mikroorganismen die Bruchstücke aufnehmen und mit Sauerstoff umsetzen. In dem Wasserbad wurde nur die Kettenlänge gemessen, nicht Masse oder Gas. Außerdem ist es ein Mittelwert: Es können viele kleine Stücke noch im Wasser oder im Garn sein. Ein Teil des Kohlenstoffs wird zudem in Biomasse eingebaut. Deshalb darf ich aus 360 nicht auf den Verbleib des Kohlenstoffs schließen.\n\n**4. Dicker Strang im trockenen Lager**\n\nDagegen spricht:\n- Trocken fehlt das Wasser, das die Hydrolyse braucht. Sie läuft viel langsamer.\n- Der Strang ist dicker. Wasser muss weiter nach innen wandern, daher läuft die Spaltung innen langsamer als bei dünnem Garn.\n- Die Werte gelten für 45 °C im Wasserbad, im Lager ist es vermutlich kühler.\n- Ohne Enzym und ohne Mikroorganismen im Lager fehlt außerdem die Beschleunigung.\n\nMeine Werte aus dem Bad kann ich deshalb nicht übertragen.\n\nEine Frage: Habe ich bei Aufgabe 2 richtig gedacht, dass das Enzym nur die Geschwindigkeit ändert und nicht, was am Ende entsteht?",
+   "coach": [
+    "Das Lernziel „Biopolymer-Abbau“ ist gemeistert und gespeichert. Deine Antworten haben alles abgedeckt, was das Ziel verlangt.\n\n- **Enzym und Temperatur:** Du hast beides mit Werten belegt. Bei 25 °C beträgt der Verlust mit aktivem Enzym 260 Bausteine gegen 20 mit unwirksamem Enzym. Bei 45 °C sind es 840 gegen 390. Den Temperatureinfluss ohne Enzym hast du richtig aus der Spalte „unwirksam“ gelesen: 1180 gegen 810.\n- **Estergruppe:** Du hast die Spaltung mit Wasser zu R–COOH und HO–R′ beschrieben. Das Enzym beschleunigt sie nur und ändert nichts am Ergebnis. Damit ist auch deine Frage beantwortet: Ja, das hast du richtig gedacht.\n- **Kettenlänge und Kohlenstoffverlust:** Du hast sauber getrennt. Die Hydrolyse verkürzt zunächst nur die Ketten. CO₂ entsteht erst, wenn Mikroorganismen die Bruchstücke umsetzen, und ein Teil des Kohlenstoffs wird zu Biomasse.\n- **Übertragung auf den Strang:** Du hast sie mit dem fehlenden Wasser im trockenen Lager und dem langsameren Wassertransport in den dicken Strang eingeschränkt. Auch die tiefere Temperatur hast du genannt.\n\nAls Nächstes folgt **„Klammern für die Gärtnerei“**. Das ist eine Prüfung, die alles in diesem Abschnitt zusammenführt. Sie hat drei Teile: Herstellung und Kettenbau von PLA samt Abbaudaten, ein Etikett-Entwurf und ein eigener Rutsch-Versuch zu Hause mit PLA-Deckeln. Du bearbeitest sie allein und gibst sie einmal komplett ab. Vorher gibt es keine Hinweise.\n\nIst es für dich in Ordnung, damit weiterzumachen, oder möchtest du vorher noch Fragen zum Biopolymer-Abbau klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e47b22ec-4443-5aae-bf38-71e3164b6b3e",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e47b22ec-4443-5aae-bf38-71e3164b6b3e",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3bb07c20-ee5a-5bde-aeca-5c36292f0169",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3bb07c20-ee5a-5bde-aeca-5c36292f0169",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.4,
+    "learner": 9.4
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Klammern für die Gärtnerei\n\nDas ist eine Prüfung. Du arbeitest allein und gibst alles einmal komplett ab. Vorher prüfe oder bespreche ich keinen Teil und gebe keine Hinweise. Du kannst höchstens **20 Punkte** erreichen. Zeichnungen sind in dieser Prüfung nicht gefordert.\n\n---\n\nEine Gärtnerei befestigt Triebe mit Klammern an Stäben. Sie prüft eine neue Sorte aus PLA. Alle Betriebsangaben und Messreihen sind erfundene Beispieldaten.\n\n**A · Vom Rohstoff bis zum Abbau**\n\nDie Fabrik liefert zwei Angaben. Sie gewinnt Milchsäure aus Rübenzucker. Beim eigentlichen Aufbau der langen Ketten wird kein Wasser frei.\n\n- Erkläre den Weg vom Zucker zur Kette über den passenden ringförmigen Stoff.\n- Gib auch die Einheit an, die sich in der Kette wiederholt.\n- Zeige an der Halbstrukturformel der Milchsäure, wie sich der Ring schließen lässt.\n- Wie viele Wassermoleküle werden insgesamt frei, wenn sich einzelne Milchsäuremoleküle zu neun solchen Ringen verbinden und keine Ketten übrig bleiben?\n\nDie Klammern bestehen aus gewöhnlichem PLA. Im Gewächshaus halten sie den Zug der Triebe bei 28 °C aus. In einem heißen Lagerraum bei 68 °C biegen sie sich bei gleich starkem und gleich langem Zug auf. Laut Datenblatt schmelzen die geordneten Bereiche erst bei 167 °C.\n\n- Erkläre, wofür sich diese Sorte unter Zug eignet und wie die Beobachtungen zum Datenblatt passen.\n- Nenne eine weitere passende Verwendung außerhalb der Gärtnerei.\n\nEin Labor untersucht gleich große Stücke der Klammern in zwei warmen, feuchten Gefäßen mit Luft. In einem sind Mikroorganismen aktiv. Das andere ist keimfrei und enthält auch keine Enzyme. In beiden kann Wasser Esterbindungen spalten. Das Labor schließt andere Ursachen für Kettenbrüche aus. Es kann den Kohlenstoff der Klammern von anderem Kohlenstoff unterscheiden und hat geprüft, dass die Bruchstücke unter diesen Bedingungen ohne Mikroorganismen kein Gas bilden.\n\n| Gefäß | Befund nach der ersten Woche | Anteil des PLA-Kohlenstoffs nach sechs Wochen als CO₂ |\n| --- | --- | --- |\n| P | kürzere Ketten, mehr Carboxygruppen | 32 % |\n| Q | kürzere Ketten, mehr Carboxygruppen | keiner nachweisbar |\n\n- Welches Gefäß enthielt die aktiven Mikroorganismen? Begründe deine Wahl anhand des Wegs von der Estergruppe bis zum Gas.\n- Warum reicht der erste Befund allein nicht?\n- Welche zweite Endgruppe entsteht bei jeder Spaltung neben der Carboxygruppe?\n\n**B · Der Entwurf fürs Etikett**\n\nEine andere Gärtnerei hat für ihre Pflanztöpfe aus PLA einen Beleg, dass der gesamte Kunststoff aus Mais hergestellt wurde. Im Entwurf steht: „Unsere Töpfe sind biobasiert. Damit steht fest, dass sie in der Erde eines Balkonkastens innerhalb einer Saison vollständig verrotten.“\n\n- Prüfe beide Sätze.\n- Welche Bedingungen müsste ein Versuch für den zweiten Satz nachbilden?\n- Begründe, wie Temperatur und Feuchtigkeit dort den Abbau beeinflussen.\n- Nenne auch einen Befund, der über das bloße Verschwinden sichtbarer Stücke hinausgeht.\n\n**C · Wann rutscht der Deckel?**\n\nBeim Tragen kippt ein Brett leicht zur Seite. Ab welcher Neigung rutscht ein flacher PLA-Deckel? Vergleiche zwei Unterlagen deiner Wahl. Plane den Vergleich selbst und führe ihn zu Hause durch.\n\nDu brauchst zwei gleich geformte, saubere Deckel mit Beleg für PLA und nachwachsenden Rohstoff, ein leichtes steifes Brett, ein Lineal sowie zum Beispiel Papier und Stoff. Lass die Deckel ganz. Hebe ein Brettende langsam über dem Tisch an. Die andere Kante bleibt auf dem Tisch. Miss beim ersten Rutschen die senkrechte Höhe der Unterkante am angehobenen Ende über dem Tisch. Beim selben Brett bedeutet eine größere Höhe eine stärkere Neigung. Fang die Deckel mit einem Tuch auf. Verwende das Material für weitere Versuche.\n\n- Begründe deinen Plan. Lege selbst fest, wie du die Unterlagen befestigst, was du gleich hältst und wie du mit beiden Deckeln auf beiden Unterlagen wiederholt misst.\n- Gib dein eigenes Rohprotokoll ab. Halte fest, was auf der Packung steht und was die Herkunft belegt. Wie groß sind die Deckel, wie hast du sie vorbehandelt und was weißt du über Zusätze?\n- Beschreibe den Aufbau und alle Abweichungen vom Plan.\n- Notiere jeden Messwert mit Einheit und begründe deine Messunsicherheit.\n- Was kannst du aus deinen Werten schließen? Berücksichtige die Streuung, die Maße, die Vorbehandlung und die Zusammensetzung.\n\nVergleiche zusätzlich K und L in diesen Beispieldaten für ein 50 cm langes Brett. Die Höhen sind in cm angegeben. Lassen sich die Unterlagen bei einer Unsicherheit von ±0,5 cm je Messung unterscheiden?\n\n| Deckel | K | L |\n| --- | --- | --- |\n| rot | 15, 16, 15 | 23, 22, 23 |\n| blau | 17, 16, 17 | 22, 21, 22 |\n\nFehlen geeignete Deckel, bleibt die eigene Durchführung offen. Die Beispieldaten ersetzen dein Rohprotokoll nicht.\n\n---\n\nGib deine Lösung zu A, B und C in einer Abgabe ab. Wenn du nur einen Teil schickst, bestätige ich nur den Eingang und frage, ob noch mehr kommt. Wenn du nicht weiterkommst, kannst du auch abgeben, was du hast. Das wird dann so bewertet, wie es ist."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3bb07c20-ee5a-5bde-aeca-5c36292f0169",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.4,
+    "learner": 2
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Abgabe: Klammern für die Gärtnerei**\n\n## A · Vom Rohstoff bis zum Abbau\n\n**Weg vom Zucker zur Kette**\n- Rübenzucker (Saccharose) wird in Glucose und Fructose gespalten. Durch Gärung entsteht daraus Milchsäure, CH₃–CH(OH)–COOH.\n- Zwei Milchsäuremoleküle verestern sich zum ringförmigen Dilactid (Lactid). Die OH-Gruppe der einen Säure reagiert mit der COOH-Gruppe der anderen und umgekehrt, dabei entstehen zwei Esterbindungen in einem Sechsring. Pro Ring werden 2 H₂O frei.\n- Die Ringe werden durch Ringöffnung zur Kette verknüpft. Dabei wird kein Wasser frei, das passt zur Angabe der Fabrik.\n- Wiederholeinheit: –[O–CH(CH₃)–CO]–ₙ\n\n**Ringschluss in Halbstrukturformeln**\n2 CH₃–CH(OH)–COOH → Ring aus O–CH(CH₃)–C(=O)–O–CH(CH₃)–C(=O)– + 2 H₂O\n\n**Wassermoleküle bei 9 Ringen**\n9 Ringe brauchen 18 Milchsäuremoleküle. Jeder Ring setzt 2 H₂O frei, also 9 · 2 = **18 H₂O**.\n\n**Eignung und Temperatur**\n- Bei 28 °C ist PLA starr und hält den Zug der Triebe aus. Die Sorte eignet sich für Zugbelastung bei Raumtemperatur oder im Gewächshaus.\n- Bei 68 °C liegt PLA über seiner Glasübergangstemperatur (etwa 55 bis 60 °C, so habe ich es in Erinnerung). Die ungeordneten (amorphen) Bereiche werden weich und die Ketten gleiten aneinander ab, deshalb biegen sich die Klammern auf.\n- Die geordneten Bereiche schmelzen erst bei 167 °C. Das widerspricht nicht, denn Erweichen und Schmelzen sind zwei verschiedene Vorgänge.\n- Weitere Verwendung: Nähgarn oder Obstverpackungen für kühle Lagerung, also Anwendungen ohne Wärmebelastung.\n\n**Gefäße P und Q**\n- **P** enthielt die aktiven Mikroorganismen. Der Weg läuft von der Estergruppe über die Hydrolyse zu kürzeren Ketten mit COOH- und OH-Enden. Die kleinen Bruchstücke nehmen die Mikroorganismen auf und setzen sie mit O₂ zu CO₂ und H₂O um. Nur in P ist CO₂ aus PLA-Kohlenstoff nachgewiesen (32 %). Ohne Mikroorganismen bilden die Bruchstücke laut Labor kein Gas.\n- Der erste Befund reicht nicht, weil er in beiden Gefäßen gleich ist. Er zeigt nur die Hydrolyse, die auch ohne Mikroorganismen läuft. Er sagt nichts darüber, ob der Kohlenstoff zu Gas umgesetzt wurde.\n- Die zweite Endgruppe ist die **Hydroxygruppe** (alkoholisch, HO–R′).\n\n## B · Der Entwurf fürs Etikett\n\n**Satz 1** („Unsere Töpfe sind biobasiert.“): Das ist durch den Beleg gedeckt, weil der gesamte Kunststoff aus Mais stammt. Es gilt aber nur für die Herkunft.\n\n**Satz 2** („Damit steht fest …“): Das ist nicht belegt. Die Herkunft sagt nichts über den Abbau.\n- Die Hydrolyse braucht Wasser, Wärme und Zeit. Der Balkonkasten ist meist kühl, und der Topf ist eventuell dick.\n- Auch die Mikroorganismen müssen aktiv sein. Eine Saison reicht vielleicht nicht für vollständigen Abbau.\n\n**Bedingungen für einen Versuch**\n- Balkonkastenerde mit ihren Mikroorganismen und Luftzufuhr.\n- Temperatur und Feuchte wie auf dem Balkon, über eine ganze Saison.\n- Gleiche Wanddicke wie beim Topf und mehrere Parallelproben.\n- Eine Kontrolle ohne Mikroorganismen.\n\n**Einfluss von Temperatur und Feuchtigkeit**\n- Wärme beschleunigt die Hydrolyse und die Aktivität der Mikroorganismen.\n- Feuchtigkeit liefert das Wasser für die Spaltung der Estergruppen und ist für die Mikroorganismen nötig. Trocken läuft der Abbau kaum.\n\n**Befund über das Verschwinden hinaus**\n- Die mittlere Kettenlänge sinkt und die Zahl der Carboxygruppen steigt.\n- Besonders aussagekräftig ist der Anteil des PLA-Kohlenstoffs, der als CO₂ nachgewiesen wird.\n\n## C · Wann rutscht der Deckel?\n\n**Plan**\n- Unterlagen: Druckerpapier und Baumwollstoff. Beide sind mit Klebeband an den Rändern glatt auf das Brett geklebt, sodass keine Falten entstehen.\n- Gleich gehalten: dasselbe 50-cm-Brett, dieselbe Startposition (Mitte, Deckel jedes Mal gleich ausgerichtet), gleich langsames Anheben (etwa 1 cm pro Sekunde, ich zähle mit), Raumtemperatur, trockene Deckel, Messung der Höhe der Unterkante am angehobenen Ende mit dem Lineal.\n- Jede Kombination wird 3-mal gemessen, also 2 Deckel × 2 Unterlagen × 3 = 12 Durchgänge. Die Reihenfolge ist durchmischt, damit sich nicht Ermüdung oder Abnutzung einer Unterlage auf eine Kombination auswirken.\n- Der Deckel wird jedes Mal neu aufgesetzt.\n\n**Rohprotokoll**\n- **Deckel 1:** rund, Durchmesser 9,5 cm, flach, vom Obstbecher mit Aufdruck „PLA, aus Maisstärke“.\n- **Deckel 2:** gleiche Form, Durchmesser 9,5 cm, von einer anderen Packung mit Aufdruck „PLA biobasiert, aus Zuckerrohr“.\n- **Beleg:** nur der Aufdruck, ein Datenblatt habe ich nicht.\n- **Vorbehandlung:** beide mit lauwarmem Wasser und Spülmittel gewaschen, abgespült, an der Luft getrocknet, über Nacht bei Zimmertemperatur gelegen.\n- **Zusätze und Beschichtungen:** unbekannt, ich kann nicht ausschließen, dass die Unterseiten unterschiedlich beschichtet sind.\n\n**Messwerte (Höhe in cm)**\n\n| Deckel | Papier | Stoff |\n| --- | --- | --- |\n| 1 | 14; 15; 14,5 | 21; 22; 20 |\n| 2 | 14; 15; 15 | 22; 21,5; 22 |\n\n**Abweichungen vom Plan**\n- Beim ersten Stoffdurchgang mit Deckel 1 kippte der Deckel, statt zu rutschen. Ich habe ihn verworfen und wiederholt.\n- Der Wert 20 cm bei Stoff, Deckel 1, war unsicher, weil das Brett beim Anheben leicht wackelte. Ich habe ihn trotzdem aufgenommen.\n- Das Anheben war nicht ganz gleichmäßig, weil ich es von Hand gemacht habe.\n\n**Messunsicherheit**\nDie Lineal-Skala hat 1 mm. Schwerer wiegt, dass ich den Moment des ersten Rutschens nur auf etwa einen halben Zentimeter genau erkenne und das Brett wackelt. Ich rechne deshalb mit **±1 cm je Messung**.\n\n**Bereiche (kleinster bis größter Wert, ±1 cm)**\n- Papier, Deckel 1: 13 bis 16 cm. Papier, Deckel 2: 13 bis 16 cm.\n- Stoff, Deckel 1: 19 bis 23 cm. Stoff, Deckel 2: 20,5 bis 23 cm.\n\n**Schluss**\n- Papier und Stoff unterscheiden sich deutlich. Die Bereiche überlappen nicht (bis 16 cm gegen ab 19 cm). Auf Stoff rutschen die Deckel erst bei größerer Neigung. Mit sin α = h/50 sind das etwa 17° (Mittel 14,6 cm) gegen etwa 25° (Mittel 21,4 cm).\n- Zwischen Deckel 1 und 2 sehe ich keinen sicheren Unterschied, die Bereiche überlappen auf beiden Unterlagen.\n- Die Aussage ist eingeschränkt. Es sind nur 3 Durchgänge, ein Brett und zwei Unterlagen. Die Deckel stammen aus verschiedenen Packungen und haben vielleicht verschiedene Zusätze. Die Vorbehandlung war gleich, die Vorgeschichte vor dem Kauf kenne ich nicht.\n- Über Mais oder Zuckerrohr als Rohstoff oder über PLA allgemein sagen die Werte nichts.\n\n**Beispieldaten K und L (50-cm-Brett, ±0,5 cm)**\n- K rot: 15 bis 16, Bereich 14,5 bis 16,5 cm. K blau: 16 bis 17, Bereich 15,5 bis 17,5 cm. Sie überlappen (15,5 bis 16,5 cm), die Deckel sind auf K nicht unterscheidbar.\n- L rot: 22 bis 23, Bereich 21,5 bis 23,5 cm. L blau: 21 bis 22, Bereich 20,5 bis 22,5 cm. Sie überlappen (21,5 bis 22,5 cm), auch auf L sind die Deckel nicht unterscheidbar.\n- K gegen L: K höchstens 17,5 cm, L mindestens 20,5 cm, die Bereiche überlappen nicht. Die Unterlagen lassen sich also unterscheiden. Auf L rutschen beide Deckel erst bei größerer Neigung (etwa 22 cm gegen 16 cm, also etwa 26° gegen 19°).\n- Ob die Farben der Deckel oder ihre Zusätze eine Rolle spielen, lässt sich daraus nicht sagen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung **„Klammern für die Gärtnerei“ mit 20 von 20 Punkten bestanden**. In meiner Bewertung ist das Ziel gemeistert, und das Ergebnis ist gespeichert.\n\n**Bewertung nach Teilen**\n\n- **A1 (4/4): Vom Zucker zur Kette.** Du hast den Weg über Gärung, Milchsäure und Dilactid mit zwei Esterbindungen im Sechsring erklärt. Die Ringöffnung läuft ohne weitere Wasserabgabe, die Wiederholeinheit –[O–CH(CH₃)–CO]– stimmt. Die 18 Wassermoleküle (9 Ringe × 2) sind richtig hergeleitet.\n- **A2 (4/4): Eignung und Temperatur.** Deine Begründung war die Starrheit bei 28 °C. Bei 68 °C liegt die Sorte über dem Glasübergang, die ungeordneten Bereiche werden beweglich. Erweichen und Schmelzen bei 167 °C sind zwei verschiedene Vorgänge. Als weitere Verwendung hast du Nähgarn oder Obstverpackungen für kühle Lagerung genannt.\n- **A3 (4/4): Gefäße P und Q.** Du hast P als das Gefäß mit den Mikroorganismen identifiziert. Die Hydrolyse läuft in beiden Gefäßen, und nur das CO₂ unterscheidet sie. Der erste Befund reicht deshalb nicht, und die zweite Endgruppe ist die Hydroxygruppe.\n- **B (4/4): Etikett.** Satz 1 ist durch den Beleg gedeckt. Satz 2 hast du widerlegt, denn biobasiert heißt nicht schnell abbaubar. Deine Versuchsbedingungen waren sinnvoll, ebenso die Rolle von Temperatur und Feuchtigkeit. Als weiteren Befund hast du Kettenlänge und CO₂-Anteil genannt.\n- **C (4/4): Eigene Durchführung.** Du hast einen kontrollierten Plan mit durchmischter Reihenfolge und festen Konstanten vorgelegt. Dazu kamen ein vollständiges Rohprotokoll, ehrlich benannte Abweichungen und eine begründete Unsicherheit von ±1 cm. Deine Schlüsse hast du auf diese Deckel, Unterlagen und Vorbehandlung begrenzt. Bei den Beispieldaten hast du K und L über die Bereiche richtig getrennt, denn 17,5 cm liegt unter 20,5 cm. Dass sich die Deckel untereinander nicht unterscheiden lassen, hast du ebenfalls richtig festgestellt.\n\n**Zur Musterlösung:** Sie stimmt in allen Punkten mit deinen Ergebnissen überein, auch bei den 18 Wassermolekülen und den Bereichen für K und L. Du hast mit ±1 cm eine größere Unsicherheit angesetzt als die Musterlösung mit ±0,5 cm. Das war für dein Rohprotokoll gut begründet.\n\nAls Nächstes folgt die Prüfung **„Einen kontrollierten PLA-Biegeversuch selbst durchführen“**. Sie schließt diesen Abschnitt ab. Dabei planst und dokumentierst du einen Biegeversuch mit eigenen Messwerten und grenzt deine Schlüsse ab. Eine Einschränkung vorab: Die Aufgabe verlangt eine freigegebene Durchführung mit bereitgestellten Proben.\n\nIst es für dich in Ordnung, damit weiterzumachen, oder möchtest du vorher noch Fragen zu dieser Prüfung klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "3bb07c20-ee5a-5bde-aeca-5c36292f0169",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "3bb07c20-ee5a-5bde-aeca-5c36292f0169",
+      "expectedStateVersion": 11,
+      "earnedPoints": 20
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "3bb07c20-ee5a-5bde-aeca-5c36292f0169",
+      "savedMastery": 1,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8a281a5b-fa13-5873-a15a-a4a0c8d6cfa1",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8a281a5b-fa13-5873-a15a-a4a0c8d6cfa1",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 26.4,
+    "learner": 52.2
+   }
+  }
+ ]
+}

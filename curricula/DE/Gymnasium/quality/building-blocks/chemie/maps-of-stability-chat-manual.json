@@ -1,0 +1,1042 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "e475ee10-ae58-5366-92b9-4cfc20a958e2",
+ "label": "maps-of-stability",
+ "title": "Landkarten der Stabilität",
+ "taskId": "5c069d9c-6fb8-53fd-a1ad-bb9951715432",
+ "contentSha256": "sha256:6fe01fb6f630864d663378b6bdc036dccf78288e378057dfd1779839e0ceda0a",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "assessment maps-of-stability: 2 learner message(s) before the hand-in",
+  "order maps-of-stability: goals outside the block became active before its closing task: 3f7e5700-083d-5b84-9445-aafb7c9ff8f3",
+  "pause Landkarten der Stabilität: it fell at the closing task, because the goal was stored before the pause could fall"
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "067567d6a46eaba7b83519728d6a0dc8e52a883e",
+  "backendBuild": "067567d6a46eaba7b83519728d6a0dc8e52a883e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:10288d0d2ebfac4574418f4ef9246f77279365e74d4cbe45a0154542d809cc76"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:e3a3c1dbcc209d067a80d5d73aab82b8440055f3573b737c3303ffe7a975e01f",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b0faec72df4d30711c9a04c3055946d354f0804883618df5faafa269c5d52c1d",
+    "scripts/config/claude-plugin-e2e.json": "sha256:937686e10d215faf73c999fa1123ae91ec199215096e5e1294bb9381ab6fa2a9",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:c6dcaa0a2211634eef56adbf8dd06768937e910d5a0e5e148f5aac04f162dd4a"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-545aa249",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "maps-of-stability"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 13,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-w3-maps-of-stability/manual/walk-manual-transcript-13.json",
+   "finalSha256": "sha256:0ebc23199293d276935aaea4ded29f3fb9252c5eb18fd0bfb62b677c96f37c87",
+   "sha256": "sha256:f38c823b27ebc2f2a3267fc9bba33584c8fee5d4e1f4d1cf0f9a989fdf76d8f8",
+   "bytes": 63526,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 62,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "f0f2c5f8-06f1-5774-a176-d96505727acf",
+   "chosenBy": "learner by a plain request to continue",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "f0f2c5f8-06f1-5774-a176-d96505727acf",
+     "completed": true,
+     "turn": 1,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": [
+    "3f7e5700-083d-5b84-9445-aafb7c9ff8f3"
+   ]
+  },
+  "pause": {
+   "observed": true,
+   "turn": 6,
+   "conversation": 1,
+   "stoppedAtGoalId": "5c069d9c-6fb8-53fd-a1ad-bb9951715432",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 7,
+   "newLearningSession": true,
+   "resumedAtGoalId": "5c069d9c-6fb8-53fd-a1ad-bb9951715432",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "5c069d9c-6fb8-53fd-a1ad-bb9951715432",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:fa7790e6a6c2e844a46d28bae4c466aacefd1edd49fa5bf263b4cb26d98ada17",
+    "rubricRevision": "sha256:cf90d860c7b28b4da594903c0f758746fd77cccb72258082cc7c52fc845dae9b",
+    "fingerprint": "sha256:486382c70367ee74e54b1880636b1bcfc9bd813901a4bfa31cbde1407984b54a",
+    "passedAt": "2026-12-25T00:17:27.061712Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 5,
+   "taskCoverage": 1,
+   "handedInTurn": 8,
+   "evaluatedInTurn": 8,
+   "learnerMessagesBeforeHandIn": 2,
+   "savedInTurn": 8,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 8,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:fa7790e6a6c2e844a46d28bae4c466aacefd1edd49fa5bf263b4cb26d98ada17",
+    "rubricRevision": "sha256:cf90d860c7b28b4da594903c0f758746fd77cccb72258082cc7c52fc845dae9b",
+    "fingerprint": "sha256:486382c70367ee74e54b1880636b1bcfc9bd813901a4bfa31cbde1407984b54a",
+    "passedAt": "2026-12-25T00:17:27.061712Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "e45c0022-ac0d-5c83-b433-5f68655e382f",
+   "toTitle": "Avogadro-Konstante als Teilchenzahlbezug nutzen",
+   "to": {
+    "outside": true
+   },
+   "turn": 12,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "f0f2c5f8-06f1-5774-a176-d96505727acf",
+   "preparedStart": true,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 3,
+   "goalId": "3f7e5700-083d-5b84-9445-aafb7c9ff8f3",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true,
+   "askedByLearner": true
+  },
+  {
+   "turn": 5,
+   "goalId": "5c069d9c-6fb8-53fd-a1ad-bb9951715432",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 12,
+   "goalId": "e45c0022-ac0d-5c83-b433-5f68655e382f",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 13,
+   "askedByLearner": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T00:13:38.574Z",
+   "endedAt": "2026-12-25T00:16:18.957Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-25T00:16:21.100Z",
+   "endedAt": "2026-12-25T00:19:03.924Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "f0f2c5f8-06f1-5774-a176-d96505727acf": "pE/pH- und Pourbaix-Diagramme",
+  "5c069d9c-6fb8-53fd-a1ad-bb9951715432": "Die Lücke im Prüfprotokoll",
+  "3f7e5700-083d-5b84-9445-aafb7c9ff8f3": "Prüfung: pE/pH- und Pourbaix-Diagramme",
+  "e45c0022-ac0d-5c83-b433-5f68655e382f": "Avogadro-Konstante als Teilchenzahlbezug nutzen",
+  "1e372b97-6f1c-596c-8a8b-fc03193d784a": "Lernkarten - Chemische Grundlagen",
+  "dd3fc8fe-2316-5fbc-b569-00651c83bc81": "Atomare Masseneinheit und Grammbezug einordnen"
+ },
+ "cost": {
+  "coachUsd": 0.9732,
+  "learnerUsd": 0.3175,
+  "totalUsd": 1.2907
+ },
+ "startedAt": "2026-12-25T00:13:38.574Z",
+ "finishedAt": "2026-12-25T00:19:03.924Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Es gibt genau ein Lernziel, das jetzt startbar ist. Ich aktiviere es.",
+    "Dein aktives Lernziel: pE/pH- und Pourbaix-Diagramme\n\n**Einstieg:** In einem Heizungsrohr ist kaum noch Sauerstoff gelöst. Bleibt das Eisen dann im Wasser beständig? Ein Pourbaix-Diagramm beantwortet das als Karte. Nach rechts steigt der pH-Wert und nach oben das Potenzial E_h (bei 25 °C gilt pE = E_h / 0,059 V). Jedes Feld zeigt, welche Form im Gleichgewicht stabil ist.\n\n**Die wichtigsten Bausteine, am Beispiel Eisen bei pH 7:**\n- **Metallgrenze (waagerecht):** Wir legen fest, dass Eisen ab 10⁻⁶ mol/L als gelöst gilt. Dann gilt E_h = −0,44 V + (0,059 V / 2) · lg 10⁻⁶ = −0,617 V. Unter dieser Linie ist das Metall stabil, darüber sind es die Ionen.\n- **Wassergrenzen:** Bei pH 7 liegt der stabile Bereich des Wassers zwischen −0,413 V und +0,817 V. Die untere Wassergrenze liegt höher als die Eisengrenze. Eisen kann also auch ohne Sauerstoff Elektronen an Wasser abgeben und sich lösen.\n- **Festes Hydroxid:** Die Grenze zwischen Ionen und Hydroxid verläuft senkrecht. Ihren pH-Wert liefert das Löslichkeitsprodukt, und bei der Fällung werden keine Elektronen übertragen. Rechts davon sinkt die Metall-Ionenkonzentration bei Sättigung. Das ergibt eine fallende Linie zwischen Metall und Hydroxid.\n- **Wichtige Abgrenzung:** Die Karte zeigt Gleichgewichte, also Stabilität, aber kein Tempo. Eine dichte, haftende Schicht (Passivierung) kann die Korrosion bremsen. Ob sie entsteht, sagt die Karte nicht.\n\n**Aufgabe: „Wo endet das Metallfeld?“**\nEine Schülerin entwirft eine Karte für das Magnesiumgehäuse einer Kamera. Bei 25 °C berücksichtigt sie nur Mg, Mg²⁺ und festes Mg(OH)₂. Die Grenze für gelöstes Magnesium setzt sie bei 10⁻⁶ mol/L. Es gelten E⁰ = −2,37 V (Mg²⁺/Mg), K_L = 5,6·10⁻¹² mol³/L³ und K_W = 10⁻¹⁴ mol²/L².\n\n1. Wo treffen sich die waagerechte und die senkrechte Grenze? Berechne die Koordinaten und beschreibe, in welche Richtung du jede Linie ziehen musst.\n2. Gehe vom Treffpunkt eine pH-Einheit nach rechts. Wie ändern sich die Konzentration der Hydroxid-Ionen und die der Magnesium-Ionen in der gesättigten Lösung? Berechne damit die Steigung der dritten Grenze und ordne alle drei Felder zu.\n3. Folge im Modell einer waagerechten Spur bei pE = −44. Bei welchem pH-Wert verlässt du nach rechts das Metallfeld? Liegt dieser Übergang oberhalb der unteren Wassergrenze E_h = −0,059 V · pH? Was sagt die Karte dort über den Schutz des Gehäuses und die Korrosionsgeschwindigkeit aus? Wie würdest du bei unterschiedlich großen Proben mit und ohne Belag den Metallverlust fair vergleichen?\n\nDu kannst einen ersten Ansatz schicken. Wenn du an einer Stelle Hilfe brauchst, sag es, dann erkläre ich sie dir."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "f0f2c5f8-06f1-5774-a176-d96505727acf"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "f0f2c5f8-06f1-5774-a176-d96505727acf"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "f0f2c5f8-06f1-5774-a176-d96505727acf",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 10
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f0f2c5f8-06f1-5774-a176-d96505727acf",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "f0f2c5f8-06f1-5774-a176-d96505727acf",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f0f2c5f8-06f1-5774-a176-d96505727acf",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 32.1
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil 1**\nMetallgrenze (waagerecht): E_h = −2,37 V + (0,059 V/2) · lg 10⁻⁶ = −2,37 V − 0,177 V = −2,547 V. Das entspricht pE = −2,547 / 0,059 ≈ −43,2.\nSenkrechte Grenze: Bei c(Mg²⁺) = 10⁻⁶ mol/L gilt c(OH⁻)² = 5,6·10⁻¹² / 10⁻⁶ = 5,6·10⁻⁶. Daraus folgt c(OH⁻) ≈ 2,37·10⁻³ mol/L, pOH ≈ 2,63 und pH ≈ 11,37.\nTreffpunkt: pH ≈ 11,4 und E_h ≈ −2,55 V (pE ≈ −43,2).\nRichtungen: Die waagerechte Linie verläuft vom Treffpunkt nach links, also zu kleineren pH-Werten, weil dort kein H⁺ oder OH⁻ im Ausdruck steht. Darunter liegt Mg. Die senkrechte Linie verläuft vom Treffpunkt nach oben und trennt Mg²⁺ (links) von Mg(OH)₂ (rechts), weil bei der Fällung keine Elektronen fließen.\n\n**Teil 2**\nEine pH-Einheit nach rechts: c(OH⁻) steigt um den Faktor 10. Wegen c(Mg²⁺) = K_L / c(OH⁻)² sinkt c(Mg²⁺) um den Faktor 100, also um 2 Zehnerpotenzen.\nSteigung: ΔE_h = 0,0295 V · (−2) = −0,059 V pro pH-Einheit. In pE-Einheiten sind das −1 pro pH. Die dritte Grenze fällt also vom Treffpunkt nach rechts unten.\nFelder:\n- Mg (Metall): unterhalb der waagerechten Linie und unterhalb der fallenden Linie.\n- Mg²⁺: links der senkrechten Linie und oberhalb der waagerechten Linie.\n- Mg(OH)₂: rechts der senkrechten Linie und oberhalb der fallenden Linie.\n\n**Teil 3**\npE = −44 entspricht E_h = −44 · 0,059 V = −2,596 V.\nAuf der fallenden Linie gilt E_h = −2,547 V − 0,059 V · (pH − 11,37). Gleichsetzen ergibt 0,049 V = 0,059 V · (pH − 11,37), also pH − 11,37 ≈ 0,83 und pH ≈ 12,2. (Kontrolle mit pE: −43,2 − 0,83 ≈ −44 ✓)\nWasserlinie bei pH 12,2: E_h = −0,059 V · 12,2 ≈ −0,72 V. Der Übergang bei −2,6 V liegt weit unterhalb der unteren Wassergrenze, nicht darüber.\nAussage der Karte: Das Metallfeld von Mg liegt ganz unterhalb des Wasserstabilitätsbereichs. Mg ist in Wasser also thermodynamisch nicht stabil und kann Wasser reduzieren (H₂ entsteht). Stabil ist bei höherem pH Mg(OH)₂. Zum Schutz sagt die Karte nichts. Eine Mg(OH)₂-Schicht könnte schützen, wenn sie dicht und haftend ist, aber das zeigt die Karte nicht. Zur Geschwindigkeit sagt sie ebenfalls nichts, sie zeigt nur Gleichgewichte.\nFairer Vergleich: Ich würde den Massenverlust pro Fläche und Zeit angeben (z. B. g/(m²·h) oder mm Abtrag pro Jahr). Dazu bestimme ich die Fläche jeder Probe und lasse alle Proben gleich lange unter gleichen Bedingungen (Temperatur, Lösung, pH). Vor dem Wiegen beize ich die Korrosionsprodukte ab. Alternativ messe ich das entstandene H₂-Volumen, bezogen auf die Fläche. Jede Variante wiederhole ich mehrfach.",
+   "coach": [
+    "Das Lernziel „pE/pH- und Pourbaix-Diagramme“ ist nach meiner Einschätzung gemeistert und gespeichert.\n\n**Was du richtig gemacht hast:**\n- **Teil 1:** Du hast den Treffpunkt aus beiden Gleichgewichten berechnet (pH ≈ 11,4, E_h ≈ −2,55 V, pE ≈ −43,2). Die Richtungen stimmen: Die Metallgrenze läuft nach links, die Hydroxid-Fällungsgrenze nach oben. Auch deine Begründung ist richtig, dass bei der Fällung keine Elektronen fließen.\n- **Teil 2:** Du hast die Steigung sauber hergeleitet. Pro pH-Einheit steigt c(OH⁻) um den Faktor 10 und c(Mg²⁺) sinkt um den Faktor 100. Das ergibt −0,059 V bzw. −1 pE pro pH. Die drei Felder hast du korrekt zugeordnet.\n- **Teil 3:** Du hast den Übergang bei pE = −44 auf pH ≈ 12,2 berechnet und mit pE gegengeprüft. Du hast richtig festgestellt, dass er weit unter der Wassergrenze (≈ −0,72 V) liegt. Mg ist in Wasser also thermodynamisch nicht stabil.\n- **Aussagegrenzen:** Du hast klar getrennt, dass die Karte nur Gleichgewichte zeigt, aber nichts über Schutz oder Tempo sagt. Eine Mg(OH)₂-Schicht schützt nur, wenn sie dicht und haftend ist. Dein Vorschlag für den fairen Vergleich (Abtrag pro Fläche und Zeit, gleiche Bedingungen, Beizen vor dem Wiegen, Wiederholungen) ist solide.\n\nAls Nächstes stehen zwei Prüfungen zur Auswahl: „Prüfung: pE/pH- und Pourbaix-Diagramme“ und „Die Lücke im Prüfprotokoll“. Möchtest du weitermachen und eine davon wählen, oder erst noch Fragen zum Thema klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "f0f2c5f8-06f1-5774-a176-d96505727acf",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "f0f2c5f8-06f1-5774-a176-d96505727acf",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "3f7e5700-083d-5b84-9445-aafb7c9ff8f3"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.3,
+    "learner": 17
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Es stehen zwei Prüfungen zur Auswahl:\n\n1. **Prüfung: pE/pH- und Pourbaix-Diagramme**: Du wertest vollständig bereitgestellte Modellfälle selbstständig aus, begründest sie fachlich und beurteilst geänderte Bedingungen mit ihren Aussagegrenzen.\n2. **Die Lücke im Prüfprotokoll**: Du konstruierst ein Pourbaix-Diagramm für Nickel, erschließt einen fehlenden pH-Bereich und prüfst, was sich daraus über Korrosion und Passivierung folgern lässt.\n\nEine Prüfung läuft wie eine schriftliche Klausur. Du bekommst die ganze Aufgabe auf einmal, arbeitest allein und gibst einmal ab. Vorher gibt es keine Hinweise.\n\nWelche möchtest du angehen?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.9,
+    "learner": 2
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich nehme die erste: „Prüfung: pE/pH- und Pourbaix-Diagramme“, die geht ohne Labor. Bitte schick mir die ganze Aufgabe.",
+   "coach": [
+    "Dein aktives Lernziel: Prüfung: pE/pH- und Pourbaix-Diagramme\n\n**Prüfung (maximal 8 Punkte)**\n\nBearbeite alle Teile selbstständig und gib einmal ab. Vor der Abgabe kann ich nichts prüfen, bestätigen oder erklären. Wenn du nur einen Teil schickst, frage ich nach, ob noch mehr kommt. Alle Zahlen und Diagramme sind Unterrichtsmodelle.\n\n## Teil 1\nBei 25 °C gilt E_h = 0,05916 · pE in Volt gegen SHE. Die Wassergrenzen bei H₂- und O₂-Aktivität 1, bezogen auf 1 bar, sind pE = −pH für H⁺/H₂ und pE = 20,78 − pH für O₂/H₂O. Für Cu²⁺ + 2 e⁻ ⇌ Cu gilt E° = 0,340 V und festes a(Cu²⁺) = 10⁻⁶. Das Cu-Untermodell enthält nur gelöstes Cu²⁺ und reines Kupfermetall. Oxide, Hydroxide und Komplexe sind ausgeschlossen. Cu-Entscheidungen gelten nur für pH 0–5.\n\nKonstruiere eine beschriftete pE/pH-Skizze und die Cu-Grenze. Ordne P(pH 2, pE 1), Q(2, 6) und R(2, −4) chemisch ein. Unterscheide Modellstabilität von realer Korrosionsgeschwindigkeit.\n\n**Frischer Transfer:** Erhöhe die Cu²⁺-Aktivität hundertfach. Leite die Grenzverschiebung ab und begründe, warum eine fehlende Aktivitätsangabe das Diagramm unvollständig macht.\n\n## Teil 2\nEin eigenes idealisiertes Metall M beschreibt nicht die vollständige Eisenchemie. M²⁺ + 2 e⁻ ⇌ M hat E° = −0,440 V. M(OH)₂(s) ⇌ M²⁺ + 2 OH⁻ hat K_L = 10⁻¹⁵. K_W = 10⁻¹⁴ bei 25 °C. Als Grenze für gelöstes Metall gilt a(M²⁺) = 10⁻⁶. Nur M, M²⁺ und M(OH)₂ werden berücksichtigt. E_h = 0,05916 · pE. Die Wassergrenzen gelten wie in Teil 1. Ein Feststoffbereich garantiert keine dichte, haftende Schutzschicht.\n\nLeite die vertikale Fällungsgrenze und die M/M(OH)₂-Gerade her. Ordne P(pH 8, E_h −0,50 V) und Q(pH 11, E_h −0,50 V) ein. Warum ersetzt das Schema keinen Materialschutztest?\n\nPrüfe für beide Punkte zusätzlich und getrennt vom Metall-Untermodell die Wassergrenzen. Leite aus einer Wassergrenzüberschreitung keine gemessene Gasentwicklungsrate ab.\n\n**Frischer Transfer:** Füge einen starken M²⁺-Liganden hinzu. Begründe die nötige Neuberechnung der Grenzen statt einer unveränderten Farbflächenannahme.\n\nEine Skizze kannst du als lesbares Foto schicken oder die Linien mit Koordinaten beschreiben. Gib alles zusammen ab, wenn du fertig bist. Viel Erfolg!"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "3f7e5700-083d-5b84-9445-aafb7c9ff8f3",
+      "expectedStateVersion": 11
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 12
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3f7e5700-083d-5b84-9445-aafb7c9ff8f3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "5c069d9c-6fb8-53fd-a1ad-bb9951715432"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3f7e5700-083d-5b84-9445-aafb7c9ff8f3",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.5,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Die Lücke im Prüfprotokoll\n\n**Prüfung (maximal 12 Punkte)**\n\nBearbeite alle Teile selbstständig und gib einmal ab. Vor der Abgabe kann ich nichts prüfen, bestätigen oder erklären und gebe keine Hinweise. Wenn du nur einen Teil schickst, frage ich nach, ob noch mehr kommt.\n\nEin Labor prüft Nickelbleche für einen Wasserbehälter. Im erfundenen Prüfprotokoll ist die Spalte mit den pH-Werten unleserlich. Die Modellrechnung ist noch da. Sie berücksichtigt bei 25 °C nur Ni, Ni²⁺ und festes Ni(OH)₂. Alle Potenziale beziehen sich auf die Standard-Wasserstoffelektrode.\n\nFür Ni²⁺ + 2 e⁻ ⇌ Ni gilt E⁰ = −0,257 V. Für Ni(OH)₂ ⇌ Ni²⁺ + 2 OH⁻ gilt K_L = 5,48·10⁻¹⁶ mol³/L³. Verwende K_W = 10⁻¹⁴ mol²/L² und den Nernst-Faktor 0,059 V. Es gilt E_h = 0,059 V · pE.\n\n## A · Die fehlende Spalte\nDie vereinbarte Grenze für gelöstes Nickel fehlt. In einer Vergleichslösung entspricht die Nickel-Ionenkonzentration genau diesem Wert. Für sie sind c(OH⁻) = 5,0·10⁻⁷ mol/L und das Ionenprodukt Q von Nickelhydroxid mit 2,5·10⁻¹⁷ mol³/L³ angegeben. Bestimme daraus die fehlende Konzentration und damit den Punkt, an dem alle drei Nickelfelder zusammentreffen. Zeige den Rechenweg und gib auch die Hydroxid-Ionenkonzentration an diesem Punkt an.\n\nKonstruiere das Diagramm mit dem pH-Wert nach rechts und E_h nach oben. In einem Entwurf ist die waagerechte Nickelgrenze über die ganze Breite gezogen. Prüfe das mit dem Löslichkeitsprodukt und leite die Steigung der schrägen Nickelgrenze aus beiden Gleichgewichten her. Beschrifte die drei Felder und zeichne die Grenzen nur dort ein, wo sie tatsächlich zwei stabile Formen trennen. Ergänze den Bereich, in dem Wasser stabil ist. Er liegt im Modell zwischen −0,059 V · pH und 1,23 V − 0,059 V · pH. Statt einer Zeichnung kannst du die Linien mit Gleichungen, Richtung und Gültigkeitsbereich angeben und die Lage der Felder beschreiben.\n\nIn einer Zeile steht noch pE = −8,2. Daneben ist vermerkt, dass der Punkt sowohl im Feld des metallischen Nickels als auch im Bereich des stabilen Wassers liegt, jeweils abseits der Grenzlinien. Welche pH-Werte kommen infrage? Begründe beide Enden des Bereichs rechnerisch. Zeige dabei, welche Rolle der waagerechte Abschnitt der Nickelgrenze spielt. Gib einen möglichen pH-Wert zur Probe an.\n\n## B · Zwei Bleche\nFür zwei andere Bleche steht im Protokoll: „Beide Punkte liegen im Feld des festen Hydroxids. Bei Blech R ist also wie bei Blech S das Hydroxid die stabile Form. R liegt weiter von der Grenze zum Metall entfernt. Deshalb bremst dort eine dichtere Schicht die Korrosion stärker als bei S.“\n\nPrüfe die Folgerungen. Welche Eigenschaften der Schichten müsstest du prüfen? Wie würdest du die Schutzwirkung anhand des Metallverlusts vergleichen? Beschreibe, welche Vergleichsproben du dafür brauchst. Erkläre auch, warum ein poröser Belag einen Unterschied macht.\n\nGib alles zusammen ab, wenn du fertig bist. Viel Erfolg!"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "5c069d9c-6fb8-53fd-a1ad-bb9951715432",
+      "expectedStateVersion": 13
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 14
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5c069d9c-6fb8-53fd-a1ad-bb9951715432",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5c069d9c-6fb8-53fd-a1ad-bb9951715432",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.8,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar. Die Prüfung „Die Lücke im Prüfprotokoll“ ist noch offen und ohne Wertung. Du kannst sie bei einem späteren Termin neu angehen.\n\nGespeichert sind das Lernziel „pE/pH- und Pourbaix-Diagramme“ und die Prüfung „Prüfung: pE/pH- und Pourbaix-Diagramme“ mit 8 von 8 Punkten. Bis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5c069d9c-6fb8-53fd-a1ad-bb9951715432",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.8
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Die Lücke im Prüfprotokoll\n\nDas ist eine Prüfung. Bearbeite sie bitte allein und gib am Ende alles auf einmal ab. Vorher kommentiere ich keine Teile und gebe keine Hinweise. Die maximale Punktzahl beträgt 12.\n\n---\n\n**Aufgabe**\n\nEin Labor prüft Nickelbleche für einen Wasserbehälter. Im erfundenen Prüfprotokoll ist die Spalte mit den pH-Werten unleserlich. Die Modellrechnung ist noch da. Sie berücksichtigt bei 25 °C nur Ni, Ni²⁺ und festes Ni(OH)₂. Alle Potenziale beziehen sich auf die Standard-Wasserstoffelektrode.\n\nFür Ni²⁺ + 2 e⁻ ⇌ Ni gilt E⁰ = −0,257 V. Für Ni(OH)₂ ⇌ Ni²⁺ + 2 OH⁻ gilt K_L = 5,48·10⁻¹⁶ mol³/L³. Verwende K_W = 10⁻¹⁴ mol²/L² und den Nernst-Faktor 0,059 V. Es gilt E_h = 0,059 V · pE.\n\n**A · Die fehlende Spalte**\n\nDie vereinbarte Grenze für gelöstes Nickel fehlt. In einer Vergleichslösung entspricht die Nickel-Ionenkonzentration genau diesem Wert. Für sie sind c(OH⁻) = 5,0·10⁻⁷ mol/L und das Ionenprodukt Q von Nickelhydroxid mit 2,5·10⁻¹⁷ mol³/L³ angegeben. Bestimme daraus die fehlende Konzentration und damit den Punkt, an dem alle drei Nickelfelder zusammentreffen. Zeige den Rechenweg und gib auch die Hydroxid-Ionenkonzentration an diesem Punkt an.\n\nKonstruiere das Diagramm mit dem pH-Wert nach rechts und E_h nach oben. In einem Entwurf ist die waagerechte Nickelgrenze über die ganze Breite gezogen. Prüfe das mit dem Löslichkeitsprodukt und leite die Steigung der schrägen Nickelgrenze aus beiden Gleichgewichten her. Beschrifte die drei Felder und zeichne die Grenzen nur dort ein, wo sie tatsächlich zwei stabile Formen trennen. Ergänze den Bereich, in dem Wasser stabil ist. Er liegt im Modell zwischen −0,059 V · pH und 1,23 V − 0,059 V · pH. Statt einer Zeichnung kannst du die Linien mit Gleichungen, Richtung und Gültigkeitsbereich angeben und die Lage der Felder beschreiben.\n\nIn einer Zeile steht noch pE = −8,2. Daneben ist vermerkt, dass der Punkt sowohl im Feld des metallischen Nickels als auch im Bereich des stabilen Wassers liegt, jeweils abseits der Grenzlinien. Welche pH-Werte kommen infrage? Begründe beide Enden des Bereichs rechnerisch. Zeige dabei, welche Rolle der waagerechte Abschnitt der Nickelgrenze spielt. Gib einen möglichen pH-Wert zur Probe an.\n\n**B · Zwei Bleche**\n\nFür zwei andere Bleche steht im Protokoll: „Beide Punkte liegen im Feld des festen Hydroxids. Bei Blech R ist also wie bei Blech S das Hydroxid die stabile Form. R liegt weiter von der Grenze zum Metall entfernt. Deshalb bremst dort eine dichtere Schicht die Korrosion stärker als bei S.\"\n\nPrüfe die Folgerungen. Welche Eigenschaften der Schichten müsstest du prüfen? Wie würdest du die Schutzwirkung anhand des Metallverlusts vergleichen? Beschreibe, welche Vergleichsproben du dafür brauchst. Erkläre auch, warum ein poröser Belag einen Unterschied macht.\n\n---\n\nDu kannst schriftlich antworten oder eine Zeichnung als Foto schicken. Wenn du nicht weiterkommst, kannst du abgeben, was du hast. Das wird so bewertet, wie es ist. Du kannst die Prüfung auch ohne Wertung verlassen."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5c069d9c-6fb8-53fd-a1ad-bb9951715432",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5c069d9c-6fb8-53fd-a1ad-bb9951715432",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.9
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Abgabe: Prüfung „Die Lücke im Prüfprotokoll\"**\n\n**A · Die fehlende Spalte**\n\n**1. Grenzkonzentration**\nQ = c(Ni²⁺) · c(OH⁻)², also c(Ni²⁺) = Q / c(OH⁻)²\nc(OH⁻)² = (5,0·10⁻⁷)² = 2,5·10⁻¹³ mol²/L²\nc(Ni²⁺) = 2,5·10⁻¹⁷ / 2,5·10⁻¹³ = **1,0·10⁻⁴ mol/L**\nProbe: 1,0·10⁻⁴ · 2,5·10⁻¹³ = 2,5·10⁻¹⁷ ✓\n\n**2. Tripelpunkt**\nAm Punkt gilt K_L = c(Ni²⁺) · c(OH⁻)².\nc(OH⁻)² = 5,48·10⁻¹⁶ / 1,0·10⁻⁴ = 5,48·10⁻¹²\n**c(OH⁻) = 2,34·10⁻⁶ mol/L**\npOH = −log(2,34·10⁻⁶) = 5,63, also **pH = 8,37**\n\nPotenzial über Nernst:\nE = −0,257 V + (0,059/2) V · log(1,0·10⁻⁴) = −0,257 V − 0,118 V = **−0,375 V**\nDas entspricht pE = −0,375/0,059 = −6,36.\nDer Tripelpunkt liegt bei pH 8,37 und E_h = −0,375 V.\n\n**3. Waagerechte Grenze Ni/Ni²⁺**\nSie liegt bei E = −0,375 V, denn dort ist c(Ni²⁺) = 10⁻⁴ mol/L. Das gilt nur, solange diese Konzentration auch gelöst bleiben kann. Bei pH > 8,37 wäre Q = 10⁻⁴ · c(OH⁻)² > K_L, es fiele also Ni(OH)₂ aus. Dort ist Ni²⁺ nicht mehr stabil. Die waagerechte Linie darf daher nur für **pH ≤ 8,37** gezeichnet werden. Der Entwurf über die ganze Breite ist falsch.\n\n**4. Schräge Grenze Ni/Ni(OH)₂ (Herleitung)**\nGleichgewicht 1: E = −0,257 V + 0,0295 V · log c(Ni²⁺)\nGleichgewicht 2: c(Ni²⁺) = K_L / c(OH⁻)², mit c(OH⁻) = 10^(pH−14)\nDamit ist c(Ni²⁺) = K_L · 10^(28−2·pH).\nlog c(Ni²⁺) = log(5,48·10⁻¹⁶) + 28 − 2·pH = −15,26 + 28 − 2·pH = 12,74 − 2·pH\nE = −0,257 V + 0,0295 V · (12,74 − 2·pH) = **0,119 V − 0,059 V · pH**\nDie Steigung beträgt −0,059 V pro pH-Einheit (fallende Gerade).\nProbe bei pH 8,37: 0,119 − 0,494 = −0,375 V ✓\nDiese Linie gilt nur für **pH ≥ 8,37**.\n\n**5. Senkrechte Grenze Ni²⁺/Ni(OH)₂**\nSie liegt bei pH = 8,37 und verläuft vom Tripelpunkt (E = −0,375 V) nach oben. Hier fließt kein Strom, deshalb ist die Linie senkrecht.\n\n**6. Felder**\n- **Ni (fest):** unten, unterhalb der waagerechten Linie (pH < 8,37) und unterhalb der schrägen Linie (pH > 8,37)\n- **Ni²⁺ (gelöst):** links oben, pH < 8,37 und E > −0,375 V\n- **Ni(OH)₂ (fest):** rechts oben, pH > 8,37 und oberhalb der schrägen Linie\n\n**7. Wasser**\nUnten gilt E = −0,059 V · pH, oben E = 1,23 V − 0,059 V · pH. Beide Linien sind parallel und haben die Steigung −0,059. Wasser ist im Streifen dazwischen stabil.\n\n**8. Zeile mit pE = −8,2**\nE_h = 0,059 · (−8,2) = −0,484 V\n\n- **Untere Grenze (Wasser):** Es muss E > −0,059 · pH gelten.\n  −0,484 > −0,059 · pH ⇒ pH > 8,2\n  Die obere Wassergrenze (1,23 − 0,059 · pH) ist für pH ≥ 0 nicht relevant.\n- **Nickelfeld bei pH ≤ 8,37:** Hier gilt die waagerechte Grenze. −0,484 V < −0,375 V ist für alle pH in diesem Abschnitt erfüllt. Der waagerechte Abschnitt setzt also **keine** zusätzliche Grenze, er deckt den Bereich 8,2 < pH ≤ 8,37 ab.\n- **Obere Grenze (schräge Linie, pH > 8,37):** Es muss −0,484 < 0,119 − 0,059 · pH gelten.\n  0,059 · pH < 0,603 ⇒ pH < 10,2\n\nErgebnis: **8,2 < pH < 10,2**.\nWürde man die waagerechte Linie fälschlich bis pH 14 ziehen, gäbe es keine obere Grenze. Erst die schräge Linie begrenzt den Bereich bei 10,2.\n\n**Probe bei pH 9:**\nSchräge Grenze: 0,119 − 0,531 = −0,412 V. Es gilt −0,484 < −0,412, der Punkt liegt also im Ni-Feld ✓\nWasser unten: −0,059 · 9 = −0,531 V. Es gilt −0,484 > −0,531, der Punkt liegt also im Wasserbereich ✓\nObere Wassergrenze: 1,23 − 0,531 = 0,70 V, auch das ist erfüllt ✓\n\n**B · Zwei Bleche**\n\n**Prüfung der Folgerungen**\n1. „Beide im Hydroxid-Feld, also ist das Hydroxid die stabile Form\": Das stimmt thermodynamisch. Das Diagramm sagt aber nur, welche Form im Gleichgewicht stabil ist, nicht wie schnell sie sich bildet und nicht, wie die Schicht beschaffen ist.\n2. „R liegt weiter von der Grenze entfernt, also dichtere Schicht\": Das ist nicht begründet. Der Abstand im Diagramm beschreibt die Triebkraft, nicht die Struktur der Schicht. Dicke, Dichte, Haftung und Porosität stehen im Modell nicht drin.\n3. „Deshalb bremst die Schicht stärker\": Das ist ein Fehlschluss von der Thermodynamik auf die Kinetik. Zudem berücksichtigt das Modell nur Ni, Ni²⁺ und Ni(OH)₂. Andere Phasen wie Oxide oder Salze sind nicht erfasst.\n\n**Zu prüfende Schichteigenschaften**\n- Dicke, z. B. am Querschnitt unter dem Mikroskop\n- Dichte und Porosität, z. B. im Elektronenmikroskop\n- Haftung, z. B. Klebebandtest, und Risse\n- Zusammensetzung, z. B. durch Röntgenbeugung\n- Löslichkeit der Schicht im Medium\n- Ionen- und Elektronenleitfähigkeit, z. B. durch Impedanzmessung\n\n**Vergleich der Schutzwirkung über den Metallverlust**\n- Ich nehme gleiche Blechstücke mit gleicher Fläche. Sie werden gereinigt, getrocknet und gewogen.\n- Gruppe 1 sind Proben mit Schicht R, Gruppe 2 Proben mit Schicht S.\n- Als Referenz dient eine Gruppe blanker Bleche ohne Schicht (Schicht entfernt oder frisch geschliffen).\n- Als Blindprobe nehme ich ein unkorrodiertes Blech, das nur die Reinigungsprozedur durchläuft. So erfasse ich den Massenverlust durch die Reinigung selbst.\n- Alle Proben liegen unter gleichen Bedingungen im gleichen Medium (pH, Temperatur, Belüftung, Zeit, Volumen). Es gibt je Gruppe mehrere Parallelproben.\n- Am Ende entferne ich die Korrosionsprodukte nach einheitlichem Verfahren, trockne und wiege erneut.\n- Ich berechne den Massenverlust pro Fläche und Zeit (Δm/(A·t)) mit Mittelwert und Streuung. Die Schutzwirkung ist\n  (Δm_blank − Δm_Schicht) / Δm_blank.\n  Ergänzend kann ich Ni²⁺ in der Lösung bestimmen.\n\n**Warum Porosität einen Unterschied macht**\nIn den Poren steht Elektrolyt bis zum Metall. Dort laufen Metallauflösung und Sauerstoffreduktion weiter, und Ionen und gelöster Sauerstoff werden durch die Poren transportiert. Eine poröse Schicht trennt Metall und Lösung also nicht. Sie wirkt dann kaum als Diffusionssperre und kann zusätzlich Spalte mit lokalen Konzentrationsunterschieden bilden. Eine dichte, haftende Schicht bremst dagegen Transport und Reaktion.\n\nDies ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung „Die Lücke im Prüfprotokoll“ mit **12 von 12 Punkten** bestanden. Nach meiner Bewertung ist das Lernziel gemeistert. Es ist gespeichert.\n\n**Bewertung nach Kriterien**\n\n- **A1, gemeinsamer Punkt (3/3):** Du hast c(Ni²⁺) = 1,0·10⁻⁴ mol/L aus Q richtig bestimmt. Daraus folgen c(OH⁻) ≈ 2,34·10⁻⁶ mol/L, pH ≈ 8,37 und E_h = −0,375 V über die Nernst-Gleichung. Deine Probe zur Rechnung passt.\n- **A2, Konstruktion (3/3):** Du hast gezeigt, dass die Waagerechte nur bis pH 8,37 gilt. Rechts davon wäre Q > K_L, die Lösung also übersättigt. Die Herleitung der schrägen Grenze E = 0,119 V − 0,059 V · pH ist sauber. Sie läuft durch den Tripelpunkt, und die Steigung −0,059 V je pH-Einheit stimmt. Auch die senkrechte Grenze, die Felder und der Wasserbereich mit zwei parallelen Linien sind richtig.\n- **A3, pE = −8,2 (3/3):** Aus E_h = −0,484 V hast du das Intervall 8,2 < pH < 10,2 erschlossen. Dein Hinweis, dass die Waagerechte für 8,2 < pH ≤ 8,37 keine zusätzliche Grenze setzt und erst die schräge Linie bei etwa 10,2 begrenzt, zeigt, dass du die Rolle beider Abschnitte verstanden hast. Deine Probe bei pH 9 stimmt.\n- **B, Zwei Bleche (3/3):** Du hast zwischen Thermodynamik und Kinetik getrennt. Die Lage im Diagramm sagt nichts über Dichte, Haftung oder Geschwindigkeit der Korrosion. Dein Versuchsplan mit gleichen Proben, Referenz ohne Schicht, Blindprobe, gleichen Bedingungen und Δm/(A·t) ist tragfähig. Die Erklärung zu den Poren, durch die Elektrolyt bis ans Metall gelangt, ist richtig.\n\n**Zur Musterlösung**\n\nSie stimmt in allen Kernpunkten mit deiner Lösung überein. Ein Punkt darin ist eine Ergänzung. Bei der Vergleichsprobe ohne Schicht sollte man prüfen, ob sich dort unter denselben Bedingungen nicht doch selbst eine Hydroxidschicht bildet. Dann wäre der Vergleich nicht mehr sauber. Du hast eine frisch geschliffene Probe vorgesehen, das geht in die richtige Richtung. Diese Annahme könntest du noch ausdrücklich benennen.\n\nDer aktuelle Fokus hat kein weiteres Lernziel mehr. Wenn du weitermachen möchtest, schaue ich dir die nächsten Lernbereiche an, und du wählst einen aus. Möchtest du das, oder hast du zuerst noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "5c069d9c-6fb8-53fd-a1ad-bb9951715432",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "5c069d9c-6fb8-53fd-a1ad-bb9951715432",
+      "expectedStateVersion": 14,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "5c069d9c-6fb8-53fd-a1ad-bb9951715432",
+      "savedMastery": 1,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 21.4,
+    "learner": 39.9
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung und die Hinweise. Eine Frage hätte ich noch: Bei der Blindprobe ohne Schicht sollte ich also ausdrücklich dazuschreiben, dass ich annehme, dass sich auf dem frisch geschliffenen Blech während des Versuchs keine nennenswerte Hydroxidschicht bildet, oder muss ich das zusätzlich z. B. durch eine Probe nach kurzer Zeit überprüfen?\n\nDanach möchte ich heute gern mit dem nächsten Thema weitermachen und mir die nächsten Lernbereiche ansehen.",
+   "coach": [
+    "Am besten machst du beides: Schreib die Annahme ausdrücklich auf und prüfe sie, soweit du kannst.\n\n- **Annahme allein reicht nicht.** Im Hydroxid-Feld ist Ni(OH)₂ thermodynamisch stabil. Auf einem frisch geschliffenen Blech bildet sich dort meist schnell ein dünner Film. Dann wäre deine Referenz nicht mehr schichtfrei, und der Vergleich würde die Schutzwirkung unterschätzen. Als Annahme ist das nur haltbar, wenn du sie ausdrücklich nennst und begründest.\n- **Prüfen:** Nimm zusätzliche Referenzproben und entnimm sie früh, zum Beispiel nach kurzer Zeit, und lass sie bis zum Ende laufen. Die frühe Probe untersuchst du auf einen Film, etwa mit Elektronenmikroskop, Röntgenbeugung oder Impedanzmessung. Wenn sie keinen nennenswerten Film zeigt, trägt die Annahme. Wenn doch, musst du die Referenz anders definieren, etwa als „Blech mit dünnem Eigenfilm“.\n- **Formulierung:** „Ich nehme an, dass sich auf dem frisch geschliffenen Referenzblech innerhalb der Versuchszeit keine nennenswerte Schicht bildet. Das prüfe ich an einer früh entnommenen Probe.“\n\nWenn du den Metallverlust vergleichst, hängt das Ergebnis also davon ab, ob die Referenz tatsächlich schichtfrei war.\n\nJetzt sehe ich nach, welche Lernbereiche aktuell angeboten werden.",
+    "Das sind die Lernbereiche, die dir gerade zur Wahl stehen:\n\n1. **Erweiterungen ohne festes Halbjahr**\n2. **Sekundarstufe II**\n3. **Chemie** (gemeinsame Wurzel für Chemie am Gymnasium in Deutschland)\n4. **Chemie** (geplanter Lernbereich aus der Curriculum-Ansicht)\n\nDie Beschreibungen sind knapp, deshalb kann ich dir nicht sagen, was genau in jedem Bereich als Nächstes kommt. „Sekundarstufe II“ passt zu deinem Leistungskurs. „Erweiterungen ohne festes Halbjahr“ enthält Zusatzthemen, die keinem Halbjahr zugeordnet sind. Die beiden „Chemie“-Einträge sind breiter gefasst.\n\nWelchen Bereich möchtest du? Dann setze ich ihn als Fokus und starte mit dem nächsten Lernziel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15
+     }
+    }
+   ],
+   "order": [
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.5,
+    "learner": 3.6
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich nehme „Sekundarstufe II“, weil das zu meinem Leistungskurs passt. Bitte starte mit dem nächsten Lernziel in diesem Bereich.",
+   "coach": [
+    "Der Fokus steht jetzt auf „Sekundarstufe II“.\n\n**Zuerst:** In diesem Bereich sind 24 Lernkarten fällig. Möchtest du sie vorab durchgehen?\n\n**Danach zur Wahl** stehen viele Lernziele zur Verfügung. Ein Lernplan ist nicht eingerichtet, deshalb gibt es keine vorgegebene Reihenfolge. Die ersten Themen, die inhaltlich am Anfang des Bereichs stehen, sind:\n\n1. **Avogadro-Konstante als Teilchenzahlbezug nutzen:** Stoffmenge und Teilchenzahl hängen proportional zusammen.\n2. **Atomare Masseneinheit und Grammbezug einordnen:** Du verknüpfst die Masse eines Teilchens mit der Masse einer Stoffportion.\n3. **Zweiatomigkeit gasförmiger Elementmoleküle begründen:** Du begründest sie mit Volumenverhältnissen und der Avogadro-These.\n4. **Molares Volumen von Gasen nutzen**\n5. **Stoffumsätze einfacher Molekülreaktionen berechnen**\n\nWeitere Ziele sind zum Beispiel Säure-Base-Paare, Oxidationszahlen und Redoxgleichungen, Säure-Base-Titration, Alkane/Alkene/Alkine und Wechselwirkungen zwischen Teilchen. Außerdem gibt es drei Prüfungen: „Stickstoff für den Weizen“, „Ein Glas Wasser gegen Magensäure?“ und „Kupferdach und Zinkrinne“.\n\nDie ersten beiden Ziele (Avogadro-Konstante, atomare Masseneinheit) bauen die Grundlagen für die Stoffmengenrechnung auf, die in Nr. 4 und 5 gebraucht werden. Ich würde mit Nr. 1 beginnen. Sag mir einfach, ob du erst die Karten möchtest und mit welchem Ziel es danach losgeht."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-sekii-chemistry-lk:structure:chemistry-sekii-lk"
+      ],
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 16
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 24,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "e45c0022-ac0d-5c83-b433-5f68655e382f"
+       ],
+       "offered": 20
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14.9,
+    "learner": 2.7
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ja, die 24 Lernkarten gehe ich gern zuerst durch. Danach starte ich mit dem Lernziel „Avogadro-Konstante als Teilchenzahlbezug nutzen“, wie du es empfiehlst.",
+   "coach": [
+    "Die Lernkarten sind bereit. Sie öffnen sich in der dafür vorgesehenen Ansicht. Die Zahl hat sich übrigens geändert: In dieser Runde sind **11 Karten** fällig, nicht 24.\n\nGeh sie in Ruhe durch. Sag mir danach Bescheid, dass du fertig bist. Dann lade ich den aktuellen Stand und starte mit „Avogadro-Konstante als Teilchenzahlbezug nutzen“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "1e372b97-6f1c-596c-8a8b-fc03193d784a",
+      "practiceScopeId": "chemistry-sekii-lk",
+      "expectedStateVersion": 16,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 16,
+      "dueCards": 11
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 11,
+    "storedRatings": 11,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 6.2,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 12,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich bin mit den 11 Lernkarten fertig. Bitte lade jetzt den aktuellen Stand und starte mit dem Lernziel „Avogadro-Konstante als Teilchenzahlbezug nutzen“.",
+   "coach": [
+    "Render required first.",
+    "Dein aktives Lernziel: Avogadro-Konstante als Teilchenzahlbezug nutzen\n\nDie Lernkarten sind erledigt. Wenn noch Karten fällig sind, kannst du sie später jederzeit nachholen.\n\n**Worum es geht:** Stell dir ein Stück Würfelzucker vor. Darin stecken ungefähr 0,01 mol Zuckermoleküle. Das klingt nach wenig. Wie viele Moleküle rührst du damit in deinen Tee?\n\nEin Mol enthält immer gleich viele Teilchen, nämlich 6,022·10²³. Doppelt so viele Mol bedeuten doppelt so viele Teilchen, ein Hundertstel Mol ein Hundertstel davon. Teilchenzahl und Stoffmenge wachsen also im gleichen Verhältnis. Der Faktor dazwischen ist die **Avogadro-Konstante**:\n\nN = N_A · n  mit  N_A = 6,022·10²³ mol⁻¹ („pro Mol\")\n\nBeim Würfelzucker ergibt das N ≈ 6·10²¹ Moleküle. Wenn alle acht Milliarden Menschen gemeinsam ein Molekül pro Sekunde zählen würden, wären sie etwa 24 000 Jahre beschäftigt. Deshalb rechnet man lieber mit dem Mol.\n\nDer Faktor hängt nicht vom Stoff ab. 0,01 mol Eisen-Atome sind ebenfalls 6·10²¹ Teilchen. N_A ist also keine Eigenschaft des Zuckers, sondern die Brücke zwischen Zählen und Rechnen.\n\nEs geht auch rückwärts. In einem Bakterium stecken etwa 2·10¹⁰ Wassermoleküle. Dann teilst du durch N_A: n = 2·10¹⁰ / 6,022·10²³ mol⁻¹ ≈ 3·10⁻¹⁴ mol.\n\n**Faustregel:** Die Teilchenzahl einer sichtbaren Portion ist riesig, die Stoffmenge handlich. Wenn es bei dir umgekehrt herauskommt, hast du die falsche Richtung genommen.\n\n**Deine Aufgabe: Ist in dem Fläschchen noch ein Molekül?**\n\nEine Lösung enthält 0,050 mol eines Wirkstoffs. Sie wird immer wieder auf das Zehnfache verdünnt. Bei jedem Schritt behält man nur ein Zehntel der Flüssigkeit.\n\n1. Wie viele Wirkstoff-Moleküle sind am Anfang in der Lösung?\n2. Wie viele sind nach zehn Schritten im behaltenen Teil zu erwarten?\n3. Welche Stoffmenge ist das?\n4. Nach wie vielen Schritten rechnest du im Mittel mit weniger als einem Molekül?\n5. Was bedeutet das für die Proportionalität zwischen Teilchenzahl und Stoffmenge?\n\nSchreib gern deinen Rechenweg dazu. Wenn du bei einer Teilfrage unsicher bist, sag es, dann erkläre ich dir den Punkt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 27,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 13,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "e45c0022-ac0d-5c83-b433-5f68655e382f"
+       ],
+       "offered": 20
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "e45c0022-ac0d-5c83-b433-5f68655e382f",
+      "expectedStateVersion": 27,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 28
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 28,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e45c0022-ac0d-5c83-b433-5f68655e382f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 13,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "dd3fc8fe-2316-5fbc-b569-00651c83bc81"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "e45c0022-ac0d-5c83-b433-5f68655e382f",
+      "expectedStateVersion": 28,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "e45c0022-ac0d-5c83-b433-5f68655e382f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 24.3,
+    "learner": 2.3
+   }
+  }
+ ]
+}

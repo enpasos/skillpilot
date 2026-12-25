@@ -9,8 +9,8 @@ from unittest.mock import Mock
 
 from progress_linear_algebra import CRITERIA
 from progress_overview import BERLIN, COURSES
-from progress_school import (CHEMISTRY, CHEMISTRY_PARTS, COMPLETE, EMPTY, M9, PACKAGES, READ, STAGES, STARTED, STATUS,
-                             chemistry, school, state, work_note)
+from progress_school import (BIOLOGY, BIOLOGY_PARTS, CHEMISTRY, CHEMISTRY_PARTS, COMPLETE, EMPTY, M9, PACKAGES, READ, STAGES, STARTED, STATUS,
+                             biology, chemistry, school, state, work_note)
 
 ALL = {"closingTask", "lesson", "exercise"}
 FOUR = [c for c in CRITERIA if c != "chat"]
@@ -97,6 +97,31 @@ class SchoolTest(TestCase):
         # Neither forecast changes the other, and a commit without the course has no page.
         self.assertEqual(alone, school("now", self.now, objects))
         self.assertIsNone(chemistry("old", self.now, Mock(read=lambda _: None)))
+
+    def test_biology_counts_the_readings_until_all_blocks_are_read(self):
+        course = dict(subject="biologie", blocks=[
+            dict(id=f"B{i}", title=f"B{i}", question="?", goalIds=["g"], term="5", level="I") for i in range(12)])
+        report = dict(subject="biologie", buildingBlocks=[
+            dict(unitId=b["id"], met=list(FOUR if i < 6 else ()), missing=[]) for i, b in enumerate(course["blocks"])])
+        files = {STATUS: dict(courses=[report]), BIOLOGY["B"]: course}
+        objects = Mock(read=lambda k: json.dumps(files[k.split(":", 1)[1]]).encode())
+        page = biology("now", self.now, objects)
+        self.assertEqual((READ, 6, 6, 0), (page["pace"]["goal"], page["pace"]["done"], page["total"]["left"], page["total"]["m9"]))
+        self.assertEqual("Klassen 5 bis 10", page["packages"][0]["name"])
+        for block in report["buildingBlocks"]:
+            block["met"] = list(FOUR)
+        page = biology("now", self.now, objects)
+        self.assertEqual((M9, 0, 12), (page["pace"]["goal"], page["pace"]["done"], page["total"]["left"]))
+
+    def test_a_course_that_is_not_on_main_shows_only_the_local_note(self):
+        empty, note = Mock(read=lambda _: None), dict(asOf="2026-12-25T07:00:00+01:00", package=0, steps=["Lesung läuft."])
+        self.assertIsNone(biology("now", self.now, empty))
+        self.assertEqual(dict(subjects={"B": "Biologie"}, blocks=[], work=note), biology("now", self.now, empty, note))
+
+    def test_every_published_biology_block_belongs_to_one_part(self):
+        path = Path(__file__).resolve().parents[1] / BIOLOGY["B"]
+        if path.exists():
+            self.assertEqual(set(BIOLOGY_PARTS), {b["level"] for b in json.loads(path.read_bytes())["blocks"]})
 
     def test_every_published_chemistry_block_belongs_to_one_part(self):
         root = Path(__file__).resolve().parents[1]

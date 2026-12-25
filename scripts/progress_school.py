@@ -12,12 +12,14 @@ PACKAGES = "scripts/config/school-m9-packages.json"
 STAGES = (*((term, (term,)) for term in ("E1", "E2", "Q1", "Q2", "Q3")),
           ("Klassen 5 bis 10", tuple("56789") + ("10",)), ("Erweiterungen", ("frei",)))
 SUBJECTS = {"M": "Mathematik", "P": "Physik"}
-# Chemistry has a page and a pace of its own, so that neither forecast rests on the work of the other. All its blocks
-# are read (24 December 2026). What is left is the walk in the chat, so its pace counts the blocks on M9.
+# Chemistry and Biology each have a page and a pace of their own, so that no forecast rests on the work of another subject.
 CHEMISTRY = {"C": "scripts/config/canonical-course-chemie.json"}
 CHEMISTRY_START = "2026-12-23"
 CHEMISTRY_PARTS = {"I": "Klassen 8 bis 10", "E": "Einführungsphase", "G": "Grundkurs, Q1 bis Q3",
                    "L": "Leistungskurs-Kern, Q1 bis Q3", "X": "Erweiterungen"}
+BIOLOGY = {"B": "scripts/config/canonical-course-biologie.json"}
+BIOLOGY_START = "2026-12-25"
+BIOLOGY_PARTS = {**CHEMISTRY_PARTS, "I": "Klassen 5 bis 10"}
 # A pace is worth a date from this many finished blocks on, measured over this many days, and only for ten times as much.
 SAMPLE, DAYS, REACH = 5, 3, 10
 EMPTY, STARTED, COMPLETE, READ, M9 = range(5)
@@ -126,14 +128,14 @@ def school(head, now, objects, note=None):
     return page("Beide Fächer auf M9", SUBJECTS, rows, packages, stages, plan["started"], READ, now, note)
 
 
-def chemistry(head, now, objects, note=None):
-    """Chemistry by parts of the course and by term. A block is finished when it has M9."""
-    if not objects.read(f"{head}:{CHEMISTRY['C']}"):
-        return None
-    rows = blocks(head, objects, CHEMISTRY)
+def single(name, source, parts, started, head, now, objects, note=None):
+    """One subject by parts of the course and by term. While a block is still to be read the pace counts the readings.
+    Once all are read, what is left is the walk in the chat and a block is finished when it has M9."""
+    rows = blocks(head, objects, source) if objects.read(f"{head}:{next(iter(source.values()))}") else None
     if rows is None:
-        return None
-    packages = [(name, "", [b for b in rows if b["level"] == level]) for level, name in CHEMISTRY_PARTS.items()]
+        # Nothing of the course is on main yet. The page says so and shows only the dated local note.
+        return dict(subjects={key: name for key in source}, blocks=[], work=note) if note else None
+    packages = [(title, "", [b for b in rows if b["level"] == level]) for level, title in parts.items()]
     stages = []
     for term in dict.fromkeys(b["term"] for b in rows):
         part = [b for b in rows if b["term"] == term]
@@ -141,4 +143,13 @@ def chemistry(head, now, objects, note=None):
                   for level, label in (("G", "Grundkurs"), ("L", "Leistungskurs"))]
         stages.append((f"Klasse {term}" if term.isdigit() else "Erweiterungen" if term == "frei" else term,
                        ", ".join(f"{label} {count}" for label, count in counts if count), part))
-    return page("Chemie auf M9", {"C": "Chemie"}, rows, packages, stages, CHEMISTRY_START, M9, now, note)
+    goal = M9 if finished(rows) == len(rows) else READ
+    return page(f"{name} auf M9", {key: name for key in source}, rows, packages, stages, started, goal, now, note)
+
+
+def chemistry(head, now, objects, note=None):
+    return single("Chemie", CHEMISTRY, CHEMISTRY_PARTS, CHEMISTRY_START, head, now, objects, note)
+
+
+def biology(head, now, objects, note=None):
+    return single("Biologie", BIOLOGY, BIOLOGY_PARTS, BIOLOGY_START, head, now, objects, note)

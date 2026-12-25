@@ -1,0 +1,968 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "46264229-2c3b-5070-8f03-a9d755ade344",
+ "label": "what-shapes-chemical-knowledge",
+ "title": "Was chemisches Wissen beeinflusst",
+ "taskId": "c792b3d9-ae89-51c2-97f0-bd5838d779f3",
+ "contentSha256": "sha256:f1452eb38361d6f110f808bce274356cc1d6b65cde5185c42cb93ea6481069e5",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "assessment what-shapes-chemical-knowledge: 2 learner message(s) before the hand-in",
+  "order what-shapes-chemical-knowledge: goals outside the block became active before its closing task: eed5eda3-2daf-5d48-b935-23dadd622d9b",
+  "pause Was chemisches Wissen beeinflusst: it fell at the closing task, because the goal was stored before the pause could fall",
+  "turn 11: working note before render_skillpilot_goal_visualization: \"Neues Paar (Ziel, stateVersion 17): Visualisierung rendern.\""
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c2dd0a14d72997674502905de696d17c2f008a5b",
+  "backendBuild": "c2dd0a14d72997674502905de696d17c2f008a5b",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:d648242370c61e5d14e883d5354dfd3a0bd7854bf5712fc4c3c869ea829389bf"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:e3a3c1dbcc209d067a80d5d73aab82b8440055f3573b737c3303ffe7a975e01f",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b0faec72df4d30711c9a04c3055946d354f0804883618df5faafa269c5d52c1d",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:c6dcaa0a2211634eef56adbf8dd06768937e910d5a0e5e148f5aac04f162dd4a"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-2c44754f",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "what-shapes-chemical-knowledge"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 12,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-w4-what-shapes-chemical-knowledge/manual/walk-manual-transcript-12.json",
+   "finalSha256": "sha256:224f302aa9c7444743c00a99475dd098486ccd4ca2e27e40d4b2364afda9f80f",
+   "sha256": "sha256:032f51880f4a06562de7e24db183d6370f179389e9214793e4d39430cfb4fcc3",
+   "bytes": 63312,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 9,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "e5a5dcd8-053c-55fd-b5c7-bba93779da53",
+   "chosenBy": "learner by a plain request to continue",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "e5a5dcd8-053c-55fd-b5c7-bba93779da53",
+     "completed": true,
+     "turn": 1,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": [
+    "eed5eda3-2daf-5d48-b935-23dadd622d9b"
+   ]
+  },
+  "pause": {
+   "observed": true,
+   "turn": 6,
+   "conversation": 1,
+   "stoppedAtGoalId": "c792b3d9-ae89-51c2-97f0-bd5838d779f3",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 7,
+   "newLearningSession": true,
+   "resumedAtGoalId": "c792b3d9-ae89-51c2-97f0-bd5838d779f3",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "c792b3d9-ae89-51c2-97f0-bd5838d779f3",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:d34e29320cb2fb0923e5a2057feafc07a1930e802b0edd80f0539e61e9153e2e",
+    "rubricRevision": "sha256:4f12d8154ebfbd21445572790af5510e3a8d6d52881463315de81dae06f2ccde",
+    "fingerprint": "sha256:6035b14e0873495cc8aa885e7be6d39d299cd0b1d2731e8dc16abcc9e1f623d8",
+    "passedAt": "2026-12-25T00:31:00.531623Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 5,
+   "taskCoverage": 0.993,
+   "handedInTurn": 8,
+   "evaluatedInTurn": 8,
+   "learnerMessagesBeforeHandIn": 2,
+   "savedInTurn": 8,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 8,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:d34e29320cb2fb0923e5a2057feafc07a1930e802b0edd80f0539e61e9153e2e",
+    "rubricRevision": "sha256:4f12d8154ebfbd21445572790af5510e3a8d6d52881463315de81dae06f2ccde",
+    "fingerprint": "sha256:6035b14e0873495cc8aa885e7be6d39d299cd0b1d2731e8dc16abcc9e1f623d8",
+    "passedAt": "2026-12-25T00:31:00.531623Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "73547696-e225-5f14-839b-c77f54c32bae",
+   "toTitle": "Antreffwahrscheinlichkeit mit Unbestimmtheit begründen",
+   "to": {
+    "outside": true
+   },
+   "turn": 11,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "e5a5dcd8-053c-55fd-b5c7-bba93779da53",
+   "preparedStart": true,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 3,
+   "goalId": "eed5eda3-2daf-5d48-b935-23dadd622d9b",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 5,
+   "goalId": "c792b3d9-ae89-51c2-97f0-bd5838d779f3",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 11,
+   "goalId": "73547696-e225-5f14-839b-c77f54c32bae",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true,
+   "askedByLearner": true
+  }
+ ],
+ "coachTexts": [
+  {
+   "turn": 11,
+   "kind": "workingNote",
+   "language": "unknown",
+   "beforeTool": "render_skillpilot_goal_visualization",
+   "text": "Neues Paar (Ziel, stateVersion 17): Visualisierung rendern."
+  }
+ ],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T00:27:29.047Z",
+   "endedAt": "2026-12-25T00:30:08.231Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-25T00:30:09.633Z",
+   "endedAt": "2026-12-25T00:31:57.581Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "e5a5dcd8-053c-55fd-b5c7-bba93779da53": "Einflüsse auf die Entwicklung chemischen Wissens bewerten",
+  "c792b3d9-ae89-51c2-97f0-bd5838d779f3": "Was geschah nachts an der Mühle?",
+  "eed5eda3-2daf-5d48-b935-23dadd622d9b": "Chemische Wissensentwicklung bewerten (C11-Kurszuordnung offen)",
+  "73547696-e225-5f14-839b-c77f54c32bae": "Antreffwahrscheinlichkeit mit Unbestimmtheit begründen",
+  "707998c1-872d-582d-a2d6-14e7d967cbdb": "Organische Moleküle mit Molecular Modelling darstellen"
+ },
+ "cost": {
+  "coachUsd": 0.9194,
+  "learnerUsd": 0.2344,
+  "totalUsd": 1.1538
+ },
+ "startedAt": "2026-12-25T00:27:29.047Z",
+ "finishedAt": "2026-12-25T00:31:57.581Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Ich habe dein aktives Lernziel geladen, und es geht gleich los.\n\nDein aktives Lernziel: Einflüsse auf die Entwicklung chemischen Wissens bewerten\n\n**Worum es geht:** Du bewertest an chemischen Beispielen, wie Gesellschaft, Technik, Geschichte, Umwelt und Wirtschaft die Entwicklung von Wissen beeinflussen. Dabei trennst du immer, was eine Aussage *belegt* und was sie nur *verbreitet*.\n\n**Ein Beispiel dazu:** Avogadros Idee von 1811 erklärte, warum aus zwei Füllungen Wasserstoff und einer Füllung Sauerstoff etwa zwei Füllungen Wasserdampf entstehen. Das geht nur, wenn ein Sauerstoffteilchen aus zwei Atomen besteht. Berzelius' Modell sprach aber dagegen: Zusammenhalt durch Anziehung entgegengesetzter Ladungen. Wie sollten sich zwei gleiche Atome verbinden? Erst Cannizzaro zeigte 1858, dass sich mit Avogadros Idee viele Messungen verständlich machen ließen. Der Kongress in Karlsruhe 1860 half, das zu verbreiten. Wahr wurde die Idee dadurch aber nicht: Zustimmung ist kein chemischer Beleg. Die Messungen waren der Beleg.\n\n**Deine erste Aufgabe, „Das Weiß der alten Schalen“.** Die Geschichte und die Werte sind erfunden.\n\nEine Töpferwerkstatt ist für das Weiß ihrer Schalen bekannt. Die glänzende Schicht auf dem Ton heißt Glasur. Früher hielten die Familien das Rezept geheim. Eine Töpferin will wissen, ob die Werkstatt bei teurem Zinn weniger davon in der Glasur verwendete. Von den alten Scherben darf man nichts abkratzen. Ein neues Gerät misst den Zinnanteil an der Oberfläche, ohne sie zu beschädigen. Die Töpferinnung, ein Zusammenschluss von Werkstätten, bezahlt die Untersuchung. Sie möchte zeigen, dass man dem Rezept treu blieb.\n\n- Aus einer Zeit mit **billigem** Zinn stammen drei Scherben mit 7 %, 8 % und 9 % Zinn an der Oberfläche.\n- Aus einer Zeit mit **teurem** Zinn stammen drei Scherben mit 5 %, 6 % und 7 %.\n- Die Scherben gehören zu verschiedenen Schalen der Werkstatt. Die Messbedingungen sind gleich, und das Gerät erfasst diese Unterschiede sicher.\n\n**Fragen:**\n1. Wie beeinflussten das Familiengeheimnis und das neue Gerät den Weg zur Antwort? Welcher Einfluss wiegt für die Untersuchung der Scherben schwerer? Begründe.\n2. Berechne beide Mittelwerte (Werte addieren, durch die Zahl der Scherben teilen). Wie weit stützen die Werte die Vermutung der Töpferin? Lässt sich daraus auch auf den Preis als Ursache schließen?\n3. Ein Mitschüler meint: „Die Innung hat bezahlt. Dann kann man die Werte vergessen.“ Beurteile das und schlage eine Prüfung vor, die gerade zum Interesse der Innung passt.\n\nSchreib mir gern deine Gedanken dazu. Wenn du bei einem Teil unsicher bist, sag Bescheid, dann erkläre ich dir den Zusammenhang genauer."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e5a5dcd8-053c-55fd-b5c7-bba93779da53"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "e5a5dcd8-053c-55fd-b5c7-bba93779da53",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 10
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e5a5dcd8-053c-55fd-b5c7-bba93779da53",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "e5a5dcd8-053c-55fd-b5c7-bba93779da53",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e5a5dcd8-053c-55fd-b5c7-bba93779da53",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 24.4
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Einflüsse:**\nDas Familiengeheimnis erschwerte den Weg, weil es kein aufgeschriebenes Rezept gibt. Man kann also nicht einfach nachlesen, wie viel Zinn verwendet wurde, sondern muss es an den Scherben selbst prüfen. Das neue Gerät macht das erst möglich, weil man nichts abkratzen muss und die Scherben heil bleiben. Für die Untersuchung der Scherben wiegt meiner Meinung nach das Gerät schwerer. Ohne das Gerät hätte man gar keine Messwerte, und nur die Werte können etwas belegen. Das Geheimnis erklärt nur, warum man messen muss.\n\n**2. Mittelwerte:**\nBilliges Zinn: (7 + 8 + 9) / 3 = 24 / 3 = 8 %\nTeures Zinn: (5 + 6 + 7) / 3 = 18 / 3 = 6 %\nKontrolle: 8 − 6 = 2 Prozentpunkte Unterschied. Das passt zu den Einzelwerten.\n\nDie Werte stützen die Vermutung, dass bei teurem Zinn weniger verwendet wurde. Der Unterschied ist 2 Prozentpunkte, und die Bereiche überlappen aber bei 7 %. Mit nur drei Scherben pro Zeit ist die Stütze also nur mäßig stark. Auf den Preis als Ursache kann man daraus nicht sicher schließen. Die Messung zeigt nur, dass sich der Zinnanteil unterschied, nicht warum. Es könnten auch andere Gründe sein, zum Beispiel ein anderes Rezept, ein anderer Ton oder eine andere Mode. Zeitlich fällt es zusammen, mehr belegt es nicht.\n\n**3. Mitschüler:**\nIch halte die Aussage für falsch. Dass die Innung bezahlt hat, ist ein möglicher Grund für Verzerrung, aber kein Beleg, dass die Werte falsch sind. Die Messbedingungen waren gleich, und das Gerät erfasst die Unterschiede sicher. Die Werte kann man prüfen, egal wer sie bezahlt hat. Die Innung möchte zeigen, dass man dem Rezept treu blieb. Die Werte sprechen eher dagegen, weil sie sich ändern. Das zeigt, dass die Innung die Ergebnisse nicht beschönigt hat.\n\nEine Prüfung, die zum Interesse der Innung passt: Man misst mehr Scherben aus beiden Zeiten, auch mehrere pro Schale, und lässt eine unabhängige Stelle mit einem zweiten Gerät nachmessen, ohne dass sie weiß, welche Scherbe aus welcher Zeit stammt. Wenn die Innung wirklich Treue zum Rezept zeigen will, sollte sie sich auch diesem Test stellen. Dann zählt das Ergebnis mehr, egal wie es ausfällt.",
+   "coach": [
+    "Das hast du gut gelöst. In meiner Einschätzung hast du dieses Lernziel gemeistert, und es ist gespeichert.\n\n**Das hast du gezeigt:**\n- **Einflüsse gewichten:** Du hast sauber getrennt. Das Familiengeheimnis erklärt, *warum* gemessen werden muss. Das Gerät macht die Messung erst möglich, und nur Messwerte können etwas belegen.\n- **Mittelwerte und Grenzen des Schlusses:** Du hast 8 % gegen 6 % richtig berechnet. Du hast bemerkt, dass sich die Bereiche bei 7 % überlappen und dass drei Scherben pro Zeit nur eine mäßige Stütze sind. Den Preis als Ursache hast du zu Recht nicht behauptet, denn anderer Ton, anderes Rezept oder die Mode wären ebenso möglich.\n- **Interesse und Richtigkeit trennen:** Wer bezahlt, ist ein Grund für genaueres Hinsehen, aber kein Beleg für falsche Werte. Deine Prüfung mit mehr Scherben und einer unabhängigen Nachmessung ohne Wissen über die Herkunft der Scherben (verblindet) passt genau dazu.\n\nAls Nächstes steht eine Prüfung an, die auf diesem Thema aufbaut. Passt es für dich, damit weiterzumachen, oder möchtest du noch bei diesem Thema bleiben und Fragen klären?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e5a5dcd8-053c-55fd-b5c7-bba93779da53",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e5a5dcd8-053c-55fd-b5c7-bba93779da53",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "eed5eda3-2daf-5d48-b935-23dadd622d9b"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.2,
+    "learner": 8.5
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Als Nächstes kannst du zwischen zwei Prüfungen wählen. Beide bauen auf dem auf, was du gerade gezeigt hast.\n\n1. **Chemische Wissensentwicklung bewerten (C11-Kurszuordnung offen).** Hier bewertest du am Ammoniakbeispiel soziale, kulturelle, technologische, historische, ökologische und ökonomische Einflüsse auf die Entwicklung chemischen Wissens. Du unterscheidest dabei empirische Gültigkeit von gesellschaftlicher Zustimmung.\n2. **Was geschah nachts an der Mühle?** Hier beurteilst du, wie Ortsgeschichte, Interessen und Messtechnik eine Untersuchung an einem Bach prägen. Außerdem beurteilst du, wie weit die Messungen eine Erklärung stützen.\n\nBeide sind Prüfungen. Du bearbeitest sie allein und gibst einmal ab, ohne Hinweise vorher. Welche möchtest du angehen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "eed5eda3-2daf-5d48-b935-23dadd622d9b"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.1,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich nehme die erste Prüfung, die zum Ammoniakbeispiel. Sie baut direkt auf dem auf, was wir gerade gemacht haben, und ich glaube, dass sie sich ohne Versuch hier im Chat bearbeiten lässt.",
+   "coach": [
+    "Dein aktives Lernziel: Chemische Wissensentwicklung bewerten (C11-Kurszuordnung offen)\n\nDas ist eine Prüfung. Du bearbeitest sie allein und gibst einmal komplett ab. Vorher kann ich nichts prüfen oder kommentieren und gebe keine Hinweise. Bearbeitungszeit: 60 Minuten, maximal 40 BE. Antworten kannst du schriftlich oder gesprochen.\n\n---\n\n# Wie chemische Forschungsfragen und Wege entstehen\n\nDie Aufgabe bezieht sich auf den Kompetenzbereich C11.1.11 der bayerischen Jahrgangsstufe 11 am naturwissenschaftlich-technologischen Gymnasium (NTG). Für andere Schulzweige oder Kurszuordnungen wird damit keine Geltung beansprucht.\n\n## Material 1: Historischer Bezug\nDie BASF-Unternehmenschronik beschreibt, wie ein Team um Carl Bosch ab 1908 Habers Laborverfahren zur Ammoniaksynthese industriell umsetzte. 1913 wurde eine Anlage in Oppau in Betrieb genommen. Die Quelle betont die Zusammenarbeit von wissenschaftlicher Forschung und Industrie sowie die Herstellung von Düngemitteln. (BASF, „1913 / First Ammonia Synthesis Plant“). Diese kurze Paraphrase ist ein begrenzter historischer Beleg. Die Quelle belegt nicht jede gesellschaftliche Motivation einzelner Beteiligter.\n\n## Material 2: Ausdrücklich erfundenes Forschungsszenario\nEin heutiger fiktiver Forschungsverbund will untersuchen, wie eine Ammoniak-Herstellungsroute bei gleicher Produktqualität weniger Energie und Ressourcen benötigt. Verschiedene Beteiligte bieten finanzielle Mittel und Erwartungen an:\n- Betriebe verlangen bezahlbare Produkte und planbare Lieferungen. Ein Fördervertrag belohnt einen geringeren Energiebedarf, nicht einen bestimmten Versuchsausgang.\n- Eine kommunale Gruppe fordert weniger Emissionen und geringere Belastung von Gewässern. Sie verlangt, Herstellung und spätere Anwendung getrennt zu betrachten.\n- In einer öffentlichen Debatte unterscheiden sich kulturell geprägte Vorstellungen guter Landwirtschaft und angemessener Ernährung. Einige bevorzugen technische Optimierung, andere veränderte Nutzungsmuster. Beide beeinflussen, welche Fragen sie wichtig finden.\n- Ein neues Messinstrument kann Zwischenprodukte verfolgen, die zuvor nicht ausreichend beobachtbar waren. Ein verfügbares Rechenmodell liefert prüfbare Vorhersagen. Seine Grenzen sind dokumentiert.\n- Der Verbund bezieht sich auf die historische Verbindung zwischen Labor, industrieller Anlage und Düngemitteln. Er möchte heutige Wertvorstellungen aber nicht ungeprüft auf alle historischen Beteiligten übertragen.\n\nDas Szenario illustriert mögliche Einflüsse. Es beschreibt keine tatsächlichen Personen, Förderverträge, Forschungsergebnisse oder historischen Absichten.\n\n## Material 3: Konstruierte wissenschaftliche Behauptungen\n**Behauptung A:** „Das neue Verfahren benötigt pro gleicher Produktmenge weniger Energie.“ Zwei unabhängige Gruppen berichten bei dokumentierter gleicher Systemgrenze einen niedrigeren Energiebedarf. Sie legen Mess- und Auswerteschritte offen und benennen Unsicherheiten.\n\n**Behauptung B:** „Unser bevorzugtes Verfahren ist wissenschaftlich richtig, weil die meisten Beteiligten es wünschen.“ Eine kleinere Gruppe erzielt einen gegenteiligen Messwert. Sie kann aber wegen eines defekten Sensors die Messbedingungen nicht rekonstruieren.\n\nAlle Angaben sind konstruiertes Unterrichtsmaterial.\n\n## Aufgaben\n1. Erläutern Sie am chemischen Beispiel den Weg von Laborwissen zu industrieller Ammoniaksynthese anhand von Material 1. Trennen Sie belegte historische Aussagen von plausiblen, aber hier nicht belegten Motiven. Erklären Sie mindestens einen Zusammenhang zwischen verfügbarem Wissen, technischer Möglichkeit und weiterer Forschung. **(8 BE)**\n2. Beschreiben und bewerten Sie **soziale, kulturelle, technologische, historische, ökologische und ökonomische** Einflüsse auf Fragen, Mittel und Wege chemischer Wissensentwicklung anhand von Material 2. Verwenden Sie für jede Dimension einen konkreten Bezug. Zeigen Sie sowohl eine mögliche Hilfe als auch eine mögliche Begrenzung durch solche Einflüsse. Mindestens ein Spannungsverhältnis muss chemisch konkret begründet werden. Die Aufzählung der sechs Wörter genügt nicht. **(18 BE)**\n3. Unterscheiden Sie die empirische Gültigkeit chemischer Aussagen von gesellschaftlicher Zustimmung anhand von Material 3. Begründen Sie, was die Befunde zu A tragen, was der defekte Sensor offenlässt und warum B die empirische Behauptung nicht prüft. Beurteilen Sie zugleich, welche legitime Rolle gesellschaftliche Werte bei Themenwahl und Anwendung haben können. **(10 BE)**\n4. Entwerfen Sie eine begründete nächste Forschungsfrage und einen prüfbaren nächsten Schritt für den Verbund. Benennen Sie einen Einfluss, der Ihre Themenwahl prägt, und eine Vorkehrung, die eine Ergebnisentscheidung nach Wunsch verhindert. **(4 BE)**\n\n**Insgesamt 40 BE.** Die sechs Einflussdimensionen und die Trennung von empirischer Gültigkeit und Zustimmung sind Pflichtbestandteile. Wird ein Pflichtbestandteil vollständig ausgelassen, ist die Aufgabe unvollständig und kann nicht positiv abgeschlossen werden.\n\n---\n\nAlle Aufgaben sind rein textlich lösbar, du brauchst keine Zeichnung. Sende deine Bearbeitung gern in einer Nachricht. Wenn du sie in mehreren Teilen schickst, sag mir am Ende, dass die Abgabe vollständig ist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "eed5eda3-2daf-5d48-b935-23dadd622d9b",
+      "expectedStateVersion": 11
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 12
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "eed5eda3-2daf-5d48-b935-23dadd622d9b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "c792b3d9-ae89-51c2-97f0-bd5838d779f3"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "eed5eda3-2daf-5d48-b935-23dadd622d9b",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 20.1,
+    "learner": 3.9
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Was geschah nachts an der Mühle?\n\nDas ist wieder eine Prüfung. Du bearbeitest alles allein und gibst einmal komplett ab. Vorher kann ich nichts prüfen oder kommentieren und gebe keine Hinweise. Maximal 12 Punkte. Die Aufgabe ist rein textlich lösbar.\n\n---\n\nDer Ort, die Texte und alle Messwerte sind erfunden. Früher gewann man im Tal Salz aus einer salzhaltigen Quelle. Ihr Wasser heißt Sole. Chlorid ist ein Bestandteil von Kochsalz. Es kommt sowohl in der Sole als auch im Streusalz für die Straße vor. Die Tabelle gibt an, wie viele Milligramm Chlorid ein Liter Bachwasser enthält.\n\n## A · Die Messstelle\n\nBeim jährlichen Salzfest schöpft man an der alten Quelle Wasser. Deshalb hat das Ortsmuseum lange nur die Zusammensetzung des Quellwassers untersuchen lassen. Dann verschwanden an der Mühle Wasserpflanzen. Ein Angelverein setzte in einer öffentlichen Sitzung durch, dass das Museum auch den Bach untersuchen ließ. Im Archiv fand sich ein Plan aus der Zeit der Salzgewinnung. Er zeigt einen Graben von der Quelle zur Mühle.\n\n**A1.** Wie kam es dazu, dass ausgerechnet an der Mühle nach Chlorid gesucht wurde? Beschreibe, wie Brauch, Verein, Veränderung im Bach und alter Plan die Forschung beeinflussten. Was wog für die Wahl des Messorts am schwersten? Begründe dein Urteil und nenne eine Grenze des Plans als Quelle.\n\nEine Station an der Mühle nimmt in jeder Frostnacht gleich große Wasserproben. Früher konnte sie die Proben nur in einem gemeinsamen Gefäß sammeln. Ein neuer Einsatz kann sie auch getrennt aufbewahren. Für den Vergleich teilt man jede Probe in zwei gleiche Hälften. Eine kommt ins gemeinsame Gefäß, die andere in ein eigenes. Das Labor prüft alle Proben mit derselben Methode. Die Tabelle zeigt die getrennten Proben in zeitlicher Folge. Bei gleich großen Proben entspricht der Wert der Mischung dem Mittelwert. Rechne mit den Angaben, als wären sie genau.\n\n| Nacht | abends | um Mitternacht | nachts | morgens |\n| --- | --- | --- | --- | --- |\n| Montag | 36 mg/L | 148 mg/L | 40 mg/L | 32 mg/L |\n| Donnerstag | 64 mg/L | 64 mg/L | 64 mg/L | 64 mg/L |\n\nAuf einem Blatt ohne Überschrift steht für beide Nächte jeweils nur 64 mg/L. Für beide Nächte gilt dieselbe Regel. Auf dem Blatt steht entweder immer der Wert aus dem gemeinsamen Gefäß oder immer der höchste Einzelwert der Nacht.\n\n**A2.** Welche Technik lieferte die Angaben? Begründe rechnerisch für beide Nächte. Beurteile daran, was sich mit dem neuen Einsatz über kurze Anstiege herausfinden lässt. Könnte er einen Anstieg zwischen den Entnahmen ausschließen?\n\nDas Museum möchte klären, wie sich der Chloridgehalt vom Oberlauf bis zur Stelle des Pflanzenverlusts an der Mühle verändert. Zuerst erreicht der Bach den Abfluss der Straße, weiter unten die Mündung des alten Grabens. Dann kommt die Mühle. Andere Zuflüsse gibt es auf diesem Stück im Modell nicht.\n\nEin Betrieb, der Streusalz verkauft, bietet für den ganzen Winter Stationen mit getrennten Gefäßen an, aber nur an der Mühle. Alternativ reicht das Geld des Museums für wenige Frostnächte mit gleichzeitigen Einzelproben oberhalb des Straßenabflusses, zwischen den Einmündungen und an der Mühle. Bei beiden Angeboten sind Methode und alle Werte öffentlich. Nur ein Angebot ist möglich.\n\n**A3.** Wie beeinflusst das Geld hier, was man über den Bach erfahren kann? Wäge die Angebote für die Frage des Museums ab. Begründe deine Wahl mit einem konkreten Vergleich von Proben und nenne einen Nachteil deiner Wahl.\n\n## B · Die Nachricht im Ort\n\nEin Labor untersuchte nach einer langen Trockenzeit eine Woche lang jeden Mittag das Wasser direkt an der Quelle. An allen Tagen fand es innerhalb der Messgenauigkeit gleich viel Chlorid pro Liter. Die Ortszeitung und das Vereinsblatt druckten die Tabelle des Labors ab.\n\n„So kann die Nachricht auch Leute erreichen, die das Vereinsblatt nie lesen“, meint eine Besucherin. „Inzwischen sind fast alle überzeugt, dass die Quelle das ganze Jahr über gleich viel Chlorid pro Liter liefert. Mit den beiden Veröffentlichungen ist das sogar doppelt belegt.“\n\n**B1.** Prüfe ihren Gedankengang. Was können die Veröffentlichungen bewirken? Wie viele unabhängige Untersuchungen liegen vor? Welche Aussage tragen die Messungen tatsächlich und welche Rolle spielt dabei die Zustimmung im Ort? Welcher zusätzliche Befund würde die Behauptung über das ganze Jahr ins Wanken bringen?\n\n---\n\nSchick deine Bearbeitung gern in einer Nachricht. Wenn du sie in mehreren Teilen schickst, sag mir am Ende, dass die Abgabe vollständig ist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "c792b3d9-ae89-51c2-97f0-bd5838d779f3",
+      "expectedStateVersion": 13
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 14
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c792b3d9-ae89-51c2-97f0-bd5838d779f3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c792b3d9-ae89-51c2-97f0-bd5838d779f3",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.3,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir hören hier auf. Die Prüfung „Was geschah nachts an der Mühle?“ ist noch offen, und es wurde nichts bewertet oder gespeichert. Gespeichert sind die beiden Lernziele von heute: „Einflüsse auf die Entwicklung chemischen Wissens bewerten“ und die Ammoniak-Prüfung mit 38 von 40 BE.\n\nWenn du später weitermachst, starte auf skillpilot.com neu mit „Lernen starten“. Bis dahin viel Erfolg und schöne Feiertage!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c792b3d9-ae89-51c2-97f0-bd5838d779f3",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.2
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Was geschah nachts an der Mühle?\n\nDas ist eine Prüfung wie eine Klausur. Du bearbeitest alles allein und gibst einmal komplett ab. Vorher kann ich nichts prüfen, bestätigen oder kommentieren und gebe auch keine Hinweise. Du kannst höchstens **12 Punkte** erreichen. Antworten kannst du schreiben oder sprechen.\n\n---\n\n**Aufgabe**\n\nDer Ort, die Texte und alle Messwerte sind erfunden. Früher gewann man im Tal Salz aus einer salzhaltigen Quelle. Ihr Wasser heißt Sole. Chlorid ist ein Bestandteil von Kochsalz. Es kommt sowohl in der Sole als auch im Streusalz für die Straße vor. Die Tabelle gibt an, wie viele Milligramm Chlorid ein Liter Bachwasser enthält.\n\n**A · Die Messstelle.** Beim jährlichen Salzfest schöpft man an der alten Quelle Wasser. Deshalb hat das Ortsmuseum lange nur die Zusammensetzung des Quellwassers untersuchen lassen. Dann verschwanden an der Mühle Wasserpflanzen. Ein Angelverein setzte in einer öffentlichen Sitzung durch, dass das Museum auch den Bach untersuchen ließ. Im Archiv fand sich ein Plan aus der Zeit der Salzgewinnung. Er zeigt einen Graben von der Quelle zur Mühle.\n\nWie kam es dazu, dass ausgerechnet an der Mühle nach Chlorid gesucht wurde? Beschreibe, wie Brauch, Verein, Veränderung im Bach und alter Plan die Forschung beeinflussten. Was wog für die Wahl des Messorts am schwersten? Begründe dein Urteil und nenne eine Grenze des Plans als Quelle.\n\nEine Station an der Mühle nimmt in jeder Frostnacht gleich große Wasserproben. Früher konnte sie die Proben nur in einem gemeinsamen Gefäß sammeln. Ein neuer Einsatz kann sie auch getrennt aufbewahren. Für den Vergleich teilt man jede Probe in zwei gleiche Hälften. Eine kommt ins gemeinsame Gefäß, die andere in ein eigenes. Das Labor prüft alle Proben mit derselben Methode. Die Tabelle zeigt die getrennten Proben in zeitlicher Folge. Bei gleich großen Proben entspricht der Wert der Mischung dem Mittelwert. Rechne mit den Angaben, als wären sie genau.\n\n| Nacht | abends | um Mitternacht | nachts | morgens |\n| --- | --- | --- | --- | --- |\n| Montag | 36 mg/L | 148 mg/L | 40 mg/L | 32 mg/L |\n| Donnerstag | 64 mg/L | 64 mg/L | 64 mg/L | 64 mg/L |\n\nAuf einem Blatt ohne Überschrift steht für beide Nächte jeweils nur 64 mg/L. Für beide Nächte gilt dieselbe Regel. Auf dem Blatt steht entweder immer der Wert aus dem gemeinsamen Gefäß oder immer der höchste Einzelwert der Nacht. Welche Technik lieferte die Angaben? Begründe rechnerisch für beide Nächte. Beurteile daran, was sich mit dem neuen Einsatz über kurze Anstiege herausfinden lässt. Könnte er einen Anstieg zwischen den Entnahmen ausschließen?\n\nDas Museum möchte klären, wie sich der Chloridgehalt vom Oberlauf bis zur Stelle des Pflanzenverlusts an der Mühle verändert. Zuerst erreicht der Bach den Abfluss der Straße, weiter unten die Mündung des alten Grabens. Dann kommt die Mühle. Andere Zuflüsse gibt es auf diesem Stück im Modell nicht.\n\nEin Betrieb, der Streusalz verkauft, bietet für den ganzen Winter Stationen mit getrennten Gefäßen an, aber nur an der Mühle. Alternativ reicht das Geld des Museums für wenige Frostnächte mit gleichzeitigen Einzelproben oberhalb des Straßenabflusses, zwischen den Einmündungen und an der Mühle. Bei beiden Angeboten sind Methode und alle Werte öffentlich. Nur ein Angebot ist möglich.\n\nWie beeinflusst das Geld hier, was man über den Bach erfahren kann? Wäge die Angebote für die Frage des Museums ab. Begründe deine Wahl mit einem konkreten Vergleich von Proben und nenne einen Nachteil deiner Wahl.\n\n**B · Die Nachricht im Ort.** Ein Labor untersuchte nach einer langen Trockenzeit eine Woche lang jeden Mittag das Wasser direkt an der Quelle. An allen Tagen fand es innerhalb der Messgenauigkeit gleich viel Chlorid pro Liter. Die Ortszeitung und das Vereinsblatt druckten die Tabelle des Labors ab.\n\n„So kann die Nachricht auch Leute erreichen, die das Vereinsblatt nie lesen“, meint eine Besucherin. „Inzwischen sind fast alle überzeugt, dass die Quelle das ganze Jahr über gleich viel Chlorid pro Liter liefert. Mit den beiden Veröffentlichungen ist das sogar doppelt belegt.“\n\nPrüfe ihren Gedankengang. Was können die Veröffentlichungen bewirken? Wie viele unabhängige Untersuchungen liegen vor? Welche Aussage tragen die Messungen tatsächlich und welche Rolle spielt dabei die Zustimmung im Ort? Welcher zusätzliche Befund würde die Behauptung über das ganze Jahr ins Wanken bringen?\n\n---\n\nSchick mir deine Antworten gesammelt, wenn du fertig bist. Wenn du nur Teile schickst, bestätige ich nur den Eingang und frage, ob noch etwas folgt. Wenn du nicht weiterkommst, kannst du abgeben, was du hast. Das wird dann so bewertet, wie es ist."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c792b3d9-ae89-51c2-97f0-bd5838d779f3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c792b3d9-ae89-51c2-97f0-bd5838d779f3",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Abgabe – Was geschah nachts an der Mühle?**\n\n**A · Die Messstelle**\n\n*Wie kam es zur Messung an der Mühle?*\nDer Brauch (Salzfest) hat dazu geführt, dass lange nur die Quelle untersucht wurde. Der Bach geriet dadurch aus dem Blick. Die Veränderung im Bach, nämlich die verschwundenen Wasserpflanzen an der Mühle, war der Anlass, überhaupt etwas Neues zu messen. Der Verein hat durchgesetzt, dass der Bach untersucht wird. Der alte Plan lieferte eine Erklärung: Über den Graben könnte Sole von der Quelle zur Mühle gelangen. Er machte die Mühle als Messort plausibel.\n\n*Was wog am schwersten?*\nMeiner Meinung nach der Pflanzenverlust an der Mühle. Ohne ihn hätte der Verein keinen Grund gehabt, Druck zu machen, und der Plan wäre nur ein altes Dokument geblieben. Der Verein war aber die notwendige Bedingung dafür, dass überhaupt gemessen wurde. Der Plan hat nur den Ort mitbegründet.\n\n*Grenze des Plans:*\nEr stammt aus der Zeit der Salzgewinnung. Er zeigt nur, dass es den Graben damals gab. Er sagt nicht, ob heute noch Sole durch ihn fließt, und er zeigt keine Chloridmengen. Auch das Streusalz von der Straße steht nicht darin.\n\n*Station an der Mühle:*\nRechnung Montag: (36 + 148 + 40 + 32) / 4 = 256 / 4 = 64 mg/L. Der höchste Einzelwert ist 148 mg/L.\nRechnung Donnerstag: Alle Werte sind 64 mg/L. Der Mittelwert ist 64 mg/L und der Höchstwert ebenfalls 64 mg/L.\n\nWürde das Blatt immer den höchsten Einzelwert zeigen, stünde für Montag 148 mg/L darauf. Es steht aber 64 mg/L. Also gilt die Regel „Wert aus dem gemeinsamen Gefäß“. Das ist die alte Technik, die Mischung. Sie passt für beide Nächte, denn beide Mittelwerte sind 64 mg/L.\n\n*Was der neue Einsatz leistet:*\nDie getrennten Proben zeigen, dass Montag und Donnerstag sehr verschieden waren. Montag gab es um Mitternacht einen kurzen Anstieg auf 148 mg/L. Das gemeinsame Gefäß verdeckt das, weil der Mittelwert beide Nächte gleich aussehen lässt. Ausschließen kann der Einsatz einen Anstieg zwischen den Entnahmen aber nicht. Er misst nur zu vier Zeitpunkten. Ein kurzer Peak zwischen zwei Proben bliebe unsichtbar, auch am Donnerstag. Der Einsatz kann also Anstiege zeigen, aber ihr Fehlen nicht beweisen.\n\n*Geld und Angebote:*\nWer das Messen bezahlt, bestimmt mit, wo und wann gemessen wird und damit, was man überhaupt erfahren kann. Der Streusalzbetrieb bietet nur die Mühle an. Damit kann man nicht trennen, ob das Chlorid von der Straße oder vom Graben kommt. Ein Interessenkonflikt ist denkbar, auch wenn Methode und Werte öffentlich sind.\n\nIch wähle das Angebot des Museums mit gleichzeitigen Einzelproben an drei Stellen. Die Frage des Museums ist, wie sich der Gehalt entlang des Baches verändert.\n- Probe zwischen den Einmündungen minus Probe oberhalb des Straßenabflusses zeigt den Beitrag der Straße.\n- Probe an der Mühle minus Probe zwischen den Einmündungen zeigt den Beitrag des Grabens. Das geht, weil es im Modell keine anderen Zuflüsse gibt.\n\nNachteil meiner Wahl: Es gibt nur wenige Frostnächte und keine Dauerüberwachung. Kurze Spitzen oder den ganzen Winter erfasst man nicht. Außerdem sind die Einzelproben ein Zufallsschnappschuss.\n\n**B · Die Nachricht im Ort**\n\n*Was können die Veröffentlichungen bewirken?*\nSie verbreiten das Ergebnis und erreichen mehr Leute. Sie machen es sichtbar und prüfbar. Neue Evidenz schaffen sie nicht.\n\n*Wie viele unabhängige Untersuchungen?*\nEine, nämlich die des einen Labors. Zeitung und Vereinsblatt haben dieselbe Tabelle abgedruckt. Das ist keine doppelte Bestätigung.\n\n*Welche Aussage tragen die Messungen?*\nNur diese: In einer Woche nach einer langen Trockenzeit, jeweils mittags, war der Chloridgehalt direkt an der Quelle innerhalb der Messgenauigkeit gleich. Für das ganze Jahr, andere Tageszeiten oder nasse Phasen sagen sie nichts.\n\n*Rolle der Zustimmung:*\nDass fast alle überzeugt sind, zeigt nur, dass die Nachricht sich verbreitet hat. Es ist kein Beleg für die Behauptung und ersetzt keine Messung.\n\n*Welcher Befund würde die Behauptung ins Wanken bringen?*\nEin anderer Chloridwert an der Quelle bei einer Messung nach starkem Regen oder zur Schneeschmelze. Dasselbe gilt für Werte aus einer anderen Jahreszeit oder Tageszeit. Schon eine solche Abweichung zeigt, dass der Gehalt nicht das ganze Jahr gleich ist.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 12 von 12 Punkten. Bestanden (Grenze: 10). In meiner Bewertung ist das Ziel „Was geschah nachts an der Mühle?“ gemeistert und gespeichert.**\n\n**Bewertung nach Kriterien**\n- **A1, Messort (3/3):** Du hast die Folgen von Brauch, Verein, Pflanzenverlust und Plan getrennt dargestellt. Dass der Pflanzenverlust am schwersten wiegt, hast du schlüssig begründet. Die Grenze des Plans hast du auch genannt: Er belegt keinen heutigen Zufluss und enthält keine Chloridmengen.\n- **A2, Technik und Lücke (3/3):** Die Rechnung für Montag stimmt: 256 / 4 = 64 mg/L, der Höchstwert war 148 mg/L. Am Donnerstag sind beide Werte gleich, deshalb allein nicht entscheidend. Daraus folgt richtig die Mischprobe. Du hast auch gesehen, dass der Einsatz einen Anstieg zwischen den Entnahmen nicht ausschließen kann.\n- **A3, Angebote (3/3):** Du hast die Frage des Museums mit konkreten Probendifferenzen verknüpft. Probe zwischen den Einmündungen minus Probe oberhalb zeigt den Beitrag der Straße. Probe an der Mühle minus Probe zwischen den Einmündungen zeigt den Beitrag des Grabens. Du hast den Interessenkonflikt gesehen, ohne die Messwerte allein deshalb zu verwerfen. Auch den Nachteil deiner Wahl hast du genannt.\n- **B, Nachricht im Ort (3/3):** Die beiden Berichte gehen auf eine einzige Untersuchung zurück. Sie erreichen mehr Menschen, belegen aber nichts zusätzlich. Zustimmung hast du nicht als chemischen Beleg gewertet. Als Gegenbefund hast du abweichende Werte nach Starkregen oder zur Schneeschmelze genannt.\n\n**Vergleich mit der Musterlösung**\nDeine Argumentation deckt sich weitgehend mit ihr. Die Musterlösung ergänzt zwei Punkte:\n- Der Plan hilft vor allem bei der Wahl des *Stoffes* (Chlorid). Die Ursache für den Pflanzenverlust bleibt offen.\n- Beim Vergleich der Orte braucht das Wasser Zeit von einer Stelle zur nächsten. Gleichzeitige Proben erfassen deshalb nicht dasselbe Wasser. Ein höherer Wert an der Mühle zeigt außerdem nur einen Unterschied auf dem Abschnitt mit dem Graben. Ob der Graben die Ursache ist, müsste man erst noch prüfen.\n\nIm Moment ist kein nächstes Lernziel direkt startbar. Als Nächstes wäre die Wahl eines neuen Lernbereichs dran. Möchtest du damit weitermachen, oder hast du noch Fragen zur Aufgabe oder zur Lösung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "c792b3d9-ae89-51c2-97f0-bd5838d779f3",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "c792b3d9-ae89-51c2-97f0-bd5838d779f3",
+      "expectedStateVersion": 14,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "c792b3d9-ae89-51c2-97f0-bd5838d779f3",
+      "savedMastery": 1,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 18.3,
+    "learner": 24.5
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung und die Ergänzungen. Eine offene Frage habe ich noch: Wenn gleichzeitige Proben nicht dasselbe Wasser erfassen, wie würde man die Proben zeitlich versetzen, damit man ungefähr dasselbe Wasserpaket verfolgt? Reicht dafür eine grobe Schätzung der Fließgeschwindigkeit?\n\nDanach möchte ich heute gern mit dem nächsten Thema weitermachen und einen neuen Lernbereich wählen.",
+   "coach": [
+    "**Zur Frage: Wie verfolgt man dasselbe Wasserpaket?**\n\nMan versetzt die Probenahme um die Fließzeit zwischen den Stellen. Die Fließzeit ist Abstand geteilt durch Fließgeschwindigkeit, t = s / v. Ist die Strecke zwischen zwei Stellen 600 m und das Wasser fließt mit etwa 0,3 m/s, dann braucht ein Wasserpaket rund 2000 s. Das sind gut 30 Minuten. Man probt also zuerst oben und dann etwa 30 Minuten später an der nächsten Stelle. Das wiederholt man für die Strecke bis zur Mühle.\n\nEine grobe Schätzung reicht für den Anfang, hat aber Grenzen:\n- **Die Geschwindigkeit schwankt.** Sie hängt von Wasserstand, Gefälle und Querschnitt ab und ist in Frostnächten oft anders als bei Tauwetter. Besser ist eine kurze Messung vor Ort, etwa die Zeit, die ein Schwimmer (Korken, Blatt) für eine bekannte Strecke braucht. Ein Farbstoff oder ein Salzimpuls geht noch genauer.\n- **Das Wasserpaket zerfließt.** Es vermischt sich und verteilt sich in die Länge. Ein kurzer Peak wird dadurch flacher und breiter. Deshalb nimmt man um den erwarteten Zeitpunkt mehrere Proben statt einer.\n- **Die Zuflüsse kommen dazu.** Verfolgt man dasselbe Paket, sieht man den Unterschied durch Straße und Graben besser. Die Zugabe selbst ändert die Menge Wasser. Ganz exakt rechnet man das über die Durchflussmengen (Mischungsrechnung), das geht über die Aufgabe hinaus.\n\n---\n\n**Nächster Lernbereich**\n\nDiese Bereiche stehen zur Auswahl:\n1. **Erweiterungen ohne festes Halbjahr**\n2. **Sekundarstufe II**\n3. **Chemie** (Gemeinsame Wurzel für Chemie am Gymnasium in Deutschland)\n4. **Chemie** (geplanter Lernbereich aus der Curriculum-Ansicht)\n\nWelchen möchtest du wählen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 10.3,
+    "learner": 2.9
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Erklärung, das mit t = s / v und den mehreren Proben um den erwarteten Zeitpunkt ist mir jetzt klar.\n\nIch möchte gern weiterlernen. Der Coach empfiehlt keinen Bereich besonders, deshalb wähle ich den zuerst genannten: **Erweiterungen ohne festes Halbjahr**.",
+   "coach": [
+    "Der Bereich **Erweiterungen ohne festes Halbjahr** ist jetzt dein Fokus. Du kannst mit diesen Lernzielen starten. Der Coach empfiehlt keines besonders:\n\n1. Antreffwahrscheinlichkeit mit Unbestimmtheit begründen\n2. Organische Moleküle mit Molecular Modelling darstellen\n3. Seifen herstellen\n4. Micellenbildung deuten\n5. Green-Chemistry-Metriken\n6. Fette über Struktur und Eigenschaften erklären\n7. Transesterifizierung planen\n8. BTL-Kraftstoffe über Fischer–Tropsch erklären\n9. Wirkungsgrade vergleichen\n10. Life-Cycle-Assessment anwenden\n11. Carbonylreaktivität bewerten\n12. Alkalische Esterhydrolyse mechanistisch vertiefen (LK)\n13. Di- und Tricarbonsäuren strukturell beschreiben (LK)\n14. Gegebene Aldosen im formalen Zuckerstammbaum ordnen\n15. Industrielle Zuckergewinnung prozessbezogen bewerten\n16. Optische Aktivität und Polarimetrie auswerten\n17. Biokunststoffe erläutern\n18. Biobasierte PLA-Proben kontrolliert untersuchen\n19. Copolymere verstehen\n20. Synthetischen Kautschuk und Vulkanisation erklären\n\nWelches Lernziel möchtest du als Nächstes angehen? Sag mir einfach die Nummer oder den Titel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-sekii-chemistry-lk:structure:chemistry-extensions"
+      ],
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 16
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "73547696-e225-5f14-839b-c77f54c32bae"
+       ],
+       "offered": 20
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11.2,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich wähle das erste Lernziel: **Antreffwahrscheinlichkeit mit Unbestimmtheit begründen**.",
+   "coach": [
+    "Neues Paar (Ziel, stateVersion 17): Visualisierung rendern.",
+    "Dein aktives Lernziel: Antreffwahrscheinlichkeit mit Unbestimmtheit begründen\n\nIm Video eines Tischtennisspiels kannst du die Bahn des Balls Bild für Bild nachzeichnen. Beim Elektron im Atom geht das nicht. Wir klären, warum, und was man stattdessen sagen kann.\n\n**Kernidee**\nEine genaue Bahn setzt voraus, dass Ort und Impuls (p = m·v) jederzeit zugleich feststehen. Stell dir viele gleich vorbereitete Elektronen vor. Bei manchen misst man den Ort x, bei anderen den Impuls p. Die Streuungen Δx und Δp zeigen, wie breit die Werte um ihren Mittelwert verteilt sind. Die Heisenbergsche Unbestimmtheitsrelation gibt dem Produkt eine Untergrenze:\n\nΔx · Δp ≥ h / (4π), mit h ≈ 6,63·10⁻³⁴ J·s und Δp = m·Δv\n\n**Beispiel Elektron:** Bei Δx = 100 pm (etwa Atomgröße) und m = 9,11·10⁻³¹ kg ergibt sich Δv ≥ h / (4π m Δx) ≈ 5,8·10⁵ m/s. Das ist die *Untergrenze der Streuung*, kein Tempo eines einzelnen Elektrons. Halbierst du Δx, verdoppelt sich die Untergrenze. Ein besseres Mikroskop hebt das nicht auf, denn die Streuung gehört zum Zustand des Elektrons.\n\n**Beispiel Tischtennisball:** Bei 2,7 g und Δx = 0,1 mm ist die Untergrenze nur etwa 2·10⁻²⁸ m/s. Dort ist eine Bahn eine sehr gute Näherung.\n\n**Konsequenz:** Beim Elektron fragt man deshalb, wie wahrscheinlich man es in einem Raumbereich findet. Diese Antreffwahrscheinlichkeit schätzt man aus dem Anteil der Ortsmessungen, die bei gleicher Vorbereitung in diesen Bereich fallen.\n\n---\n\n**Deine Aufgabe: Wo im Metallstreifen ist das Elektron?**\n\nIn einem Modell für einen dünnen Metallstreifen untersucht man viele gleich vorbereitete Elektronen. Quer zum Streifen beträgt die Streuung der Geschwindigkeit 4,0·10⁴ m/s. Für das Elektron gilt m = 9,11·10⁻³¹ kg, für die Naturkonstante h ≈ 6,63·10⁻³⁴ J·s.\n\n1. Welche Untergrenze hat die Ortsstreuung quer zum Streifen nach der Unbestimmtheitsrelation? Prüfe den Vorschlag Δx = 1,0·10⁻⁹ m.\n2. Bei 900 von 3600 Ortsmessungen im Modell findet man das Elektron im mittleren Teil des Streifens. Schätze die Antreffwahrscheinlichkeit dort. Darf man daraus schließen, dass jedes vierte Elektron genau durch die Mitte fliegt? Begründe mit der Bedeutung der Messwerte und der Unbestimmtheitsrelation.\n\nSchreib dein Ergebnis und deine Begründung in deinen Worten. Wenn du an einer Stelle unsicher bist, frag gern nach."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "73547696-e225-5f14-839b-c77f54c32bae",
+      "expectedStateVersion": 16,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 17
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "73547696-e225-5f14-839b-c77f54c32bae",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "707998c1-872d-582d-a2d6-14e7d967cbdb"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "73547696-e225-5f14-839b-c77f54c32bae",
+      "expectedStateVersion": 17,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "73547696-e225-5f14-839b-c77f54c32bae",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 18.9,
+    "learner": 1.9
+   }
+  }
+ ]
+}
