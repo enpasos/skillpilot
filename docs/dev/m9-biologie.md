@@ -91,16 +91,16 @@ Vor dem Schreiben haben wir alle Lernziele gelesen und in eine Reihenfolge gebra
 - **Kursniveau.** 17 Lernziele des grundlegenden Niveaus trugen nur die Marke des Leistungskurses und gelten jetzt für beide Kurse.
 - **Texte.** 72 Lernzieltexte sind klarer gefasst. Zwei Leser haben jeden Zieltext getrennt voneinander beurteilt. Drei Titel sind berichtigt.
 - **Lernzielbilder.** Alle 397 vorhandenen Bilder wurden einzeln angesehen. 129 sind neu gezeichnet oder berichtigt, weil etwas falsch oder irreführend war, zum Beispiel eine Spinne mit sechs Beinen oder ein falsch gerichteter DNA-Strang. Dazu kommen 13 Bilder für die neuen Lernziele. Zwei unabhängige Prüfungen haben jedes neue Bild bestätigt.
-- **Länder.** Was der Lehrplan eines Landes nicht nennt, ist dort Vorbereitung und wird gelernt, wo der Kurs es braucht. Wer ein solches Ziel schon im Plan hat, behält es. Alle 28 vorhandenen Länderansichten nennen diese Ziele ausdrücklich.
+- **Länder.** Was der Lehrplan eines Landes nicht nennt, ist dort Vorbereitung und wird gelernt, wo der Kurs es braucht. Wer ein solches Ziel schon im Plan hat, behält es. Die Länderansichten nennen diese Ziele ausdrücklich. Baden-Württemberg, Bayern und Hessen haben jetzt auch eine Ansicht für den Leistungskurs, weil ihre Lehrpläne dafür eigene Zeilen enthalten.
 
 Was sich warum geändert hat und wie es geprüft wurde, steht in der [Übersicht der Nachweise](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/learning-units/kanonischer-kurs-biologie-20261225-v1/README.md).
 
 ## 4. Reihenfolge
 
 1. **Zuschnitt, Voraussetzungen, Bilder und Texte.** Fertig seit dem 25. Dezember 2026.
-2. **Die Lesung.** Unabhängige Leser prüfen für jeden Baustein Weg, Niveau und Abnahme. Fertig seit dem 25. Dezember 2026. Alle 167 Bausteine wurden ganz gelesen, 42 davon nach Berichtigungen ein zweites Mal und sieben ein drittes Mal. Wo sich danach nur ein Bild, eine Bildbeschreibung oder der Wortlaut eines Zieltextes änderte, prüften die Leser diese Änderung und den Rest des Bausteins nicht noch einmal.
+2. **Die Lesung.** Unabhängige Leser prüfen für jeden Baustein Weg, Niveau und Abnahme. Fertig seit dem 25. Dezember 2026. Alle 167 Bausteine wurden ganz gelesen, 64 davon nach Berichtigungen ganz oder in Teilen ein zweites Mal und 18 ein drittes Mal. Wo sich danach nur ein Bild, eine Bildbeschreibung oder der Wortlaut eines Zieltextes änderte, prüften die Leser diese Änderung und den Rest des Bausteins nicht noch einmal.
 3. **Der Durchlauf im Chat**, mit einer Pause in jedem Baustein, einmal mit und einmal ohne AutoPilot. Die Erfahrungen aus [Chemie](m9-chemie.md#3-reihenfolge) gelten hier von Anfang an.
-4. **Die Länderansichten.** Danach ordnen wir die amtlichen Zeilen genauer zu und ergänzen Ansichten für die Oberstufe. Was dabei ansteht, sagt Abschnitt 6.
+4. **Die Länderansichten.** Danach ordnen wir die amtlichen Zeilen genauer zu und ergänzen die noch fehlenden Ansichten für die Oberstufe und den Leistungskurs. Was dabei ansteht, sagt Abschnitt 6.
 
 ### Regeln für die Texte
 

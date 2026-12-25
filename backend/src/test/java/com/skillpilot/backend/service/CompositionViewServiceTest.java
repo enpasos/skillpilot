@@ -665,8 +665,8 @@ class CompositionViewServiceTest {
     /**
      * The course without a Land follows the national standards and leaves out what a single Land adds. Each Land
      * decides its own compulsory topics, so its learners read a view of their Land in every stage and course.
-     * Biology has no view of a Land for the advanced course and, except in Saxony-Anhalt, none for the upper stage
-     * alone. There the service names no view and the learner reads the catalog as the Land applies it.
+     * Biology has a view for the advanced course only in Baden-Württemberg, Bavaria and Hesse and, except in
+     * Saxony-Anhalt, none for the upper stage alone. Elsewhere the service names no view and the learner reads the catalog as the Land applies it.
      */
     @Test
     void findLearnerScopeView_neverServesTheCourseWithoutALandToALand() {
@@ -696,8 +696,9 @@ class CompositionViewServiceTest {
                 }
             }
         }
-        // The advanced course of sixteen Länder and the upper stage alone, with three choices of a course, of fifteen.
-        assertThat(withoutView).hasSize(16 + 3 * 15).noneMatch(scope -> scope.startsWith("DE-ST SekII"));
+        // The advanced course of thirteen Länder and the upper stage alone, with three choices of a course, of fifteen.
+        assertThat(withoutView).hasSize(13 + 3 * 15).noneMatch(scope -> scope.startsWith("DE-ST SekII"))
+                .doesNotContain("DE-BW CrossStage LK", "DE-BY CrossStage LK", "DE-HE CrossStage LK");
     }
 
     /** Both courses in Bavaria keep the one course their advanced view describes, as before the basic view existed. */

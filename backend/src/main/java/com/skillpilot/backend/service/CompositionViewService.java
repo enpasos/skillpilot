@@ -196,8 +196,8 @@ public class CompositionViewService {
             "merged:de-de-gym-sekii-biology-lk+de-de-gym-sekii-biology-gk");
 
     /**
-     * The course without a Land leaves out what single Länder require. No Land but Saxony-Anhalt has a Biology view for
-     * these stages and courses yet, so a learner of a Land keeps the catalog as the structure (25 December 2026).
+     * The course without a Land leaves out what single Länder require. Few Länder have a Biology view of their own for
+     * these stages and courses yet, so a learner of any other Land keeps the catalog as the structure (25 December 2026).
      */
     private static final Set<String> COURSES_ONLY_WITHOUT_A_LAND = Set.of(
             "de-de-gym-biology-lk", "de-de-gym-sekii-biology-gk", "de-de-gym-sekii-biology-lk");
