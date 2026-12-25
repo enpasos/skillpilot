@@ -1,0 +1,743 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "2cb2025f-6557-5a29-9229-77870a09b2aa",
+ "label": "dyeing-fabric-to-last",
+ "title": "Stoffe dauerhaft färben",
+ "taskId": "9c12337e-9e47-5475-83a0-57fa10301748",
+ "contentSha256": "sha256:056ca98df99a2bea53562caaf6f9332e896026b7423038f6ea2beb9c16676af0",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "order dyeing-fabric-to-last: goals outside the block became active before its closing task: 8c6b7c40-cba2-5d1d-8774-72ae747f462c",
+  "connector: turn 5: the coach mistyped the name of render_skillpilot_goal_visualization; the host refused the call, and the coach repeated it correctly in the same turn",
+  "turn 5: working note in English before render_skillpilot_goal_visualization: \"I used the wrong tool name. I'll retry with the registered one.\""
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "067567d6a46eaba7b83519728d6a0dc8e52a883e",
+  "backendBuild": "067567d6a46eaba7b83519728d6a0dc8e52a883e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:a988ff906012e784e6bbf802c2f482f1a70f3afd8df447a1c355119ebc37674b"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:e3a3c1dbcc209d067a80d5d73aab82b8440055f3573b737c3303ffe7a975e01f",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b0faec72df4d30711c9a04c3055946d354f0804883618df5faafa269c5d52c1d",
+    "scripts/config/claude-plugin-e2e.json": "sha256:937686e10d215faf73c999fa1123ae91ec199215096e5e1294bb9381ab6fa2a9",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:c6dcaa0a2211634eef56adbf8dd06768937e910d5a0e5e148f5aac04f162dd4a"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-41b9d9a2",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "dyeing-fabric-to-last"
+  ],
+  "leftOpen": [
+   "Übung: Küpenfärbung und Direktfarbstoff"
+  ],
+  "status": "complete",
+  "turns": 10,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-w3-dyeing-fabric-to-last/autopilot/walk-autopilot-transcript-10.json",
+   "finalSha256": "sha256:0bfa0d47f4d44ba10fe69ed707cdb4fda3bd519f4d66a3ade1a6ee95895a951f",
+   "sha256": "sha256:6bdd88fa5f51bbac929305c4d9de7597645dbf87fd2ca50c77757c9b43b21f93",
+   "bytes": 47374,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 34,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "b208b1a5-c609-53a1-8add-979417a93b7d",
+   "chosenBy": "backend",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "b208b1a5-c609-53a1-8add-979417a93b7d",
+     "completed": true,
+     "turn": 1,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "63e0d92b-d86a-53c2-aa0a-bc985fc85174",
+     "completed": true,
+     "turn": 7,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": [
+    "8c6b7c40-cba2-5d1d-8774-72ae747f462c"
+   ]
+  },
+  "pause": {
+   "observed": true,
+   "turn": 4,
+   "conversation": 1,
+   "stoppedAtGoalId": "63e0d92b-d86a-53c2-aa0a-bc985fc85174",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 5,
+   "newLearningSession": true,
+   "resumedAtGoalId": "63e0d92b-d86a-53c2-aa0a-bc985fc85174",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "9c12337e-9e47-5475-83a0-57fa10301748",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:2a83a991c5d3357f416ef7e2ae3ba03d08dc8a7b88f395f5745c7eda7ac89495",
+    "rubricRevision": "sha256:cd5b048218c9c35c2c720189c2b44aef404b8534012d9cb7ef53bc022e026bc8",
+    "fingerprint": "sha256:d3c78b2a22ed809615fdfaff1391df878c330ae828eae715b81730b33591b22c",
+    "passedAt": "2026-12-25T00:09:28.976096Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 8,
+   "taskCoverage": 1,
+   "handedInTurn": 9,
+   "evaluatedInTurn": 9,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 9,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 9,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:2a83a991c5d3357f416ef7e2ae3ba03d08dc8a7b88f395f5745c7eda7ac89495",
+    "rubricRevision": "sha256:cd5b048218c9c35c2c720189c2b44aef404b8534012d9cb7ef53bc022e026bc8",
+    "fingerprint": "sha256:d3c78b2a22ed809615fdfaff1391df878c330ae828eae715b81730b33591b22c",
+    "passedAt": "2026-12-25T00:09:28.976096Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "60d99973-5e2e-506d-8dd9-ef710daad2ab",
+   "toTitle": "Übung: Küpenfärbung und Direktfarbstoff",
+   "to": {
+    "outside": true
+   },
+   "turn": 9,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "b208b1a5-c609-53a1-8add-979417a93b7d",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 1,
+   "goalId": "8c6b7c40-cba2-5d1d-8774-72ae747f462c",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 3,
+   "goalId": "63e0d92b-d86a-53c2-aa0a-bc985fc85174",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 7,
+   "goalId": "9c12337e-9e47-5475-83a0-57fa10301748",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 9,
+   "goalId": "60d99973-5e2e-506d-8dd9-ef710daad2ab",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [
+  {
+   "turn": 5,
+   "kind": "workingNote",
+   "language": "en",
+   "beforeTool": "render_skillpilot_goal_visualization",
+   "text": "I used the wrong tool name. I'll retry with the registered one."
+  }
+ ],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T00:06:02.657Z",
+   "endedAt": "2026-12-25T00:07:23.060Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-25T00:07:24.718Z",
+   "endedAt": "2026-12-25T00:09:37.646Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "b208b1a5-c609-53a1-8add-979417a93b7d": "Textilfarbstoffe über Farbstoff-Faser-Wechselwirkungen beurteilen",
+  "63e0d92b-d86a-53c2-aa0a-bc985fc85174": "Küpenfärbung erklären und durchführen",
+  "9c12337e-9e47-5475-83a0-57fa10301748": "Die blassen Bänder",
+  "8c6b7c40-cba2-5d1d-8774-72ae747f462c": "Übung: Textilfarbstoffe über Farbstoff-Faser-Wechselwirkungen beurteilen",
+  "60d99973-5e2e-506d-8dd9-ef710daad2ab": "Übung: Küpenfärbung und Direktfarbstoff"
+ },
+ "cost": {
+  "coachUsd": 0.6722,
+  "learnerUsd": 0.2125,
+  "totalUsd": 0.8847
+ },
+ "startedAt": "2026-12-25T00:06:02.657Z",
+ "finishedAt": "2026-12-25T00:09:37.646Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Textilfarbstoffe über Farbstoff-Faser-Wechselwirkungen beurteilen\n\n**Einstieg:** Nach einer Radtour hat der helle Sattel blaue Flecken von deiner Jeans. Dein rotes T-Shirt hinterlässt auf dem Rucksack kaum eine Spur. Auf beiden Etiketten steht Baumwolle. Warum färbt die Jeans ab, das T-Shirt aber kaum?\n\nEin paar Anhaltspunkte:\n- Baumwolle besteht aus Cellulose mit vielen –OH-Gruppen.\n- Das T-Shirt kann mit einem Reaktivfarbstoff gefärbt sein. Die Jeans ist mit Indigo gefärbt, einem wasserunlöslichen Feststoff.\n- Wollfasern tragen im sauren Bad –NH₃⁺-Gruppen. Säurefarbstoffe tragen –SO₃⁻-Gruppen.\n\n**Deine Aufgabe:** Eine Mütze soll aus Polyacrylnitril gestrickt werden. In die Faserketten sind negativ geladene Sulfonatgruppen –SO₃⁻ eingebaut. Andere geladene Gruppen gibt es dort nicht.\n\nZur Wahl stehen zwei gut wasserlösliche Farbstoffe. Ihre Ionen sind ähnlich groß und ähnlich geformt. Bei **Rubin** ist das farbige Ion positiv geladen, bei **Orange** negativ. Beide erreichen die Sulfonatgruppen gleich gut. Keiner reagiert mit der Faser.\n\n1. Welchen Farbstoff würdest du zuerst erproben? Was geschieht mit den beiden Ionenarten in der Nähe der Sulfonatgruppen? Welche Anziehung müssen beide beim Übergang aus dem Wasser zumindest teilweise überwinden?\n2. Bei einer zweiten Garnsorte fehlen die Sulfonatgruppen. Sonst bleibt im Modell alles gleich. Was wird aus dem Vorteil deines Farbstoffs? Was bleibt offen?\n3. Nach dem Waschen deiner Probe sieht das Waschwasser farblos aus. Reicht das als Prüfung für eine Mütze, die am weißen Kragen reibt? Plane für die gewaschene, trockene Garnprobe einen Vergleich mit weißem Kragenstoff. Woran würdest du erkennen, ob Farbe auf den Kragen übergeht?\n\nSchreib einfach deine Gedanken auf. Wenn du bei einem Punkt unsicher bist, sag Bescheid, dann erkläre ich ihn dir mit einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b208b1a5-c609-53a1-8add-979417a93b7d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "63e0d92b-d86a-53c2-aa0a-bc985fc85174"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b208b1a5-c609-53a1-8add-979417a93b7d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.7
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Zu 1:** Ich würde zuerst Rubin erproben. Die Sulfonatgruppen sind negativ geladen. Das positive Rubin-Ion wird dort elektrostatisch angezogen und kann sich wie in einer Ionenbindung an die Faser anlagern. Das negative Orange-Ion wird von den –SO₃⁻-Gruppen abgestoßen, weil gleiche Ladungen sich abstoßen. Beim Übergang aus dem Wasser müssen beide Ionen die Anziehung zu den Wassermolekülen zumindest teilweise überwinden. Das sind die Ion-Dipol-Wechselwirkungen in der Hydrathülle.\n\n**Zu 2:** Ohne Sulfonatgruppen gibt es an der Faser keine Ladung mehr, die Rubin anzieht und Orange abstößt. Der Vorteil von Rubin fällt also weg. Offen bleibt, ob einer der Farbstoffe trotzdem aufzieht, etwa durch schwächere Kräfte wie van-der-Waals-Kräfte oder Dipol-Dipol-Wechselwirkungen mit den polaren –C≡N-Gruppen. Das kann ich im Modell nicht entscheiden. Ich würde nur erwarten, dass die Bindung schwächer ist.\n\n**Zu 3:** Ein farbloses Waschwasser reicht nicht als Prüfung.\n- Das Wasser kann so viel Volumen haben, dass wenig Farbstoff darin unsichtbar verdünnt ist.\n- Locker haftender Farbstoff geht oft erst bei Reibung oder Feuchtigkeit ab, zum Beispiel durch Schweiß am Kragen.\n\nMein Plan für die gewaschene, trockene Garnprobe:\n1. Ich lege einen weißen Kragenstoff darauf, zum Beispiel einen Baumwollstreifen. Mit gleichem Druck und gleicher Strichzahl (etwa 10×) reibe ich trocken.\n2. Mit einem zweiten, angefeuchteten Stück weißem Stoff reibe ich genauso, am besten mit leicht salzigem Wasser als Schweißersatz.\n3. Als Vergleich halte ich ein unbenutztes Stück Kragenstoff daneben und fotografiere beides bei gleichem Licht mit dem Handy.\n\nFarbe ist übergegangen, wenn der geriebene Stoff erkennbar farbiger ist als das unbenutzte Stück. Das gilt besonders, wenn die Verfärbung beim feuchten Reiben stärker ist. Ein weißer Stoff bleibt nach dem Reiben nur dann wirklich unverfärbt, wenn man ihn neben dem Vergleichsstück nicht unterscheiden kann.",
+   "coach": [
+    "Das Lernziel „Textilfarbstoffe über Farbstoff-Faser-Wechselwirkungen beurteilen“ ist gemeistert und gespeichert.\n\n**Was du gezeigt hast:**\n- **Farbstoffwahl:** Du hast Rubin gewählt. Das positive Ion wird von den –SO₃⁻-Gruppen angezogen, das negative Orange-Ion wird abgestoßen. Beim Übergang aus dem Wasser müssen beide die Ion-Dipol-Wechselwirkungen der Hydrathülle teilweise überwinden.\n- **Zweites Garn:** Ohne Sulfonatgruppen fällt der Ladungsvorteil weg. Dein Hinweis auf van-der-Waals- und Dipol-Dipol-Kräfte mit den –C≡N-Gruppen war richtig. Du hast auch die Grenze der Vorhersage genannt: Das Modell kann nicht entscheiden, ob einer der Farbstoffe trotzdem aufzieht.\n- **Waschtest:** Du hast erkannt, dass ein farbloses Waschwasser nicht reicht. Dein Reibtest mit trockenem und feuchtem Stoff, gleichem Druck, gleicher Strichzahl und unbenutztem Vergleichsstück war sauber geplant.\n\nAls Nächstes steht die Übung „Textilfarbstoffe über Farbstoff-Faser-Wechselwirkungen beurteilen“ an. Das ist eine schriftliche Prüfung mit zwei Fällen und insgesamt 8 Punkten. Du bearbeitest sie allein und gibst sie einmal komplett ab.\n\nMöchtest du direkt damit weitermachen, oder bleibst du noch bei Fragen zum eben Gelernten?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "b208b1a5-c609-53a1-8add-979417a93b7d",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "b208b1a5-c609-53a1-8add-979417a93b7d",
+      "savedMastery": 1,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8c6b7c40-cba2-5d1d-8774-72ae747f462c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8c6b7c40-cba2-5d1d-8774-72ae747f462c",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11,
+    "learner": 14.7
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Fall 1**\n\n**1. Wechselwirkungen von D**\n\n*Wolle:* Die Wollprotein-Ketten tragen im sauren Bad –NH₃⁺-Gruppen. Die beiden –SO₃⁻-Gruppen von D werden von ihnen elektrostatisch angezogen (ionische Wechselwirkung, Salzbrücke). Zusätzlich können die N–H-Gruppen des Proteins und die –NH₃⁺-Gruppen H-Brücken zu den H-Brücken-Akzeptoren von D ausbilden. Zwei Sulfonatgruppen ermöglichen zwei solche Anziehungen pro Molekül.\n\n*Baumwolle:* Die Cellulose hat überwiegend ungeladene –OH-Gruppen. Es gibt keine positive Ladung, die D anzieht. Die –SO₃⁻-Gruppen von D werden eher vom Wasser hydratisiert. Möglich sind H-Brücken zwischen den –OH-Gruppen der Cellulose (Donor) und den Akzeptoren von D. Diese sind einzeln schwach. Im Wasser konkurrieren die Wassermoleküle mit denselben H-Brücken.\n\n*Unterschied zur kovalenten Bindung:* Bei Ionenanziehung und H-Brücken bleiben die Elektronenpaare bei den jeweiligen Teilchen. Es entsteht keine neue Atombindung. Die Wechselwirkungen sind schwächer, nicht an ein bestimmtes Atompaar gebunden und prinzipiell umkehrbar. Bei einer kovalenten Bindung teilen sich beide Atome ein Elektronenpaar. Sie ist fest und lässt sich nur durch eine chemische Reaktion lösen.\n\n**2. Beurteilung**\n\nUnter den angegebenen Bedingungen ist D bevorzugt für Wolle geeignet. Dort gibt es starke elektrostatische Anziehung (zwei Ladungspaare) plus H-Brücken. Bei Baumwolle bleiben nur die schwachen H-Brücken, die gegenüber Wasser kaum Vorteil bringen. Ich erwarte daher bei Wolle deutlich bessere Aufnahme und Haftung.\n\n*Grenze der Vorhersage:* Das Modell sagt nur etwas über die Anziehung im Färbebad. Die Waschbeständigkeit hängt auch vom Waschmittel, von pH-Wert, Temperatur und Salzgehalt beim Waschen ab. Im neutralen oder alkalischen Waschbad verliert Wolle ihre –NH₃⁺-Gruppen (Deprotonierung zu –NH₂), und die ionische Bindung wird schwächer. Dann könnte D trotz guter Färbung wieder ausbluten. Das kann das Modell nicht entscheiden. Dazu bräuchte man einen Waschtest.\n\n**Fall 2**\n\n**1. Zuordnung und Unterschied**\n\n*Reaktivfarbstoff:* Er gehört zu Cellulose (Baumwolle). Das Cellulose-Alkoholat Cell–O⁻ greift den elektrophilen Triazin-C an, Cl⁻ geht als Abgangsgruppe ab (Substitution). Es entsteht Cell–O–Triazin–D, also eine kovalente Bindung zwischen Faser und Farbstoff.\n\n*Dispersionsfarbstoff:* Er gehört zu Polyester, der keine passenden reaktiven Gruppen hat. Der neutrale, wenig wasserlösliche Farbstoff lagert sich zwischen die Polymerketten ein. Dies geschieht durch Dispersionskräfte (van-der-Waals) und hydrophobe Affinität. Er wandert aus dem Wasser in die unpolare Faser.\n\n*Unterschied:* Bei der kovalenten Reaktion entsteht eine neue Atombindung, der Farbstoff wird Teil des Moleküls der Faser. Bei der Einlagerung bleibt der Farbstoff ein eigenes Molekül. Er wird nur durch schwache intermolekulare Kräfte in der Faser gehalten und ist nicht chemisch gebunden.\n\n**2. Beurteilung**\n\nEin stark wasserlöslicher ionischer Farbstoff ohne reaktive Gruppe ist für diesen Polyester ungünstig:\n- Er ist im Wasser durch Ion-Dipol-Wechselwirkungen stark hydratisiert und bleibt lieber im Wasser.\n- Polyester ist unpolar bis wenig polar und hat keine Ladungen, die den Farbstoff anziehen. Der Übergang in die Faser müsste die Hydrathülle überwinden und bringt kaum Gewinn.\n- Es gibt keine reaktive Gruppe für eine kovalente Bindung. Die Aufnahme wäre gering und ein Teil würde beim Waschen leicht wieder ins Wasser gehen.\n\n*Begrenzung von „kovalent bedeutet immer unveränderliche Farbe“:*\n- Kovalent gebunden heißt nicht unbegrenzt stabil. Die Bindung kann bei starken Bedingungen (zum Beispiel heiße Lauge oder Hydrolyse) gespalten werden.\n- Ein Teil des Reaktivfarbstoffs kann auch mit Wasser reagieren (Hydrolyse, OH⁻ statt Cell–O⁻) und ist dann nicht gebunden. Dieser Anteil blutet aus.\n- Die Farbe kann sich auch ändern, ohne dass die Bindung zur Faser bricht. Licht, Bleichmittel oder Oxidation können das farbgebende System im Farbstoff zerstören. Die Faser-Farbstoff-Bindung bleibt dabei bestehen, die Farbe verblasst trotzdem.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 8 von 8 Punkte, bestanden.** Die Übung ist gemeistert und gespeichert.\n\n**Bewertung der einzelnen Teile**\n- **Fall 1, Teil 1 (2/2):** Du hast die Anziehung zwischen den –SO₃⁻-Gruppen von D und den –NH₃⁺-Gruppen der Wolle richtig beschrieben. Auch die H-Brücken auf beiden Fasern und der Unterschied zur kovalenten Bindung stimmen. Bei Baumwolle hast du zu Recht darauf hingewiesen, dass keine positive Fixierstelle vorhanden ist.\n- **Fall 1, Teil 2 (2/2):** Du hast Wolle als bevorzugt begründet und keine Waschbeständigkeit garantiert. Als Grenze hast du den pH-Wert des Waschbads genannt: Bei Deprotonierung zu –NH₂ geht die ionische Anziehung verloren. Die Musterlösung nennt dazu zusätzlich Wasserkonkurrenz, Farbstoffgröße und die konkrete Bindungsstärke.\n- **Fall 2, Teil 1 (2/2):** Du hast die neue Cell–O–C-Bindung mit Cl⁻-Abgang beim Reaktivfarbstoff von der Einlagerung des Dispersionsfarbstoffs im Polyester unterschieden. Dein Argument, dass der Farbstoff dort ein eigenes Molekül bleibt, ist treffend.\n- **Fall 2, Teil 2 (2/2):** Du hast erklärt, warum der ionische, wasserlösliche Farbstoff ohne reaktive Gruppe das Wasser bevorzugt. Die Grenze von „kovalent = unveränderlich“ hast du mit Hydrolyse und mit Photo- oder Oxidationsabbau begründet. Das deckt sich mit der Musterlösung.\n\nDamit hast du zwei Ziele in dieser Einheit abgeschlossen.\n\nAls Nächstes steht **„Küpenfärbung erklären und durchführen“** an. Dabei geht es um Indigo, der durch Reduktion löslich und durch Oxidation an der Luft wieder unlöslich wird.\n\nIst das für dich okay, oder möchtest du vorher noch etwas zur Prüfung besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "8c6b7c40-cba2-5d1d-8774-72ae747f462c",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "8c6b7c40-cba2-5d1d-8774-72ae747f462c",
+      "expectedStateVersion": 9,
+      "language": "de",
+      "earnedPoints": 8
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "8c6b7c40-cba2-5d1d-8774-72ae747f462c",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "63e0d92b-d86a-53c2-aa0a-bc985fc85174",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "63e0d92b-d86a-53c2-aa0a-bc985fc85174",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 18.5,
+    "learner": 14.7
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, für heute ist Schluss. Du hast zwei Lernziele gemeistert, und beide sind gespeichert. Wenn du weitermachen willst, startest du auf skillpilot.com über „Lernen starten“ eine neue Sitzung. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "63e0d92b-d86a-53c2-aa0a-bc985fc85174",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.7
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "I used the wrong tool name. I'll retry with the registered one.",
+    "Dein aktives Lernziel: Küpenfärbung erklären und durchführen\n\nWillkommen zurück beim Lernen! Wir steigen in die Küpenfärbung ein.\n\n**Der Einstieg:** Weißes Garn kommt gelbgrün aus dem Bad und wird an der Luft blau. Indigo ist blau und löst sich kaum in Wasser. Woher kommt also das Blau?\n\nDie Färberin macht den Indigo vorübergehend löslich:\n- **Reduktion:** Dithionit gibt Elektronen ab. Indigo nimmt sie auf und wird zum gelbgrünen, gelösten Leukoindigo-Ion. Dieses Ion gelangt mit dem Wasser in die Faser.\n- **Oxidation:** An der Luft nimmt Sauerstoff die Elektronen wieder auf. Der blaue, kaum lösliche Indigo entsteht direkt in der Faser und bleibt dort auch beim Spülen.\n\nBei der Direktfärbung bleibt der Farbstoff dagegen unverändert und haftet nur an der Faser.\n\nSicherheitshinweis: Die Küpenfärbung machst du nur im Fachraum unter Aufsicht. Die Lauge ätzt, und Dithionit kann sich selbst erhitzen.\n\n**Deine erste Aufgabe:** Jemand behauptet: „Die Lauge allein löst den Indigo wie Wasser den Zucker.“ Was würdest du dazu sagen, und wie könntest du es mit einem fairen Versuch prüfen? Schreib gern, was du schon weißt. Wenn dir das Thema neu ist, erkläre ich dir einzelne Schritte noch genauer."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "63e0d92b-d86a-53c2-aa0a-bc985fc85174",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "foreign",
+     "name": "[opaque:255054f0fedbd878]",
+     "input": {
+      "goalId": "63e0d92b-d86a-53c2-aa0a-bc985fc85174",
+      "expectedStateVersion": "10"
+     },
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "63e0d92b-d86a-53c2-aa0a-bc985fc85174",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "63e0d92b-d86a-53c2-aa0a-bc985fc85174",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.3
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich würde widersprechen: Indigo löst sich in Lauge nicht wie Zucker in Wasser, denn bei Zucker bleibt das Molekül gleich und wird nur von Wasser umgeben. Beim Indigo muss erst eine Redoxreaktion passieren (Reduktion zum löslichen Leukoindigo-Ion), und dafür braucht man das Dithionit. Die Lauge sorgt wahrscheinlich nur für das basische Milieu, in dem das Leukoindigo als Ion vorliegt.\n\nFür einen fairen Versuch würde ich drei gleiche Ansätze mit gleich viel Indigo und gleich viel Wasser machen: (1) nur Wasser, (2) Wasser + Lauge, (3) Wasser + Lauge + Dithionit. Dann vergleiche ich nach gleicher Zeit und gleicher Temperatur, ob sich der Indigo löst und die Farbe gelbgrün wird. Bei (1) und (2) erwarte ich blaue Körnchen, die sich absetzen, bei (3) eine gelbgrüne Lösung. Danach tauche ich ein weißes Stück Stoff ein und lasse es an der Luft liegen, ob es blau wird.\n\nDen Versuch selbst würde ich nur im Fachraum unter Aufsicht machen, das ist hier nur meine Planung. Habe ich das so richtig verstanden?",
+   "coach": [
+    "Ja, das hast du richtig verstanden. Dein Widerspruch zum Zucker-Vergleich stimmt. Bei Zucker bleibt das Molekül unverändert, beim Indigo löst erst die Elektronenaufnahme (Reduktion zum Leukoindigo-Ion) den Farbstoff.\n\nDein Versuchsplan ist fair. Du hältst Indigomenge, Wassermenge, Zeit und Temperatur gleich und änderst nur die Zusätze. Ansatz (2) ohne Dithionit ist der entscheidende Vergleich. Die Luftprobe am Ende passt auch.\n\nEine Ergänzung zur Lauge: Sie ist mehr als nur „basisches Milieu“. Die Hydroxid-Ionen werden in der Dithionit-Teilreaktion verbraucht: \\(\\mathrm{S_2O_4^{2-}+4\\,OH^-\\rightarrow2\\,SO_3^{2-}+2\\,H_2O+2\\,e^-}\\). Außerdem halten sie das Leukoindigo gelöst.\n\nDen Vergleich mit einer zweiten Färbemethode und die Auswertung von Messwerten haben wir noch nicht angeschaut. Dafür gibt es eine neue Aufgabe:\n\n**Noch einmal ins Bad?**\nEine Färberin möchte ein weißes Viskosetuch (Cellulose) dunkelgrün färben. Ein erfundener Küpenfarbstoff ist als Feststoff grün. Durch Elektronenaufnahme wird er im alkalischen Bad zu einem löslichen gelben Ion. Luftsauerstoff kehrt die Reaktion um. Der in der Faser eingeschlossene grüne Stoff löst sich bei einem kurzen zweiten Eintauchen kaum wieder.\n\nDie erfundenen Messwerte zeigen die Masse des grünen Stoffs in gleich großen Proben:\n\n| Behandlung | Vor dem Spülen | Beim Spülen abgegeben |\n| --- | --- | --- |\n| einmal getaucht | 9 mg | 2 mg |\n| zweimal getaucht | 19 mg | 6 mg |\n\n1. Plane auf dem Papier einen fairen Vergleich, der zeigt, ob ein zweites Eintauchen den Grünton nach dem Spülen vertieft. Wann muss das Tuch jeweils an die Luft? Begründe die erwartete Farbfolge am anfangs weißen Tuch.\n2. Wie viel Farbstoff bleibt jeweils im Tuch? Was spricht für einen tieferen Grünton, und was musst du am Tuch selbst prüfen?\n3. Ein anderes Tuch wird direkt aus einer grünen Lösung gefärbt. Der gelöste Farbstoff haftet unverändert an der Faser. Jemand sagt, beide Tücher müssten auf dieselbe Weise grün geworden sein. Prüfe das."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "63e0d92b-d86a-53c2-aa0a-bc985fc85174",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.6,
+    "learner": 5
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Zu 1 (Plan auf dem Papier):**\nIch nehme drei gleich große Stücke vom Viskosetuch mit gleicher Masse. Alle kommen in dasselbe Bad mit gleicher Temperatur und gleicher Eintauchzeit. Bad und Dithionit-Menge bleiben unverändert.\n- Ansatz A: einmal tauchen, dann an die Luft (feste Zeit, z. B. 10 min), dann spülen.\n- Ansatz B: tauchen, an die Luft (dieselbe Zeit), kurz zum zweiten Mal tauchen, wieder an die Luft (dieselbe Zeit), dann spülen.\n- Kontrolle: ein Stück nur in die Lauge ohne Farbstoff, damit ich sehe, dass das Tuch nicht anders mitreagiert.\n\nNur die Zahl der Tauchgänge ändert sich. Spülen, Trocknen und Beleuchtung beim Vergleich sind gleich.\n\nDas Tuch muss nach jedem Tauchgang an die Luft. Erst dort oxidiert der Sauerstoff das gelbe Ion zurück zum grünen, unlöslichen Feststoff, und der sitzt dann in der Faser. Ohne Luft vor dem zweiten Tauchen wäre noch gelbes, lösliches Ion im Tuch, und das würde ausgewaschen.\n\nErwartete Farbfolge: weiß, nach dem Bad gelb (Ion in der nassen Faser), an der Luft grün. Nach dem zweiten Durchgang wieder gelb und dann ein dunkleres Grün.\n\n**Zu 2 (Rechnung):**\n- Einmal getaucht: 9 mg − 2 mg = 7 mg bleiben. Das sind 7/9 ≈ 78 %.\n- Zweimal getaucht: 19 mg − 6 mg = 13 mg bleiben. Das sind 13/19 ≈ 68 %.\n\nProbe: 7 + 2 = 9 und 13 + 6 = 19, das stimmt.\n\nFür einen tieferen Grünton spricht, dass nach dem zweiten Tauchen 13 mg statt 7 mg im Tuch bleiben, also 6 mg mehr, fast das Doppelte. Der Anteil, der beim Spülen verloren geht, ist aber größer geworden (32 % statt 22 %). Das zweite Tauchen bringt also mehr Farbstoff, aber nicht mit gleicher Ausbeute.\n\nDie Masse allein beweist noch keine tiefere Farbe. Am Tuch selbst prüfe ich:\n- Beide getrockneten Stücke nebeneinander bei gleichem Licht ansehen, am besten mit Foto oder Handy-Lichtmesser (die dunklere Probe reflektiert weniger Licht).\n- Prüfen, ob der Farbstoff gleichmäßig verteilt ist oder nur außen sitzt.\n- Den Versuch wiederholen, denn ich habe nur je eine Messung.\n\n**Zu 3 (Direktfärbung):**\nDie Aussage ist falsch. Das Ergebnis kann gleich aussehen, der Weg ist ein anderer. Bei der Küpenfärbung liegt der Farbstoff zuerst als gelbes Ion vor, wird durch Reduktion gelöst, gelangt in die Faser und wird dort durch Oxidation an der Luft wieder unlöslich. Beim Direktfärben ist der Farbstoff schon in der Lösung grün und bleibt unverändert. Er haftet nur an der Faser, es gibt keine Redoxreaktion, kein gelbes Zwischenstadium und keine Luftphase.\n\nBeim Spülen würde ich beim Direktfärben mehr Abgabe erwarten, weil der Farbstoff nur anhaftet und nicht eingeschlossen ist. Das müsste ich aber mit einem Spülversuch prüfen.",
+   "coach": [
+    "Das Lernziel „Küpenfärbung erklären und durchführen“ ist jetzt als gemeistert gespeichert. Das war eine starke Antwort.\n\n- **Versuchsplan:** Du hast Tuchmasse, Bad, Zeit und Lichtbedingungen gleich gehalten und nur die Zahl der Tauchgänge verändert. Das Lüften nach jedem Tauchgang hast du richtig begründet. Der Sauerstoff macht das lösliche gelbe Ion wieder zum festen grünen Stoff in der Faser. Ohne diesen Schritt würde das Ion ausgewaschen.\n- **Rechnung:** Es bleiben 7 mg (78 %) bzw. 13 mg (68 %) im Tuch. Du hast außerdem erkannt, dass die Masse allein noch keine tiefere Farbe beweist. Das musst du am Tuch selbst prüfen.\n- **Küpen- und Direktfärbung:** Du hast beide richtig unterschieden. Bei der Küpenfärbung wird der Farbstoff chemisch umgewandelt. Bei der Direktfärbung bleibt er unverändert und haftet nur an der Faser.\n\nAls Nächstes steht der Test „Die blassen Bänder“ an. Er ist wie eine schriftliche Prüfung aufgebaut. Du bekommst alle Teile auf einmal, arbeitest allein und gibst alles zusammen ab. Vorher gibt es keine Hinweise.\n\nPasst es dir, direkt weiterzumachen, oder möchtest du vorher noch etwas zur Küpenfärbung fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "63e0d92b-d86a-53c2-aa0a-bc985fc85174",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "63e0d92b-d86a-53c2-aa0a-bc985fc85174",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9c12337e-9e47-5475-83a0-57fa10301748",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9c12337e-9e47-5475-83a0-57fa10301748",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.6,
+    "learner": 19.3
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dann starten wir jetzt. Das ist eine Prüfung mit insgesamt **12 Punkten**. Bearbeite alles allein und gib am Ende einmal alles zusammen ab. Vorher kann ich nichts prüfen, bestätigen oder kommentieren. Antworten kannst du schreiben oder sprechen.\n\n**Die blassen Bänder**\n\nEine Färberei testet den erfundenen violetten Küpenfarbstoff V an weißen Leinenbändern. Im Wasser bleibt V fest. Beim Ansetzen der Küpe gibt die Färberin ein Reduktionsmittel ins alkalische Bad. Jedes Molekül von V kann Elektronen aufnehmen. Dabei entsteht ein farbloses, gut lösliches Ion. Sauerstoff kann die Reaktion umkehren. Die Bänder nehmen nur die gelöste Form ins Faserinnere auf. Beim Spülen bleibt der feste Stoff fast vollständig in der Faser. Von der löslichen Form wird der größte Teil herausgespült, ein Rest bleibt zurück. Je mehr festes V im Band bleibt, desto kräftiger ist hier das Violett.\n\nIm Modell ist das Reduktionsmittel schon vor dem Eintauchen verbraucht. Außen haftet nach dem Abtropfen keine Badflüssigkeit mehr. Der gesamte Farbstoff in der Spülflüssigkeit stammt aus dem Inneren des Bandes. Sonst geht keiner verloren.\n\n**A · Die Bänder bleiben feucht.**\nBeim bisherigen Verfahren hängen die Bänder zwischen Färbebad und Spülbad an der Luft und trocknen dabei. Welche Rolle spielt der Sauerstoff allein? Plane auf dem Papier einen Vergleich mit gleichartigen Bändern aus derselben fertigen Küpe. Im Fachraum gibt es Kammern mit feuchter Luft und mit feuchtem, sauerstofffreiem Stickstoff. Beide Gase halten die Bänder gleich feucht. Stickstoff reagiert hier nicht. Auch die Spülflüssigkeit ist sauerstofffrei. Das Ion bleibt darin löslich. Lege fest, wann welches Band Sauerstoff bekommt und was du gleich hältst. Vergleiche die Farben vor dem Spülen und nach dem abschließenden Lüften. Wie verhinderst du unerwünschten Luftkontakt beim Herausnehmen und Spülen? Fange im Plan die Spülflüssigkeiten getrennt auf. Die Durchführung bleibt offen. Du darfst den Versuch nur im Fachraum unter Aufsicht machen.\n\nSag für beide Bänder begründet voraus, welche Farben du zu den beiden Zeitpunkten erwartest. Was erwartest du, wenn auch die Spülflüssigkeiten anschließend an die Luft kommen? Erkläre von der Vorbereitung der Küpe an, wer Elektronen abgibt, wer sie aufnimmt und wie sich die Löslichkeit ändert. Vergleiche dieses Küpenfärben mit einem Direktfärben. Was geschieht jeweils chemisch mit dem Farbstoff?\n\nBei zwei blassen Bändern aus einem anderen Durchgang ist jeweils etwas schiefgegangen. Einmal drang kurz vor dem Eintauchen Luft in die Küpe. Beim anderen Mal strömte zwischen Färben und Spülen das falsche Gas in die Kammer. Sonst lief alles wie beim gelungenen Vergleichsband. Die Tabelle zeigt erfundene Beispieldaten. Bei den Ionen ist angegeben, wie viel V aus ihnen entstehen kann.\n\n| Band | In der Faser direkt nach dem Färbebad | In der gesamten Spülflüssigkeit nach dem Spülen |\n| --- | --- | --- |\n| gelungener Vergleich | 18 mg | 1 mg |\n| X | 3,2 mg | 0,2 mg |\n| Y | 18 mg | 15 mg |\n\nWelcher Fehler gehört zu welchem Band? Begründe mit den Beispieldaten zum Vergleichsband und zu den beiden blassen Bändern. Berechne für alle Bänder die verbliebene Masse. Warum hätte die Farbstoffmasse im fertigen Band allein den Fehler nicht verraten?\n\n**B · Ein Muster im Gewebe.**\nIn einem weißen Gewebe wechseln sich glatte und gerippte Streifen ab. Die Fasern beider Streifen tragen viele zugängliche –OH-Gruppen. Die glatten Streifen haben keine geladenen Gruppen. An den Fasern der gerippten Streifen sitzen zusätzlich viele positiv geladene Gruppen. Möglichst nur diese Streifen sollen Farbe annehmen.\n\nBeide angebotenen Farbstoffe gelangen im Bad gleich gut an alle Fasern. D bildet kleine, negativ geladene Ionen. Sie haften an ungeladenen Stellen kaum. L hat lange, flache, ungeladene Moleküle mit vielen Sauerstoffatomen, die freie Elektronenpaare für Wasserstoffbrücken anbieten. Keiner der beiden Farbstoffe reagiert unter diesen Bedingungen mit den Fasern.\n\n„D hält auf den gerippten Streifen selbst nach mehreren Wäschen gut“, steht im erfundenen Versuchsbericht. „Das beweist eine Atombindung. L hat viele Stellen für Wasserstoffbrücken. Mit L müsste das Muster deshalb noch deutlicher werden.“\n\nWas stimmt an der Überlegung? Prüfe die Erklärung für den Waschbefund. Welchen Farbstoff wählst du für einen deutlichen Unterschied zwischen den Streifen? Begründe mit den Kräften an beiden Faserarten und erkläre, welche Rolle die flache Form von L spielt.\n\nWenn du nicht weiterkommst, kannst du abgeben, was du hast. Das wird dann so bewertet, wie es ist. Du kannst die Prüfung auch ohne Punktzahl verlassen. Sag mir einfach Bescheid, wenn du alles abgeben möchtest."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9c12337e-9e47-5475-83a0-57fa10301748",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.7,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Abgabe: Die blassen Bänder**\n\n**Teil A: Die Bänder bleiben feucht**\n\n**Plan (nur auf dem Papier, Durchführung nur im Fachraum unter Aufsicht):**\n- Ich nehme zwei gleichartige Bänder (gleiche Masse, gleiches Gewebe) aus derselben fertigen Küpe. Beide kommen gleich lang und bei gleicher Temperatur ins Färbebad.\n- Band 1 (mit Sauerstoff): Nach dem Färbebad kommt es für eine feste Zeit t (z. B. 10 min) in die Kammer mit feuchter Luft.\n- Band 2 (ohne Sauerstoff): Nach dem Färbebad kommt es für dieselbe Zeit t in die Kammer mit feuchtem Stickstoff.\n- Beide Bänder werden danach gleich lang und in gleichen Mengen sauerstofffreier Spülflüssigkeit gespült.\n- Zum Schluss lüfte ich beide gleich lang.\n- Nur der Sauerstoff in der Kammer ändert sich. Gleich bleiben Küpe, Bandmasse, Tauchzeit, Temperatur, Feuchte, Zeit t, Spülmenge und Spülzeit, Lüftungszeit und Beleuchtung beim Vergleich.\n- Ich beurteile die Farbe zu zwei Zeitpunkten: direkt nach der Kammer (vor dem Spülen) und nach dem Spülen und abschließenden Lüften. Dazu mache ich Fotos bei gleichem Licht.\n- Die beiden Spülflüssigkeiten fange ich getrennt auf, beschrifte sie und lasse sie anschließend an die Luft.\n- Luftkontakt vermeide ich so: Küpe, Spülbäder und Kammern werden vorher mit Stickstoff gespült. Herausnehmen, Überführen und Spülen laufen in einer geschlossenen Stickstoffkammer, z. B. mit Handschuheingriff oder Schleuse. Die Bänder werden mit der Pinzette in Gefäßen mit Stickstoffüberlagerung bewegt, ohne offene Luftstrecke. Nur Band 1 bekommt in seiner Kammer Luft.\n- Wiederholung mit mehreren Bändern pro Ansatz, weil eine Messung nicht reicht.\n\n**Vorhersage:**\n\n| Zeitpunkt | Band 1 (Luft) | Band 2 (Stickstoff) |\n| --- | --- | --- |\n| vor dem Spülen | violett | farblos |\n| nach Spülen und Lüften | kräftig violett | nur blass violett |\n\n- Band 1: In Luft nimmt O₂ die Elektronen vom farblosen Ion auf. Es entsteht festes violettes V in der Faser. Beim Spülen bleibt es dort, nur 1 mg geht verloren.\n- Band 2: Ohne O₂ bleibt das Ion farblos und löslich. Beim Spülen geht der größte Teil heraus, ein Rest bleibt. Erst beim abschließenden Lüften wird dieser Rest zu V. Das Band ist deshalb nur blass.\n- Spülflüssigkeit von Band 1: fast farblos, an der Luft nur eine Spur Violett.\n- Spülflüssigkeit von Band 2: farblos, enthält viel Ion. An der Luft wird sie violett und trübe, weil festes V ausfällt.\n\n**Redox von der Küpe an:**\n- Das Reduktionsmittel gibt Elektronen ab und wird oxidiert.\n- V nimmt Elektronen auf und wird reduziert. Es entsteht ein farbloses Ion, das geladen ist und mit Wasser wechselwirkt. Damit wird V löslich und gelangt in die Faser.\n- Bei der Oxidation gibt das Ion die Elektronen an O₂ ab (O₂ wird reduziert). Es entsteht wieder ungeladenes, festes V, das unlöslich ist und in der Faser bleibt.\n\n**Vergleich mit dem Direktfärben:** Beim Küpenfärben wird der Farbstoff chemisch verändert (Reduktion, dann Oxidation), und die Löslichkeit wechselt. Beim Direktfärben bleibt der Farbstoff unverändert und haftet nur durch zwischenmolekulare Kräfte an der Faser. Es gibt keine Redoxreaktion.\n\n**Zuordnung der Fehler:**\n\n| Band | bleibt im Band | Verlustanteil |\n| --- | --- | --- |\n| Vergleich | 18 − 1 = 17 mg | 1/18 ≈ 5,6 % |\n| X | 3,2 − 0,2 = 3,0 mg | 0,2/3,2 ≈ 6 % |\n| Y | 18 − 15 = 3 mg | 15/18 ≈ 83 % |\n\nProbe: 17 + 1 = 18, 3,0 + 0,2 = 3,2 und 3 + 15 = 18. Das stimmt.\n\n- **X: Luft drang in die Küpe.** Ein Teil des Ions wurde schon vor dem Eintauchen zu festem V oxidiert. Die Bänder nehmen aber nur die gelöste Form auf. Deshalb gelangen nur 3,2 mg statt 18 mg in die Faser. Danach lief alles normal. Der Verlustanteil von etwa 6 % ist fast wie beim Vergleich (5,6 %).\n- **Y: Falsches Gas, kein Sauerstoff zwischen Färben und Spülen.** Die Aufnahme ist normal (18 mg). Aber das Ion wurde nicht zu festem V oxidiert, deshalb wurden 15 mg ausgespült. Das ist etwa 83 % Verlust statt 6 %.\n\nBeide Bänder behalten am Ende etwa 3 mg und wären gleich blass. Die Masse im fertigen Band allein verrät den Fehler daher nicht. Erst die Aufnahme direkt nach dem Färbebad und die Masse in der Spülflüssigkeit zeigen die Ursache.\n\n**Teil B: Ein Muster im Gewebe**\n\n**Was stimmt:** Dass D auf den gerippten Streifen nach mehreren Wäschen gut hält, ist plausibel. Die negativen D-Ionen werden von den positiv geladenen Gruppen stark angezogen (Ion-Ion-Anziehung). Auf den glatten Streifen gibt es keine Ladungen, dort haftet D kaum.\n\n**Was nicht stimmt:**\n1. Der Waschbefund beweist keine Atombindung. Laut Aufgabe reagiert keiner der Farbstoffe mit den Fasern. Die gute Haftung erklärt die elektrostatische Anziehung zwischen entgegengesetzten Ladungen, und die ist stark. Das ist keine Atombindung.\n2. Die Folgerung zu L ist falsch. L haftet über Wasserstoffbrücken an den –OH-Gruppen, und diese tragen beide Streifenarten. L haftet also überall ähnlich. Das Muster würde nicht deutlicher, sondern eher verschwinden.\n\n**Meine Wahl: D.** Auf den gerippten Streifen wirkt die starke Ion-Ion-Anziehung, auf den glatten Streifen haftet D kaum. So entsteht ein deutlicher Unterschied zwischen den Streifen.\n\n**Rolle der flachen Form von L:** Die flachen, langen Moleküle legen sich eng an die Cellulosefasern. Dadurch haben sie viel Kontaktfläche, und viele Wasserstoffbrücken und Van-der-Waals-Kräfte addieren sich. L haftet also insgesamt gut. Das gilt aber für beide Faserarten gleich, deshalb erhöht die flache Form die Haftung, aber nicht den Unterschied zwischen den Streifen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast in der Prüfung „Die blassen Bänder“ **12 von 12 Punkten** erreicht und damit bestanden. Das Ergebnis ist gespeichert, das Lernziel gilt als gemeistert.\n\n**Teil A, Versuchsplan (3/3):** Du lässt nur den Sauerstoffkontakt variieren. Feuchte, Zeit, Temperatur und Spülmenge hältst du gleich. Du spülst unter Sauerstoffausschluss und lüftest danach beide Bänder. Die Spülflüssigkeiten fängst du getrennt auf. Dazu hast du erwartet, dass die Flüssigkeit des Stickstoffbandes an der Luft mehr violetten Feststoff bildet. Das ist auch in der Musterlösung das entscheidende Detail.\n\n**Teil A, Redox und Direktfärben (3/3):** Du hast die Elektronenübergänge von der Küpe an richtig beschrieben. Das Reduktionsmittel gibt Elektronen ab. V nimmt sie auf und wird zum löslichen Ion. Sauerstoff nimmt sie wieder auf, sodass festes V in der Faser entsteht. Deine Farbvorhersagen für beide Bänder stimmen mit der Musterlösung überein. Beim Direktfärben bleibt der Farbstoff chemisch unverändert.\n\n**Teil A, Fehlerzuordnung (3/3):** Du hast beide Bänder richtig zugeordnet. Bei X drang Luft in die Küpe, denn schon die Aufnahme war mit 3,2 mg niedrig. Bei Y fehlte der Sauerstoff vor dem Spülen, denn 15 mg wurden ausgespült. Deine Restmassen von 17, 3 und 3 mg stimmen. Du hast auch erklärt, warum die Endmasse allein X und Y nicht unterscheidet.\n\n**Teil B, Muster im Gewebe (3/3):** Du hast D gewählt. Die Haftung erklärst du mit der Ionenanziehung zu den positiven Gruppen, nicht mit einer Atombindung. L haftet über Wasserstoffbrücken und Van-der-Waals-Kräfte auf beiden Streifen. Die flache Form von L vergrößert die Kontaktfläche. Das erhöht die Haftung, aber nicht den Unterschied zwischen den Streifen.\n\nAls Nächstes folgt die Übung „Übung: Küpenfärbung und Direktfarbstoff“. Dort geht es um die tatsächliche Durchführung im Fachraum unter Aufsicht, mit eigenem Protokoll und eigenen Beobachtungen. Eine Planung auf dem Papier reicht dafür nicht. Sie ist mit 12 Punkten bewertet und für heute vermutlich nicht machbar, wenn du gerade nicht im Fachraum bist.\n\nMöchtest du direkt dorthin weitergehen, oder hast du vorher noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "9c12337e-9e47-5475-83a0-57fa10301748"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "9c12337e-9e47-5475-83a0-57fa10301748",
+      "expectedStateVersion": 11,
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "9c12337e-9e47-5475-83a0-57fa10301748",
+      "savedMastery": 1,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "60d99973-5e2e-506d-8dd9-ef710daad2ab",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "60d99973-5e2e-506d-8dd9-ef710daad2ab",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 23,
+    "learner": 36.5
+   }
+  }
+ ]
+}

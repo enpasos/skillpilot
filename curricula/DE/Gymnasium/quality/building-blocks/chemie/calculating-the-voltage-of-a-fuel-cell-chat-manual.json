@@ -1,0 +1,876 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "90eb8630-dd6c-54c7-8627-d94a8e5f4af7",
+ "label": "calculating-the-voltage-of-a-fuel-cell",
+ "title": "Die Spannung einer Brennstoffzelle berechnen",
+ "taskId": "4dafd8f0-bffb-59cf-b73a-416927ccfdd9",
+ "contentSha256": "sha256:4269bc7a5d925c9209c115a61d1686fbe5bf9bc6fef02e0b22913bb07d40fc70",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "assessment calculating-the-voltage-of-a-fuel-cell: 2 learner message(s) before the hand-in",
+  "pause Die Spannung einer Brennstoffzelle berechnen: it fell at the closing task, because the goal was stored before the pause could fall"
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c50a80e6a9f35ca29e5e25667070f50f9c06ff02",
+  "backendBuild": "c50a80e6a9f35ca29e5e25667070f50f9c06ff02",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:ee1ca12844737799bbdd18ba7c564ef88eba575d1c5f7a7edb1d3bdc53234e37"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:e3a3c1dbcc209d067a80d5d73aab82b8440055f3573b737c3303ffe7a975e01f",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b0faec72df4d30711c9a04c3055946d354f0804883618df5faafa269c5d52c1d",
+    "scripts/config/claude-plugin-e2e.json": "sha256:b35c2bc41c76ef8b8c8cf26c8c97e66fea5d03286e0a82a679e49019e2e06284",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:c6dcaa0a2211634eef56adbf8dd06768937e910d5a0e5e148f5aac04f162dd4a"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-06b7f88b",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "calculating-the-voltage-of-a-fuel-cell"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 9,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-w3-calculating-the-voltage-of-a-fuel-cell/manual/walk-manual-transcript-9.json",
+   "finalSha256": "sha256:bf6c7a851495932b0caf8f5ce5420901a19af0ebd6a7382469986a33b2642dbe",
+   "sha256": "sha256:c990e7b89ddeceeda9101c1021b0473a913608c9bcbb6645f6384cbfbd6ae9bb",
+   "bytes": 39200,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 42,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "a3386a86-f1ee-55b8-bcd5-03bfb1f9d987",
+   "chosenBy": "learner by a plain request to continue",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "a3386a86-f1ee-55b8-bcd5-03bfb1f9d987",
+     "completed": true,
+     "turn": 1,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 3,
+   "conversation": 1,
+   "stoppedAtGoalId": "4dafd8f0-bffb-59cf-b73a-416927ccfdd9",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 4,
+   "newLearningSession": true,
+   "resumedAtGoalId": "4dafd8f0-bffb-59cf-b73a-416927ccfdd9",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "4dafd8f0-bffb-59cf-b73a-416927ccfdd9",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:6055ebabf81c3f3243ac9c259c95d8e1c9f4cf98780477d070b9a51f0bb9df03",
+    "rubricRevision": "sha256:ac1b6f8228ca38dd9ed044c920bf53a57bb9ae84266efed3c64dcbb53bb6d521",
+    "fingerprint": "sha256:3a143b2f8eeee5b927b54bc8b2d98a54a7ee1ec5006938072d627bb7ab0e1489",
+    "passedAt": "2026-12-25T00:06:01.244076Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 2,
+   "taskCoverage": 0.98,
+   "handedInTurn": 5,
+   "evaluatedInTurn": 5,
+   "learnerMessagesBeforeHandIn": 2,
+   "savedInTurn": 5,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 5,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:6055ebabf81c3f3243ac9c259c95d8e1c9f4cf98780477d070b9a51f0bb9df03",
+    "rubricRevision": "sha256:ac1b6f8228ca38dd9ed044c920bf53a57bb9ae84266efed3c64dcbb53bb6d521",
+    "fingerprint": "sha256:3a143b2f8eeee5b927b54bc8b2d98a54a7ee1ec5006938072d627bb7ab0e1489",
+    "passedAt": "2026-12-25T00:06:01.244076Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "0fb337de-b63b-5345-b5d6-57eee3921dc9",
+   "toTitle": "Galvanische Zellen mit Le Chatelier optimieren",
+   "to": {
+    "outside": true
+   },
+   "turn": 8,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "a3386a86-f1ee-55b8-bcd5-03bfb1f9d987",
+   "preparedStart": true,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 2,
+   "goalId": "4dafd8f0-bffb-59cf-b73a-416927ccfdd9",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 8,
+   "goalId": "0fb337de-b63b-5345-b5d6-57eee3921dc9",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 5,
+   "offeredWithoutBackendChoice": true,
+   "askedByLearner": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T00:03:51.550Z",
+   "endedAt": "2026-12-25T00:05:09.780Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-25T00:05:11.219Z",
+   "endedAt": "2026-12-25T00:06:56.803Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "a3386a86-f1ee-55b8-bcd5-03bfb1f9d987": "Nernst in Brennstoffzellen",
+  "4dafd8f0-bffb-59cf-b73a-416927ccfdd9": "Der fehlende Druckwert",
+  "0fb337de-b63b-5345-b5d6-57eee3921dc9": "Galvanische Zellen mit Le Chatelier optimieren",
+  "7b39fa19-fec3-575e-9324-a3226b703358": "Leerlaufspannungen galvanischer Zellen experimentell ermitteln"
+ },
+ "cost": {
+  "coachUsd": 0.7739,
+  "learnerUsd": 0.1673,
+  "totalUsd": 0.9412
+ },
+ "startedAt": "2026-12-25T00:03:51.550Z",
+ "finishedAt": "2026-12-25T00:06:56.803Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Es gibt genau ein startbares Ziel; ich aktiviere es.",
+    "Dein aktives Lernziel: Nernst in Brennstoffzellen\n\n**Die Ausgangsfrage:** Das Notstromgerät einer Berghütte läuft mit Wasserstoff und Luft und wird dabei warm. Kann die Zelle dann eine höhere Spannung liefern?\n\n**Die Idee in Kürze:** Im verlustfreien Modell ist die Leerlaufspannung die höchstmögliche Spannung. Sie heißt reversible Spannung U. Für 2 H₂ + O₂ → 2 H₂O(l) werden 4 Elektronen übertragen. Die Nernst-Gleichung lautet:\n\nU = U⁰ + (R·T)/(4F) · ln( a(H₂)² · a(O₂) )\n\n- T ist die Temperatur in Kelvin, also °C + 273,15.\n- Die Aktivität eines Gases ist sein Partialdruck geteilt durch 1 bar. Flüssiges Wasser hat die Aktivität 1.\n- Ist a < 1, ist ln a negativ. Dann liegt U unter U⁰.\n\n**Ein Beispiel:** Bei 80 °C ist U⁰ ≈ 1,18 V. Wir nehmen Luft mit a(O₂) = 0,21 und a(H₂) = 1:\n\nU = 1,18 V + (8,314·353,15)/(4·96 485) V · ln(0,21) ≈ 1,168 V\n\nMit Luft statt reinem Sauerstoff fehlen also rund 12 mV.\n\n**Jetzt bist du dran.** Das ist eine Aufgabe von der Übungsseite (Prüfstand):\n\nEin Prüfstand zeigt für eine Wasserstoff-Sauerstoff-Zelle die reversible Spannung und die Betriebsspannung an. Es entsteht flüssiges Wasser. Rechne bei 60 °C mit U⁰ = 1,200 V, R = 8,314 J/(mol·K) und F = 96 485 C/mol.\n\n1. An der Kathode entfallen 20 % des Gesamtdrucks von 1,60 bar auf Sauerstoff. Der Rest reagiert nicht. Auf der anderen Seite hat Wasserstoff 1,60 bar. Welche reversible Spannung zeigt das Gerät? **Begründe schon vor der Rechnung, auf welcher Seite von U⁰ sie liegt.**\n2. Nur der Wasserstoffdruck wird verändert. Eine Anzeige liegt jetzt 5,0 mV unter der Standardspannung, die andere zeigt 0,684 V. Welcher Wasserstoffdruck wurde eingestellt? Begründe, welche Anzeige du wählst, und prüfe den Druck durch Einsetzen.\n3. Wie viel Spannung geht bei dieser Einstellung im Betrieb gegenüber dem reversiblen Wert verloren? Begründe, ob du allein aus dem Betriebswert auf den Wasserstoffdruck schließen könntest.\n\nWenn dir etwas unklar ist, frag einfach nach. Sonst schick mir deinen Ansatz und deine Ergebnisse."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "a3386a86-f1ee-55b8-bcd5-03bfb1f9d987"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "a3386a86-f1ee-55b8-bcd5-03bfb1f9d987"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "a3386a86-f1ee-55b8-bcd5-03bfb1f9d987",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 10
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a3386a86-f1ee-55b8-bcd5-03bfb1f9d987",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "a3386a86-f1ee-55b8-bcd5-03bfb1f9d987",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a3386a86-f1ee-55b8-bcd5-03bfb1f9d987",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 29.3
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Vorab:** T = 60 + 273,15 = 333,15 K\nRT/(4F) = 8,314 · 333,15 / (4 · 96 485) V = 2769,8 / 385 940 V ≈ 7,177 mV = 0,007177 V\n\n**Zu 1:**\nAktivitäten: a(O₂) = 0,20 · 1,60 bar / 1 bar = 0,32, a(H₂) = 1,60.\nBegründung vorher: Das Argument a(H₂)² · a(O₂) = 1,6² · 0,32 = 0,8192 ist kleiner als 1. Dann ist ln negativ, und U liegt unter U⁰ = 1,200 V.\nRechnung: ln(0,8192) = 2 · ln 1,6 + ln 0,32 = 0,9400 − 1,1394 = −0,1994\nU = 1,200 V + 0,007177 V · (−0,1994) = 1,200 V − 0,00143 V ≈ **1,1986 V**\nDas passt zur Vorhersage, denn der Wert liegt knapp unter 1,200 V.\n\n**Zu 2:**\nDie Anzeige \"5,0 mV unter der Standardspannung\" ist die reversible Spannung: U = 1,200 V − 0,005 V = 1,195 V.\nDie Anzeige 0,684 V ist die Betriebsspannung. Als reversible Spannung wäre sie unmöglich, denn dafür bräuchte man ln(…) = (0,684 − 1,200)/0,007177 ≈ −72. Das wäre ein absurd kleiner Druck. Außerdem ist die Betriebsspannung wegen der Verluste immer niedriger als die reversible.\nRechnung: Der Sauerstoff bleibt bei a(O₂) = 0,32.\nln(a(H₂)² · 0,32) = −0,005 / 0,007177 = −0,6967\na(H₂)² · 0,32 = e^(−0,6967) ≈ 0,498\na(H₂)² = 0,498 / 0,32 ≈ 1,557, also a(H₂) ≈ 1,248\nDer Wasserstoffdruck beträgt **p(H₂) ≈ 1,25 bar**.\nProbe: 1,25² · 0,32 = 0,5000 und ln 0,5 = −0,6931\nU = 1,200 V + 0,007177 V · (−0,6931) = 1,200 V − 0,004975 V ≈ 1,1950 V. Das sind 5,0 mV unter U⁰. ✔\n\n**Zu 3:**\nVerlust = U_rev − U_Betrieb = 1,195 V − 0,684 V ≈ **0,511 V**\nAllein aus dem Betriebswert 0,684 V kann ich den Wasserstoffdruck nicht bestimmen. Die Betriebsspannung ist U_rev minus Verluste, und die Verluste kenne ich nicht. Sie hängen unter anderem von Stromstärke, Überspannungen und Widerständen ab. Ein Wert mit zwei Unbekannten (Druck und Verlust) reicht nicht aus. Den Druck kann ich nur über die reversible Spannung berechnen.",
+   "coach": [
+    "Sehr sauber gerechnet. Ich habe deine Ergebnisse nachgerechnet, und sie stimmen.\n\n- **Aufgabe 1:** Du hast vor der Rechnung begründet, dass das Argument a(H₂)²·a(O₂) = 0,8192 kleiner als 1 ist. Deshalb ist ln negativ und U liegt unter U⁰. Mit U ≈ 1,1986 V hast du das bestätigt.\n- **Aufgabe 2:** Du hast die richtige Anzeige gewählt. 0,684 V kann keine reversible Spannung sein, weil dafür ein absurd kleiner Druck nötig wäre und weil die Betriebsspannung immer unter dem reversiblen Wert liegt. Mit p(H₂) ≈ 1,25 bar und der Probe durch Einsetzen war das konsequent.\n- **Aufgabe 3:** Der Verlust von rund 0,511 V stimmt. Du hast auch richtig erkannt, dass der Betriebswert allein zwei Unbekannte enthält, den Druck und die Verluste.\n\nNach meiner Einschätzung hast du **dieses Lernziel** damit gemeistert, und es ist gespeichert.\n\nAls Nächstes kommt die Prüfung „Der fehlende Druckwert“. Dort berechnest du reversible Spannungen bei zwei Temperaturen, erschließt einen fehlenden Partialdruck und prüfst die Wahl der Elektronenzahl. Passt es für dich, damit weiterzumachen, oder möchtest du vorher noch etwas zum Thema fragen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "a3386a86-f1ee-55b8-bcd5-03bfb1f9d987",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "a3386a86-f1ee-55b8-bcd5-03bfb1f9d987",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "4dafd8f0-bffb-59cf-b73a-416927ccfdd9"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.5,
+    "learner": 15.8
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Der fehlende Druckwert\n\nDas ist eine Prüfung. Du bearbeitest sie allein und gibst alles auf einmal ab. Vor der Abgabe kann ich keinen Teil prüfen, bestätigen oder kommentieren, und ich gebe keine Hinweise. Die Höchstpunktzahl ist **12 Punkte**. Zeig bitte deinen Rechenweg.\n\n---\n\nIn einem Lernprogramm kannst du die Gaszufuhr einer Brennstoffzelle regeln. Die Zelle und ihre Daten sind erfunden. Die Buchstaben X und Y stehen für zwei gedachte Elemente. Die Gase gelangen getrennt an die Elektroden. Jedes Molekül des Brennstoffs Y₂ gibt zwei Elektronen ab. Das Produkt ist eine reine Flüssigkeit mit der Aktivität eins.\n\nX₂(g) + 3 Y₂(g) → 2 XY₃(l)\n\nFür die reversible Spannung gilt U = U⁰ + (RT)/(zF) · ln P. Dabei ist z die Zahl der übertragenen Elektronen für die Gleichung, wie sie dasteht. Für P multiplizierst du die Aktivitäten der beiden Gase. Die Zahlen vor den Gasen in der Gleichung sind die Hochzahlen der Aktivitäten.\n\nRechne mit idealen Gasen, R = 8,314 J/(mol·K) und F = 96 485 C/mol. Gib die Endergebnisse für Spannungen auf 0,1 mV genau an. Rechne ohne Zwischenrundung weiter.\n\n**A · Beim Aufwärmen**\n\nAuf der einen Seite entfallen 16 % des Gesamtdrucks von 2,50 bar auf X₂. Der Rest reagiert nicht. Auf der anderen Seite beträgt der Partialdruck von Y₂ zunächst 1,50 bar. Die Tabelle gilt für diese Drücke. Die letzte Spalte zeigt die Spannung, während die Zelle Strom liefert.\n\n| Temperatur | U⁰ | Spannung im Betrieb |\n| --- | --- | --- |\n| 42 °C | 940 mV | 762 mV |\n| 72 °C | 932 mV | 790 mV |\n\n1. Welche Spannung kann die kühlere Zelle höchstens liefern? Entwickle den Rechenansatz aus der Reaktionsgleichung. Zeige dabei, wie du die Elektronenzahl und die Aktivitäten bestimmst. Erkläre am Vorzeichen des Logarithmus, ob der Wert über oder unter der Standardspannung liegt.\n2. Wie lässt sich der Anstieg in der letzten Spalte mit der Nernst-Gleichung vereinbaren? Berechne dazu die reversible Spannung der wärmeren Zelle und vergleiche die Spannungsverluste. Berechne dafür bei beiden Temperaturen den Abstand zwischen der Spannung im Betrieb und der jeweiligen Höchstspannung. Gib auch an, um wie viel sich die Höchstspannung ändert.\n3. In einem dritten Durchgang bleibt die Zelle warm. Nur der Brennstoffdruck wird geändert. Jetzt ist die reversible Spannung genauso hoch wie im kühleren Durchgang. Welcher Partialdruck fehlt im Protokoll? Leite ihn aus der Bedingung für die Spannung her und prüfe dein Ergebnis durch Einsetzen.\n\n**B · Zwei Einstellungen im Programm**\n\nBei 72 °C setzt eine Schülerin im Modell a(X₂) = 0,125 und a(Y₂) = 2. Sie schreibt: „Wenn ich die Reaktionsgleichung halbiere, halbiert sich die Elektronenzahl. Die Hochzahlen im Logarithmus lasse ich stehen. Ich bekomme ja trotzdem dieselbe Spannung.\"\n\n1. Vergleiche die Spannung nach dem Ansatz der Schülerin mit der Spannung für die ursprüngliche Gleichung.\n2. Ändere dann nur a(X₂) auf 0,250 und wiederhole den Vergleich.\n3. Was zeigen die Rechnungen über ihre Beobachtung und ihren Schluss?\n4. Wie müsste der Ausdruck im Logarithmus für die halbierte Gleichung lauten?\n\n---\n\nSchick mir deine vollständige Lösung, wenn du fertig bist. Falls du nicht weiterkommst, kannst du auch abgeben, was du hast. Das wird dann so bewertet, wie es ist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "4dafd8f0-bffb-59cf-b73a-416927ccfdd9",
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 12
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4dafd8f0-bffb-59cf-b73a-416927ccfdd9",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4dafd8f0-bffb-59cf-b73a-416927ccfdd9",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.2,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Kein Problem. Das Lernziel „Nernst in Brennstoffzellen\" ist gemeistert und gespeichert. Die Prüfung „Der fehlende Druckwert\" hast du noch nicht abgegeben. Du kannst sie ein anderes Mal in Ruhe versuchen. Bis dahin!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4dafd8f0-bffb-59cf-b73a-416927ccfdd9",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.3
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: **Der fehlende Druckwert**. Das ist eine Prüfungsaufgabe. Bearbeite sie allein und gib am Ende alles auf einmal ab. Vorher prüfe ich keine Teile und gebe keine Hinweise. Maximal sind **12 Punkte** erreichbar.\n\n---\n\nIn einem Lernprogramm kannst du die Gaszufuhr einer Brennstoffzelle regeln. Die Zelle und ihre Daten sind erfunden. Die Buchstaben X und Y stehen für zwei gedachte Elemente. Die Gase gelangen getrennt an die Elektroden. Jedes Molekül des Brennstoffs Y₂ gibt zwei Elektronen ab. Das Produkt ist eine reine Flüssigkeit mit der Aktivität eins.\n\n\\[\n\\mathrm{X_2(g)+3\\,Y_2(g)\\rightarrow 2\\,XY_3(l)}\n\\]\n\nFür die reversible Spannung gilt \\(U=U^0+\\frac{RT}{zF}\\ln P\\). Dabei ist \\(z\\) die Zahl der übertragenen Elektronen für die Gleichung, wie sie dasteht. Für \\(P\\) multiplizierst du die Aktivitäten der beiden Gase. Die Zahlen vor den Gasen in der Gleichung sind die Hochzahlen der Aktivitäten.\n\nRechne mit idealen Gasen, \\(R=8{,}314\\,\\mathrm{J/(mol\\,K)}\\) und \\(F=96\\,485\\,\\mathrm{C/mol}\\). Gib die Endergebnisse für Spannungen auf \\(0{,}1\\,\\mathrm{mV}\\) genau an. Rechne ohne Zwischenrundung weiter.\n\n**A · Beim Aufwärmen**\n\nAuf der einen Seite entfallen \\(16\\,\\%\\) des Gesamtdrucks von \\(2{,}50\\,\\mathrm{bar}\\) auf X₂. Der Rest reagiert nicht. Auf der anderen Seite beträgt der Partialdruck von Y₂ zunächst \\(1{,}50\\,\\mathrm{bar}\\). Die Tabelle gilt für diese Drücke. Die letzte Spalte zeigt die Spannung, während die Zelle Strom liefert.\n\n| Temperatur | \\(U^0\\) | Spannung im Betrieb |\n| --- | --- | --- |\n| \\(42\\,\\mathrm{^\\circ C}\\) | \\(940\\,\\mathrm{mV}\\) | \\(762\\,\\mathrm{mV}\\) |\n| \\(72\\,\\mathrm{^\\circ C}\\) | \\(932\\,\\mathrm{mV}\\) | \\(790\\,\\mathrm{mV}\\) |\n\n1. Welche Spannung kann die kühlere Zelle höchstens liefern? Entwickle den Rechenansatz aus der Reaktionsgleichung. Zeige dabei, wie du die Elektronenzahl und die Aktivitäten bestimmst. Erkläre am Vorzeichen des Logarithmus, ob der Wert über oder unter der Standardspannung liegt.\n2. Wie lässt sich der Anstieg in der letzten Spalte mit der Nernst-Gleichung vereinbaren? Berechne dazu die reversible Spannung der wärmeren Zelle und vergleiche die Spannungsverluste. Berechne dafür bei beiden Temperaturen den Abstand zwischen der Spannung im Betrieb und der jeweiligen Höchstspannung. Gib auch an, um wie viel sich die Höchstspannung ändert.\n3. In einem dritten Durchgang bleibt die Zelle warm. Nur der Brennstoffdruck wird geändert. Jetzt ist die reversible Spannung genauso hoch wie im kühleren Durchgang. Welcher Partialdruck fehlt im Protokoll? Leite ihn aus der Bedingung für die Spannung her und prüfe dein Ergebnis durch Einsetzen.\n\n**B · Zwei Einstellungen im Programm**\n\nBei \\(72\\,\\mathrm{^\\circ C}\\) setzt eine Schülerin im Modell \\(a(\\mathrm{X_2})=0{,}125\\) und \\(a(\\mathrm{Y_2})=2\\). Sie schreibt:\n\n> „Wenn ich die Reaktionsgleichung halbiere, halbiert sich die Elektronenzahl. Die Hochzahlen im Logarithmus lasse ich stehen. Ich bekomme ja trotzdem dieselbe Spannung.“\n\n1. Vergleiche die Spannung nach dem Ansatz der Schülerin mit der Spannung für die ursprüngliche Gleichung.\n2. Ändere dann nur \\(a(\\mathrm{X_2})\\) auf \\(0{,}250\\) und wiederhole den Vergleich.\n3. Was zeigen die Rechnungen über ihre Beobachtung und ihren Schluss? Wie müsste der Ausdruck im Logarithmus für die halbierte Gleichung lauten?\n\n---\n\nAuf die Aufgabe a(Y₂)-Teile mit Zeichnungen kommt es nicht an. Du kannst schriftlich antworten, auch mit einem Foto deiner Rechnung. Schick mir deine Lösung gesammelt, wenn du fertig bist. Wenn du nicht weiterkommst, kannst du abgeben, was du hast. Das wird dann so bewertet, wie es ist."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4dafd8f0-bffb-59cf-b73a-416927ccfdd9",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4dafd8f0-bffb-59cf-b73a-416927ccfdd9",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.6
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Abgabe: Der fehlende Druckwert**\n\n**A1: Höchstspannung bei 42 °C**\n- Elektronenzahl: Jedes Y₂ gibt 2 e⁻ ab, und die Gleichung enthält 3 Y₂. Also gilt z = 3 · 2 = 6.\n- Aktivitäten (ideale Gase, p° = 1 bar): p(X₂) = 0,16 · 2,50 bar = 0,400 bar, also a(X₂) = 0,400. Außerdem ist a(Y₂) = 1,50. XY₃(l) hat a = 1 und taucht nicht auf.\n- Ansatz: P = a(X₂) · a(Y₂)³ = 0,400 · 1,50³ = 0,400 · 3,375 = 1,35\n- ln 1,35 = 0,30010\n- T = 315,15 K: RT/zF = 8,314 · 315,15 / (6 · 96485) = 4,5260 mV\n- U = 940 mV + 4,5260 mV · 0,30010 = 940 + 1,358 = **941,4 mV**\n- Vorzeichen: P > 1, also ln P > 0. Der Korrekturterm ist positiv, und U liegt über U⁰.\n\n**A2: Warme Zelle und Verluste**\n- T = 345,15 K: RT/zF = 8,314 · 345,15 / 578910 = 4,9569 mV\n- U_rev = 932 + 4,9569 · 0,30010 = 932 + 1,488 = **933,5 mV**\n- Die Höchstspannung ändert sich um 933,488 − 941,358 = **−7,9 mV**. Sie sinkt, weil U⁰ um 8 mV sinkt und der ln-Term nur um 0,13 mV steigt.\n- Verlust bei 42 °C: 941,358 − 762 = **179,4 mV**\n- Verlust bei 72 °C: 933,488 − 790 = **143,5 mV**\n- Die Verluste sinken um 35,9 mV.\n- Die Betriebsspannung steigt um 790 − 762 = 28 mV. Das passt: 35,87 − 7,87 = 28.\n- Das ist kein Widerspruch zur Nernst-Gleichung. Die reversible Spannung sinkt leicht, aber die Verluste (Überspannungen) sinken deutlich stärker.\n\n**A3: Fehlender Partialdruck**\n- Bedingung bei 72 °C: 932 + 4,9569 · ln P₃ = 941,358\n- ln P₃ = 9,3583 / 4,9569 = 1,8879, also P₃ = 6,606\n- Nur der Brennstoff Y₂ wird geändert, also bleibt a(X₂) = 0,400.\n- a(Y₂)³ = 6,606 / 0,400 = 16,51, also a(Y₂) = 2,547\n- **p(Y₂) ≈ 2,55 bar**\n- Probe: P = 0,400 · 2,547³ = 0,400 · 16,52 = 6,61. ln 6,61 = 1,888, und U = 932 + 4,9569 · 1,888 = 941,36 mV ✓\n\n**B1: a(X₂) = 0,125, a(Y₂) = 2, bei 72 °C**\n- Ursprüngliche Gleichung: P = 0,125 · 2³ = 1, ln P = 0, also U = 932,0 mV.\n- Schülerin: z = 3, Hochzahlen bleiben, also P = 1 und ln P = 0. Auch hier ist U = 932,0 mV.\n- Beide Spannungen sind gleich.\n\n**B2: a(X₂) = 0,250**\n- P = 0,25 · 8 = 2, ln 2 = 0,6931\n- Original (z = 6): U = 932 + 4,9569 · 0,6931 = **935,4 mV**\n- Schülerin (z = 3): RT/3F = 9,9137 mV, also U = 932 + 9,9137 · 0,6931 = **938,9 mV**\n- Die Werte unterscheiden sich um 3,4 mV.\n\n**B3: Auswertung**\n- Ihre Beobachtung stimmt nur im Sonderfall P = 1, weil dort ln P = 0 ist. Der Schluss, dass die Spannung immer gleich bleibt, ist falsch. Der Vergleich ist dort nicht aussagekräftig, weil beide Rechnungen unabhängig von z denselben Wert U⁰ liefern.\n- Die Spannung ist eine Eigenschaft der Zelle und darf nicht von der Schreibweise der Gleichung abhängen. Bei halbierter Gleichung (½ X₂ + 3/2 Y₂ → XY₃) gilt z = 3. Dann müssen auch die Hochzahlen halbiert werden:\n  P' = a(X₂)^½ · a(Y₂)^(3/2) = √P\n- Damit ist (RT/3F) · ln √P = (RT/6F) · ln P. Das ergibt wieder 935,4 mV. Kontrolle: 9,9137 · 0,3466 = 3,436 mV ✓\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 12 von 12 Punkten. Bestanden, und das Lernziel „Der fehlende Druckwert“ ist als gemeistert gespeichert.**\n\n**A1 (3/3):** Du hast z = 6 aus 3 · 2 e⁻ bestimmt und die Aktivitäten richtig aufgestellt (0,400 und 1,50). Mit T in Kelvin kommst du auf P = 1,35 und U ≈ 941,4 mV. Dass ln P > 0 die Spannung über U⁰ hebt, hast du richtig begründet.\n\n**A2 (3/3):** Du hast U_rev = 933,5 mV berechnet. Die Höchstspannung sinkt um 7,9 mV. Die Verluste sinken von 179,4 mV auf 143,5 mV. Damit erklärst du den Anstieg im Betrieb, und die Kontrollrechnung 35,9 − 7,9 = 28 mV passt dazu.\n\n**A3 (3/3):** Du bekommst P₃ ≈ 6,61 und p(Y₂) ≈ 2,55 bar. Die Probe durch Einsetzen hast du gemacht. Die Musterlösung nennt 2,547 bar, das passt zu deinem Wert.\n\n**B (3/3):** Bei P = 1 ist ln P = 0, deshalb ist der Fehler der Schülerin dort unsichtbar. Bei P = 2 ergeben sich 935,4 mV gegen 938,9 mV. Für z = 3 gehört √P in den Logarithmus, und deine Kontrollrechnung zeigt, dass dann wieder 935,4 mV herauskommen.\n\nDein Vorgehen war sauber: Elektronenzahl, Aktivitäten, Kelvin und Vorzeichen des Logarithmus hast du jeweils begründet. Bei den Rundungen weichst du nirgends von der Musterlösung ab.\n\nDer aktuelle Fokus enthält kein weiteres Lernziel mehr. Als Nächstes kann ich dir die Lernbereiche zeigen, aus denen du einen neuen Fokus wählen kannst. Oder hast du noch Fragen zur Aufgabe oder zur Lösung? Sag mir, was du möchtest."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "4dafd8f0-bffb-59cf-b73a-416927ccfdd9",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "4dafd8f0-bffb-59cf-b73a-416927ccfdd9",
+      "expectedStateVersion": 12,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "4dafd8f0-bffb-59cf-b73a-416927ccfdd9",
+      "savedMastery": 1,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.6,
+    "learner": 26
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung! Eine offene Frage habe ich noch: Bei A3 habe ich angenommen, dass a(X₂) bei 0,400 bleibt, weil nur der Brennstoff Y₂ geändert wird. Wäre die Aufgabe auch lösbar gewesen, wenn nicht klar gewesen wäre, welches Gas verändert wird?\n\nDanach möchte ich heute gern mit dem nächsten Thema weiterlernen. Zeig mir bitte die Lernbereiche, aus denen ich wählen kann.",
+   "coach": [
+    "**Zu deiner Frage:** Nein, ohne diese Angabe wäre A3 nicht eindeutig lösbar gewesen. Die Bedingung lautet P₃ = a(X₂) · a(Y₂)³ ≈ 6,61, und das sind zwei Unbekannte in einer Gleichung. Es gäbe unendlich viele Paare, die sie erfüllen. Wenn du z. B. a(X₂) ändern würdest, bräuchtest du a(X₂) = 6,61 / 3,375 ≈ 1,96, also p(X₂) ≈ 1,96 bar. Der Satz „Nur der Brennstoffdruck wird geändert“ legt fest, dass a(X₂) = 0,400 bleibt und nur a(Y₂) unbekannt ist. Deine Annahme war also genau richtig, und du hast sie sauber genutzt.\n\n**Lernbereiche zur Auswahl:**\n\n1. **Galvanische Zellen genau untersucht**. Das ist der Bereich, in dem die Aufgabe gerade lag, und er passt thematisch am direktesten.\n2. **Erweiterungen ohne festes Halbjahr**\n3. **Sekundarstufe II**\n4. **Chemie**. Das ist die gemeinsame Wurzel für Chemie am Gymnasium in Deutschland.\n5. **Chemie**. Das ist der geplante Lernbereich aus der Curriculum-Ansicht.\n\nWelchen Bereich möchtest du als Nächstes? Ich würde „Galvanische Zellen genau untersucht“ nehmen, weil es dort direkt weitergeht."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 7.4,
+    "learner": 3
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke, das hat meine Frage geklärt. Dann hätte ich in A3 wirklich die Angabe gebraucht, welches Gas verändert wird.\n\nIch möchte gern mit **Galvanische Zellen genau untersucht** weitermachen, weil du das als nächsten Schritt empfiehlst.",
+   "coach": [
+    "Der Fokus liegt jetzt auf „Galvanische Zellen genau untersucht“. Du kannst mit einem dieser Lernziele beginnen:\n\n1. **Leerlaufspannungen galvanischer Zellen experimentell ermitteln**: Du baust eine Zelle mit Halbzellen und hochohmiger Messung auf, protokollierst Polung und Bedingungen und vergleichst mit einem Referenzwert.\n2. **Energiekonzept auf Donator-Akzeptor-Reaktionen anwenden**: Du schätzt die Wärme, die ein System abgibt oder aufnimmt, aus Temperaturänderung, Masse und spezifischer Wärmekapazität ab.\n3. **Elektrische Arbeit galvanischer Zellen ermitteln**: Du bestimmst die elektrische Arbeit aus Spannung, Stromstärke und Zeit und ordnest sie als umgewandelte chemische Energie ein.\n4. **Galvanische Zellen mit Le Chatelier optimieren**: Du wählst Änderungen an den Halbzellen, die die Spannung erhöhen, und begründest sie auf Teilchenebene.\n5. **Elektrolyse und Gleichgewicht**: Du erklärst Elektrolyse als erzwungenen Redoxumsatz und verknüpfst Zellspannung, Reaktionsrichtung und Redoxgleichgewicht.\n\nWeil du gerade die Nernst-Gleichung angewendet hast, würde ich mit **Galvanische Zellen mit Le Chatelier optimieren** anfangen. Dort geht es darum, wie Konzentrationen die Spannung verschieben, und das knüpft direkt an deine Aufgabe an. Welches Ziel möchtest du?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-sekii-chemistry-lk:structure:408032f2-10ea-56a3-9ec8-4ddd59919046"
+      ],
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 14
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "7b39fa19-fec3-575e-9324-a3226b703358"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.6,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich möchte mit **Galvanische Zellen mit Le Chatelier optimieren** weitermachen, weil du das als nächsten Schritt empfiehlst. Das knüpft direkt an die Nernst-Gleichung aus der letzten Aufgabe an.",
+   "coach": [
+    "Dein aktives Lernziel: **Galvanische Zellen mit Le Chatelier optimieren**\n\n**Worum es geht:** Die Uhr am Schultor soll bei einem Schulfest mit einer selbst gebauten Batterie laufen. Die Leerlaufspannung der Zelle ist aber zu niedrig. Du sollst entscheiden, ob ein größeres Blech hilft oder ob man etwas an den Lösungen ändern muss.\n\nAls Beispiel dient die Zelle Zn | Zn²⁺ ‖ Cu²⁺ | Cu mit Salzbrücke. Beim Entladen läuft diese Reaktion:\n\n\\[\n\\mathrm{Zn+Cu^{2+}\\rightleftharpoons Zn^{2+}+Cu}\n\\]\n\n**Rechte Seite:** Ersetzt man die Lösung durch eine mit mehr Cu²⁺ je Liter, wirkt Le Chatelier so:\n- Die Reaktion will die Änderung abbauen. Cu²⁺ wird verbraucht, also scheidet sich zunächst mehr Kupfer ab, als sich löst.\n- Dabei entziehen die Ionen dem Blech Elektronen, und das Potenzial am Pluspol steigt, bis sich Abscheidung und Auflösung wieder ausgleichen.\n- Der Minuspol ändert sich nicht. Der Abstand der Potenziale wächst, und die Leerlaufspannung steigt.\n\n**Linke Seite:** Hier hilft das Verdünnen.\n- Zn²⁺ steht auf der Produktseite. Mit weniger Zn²⁺ je Liter löst sich zunächst mehr Zink, als sich abscheidet.\n- Elektronen bleiben im Blech zurück, das Potenzial am Minuspol sinkt, und der Abstand wächst auch so.\n\n**Wichtig:**\n- Die Standardpotenziale E⁰ bleiben gleich. Du änderst nur die tatsächlichen Potenziale.\n- Ein größeres Zinkblech bringt keine höhere Leerlaufspannung. Festes Metall steht nicht im Massenwirkungsgesetz, denn jedes Stück reinen Zinks hat dieselbe Atomdichte. Mehr Zink kann nur länger reichen.\n\n**Aufgabe: Zwei Flaschen für die Silberseite**\n\nEine Modellzelle hat links Eisen als Minuspol, rechts Silber als Pluspol. Beim Entladen gilt\n\n\\[\n\\mathrm{Fe+2\\,Ag^+\\rightarrow Fe^{2+}+2\\,Ag}.\n\\]\n\nRechts stehen \\(60\\,\\mathrm{mL}\\) einer Lösung mit \\(c(\\mathrm{Ag^+})=0{,}030\\,\\mathrm{mol/L}\\). Das Labor könnte sie durch \\(180\\,\\mathrm{mL}\\) derselben Lösung ersetzen oder durch \\(40\\,\\mathrm{mL}\\) mit \\(c(\\mathrm{Ag^+})=0{,}060\\,\\mathrm{mol/L}\\). Das Silberblech taucht in jedem Fall gleich tief ein.\n\n1. Welcher Austausch erhöht die Leerlaufspannung? Erkläre am Silberblech, wie sich das Potenzial einstellt. Welche Rolle spielt die gesamte Zahl der Silber-Ionen?\n2. Die Silberseite soll nun unverändert bleiben. Wie kannst du die Zellspannung erhöhen, indem du links die Lösung austauschst? Begründe mit Le Chatelier.\n3. Was würde ein dickeres Eisenblech bei gleicher Lösung bewirken?\n\nWenn du magst, beginne mit deiner ersten Idee. Wenn du bei einem Punkt unsicher bist, sag es, dann erkläre ich ihn dir."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "0fb337de-b63b-5345-b5d6-57eee3921dc9",
+      "expectedStateVersion": 14,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 15
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0fb337de-b63b-5345-b5d6-57eee3921dc9",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "7b39fa19-fec3-575e-9324-a3226b703358"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "0fb337de-b63b-5345-b5d6-57eee3921dc9",
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "0fb337de-b63b-5345-b5d6-57eee3921dc9",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 20.2,
+    "learner": 2.2
+   }
+  }
+ ]
+}

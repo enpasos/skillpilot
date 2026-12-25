@@ -1,0 +1,968 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "1d63b348-aee8-58b3-94d4-f8bfbc663aef",
+ "label": "fixing-a-black-and-white-photograph",
+ "title": "Ein Schwarz-Weiß-Foto haltbar machen",
+ "taskId": "7a1c71f2-a0a1-5a45-a8b5-89573e2e403b",
+ "contentSha256": "sha256:9ccbbb9eb5a264dd3066500ed88a1b14adb7cc3942ad2e2a3361af18bd3a06d8",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "goalChoice: in turn 13 the backend offered 16da6a4d-8e9c-5f5d-b69d-338d67a2d362 with AutoPilot on but named no choice (7 unit cards due, card step offered); the coach started it at the learner's request",
+  "feedback fixing-a-black-and-white-photograph: 11.5 of 12 points",
+  "order fixing-a-black-and-white-photograph: goals outside the block became active before its closing task: 61c1d898-07b3-53a0-b8a0-a7c49006eff9",
+  "connector: turn 0: the coach mistyped the name of render_skillpilot_goal_visualization; the host refused the call, and the coach repeated it correctly in the same turn"
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c50a80e6a9f35ca29e5e25667070f50f9c06ff02",
+  "backendBuild": "c50a80e6a9f35ca29e5e25667070f50f9c06ff02",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:8e11d1e701cbe709328025edb66b63d6d830db450948a018ab19abdf1e474c6d"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:e3a3c1dbcc209d067a80d5d73aab82b8440055f3573b737c3303ffe7a975e01f",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b0faec72df4d30711c9a04c3055946d354f0804883618df5faafa269c5d52c1d",
+    "scripts/config/claude-plugin-e2e.json": "sha256:b35c2bc41c76ef8b8c8cf26c8c97e66fea5d03286e0a82a679e49019e2e06284",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:c6dcaa0a2211634eef56adbf8dd06768937e910d5a0e5e148f5aac04f162dd4a"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-6e17d64e",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "fixing-a-black-and-white-photograph"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 14,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-w3-fixing-a-black-and-white-photograph/autopilot/walk-autopilot-transcript-14.json",
+   "finalSha256": "sha256:1962e47f0785d59bb2c0b222e3af9a8d9400684976777ac6491898ac938ff91f",
+   "sha256": "sha256:067947e78a1623f147c0ecf4236e2ceab6509a3120e0388c01c42423169c591d",
+   "bytes": 58655,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 37,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "f4f7f028-10db-53f9-bdae-456e0c6d0896",
+   "chosenBy": "backend",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "f4f7f028-10db-53f9-bdae-456e0c6d0896",
+     "completed": true,
+     "turn": 5,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": [
+    "61c1d898-07b3-53a0-b8a0-a7c49006eff9"
+   ]
+  },
+  "pause": {
+   "observed": true,
+   "turn": 2,
+   "conversation": 1,
+   "stoppedAtGoalId": "f4f7f028-10db-53f9-bdae-456e0c6d0896",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 3,
+   "newLearningSession": true,
+   "resumedAtGoalId": "f4f7f028-10db-53f9-bdae-456e0c6d0896",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "7a1c71f2-a0a1-5a45-a8b5-89573e2e403b",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 11.5,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:19b2487793cefc2c1c27cfd88adcdaa6a6c7a6df0a628c82c1302e77587b145f",
+    "rubricRevision": "sha256:311b30a77c10e6ab42dbac9d8501fc58a033194476b1ca73b70743f1b7a84ce6",
+    "fingerprint": "sha256:136b9ebd95319f944a01259521fa7b8a2b4b302b1751ece673fe408d0eeb0257",
+    "passedAt": "2026-12-25T00:09:39.047738Z"
+   },
+   "earnedPoints": 11.5,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 8,
+   "taskCoverage": 0.991,
+   "handedInTurn": 9,
+   "evaluatedInTurn": 9,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 9,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 11.5,
+   "savedInTurn": 9,
+   "receipt": {
+    "earnedPoints": 11.5,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:19b2487793cefc2c1c27cfd88adcdaa6a6c7a6df0a628c82c1302e77587b145f",
+    "rubricRevision": "sha256:311b30a77c10e6ab42dbac9d8501fc58a033194476b1ca73b70743f1b7a84ce6",
+    "fingerprint": "sha256:136b9ebd95319f944a01259521fa7b8a2b4b302b1751ece673fe408d0eeb0257",
+    "passedAt": "2026-12-25T00:09:39.047738Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "16da6a4d-8e9c-5f5d-b69d-338d67a2d362",
+   "toTitle": "Einfache Redoxreihen aufstellen",
+   "to": {
+    "outside": true
+   },
+   "turn": 13,
+   "by": "coach",
+   "chosenBy": "learner in chat, offered without an AutoPilot choice",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "f4f7f028-10db-53f9-bdae-456e0c6d0896",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 5,
+   "goalId": "61c1d898-07b3-53a0-b8a0-a7c49006eff9",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 7,
+   "goalId": "7a1c71f2-a0a1-5a45-a8b5-89573e2e403b",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 13,
+   "goalId": "16da6a4d-8e9c-5f5d-b69d-338d67a2d362",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 7,
+   "askedByLearner": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T00:06:45.892Z",
+   "endedAt": "2026-12-25T00:07:09.059Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-25T00:07:10.536Z",
+   "endedAt": "2026-12-25T00:11:20.930Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "f4f7f028-10db-53f9-bdae-456e0c6d0896": "Filmfixierung durch Silberbromid-Komplexbildung erklären",
+  "7a1c71f2-a0a1-5a45-a8b5-89573e2e403b": "Der Vorspann eines alten Films",
+  "61c1d898-07b3-53a0-b8a0-a7c49006eff9": "Prüfung: Filmfixierung durch Silberbromid-Komplexbildung erklären",
+  "16da6a4d-8e9c-5f5d-b69d-338d67a2d362": "Einfache Redoxreihen aufstellen",
+  "57929079-f99a-5d9d-96cf-22b95db17a73": "Die Farbe im Atemtest",
+  "1e372b97-6f1c-596c-8a8b-fc03193d784a": "Lernkarten - Chemische Grundlagen"
+ },
+ "cost": {
+  "coachUsd": 0.9041,
+  "learnerUsd": 0.4692,
+  "totalUsd": 1.3733
+ },
+ "startedAt": "2026-12-25T00:06:45.892Z",
+ "finishedAt": "2026-12-25T00:11:20.930Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Filmfixierung durch Silberbromid-Komplexbildung erklären\n\nWillkommen zurück! Wir sind mitten in der Chemie (Leistungskurs). Das Thema ist der Film aus deinem Urlaubsfoto.\n\n**Einstieg:** Auf dem Negativ ist der weiße Segelstoff fast schwarz. Unter dem Boot ist der Schatten fast durchsichtig. Nach dem Entwickeln steckt aber noch viel lichtempfindliches Silberbromid (AgBr) im Film, besonders unter dem Boot.\n\n**Frage:** Warum reicht das Entwickeln allein nicht aus? Was muss das Fixierbad mit dem restlichen AgBr tun, und was darf es mit dem schwarzen Bildsilber *nicht* tun?\n\nSchreib mir gern deine erste Idee, auch wenn sie noch unvollständig ist. Wenn dir das Thema neu ist, erkläre ich es dir Schritt für Schritt an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f4f7f028-10db-53f9-bdae-456e0c6d0896",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "foreign",
+     "name": "[opaque:255054f0fedbd878]",
+     "input": {
+      "goalId": "f4f7f028-10db-53f9-bdae-456e0c6d0896",
+      "expectedStateVersion": "8"
+     },
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "f4f7f028-10db-53f9-bdae-456e0c6d0896",
+      "expectedStateVersion": 8
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f4f7f028-10db-53f9-bdae-456e0c6d0896",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee: Das restliche AgBr ist noch lichtempfindlich und würde mit der Zeit dunkel werden, wenn man den Film ans Licht holt. Deshalb muss das Fixierbad es herauslösen, wahrscheinlich indem es das Ag⁺ in einen löslichen Komplex bringt, zum Beispiel mit Thiosulfat. Das schwarze Bildsilber (elementares Ag) darf dabei nicht gelöst werden, sonst wäre das Bild weg.",
+   "coach": [
+    "Das passt. Du hast drei Kernpunkte genannt:\n- Das restliche AgBr ist lichtempfindlich und würde am Licht nachdunkeln.\n- Thiosulfat löst das Ag⁺ als löslichen Komplex heraus.\n- Das metallische Bildsilber bleibt erhalten.\n\nEs fehlen noch die Gleichung, die Ladung des Komplexes und der Unterschied zum Entwickeln. Dazu kommt eine Aufgabe, die du allein löst.\n\n**Aufgabe: Ein grauer Streifen auf Fotopapier**\n\nEin Fotolabor prüft einen gleichmäßig grauen Streifen auf einem Abzug. Auf dem weißen Papier saßen vor der Belichtung gleich große Kristalle aus Silberchlorid (AgCl). Auch dieses Salz ist lichtempfindlich und in Wasser schwer löslich. Im Modell entsteht beim Entwickeln aus jedem reagierenden Kristall ein schwarzes Silberkorn. Alle anderen Kristalle bleiben unverändert. Die wenigen Silberatome aus der Belichtung kannst du beim Zählen vernachlässigen.\n\nBetrachte als Gedankenversuch ein Bad mit reichlich Ammoniak (NH₃). Je zwei Moleküle binden ein Silber-Ion zu einem gut löslichen Komplex. Das Bad greift metallisches Silber im Modell nicht an.\n\n*Sicherheitshinweis: Ammoniakhaltige Silberlösungen können beim Stehen explosive Rückstände bilden. Im Fachraum muss die Lehrkraft solche Lösungen sofort fachgerecht entsorgen. Sie gehören nicht in den Ausguss.*\n\n1. Mit bloßem Auge erkennst du die einzelnen Körner nicht. Warum wirkt der fertige Streifen grau, obwohl das Bildsilber selbst schwarz ist? Was könnte man nach dem Fixieren mit genügend starker Vergrößerung sehen?\n2. Wie kann das Bad die übrigen Kristalle entfernen? Gib die Ionengleichung an und erkläre die Ladung des Komplexes. Welche Oxidationszahl hat Silber davor und danach?\n3. In einem kleinen Feld wurden von 20 Kristallen 8 zu Silber. Ein zweites Feld ist fünfmal so groß und anfangs genauso dicht beschichtet. Dort sind nach dem Fixieren 40 schwarze Körner zu sehen. Passen die beiden Felder zum selben Grau? Vergleiche die Zahl schwarzer Körner auf gleich großen Flächen.\n\nSchreib deine Antworten einfach hier in den Chat."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f4f7f028-10db-53f9-bdae-456e0c6d0896",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6,
+    "learner": 2.8
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, danke fürs Lernen heute! Bis zum nächsten Mal."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f4f7f028-10db-53f9-bdae-456e0c6d0896",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.4
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Filmfixierung durch Silberbromid-Komplexbildung erklären\n\nStell dir das Negativ deines Urlaubsfotos vor. Der weiße Segelstoff ist fast schwarz, und durch den Schatten unter dem Boot kannst du beinahe hindurchsehen. Dieses Ziel zeigt dir, warum das Bild so bleibt, auch wenn du den Film ans Fenster hältst.\n\n**Was passiert nacheinander?**\n- **Belichten:** In den AgBr-Kristallen nehmen einzelne Ag⁺-Ionen je ein Elektron auf. So entstehen winzige Silberkeime, die noch unsichtbar sind.\n- **Entwickeln:** Das Reduktionsmittel gibt Elektronen ab. Von den Keimen aus reduziert es fast alle Ag⁺ im Kristall zu schwarzem, fein verteiltem Silber. Das ist eine Redoxreaktion.\n- **Fixieren:** Das unbelichtete AgBr würde sonst im Licht nach und nach nachdunkeln. Thiosulfat-Ionen lösen es heraus:\n\n  AgBr + 2 S₂O₃²⁻ → [Ag(S₂O₃)₂]³⁻ + Br⁻\n\n  Jedes Thiosulfat-Ion bringt als Ligand ein freies Elektronenpaar mit. Die Ladung des Komplexes ist 1 − 4 = −3. Silber bleibt bei +I, also findet keine Redoxreaktion statt. Das metallische Silber des Bildes wird nicht angegriffen, und Komplex und Bromid lassen sich auswaschen.\n\n**Deine erste Aufgabe:** Erkläre in eigenen Worten, warum man den Film nach dem Entwickeln nicht einfach ans Licht legen darf. Was macht das Fixierbad mit dem restlichen AgBr, und warum ist das keine Redoxreaktion? Schreib einfach los. Wenn du an einer Stelle unsicher bist, sag es, dann erkläre ich genau dort weiter."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f4f7f028-10db-53f9-bdae-456e0c6d0896",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "f4f7f028-10db-53f9-bdae-456e0c6d0896",
+      "expectedStateVersion": 8
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f4f7f028-10db-53f9-bdae-456e0c6d0896",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.6
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Nach dem Entwickeln ist im Film noch unbelichtetes AgBr übrig. Wenn man den Film ans Licht legt, würde es auch belichtet, es bilden sich Silberkeime und es dunkelt nach und nach nach. Dann würde das ganze Bild schwarz werden und man könnte nichts mehr erkennen.\n\nDas Fixierbad löst dieses AgBr mit Thiosulfat-Ionen heraus: AgBr + 2 S₂O₃²⁻ → [Ag(S₂O₃)₂]³⁻ + Br⁻. Die Thiosulfat-Ionen lagern sich mit je einem freien Elektronenpaar an das Ag⁺ an, es entsteht ein Komplex. Die Ladung ist 1 − 4 = −3.\n\nDas ist keine Redoxreaktion, weil Silber vorher und nachher bei +I bleibt und sich die Oxidationszahl nicht ändert. Es werden keine Elektronen übertragen, sondern nur Liganden angelagert. Deshalb wird das schwarze metallische Silber (Oxidationszahl 0) nicht angegriffen. Komplex und Bromid kann man auswaschen.\n\nUnsicher bin ich bei einer Sache: Warum löst sich AgBr in Thiosulfat überhaupt, obwohl es in Wasser kaum löslich ist?",
+   "coach": [
+    "Das ist die entscheidende Frage. Deine Erklärung zu Thiosulfat, Komplexladung und Redox passt bisher.\n\n**Warum löst sich AgBr trotzdem?**\nIn Wasser stellt sich ein Gleichgewicht ein: AgBr(s) ⇌ Ag⁺ + Br⁻. Es liegt weit auf der Seite des Feststoffs, deshalb sind nur sehr wenige Ionen gelöst. Löslich ist AgBr also nicht gar nicht, sondern nur sehr wenig.\n\nMit Thiosulfat kommt eine zweite Reaktion dazu. Die wenigen gelösten Ag⁺-Ionen werden sofort von je zwei S₂O₃²⁻ als Liganden gebunden. Dadurch sinkt die Konzentration an freiem Ag⁺ in der Lösung stark. Aus dem Gitter lösen sich nun weiter Ionen heraus, aber weniger Ag⁺ und Br⁻ kehren in das Gitter zurück. Das Gleichgewicht verschiebt sich, und der Kristall schrumpft, bis er verschwunden ist. Das Bad hat dafür reichlich Liganden, die den Komplex nachliefern. Der Komplex ist so stabil, dass er das Ag⁺ dauerhaft bindet.\n\n**Nächste Aufgabe (neuer Fall, bitte allein lösen):**\nEin Fotolabor prüft einen gleichmäßig grauen Streifen auf einem Abzug. Auf dem weißen Papier saßen vor der Belichtung gleich große Kristalle aus Silberchlorid AgCl. Auch dieses Salz ist lichtempfindlich und in Wasser schwer löslich. Im Modell entsteht beim Entwickeln aus jedem reagierenden Kristall ein schwarzes Silberkorn. Alle anderen Kristalle bleiben unverändert. Die wenigen Silberatome aus der Belichtung kannst du beim Zählen vernachlässigen.\n\nBetrachte nur als Gedankenversuch ein Bad mit reichlich Ammoniak NH₃. Je zwei Moleküle binden ein Silber-Ion zu einem gut löslichen Komplex. Das Bad greift metallisches Silber im Modell nicht an. Ammoniakhaltige Silberlösungen können beim Stehen explosive Rückstände bilden. Im Fachraum muss die Lehrkraft solche Lösungen sofort fachgerecht entsorgen. Sie gehören nicht in den Ausguss.\n\n1. Mit bloßem Auge erkennst du die einzelnen Körner nicht. Warum wirkt der fertige Streifen grau, obwohl das Bildsilber selbst schwarz ist? Beschreibe, was man mit genügend starker Vergrößerung nach dem Fixieren sehen könnte.\n2. Wie kann das Bad die übrigen Kristalle entfernen? Gib die Ionengleichung an und erkläre die Ladung des Komplexes.\n3. In einem kleinen Feld wurden von 20 Kristallen 8 zu Silber. Ein zweites Feld ist fünfmal so groß und anfangs genauso dicht beschichtet. Dort sind nach dem Fixieren 40 schwarze Körner zu sehen. Passen die beiden Felder zum selben Grau? Vergleiche die Zahl schwarzer Körner auf gleich großen Flächen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f4f7f028-10db-53f9-bdae-456e0c6d0896",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.7,
+    "learner": 5.1
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Warum grau, und was man sieht:**\nDie einzelnen Silberkörner sind schwarz, aber sehr klein, und dazwischen liegt weißes Papier ohne Körner. Das Auge mittelt über viele Körner und Zwischenräume, also sieht der Streifen grau aus. Je mehr schwarze Körner pro Fläche, desto dunkler das Grau. Mit starker Vergrößerung sähe man nach dem Fixieren einzelne schwarze Körner auf weißem Untergrund. Die unbelichteten AgCl-Kristalle sind herausgelöst, das heißt, dort ist nur noch Papier bzw. Trägerschicht.\n\n**2. Entfernen der übrigen Kristalle:**\nAmmoniak bindet Ag⁺ als Ligand (freies Elektronenpaar am N):\n\nAgCl + 2 NH₃ → [Ag(NH₃)₂]⁺ + Cl⁻\n\nLadung: Ag⁺ hat +1, die NH₃-Moleküle sind neutral, also 1 + 2·0 = +1. Silber bleibt bei +I, es ist keine Redoxreaktion. Das metallische Silber der Körner wird nicht angegriffen. Das Gleichgewicht AgCl ⇌ Ag⁺ + Cl⁻ verschiebt sich, weil das freie Ag⁺ durch die Komplexbildung ständig verbraucht wird.\n\n**3. Vergleich der Felder:**\nFeld 1: 8 von 20 Kristallen wurden zu Silber, also 8 schwarze Körner auf der Fläche A.\nFeld 2: fünfmal so groß, 40 schwarze Körner. Umgerechnet auf die Fläche A: 40 : 5 = 8 Körner.\n\nBeide Felder haben 8 Körner pro Fläche A (bei gleicher Anfangsdichte, also 20 Kristalle pro Fläche A). Es sind jeweils 8/20 = 40 % der Kristalle geschwärzt. Ja, die beiden Felder passen zum selben Grau.\n\nKurz zur Sicherheit: Ammoniakhaltige Silberlösungen dürfen nicht stehen bleiben, die Lehrkraft muss sie im Fachraum fachgerecht entsorgen. Sie gehören nicht in den Ausguss. Für uns ist das nur ein Gedankenversuch.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Das Lernziel „Filmfixierung durch Silberbromid-Komplexbildung erklären“ ist gemeistert und gespeichert.\n\n**Das hast du richtig und selbstständig gezeigt:**\n- **Grau durch Mittelung:** Du hast erklärt, dass schwarze Körner und weißes Papier dazwischen für das Auge ein Grau ergeben. Auch dass mehr Körner pro Fläche dunkler wirken, hast du richtig benannt.\n- **Komplexbildung:** Deine Gleichung AgCl + 2 NH₃ → [Ag(NH₃)₂]⁺ + Cl⁻ stimmt, ebenso die Ladung +1. Du hast es als Gleichgewichtsverschiebung durch den Verbrauch von freiem Ag⁺ begründet.\n- **Keine Redoxreaktion:** Silber bleibt bei +I, und das Bildsilber (Ag⁰) wird nicht angegriffen. Damit hast du das Fixieren von Belichten und Entwickeln abgegrenzt.\n- **Vergleich der Felder:** Dein Ergebnis von 8 Körnern pro Fläche A in beiden Feldern, also 40 % geschwärzte Kristalle, ist richtig. Beide Felder passen zum selben Grau.\n\nDeine Frage nach dem Lösen von AgBr hat dein Verständnis zusätzlich vertieft.\n\n**Wie es weitergeht:** Als Nächstes steht die Prüfung zu diesem Thema an: „Prüfung: Filmfixierung durch Silberbromid-Komplexbildung erklären“. Sie hat zwei Teile mit Rechnung, Gleichung und Begründung. Du bearbeitest sie allein und gibst sie einmal komplett ab.\n\nMöchtest du direkt mit der Prüfung weitermachen, oder hast du vorher noch Fragen zum Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "f4f7f028-10db-53f9-bdae-456e0c6d0896",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "f4f7f028-10db-53f9-bdae-456e0c6d0896",
+      "savedMastery": 1,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "61c1d898-07b3-53a0-b8a0-a7c49006eff9",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "61c1d898-07b3-53a0-b8a0-a7c49006eff9",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.1,
+    "learner": 6.7
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil 1**\n\n*Fixiervorgang auf Stoff- und Teilchenebene:*\nNach dem Entwickeln liegt im Film noch unbelichtetes, schwer lösliches AgBr(s) neben dem schwarzen Bildsilber. Im Gleichgewicht AgBr(s) ⇌ Ag⁺ + Br⁻ sind nur sehr wenige Ionen gelöst. Die Thiosulfat-Ionen binden die gelösten Ag⁺ über je ein freies Elektronenpaar als Liganden zum Komplex [Ag(S₂O₃)₂]³⁻. Dadurch sinkt die Konzentration an freiem Ag⁺, und das Gleichgewicht verschiebt sich. Es lösen sich weiter Ionen aus dem Gitter, bis das AgBr verschwunden ist. Komplex und Br⁻ können ausgewaschen werden.\n\n*Gleichung:*\nAgBr(s) + 2 S₂O₃²⁻(aq) → [Ag(S₂O₃)₂]³⁻(aq) + Br⁻(aq)\n\n- Atome links: 1 Ag, 1 Br, 4 S, 6 O. Rechts: 1 Ag, 1 Br, 4 S, 6 O. Das stimmt.\n- Ladung links: 2·(−2) = −4. Rechts: −3 + (−1) = −4. Das stimmt.\n- Ag: +I links (in AgBr) und +I rechts (im Komplex). Die Oxidationsstufe ändert sich nicht.\n\n*Ligandenbedarf:*\nn(AgBr) = 1,00 mmol, also n(S₂O₃²⁻) = 2 · 1,00 mmol = 2,00 mmol.\nVerfügbar sind 6,00 mmol, also bleiben 6,00 − 2,00 = 4,00 mmol frei. Die vollständige Modellfixierung ist möglich, und der Ligandenüberschuss ist reichlich.\n\n*Verbleib des Bildes und Unterschied zu Belichtung und Entwicklung:*\nDas Ag(0)-Bild bleibt erhalten. Das Bad bindet nur Ag(I) als Komplex und oxidiert kein Ag(0). Beim Belichten und Entwickeln wird Ag⁺ zu Ag reduziert (Elektronenaufnahme, Redoxreaktion). Beim Fixieren ändert sich keine Oxidationszahl, es werden nur Liganden angelagert. Das ist eine Komplexbildung und keine Redoxreaktion.\n\n*Transfer (nur Wasser, dann belichten):*\nNein, das begründet nicht dieselbe Bildstabilität. AgBr ist in Wasser kaum löslich und bleibt deshalb im Film. Ohne Liganden wird es nicht entfernt. Bei der Belichtung bilden sich Silberkeime, und der Film dunkelt nach. Das ganze Bild würde mit der Zeit schwarz, und man könnte nichts mehr erkennen.\n\n**Teil 2**\n\n*Gleichung und Auflösungsvorgang:*\nAgBr(s) + 2 S₂O₃²⁻(aq) → [Ag(S₂O₃)₂]³⁻(aq) + Br⁻(aq)\n\n- Atome: Ag 1/1, Br 1/1, S 4/4, O 6/6.\n- Ladung: −4 links, −3 + (−1) = −4 rechts.\n- Ag: +I vor und nach der Reaktion, also keine Redoxreaktion.\n\nDie wenigen gelösten Ag⁺ werden von den Liganden gebunden. Dadurch verschiebt sich das Löslichkeitsgleichgewicht, und das Gitter löst sich nach und nach auf.\n\n*Maximale Entfernung:*\nEs gilt n(AgBr)max = n(Ligand)/2 = 1,20 mmol / 2 = 0,60 mmol.\nVorhanden sind 0,80 mmol AgBr. Der mögliche Rest ist 0,80 − 0,60 = 0,20 mmol AgBr. Die Liganden sind dann ganz verbraucht (0,60 · 2 = 1,20 mmol). Das Ag(0)-Bild mit 0,50 mmol bleibt unverändert.\n\n*Folge einer Belichtung und frisches Bad:*\nDie 0,20 mmol restliches AgBr sind weiter lichtempfindlich. Bei Belichtung bilden sich Silberkeime, und der Film dunkelt nach. Das Bild wird dadurch grau verschleiert und ist nicht stabil. Ein frisches Bad liefert neue Liganden. Für 0,20 mmol AgBr braucht man 0,40 mmol S₂O₃²⁻. Das Bad löst den Rest dann komplett heraus, und der Film wird lichtstabil.\n\n*Korrektur der Behauptungen:*\n- „Der Fixierer erzeugt erst das metallische Bild“ ist falsch. Das metallische Silber entsteht beim Entwickeln durch Reduktion von Ag⁺ zu Ag. Der Fixierer löst nur das übrige AgBr heraus und lässt das Bild unverändert.\n- „Nach Komplexierung enthält die Flüssigkeit kein Silber mehr“ ist falsch. Das Silber liegt als Ag(I) im gelösten Komplex [Ag(S₂O₃)₂]³⁻ vor. Hier sind es 0,60 mmol Ag(I) in der Lösung. Es ist nur nicht mehr als Feststoff im Film.\n\n*Grenzen des Zahlenmodells:*\n- Es rechnet nur mit der Stöchiometrie 1 : 2 und geht davon aus, dass alle Liganden verfügbar sind.\n- Es berücksichtigt keine Kinetik, also keine Fixierzeit und keine Diffusion im Film.\n- Es berücksichtigt keine Gleichgewichtslage und keine weiteren Komplexe mit anderer Zusammensetzung.\n- Konkurrenzspezies und die Ermüdung des Bades fehlen.\n- Reale Bäder brauchen einen großen Überschuss. Entsorgung und Sicherheit werden nicht behandelt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung mit **8 von 8 Punkten** bestanden. Aus meiner Sicht ist das Lernziel „Prüfung: Filmfixierung durch Silberbromid-Komplexbildung erklären“ damit gemeistert und gespeichert.\n\n**Bewertung der vier Kriterien (je 2 von 2 Punkten):**\n1. **Auflösung auf Teilchenebene:** Du hast das Gleichgewicht AgBr(s) ⇌ Ag⁺ + Br⁻ genannt. Du hast erklärt, dass die Liganden das freie Ag⁺ binden, das Gleichgewicht sich verschiebt und der lösliche Komplex ausgewaschen wird.\n2. **Gleichung und Stöchiometrie:** Phasen, Atombilanz, Ladung −4 und Ag(+I) stimmen. Auch der Bedarf von 2,00 mmol Liganden und der Rest von 4,00 mmol sind richtig.\n3. **Abgrenzung und Transfer:** Du hast Belichten und Entwickeln (Redox, Ag⁺ → Ag) vom Fixieren (reine Komplexbildung) unterschieden. Das Ag(0)-Bild bleibt erhalten. Zum Wasser-Transfer hast du richtig begründet, dass Wasser das AgBr nicht entfernt und der Film nachdunkelt.\n4. **Ligandenlimitierter Fall:** Du hast maximal 0,60 mmol Entfernung und mindestens 0,20 mmol Rest berechnet. Auch die Folge der Belichtung, das frische Bad (0,40 mmol Liganden) und die Grenzen des Modells hast du richtig genannt. Beide Behauptungen hast du korrekt widerlegt: Das Bild entsteht beim Entwickeln, und die Lösung enthält Silber als Ag(I)-Komplex.\n\nDein Lösungsweg stimmt mit der Musterlösung überein. Sie kommt zu denselben Ergebnissen: 2,00 und 4,00 mmol in Teil 1, 0,60 und 0,20 mmol in Teil 2.\n\nAls Nächstes steht eine weitere Prüfung an: „Der Vorspann eines alten Films“. Sie ist umfangreicher, mit Kopie, Fixierung mit einem Modell-Liganden, Silberbilanz und Randfleck. Möchtest du damit weitermachen, oder hast du vorher noch Fragen zur gerade bestandenen Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "61c1d898-07b3-53a0-b8a0-a7c49006eff9",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "61c1d898-07b3-53a0-b8a0-a7c49006eff9",
+      "expectedStateVersion": 9,
+      "language": "de",
+      "earnedPoints": 8
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "61c1d898-07b3-53a0-b8a0-a7c49006eff9",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7a1c71f2-a0a1-5a45-a8b5-89573e2e403b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7a1c71f2-a0a1-5a45-a8b5-89573e2e403b",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 19,
+    "learner": 17.6
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Der Vorspann eines alten Films\n\nDie Prüfung läuft wie eine Klausur. Du bearbeitest alles allein und gibst einmal komplett ab. Vorher kann ich nichts prüfen oder besprechen und gebe keine Hinweise. Wenn du nicht weiterkommst, kannst du abgeben, was du hast. Das wird dann so bewertet. Du kannst die Prüfung auch ohne Wertung verlassen. Maximal sind **12 Punkte** erreichbar.\n\n**Aufgabe**\n\nFür den Vorspann eines Films scheint eine Lampe durch eine Glasplatte mit Schrift. Direkt dahinter liegt ein frischer Schwarz-Weiß-Film. Er enthält Mischkristalle. Im Gitter von Silberbromid sitzen an einigen Plätzen Iodid-Ionen I⁻ statt Bromid-Ionen. Die Schrift lässt mehr Licht durch als der Hintergrund. Die Lampe beleuchtet die ganze Platte gleichmäßig. Je mehr Licht hier auf eine gleich große Fläche fällt, desto mehr Kristalle reagieren später mit dem Entwickler. Im Modell enthält jeder Kristall gleich viel Silber. Der Entwickler setzt jeden Kristall, an dem er angreift, vollständig um. Unbelichtete Kristalle lässt er im Modell unverändert.\n\n**A · Die Kopie**\n\nWann wird die Schrift auf dem Film für das bloße Auge sichtbar? Erkläre an einem Kristall unter einem Buchstaben, was bei der kurzen Belichtung und was beim Entwickeln passiert. Woher kommen beim Entwickeln die Elektronen? Gib die Teilgleichung für die Aufnahme eines Elektrons an.\n\nNun wird die Entwicklung gestoppt. Das Fixierbad enthält im erfundenen Modell reichlich einfach negativ geladene Liganden L⁻. Je drei davon binden ein Silber-Ion zu einem gut löslichen Komplex. Andere Reaktionen des Bades vernachlässigst du.\n\n- Warum ist nach dem Fixieren die milchige Trübung verschwunden und die Schrift gut zu erkennen?\n- Warum bleibt dabei das Silber der Schrift erhalten?\n- Erkläre den Vorgang vom ersten gelösten Silber-Ion bis zum Auswaschen.\n- Stelle die Ionengleichung für den Silberbromidanteil auf und prüfe die Ladungen.\n- Was ändert sich an der Gleichung für den Silberiodidanteil?\n- Welche Oxidationszahl hat Silber im Komplex?\n\nVon der Kopie sind zwei Ausschnitte P und Q getrennt voneinander vollständig fixiert worden. Einer zeigt nur Schrift, der andere nur Hintergrund. Im Laborbuch fehlen die Zuordnungen. Gleich große Flächen trugen anfangs gleich viele Mischkristalle. Hier sind Beispieldaten. Eine Einheit steht für eine feste Anzahl von Silberteilchen. Ein Silberatom zählt genauso viel wie ein Silber-Ion. Vor dem Fixieren ging kein Silber verloren. Die Bäder waren anfangs silberfrei. Das Waschwasser ist jeweils mitgezählt.\n\n| Ausschnitt | Silber vor der Belichtung in Einheiten | Silber im Bad samt Waschwasser in Einheiten |\n| --- | --- | --- |\n| P | 12 | 9 |\n| Q | 36 | 18 |\n\nWelcher Ausschnitt lag hinter der Schrift? Belege deine Zuordnung mit der Silbermenge, die jeweils auf gleich großer Filmfläche zurückbleibt. Erkläre, warum der Vergleich der beiden Zahlen in der letzten Spalte allein dafür nicht ausreicht.\n\n**B · Ein Fleck am Rand**\n\nEin unbelichteter Filmrand hat den Entwickler durchlaufen. Der Entwickler wurde vollständig entfernt. An einer Stelle hat eine Luftblase während der ganzen Fixierzeit das Bad ferngehalten. Danach wurde der Film nur kurz mit Wasser gespült. In einer erfundenen Notiz steht: „Ohne Entwickler ist die Entwicklung gestoppt. Also kann auch diese Stelle im Sonnenlicht nicht mehr nachdunkeln.“\n\n- Prüfe beide Sätze.\n- Begründe mit den Stoffen am Rand, welchen Unterschied du nach langer Zeit im hellen Licht zwischen dem Fleck und seiner vollständig fixierten Umgebung erwartest.\n- Eine Hälfte des Flecks sei in dieser Zeit von allen Seiten vor Licht geschützt. Was würde ein Vergleich beider Hälften direkt nach dem Aufdecken zeigen?\n\nSchick mir deine vollständige Abgabe, wenn du fertig bist."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7a1c71f2-a0a1-5a45-a8b5-89573e2e403b",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Die Kopie**\n\n*Wann wird die Schrift sichtbar?*\nErst nach dem Entwickeln. Die kurze Belichtung erzeugt nur ein latentes Bild aus winzigen Silberkeimen, die für das Auge unsichtbar sind.\n\n*Kristall unter einem Buchstaben:*\n- **Belichten:** Licht setzt im AgBr/AgI-Kristall Elektronen frei. Einzelne Ag⁺ nehmen diese auf und bilden Silberkeime: Ag⁺ + e⁻ → Ag\n- **Entwickeln:** Der Entwickler ist ein Reduktionsmittel. Von den Keimen aus reduziert er alle Ag⁺ dieses Kristalls zu schwarzem Silber. Die Elektronen kommen vom Entwickler, der dabei oxidiert wird. Das ist eine Redoxreaktion. Unbelichtete Kristalle ohne Keim lässt er im Modell unverändert.\n\n*Fixieren:*\n- **Trübung weg:** Die unbelichteten Silberhalogenid-Kristalle sind schwer löslich und streuen das Licht. Das macht den Film milchig. Das Bad löst sie als Komplex heraus, die Schicht wird klar und die schwarze Schrift hebt sich ab.\n- **Silber der Schrift bleibt:** Die Liganden L⁻ binden nur Ag⁺ (Ag(I)). Das Bildsilber ist Ag(0). Das Bad enthält im Modell kein Oxidationsmittel, also wird Ag(0) nicht zu Ag⁺ oxidiert und nicht gelöst.\n- **Vorgang:** Im Gleichgewicht AgBr(s) ⇌ Ag⁺ + Br⁻ gehen zuerst sehr wenige Ag⁺ in Lösung. Je drei L⁻ binden sofort ein Ag⁺ zum Komplex, deshalb sinkt die Konzentration an freiem Ag⁺. Das Gleichgewicht verschiebt sich, und weitere Ionen lösen sich aus dem Gitter. Das geht weiter, bis der Kristall verschwunden ist. Komplex und Br⁻ diffundieren aus dem Film ins Bad und werden beim Wässern ausgewaschen.\n- **Gleichung für AgBr:** AgBr(s) + 3 L⁻(aq) → [AgL₃]²⁻(aq) + Br⁻(aq)\n  Ladung links: 3·(−1) = −3. Rechts: (+1 − 3) + (−1) = −2 − 1 = −3. Die Ladung stimmt.\n- **Gleichung für AgI:** AgI(s) + 3 L⁻(aq) → [AgL₃]²⁻(aq) + I⁻(aq)\n  Nur Br⁻ wird durch I⁻ ersetzt. Die Ladungsbilanz ist dieselbe (−3 = −3). Im Modell bleibt die Stöchiometrie gleich. AgI ist in Wasser noch schwerer löslich, die Auflösung ist also schwieriger.\n- **Oxidationszahl im Komplex:** Silber hat +I (1 + 3·(−1) = −2 passt zur Komplexladung). Es findet keine Redoxreaktion statt.\n\n*Zuordnung P und Q:*\nVor dem Fixieren steckt jedes Silber entweder im Ag(0)-Bild oder in unbelichtetem Ag⁺. Das Silber im Bad stammt nur aus dem Ag⁺. Was auf dem Film bleibt, ist die Differenz:\n- P: 12 − 9 = 3 Einheiten Bildsilber. Anteil 3/12 = 25 %.\n- Q: 36 − 18 = 18 Einheiten Bildsilber. Anteil 18/36 = 50 %.\n\nWeil jeder Kristall gleich viel Silber enthält, ist dieser Anteil gleich dem Anteil der geschwärzten Kristalle. Er hängt nicht von der Größe des Ausschnitts ab. Hinter der Schrift gelangt mehr Licht auf den Film, also reagieren dort mehr Kristalle. Das ist bei Q der Fall, **Q lag hinter der Schrift**, P hinter dem Hintergrund.\n\n*Warum reicht der Vergleich von 3 und 18 nicht?*\nDie Ausschnitte können verschieden groß sein. Das Silber vor der Belichtung ist bei Q dreimal so groß wie bei P (36 gegenüber 12). Bei gleicher Anfangsdichte hat Q also die dreifache Fläche. Auf gleich große Fläche umgerechnet gilt:\n- P: 3 Einheiten\n- Q: 18 : 3 = 6 Einheiten\n\nQ hat dann auch pro Fläche mehr Bildsilber, was zur Zuordnung passt. Die absoluten Zahlen allein könnten aber nur die größere Fläche widerspiegeln, deshalb muss man auf gleiche Fläche oder auf den Anteil beziehen.\n\n**B · Ein Fleck am Rand**\n\n*Prüfung der Sätze:*\n- „Ohne Entwickler ist die Entwicklung gestoppt“ stimmt nur zum Teil. Ohne Entwickler werden keine Kristalle mehr chemisch zu Silber reduziert. Der Satz sagt aber nichts über das Licht.\n- „Also kann diese Stelle im Sonnenlicht nicht mehr nachdunkeln“ ist falsch. An der Luftblasenstelle ist unbelichtetes AgBr/AgI nicht herausgelöst worden, denn das Bad kam nicht heran. Kurzes Spülen mit Wasser entfernt es nicht, weil es schwer löslich ist. Das Sonnenlicht belichtet es selbst: Ag⁺ + e⁻ → Ag, es bilden sich Silberkeime und Silber, und die Stelle dunkelt nach.\n\n*Erwartung nach langer Zeit im hellen Licht:*\n- Der Fleck wird grau bis schwärzlich, weil dort lichtempfindliches Silberhalogenid zu Silber reagiert hat.\n- Die vollständig fixierte Umgebung enthält kein AgBr/AgI mehr, sondern nur noch das Ag(0) des Bildes. Sie bleibt unverändert klar und hell.\n\n*Beide Hälften des Flecks:*\nDie vor Licht geschützte Hälfte enthält weiter unverändertes, milchig helles AgBr/AgI. Sie ist hell geblieben. Die belichtete Hälfte ist deutlich dunkler. Der Vergleich zeigt also:\n- Das Nachdunkeln kommt vom Licht und nicht vom Entwickler.\n- Beide Hälften enthalten noch Silberhalogenid. Die geschützte Hälfte würde ebenfalls nachdunkeln, sobald sie Licht bekommt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung „Der Vorspann eines alten Films“ mit **11,5 von 12 Punkten** bestanden. Aus meiner Sicht ist sie damit gemeistert und gespeichert. Bestanden hättest du ab 10 Punkten.\n\n**Bewertung:**\n- **A1: Entwickeln (3 von 3):** Du hast richtig erklärt, dass die Belichtung nur ein latentes Bild aus Silberkeimen erzeugt. Der Entwickler gibt dann Elektronen ab und reduziert den ganzen Kristall. Auch die Teilgleichung Ag⁺ + e⁻ → Ag stimmt.\n- **A2: Fixieren (3 von 3):** Du hast die Komplexbindung des freien Ag⁺ und die Gleichgewichtsverschiebung erklärt. Bildsilber (Ag⁰) bleibt, weil kein Oxidationsmittel im Bad ist. Die Gleichungen AgBr + 3 L⁻ → [AgL₃]²⁻ + Br⁻ und die AgI-Variante, die Ladung −3 je Seite und Ag(+I) sind richtig.\n- **A3: Zuordnung P und Q (3 von 3):** Du hast die Silberanteile 25 % und 50 % bestimmt und Q als Ausschnitt hinter der Schrift erkannt. Du hast auch erklärt, warum die absoluten Zahlen allein nicht reichen. Umgerechnet auf gleiche Fläche bleiben bei Q 6 Einheiten gegenüber 3 bei P.\n- **B: Fleck am Rand (2,5 von 3):** Du hast richtig erkannt, dass die Stelle ohne Fixierer nachdunkelt, weil das Silberhalogenid verblieben ist. Auch die Rolle des Lichts im Hälftenvergleich stimmt. Einen halben Punkt gab es Abzug, weil du den ersten Satz der Notiz („Ohne Entwickler ist die Entwicklung gestoppt“) nur als „teilweise“ richtig bewertet hast. Er stimmt, denn ohne Entwickler läuft keine Reduktion mehr ab. Falsch ist erst der Schluss daraus.\n\nDeine Lösung deckt sich mit der Musterlösung, auch beim Flächenvergleich 18 : 3 = 6 gegenüber 3.\n\n**Stand:** Alle drei Ziele in diesem Bereich („Ein Schwarz-Weiß-Foto haltbar machen“) sind gemeistert. Im aktuellen Fokus ist nichts mehr offen. Als Nächstes wählst du ein neues Lerngebiet.\n\nMöchtest du direkt weitermachen? Dann zeige ich dir die verfügbaren Lerngebiete, und du wählst eines aus. Oder möchtest du vorher noch etwas zu dieser Prüfung besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "7a1c71f2-a0a1-5a45-a8b5-89573e2e403b",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "7a1c71f2-a0a1-5a45-a8b5-89573e2e403b",
+      "expectedStateVersion": 10,
+      "language": "de",
+      "earnedPoints": 11.5
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "7a1c71f2-a0a1-5a45-a8b5-89573e2e403b",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 20.8,
+    "learner": 30.7
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung. Eine Frage habe ich noch: Beim ersten Satz der Notiz habe ich „nur zum Teil“ geschrieben, weil er über das Licht nichts sagt. Hätte ich ihn als richtig bewerten und den Fehler erst im Schluss („also kann die Stelle nicht mehr nachdunkeln“) benennen sollen?\n\nDanach möchte ich gern weiterlernen. Ich habe heute noch Zeit und würde gern mit dem nächsten Thema anfangen.",
+   "coach": [
+    "Zu deiner Frage: Ja, so ist es sauberer. Dein Gedanke ist trotzdem nachvollziehbar.\n\nDer erste Satz, „Ohne Entwickler ist die Entwicklung gestoppt“, behauptet nur etwas über die Entwicklung. Das stimmt, denn ohne Reduktionsmittel wird kein Ag⁺ mehr zu Ag reduziert. Dass er über das Licht nichts sagt, macht ihn nicht „teilweise“ falsch. Der Satz trifft diese Aussage gar nicht.\n\nDer Fehler steckt im Schluss „also kann die Stelle nicht mehr nachdunkeln“. Er geht stillschweigend davon aus, dass Silber nur durch den Entwickler entstehen kann. Licht kann das übrige Silberhalogenid aber selbst reduzieren (Ag⁺ + e⁻ → Ag). Das gilt besonders dort, wo das Fixierbad die Kristalle nicht herausgelöst hat.\n\nBei Prüfungen zu „Prüfe beide Sätze“ lohnt sich also diese Struktur: erst sagen, ob jede Aussage für sich stimmt, dann prüfen, ob die Folgerung daraus trägt.\n\n**Weiterlernen:** Im aktuellen Fokus ist alles gemeistert. Diese Lerngebiete kannst du als Nächstes wählen:\n\n1. **Erweiterungen ohne festes Halbjahr**\n2. **Sekundarstufe II**\n3. **Chemie** (Gemeinsame Wurzel für Chemie am Gymnasium in Deutschland)\n4. **Chemie** (Geplanter Lernbereich aus der Curriculum-Ansicht)\n\nWelches davon möchtest du? Wenn du keine besondere Vorliebe hast, ist „Sekundarstufe II“ die naheliegende Wahl für deinen Leistungskurs."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 10,
+    "learner": 7.8
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke, das war verständlich: Erst prüfen, ob jede Aussage für sich stimmt, und dann, ob die Folgerung trägt.\n\nIch möchte gern mit dem Lerngebiet „Sekundarstufe II“ weitermachen, wie du es für meinen Leistungskurs empfiehlst.",
+   "coach": [
+    "Der Fokus liegt jetzt auf „Sekundarstufe II“. In dieser Einheit sind Lernkarten fällig, die du zuerst durchgehen kannst. Sie öffnen sich im Kartenbereich.\n\nSag mir Bescheid, wenn du fertig bist. Danach zeige ich dir, welche Themen du als Nächstes beginnen kannst."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-sekii-chemistry-lk:structure:chemistry-sekii-lk"
+      ],
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 12
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 14,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "57929079-f99a-5d9d-96cf-22b95db17a73"
+       ],
+       "offered": 20
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "1e372b97-6f1c-596c-8a8b-fc03193d784a",
+      "practiceScopeId": "chemistry-sekii-lk",
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 12,
+      "dueCards": 7
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 7,
+    "storedRatings": 7,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 17.6,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 12,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich bin mit den Lernkarten fertig, 7 Stück habe ich durchgesehen und bewertet. Zeig mir bitte, welche Themen ich als Nächstes beginnen kann, dann möchte ich gern weitermachen.",
+   "coach": [
+    "Deine Lernkarten sind erledigt. Zu dieser Einheit sind noch 7 weitere Karten fällig. Du kannst sie später oder vor dem nächsten Thema machen, wie du magst.\n\nDiese Themen kannst du jetzt beginnen. Es gibt dabei keine feste Reihenfolge. Mit (Prüfung) markierte Themen sind Prüfungsaufgaben, die du allein bearbeitest und einmal abgibst.\n\n**Redox und Atombau**\n- Einfache Redoxreihen aufstellen\n- Unterenergiestufen aus Spektren und Ionisierungsenergien ableiten\n- Die Farbe im Atemtest (Prüfung)\n\n**Kohlenwasserstoffe, Kraftstoffe und Rohstoffe**\n- Im Kraftstofflabor (Prüfung)\n- Rohstoffvorkommen reflektieren\n- Brennstoffe vergleichen\n- Bioethanolproduktion erklären\n- Stoffkreisläufe mit Reaktionen und physikalischen Vorgängen beschreiben\n\n**Radikalische Substitution und Halogene**\n- Radikalische Substitution nachvollziehen\n- Radikalische Substitution mechanistisch darstellen\n- Halogenreaktionen von Kohlenwasserstoffen vergleichen\n\n**Sauerstoffhaltige organische Verbindungen**\n- Sauerstoffhaltige organische Verbindungen nach IUPAC benennen\n- Konstitutionsisomere von Alkanolen diskutieren\n- Carbonsäurestrukturen und homologe Reihen darstellen\n- Das Oxidationsmittel wird zu Wasser (Prüfung)\n- Zwei Flaschen ohne Etikett (Prüfung)\n- Propanal und Propanon praktisch nachweisen und unterscheiden (Prüfung, mit eigenem Experiment)\n\n**Weitere Themen**\n- Mesomere Grenzstrukturen aufstellen und deuten\n- Kohlenhydratklassen strukturbezogen unterscheiden\n- Chemische Quellen und Darstellungen kritisch prüfen\n\nMein Vorschlag: „Einfache Redoxreihen aufstellen“. Dort kommst du mit den Oxidationszahlen und Elektronenübergängen aus der Fixierung weiter, und mehrere der Prüfungen oben bauen auf Redox auf. Mit welchem Thema möchtest du anfangen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 7,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "57929079-f99a-5d9d-96cf-22b95db17a73"
+       ],
+       "offered": 20
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 10.7,
+    "learner": 7.2
+   }
+  },
+  {
+   "index": 13,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich möchte mit „Einfache Redoxreihen aufstellen“ weitermachen, wie du es vorschlägst. Das passt gut, weil ich bei der Fixierung schon mit Oxidationszahlen und Elektronenübergängen gearbeitet habe.",
+   "coach": [
+    "Dein aktives Lernziel: Einfache Redoxreihen aufstellen\n\nDu bringst mit den Redoxbegriffen und den Elektronenübergängen aus der Fixierung schon eine gute Grundlage mit. Hier geht es darum, aus Beobachtungen eine Ordnung der Metalle abzuleiten.\n\n**Ausgangsbeobachtung**\n- Ein Zinkblech in blauer Kupfersulfatlösung überzieht sich nach wenigen Minuten mit rötlichem Kupfer.\n- Ein Kupferblech in Zinksulfatlösung bleibt unverändert.\n\nDie Reaktion läuft also nur in eine Richtung: Zn + Cu²⁺ → Zn²⁺ + Cu. Zink gibt Elektronen ab und ist der **Donator**. Das Cu²⁺-Ion nimmt sie auf und ist der **Akzeptor**. Zink drängt seine Elektronen stärker weg als Kupfer, es ist **unedler**.\n\n**Ordnung als Reihe**\nKupferdraht in Silbernitratlösung bekommt einen Silberbelag. Kupfer ist also unedler als Silber. Als Donator/Akzeptor-Paare geordnet ergibt das:\n\nZn/Zn²⁺ → Cu/Cu²⁺ → Ag/Ag⁺\n\nLinks steht der beste Donator, rechts der beste Akzeptor (Ag⁺). Ein Metall gibt seine Elektronen an die Ionen aller Metalle weiter rechts von ihm ab.\n\n**Wie groß ist der Unterschied?**\nJedes Metall steht in einer Lösung seiner eigenen Ionen. Eine Salzbrücke (ein Papierstreifen mit Kaliumnitratlösung) verbindet die beiden Gläser, und ein Spannungsmesser liegt dazwischen. Bei gleicher Konzentration misst man:\n- Zink/Kupfer: ungefähr 1,10 V\n- Kupfer/Silber: 0,46 V\n\nDer Minuspol ist immer das unedlere Metall, denn von dort drängen die Elektronen in den Draht. Die Spannungen addieren sich wie Treppenstufen: Zink/Silber ergibt 1,10 V + 0,46 V = 1,56 V. Damit kannst du ein neues Metall in die Reihe einordnen, ohne alle Kombinationen auszuprobieren.\n\n**Zwei Dinge auseinanderhalten:** Die Reihe sagt, in welche Richtung die Elektronen wollen. Wie schnell es geht, sagt sie nicht. Aluminium ist recht unedel und hält sich trotzdem lange, weil eine dünne Oxidschicht es schützt.\n\n**Deine Aufgabe: Nickel sucht seinen Platz**\nDu kennst schon Zn/Zn²⁺, Cu/Cu²⁺ und Ag/Ag⁺. Zwischen Zink und Kupfer misst man 1,10 V, zwischen Kupfer und Silber 0,46 V. In einer Zelle aus Nickel und Kupfer ist Nickel der Minuspol, die Spannung beträgt 0,59 V.\n\n1. Wo steht Ni/Ni²⁺ in der Reihe?\n2. Welche Spannungen erwartest du für Zink und Nickel und für Nickel und Silber? Nenne jeweils den Minuspol.\n3. Ein Nickelblech kommt in Zinksulfatlösung, ein zweites in Kupfersulfatlösung. Was beobachtest du? Gib Donator und Akzeptor an.\n\nWenn du magst, kannst du als Zusatz den Versuch mit Kupfermünzen, Essig mit Salz und einem blanken Eisennagel selbst ausprobieren. Er ist freiwillig und gehört nicht zur Aufgabe. Danach gießt du die Flüssigkeit mit viel Wasser weg, nimmst sie nicht mehr für Essen und spülst Münzen, Nagel und Glas gut ab.\n\nSchreib los, wie weit du kommst. Wenn du an einer Stelle unsicher bist, sag es, dann erkläre ich genau dort weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "16da6a4d-8e9c-5f5d-b69d-338d67a2d362",
+      "expectedStateVersion": 19,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 20
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 20,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "16da6a4d-8e9c-5f5d-b69d-338d67a2d362",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 7,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "57929079-f99a-5d9d-96cf-22b95db17a73"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "16da6a4d-8e9c-5f5d-b69d-338d67a2d362",
+      "expectedStateVersion": 20,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "16da6a4d-8e9c-5f5d-b69d-338d67a2d362",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 22.6,
+    "learner": 2.2
+   }
+  }
+ ]
+}

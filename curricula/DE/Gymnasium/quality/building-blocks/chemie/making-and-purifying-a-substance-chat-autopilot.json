@@ -1,0 +1,583 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "2c3123f0-83fa-5995-9853-20697772a574",
+ "label": "making-and-purifying-a-substance",
+ "title": "Einen Stoff herstellen und reinigen",
+ "taskId": "548d3286-1539-51fc-aa8c-9bf5bf5e8041",
+ "contentSha256": "sha256:d941311c94e5d0a75ca6a03f86a48ee3707cfdeb03758c055a9270b0da35a394",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c50a80e6a9f35ca29e5e25667070f50f9c06ff02",
+  "backendBuild": "c50a80e6a9f35ca29e5e25667070f50f9c06ff02",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:aa41c81d8600d7581dd3ee39f5a83f0495a0db21807f83713587215f034a353d"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:e3a3c1dbcc209d067a80d5d73aab82b8440055f3573b737c3303ffe7a975e01f",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b0faec72df4d30711c9a04c3055946d354f0804883618df5faafa269c5d52c1d",
+    "scripts/config/claude-plugin-e2e.json": "sha256:b35c2bc41c76ef8b8c8cf26c8c97e66fea5d03286e0a82a679e49019e2e06284",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:c6dcaa0a2211634eef56adbf8dd06768937e910d5a0e5e148f5aac04f162dd4a"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-33e2c7f0",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "making-and-purifying-a-substance"
+  ],
+  "leftOpen": [
+   "Prüfung: Präparation, Reinigung und Ausbeute – chemische Präparation"
+  ],
+  "status": "complete",
+  "turns": 7,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-w3-making-and-purifying-a-substance/autopilot/walk-autopilot-transcript-7.json",
+   "finalSha256": "sha256:4db7d093825dc0e656dd68b318ef2d980bbc1b86411d4422b690adb3d0f65978",
+   "sha256": "sha256:7d267362ff4058f2185c8fa5497c1a68d39707eaee3aa2746a38b9360817b156",
+   "bytes": 32875,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 26,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "4d16601e-fa57-5bcb-a5b6-f308d5b8036a",
+   "chosenBy": "backend",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "4d16601e-fa57-5bcb-a5b6-f308d5b8036a",
+     "completed": true,
+     "turn": 4,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 2,
+   "conversation": 1,
+   "stoppedAtGoalId": "4d16601e-fa57-5bcb-a5b6-f308d5b8036a",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 3,
+   "newLearningSession": true,
+   "resumedAtGoalId": "4d16601e-fa57-5bcb-a5b6-f308d5b8036a",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "548d3286-1539-51fc-aa8c-9bf5bf5e8041",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:6ca5e34023431222acb5e92c27f86e7c6a0f53b1d2a491058e0798217c21a2ae",
+    "rubricRevision": "sha256:1ef0542e8040a10ee212a8a0e1c6eb323467ff95c9c6c85b1319c16d6dfcd211",
+    "fingerprint": "sha256:a1059d8ea53e6297e2640b364c8e6724cb0599dd966fd2647a2d7ab0098d62e8",
+    "passedAt": "2026-12-25T00:14:14.930160Z"
+   },
+   "earnedPoints": 20,
+   "maxPoints": 20,
+   "passingPoints": 17,
+   "presentedInTurn": 5,
+   "taskCoverage": 1,
+   "handedInTurn": 6,
+   "evaluatedInTurn": 6,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 6,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 20,
+   "savedInTurn": 6,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:6ca5e34023431222acb5e92c27f86e7c6a0f53b1d2a491058e0798217c21a2ae",
+    "rubricRevision": "sha256:1ef0542e8040a10ee212a8a0e1c6eb323467ff95c9c6c85b1319c16d6dfcd211",
+    "fingerprint": "sha256:a1059d8ea53e6297e2640b364c8e6724cb0599dd966fd2647a2d7ab0098d62e8",
+    "passedAt": "2026-12-25T00:14:14.930160Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "9a6120ff-c645-513d-aa5c-8fab85df4cc0",
+   "toTitle": "Prüfung: Präparation, Reinigung und Ausbeute – chemische Präparation",
+   "to": {
+    "outside": true
+   },
+   "turn": 6,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "4d16601e-fa57-5bcb-a5b6-f308d5b8036a",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 4,
+   "goalId": "548d3286-1539-51fc-aa8c-9bf5bf5e8041",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 6,
+   "goalId": "9a6120ff-c645-513d-aa5c-8fab85df4cc0",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T00:11:41.488Z",
+   "endedAt": "2026-12-25T00:12:14.566Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-25T00:12:16.285Z",
+   "endedAt": "2026-12-25T00:14:23.645Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "4d16601e-fa57-5bcb-a5b6-f308d5b8036a": "Stoffe chemisch präparieren und aufarbeiten",
+  "548d3286-1539-51fc-aa8c-9bf5bf5e8041": "Kupfer für die Vitrine",
+  "9a6120ff-c645-513d-aa5c-8fab85df4cc0": "Prüfung: Präparation, Reinigung und Ausbeute – chemische Präparation"
+ },
+ "cost": {
+  "coachUsd": 0.4821,
+  "learnerUsd": 0.1517,
+  "totalUsd": 0.6338
+ },
+ "startedAt": "2026-12-25T00:11:41.488Z",
+ "finishedAt": "2026-12-25T00:14:23.645Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Stoffe chemisch präparieren und aufarbeiten\n\nDu hast schon gute Grundlagen: Stoffumsätze berechnen und Stoffe isolieren, reinigen und die Ausbeute beurteilen. Hier verbindest du beides zu einer vollständigen Präparation.\n\n**Der Einstieg:** Magnesiumhydroxid sieht in der Packung aus wie feines weißes Pulver. Bei der Herstellung fällt es zuerst als weißer Schlamm aus. Wie plant man die Herstellung so, dass am Ende möglichst reines Pulver übrig bleibt?\n\nNimm diese Reaktion als Beispiel:\n\nMgCl₂ + 2 NaOH → Mg(OH)₂ + 2 NaCl\n\nDie Lösungen enthalten 0,055 mol MgCl₂ und 0,060 mol NaOH.\n\n**Meine Frage an dich:** Was ist deine erste Idee? Welcher Ausgangsstoff begrenzt die Produktmenge, und wie würdest du das Produkt vom gelösten Kochsalz trennen? Schreib einfach auf, was du schon weißt. Wenn dir etwas unklar ist, erkläre ich es dir gern mit einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4d16601e-fa57-5bcb-a5b6-f308d5b8036a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "4d16601e-fa57-5bcb-a5b6-f308d5b8036a",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4d16601e-fa57-5bcb-a5b6-f308d5b8036a",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.4
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee: Laut Gleichung reagiert 1 mol MgCl₂ mit 2 mol NaOH. Für 0,055 mol MgCl₂ bräuchte ich also 0,110 mol NaOH, ich habe aber nur 0,060 mol. Also begrenzt NaOH.\n\nRechnung: n(Mg(OH)₂) = 0,060 mol / 2 = 0,030 mol. Dafür verbraucht sind 0,030 mol MgCl₂, es bleiben 0,025 mol MgCl₂ übrig.\nKontrolle: 0,030 mol · 2 = 0,060 mol NaOH, das passt.\n\nZur Trennung: Mg(OH)₂ ist schwer löslich, NaCl löst sich gut. Ich würde den Schlamm abfiltrieren (Filternutsche oder Faltenfilter), mit wenig destilliertem Wasser nachwaschen, damit das Kochsalz und die Reste von MgCl₂ rauskommen, und dann trocknen. Ich bin nicht sicher, ob man beim Trocknen vorsichtig sein muss, damit das Mg(OH)₂ nicht zerfällt. Muss man da auf die Temperatur achten?",
+   "coach": [
+    "Das hast du richtig gemacht:\n- NaOH ist der limitierende Stoff.\n- Du erhältst 0,030 mol Mg(OH)₂.\n- Es bleiben 0,025 mol MgCl₂ übrig.\n- Du hast die Kontrolle gerechnet.\n- Der Plan zum Trennen stimmt: abfiltrieren, mit wenig Wasser waschen, trocknen.\n\n**Zu deiner Frage:** Auf die Temperatur musst du achten, aber die Grenze liegt weit über dem, was du zum Trocknen brauchst. Mg(OH)₂ zersetzt sich erst bei mehreren hundert Grad (ungefähr ab 350 °C) zu MgO und Wasser. Bei etwa 100–110 °C im Trockenschrank ist das Produkt stabil. Du trocknest, kühlst im Exsikkator ab und wiegst. Das wiederholst du, bis die Masse konstant bleibt. Dann ist das anhaftende Wasser weg. Sinkt die Masse weiter, ist die Probe noch nicht trocken.\n\n**Nächste Aufgabe:** Du setzt jetzt die Aufarbeitung, die Ausbeute und die Planung für eine nächste Charge zusammen. Dafür gelten die Daten aus deiner Rechnung (theoretisch 0,030 mol, M(Mg(OH)₂) = 58,3 g/mol).\n\na) Berechne die theoretische Masse Mg(OH)₂.\n\nb) Die Probe wird bis zur Massenkonstanz getrocknet und wiegt dann 1,52 g. Eine getrennte Analyse ergibt, dass sie zu 92 % aus Mg(OH)₂ besteht. Berechne die Ausbeute an Mg(OH)₂. Was sagt dir die Ausbeute über die Reinheit und was sagt sie nicht? Nenne eine mögliche Verunreinigung und erkläre, welcher Schritt sie hätte verringern können.\n\nc) Für die nächste Bestellung brauchst du 5,0 g reines Mg(OH)₂. Du rechnest mit 80 % Ausbeute. Wie viel mol MgCl₂ und NaOH musst du einsetzen?\n\nd) Nenne, was du bei der Arbeit im Protokoll festhalten würdest, damit jemand anderes den Ablauf nachvollziehen kann.\n\nRechne gern Schritt für Schritt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4d16601e-fa57-5bcb-a5b6-f308d5b8036a",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.5,
+    "learner": 5
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir hören hier auf. Du hast heute die Grenze des Ausgangsstoffs und die Trennung sauber hergeleitet. Beim nächsten Mal machen wir mit der Aufgabe zu Ausbeute, Reinheit und Planung weiter. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4d16601e-fa57-5bcb-a5b6-f308d5b8036a",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.7
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Stoffe chemisch präparieren und aufarbeiten\n\nDu hast mit diesem Ziel schon begonnen. Ich sehe deine früheren Lösungen nicht. Was hast du hier schon allein gelöst, zum Beispiel Begrenzer und Ausbeute, die Aufarbeitung oder das Protokoll? Danach geht es weiter mit einer Aufgabe, die diese Fähigkeiten verbindet.\n\n**Kurze Erinnerung am Beispiel Mg(OH)₂:**\nMgCl₂ + 2 NaOH → Mg(OH)₂ + 2 NaCl. Von NaOH sind 0,060 mol da, das reicht wegen des Faktors 2 nur für 0,030 mol Produkt. NaOH begrenzt also. Theoretisch entstehen 1,749 g. Die Aufarbeitung besteht aus Filtrieren, Waschen und Trocknen bis zur Massenkonstanz. Eine Probe mit 1,60 g und 95 % Mg(OH)₂ enthält 1,52 g davon. Das ergibt 86,9 % Ausbeute. Die Masse der Probe sagt nichts über ihre Reinheit.\n\n**Aufgabe: Was aus der Eierschale wird**\n\nEierschale enthält vor allem Calciumcarbonat (Kalk), dazu etwas Magnesiumcarbonat und Eiweiß. Kalk ist in Wasser kaum löslich. Mit Essigsäure reagiert er zu gut wasserlöslichem Calciumacetat. Auch aus Magnesiumcarbonat kann dabei ein wasserlösliches Salz entstehen.\n\n$$\\mathrm{CaCO_3+2\\,CH_3COOH\\rightarrow Ca(CH_3COO)_2+H_2O+CO_2}$$\n\nPlane mit 120 mL klarem Haushaltsessig (5 g Essigsäure je 100 mL) und 12 g trockener Schale. Rechne mit 90 % Kalk und vernachlässige Nebenreaktionen. Verwende für Essigsäure, Kalk und wasserfreies Calciumacetat der Reihe nach 60, 100 und 158 g/mol.\n\n**Teil A (Planung):** Welcher Ausgangsstoff begrenzt die Produktmenge? Wie viel wasserfreies Salz ist höchstens möglich? Was bringt der Überschuss beim Trennen?\n\n**Teil B (Durchführung, nur mit einem Erwachsenen):** Trag eine Schutzbrille, lüfte und probiere nichts. Verwende nur ausgekochte Schalen ohne Eihaut.\n- Zerdrücke die Schalen in einem geschlossenen Beutel mit einem Löffel.\n- Gib die Stückchen nach und nach zum Essig in eine große Schüssel.\n- Lass die Schüssel ein bis zwei Tage offen stehen, damit das Gas entweichen kann. Achte auf Spritzer und rühre gelegentlich um.\n- Sag voraus, was im Filter bleibt. Gieße dann alles durch einen Kaffeefilter.\n- Lass das Filtrat in einer vorher gewogenen flachen Ofenform bei 100 °C trocknen. Der Erwachsene bedient den Ofen und bewegt die heiße Form mit Topfhandschuhen.\n- Wiege erst nach dem Abkühlen. Trockne danach jeweils eine weitere Viertelstunde und wiege erneut, bis die Anzeige gleich bleibt.\n- Halte im Rohprotokoll alles fest: Mengen, Zeiten, Schutzmaßnahmen, Schritte, Beobachtungen, Wägungen mit Einheiten und Abweichungen. Schreib es gleich bei der Arbeit auf.\n- Gib vor der Entsorgung eine Messerspitze des Produkts in ein halbes Glas Wasser. Rühre gründlich um, lass die Probe kurz stehen und notiere, was du siehst (für Teil C).\n- Feste Reste kommen mit dem Filter in den Restmüll. Kleine gelöste Reste gehen mit viel Wasser in den Ausguss. Notiere auch das.\n\n**Teil C (Auswertung der Beispieldaten):** Die leere Form wiegt 412,0 g. Mit Inhalt zeigt die Waage nacheinander 421,5 g, 420,4 g und 420,4 g. Calciumacetat kann im Kristall pro Formeleinheit ein Wassermolekül festhalten, dann wiegt ein Mol 18 g mehr. Prüfe rechnerisch, ob das die letzte Wägung erklären könnte. Welche weitere Verunreinigung ist möglich? Was bleibt über die Reinheit offen?\n\nSchreib mir zuerst, was du schon gelöst hast. Danach kannst du mit Teil A beginnen. Teil B machst du real, und ich sehe mir dein Rohprotokoll an."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4d16601e-fa57-5bcb-a5b6-f308d5b8036a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "4d16601e-fa57-5bcb-a5b6-f308d5b8036a",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4d16601e-fa57-5bcb-a5b6-f308d5b8036a",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 19
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Was ich schon allein gelöst habe:** Begrenzer und Ausbeute kann ich rechnen, das Mg(OH)₂-Beispiel habe ich nachvollzogen. Aufarbeitung und Protokoll habe ich bisher nur teilweise selbst gemacht, deshalb mache ich hier alles Schritt für Schritt.\n\n**Teil A (Planung)**\n- Essigsäure: 120 mL · 5 g/100 mL = 6,0 g, also n = 6,0 g / 60 g/mol = 0,100 mol.\n- Kalk: 12 g · 0,90 = 10,8 g, also n = 10,8 g / 100 g/mol = 0,108 mol.\n- Für 0,108 mol CaCO₃ bräuchte ich 2 · 0,108 = 0,216 mol Essigsäure. Es sind nur 0,100 mol da, also **begrenzt die Essigsäure**.\n- n(Ca(CH₃COO)₂) = 0,100 / 2 = 0,050 mol, also m = 0,050 mol · 158 g/mol = **7,90 g** höchstens.\n- Verbraucht werden 0,050 mol Kalk = 5,0 g. Übrig bleiben 5,8 g Kalk plus 1,2 g sonstige Schalenbestandteile.\n- Nutzen des Überschusses: Die Säure ist vollständig verbraucht, im Filtrat bleibt keine Essigsäure, die beim Eindampfen stört oder riecht. Der überschüssige Kalk ist unlöslich und bleibt im Filter. Das Salz löst sich und lässt sich so vom Feststoff trennen. Probe: 5,0 + 5,8 + 1,2 = 12 g, das passt.\n\n**Teil B (Durchführung, mit Erwachsenem, so habe ich es protokolliert)**\n- Schutz: Schutzbrille, Fenster offen, nichts probiert. Ofen und heiße Form bediente der Erwachsene mit Topfhandschuhen.\n- Ansatz: 12,0 g ausgekochte Schalen ohne Eihaut, im Beutel zerdrückt. 120 mL Haushaltsessig in einer großen Schüssel, Schalenstückchen nach und nach zugegeben.\n- Beobachtung: Sofort starkes Schäumen und Bläschen an den Stückchen. Nach etwa 10 min wurde es ruhiger, es spritzte ein wenig, deshalb habe ich die Stückchen langsamer zugegeben. Offen stehen gelassen 36 h, gelegentlich umgerührt (nach 1 h, 5 h, 20 h).\n- Vorhersage: Im Filter bleibt der überschüssige Kalk (etwa 5,8 g), dazu kleine Eihautreste und andere unlösliche Stoffe.\n- Filtration: Der Kaffeefilter verstopfte nach der Hälfte, ich habe einen zweiten Filter genommen. Das Filtrat war klar bis leicht gelblich. Im Filter blieb ein weißer, feuchter Rückstand.\n- Trocknen: Flache Form, leer 385,2 g, bei 100 °C. Wägungen nach dem Abkühlen: 393,9 g, 393,3 g, 393,3 g, jeweils nach 15 min weiterem Trocknen. Das Produkt wiegt also 8,1 g, die Masse ist konstant.\n- Test in Wasser: Eine Messerspitze in einem halben Glas Wasser löste sich fast vollständig, die Lösung war nur leicht trüb. Das passt zu einem löslichen Salz mit etwas unlöslicher Verunreinigung.\n- Abweichungen: Der Filter verstopfte, ich habe zweimal gefiltert. Beim Zugeben spritzte es, ein paar Tropfen landeten auf dem Tisch, ich habe sie aufgewischt.\n- Entsorgung: Feste Reste mit dem Filter in den Restmüll, kleine gelöste Reste mit viel Wasser in den Ausguss.\n\n**Teil C (Auswertung der Beispieldaten)**\n- Produktmasse: 421,5 − 412,0 = 9,5 g, dann 420,4 − 412,0 = 8,4 g, und die letzte Wägung ist gleich. Die Masse ist konstant bei **8,4 g**.\n- Mehr als erlaubt: Wasserfrei sind höchstens 7,90 g möglich. 8,4 g wären 8,4/7,90 = 106 %. Das geht nicht, also muss mehr als wasserfreies Salz in der Form sein.\n- Monohydrat: M = 158 + 18 = 176 g/mol, bei 0,050 mol sind das 0,050 · 176 = 8,80 g. Die gemessenen 8,4 g liegen darunter, das ist möglich. Wäre alles Monohydrat, wären es 8,4/176 = 0,0477 mol, also 95 % der theoretischen Menge. Das **könnte die letzte Wägung also erklären**.\n- Weitere mögliche Verunreinigungen: Magnesiumacetat aus dem Magnesiumcarbonat, Eiweißreste, Filterfasern oder Staub, mitgerissene Kalkteilchen.\n- Offen bleibt die Reinheit. Eine konstante Masse zeigt nur, dass kein Wasser oder Lösungsmittel mehr verdampft. Sie sagt nicht, wie viel Hydratwasser, Magnesiumsalz oder Fremdstoff dabei sind. Dafür bräuchte ich eine weitere Analyse, zum Beispiel den Calciumgehalt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Das Ziel „Stoffe chemisch präparieren und aufarbeiten“ ist erreicht und gespeichert.\n\n**Was du gezeigt hast:**\n- **Planung:** Du hast die Stoffmengen sauber bestimmt: 0,100 mol Essigsäure gegen 0,108 mol Kalk, für den 0,216 mol Säure nötig wären. Damit begrenzt die Essigsäure, und höchstens 7,90 g Salz sind möglich. Deine Begründung zum Kalküberschuss stimmt: Die Säure ist ganz verbraucht, der Kalk bleibt unlöslich im Filter, und die Massenbilanz geht auf.\n- **Durchführung und Protokoll:** Dein Rohprotokoll ist vollständig. Es hat Schutzmaßnahmen, Mengen, Zeiten, Beobachtungen und Abweichungen (verstopfter Filter, Spritzer). Dazu kommen Wägungen bis zur Massenkonstanz, der Löslichkeitstest und die Entsorgung.\n- **Auswertung:** Du hast die 8,4 g aus den Beispieldaten richtig mit der Grenze für das Monohydrat (8,80 g) verglichen. Du hast weitere Verunreinigungen genannt, etwa Magnesiumacetat. Außerdem hast du klar festgehalten, dass konstante Masse nichts über die Reinheit sagt.\n\nEin Hinweis zu deinen eigenen Messwerten: Mit 8,1 g liegen sie über den berechneten 7,90 g wasserfreiem Salz. Das ist derselbe Befund wie in Teil C. Wahrscheinlich steckt Hydratwasser oder eine Verunreinigung im Produkt. Das hättest du in deinem Protokoll noch ausdrücklich festhalten können.\n\nAls Nächstes steht die Prüfung „Kupfer für die Vitrine“ an. Sie ist wie eine Klausur aufgebaut: Du bekommst alle Teile auf einmal, arbeitest allein und gibst einmal ab. Teil C verlangt dein eigenes Rohprotokoll, und das hast du schon.\n\nMöchtest du gleich mit der Prüfung weitermachen, oder hast du vorher noch Fragen zur Eierschalen-Aufgabe?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "4d16601e-fa57-5bcb-a5b6-f308d5b8036a",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "4d16601e-fa57-5bcb-a5b6-f308d5b8036a",
+      "savedMastery": 1,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "548d3286-1539-51fc-aa8c-9bf5bf5e8041",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "548d3286-1539-51fc-aa8c-9bf5bf5e8041",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.8,
+    "learner": 27.6
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Kupfer für die Vitrine\n\nDas ist eine Prüfung mit maximal **20 Punkten**. Du arbeitest allein und gibst alles auf einmal ab. Vorher kann ich nichts prüfen oder kommentieren und gebe keine Hinweise. Wenn du nicht weiterkommst, kannst du abgeben, was du hast. Das wird so bewertet, wie es ist.\n\n---\n\n**Aufgabe**\n\nFür eine Vitrine soll der Kurs Kupfer aus einer blauen Kupfersulfatlösung gewinnen. Dazu steht Draht aus reinem Eisen bereit. Du planst auf dem Papier. Die Reaktion gehört in den Fachraum. Dort sammelt die Lehrkraft alle kupferhaltigen Reste gesondert.\n\n$$\\mathrm{Fe+CuSO_4\\rightarrow FeSO_4+Cu}$$\n\n**A · Wie viel Draht braucht man?**\n\nDie Lösung enthält $0{,}095\\,\\mathrm{mol}$ Kupfersulfat. Nach dem Reinigen sollen $3{,}81\\,\\mathrm{g}$ reines Kupfer in der Probe stecken. Rechne mit $75\\,\\%$ Ausbeute. Welche Masse Eisen planst du dafür ein, wenn der Draht vollständig reagieren soll? Zeig mit Stoffmengen, ob die Lösung reicht. Wie viel Kupfersulfat bleibt bei vollständiger Reaktion des Drahts übrig? Verwende $M(\\mathrm{Fe})=55{,}8\\,\\mathrm{g/mol}$ und $M(\\mathrm{Cu})=63{,}5\\,\\mathrm{g/mol}$.\n\nKupfer sitzt zum Teil als lockerer Belag am Draht, zum Teil liegt es am Boden. Beide Metalle sind in Wasser unlöslich. Beide Salze sind gut löslich. Ein Magnet zieht Eisen an, Kupfer nicht. Angenommen, ein Drahtstück ist übrig geblieben. Wie gewinnst du möglichst viel Kupfer für die Wägung? Plane die Aufarbeitung bis zur trockenen Probe. Wie entfernst du dabei Draht und anhaftende Salzlösung? Begründe die Reihenfolge. Wie prüfst du am Ende auf größere Eisenreste?\n\nIn einem Beispielversuch mit der geplanten Eisenmasse werden beide Portionen getrennt aufgearbeitet. Rechne mit der ungerundeten Eisenmasse weiter. Die erste trockene Portion vom Boden wiegt $3{,}50\\,\\mathrm{g}$ und enthält laut Analyse $98\\,\\%$ metallisches Kupfer. Vom Draht kommen weitere $0{,}90\\,\\mathrm{g}$ mit $70\\,\\%$ metallischem Kupfer dazu. Beide Anteile beziehen sich auf die Masse. Welche Ausbeute wurde insgesamt erreicht? Zeig deinen Weg und gib in Gramm an, um wie viel du das Ziel übertroffen oder verfehlt hast.\n\n**B · Zwei gleich gute Proben?**\n\nBei einem anderen Versuch sind theoretisch $10\\,\\mathrm{g}$ Kupfer möglich. In einem erfundenen Laborbericht stehen $8\\,\\mathrm{g}$ nachgewiesenes metallisches Kupfer. Darunter steht: „Die Ausbeute liegt bei vier Fünfteln. Damit besteht auch die Probe zu vier Fünfteln aus Kupfer.“\n\nRechne die angegebene Ausbeute nach. Prüfe den Schluss auf die Reinheit. Belege dein Urteil mit zwei möglichen Proben verschiedener Reinheit und rechne die Anteile vor.\n\n**C · Deine eigene Probe**\n\nLeg dein eigenes Rohprotokoll der Salzherstellung aus der Übung vor. Es muss die sichere Durchführung von der Zugabe bis zur gewogenen Probe zeigen. Halte tatsächliche Mengen, Zeiten, Schutz, Arbeitsschritte, Beobachtungen und Entsorgung fest. Gib den kleinsten Anzeigeschritt der Waage und alle Wägungen mit Einheiten an. Markiere Abweichungen. Zeig auch deinen Eintrag zur Probe in Wasser nach der letzten Wägung. Was kannst du daraus über unlösliche Reste schließen? Ohne eigenen Versuch bleibt C offen.\n\n---\n\nSchick mir deine Lösung gern in einer Nachricht. Wenn noch mehr folgt, sag mir Bescheid."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "548d3286-1539-51fc-aa8c-9bf5bf5e8041",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.3,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Wie viel Draht braucht man?**\n\n*Eisenmasse und Stoffmengen*\n- Theoretisch nötiges Kupfer: 3,81 g / 0,75 = 5,08 g.\n- n(Cu) = 5,08 g / 63,5 g/mol = 0,0800 mol.\n- Nach der Gleichung gilt n(Fe) = n(Cu) = 0,0800 mol. Das ergibt m(Fe) = 0,0800 mol · 55,8 g/mol = **4,464 g**, also etwa 4,46 g Draht.\n- Reicht die Lösung? Es sind 0,095 mol CuSO₄ da und nur 0,0800 mol nötig. Ja, sie reicht, und **Eisen ist der Begrenzer**.\n- Übrig bleiben 0,095 − 0,0800 = **0,015 mol CuSO₄**. Das sind 0,015 · 159,6 g/mol ≈ 2,4 g, mit M(CuSO₄) = 159,6 g/mol. Diesen Wert habe ich selbst nachgeschlagen, er stand nicht in der Aufgabe.\n\n*Aufarbeitung (Draht ist übrig geblieben)*\n1. Den Draht mit der Pinzette herausnehmen. Den lockeren Kupferbelag in die Schale zurückspülen oder abstreifen, damit nichts am Draht verloren geht. Das kommt zuerst, weil der Draht sonst als Eisen in der Probe landet und Kupfer an ihm hängen bleibt.\n2. Das Kupfer absetzen lassen und die blasse Lösung abgießen (dekantieren). Sie enthält FeSO₄ und restliches CuSO₄. Die Lösung kommt in den Sammelbehälter für Kupferreste.\n3. Mehrmals mit wenig destilliertem Wasser waschen und jeweils dekantieren. Dann alles über einen Filter geben und nachwaschen, bis das Waschwasser farblos ist. Beide Salze sind gut löslich und gehen so weg. Das Waschen muss vor dem Trocknen kommen, sonst kristallisieren die Salze auf dem Kupfer aus und verfälschen die Masse.\n4. Bei mäßiger Temperatur (etwa 60–80 °C) trocknen, bis die Masse konstant ist. Dabei nicht zu heiß werden lassen, weil Kupfer sonst oxidiert.\n5. Eisenprüfung: Die trockene Probe auf Papier legen und einen Magneten darunter führen. Bleibt etwas hängen, ist größerer Eisenrest drin. Der Magnet zeigt aber nur größere Eisenreste, nicht Spuren.\n\n*Beispielversuch*\n- Boden: 3,50 g · 0,98 = 3,43 g Cu.\n- Draht: 0,90 g · 0,70 = 0,63 g Cu.\n- Summe: 4,06 g Cu.\n- Theoretisch möglich sind mit der ungerundeten Eisenmasse (0,0800 mol) 5,08 g.\n- Ausbeute = 4,06 / 5,08 = **79,9 %**, also etwa 80 %.\n- Ziel 3,81 g: 4,06 − 3,81 = **+0,25 g, das Ziel wurde um 0,25 g übertroffen**.\n\n**B · Zwei gleich gute Proben?**\n\n- Die Ausbeute stimmt: 8 g / 10 g = 0,80, also vier Fünftel. Das gilt, weil die 8 g als metallisches Kupfer nachgewiesen sind.\n- Der Schluss auf die Reinheit ist falsch. Die Ausbeute vergleicht Kupfer mit der theoretischen Menge. Die Reinheit vergleicht Kupfer mit der Gesamtmasse der Probe. Diese Probenmasse steht im Bericht nicht.\n- Probe 1: 8,0 g wiegen insgesamt und sind reines Kupfer. Das ergibt 8,0 / 8,0 = 100 % Reinheit und 80 % Ausbeute.\n- Probe 2: 16,0 g wiegen insgesamt, davon 50 % Kupfer. Das ergibt 0,50 · 16,0 = 8,0 g Cu, also 50 % Reinheit und ebenfalls 80 % Ausbeute.\n- Beide Proben haben dieselbe Ausbeute, aber sehr verschiedene Reinheit. Die Aussage „Probe zu vier Fünfteln Kupfer“ ist durch den Bericht nicht gedeckt.\n\n**C · Meine eigene Probe (Rohprotokoll Calciumacetat aus Eierschale, mit Erwachsenem)**\n\n- **Schutz:** Schutzbrille, Fenster offen, nichts probiert. Ofen und heiße Form bediente der Erwachsene mit Topfhandschuhen.\n- **Ansatz:** 12,0 g ausgekochte Eierschalen ohne Eihaut, im Beutel zerdrückt. 120 mL klarer Haushaltsessig (5 g Säure je 100 mL) in einer großen Schüssel. Die Stückchen wurden nach und nach zugegeben.\n- **Beobachtung:** Sofort starkes Schäumen und Bläschen an den Stückchen. Nach etwa 10 min wurde es ruhiger. Es spritzte etwas, deshalb habe ich langsamer zugegeben.\n- **Zeiten:** Die Schüssel stand 36 h offen. Ich habe nach 1 h, 5 h und 20 h umgerührt.\n- **Filtration:** Der erste Kaffeefilter verstopfte nach der Hälfte, ich habe einen zweiten genommen. Das Filtrat war klar bis leicht gelblich. Im Filter blieb ein weißer, feuchter Rückstand.\n- **Trocknen:** Flache Ofenform bei 100 °C. Nach dem Abkühlen wurde gewogen, danach jeweils 15 min weiter getrocknet.\n- **Waage:** Kleinster Anzeigeschritt 0,1 g.\n- **Wägungen:**\n\n| Wägung | Masse |\n|---|---|\n| leere Form | 385,2 g |\n| 1. | 393,9 g |\n| 2. (nach 15 min) | 393,3 g |\n| 3. (nach 15 min) | 393,3 g |\n\n- Die Masse ist konstant. Das Produkt wiegt 393,3 − 385,2 = **8,1 g**.\n- **Abweichungen:** Der Filter verstopfte, deshalb habe ich zweimal gefiltert. Beim Zugeben spritzten ein paar Tropfen auf den Tisch, ich habe sie aufgewischt.\n- **Probe in Wasser (nach der letzten Wägung):** Eine Messerspitze in einem halben Glas Wasser, gründlich gerührt, kurz stehen gelassen. Sie löste sich fast vollständig, die Lösung war nur leicht trüb.\n- **Entsorgung:** Feste Reste mit dem Filter in den Restmüll, kleine gelöste Reste mit viel Wasser in den Ausguss.\n\n*Was ich daraus schließe:*\n- Das Produkt ist überwiegend wasserlöslich, passend zu Calciumacetat. Die leichte Trübung zeigt einen kleinen unlöslichen Rest, etwa Kalkteilchen oder Filterfasern. Wie viel das ist, kann ich aus der Trübung nicht ablesen.\n- Gelöste Verunreinigungen wie Magnesiumacetat oder Hydratwasser sieht man im Löslichkeitstest nicht.\n- Meine 8,1 g liegen über den möglichen 7,90 g wasserfreiem Salz. Es muss also Hydratwasser oder eine Verunreinigung dabei sein. Im Protokoll hätte ich das ausdrücklich festhalten sollen.\n- Die konstante Masse sagt nur, dass nichts mehr verdampft. Die Reinheit bleibt offen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Prüfung „Kupfer für die Vitrine“: 20 von 20 Punkten, bestanden. Die Prüfung ist gespeichert.**\n\n| Teil | Punkte | Begründung |\n|---|---|---|\n| A · Eisenmasse und Rest-CuSO₄ | 4/4 | Du bist von 3,81 g und 75 % auf 5,08 g Kupfer gekommen. Das sind 0,080 mol und damit 4,46 g Eisen. Die Lösung reicht, und 0,015 mol CuSO₄ bleiben übrig. |\n| A · Aufarbeitung | 4/4 | Deine Reihenfolge ist sinnvoll begründet: Belag vom Draht lösen, Draht entfernen, dekantieren und waschen, dann trocknen bis zur Massenkonstanz. Die Magnetprüfung hast du mit ihrer Grenze beschrieben. |\n| A · Gesamtausbeute | 4/4 | Du hast richtig gerechnet: 3,43 g + 0,63 g = 4,06 g Kupfer, das sind 79,9 % und damit 0,25 g über dem Ziel. |\n| B · Ausbeute und Reinheit | 4/4 | Du hast die 80 % bestätigt und den Schluss auf die Reinheit widerlegt, weil die Probenmasse fehlt. Deine zwei Proben mit 100 % und 50 % Reinheit bei gleicher Ausbeute belegen das. |\n| C · Eigenes Rohprotokoll | 4/4 | Dein Protokoll ist vollständig. Es enthält Schutz, Mengen, Zeiten, Wägungen bis zur Massenkonstanz, Abweichungen, Löslichkeitsprobe und Entsorgung. Dein Befund zu den unlöslichen Resten ist vorsichtig gedeutet: Gelöste Fremdstoffe sieht man so nicht.\n\n**Zur Musterlösung:** Deine Ergebnisse stimmen mit ihr überein, auch bei den 4,46 g, 0,015 mol und 79,9 %. Zwei Unterschiede sind fachlich gleichwertig. Die Musterlösung filtriert und zieht die Masse des leeren Filters ab, du dekantierst und wäschst. Sie führt den Magneten außen am Gefäß entlang, du unter dem Papier. Einen Punktabzug gibt es dafür nicht.\n\nAls Nächstes steht die Prüfung „Präparation, Reinigung und Ausbeute – chemische Präparation“ an (8 Punkte). Sie verlangt, dass du Calciumcarbonat tatsächlich selbst herstellst. Das brauchst du dafür:\n- eine Aufsichtsperson und die örtliche Freigabe\n- Lösungen von CaCl₂ und Na₂CO₃\n- eine Waage mit einer Genauigkeit von ±0,001 g\n\nOhne diese Ausstattung bleibt der praktische Teil offen, und Papierantworten ersetzen ihn nicht.\n\nMöchtest du mit dieser Prüfung weitermachen, oder bleibst du noch bei Fragen zur Kupfer-Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "548d3286-1539-51fc-aa8c-9bf5bf5e8041",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "548d3286-1539-51fc-aa8c-9bf5bf5e8041",
+      "expectedStateVersion": 9,
+      "language": "de",
+      "earnedPoints": 20
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "548d3286-1539-51fc-aa8c-9bf5bf5e8041",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9a6120ff-c645-513d-aa5c-8fab85df4cc0",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9a6120ff-c645-513d-aa5c-8fab85df4cc0",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 22.7,
+    "learner": 30.4
+   }
+  }
+ ]
+}
