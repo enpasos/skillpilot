@@ -921,7 +921,7 @@ export function motionReviews(root: string, unit: UnitInput, inputs: Verificatio
   // The model solution of the arrival prediction names one more plausible reading.
   const prediction = motionCourse(root, inputs, 'physik', '0b6827c9c93e2e95e92ab7bd6efeddcd61477fbd620481fcd79c655563e6e1f3', 'wagenfahrt-prognose')
   // Reworked goals, prerequisites, pictures and two exercises of grades 5 to 10 that prepare the unit.
-  const classes = motionCourse(root, inputs, 'physik', 'ee800e98f59c297ea39d52aca8cd581db92ebc100700a74646c0c7f03331971f', 'wagenfahrt-klassen')
+  const classes = motionCourse(root, inputs, 'physik', '71324482332ba3f82b300ca3a6dee2e716009a54e915344d23e37b87ecfb42bf', 'wagenfahrt-klassen')
   if (!math || !reading || !pictures || !prediction || !classes) return []
   return individualReviews(root, unit, inputs).flatMap(today => {
     // Every earlier edition is replayed with the neighbours it was signed with.
