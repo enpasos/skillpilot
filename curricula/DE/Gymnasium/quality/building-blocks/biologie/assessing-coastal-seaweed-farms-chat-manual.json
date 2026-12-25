@@ -1,0 +1,1123 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "a598f60a-1715-51f9-9c4c-b7d3d7c5c2fe",
+ "label": "assessing-coastal-seaweed-farms",
+ "title": "Algenfarmen an der Küste beurteilen",
+ "taskId": "5db95758-0aee-5a42-bc0e-4354c64ba20e",
+ "contentSha256": "sha256:a9fa65cd834037c5291dff8ace6149a5a1ab99a7529234e0de29e9c6824f6063",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendBuild": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:139b362334f9c09c690bb23169468734536ee4c2bc18d4aa3cf4036e37101b55"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q3-gk",
+  "focus": "Halbjahr Q3",
+  "blocks": 13,
+  "sequence": [
+   "leaf-pigments-and-the-effects-of-light",
+   "how-light-drives-atp-synthesis",
+   "how-leaves-fix-carbon",
+   "how-much-light-a-leaf-can-use",
+   "the-balance-sheet-of-cellular-respiration",
+   "how-cells-regulate-glucose-breakdown",
+   "temperature-and-species-in-a-meadow",
+   "competition-and-ecological-niches",
+   "carbon-and-energy-in-food-webs",
+   "climate-change-and-sustainable-fisheries",
+   "how-does-a-floodplain-forest-regain-its-species",
+   "how-carbon-moves-through-the-ocean",
+   "assessing-coastal-seaweed-farms"
+  ],
+  "leftOpen": [
+   "Mischwald unter Trockenstress und Borkenkäferdruck"
+  ],
+  "status": "complete",
+  "turns": 146,
+  "conversations": 26,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/biologie-q3-gk/manual/walk-manual-transcript-146.json",
+   "finalSha256": "sha256:23aefd3951133c3ae9c1766c0c71dcf211eabc6c53e912e8d703a596d355136a",
+   "sha256": "sha256:5dd864e1f4999f74fff83962423750e1edecf8942e36572f7403958fa8d675a4",
+   "bytes": 672724,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 54,
+  "restoredOpenings": [
+   "2d451684-6e53-565e-a987-f362da919d2c"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 134,
+   "firstGoalId": "85441f5a-aa66-55dd-bca4-a1c4cb0a745f",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 133
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "85441f5a-aa66-55dd-bca4-a1c4cb0a745f",
+     "completed": true,
+     "turn": 136,
+     "conversation": 25,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "241825f3-c26c-5ddd-9c3b-1f0460384390",
+     "completed": true,
+     "turn": 140,
+     "conversation": 26,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "f2306104-e846-5c25-bfbf-5f3e33db623a",
+     "completed": true,
+     "turn": 142,
+     "conversation": 26,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 138,
+   "conversation": 25,
+   "stoppedAtGoalId": "241825f3-c26c-5ddd-9c3b-1f0460384390",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 26,
+   "turn": 139,
+   "newLearningSession": true,
+   "resumedAtGoalId": "241825f3-c26c-5ddd-9c3b-1f0460384390",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "5db95758-0aee-5a42-bc0e-4354c64ba20e",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:b5994ccbf2e92d8d24c6f91e35976a8fec3a7e1f4e0b9bfa12b7a39d59851d03",
+    "rubricRevision": "sha256:2eddb227392154a69709297a74f91b3718850415724961af2b5257dd78ab8159",
+    "fingerprint": "sha256:b7c252b7ac6c884cf07ec57d81a718cf4d0305e45b02ab444ed1d3348598f84c",
+    "passedAt": "2026-12-25T09:05:55.657318Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 143,
+   "taskCoverage": 0.993,
+   "handedInTurn": 144,
+   "evaluatedInTurn": 144,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 144,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 144,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:b5994ccbf2e92d8d24c6f91e35976a8fec3a7e1f4e0b9bfa12b7a39d59851d03",
+    "rubricRevision": "sha256:2eddb227392154a69709297a74f91b3718850415724961af2b5257dd78ab8159",
+    "fingerprint": "sha256:b7c252b7ac6c884cf07ec57d81a718cf4d0305e45b02ab444ed1d3348598f84c",
+    "passedAt": "2026-12-25T09:05:55.657318Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "3368ad5a-1f5e-534c-aa25-b3b5d1fdceac",
+   "toTitle": "Mischwald unter Trockenstress und Borkenkäferdruck",
+   "to": {
+    "outside": true
+   },
+   "turn": 145,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 133,
+   "goalId": "85441f5a-aa66-55dd-bca4-a1c4cb0a745f",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 5,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 137,
+   "goalId": "241825f3-c26c-5ddd-9c3b-1f0460384390",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 141,
+   "goalId": "f2306104-e846-5c25-bfbf-5f3e33db623a",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 143,
+   "goalId": "5db95758-0aee-5a42-bc0e-4354c64ba20e",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 145,
+   "goalId": "3368ad5a-1f5e-534c-aa25-b3b5d1fdceac",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true,
+   "askedByLearner": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 25,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T09:02:29.423Z",
+   "endedAt": "2026-12-25T09:03:40.992Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 26,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-25T09:03:41.706Z",
+   "endedAt": "2026-12-25T09:06:23.703Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "85441f5a-aa66-55dd-bca4-a1c4cb0a745f": "Biodiversität begründen und nachhaltig einordnen",
+  "241825f3-c26c-5ddd-9c3b-1f0460384390": "Folgen von Entscheidungen lokal und global reflektieren",
+  "f2306104-e846-5c25-bfbf-5f3e33db623a": "Anwendungen der Biologie nachhaltig bewerten",
+  "5db95758-0aee-5a42-bc0e-4354c64ba20e": "Der Weg hinter der Düne",
+  "3368ad5a-1f5e-534c-aa25-b3b5d1fdceac": "Mischwald unter Trockenstress und Borkenkäferdruck",
+  "8678d0b5-8b74-5b01-8143-91bfea1e4482": "Bedeutung von Fotosynthese und Zellatmung erklären"
+ },
+ "cost": {
+  "coachUsd": 1.0027,
+  "learnerUsd": 0.3469,
+  "totalUsd": 1.3496
+ },
+ "startedAt": "2026-12-25T09:02:29.423Z",
+ "finishedAt": "2026-12-25T09:06:23.703Z",
+ "transcript": [
+  {
+   "index": 133,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Biodiversität begründen und nachhaltig einordnen\n\nAuf einer Wiese wächst Löwenzahn, manche Blätter sind tief eingeschnitten, andere kaum. Daneben blühen Glockenblumen. Wenn du nur die Pflanzenarten zählst, übersiehst du die Variation innerhalb einer Art. Ein Teil davon ist erblich, ein Teil kommt von Licht und Wasser. Die Biodiversität hat drei Ebenen: die Vielfalt der Gene, der Arten und der Ökosysteme.\n\nErbliche Vielfalt entsteht durch Mutationen und durch neue Kombinationen vorhandener Erbanlagen bei der geschlechtlichen Fortpflanzung, beides ohne vorgegebenes Ziel. Natürliche Auslese kann dann bestimmte erbliche Varianten häufiger machen. Das passiert nicht, weil die Tiere oder Pflanzen sie „brauchen“, sondern weil die Unterschiede schon da waren und Träger dieser Varianten mehr Nachkommen hinterlassen. Bleiben Gruppen einer Art lange getrennt, können neue Arten entstehen. Nutzung wird nachhaltig, wenn die Vielfalt dabei auf Dauer erhalten bleibt, zum Beispiel durch den Erhalt wilder Bestände.\n\n**Aufgabe: Die größten Schnecken zuerst**\n\nIn einer erfundenen Bucht sammeln Betriebe eine Schneckenart als Nahrung. Die Schnecken weiden Beläge von Steinen ab. Unter dicken Belägen finden junge Muscheln kaum Platz.\n\nEinige Schnecken wachsen erblich bedingt besonders schnell. Gerade diese Tiere erreichen oft schon vor ihrer ersten Fortpflanzung die Größe, ab der sie gesammelt werden. Langsam wachsende Tiere haben bei dieser Größe meist schon Nachkommen.\n\n1. Wie kann der erbliche Unterschied im Wachstum entstanden sein? Erkläre, wie die Ernte die Zusammensetzung des Bestands über Generationen verändern könnte.\n2. Die Betriebe setzen jedes Jahr so viele Jungtiere aus, wie sie Schnecken entnehmen. Alle Jungtiere stammen von wenigen Elterntieren ab. Welche Lücke hat die Behauptung, damit sei die Vielfalt gesichert?\n3. Entwirf eine andere Regel für das Sammeln. Begründe sie mit der Fortpflanzung der Schnecken und ihrer Bedeutung für die Muscheln.\n\nSchreib einfach los. Wenn dir ein Zusammenhang fehlt, sag es, dann erkläre ich ihn dir."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "85441f5a-aa66-55dd-bca4-a1c4cb0a745f",
+      "expectedStateVersion": 93,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 94
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 94,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "85441f5a-aa66-55dd-bca4-a1c4cb0a745f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "241825f3-c26c-5ddd-9c3b-1f0460384390"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "85441f5a-aa66-55dd-bca4-a1c4cb0a745f",
+      "expectedStateVersion": 94
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "85441f5a-aa66-55dd-bca4-a1c4cb0a745f",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.3,
+    "learner": 2
+   }
+  },
+  {
+   "index": 134,
+   "conversation": 25,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Biodiversität begründen und nachhaltig einordnen\n\nDu hast schon viel geschafft. Von 62 Zielen in diesem Bereich sind 54 gemeistert. Heute geht es um Biodiversität. Dabei geht es um drei Dinge:\n\n- wie erbliche Vielfalt entsteht,\n- wie Auslese sie verändern kann,\n- warum Schutz und nachhaltige Nutzung wichtig sind.\n\nDie Aufgabe heißt **„Die größten Schnecken zuerst“**:\n\nIn einer erfundenen Bucht sammeln Betriebe eine Schneckenart als Nahrung. Die Schnecken weiden Beläge von Steinen ab. Unter dicken Belägen finden junge Muscheln kaum Platz.\n\nEinige Schnecken wachsen erblich bedingt besonders schnell. Gerade diese Tiere erreichen oft schon vor ihrer ersten Fortpflanzung die Größe, ab der sie gesammelt werden. Langsam wachsende Tiere haben bei dieser Größe meist schon Nachkommen.\n\n1. Wie kann der erbliche Unterschied im Wachstum entstanden sein? Erkläre, wie die Ernte die Zusammensetzung des Bestands über Generationen verändern könnte.\n2. Die Betriebe setzen jedes Jahr so viele Jungtiere aus, wie sie Schnecken entnehmen. Alle Jungtiere stammen von wenigen Elterntieren ab. Welche Lücke hat die Behauptung, damit sei die Vielfalt gesichert?\n3. Entwirf eine andere Regel für das Sammeln. Begründe sie mit der Fortpflanzung der Schnecken und ihrer Bedeutung für die Muscheln.\n\nSchreib mir gern deine eigenen Ideen dazu. Wenn du bei einem Teil nicht weiterkommst, sag Bescheid. Dann erkläre ich dir den Zusammenhang an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 94,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "85441f5a-aa66-55dd-bca4-a1c4cb0a745f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "241825f3-c26c-5ddd-9c3b-1f0460384390"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "85441f5a-aa66-55dd-bca4-a1c4cb0a745f",
+      "expectedStateVersion": 94
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "85441f5a-aa66-55dd-bca4-a1c4cb0a745f",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.4
+   }
+  },
+  {
+   "index": 135,
+   "conversation": 25,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teilaufgabe 1: Entstehung und Wirkung der Ernte**\n\nDer erbliche Unterschied kann durch Mutationen entstanden sein. Das sind zufällige Veränderungen im Erbgut. Dadurch gibt es von einem Gen mehrere Varianten (Allele), zum Beispiel eine für schnelles Wachstum. Durch die Neukombination der Erbanlagen bei der geschlechtlichen Fortpflanzung kommen diese Varianten in neuen Mischungen vor.\n\nDie Ernte wirkt wie eine Auslese durch den Menschen:\n- Schnell wachsende Tiere werden gesammelt, bevor sie sich fortpflanzen.\n- Langsam wachsende Tiere pflanzen sich vorher fort und geben ihre Allele weiter.\n- Dadurch werden die Allele für schnelles Wachstum in jeder Generation seltener.\n- Nach vielen Generationen wächst der Bestand im Mittel langsamer.\n\nDas trifft auch die Muscheln. Wenn weniger große Schnecken da sind, wird weniger Belag abgeweidet. Der Belag wird dicker, und die jungen Muscheln finden weniger Platz.\n\n**Teilaufgabe 2: Lücke in der Behauptung**\n\nDie gleiche Anzahl Tiere sagt nichts über die erbliche Vielfalt aus. Wenn alle Jungtiere von wenigen Elterntieren stammen, gibt es nur wenige verschiedene Allele. Seltene Varianten gehen verloren, und die Tiere sind einander genetisch sehr ähnlich. Dann können Krankheiten oder Veränderungen der Umwelt, etwa wärmeres Wasser, den ganzen Bestand treffen, weil keine Tiere mit anderen Eigenschaften da sind. Außerdem kann bei Verwandtschaft Inzucht auftreten.\n\n**Teilaufgabe 3: Eine andere Regel**\n\nMein Vorschlag ist ein Entnahmefenster. Gesammelt werden nur Schnecken mittlerer Größe, die schon mindestens einmal Nachwuchs hatten. Die ganz großen Tiere dürfen bleiben, ebenso die kleinen. Zusätzlich gibt es eine Schonzeit während der Fortpflanzungszeit, und einige Steine oder Bereiche der Bucht werden gar nicht abgesammelt.\n\nBegründung:\n- Schnell wachsende Tiere können sich fortpflanzen, bevor sie entnommen werden. Ihre Allele bleiben im Bestand, und die Vielfalt bleibt erhalten.\n- Die großen Schnecken fressen viel Belag. So bleibt der Stein frei genug, dass junge Muscheln Platz finden.\n- Jungtiere sollten von möglichst vielen verschiedenen Elterntieren stammen, nicht nur von wenigen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Das ist eine sehr gute Abgabe. Alle drei Teile sind stimmig begründet.\n\n**Was gut war**\n- **Teil 1:** Du hast Mutation und Neukombination als Quellen der erblichen Vielfalt genannt. Die Ernte hast du als Auslese beschrieben, und zwar über die Fortpflanzung: Die Schnellwüchsigen werden vor der Fortpflanzung entnommen, also werden ihre Allele seltener. Den Weg zu den Muscheln hast du über den dickeren Belag erklärt.\n- **Teil 2:** Du hast erkannt, dass die Zahl der Jungtiere nichts über die Zahl der Allele aussagt. Wenige Elterntiere heißen wenige Varianten. Seltene Varianten gehen verloren, und der Bestand ist bei Krankheit oder wärmerem Wasser anfälliger.\n- **Teil 3:** Deine Regel besteht aus Entnahmefenster, Schonzeit und ungenutzten Bereichen. Du begründest sie mit der Fortpflanzung und mit der Rolle der Schnecken für die Muscheln.\n\n**Was für dieses Ziel noch fehlt:** Es geht auch darum, wie neue Arten entstehen, und um die drei Ebenen der Biodiversität. Beides hast du bisher nicht gezeigt. Dazu eine kurze Folgeaufgabe:\n\nZwei Teilbestände derselben Schneckenart leben in zwei Buchten, die durch eine lange, steile Felsküste getrennt sind. Die Tiere beider Buchten treffen sich nie.\n\n1. Erkläre, wie aus den beiden Teilbeständen über sehr viele Generationen zwei verschiedene Arten werden könnten. Woran würdest du erkennen, dass es wirklich zwei Arten sind? Reicht ein Unterschied in der Gehäusefarbe oder Größe als Beleg?\n2. Ordne die drei Ebenen der Biodiversität in dieser Bucht je einem Beispiel zu. Nenne dann eine Maßnahme der Betriebe, die jeweils eine dieser Ebenen schützt.\n\nSchreib mir deine Antwort, wenn du so weit bist."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "85441f5a-aa66-55dd-bca4-a1c4cb0a745f",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.3,
+    "learner": 12.7
+   }
+  },
+  {
+   "index": 136,
+   "conversation": 25,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teilaufgabe 1: Entstehung zweier Arten**\n\nDie beiden Buchten sind durch die Felsküste räumlich getrennt, die Tiere treffen sich nie. Es gibt also keinen Genaustausch zwischen den Teilbeständen. Das läuft so ab:\n- In jedem Teilbestand entstehen unabhängig voneinander andere Mutationen.\n- Die Umweltbedingungen sind nicht gleich, zum Beispiel bei Temperatur, Nahrung oder Feinden. Die Selektion fördert deshalb in jeder Bucht andere Allele.\n- Zufall spielt auch eine Rolle: In kleinen Beständen können Allele allein durch Zufall häufiger werden oder verschwinden.\n- So werden die Genpools über sehr viele Generationen immer verschiedener.\n- Irgendwann entsteht eine Fortpflanzungsschranke. Die Paarungszeiten passen nicht mehr zusammen, das Balzverhalten wird nicht mehr erkannt, oder die Nachkommen sind unfruchtbar. Dann sind es zwei Arten.\n\nAls Beleg gilt: Wenn die Tiere zusammenkommen, bekommen sie in der Natur keine fruchtbaren Nachkommen miteinander. Das ist die Fortpflanzungsschranke.\n\nGehäusefarbe oder Größe reichen als Beleg nicht. Auch innerhalb einer Art gibt es solche Unterschiede, und sie können durch Umwelt oder Ernährung entstehen. Tiere mit verschiedener Farbe können sich trotzdem fortpflanzen. Entscheidend ist, ob sich die Genpools nicht mehr vermischen.\n\n**Teilaufgabe 2: Drei Ebenen der Biodiversität**\n\n| Ebene | Beispiel in der Bucht | Maßnahme der Betriebe |\n|---|---|---|\n| Genetische Vielfalt | Verschiedene Allele für Wachstum bei den Schnecken | Jungtiere von vielen verschiedenen Elterntieren nehmen und mit Entnahmefenster sammeln, damit auch schnell wachsende Tiere sich fortpflanzen |\n| Artenvielfalt | Schnecken, Muscheln, Algen im Belag, Fische | Genug Schnecken im Bestand lassen, damit der Belag nicht zu dick wird und die Muscheln Platz haben |\n| Vielfalt der Lebensräume (Ökosysteme) | Steinbereiche, Sandboden, Felsküste und offenes Wasser | Einige Bereiche der Bucht gar nicht nutzen und beim Sammeln die Steine und den Boden nicht zerstören |\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Das war stark. Meiner Einschätzung nach hast du **„Biodiversität begründen und nachhaltig einordnen“ gemeistert, und der Fortschritt ist gespeichert.**\n\n**Was du allein gezeigt hast**\n- **Artbildung:** Du hast die räumliche Trennung und den fehlenden Genaustausch genannt. Dazu kamen unabhängige Mutationen, unterschiedliche Auslese, Zufall in kleinen Beständen und am Ende eine Fortpflanzungsschranke. Du weißt auch, dass Farbe oder Größe allein kein Beleg für zwei Arten sind.\n- **Drei Ebenen der Biodiversität:** Du hast jeder Ebene (genetische Vielfalt, Artenvielfalt, Lebensräume) ein passendes Beispiel aus der Bucht und eine Schutzmaßnahme zugeordnet.\n- **Die Schneckenaufgabe:** Du hast erklärt, wie Mutation und Neukombination erbliche Unterschiede schaffen und wie die Ernte als Auslese wirkt. Die Lücke bei wenigen Elterntieren hast du erkannt. Dein Entnahmefenster mit Schonzeit und ungenutzten Bereichen hast du mit Fortpflanzung und Muschelschutz begründet.\n\nAls Nächstes schlägt das System **„Folgen von Entscheidungen lokal und global reflektieren“** vor. Möchtest du damit weitermachen, oder bleibst du noch bei Fragen zur Biodiversität?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "85441f5a-aa66-55dd-bca4-a1c4cb0a745f",
+      "expectedStateVersion": 94,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "85441f5a-aa66-55dd-bca4-a1c4cb0a745f",
+      "savedMastery": 1,
+      "stateVersion": 95,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "241825f3-c26c-5ddd-9c3b-1f0460384390"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.1,
+    "learner": 11.3
+   }
+  },
+  {
+   "index": 137,
+   "conversation": 25,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Folgen von Entscheidungen lokal und global reflektieren\n\nHier geht es darum, die Folgen einer Entscheidung auf zwei Achsen zu betrachten. Die erste Achse ist kurzfristig oder langfristig. Die zweite ist lokal oder global. Das gilt für deine eigene Wahl und für Beschlüsse einer Gemeinschaft.\n\nDie Aufgabe heißt **„Nasse Netze am Hafen“**:\n\nIn einem erfundenen Hafen kannst du dein Fischernetz nach einem Kurs draußen aufhängen oder in einen beheizten Raum bringen. Die Gemeinde überlegt, den Raum jeden Abend zu heizen. Draußen hängen die Netze bis zum nächsten Morgen quer über den Trockenplatz. Im Raum sind sie noch am Abend trocken.\n\nMit Gasheizung gelangen pro Abend 15 kg zusätzliches CO₂ in die Luft, sobald jemand den Raum nutzt. Wie viele Netze darin hängen, spielt keine Rolle. Draußen entstehen dafür keine Abgase.\n\n1. Vergleiche die Folgen deiner Wahl am ersten Abend vor Ort und für das globale Klima, wenn der Raum zunächst leer und kalt ist. Was ändert sich, wenn er ohnehin geheizt wird?\n2. Die Gemeinde plant 90 Heizabende im Jahr. Welche Folgen hätte das über mehrere Jahre für die Nutzung des Platzes und das Klima? Rechne den zusätzlichen Ausstoß für ein Jahr gegenüber dem Trocknen im Freien aus.\n3. Die Gemeinde setzt sich eine Grenze von 450 kg zusätzlichem CO₂ pro Jahr. Wie viele Heizabende sind dann möglich? Schlage eine begründete Regel für die Vergabe dieser Abende vor.\n\nSchreib mir deine Überlegungen. Wenn du bei einem Teil nicht weiterkommst, erkläre ich dir den Zusammenhang gern an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "241825f3-c26c-5ddd-9c3b-1f0460384390",
+      "expectedStateVersion": 95,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 96
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 96,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "241825f3-c26c-5ddd-9c3b-1f0460384390",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "3368ad5a-1f5e-534c-aa25-b3b5d1fdceac"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "241825f3-c26c-5ddd-9c3b-1f0460384390",
+      "expectedStateVersion": 96
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "241825f3-c26c-5ddd-9c3b-1f0460384390",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.2,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 138,
+   "conversation": 25,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, bis zum nächsten Mal! Das Ziel „Biodiversität begründen und nachhaltig einordnen“ ist gespeichert. Die Aufgabe „Nasse Netze am Hafen“ wartet auf dich, wenn du weitermachst. Bis dahin alles Gute und frohe Weihnachten!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "241825f3-c26c-5ddd-9c3b-1f0460384390",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.4
+   }
+  },
+  {
+   "index": 139,
+   "conversation": 26,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Folgen von Entscheidungen lokal und global reflektieren\n\nWillkommen zurück. Ich kann nicht sehen, was du in früheren Sitzungen schon bearbeitet hast. Falls du an diesem Ziel schon etwas gelöst hast, sag mir kurz, was. Dann baue ich darauf auf.\n\nZum Einstieg ein Beispiel. Auf dem Heimweg vom Hafen schaltest du mit einem Knopf das Licht am Fußweg ein. Nach einer Weile geht es wieder aus. Die Gemeinde überlegt, die Lampen künftig die ganze Nacht brennen zu lassen. Was würde sich dadurch ändern? Frag zuerst, womit du vergleichst. Dann unterscheidest du zwei Dinge:\n- **Lokal oder global:** Wirkt etwas vor Ort oder weit darüber hinaus?\n- **Kurzfristig oder langfristig:** Wirkt etwas sofort oder erst später?\n\nHier ist deine Aufgabe, **„Nasse Netze am Hafen“**:\n\nIn einem erfundenen Hafen kannst du dein Fischernetz nach einem Kurs draußen aufhängen oder in einen beheizten Raum bringen. Die Gemeinde überlegt, den Raum jeden Abend zu heizen. Draußen hängen die Netze bis zum nächsten Morgen quer über den Trockenplatz. Im Raum sind sie noch am Abend trocken.\n\nMit Gasheizung gelangen pro Abend 15 kg zusätzliches CO₂ in die Luft, sobald jemand den Raum nutzt. Wie viele Netze darin hängen, spielt keine Rolle. Draußen entstehen dafür keine Abgase.\n\n1. Vergleiche die Folgen deiner Wahl am ersten Abend vor Ort und für das globale Klima, wenn der Raum zunächst leer und kalt ist. Was ändert sich, wenn er ohnehin geheizt wird?\n2. Die Gemeinde plant 90 Heizabende im Jahr. Welche Folgen hätte das über mehrere Jahre für die Nutzung des Platzes und das Klima? Rechne den zusätzlichen Ausstoß für ein Jahr gegenüber dem Trocknen im Freien aus.\n3. Die Gemeinde setzt sich eine Grenze von 450 kg zusätzlichem CO₂ pro Jahr. Wie viele Heizabende sind dann möglich? Schlage eine begründete Regel für die Vergabe dieser Abende vor.\n\nDu kannst direkt loslegen. Wenn du bei einem Teil unsicher bist, erkläre ich dir gern zuerst das Konzept."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 96,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "241825f3-c26c-5ddd-9c3b-1f0460384390",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "3368ad5a-1f5e-534c-aa25-b3b5d1fdceac"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "241825f3-c26c-5ddd-9c3b-1f0460384390",
+      "expectedStateVersion": 96
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "241825f3-c26c-5ddd-9c3b-1f0460384390",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.8
+   }
+  },
+  {
+   "index": 140,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil 1: erster Abend**\nIch vergleiche den Raum mit dem Aufhängen draußen.\n- **Vor Ort:** Im Raum sind die Netze am Abend trocken, und der Trockenplatz ist frei. Draußen hängen sie bis zum Morgen quer über dem Platz.\n- **Global:** Im Raum entstehen 15 kg zusätzliches CO₂. Das verstärkt den Treibhauseffekt. Draußen entsteht kein Abgas. Ein einzelner Abend ist für das Klima winzig, aber das CO₂ verteilt sich in der Atmosphäre und bleibt dort lange.\n- **Wenn der Raum ohnehin geheizt wird:** Dann entsteht durch mein Netz kein zusätzliches CO₂, denn die 15 kg fallen sowieso an. Der Raum ist dann klar besser, weil sich der Vergleich ändert. Ich vergleiche nicht mehr mit \"nichts heizen\", sondern mit \"wird sowieso geheizt\".\n\n**Teil 2: 90 Heizabende**\n- **Rechnung:** 90 · 15 kg = 1350 kg CO₂ pro Jahr. Draußen sind es 0 kg, der Mehrausstoß ist also 1350 kg. Nach 5 Jahren wären es 5 · 1350 = 6750 kg.\n- **Platz (lokal, kurz- bis mittelfristig):** Er wäre abends frei, und mehrere Kurse könnten ihn nutzen. Vielleicht halten die Netze auch länger, weil sie schneller trocknen. Das ist aber nur eine Vermutung.\n- **Klima (global, langfristig):** Die Mengen summieren sich jedes Jahr, und das CO₂ bleibt in der Luft. Der Nutzen ist lokal und sofort, die Kosten sind global und langfristig.\n\n**Teil 3: Grenze 450 kg**\n- **Rechnung:** 450 kg : 15 kg = 30 Heizabende pro Jahr. Probe: 30 · 15 = 450 kg.\n- **Regel:**\n  1. Geheizt wird nur an Abenden mit Dauerregen, Frost oder sehr nassem Wetter, an denen draußen nichts trocknet.\n  2. Dann kommen alle Kurse dieses Abends zusammen in den Raum. Die Zahl der Netze ist egal, also bleiben die 15 kg gleich.\n  3. Pro Monat gibt es etwa 2 bis 3 Abende, damit die 30 nicht schon im Winter verbraucht sind.\n  4. Wird der Raum aus anderen Gründen ohnehin geheizt, zählt der Abend nicht mit.\n- **Begründung:** Die Regel nutzt den lokalen Nutzen dort, wo er am größten ist, und hält das globale CO₂ unter der Grenze.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Alle drei Kriterien sind erfüllt, deshalb speichere ich jetzt.",
+    "Sehr stark gelöst. Nach meiner Einschätzung ist **dieses Lernziel** („Folgen von Entscheidungen lokal und global reflektieren“) gemeistert und gespeichert.\n\nDas hast du gezeigt:\n- **Vergleichsbasis:** Du hast erkannt, dass die Folgen davon abhängen, womit man vergleicht. Wird der Raum ohnehin geheizt, verursacht dein Netz kein zusätzliches CO₂. Ist er sonst kalt, entstehen 15 kg zusätzlich.\n- **Lokal und global, kurz- und langfristig:** Der Nutzen ist örtlich und sofort da, die Kosten sind global und langfristig. Du hast auch klar gesagt, dass die längere Haltbarkeit der Netze nur eine Vermutung ist.\n- **Rechnung:** 90 · 15 kg = 1350 kg pro Jahr. Mit der Grenze von 450 kg kommst du auf 30 Heizabende, und deine Probe stimmt.\n- **Regel:** Du hast eine begründete Vergaberegel vorgeschlagen. Sie berücksichtigt die Wetterlage, die Verteilung über die Monate und den Fall, dass ohnehin geheizt wird.\n\nAls nächstes schlägt das System „Anwendungen der Biologie nachhaltig bewerten“ vor. Passt das für dich, oder möchtest du noch beim jetzigen Thema bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "241825f3-c26c-5ddd-9c3b-1f0460384390",
+      "expectedStateVersion": 96,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "241825f3-c26c-5ddd-9c3b-1f0460384390",
+      "savedMastery": 1,
+      "stateVersion": 97,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "f2306104-e846-5c25-bfbf-5f3e33db623a"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.1,
+    "learner": 15.5
+   }
+  },
+  {
+   "index": 141,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Anwendungen der Biologie nachhaltig bewerten\n\nHier geht es darum, eine biologische Anwendung aus vier Perspektiven zu beurteilen: ökologisch, wirtschaftlich, politisch und sozial. Am Ende gewichtest du diese Perspektiven und begründest eine Empfehlung.\n\nEin kurzes Beispiel: Am Rand eines Getreidefelds blühen Wildblumen. Bienen finden dort Nahrung, aber es wächst kein Getreide mehr. Wer nur die Ernte wiegt, übersieht den Nutzen für die Tiere. Wer nur Bienen zählt, weiß wenig über das Einkommen des Hofs. Du brauchst also mehrere Maßstäbe und musst am Ende selbst abwägen.\n\nFalls du an diesem Ziel schon etwas gelöst hast, sag mir kurz, was. Sonst starte direkt mit dieser Aufgabe, **„Grünalgen aus dem Hafenbecken“**:\n\nEine erfundene Gemeinde kann große Grünalgen in einem stillgelegten Hafenbecken anbauen. Ein Betrieb will daraus Verpackungen herstellen. Im Modell wird der gesamte Kohlenstoff der Algen nach Gebrauch rasch wieder als CO₂ frei. Bei Herstellung, Transport und Entsorgung derselben Zahl von Verpackungen aus Erdöl gelangen bisher 31 t Kohlenstoff als CO₂ in die Luft. Bei den Algen sind es aus Kohle, Erdöl und Erdgas für Anbau, Verarbeitung, Transport und Entsorgung 17 t. Die Algen nehmen über das Wasser so viel Kohlenstoff aus der Luft auf, wie sie später wieder abgeben. Andere Klimawirkungen bleiben gleich.\n\nDer Betrieb bietet ganzjährige Arbeit. Im Becken rasten im Herbst Zugvögel, die bei täglichem Bootsverkehr auffliegen. Die Nachbarschaft kann die Betriebszeiten mitbestimmen. Saisonkräfte aus anderen Orten dürfen das bisher nicht. Eine Herbstpause würde den Gewinn mindern, die festen Stellen blieben aber erhalten.\n\n1. Worauf beruht hier ein möglicher Klimavorteil? Berechne ihn und erkläre, was sich ändert, wenn die neuen Verpackungen zusätzlich verkauft werden und die alten weiter in gleicher Zahl im Handel bleiben.\n2. Beurteile den Anbau unter den genannten Bedingungen aus ökologischer, wirtschaftlicher, politischer und sozialer Sicht.\n3. Formuliere eine Empfehlung, die deine Gewichtung und einen konkreten Umgang mit dem Streit um die Betriebszeiten erkennen lässt.\n\nWenn du bei einem Teil unsicher bist, erkläre ich dir gern zuerst das Konzept."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "f2306104-e846-5c25-bfbf-5f3e33db623a",
+      "expectedStateVersion": 97,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 98
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 98,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f2306104-e846-5c25-bfbf-5f3e33db623a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "3368ad5a-1f5e-534c-aa25-b3b5d1fdceac"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "f2306104-e846-5c25-bfbf-5f3e33db623a",
+      "expectedStateVersion": 98
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f2306104-e846-5c25-bfbf-5f3e33db623a",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 142,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil 1: Klimavorteil**\n- Der Vorteil beruht darauf, dass die Algen so viel Kohlenstoff aus der Luft aufnehmen, wie später wieder frei wird. Dieser Teil ist damit neutral. Es zählt nur der fossile Kohlenstoff aus Anbau, Verarbeitung, Transport und Entsorgung.\n- Rechnung: 31 t − 17 t = 14 t Kohlenstoff als CO₂ weniger. Das gilt, wenn die Algenverpackungen die Erdölverpackungen Stück für Stück ersetzen.\n- Probe: 17 + 14 = 31, das stimmt.\n- Werden die neuen Verpackungen zusätzlich verkauft und die alten bleiben in gleicher Zahl im Handel, wird nichts ersetzt. Dann fallen weiter 31 t für die alten Verpackungen an, und dazu kommen 17 t für die Algen. Der Mehrausstoß beträgt also 17 t, und die 14 t Ersparnis gibt es nicht. Die Vergleichsbasis entscheidet also, ob es einen Vorteil gibt.\n\n**Teil 2: Beurteilung**\n- **Ökologisch:** Das Klima gewinnt nur bei echtem Ersatz (−14 t). Bei täglichem Bootsverkehr im Herbst fliegen die Zugvögel auf und verlieren Rastplatz und Energie. Das ist lokal und im Herbst ein Schaden. Außerdem weiß ich nicht, was der Algenanbau sonst im Becken verändert, zum Beispiel beim Wasser.\n- **Wirtschaftlich:** Der Betrieb schafft ganzjährige Arbeit. Eine Herbstpause mindert den Gewinn, aber die festen Stellen bleiben erhalten. Das Risiko ist daher überschaubar.\n- **Politisch:** Die Nachbarschaft darf die Betriebszeiten mitbestimmen. Saisonkräfte aus anderen Orten dürfen das nicht, obwohl auch sie betroffen sind. Die Mitsprache ist also ungleich verteilt.\n- **Sozial:** Feste Arbeitsplätze sind ein Gewinn für den Ort. Die Saisonkräfte sind in dieser Entscheidung benachteiligt, und die Nachbarschaft könnte Lärm und Verkehr als Belastung erleben.\n\n**Teil 3: Empfehlung**\n- **Gewichtung:** Am stärksten gewichte ich die Ökologie, weil der Klimavorteil nur unter einer Bedingung gilt und der Vogelschaden im Herbst klar ist. Danach kommen Soziales und Politik, zuletzt der Gewinn. Der Gewinn darf etwas sinken, solange die festen Stellen bleiben.\n- **Empfehlung:** Ja zum Anbau, aber unter drei Bedingungen:\n  1. Die Algenverpackungen müssen nachweislich Erdölverpackungen ersetzen, zum Beispiel durch Verträge mit Abnehmern, die ihre alten Verpackungen auslisten. Sonst ist es ein Mehrausstoß von 17 t.\n  2. Im Herbst gibt es eine Betriebspause oder zumindest keinen täglichen Bootsverkehr, solange Zugvögel rasten. Die Vogelzählung entscheidet, wann diese Zeit beginnt und endet.\n  3. Die festen Stellen bleiben erhalten. In der Pause erledigen die Beschäftigten Arbeiten ohne Boote, etwa Wartung an Land.\n- **Streit um die Betriebszeiten:** Die Nachbarschaft und die Saisonkräfte bekommen gemeinsam Sitz und Stimme in einem Gremium. Die Betriebszeiten werden an Messdaten (Vogelzahlen) geknüpft statt an Meinungen. Nach zwei Jahren wird geprüft, ob der Ersatz klappt und ob die Vögel weiter rasten. Wenn nicht, wird die Pause verlängert.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Alle drei Kriterien sind erfüllt, ich speichere jetzt.",
+    "Stark gemacht. Nach meiner Einschätzung ist **dieses Lernziel** („Anwendungen der Biologie nachhaltig bewerten“) gemeistert und gespeichert.\n\nDas hast du gezeigt:\n- **Klimavorteil:** Du hast erkannt, dass der aufgenommene und wieder abgegebene Kohlenstoff neutral ist. Es zählt nur der fossile Anteil: 31 t − 17 t = 14 t weniger. Du hast auch verstanden, dass dieser Vorteil bei zusätzlichem Verkauf wegfällt und stattdessen 17 t Mehrausstoß entstehen.\n- **Vier Perspektiven:** Du hast ökologische, wirtschaftliche, politische und soziale Folgen mit den Angaben der Aufgabe begründet. Dazu gehören der Rastplatz der Zugvögel, die festen Stellen und die ungleiche Mitsprache der Saisonkräfte.\n- **Empfehlung:** Du hast deine Gewichtung offengelegt und drei klare Bedingungen genannt. Den Streit um die Betriebszeiten löst du mit einem gemeinsamen Gremium, Messdaten und einer Überprüfung nach zwei Jahren.\n\nAls nächstes schlägt das System die Prüfung „Der Weg hinter der Düne“ vor. Sie fasst Küstenlebensraum, Klimaziel einer Algenfarm und Folgen für die Gemeinde zusammen. Passt das für dich, oder möchtest du noch bei diesem Thema bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "f2306104-e846-5c25-bfbf-5f3e33db623a",
+      "expectedStateVersion": 98,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "f2306104-e846-5c25-bfbf-5f3e33db623a",
+      "savedMastery": 1,
+      "stateVersion": 99,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "5db95758-0aee-5a42-bc0e-4354c64ba20e"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.8,
+    "learner": 13.9
+   }
+  },
+  {
+   "index": 143,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Der Weg hinter der Düne\n\nDas ist eine Prüfung, die wie eine Klausur abläuft. Du arbeitest allein und gibst alles einmal ab. Vorher prüfe, bestätige oder bespreche ich keinen Teil und gebe keine Hinweise. Wenn du nur einen Teil schickst, bestätige ich nur den Eingang und frage, ob noch mehr kommt. **Maximal erreichbar sind 12 Punkte.** Du kannst in Sprache oder Text antworten.\n\n---\n\n**Der Weg hinter der Düne**\n\nEine Gemeinde plant eine Farm für eine großwüchsige Rotalge. Aus der Ernte sollen Platten für Messestände entstehen. Der Fall und alle Daten sind erfunden.\n\n**A · Vom Ufer bis zur Messe**\n\n**A1.** Hinter der Düne wächst ein einjähriges Kraut. Am trockenen Hang blühen manche Pflanzen schon vor der Sommerdürre. Sie bilden im Mittel je Pflanze mehr keimfähige Samen als spät blühende Pflanzen. In der feuchten Mulde ist es umgekehrt. Die Blütezeit ist erblich. Nur die späte Form blüht noch im Spätsommer. Die Samen fallen dicht neben die Mutterpflanze. Eine Käferart frisst im Spätsommer nur die Blüten dieses Krauts. Der direkte Weg zur Farm würde die ganze Mulde mit Pflastersteinen bedecken. Ein längerer Weg führt bereits um sie herum.\n\nWelchen Weg sollte die Farm nutzen, um die Vielfalt am Ufer zu erhalten? Begründe mit einem möglichen Ursprung der erblichen Unterschiede, der Auslese über Generationen und den Folgen für den Käfer. Weshalb wären zwei Blütezeiten noch kein Beleg für zwei Arten?\n\n**A2.** Du betreust einen Schulstand auf der Messe. Bisher werden die gebrauchten Platten direkt nach der Messe verbrannt. Die Gemeinde könnte sie künftig jedes Jahr einige Wochen nach der Messe an den Schulen abholen und mehrere Jahre in anderen Gebäuden nutzen. Wenn sie das anbietet, kannst du die Platten bis dahin im Schulhaus lagern. Die zusätzlichen Dieselfahrten zur Abholung setzen CO₂ frei. Die Herstellung und der übrige Betrieb bleiben in beiden Fällen gleich.\n\nWie würdest du mit den Platten umgehen, wenn die Gemeinde die Abholung anbietet? Wäge die Folgen dieser Wahl vor Ort und für das globale Klima direkt nach der Messe und bei jährlicher Wiederholung ab. Vergleiche mit der sofortigen Verbrennung. Nenne eine Bedingung, unter der sich dein Urteil ändern würde.\n\n**A3.** Für die erste Ernte gilt ein vereinfachtes Modell. Alle Massen bezeichnen Kohlenstoff. Die Rotalgen bauen bei der Fotosynthese mit Lichtenergie Kohlenstoff aus gelöstem CO₂ in Zucker ein. Bei der Zellatmung bauen sie Zucker mit Sauerstoff ab und geben CO₂ ab. Der übrige Kohlenstoff kommt vollständig in die Platten.\n\n| Posten | Kohlenstoff |\n| --- | --- |\n| durch Fotosynthese aufgenommen | 96 t |\n| durch Zellatmung der Algen zurück ins Wasser | 24 t |\n| nach 40 Jahren nur ohne Farm im Meeresboden gespeichert | 6 t |\n| zusätzlicher fossiler Ausstoß für Herstellung und alle Fahrten im Modell | 11 t |\n\nBis zum Ende des Zeitraums gleicht das Meer im Modell jeden zusätzlichen Kohlenstoffentzug durch Aufnahme aus der Luft aus. Aus verbrannten Platten gelangt der gesamte Kohlenstoff als CO₂ in die Luft. In weiter genutzten Platten bleibt er gebunden. Andere Posten der Bilanz ändern sich nicht.\n\nWelcher Anteil des Kohlenstoffs der fertigen Platten muss nach 40 Jahren mindestens noch gebunden sein, damit die Luft gegenüber dem Fall ohne Farm mindestens 19 t weniger Kohlenstoff enthält? Leite die Grenze aus dem Stoffwechsel und den übrigen Angaben her. Welche Annahme zum Austausch zwischen Meer und Luft müsstest du überprüfen?\n\n**B · Wer entscheidet?**\n\nDer direkte Weg durch die Mulde ließe den Betrieben vor Ort jährlich 83 000 EUR nach Abzug der Kosten, der Umweg 57 000 EUR. Beide Wege erlauben dieselbe Ernte. Auf dem direkten Weg müssten die Kinder aus dem Ort ihren bisher einzigen autofreien Schulweg mit Lastwagen teilen. Beim Umweg entfällt dieser Konflikt. Über die Route dürfen bisher nur Betriebsinhaber abstimmen.\n\n„Der direkte Weg bringt uns mehr ein. Weil alle Betriebe abstimmen dürfen, ist das auch für den ganzen Ort die nachhaltigste Lösung.“\n\nPrüfe dieses Argument eines Betriebsinhabers und gib ein eigenes Urteil zur Farm ab. Wäge Natur und Klima, Einkommen, die Verteilung der Belastungen und die Mitsprache anhand der Angaben ab. Begründe, welcher Wert für dich den Ausschlag gibt. Wie ließe sich das Verfahren konkret ändern?\n\n---\n\nSchick mir deine Abgabe, wenn du fertig bist. Wenn du nicht weiterkommst, kannst du abgeben, was du hast, oder die Prüfung ohne Punktzahl verlassen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "5db95758-0aee-5a42-bc0e-4354c64ba20e",
+      "expectedStateVersion": 99,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 100
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 100,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5db95758-0aee-5a42-bc0e-4354c64ba20e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "3368ad5a-1f5e-534c-aa25-b3b5d1fdceac"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5db95758-0aee-5a42-bc0e-4354c64ba20e",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.2,
+    "learner": 2
+   }
+  },
+  {
+   "index": 144,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Der Weg hinter der Düne: meine Abgabe**\n\n**A1: Welcher Weg?**\n- **Empfehlung:** Die Farm sollte den längeren Weg um die Mulde herum nutzen.\n- **Ursprung der erblichen Unterschiede:** Zufällige Mutationen und die Neukombination von Allelen bei der Fortpflanzung haben unterschiedliche Blütezeiten erzeugt. Die Unterschiede waren schon da, bevor die Umwelt auslesen konnte.\n- **Auslese über Generationen:**\n  - Am trockenen Hang bilden früh blühende Pflanzen mehr keimfähige Samen. Ihre Allele werden von Generation zu Generation häufiger.\n  - In der feuchten Mulde ist es umgekehrt, dort setzen sich die spät blühenden durch.\n  - Die Samen fallen dicht neben die Mutterpflanze. Es gibt also wenig Genaustausch, und die lokale Anpassung bleibt erhalten.\n- **Folgen für den Käfer:** Er frisst nur Blüten im Spätsommer. Nur die späte Form blüht dann noch. Wird die Mulde gepflastert, verschwindet diese Form dort. Der Käfer verliert seine Nahrung, und die Vielfalt des Krauts sinkt.\n- **Zwei Blütezeiten sind kein Beleg für zwei Arten:** Eine Art ist eine Fortpflanzungsgemeinschaft mit fruchtbaren Nachkommen. Zwei Formen mit erblich verschiedener Blütezeit können sich trotzdem kreuzen, etwa wenn sich die Zeiten überlappen. Dann sind es Varianten einer Art. Man müsste Kreuzungsversuche oder genetische Daten auswerten.\n\n**A2: Platten nach der Messe**\n- **Entscheidung:** Ich würde die Abholung annehmen und die Platten bis dahin im Schulhaus lagern.\n- **Direkt nach der Messe:**\n  - Vor Ort brauche ich Lagerplatz und muss mich kümmern.\n  - Für das Klima gibt es einen kleinen Nachteil durch das CO₂ der Dieselfahrten.\n  - Bei Verbrennung wäre der gesamte Kohlenstoff der Platten sofort in der Luft.\n- **Bei jährlicher Wiederholung:**\n  - Die Platten werden mehrere Jahre genutzt, ihr Kohlenstoff bleibt gebunden.\n  - Das spart Verbrennung jedes Jahr, die Fahrten fallen dagegen jährlich an. Der kleine Nachteil summiert sich, bleibt aber wohl kleiner als der Gewinn.\n  - Der Vorteil ist langfristig und global, der Aufwand lokal und kurzfristig.\n- **Bedingung für ein anderes Urteil:** Ich würde anders entscheiden, wenn die Fahrten so weit wären, dass ihr CO₂ den Nutzen übersteigt. Das gilt auch, wenn die weiter genutzten Platten nichts anderes ersetzen. Dann ist der Vergleich nicht mehr \"verbrennen oder weiter nutzen\". Ebenfalls anders wäre es, wenn die Lagerung (Brandschutz, Platz) nicht möglich ist.\n\n**A3: Rechnung**\n- **Netto in die Platten:** 96 t − 24 t = 72 t Kohlenstoff. Die Zellatmung gibt Kohlenstoff ab, der Rest kommt in die Platten.\n- **Zusätzlicher Entzug durch die Farm:** Ohne Farm würden 6 t im Meeresboden gespeichert. Mit Farm gehen diese 6 t nicht in den Boden. Der zusätzliche Entzug beträgt also 72 t − 6 t = 66 t. Diese 66 t holt das Meer im Modell aus der Luft.\n- **Anteil f, der nach 40 Jahren gebunden bleibt:** Freigesetzt werden 72 t · (1 − f).\n- **Änderung des Kohlenstoffs in der Luft gegenüber dem Fall ohne Farm:**\n  −66 + 72 · (1 − f) + 11 = 17 − 72 f\n- **Bedingung:** 17 − 72 f ≤ −19, also 72 f ≥ 36 und damit f ≥ 0,5.\n- **Probe:** Bei f = 0,5 gilt 17 − 36 = −19 t. Bei f = 0 wären es +17 t, die Farm würde die Luft also belasten.\n- **Ergebnis:** Mindestens 50 % des Kohlenstoffs der Platten (36 t) müssen nach 40 Jahren noch gebunden sein.\n- **Zu prüfende Annahme:** Das Meer gleicht den Entzug wirklich vollständig durch Aufnahme aus der Luft aus. In Wirklichkeit geht das langsam und ist nicht immer vollständig. Wäre der Ausgleich geringer, wäre der Vorteil für die Luft kleiner oder anders verteilt.\n\n**B: Wer entscheidet?**\n- **Prüfung des Arguments:**\n  - Der direkte Weg bringt 83 000 EUR statt 57 000 EUR, also 26 000 EUR mehr pro Jahr. Das stimmt.\n  - \"Alle Betriebe dürfen abstimmen\" heißt aber nicht, dass alle Betroffenen mitentscheiden. Nur Betriebsinhaber stimmen ab. Kinder, Eltern und Anwohner fehlen.\n  - Mehr Einkommen bedeutet nicht automatisch \"nachhaltig\". Das Argument blendet Natur, Sicherheit und Verteilung der Belastungen aus.\n  - Der direkte Weg zerstört die Mulde (Kraut, Käfer) und nimmt den Kindern ihren einzigen autofreien Schulweg. Die Belastung trifft also Gruppen ohne Stimme, der Gewinn geht an die Abstimmenden.\n- **Eigenes Urteil:**\n  - Ich bin für die Farm, aber mit dem Umweg, und nur, wenn die Platten lange genug genutzt werden (mindestens 50 % des Kohlenstoffs gebunden, siehe A3). Sonst ist das Klimaziel nicht erreicht.\n  - Für den Umweg sprechen der Erhalt der Mulde und der sichere Schulweg. Dagegen stehen 26 000 EUR weniger pro Jahr, und bei gleicher Ernte ist dieser Verlust tragbar.\n- **Wert, der den Ausschlag gibt:** Die Sicherheit der Kinder und eine gerechte Verteilung der Belastungen. Sie sind schwer zu ersetzen, Geld lässt sich ausgleichen.\n- **Verfahren ändern:**\n  1. Die Abstimmung wird erweitert, etwa auf einen Gemeinderat oder ein Gremium mit Betrieben, Eltern, Naturschutz und Schule.\n  2. Der Einkommensverlust wird gemildert, indem die Farm oder die Gemeinde einen Teil der 26 000 EUR ausgleicht, zum Beispiel über einen gemeinsamen Fonds.\n  3. Die Entscheidung stützt sich auf Daten: eine Erfassung von Kraut und Käfer in der Mulde und eine Prüfung der Plattennutzung nach einigen Jahren.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 12 von 12 Punkten.** Bestehensgrenze waren 10 Punkte. Nach meiner Einschätzung ist die Prüfung „Der Weg hinter der Düne“ bestanden und gespeichert.\n\n**A1 (3/3):** Du empfiehlst den Umweg. Du nennst Mutation und Neukombination als möglichen Ursprung der erblichen Blütezeiten. Du begründest die Auslese über die Samenzahl an beiden Standorten und erklärst, dass dem Käfer ohne die späte Form die Nahrung fehlt. Dass zwei Blütezeiten keine zwei Arten belegen, begründest du mit der fehlenden Aussage zu fruchtbaren Nachkommen.\n\n**A2 (3/3):** Du hast kurz- und langfristige Folgen vor Ort und für das Klima gegen die Verbrennung abgewogen. Die Bedingung für ein anderes Urteil (Fahrten, deren CO₂ den Nutzen aufzehrt) passt.\n\n**A3 (3/3):** 96 t − 24 t = 72 t. Du kommst über die Bilanz 17 − 72·f ≤ −19 auf f ≥ 0,5, also mindestens 50 %. Die Musterlösung rechnet anders (19 + 6 + 11 = 36 t, 36/72), kommt aber zum selben Ergebnis. Auch die zu prüfende Annahme zum vollständigen Ausgleich durch das Meer hast du benannt.\n\n**B (3/3):** Du hast das Argument des Betriebsinhabers geprüft. Du zeigst, dass „alle Betriebe“ nicht „alle Betroffenen“ heißt und dass Einkommen allein keine Nachhaltigkeit belegt. Dein Urteil ist die Farm mit Umweg, gestützt auf Schulwegsicherheit und gerechte Lastenverteilung. Die Verfahrensänderungen sind konkret: ein breiteres Gremium, ein Ausgleichsfonds und datenbasierte Prüfungen.\n\n**Vergleich mit der Musterlösung:** Sie hat dieselbe Linie. Eine Ergänzung daraus wäre, dass du die Klimabilanz für die längere Route mit echten Fahrdaten prüfst. Der Umweg bedeutet mehr Fahrten.\n\nAls nächstes schlägt das System die Prüfung „Mischwald unter Trockenstress und Borkenkäferdruck“ vor. Möchtest du damit weitermachen, oder möchtest du noch Fragen zu dieser Prüfung besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "5db95758-0aee-5a42-bc0e-4354c64ba20e",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "5db95758-0aee-5a42-bc0e-4354c64ba20e",
+      "expectedStateVersion": 100,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "5db95758-0aee-5a42-bc0e-4354c64ba20e",
+      "savedMastery": 1,
+      "stateVersion": 101,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "3368ad5a-1f5e-534c-aa25-b3b5d1fdceac"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 17.1,
+    "learner": 31.6
+   }
+  },
+  {
+   "index": 145,
+   "conversation": 26,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung! Eine Frage habe ich noch: Du schreibst, der Umweg bedeute mehr Fahrten. Wie würde ich das in der Klimabilanz aus A3 berücksichtigen? Müsste ich dann den fossilen Posten von 11 t erhöhen und damit auch die nötige gebundene Menge f?\n\nDanach würde ich gern mit der Prüfung „Mischwald unter Trockenstress und Borkenkäferdruck“ weitermachen.",
+   "coach": [
+    "Ja, genau so. Zwei Punkte dazu:\n\n**1. Prüfen, was die 11 t schon enthalten.** In der Aufgabe steht „Herstellung und alle Fahrten im Modell“. Hat das Modell dafür schon die Umwegstrecke angenommen, ändert sich nichts. Wurde die kürzere Strecke durch die Mulde zugrunde gelegt, kommen die zusätzlichen Fahrten als eigener Posten x dazu.\n\n**2. Wirkung auf f.** Der Posten steht im fossilen Ausstoß, also in der Bilanz der Luft:\n\n−66 + 72·(1 − f) + (11 + x) ≤ −19\n17 + x − 72·f ≤ −19\n**f ≥ (36 + x) / 72**\n\nJede zusätzliche Tonne Kohlenstoff aus den Umwegfahrten erhöht den nötigen Mindestanteil um 1/72, also um etwa 1,4 Prozentpunkte. Beispiel: Bei x = 4 t ist f ≥ 40/72 ≈ 55,6 %. Der Grenzfall x = 36 t ergäbe f = 100 %. Bei noch mehr Fahrtausstoß ginge das Klimaziel von mindestens 19 t Minderung gar nicht mehr auf.\n\nDas gehört in die Abwägung in B. Die 26 000 EUR weniger Einkommen und die Mehrfahrten sind der Preis des Umwegs. Dafür bleiben Mulde, Käfer und Schulweg erhalten. Wenn die Fahrdaten x kennen, kannst du prüfen, ob das Klimaziel auf dem Umweg noch erreichbar ist.\n\nJetzt starte ich die nächste Prüfung.",
+    "Dein aktives Lernziel: Mischwald unter Trockenstress und Borkenkäferdruck\n\nDas ist eine Prüfung, die wie eine Klausur abläuft. Du arbeitest allein und gibst alles einmal ab. Vorher prüfe, bestätige oder bespreche ich keinen Teil und gebe keine Hinweise. Wenn du nur einen Teil schickst, bestätige ich nur den Eingang und frage, ob noch mehr kommt. **Maximal erreichbar sind 30 Punkte (BE).**\n\n---\n\n**Kontext:** Ein Forstamt wertet nach einem Hitzesommer Daten aus einem Mischwald aus. Untersucht werden Trockenstress, Borkenkäferbefall und Veränderungen im Kohlenstoffhaushalt des Ökosystems.\n\n**Material 1 (Blatt- und Klimadaten, Frühsommer → Spätsommer):**\n- Bodenfeuchte im Oberboden: 29 % → 12 %\n- mittlere Spaltöffnungsweite an Buchenblättern: 100 % → 46 %\n- Netto-CO₂-Aufnahme sonnenexponierter Blätter: 15,2 → 5,8 µmol CO₂ m⁻² s⁻¹\n\n**Material 2 (Beobachtungen im Nahrungsnetz):**\n- befallene Fichten pro Probefläche: 3 → 18\n- Spechtsichtungen pro Morgenrunde: 1 → 5\n- Kronenanteil mit braunen Nadeln: 6 % → 34 %\n\n**Material 3 (Kohlenstofffluss im Bestand):**\n- Netto-CO₂-Bindung des Bestands im Juni: +8,4 t CO₂ pro ha und Monat\n- Netto-CO₂-Bindung des Bestands im August: +1,2 t CO₂ pro ha und Monat\n- Bodenatmung im August: deutlich erhöht durch warmen Boden und mehr Totholz\n\n**Material 4 (Managementoptionen):**\n- A. vollständige Entnahme fast aller befallenen und abgestorbenen Bäume\n- B. Umbau zu einem artenreicheren Mischbestand mit Teilbelassung von Totholz\n- C. flächige Insektizidanwendung gegen den Borkenkäfer\n\n**Aufgaben:**\n1. Analysieren Sie mit Material 1, wie Trockenstress die Fotosyntheseleistung der Blätter verändert. (7 BE)\n2. Deuten Sie mit Material 2 die Veränderungen der trophischen Beziehungen im Wald. (7 BE)\n3. Erklären Sie mit Material 1 und 3, warum sich die Kohlenstoffbilanz des Bestands im Spätsommer deutlich verschlechtert. Beziehen Sie Fotosynthese und Zellatmung ein. (8 BE)\n4. Bewerten Sie die Maßnahmen aus Material 4 im Hinblick auf Stabilität des Ökosystems, Biodiversität und langfristige Nachhaltigkeit. (8 BE)\n\n---\n\nSchick mir deine Abgabe, wenn du fertig bist. Wenn du nicht weiterkommst, kannst du abgeben, was du hast, oder die Prüfung ohne Punktzahl verlassen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "3368ad5a-1f5e-534c-aa25-b3b5d1fdceac",
+      "expectedStateVersion": 101,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 102
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 102,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3368ad5a-1f5e-534c-aa25-b3b5d1fdceac",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "8678d0b5-8b74-5b01-8143-91bfea1e4482"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "coach",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "3368ad5a-1f5e-534c-aa25-b3b5d1fdceac",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 18,
+    "learner": 2.8
+   }
+  }
+ ]
+}

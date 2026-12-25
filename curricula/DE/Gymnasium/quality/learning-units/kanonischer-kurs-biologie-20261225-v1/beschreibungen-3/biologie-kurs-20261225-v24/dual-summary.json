@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "validationContract": "goal-description-dual-round-v1",
+  "automaticAcceptance": false,
+  "bundleFingerprint": "sha256:3f23f9adf54098ea54b337924be66ddfbbee05f483ed658ce261d9da07464a41",
+  "reviewInputFingerprint": "sha256:4a398557cb91dbe1a7669ef0a971ed66de8b16bb341a7aeb6fbd4dde36445b84",
+  "goalCount": 1,
+  "rounds": {
+    "first": {
+      "campaignId": "biologie-kurs-20261225-v24-a",
+      "roundId": "biologie-kurs-20261225-v24-first-pass-a",
+      "independenceGroupId": "biologie-kurs-20261225-v24-independent-a",
+      "runIds": [
+        "biologie-kurs-20261225-v24-first-pass-a.batch-001-claude"
+      ],
+      "providers": [
+        "Anthropic Claude"
+      ],
+      "modelIdentities": [
+        "Anthropic Claude::Claude Sonnet 5.6 (claude-sonnet-5-6)::(unspecified-version)"
+      ]
+    },
+    "second": {
+      "campaignId": "biologie-kurs-20261225-v24-b",
+      "roundId": "biologie-kurs-20261225-v24-first-pass-b",
+      "independenceGroupId": "biologie-kurs-20261225-v24-independent-b",
+      "runIds": [
+        "biologie-kurs-20261225-v24-first-pass-b.batch-001-codex"
+      ],
+      "providers": [
+        "OpenAI Codex"
+      ],
+      "modelIdentities": [
+        "OpenAI Codex::GPT-6.3 Astra (gpt-6.3-astra)::(unspecified-version)"
+      ]
+    }
+  },
+  "diversity": {
+    "policy": "report_only",
+    "sharedProviders": [],
+    "sharedModelIdentities": [],
+    "distinctProviderOrModel": true,
+    "policySatisfied": true
+  },
+  "counts": {
+    "exactAgreement": 0,
+    "disagreement": 1,
+    "unavailable": 0,
+    "requiresSynthesis": 1
+  },
+  "goals": [
+    {
+      "goalId": "0d96a802-2a8d-5445-a7fa-02387f6b1f2d",
+      "firstRecordId": "biologie-kurs-20261225-v24-first-pass-a.batch-001-claude-0d96a802-2a8d-5445-a7fa-02387f6b1f2d",
+      "secondRecordId": "biologie-kurs-20261225-v24-first-pass-b.batch-001-codex-0d96a802-2a8d-5445-a7fa-02387f6b1f2d",
+      "firstRunId": "biologie-kurs-20261225-v24-first-pass-a.batch-001-claude",
+      "secondRunId": "biologie-kurs-20261225-v24-first-pass-b.batch-001-codex",
+      "firstDecision": "keep",
+      "secondDecision": "keep",
+      "agreement": "disagreement",
+      "disagreementFields": [
+        "understandingEvidence",
+        "rationale"
+      ],
+      "requiresSynthesis": true,
+      "automaticAcceptance": false
+    }
+  ]
+}

@@ -1,0 +1,947 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "9e3b87c5-c417-597e-a147-602d419391f8",
+ "label": "chromosomes-during-cell-division",
+ "title": "Chromosomen bei der Zellteilung",
+ "taskId": "81d9a77f-e9d2-589d-bbe2-06bd519434c3",
+ "contentSha256": "sha256:1faf43d7eb0c2e9d58161a3ea1018ee886c1bdbf9f911f8bcf963f1a26678b57",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "connector: turn 3: the coach mistyped the name of render_skillpilot_goal_visualization; the host refused the call, and the coach repeated it correctly in the same turn"
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendBuild": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:107e29c5ef13362ade1a311494247573631777062b6ed1f8abacd8cab2f15490"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "e2",
+  "focus": "E2 · Einführungsphase",
+  "blocks": 5,
+  "sequence": [
+   "chromosomes-during-cell-division",
+   "counting-chromosomes-and-interpreting-results",
+   "how-does-a-child-s-development-begin",
+   "success-rates-at-fertility-clinics",
+   "presenting-success-rates-clearly"
+  ],
+  "leftOpen": [
+   "Keimende Bohnen zwischen Atmung und Temperatur"
+  ],
+  "status": "complete",
+  "turns": 54,
+  "conversations": 10,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/biologie-e2/autopilot/walk-autopilot-transcript-54.json",
+   "finalSha256": "sha256:abe4e8e6e544fda0fc95cfac73d5c878e37f14bd0c8aba6121843ee009ba58dd",
+   "sha256": "sha256:fd9aaebd6de415c91eed85a1a5f81d37039e4519a1b56011ba9275da5011303b",
+   "bytes": 198462,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 14,
+  "restoredOpenings": [
+   "2d451684-6e53-565e-a987-f362da919d2c"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "e1484671-208b-5ad1-a71d-7d994fb2174b",
+   "chosenBy": "backend",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "e1484671-208b-5ad1-a71d-7d994fb2174b",
+     "completed": true,
+     "turn": 2,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "ec88fc1d-ee0f-5a01-9464-dc358241050e",
+     "completed": true,
+     "turn": 4,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "8e4bfb9e-b176-5e7a-a7db-d6077d71237a",
+     "completed": true,
+     "turn": 7,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "ab96bec3-ee34-5209-bcc9-5c7c8280429c",
+     "completed": true,
+     "turn": 9,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 4,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 5,
+   "conversation": 1,
+   "stoppedAtGoalId": "8e4bfb9e-b176-5e7a-a7db-d6077d71237a",
+   "masteredBlockGoals": 2,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 6,
+   "newLearningSession": true,
+   "resumedAtGoalId": "8e4bfb9e-b176-5e7a-a7db-d6077d71237a",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "81d9a77f-e9d2-589d-bbe2-06bd519434c3",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:8113c8f7599b6db2b26eef421a2cf519a96ec589b9730226a4f10ee3db068892",
+    "rubricRevision": "sha256:6a6474ddbc9cd6cebaf69d13e50aefb8d417f9714fbc87f8c71e5ad429008498",
+    "fingerprint": "sha256:45e46f029d3df32d04b0d5394ceb42cf8b544c6759eec274c51d6319e4f06b44",
+    "passedAt": "2026-12-25T09:36:31.503029Z"
+   },
+   "earnedPoints": 20,
+   "maxPoints": 20,
+   "passingPoints": 17,
+   "presentedInTurn": 10,
+   "taskCoverage": 1,
+   "handedInTurn": 11,
+   "evaluatedInTurn": 11,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 11,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 20,
+   "savedInTurn": 11,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:8113c8f7599b6db2b26eef421a2cf519a96ec589b9730226a4f10ee3db068892",
+    "rubricRevision": "sha256:6a6474ddbc9cd6cebaf69d13e50aefb8d417f9714fbc87f8c71e5ad429008498",
+    "fingerprint": "sha256:45e46f029d3df32d04b0d5394ceb42cf8b544c6759eec274c51d6319e4f06b44",
+    "passedAt": "2026-12-25T09:36:31.503029Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "0dd8380d-b542-5126-8d8e-f95d9ccded90",
+   "toTitle": "Freie Trisomie 21 als Genommutation erklären",
+   "to": {
+    "block": "counting-chromosomes-and-interpreting-results",
+    "unitId": "64b8f551-6c13-5100-92d1-00683b7ebcfa"
+   },
+   "turn": 11,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "e1484671-208b-5ad1-a71d-7d994fb2174b",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 2,
+   "goalId": "ec88fc1d-ee0f-5a01-9464-dc358241050e",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 4,
+   "goalId": "8e4bfb9e-b176-5e7a-a7db-d6077d71237a",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 7,
+   "goalId": "ab96bec3-ee34-5209-bcc9-5c7c8280429c",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 9,
+   "goalId": "81d9a77f-e9d2-589d-bbe2-06bd519434c3",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 11,
+   "goalId": "0dd8380d-b542-5126-8d8e-f95d9ccded90",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T09:33:39.495Z",
+   "endedAt": "2026-12-25T09:34:46.377Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T09:34:47.085Z",
+   "endedAt": "2026-12-25T09:36:38.788Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "e1484671-208b-5ad1-a71d-7d994fb2174b": "Zellzyklusabschnitte erläutern",
+  "ec88fc1d-ee0f-5a01-9464-dc358241050e": "Mitose und Meiose vergleichen",
+  "8e4bfb9e-b176-5e7a-a7db-d6077d71237a": "Zellzyklus und biologische Bedeutung erläutern",
+  "ab96bec3-ee34-5209-bcc9-5c7c8280429c": "Meiose geschlechtsspezifisch erklären",
+  "81d9a77f-e9d2-589d-bbe2-06bd519434c3": "Die Aufnahmen vom Riff",
+  "0dd8380d-b542-5126-8d8e-f95d9ccded90": "Freie Trisomie 21 als Genommutation erklären",
+  "9e51741b-f952-5f62-9b6b-080eee6c5590": "Lernkarten - Biologie Kernbegriffe"
+ },
+ "cost": {
+  "coachUsd": 0.7316,
+  "learnerUsd": 0.1986,
+  "totalUsd": 0.9302
+ },
+ "startedAt": "2026-12-25T09:33:39.495Z",
+ "finishedAt": "2026-12-25T09:36:38.788Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Für diese Einheit sind 7 Lernkarten fällig. Du kannst sie jetzt in der Kartenansicht durcharbeiten. Gib mir danach kurz Bescheid, dann machen wir mit deinem aktiven Lernziel weiter."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e1484671-208b-5ad1-a71d-7d994fb2174b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 7,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "ec88fc1d-ee0f-5a01-9464-dc358241050e"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "9e51741b-f952-5f62-9b6b-080eee6c5590",
+      "practiceScopeId": "biology-e2",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 9,
+      "dueCards": 7
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 7,
+    "storedRatings": 7,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": "e1484671-208b-5ad1-a71d-7d994fb2174b",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "e1484671-208b-5ad1-a71d-7d994fb2174b",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.7
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Zellzyklusabschnitte erläutern\n\nStell dir eine junge Wurzelspitze vor. Aus einer Zelle werden zwei. Müsste dann nicht jede Tochterzelle mit der halben Erbinformation auskommen? Das klären wir jetzt.\n\nHier ist eine Aufgabe dazu. Das sind Beispieldaten, die eine Kamera in einem jungen Blatt aufgenommen hat. Der Messwert gibt die DNA-Menge im Kern einer Zelle an.\n\n| Abschnitt | Messwert und Beobachtung |\n| --- | --- |\n| K | konstant 10, die neue Zelle wächst |\n| L | Anstieg von 10 auf 20 |\n| V | konstant 20, die Zelle bereitet die Teilung vor |\n| W | Die Kopien trennen sich. Am Ende hat jeder Kern den Wert 10. |\n\n1. Ordne K, L, V und W den Phasen des Zellzyklus zu (G1, S, G2, M).\n2. Erkläre an einem einzelnen Chromosom, warum am Ende in jedem Tochterkern der Wert 10 genügt.\n3. Bei einer Nachbarzelle kennst du nur den Wert 20 aus einer einzigen Aufnahme. Kannst du die Phase eindeutig angeben? Begründe deine Antwort und nenne eine weitere Beobachtung, die dir helfen würde.\n\nWenn du magst, schreib einfach deine erste Idee auf. Wenn du unsicher bist, erkläre ich dir gern zuerst etwas."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e1484671-208b-5ad1-a71d-7d994fb2174b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "ec88fc1d-ee0f-5a01-9464-dc358241050e"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e1484671-208b-5ad1-a71d-7d994fb2174b",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.4,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee: K ist G1, L ist S, V ist G2 und W ist M. In der S-Phase wird die DNA verdoppelt, von 10 auf 20. Die Tochterzellen bekommen also nicht die Hälfte, weil vorher kopiert wurde.\n\nZu 2: In der S-Phase wird ein Chromosom zu zwei identischen Chromatiden kopiert, die zusammenhängen. In der Mitose trennen sich diese Chromatiden, und jede Tochterzelle bekommt eine Kopie. Pro Chromosom hat jeder Tochterkern dann wieder nur ein Chromatid, also den Wert 10.\n\nZu 3: Nein, eindeutig geht das nicht. Der Wert 20 passt zu G2, aber auch zur frühen Mitose, bis sich die Chromatiden trennen. Hilfreich wäre die Beobachtung, ob die Chromosomen schon sichtbar verdichtet sind und ob die Kernhülle noch da ist. Bei G2 sähe man einen intakten Kern ohne verdichtete Chromosomen.\n\nStimmt das so, vor allem Teil 3?",
+   "coach": [
+    "Ja, das stimmt so, auch Teil 3.\n\n- **Teil 1:** K = G1, L = S, V = G2, W = M. Die Zuordnung ist richtig. Der Anstieg von 10 auf 20 ist die DNA-Verdopplung in der S-Phase.\n- **Teil 2:** Du hast es am einzelnen Chromosom erklärt. Es wird zu zwei zusammenhängenden Schwesterchromatiden kopiert, die sich in der Mitose trennen. Jeder Tochterkern bekommt eine Kopie, also wieder den Wert 10. Deshalb fehlt keiner Tochterzelle Erbinformation.\n- **Teil 3:** Der Einzelwert 20 passt zu G2 und zur frühen M-Phase. Dein Unterscheidungsmerkmal ist gut. In G2 sind Kernhülle und Kern intakt und die Chromosomen noch nicht verdichtet. In der frühen Mitose sind die Chromosomen sichtbar verdichtet. Dazu hast du die Kernhülle genannt. Sie löst sich erst im Lauf der Mitose auf. Sie ist also vor allem bei Prophase und Prometaphase ein Hinweis, nicht für die gesamte M-Phase.\n\nDu hast alle drei Teile selbstständig gelöst. Nach meiner Einschätzung hast du das Lernziel „Zellzyklusabschnitte erläutern\" gemeistert, und es ist gespeichert.\n\nAls Nächstes käme „Mitose und Meiose vergleichen\". Dabei vergleichst du Teilungszahl, Zellzahl und Chromosomensatz beider Wege. Passt das für dich, oder möchtest du noch bei Zellzyklus und Mitose bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e1484671-208b-5ad1-a71d-7d994fb2174b",
+      "expectedStateVersion": 16
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e1484671-208b-5ad1-a71d-7d994fb2174b",
+      "savedMastery": 1,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ec88fc1d-ee0f-5a01-9464-dc358241050e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ec88fc1d-ee0f-5a01-9464-dc358241050e",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.8,
+    "learner": 8
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Mitose und Meiose vergleichen\n\nIm Hoden eines Tieres teilen sich Zellen auf zwei Wegen. Manche ersetzen Gewebezellen, aus anderen werden Spermien. Woran erkennst du den Weg, wenn du nur die Chromosomen verfolgst?\n\n**Das Modell:** Eine Zelle hat fünf Chromosomenpaare. Genau ein Partner des längsten Paares trägt eine Marke. Die Marke wird beim Kopieren der DNA mitkopiert. Die Partner tauschen keine Stücke aus.\n\n1. Vergleiche zwei Wege:\n   - Mitose mit anschließender Zellteilung.\n   - Meiose, bei der sich nach der ersten Runde beide Zellen teilen.\n\n   Wie viele Teilungsrunden gibt es jeweils, wie viele Zellen entstehen, und welchen Chromosomensatz haben sie? Wie viele Endzellen tragen jeweils die Marke?\n2. In einer anderen Gruppe tragen am Ende alle Zellen die Marke. Es gab mehrere Ausgangszellen wie im Modell, und es lief nur einer der beiden Wege ab. Alle Endzellen sind erhalten. Welcher Weg passt, und warum?\n\nSchreib gern deine erste Idee auf. Wenn du lieber zuerst eine Erklärung möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "foreign",
+     "name": "[opaque:255054f0fedbd878]",
+     "input": {
+      "goalId": "ec88fc1d-ee0f-5a01-9464-dc358241050e",
+      "expectedStateVersion": "17"
+     },
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "ec88fc1d-ee0f-5a01-9464-dc358241050e",
+      "expectedStateVersion": 17
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ec88fc1d-ee0f-5a01-9464-dc358241050e",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.8,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Idee, kurz mit Rechenweg:\n\n**Zu 1:**\n- Mitose: 1 Teilungsrunde, 2 Zellen, diploid (5 Chromosomenpaare, also 10 Chromosomen). Das markierte Chromosom wird kopiert, die beiden markierten Chromatiden trennen sich, und beide Zellen bekommen eins. Es tragen also 2 von 2 Zellen die Marke.\n- Meiose: 2 Teilungsrunden, 4 Zellen, haploid (5 Chromosomen). In Meiose I trennen sich die Partner des Paares. Eine Zelle bekommt das markierte Chromosom mit zwei markierten Chromatiden, die andere das unmarkierte. In Meiose II trennen sich die Chromatiden. Das ergibt 2 markierte und 2 unmarkierte Zellen, also 2 von 4.\n\n**Zu 2:** Es passt die Mitose. Bei der Meiose trägt aus jeder Ausgangszelle nur die Hälfte der Endzellen die Marke, weil die Partner getrennt werden. Dann könnten nie alle Endzellen die Marke haben, egal wie viele Ausgangszellen es gab. Bei der Mitose erbt jede Tochterzelle eine Kopie, also tragen alle die Marke.\n\nStimmt das so?",
+   "coach": [
+    "Ja, das stimmt so, auch dein Rechenweg.\n\n- **Mitose:** Du hast eine Teilungsrunde, 2 diploide Zellen (10 Chromosomen) und 2 von 2 markierten Zellen. Die Marke wird mitkopiert, und die Schwesterchromatiden trennen sich.\n- **Meiose:** Du hast zwei Runden, 4 haploide Zellen (5 Chromosomen) und 2 von 4 markierten Zellen. In Meiose I trennen sich die Partner des Paares, in Meiose II die Chromatiden.\n- **Aufgabe 2:** Deine Begründung ist schlüssig. Bei der Meiose trägt aus jeder Ausgangszelle nur die Hälfte der Endzellen die Marke, weil die Partner getrennt werden. Das gilt unabhängig davon, wie viele Ausgangszellen es gab. Lückenlos markierte Endzellen passen deshalb nur zur Mitose.\n\nNach meiner Einschätzung hast du das Lernziel „Mitose und Meiose vergleichen\" gemeistert, und es ist gespeichert.\n\nAls Nächstes käme „Zellzyklus und biologische Bedeutung erläutern\". Dabei geht es um die Rolle der Zellteilungen für Wachstum, Reparatur und ungeschlechtliche Fortpflanzung. Passt das für dich, oder möchtest du noch bei Mitose und Meiose bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "ec88fc1d-ee0f-5a01-9464-dc358241050e",
+      "expectedStateVersion": 17
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "ec88fc1d-ee0f-5a01-9464-dc358241050e",
+      "savedMastery": 1,
+      "stateVersion": 18,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8e4bfb9e-b176-5e7a-a7db-d6077d71237a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8e4bfb9e-b176-5e7a-a7db-d6077d71237a",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.5,
+    "learner": 8.8
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, bis zum nächsten Mal! Du hast heute zwei Lernziele geschafft: „Zellzyklusabschnitte erläutern\" und „Mitose und Meiose vergleichen\". Beide sind gespeichert.\n\nWenn du weitermachen möchtest, startest du auf skillpilot.com einfach wieder mit „Lernen starten\"."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8e4bfb9e-b176-5e7a-a7db-d6077d71237a",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.4
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Zellzyklus und biologische Bedeutung erläutern\n\nStell dir eine Erdbeerpflanze vor. Ein langer, dünner Trieb wächst über den Boden. An seinem Ende bilden sich Blätter und Wurzeln. Bald könnte man die Verbindung zur alten Pflanze durchtrennen. **An welcher Stelle ist aus Wachstum Fortpflanzung geworden?**\n\nDahinter steckt der Zellzyklus. Er hat vier Phasen:\n- **G1:** Die Zelle wächst.\n- **S-Phase:** Die DNA der Chromosomen im Kern wird kopiert.\n- **G2:** Die Zelle bereitet die Teilung vor.\n- **M-Phase:** Die Kopien werden auf zwei neue Kerne verteilt, dann teilt sich die Zelle.\n\nBeide Tochterzellen bekommen in der Regel dieselbe Erbinformation wie die Ausgangszelle.\n\nTeilungen können je nach Fall Verschiedenes leisten:\n- **Wachstum:** Aus 8 Zellen werden 16, und der Trieb kann länger werden.\n- **Reparatur:** Sind von 16 Zellen 8 verloren gegangen, teilen sich die übrigen 8 je einmal. Danach sind es wieder 16.\n- **Ungeschlechtliche Fortpflanzung:** Sobald die junge Pflanze für sich bestehen kann, ist ein neues Lebewesen entstanden. Eizelle und Spermium waren daran nicht beteiligt.\n\nNicht jede Zellteilung ist Fortpflanzung. Bei einer einzelligen Hefe kann eine Teilung schon ein neues Lebewesen ergeben. Eine weitere Zelle im Erdbeerblatt gehört dagegen weiter zur selben Pflanze.\n\n**Aufgabe: Was aus einem Zweig wird**\n\nEin abgebrochener Weidenzweig bildet im feuchten Boden Wurzeln und treibt neue Blätter. An der Bruchstelle entsteht Gewebe, das die offene Stelle verschließt. Der Zweig wächst zu einem eigenen Baum heran.\n\n1. Beschreibe für eine Zelle an der Bruchstelle den Weg von G1 bis zum Ende der M-Phase.\n2. Erkläre am Zweig, wie Zellzyklen zur Reparatur, zum Wachstum und zur ungeschlechtlichen Fortpflanzung beitragen.\n3. Ein zweiter Zweig verschließt die Bruchstelle, vertrocknet aber kurz darauf. Welche der drei Leistungen ist hier sicher belegt? Begründe.\n\nAntworte gern in eigenen Worten. Wenn dir etwas unklar ist, sag Bescheid, dann erkläre ich es dir genauer."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 18,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8e4bfb9e-b176-5e7a-a7db-d6077d71237a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "ab96bec3-ee34-5209-bcc9-5c7c8280429c"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "8e4bfb9e-b176-5e7a-a7db-d6077d71237a",
+      "expectedStateVersion": 18
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8e4bfb9e-b176-5e7a-a7db-d6077d71237a",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.6
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Weg einer Zelle an der Bruchstelle**\n- G1: Die Zelle wächst und bildet Stoffe, die sie braucht.\n- S-Phase: Die DNA der Chromosomen im Kern wird kopiert. Danach ist jede Erbinformation doppelt da.\n- G2: Die Zelle bereitet die Teilung vor und wächst noch etwas.\n- M-Phase: Die DNA-Kopien werden auf zwei neue Kerne verteilt. Dann teilt sich die Zelle. Es entstehen zwei Tochterzellen mit in der Regel derselben Erbinformation wie die Ausgangszelle.\n\n**2. Beitrag der Zellzyklen**\n- Reparatur: Zellen an der Bruchstelle teilen sich und bilden Gewebe, das die offene Stelle verschließt. Verlorene oder beschädigte Zellen werden ersetzt.\n- Wachstum: Durch Teilungen gibt es mehr Zellen. Diese werden in G1 wieder größer, deshalb wird der Zweig länger und dicker und bildet Wurzeln und Blätter.\n- Ungeschlechtliche Fortpflanzung: Der Zweig bewurzelt sich und wächst zu einem eigenen Baum heran. Damit ist ein neues Lebewesen entstanden, ohne Eizelle und Spermium. Der Baum hat dieselbe Erbinformation wie der Mutterbaum.\n\n**3. Der vertrocknete Zweig**\nSicher belegt ist die Reparatur. Die Bruchstelle wurde verschlossen, und das geht nur, wenn sich Zellen geteilt und Gewebe nachgebildet haben.\n\nWachstum ist nicht sicher belegt. Es steht nicht da, dass der Zweig danach noch länger wurde oder neue Teile bildete. Ungeschlechtliche Fortpflanzung ist ausgeschlossen. Der Zweig ist vertrocknet, also ist kein eigenständiges neues Lebewesen entstanden.",
+   "coach": [
+    "Sehr gut, [name]. Nach meiner Einschätzung hast du das Lernziel „Zellzyklus und biologische Bedeutung erläutern“ gemeistert, und es ist gespeichert.\n\nDas hast du gezeigt:\n- Du hast alle Phasen sauber beschrieben: G1, S, G2 und M. Dabei hast du erklärt, dass die Tochterzellen in der Regel dieselbe Erbinformation tragen.\n- Du hast Reparatur, Wachstum und ungeschlechtliche Fortpflanzung am Zweig getrennt erklärt.\n- Beim vertrockneten Zweig hast du richtig entschieden. Nur die Reparatur ist belegt. Das Wachstum bleibt offen, und eine ungeschlechtliche Fortpflanzung ist ausgeschlossen. Deine Begründungen dazu waren stimmig.\n\nAls Nächstes schlägt das System das Thema **„Meiose geschlechtsspezifisch erklären“** vor. Dort geht es darum, warum bei der Spermienbildung vier Keimzellen entstehen, bei der Eizellbildung aber nur eine große Eizelle.\n\nPasst das für dich, oder möchtest du noch beim Zellzyklus bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "8e4bfb9e-b176-5e7a-a7db-d6077d71237a",
+      "expectedStateVersion": 18,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "8e4bfb9e-b176-5e7a-a7db-d6077d71237a",
+      "savedMastery": 1,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ab96bec3-ee34-5209-bcc9-5c7c8280429c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ab96bec3-ee34-5209-bcc9-5c7c8280429c",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.1,
+    "learner": 8.4
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Meiose geschlechtsspezifisch erklären\n\nEine menschliche Eizelle ist viel größer als der Kopf eines Spermiums. Trotzdem bringen beide bei der Befruchtung normalerweise je 23 Chromosomen ein. **Warum entstehen bei der Spermienbildung vier Keimzellen, bei der Eizellbildung aber nur eine große Eizelle?**\n\nHast du dazu schon eine erste Idee? Dann schreib sie gern auf. Wenn nicht, erkläre ich dir den Ablauf zuerst. Das hier ist der Rahmen dafür:\n\n- **Start:** Die Meiose beginnt mit einem doppelten Satz von 46 Chromosomen. Die DNA ist schon kopiert.\n- **Meiose I:** Die Partner der Chromosomenpaare trennen sich. Jede der beiden Zellen hat danach 23 Chromosomen mit je zwei Chromatiden.\n- **Meiose II:** Die Schwesterchromatiden trennen sich. Der Satz bleibt einfach. Dazwischen wird die DNA nicht noch einmal kopiert.\n- **Hoden:** Das Zellplasma verteilt sich ungefähr gleichmäßig. Es entstehen vier kleine Zellen, die zu Spermien heranreifen.\n- **Eierstock:** Schon bei der ersten Teilung bleibt fast das ganze Zellplasma in einer Zelle. Die kleine zweite Zelle ist ein Polkörperchen. Die große Zelle hält in Meiose II zunächst inne und schließt sie erst ab, wenn ein Spermium eindringt. Dabei entsteht wieder ein Polkörperchen. Keines der Polkörperchen wird zu einer Eizelle.\n\n**Aufgabe: Wo bleiben die Vorräte?**\n\nBei einer erfundenen Schneckenart hat eine Körperzelle einen doppelten Satz aus insgesamt 18 Chromosomen. Im Modell markieren 100 Farbpunkte die Vorräte im Zellplasma einer Vorläuferzelle.\n\n- **Spermienbildung:** Die Punkte verteilen sich gleichmäßig auf alle Endzellen.\n- **Eizellbildung:** Bei der ersten Teilung gehen sechs Punkte ins erste Polkörperchen. Die große Zelle gibt bei der nächsten Teilung weitere vier Punkte ab. Das erste Polkörperchen teilt sich ebenfalls. Es gehen keine Punkte verloren.\n\nFragen:\n1. Beschreibe beide Teilungen bei der Spermienbildung und der Eizellbildung. Wie viele Farbpunkte bleiben je Spermienvorstufe und in der Eizelle?\n2. Welche Chromosomenzahl erwartest du nach der Befruchtung? Begründe deine Antwort.\n3. Kannst du für jede Tochterzelle des ersten Polkörperchens die Punktzahl angeben? Warum?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "ab96bec3-ee34-5209-bcc9-5c7c8280429c",
+      "expectedStateVersion": 19
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ab96bec3-ee34-5209-bcc9-5c7c8280429c",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.4,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Beide Teilungen**\n\nSpermienbildung (Start: 18 Chromosomen mit je zwei Chromatiden, 100 Punkte):\n- Meiose I: Die Partner der Chromosomenpaare trennen sich. Es entstehen 2 Zellen mit je 9 Chromosomen (je zwei Chromatiden) und je 50 Punkten.\n- Meiose II: Die Schwesterchromatiden trennen sich. Es entstehen 4 Zellen mit je 9 Chromosomen (je ein Chromatid) und je 25 Punkten.\n- Kontrolle: 4 · 25 = 100.\n\nEizellbildung:\n- Meiose I: Das erste Polkörperchen bekommt 6 Punkte, die große Zelle behält 100 − 6 = 94. Beide haben 9 Chromosomen mit je zwei Chromatiden.\n- Meiose II: Die große Zelle gibt 4 Punkte an das zweite Polkörperchen ab. Die Eizelle behält 94 − 4 = 90 Punkte. Das erste Polkörperchen teilt sich ebenfalls, ohne dass Punkte verloren gehen.\n- Kontrolle: 90 + 4 + 6 = 100.\n\nErgebnis: Eine Spermienvorstufe hat 25 Punkte, die Eizelle 90.\n\n**2. Chromosomenzahl nach der Befruchtung**\n\nDie Eizelle hat 9 Chromosomen und das Spermium auch 9. Bei der Befruchtung kommen beide zusammen, also 9 + 9 = 18. Das ist wieder der doppelte Satz wie in einer Körperzelle. Ohne die Halbierung in der Meiose würde sich die Zahl in jeder Generation verdoppeln.\n\n**3. Punkte der Tochterzellen des ersten Polkörperchens**\n\nNein, das kann ich nicht sicher sagen. Bekannt ist nur, dass es zusammen 6 Punkte sind, weil keine verloren gehen. Wie sie sich auf die beiden Tochterzellen verteilen, steht nicht in der Aufgabe. Bei gleichmäßiger Teilung wären es je 3, aber das ist nur eine Annahme.\n\nWarum die Eizelle so viele Vorräte bekommt, verstehe ich noch nicht ganz. Ist das der Grund, warum die Polkörperchen so klein bleiben?",
+   "coach": [
+    "Das war sauber gerechnet und gut begründet. Nach meiner Einschätzung hast du das Lernziel „Meiose geschlechtsspezifisch erklären“ gemeistert, und es ist gespeichert.\n\nDas hast du gezeigt:\n- Du hast beide Wege richtig beschrieben: Erst trennen sich die Paarpartner, dann die Schwesterchromatiden.\n- Du hast die Vorräte korrekt verteilt: 25 Punkte je Spermienvorstufe und 90 in der Eizelle. Deine Kontrollrechnungen (4 · 25 = 100 und 90 + 4 + 6 = 100) waren stimmig.\n- Du hast erkannt, dass die Aufteilung im ersten Polkörperchen offen bleibt.\n- Du hast 9 + 9 = 18 Chromosomen nach der Befruchtung begründet.\n\nZu deiner Frage: Die Polkörperchen sind klein, weil bei der ungleichen Teilung fast das ganze Zellplasma in der großen Zelle bleibt. Deine Rechnung zeigt das: Die Eizelle behält 90 von 100 Punkten. Das Zellplasma enthält die Vorräte für die frühe Entwicklung nach der Befruchtung. Die Polkörperchen tragen dagegen wie die Eizelle je einen einfachen Chromosomensatz, sie sind nur arm an Vorräten. Eine Bilanz in zwei Teilen hilft:\n- **Chromosomen:** Sie werden in beiden Wegen gleich verteilt (9 pro Keimzelle).\n- **Zellplasma:** Es wird bei der Eizellbildung ungleich verteilt, bei der Spermienbildung ungefähr gleich.\n\nDas Spermium braucht nur seinen Chromosomensatz und Beweglichkeit. Die Eizelle versorgt den frühen Embryo.\n\nAls Nächstes steht eine **Prüfung** an: „Die Aufnahmen vom Riff“. Sie ist eine schriftliche Aufgabe mit mehreren Teilen zu Zellzyklus, Mitose, Meiose und Eizellbildung. Du bearbeitest sie allein und gibst sie einmal komplett ab. Bis zur Abgabe gibt es keine Hinweise.\n\nIst das für dich in Ordnung, oder möchtest du vorher noch beim Thema bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "ab96bec3-ee34-5209-bcc9-5c7c8280429c",
+      "expectedStateVersion": 19,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "ab96bec3-ee34-5209-bcc9-5c7c8280429c",
+      "savedMastery": 1,
+      "stateVersion": 20,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "81d9a77f-e9d2-589d-bbe2-06bd519434c3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "81d9a77f-e9d2-589d-bbe2-06bd519434c3",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.5,
+    "learner": 10.4
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Die Aufnahmen vom Riff\n\nDas ist eine Prüfung (maximal **20 Punkte**). Bearbeite alles allein und gib am Ende **einmal alles zusammen** ab. Bis dahin gebe ich keine Hinweise und prüfe oder bespreche keinen Teil.\n\n---\n\nEin Film zeigt einen erfundenen Riffpolypen. Das Tier sitzt auf einem Stein und fängt mit seinen Fangarmen Nahrung. Seine Körperzellen haben 30 Chromosomen in Paaren. Alle Angaben sind Beispieldaten.\n\n**A · Verlorene Filmstücke.** Die Kamera verfolgt eine Körperzelle von ihrer Entstehung bis zum Ende ihrer nächsten Teilung. Je mehr DNA im Kern ist, desto heller leuchtet er. Doppelt so viel DNA ergibt den doppelten Messwert. Die Aufnahmen sind durcheinandergeraten.\n\n| Stück | Beobachtung |\n| --- | --- |\n| P | Der Wert bleibt bei 38. Die Zelle bereitet die Teilung vor. |\n| Q | Die Zelle wächst. Der Wert bleibt bei 19. |\n| R | Die Schwesterchromatiden trennen sich. Am Ende zeigen beide neuen Kerne zusammen 38 an. |\n\nRekonstruiere den Zyklus mit den Phasennamen und den Vorgängen in jeder Phase. Ein ganzes Stück fehlt. Wo gehört es hin und wie verläuft dort der Messwert? Erkläre an einem Chromosomenpaar, wie beide Kerne die vollständige Erbinformation erhalten, obwohl sich die DNA in R auf die beiden Kerne verteilt. Beschreibe dabei auch, was du nach dem Kopieren als ein Chromosom zählst. Welcher Messwert entfällt auf jeden Kern?\n\nIm Film lassen sich die Tochterzellen weiterverfolgen. Ein unverletzter Fangarm wird länger und enthält mehr Zellen. An einer verletzten Stelle ist die Zellzahl wieder so hoch wie vor der Verletzung. An der Seite wächst eine Knospe heran. Sie löst sich und fängt selbst Nahrung. Erkläre, was derselbe Zellzyklus an den drei Stellen leistet. Woran erkennst du, dass die Knospe mehr als ein Stück gewachsenes Gewebe ist?\n\nZwei weitere Filme zeigen am Ende je 56 Zellen. In Film X enthält jeder Endkern beide Partner jedes Paares, in Y jeweils einen. Ein Film zeigt pro Ausgangszelle eine vollständige Mitose mit Zellteilung, der andere eine Meiose, bei der sich nach der ersten Runde beide Zellen weiterteilen. Alle Ausgangszellen waren diploid. Keine Zelle ging verloren. Wie viele Ausgangszellen waren jeweils im ersten Bild? Rechne zurück. Vergleiche dazu die Zahl der Teilungsrunden, die Zahl der Tochterzellen pro Ausgangszelle und ihre Chromosomensätze. Gib auch die Chromosomenzahl je Endkern an.\n\n**B · Die Tonspur.** Bei der Eizellbildung bleibt das erste Polkörperchen ungeteilt. In der großen Endzelle besteht jedes Chromosom aus einem Chromatid. Es gab keine Verluste von Zellen oder Chromosomen. Im Kommentar heißt es: „Bei der Eizellbildung gibt es weniger Endzellen als bei der Spermienbildung. Die große Zelle hat also die Meiose II ausgelassen und trägt bei der Befruchtung einen Satz zu viel bei.\"\n\nPrüfe die Erklärung für die geringere Zellzahl. Vergleiche dazu, was bei der Eizellbildung und bei der Spermienbildung in beiden Runden getrennt wird und wie sich das Zellplasma verteilt. Nutze den Befund zu den Chromatiden und gib die Endzellen der Eizellbildung an. Erkläre, wie viele Chromosomensätze bei der Befruchtung zusammenkommen.\n\n---\n\nDu kannst schriftlich antworten. Wenn du nur einen Teil schickst, bestätige ich nur den Eingang und frage, ob noch etwas folgt. Wenn du nicht weiterkommst, kannst du abgeben, was du hast. Es wird so bewertet, wie es ist. Du kannst auch ohne Punktzahl aussteigen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "81d9a77f-e9d2-589d-bbe2-06bd519434c3",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.9,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Meine Abgabe: Die Aufnahmen vom Riff**\n\n**A · Verlorene Filmstücke**\n\n**Reihenfolge der Stücke:** Q, fehlendes Stück, P, R.\n\n| Phase | Vorgang | Messwert |\n| --- | --- | --- |\n| G1 (Q) | Die Zelle wächst. | bleibt bei 19 |\n| S-Phase (fehlt) | Die DNA der Chromosomen wird kopiert. | steigt von 19 auf 38 |\n| G2 (P) | Die Zelle bereitet die Teilung vor. | bleibt bei 38 |\n| M-Phase (R) | Die Schwesterchromatiden trennen sich, die Kerne und dann die Zelle teilen sich. | 38 wird auf zwei Kerne verteilt |\n\nDas fehlende Stück ist die S-Phase. Sie liegt zwischen Q und P. Dort verdoppelt sich der Wert, denn 19 · 2 = 38.\n\n**Ein Chromosomenpaar:** In G1 hat jedes der beiden Partnerchromosomen ein Chromatid. In der S-Phase wird jedes kopiert. Danach besteht jedes Chromosom aus zwei identischen Schwesterchromatiden. Ich zähle das weiterhin als ein Chromosom. Es sind also immer noch 30 Chromosomen, aber 60 Chromatiden. In R trennen sich die Schwesterchromatiden, und jedes wird zu einem eigenen Chromosom. Jeder Kern bekommt von jedem Partner ein Chromatid. Beide Partner des Paares sind also in beiden Kernen vorhanden. Weil die Kopien identisch sind, hat jeder Kern die vollständige Erbinformation. Auf jeden Kern entfallen 38 : 2 = 19, und jeder Kern hat 30 Chromosomen mit je einem Chromatid.\n\n**Drei Stellen im Fangarm:**\n- Unverletzter Fangarm: Durch Teilungen gibt es mehr Zellen. Sie wachsen in G1 wieder heran, deshalb wird der Arm länger. Das ist Wachstum.\n- Verletzte Stelle: Zellen teilen sich und ersetzen die verlorenen Zellen, bis die Zellzahl wieder wie vorher ist. Das ist Reparatur.\n- Knospe: Zellteilungen bilden ein neues Tier. Das ist ungeschlechtliche Fortpflanzung.\n\nDie Knospe ist mehr als gewachsenes Gewebe, weil sie sich löst und selbst Nahrung fängt. Damit ist sie ein eigenständiges Lebewesen. Eizelle und Spermium waren nicht beteiligt, und das Tier hat in der Regel dieselbe Erbinformation wie das Ausgangstier.\n\n**Film X und Y (je 56 Endzellen):**\n- Film X, jeder Endkern hat beide Partner jedes Paares: Das ist die Mitose. Sie hat eine Teilungsrunde und ergibt 2 Tochterzellen pro Ausgangszelle. Die Tochterzellen sind diploid. Rückwärts gerechnet: 56 : 2 = 28 Ausgangszellen. Jeder Endkern hat 30 Chromosomen, je mit einem Chromatid.\n- Film Y, jeder Endkern hat einen Partner jedes Paares: Das ist die Meiose. Sie hat zwei Runden, und beide Zellen teilen sich nach der ersten Runde weiter. Das ergibt 4 Zellen pro Ausgangszelle, jede mit einfachem Satz. Rückwärts gerechnet: 56 : 4 = 14 Ausgangszellen. Jeder Endkern hat 15 Chromosomen, je mit einem Chromatid.\n- Kontrolle: 28 · 2 = 56 und 14 · 4 = 56.\n\n**B · Die Tonspur**\n\nDer Kommentar stimmt nicht. Bei der Eizellbildung werden in beiden Runden die gleichen Dinge getrennt wie bei der Spermienbildung. In Meiose I trennen sich die Paarpartner, in Meiose II die Schwesterchromatiden. Der Unterschied liegt in der Verteilung des Zellplasmas. Es wird ungleich verteilt, fast alles bleibt in der großen Zelle. Außerdem teilt sich das erste Polkörperchen nicht.\n\nDer Befund zu den Chromatiden zeigt, dass Meiose II stattgefunden hat. Die große Endzelle hat Chromosomen mit nur einem Chromatid. Hätte sie Meiose II ausgelassen, hätte jedes Chromosom noch zwei Chromatiden.\n\n**Endzellen der Eizellbildung:**\n1. die Eizelle, groß, 15 Chromosomen mit je einem Chromatid\n2. das zweite Polkörperchen, klein, aus der Teilung der großen Zelle\n3. das erste Polkörperchen, klein, ungeteilt, 15 Chromosomen mit je zwei Chromatiden\n\nDas sind 3 Endzellen. Bei der Spermienbildung sind es 4.\n\n**Befruchtung:** Die Eizelle bringt einen Chromosomensatz mit (15), das Spermium auch (15). Es kommen also zwei Sätze zusammen, 15 + 15 = 30. Das ist wieder der diploide Satz der Körperzellen. Die große Zelle trägt keinen Satz zu viel bei.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 20 von 20 Punkten. Bestanden.** Nach meiner Einschätzung ist die Prüfung „Die Aufnahmen vom Riff“ bestanden, und das Ergebnis ist gespeichert.\n\n**Bewertung der Teile:**\n- **A1 (4/4):** Du hast den Zyklus als Q (G1), fehlende S-Phase, P (G2) und R (M) rekonstruiert. Auch der Anstieg von 19 auf 38 in der S-Phase stimmt.\n- **A2 (4/4):** Du zählst nach dem Kopieren weiter 30 Chromosomen mit 60 Chromatiden. Jeder Kern bekommt von jedem Partner eine Kopie, und auf jeden Kern entfällt der Messwert 19.\n- **A3 (4/4):** Du hast Wachstum, Reparatur und ungeschlechtliche Fortpflanzung getrennt erklärt. Die Selbstständigkeit der Knospe belegst du mit dem eigenen Beutefang.\n- **A4 (4/4):** X ist die Mitose mit 56 : 2 = 28 Ausgangszellen und 30 Chromosomen je Endkern. Y ist die Meiose mit 56 : 4 = 14 Ausgangszellen und 15 Chromosomen je Endkern.\n- **B (4/4):** Du hast erkannt, dass der Chromatidenbefund gegen eine ausgelassene Meiose II spricht. Die Endzellen sind eine Eizelle und zwei Polkörperchen, und bei der Befruchtung kommen zwei einfache Sätze zusammen.\n\n**Vergleich mit der Musterlösung:**\n- Deine Lösung deckt sich mit ihr. Der einzige Unterschied liegt bei B, und er betrifft nur die Formulierung.\n- Die Musterlösung sagt: Die geringere Zellzahl stimmt, nur die Begründung im Kommentar („Meiose II ausgelassen, ein Satz zu viel\") ist falsch. Die kleinere Zahl entsteht, weil sich das erste Polkörperchen nicht weiter teilt.\n- Du hast den ganzen Kommentar als falsch bezeichnet. Inhaltlich hast du aber dasselbe gezeigt, nämlich drei statt vier Endzellen. Merke dir für ähnliche Aufgaben: Der Kommentar enthält eine richtige Beobachtung und einen falschen Schluss. Beide solltest du getrennt benennen.\n\nAls Nächstes schlägt das System **„Freie Trisomie 21 als Genommutation erklären“** vor. Dort geht es darum, wie eine Fehlverteilung von Chromosomen zu drei Exemplaren von Chromosom 21 führen kann.\n\nIst es für dich in Ordnung, damit weiterzumachen, oder möchtest du vorher noch Fragen zur Prüfung stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "81d9a77f-e9d2-589d-bbe2-06bd519434c3",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "81d9a77f-e9d2-589d-bbe2-06bd519434c3",
+      "expectedStateVersion": 20,
+      "language": "de",
+      "earnedPoints": 20
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "81d9a77f-e9d2-589d-bbe2-06bd519434c3",
+      "savedMastery": 1,
+      "stateVersion": 21,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0dd8380d-b542-5126-8d8e-f95d9ccded90",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0dd8380d-b542-5126-8d8e-f95d9ccded90",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 18.7,
+    "learner": 20.3
+   }
+  }
+ ]
+}

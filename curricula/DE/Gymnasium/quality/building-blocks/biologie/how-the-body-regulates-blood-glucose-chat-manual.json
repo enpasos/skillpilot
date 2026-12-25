@@ -1,0 +1,932 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "aad88112-bf79-5a00-9c1b-e0622dcc5284",
+ "label": "how-the-body-regulates-blood-glucose",
+ "title": "Wie der Körper den Blutzucker regelt",
+ "taskId": "f79bb352-f9b8-545b-bdb5-ecd40e30798e",
+ "contentSha256": "sha256:3dcb9c9358b49488b60b05e33bcf74df3c25d70a343104c813c4a430e3b64df1",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "connector: turn 51: the coach mistyped the name of set_skillpilot_active_goal; the host refused the call, and the coach repeated it correctly in the same turn"
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendBuild": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:f26ecfd851f43bb613339934db6f5c1cb3be5e8850730914dd0586317ecfb481"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "9",
+  "focus": "Klasse 9",
+  "blocks": 10,
+  "sequence": [
+   "what-happens-to-fallen-leaves",
+   "carbon-in-farmland-soils",
+   "the-menstrual-cycle-and-contraception",
+   "responsibilities-when-planning-a-family",
+   "how-the-body-regulates-blood-glucose",
+   "antibiotics-and-our-resident-microbes",
+   "how-the-immune-system-builds-protection",
+   "hiv-and-preventing-transmission",
+   "from-gene-to-trait",
+   "how-cells-copy-and-protect-their-dna"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 111,
+  "conversations": 20,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/biologie-9/manual/walk-manual-transcript-111.json",
+   "finalSha256": "sha256:b7bb1cbddf99f354f0bc24d41d43769133a23207face54c6bdd2235cdb65bc4e",
+   "sha256": "sha256:390fe550a924893432a8a48a4e0875d598b480a5577f17dd98e616b51c924e07",
+   "bytes": 430867,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 20,
+  "restoredOpenings": [
+   "2d451684-6e53-565e-a987-f362da919d2c"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 45,
+   "firstGoalId": "f7fd8d03-aea2-530a-a384-0f63d270f5f6",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 44
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "f7fd8d03-aea2-530a-a384-0f63d270f5f6",
+     "completed": true,
+     "turn": 46,
+     "conversation": 9,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "1f3cdf59-05e0-5d45-ae74-3d2d1a2c31a5",
+     "completed": true,
+     "turn": 50,
+     "conversation": 10,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 48,
+   "conversation": 9,
+   "stoppedAtGoalId": "1f3cdf59-05e0-5d45-ae74-3d2d1a2c31a5",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 10,
+   "turn": 49,
+   "newLearningSession": true,
+   "resumedAtGoalId": "1f3cdf59-05e0-5d45-ae74-3d2d1a2c31a5",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "f79bb352-f9b8-545b-bdb5-ecd40e30798e",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:b27c7f7dadb95472ab678f8c2e5ec20f39d65cb371f9c1744834bdf17c2cd1f9",
+    "rubricRevision": "sha256:eab7487ca03a233cdb0529cf74fcbec1d7fc1b08b49f1992142068017b09450b",
+    "fingerprint": "sha256:d8d9890eb0067aae380bac15dc18592c70498247cb8508b1cf752d8f697630cf",
+    "passedAt": "2026-12-25T09:38:51.465729Z"
+   },
+   "earnedPoints": 20,
+   "maxPoints": 20,
+   "passingPoints": 17,
+   "presentedInTurn": 51,
+   "taskCoverage": 1,
+   "handedInTurn": 52,
+   "evaluatedInTurn": 52,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 52,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 20,
+   "savedInTurn": 52,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:b27c7f7dadb95472ab678f8c2e5ec20f39d65cb371f9c1744834bdf17c2cd1f9",
+    "rubricRevision": "sha256:eab7487ca03a233cdb0529cf74fcbec1d7fc1b08b49f1992142068017b09450b",
+    "fingerprint": "sha256:d8d9890eb0067aae380bac15dc18592c70498247cb8508b1cf752d8f697630cf",
+    "passedAt": "2026-12-25T09:38:51.465729Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "1abf08d7-6fc1-5705-b2d4-21cb44ceeba0",
+   "toTitle": "Mikrobiom und Gesundheit erklären",
+   "to": {
+    "block": "antibiotics-and-our-resident-microbes",
+    "unitId": "b9d2101b-393a-5b43-82c3-31a6a6235eff"
+   },
+   "turn": 53,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 44,
+   "goalId": "f7fd8d03-aea2-530a-a384-0f63d270f5f6",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 6,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 47,
+   "goalId": "1f3cdf59-05e0-5d45-ae74-3d2d1a2c31a5",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 6,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 51,
+   "goalId": "f79bb352-f9b8-545b-bdb5-ecd40e30798e",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 6,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 53,
+   "goalId": "1abf08d7-6fc1-5705-b2d4-21cb44ceeba0",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 5,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 9,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T09:36:56.936Z",
+   "endedAt": "2026-12-25T09:37:33.855Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 10,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T09:37:34.479Z",
+   "endedAt": "2026-12-25T09:39:16.129Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "f7fd8d03-aea2-530a-a384-0f63d270f5f6": "Regelkreismodelle anwenden",
+  "1f3cdf59-05e0-5d45-ae74-3d2d1a2c31a5": "Blutzucker hormonell regulieren",
+  "f79bb352-f9b8-545b-bdb5-ecd40e30798e": "Spielsteine im Blut",
+  "1abf08d7-6fc1-5705-b2d4-21cb44ceeba0": "Mikrobiom und Gesundheit erklären",
+  "41467314-3611-5ee3-98c5-f1e8eca2efc2": "Bakterielle und virale Infektionen unterscheiden"
+ },
+ "cost": {
+  "coachUsd": 0.7242,
+  "learnerUsd": 0.1719,
+  "totalUsd": 0.8961
+ },
+ "startedAt": "2026-12-25T09:36:56.936Z",
+ "finishedAt": "2026-12-25T09:39:16.129Z",
+ "transcript": [
+  {
+   "index": 44,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Regelkreismodelle anwenden\n\nEin Thermostat am Heizkörper drosselt die Heizung, wenn die Sonne den Raum zusätzlich wärmt. Der Körper regelt Hormone ähnlich. Ein Beispiel ist die Schilddrüse:\n\nWeniger T₄ im Blut → die Hirnanhangdrüse gibt mehr TSH ab → die Schilddrüse gibt mehr T₄ ab → der T₄-Spiegel steigt wieder → die TSH-Abgabe lässt nach.\n\nDer veränderte Wert wird selbst zum Signal. Die Reaktion wirkt der Änderung entgegen. Das nennt man **negative Rückkopplung**. So ein Modell baust du auf, indem du Einzelheiten weglässt, mit einer Änderung beginnst und an jedem Schritt notierst, was mehr oder weniger wird. Jeder Pfeil bedeutet „bewirkt“.\n\nHier ist deine Aufgabe, **„Ein Vorrat im Knochen“**:\n\nCalcium ist ein Mineralstoff. Ein großer Teil davon steckt in den Knochen. Sinkt der Calciumgehalt im Blut, geben kleine Drüsen am Hals mehr Parathormon ab. Dieses Hormon fördert die Freisetzung von Calcium aus den Knochen. Steigt der Calciumgehalt im Blut wieder, geben die Drüsen weniger Parathormon ab.\n\n1. Stell diesen Regelkreis in Worten oder mit Pfeilen dar. Beginne mit einem Abfall und zeige, wie sich die Hormonabgabe danach zweimal ändert.\n2. In einem vereinfachten Modell gelangt Calcium nur aus den Knochen ins Blut. Die Drüsen geben viel Parathormon ab, der Calciumgehalt bleibt aber niedrig. Welchen Schritt würdest du überprüfen? Begründe, warum die starke Hormonabgabe zu dem niedrigen Wert passt.\n\nWenn du zuerst etwas genauer erklärt haben möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "f7fd8d03-aea2-530a-a384-0f63d270f5f6",
+      "expectedStateVersion": 36,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 37
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 37,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f7fd8d03-aea2-530a-a384-0f63d270f5f6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "1abf08d7-6fc1-5705-b2d4-21cb44ceeba0"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "f7fd8d03-aea2-530a-a384-0f63d270f5f6",
+      "expectedStateVersion": 37,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f7fd8d03-aea2-530a-a384-0f63d270f5f6",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.8,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 45,
+   "conversation": 9,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Regelkreismodelle anwenden\n\nStell dir vor, die Sonne scheint ins Klassenzimmer und der Thermostat drosselt die Heizung. Der Körper regelt ähnlich. Bei der Schilddrüse sieht der Kreis so aus:\n\nWeniger T₄ im Blut → die Hirnanhangdrüse gibt mehr TSH ab → die Schilddrüse gibt mehr T₄ ab → der T₄-Spiegel steigt wieder → die TSH-Abgabe lässt nach.\n\nDas nennt man **negative Rückkopplung**. Die Reaktion wirkt der ursprünglichen Änderung entgegen. „Negativ“ heißt nicht, dass ein Wert sinkt.\n\n**Deine Aufgabe: Ein Vorrat im Knochen**\n\nCalcium steckt zu einem großen Teil in den Knochen. Sinkt der Calciumgehalt im Blut, geben kleine Drüsen am Hals mehr Parathormon ab. Dieses Hormon fördert die Freisetzung von Calcium aus den Knochen. Steigt der Calciumgehalt im Blut wieder, geben die Drüsen weniger Parathormon ab.\n\n1. Stell diesen Regelkreis in Worten oder mit Pfeilen dar. Beginne mit einem Abfall des Calciumgehalts. Zeige, wie sich die Hormonabgabe danach zweimal ändert.\n2. In einem vereinfachten Modell gelangt Calcium nur aus den Knochen ins Blut. Die Drüsen geben viel Parathormon ab, der Calciumgehalt bleibt aber niedrig. Welchen Schritt würdest du überprüfen? Begründe, warum die starke Hormonabgabe zu dem niedrigen Wert passt.\n\nSchreib deine Antwort einfach hier in den Chat. Wenn du bei einem Schritt unsicher bist, sag Bescheid. Dann erkläre ich es dir."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 37,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f7fd8d03-aea2-530a-a384-0f63d270f5f6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "1abf08d7-6fc1-5705-b2d4-21cb44ceeba0"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "f7fd8d03-aea2-530a-a384-0f63d270f5f6",
+      "expectedStateVersion": 37,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f7fd8d03-aea2-530a-a384-0f63d270f5f6",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.6
+   }
+  },
+  {
+   "index": 46,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Regelkreis (Pfeile):**\n\nCalciumgehalt im Blut sinkt → die Drüsen am Hals geben mehr Parathormon ab (1. Änderung) → mehr Calcium wird aus den Knochen freigesetzt → der Calciumgehalt im Blut steigt wieder → die Drüsen geben weniger Parathormon ab (2. Änderung)\n\nDas ist eine negative Rückkopplung, weil die Reaktion dem anfänglichen Abfall entgegenwirkt.\n\n**2. Viel Hormon, aber Calcium bleibt niedrig:**\n\nIn dem vereinfachten Modell kommt Calcium nur aus den Knochen. Die Hormonabgabe der Drüsen ist ja schon hoch, also funktioniert der Messschritt (die Drüsen bemerken den niedrigen Wert) offenbar. Ich würde deshalb den Schritt danach überprüfen: Wirkt das Parathormon an den Knochen? Werden dort wirklich Calcium-Ionen freigesetzt? Vielleicht reagieren die Knochen nicht auf das Hormon, oder im Knochen ist kaum noch Calcium vorhanden.\n\nDie starke Hormonabgabe passt zum niedrigen Wert, weil der Calciumgehalt im Blut niedrig bleibt. Dadurch kommt die Rückmeldung \"Calcium ist wieder genug\" nicht bei den Drüsen an, und sie geben weiter viel Parathormon ab. Der Regelkreis läuft also weiter auf \"mehr Hormon\", aber die Wirkung bleibt aus.",
+   "coach": [
+    "Sehr gut, das war eine saubere Antwort.\n\n- **Regelkreis:** Du bist vom Abfall des Calciums ausgegangen. Du hast die zwei Änderungen der Hormonabgabe richtig gesetzt: erst mehr Parathormon, nach dem Anstieg weniger. Außerdem hast du den Kreis über die Freisetzung aus den Knochen geschlossen und ihn als negative Rückkopplung benannt.\n- **Störung im Modell:** Du hast richtig geschlossen, dass die Messung funktioniert, weil viel Hormon abgegeben wird. Deshalb prüfst du die Wirkung am Knochen. Dass der Wert niedrig bleibt, erklärst du damit, dass die Rückmeldung „genug Calcium“ ausbleibt und die Drüsen weiter viel Hormon abgeben.\n\nNach meiner Einschätzung hast du das Lernziel „Regelkreismodelle anwenden“ gemeistert, und es ist gespeichert.\n\nAls Nächstes schlage ich **„Blutzucker hormonell regulieren“** vor. Dort erklärst du, wie der Blutzucker hormonell geregelt wird und wie Diabetes diese Regelung stört. Passt das für dich, oder möchtest du noch bei diesem Thema bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "f7fd8d03-aea2-530a-a384-0f63d270f5f6",
+      "expectedStateVersion": 37,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "f7fd8d03-aea2-530a-a384-0f63d270f5f6",
+      "savedMastery": 1,
+      "stateVersion": 38,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "1f3cdf59-05e0-5d45-ae74-3d2d1a2c31a5"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.6,
+    "learner": 4.8
+   }
+  },
+  {
+   "index": 47,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Blutzucker hormonell regulieren\n\nDu kennst das Prinzip schon vom Calcium-Kreis. Jetzt wendest du es auf den Blutzucker an.\n\n**Der Kreis in Kürze**\n- **Blutzucker steigt** (z. B. nach einem Brötchen, dessen Stärke zu Traubenzucker verdaut wird): Die Bauchspeicheldrüse gibt mehr **Insulin** ab. Muskelzellen nehmen mehr Traubenzucker auf, und Leber und Muskeln speichern ihn als **Glykogen**. Der Blutzucker sinkt, und die Insulinabgabe lässt nach.\n- **Blutzucker sinkt** (zwischen den Mahlzeiten): Andere Zellen der Bauchspeicheldrüse geben **Glucagon** ab. Die Leber baut Glykogen ab und gibt Traubenzucker ins Blut ab. Das wirkt dem Abfall entgegen.\n- **Diabetes:** Bei **Typ 1** fehlt Insulin, weil die Körperabwehr insulinbildende Zellen zerstört. Bei **Typ 2** reagieren die Zellen, etwa die Muskelzellen, schwächer auf Insulin. Das vorhandene Insulin reicht dann oft nicht aus. Eine erbliche Veranlagung kann das Risiko erhöhen. Regelmäßige Bewegung kann es senken. Eine Garantie gibt es in keine Richtung.\n\n**Deine Aufgabe: Auf dem Weg zur Hütte**\n\nJona ist auf einer Wanderung. Die Muskeln nehmen viel Traubenzucker auf. Seit dem Frühstück sind einige Stunden vergangen, und aus dem Darm kommt kaum noch Traubenzucker nach. Der Blutzucker beginnt zu sinken.\n\n1. Wie wirken Bauchspeicheldrüse und Leber dem entgegen?\n2. In der Hütte isst Jona einen Teller Nudeln. Sie enthalten viel Stärke. Warum kann der Blutzucker noch steigen, obwohl schon mehr Insulin im Blut ist?\n3. Jona liest von einer Wandergruppe für Erwachsene mit erblicher Veranlagung für Typ-2-Diabetes. Wie könnten die Muskelzellen nach regelmäßigem Wandern auf denselben Insulinspiegel im Blut reagieren? Erkläre, was das für das Risiko bedeutet und was die Gruppe niemandem versprechen kann.\n\nAntworte in deinen eigenen Worten. Wenn du bei einem Teil unsicher bist, sag Bescheid. Dann erkläre ich ihn dir genauer."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "1f3cdf59-05e0-5d45-ae74-3d2d1a2c31a5",
+      "expectedStateVersion": 38,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 39
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 39,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1f3cdf59-05e0-5d45-ae74-3d2d1a2c31a5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "1abf08d7-6fc1-5705-b2d4-21cb44ceeba0"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1f3cdf59-05e0-5d45-ae74-3d2d1a2c31a5",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.1,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 48,
+   "conversation": 9,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, bis zum nächsten Mal! Du hast heute das Lernziel „Regelkreismodelle anwenden\" gemeistert. Das ist gespeichert."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1f3cdf59-05e0-5d45-ae74-3d2d1a2c31a5",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.1
+   }
+  },
+  {
+   "index": 49,
+   "conversation": 10,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Blutzucker hormonell regulieren\n\nDu hast hier schon Fortschritt: Vorausgesetzt ist \"Regelkreismodelle anwenden\", und das hast du bereits. Ich weiß nicht, was du aus früheren Sitzungen schon gelöst hast. Was davon hast du bei diesem Ziel schon bearbeitet?\n\nHier ist eine Aufgabe, die alles verbindet: **Auf dem Weg zur Hütte**\n\nJona ist auf einer Wanderung. Die Muskeln nehmen viel Traubenzucker auf. Seit dem Frühstück sind einige Stunden vergangen. Aus dem Darm kommt kaum noch Traubenzucker nach. Der Blutzucker beginnt zu sinken.\n\n1. Wie wirken Bauchspeicheldrüse und Leber dem entgegen?\n2. In der Hütte isst Jona einen Teller Nudeln. Sie enthalten viel Stärke. Warum kann der Blutzucker noch steigen, obwohl schon mehr Insulin im Blut ist?\n3. Jona liest von einer Wandergruppe für Erwachsene mit erblicher Veranlagung für Typ-2-Diabetes. Wie könnten die Muskelzellen nach regelmäßigem Wandern auf denselben Insulinspiegel im Blut reagieren? Erkläre, was das für das Risiko bedeutet und was die Gruppe niemandem versprechen kann.\n\nAntworte einfach in eigenen Worten. Wenn dir der Einstieg schwerfällt, erkläre ich dir die Regulation zuerst an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 39,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1f3cdf59-05e0-5d45-ae74-3d2d1a2c31a5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "1abf08d7-6fc1-5705-b2d4-21cb44ceeba0"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1f3cdf59-05e0-5d45-ae74-3d2d1a2c31a5",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.9
+   }
+  },
+  {
+   "index": 50,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Zu deiner Frage: Bei diesem Ziel habe ich bisher nur den Regelkreis bearbeitet. Hier ist meine Abgabe.\n\n**1. Gegenregulation bei sinkendem Blutzucker**\nDie Bauchspeicheldrüse schüttet weniger Insulin aus. Stattdessen geben die α-Zellen der Langerhans-Inseln Glukagon ins Blut ab. Glukagon wirkt vor allem auf die Leber. Sie baut ihren Speicher Glykogen zu Traubenzucker ab und gibt ihn ans Blut ab. Dadurch steigt der Blutzucker wieder Richtung Sollwert. Das ist eine negative Rückkopplung: Das Absinken löst eine Reaktion aus, die das Absinken ausgleicht.\n\n**2. Nudeln: Blutzucker steigt trotz Insulin**\nStärke ist ein langes Molekül aus vielen Traubenzuckerbausteinen. Sie wird im Darm erst nach und nach verdaut, und der Traubenzucker gelangt erst danach ins Blut. Es strömt also noch längere Zeit Traubenzucker nach. Außerdem reagiert der Regelkreis verzögert. Erst wenn der Blutzucker steigt, wird Insulin ausgeschüttet, und es braucht Zeit, bis die Zellen den Zucker aufgenommen haben. Solange mehr Traubenzucker einströmt, als die Zellen aufnehmen, steigt der Blutzucker weiter. Erst danach sinkt er.\n\n**3. Wandergruppe und Typ-2-Diabetes**\n- Durch regelmäßige Bewegung reagieren die Muskelzellen empfindlicher auf Insulin. Bei gleichem Insulinspiegel nehmen sie mehr Traubenzucker auf. Das liegt vermutlich daran, dass mehr Transportproteine für Traubenzucker in die Zellmembran eingebaut werden.\n- Für das Risiko heißt das: Typ 2 entsteht, wenn die Zellen kaum noch auf Insulin ansprechen (Insulinresistenz). Mehr Empfindlichkeit wirkt dem entgegen, und die Bauchspeicheldrüse muss weniger Insulin bilden. Das Risiko kann also sinken.\n- Versprechen kann die Gruppe nicht, dass niemand erkrankt. Die erbliche Veranlagung bleibt bestehen. Auch Ernährung, Körpergewicht und Alter spielen mit. Bewegung senkt das Risiko nur, sie schließt es nicht aus.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Sehr gute Abgabe. „Blutzucker hormonell regulieren“ ist damit gemeistert und gespeichert.\n\n- **Gegenreaktion:** Du hast den Weg sauber erklärt. Weniger Insulin, Glukagon aus den α-Zellen und der Glykogenabbau in der Leber gleichen das Absinken aus. Die negative Rückkopplung hast du richtig eingeordnet.\n- **Nudeln:** Du hast das Entscheidende gesehen. Der Blutzucker steigt, solange mehr Traubenzucker nachströmt, als die Zellen unter Insulin aufnehmen. Dass der Regelkreis verzögert reagiert, passt dazu.\n- **Wandern und Typ 2:** Du hast die bessere Insulinempfindlichkeit der Muskelzellen bei gleichem Insulinspiegel erklärt und mit der Insulinresistenz verknüpft. Außerdem hast du klar gesagt, dass es keine Garantie gibt: Die Veranlagung bleibt, und Bewegung senkt das Risiko nur.\n\nAls Nächstes schlägt das System **„Spielsteine im Blut“** vor. Das ist eine Prüfung, in der du einen Regelkreis im Spiel nachbildest, eine unterbrochene Verbindung erschließt und eine Aussage zum Diabetesrisiko prüfst. Du kannst auch ein anderes Ziel wählen, zum Beispiel „Mikrobiom und Gesundheit erklären“ oder „Immunabwehr beschreiben“.\n\nPasst es, mit „Spielsteine im Blut“ weiterzumachen? Oder möchtest du noch bei diesem Thema bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "1f3cdf59-05e0-5d45-ae74-3d2d1a2c31a5",
+      "expectedStateVersion": 39,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "1f3cdf59-05e0-5d45-ae74-3d2d1a2c31a5",
+      "savedMastery": 1,
+      "stateVersion": 40,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "f79bb352-f9b8-545b-bdb5-ecd40e30798e"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.9,
+    "learner": 12.4
+   }
+  },
+  {
+   "index": 51,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Spielsteine im Blut\n\nDas ist eine Prüfung, so ähnlich wie eine Klassenarbeit. Du bearbeitest alles allein und gibst es einmal komplett ab. Vor der Abgabe kann ich nichts prüfen, bestätigen oder Tipps geben. Du kannst höchstens **20 Punkte** erreichen. Schreib deine Antworten oder schick sie als Foto.\n\n---\n\n**Aufgabe**\n\nEine Klasse entwirft ein Spiel. Die Felder heißen Blut, Darm, Muskel und Leber. Jeder Stein steht für eine Portion Traubenzucker. Die Bauchspeicheldrüse verschickt Hormonkarten. Eine Karte löst bei jedem passenden Empfänger einen Spielzug aus.\n\n**A · Die Spielregeln**\n\nIm Feld Blut liegen anfangs 18 Steine. Der Darm legt 11 dazu. Nun kommen keine weiteren Steine aus dem Darm.\n\n- Entwirf für diesen Anstieg einen Regelkreis in Worten oder mit Pfeilen.\n- Welche Karte verschickt die Bauchspeicheldrüse jetzt häufiger?\n- Zeige, wie die beiden Empfänger ziehen und wie sich dadurch die Zahl der verschickten Karten wieder ändert.\n- In welcher Form speichert die Leber den Traubenzucker im Körper?\n\nBei einer Wiederholung sieht die Bauchspeicheldrüse die Zahl der Steine im Blut nur auf einer Anzeige. Nach dem Anstieg sind bald wieder 18 Steine im Blut. Trotzdem verschickt sie weiter so viele Karten wie beim Höchststand. Entweder hängt die Anzeige beim Höchststand fest, oder beide Empfänger reagieren von Anfang an nicht auf die Karten. Nur ihre Züge können den Stand nach dem Anstieg ändern.\n\n- Begründe, welcher Fehler zum Verlauf passt.\n- Wie viele Steine müssten beim anderen Fehler im Blut bleiben?\n\nIn einer neuen Partie liefert der Darm keine Steine. Der Muskel entnimmt dem Blut in jeder Runde 7 Steine. Nach einem ersten Abfall bleibt die Zahl im Blut von Runde zu Runde auf dem niedrigeren Stand. Nur die Leber hat noch Vorräte.\n\n- Erkläre mit dem anderen Hormon der Bauchspeicheldrüse, wie das im Spiel gelingt.\n- Wie viele Steine muss die Leber pro Runde wohin bewegen?\n\n**B · Wer erkrankt häufiger?**\n\nIn einem erfundenen Beispiel werden gleich große Gruppen Erwachsener über denselben Zeitraum beobachtet. Die Tabelle zeigt, wie viele von jeweils 100 neu an Typ-2-Diabetes erkranken.\n\n| Erbliche Veranlagung | wenig Bewegung | regelmäßige Bewegung |\n| --- | --- | --- |\n| geringer | 8 | 3 |\n| stärker | 16 | 6 |\n\nEine Spielerin meint: „Bei gleicher Bewegung ist die Zahl mit stärkerer Veranlagung höher. Also erkranken in dieser Gruppe selbst mit regelmäßiger Bewegung immer mehr Menschen als in der anderen Gruppe mit wenig Bewegung.“\n\n- Prüfe den ersten Satz für beide Spalten und den Schluss mit dem passenden Zahlenpaar.\n- Wie kann regelmäßige Bewegung bei gleicher Veranlagung das Risiko beeinflussen? Erkläre das mit der Wirkung von Insulin.\n\nBei Typ-2-Diabetes gibt die Bauchspeicheldrüse oft noch Insulin ab. Trotzdem bleibt der Blutzucker häufig zu hoch.\n\n- Erkläre, was in der Regelung gestört ist und wie sich das von Typ 1 unterscheidet.\n\n---\n\nGib deine Antworten komplett ab, wenn du fertig bist. Wenn du nicht weiterkommst, kannst du auch abgeben, was du hast. Das wird dann so bewertet, wie es ist."
+   ],
+   "tools": [
+    {
+     "source": "foreign",
+     "name": "[opaque:10879ac77661cafd]",
+     "input": {},
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "f79bb352-f9b8-545b-bdb5-ecd40e30798e",
+      "expectedStateVersion": 40,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 41
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 41,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f79bb352-f9b8-545b-bdb5-ecd40e30798e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "1abf08d7-6fc1-5705-b2d4-21cb44ceeba0"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f79bb352-f9b8-545b-bdb5-ecd40e30798e",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13,
+    "learner": 2.7
+   }
+  },
+  {
+   "index": 52,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Die Spielregeln**\n\n*Regelkreis für den Anstieg*\nRechnung: 18 + 11 = 29 Steine im Blut. Der Sollwert liegt bei etwa 18.\n- Messfühler: Die β-Zellen der Langerhans-Inseln in der Bauchspeicheldrüse merken, dass der Wert von 18 auf 29 gestiegen ist.\n- Regler und Stellglied: Die Bauchspeicheldrüse schickt mehr Insulinkarten.\n- Empfänger: Muskel und Leber ziehen Steine aus dem Blut.\n- Folge: Die Zahl im Blut sinkt wieder auf etwa 18. Dann werden weniger Insulinkarten verschickt.\n- Das ist eine negative Rückkopplung.\n\n*Welche Karte?* Sie verschickt häufiger **Insulin**.\n\n*Wie ziehen die Empfänger?*\n- Der Muskel nimmt Steine aus dem Blut auf, weil mehr Transportproteine für Traubenzucker in die Zellmembran eingebaut werden. Er verbraucht sie oder speichert sie.\n- Die Leber nimmt Steine auf und baut sie zu Glykogen auf.\n- Zusammen müssen 29 − 18 = 11 Steine aus dem Blut verschwinden. Dann stimmt der Wert wieder. Weil der Wert sinkt, werden auch weniger Karten verschickt.\n\n*Speicherform in der Leber:* als **Glykogen**.\n\n*Welcher Fehler passt?*\n- Der Stand ist wieder bei 18. Nur die Züge der Empfänger können den Stand nach dem Anstieg ändern. Also haben sie auf die Karten reagiert.\n- Der Fehler ist also die **hängende Anzeige**. Die Bauchspeicheldrüse „sieht“ weiter den Höchststand und schickt deshalb weiter viele Karten.\n- Beim anderen Fehler (Empfänger reagieren nicht) würde der Darm nichts mehr liefern und niemand würde Steine entnehmen. Es blieben **29 Steine** im Blut.\n\n*Neue Partie:*\n- Der Blutzucker sinkt, weil der Muskel entnimmt und der Darm nichts liefert.\n- Die Bauchspeicheldrüse schüttet dann weniger Insulin aus. Die α-Zellen schicken stattdessen **Glukagonkarten**.\n- Glukagon wirkt auf die Leber. Sie baut Glykogen zu Traubenzucker ab und gibt ihn ans Blut ab.\n- Die Zahl bleibt konstant, wenn pro Runde genauso viele Steine hineinkommen, wie der Muskel entnimmt.\n- Die Leber muss also **7 Steine pro Runde vom Feld Leber ins Feld Blut** bewegen.\n\n**B · Wer erkrankt häufiger?**\n\n*Prüfung der Spielerin:*\n- Erster Satz, Spalte „wenig Bewegung“: 16 gegenüber 8. Das stimmt.\n- Erster Satz, Spalte „regelmäßige Bewegung“: 6 gegenüber 3. Das stimmt auch.\n- Der Schluss braucht das Paar „stärkere Veranlagung mit regelmäßiger Bewegung“ (6) und „geringere Veranlagung mit wenig Bewegung“ (8). Es gilt 6 < 8. Der Schluss ist also **falsch**: Die Gruppe mit stärkerer Veranlagung und Bewegung erkrankt seltener (6 von 100 gegenüber 8 von 100).\n\n*Wirkung von Bewegung bei gleicher Veranlagung:*\n- Bewegung macht die Muskelzellen empfindlicher für Insulin. Bei gleichem Insulinspiegel nehmen sie mehr Traubenzucker auf.\n- Der Blutzucker sinkt dadurch besser und die Bauchspeicheldrüse muss weniger Insulin bilden. Eine Insulinresistenz entsteht seltener.\n- In der Tabelle sinkt das Risiko bei gleicher Veranlagung von 8 auf 3 und von 16 auf 6. Ausschließen kann Bewegung eine Erkrankung aber nicht.\n\n*Typ 2 und Typ 1:*\n- Bei Typ 2 wird oft noch Insulin abgegeben. Gestört ist die **Wirkung** an den Empfängern. Muskel-, Leber- und Fettzellen sprechen schlecht auf Insulin an (Insulinresistenz). Sie nehmen zu wenig Traubenzucker auf, deshalb bleibt der Blutzucker hoch. Die Rückkopplung funktioniert nicht mehr richtig.\n- Bei Typ 1 zerstört das Immunsystem die β-Zellen. Es gibt kaum noch Insulin. Das **Signal fehlt** also, obwohl die Zellen eigentlich reagieren könnten.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 20 von 20 Punkten.** Nötig waren 17. Nach meiner Bewertung hast du die Prüfung „Spielsteine im Blut“ bestanden, und das Ergebnis ist gespeichert.\n\n**A · Spielregeln**\n- **Regelkreis (4/4):** Der Kreis ist geschlossen: 29 Steine, mehr Insulinkarten, Muskel und Leber nehmen auf, der Stand sinkt, weniger Karten werden verschickt. Glykogen als Speicherform hast du genannt.\n- **Rückwärtsfrage (4/4):** Du hast richtig auf die hängende Anzeige geschlossen. Weil nur die Züge der Empfänger den Stand ändern können, müssen sie reagiert haben. Beim anderen Fehler blieben 29 Steine im Blut, auch das stimmt.\n- **Neue Partie (4/4):** Glukagon wirkt auf die Leber, sie baut Glykogen ab und gibt Traubenzucker ins Blut ab. Es sind 7 Steine pro Runde von der Leber ins Blut.\n\n**B · Wer erkrankt häufiger?**\n- **Prüfung der Spielerin (4/4):** Du hast den ersten Satz für beide Spalten bestätigt. Den Schluss hast du mit 6 < 8 widerlegt. Das passende Zahlenpaar hast du richtig gewählt.\n- **Typ 2 und Bewegung (4/4):** Du hast die Insulinresistenz erklärt und gezeigt, wie Bewegung das Risiko senken kann. Für Typ 1 hast du den fehlenden Insulinnachschub genannt.\n\n**Zur Musterlösung:** Sie stimmt in allen Punkten mit deiner Abgabe überein. Sie fügt nur einen Hinweis hinzu: Die Tabelle allein zeigt nicht, wie viel des Unterschieds tatsächlich an der Bewegung liegt. Wenn du Bewegung und Risiko vergleichst, kannst du das als Vorsichtsformel nutzen. Ein kleiner Unterschied zur Musterlösung ist, dass du beim Blutzuckeranstieg zusätzlich die Zellen der Bauchspeicheldrüse (β-Zellen) als Messfühler benannt hast. Das ist fachlich richtig und ein Pluspunkt.\n\nAls Nächstes schlägt das System **„Mikrobiom und Gesundheit erklären“** vor. Möchtest du damit weitermachen, oder bleibst du noch bei diesem Thema und hast Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "f79bb352-f9b8-545b-bdb5-ecd40e30798e",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "f79bb352-f9b8-545b-bdb5-ecd40e30798e",
+      "expectedStateVersion": 41,
+      "language": "de",
+      "earnedPoints": 20
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "f79bb352-f9b8-545b-bdb5-ecd40e30798e",
+      "savedMastery": 1,
+      "stateVersion": 42,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "1abf08d7-6fc1-5705-b2d4-21cb44ceeba0"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.1,
+    "learner": 19.8
+   }
+  },
+  {
+   "index": 53,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Mikrobiom und Gesundheit erklären\n\nEine Schale Haferflocken zum Frühstück: Wer isst da eigentlich alles mit? Ein Teil der Mahlzeit kommt fast unverändert im Dickdarm an. Dort leben Bakterien, die gerade diesen Rest gut verwerten können. Ihre Gemeinschaft auf und in uns nennt man **Mikrobiom**. Manche Mitbewohner nützen uns, manche können auch schaden, zum Beispiel Bakterien im Zahnbelag, die aus Zucker Säuren bilden.\n\nMeine erste Frage dazu: Was vermutest du, warum es dem Menschen nützt, wenn Darmbakterien einen Ballaststoff abbauen, den er selbst kaum verdauen kann? Wenn dir das neu ist, sag es einfach, dann erkläre ich es dir an einem Beispiel.\n\nHast du dieses Ziel in einer früheren Sitzung schon bearbeitet? Ich sehe das nicht. Sag mir kurz, was du davon schon gelöst hast. Danach lösen wir diese Aufgabe:\n\n**Was fehlt im Apfelsaft?**\nIn der Schulküche werden Äpfel verarbeitet. Im Fruchtfleisch steckt ein Ballaststoff, den bestimmte Darmbakterien abbauen können. Beim Apfelmus bleibt das Fruchtfleisch erhalten. Für klaren Saft wird es fast ganz entfernt. Für beide Portionen nimmt die Küche gleich viel von denselben Äpfeln.\n\n1. Die Küche möchte diesen Darmbakterien Nahrung bieten. Welche der beiden Möglichkeiten passt besser zu diesem Ziel? Verfolge den Weg vom Fruchtfleisch bis zum Nutzen für die Darmwand.\n2. Auf der Haut leben Bakterien, die Hautfett nutzen. Ein neu hinzukommender Erreger braucht dort dieselben Nährstoffe. Vergleiche mit dem Darm. Was liefert der Mensch in beiden Fällen, und wie kann ihm die Anwesenheit der Hautbakterien helfen?\n3. Jemand sagt: „Dann ist Apfelmus auch Nahrung für die Hautbakterien.“ Was müsste man zeigen, um die Aussage für die Haut zu stützen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "1abf08d7-6fc1-5705-b2d4-21cb44ceeba0",
+      "expectedStateVersion": 42,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 43
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 43,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1abf08d7-6fc1-5705-b2d4-21cb44ceeba0",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "41467314-3611-5ee3-98c5-f1e8eca2efc2"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "1abf08d7-6fc1-5705-b2d4-21cb44ceeba0",
+      "expectedStateVersion": 43,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1abf08d7-6fc1-5705-b2d4-21cb44ceeba0",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.9,
+    "learner": 1.8
+   }
+  }
+ ]
+}

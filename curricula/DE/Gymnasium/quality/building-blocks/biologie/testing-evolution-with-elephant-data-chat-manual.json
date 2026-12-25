@@ -1,0 +1,1114 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "c3badf9f-5caa-5986-b8b1-6e4e64629143",
+ "label": "testing-evolution-with-elephant-data",
+ "title": "Evolution an Elefantendaten prüfen",
+ "taskId": "f2925bb1-2e66-54c4-9b0c-a3350c97e3c8",
+ "contentSha256": "sha256:2f528bc959281a63229325f1ebfb24d2083c44b784ac53d3a7ef55a960a5fd80",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "connector: turn 74: the coach mistyped the name of render_skillpilot_goal_visualization; the host refused the call, and the coach repeated it correctly in the same turn"
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendBuild": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:d9e2b66c0e6e33e8e32cde2d508fd99f40b5bc5fa61ecf803211f178a0f84e2e"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q2-gk",
+  "focus": "Halbjahr Q2",
+  "blocks": 15,
+  "sequence": [
+   "how-a-gene-pool-changes",
+   "identifying-species-and-testing-relatedness",
+   "inferring-relationships-from-dna",
+   "how-species-shape-each-other-by-selection",
+   "testing-explanations-for-evolution",
+   "when-populations-become-species",
+   "how-one-primate-species-becomes-two",
+   "testing-evolution-with-elephant-data",
+   "costs-and-benefits-of-behaviour",
+   "what-pays-off-in-courtship",
+   "why-cats-roll-in-catnip",
+   "voltage-across-a-resting-neuron-s-membrane",
+   "recording-and-interpreting-nerve-impulses",
+   "fast-and-slow-nerve-fibres",
+   "from-nerve-impulse-to-muscle-movement"
+  ],
+  "leftOpen": [
+   "Homo sapiens systematisch einordnen"
+  ],
+  "status": "complete",
+  "turns": 157,
+  "conversations": 30,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/biologie-q2-gk/manual/walk-manual-transcript-157.json",
+   "finalSha256": "sha256:d953649465e453f7a36de02e64ee28d212d0b042ede83264f213cc763077cc91",
+   "sha256": "sha256:61b7644bd440f15395e83634326eeb8c497f6675fa0c5cc2361163d1b694fd98",
+   "bytes": 665622,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 45,
+  "restoredOpenings": [
+   "2d451684-6e53-565e-a987-f362da919d2c"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 74,
+   "firstGoalId": "19fe5734-ea3e-5e3f-bd69-692955787168",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 73
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "19fe5734-ea3e-5e3f-bd69-692955787168",
+     "completed": true,
+     "turn": 76,
+     "conversation": 15,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "41c14647-9747-58d8-b97d-d1dce33e980e",
+     "completed": true,
+     "turn": 80,
+     "conversation": 16,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "fde81c1b-f31d-507d-a3c7-19566cefc406",
+     "completed": true,
+     "turn": 82,
+     "conversation": 16,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 78,
+   "conversation": 15,
+   "stoppedAtGoalId": "41c14647-9747-58d8-b97d-d1dce33e980e",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 16,
+   "turn": 79,
+   "newLearningSession": true,
+   "resumedAtGoalId": "41c14647-9747-58d8-b97d-d1dce33e980e",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "f2925bb1-2e66-54c4-9b0c-a3350c97e3c8",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:6ada38ace6e273d5827831d2f38eb7c4febdcae46d942eb86a3606527c8526f5",
+    "rubricRevision": "sha256:eea7b971271bf954b159bdb8675b8c0b5f1fc68b7402b50a68f96c5858e8a89e",
+    "fingerprint": "sha256:42f36b2786def41d54368bbf6bfb0064fef5c745e876411cdc2dcb81921ce520",
+    "passedAt": "2026-12-25T08:47:19.170268Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 83,
+   "taskCoverage": 1,
+   "handedInTurn": 84,
+   "evaluatedInTurn": 84,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 84,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 84,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:6ada38ace6e273d5827831d2f38eb7c4febdcae46d942eb86a3606527c8526f5",
+    "rubricRevision": "sha256:eea7b971271bf954b159bdb8675b8c0b5f1fc68b7402b50a68f96c5858e8a89e",
+    "fingerprint": "sha256:42f36b2786def41d54368bbf6bfb0064fef5c745e876411cdc2dcb81921ce520",
+    "passedAt": "2026-12-25T08:47:19.170268Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "a0166445-9d3a-5ea3-a681-44f350501834",
+   "toTitle": "Verhaltensweisen über Gesamtfitness erklären",
+   "to": {
+    "block": "costs-and-benefits-of-behaviour",
+    "unitId": "5f07892b-6ca6-5c1e-9f17-4c4262e956f0"
+   },
+   "turn": 85,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 73,
+   "goalId": "19fe5734-ea3e-5e3f-bd69-692955787168",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 9,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 77,
+   "goalId": "41c14647-9747-58d8-b97d-d1dce33e980e",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 9,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 81,
+   "goalId": "fde81c1b-f31d-507d-a3c7-19566cefc406",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 9,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 83,
+   "goalId": "f2925bb1-2e66-54c4-9b0c-a3350c97e3c8",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 9,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 85,
+   "goalId": "a0166445-9d3a-5ea3-a681-44f350501834",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 8,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 15,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T08:44:04.213Z",
+   "endedAt": "2026-12-25T08:45:02.196Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 16,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T08:45:02.888Z",
+   "endedAt": "2026-12-25T08:47:44.101Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "19fe5734-ea3e-5e3f-bd69-692955787168": "Wissenschaftliche Wissensproduktion reflektieren",
+  "41c14647-9747-58d8-b97d-d1dce33e980e": "Erkenntnisprozesse wissenschaftstheoretisch reflektieren",
+  "fde81c1b-f31d-507d-a3c7-19566cefc406": "Möglichkeiten und Grenzen biologischer Sichtweisen beurteilen",
+  "f2925bb1-2e66-54c4-9b0c-a3350c97e3c8": "Nachtflüge am Steg",
+  "a0166445-9d3a-5ea3-a681-44f350501834": "Verhaltensweisen über Gesamtfitness erklären",
+  "34b06272-e997-59af-b12b-0a5e05d7d45f": "Sexuelle Selektion"
+ },
+ "cost": {
+  "coachUsd": 0.9686,
+  "learnerUsd": 0.3111,
+  "totalUsd": 1.2797
+ },
+ "startedAt": "2026-12-25T08:44:04.213Z",
+ "finishedAt": "2026-12-25T08:47:44.101Z",
+ "transcript": [
+  {
+   "index": 73,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Wissenschaftliche Wissensproduktion reflektieren\n\nHier geht es darum, wie man in der Biologie eine Erklärung an Daten prüft. Als Beispiel dienen Elefanten.\n\n**Beispiel Gorongosa:** Manche Weibchen des Afrikanischen Savannenelefanten entwickeln keine Stoßzähne. Im Gorongosa-Nationalpark stieg ihr Anteil während einer Zeit starker Wilderei. Wer Elfenbein jagt, jagt vor allem Tiere mit Stoßzähnen. Daraus folgt eine prüfbare Vorhersage. Bei Wilderei müsste der Überlebensvorteil der Weibchen ohne Stoßzähne größer sein als ohne Wilderei. Sinnvoll ist es, zwei Schritte zu trennen: Wer überlebt? Wer hinterlässt mehr Nachkommen, die das Merkmal erben? Wilderei lässt sich außerdem nicht als Versuch anordnen. Deshalb vergleicht man Zeiträume und Gebiete.\n\n**Deine Aufgabe: Als neue Weibchen hinzukamen**\n\nIn einem erfundenen Gebiet leben vor einer Phase starker Wilderei 120 erwachsene Elefantenweibchen, davon 24 ohne Stoßzähne. Hinterher sind noch 75 der ursprünglichen Weibchen dort, davon 15 ohne Stoßzähne. Alle übrigen ursprünglichen Weibchen sind nachweislich gestorben. In zugewanderten Familiengruppen kommen 25 erwachsene Weibchen hinzu, davon 13 ohne Stoßzähne. In allen Gruppen zählen nur Tiere als stoßzahnlos, die nie Stoßzähne entwickelt haben.\n\n1. Jemand vermutet, dass Weibchen ohne Stoßzähne die Wilderei häufiger überlebt haben. Welche Vorhersage folgt daraus für die ursprünglichen Tiere? Nenne auch einen möglichen Gegenbefund.\n2. Erkläre die Veränderung des Anteils der Weibchen ohne Stoßzähne im gesamten Bestand. Prüfe mit den Daten, ob Unterschiede im Überleben, Zuwanderung oder beides dazu beigetragen haben. Welche Daten brauchst du, um zusätzlich eine erbliche Veränderung in der nächsten Generation zu prüfen?\n3. Lässt sich die Aussage „Was auch passiert, die Herde entwickelt sich genau so, wie es ihr bestimmt ist\" mit denselben Daten prüfen? Begründe.\n\nAntworte gern in eigenen Worten. Wenn du bei einem Teil unsicher bist, sag Bescheid, dann erkläre ich dir den Punkt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "19fe5734-ea3e-5e3f-bd69-692955787168",
+      "expectedStateVersion": 57
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 58
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 58,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "19fe5734-ea3e-5e3f-bd69-692955787168",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "a0166445-9d3a-5ea3-a681-44f350501834"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "19fe5734-ea3e-5e3f-bd69-692955787168",
+      "expectedStateVersion": 58
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "19fe5734-ea3e-5e3f-bd69-692955787168",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.2,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 74,
+   "conversation": 15,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Wissenschaftliche Wissensproduktion reflektieren\n\nDieses Ziel baut auf deinem Wissen zum naturwissenschaftlichen Erkenntnisweg auf. Es geht darum, wie man eine Erklärung mit Daten prüft. Als Beispiel dienen Elefantenweibchen ohne Stoßzähne.\n\n**Aufgabe: Als neue Weibchen hinzukamen**\n\nIn einem erfundenen Gebiet leben vor einer Phase starker Wilderei 120 erwachsene Elefantenweibchen, davon 24 ohne Stoßzähne. Hinterher sind noch 75 der ursprünglichen Weibchen dort, davon 15 ohne Stoßzähne. Alle übrigen ursprünglichen Weibchen sind nachweislich gestorben. In zugewanderten Familiengruppen kommen 25 erwachsene Weibchen hinzu, davon 13 ohne Stoßzähne. In allen Gruppen zählen nur Tiere als stoßzahnlos, die nie Stoßzähne entwickelt haben.\n\nJemand vermutet, dass Weibchen ohne Stoßzähne die Wilderei häufiger überlebt haben.\n\n1. Welche Vorhersage folgt daraus für die ursprünglichen Tiere? Nenne auch einen möglichen Gegenbefund.\n2. Erkläre die Veränderung des Anteils der Weibchen ohne Stoßzähne im gesamten Bestand. Prüfe mit den Daten, ob Unterschiede im Überleben, Zuwanderung oder beides dazu beigetragen haben. Welche Daten brauchst du, um zusätzlich eine erbliche Veränderung in der nächsten Generation zu prüfen?\n3. Lässt sich die Aussage „Was auch passiert, die Herde entwickelt sich genau so, wie es ihr bestimmt ist“ mit denselben Daten prüfen? Begründe.\n\nWenn du magst, starte mit deiner ersten Idee zu Teil 1. Wenn du einen Anstoß brauchst, erkläre ich dir gern zuerst, wie man aus einer Vermutung eine prüfbare Vorhersage ableitet."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 58,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "19fe5734-ea3e-5e3f-bd69-692955787168",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "a0166445-9d3a-5ea3-a681-44f350501834"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "foreign",
+     "name": "[opaque:255054f0fedbd878]",
+     "input": {
+      "goalId": "19fe5734-ea3e-5e3f-bd69-692955787168",
+      "expectedStateVersion": "58"
+     },
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "19fe5734-ea3e-5e3f-bd69-692955787168",
+      "expectedStateVersion": 58
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "19fe5734-ea3e-5e3f-bd69-692955787168",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.9
+   }
+  },
+  {
+   "index": 75,
+   "conversation": 15,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee: Wenn stoßzahnlose Weibchen die Wilderei häufiger überlebt haben, müsste ihr Anteil unter den überlebenden ursprünglichen Tieren größer sein als vorher (vorher 24 von 120, also 20 %). Ein Gegenbefund wäre, wenn der Anteil gleich bleibt oder sinkt, weil dann Tiere mit und ohne Stoßzähne gleich oft überlebt hätten.",
+   "coach": [
+    "Dein Ansatz für Teil 1 stimmt. Du leitest eine konkrete Vorhersage ab, nämlich einen höheren Anteil unter den überlebenden ursprünglichen Tieren als die anfänglichen 20 %. Dazu nennst du einen passenden Gegenbefund. Eine Präzisierung: Der Anteil ist ein guter Vergleich. Noch aussagekräftiger ist es, die Überlebensraten beider Gruppen direkt zu vergleichen.\n\nJetzt kommt der entscheidende Schritt, nämlich das Anwenden auf die Daten. Das bringt dich zu Teil 2 und 3.\n\n1. Prüfe deine Vorhersage an den Zahlen. Wie hoch ist der Anteil der Weibchen ohne Stoßzähne unter den überlebenden ursprünglichen Tieren? Wie hoch ist die Überlebensrate in jeder der beiden Gruppen? Was bedeutet das Ergebnis für die Vermutung?\n2. Wie hoch ist der Anteil der Weibchen ohne Stoßzähne im gesamten Bestand danach, also mit den Zugewanderten? Was hat die Veränderung also verursacht: Überleben, Zuwanderung oder beides?\n3. Welche Daten bräuchtest du, um eine erbliche Veränderung in der nächsten Generation zu prüfen? Lässt sich die Aussage „Was auch passiert, die Herde entwickelt sich genau so, wie es ihr bestimmt ist“ mit diesen Daten prüfen? Begründe."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "19fe5734-ea3e-5e3f-bd69-692955787168",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.6,
+    "learner": 5.1
+   }
+  },
+  {
+   "index": 76,
+   "conversation": 15,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil 1: Prüfung an den Zahlen**\n\n- Überlebende ursprüngliche Tiere: 75 von 120. Davon sind 15 ohne Stoßzähne, also 15/75 = 20 %. Der Anteil ist genau so hoch wie vorher (24/120 = 20 %).\n- Überlebensrate ohne Stoßzähne: 15 von 24 = 62,5 %.\n- Mit Stoßzähnen waren es vorher 120 − 24 = 96 Tiere, jetzt 75 − 15 = 60. Das sind 60/96 = 62,5 %.\n- Beide Gruppen haben gleich oft überlebt. Die Vorhersage (höherer Anteil, höhere Überlebensrate) trifft nicht ein, der Gegenbefund liegt vor. Die Vermutung wird mit diesen Daten nicht gestützt. Bewiesen ist damit nur, dass es in diesem erfundenen Gebiet keinen Unterschied im Überleben gab.\n\n**Teil 2: Anteil im gesamten Bestand**\n\n- Gesamt: 75 + 25 = 100 Weibchen. Ohne Stoßzähne: 15 + 13 = 28, also 28 %.\n- Der Anteil stieg von 20 % auf 28 %. Das Überleben hat dazu nichts beigetragen, denn dort blieb er bei 20 %. Die Zuwanderung war die Ursache: Von den 25 Zugewanderten sind 13 ohne Stoßzähne, das sind 52 %.\n- Eine erbliche Veränderung lässt sich so nicht zeigen. Dafür bräuchte ich Daten zur nächsten Generation:\n  - bei den Kälbern, ob sie Stoßzähne bekommen\n  - ob ihre Mütter und Väter Stoßzähne haben (Stammbäume)\n  - den Anteil stoßzahnloser Töchter bei stoßzahnlosen und bei bezahnten Müttern\n  - ob sich der Anteil über mehrere Generationen verändert\n\n**Teil 3: „Die Herde entwickelt sich genau so, wie es ihr bestimmt ist\"**\n\nDas lässt sich mit diesen Daten nicht prüfen. Die Aussage macht keine Vorhersage, die sich widerlegen ließe. Egal ob der Anteil steigt, sinkt oder gleich bleibt, könnte man sagen, es sei so „bestimmt\" gewesen. Ohne einen möglichen Gegenbefund ist sie keine naturwissenschaftliche Aussage. Die Vermutung aus Teil 1 dagegen konnte widerlegt werden, und das ist hier passiert.",
+   "coach": [
+    "Das Lernziel „Wissenschaftliche Wissensproduktion reflektieren“ ist nach meiner Einschätzung gemeistert und gespeichert.\n\nDas hast du ohne Hilfe gezeigt:\n- **Vorhersage und Gegenbefund:** Du hast aus der Vermutung eine prüfbare Vorhersage abgeleitet und einen passenden Gegenbefund genannt.\n- **Prüfung an den Daten:** Beide Gruppen überlebten mit 62,5 % gleich oft. Die Vermutung wurde damit nicht gestützt, und du hast sauber festgehalten, dass das nur für dieses erfundene Gebiet gilt.\n- **Zuwanderung statt Überleben:** Der Anteil stieg von 20 % auf 28 %, weil 13 der 25 Zugewanderten (52 %) keine Stoßzähne haben. Das Überleben hat dazu nichts beigetragen.\n- **Daten zur Vererbung:** Du hast benannt, was für eine erbliche Veränderung fehlt, nämlich Daten zu Müttern und Töchtern über mehrere Generationen.\n- **Die Aussage über die Bestimmung der Herde:** Du hast erkannt, dass sie nicht prüfbar ist. Kein möglicher Befund könnte sie widerlegen.\n\nAls Nächstes schlägt das System „Erkenntnisprozesse wissenschaftstheoretisch reflektieren“ vor. Dabei geht es um Reproduzierbarkeit, Falsifizierbarkeit und Vorläufigkeit, und es knüpft direkt an das an, was du gerade gemacht hast.\n\nPasst das für dich, oder möchtest du noch bei Fragen zu diesem Ziel bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "19fe5734-ea3e-5e3f-bd69-692955787168",
+      "expectedStateVersion": 58
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "19fe5734-ea3e-5e3f-bd69-692955787168",
+      "savedMastery": 1,
+      "stateVersion": 59,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "41c14647-9747-58d8-b97d-d1dce33e980e"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.3,
+    "learner": 11.2
+   }
+  },
+  {
+   "index": 77,
+   "conversation": 15,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Erkenntnisprozesse wissenschaftstheoretisch reflektieren\n\nHier geht es darum, wie weit ein Befund trägt. Du prüfst dafür Kriterien wie Reproduzierbarkeit, Falsifizierbarkeit und Vorläufigkeit. Ein Beispiel aus dem Alltag der Forschung: Zwei Gruppen werten dieselben Fotos aus und kommen zu scheinbar entgegengesetzten Ergebnissen.\n\n**Aufgabe: Wann zählt ein Samen als gekeimt?**\n\nZwei Teams untersuchen in einem erfundenen Versuch Samen derselben Pflanzenart. Jedes Team verteilt Samen derselben Lieferung nach dem Zufallsprinzip auf zwei Schalen. Das Los bestimmt, welche davon warm und welche kühl steht. In jede Schale kommen 50 Samen. Licht, Wasser und Beobachtungszeit sind gleich. Beide Teams fotografieren alle Schalen am Ende.\n\n- Team Nord zählt jeden Samen mit sichtbarer Wurzel. Es meldet warm 38, kühl 26.\n- Team Süd zählt nur Samen mit geöffneten Keimblättern, den ersten Blättern des Keimlings. Es meldet warm 21, kühl 23.\n\n1. Widersprechen sich die Ergebnisse logisch? Begründe.\n2. Erkläre, wie die Teams zunächst die Beurteilung durch verschiedene Personen und danach die Reproduzierbarkeit prüfen könnten.\n3. Formuliere für die sichtbare Wurzel eine widerlegbare Vermutung und einen möglichen Gegenbefund.\n4. Wie weit reicht dein vorläufiges Urteil zur Wirkung der Wärme?\n\nFang gern mit deiner ersten Idee zu Teil 1 an. Wenn du einen Anstoß brauchst, erkläre ich dir zuerst die Begriffe an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "41c14647-9747-58d8-b97d-d1dce33e980e",
+      "expectedStateVersion": 59
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 60
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 60,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "41c14647-9747-58d8-b97d-d1dce33e980e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "a0166445-9d3a-5ea3-a681-44f350501834"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "41c14647-9747-58d8-b97d-d1dce33e980e",
+      "expectedStateVersion": 60
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "41c14647-9747-58d8-b97d-d1dce33e980e",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.6,
+    "learner": 1.1
+   }
+  },
+  {
+   "index": 78,
+   "conversation": 15,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, danke für die Arbeit heute. Das Ziel „Wissenschaftliche Wissensproduktion reflektieren“ ist gespeichert. Bis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "41c14647-9747-58d8-b97d-d1dce33e980e",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.1
+   }
+  },
+  {
+   "index": 79,
+   "conversation": 16,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Erkenntnisprozesse wissenschaftstheoretisch reflektieren\n\nHier geht es darum, wie weit Erkenntnisse aus Experimenten tragen. Dafür nutzt du fünf Begriffe: Reproduzierbarkeit, Falsifizierbarkeit, Intersubjektivität, logische Konsistenz und Vorläufigkeit. Die beiden Voraussetzungen dazu hast du schon: wissenschaftliche Wissensproduktion und Datenvalidität.\n\nFang gern mit einer Aufgabe an. Wenn du vorher etwas erklärt haben möchtest, sag Bescheid.\n\n**Wann zählt ein Samen als gekeimt?**\n\nZwei Teams untersuchen in einem erfundenen Versuch Samen derselben Pflanzenart. Jedes Team verteilt Samen derselben Lieferung nach dem Zufallsprinzip auf zwei Schalen. Das Los bestimmt, welche davon warm und welche kühl steht. In jede Schale kommen 50 Samen. Licht, Wasser und Beobachtungszeit sind gleich. Beide Teams fotografieren alle Schalen am Ende.\n\n- Team Nord zählt jeden Samen mit sichtbarer Wurzel. Es meldet warm 38, kühl 26.\n- Team Süd zählt nur Samen mit geöffneten Keimblättern, den ersten Blättern des Keimlings. Es meldet warm 21, kühl 23.\n\nBearbeite bitte diese Punkte:\n\n1. Widersprechen sich die Ergebnisse logisch? Begründe das.\n2. Erkläre, wie die Teams zuerst die Beurteilung durch verschiedene Personen und danach die Reproduzierbarkeit prüfen könnten.\n3. Formuliere für die sichtbare Wurzel eine widerlegbare Vermutung und einen möglichen Gegenbefund.\n4. Wie weit reicht dein vorläufiges Urteil zur Wirkung der Wärme?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 60,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "41c14647-9747-58d8-b97d-d1dce33e980e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "a0166445-9d3a-5ea3-a681-44f350501834"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "41c14647-9747-58d8-b97d-d1dce33e980e",
+      "expectedStateVersion": 60
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "41c14647-9747-58d8-b97d-d1dce33e980e",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.6
+   }
+  },
+  {
+   "index": 80,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Widerspruch?**\nNein, die Ergebnisse widersprechen sich nicht logisch. Die Teams messen nicht dasselbe, denn \"gekeimt\" heißt bei Nord \"Wurzel sichtbar\" und bei Süd \"Keimblätter geöffnet\". Das sind zwei verschiedene Aussagen, und beide können gleichzeitig wahr sein. Zum Beispiel könnte Wärme die Wurzelbildung früher auslösen, während bis zum Ende der Beobachtungszeit noch kein deutlicher Unterschied bei den geöffneten Keimblättern da ist. Ein Widerspruch läge nur vor, wenn beide dieselbe Größe gemessen hätten und trotzdem Gegenteiliges herausgekommen wäre. Außerdem ist der Unterschied bei Süd mit 21 zu 23 sehr klein und könnte reiner Zufall sein.\n\n**2. Intersubjektivität, dann Reproduzierbarkeit**\n- Zuerst legen die Teams die Kriterien genau fest, zum Beispiel \"Wurzel mindestens 2 mm lang\". Dann werden die Fotos der Schalen mit Codes statt \"warm/kühl\" beschriftet. Mehrere Personen zählen unabhängig voneinander und wissen dabei nicht, welche Schale warm stand. Danach vergleicht man die Zählungen, etwa als Anteil der Samen, bei denen alle gleich urteilen. Bei Abweichungen klärt man, woran es lag, und schärft die Regel nach. So prüft man, ob die Beurteilung nicht von einer einzelnen Person abhängt.\n- Erst danach prüft man die Reproduzierbarkeit. Dazu wiederholt man den Versuch mit derselben Definition, neuer Zufallsverteilung, neuen Schalen und gleichen Bedingungen, am besten mehrmals und auch durch ein anderes Team. Man schaut, ob die Richtung des Unterschieds wieder auftritt.\n\n**3. Widerlegbare Vermutung (sichtbare Wurzel)**\nVermutung: Bei Wärme haben nach der festgelegten Beobachtungszeit mehr von 50 Samen dieser Art eine sichtbare Wurzel als bei kühler Stellung, und zwar in jeder sauberen Wiederholung.\nMöglicher Gegenbefund: In mehreren Wiederholungen mit gleicher Definition und verblindeter Zählung haben die kühlen Schalen gleich viele oder mehr Samen mit Wurzel, zum Beispiel warm 24 und kühl 27 von 50. Dann wäre die Vermutung widerlegt.\n\n**4. Vorläufiges Urteil zur Wärme**\nNach den Daten von Nord hat Wärme in diesem Versuch den Anteil der Samen mit sichtbarer Wurzel erhöht (38 gegenüber 26). Die Zufallsverteilung spricht dafür, dass die Wärme die Ursache ist. Das Urteil reicht aber nur für diese Art, diese Lieferung und diese Beobachtungszeit, und es gilt nur für die Messgröße \"Wurzel sichtbar\". Es gibt nur je eine Schale pro Bedingung, keine Wiederholung und noch keine Prüfung der Beurteilung durch mehrere Personen. Der Unterschied könnte also auch Zufall oder Zählfehler sein. Bei den Keimblättern zeigt Süd keinen klaren Unterschied. Deshalb kann ich nicht sagen, dass Wärme die Keimung insgesamt fördert. Das Urteil bleibt vorläufig, weil neue Daten es ändern können.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Starke Abgabe. Nach meiner Einschätzung ist das Ziel „Erkenntnisprozesse wissenschaftstheoretisch reflektieren“ damit gemeistert, und ich habe es gespeichert.\n\n- **Logische Konsistenz:** Du hast erkannt, dass „Wurzel sichtbar“ und „Keimblätter geöffnet“ verschiedene Entwicklungsstadien messen. Beide Aussagen können deshalb zugleich wahr sein. Dass der Unterschied bei Süd mit 21 zu 23 klein ist, hast du ebenfalls bemerkt.\n- **Intersubjektivität und Reproduzierbarkeit:** Du hast beides sauber getrennt. Für die unabhängige Beurteilung hast du feste Kriterien, codierte Fotos und verblindetes Zählen vorgeschlagen. Die Reproduzierbarkeit prüfst du dagegen mit neuen Schalen, neuer Zufallsverteilung und einem anderen Team.\n- **Falsifizierbarkeit:** Deine Vermutung ist widerlegbar, und dein Gegenbefund (warm 24, kühl 27) würde sie tatsächlich scheitern lassen.\n- **Vorläufigkeit:** Du hast das Urteil zur Wärme klar begrenzt. Es gilt nur für diese Art, diese Lieferung, diese Beobachtungszeit und diese Messgröße. Dass je Bedingung nur eine Schale vorliegt, hast du als Schwäche benannt.\n\nAls Nächstes schlägt das System „Möglichkeiten und Grenzen biologischer Sichtweisen beurteilen“ vor. Passt das für dich, oder möchtest du noch bei diesem Thema bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "41c14647-9747-58d8-b97d-d1dce33e980e",
+      "expectedStateVersion": 60
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "41c14647-9747-58d8-b97d-d1dce33e980e",
+      "savedMastery": 1,
+      "stateVersion": 61,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "fde81c1b-f31d-507d-a3c7-19566cefc406"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8,
+    "learner": 18.1
+   }
+  },
+  {
+   "index": 81,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Möglichkeiten und Grenzen biologischer Sichtweisen beurteilen\n\nHier geht es um die Frage, was die Biologie bei einer Entscheidung klären kann und was nicht. Ein Beispiel: Am Rand eines Getreidefelds blüht ein breiter Streifen. Ist ein breiter Streifen besser als ein schmaler? Die Frage lässt sich biologisch eingrenzen, etwa so: „Besuchen mehr Insektenarten den breiten Streifen?“ Ob der Streifen breiter werden *soll*, ist dagegen zusätzlich eine Frage der Kosten und der Gewichtung. Das kann man an keinem Feldrand abzählen.\n\nHier ist deine Aufgabe.\n\n**Ein Weg am Schilfrand**\n\nIn einer erfundenen Gemeinde führt ein beliebter kurzer Fußweg am Schilf vorbei. An gleich langen Uferabschnitten **mit Weg** ziehen 7 von 16 Vogelbrutpaaren Junge auf. An Abschnitten **ohne Weg** sind es 12 von 16. Dort ist das Schilf auch dichter. Ein Umweg würde den Weg zur Haltestelle verlängern.\n\n1. Was lässt sich biologisch über den Bruterfolg sagen? Schlage einen Vergleich vor, der die Rolle des Weges besser klärt.\n2. Zwei Personen kennen dieselben Daten. Eine möchte den Weg während der Brutzeit sperren, die andere offen lassen. Erkläre, wie beide Urteile zustande kommen könnten.\n3. Welche zusätzliche Angabe wäre für die Betroffenen wichtig?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "fde81c1b-f31d-507d-a3c7-19566cefc406",
+      "expectedStateVersion": 61
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 62
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 62,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "fde81c1b-f31d-507d-a3c7-19566cefc406",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "a0166445-9d3a-5ea3-a681-44f350501834"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "fde81c1b-f31d-507d-a3c7-19566cefc406",
+      "expectedStateVersion": 62
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fde81c1b-f31d-507d-a3c7-19566cefc406",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12,
+    "learner": 3
+   }
+  },
+  {
+   "index": 82,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Was sagt die Biologie über den Bruterfolg?**\nMit Weg ziehen 7 von 16 Paaren Junge auf (etwa 44 %), ohne Weg 12 von 16 (75 %). Der Bruterfolg ist an Abschnitten mit Weg also geringer. Das ist aber zunächst nur ein Zusammenhang. Die Abschnitte wurden nicht zufällig zugeteilt, und das Schilf ist ohne Weg auch dichter. Dichteres Schilf könnte besseren Schutz bieten, und der Weg könnte dort gebaut worden sein, wo das Schilf ohnehin dünner ist. Dann wäre nicht klar, ob der Weg oder das Schilf den Unterschied macht. Außerdem sind 16 Paare pro Gruppe wenig, ein Teil des Unterschieds könnte Zufall sein.\n\nBesserer Vergleich: Man vergleicht Abschnitte mit **ähnlich dichtem Schilf**, einmal mit und einmal ohne Weg. Noch besser wäre ein Vergleich vorher/nachher am selben Abschnitt, etwa Brutjahre vor und nach einer Sperrung des Weges in der Brutzeit, am besten über mehrere Jahre und mehrere Abschnitte. Zusätzlich könnte man die Zahl der Spaziergänger zählen und prüfen, ob bei mehr Störung der Bruterfolg sinkt.\n\n**2. Zwei Urteile bei denselben Daten**\nDie Daten sagen nur, was ist, nicht, was sein soll. Die erste Person gewichtet den Schutz der Vögel hoch. Sie nimmt den Unterschied (44 % gegen 75 %) als Hinweis auf Störung und möchte Risiken für die Brut vermeiden, auch wenn die Ursache noch nicht sicher ist. Die zweite Person gewichtet den kurzen Weg zur Haltestelle höher. Sie verweist darauf, dass das dichte Schilf eine andere Erklärung sein könnte und dass der Umweg für viele Menschen Zeit kostet. Beide können die Daten richtig lesen und kommen trotzdem zu verschiedenen Urteilen, weil sie Naturschutz und Nutzen für die Menschen unterschiedlich gewichten und die Unsicherheit unterschiedlich bewerten. Das ist ein Werturteil, das die Biologie nicht entscheiden kann.\n\n**3. Zusätzliche Angabe für die Betroffenen**\nWichtig wäre, wie lang der Umweg ist und wie viele Menschen ihn nehmen müssten, zum Beispiel \"+8 Minuten für etwa 200 Personen pro Tag\". Damit sieht man die Kosten der Sperrung. Dazu käme, wie lange die Sperrung dauern würde (nur die Brutzeit von etwa April bis Juli oder das ganze Jahr) und ob die Vogelart selten oder geschützt ist.",
+   "coach": [
+    "Auch dieses Ziel ist nach meiner Einschätzung gemeistert, und ich habe es gespeichert.\n\n- **Beobachtung und Ursache:** Du hast den Unterschied (7 von 16 gegenüber 12 von 16, also etwa 44 % gegen 75 %) zunächst nur als Zusammenhang gelesen. Dichteres Schilf als Störfaktor und die kleine Stichprobe hast du als Gründe genannt, vorsichtig zu bleiben.\n- **Besserer Vergleich:** Du hast Abschnitte mit ähnlich dichtem Schilf vorgeschlagen. Dazu kamen ein Vorher-nachher-Vergleich am selben Abschnitt und die Zahl der Spaziergänger.\n- **Sachaussage und Werturteil:** Du hast klar getrennt, was die Daten zeigen und was erst durch Gewichtung entsteht. Beide Urteile erklärst du durch unterschiedliche Gewichtung von Vogelschutz und Weg und durch den unterschiedlichen Umgang mit der Unsicherheit.\n- **Fehlende Angabe:** Mit Länge des Umwegs, Zahl der Betroffenen und Dauer der Sperrung hast du genau die Kosten benannt, die den Betroffenen fehlen.\n\nAls Nächstes schlägt das System die Prüfung „Nachtflüge am Steg“ vor. Sie ist ein Exam. Dort bearbeitest du alle Teile allein und gibst am Ende einmal ab. Passt das für dich, oder möchtest du noch bei diesem Thema bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "fde81c1b-f31d-507d-a3c7-19566cefc406",
+      "expectedStateVersion": 62
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "fde81c1b-f31d-507d-a3c7-19566cefc406",
+      "savedMastery": 1,
+      "stateVersion": 63,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "f2925bb1-2e66-54c4-9b0c-a3350c97e3c8"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.6,
+    "learner": 8.9
+   }
+  },
+  {
+   "index": 83,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Nachtflüge am Steg\n\nDas ist eine Prüfung (Exam) und funktioniert wie eine Klausur. Du bearbeitest alle Teile allein und gibst einmal ab. Vorher prüfe, bestätige oder bespreche ich keinen Teil und gebe keine Hinweise. Es gibt maximal **12 Punkte**. Wenn du steckenbleibst, kannst du abgeben, was du hast. Das wird dann so bewertet. Du kannst die Prüfung auch ohne Wertung verlassen.\n\n---\n\n**Aufgabe**\n\nIn einer erfundenen Studie fliegen Nachtfalter von einer Hecke über einen Bach. Am Steg steht eine Lampe. Nach einem Modell zur Orientierung kreisen manche Falter zunächst um eine helle Lichtquelle. Anschließend setzen sie ihre Überquerung noch in derselben Nacht fort. Ein anderes Modell nimmt an, dass ebenso viele Falter zum Bach kommen, aber wegen des Lichts einige Falter umkehren, die sonst in dieser Nacht das andere Ufer erreicht hätten.\n\n**A · Zwei Berichte über dieselben Flüge.**\nDas Team erfasst Anflüge bis Mitternacht. Infrarotkameras können auch ohne sichtbares Licht filmen. Sie verfolgen jeden erfassten Falter ab seinem ersten Anflug bis zum Morgen. Das Team untersucht 9 Paare vergleichbarer Nächte. In jedem Paar entscheidet das Los, in welcher Nacht die Lampe leuchtet. Die Tabelle enthält alle beobachteten Anflüge. Jeder Falter zählt einmal. Die Zeit bis zur ersten Ankunft am anderen Ufer wird ab seinem ersten Anflug gemessen.\n\n| Lampe | bis einschließlich 3 min | später in derselben Nacht | bis zum Morgen gar nicht |\n| --- | --- | --- | --- |\n| an | 66 | 51 | 33 |\n| aus | 85 | 32 | 33 |\n\n1. Welches Modell erklärt den zeitlichen Verlauf besser? Leite aus beiden Modellen je eine Erwartung ab und prüfe sie mit den Zahlen. Nenne eine Beobachtung, die zur Prüfung des vermuteten Flugwegs noch fehlt.\n2. Eine Gruppe meldet bei Licht 44 % erfolgreiche Überquerungen, eine andere 78 %. Beide beziehen sich auf alle erfassten Falter bei Licht und nutzen je eine der Zeitgrenzen aus der Tabelle. In den Berichten steht nicht, welche. Rekonstruiere die Zählregeln und belege beide Anteile mit Brüchen. Entwirf mit diesen Zeitgrenzen ein Prüfverfahren, das sowohl eine intersubjektive Auswertung der Filme als auch die Prüfung der Reproduzierbarkeit ermöglicht.\n3. Jemand kommentiert den Vergleich so:\n „In jeder beleuchteten Nacht ist mindestens ein beobachteter Falter bis zum Morgen nicht am anderen Ufer angekommen. Falls doch einmal alle hinüberkommen, hat eine unsichtbare Kraft ihnen geholfen. Unabhängig von den Überquerungen lässt sich diese Kraft grundsätzlich nicht nachweisen.“\n Beurteile die Prüfbarkeit dieser Behauptung vor und nach dem Zusatz. Erkläre dabei, welches vorläufige Urteil die zusammengefassten Daten über den ersten Satz zulassen. Nenne einen möglichen Befund, der den ersten Satz widerlegen würde.\n\n**B · Die Entscheidung am Steg.**\nBei einer getrennten Befragung berichten einige Menschen, dass sie sich im Dunkeln auf dem Steg unsicher fühlen. Daraufhin macht jemand diesen Vorschlag:\n\n„Das lässt sich mit einer Befragung erfassen. Damit ist biologisch entschieden, dass die Lampe die ganze Nacht brennen sollte.“\n\nPrüfe beide Sätze. Grenze dabei das Sicherheitsgefühl vom Unfallrisiko ab. Zeige an einem biologischen Befund und einem weiteren Kriterium, welche Gewichtung den Vorschlag stützen könnte.\n\n---\n\nGib deine Lösung gesammelt ab, wenn du fertig bist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "f2925bb1-2e66-54c4-9b0c-a3350c97e3c8",
+      "expectedStateVersion": 63
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 64
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 64,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f2925bb1-2e66-54c4-9b0c-a3350c97e3c8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "a0166445-9d3a-5ea3-a681-44f350501834"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f2925bb1-2e66-54c4-9b0c-a3350c97e3c8",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.8,
+    "learner": 2
+   }
+  },
+  {
+   "index": 84,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil A**\n\n**A1 Welches Modell passt besser?**\n\nBei Licht wurden 66 + 51 + 33 = 150 Falter erfasst, ohne Licht 85 + 32 + 33 = 150. Die Gruppen sind also gleich groß.\n\n- **Modell 1 (Kreisen, dann Weiterflug):** Ich erwarte, dass bei Licht weniger Falter früh ankommen, dafür mehr später in derselben Nacht. Bis zum Morgen sollte der Anteil der Ankömmlinge etwa gleich bleiben, und \"gar nicht\" sollte bei Licht nicht häufiger sein.\n- **Modell 2 (Umkehr):** Ich erwarte, dass bei Licht bis zum Morgen weniger Falter ankommen und mehr Falter \"gar nicht\" ankommen. Wenn einige umkehren, fehlen sie am Ende.\n\nDie Daten dazu:\n- Früh (bis 3 min): 66/150 = 44 % bei Licht, 85/150 ≈ 57 % ohne Licht. Das sind 19 weniger bei Licht.\n- Später in derselben Nacht: 51 gegen 32. Das sind 19 mehr bei Licht.\n- Gar nicht: 33 gegen 33.\n- Insgesamt angekommen: 66 + 51 = 117 und 85 + 32 = 117, also je 117/150 = 78 %.\n\nDie Zahlen passen zu Modell 1. Die früh fehlenden 19 Falter tauchen später wieder auf, und \"gar nicht\" ist gleich. Modell 2 sagt mehr \"gar nicht\" bei Licht voraus, das sehe ich nicht. Das ist aber nur Vorläufiges. Es sind 9 Paare, und der Flugweg selbst wurde nicht beobachtet.\n\nEs fehlt der einzelne Flugweg der Falter, also ihre Bahn und Aufenthaltsdauer rund um die Lampe. Aus den Infrarotfilmen müsste man ablesen, ob dieselben Falter erst kreisen und dann weiterfliegen (Modell 1) oder zur Hecke zurückfliegen (Modell 2).\n\n**A2 Zählregeln, Brüche, Prüfverfahren**\n\n- 44 %: 66/150 = 0,44. Gezählt werden nur Falter, die bis einschließlich 3 min nach dem ersten Anflug am anderen Ufer sind.\n- 78 %: (66 + 51)/150 = 117/150 = 0,78. Gezählt werden alle, die bis zum Morgen irgendwann ankommen.\n\nBeide Gruppen haben dieselben Daten, nur eine andere Zeitgrenze. Das ist kein Widerspruch.\n\nPrüfverfahren:\n1. **Regeln festlegen, bevor gezählt wird.** Die Zeit wird ab dem ersten Anflug gemessen. Es gibt zwei Messgrößen: \"Ankunft ≤ 3 min\" und \"Ankunft bis zum Morgen\". Beide werden immer zusammen berichtet.\n2. **Intersubjektivität.** Mehrere Personen werten die Filme unabhängig voneinander aus. Die Clips tragen Codes statt \"Lampe an/aus\", und das Lampenbild wird möglichst abgedeckt. Dann vergleicht man die Urteile, zum Beispiel als Anteil der Falter, bei denen alle gleich urteilen. Abweichungen werden besprochen und die Regeln nachgeschärft.\n3. **Reproduzierbarkeit, erst danach.** Man wiederholt alles mit neuen Paaren vergleichbarer Nächte und neuer Auslosung, möglichst durch ein anderes Team mit denselben Regeln. Die Erwartung wird vorher festgelegt: Bei Licht ist der Anteil \"≤ 3 min\" kleiner, der Anteil \"bis zum Morgen\" ist ähnlich. Tritt das wieder auf, ist es reproduziert. Sonst nicht.\n\n**A3 Prüfbarkeit der Behauptung**\n\n- **Vor dem Zusatz:** Der Satz \"In jeder beleuchteten Nacht kommt mindestens ein beobachteter Falter nicht an\" ist eine Allaussage über jede Nacht. Er ist prüfbar und falsifizierbar, weil ein einziger Gegenfall genügt.\n- **Nach dem Zusatz:** \"Falls doch alle hinüberkommen, half eine unsichtbare Kraft, und die ist grundsätzlich nicht nachweisbar.\" Damit passt jeder Befund zur Behauptung, egal wie er ausfällt. Es gibt keinen möglichen Gegenbefund mehr, die Aussage ist nicht falsifizierbar und nicht prüfbar. Sie ist gegen Widerlegung abgeschirmt und sagt damit nichts mehr über die Falter aus.\n\nWas die zusammengefassten Daten zum ersten Satz sagen: Bei Licht kamen 33 von 150 Faltern bis zum Morgen nicht an, im Mittel etwa 3,7 pro Nacht bei 9 Nächten. Das ist vereinbar mit dem Satz. Die Tabelle fasst aber alle Nächte zusammen. Es könnte eine Nacht mit 0 nicht angekommenen Faltern geben, und die 33 könnten sich ungleich verteilen. Mein vorläufiges Urteil: Der Satz ist durch die Daten nicht widerlegt, aber für \"jede\" Nacht auch nicht belegt. Dazu bräuchte man die Zahlen pro Nacht. Außerdem steht \"gar nicht\" auch ohne Licht bei 33 und hängt daher nicht am Licht.\n\nEin widerlegender Befund wäre: In mindestens einer beleuchteten Nacht kommen laut Film alle erfassten Falter bis zum Morgen am anderen Ufer an, also 0 \"gar nicht\".\n\n**Teil B**\n\n- **Satz 1 (\"Das lässt sich mit einer Befragung erfassen\"):** Das gilt für das Sicherheitsgefühl, denn das ist subjektiv und lässt sich bei einer ausreichend großen, breit gestreuten Stichprobe befragen. Das Unfallrisiko ist etwas anderes. Es ist objektiv und wäre zum Beispiel die Zahl der Stürze pro 1000 Stegnutzungen mit und ohne Lampe. Ein Gefühl ist nicht dasselbe wie ein Risiko. Man kann sich unsicher fühlen und trotzdem ein geringes Risiko haben, oder umgekehrt. Der Satz stimmt also nur für das Gefühl.\n- **Satz 2 (\"Damit ist biologisch entschieden, dass die Lampe die ganze Nacht brennen sollte\"):** Das stimmt nicht. Eine Befragung ist kein biologischer Befund über Falter. Außerdem ist \"sollte\" eine Wertung, die nicht allein aus Daten folgt.\n\nWie ein Vorschlag gestützt werden könnte:\n- **Biologischer Befund:** Bei Licht kommen früh weniger Falter an (44 % gegen 57 %). Bis zum Morgen sind es gleich viele (78 % gegen 78 %), und \"gar nicht\" ist mit 33 gegen 33 gleich. Das Licht verzögert die Überquerung also vorübergehend, sie geht aber nicht verloren.\n- **Weiteres Kriterium:** Sicherheit der Menschen, also Gefühl und möglichst auch ein belegtes Unfallrisiko.\n- **Gewichtung:** Wer die Sicherheit der Menschen höher gewichtet als eine vorübergehende Verzögerung der Falter, kann die Lampe die ganze Nacht befürworten. Das gilt nur unter der Annahme, dass die Verzögerung keine weiteren Kosten hat, zum Beispiel mehr Fressfeinde oder Energieverbrauch. Das wurde nicht gemessen. Wer den Schutz der Falter höher gewichtet, könnte dagegen eine Lampe mit Bewegungsmelder oder eine kürzere Leuchtzeit wollen. Beide können dieselben Daten richtig lesen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 12 von 12 Punkten.** Die Prüfung ist bestanden. Nach meiner Bewertung ist „Nachtflüge am Steg“ gemeistert, und ich habe es gespeichert.\n\n**A1: Modelle vergleichen (3/3).** Du hast aus beiden Modellen Erwartungen abgeleitet und mit der Tabelle geprüft. Früh kamen 66 statt 85 Falter an, später 51 statt 32. Bis zum Morgen waren es mit und ohne Licht je 117, und „gar nicht“ lag bei 33 gegen 33. Das passt besser zur Verzögerung als zur Umkehr. Du hast das Kreisen nicht als bewiesen hingestellt und die fehlende Beobachtung benannt, nämlich die einzelnen Flugbahnen aus den Infrarotfilmen. In der Musterlösung steht zusätzlich, dass die Falter auch eine Pause einlegen könnten.\n\n**A2: Zählregeln und Prüfverfahren (3/3).** Die beiden Anteile hast du mit den Brüchen 66/150 = 44 % und 117/150 = 78 % belegt. Dein Verfahren legt die Regeln vorher fest, lässt die Filme verblindet und unabhängig auswerten und prüft die Reproduzierbarkeit erst danach mit neuen Nächten, neuer Auslosung und einem anderen Team. Du hast also nicht einfach dieselben Filme neu ausgezählt.\n\n**A3: Prüfbarkeit (3/3).** Der erste Satz ist falsifizierbar. Mit dem Zusatz passt dagegen jeder Befund, deshalb ist er nicht mehr prüfbar. Die zusammengefassten 33 Falter lassen offen, wie sie sich auf die 9 Nächte verteilen. Das Urteil „vereinbar, aber nicht belegt“ passt genau. Als Gegenbefund hast du eine beleuchtete Nacht genannt, in der alle Falter ankommen.\n\n**B: Entscheidung am Steg (3/3).** Du hast Sicherheitsgefühl und Unfallrisiko sauber getrennt. Außerdem hast du erkannt, dass „sollte“ eine Gewichtung ist, die aus Befragung und Falterdaten nicht folgt. Zur Stützung des Vorschlags hast du die vorübergehende Verzögerung der Falter und die Sicherheit der Menschen gegeneinander abgewogen. Dazu kam der Hinweis, dass mögliche Folgekosten der Verzögerung nicht gemessen wurden.\n\nZum Vergleich mit der Musterlösung: Sie gewichtet im Kern genauso wie du. Ein Abzug war nicht nötig.\n\nAls Nächstes schlägt das System „Verhaltensweisen über Gesamtfitness erklären“ vor. Passt das für dich, oder möchtest du noch bei der Prüfung bleiben und Fragen zu einzelnen Punkten stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "f2925bb1-2e66-54c4-9b0c-a3350c97e3c8"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "f2925bb1-2e66-54c4-9b0c-a3350c97e3c8",
+      "expectedStateVersion": 64,
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "f2925bb1-2e66-54c4-9b0c-a3350c97e3c8",
+      "savedMastery": 1,
+      "stateVersion": 65,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "a0166445-9d3a-5ea3-a681-44f350501834"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 18.4,
+    "learner": 40
+   }
+  },
+  {
+   "index": 85,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Verhaltensweisen über Gesamtfitness erklären\n\nHier geht es um die Frage, warum Verhalten entsteht, das dem Einzeltier etwas kostet. Ein Beispiel: Ein Erdmännchen warnt mit einem Ruf vor einem Greifvogel und riskiert dabei selbst etwas. Fitness bedeutet hier nicht Muskelkraft. Gemeint ist, wie viele Erbanlagen ein Tier weitergibt.\n\n- **Direkte Fitness:** Das sind die eigenen Jungen, die das Fortpflanzungsalter erreichen.\n- **Indirekte Fitness:** Das ist der Zuwachs bei Verwandten, gewichtet mit dem Verwandtschaftsgrad *r*. Bei Geschwistern mit denselben Eltern ist *r* im einfachen Modell 0,5.\n- **Gesamtfitness:** Sie ist die Summe aus beiden. Dabei geht nur der *Unterschied* zwischen Handeln und Nicht-Handeln in die Rechnung ein.\n\nRechenbeispiel zum Warnruf: Der Ruf kostet 0,2 eigene Junge. Die Schwester hat mit Warnung 1,6 Junge, ohne 0,8. Der indirekte Gewinn ist 0,5 · (1,6 − 0,8) = 0,4. Die Gesamtfitness steigt damit um 0,4 − 0,2 = 0,2. Das Tier muss diese Rechnung nicht kennen. Selektion kann trotzdem eine erbliche Neigung zum Warnen begünstigen.\n\nHier ist deine Aufgabe.\n\n**Ein Vorrat für den Winter**\n\nBei einer erfundenen Mäuseart kann ein Weibchen einen Teil seines Vorrats einem anderen Weibchen überlassen. Im Modell hat die Geberin dann im Mittel 2,1 statt 2,4 eigene Junge. Das andere Weibchen hat 2,8 statt 1,8. Gezählt werden alle Jungen, die das Fortpflanzungsalter erreichen. Sonst ändert sich nichts.\n\n1. Vergleiche Teilen und Behalten für die Gesamtfitness der Geberin. Rechne einmal für eine Schwester mit *r* = 0,5 und einmal für eine Halbschwester mit *r* = 0,25.\n2. Erkläre, wann Teilen die Gesamtfitness erhöht und wann es sie senkt.\n3. In milden Wintern hat die Schwester schon ohne Hilfe 2,6 Junge. Alle übrigen Werte bleiben gleich. Wie verändert sich dann der Selektionsvorteil einer erblichen Neigung zum Teilen mit Schwestern?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "a0166445-9d3a-5ea3-a681-44f350501834",
+      "expectedStateVersion": 65
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 66
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 66,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a0166445-9d3a-5ea3-a681-44f350501834",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "34b06272-e997-59af-b12b-0a5e05d7d45f"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "a0166445-9d3a-5ea3-a681-44f350501834",
+      "expectedStateVersion": 66
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a0166445-9d3a-5ea3-a681-44f350501834",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.5,
+    "learner": 1.9
+   }
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+# Zeichenauftrag · Brennerflammen erklären und auswählen
+
+- SkillPilot-ID: `2193bc07-a0e3-5ea8-a9cc-064e7353aa39`
+- Provider: OpenAI / ChatGPT-Codex built-in image_gen.imagegen (reference-conditioned)
+- Quellbild: `2193bc07-a0e3-5ea8-a9cc-064e7353aa39.p1-20261225.png`
+- Public Asset: `/assets/goal-visualizations/chemie/2193bc07-a0e3-5ea8-a9cc-064e7353aa39/2193bc07-a0e3-5ea8-a9cc-064e7353aa39.p1-20261225.png`
+
+Erzeuge ein neues deutsches Chemie-Lernbild im exakten Breitformat 16:9 (2048 × 1152). Freundliche klare Lehrbuchzeichnung, cremeweißer Grund, große runde fette schwarze Schrift, dunkle kräftige Konturen, dezente türkisfarbene Akzente. Oben mittig groß „Ein Brenner, zwei Flammen“. Darunter zwei gleich gebaute Bunsenbrenner in Frontansicht auf gleicher Höhe bei 29% und 71% der Bildbreite. Je ein breiter petrolfarbener Standfuß, unmittelbar darüber ein seitlicher Messinganschluss mit fest aufgestecktem orangefarbenem Gasschlauch, der nach außen zum jeweiligen Bildrand weiterläuft. Darüber jeweils eine breite silberne Drehhülse mit einem ovalen Fenster, darüber ein langes senkrechtes silbernes Brennerrohr. Links ist das Fenster sichtbar mit hellem massivem Metall verschlossen, rechts ist das Fenster ein großes dunkles offenes Loch. Nur am oberen Rohrrand beginnt jeweils genau eine Flamme. Links eine gelb leuchtende weiche hohe Flamme mit orangefarbenem Saum, rechts eine schlanke hellblaue spitze Flamme mit deutlich erkennbarem kleinerem kräftig blauem spitzem Innenkegel unten. Neben der gelben Flamme links außen „leuchtend“, neben der blauen rechts außen „rauschend“. Zwischen beiden Geräten genau drei gemeinsame Beschriftungen untereinander, jede mit je einer waagerechten dünnen Linie nach links und rechts zum entsprechenden Bauteil ohne Pfeilspitzen. „Brennerrohr“ auf Höhe der langen Rohre, „Luftöffnung“ auf Höhe beider ovaler Fenster, „Gaszufuhr“ auf Höhe der Gasanschlüsse. Links außen direkt neben der linken Hülse „geschlossen“, rechts außen neben der rechten Hülse „offen“. Alle Wörter mindestens 3 Prozent der Bildbreite hoch, auch bei 360 Pixel Breite lesbar. Keine weiteren Texte, keine Pfeile, keine Symbole, keine Personen, keine Wasserzeichen.
+
+## Fachliche Konstruktion
+
+Gezählt wurden zwei Brenner mit je einem Gasschlauch, einer Luftöffnung, einem Rohr und einer Flamme sowie ein Innenkegel rechts. Sechs Linien ordnen die drei Bauteilnamen beiden Brennern zu. Die Bildhöhe entspricht auf ganze Pixel gerundet dem Format 16:9.

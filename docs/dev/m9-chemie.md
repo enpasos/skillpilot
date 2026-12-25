@@ -6,18 +6,18 @@ Was zu einem Baustein gehört, wie geprüft wird und wie der Aufwand klein bleib
 
 ## 1. Wo wir stehen
 
-Seit dem 24. Dezember 2026 sind alle 247 Bausteine gebaut. Jedes der 456 Lernziele hat eine Lektion mit durchgerechnetem Beispiel und eine Übung, jeder Baustein eine eigene Abschlussaufgabe, alles auf Deutsch und Englisch. Unabhängige Leser haben für jeden Baustein Weg, Niveau und Abnahme bestätigt. Am 25. Dezember 2026 hat auch der letzte Baustein den Durchlauf im Chat bestanden, einmal mit und einmal ohne AutoPilot. Damit tragen alle 247 Bausteine M9. Den Stand je Baustein berechnet der [Bericht](https://github.com/enpasos/skillpilot/blob/main/docs/qa-ci/status/school-building-block-quality-status.json), der Zuschnitt selbst steht in `scripts/config/canonical-course-chemie.json`.
+Seit dem 24. Dezember 2026 sind die ersten 247 Bausteine gebaut, am 25. Dezember kamen 16 für Themen mehrerer Länder dazu. Jedes der 479 Lernziele hat eine Lektion mit durchgerechnetem Beispiel und eine Übung, jeder Baustein eine eigene Abschlussaufgabe, alles auf Deutsch und Englisch. Unabhängige Leser haben für jeden Baustein Weg, Niveau und Abnahme bestätigt. Der Durchgang im Chat hat jeden Baustein mit und ohne AutoPilot bestätigt. Damit haben alle 263 Bausteine M9. Den Stand je Baustein berechnet der [Bericht](https://github.com/enpasos/skillpilot/blob/main/docs/qa-ci/status/school-building-block-quality-status.json), der Zuschnitt selbst steht in `scripts/config/canonical-course-chemie.json`.
 
 | Kursteil | Bausteine | Lernziele |
 | --- | ---: | ---: |
-| Klassen 8 bis 10 | 62 | 106 |
+| Klassen 8 bis 10 | 72 | 120 |
 | E1 und E2 | 29 | 55 |
 | Grundkurs, Q1 bis Q3 | 39 | 77 |
 | Leistungskurs-Kern, Q1 bis Q3 | 32 | 62 |
-| Erweiterungen | 85 | 156 |
-| **Summe** | **247** | **456** |
+| Erweiterungen | 91 | 165 |
+| **Summe** | **263** | **479** |
 
-Das lokale Dashboard zeigt unter „Chemie“, welche Bausteine M9 haben, was den übrigen fehlt und wann der Kurs bei gleichbleibendem Tempo fertig wäre. Gestartet wird es mit `python3 scripts/progress_dashboard.py`, die Seite steht dann unter `http://127.0.0.1:8770/?kurs=chemie`. Das Tempo zählt nur Bausteine mit M9, denn in Chemie fehlt allein der Durchlauf im Chat.
+Das lokale Dashboard zeigt unter „Chemie“, welche Bausteine M9 haben und was einem Baustein fehlt. Gestartet wird es mit `python3 scripts/progress_dashboard.py`, die Seite steht dann unter `http://127.0.0.1:8770/?kurs=chemie`.
 
 Die Abschlussaufgaben haben 12 oder 20 Punkte und sind ab 10 oder 17 Punkten bestanden. 71 ältere Aufgaben bleiben als zusätzliche Übung im Kurs. 64 von ihnen verlangen noch alle Punkte.
 
@@ -79,7 +79,7 @@ Chemie beginnt in Klasse 8. Die Klassen 8 bis 10 und die Einführungsphase sind 
    - Versuche für zu Hause stellt sich der simulierte Lernende vor und berichtet seine Messwerte. Der Beleg zeigt also das Gespräch. Ob ein Versuch in der Küche gelingt, zeigt erst die Erprobung mit echten Lernenden.
    - 25 Lernziele verlangen eigene Quellen. Der simulierte Lernende darf dort im Netz suchen und lesen, nur nicht auf unseren Seiten mit den Lösungen. PDF-Dateien kann sein Web-Werkzeug nicht lesen. Verlinkt eine Aufgabe eine, bekommt er deshalb ihren ganzen Text.
    - Coach und Lernende laufen seit dem Nachmittag des 24. Dezember 2026 mit Claude Sonnet 5.5, davor lief der Coach mit Opus 5.5. Jeder Beleg nennt seine Modelle.
-8. **Die Länder.** Als Nächstes ordnen wir die amtlichen Zeilen genauer zu und ergänzen Themen, die mehrere Länder verlangen und der Kurs noch nicht lehrt. Was dabei ansteht, sagt Abschnitt 5.
+8. **Die Länder.** Seit dem 25. Dezember 2026 lehren 16 eigene Bausteine Themen, die mehrere Länder verlangen und die dem Kurs fehlten: zehn für die Klassen 8 bis 10, sechs als Erweiterung der Oberstufe. 98 amtliche Zeilen sind dafür einzeln zugeordnet. Pflicht ist ein Lernziel nur dort, wo der Lehrplan des Landes es nennt. Es steht in der Ansicht des Landes im Abschnitt „Weitere Themen dieses Landes“. Wie geprüft wurde, steht in der [Übersicht zu den Länderthemen](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/learning-units/kanonischer-kurs-chemie-20261223-v1/laenderthemen-20261225/README.md). Als Nächstes ordnen wir die übrigen amtlichen Zeilen genauer zu. Was dabei ansteht, sagt Abschnitt 5.
 
 Jedes Paket bringt Lektionen, Übungen, Abschlussaufgaben und unverzichtbare Leistungen auf Deutsch und Englisch, dazu die unabhängige Lesung.
 
@@ -122,5 +122,4 @@ Für die Klassen 8 bis 10 gibt es keine Abituraufgaben. Dort vergleichen die Les
 
 - **Acht Abiturvorschläge und drei Abschlussaufgaben** hängen an Zielen, die sie nicht prüfen. Fünf Aufgaben des Grundkurses stehen deshalb in keiner Ansicht ohne Land, und in Q4 hat er noch keine Abituraufgabe. Die Kanten werden wie in Mathematik auf die geprüften Ziele gekürzt, bevor Q4 gebaut wird.
 - **Einige amtliche Zeilen der Länder** hängen an einem Lernziel, das nur ungefähr passt, zum Beispiel beim Löslichkeitsprodukt, bei der Korrosion und bei der Nernst-Gleichung. Sie werden genauer zugeordnet, wenn die Länderansichten an der Reihe sind.
-- **Kein Lernziel lehrt die Massenkonzentration in Gramm je Liter.** Berlin, Brandenburg, Rheinland-Pfalz, das Saarland und Sachsen nennen sie.
-- **Weitere Themen mehrerer Länder fehlen oder kommen zu kurz.** In den Klassen 8 bis 10 sind das zum Beispiel edle und unedle Metalle, Diamant und Graphit und der Laborbrenner, in der Oberstufe Ligandenaustausch, das Zelldiagramm und die fraktionierte Fällung. Sie bekommen eigene Bausteine, weil die fertigen unverändert bleiben.
+- **Die Abschlussaufgaben des Kurses fehlen in den Ansichten der Länder.** Wer mit einem Land lernt, bekommt dort noch die älteren Aufgaben. Die 16 neuen Bausteine bringen ihre Aufgaben schon mit, für die ersten 247 steht dieser Schritt aus.

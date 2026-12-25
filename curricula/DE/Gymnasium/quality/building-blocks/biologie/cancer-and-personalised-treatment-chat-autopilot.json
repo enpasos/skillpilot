@@ -1,0 +1,736 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "a8ed99a5-e03a-535d-8247-228f8a64a4ab",
+ "label": "cancer-and-personalised-treatment",
+ "title": "Krebs und personalisierte Therapie",
+ "taskId": "2048c0d2-13d0-54be-8f6c-b09de36c7c2c",
+ "contentSha256": "sha256:6fb220198bf681a669feb25cbe0124be5736f3e657e8c2f8d7d85ea33f29656a",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "connector: turn 11: the coach mistyped the name of render_skillpilot_goal_visualization; the host refused the call, and the coach repeated it correctly in the same turn"
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendBuild": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:f69eb1fb082595a639a821261721d897d5b94d4a200502379c374c39bda2b6f0"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q1-lk",
+  "focus": "the selected building blocks",
+  "blocks": 6,
+  "sequence": [
+   "histones-and-rna-interference",
+   "cancer-and-personalised-treatment",
+   "from-dna-replication-in-cells-to-pcr",
+   "identifying-alleles-from-band-patterns",
+   "insulin-from-modified-bacteria",
+   "adding-or-editing-genes"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 67,
+  "conversations": 12,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/biologie-q1-lk/autopilot/walk-autopilot-transcript-67.json",
+   "finalSha256": "sha256:6779fd0e3b29618c1e63974328be1f381bce13a69b25d248ece898322df54b13",
+   "sha256": "sha256:5c4eb7496921ea25b3b9afc7a4398315343e47096cb42b905e413f053c35a498",
+   "bytes": 257704,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 22,
+  "restoredOpenings": [
+   "2d451684-6e53-565e-a987-f362da919d2c"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 11,
+   "firstGoalId": "7f76ff0b-218b-568d-91df-20bbe2b156e2",
+   "chosenBy": "backend",
+   "startedInTurn": 10
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "7f76ff0b-218b-568d-91df-20bbe2b156e2",
+     "completed": true,
+     "turn": 12,
+     "conversation": 3,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "d46ca686-755c-5142-aa16-6a97b28714a3",
+     "completed": true,
+     "turn": 15,
+     "conversation": 4,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 13,
+   "conversation": 3,
+   "stoppedAtGoalId": "d46ca686-755c-5142-aa16-6a97b28714a3",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 4,
+   "turn": 14,
+   "newLearningSession": true,
+   "resumedAtGoalId": "d46ca686-755c-5142-aa16-6a97b28714a3",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "2048c0d2-13d0-54be-8f6c-b09de36c7c2c",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:d66de02ce4a1adf44a5fe2f64ba727bcdcf5f3a7f831c55fa95a4886f1830b2f",
+    "rubricRevision": "sha256:897ab4cc4f534dabef13a2970815309b1e6f22e1419aa0aaf91cc9a0b2dacdbb",
+    "fingerprint": "sha256:f996ee2a3794dc7f5baf98fd9607be1d13ad08443e48a833b1e24c8c235202b5",
+    "passedAt": "2026-12-25T09:56:13.836135Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 16,
+   "taskCoverage": 0.969,
+   "handedInTurn": 17,
+   "evaluatedInTurn": 17,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 17,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 17,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:d66de02ce4a1adf44a5fe2f64ba727bcdcf5f3a7f831c55fa95a4886f1830b2f",
+    "rubricRevision": "sha256:897ab4cc4f534dabef13a2970815309b1e6f22e1419aa0aaf91cc9a0b2dacdbb",
+    "fingerprint": "sha256:f996ee2a3794dc7f5baf98fd9607be1d13ad08443e48a833b1e24c8c235202b5",
+    "passedAt": "2026-12-25T09:56:13.836135Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "a3f483ce-126e-595c-999c-aa4d95106221",
+   "toTitle": "PCR einsetzen",
+   "to": {
+    "block": "from-dna-replication-in-cells-to-pcr",
+    "unitId": "b1582fe4-ae8f-5685-ac2d-93db0d68ac3e"
+   },
+   "turn": 17,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 10,
+   "goalId": "7f76ff0b-218b-568d-91df-20bbe2b156e2",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 12,
+   "goalId": "d46ca686-755c-5142-aa16-6a97b28714a3",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 15,
+   "goalId": "2048c0d2-13d0-54be-8f6c-b09de36c7c2c",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 17,
+   "goalId": "a3f483ce-126e-595c-999c-aa4d95106221",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 3,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T09:54:38.062Z",
+   "endedAt": "2026-12-25T09:55:08.136Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 4,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T09:55:08.882Z",
+   "endedAt": "2026-12-25T09:56:19.975Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "7f76ff0b-218b-568d-91df-20bbe2b156e2": "Krebs: unkontrollierte Zellteilung, Tumor, Metastase",
+  "d46ca686-755c-5142-aa16-6a97b28714a3": "Tumorbefunde für die Therapiewahl deuten",
+  "2048c0d2-13d0-54be-8f6c-b09de36c7c2c": "Zwei Gewebeproben im Vergleich",
+  "a3f483ce-126e-595c-999c-aa4d95106221": "PCR einsetzen",
+  "2ec1a021-d1f2-5f03-81b9-75d6f5f1d648": "Wenn der Salzgehalt plötzlich steigt"
+ },
+ "cost": {
+  "coachUsd": 0.6356,
+  "learnerUsd": 0.1314,
+  "totalUsd": 0.767
+ },
+ "startedAt": "2026-12-25T09:54:38.062Z",
+ "finishedAt": "2026-12-25T09:56:19.975Z",
+ "transcript": [
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil A · Der Start von S**\n\n**Effekt von Ac in Abhängigkeit von Me:**\n- Ohne Me (P → Q): Zugang 13 → 16 (+3, etwa 1,2-fach), Abschriften 11 → 14 (+3, etwa 1,3-fach). Ac bewirkt allein fast nichts.\n- Mit Me (R → T): Zugang 15 → 78 (+63, etwa 5,2-fach), Abschriften 12 → 69 (+57, etwa 5,75-fach). Ac bewirkt hier sehr viel.\n- Der Effekt von Ac hängt also stark davon ab, ob Me vorhanden ist. Me allein (P → R) ändert ebenfalls kaum etwas (Zugang 13 → 15, Abschriften 11 → 12). Erst beide zusammen bringen den großen Sprung. Das ist keine einfache Addition: Aus den Einzeleffekten (+3 und +2 beim Zugang) würde man etwa 18 erwarten, gemessen sind 78.\n\n**Mögliche gemeinsame Wirkung:** Ac und Me sitzen an verschiedenen Histonstellen. Vielleicht bindet erst bei der Kombination ein Protein oder Komplex, der Nukleosomen umbaut oder verschiebt. Dadurch würde die Bindungsstelle frei. Der Transkriptionsfaktor kann dann nahe am Genstart binden und fördert das Abschreiben. Das erklärt den hohen Zugang und die vielen Abschriften in T.\n\n**Epigenetische Steuerung:** Die Basenfolge von Gen S und Startbereich ist in allen Proben gleich. Der Unterschied liegt nur in den chemischen Markierungen der Histone. Sie verändern die Genaktivität, ohne die DNA-Sequenz zu verändern. Das ist epigenetisch.\n\n**Nukleosom-Bewegung:** In der Wiederholung von T ist nur das Verschieben des Nukleosoms blockiert, die Markierungen bleiben. Zugang und Abschriften fallen von 78 und 69 auf 17 und 13, also fast auf das Niveau von P. Das spricht dafür, dass das Nukleosom in der ursprünglichen Probe T von der Bindungsstelle weggeschoben wurde. Dadurch wurde die Stelle frei für den Transkriptionsfaktor. Die Markierungen allein reichen also nicht aus. Sie wirken vermutlich nur, indem sie den Umbau ermöglichen oder anlocken. Das Markieren ist eher eine Voraussetzung oder ein Signal. Der Umbau ist der Schritt, der den Zugang ändert.\n\n**RNA-Interferenz:** Die Transkription läuft in T unverändert weiter, denn mit der kleinen RNA entstehen gleich viele Abschriften jeder Form wie ohne sie. Die Hemmung setzt also nicht am Gen an, sondern erst nach der Transkription. Die kleine RNA ist zur langen mRNA vollständig komplementär. Sie paart sich im RISC mit dem Abschnitt hinter der Bauanleitung, und ein Protein im Komplex schneidet die mRNA dort. Die Bruchstücke im Zellplasma belegen das. Die lange mRNA wird abgebaut, bevor sie oft translatiert werden kann. Die kurze Form hat die Zielstelle nicht, bleibt heil und wird weiter translatiert. Deshalb sinkt die Bildung von S, aber sie geht weiter, nämlich über die kurze mRNA und den Rest der noch intakten langen mRNA. Der Ort des Schnitts hinter der Bauanleitung ist dabei wichtig: Die Zielstelle liegt in einem Teil, den nur die lange Form hat.\n\n**Teil B · Probe U**\n\n**Miras Schluss:** Er ist falsch. Sie vergleicht nur die Histone und den Zugang. Aber Zugang bedeutet nur, dass die Stelle frei liegt. Ob der Transkriptionsfaktor tatsächlich bindet, hängt auch von der DNA selbst ab. Die Methylierung von Cytosinen in der DNA ist ebenfalls eine chemische Markierung, und sie ist hier der Unterschied zwischen T und U. Die Methylierung ist also gerade eine chemische Markierung, die die geringe Transkription erklären kann. Wahr ist an Miras Aussage nur, dass die Histonmarkierungen allein nicht der Grund sind.\n\n**Mögliche Erklärung für U:** Die Methylgruppen an den Cytosinen in der Bindungsstelle verändern die Oberfläche der DNA. Der Transkriptionsfaktor erkennt die Stelle dann nicht mehr oder bindet viel schwächer. Vielleicht binden auch Proteine an die methylierte DNA und verdecken die Stelle. Ohne gebundenen Transkriptionsfaktor fehlt das Signal, das die Transkription fördert. Die RNA-Polymerase wird kaum rekrutiert, und es entstehen nur wenige Abschriften, obwohl der Startbereich gut zugänglich ist. Die Zahl liegt dann eher nahe den Werten ohne Förderung (etwa 11 bis 14 wie in P, Q oder R) und nicht bei 69 wie in T. Das ist eine Vermutung, denn für U ist kein genauer Wert angegeben.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung mit **20 von 20 Punkten** bestanden. Das Lernziel „Wenn der Salzgehalt plötzlich steigt“ ist gespeichert.\n\n**Bewertung nach Teilen**\n\n- **A1 (4/4), Effekt von Ac mit und ohne Me:** Du hast beide passenden Vergleiche mit allen Werten angegeben. Ohne Me ändern sich Zugang und Abschriften kaum (P→Q: 13→16 und 11→14). Mit Me steigen sie stark (R→T: 15→78 und 12→69). Dass der Effekt keine Addition ist, hast du zusätzlich mit der Rechnung „18 erwartet, 78 gemessen“ gezeigt.\n- **A2 (4/4), gemeinsame Wirkung:** Du hast einen Mechanismus genannt, bei dem erst die Kombination beider Markierungen die Bindungsstelle freilegt. Dann kann der Transkriptionsfaktor binden. Epigenetisch ist das, weil die Basenfolge gleich bleibt und nur die Markierungen den Unterschied machen.\n- **A3 (4/4), Nukleosom:** Aus dem Einbruch auf 17 und 13 hast du geschlossen, dass das Nukleosom in T weggeschoben wird. Außerdem hast du richtig gesagt, dass die Markierungen allein nicht reichen. Du hast sie als Voraussetzung oder Signal eingeordnet und den Umbau als den Schritt, der den Zugang ändert.\n- **A4 (4/4), RNA-Interferenz:** Du hast die Hemmung nach der Transkription angesetzt. Als Belege hast du die gleiche Neubildung beider Formen und den Schnitt an der komplementären Stelle der langen mRNA genannt. Die kurze Form ohne Zielstelle bleibt heil, deshalb geht die Bildung von S weiter.\n- **B (4/4), Miras Schluss:** Du hast ihn widerlegt. Ein guter Zugang bedeutet noch keine sichere Bindung. Die Cytosin-Methylierung kann die Erkennung der Stelle stören. Den zutreffenden Teil (Ac und guter Zugang) hast du ebenfalls benannt. Dass du für U nur eine Größenordnung erwartest und das ausdrücklich als Vermutung kennzeichnest, ist genau richtig.\n\nDie Musterlösung erwähnt bei A4 noch, dass auch ein Schnitt hinter der Bauanleitung die mRNA instabil machen kann. Dein Weg über die „noch intakten Vorlagen“ ist damit gleichwertig.\n\nAls Nächstes steht **„Krebs: unkontrollierte Zellteilung, Tumor, Metastase“** an. Dabei geht es darum, wie gestörte Zellteilungsregulation zu einem Tumor führt und wie sich Krebszellen ausbreiten können. Ist es für dich in Ordnung, direkt damit weiterzumachen, oder möchtest du vorher noch etwas zur Prüfung fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "2ec1a021-d1f2-5f03-81b9-75d6f5f1d648",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "2ec1a021-d1f2-5f03-81b9-75d6f5f1d648",
+      "expectedStateVersion": 12,
+      "language": "de",
+      "earnedPoints": 20
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "2ec1a021-d1f2-5f03-81b9-75d6f5f1d648",
+      "savedMastery": 1,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7f76ff0b-218b-568d-91df-20bbe2b156e2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7f76ff0b-218b-568d-91df-20bbe2b156e2",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.9,
+    "learner": 14.6
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 3,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Krebs: unkontrollierte Zellteilung, Tumor, Metastase\n\nFang mit einer Alltagsfrage an. Nach einer Schürfwunde teilen sich die Zellen am Wundrand, bis die Haut wieder geschlossen ist. Dann hört die Teilung auf. Ein bösartiger Hauttumor hört nicht auf zu wachsen und kann sogar an anderer Stelle neue Tumoren bilden. Du kennst schon die Zellzyklusabschnitte und Genmutationen, darauf bauen wir auf.\n\n**Aufgabe: Zellen am Rand eines Darmtumors** (alle Zahlen sind erfundene Beispieldaten)\n\nIn einem erfundenen Fall fehlt Zellen der Darmschleimhaut nach einer Mutation ein Protein, das bei schweren DNA-Schäden die Apoptose auslöst. Manche dieser Zellen teilen sich weiter. In einem kleinen Gewebebereich kommen durch Teilungen täglich 47 Zellen hinzu und 29 gehen verloren. In einem gleich großen gesunden Bereich sind es jeweils 47.\n\n1. Berechne für beide Bereiche, wie sich die Zellzahl täglich ändert. Erkläre mit der Mutation, wie ein Tumor wachsen kann, obwohl in beiden Bereichen gleich viele Zellen hinzukommen.\n2. Später bilden einige Tumorzellen weniger von einem Protein, das Nachbarzellen aneinanderheftet. Man findet einzelne dieser Zellen im Blut. Erkläre, wie sie dorthin gelangt sein könnten.\n3. In der Leber finden sich einzelne lebende Zellen aus dem Darmtumor außerhalb der Blutgefäße. Reicht das als Beleg für einen wachsenden Tochtertumor? Begründe und nenne eine passende weitere Beobachtung.\n\nVersuch es zuerst allein. Wenn du bei einem Teil unsicher bist, sag Bescheid, dann erkläre ich dir den Zusammenhang mit einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7f76ff0b-218b-568d-91df-20bbe2b156e2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "a3f483ce-126e-595c-999c-aa4d95106221"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "foreign",
+     "name": "[opaque:255054f0fedbd878]",
+     "input": {},
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "7f76ff0b-218b-568d-91df-20bbe2b156e2",
+      "expectedStateVersion": 13
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7f76ff0b-218b-568d-91df-20bbe2b156e2",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.1
+   }
+  },
+  {
+   "index": 12,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Zellzahländerung pro Tag**\n- Gesunder Bereich: +47 − 47 = 0 Zellen pro Tag. Die Zellzahl bleibt gleich.\n- Tumorbereich: +47 − 29 = +18 Zellen pro Tag. Die Zellzahl wächst täglich um 18.\n\nErklärung mit der Mutation: Im gesunden Gewebe lösen schwere DNA-Schäden über das Protein die Apoptose aus, sodass geschädigte Zellen sterben und Zellverlust und Zellneubildung im Gleichgewicht sind. Fehlt das Protein durch die Mutation, werden geschädigte Zellen nicht mehr durch Apoptose beseitigt und teilen sich weiter. Es kommen zwar gleich viele Zellen hinzu, aber es sterben weniger. So überwiegen die Neubildungen, und der Tumor wächst. Probe: 47 − 29 = 18, passt.\n\n**2. Wie die Zelle ins Blut gelangt**\nWeil das Protein fehlt, das die Zellen aneinanderheftet, haften diese Tumorzellen schlechter an den Nachbarzellen und lösen sich aus dem Zellverband. Sie können dann ins umliegende Gewebe wandern, durch die Wand eines Blutgefäßes in den Blutstrom eindringen und mit dem Blut transportiert werden.\n\n**3. Beleg für Tochtertumor?**\nNein, einzelne lebende Zellen reichen nicht als Beleg. Sie könnten gerade erst angekommen sein oder sich nicht teilen, vielleicht ruhen sie nur oder sterben bald ab. Ein Tochtertumor (Metastase) bedeutet, dass die Zellen sich dort tatsächlich vermehren und eine wachsende Zellansammlung bilden. Eine passende weitere Beobachtung wäre, dass in der Leber ein Knoten aus vielen Zellen des Darmtumors gefunden wird, der bei späteren Untersuchungen größer geworden ist, oder dass sich dort Zellen in Teilung (Mitose) zeigen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Das war eine saubere Abgabe. Du hast alle drei Teile selbstständig gelöst:\n\n- **Zellbilanz:** Du hast +0 im gesunden Bereich und +18 pro Tag im Tumorbereich berechnet. Du hast richtig erklärt, dass die ausfallende Apoptose die Bilanz verschiebt, obwohl gleich viele Zellen hinzukommen.\n- **Weg ins Blut:** Du bist die Kette von der schwächeren Zellhaftung über das Lösen aus dem Zellverband und die Invasion ins Gewebe bis zum Bluttransport durchgegangen.\n- **Metastase:** Du hast richtig unterschieden, dass einzelne angekommene Zellen noch keine Metastase sind. Dafür muss sich dort ein wachsender Zellverband bilden. Als Belege hast du einen größer werdenden Knoten und Zellen in Teilung genannt.\n\nNach meiner Einschätzung hast du dieses Lernziel (Krebs: unkontrollierte Zellteilung, Tumor, Metastase) gemeistert, und es ist gespeichert.\n\nEigene Nachweise an Lernzielen (28/460), bestandene Pflichtprüfungen (1/128), fachlich angerechnete Ziele (0), entfallene Vorbereitung (0), offene Zielpflichten (432).\n\nAls Nächstes steht das Lernziel „Tumorbefunde für die Therapiewahl deuten“ an. Dabei geht es um Onkogene und Tumorsuppressorgene und darum, warum ein Medikament bei zwei Menschen mit Brustkrebs verschieden wirken kann. Passt das für dich, oder möchtest du zuerst noch etwas zum eben Gelernten fragen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "7f76ff0b-218b-568d-91df-20bbe2b156e2",
+      "expectedStateVersion": 13
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "7f76ff0b-218b-568d-91df-20bbe2b156e2",
+      "savedMastery": 1,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d46ca686-755c-5142-aa16-6a97b28714a3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d46ca686-755c-5142-aa16-6a97b28714a3",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.4,
+    "learner": 6.5
+   }
+  },
+  {
+   "index": 13,
+   "conversation": 3,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, danke für die gute Arbeit heute. Dein Fortschritt ist gespeichert. Wenn du weitermachen möchtest, starte einfach über skillpilot.com mit „Lernen starten“. Bis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d46ca686-755c-5142-aa16-6a97b28714a3",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.4
+   }
+  },
+  {
+   "index": 14,
+   "conversation": 4,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Tumorbefunde für die Therapiewahl deuten\n\nStell dir zwei Menschen mit Brustkrebs vor. Dasselbe Medikament bremst bei einem von ihnen den Tumor deutlich, beim anderen kaum. Woran kann das liegen? Das Stichwort ist das **Tumorprofil**: Es zeigt, welche Gene und Proteine in den Tumorzellen verändert sind.\n\n**Die zwei Grundideen**\n- **Protoonkogen → Onkogen:** Ein Protoonkogen fördert die Zellteilung nur unter passenden Bedingungen. Es wird zum Onkogen, wenn es die Teilung übermäßig antreibt. Ein Beispiel sind sehr viele Genkopien. Dann bildet die Zelle viel zu viel Protein, zum Beispiel Wachstumssignal-Rezeptoren. Das ist wie ein klemmendes Gaspedal.\n- **Tumorsuppressorgen (Anti-Onkogen):** Es bremst die Teilung, zum Beispiel bei DNA-Schäden. Fällt sein Protein aus, fehlt die Bremse. Ob das Gen noch wirkt, siehst du nicht an der Basenfolge allein. Die Zelle muss es auch ablesen und ein funktionsfähiges Protein bilden.\n\n**Ein erfundenes Beispiel**\nIn Tumor A hat ein Protoonkogen viele Zusatzkopien und die Zellen tragen sehr viele Rezeptoren. In Tumor B fehlen diese Rezeptoren, dort ist ein Tumorsuppressorgen ausgefallen. Wirkstoff P blockiert nur diese Rezeptoren. Von je 80 Zellen teilen sich:\n- **Tumor A:** 56 ohne P, 16 mit P. Das ist ein deutlicher Rückgang, also lohnt sich ein genauerer Blick auf P.\n- **Tumor B:** 52 ohne P und 52 mit P. P hat hier keinen Angriffspunkt und kann das fehlende Schutzprotein nicht ersetzen.\n\nSo kann dasselbe Medikament bei Krebs im selben Organ unterschiedlich wirken. Das ist der Kern einer personalisierten Therapie. Ein passender Angriffspunkt garantiert allerdings keinen Erfolg.\n\n**Jetzt bist du dran**\nIn einem erfundenen Modell hält Protein K nach DNA-Schäden den Zellzyklus an. In einer Probe aus einem Blasentumor wird K gebildet, zerfällt aber nach einer Mutation sehr schnell. Solange K seine Form behält, funktioniert es. Protein J fördert die Teilung nur nach einem Wachstumssignal. In der Probe funktioniert J normal.\n\nWirkstoff X stabilisiert ausschließlich das veränderte K. Wirkstoff Y hemmt ausschließlich eine ständig aktive Variante von J. Im Labortest mit DNA-Schäden beginnen von je 70 Zellen mit der DNA-Verdopplung (S-Phase):\n- ohne Wirkstoff: 49\n- mit X: 14\n- mit Y: 48\n\n(Das sind Beispieldaten.)\n\n1. Ordne die Gene für K und J ein. Erkläre, warum die Zellen trotz DNA-Schäden häufig in die S-Phase eintreten.\n2. Welcher Wirkstoff passt besser zum Profil? Begründe mit der Wirkungsweise beider Stoffe und mit den Zahlen.\n3. Was würdest du für X erwarten, wenn in einer anderen Probe das Gen für K vollständig fehlt?\n\nSchreib einfach los. Wenn du bei einem Teil unsicher bist, sag es, dann erkläre ich dir genau diesen Teil."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d46ca686-755c-5142-aa16-6a97b28714a3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "a3f483ce-126e-595c-999c-aa4d95106221"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d46ca686-755c-5142-aa16-6a97b28714a3",
+      "expectedStateVersion": 14
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d46ca686-755c-5142-aa16-6a97b28714a3",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.1
+   }
+  },
+  {
+   "index": 15,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Einordnung der Gene**\nK ist ein Tumorsuppressorgen (Anti-Onkogen): Es hält nach DNA-Schäden den Zellzyklus an, also wirkt es als Bremse. Durch die Mutation zerfällt das Protein K sehr schnell, die Zelle hat dann praktisch kein funktionsfähiges K mehr. Das Gen wird zwar abgelesen, aber das Protein fehlt. J ist ein Protoonkogen: Es fördert die Teilung nur nach einem Wachstumssignal und funktioniert in der Probe normal, ist also (noch) kein Onkogen. Die Zellen treten trotz DNA-Schäden häufig in die S-Phase ein, weil die Bremse K fehlt. Der Kontrollpunkt hält den Zellzyklus nicht an, und beschädigte DNA wird verdoppelt. Im Test sind es 49 von 70 Zellen, das sind 70 %.\n\n**2. Welcher Wirkstoff passt besser?**\nX passt besser. Es stabilisiert das veränderte K, sodass K seine Form behält und wieder funktioniert. Damit trifft X genau die Ursache. Die Zahlen:\n- ohne Wirkstoff: 49/70 = 70 %\n- mit X: 14/70 = 20 %, ein Rückgang um 35 Zellen, also um 50 Prozentpunkte\n- mit Y: 48/70 ≈ 69 %, ein Rückgang um nur 1 Zelle\n\nY hemmt nur eine ständig aktive Variante von J. In der Probe funktioniert J aber normal und ist nicht dauerhaft aktiv, daher hat Y keinen Angriffspunkt. Der Unterschied von 1 Zelle liegt im Bereich des Zufalls. Ein Erfolg im Labortest garantiert allerdings noch keinen Therapieerfolg im Körper.\n\n**3. Gen für K fehlt vollständig**\nDann wird gar kein K-Protein gebildet, X hätte nichts, was es stabilisieren könnte. Ich erwarte daher kaum eine Wirkung: Die Zahl der Zellen in der S-Phase bliebe etwa so hoch wie ohne Wirkstoff, also ungefähr 49 von 70. Die Bremse fehlt weiterhin, und X kann sie nicht ersetzen. Das ist wie bei Wirkstoff P in Tumor B im Beispiel.",
+   "coach": [
+    "Das Lernziel „Tumorbefunde für die Therapiewahl deuten“ ist in meiner Einschätzung gemeistert und gespeichert.\n\n**Was du gezeigt hast**\n- **Gene eingeordnet:** K ist ein Tumorsuppressorgen und die fehlende Bremse. J ist ein Protoonkogen, das hier noch normal arbeitet. Du hast außerdem erklärt, warum die Zellen trotz DNA-Schäden in die S-Phase gehen: K zerfällt zu schnell, deshalb hält der Kontrollpunkt den Zellzyklus nicht an.\n- **Wirkstoff begründet:** X passt besser, weil es genau die Ursache trifft. Du hast die Zahlen sauber verglichen: 70 % ohne Wirkstoff, 20 % mit X und etwa 69 % mit Y. Y hat keinen Angriffspunkt, weil J in der Probe nicht dauerhaft aktiv ist.\n- **Grenzen erkannt:** Bei vollständigem Verlust des K-Gens kann X nichts stabilisieren, die Wirkung bleibt aus. Du hast auch bedacht, dass ein Laborerfolg keinen Therapieerfolg im Körper garantiert.\n\nAls Nächstes steht eine **Prüfung** an: „Zwei Gewebeproben im Vergleich“. Sie funktioniert wie eine schriftliche Klausur. Du bekommst die ganze Aufgabe auf einmal, bearbeitest sie allein und gibst sie einmal ab. Vorher gibt es keine Hinweise.\n\nPasst es für dich, damit weiterzumachen, oder möchtest du vorher noch etwas zu Onkogenen und Tumorsuppressorgen fragen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d46ca686-755c-5142-aa16-6a97b28714a3",
+      "expectedStateVersion": 14
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d46ca686-755c-5142-aa16-6a97b28714a3",
+      "savedMastery": 1,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2048c0d2-13d0-54be-8f6c-b09de36c7c2c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2048c0d2-13d0-54be-8f6c-b09de36c7c2c",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.6,
+    "learner": 7.3
+   }
+  },
+  {
+   "index": 16,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dann los. Hier ist die Prüfung „Zwei Gewebeproben im Vergleich“. Du arbeitest allein und gibst alles auf einmal ab. Vor der Abgabe kommentiere oder korrigiere ich nichts und gebe keine Hinweise. Maximal sind **12 Punkte** erreichbar.\n\n---\n\nIn einem erfundenen Fall untersucht ein Labor einen Nierentumor und einen später entdeckten Knoten in der Lunge. Die Zellen beider Herde tragen dieselbe seltene Kombination von DNA-Veränderungen. In gesunden Vergleichszellen fehlt diese Kombination.\n\n**A · Die Spur des Schutzproteins.**\nBei DNA-Schäden hält das Protein W normalerweise den Zellzyklus vor der S-Phase an. Bei schweren Schäden kann es den programmierten Zelltod auslösen. In den Nierentumorzellen fehlt eine Kopie des Gens W. Die andere ist samt Startbereich in ihrer Basenfolge intakt. Dennoch fehlt das Protein.\n\nIm Modell kommen dafür zwei Ursachen infrage. Entweder verdeckt ein Protein den Startbereich und verhindert das Abschreiben, oder die Ribosomen können die fertige W-mRNA nicht übersetzen. Die Beispieldaten stammen von gleich vielen Zellen mit DNA-Schäden. Das Labor erfasst neue Abschriften schon während der Transkription.\n\n| Messung | gesunde Nierenzellen | Nierentumorzellen |\n| --- | --- | --- |\n| neue W-Abschriften in gleicher Zeit | 38 | keine |\n| W nach Zugabe fertiger W-mRNA | vorhanden | vorhanden |\n\nDie zugegebene mRNA entspricht der normalen Abschrift.\n\n1. Welche Ursache passt zu beiden Messungen? Begründe mit dem Vergleichswert der gesunden Zellen und dem Ergebnis nach Zugabe der mRNA.\n\nEin weiteres Gen liefert das Protein D. Normalerweise aktiviert D nur nach einem äußeren Signal das Protein F. Aktives F fördert den Eintritt in die S-Phase. Im Nierentumor ist D durch eine Mutation ständig aktiv.\n\n2. Erkläre das Wachstum des Tumors trotz intakter W-Kopie aus dem Zusammenspiel beider Genbefunde. Ordne die Gene nach ihrer Funktion ein und berücksichtige auch den Zelltod.\n\nAm Rand des Nierentumors bilden Krebszellen ein Protein, das Fasern zwischen den Zellen abbaut.\n\n3. Erkläre damit einen möglichen Weg vom Nierentumor über das Blut bis zu einem wachsenden Knoten in der Lunge. Welcher Befund stützt diesen Ursprung des Knotens?\n\n**B · Derselbe Wirkstoff für beide Herde?**\nIn beiden Proben ist D ständig aktiv. Der erfundene Wirkstoff H wirkt ausschließlich auf D und hemmt es in beiden Proben vollständig. Im Nierentumor hängt die Aktivierung von F weiter von D ab. Im Lungenknoten hat F eine zusätzliche Veränderung und bleibt auch ohne D aktiv. Das Labor zählt, wie viele von jeweils 90 anfangs lebenden Zellen sich im gleichen Zeitraum mindestens einmal teilen.\n\n| Probe | ohne H | mit H |\n| --- | --- | --- |\n| Nierentumor | 66 | 21 |\n| Lungenknoten | 63 | 61 |\n\nNoah meint: „H trifft in beiden Proben sein Ziel. Damit eignet sich H allein für beide Herde gleich gut.“\n\n4. Prüfe seine Begründung anhand des Signalwegs und der Zahlen.\n5. Für welchen Herd spricht der Test eher für H als gezielte Therapie?\n6. Erkläre eine Grenze der Vorhersage für die erkrankte Person.\n\n---\n\nSchreib deine Antworten gesammelt in den Chat und schick sie ab, wenn du fertig bist. Wenn du nur einen Teil schickst, bestätige ich nur den Eingang und frage, ob noch mehr kommt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2048c0d2-13d0-54be-8f6c-b09de36c7c2c",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.5,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 17,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Die Spur des Schutzproteins**\n\n**1. Ursache**\nEs passt die erste Ursache: Ein Protein verdeckt den Startbereich und verhindert die Transkription.\n- Gesunde Zellen bilden in gleicher Zeit 38 neue W-Abschriften, die Tumorzellen keine. Es wird also schon das Abschreiben nicht durchgeführt. Bei einem Problem erst bei der Translation müssten trotzdem Abschriften entstehen, weil das Labor sie schon während der Transkription erfasst.\n- Nach Zugabe fertiger W-mRNA ist W vorhanden. Die Ribosomen können die normale mRNA also übersetzen. Die zweite Ursache ist damit ausgeschlossen.\n- Die intakte Basenfolge der zweiten Kopie passt dazu: Das Gen ist da, wird aber nicht abgelesen.\n\n**2. Zusammenspiel der Genbefunde**\n- W ist ein Tumorsuppressorgen. Es ist die Bremse vor der S-Phase und löst bei schweren Schäden den Zelltod aus. Eine Kopie fehlt, die andere wird nicht abgelesen. Daher fehlt W-Protein ganz.\n- D ist ein Protoonkogen, das durch die Mutation zum Onkogen wurde. Es ist ständig aktiv und aktiviert F ohne äußeres Signal. F treibt dann dauerhaft den Eintritt in die S-Phase an (gleichzeitig Gaspedal durchgedrückt).\n- Zusammen: Die Zellen werden dauernd zur Teilung angetrieben, und die Bremse fehlt. Zellen mit DNA-Schäden werden nicht angehalten und auch nicht per Zelltod beseitigt. Geschädigte Zellen überleben und teilen sich weiter, es sammeln sich weitere Mutationen. Eine intakte W-Kopie nützt nichts, weil sie nicht abgelesen wird.\n\n**3. Weg in die Lunge**\n- Krebszellen am Rand bilden ein Protein, das Fasern zwischen den Zellen (extrazelluläre Matrix) abbaut. So lösen sie sich aus dem Verband und dringen ins umliegende Gewebe ein.\n- Sie gelangen in Blutgefäße, werden mit dem Blut transportiert, bleiben in den feinen Gefäßen der Lunge hängen, wandern ins Gewebe und teilen sich dort. So entsteht eine Metastase.\n- Stützender Befund: Beide Herde tragen dieselbe seltene Kombination von DNA-Veränderungen, die in gesunden Zellen fehlt. Das spricht für denselben Zellursprung.\n\n**B · Derselbe Wirkstoff für beide Herde?**\n\n**4. Noahs Begründung**\nSeine Aussage ist nur teilweise richtig. H trifft sein Ziel D zwar in beiden Proben, aber ob die Teilung sinkt, hängt vom Signalweg ab.\n- Nierentumor: F hängt weiter von D ab. Teilung ohne H: 66/90 ≈ 73 %, mit H: 21/90 ≈ 23 %. Rückgang um 45 Zellen, also 50 Prozentpunkte.\n- Lungenknoten: F ist auch ohne D aktiv. Ohne H: 63/90 = 70 %, mit H: 61/90 ≈ 68 %. Rückgang nur um 2 Zellen, das liegt im Bereich des Zufalls.\n- H wirkt also nicht in beiden gleich gut. Die Hemmung des Ziels reicht nicht, wenn weiter unten im Signalweg (bei F) die Veränderung sitzt.\n\n**5. Welcher Herd?**\nDer Nierentumor, weil dort die Teilung deutlich sinkt (von 66 auf 21 von 90).\n\n**6. Grenze der Vorhersage**\nDer Test ist ein Laborversuch mit gezählten Zellen unter festen Bedingungen. Im Körper kann es anders sein: Der Wirkstoff muss den Tumor erreichen, er wird abgebaut, es gibt Nebenwirkungen, und einzelne Tumorzellen können weitere Veränderungen tragen und resistent sein oder werden. Ein Teil der Zellen teilt sich auch mit H noch (21 von 90). Ein passender Angriffspunkt garantiert daher keinen Therapieerfolg bei der erkrankten Person.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung „Zwei Gewebeproben im Vergleich“ mit **12 von 12 Punkten** bestanden. Das Ergebnis ist gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| A1 Ursache | 3 / 3 | Du hast aus den fehlenden Abschriften (0 gegenüber 38 bei den gesunden Zellen) auf einen verdeckten Startbereich geschlossen. Dass nach Zugabe der mRNA W vorhanden ist, hast du richtig als Beleg gegen ein Translationsproblem gewertet. |\n| A2 Tumorwachstum | 3 / 3 | W ist ein Tumorsuppressorgen und D ein Protoonkogen, das durch die Mutation zum Onkogen wurde. Das Dauersignal über D und F trifft auf fehlende Bremse und fehlenden Zelltod. |\n| A3 Metastase | 3 / 3 | Faserabbau, Invasion, Bluttransport und Teilung im Lungengewebe waren vollständig. Die gemeinsame seltene Veränderungskombination hast du als Beleg für den gemeinsamen Ursprung genannt. |\n| B Wirkstoff H | 3 / 3 | Du hast Noahs Schluss widerlegt, weil F im Lungenknoten auch ohne D aktiv bleibt. Mit den Zahlen (66→21 gegenüber 63→61) hast du den Nierentumor als den geeigneteren Herd benannt. Dazu kam eine sinnvolle Grenze der Übertragung auf die Person. |\n\nDeine Lösung deckt sich mit der Musterlösung. Gut war, dass du die Zahlen sauber in Prozent und Differenzen umgerechnet hast.\n\nAls Nächstes folgt **„PCR einsetzen“**. Dort geht es um Prinzip und Anwendungen der Polymerase-Kettenreaktion. Ist das für dich in Ordnung, oder möchtest du vorher noch etwas zur Prüfung fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "2048c0d2-13d0-54be-8f6c-b09de36c7c2c",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "2048c0d2-13d0-54be-8f6c-b09de36c7c2c",
+      "expectedStateVersion": 15,
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "2048c0d2-13d0-54be-8f6c-b09de36c7c2c",
+      "savedMastery": 1,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a3f483ce-126e-595c-999c-aa4d95106221",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a3f483ce-126e-595c-999c-aa4d95106221",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.7,
+    "learner": 11.9
+   }
+  }
+ ]
+}

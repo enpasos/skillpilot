@@ -1,0 +1,773 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "9514d0e5-9cbb-5e01-a6e2-c6197209af9a",
+ "label": "how-inherited-traits-become-more-common",
+ "title": "Wie erbliche Merkmale häufiger werden",
+ "taskId": "20a893d4-36e3-52d2-ab7f-23fa13a08f15",
+ "contentSha256": "sha256:e68139c7d2f3e0827cc4c2509114594c11aee10e9e0ff2553220f2b98cb058db",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendBuild": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:eb8aea64b974a16cfe84a6bac350d04c55bf73b68c86f13e987265c9a52a2f24"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "10",
+  "focus": "Klasse 10",
+  "blocks": 10,
+  "sequence": [
+   "how-new-cells-receive-their-genetic-material",
+   "how-gametes-generate-diversity",
+   "inheritance-in-family-pedigrees",
+   "what-a-karyogram-can-reveal",
+   "where-genetic-changes-occur",
+   "comparing-genetic-and-environmental-effects",
+   "how-inherited-traits-become-more-common",
+   "similar-animals-different-species",
+   "tracing-humans-through-geological-time",
+   "what-people-learn-from-each-other"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 98,
+  "conversations": 20,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/biologie-10/autopilot/walk-autopilot-transcript-98.json",
+   "finalSha256": "sha256:ba156d7dd9e3e323b1b54fd10c47efbb4c2c00715c18d12c7288dfaa6456b8f9",
+   "sha256": "sha256:21fe70716c2b6df94f5fb95f0492ffb49bc02edb0844362696187f7890525112",
+   "bytes": 335304,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 13,
+  "restoredOpenings": [
+   "2d451684-6e53-565e-a987-f362da919d2c"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 62,
+   "firstGoalId": "72fac740-85c5-593f-9115-8a98d0106bf1",
+   "chosenBy": "backend",
+   "startedInTurn": 61
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "72fac740-85c5-593f-9115-8a98d0106bf1",
+     "completed": true,
+     "turn": 65,
+     "conversation": 13,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "eda5b810-d9d3-5319-9c4f-5b48715b26f2",
+     "completed": true,
+     "turn": 69,
+     "conversation": 14,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 66,
+   "conversation": 13,
+   "stoppedAtGoalId": "eda5b810-d9d3-5319-9c4f-5b48715b26f2",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 14,
+   "turn": 67,
+   "newLearningSession": true,
+   "resumedAtGoalId": "eda5b810-d9d3-5319-9c4f-5b48715b26f2",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "20a893d4-36e3-52d2-ab7f-23fa13a08f15",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:06a095be3efd4267b5796532db9af901ac4ae08cc30b9732ba6ec06f22c12ba4",
+    "rubricRevision": "sha256:8852e47a75fa5df35e22cec22cd8b0d96470b60cb472692eca79f285a99d1e70",
+    "fingerprint": "sha256:2178d49260930dea31b17f986587cfb5251d012d59dac4c59c25983d948030ef",
+    "passedAt": "2026-12-25T09:46:02.946182Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 70,
+   "taskCoverage": 0.99,
+   "handedInTurn": 71,
+   "evaluatedInTurn": 71,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 71,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 71,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:06a095be3efd4267b5796532db9af901ac4ae08cc30b9732ba6ec06f22c12ba4",
+    "rubricRevision": "sha256:8852e47a75fa5df35e22cec22cd8b0d96470b60cb472692eca79f285a99d1e70",
+    "fingerprint": "sha256:2178d49260930dea31b17f986587cfb5251d012d59dac4c59c25983d948030ef",
+    "passedAt": "2026-12-25T09:46:02.946182Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "2ae2da43-73d5-578f-84f4-be0585a7d8f9",
+   "toTitle": "Arten anhand körperlicher Merkmale hierarchisch einordnen",
+   "to": {
+    "block": "similar-animals-different-species",
+    "unitId": "ab90deb9-422e-5586-90db-eeb12592db3e"
+   },
+   "turn": 71,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 61,
+   "goalId": "72fac740-85c5-593f-9115-8a98d0106bf1",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 65,
+   "goalId": "eda5b810-d9d3-5319-9c4f-5b48715b26f2",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 69,
+   "goalId": "20a893d4-36e3-52d2-ab7f-23fa13a08f15",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 71,
+   "goalId": "2ae2da43-73d5-578f-84f4-be0585a7d8f9",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 13,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T09:43:45.498Z",
+   "endedAt": "2026-12-25T09:44:47.658Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 14,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T09:44:48.316Z",
+   "endedAt": "2026-12-25T09:46:08.702Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "72fac740-85c5-593f-9115-8a98d0106bf1": "Evolution durch Variabilität und Selektion erklären",
+  "eda5b810-d9d3-5319-9c4f-5b48715b26f2": "Individuelle Anpassung und erbliche Angepasstheit unterscheiden",
+  "20a893d4-36e3-52d2-ab7f-23fa13a08f15": "Wann fiel die Mulde trocken?",
+  "2ae2da43-73d5-578f-84f4-be0585a7d8f9": "Arten anhand körperlicher Merkmale hierarchisch einordnen",
+  "0271dd17-5e74-591a-9730-5872b942416f": "Ein Streifen auf dem Flügel"
+ },
+ "cost": {
+  "coachUsd": 0.597,
+  "learnerUsd": 0.1987,
+  "totalUsd": 0.7957
+ },
+ "startedAt": "2026-12-25T09:43:45.498Z",
+ "finishedAt": "2026-12-25T09:46:08.702Z",
+ "transcript": [
+  {
+   "index": 61,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil A**\n\n**1. Vorgang bei der Meiose**\nDer Unterschied entsteht durch Abschnittsaustausch (Crossing-over) zwischen den homologen Chromosomen. Er findet in der Meiose I statt, wenn die Partner nebeneinanderliegen.\nDer silberne Bruder hat Silber und breit. Silber lag bei der Mutter auf dem Chromosom mit schmal, breit auf dem anderen. Beide Allele lagen also auf verschiedenen Chromosomen. Damit sie in einer Eizelle zusammenkommen, muss ein Stück getauscht worden sein. Die Tauschstelle muss zwischen dem Gen für die Farbe und dem Gen für die Breite liegen.\nEs reicht nicht, ganze Chromosomen zu verteilen. Dann gäbe es nur Gold + breit oder Silber + schmal, weil die Allele auf einem Chromosom immer zusammen bleiben.\n\n**2. Wirkung der Änderung im Gen**\nDer Vorgang ist eine Punktmutation, also der Austausch eines Basenpaars beim Kopieren. Dadurch entsteht das neue Allel W und ein verändertes Genprodukt. Die äußeren Zellreihen bilden keinen Farbstoff, also ist der Streifen schmaler.\nBelegt wird das durch den Vergleich bei gleicher Temperatur und gleichem Silber-Streifen:\n- kühl: 1,9 mm (ursprünglich) gegen 1,4 mm (W), also 0,5 mm schmaler\n- warm: 1,3 mm gegen 1,1 mm, also 0,2 mm schmaler\n\n**3. Wirkung der Wärme**\nWärme ist ein Umwelteinfluss und verändert das Erbgut nicht. Es ist eine Modifikation, also nicht erblich. Gen und Umwelt wirken zusammen.\nUrsprüngliches Allel: 1,9 → 1,3 mm, das sind 0,6 mm weniger, also etwa 32 %.\nW: 1,4 → 1,1 mm, das sind 0,3 mm weniger, also etwa 21 %.\nDas ursprüngliche Allel reagiert also stärker auf Wärme als W.\n\n**Teil B**\n\n**4. Prüfung von Jos Schluss**\nJos Schluss ist nicht sicher. 4,7 mm kommt in zwei Feldern vor:\n- R auf Futter A: 4,7 mm\n- ursprüngliches Allel auf Futter B: 4,7 mm\n\nDie Länge allein sagt also nicht, welches Allel das Tier hat. Die anderen Felder passen nicht (5,4 mm und 4,1 mm).\nDie Zuordnung wäre gesichert, wenn man weiß, dass das Tier Futter A bekommen hat. Bei Futter A hat das ursprüngliche Allel 5,4 mm, bei 4,7 mm bleibt also nur R. Bei Futter B würde 4,7 mm dagegen zum ursprünglichen Allel passen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung „Ein Streifen auf dem Flügel“ mit **12 von 12 Punkten** bestanden. Das Ergebnis ist gespeichert.\n\n**Teil A, Aufgabe 1 (3 von 3 Punkten):** Du hast aus dem silbernen, breiten Bruder richtig geschlossen, dass die Tauschstelle zwischen den beiden Genen liegen muss. Silber und breit lagen bei der Mutter auf verschiedenen Partnerchromosomen. Du hast auch begründet, warum ganze Chromosomen nur Gold mit breit oder Silber mit schmal liefern würden.\n\n**Teil A, Aufgabe 2 (3 von 3 Punkten):** Du hast die Punktmutation und das neue Allel W richtig benannt. Dein Vergleich bei gleicher Temperatur war passend. Die Breitenunterschiede stimmen: 0,5 mm bei kühler und 0,2 mm bei warmer Aufzucht.\n\n**Teil A, Aufgabe 3 (3 von 3 Punkten):** Du hast die Wirkung der Wärme als Modifikation eingeordnet, weil sich das Erbgut nicht ändert. Die Unterschiede 0,6 mm beim ursprünglichen Allel und 0,3 mm bei W sind richtig. Die stärkere Reaktion beim ursprünglichen Allel hast du damit belegt. Deine Prozentwerte waren eine schöne Ergänzung.\n\n**Teil B (3 von 3 Punkten):** Du hast gezeigt, dass 4,7 mm sowohl zu R mit Futter A als auch zum ursprünglichen Allel mit Futter B passt. Als sichernde Angabe hast du Futter A genannt.\n\nDie Musterlösung deckt sich mit deinen Antworten. Sie nennt keinen Gesichtspunkt, den du ausgelassen hättest.\n\nAls Nächstes steht das Ziel „Evolution durch Variabilität und Selektion erklären“ an. Dort verbindest du Mutation und Rekombination mit der Selektion. Es geht darum, wie sich die Häufigkeit erblicher Varianten in einer Population über Generationen verändert.\n\nPasst es dir, damit weiterzumachen, oder möchtest du vorher noch Fragen zur Prüfung stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "0271dd17-5e74-591a-9730-5872b942416f",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "0271dd17-5e74-591a-9730-5872b942416f",
+      "expectedStateVersion": 32,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "0271dd17-5e74-591a-9730-5872b942416f",
+      "savedMastery": 1,
+      "stateVersion": 33,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "72fac740-85c5-593f-9115-8a98d0106bf1",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "72fac740-85c5-593f-9115-8a98d0106bf1",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.6,
+    "learner": 13.1
+   }
+  },
+  {
+   "index": 62,
+   "conversation": 13,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Evolution durch Variabilität und Selektion erklären\n\nDein Plan ist aktuell nicht aktiv. Wir machen deshalb direkt mit dem Ziel weiter, an dem du gerade arbeitest.\n\n**Die Ausgangsfrage:** Auf dunklem Lavagestein leben helle und dunkle Mäuse derselben Art. Nach vielen Generationen sind dort die meisten Mäuse dunkel. Wie geht das, wenn jede Maus ihre Fellfarbe behält?\n\nWoher kommen die Unterschiede, und warum werden dunkle Mäuse mit der Zeit häufiger? Erkläre in eigenen Worten, was du schon weißt. Wenn du unsicher bist, sag es kurz. Dann erkläre ich es dir an einem Beispiel.\n\nWenn du lieber direkt üben willst, hier die Aufgabe **„Schnecken in der Brandung“**:\n\nBei einer erfundenen Meeresschnecke helfen ein breiter Fuß und besonders klebriger Schleim beim Festhalten am Fels. Beide Merkmale sind erblich. Im Modell tritt jedes Merkmal genau dann auf, wenn die Schnecke die entsprechende Genvariante trägt. Die Varianten betreffen verschiedene Gene. Bei einem Weibchen liegen beide Varianten auf demselben Chromosom. Auf dem Partnerchromosom liegt keine der beiden.\n\n1. Wie könnten die beiden Varianten ursprünglich entstanden sein? Erkläre, wie das Weibchen durch Rekombination nur die Variante für den breiten Fuß an ein Jungtier weitergeben kann.\n\n2. Einige Generationen später haben im Modell 30 junge Weibchen beide Merkmale und 30 keines davon. Aus der ersten Gruppe überleben 18 bis zur Fortpflanzung, aus der zweiten 12. Jedes überlebende Weibchen hat im Schnitt 4 Junge. Bei jedem der beiden Gene haben alle Jungen, deren Mutter die Variante trägt, dieselbe Chance, sie zu erben. Ob ein Junges eine der Varianten vom Vater erbt, hängt im Modell nicht von der Gruppe der Mutter ab. Wie könnte sich die Häufigkeit der beiden Varianten ändern, wenn die Bedingungen über Generationen gleich bleiben? Begründe mit den Zahlen.\n\n3. An einem anderen Fels überleben aus jeder Gruppe genauso viele Weibchen wie am ersten. Die überlebenden Weibchen ohne die Merkmale haben dort im Schnitt 3 Junge. Die Gruppe mit beiden Merkmalen hat insgesamt mindestens so viele Junge wie diese Gruppe, aber weniger als am ersten Fels. In welchem Bereich liegt dort die mittlere Jungenzahl pro überlebendem Weibchen mit beiden Merkmalen? Was gilt an der unteren Grenze für den Fortpflanzungserfolg der Gruppen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 33,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "72fac740-85c5-593f-9115-8a98d0106bf1",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "2ae2da43-73d5-578f-84f4-be0585a7d8f9"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "72fac740-85c5-593f-9115-8a98d0106bf1",
+      "expectedStateVersion": 33
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "72fac740-85c5-593f-9115-8a98d0106bf1",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.6
+   }
+  },
+  {
+   "index": 63,
+   "conversation": 13,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich glaube, die Unterschiede entstehen durch Mutationen und durch das Mischen der Gene bei der Fortpflanzung. Dunkle Mäuse fallen auf dem dunklen Gestein weniger auf und werden seltener gefressen, deshalb bekommen sie mehr Junge und die dunkle Fellfarbe wird häufiger. Ganz sicher bin ich bei der Erklärung nicht.",
+   "coach": [
+    "Deine Erklärung ist im Kern richtig, du kannst dir also ruhig sicherer sein.\n\n- **Variabilität:** Mutationen schaffen neue Genvarianten. Beim Mischen der Gene entstehen neue Kombinationen. Das passt.\n- **Selektion:** Dunkle Mäuse werden auf dem dunklen Gestein seltener gefressen. Das ist der Auslesefaktor.\n\nDrei Dinge fehlen noch, damit die Erklärung vollständig ist:\n\n1. **Der Weg über die Nachkommen:** Die einzelne Maus ändert ihre Farbe nicht. Wichtig ist, dass die Variante über Keimzellen vererbt wird. Außerdem zählt nicht nur das Gefressenwerden, sondern ob eine Maus bis zur Fortpflanzung überlebt und dann Junge hat.\n2. **Die Ebene der Population:** Was genau ändert sich über die Generationen? Nicht die einzelne Maus, sondern die Häufigkeit der Genvariante in der Population.\n3. **Der Beleg mit Zahlen:** Du schreibst, dunkle Mäuse bekommen mehr Junge. Das lässt sich mit Zahlen zeigen.\n\n**Aufgabe (Teil 2 der Schnecken-Aufgabe):** Bei den Meeresschnecken haben im Modell 30 junge Weibchen beide Merkmale (breiter Fuß und klebriger Schleim) und 30 keines davon. Aus der ersten Gruppe überleben 18 bis zur Fortpflanzung, aus der zweiten 12. Jedes überlebende Weibchen hat im Schnitt 4 Junge. Beide Merkmale sind erblich.\n\n- Wie viele Junge hat jede Gruppe insgesamt?\n- Wie könnte sich die Häufigkeit der beiden Varianten über die Generationen ändern, wenn die Bedingungen gleich bleiben? Begründe mit deinen Zahlen und sag, was sich in der Population verändert und was nicht.\n\nSchreib deine Antwort in eigenen Worten. Wenn du an einer Stelle hängst, sag Bescheid."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "72fac740-85c5-593f-9115-8a98d0106bf1",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.6,
+    "learner": 5.5
+   }
+  },
+  {
+   "index": 64,
+   "conversation": 13,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Rechenweg:\n- Gruppe mit beiden Merkmalen: 18 überlebende Weibchen × 4 Junge = 72 Junge.\n- Gruppe ohne die Merkmale: 12 überlebende Weibchen × 4 Junge = 48 Junge.\n- Zusammen sind das 120 Junge. Davon haben 72 eine Mutter mit beiden Varianten, also 72 : 120 = 60 %.\n\nZu Beginn waren es 30 von 60 Weibchen, also 50 %. Die Mütter mit den Varianten sind in der Elterngeneration also nur zur Hälfte vertreten, tragen aber 60 % zu den Jungen bei. Ihre Jungen haben alle dieselbe Chance, die Varianten zu erben. Der Vater spielt im Modell keine Rolle für den Unterschied. Deshalb wird der Anteil der Jungen, die eine der Varianten tragen, vermutlich größer. Beide Varianten, breiter Fuß und klebriger Schleim, werden in der Population also wahrscheinlich häufiger.\n\nDas liegt daran, dass von den Weibchen mit beiden Merkmalen 60 % überleben (18 von 30) und von den anderen nur 40 % (12 von 30). Es überleben also mehr Tiere mit den Merkmalen bis zur Fortpflanzung. Jedes überlebende Weibchen hat gleich viele Junge, daher ist der Unterschied allein die Überlebenschance. Bleiben die Bedingungen gleich, könnte das über viele Generationen so weitergehen und die Varianten würden immer häufiger.\n\nWas sich ändert: die Häufigkeit der Genvarianten in der Population. Was sich nicht ändert: die einzelne Schnecke. Sie behält ihren Fuß und ihren Schleim, und die Varianten werden über Keimzellen an die Jungen weitergegeben.\n\nIch bin mir nicht sicher, ob man sagen darf, dass die Varianten am Ende bei allen Schnecken vorkommen. Ich vermute, nicht unbedingt, weil nicht jedes Junge sie erbt.",
+   "coach": [
+    "Das ist sauber gerechnet und gut begründet. Deine Zahlen stimmen: 72 und 48 Junge, zusammen 120, also 60 % der Jungen von Müttern mit beiden Varianten, gegenüber 50 % der Mütter am Anfang. Du hast außerdem erkannt, dass hier allein die Überlebenschance (60 % gegen 40 %) den Unterschied macht. Auch die Ebene stimmt: Die Häufigkeit der Varianten ändert sich in der Population, die einzelne Schnecke nicht.\n\n**Deine Unsicherheit:** Du liegst richtig. Die Varianten müssen nicht bei allen Schnecken vorkommen. Nicht jedes Junge erbt sie, und die Gruppe ohne die Merkmale pflanzt sich weiter fort. „Wahrscheinlich häufiger“ ist die passende Formulierung. Der Anteil kann steigen, ohne 100 % zu erreichen.\n\nZwei Teile der Aufgabe sind noch offen:\n\n**Aufgabe A (Variabilität):** Beim Weibchen liegen beide Varianten auf *demselben* Chromosom, das Partnerchromosom trägt keine.\n- Wie könnten die beiden Varianten ursprünglich entstanden sein?\n- Wie kann dieses Weibchen trotzdem ein Junges bekommen, das *nur* die Variante für den breiten Fuß erhält, aber nicht die für den Schleim? Erkläre, was bei der Keimzellbildung passieren muss.\n\n**Aufgabe B (anderer Fels):** Dort überleben aus jeder Gruppe genauso viele Weibchen wie am ersten Fels, also 18 und 12. Die überlebenden Weibchen ohne die Merkmale haben im Schnitt 3 Junge. Die Gruppe mit beiden Merkmalen hat insgesamt *mindestens* so viele Junge wie diese Gruppe, aber *weniger* als am ersten Fels.\n- In welchem Bereich liegt die mittlere Jungenzahl pro überlebendem Weibchen mit beiden Merkmalen?\n- Was gilt an der unteren Grenze für den Fortpflanzungserfolg der beiden Gruppen? Begründe mit Zahlen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "72fac740-85c5-593f-9115-8a98d0106bf1",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.9,
+    "learner": 9.2
+   }
+  },
+  {
+   "index": 65,
+   "conversation": 13,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Rechenweg und Antworten:\n\n**Aufgabe A (Variabilität)**\n\nEntstehung: Die Varianten sind wahrscheinlich durch Mutationen entstanden. Bei einer Vorfahrin veränderte sich in einer Keimzelle zufällig ein Gen (z. B. für den breiten Fuß). In einer späteren Generation mutierte auf demselben Chromosom das zweite Gen (Schleim). Man kann es sich auch so vorstellen: Die beiden Varianten entstanden zuerst auf verschiedenen Tieren und kamen durch Rekombination auf ein Chromosom.\n\nNur die Fuß-Variante weitergeben: Bei der Keimzellbildung (Meiose) lagern sich die Partnerchromosomen aneinander. Zwischen den beiden Genorten kann ein Crossing-over stattfinden, bei dem Chromosomenstücke getauscht werden. Dann entsteht ein Chromosom, das die Fuß-Variante hat, aber am Schleim-Gen das Stück des Partnerchromosoms ohne Variante. Landet dieses Chromosom in der Keimzelle und wird die Keimzelle befruchtet, hat das Junge nur den breiten Fuß. Ohne Crossing-over würden die beiden Varianten immer zusammen vererbt.\n\n**Aufgabe B (anderer Fels)**\n\n- Erster Fels: 18 × 4 = 72 Junge von der Gruppe mit beiden Merkmalen.\n- Gruppe ohne Merkmale am anderen Fels: 12 × 3 = 36 Junge.\n- Gruppe mit beiden Merkmalen: 18 × x Junge, mit x als mittlere Jungenzahl.\n- Bedingung: 36 ≤ 18 · x < 72, also 2 ≤ x < 4.\n\nDie mittlere Jungenzahl liegt also bei mindestens 2 und unter 4 Jungen pro überlebendem Weibchen.\n\nUntere Grenze (x = 2): Dann hat die Gruppe 18 × 2 = 36 Junge, genauso viele wie die andere Gruppe. Pro Weibchen am Start sind das in beiden Gruppen 36 : 30 = 1,2 Junge. Der Fortpflanzungserfolg ist also gleich. Der Überlebensvorteil (60 % gegen 40 %) wird durch die geringere Jungenzahl genau ausgeglichen. Der Anteil der Mütter mit beiden Varianten bleibt bei 36 von 72 Jungen = 50 %, wie am Anfang. Die Häufigkeit der Varianten würde sich im Modell dann nicht durch Selektion ändern. Erst bei x > 2 haben die Weibchen mit beiden Merkmalen mehr Junge, und die Varianten würden häufiger.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Das Lernziel „Evolution durch Variabilität und Selektion erklären“ ist gemeistert und gespeichert.\n\n- **Variabilität:** Du hast erklärt, wie die Varianten durch Mutationen entstehen. Du hast auch erklärt, wie Crossing-over in der Meiose sie trennen kann, sodass ein Junges nur die Fuß-Variante erbt.\n- **Selektion:** Du hast mit 72 und 48 Jungen gezeigt, dass die Überlebenschance (60 % gegen 40 %) die Häufigkeit der Varianten über Generationen verschieben kann. Du hast dabei richtig zwischen der Population und der einzelnen Schnecke unterschieden. Deine Vermutung, dass die Varianten nicht bei allen Schnecken vorkommen müssen, stimmt.\n- **Grenzfall:** Die Bedingung 2 ≤ x < 4 stimmt. Bei x = 2 gleichen sich Überlebensvorteil und geringere Jungenzahl genau aus. Der Fortpflanzungserfolg ist dann in beiden Gruppen gleich (36 Junge, also 1,2 pro Weibchen am Start).\n\nAls Nächstes steht das Ziel **„Individuelle Anpassung und erbliche Angepasstheit unterscheiden“** an. Dabei geht es darum, Training im Lauf eines Lebens von Angepasstheit über Generationen abzugrenzen. Passt das für dich, oder möchtest du vorher noch Fragen zu Evolution und Selektion klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "72fac740-85c5-593f-9115-8a98d0106bf1",
+      "expectedStateVersion": 33
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "72fac740-85c5-593f-9115-8a98d0106bf1",
+      "savedMastery": 1,
+      "stateVersion": 34,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "eda5b810-d9d3-5319-9c4f-5b48715b26f2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "eda5b810-d9d3-5319-9c4f-5b48715b26f2",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.8,
+    "learner": 12.2
+   }
+  },
+  {
+   "index": 66,
+   "conversation": 13,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, bis zum nächsten Mal. Das Ziel „Evolution durch Variabilität und Selektion erklären“ ist gespeichert. Wenn du weitermachst, starte auf skillpilot.com einfach wieder über „Lernen starten“."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "eda5b810-d9d3-5319-9c4f-5b48715b26f2",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.3
+   }
+  },
+  {
+   "index": 67,
+   "conversation": 14,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Individuelle Anpassung und erbliche Angepasstheit unterscheiden\n\nWir starten mit einer Frage aus dem Alltag. Ein Junge trainiert ein paar Monate lang und hat danach kräftigere Oberarme. Könnten seine Kinder mit genau diesen antrainierten Muskeln zur Welt kommen?\n\nSag mir kurz, was du vermutest und warum. Falls dir das Thema noch neu ist, sag Bescheid. Dann erkläre ich es dir mit einem Beispiel.\n\nHast du dieses Ziel schon einmal bearbeitet? Dann sag mir in einem Satz, was du dabei schon gelöst hast. So kann ich dir eine passende neue Aufgabe geben."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 34,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "eda5b810-d9d3-5319-9c4f-5b48715b26f2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "2ae2da43-73d5-578f-84f4-be0585a7d8f9"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "eda5b810-d9d3-5319-9c4f-5b48715b26f2",
+      "expectedStateVersion": 34
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "eda5b810-d9d3-5319-9c4f-5b48715b26f2",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.2
+   }
+  },
+  {
+   "index": 68,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, nein. Die kräftigen Muskeln hat er sich durch das Training erworben, das ist nur eine Anpassung seines Körpers. Sie stehen nicht in den Erbanlagen, deshalb werden sie nicht an die Kinder weitergegeben. Seine Kinder müssten selbst trainieren, um solche Muskeln zu bekommen.\n\nDieses Ziel habe ich noch nicht bearbeitet.",
+   "coach": [
+    "Genau, das stimmt. Die Muskeln sind eine Modifikation: Sie entstehen im Leben eines Einzelnen, weil er sie belastet. In den Keimzellen entsteht dadurch keine \"Bauanleitung\" für die neue Muskelmasse. Seine Kinder müssen selbst trainieren.\n\nJetzt kommt die Aufgabe mit den Fischen. Du sollst dabei die zweite Seite dazunehmen, nämlich die erbliche Angepasstheit über Generationen.\n\n**Ein sicherer Platz im Bach**\n\nJunge Fische einer erfundenen Art lernen in starker Strömung, hinter einem Stein zu ruhen. Auch ihre Nachkommen suchen dort Schutz, sobald sie einige Tage in der Strömung verbracht haben. Bei früheren Beobachtungen schwammen viele unerfahrene Jungfische zunächst am Stein vorbei. Ob ihre Eltern geübt waren, wurde dabei nicht erfasst.\n\nIn derselben Population haben manche Fische erblich bedingt größere Brustflossen. Das sind die Flossen seitlich hinter dem Kopf. Damit halten sie sich in der Strömung besser am Platz. Sie hinterlassen mehr Junge. Über viele Generationen steigt der Anteil der Fische mit großen Brustflossen.\n\n1. Was verändert sich im Leben eines Fisches, und was verändert sich über Generationen? Begründe, woran du hier eine erbliche Angepasstheit erkennst.\n2. Du möchtest prüfen, ob schon unerfahrene Junge von geübten Eltern den Stein häufiger nutzen als Junge von ungeübten Eltern. Welche Gruppen vergleichst du, und unter welchen Bedingungen? Was würde ein Unterschied belegen, und was bliebe offen?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "eda5b810-d9d3-5319-9c4f-5b48715b26f2",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.9,
+    "learner": 3.3
+   }
+  },
+  {
+   "index": 69,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Im Leben eines Fisches und über Generationen**\n\nIm Leben eines Fisches verändert sich sein Verhalten: Er lernt in der Strömung, hinter dem Stein zu ruhen. Das ist eine individuelle Anpassung, eine Modifikation durch Erfahrung. Sie betrifft nur diesen einen Fisch.\n\nÜber die Generationen verändert sich die Zusammensetzung der Population: Der Anteil der Fische mit großen Brustflossen steigt.\n\nDie erbliche Angepasstheit erkenne ich daran, dass die großen Brustflossen erblich bedingt sind. Die Fische halten sich damit besser am Platz, hinterlassen mehr Junge und geben die Erbanlage weiter. Deshalb wird sie über Generationen häufiger. Beim Stein-Verhalten steht nur, dass es durch Erfahrung entsteht. Ob es erblich ist, wissen wir nicht.\n\n**2. Der Versuch**\n\nIch vergleiche zwei Gruppen von Jungfischen:\n- Gruppe A: Junge von geübten Eltern, also Eltern, die den Stein schon nutzen.\n- Gruppe B: Junge von ungeübten Eltern, die noch nie in Strömung waren.\n\nDie Bedingungen müssen gleich sein:\n- Die Jungfische haben noch keine Strömungserfahrung. Sie wachsen zum Beispiel in ruhigem Wasser auf, getrennt von den Eltern, damit sie nichts abgucken können.\n- Gleiches Alter, gleiche Größe, gleiche Fütterung und gleiche Temperatur.\n- Gleiche Strömungsstärke, gleicher Stein, gleiche Beobachtungsdauer.\n- Es gibt viele Fische pro Gruppe. Ich zähle, wie viele jeweils am Stein ruhen.\n- Wenn möglich, notiert jemand die Ergebnisse, der nicht weiß, welche Gruppe welche ist.\n\nEin deutlicher Unterschied, bei dem Gruppe A den Stein häufiger nutzt, würde zeigen, dass die Eltern etwas weitergeben, das das Verhalten beeinflusst. Die Jungfische hatten ja keine eigene Erfahrung.\n\nOffen bliebe:\n- Was genau weitergegeben wird. Es könnte eine Erbanlage sein, aber auch etwas anderes, zum Beispiel etwas, das die Mutter in die Eier mitgibt.\n- Ob die Eltern wirklich durch das Üben anders sind, oder ob Eltern, die gut üben, schon vorher andere Erbanlagen hatten. Dann wäre das Üben nicht die Ursache.\n\nGäbe es keinen Unterschied, würde das dafür sprechen, dass das Üben nicht vererbt wird. Das Verhalten müsste dann jeder Fisch selbst lernen.",
+   "coach": [
+    "Das Ziel „Individuelle Anpassung und erbliche Angepasstheit unterscheiden“ ist gemeistert und gespeichert. Das hast du in der Aufgabe gezeigt:\n\n- **Lernen und Vererbung getrennt:** Das Stein-Verhalten entsteht durch Erfahrung im Leben eines einzelnen Fisches. Dass es vererbt wird, ist damit nicht belegt.\n- **Angepasstheit erklärt:** Die großen Brustflossen sind erblich. Sie bringen einen Vorteil in der Strömung, die Fische hinterlassen mehr Junge, und ihr Anteil steigt über Generationen.\n- **Sauberer Versuchsaufbau:** Du vergleichst unerfahrene Junge von geübten und von ungeübten Eltern unter gleichen Bedingungen, und das mit vielen Tieren pro Gruppe.\n- **Grenze des Schlusses benannt:** Auch bei einem Unterschied bliebe offen, was genau weitergegeben wird. Es könnte etwas aus den Eiern sein, und die Eltern könnten sich schon vorher genetisch unterschieden haben.\n\nAls Nächstes steht im Lernpfad die Prüfung „Wann fiel die Mulde trocken?“. Das ist eine schriftliche Prüfung mit mehreren Teilaufgaben zu Mutation, Rekombination, Auslese und Modifikation. Du bearbeitest sie allein und gibst sie einmal komplett ab.\n\nMöchtest du damit weitermachen, oder hast du vorher noch Fragen zum Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "eda5b810-d9d3-5319-9c4f-5b48715b26f2",
+      "expectedStateVersion": 34
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "eda5b810-d9d3-5319-9c4f-5b48715b26f2",
+      "savedMastery": 1,
+      "stateVersion": 35,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "20a893d4-36e3-52d2-ab7f-23fa13a08f15",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "20a893d4-36e3-52d2-ab7f-23fa13a08f15",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.9,
+    "learner": 8.2
+   }
+  },
+  {
+   "index": 70,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dann starten wir die Prüfung **„Wann fiel die Mulde trocken?“**. Du kannst höchstens **12 Punkte** erreichen. Bearbeite alles allein und gib am Ende **eine vollständige Abgabe** ab. Vorher kommentiere ich keine Teile und gebe keine Hinweise.\n\n---\n\nIn einer Mulde keimen nach dem ersten Regen alle Pflanzen einer erfundenen Art gleichzeitig. Im Modell sterben sie am Ende des letzten feuchten Tages. Nur bis dahin ausgereifte Samen können im nächsten Jahr keimen. Alle Pflanzen können andere Pflanzen befruchten, auch wenn ihre eigenen Samen später nicht ausreifen. Die Varianten beeinflussen diesen Beitrag im Modell nicht. Vergleiche hier den Erfolg als Mutterpflanzen. Jede Mutterpflanze, die bis zur Samenreife überlebt, bildet gleich viele keimfähige Samen.\n\n**A · Ein kurzer Sommer.** Die Tabelle zeigt, an welchem Tag nach der Keimung die Samen reifen. X und Y sind erbliche Varianten verschiedener Gene auf unterschiedlichen Chromosomenpaaren. Anfangs kommt X nur in einer Familie vor und Y nur in einer anderen. Pflanzen aus beiden Familien können sich miteinander fortpflanzen.\n\n| Varianten in der Pflanze | weder X noch Y | nur X | nur Y | X und Y |\n| --- | --- | --- | --- | --- |\n| Tag der Samenreife | 59 | 53 | 50 | 44 |\n\n1. Wie kann erstmals eine Pflanze entstehen, deren Samen schon am frühesten Tag der Tabelle reifen? Erkläre mit Mutation und Rekombination, woher X und Y stammen und wie sie zusammenkommen. Zeige an den Tageszahlen, wie sich die kleinen Unterschiede ergänzen.\n2. Inzwischen kommen alle Gruppen vor. Früher blieb der Boden bis zum Ende von Tag 54 feucht. Seit vielen Jahren endet die feuchte Zeit schon mit Tag 46. Erkläre, wie die sehr frühe Samenreife durch Auslese zu einer verbreiteten Angepasstheit werden kann. Vergleiche dazu, welche Gruppen früher und heute bis zur Samenreife überleben.\n3. In einer Nachbarmulde gelten dieselben Regeln. Dort reiften im letzten Jahr bei Pflanzen mit Y allein Samen, bei Pflanzen mit X allein keine. Welche Tage nach der Keimung kommen als letzter feuchter Tag infrage? Begründe beide Grenzen. Welche Grenze folgt aus reifen Samen von Pflanzen mit beiden Varianten? Ändert sie den Zeitraum?\n\n**B · Blätter in der Mittagshitze.** In einem anderen Tal rollen sich die Blätter derselben Art bei Wassermangel ein. Nach Regen öffnen sie sich wieder. Bei den Jungpflanzen sind die Blätter zunächst offen. Manche Pflanzen haben außerdem erblich bedingt dicht behaarte Blätter. Die Haare verringern den Wasserverlust. Dadurch hinterlassen diese Pflanzen in trockenen Jahren mehr Nachkommen. Über viele Generationen nimmt ihr Anteil zu.\n\nIn einem erfundenen Feldbericht heißt es: „Das Einrollen zeigt, wie die einzelne Pflanze auf Trockenheit reagiert. Weil sich das in jeder Generation wiederholt, wird die eingerollte Form genauso vererbt wie die dichte Behaarung.“\n\n4. Was trifft zu? Berichtige den Schluss im Vergleich mit der Behaarung. Beziehe den Beobachtungszeitraum und den Vorteil der Haare ein.\n\n---\n\nSchick mir deine Antworten, wenn du fertig bist. Wenn du nur einen Teil schickst, frage ich nach, ob noch mehr kommt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "20a893d4-36e3-52d2-ab7f-23fa13a08f15",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.9,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 71,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Abgabe zur Prüfung „Wann fiel die Mulde trocken?“**\n\n**A1 Erstmals Samenreife an Tag 44**\n\nWoher X und Y stammen: X und Y sind durch Mutationen entstanden. Das sind zufällige Veränderungen der Erbanlage. Sie geschahen unabhängig voneinander in zwei verschiedenen Familien, in verschiedenen Genen auf verschiedenen Chromosomenpaaren.\n\nWie sie zusammenkommen: Pflanzen aus beiden Familien können sich miteinander fortpflanzen. Bei der Bildung der Keimzellen werden die Chromosomenpaare neu verteilt. Weil X und Y auf verschiedenen Paaren liegen, werden sie unabhängig voneinander verteilt. Eine Keimzelle der X-Familie mit X und eine Keimzelle der Y-Familie mit Y können bei der Befruchtung zusammentreffen. Die Nachkommen können dann X und Y gleichzeitig haben. Das ist Rekombination. Sie macht aus zwei getrennten Varianten eine neue Kombination.\n\nTageszahlen:\n- Ohne X und Y reifen die Samen an Tag 59.\n- X allein verkürzt um 59 − 53 = 6 Tage.\n- Y allein verkürzt um 59 − 50 = 9 Tage.\n- Beide zusammen: 59 − 6 − 9 = 44. Das passt zur Tabelle.\n\nDie kleinen Unterschiede ergänzen sich also. Keine Variante allein erreicht Tag 44, erst beide zusammen.\n\n**A2 Auslese**\n\nFrüher (Feuchtigkeit bis Ende Tag 54):\n- Weder X noch Y reift an Tag 59, also zu spät.\n- Nur X reift an Tag 53, also rechtzeitig.\n- Nur Y reift an Tag 50, also rechtzeitig.\n- X und Y reift an Tag 44, also rechtzeitig.\n\nEs überlebten also drei Gruppen bis zur Samenreife, nur die Gruppe ohne X und Y nicht. Der Vorteil von XY war klein.\n\nHeute (Feuchtigkeit bis Ende Tag 46):\n- 59, 53 und 50 sind alle zu spät.\n- Nur X und Y reift mit Tag 44 rechtzeitig.\n\nNur noch Pflanzen mit beiden Varianten bilden als Mutterpflanzen Samen. Die Samen sind keimfähig und tragen die Erbanlagen der Mutter. Dadurch sind X und Y in der nächsten Generation häufiger. Das wiederholt sich jedes Jahr, und der Anteil von X und Y steigt über viele Generationen. So wird die sehr frühe Samenreife zur verbreiteten Angepasstheit. Die Umwelt (das frühe Trockenfallen) übt die Auslese aus. Die Varianten entstehen nicht, weil sie gebraucht werden.\n\n**A3 Nachbarmulde**\n\n- Y allein reifte (Tag 50). Der letzte feuchte Tag war also mindestens Tag 50.\n- X allein reifte nicht (Tag 53 wäre nötig). Der letzte feuchte Tag lag also vor Tag 53, also höchstens Tag 52.\n\nInfrage kommen die Tage 50, 51 und 52.\n\nReife Samen bei X und Y (Tag 44) ergeben die Grenze, dass der letzte feuchte Tag mindestens Tag 44 war. Das ist schwächer als die Grenze „mindestens Tag 50“ und ändert den Zeitraum nicht.\n\n**B4 Feldbericht**\n\nDer Schluss ist falsch. Das Einrollen ist eine Modifikation, also eine individuelle Anpassung. Jede Pflanze reagiert im Lauf ihres Lebens auf Wassermangel. Es ist umkehrbar, denn nach Regen öffnen sich die Blätter wieder. Junge Pflanzen haben zuerst offene Blätter. Die eingerollte Form ist also nicht von Geburt an da. Dass man sie in jeder Generation sieht, liegt nur daran, dass jede Generation wieder Trockenheit erlebt und neu reagiert. Das beweist keine Vererbung der eingerollten Form. Vererbt sein könnte höchstens die Fähigkeit zu reagieren, aber das steht nicht im Bericht.\n\nDie dichte Behaarung ist dagegen erblich bedingt. Manche Pflanzen haben sie, andere nicht. Die Haare verringern den Wasserverlust, daher hinterlassen diese Pflanzen in trockenen Jahren mehr Nachkommen. Über viele Generationen nimmt ihr Anteil zu. Das ist eine erbliche Angepasstheit, und sie zeigt sich im langen Beobachtungszeitraum an der Veränderung der Population. Das Einrollen sieht man dagegen an einer einzelnen Pflanze innerhalb weniger Stunden oder Tage.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung **„Wann fiel die Mulde trocken?“** mit **12 von 12 Punkten** bestanden. Das Ergebnis ist gespeichert.\n\n**Bewertung der Teile**\n- **A1 (3 von 3):** Du hast X und Y als unabhängige Mutationen erklärt. Zusammengekommen sind sie durch Rekombination, also durch die neue Verteilung der Chromosomenpaare und die Befruchtung. Die Rechnung stimmt: 59 − 6 − 9 = 44.\n- **A2 (3 von 3):** Früher reichte die Zeit für drei Gruppen, nämlich X allein, Y allein und X mit Y. Heute überlebt nur noch die Gruppe mit beiden Varianten bis zur Samenreife. Deshalb steigt ihr Anteil über die Generationen. Du hast außerdem betont, dass die Umwelt auswählt und die Varianten nicht deshalb entstehen, weil sie gebraucht werden.\n- **A3 (3 von 3):** Der letzte feuchte Tag liegt zwischen Tag 50 und Tag 52. Du hast beide Grenzen begründet. Die Grenze aus X und Y (mindestens Tag 44) hast du richtig als schwächer eingeordnet.\n- **B (3 von 3):** Das Einrollen ist eine umkehrbare Modifikation einzelner Pflanzen. Die Behaarung ist erblich und wird über Generationen häufiger, weil sie den Wasserverlust verringert. Dein Hinweis, dass höchstens die Fähigkeit zur Reaktion vererbt sein könnte, passt zur Musterlösung. Dort heißt es, dass die Fähigkeit erblich sein kann, die erworbene Blattform aber nicht.\n\nDas nächste Thema ist **„Arten anhand körperlicher Merkmale hierarchisch einordnen“**. Dabei ordnest du Arten mit Hilfe ihrer Merkmale in Gruppen ein, die ineinanderliegen.\n\nMöchtest du direkt weitermachen, oder hast du vorher noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "20a893d4-36e3-52d2-ab7f-23fa13a08f15"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "20a893d4-36e3-52d2-ab7f-23fa13a08f15",
+      "expectedStateVersion": 35,
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "20a893d4-36e3-52d2-ab7f-23fa13a08f15",
+      "savedMastery": 1,
+      "stateVersion": 36,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2ae2da43-73d5-578f-84f4-be0585a7d8f9",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2ae2da43-73d5-578f-84f4-be0585a7d8f9",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.3,
+    "learner": 22.8
+   }
+  }
+ ]
+}

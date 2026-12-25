@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+  "exercises": [
+    {
+      "goalId": "4cc92913-386c-5909-9d43-bb30f706ed24",
+      "de": {
+        "title": "Die ersten Samen sind alle rund",
+        "prompt": "Bei Erbsen ist rund dominant über runzlig. Eine mischerbige Pflanze wird mit einer reinerbigen Pflanze gekreuzt, die zwei Allele für runzlig trägt. Die Befruchtungen sind unabhängig. In den Beispieldaten sind die ersten fünf Samen rund. Von insgesamt $180$ Samen sind am Ende $94$ rund.\n\nWelche Anteile erwartest du bei dieser Kreuzung? Vergleiche die erwarteten und gezählten Anzahlen für die ganze Ernte.\n\nWie groß war vor der ersten Befruchtung die Chance, dass die ersten fünf Samen rund werden? Wie groß war nach diesen fünf Befruchtungen die Chance auf einen runzligen sechsten Samen? Erkläre den Unterschied zwischen diesen beiden Chancen.",
+        "hint": "Überlege, welcher Elternteil verschiedene Allele weitergeben kann. Unterscheide eine ganze Folge von einem einzelnen Ereignis.",
+        "solution": "Von der mischerbigen Pflanze kommt mit gleicher Chance das Allel für rund oder für runzlig. Die andere gibt immer das Allel für runzlig weiter. Ich erwarte je die Hälfte, also $180/2=90$ runde und ebenso viele runzlige Samen. Gezählt wurden $94$ runde und $180-94=86$ runzlige. Beide Anzahlen weichen um vier vom Mittel ab.\n\nFür die ganze Folge muss fünfmal hintereinander das Allel für rund von der mischerbigen Pflanze kommen. Die Chance war $(1/2)^5=1/32$. Beim nächsten Samen kommt es nur auf eine neue Befruchtung an. Trotz der ersten fünf runden Samen war die Chance für runzlig immer noch $1/2$. Es gibt keine feste Reihenfolge.",
+        "evidenceCriteria": [
+          "Die erwarteten Anteile aus den Allelen der Eltern ableiten.",
+          "Für die gesamte Ernte beide gezählten Anzahlen mit den erwarteten vergleichen.",
+          "Die Chancen für die Folge und den nächsten Samen mit der Unabhängigkeit der Befruchtungen erklären."
+        ]
+      },
+      "en": {
+        "title": "The first seeds are all round",
+        "prompt": "In peas, round is dominant over wrinkled. A heterozygous plant is crossed with a true-breeding plant carrying two copies of the allele for wrinkled seeds. Fertilisation events are independent. In the sample data the first five seeds are round. By the end, $94$ of the $180$ seeds are round in total.\n\nWhat proportions do you expect from this cross? Compare the expected and observed counts for the whole harvest.\n\nBefore the first fertilisation, how likely was it that the first five seeds would be round? After those five fertilisations, what was the chance of a wrinkled sixth seed? Explain the difference between these two probabilities.",
+        "hint": "Consider which parent can pass on different alleles. Distinguish a whole sequence from a single event.",
+        "solution": "The heterozygous plant is equally likely to pass on the allele for round or for wrinkled seeds. The other always passes on the allele for wrinkled seeds. I expect half of each, so $180/2=90$ round seeds and just as many wrinkled ones. The counts were $94$ round and $180-94=86$ wrinkled. Both counts differ from the mean by four.\n\nFor the whole sequence the heterozygous plant has to pass on the allele for round seeds five times in a row. The chance was $(1/2)^5=1/32$. For the next seed only one new fertilisation matters. Despite the first five round seeds the chance of a wrinkled one was still $1/2$. There is no fixed order.",
+        "evidenceCriteria": [
+          "Derive the expected proportions from the parental alleles.",
+          "Compare both observed counts with expectations for the whole harvest.",
+          "Explain the probabilities for the sequence and the next seed using the independence of fertilisation events."
+        ]
+      }
+    },
+    {
+      "goalId": "d42c8cf0-9225-5f05-816a-914fc3caa116",
+      "de": {
+        "title": "Zwei Sorten aus dem Schulgarten",
+        "prompt": "Eine Erbsenpflanze aus einem gelben, runden Samen hat den Genotyp $\\mathrm{AaBb}$. Sie wird mit einer Pflanze aus einem grünen, runzligen Samen ($\\mathrm{aabb}$) gekreuzt. Gelb ($\\mathrm{A}$) und rund ($\\mathrm{B}$) sind dominant. Die beiden Gene werden unabhängig vererbt.\n\nWelche Genotypen und Phänotypen erwartest du bei den neuen Samen, wenn du zunächst nur die Farbe betrachtest? Gib die Anteile an.\n\nLeite nun aus den Keimzellen die Verteilung der Genotypen und Phänotypen für beide Merkmale ab. Warum lässt sich hier an jedem Samen ablesen, welche Allele die mischerbige Pflanze weitergegeben hat?",
+        "hint": "Schreibe zuerst auf, was die Pflanze aus dem grünen, runzligen Samen zu jeder Befruchtung beiträgt.",
+        "solution": "Für die Farbe gilt $\\mathrm{Aa}\\times\\mathrm{aa}$. Die erste Pflanze gibt mit gleicher Chance $\\mathrm{A}$ oder $\\mathrm{a}$ weiter, die zweite immer $\\mathrm{a}$. Ich erwarte zur Hälfte $\\mathrm{Aa}$, also gelb, und zur Hälfte $\\mathrm{aa}$, also grün.\n\nVon der ersten Pflanze kommen $\\mathrm{AB}$, $\\mathrm{Ab}$, $\\mathrm{aB}$ und $\\mathrm{ab}$ mit je $1/4$ Wahrscheinlichkeit. Von der zweiten kommt immer $\\mathrm{ab}$. Deshalb erwarte ich vier gleich häufige Gruppen.\n\n| Genotyp | Phänotyp | Anteil |\n| --- | --- | --- |\n| $\\mathrm{AaBb}$ | gelb und rund | $1/4$ |\n| $\\mathrm{Aabb}$ | gelb und runzlig | $1/4$ |\n| $\\mathrm{aaBb}$ | grün und rund | $1/4$ |\n| $\\mathrm{aabb}$ | grün und runzlig | $1/4$ |\n\nDie zweite Pflanze gibt nur rezessive Allele weiter. Jedes sichtbare dominante Merkmal muss daher auf ein Allel der ersten Pflanze zurückgehen. Fehlt es, kam auch von ihr das rezessive Allel.",
+        "evidenceCriteria": [
+          "Genotypen und Farben mit ihren Anteilen für die Kreuzung mit einem Merkmal vorhersagen.",
+          "Aus den Keimzellen die Genotypen und sichtbaren Kombinationen mit ihren Anteilen für beide Merkmale ableiten.",
+          "Die eindeutige Zuordnung zum Beitrag der ersten Pflanze mit den rezessiven Allelen der zweiten erklären."
+        ]
+      },
+      "en": {
+        "title": "Two varieties from the school garden",
+        "prompt": "A pea plant grown from a yellow, round seed has the genotype $\\mathrm{AaBb}$. It is crossed with a plant from a green, wrinkled seed ($\\mathrm{aabb}$). Yellow ($\\mathrm{A}$) and round ($\\mathrm{B}$) are dominant. The two genes are inherited independently.\n\nWhich genotypes and phenotypes do you expect in the new seeds if you consider colour alone first? Give the proportions.\n\nNow use the gametes to derive the distribution of genotypes and phenotypes for both traits. Why can you tell from each seed which alleles the heterozygous plant passed on?",
+        "hint": "First write down what the plant from the green, wrinkled seed contributes to every fertilisation.",
+        "solution": "For colour the cross is $\\mathrm{Aa}\\times\\mathrm{aa}$. The first plant is equally likely to pass on $\\mathrm{A}$ or $\\mathrm{a}$, the second always passes on $\\mathrm{a}$. I expect half $\\mathrm{Aa}$, so yellow, and half $\\mathrm{aa}$, so green.\n\nThe first plant contributes $\\mathrm{AB}$, $\\mathrm{Ab}$, $\\mathrm{aB}$ and $\\mathrm{ab}$ with a probability of $1/4$ each. The second always contributes $\\mathrm{ab}$. So I expect four equally frequent groups.\n\n| Genotype | Phenotype | Proportion |\n| --- | --- | --- |\n| $\\mathrm{AaBb}$ | yellow and round | $1/4$ |\n| $\\mathrm{Aabb}$ | yellow and wrinkled | $1/4$ |\n| $\\mathrm{aaBb}$ | green and round | $1/4$ |\n| $\\mathrm{aabb}$ | green and wrinkled | $1/4$ |\n\nThe second plant passes on only recessive alleles. Any visible dominant trait must therefore come from an allele of the first plant. If the trait is absent, the first plant also supplied the recessive allele.",
+        "evidenceCriteria": [
+          "Predict genotypes and colours with their proportions for the single-trait cross.",
+          "Derive genotypes and visible combinations with their proportions for both traits from the gametes.",
+          "Explain why the recessive alleles from the second plant reveal the contribution of the first."
+        ]
+      }
+    },
+    {
+      "goalId": "ab489050-c165-5901-b420-bfeb33511eb5",
+      "de": {
+        "title": "Was zwei Gene miteinander zu tun haben",
+        "prompt": "In einem erfundenen Käfermodell untersucht eine Gruppe die Gene für die Farbe der Flügeldecken und die Länge der Fühler. Sie nimmt an, dass sich die Allele beider Gene unabhängig verteilen. Bei einem für beide Gene mischerbigen Käfer erwartet sie deshalb vier gleich häufige Keimzelltypen. Hier sind Beispieldaten.\n\n| Keimzellen | $\\mathrm{KL}$ | $\\mathrm{Kl}$ | $\\mathrm{kL}$ | $\\mathrm{kl}$ |\n| --- | --- | --- | --- | --- |\n| Anzahl | $188$ | $14$ | $18$ | $180$ |\n\nVergleiche die vier Zahlen mit der Vorhersage. Wie häufig kommt jedes Allel vor, wenn du die Gene getrennt betrachtest?\n\nSpäter zeigt sich, dass die beiden Gene nahe beieinander auf demselben Chromosom liegen. Auf einem Chromosom sitzen $\\mathrm{K}$ und $\\mathrm{L}$ zusammen, auf seinem Partner $\\mathrm{k}$ und $\\mathrm{l}$. Nur selten tauschen die Chromosomen zwischen diesen Stellen Stücke aus. Wie erklärt der neue Befund die häufigen und die seltenen Kombinationen? Begründe, welche Annahme du jetzt einschränken würdest und welche Aussage zur Trennung der Allele eines Gens weiterhin passt.",
+        "hint": "Für die Häufigkeit von $\\mathrm{K}$ zählen alle Keimzellen mit diesem Allel, unabhängig vom zweiten Buchstaben.",
+        "solution": "Insgesamt sind es $188+14+18+180=400$ Keimzellen. Bei unabhängiger Verteilung erwarte ich im Mittel $400/4=100$ je Typ. Zwei Typen sind viel häufiger, zwei viel seltener. Einzeln komme ich auf $\\mathrm{K}$ in $188+14=202$, $\\mathrm{k}$ in $18+180=198$, $\\mathrm{L}$ in $188+18=206$ und $\\mathrm{l}$ in $14+180=194$ Keimzellen.\n\nFür jedes Gen passt das gut zur Trennung der Allele. Jedes Allel steckt in etwa der Hälfte der Keimzellen. Die beiden Gene werden aber offenbar nicht unabhängig verteilt. Meist gelangen die Nachbarn auf einem Chromosom gemeinsam in eine Keimzelle. So erklären sich die vielen $\\mathrm{KL}$ und $\\mathrm{kl}$. Durch den seltenen Austausch entstehen auch $\\mathrm{Kl}$ und $\\mathrm{kL}$. Der neue Befund erklärt, warum man die Regel der unabhängigen Verteilung nicht auf beliebige Genpaare übertragen kann.",
+        "evidenceCriteria": [
+          "Erwartete und gezählte Häufigkeiten der vier Kombinationen vergleichen.",
+          "Die Einschränkung der unabhängigen Verteilung mit der Lage der Gene und dem seltenen Austausch erklären.",
+          "An den Häufigkeiten einzelner Allele zeigen, welche Aussage zur Trennung weiterhin passt."
+        ]
+      },
+      "en": {
+        "title": "What two genes have in common",
+        "prompt": "In a fictional beetle model a group studies the genes for wing case colour and antenna length. It assumes that the alleles of the two genes assort independently. For a beetle heterozygous for both genes the group therefore expects four equally frequent types of gamete. Here are sample data.\n\n| Gametes | $\\mathrm{KL}$ | $\\mathrm{Kl}$ | $\\mathrm{kL}$ | $\\mathrm{kl}$ |\n| --- | --- | --- | --- | --- |\n| Count | $188$ | $14$ | $18$ | $180$ |\n\nCompare the four counts with the prediction. How often does each allele occur when you consider the genes separately?\n\nLater the group finds that the two genes lie close together on the same chromosome. One chromosome carries $\\mathrm{K}$ and $\\mathrm{L}$ together, its partner carries $\\mathrm{k}$ and $\\mathrm{l}$. The chromosomes rarely exchange segments between these positions. How does the new finding explain the common and rare combinations? Explain which assumption you would now limit and which statement about the separation of alleles of one gene still fits.",
+        "hint": "To count $\\mathrm{K}$ include every gamete with this allele, regardless of the second letter.",
+        "solution": "There are $188+14+18+180=400$ gametes. With independent assortment I expect an average of $400/4=100$ of each type. Two types are much more common and two much rarer. Separately I count $\\mathrm{K}$ in $188+14=202$, $\\mathrm{k}$ in $18+180=198$, $\\mathrm{L}$ in $188+18=206$ and $\\mathrm{l}$ in $14+180=194$ gametes.\n\nFor each gene this fits separation of the alleles well, with each allele in about half the gametes. But the two genes do not appear to assort independently. Neighbours on the same chromosome usually enter a gamete together. This explains the many $\\mathrm{KL}$ and $\\mathrm{kl}$ gametes. The rare exchanges also produce $\\mathrm{Kl}$ and $\\mathrm{kL}$. The new finding explains why the rule of independent assortment cannot be applied to every pair of genes.",
+        "evidenceCriteria": [
+          "Compare expected and observed frequencies of the four combinations.",
+          "Explain why gene positions and rare exchanges limit independent assortment.",
+          "Use individual allele frequencies to show which statement about separation still fits."
+        ]
+      }
+    }
+  ]
+}

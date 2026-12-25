@@ -1,0 +1,944 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "79613b64-1150-52a5-b694-aecaafaf6287",
+ "label": "planning-a-starch-digestion-experiment",
+ "title": "Einen Versuch zum Stärkeabbau planen",
+ "taskId": "e7d9c366-e9e8-5aa6-82c8-54b1aa633482",
+ "contentSha256": "sha256:6bf84c44de2c634cff5450c6e6eea92b33799227e8ccd11a315e09e0902c22be",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "feedback planning-a-starch-digestion-experiment: passed after 2 evaluation reads",
+  "feedback planning-a-starch-digestion-experiment: 19.5 of 20 points",
+  "connector: turn 80: the coach mistyped the name of render_skillpilot_goal_visualization; the host refused the call, and the coach repeated it correctly in the same turn",
+  "turn 80: working note in German before render_skillpilot_goal_visualization: \"Falscher Toolname von mir; ich rufe das Tool mit dem richtigen Namen auf.\""
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendBuild": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:15e3459916368c64d1e25750062964af8611c09162eaf5c029b08107786c3c97"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "e1",
+  "focus": "E1 · Einführungsphase",
+  "blocks": 11,
+  "sequence": [
+   "what-a-single-cell-can-do",
+   "traces-of-bacteria-inside-cells",
+   "models-of-the-cell-membrane",
+   "water-and-salts-entering-a-root",
+   "onion-cells-in-salt-water",
+   "road-salt-in-soil-after-winter",
+   "how-an-enzyme-splits-lactose",
+   "enzymes-in-heat-and-acid",
+   "when-an-enzyme-slows-down",
+   "planning-a-starch-digestion-experiment",
+   "checking-starch-digestion-data"
+  ],
+  "leftOpen": [
+   "Enzymaktivität bei Substrat- und pH-Änderung"
+  ],
+  "status": "complete",
+  "turns": 101,
+  "conversations": 22,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/biologie-e1/autopilot/walk-autopilot-transcript-101.json",
+   "finalSha256": "sha256:3f7432dfe0d730564c55bbe9f9e11b31d413e6cbd97d8890fbae1241b1f1858d",
+   "sha256": "sha256:8c2546bec2906b557742e52b7c1034554fb5403389160992f0891ce174896b91",
+   "bytes": 405460,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 18,
+  "restoredOpenings": [
+   "2d451684-6e53-565e-a987-f362da919d2c"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 80,
+   "firstGoalId": "d5548c48-7c0a-562e-b09b-b101c6ed732b",
+   "chosenBy": "backend",
+   "startedInTurn": 79
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "d5548c48-7c0a-562e-b09b-b101c6ed732b",
+     "completed": true,
+     "turn": 81,
+     "conversation": 19,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "fe8cb55a-00e9-5964-880a-2634125cfd41",
+     "completed": true,
+     "turn": 84,
+     "conversation": 20,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "82acfbde-9ce8-5658-892e-4dcfb1c3a1f1",
+     "completed": true,
+     "turn": 86,
+     "conversation": 20,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 82,
+   "conversation": 19,
+   "stoppedAtGoalId": "fe8cb55a-00e9-5964-880a-2634125cfd41",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 20,
+   "turn": 83,
+   "newLearningSession": true,
+   "resumedAtGoalId": "fe8cb55a-00e9-5964-880a-2634125cfd41",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "e7d9c366-e9e8-5aa6-82c8-54b1aa633482",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 19.5,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:1cb3f20bb33874ffe22d7af62e2316a98861d7db471cba12b184b6edecb08b4b",
+    "rubricRevision": "sha256:6c4d96620f82286a3f4df62b821c7a3e384fe06437c1f64b6ca9ca19b39f2917",
+    "fingerprint": "sha256:3f3ddb36b45a166f85d8f9de42582444425639f65622922925dc19ae0e7c0cd0",
+    "passedAt": "2026-12-25T09:14:46.776583Z"
+   },
+   "earnedPoints": 19.5,
+   "maxPoints": 20,
+   "passingPoints": 17,
+   "presentedInTurn": 87,
+   "taskCoverage": 1,
+   "handedInTurn": 88,
+   "evaluatedInTurn": 88,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 91,
+   "evaluationReads": 2,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 19.5,
+   "savedInTurn": 91,
+   "receipt": {
+    "earnedPoints": 19.5,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:1cb3f20bb33874ffe22d7af62e2316a98861d7db471cba12b184b6edecb08b4b",
+    "rubricRevision": "sha256:6c4d96620f82286a3f4df62b821c7a3e384fe06437c1f64b6ca9ca19b39f2917",
+    "fingerprint": "sha256:3f3ddb36b45a166f85d8f9de42582444425639f65622922925dc19ae0e7c0cd0",
+    "passedAt": "2026-12-25T09:14:46.776583Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "b66372fc-f72d-5686-9570-1939ed3fbd2a",
+   "toTitle": "Datenstrukturen theoriebezogen deuten",
+   "to": {
+    "block": "checking-starch-digestion-data",
+    "unitId": "d03c86d0-dc1e-5205-b509-7ad43bb0633b"
+   },
+   "turn": 91,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 79,
+   "goalId": "d5548c48-7c0a-562e-b09b-b101c6ed732b",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 81,
+   "goalId": "fe8cb55a-00e9-5964-880a-2634125cfd41",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 84,
+   "goalId": "82acfbde-9ce8-5658-892e-4dcfb1c3a1f1",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 86,
+   "goalId": "e7d9c366-e9e8-5aa6-82c8-54b1aa633482",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 91,
+   "goalId": "b66372fc-f72d-5686-9570-1939ed3fbd2a",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [
+  {
+   "turn": 80,
+   "kind": "workingNote",
+   "language": "de",
+   "beforeTool": "render_skillpilot_goal_visualization",
+   "text": "Falscher Toolname von mir; ich rufe das Tool mit dem richtigen Namen auf."
+  }
+ ],
+ "conversations": [
+  {
+   "number": 19,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T09:11:08.509Z",
+   "endedAt": "2026-12-25T09:11:34.875Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 20,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T09:11:35.579Z",
+   "endedAt": "2026-12-25T09:14:54.577Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "d5548c48-7c0a-562e-b09b-b101c6ed732b": "Fragestellungen aus Phänomenen entwickeln",
+  "fe8cb55a-00e9-5964-880a-2634125cfd41": "Theoriegeleitete Hypothesen formulieren",
+  "82acfbde-9ce8-5658-892e-4dcfb1c3a1f1": "Hypothesengeleitete Untersuchungen planen und protokollieren",
+  "e7d9c366-e9e8-5aa6-82c8-54b1aa633482": "Stärkereste in der Weberei",
+  "b66372fc-f72d-5686-9570-1939ed3fbd2a": "Datenstrukturen theoriebezogen deuten",
+  "d350cda7-3984-577e-a72d-1f03730ef785": "Wie schnell entsteht der Farbstoff?"
+ },
+ "cost": {
+  "coachUsd": 0.8631,
+  "learnerUsd": 0.4306,
+  "totalUsd": 1.2937
+ },
+ "startedAt": "2026-12-25T09:11:08.509Z",
+ "finishedAt": "2026-12-25T09:14:54.577Z",
+ "transcript": [
+  {
+   "index": 79,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Die Spur der beiden Zusätze**\n\n**Reicht mehr Substrat für 187?**\nNein. Die Aktivität 168 ist die Grenze, wenn alle aktiven Zentren ausgelastet sind. Mehr Substrat kann das Enzym nur Richtung 168 bringen, nicht darüber hinaus. 187 liegt über dieser Grenze.\n\nZuwächse in der Tabelle ohne Zusatz:\n- Erste Verdreifachung (11 → 33): 126 − 84 = +42\n- Letzte Verdreifachung (165 → 495): 164 − 158 = +6\n\nBei kleiner Konzentration sind viele Zentren frei, deshalb hilft mehr Substrat stark. Bei 165 sind fast alle Zentren besetzt (158 von 168, also etwa 94 %). Weiteres Substrat findet kaum noch freie Zentren. Für 187 bräuchte man mehr Enzym, also mehr aktive Zentren.\n\n**Welcher Stoff besetzt die Stelle für das Substrat?**\nAbstand zur Kontrolle:\n- Bei 11: Kontrolle 84, P 28 (Abstand 56), Q 28 (Abstand 56). Beide hemmen hier gleich stark.\n- Bei 495: Kontrolle 164, P 151 (Abstand 13), Q 55 (Abstand 109).\n\nBei P schrumpft der Abstand von 56 auf 13, bei Q bleibt er groß (56 → 109). Also besetzt **P** die Stelle für das Substrat. Das ist eine **kompetitive Hemmung**. P ähnelt dem Substrat, sitzt zeitweise im aktiven Zentrum und löst sich wieder. P und Substrat konkurrieren um dieselbe Stelle. Viel Substrat verdrängt P immer häufiger, deshalb nähert sich die Aktivität bei Sättigung wieder der Kontrolle an. **Q** ist der allosterische Hemmstoff, bei dem die Aktivität auch bei Sättigung niedrig bleibt.\n\n**Zusatz S**\nS bindet seitlich und verändert die Konformation des Enzyms. Das ist eine **allosterische (nicht kompetitive) Hemmung**. Die aktiven Zentren sind zwar mit Substrat besetzt, aber das veränderte Enzym setzt es langsamer oder gar nicht um. Mehr Substrat hilft also nicht. Rechnung: 57 / 164 ≈ 0,35, die Probe erreicht also ungefähr ein Drittel (etwa 35 %) der Aktivität ohne Zusatz.\n\n**B · Eine weitere Probe**\n\nSatz 1 („Genau 84 hatten wir ohne Zusatz auch“) stimmt nur für die Konzentration 11. Bei 33 hatten wir ohne Zusatz 126. Satz 2 („R bremst gar nicht“) ist daher falsch, weil Toni mit dem falschen Wert verglichen hat. Der passende Vergleich gilt für dieselbe Substratkonzentration 33:\n- Kontrolle 126, mit R 84\n- Unterschied: 126 − 84 = 42\n- Anteil: 84 / 126 = 2/3, also erreicht die Probe etwa 67 % und R senkt die Aktivität um etwa ein Drittel (33 %).\n\nR bremst das Enzym bei dieser Konzentration also deutlich.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden: 12 von 12 Punkten.** Nach meiner Einschätzung ist die Prüfung „Wie schnell entsteht der Farbstoff?“ damit bestanden und gespeichert.\n\n**Bewertung der Teile:**\n- **A, Sättigung (3/3):** Du hast die Zuwächse +42 und +6 richtig verglichen. Du hast erklärt, dass bei 165 fast alle Zentren besetzt sind (158 von 168). Deshalb kann mehr Substrat die Aktivität nicht auf 187 bringen, dafür bräuchte man mehr Enzym. Die Musterlösung ergänzt noch, dass jede Spaltung Zeit braucht, bis ein Zentrum wieder frei ist. Das ist die eigentliche Ursache des Plateaus. Zum vollen Punkt hat es bei dir trotzdem gereicht.\n- **A, P und Q (3/3):** Du hast die Abstände 56 → 13 bei P und 56 → 109 bei Q richtig verglichen. Daraus hast du richtig geschlossen, dass P kompetitiv hemmt und Q allosterisch.\n- **A, Zusatz S (3/3):** Du hast S richtig als allosterisch erklärt. Die Zentren bleiben besetzt, aber der Umsatz ist langsamer. Mit 57/164 ≈ 0,35 hast du den Bruchteil von etwa einem Drittel richtig bestimmt.\n- **B, Tonis Bericht (3/3):** Du hast gesehen, dass die 84 ohne Zusatz zur Konzentration 11 gehört. Der passende Vergleich bei 33 ist 126 gegen 84, also ein Unterschied von 42. R bremst das Enzym damit deutlich.\n\nWenn du noch Fragen zur Aufgabe oder zur Musterlösung hast, beantworte ich sie gern.\n\nAls Nächstes steht das Lernziel „Fragestellungen aus Phänomenen entwickeln“ an. Dabei geht es darum, aus einer Beobachtung eine prüfbare Frage und eine begründete Hypothese zu entwickeln. Passt es für dich, damit weiterzumachen, oder möchtest du erst noch bei der Enzymhemmung bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "d350cda7-3984-577e-a72d-1f03730ef785",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d350cda7-3984-577e-a72d-1f03730ef785",
+      "expectedStateVersion": 39,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d350cda7-3984-577e-a72d-1f03730ef785",
+      "savedMastery": 1,
+      "stateVersion": 40,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d5548c48-7c0a-562e-b09b-b101c6ed732b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d5548c48-7c0a-562e-b09b-b101c6ed732b",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 18.2,
+    "learner": 14.6
+   }
+  },
+  {
+   "index": 80,
+   "conversation": 19,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Falscher Toolname von mir; ich rufe das Tool mit dem richtigen Namen auf.",
+    "Dein aktives Lernziel: Fragestellungen aus Phänomenen entwickeln\n\nSchön, dass du weitermachst. Das Ziel passt zu deinem Thema „Einen Versuch zum Stärkeabbau planen“. Du lernst, aus einer Beobachtung eine Frage zu machen, die du prüfen kannst, und dazu eine Hypothese zu formulieren.\n\n**Aufgabe: Schlappe Blätter nach der Pause**\n\nIn einem erfundenen Schulgarten hängen mittags an mehreren Bohnenpflanzen die Blätter herab. Diese Töpfe stehen in der Sonne und die Erde ist trocken. Im Schatten ist die Erde feucht und die Blätter stehen ab. Auf weiteren Fotos vom selben Mittag stehen auch Bohnenpflanzen mit feuchter Erde in der Sonne. Wenn Pflanzenzellen Wasser aufnehmen, drückt ihr Inhalt stärker gegen ihre feste Hülle, die Zellwand. Das kann ein Blatt festigen.\n\n1. Welche zwei Einflüsse auf die Blatthaltung kommen nach der Beobachtung infrage?\n2. Formuliere zur Bodenfeuchte eine Frage, die du durch Zählen beantworten kannst.\n3. Welche Hypothese passt zum Wissen über die Pflanzenzellen?\n4. Wie kannst du die Fotos vergleichen und dabei den zweiten Einfluss gleich halten?\n\nSchreib einfach auf, was dir einfällt. Wenn du bei einem Teil unsicher bist, sag Bescheid. Dann erkläre ich dir gern etwas dazu."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 40,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d5548c48-7c0a-562e-b09b-b101c6ed732b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "fe8cb55a-00e9-5964-880a-2634125cfd41"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "foreign",
+     "name": "[opaque:255054f0fedbd878]",
+     "input": {
+      "goalId": "d5548c48-7c0a-562e-b09b-b101c6ed732b",
+      "expectedStateVersion": "40"
+     },
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d5548c48-7c0a-562e-b09b-b101c6ed732b",
+      "expectedStateVersion": 40
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d5548c48-7c0a-562e-b09b-b101c6ed732b",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.6
+   }
+  },
+  {
+   "index": 81,
+   "conversation": 19,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Zwei Einflüsse: die Bodenfeuchte (trocken oder feucht) und die Sonne bzw. der Standort (Sonne oder Schatten).\n\n2. Frage zum Zählen: Wie viele Bohnenpflanzen mit trockener Erde und wie viele mit feuchter Erde haben mittags herabhängende Blätter?\n\n3. Hypothese: Wenn die Erde trocken ist, nehmen die Pflanzenzellen weniger Wasser auf. Dann drückt ihr Inhalt schwächer gegen die Zellwand und die Blätter hängen herab. Bei feuchter Erde nehmen die Zellen mehr Wasser auf, drücken stärker gegen die Zellwand und die Blätter stehen ab.\n\n4. Ich vergleiche nur Fotos von Pflanzen, die beide in der Sonne stehen. Dann ist der Standort gleich, und der einzige Unterschied ist die Bodenfeuchte. Ich zähle bei den Sonnenpflanzen, wie viele mit trockener Erde und wie viele mit feuchter Erde herabhängende Blätter haben, und vergleiche die Anteile.\n\nBei Teil 3 bin ich nicht ganz sicher, ob ich es richtig genau formuliert habe. Passt das so?",
+   "coach": [
+    "Deine Antworten passen alle, auch Teil 3. Deine Hypothese ist genau genug formuliert.\n\n- **Einflüsse:** Du hast Bodenfeuchte und Sonne bzw. Standort aus der Beobachtung abgeleitet.\n- **Frage:** Du zählst, wie viele Pflanzen bei trockener und bei feuchter Erde herabhängende Blätter haben. Das ist eine klare Vergleichsbedingung mit einem zählbaren Merkmal.\n- **Hypothese:** Du begründest sie mit dem Wassergehalt der Zellen. Bei weniger Wasser drückt der Zellinhalt schwächer gegen die Zellwand, und das Blatt hängt. Auch das „Wenn … dann“ stimmt.\n- **Vergleich:** Du nimmst nur Sonnenpflanzen, damit der Standort gleich bleibt. Die Anteile zu vergleichen ist sinnvoll, falls die Gruppen unterschiedlich groß sind.\n\nNach meiner Einschätzung hast du dieses Lernziel gemeistert, und es ist gespeichert.\n\nAls Nächstes käme „Theoriegeleitete Hypothesen formulieren“. Es geht darum, aus Theoriewissen eine prüfbare Vorhersage abzuleiten und zu sagen, welches Ergebnis gegen die Hypothese spräche. Passt es für dich, damit weiterzumachen, oder möchtest du noch bei diesem Thema bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d5548c48-7c0a-562e-b09b-b101c6ed732b",
+      "expectedStateVersion": 40
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d5548c48-7c0a-562e-b09b-b101c6ed732b",
+      "savedMastery": 1,
+      "stateVersion": 41,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "fe8cb55a-00e9-5964-880a-2634125cfd41",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fe8cb55a-00e9-5964-880a-2634125cfd41",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.9,
+    "learner": 4
+   }
+  },
+  {
+   "index": 82,
+   "conversation": 19,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar. Dein Fortschritt ist gespeichert. Wenn du wieder lernen möchtest, starte einfach eine neue Lernsitzung auf skillpilot.com mit „Lernen starten“. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fe8cb55a-00e9-5964-880a-2634125cfd41",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.2
+   }
+  },
+  {
+   "index": 83,
+   "conversation": 20,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Theoriegeleitete Hypothesen formulieren\n\nSchön, dass du weitermachst! Heute geht es darum, aus einer Theorie eine Hypothese abzuleiten, die sich wirklich prüfen lässt.\n\n**Kurz zur Idee:** Eine gute Hypothese hat drei Teile:\n1. Sie stützt sich auf Wissen. Beispiel: Pflanzen nehmen das Licht unter einem Blätterdach wahr, und manche strecken dann ihre Stängelzellen stärker.\n2. Sie sagt konkret voraus, was man messen würde. Beispiel: Im Schattenlicht legen die Stängel in drei Tagen im Mittel mehr an Länge zu.\n3. Sie nennt ein Ergebnis, das ihr widersprechen würde. Beispiel: Die Schattenpflanzen legen bei wiederholten Vergleichen weniger zu.\n\n**Deine Aufgabe: Welche Töpfe verlieren mehr Wasser?**\n\nIn einer erfundenen Gärtnerei brauchen Pflanzen mit vielen Blättern häufiger Wasser. Durch winzige Öffnungen in den Blättern entweicht Wasserdampf. Stell dir vor, auf jedem Quadratzentimeter Blatt sind gleich viele Öffnungen offen. Dann hat die Pflanze mit der größeren Blattfläche insgesamt mehr offene Stellen.\n\nEntwickle daraus eine Hypothese zum Wasserverlust. Verglichen werden gut versorgte Pflanzen derselben Art mit viel und wenig Blattfläche unter sonst gleichen Bedingungen. Die Erde ist abgedeckt, damit kaum Wasser aus ihr verdunstet. Ein abgedeckter Topf mit ebenso viel feuchter Erde und ohne Pflanze dient als Kontrolle. Während der Messung wird kein Topf gegossen.\n\n1. Wie verändert sich deiner Vermutung nach die Masse jedes Topfes samt Inhalt im Lauf eines Vormittags? Begründe das mit der Zahl der Öffnungen. Sag auch etwas zur Kontrolle.\n2. Hier sind Beispieldaten für einen Vormittag. Die Töpfe mit großer Blattfläche verlieren 17 g und 19 g, die mit kleiner Blattfläche 8 g und 7 g. Die Masse des Kontrolltopfs bleibt gleich. Was sagen diese Werte über deine Hypothese aus?\n3. Welches Ergebnis würde gegen deine Hypothese sprechen?\n\nSchreib einfach deine Gedanken auf. Wenn du beim Einstieg Hilfe möchtest, sag Bescheid, dann erkläre ich es dir an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 41,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "fe8cb55a-00e9-5964-880a-2634125cfd41",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "82acfbde-9ce8-5658-892e-4dcfb1c3a1f1"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "fe8cb55a-00e9-5964-880a-2634125cfd41",
+      "expectedStateVersion": 41
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fe8cb55a-00e9-5964-880a-2634125cfd41",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.9
+   }
+  },
+  {
+   "index": 84,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Vermutung:** Die Masse jedes Topfes mit Pflanze nimmt im Lauf des Vormittags ab, weil durch die offenen Öffnungen Wasserdampf entweicht. Die Pflanze mit viel Blattfläche hat insgesamt mehr offene Öffnungen, deshalb verliert sie mehr Wasser und wird stärker leichter als die mit wenig Blattfläche. Hypothese: Je größer die Blattfläche, desto größer der Massenverlust. Der Kontrolltopf ohne Pflanze verliert kaum Masse, weil die Erde abgedeckt ist. Der Verlust bei den Pflanzen kommt also von den Blättern und nicht aus der Erde.\n\n**2. Beispieldaten:** Große Blattfläche: 17 g und 19 g, Mittelwert 18 g. Kleine Blattfläche: 8 g und 7 g, Mittelwert 7,5 g. Die großen Pflanzen verlieren also mehr als doppelt so viel (18 : 7,5 = 2,4). Das passt zu meiner Hypothese. Die Kontrolle bleibt gleich, also kommt der Verlust wirklich von den Pflanzen. Bewiesen ist die Hypothese damit aber nicht, weil es nur je zwei Töpfe sind und nur ein Vormittag. Sie ist durch die Werte nur gestützt.\n\n**3. Gegenbeispiel:** Gegen die Hypothese würde sprechen, wenn die Töpfe mit großer Blattfläche bei wiederholten Messungen im Mittel nicht mehr oder sogar weniger Masse verlieren als die mit kleiner Blattfläche. Ebenfalls problematisch wäre es, wenn der Kontrolltopf auch deutlich leichter würde, denn dann könnte das Wasser auch aus der Erde verdunsten und der Vergleich wäre nicht aussagekräftig.",
+   "coach": [
+    "Das Lernziel „Theoriegeleitete Hypothesen formulieren“ ist nach meiner Einschätzung erreicht und gespeichert.\n\nDu hast alle Teile selbstständig gezeigt:\n- Du hast die Hypothese mit der Zahl der Öffnungen begründet („je größer die Blattfläche, desto größer der Massenverlust“).\n- Du hast die Massenänderung für beide Gruppen und für die Kontrolle vorhergesagt.\n- Du hast die Beispieldaten sauber ausgewertet: Mittelwerte 18 g und 7,5 g, also etwa das 2,4-Fache. Du hast auch erkannt, dass zwei Töpfe und ein Vormittag die Hypothese nur stützen und nicht beweisen.\n- Du hast zwei Ergebnisse genannt, die gegen die Hypothese sprechen würden: kein größerer Verlust bei großer Blattfläche und ein Kontrolltopf, der ebenfalls Masse verliert.\n\nAls Nächstes wäre „Hypothesengeleitete Untersuchungen planen und protokollieren“ dran. Dabei planst du einen Versuch zum Stärkeabbau durch Amylase bei zwei Temperaturen, mit Variablenkontrolle und Rohprotokoll.\n\nPasst es für dich, jetzt dort weiterzumachen? Oder möchtest du noch bei Fragen zum letzten Thema bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "fe8cb55a-00e9-5964-880a-2634125cfd41",
+      "expectedStateVersion": 41
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "fe8cb55a-00e9-5964-880a-2634125cfd41",
+      "savedMastery": 1,
+      "stateVersion": 42,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "82acfbde-9ce8-5658-892e-4dcfb1c3a1f1",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "82acfbde-9ce8-5658-892e-4dcfb1c3a1f1",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9,
+    "learner": 5.1
+   }
+  },
+  {
+   "index": 85,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Hypothesengeleitete Untersuchungen planen und protokollieren\n\nJetzt geht es vom Hypothesenformulieren zum Versuch selbst. Du planst einen Vergleich mit Kontrollen, hältst die übrigen Größen gleich und protokollierst sauber.\n\n**Kurz zum Hintergrund:** Beim Kauen von Brot spaltet das Enzym Amylase lange Stärkeketten in kürzere Stücke. Iodlösung färbt ausreichend lange Stärkeketten dunkelblau bis blauschwarz. Beides zählt im Protokoll als „blau“. Bleibt die Probe gelbbraun, sind solche Ketten nicht mehr nachweisbar. Gemessen wird die Zeit bis zur ersten gelbbraunen Probe.\n\n**Aufgabe: Wann ist die nächste Probe fällig?**\n\nEin Kurs prüft im Fachraum, ob Amylase Stärke bei 34 °C schneller abbaut als bei 23 °C. Im Vorversuch waren alle Iodproben beim Start blau. Nach 100 s blieben beide Proben mit Enzym gelbbraun. Die Kontrollen ohne Enzym waren noch blau.\n\n**Teil A: Plan**\nFormuliere deine Hypothese und plane einen genaueren Vergleich. Im Fachraum arbeitest du mit der Lehrkraft, mit fertigen Lösungen und mit Schutzbrille.\n- Welche Größen hältst du gleich?\n- Welche Kontrollen brauchst du?\n- Wann entnimmst du Proben, wann stoppst du darin die Reaktion und was schreibst du auf?\n\nDen Versuch im Fachraum würdest du unter Aufsicht durchführen und jeden Messwert sofort protokollieren. Für die Auswertung hier nutzt du die Beispieldaten unten.\n\n**Teil B: Münzmodell (mit Münze und Papier)**\nPrüfe selbst, was häufigere Zusammenstöße im Modell bewirken könnten. Ein Wurf steht für eine mögliche Begegnung. Bei Kopf wird eine Kette gespalten, bei Zahl bleibt sie ganz.\n- Bei „kühl“ wirfst du einmal je Runde, bei „warm“ zweimal.\n- Ohne Enzym zählt kein Wurf als Spaltung.\n- Lege vorab für alle Reihen dieselbe Rundenzahl fest und sag das Ergebnis begründet voraus.\n- Führe die Reihen durch (vier Runden dauern etwa fünf Minuten). Notiere für jede Runde alle Würfe und Spaltungen in deinem eigenen Rohprotokoll.\n\nFür die Durchführung zählt nur dein eigenes Protokoll. Falls etwas schiefgeht, kannst du für die Auswertung diese Beispielwürfe über vier Runden nutzen (K = Kopf, Z = Zahl):\n- Kühl: K, Z, Z, K\n- Warm: KK, ZK, KZ, ZZ\n- Ohne Enzym kühl: Z, K, K, Z\n- Ohne Enzym warm: KZ, KK, ZZ, ZK\n\n**Teil C: Auswertung**\n\n| Beispieldaten | Start | 20 s | 40 s | 60 s | 80 s | 100 s |\n| --- | --- | --- | --- | --- | --- | --- |\n| warm mit Enzym | blau | blau | gelbbraun | gelbbraun | gelbbraun | gelbbraun |\n| kühl mit Enzym | blau | blau | blau | blau | gelbbraun | gelbbraun |\n| beide Kontrollen | blau | blau | blau | blau | blau | blau |\n\n- Wie passen deine Ergebnisse (Münzmodell und Farben) zu deiner Vermutung?\n- Was zeigen die Beispieldaten aus dem Fachraum, und was kann die Münze dazu nicht zeigen?\n\nLeg einfach los. Wenn du beim Einstieg Hilfe möchtest, erkläre ich dir gern zuerst etwas."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "82acfbde-9ce8-5658-892e-4dcfb1c3a1f1",
+      "expectedStateVersion": 42
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "82acfbde-9ce8-5658-892e-4dcfb1c3a1f1",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.2,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 86,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil A: Plan**\n\nHypothese: Bei 34 °C ist die Stärke früher nicht mehr als blau nachweisbar als bei 23 °C. Bei höherer Temperatur bewegen sich die Teilchen schneller, es gibt mehr Zusammenstöße zwischen Amylase und Stärke, und damit werden mehr Ketten pro Zeit gespalten. Gegen die Hypothese spräche, wenn die warme Probe bei Wiederholungen nicht früher gelbbraun wird als die kühle.\n\nGleich halte ich:\n- Volumen und Konzentration der Stärkelösung\n- Menge und Konzentration der Amylase\n- Menge der Iodlösung pro Probe\n- pH-Wert und Gefäße\n- die Probenmenge und die Zeitpunkte der Entnahme\n\nWichtig ist, dass ich Stärke und Enzym vor dem Mischen getrennt auf 23 °C bzw. 34 °C bringe und die Temperatur im Wasserbad mit einem Thermometer kontrolliere. Nur die Temperatur unterscheidet sich.\n\nKontrollen: Ich setze je einen Ansatz bei 23 °C und bei 34 °C mit Wasser statt Amylase an. Dann sehe ich, ob die Stärke auch ohne Enzym stabil bleibt. Außerdem wiederhole ich jeden Ansatz mindestens einmal.\n\nProben: Der Vorversuch zeigt, dass nach 100 s alles gelbbraun war. Deshalb entnehme ich alle 20 s eine Probe, später vielleicht alle 10 s, bis 120 s. Jede Probe tropfe ich sofort in einen vorgelegten Tropfen Iodlösung auf einer Tüpfelplatte. Dort sehe ich die Farbe, und die Reaktion ist für diese Probe beendet. Ich schreibe auf:\n- Datum und Temperaturen (gemessen, nicht nur geplant)\n- Mengen\n- Startzeit\n- Farbe pro Zeitpunkt\n- Auffälligkeiten, zum Beispiel eine Zwischenfarbe\n\n**Teil B: Münzmodell**\n\nIch lege vorab für alle Reihen vier Runden fest.\n\nVorhersage: Kühl gibt es 4 Würfe, also etwa 2 Spaltungen. Warm gibt es 8 Würfe, also etwa 4 Spaltungen. Ohne Enzym gibt es immer 0 Spaltungen.\n\nMein Rohprotokoll (K = Kopf = Spaltung, Z = Zahl):\n\n| Reihe | Runde 1 | Runde 2 | Runde 3 | Runde 4 | Spaltungen |\n| --- | --- | --- | --- | --- | --- |\n| kühl | Z | K | Z | K | 2 |\n| warm | KZ | KK | ZK | ZZ | 4 |\n| kühl ohne Enzym | Z | K | K | Z | 0 (Kopf zählt nicht) |\n| warm ohne Enzym | KZ | KK | ZZ | ZK | 0 (Kopf zählt nicht) |\n\n**Teil C: Auswertung**\n\nMünzmodell: Warm gab es 4 Spaltungen, kühl 2, also doppelt so viele. Das passt zur Vorhersage und zur Hypothese. Ein Zufall spielt aber mit. Bei nur vier Runden hätte warm auch mal gleich viele oder weniger bringen können. Mehr Runden wären sicherer.\n\nBeispieldaten: Warm mit Enzym ist nach 40 s gelbbraun, kühl erst nach 80 s. Der Abbau läuft bei 34 °C also etwa doppelt so schnell. Das passt zur Hypothese. Beide Kontrollen bleiben blau, also stammt der Abbau vom Enzym und nicht von Temperatur oder Zeit allein. Die Zeitangaben sind nur auf 20 s genau: Warm liegt zwischen 20 und 40 s, kühl zwischen 60 und 80 s. Der Faktor 2 ist deshalb nur grob. Es ist zudem nur eine Messreihe, bewiesen ist die Hypothese damit nicht.\n\nWas die Münze nicht zeigen kann:\n- Sie zeigt nicht, dass Enzyme bei zu hoher Temperatur ihre Struktur verlieren und dann schlechter arbeiten. Ein Optimum gibt es im Modell nicht.\n- Dass es doppelt so viele Zusammenstöße gibt, habe ich im Modell einfach festgelegt. Der echte Wert hängt von der Temperatur ab.\n- Die Münze zeigt auch nicht, wie Amylase und Stärke räumlich zusammenpassen. Sie zeigt nur den Zufallsanteil und die Idee „mehr Begegnungen, mehr Spaltungen“.",
+   "coach": [
+    "Das Lernziel „Hypothesengeleitete Untersuchungen planen und protokollieren“ ist nach meiner Einschätzung erreicht und gespeichert.\n\n**Was du gezeigt hast:**\n- **Plan:** Du hast eine klare Hypothese mit einem Gegenbefund formuliert. Du hältst Mengen, Konzentrationen, pH-Wert und Entnahmezeiten gleich und bringst die Ansätze vor dem Mischen auf Badtemperatur. Du hast je Temperatur eine Kontrolle ohne Enzym geplant und wiederholst die Ansätze. Die feste Probenentnahme alle 20 s, die Probe im vorgelegten Iodtropfen und die Liste dessen, was du aufschreibst, sind überzeugend.\n- **Modell:** Du hast mit Vorhersage, festen vier Runden, Einzelwürfen und Spaltungen ein eigenes Rohprotokoll geführt.\n- **Auswertung:** Die Farben und das Modell passen zu deiner Vermutung. Du hast die grobe Zeitauflösung von 20 s und die einzelne Messreihe kritisch eingeordnet. Dazu hast du drei Grenzen des Münzmodells genannt: kein Optimum, ein festgelegter Faktor 2 und keine räumliche Passung.\n\nAls Nächstes steht eine Prüfung an: **„Stärkereste in der Weberei“**. Sie ist eine schriftliche Aufgabe mit drei Teilen (A, B, C), die du allein bearbeitest und einmal abgibst. Dabei gibt es vorher keine Hinweise und keine Rückmeldung. Teil C ist ein Modellversuch mit Becher, Zetteln und Stift, der etwa zehn Minuten dauert.\n\nIst es für dich in Ordnung, jetzt dorthin weiterzugehen? Oder möchtest du noch bei Fragen zum letzten Ziel bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "82acfbde-9ce8-5658-892e-4dcfb1c3a1f1",
+      "expectedStateVersion": 42
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "82acfbde-9ce8-5658-892e-4dcfb1c3a1f1",
+      "savedMastery": 1,
+      "stateVersion": 43,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e7d9c366-e9e8-5aa6-82c8-54b1aa633482",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e7d9c366-e9e8-5aa6-82c8-54b1aa633482",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.1,
+    "learner": 21.7
+   }
+  },
+  {
+   "index": 87,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Stärkereste in der Weberei\n\nDas ist eine Prüfung. Du arbeitest allein und gibst alles auf einmal ab. Vorher gebe ich keine Hinweise und prüfe oder bespreche keinen Teil. Es gibt maximal **20 Punkte**. Teil C dauert etwa zehn Minuten. Deine Zeichen und Zugfolgen schreibst du dafür auf Papier mit, die Antworten kannst du hier schreiben.\n\n---\n\nEine Weberei verstärkt Fäden mit Stärke. Nach dem Weben hilft Amylase, die Stärke wieder zu entfernen. Im folgenden erfundenen Fall bleiben an einem Stoffballen ungewöhnlich viele Stärkereste. Die Fäden waren dicker als sonst. Außerdem stand die Amylaselösung vor Gebrauch für 12 min bei 58 °C statt bei 18 °C.\n\n**A · Die Suche nach der Ursache.**\nWelche Frage zur Vorgeschichte der Amylase ergibt sich aus dem Fund? Verwende als Messgröße die Zeit bis zur ersten gelbbraunen Iodprobe im Fachraum. Nenne auch einen Grund, weshalb der Stoffballen allein keine Antwort gibt.\n\nAmylase ist ein Eiweiß. Starke Wärme kann seine Form dauerhaft verändern. Zum Spalten muss eine Stärkekette an eine passend geformte Stelle des Enzyms binden. Entwickle daraus eine Hypothese mit einer prüfbaren Vorhersage für die Farben im Zeitverlauf. Nenne einen Befund, der gegen deine Vorhersage spräche.\n\nBei einer Vorprobe bleibt die Iodlösung mit einem Tropfen aus dem Glas schon vor der Enzymzugabe gelbbraun. Entweder fehlt in dieser Probe die Stärke, oder die Iodlösung zeigt Stärke nicht mehr an. Weitere Fehler sind ausgeschlossen. Ein Tropfen aus einer frischen, sicher stärkehaltigen Lösung wird mit derselben Iodlösung sofort blau. Was ist bei der Vorprobe schiefgegangen? Begründe und gib an, ob du die Vorprobe als besonders schnellen Abbau werten darfst.\n\n**B · Zwei Wasserbäder.**\nKim hat einen Plan: „Ich nehme gleich viel von derselben Amylaselösung und stelle die Portionen gleich lange in die beiden Bäder. Dann gebe ich in jedem Bad Stärke dazu und lasse alles dort stehen. So unterscheidet sich nur das, was wir prüfen wollen.“\n\nÜberarbeite Kims Plan für einen fairen Vergleich. Was behältst du bei, was änderst du aus welchem Grund? Gib an, wie du die Mengen, den Säuregrad und die Kontrollen ohne Enzym wählst. Wann entnimmst du die Proben und stoppst darin die Reaktion? Welcher Farbbefund zählt als Endpunkt? Der Iodtest gehört in den Fachraum mit Lehrkraft und Schutzbrille. Du planst ihn hier auf dem Papier.\n\n**C · Dein eigener Modellversuch.**\nWie verändert im Modell mehr wirksame Amylase bei reichlich Stärke die Zahl der Spaltungen in gleicher Zeit? Prüfe deine Vorhersage mit einem Becher, Papier und Stift. Plane etwa zehn Minuten ein.\n\nEin Becher enthält neun gleich gefaltete Zettel. Ein E steht für eine Stelle mit wirksamer Amylase, ein leerer Zettel für eine Stelle ohne wirksame Amylase. Zieh blind, notiere das Zeichen, leg den Zettel zurück und mische neu. Ein Zug steht für einen Zeitschritt, jedes E zählt als eine Spaltung. Entscheide, wie viele Zettel du jeweils mit E beschriftest. Plane zwei verschiedene Mengen und eine Kontrolle. Führe für jede Mischung zwölf Züge aus. Reiche dein Rohprotokoll mit Vorhersage, Mischungen, Zugfolgen und Trefferzahlen ein. Wie passen die Ergebnisse zur Vorhersage?\n\nBei einer Panne wertest du zusätzlich die Beispieldaten aus. Sie ersetzen deine Aufzeichnungen nicht. Verwende oder recycle das Papier danach.\n\nIn den Beispieldaten steht ein Strich für einen leeren Zettel.\n\n| Mischung | Züge in Reihenfolge |\n| --- | --- |\n| drei E | – E – – – E – – E – – – |\n| sieben E | E E – E E – E E E – E E |\n| Kontrolle | – – – – – – – – – – – – |\n\n---\n\nGib deine Lösung zu A, B und C am besten in einer Nachricht ab. Wenn du nur einen Teil schickst, bestätige ich nur den Eingang und frage, ob noch mehr kommt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e7d9c366-e9e8-5aa6-82c8-54b1aa633482",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.3,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 88,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil A**\n\n**Frage:** Verändert die Vorbehandlung der Amylase (12 min bei 58 °C statt bei 18 °C) ihre Wirkung? Messgröße ist die Zeit bis zur ersten gelbbraunen Iodprobe. Ich vergleiche im Fachraum Amylase, die 12 min bei 58 °C stand, mit Amylase, die 12 min bei 18 °C stand. Stärke, Mengen, pH-Wert und Testtemperatur sind gleich.\n\n**Warum der Stoffballen allein nichts sagt:** Die Fäden waren auch dicker, also war vermutlich mehr Stärke da. Die Stärkereste können also an der Fadendicke liegen, an der Amylase oder an beidem. Ohne Vergleich mit einem Ballen ohne Wärmebehandlung lässt sich das nicht trennen.\n\n**Hypothese:** Amylase ist ein Eiweiß. Starke Wärme verändert dauerhaft die Form der Bindungsstelle. Dann passen Stärkeketten schlechter hinein, und es kommen weniger Spaltungen zustande.\n\n**Vorhersage:** Beim Test bei 23 °C bleiben die Proben mit der 58-°C-Amylase länger blau, vielleicht sogar über 120 s hinaus. Die Proben mit der 18-°C-Amylase sind schon früher gelbbraun, etwa nach 40 bis 60 s. Die Kontrollen ohne Enzym bleiben die ganze Zeit blau.\n\n**Gegen die Vorhersage spräche:** Beide Ansätze werden bei Wiederholungen etwa gleich früh gelbbraun.\n\n**Vorprobe:** Dieselbe Iodlösung wird mit frischer Stärke sofort blau, also funktioniert die Iodlösung. Deshalb ist in der Vorprobe keine Stärke gewesen. Der Tropfen enthielt keine Stärke, oder das Gefäß war nicht richtig befüllt. Ich darf das nicht als schnellen Abbau werten. Das Enzym war noch gar nicht dabei, und wo keine Stärke ist, kann auch nichts abgebaut werden.\n\n**Teil B**\n\n**Was ich von Kim behalte:** gleiche Mengen derselben Amylaselösung, zwei Bäder und Stärke, die im jeweiligen Bad zugegeben wird.\n\n**Was ich ändere:**\n1. Ich lege vorab fest, was verglichen wird: die Temperatur während der Reaktion, z. B. 23 °C und 34 °C. Beide Bäder kontrolliere ich mit einem Thermometer. Die Amylase stelle ich nur kurz, bei beiden gleich lang (z. B. 3 min), ins Bad, damit sie die Temperatur angenommen hat. Bei längerem Stehen würde sich sonst auch die Vorgeschichte der Amylase unterscheiden.\n2. Auch die Stärkelösung bringe ich vor dem Mischen auf die Badtemperatur. Sonst startet die Reaktion bei einer anderen Temperatur als geplant.\n3. Kim hat keine Kontrollen, keine Probenentnahmen und keinen Endpunkt vorgesehen. Ohne Probenentnahmen weiß man nicht, wann der Abbau fertig ist.\n\n**Mengen und pH-Wert:** Pro Ansatz nehme ich z. B. 5 mL Stärkelösung gleicher Konzentration und 1 mL Amylaselösung. Beide Ansätze bekommen dieselbe Pufferlösung, damit der pH-Wert gleich ist.\n\n**Kontrollen:** In jedem Bad gibt es einen Ansatz mit 1 mL Wasser statt Amylase. Er zeigt, dass die Stärke auch ohne Enzym blau bleibt. Jeder Ansatz wird mindestens einmal wiederholt.\n\n**Proben:** Der Start ist der Moment des Mischens. Dann entnehme ich alle 20 s einen Tropfen und gebe ihn auf einer Tüpfelplatte in einen vorgelegten Tropfen Iodlösung. Die Iodlösung stoppt die Reaktion für diese Probe. Das mache ich bis 120 s. Ich notiere die gemessenen Temperaturen, die Mengen, die Startzeit und die Farbe pro Zeitpunkt, außerdem Zwischenfarben und Auffälligkeiten.\n\n**Endpunkt:** Als Endpunkt zählt die erste gelbbraune Probe, bei der auch die nächste Probe gelbbraun bleibt. Das Ganze mache ich im Fachraum mit Lehrkraft und Schutzbrille.\n\n**Teil C**\n\n**Vorhersage:** Je mehr Zettel mit E, desto mehr Spaltungen in 12 Zügen. Bei 9 Zetteln erwarte ich bei 2 E etwa 12 · 2/9 ≈ 2,7 Treffer und bei 6 E etwa 12 · 6/9 = 8 Treffer. Die Kontrolle ohne E hat 0 Treffer.\n\n**Durchführung:** Ich habe einen Becher mit 9 gleich gefalteten Zetteln benutzt, blind gezogen, den Zettel zurückgelegt und neu gemischt. Ein E ist eine Spaltung, ein Strich ein leerer Zettel.\n\n| Mischung | Züge in Reihenfolge | Treffer |\n| --- | --- | --- |\n| 2 E, 7 leer | – E – – – – E – – E – – | 3 |\n| 6 E, 3 leer | E – E E – E E E – E – E | 8 |\n| Kontrolle (0 E) | – – – – – – – – – – – – | 0 |\n\n**Auswertung:** Die Treffer passen zur Vorhersage. Es gab 3 statt etwa 2,7 und 8 statt 8. Mit mehr E gab es mehr Spaltungen, und die Kontrolle blieb bei 0. Der Zufall spielt aber mit. Bei nur 12 Zügen und einer Reihe pro Mischung könnten die Zahlen auch anders ausfallen, deshalb wären Wiederholungen sicherer. Das Modell zeigt nur \"mehr wirksame Enzyme, mehr Spaltungen\". Es zeigt nicht, wie Wärme die Form des Enzyms verändert.\n\n**Beispieldaten:**\n- 3 E: 3 Treffer, erwartet 12 · 3/9 = 4.\n- 7 E: 9 Treffer, erwartet 12 · 7/9 ≈ 9,3.\n- Kontrolle: 0 Treffer.\n\nDie Reihenfolge ist 3 E < 7 E, das passt zur Vorhersage. Das gilt für diese Daten, aber sie sind nur eine Reihe. Übertragen auf die Weberei hieße das: Wenn durch die Wärme weniger Amylase wirksam ist, bleiben mehr Stärkereste. Das beweist aber nicht, dass genau das passiert ist.\n\nDas ist meine vollständige Abgabe für A, B und C.",
+   "coach": [
+    "Du hast **16 von 20 Punkten** erreicht. Die Bestehensgrenze liegt bei 17 Punkten. Diesen Versuch werte ich deshalb als nicht bestanden. An deinem gespeicherten Stand ändert sich nichts, und du kannst die Prüfung beliebig oft wiederholen.\n\n**Bewertung nach Teilen**\n\n| Teil | Punkte | Begründung |\n| --- | --- | --- |\n| A1 · Frage und Stoffballen | 4 von 4 | Deine Frage zur Vorbehandlung der Amylase mit der Zeit bis zur ersten gelbbraunen Probe ist prüfbar. Auch dein Grund (dickere Fäden, also vermutlich mehr Stärke) überzeugt. |\n| A2 · Hypothese und Vorhersage | 4 von 4 | Du hast sauber von der Form der Bindungsstelle zu einem Farbverlauf geschlossen: 58-°C-Amylase bleibt länger blau, 18-°C-Amylase wird früher gelbbraun, die Kontrollen bleiben blau. Als Gegenbefund hast du „beide gleich früh gelbbraun“ genannt. |\n| A3 · Vorprobe | 4 von 4 | Frische Stärke wird mit derselben Iodlösung blau, also fehlte in der Vorprobe die Stärke. Du hast sie zu Recht nicht als schnellen Abbau gewertet, weil noch kein Enzym im Glas war. |\n| B · Zwei Wasserbäder | 0 von 4 | Hier fehlt der Kern, siehe unten. |\n| C · Modellversuch | 4 von 4 | Du hast ein eigenes Rohprotokoll mit zwei Enzymmengen und einer Kontrolle bei gleich vielen Zetteln und je 12 Zügen. Die Trefferzahlen 3 und 8 hast du nachvollziehbar auf die Vorhersage bezogen. Auch die Beispieldaten und die Grenze des Modells hast du richtig eingeordnet. |\n\n**Was in Teil B fehlte**\n\nIn Teil B kommt es auf Kims eigentlichen Fehler an. Er gehört zur Frage aus Teil A, ob die Vorgeschichte der Amylase (12 min bei 58 °C oder 18 °C) die Wirkung verändert. Kim lässt die Stärke im jeweiligen Bad stehen. Dann läuft auch die Spaltung selbst bei zwei verschiedenen Temperaturen ab. Man weiß nicht mehr, ob die Vorbehandlung oder die Reaktionstemperatur den Unterschied macht.\n\nDein Plan vergleicht stattdessen die Reaktionstemperatur (23 °C gegen 34 °C). Er ist in sich fair und gut protokolliert, beantwortet aber eine andere Frage. Die Temperatur variiert bei dir weiterhin während der Spaltung. Nach der Bewertungsvorgabe erfüllt das den Kern nicht.\n\nEine passende Überarbeitung sähe so aus:\n1. Du lagerst gleiche Portionen Amylase gleich lange (12 min) bei 58 °C und bei 18 °C. Zu jeder Portion gehört eine Kontrolle mit derselben Flüssigkeit ohne Enzym.\n2. Danach bringst du alle Gläser auf eine gemeinsame Reaktionstemperatur, zum Beispiel 28 °C, und prüfst, ob alle sie erreicht haben.\n3. Erst dann mischst du mit Stärkelösung derselben Temperatur und lässt alles im selben Bad. Dazu kommen Puffer, feste Probenzeiten und ein sofortiger Reaktionsstopp.\n\nDer Plan, den du abgegeben hast, enthält schon gute Bausteine für einen Messplan: feste Zeitabstände, die erste gelbbraune Probe als Endpunkt, Kontrollen ohne Enzym und ein Protokoll. Dir fehlte nur die Trennung von Vorbehandlung und Reaktion.\n\nMöchtest du den Fall oder die Lösung noch besprechen? Oder möchtest du die Prüfung erneut versuchen? Beim zweiten Versuch kann es die Unabhängigkeit der Bearbeitung verringern, wenn du die Lösung vorher ausführlich durchgesprochen hast. Sag mir einfach, wie du weitermachen möchtest."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "e7d9c366-e9e8-5aa6-82c8-54b1aa633482"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e7d9c366-e9e8-5aa6-82c8-54b1aa633482",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 22.2,
+    "learner": 29
+   }
+  },
+  {
+   "index": 89,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "„Weiter“ kann hier Verschiedenes heißen. Deshalb frage ich kurz nach, welche Variante du meinst:\n\n1. **Die Prüfung „Stärkereste in der Weberei“ noch einmal versuchen.** Du bekommst dieselbe Aufgabe wieder komplett und bearbeitest sie allein.\n2. **Zuerst Teil B oder die Lösung besprechen.** Danach kannst du neu entscheiden. Dabei kann der Wiederholungsversuch etwas an Aussagekraft verlieren.\n3. **Pause.**\n\nDas Ergebnis des ersten Versuchs bleibt bei 16 von 20 Punkten, ein einfaches „weiter“ ändert daran nichts. Welche Variante möchtest du?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e7d9c366-e9e8-5aa6-82c8-54b1aa633482",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.2,
+    "learner": 2.6
+   }
+  },
+  {
+   "index": 90,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich möchte Variante 1: die Prüfung noch einmal allein versuchen.",
+   "coach": [
+    "Dein aktives Lernziel: Stärkereste in der Weberei\n\nDas ist ein neuer Versuch. Du arbeitest allein und gibst alles auf einmal ab. Vorher gebe ich keine Hinweise und prüfe oder bespreche keinen Teil. Es gibt maximal **20 Punkte**. Teil C dauert etwa zehn Minuten. Deine Zeichen und Zugfolgen schreibst du dafür auf Papier mit.\n\n---\n\nEine Weberei verstärkt Fäden mit Stärke. Nach dem Weben hilft Amylase, die Stärke wieder zu entfernen. Im folgenden erfundenen Fall bleiben an einem Stoffballen ungewöhnlich viele Stärkereste. Die Fäden waren dicker als sonst. Außerdem stand die Amylaselösung vor Gebrauch für 12 min bei 58 °C statt bei 18 °C.\n\n**A · Die Suche nach der Ursache.**\nWelche Frage zur Vorgeschichte der Amylase ergibt sich aus dem Fund? Verwende als Messgröße die Zeit bis zur ersten gelbbraunen Iodprobe im Fachraum. Nenne auch einen Grund, weshalb der Stoffballen allein keine Antwort gibt.\n\nAmylase ist ein Eiweiß. Starke Wärme kann seine Form dauerhaft verändern. Zum Spalten muss eine Stärkekette an eine passend geformte Stelle des Enzyms binden. Entwickle daraus eine Hypothese mit einer prüfbaren Vorhersage für die Farben im Zeitverlauf. Nenne einen Befund, der gegen deine Vorhersage spräche.\n\nBei einer Vorprobe bleibt die Iodlösung mit einem Tropfen aus dem Glas schon vor der Enzymzugabe gelbbraun. Entweder fehlt in dieser Probe die Stärke, oder die Iodlösung zeigt Stärke nicht mehr an. Weitere Fehler sind ausgeschlossen. Ein Tropfen aus einer frischen, sicher stärkehaltigen Lösung wird mit derselben Iodlösung sofort blau. Was ist bei der Vorprobe schiefgegangen? Begründe und gib an, ob du die Vorprobe als besonders schnellen Abbau werten darfst.\n\n**B · Zwei Wasserbäder.**\nKim hat einen Plan: „Ich nehme gleich viel von derselben Amylaselösung und stelle die Portionen gleich lange in die beiden Bäder. Dann gebe ich in jedem Bad Stärke dazu und lasse alles dort stehen. So unterscheidet sich nur das, was wir prüfen wollen.“\n\nÜberarbeite Kims Plan für einen fairen Vergleich. Was behältst du bei, was änderst du aus welchem Grund? Gib an, wie du die Mengen, den Säuregrad und die Kontrollen ohne Enzym wählst. Wann entnimmst du die Proben und stoppst darin die Reaktion? Welcher Farbbefund zählt als Endpunkt? Der Iodtest gehört in den Fachraum mit Lehrkraft und Schutzbrille. Du planst ihn hier auf dem Papier.\n\n**C · Dein eigener Modellversuch.**\nWie verändert im Modell mehr wirksame Amylase bei reichlich Stärke die Zahl der Spaltungen in gleicher Zeit? Prüfe deine Vorhersage mit einem Becher, Papier und Stift. Plane etwa zehn Minuten ein.\n\nEin Becher enthält neun gleich gefaltete Zettel. Ein E steht für eine Stelle mit wirksamer Amylase, ein leerer Zettel für eine Stelle ohne wirksame Amylase. Zieh blind, notiere das Zeichen, leg den Zettel zurück und mische neu. Ein Zug steht für einen Zeitschritt, jedes E zählt als eine Spaltung. Entscheide, wie viele Zettel du jeweils mit E beschriftest. Plane zwei verschiedene Mengen und eine Kontrolle. Führe für jede Mischung zwölf Züge aus. Reiche dein Rohprotokoll mit Vorhersage, Mischungen, Zugfolgen und Trefferzahlen ein. Wie passen die Ergebnisse zur Vorhersage?\n\nBei einer Panne wertest du zusätzlich die Beispieldaten aus. Sie ersetzen deine Aufzeichnungen nicht. Verwende oder recycle das Papier danach.\n\nIn den Beispieldaten steht ein Strich für einen leeren Zettel.\n\n| Mischung | Züge in Reihenfolge |\n| --- | --- |\n| drei E | – E – – – E – – E – – – |\n| sieben E | E E – E E – E E E – E E |\n| Kontrolle | – – – – – – – – – – – – |\n\n---\n\nGib deine Lösung zu A, B und C am besten in einer Nachricht ab."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e7d9c366-e9e8-5aa6-82c8-54b1aa633482",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.8,
+    "learner": 4.4
+   }
+  },
+  {
+   "index": 91,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil A**\n\n**Frage:** Verändert die Vorbehandlung der Amylase (12 min bei 58 °C statt bei 18 °C) ihre Wirkung auf Stärke? Messgröße ist die Zeit bis zur ersten gelbbraunen Iodprobe im Fachraum. Ich vergleiche Amylase, die 12 min bei 58 °C stand, mit Amylase, die 12 min bei 18 °C stand. Danach laufen beide Ansätze bei derselben Temperatur ab. Stärke, Mengen und pH-Wert sind gleich.\n\n**Warum der Stoffballen allein keine Antwort gibt:** Die Fäden waren auch dicker, also war vermutlich mehr Stärke da. Die Reste können an der Fadendicke, an der Amylase oder an beidem liegen. Ohne Vergleich mit einem Ballen oder Ansatz ohne Wärmebehandlung lässt sich das nicht trennen.\n\n**Hypothese:** Amylase ist ein Eiweiß. Starke Wärme verändert dauerhaft die Form der Bindungsstelle. Dann passen Stärkeketten schlechter hinein, und es werden weniger Ketten pro Zeit gespalten.\n\n**Vorhersage:** Bei gleicher Reaktionstemperatur (z. B. 28 °C) bleiben die Proben mit der 58-°C-Amylase länger blau, vielleicht über 120 s hinaus. Die Proben mit der 18-°C-Amylase sind früher gelbbraun, etwa nach 40 bis 60 s. Die Kontrollen ohne Enzym bleiben die ganze Zeit blau.\n\n**Dagegen spräche:** Beide Ansätze werden bei Wiederholungen etwa gleich früh gelbbraun.\n\n**Vorprobe:** Dieselbe Iodlösung wird mit frischer Stärke sofort blau, also funktioniert die Iodlösung. Deshalb fehlte in der Vorprobe die Stärke, zum Beispiel weil der Tropfen aus einem falsch oder nicht befüllten Glas kam. Ich darf sie nicht als schnellen Abbau werten. Das Enzym war noch gar nicht dabei, und wo keine Stärke ist, kann nichts abgebaut werden.\n\n**Teil B**\n\n**Kims Fehler:** Kim lässt die Stärke in den Bädern stehen. Dann läuft auch die Spaltung selbst bei zwei Temperaturen ab. Man weiß nicht mehr, ob die Vorbehandlung der Amylase oder die Reaktionstemperatur den Unterschied macht. Für unsere Frage soll sich nur die Vorgeschichte der Amylase unterscheiden.\n\n**Was ich beibehalte:** gleich viel derselben Amylaselösung, gleich lange Zeit in den Bädern (12 min) und zwei Bäder bei 58 °C und 18 °C, jeweils mit Thermometer kontrolliert.\n\n**Was ich ändere:**\n1. Die Bäder sind nur zur Vorbehandlung da. Nach 12 min nehme ich die Portionen heraus und bringe alle Gläser auf eine gemeinsame Reaktionstemperatur, z. B. 28 °C. Ich prüfe mit dem Thermometer, ob alle sie erreicht haben.\n2. Auch die Stärkelösung bringe ich auf 28 °C. Erst dann mische ich, und alles bleibt im selben 28-°C-Bad. So läuft die Spaltung bei allen Ansätzen unter gleichen Bedingungen.\n3. Kim hat weder Kontrollen noch Probenentnahmen noch einen Endpunkt vorgesehen. Das ergänze ich.\n\n**Mengen und pH-Wert:** Pro Ansatz nehme ich z. B. 5 mL Stärkelösung gleicher Konzentration und 1 mL Amylaselösung. Alle Ansätze bekommen dieselbe Pufferlösung, damit der pH-Wert gleich ist.\n\n**Kontrollen ohne Enzym:** Zu jeder Vorbehandlung (58 °C und 18 °C) gehört ein Ansatz mit 1 mL derselben Flüssigkeit ohne Enzym, die gleich lange im Bad stand. Danach läuft er unter denselben Bedingungen wie die anderen. Die Kontrollen zeigen, dass die Stärke auch ohne Enzym blau bleibt. Jeder Ansatz wird mindestens einmal wiederholt.\n\n**Proben:** Der Start ist der Moment des Mischens. Dann entnehme ich alle 20 s einen Tropfen und gebe ihn auf einer Tüpfelplatte in einen vorgelegten Tropfen Iodlösung. Die Iodlösung stoppt die Reaktion in dieser Probe sofort. Das mache ich bis 120 s. Ich notiere gemessene Temperaturen, Mengen, Startzeit, Farbe pro Zeitpunkt und Auffälligkeiten wie Zwischenfarben.\n\n**Endpunkt:** Als Endpunkt zählt die erste gelbbraune Probe, bei der auch die nächste Probe gelbbraun bleibt. Den Test würde ich im Fachraum mit Lehrkraft und Schutzbrille machen.\n\n**Teil C**\n\n**Vorhersage:** Je mehr Zettel mit E, desto mehr Spaltungen in 12 Zügen. Bei 9 Zetteln mit 2 E erwarte ich etwa 12 · 2/9 ≈ 2,7 Treffer. Bei 6 E erwarte ich 12 · 6/9 = 8 Treffer. Die Kontrolle mit 0 E hat 0 Treffer.\n\n**Durchführung:** Ich habe einen Becher mit 9 gleich gefalteten Zetteln benutzt. Ich habe blind gezogen, das Zeichen notiert, den Zettel zurückgelegt und neu gemischt. E ist eine Spaltung, ein Strich ein leerer Zettel.\n\n| Mischung | Züge in Reihenfolge | Treffer |\n| --- | --- | --- |\n| 2 E, 7 leer | – – E – – – – E – – – – | 2 |\n| 6 E, 3 leer | E – E E – – E – E E – E | 7 |\n| Kontrolle (0 E) | – – – – – – – – – – – – | 0 |\n\n**Auswertung:** Es gab 2 Treffer (erwartet etwa 2,7) und 7 Treffer (erwartet 8). Mit mehr E gab es mehr Spaltungen, und die Kontrolle blieb bei 0. Das passt zur Vorhersage. Die Abweichungen vom Erwartungswert zeigen den Zufall. Bei nur 12 Zügen und einer Reihe pro Mischung wären Wiederholungen sicherer. Das Modell zeigt nur „mehr wirksame Enzymstellen, mehr Spaltungen“. Es zeigt nicht, wie Wärme die Form des Enzyms verändert.\n\n**Beispieldaten:**\n- 3 E: 3 Treffer, erwartet 12 · 3/9 = 4.\n- 7 E: 9 Treffer, erwartet 12 · 7/9 ≈ 9,3.\n- Kontrolle: 0 Treffer.\n\nMehr E gibt mehr Treffer (3 < 9 > 0), das passt zur Vorhersage. Es ist aber nur eine Reihe je Mischung. Übertragen auf die Weberei hieße das: Ist durch die Wärme weniger Amylase wirksam, bleiben mehr Stärkereste. Das beweist aber nicht, dass genau das passiert ist.\n\nDas ist meine vollständige Abgabe für A, B und C.",
+   "coach": [
+    "Du hast die Prüfung **„Stärkereste in der Weberei“** mit **19,5 von 20 Punkten** bestanden (Grenze: 17). Nach meiner Einschätzung ist das Lernziel damit erreicht und gespeichert.\n\n**Bewertung nach Teilen**\n\n| Teil | Punkte | Begründung |\n| --- | --- | --- |\n| A1 · Frage und Stoffballen | 4 von 4 | Deine Frage zur Vorbehandlung der Amylase mit der Zeit bis zur ersten gelbbraunen Probe ist prüfbar. Auch dein Grund (dickere Fäden, also mehr Stärke) überzeugt. |\n| A2 · Hypothese und Vorhersage | 4 von 4 | Du hast von der Form der Bindungsstelle zu einem Farbverlauf geschlossen und einen Gegenbefund genannt. |\n| A3 · Vorprobe | 4 von 4 | Du hast richtig auf fehlende Stärke geschlossen. Die Vorprobe darf nicht als schneller Abbau gelten, weil noch kein Enzym im Glas war. |\n| B · Zwei Wasserbäder | 3,5 von 4 | Du hast Kims Fehler erkannt: Die Spaltung selbst lief bei zwei Temperaturen ab. Dein Plan trennt jetzt Vorbehandlung (58 °C und 18 °C) und Reaktion (gemeinsam 28 °C). Gleiche Mengen, Puffer, Kontrollen ohne Enzym, feste 20-s-Abstände, sofortiger Reaktionsstopp in der Iodlösung und der Endpunkt sind sauber geplant. |\n| C · Modellversuch | 4 von 4 | Du hast ein eigenes Rohprotokoll mit 2 E, 6 E und einer Kontrolle bei je 12 Zügen. Die Treffer 2 und 7 hast du mit den Erwartungswerten verglichen. Dazu kommen die Beispieldaten und die Grenze des Modells. |\n\n**Der halbe Punkt Abzug in B:** Bei den Proben hast du keine eigene Startprobe vor der Reaktion angegeben. Sie zeigt, dass jeder Ansatz zu Beginn wirklich blau ist. Erst danach zählt eine gelbbraune Probe als Endpunkt. Das ist eine kleine Lücke.\n\n**Zur Musterlösung:** Sie wählt für die Vorbehandlung zwei Bäder und für die Reaktion ein gemeinsames Bad bei 28 °C. Sie nimmt Proben alle 45 s und plant eine längere Messdauer von etwa 360 s ein. Dein Plan folgt derselben Logik, und deine 20-s-Abstände sind für dieses Beispiel ebenfalls vertretbar.\n\nAls Nächstes steht das Ziel **„Datenstrukturen theoriebezogen deuten“** an. Dabei geht es um eine Messreihe zur Fotosynthese in einem Aquarium und um die Frage, warum eine Kurve abflacht.\n\nIst es für dich in Ordnung, damit weiterzumachen? Oder möchtest du noch bei Fragen zur Prüfung bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "e7d9c366-e9e8-5aa6-82c8-54b1aa633482"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e7d9c366-e9e8-5aa6-82c8-54b1aa633482",
+      "expectedStateVersion": 43,
+      "earnedPoints": 19.5
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e7d9c366-e9e8-5aa6-82c8-54b1aa633482",
+      "savedMastery": 1,
+      "stateVersion": 44,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b66372fc-f72d-5686-9570-1939ed3fbd2a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b66372fc-f72d-5686-9570-1939ed3fbd2a",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 19.6,
+    "learner": 19.3
+   }
+  }
+ ]
+}

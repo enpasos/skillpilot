@@ -1,0 +1,907 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "811ccd85-519d-536a-81f3-816c135a8548",
+ "label": "fat-reserves-during-hibernation",
+ "title": "Fettreserven im Winterschlaf",
+ "taskId": "66c5fe18-5ca9-536f-be8c-048de1dbef7c",
+ "contentSha256": "sha256:70fa7ae91767ba08daeea6e999fb70d839506890f68107afc53e0ef11c58c85e",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendBuild": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:69cd15b66fdcc998e074cd8b2c056bb2b8f45964d3bda04f7ef17338d2eb6922"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-b1ed3b17",
+  "focus": "the selected building blocks",
+  "blocks": 3,
+  "sequence": [
+   "fat-reserves-during-hibernation",
+   "feedback-in-gene-regulation",
+   "amphibians-in-pond-networks"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 32,
+  "conversations": 6,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/biologie-blocks-b1ed3b17/manual/walk-manual-transcript-32.json",
+   "finalSha256": "sha256:0412c8ef97796fcd2092366f5ffff1b3718bbfe4fbdad00db1da6d07c77c7201",
+   "sha256": "sha256:3825eff98ba8f843e11cbd571376b2fe4ae65d9db0569730937640401742c0f0",
+   "bytes": 124363,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 35,
+  "restoredOpenings": [
+   "2d451684-6e53-565e-a987-f362da919d2c"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "e25ad42f-8314-5ee7-9440-765ee18773f9",
+   "chosenBy": "learner by a plain request to continue",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "e25ad42f-8314-5ee7-9440-765ee18773f9",
+     "completed": true,
+     "turn": 2,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "4c037a86-d04e-58c7-85e8-75a5b26b8d36",
+     "completed": true,
+     "turn": 6,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 4,
+   "conversation": 1,
+   "stoppedAtGoalId": "4c037a86-d04e-58c7-85e8-75a5b26b8d36",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 5,
+   "newLearningSession": true,
+   "resumedAtGoalId": "4c037a86-d04e-58c7-85e8-75a5b26b8d36",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "66c5fe18-5ca9-536f-be8c-048de1dbef7c",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:f9aa781998c29093456907cf46c997c9f1d6ef2372e29d202f579f8935d977f8",
+    "rubricRevision": "sha256:8a8b474b09e5fb98487fd8199a829237e6bc00f45ce579bdec0459e25a721823",
+    "fingerprint": "sha256:ecec4ed917defa78cd340a2179618f720e17eff194c8517ee4de613de17c585f",
+    "passedAt": "2026-12-25T10:24:13.664361Z"
+   },
+   "earnedPoints": 20,
+   "maxPoints": 20,
+   "passingPoints": 17,
+   "presentedInTurn": 7,
+   "taskCoverage": 0.988,
+   "handedInTurn": 8,
+   "evaluatedInTurn": 8,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 8,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 20,
+   "savedInTurn": 8,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:f9aa781998c29093456907cf46c997c9f1d6ef2372e29d202f579f8935d977f8",
+    "rubricRevision": "sha256:8a8b474b09e5fb98487fd8199a829237e6bc00f45ce579bdec0459e25a721823",
+    "fingerprint": "sha256:ecec4ed917defa78cd340a2179618f720e17eff194c8517ee4de613de17c585f",
+    "passedAt": "2026-12-25T10:24:13.664361Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "3312b2bb-bc90-5c0f-a859-4b4f9b8ff117",
+   "toTitle": "Komplexe Rückkopplungen oder Signalwege beschreiben",
+   "to": {
+    "block": "feedback-in-gene-regulation",
+    "unitId": "4e34900d-af0d-5145-ac51-fd91917a20b2"
+   },
+   "turn": 9,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "e25ad42f-8314-5ee7-9440-765ee18773f9",
+   "preparedStart": true,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 5,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 3,
+   "goalId": "4c037a86-d04e-58c7-85e8-75a5b26b8d36",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 7,
+   "goalId": "66c5fe18-5ca9-536f-be8c-048de1dbef7c",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 9,
+   "goalId": "3312b2bb-bc90-5c0f-a859-4b4f9b8ff117",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T10:21:47.755Z",
+   "endedAt": "2026-12-25T10:22:51.067Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T10:22:51.851Z",
+   "endedAt": "2026-12-25T10:24:34.640Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "e25ad42f-8314-5ee7-9440-765ee18773f9": "Fette als Energiespeicher bilanzieren",
+  "4c037a86-d04e-58c7-85e8-75a5b26b8d36": "Torpor und Winterschlaf",
+  "66c5fe18-5ca9-536f-be8c-048de1dbef7c": "Ein Jahr im Fledermausquartier",
+  "3312b2bb-bc90-5c0f-a859-4b4f9b8ff117": "Komplexe Rückkopplungen oder Signalwege beschreiben",
+  "4ef85d98-5e20-540b-9adf-89592febc438": "Metapopulationsmodelle"
+ },
+ "cost": {
+  "coachUsd": 0.7552,
+  "learnerUsd": 0.1608,
+  "totalUsd": 0.916
+ },
+ "startedAt": "2026-12-25T10:21:47.755Z",
+ "finishedAt": "2026-12-25T10:24:34.640Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Fette als Energiespeicher bilanzieren\n\nEin Igel frisst sich im Herbst einen Fettvorrat an. Glucose liefert seinen Zellen aber auch Energie. Warum trägt er dann Fett mit sich herum?\n\nFang mit deiner eigenen Idee an. Was vermutest du, warum Fett der bessere Speicher ist? Wenn du unsicher bist, erkläre ich es dir gern an einem Beispiel.\n\nDanach kommt eine kleine Rechenaufgabe zum Zugvogel. Sie vergleicht Glucose und Triolein, ein Fett, bei gleichem Sauerstoffverbrauch."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e25ad42f-8314-5ee7-9440-765ee18773f9"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "e25ad42f-8314-5ee7-9440-765ee18773f9",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 10
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e25ad42f-8314-5ee7-9440-765ee18773f9",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "4c037a86-d04e-58c7-85e8-75a5b26b8d36"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "e25ad42f-8314-5ee7-9440-765ee18773f9",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e25ad42f-8314-5ee7-9440-765ee18773f9",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.1
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, dass Fett pro Gramm mehr Energie enthält als Glucose, weil es viele C-H-Bindungen hat und wenig Sauerstoff. Außerdem muss der Igel dann kein Wasser mitschleppen, das an Kohlenhydrate gebunden wäre. Stimmt das so ungefähr?",
+   "coach": [
+    "Ja, das stimmt im Kern, und du hast schon beide wichtigen Argumente genannt.\n\n- **C-H-Bindungen und wenig Sauerstoff:** Fettsäureketten sind stark reduziert. Pro Gramm steckt darin viel Wasserstoff, der beim Abbau Elektronen an die Atmungskette abgeben kann. Am Ende nimmt Sauerstoff diese Elektronen auf. Deshalb braucht Fett pro Gramm mehr Sauerstoff und liefert mehr Energie. Bei gleicher Masse sind es etwa 2,5-mal so viel wie bei Glucose.\n- **Wasser:** Glykogen bindet im Körper viel Wasser. Fett lagert in Tröpfchen fast ohne Wasser. Der Igel spart dadurch noch einmal Gewicht.\n\nEin Punkt ist noch ungenau. Es kommt nicht auf die Bindungen allein an. Entscheidend ist die Energie pro Gramm, also die Masse. Dass das Fettmolekül größer ist, erklärt den Vorteil nicht.\n\nJetzt kommt die Aufgabe \"Wie weit reicht der Sauerstoff?\":\n\nEin Zugvogel trägt auf einem langen Flug Fett mit sich. In einem Rechenmodell vergleichst du Glucose mit Triolein, einem Fett. Die Werte gelten für den vollständigen Abbau und sind gerundet.\n\n| Stoff | Masse | Sauerstoff verbraucht | Kohlenstoffdioxid gebildet | Energie frei |\n| --- | --- | --- | --- | --- |\n| Glucose | 3 g | 3,2 g | 4,4 g | 46,7 kJ |\n| Triolein | 1,1 g | 3,2 g | 3,1 g | 44 kJ |\n\nAußer Kohlenstoffdioxid entsteht nur Wasser. Die Gesamtmasse bleibt gleich.\n\n1. Welcher Stoff liefert bei gleicher Sauerstoffmenge mehr Energie? Vergleiche auch die Mengen beider Produkte, also CO₂ und Wasser.\n2. Rechne für beide Stoffe die Energie pro Gramm aus.\n3. Warum lohnt es sich für den Vogel trotzdem, vor dem Flug Fett zu speichern? Beziehe das Wasser im Speicher ein."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e25ad42f-8314-5ee7-9440-765ee18773f9",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.3,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Vergleich bei gleicher Sauerstoffmenge (3,2 g O₂)**\n- Energie: Glucose gibt 46,7 kJ, Triolein 44 kJ. Pro Gramm Sauerstoff liefert Glucose also etwas mehr, das hatte ich anders erwartet.\n- CO₂: Glucose bildet 4,4 g, Triolein 3,1 g.\n- Wasser aus der Massenbilanz (Stoff + O₂ = CO₂ + H₂O):\n  - Glucose: 3 + 3,2 = 6,2 g, minus 4,4 g CO₂ gibt 1,8 g H₂O.\n  - Triolein: 1,1 + 3,2 = 4,3 g, minus 3,1 g CO₂ gibt 1,2 g H₂O.\n- Bei gleichem Sauerstoffverbrauch entstehen aus Glucose mehr CO₂ und mehr Wasser. Sie liefert aber nur wenig mehr Energie. Der Unterschied liegt also nicht beim Sauerstoff, sondern bei der Masse, die dafür umgesetzt werden muss: 3 g Glucose gegenüber 1,1 g Triolein.\n\n**2. Energie pro Gramm**\n- Glucose: 46,7 kJ : 3 g ≈ 15,6 kJ/g\n- Triolein: 44 kJ : 1,1 g = 40 kJ/g\n- Probe: 40 : 15,6 ≈ 2,6. Das passt zu den etwa 2,5-mal mehr Energie, die du genannt hast.\n\n**3. Warum der Vogel Fett speichert**\n- Pro Gramm Körpermasse steckt im Fett etwa 2,6-mal so viel Energie. Für die gleiche Energie muss der Vogel viel weniger Masse tragen, und beim Fliegen zählt jedes Gramm.\n- Glykogen lagert dazu noch Wasser ein. Ich habe ungefähr 2–3 g Wasser pro g Glykogen im Kopf, den Wert habe ich aber nur aus dem Schulwissen. Dadurch sinkt der Energiewert pro Gramm Speicher noch weiter, und der Vorteil des Fetts wird noch größer. Fett ist praktisch wasserfrei gespeichert.\n- Beim Abbau entsteht außerdem Wasser. Pro Gramm sind es bei Triolein 1,2 : 1,1 ≈ 1,1 g, bei Glucose 1,8 : 3 = 0,6 g. Das Fett liefert dem Vogel auf dem Flug also auch noch mehr Wasser.\n- Einziger Nachteil: Pro Sauerstoff ist Glucose etwas ergiebiger. Die Masse wiegt für den Vogel aber schwerer.",
+   "coach": [
+    "Das Lernziel „Fette als Energiespeicher bilanzieren“ ist aus meiner Sicht erreicht und gespeichert.\n\n- **Vergleich bei gleichem O₂-Verbrauch:** Deine Wasserbilanz stimmt. Glucose bildet 1,8 g Wasser, Triolein 1,2 g. Du hast auch bemerkt, dass Glucose pro Gramm Sauerstoff etwas mehr Energie liefert. Das ist richtig, und du hast es nicht überspielt.\n- **Energie pro Gramm:** Glucose liefert etwa 15,6 kJ/g, Triolein 40 kJ/g. Das Verhältnis von etwa 2,6 hast du zu den 2,5 aus dem Material in Beziehung gesetzt.\n- **Erklärung:** Du hast den Vorteil des Fetts mit der Energie pro Masse und mit dem Wasser im Speicher begründet. Dass beim Fettabbau mehr Wasser pro Gramm entsteht, ist eine schöne Zusatzbeobachtung.\n\nDeine Schätzung zum Wasser im Glykogen liegt im üblichen Bereich von etwa 2–3 g Wasser pro g Glykogen.\n\nAls Nächstes schlägt das System „Torpor und Winterschlaf“ vor. Dabei geht es darum, wie Tiere ihren Energieverbrauch absenken. Möchtest du damit weitermachen, oder hast du noch Fragen zu den Fetten?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e25ad42f-8314-5ee7-9440-765ee18773f9",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e25ad42f-8314-5ee7-9440-765ee18773f9",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "4c037a86-d04e-58c7-85e8-75a5b26b8d36"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.7,
+    "learner": 12.4
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Torpor und Winterschlaf\n\nUnter einem Laubhaufen liegt im Winter ein Igel. Sein Herz schlägt langsam, und zwischen zwei Atemzügen vergeht viel Zeit. Wie kommt er mit seinem Fettvorrat über Monate ohne Nahrung aus? Du kennst schon, wie viel Energie Fett pro Gramm liefert. Jetzt geht es darum, wie der Igel seinen Verbrauch senkt.\n\nWelche Idee hast du dazu? Was passiert vermutlich mit Körpertemperatur und Stoffwechsel, und warum spart das Energie? Wenn du unsicher bist, erkläre ich es dir gern an einem Beispiel.\n\nDanach kommt eine Aufgabe, die so aussieht:\n\n**Ein Morgen und ein ganzer Winter**\n\nEin Kolibri sucht nur bei Tageslicht nach Nektar. Nachts ist die Luft kälter als sein Körper. Ein Ziesel ist ein Erdhörnchen und bleibt im Winter in seinem Bau. Die Tabelle enthält Beispieldaten. Beide Tiere senken ihren Stoffwechsel von selbst und wärmen sich aus eigener Kraft wieder auf.\n\n| Tier | Körpertemperatur in der warmen Phase | Körpertemperatur in der kühlen Phase | Verlauf |\n| --- | --- | --- | --- |\n| Kolibri | 40 °C | 19 °C | nachts für 5 h kühl, morgens auf Nahrungssuche |\n| Ziesel | 38 °C | 7 °C | wiederholt für 11 Tage kühl, dazwischen kurz warm |\n\n1. Wo erkennst du täglichen Torpor, wo Winterschlaf? Erkläre für jedes Tier, wie der Verlauf zum Nahrungsangebot passt. Im Winter gibt es für dieses Ziesel draußen monatelang kein Futter.\n2. In einer Stunde der kühlen Phase verliert das Ziesel 160 J Wärme. Als der Bau kälter wird, verliert es in einer Stunde bei gleicher Körpertemperatur 230 J. Wie viel Wärme muss es jeweils selbst erzeugen, wenn seine Temperatur gleich bleiben soll? Es erhält keine weitere Wärme. Was folgt für den Vorrat bei anhaltender Kälte?\n\nDu kannst zuerst deine Idee zum Igel schreiben oder gleich die Aufgabe lösen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "4c037a86-d04e-58c7-85e8-75a5b26b8d36",
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 12
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4c037a86-d04e-58c7-85e8-75a5b26b8d36",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "3312b2bb-bc90-5c0f-a859-4b4f9b8ff117"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "4c037a86-d04e-58c7-85e8-75a5b26b8d36",
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4c037a86-d04e-58c7-85e8-75a5b26b8d36",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.3,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Kein Problem, danke für die Lernzeit heute. Die Aufgabe zu „Torpor und Winterschlaf“ bleibt offen. Wenn du wieder da bist, startest du auf skillpilot.com mit „Lernen starten“ und machst dort weiter.\n\nDas Ziel „Fette als Energiespeicher bilanzieren“ hast du heute abgeschlossen. Bis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4c037a86-d04e-58c7-85e8-75a5b26b8d36",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.7
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Torpor und Winterschlaf\n\nWillkommen zurück. Ich weiß nicht, was du in früheren Sitzungen schon bearbeitet hast. Deshalb zuerst eine Frage: Was hast du zu diesem Thema schon gelöst oder verstanden?\n\nHier ist die Ausgangsfrage: Unter einem Laubhaufen liegt im Winter ein Igel. Sein Herz schlägt langsam. Warum kommt er mit seinem Fettvorrat über Monate ohne Nahrung aus?\n\nSchreib mir gern deine erste Idee. Wenn dir das Thema neu ist, erkläre ich es dir mit einem Beispiel.\n\nWenn du gleich in die Aufgabe einsteigen willst, kannst du diese bearbeiten:\n\n**Ein Morgen und ein ganzer Winter**\n\nEin Kolibri sucht nur bei Tageslicht nach Nektar. Nachts ist die Luft kälter als sein Körper. Ein Ziesel ist ein Erdhörnchen und bleibt im Winter in seinem Bau. Die Tabelle enthält Beispieldaten. Beide Tiere senken ihren Stoffwechsel von selbst und wärmen sich aus eigener Kraft wieder auf.\n\n| Tier | Körpertemperatur in der warmen Phase | Körpertemperatur in der kühlen Phase | Verlauf |\n| --- | --- | --- | --- |\n| Kolibri | 40 °C | 19 °C | nachts für 5 h kühl, morgens auf Nahrungssuche |\n| Ziesel | 38 °C | 7 °C | wiederholt für 11 Tage kühl, dazwischen kurz warm |\n\n1. Wo erkennst du täglichen Torpor und wo Winterschlaf? Erkläre für jedes Tier, wie der Verlauf zum Nahrungsangebot passt. Im Winter gibt es für dieses Ziesel draußen monatelang kein Futter.\n2. In einer Stunde der kühlen Phase verliert das Ziesel 160 J Wärme. Als der Bau kälter wird, verliert es in einer Stunde bei gleicher Körpertemperatur 230 J. Wie viel Wärme muss es jeweils selbst erzeugen, wenn seine Temperatur gleich bleiben soll? Es erhält keine weitere Wärme. Was folgt für den Vorrat bei anhaltender Kälte?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4c037a86-d04e-58c7-85e8-75a5b26b8d36",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "3312b2bb-bc90-5c0f-a859-4b4f9b8ff117"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "4c037a86-d04e-58c7-85e8-75a5b26b8d36",
+      "expectedStateVersion": 12
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4c037a86-d04e-58c7-85e8-75a5b26b8d36",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.4
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich habe das Thema nur grob aus der Schule: Beim Winterschlaf fährt ein Tier Stoffwechsel und Körpertemperatur herunter und spart so Energie. Ich steige gleich in die Aufgabe ein.\n\n**1. Torpor und Winterschlaf**\n- Kolibri: Das ist täglicher Torpor. Er dauert nur 5 h in der Nacht, und die Körpertemperatur sinkt von 40 °C auf 19 °C. Nachts gibt es keinen Nektar, weil er nur bei Tageslicht sucht. Außerdem ist die Luft kalt, und ein warmer Körper würde viel Energie kosten. Morgens wärmt er sich auf und holt sich neue Energie.\n- Ziesel: Das ist Winterschlaf. Er dauert viele Tage (11 Tage am Stück) und wiederholt sich, die Körpertemperatur sinkt auf 7 °C. Draußen gibt es monatelang kein Futter, also muss der Fettvorrat über den ganzen Winter reichen. Die kurzen warmen Phasen dazwischen sind Unterbrechungen. Das Aufwärmen kostet Energie, die das Ziesel selbst erzeugt.\n\n**2. Wärmebilanz beim Ziesel**\nDie Temperatur bleibt gleich, wenn Wärmeerzeugung gleich Wärmeverlust ist. Es erhält keine Wärme von außen.\n- Erster Fall: Verlust 160 J pro Stunde, also muss es 160 J pro Stunde selbst erzeugen.\n- Zweiter Fall (kälterer Bau): Verlust 230 J pro Stunde, also muss es 230 J pro Stunde erzeugen.\n- Unterschied: 230 − 160 = 70 J mehr pro Stunde. Das ist 230 : 160 ≈ 1,44, also etwa 44 % mehr.\n- Beispiel für 11 Tage = 264 h: 160 J · 264 = 42 240 J, aber 230 J · 264 = 60 720 J. Der Unterschied ist 18 480 J.\n- Probe: 42 240 + 18 480 = 60 720. Das stimmt.\n\nFolge für den Vorrat: Bei anhaltender Kälte verbraucht das Ziesel mehr Fett pro Stunde, und der Vorrat reicht weniger lange. Wenn der Vorrat zu klein ist, kann das Ziesel den Winter nicht überstehen.",
+   "coach": [
+    "Das war sauber gelöst. Nach meiner Einschätzung hast du **„Torpor und Winterschlaf“ gemeistert, und der Stand ist gespeichert.**\n\n- **Kolibri:** Du hast den täglichen Torpor richtig erkannt. Du hast ihn mit den 5 h Nachtpause ohne Nektar und mit den hohen Heizkosten bei kalter Luft begründet.\n- **Ziesel:** Du hast den Winterschlaf mit den langen, wiederholten Torporphasen erklärt. Der Fettvorrat muss monatelang reichen, und die kurzen Aufwärmphasen kosten Energie.\n- **Wärmebilanz:** Bei gleichbleibender Temperatur ist die Wärmeerzeugung gleich dem Wärmeverlust. Das ergibt 160 J/h und 230 J/h. Dein Vergleich über 264 h (42 240 J gegen 60 720 J) mit Probe war stark. Daraus hast du richtig abgeleitet, dass der Vorrat bei anhaltender Kälte schneller aufgebraucht wird.\n\nAls Nächstes schlägt das System die Prüfung **„Ein Jahr im Fledermausquartier“** vor. Dort vergleichst du zwei Energiereserven, rekonstruierst den Winter einer Fledermaus und prüfst, wann Verdunstung im Sommer vor Überhitzung schützt. Alternativ kannst du ein anderes Lernziel wählen:\n- Komplexe Rückkopplungen oder Signalwege beschreiben\n- Metapopulationsmodelle\n- Stochastische Modelle in Ökologie\n\nPasst es für dich, mit der Prüfung weiterzumachen? Oder möchtest du noch bei diesem Thema bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "4c037a86-d04e-58c7-85e8-75a5b26b8d36",
+      "expectedStateVersion": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "4c037a86-d04e-58c7-85e8-75a5b26b8d36",
+      "savedMastery": 1,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "66c5fe18-5ca9-536f-be8c-048de1dbef7c"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.3,
+    "learner": 11.2
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Ein Jahr im Fledermausquartier\n\nDas ist eine Prüfung. Du bearbeitest sie allein, wie eine Klausur, und gibst sie einmal vollständig ab. Vorher kann ich keine Teile prüfen oder kommentieren und gebe keine Hinweise. Maximal sind **20 Punkte** erreichbar. Schreib deinen Rechenweg mit auf.\n\n---\n\n**Eine Fledermaus jagt im Sommer nachts Insekten. Im Winter bleibt sie monatelang ohne Nahrung in einer Höhle. Alle Werte sind gerundete Beispieldaten. Rechne im Modell mit den angegebenen Werten.**\n\n**A · Die Wintermonate**\n\nDie Tabelle zeigt den vollständigen Abbau mit Sauerstoff. Tristearin steht im Modell für Körperfett. Reine Glucose dient als Vergleichsstoff.\n\n| Vorrat | Sauerstoff verbraucht | Kohlenstoffdioxid gebildet | Wasser gebildet | Energie frei |\n| --- | --- | --- | --- | --- |\n| 500 mg Glucose | 533 mg | 733 mg | 300 mg | 7 800 J |\n| 65 mg Fett | 190 mg | 183 mg | 72 mg | 2 600 J |\n\n1. Vergleiche die Stoffbilanzen für dieselbe Energiemenge von 7 800 J. Zeige deinen Rechenweg. Prüfe für das Fett auch, ob die Massen vor und nach dem Abbau zusammenpassen.\n2. Für den Winter stehen höchstens 6 000 mg Speicherstoff zur Verfügung. Die Fledermaus setzt im ganzen Winter 187 200 J um. Warum ist die Art des Vorrats hier entscheidend? Begründe mit den nötigen Massen beider reinen Stoffe, welcher Unterschied pro Gramm hier zählt. Wie verändert sich der Vergleich, wenn das Wasser im Speicher mitzählt? Begründe.\n3. In der Höhle bleibt es gleich kalt. Meist liegt die Körpertemperatur knapp über der Höhlentemperatur. Für jeden Wintertag setzt das Modell dafür 360 J an. Jedes Aufwärmen mit anschließender warmer Phase kostet zusätzlich zu diesem Tageswert 16 000 J. Im Modell zählt die Bilanz nur den Tageswert und die Zusatzkosten vollständiger Phasen. Die Aufzeichnung der Körpertemperatur hat Lücken.\n   - Wie viele vollständige Aufwärmphasen gab es in den 120 Wintertagen? Zeige, wie viel Energie dafür übrig blieb.\n   - Erkläre an diesem Verlauf, wie Torpor im Winterschlaf das Überleben bei Kälte und Nahrungsmangel begünstigt.\n   - Bilden die Zellen im Torpor weiter ATP? Wenn ja, welchen Vorrat nutzen sie dafür?\n\n**B · Gestörter Winterschlaf**\n\nIn einem ungestörten Winter wie in A setzt die Fledermaus 187 200 J um. Zu Winterbeginn hat sie 6 000 mg Fett mit dem Energieertrag aus der Tabelle. In einem anderen Winter wecken Höhlenbesucher die Fledermaus. Dadurch kommen 4 Aufwärmphasen hinzu. Sonst bleibt alles gleich.\n\n„Das Aufwärmen dauert nur kurz. Also kostet es wenig Energie und der Vorrat reicht auch dann“, heißt es in einem erfundenen Beitrag.\n\n4. Prüfe diesen Schluss rechnerisch. Für wie viele zusätzliche Aufwärmphasen reicht der Vorrat höchstens?\n\n---\n\nSchick mir deine Lösung am besten als eine vollständige Abgabe. Wenn du nur Teile schickst, frage ich nach, ob noch mehr kommt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "66c5fe18-5ca9-536f-be8c-048de1dbef7c",
+      "expectedStateVersion": 13
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 14
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "66c5fe18-5ca9-536f-be8c-048de1dbef7c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "3312b2bb-bc90-5c0f-a859-4b4f9b8ff117"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "66c5fe18-5ca9-536f-be8c-048de1dbef7c",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.4,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Abgabe: Ein Jahr im Fledermausquartier**\n\n**1. Stoffbilanz für 7 800 J**\n\nBei Glucose sind 500 mg schon die Menge für 7 800 J.\nBeim Fett gilt 7 800 : 2 600 = 3, also rechne ich alle Werte mal 3:\n- Fett: 65 · 3 = 195 mg\n- Sauerstoff: 190 · 3 = 570 mg\n- Kohlenstoffdioxid: 183 · 3 = 549 mg\n- Wasser: 72 · 3 = 216 mg\n\n| für 7 800 J | Glucose | Fett |\n| --- | --- | --- |\n| Vorrat | 500 mg | 195 mg |\n| Sauerstoff | 533 mg | 570 mg |\n| Kohlenstoffdioxid | 733 mg | 549 mg |\n| Wasser | 300 mg | 216 mg |\n\nVergleich: Fett braucht weniger als halb so viel Vorratsmasse (195 mg statt 500 mg). Es braucht aber etwas mehr Sauerstoff (570 mg statt 533 mg). Es bildet weniger CO₂ und weniger Wasser.\n\nMassenprobe Fett, jeweils für 65 mg:\n- Vorher: 65 + 190 = 255 mg\n- Nachher: 183 + 72 = 255 mg\n- Das passt.\n\nZur Probe habe ich auch Glucose geprüft: 500 + 533 = 1 033 mg und 733 + 300 = 1 033 mg. Das passt ebenfalls.\n\n**2. Warum die Art des Vorrats entscheidend ist**\n\nDer Bedarf beträgt 187 200 J.\n- Glucose: 187 200 : 7 800 = 24, also 24 · 500 mg = 12 000 mg. Das ist mehr als 6 000 mg und reicht nicht.\n- Fett: 187 200 : 2 600 = 72, also 72 · 65 mg = 4 680 mg. Das ist weniger als 6 000 mg und reicht.\n\nEntscheidend ist der Energieertrag pro Gramm:\n- Glucose: 7 800 J : 0,5 g = 15 600 J/g\n- Fett: 2 600 J : 0,065 g = 40 000 J/g\n- Fett liefert etwa 2,6-mal so viel Energie pro Gramm.\n\nProbe: 12 000 : 4 680 ≈ 2,56. Das passt.\n\nWenn das Wasser im Speicher mitzählt, wird der Vergleich noch deutlicher zugunsten des Fetts. Kohlenhydrate wie Glykogen werden mit viel Wasser gespeichert, Fett fast ohne Wasser. Die echte Masse des Glucosevorrats wäre also noch größer, und der Unterschied pro Gramm Speicher wüchse. Dafür fehlen im Modell Zahlen, deshalb kann ich das nur qualitativ sagen. Außerdem entsteht beim Fettabbau Wasser (72 mg pro 65 mg Fett). Das hilft im Winter, weil die Fledermaus nichts trinkt.\n\n**3. Die Wintertage**\n\nTageswert: 120 · 360 J = 43 200 J\nRest für Aufwärmphasen: 187 200 − 43 200 = 144 000 J\nAnzahl: 144 000 : 16 000 = 9\n\n- Es gab 9 vollständige Aufwärmphasen. Probe: 9 · 16 000 = 144 000, und 144 000 + 43 200 = 187 200. Die Energie geht genau auf, es bleibt nichts übrig.\n- Wegen der Lücken in der Aufzeichnung ist das der Wert, der zur Bilanz passt. Ich kann nicht sicher sagen, wann die Phasen lagen.\n- Torpor und Überleben: Die Körpertemperatur liegt nur knapp über der Höhlentemperatur. Dadurch ist der Wärmeverlust klein, und es reichen 360 J pro Tag. Eine einzige Aufwärmphase kostet 16 000 J, das entspricht etwa 44 Tagen Torpor (16 000 : 360 ≈ 44). Die Fledermaus spart also den größten Teil der Energie durch den Torpor. Mit wenigen Aufwärmphasen reicht der Fettvorrat über 120 Tage ohne Nahrung.\n- ATP im Torpor: Ja, die Zellen bilden weiter ATP, aber viel langsamer, weil der Stoffwechsel gesenkt ist. Sie bauen dafür das Körperfett mit Sauerstoff ab (Zellatmung). Das ist der Vorrat, den sie nutzen.\n\n**4. Gestörter Winterschlaf**\n\nEnergie im Fettvorrat: 6 000 mg · (2 600 J : 65 mg) = 6 000 · 40 J = 240 000 J\nUngestörter Winter: 187 200 J\nReserve: 240 000 − 187 200 = 52 800 J\n\nZusätzliche Phasen: 52 800 : 16 000 = 3,3, also höchstens 3 volle Phasen.\n\nPrüfung mit 4 Phasen:\n- Zusatzkosten: 4 · 16 000 = 64 000 J\n- Gesamtbedarf: 187 200 + 64 000 = 251 200 J\n- Das sind 251 200 : 40 = 6 280 mg Fett, aber es sind nur 6 000 mg da.\n- Es fehlen 11 200 J, das sind 280 mg Fett.\n\nDer Schluss im Beitrag ist falsch. Das Aufwärmen dauert zwar kurz, kostet aber viel Energie. Vier Phasen kosten 64 000 J, etwa 34 % des normalen Winterbedarfs (64 000 : 187 200 ≈ 0,34). Der Vorrat reicht nur für höchstens 3 zusätzliche Aufwärmphasen, bei 4 reicht er nicht.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast **20 von 20 Punkten** erreicht. Bestanden waren 17. Nach meiner Einschätzung ist **„Ein Jahr im Fledermausquartier“ gemeistert und gespeichert.**\n\n**Bewertung nach Kriterien**\n- **A1 – Stoffbilanzen (4/4):** Du hast richtig auf dieselbe Energiemenge umgerechnet. Der Faktor 3 ergibt 195 mg Fett, 570 mg O₂, 549 mg CO₂ und 216 mg H₂O. Die Massenprobe beim Fett stimmt (255 mg = 255 mg), und du hast sie bei der Glucose sogar zusätzlich geprüft. Die Musterlösung rechnet mit den hochgerechneten 195 mg Fett (765 mg = 765 mg). Dein Weg ist gleichwertig.\n- **A2 – Vorrat pro Gramm (4/4):** Du hast 12 000 mg Glucose und 4 680 mg Fett gegenübergestellt. Außerdem hast du 15 600 J/g mit 40 000 J/g verglichen. Beim Wasser hast du richtig auf die Glykogenspeicherung verwiesen und gesagt, dass das Modell dafür keine Zahlen liefert.\n- **A3 – Aufwärmphasen (4/4):** 120 · 360 J = 43 200 J, dazu der Rest von 144 000 J und damit 9 Phasen. Die Probe war sauber.\n- **A4 – Torpor und ATP (4/4):** Du hast den geringen Wärmeverlust bei niedriger Körpertemperatur genannt und den Torpor-Spareffekt mit 16 000 J ≈ 44 Tagen veranschaulicht. Der Stoffwechsel läuft gedrosselt weiter, und das ATP stammt aus dem Fettabbau.\n- **B – gestörter Winterschlaf (4/4):** Der Vorrat liefert 240 000 J. Der Bedarf mit vier zusätzlichen Phasen liegt bei 251 200 J, es fehlen also 11 200 J. Höchstens 3 zusätzliche Phasen reichen. Damit hast du den Schluss aus dem Beitrag widerlegt.\n\nDein Weg entspricht in allen Punkten der Musterlösung. Ich habe keine Abzüge. Besonders gut fand ich, dass du fast jedes Ergebnis mit einer Probe abgesichert hast.\n\nAls Nächstes schlägt das System **„Komplexe Rückkopplungen oder Signalwege beschreiben“** vor. Alternativ kannst du „Metapopulationsmodelle“ oder „Stochastische Modelle in Ökologie“ wählen.\n\nPasst es für dich, mit dem Vorschlag weiterzumachen? Oder möchtest du noch bei der Prüfung bleiben und etwas besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "66c5fe18-5ca9-536f-be8c-048de1dbef7c"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "66c5fe18-5ca9-536f-be8c-048de1dbef7c",
+      "expectedStateVersion": 14,
+      "earnedPoints": 20
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "66c5fe18-5ca9-536f-be8c-048de1dbef7c",
+      "savedMastery": 1,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "3312b2bb-bc90-5c0f-a859-4b4f9b8ff117"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 17.1,
+    "learner": 22.5
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Komplexe Rückkopplungen oder Signalwege beschreiben\n\nDu kennst Transkriptionsfaktoren schon, darauf baue ich auf. Ich habe zu diesem Thema nichts aus früheren Sitzungen vorliegen. Deshalb eine Frage vorweg: Was weißt du über Rückkopplungen, und was hast du dazu schon bearbeitet?\n\nEin Beispiel für den Einstieg: Bei starker Hitze verlieren manche Proteine in der Zelle ihre Form. Helferproteine falten sie wieder richtig. Wie kann die Zelle die Bildung dieser Helfer bremsen, sobald genug davon da sind? Schreib mir gern deine Idee. Wenn du lieber zuerst eine Erklärung hören möchtest, sag es einfach.\n\nDu kannst auch direkt in die Aufgabe einsteigen:\n\n**Duft einer reifen Frucht**\n\nIn einer erfundenen Frucht setzt die Reifung ein. Ein Duftstoff gelangt in eine Zelle und aktiviert dort den Transkriptionsfaktor F. F fördert das Ablesen des Gens für das Protein D. D beschleunigt die Bildung desselben Duftstoffs aus einem reichlich vorhandenen Vorrat. Auch der in der Zelle gebildete Duftstoff aktiviert F.\n\n1. Beschreibe den Weg vom ersten Duftstoffmolekül bis zur erneuten Wirkung auf F und ordne die Rückkopplung ein.\n2. In einem Zeitabschnitt entstehen laut Beispieldaten 36 Moleküle D und 41 werden abgebaut. Berechne die Bestandsänderung, wenn sonst kein D hinzukommt oder verloren geht. Erkläre, warum sie mit der Art der Rückkopplung vereinbar ist.\n3. Was könntest du über Bildung und Abbau sagen, wenn du nur die Änderung des Bestands kennen würdest?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "3312b2bb-bc90-5c0f-a859-4b4f9b8ff117",
+      "expectedStateVersion": 15
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 16
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3312b2bb-bc90-5c0f-a859-4b4f9b8ff117",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "4ef85d98-5e20-540b-9adf-89592febc438"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3312b2bb-bc90-5c0f-a859-4b4f9b8ff117",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11.2,
+    "learner": 1.8
+   }
+  }
+ ]
+}

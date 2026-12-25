@@ -1,0 +1,681 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "5b11da1f-e2d0-5f0d-8672-5a1b2927aa28",
+ "label": "leaf-pigments-and-the-effects-of-light",
+ "title": "Blattfarbstoffe und die Wirkung von Licht",
+ "taskId": "459f34a6-c9d7-511d-aa6f-62cf6ec43869",
+ "contentSha256": "sha256:9286bf7f9b8d3c3116435dd9adcea19ac5db3ec4c927fe3053e76e97a6c85943",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendBuild": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:139b362334f9c09c690bb23169468734536ee4c2bc18d4aa3cf4036e37101b55"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q3-gk",
+  "focus": "Halbjahr Q3",
+  "blocks": 13,
+  "sequence": [
+   "leaf-pigments-and-the-effects-of-light",
+   "how-light-drives-atp-synthesis",
+   "how-leaves-fix-carbon",
+   "how-much-light-a-leaf-can-use",
+   "the-balance-sheet-of-cellular-respiration",
+   "how-cells-regulate-glucose-breakdown",
+   "temperature-and-species-in-a-meadow",
+   "competition-and-ecological-niches",
+   "carbon-and-energy-in-food-webs",
+   "climate-change-and-sustainable-fisheries",
+   "how-does-a-floodplain-forest-regain-its-species",
+   "how-carbon-moves-through-the-ocean",
+   "assessing-coastal-seaweed-farms"
+  ],
+  "leftOpen": [
+   "Mischwald unter Trockenstress und Borkenkäferdruck"
+  ],
+  "status": "complete",
+  "turns": 119,
+  "conversations": 26,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/biologie-q3-gk/autopilot/walk-autopilot-transcript-119.json",
+   "finalSha256": "sha256:80c6e1ad16daaa26a7749a83d0f8538d46258748c53b401bfa83e3f289f6e233",
+   "sha256": "sha256:381f7347fdb748a1327d150a2e26f9ecca6617b1fbcaf360c88807013161461c",
+   "bytes": 496405,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 54,
+  "restoredOpenings": [
+   "2d451684-6e53-565e-a987-f362da919d2c"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "a227c96d-182d-5058-8764-30c027b536b6",
+   "chosenBy": "backend",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "a227c96d-182d-5058-8764-30c027b536b6",
+     "completed": true,
+     "turn": 2,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "ddbecdb0-76a2-5c85-b0e2-83ce952a95c1",
+     "completed": true,
+     "turn": 5,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 3,
+   "conversation": 1,
+   "stoppedAtGoalId": "ddbecdb0-76a2-5c85-b0e2-83ce952a95c1",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 4,
+   "newLearningSession": true,
+   "resumedAtGoalId": "ddbecdb0-76a2-5c85-b0e2-83ce952a95c1",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "459f34a6-c9d7-511d-aa6f-62cf6ec43869",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:619a68395848bdc037d13abacf347ee11a6bdbacb4bbcb27f41098e2c23f8150",
+    "rubricRevision": "sha256:74d4089707437ee7ab4bb5225e59b53d67f5ac512191d19042bdf96a5739e944",
+    "fingerprint": "sha256:91320450c9a9eac7d26b36aaedb6e49f08b5191806366c724279ad7db39084fa",
+    "passedAt": "2026-12-25T08:25:50.358565Z"
+   },
+   "earnedPoints": 20,
+   "maxPoints": 20,
+   "passingPoints": 17,
+   "presentedInTurn": 6,
+   "taskCoverage": 1,
+   "handedInTurn": 7,
+   "evaluatedInTurn": 7,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 7,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 20,
+   "savedInTurn": 7,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:619a68395848bdc037d13abacf347ee11a6bdbacb4bbcb27f41098e2c23f8150",
+    "rubricRevision": "sha256:74d4089707437ee7ab4bb5225e59b53d67f5ac512191d19042bdf96a5739e944",
+    "fingerprint": "sha256:91320450c9a9eac7d26b36aaedb6e49f08b5191806366c724279ad7db39084fa",
+    "passedAt": "2026-12-25T08:25:50.358565Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "a422ba87-8571-572b-843f-b8bf1529a3ed",
+   "toTitle": "Elektronenweg im Chloroplasten erklären",
+   "to": {
+    "block": "how-light-drives-atp-synthesis",
+    "unitId": "6def1420-6062-5888-9527-84b8165352f8"
+   },
+   "turn": 7,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "a227c96d-182d-5058-8764-30c027b536b6",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 2,
+   "goalId": "ddbecdb0-76a2-5c85-b0e2-83ce952a95c1",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 5,
+   "goalId": "459f34a6-c9d7-511d-aa6f-62cf6ec43869",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 7,
+   "goalId": "a422ba87-8571-572b-843f-b8bf1529a3ed",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T08:23:23.538Z",
+   "endedAt": "2026-12-25T08:24:09.192Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T08:24:09.995Z",
+   "endedAt": "2026-12-25T08:25:57.472Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "a227c96d-182d-5058-8764-30c027b536b6": "Blattfarbstoffe chromatografisch trennen",
+  "ddbecdb0-76a2-5c85-b0e2-83ce952a95c1": "Absorptions- und Wirkungsspektrum deuten",
+  "459f34a6-c9d7-511d-aa6f-62cf6ec43869": "Die gelbe Spur im Mangold",
+  "a422ba87-8571-572b-843f-b8bf1529a3ed": "Elektronenweg im Chloroplasten erklären",
+  "4cf3f289-34b3-533f-8e86-39bd8494c6a0": "Chemiosmotische ATP-Bildung erklären"
+ },
+ "cost": {
+  "coachUsd": 0.5612,
+  "learnerUsd": 0.1632,
+  "totalUsd": 0.7244
+ },
+ "startedAt": "2026-12-25T08:23:23.538Z",
+ "finishedAt": "2026-12-25T08:25:57.472Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Blattfarbstoffe chromatografisch trennen\n\nWenn du Spinat zwischen den Fingern zerreibst, bleibt ein grüner Fleck. Steckt in dem Grün auch Gelb? Mit der Dünnschichtchromatografie kannst du das herausfinden. Sie trennt die Farbstoffe, die Pigmente.\n\n**Die Idee in Kürze:**\n- Die **stationäre Phase** ist die dünne Schicht aus Körnchen. Sie bleibt am Ort.\n- Die **mobile Phase** ist das Laufmittel. Es steigt zwischen den Körnchen auf.\n- Jedes Pigment wechselt ständig zwischen beiden Phasen. Haftet es an der Schicht, bleibt es zurück. Ist es im Laufmittel gelöst, wandert es mit. Wer mehr Zeit im Laufmittel verbringt, kommt weiter.\n- Die Startlinie muss über dem Flüssigkeitsspiegel liegen. Sonst löst sich der Extrakt gleich im Laufmittel.\n- Die Blindprobe, also nur das Lösungsmittel, zeigt, ob schon das Lösungsmittel eine farbige Spur hinterlässt.\n- Du misst vom Start bis zur Front und bis zur Mitte jeder Bande. Beispiel mit erfundenen Werten: Front 75 mm, grüne Bande 15 mm, gelbe Bande 48 mm. Grün schafft 15/75 = 20 % des Frontwegs, Gelb 48/75 = 64 %.\n\nSolche Laufmittel brennen leicht. Arbeite nur im Fachraum mit der Lehrkraft, unter dem Abzug und mit Schutzbrille.\n\n**Deine Aufgabe: „Zwei Grüntöne im Feldsalat“**\n\nIm Fachraum stehen ein Feldsalatextrakt, das reine Lösungsmittel des Extrakts und eine Probe von Chlorophyll b bereit. Bei diesem Laufmittel haftet Chlorophyll b anteilig länger an der Schicht als Chlorophyll a. Beide sind grün.\n\n1. Plane die Trennung mit Blindprobe und Vergleichsprobe.\n2. Welcher der beiden grünen Streifen müsste näher am Start liegen? Begründe das mit beiden Phasen.\n3. Führe die Trennung nur im Fachraum durch. Notiere für jede Spur die Probe, die Farben und die Strecken ab Start bis zu den Bandenmitten und zur Front. Gib dein eigenes Rohprotokoll ab. Welche Bande passt zu Chlorophyll b? Wenn die Zuordnung nicht gelingt, beschreibe den Befund, der sie verhindert.\n\n**Ohne Fachraum oder bei misslungenem Lauf** wertest du diese Beispieldaten aus. Sie ersetzen kein eigenes Protokoll.\n- Die Front liegt bei 65 mm.\n- Im Extrakt siehst du Gelbgrün bei 16 mm, Blaugrün bei 24 mm und Orange bei 52 mm.\n- Die Blindspur ist farblos.\n- Die Vergleichsspur ist gelbgrün bei 16 mm.\n\n**Zweite Platte:** Die gelbgrüne Bande reicht von 8 bis 24 mm und die blaugrüne von 16 bis 32 mm. Was erschwert hier die Zuordnung? Wie würdest du beim Auftragen gegensteuern?\n\nFang gern mit deiner ersten Idee zu Frage 2 an. Wenn dir etwas unklar ist, erkläre ich es dir auch noch einmal anders."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a227c96d-182d-5058-8764-30c027b536b6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "ddbecdb0-76a2-5c85-b0e2-83ce952a95c1"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "a227c96d-182d-5058-8764-30c027b536b6",
+      "expectedStateVersion": 8
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a227c96d-182d-5058-8764-30c027b536b6",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.2
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee: Chlorophyll b liegt näher am Start. Es haftet anteilig länger an der stationären Phase und ist weniger Zeit im aufsteigenden Laufmittel gelöst, deshalb wird es weniger weit mitgenommen als Chlorophyll a.",
+   "coach": [
+    "Das stimmt. Chlorophyll b haftet anteilig länger an der stationären Phase und ist weniger Zeit im Laufmittel gelöst. Deshalb wandert es weniger weit mit und liegt näher am Start als Chlorophyll a. Damit hast du Frage 2 richtig beantwortet und beide Phasen sauber einbezogen.\n\nFür dieses Lernziel fehlen noch zwei Teile:\n\n1. **Planung:** Wie gehst du bei der Trennung vor? Beschreibe den Start über dem Laufmittel, die Blindprobe und die Vergleichsspur und sag, wozu jede davon dient.\n2. **Auswertung:** Nimm die Beispieldaten (Front 65 mm; Extrakt: Gelbgrün 16 mm, Blaugrün 24 mm, Orange 52 mm; Vergleichsspur Chlorophyll b: Gelbgrün 16 mm). Welche Bande passt zu Chlorophyll b und warum? Berechne die Anteile am Frontweg. Dann die zweite Platte: Was erschwert die Zuordnung bei den überlappenden Banden (gelbgrün 8 bis 24 mm, blaugrün 16 bis 32 mm), und wie würdest du beim Auftragen gegensteuern?\n\nWenn du im Fachraum eigene Messwerte hast, kannst du stattdessen dein Rohprotokoll nehmen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a227c96d-182d-5058-8764-30c027b536b6",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4,
+    "learner": 2.8
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Vorbemerkung:** Den Lauf im Fachraum kann ich hier nicht machen. Deshalb plane ich die Trennung und werte die Beispieldaten aus. Sie ersetzen kein eigenes Protokoll.\n\n**1. Planung**\n- Ich ziehe mit Bleistift eine Startlinie ca. 1,5 cm über dem unteren Rand der Platte. Das Laufmittel in der Kammer steht nur ca. 0,5 cm hoch. Die Startlinie liegt also über dem Flüssigkeitsspiegel, und der Extrakt löst sich nicht gleich im Laufmittel.\n- Auf der Startlinie markiere ich drei Startpunkte mit Abstand: Blindprobe, Extrakt und Vergleichsprobe.\n- **Blindprobe** (nur Lösungsmittel): Sie zeigt, ob schon das Lösungsmittel eine farbige Spur hinterlässt. Dann wären Banden im Extrakt kein Beweis für Pigmente.\n- **Extrakt:** Das ist die Probe, die getrennt werden soll. Ich trage ihn in vielen dünnen Lagen auf einen kleinen Punkt auf und lasse ihn dazwischen trocknen.\n- **Vergleichsspur** (Chlorophyll b): Sie dient als Referenz. Eine Bande im Extrakt auf gleicher Höhe und mit gleicher Farbe passt zu Chlorophyll b.\n- Dann stelle ich die Platte in die abgedeckte Kammer. Wenn das Laufmittel fast oben ist, nehme ich sie heraus und markiere sofort die Front. Danach messe ich vom Start bis zu den Bandenmitten und zur Front.\n- Sicherheit: Das Laufmittel brennt leicht. Ich arbeite nur im Fachraum mit der Lehrkraft, unter dem Abzug und mit Schutzbrille.\n\n**2. Auswertung der Beispieldaten**\nFront = 65 mm.\n- Gelbgrün: 16/65 = 0,246, also ca. 25 % des Frontwegs.\n- Blaugrün: 24/65 = 0,369, also ca. 37 %.\n- Orange: 52/65 = 0,80, also 80 %.\n\nDie Blindspur ist farblos. Die Banden stammen also nicht vom Lösungsmittel.\n\nDie Vergleichsspur mit Chlorophyll b ist gelbgrün bei 16 mm. Im Extrakt liegt die gelbgrüne Bande ebenfalls bei 16 mm. Deshalb passt die **gelbgrüne Bande** zu Chlorophyll b. Das passt auch dazu, dass Chlorophyll b anteilig länger an der Schicht haftet und deshalb näher am Start liegt als die blaugrüne Bande. Die blaugrüne Bande ist dann wahrscheinlich Chlorophyll a. Die orange Bande wandert am weitesten, sie haftet also am wenigsten an der Schicht. Welcher Stoff das ist, kann ich aus den Daten nicht sicher sagen.\n\n**Zweite Platte:** Die gelbgrüne Bande reicht von 8 bis 24 mm, die blaugrüne von 16 bis 32 mm. Zwischen 16 und 24 mm überlappen sie. Dort mischen sich die Farben, und ich kann die Bandenmitten nicht sicher bestimmen. Die Zuordnung zur Vergleichsspur wird dadurch unsicher. Die Banden sind vermutlich so breit, weil der Startfleck zu groß oder zu stark beladen war.\n\nGegensteuern beim Auftragen:\n- einen kleineren Startpunkt setzen\n- den Extrakt in vielen dünnen Lagen auftragen und dazwischen trocknen lassen, statt viel auf einmal\n- insgesamt weniger Extrakt auftragen\n\nSo starten alle Pigmente aus einem schmalen Streifen, und die Banden werden schmaler und trennen sich besser.",
+   "coach": [
+    "Das Lernziel „Blattfarbstoffe chromatografisch trennen“ ist gemeistert und gespeichert.\n\n- **Planung:** Die Startlinie liegt über dem Flüssigkeitsspiegel. Du hast Blindprobe, Extrakt und Vergleichsspur geplant und ihren jeweiligen Zweck richtig begründet. Dazu kam das Auftragen in dünnen Lagen und die Sicherheit im Fachraum.\n- **Auswertung:** Du hast die Anteile am Frontweg richtig berechnet (25 %, 37 % und 80 %). Die gelbgrüne Bande hast du über die Vergleichsspur Chlorophyll b zugeordnet. Zu Orange hast du ehrlich gesagt, dass die Daten keine sichere Zuordnung erlauben.\n- **Überlappung:** Du hast erkannt, dass sich Banden überlappen und die Bandenmitten dann unsicher sind. Als Abhilfe hast du kleinere Startpunkte und weniger Extrakt vorgeschlagen.\n\nAls Nächstes kommt „Absorptions- und Wirkungsspektrum deuten“. Passt es für dich, damit weiterzumachen? Oder möchtest du noch bei der Chromatografie bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "a227c96d-182d-5058-8764-30c027b536b6",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "a227c96d-182d-5058-8764-30c027b536b6",
+      "savedMastery": 1,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ddbecdb0-76a2-5c85-b0e2-83ce952a95c1",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ddbecdb0-76a2-5c85-b0e2-83ce952a95c1",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.7,
+    "learner": 15.7
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, bis zum nächsten Mal. Dein Fortschritt ist gespeichert. Wenn du weitermachen willst, starte auf skillpilot.com einfach wieder über „Lernen starten“."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ddbecdb0-76a2-5c85-b0e2-83ce952a95c1",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.2
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Absorptions- und Wirkungsspektrum deuten\n\nSchön, dass du weitermachst. Ich weiß nicht, was du in früheren Sitzungen schon bearbeitet hast. Deshalb gleich meine Frage: **Was hast du zu diesem Thema schon gelöst oder verstanden?**\n\n**Der Einstieg:** Unter einer blauen Lampe bildet ein Minzblatt Sauerstoff. Du stellst einen etwas anderen Blauton ein. Chlorophyll a nimmt jetzt viel weniger Licht auf. Müsste dann nicht auch die Sauerstoffbildung stark einbrechen?\n\nEin Beispiel aus Messdaten. Jede Reihe hat ihre eigene Skala, also zieh die Spalten nicht voneinander ab.\n\n| Licht | Aufnahme (Chlorophyll a in Lösung) | Wirkung (Sauerstoffbildung im Blatt) |\n| --- | --- | --- |\n| blau, 440 nm | 96 | 84 |\n| blau, 470 nm | 24 | 63 |\n| grün, 550 nm | 8 | 42 |\n\nVon 440 nm auf 470 nm sinkt die Aufnahme auf ein Viertel. Die Wirkung sinkt nur auf drei Viertel. Im Blatt gibt es noch Chlorophyll b und Carotinoide. Sie nehmen teils gerade dort viel Licht auf, wo Chlorophyll a wenig aufnimmt. Sie können einen Teil der Energie an Chlorophyll a weitergeben, und damit läuft die Wasserspaltung mit Sauerstoffbildung weiter.\n\n**Deine Aufgabe, \"Zwei Lampen über einem Bohnenblatt\":** Ein Kurs prüft, wie gut die Lichtaufnahme von reinem Chlorophyll a die Sauerstoffbildung eines Bohnenblatts vorhersagt. Die Blattstücke sind gleich groß. Temperatur und CO₂-Angebot sind gleich. Die Aufnahme der Farbstoffe wurde getrennt bei gleicher Photonenzahl gemessen. Im Dunkeln bildet das Blatt durch Fotosynthese keinen Sauerstoff.\n\n| Licht | Aufnahme Chlorophyll a | Aufnahme Chlorophyll b | Sauerstoffbildung |\n| --- | --- | --- | --- |\n| blau, 455 nm | 36 | 93 | 78 |\n| rot, 660 nm | 81 | 18 | 79 |\n\n1. Vergleiche das Absorptionsspektrum von Chlorophyll a an diesen Stellen mit den Messwerten, die für das Wirkungsspektrum gedacht sind. Wie könnte Chlorophyll b den Befund erklären?\n2. Das Messprotokoll zeigt: Pro Fläche und Zeit trafen doppelt so viele blaue wie rote Photonen auf die Blattstücke. Was ändert das an deiner Deutung?\n3. Plane eine Kontrollmessung und sage begründet voraus, welches Ergebnis deine Erklärung stützen würde. Du kannst einen Bereich mit schwacher Beleuchtung wählen. Dort steigt die Sauerstoffbildung bei jeder Farbe ungefähr im Verhältnis zur Photonenzahl.\n\nSchreib mir gern deine Gedanken, auch unvollständige. Wenn du bei einem Schritt unsicher bist, erkläre ich ihn dir."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ddbecdb0-76a2-5c85-b0e2-83ce952a95c1",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "4cf3f289-34b3-533f-8e86-39bd8494c6a0"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "ddbecdb0-76a2-5c85-b0e2-83ce952a95c1",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ddbecdb0-76a2-5c85-b0e2-83ce952a95c1",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.1
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Zu deiner Frage: Das Prinzip kenne ich aus dem Unterricht. Das Absorptionsspektrum zeigt, welches Licht ein Farbstoff aufnimmt. Das Wirkungsspektrum zeigt, wie stark das Licht eine Reaktion antreibt, hier die Sauerstoffbildung. Mit dieser Aufgabe habe ich noch nichts gelöst.\n\n**1. Vergleich und Chlorophyll b**\nChlorophyll a nimmt bei 660 nm 81 auf und bei 455 nm 36. Rot müsste also 81/36 ≈ 2,25-mal besser wirken als Blau. Gemessen wurde aber 79 (rot) zu 78 (blau), also etwa 1:1. Das passt nicht zur Vorhersage.\nMöglicher Grund: Chlorophyll b nimmt bei 455 nm viel Licht auf (93) und bei 660 nm wenig (18). Es könnte die Energie an Chlorophyll a weitergeben. Dann würde blaues Licht stärker wirken, als es die Aufnahme von Chlorophyll a allein erwarten lässt.\n\n**2. Doppelt so viele blaue Photonen**\nDie Sauerstoffbildung pro eingestrahltem Photon ist:\n- blau: 78 / 2 = 39\n- rot: 79 / 1 = 79\n\nDas Verhältnis blau zu rot ist 39/79 ≈ 0,49.\nDas Verhältnis der Aufnahme von Chlorophyll a ist 36/81 ≈ 0,44.\nBeide Werte liegen sehr nah beieinander. Der scheinbare Widerspruch aus Teil 1 kommt also größtenteils daher, dass die Photonenzahlen verschieden waren. Meine Deutung ändert sich deshalb: Chlorophyll b ist für diesen Befund nicht nötig. Ganz ausschließen kann ich es nicht, denn 0,49 liegt leicht über 0,44. Das könnte ein kleiner Beitrag von Chlorophyll b sein, aber auch Messungenauigkeit.\n\n**3. Kontrollmessung**\n- Ich bestrahle gleich große Blattstücke mit blauem (455 nm) und rotem (660 nm) Licht bei gleicher Photonenzahl pro Fläche und Zeit. Ich wähle schwache Beleuchtung, damit die Sauerstoffbildung etwa proportional zur Photonenzahl ist.\n- Temperatur und CO₂ halte ich gleich. Ich messe mehrfach mit mehreren Blattstücken und mittle. Dazu kommt eine Dunkelprobe als Kontrolle.\n- Die Aufnahme des ganzen Blatts messe ich zusätzlich bei beiden Farben.\n\nVorhersage:\n- Wirkt nur Chlorophyll a, müsste blau/rot ≈ 0,44 sein. Das wären etwa 36 zu 81 oder, auf meine Werte umgerechnet, etwa 39 zu 79.\n- Gibt Chlorophyll b viel Energie weiter, müsste das Verhältnis deutlich höher liegen, etwa 0,7 bis 1.\n\nEin Wert nahe 0,45 stützt meine neue Erklärung aus Teil 2. Ein deutlich höherer Wert stützt die Weitergabe von Chlorophyll b.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Das Lernziel „Absorptions- und Wirkungsspektrum deuten“ ist nach meiner Einschätzung gemeistert und gespeichert. Du hast alles allein und sauber gelöst.\n\n- **Vergleich:** Du hast gesehen, dass Chlorophyll a bei 660 nm gut 2,25-mal stärker aufnimmt als bei 455 nm, die Sauerstoffbildung aber fast gleich ist (79 zu 78). Das passt nicht zur Vorhersage.\n- **Chlorophyll b:** Du hast die starke Blauaufnahme (93) mit einer möglichen Energieweitergabe an Chlorophyll a verbunden.\n- **Photonenzahl:** Du hast die Sauerstoffbildung auf ein Photon umgerechnet (39 zu 79, Verhältnis ≈ 0,49). Das liegt sehr nah an der Aufnahme von Chlorophyll a (≈ 0,44). Deine Deutung hast du danach angepasst. Dabei hast du ehrlich offengelassen, ob Chlorophyll b einen kleinen Beitrag leistet.\n- **Kontrollmessung:** Du hast gleiche Photonenzahl, schwaches Licht, konstante Bedingungen, Wiederholungen und eine Dunkelprobe eingeplant. Außerdem hast du zwei Vorhersagen mit Zahlen gemacht, die sich unterscheiden lassen: ≈ 0,45 bei reinem Chlorophyll a und deutlich mehr bei Weitergabe von Chlorophyll b.\n\nAls Nächstes steht eine Prüfung an: „Die gelbe Spur im Mangold“ (Dünnschichtchromatografie, Spektren, Papiermodell, 20 Punkte). Sie ist eine Klausur, die du allein bearbeitest und einmal abgibst.\n\nPasst es für dich, damit weiterzumachen, oder möchtest du vorher noch etwas zu diesem Thema fragen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "ddbecdb0-76a2-5c85-b0e2-83ce952a95c1",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "ddbecdb0-76a2-5c85-b0e2-83ce952a95c1",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "459f34a6-c9d7-511d-aa6f-62cf6ec43869",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "459f34a6-c9d7-511d-aa6f-62cf6ec43869",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.3,
+    "learner": 19
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dann los. Das ist die Prüfung **„Die gelbe Spur im Mangold“**. Sie funktioniert wie eine Klausur. Du bearbeitest alles allein und gibst einmal ab. Vorher kann ich nichts prüfen, bestätigen oder kommentieren. Es sind maximal **20 Punkte** möglich.\n\n---\n\nBei einer ersten Trennung wurde ein großer Fleck Mangoldextrakt aufgetragen. Zwei gelbe Banden liegen danach so dicht beieinander, dass sie wie ein Streifen aussehen. Im Fachraum gibt es die beiden gelben Farbstoffe auch einzeln als Vergleichsproben P und Q. Alle Daten sind Beispieldaten.\n\n**A · Die Spur verfolgen.**\nPlane eine Dünnschichtchromatografie mit beiden Vergleichsproben und einer Blindprobe auf derselben Platte. Der Plan soll zeigen, ob ein kleinerer Startfleck des Extrakts die Banden besser trennt. Beschreibe den Weg vom Auftragen bis zum Messen. Woran würdest du bei gelungener Trennung erkennen, welche Bande zu P passt?\n\nMit Laufmittel F liegt P bei 33 mm und Q bei 44 mm. Die Front liegt bei 55 mm. Mit Laufmittel G auf einer gleich beschichteten Platte liegt P wieder bei 33 mm und Q bei 27 mm. Diesmal liegt die Front bei 45 mm. Alle Strecken zählen ab dem Start. Wie hat sich beim Wechsel von F zu G die Verteilung jedes Farbstoffs zwischen den Phasen verschoben? Belege deinen Schluss mit den Anteilen am Frontweg, auf ganze Prozent gerundet.\n\nEin Labor misst an frischen Blattstücken die Sauerstoffbildung bei schwachem Licht und gleicher Zahl einfallender Lichtteilchen pro Fläche und Zeit. Temperatur und Angebot an Kohlenstoffdioxid bleiben gleich. Im Dunkeln bildet das Blatt durch Fotosynthese keinen Sauerstoff. Jede Spalte mit Messwerten hat ihre eigene Skala. Vergleiche das Absorptionsspektrum von reinem Chlorophyll a mit dem Wirkungsspektrum. Wo kehrt sich die Rangfolge zweier Lichtfarben um? Belege auch eine Gemeinsamkeit mit Werten.\n\n| Licht | Aufnahme durch Chlorophyll a | Aufnahme durch P | Aufnahme durch Q | Sauerstoffbildung |\n| --- | --- | --- | --- | --- |\n| blau, 475 nm | 13 | 88 | 51 | 72 |\n| orange, 605 nm | 26 | 1 | 1 | 47 |\n| rot, 664 nm | 91 | 1 | 1 | 86 |\n\n**B · Was leistet P?**\nEine Schülerin sagt, P nehme blaues Licht auf. Deshalb müsse eine Lösung von P allein im blauen Licht Sauerstoff bilden. Prüfe ihren Gedanken. Erkläre die Abweichung der Spektren mit einer möglichen Rolle von P im Blatt. Kannst du sagen, ob P mehr zur Fotosynthese beiträgt als Q? Begründe.\n\n**C · Zwei Streifen auf Papier.**\nUntersuche selbst im Papiermodell, ob ein längerer Lauf zwei breite Banden trennen kann. Die Mitte der ersten Bande wandert halb so weit wie die Front. Die Mitte der zweiten schafft sieben Zehntel des Frontwegs. Beide Banden bleiben 12 mm breit. Sie gelten als getrennt, wenn zwischen ihren Rändern Platz bleibt. Berechne jeden Rand, indem du von der Mitte aus jeweils eine halbe Bandbreite abziehst oder dazuzählst.\n\nWähle zwei Frontwege zwischen 35 mm und 95 mm, die verschiedene Ergebnisse erwarten lassen. Trage für jeden Lauf beide Banden auf einem Papierstreifen maßgetreu ab oder führe eine Tabelle mit Anfang und Ende jeder Bande. Ändere nur den Frontweg. Gib dein eigenes Rohprotokoll mit den gewählten Wegen, den Bandengrenzen und dem Befund ab. Ab welchem Frontweg erwartest du eine Lücke? Geht beim Abtragen oder Rechnen etwas schief, wiederhole den Lauf mit demselben Frontweg. Das Modell untersucht Abstände. Den Versuch mit echten Farbstoffen ersetzt es nicht.\n\n---\n\nDu kannst schriftlich antworten, auch in mehreren Nachrichten. Schreib am Ende dazu, dass das deine vollständige Abgabe ist. Wenn du nicht weiterkommst, kannst du abgeben, was du hast. Das wird dann so bewertet."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "459f34a6-c9d7-511d-aa6f-62cf6ec43869",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.7,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil A · Die Spur verfolgen**\n\n*Plan der Dünnschichtchromatografie (nur Planung)*\n1. Auf einer Platte ziehe ich mit Bleistift eine Startlinie, etwa 1 cm vom unteren Rand. Darauf markiere ich fünf Startpunkte mit gleichem Abstand.\n2. Auftragen:\n   - Extrakt als großer Fleck (wie bisher)\n   - Extrakt als kleiner Fleck. Ich trage ihn in mehreren dünnen Schritten auf und lasse jeweils trocknen, damit der Fleck klein bleibt.\n   - Vergleichsprobe P\n   - Vergleichsprobe Q\n   - Blindprobe: nur das Lösungsmittel ohne Farbstoff. Sie zeigt, ob Platte oder Lösungsmittel selbst Flecken oder Färbungen erzeugen.\n3. Die Platte kommt in eine geschlossene, mit Laufmitteldampf gesättigte Kammer. Die Startlinie muss über dem Laufmittel liegen. Ich lasse laufen, bis die Front fast oben ist.\n4. Ich markiere die Front sofort und lasse die Platte trocknen. Dann messe ich mit dem Lineal vom Start bis zur Mitte jeder Bande und bis zur Front. Daraus berechne ich Rf = Strecke der Bande / Frontweg.\n\n*Zuordnung:* Bei gelungener Trennung zeigt der kleine Fleck zwei getrennte gelbe Banden. Die Bande, die bei gleichem Rf und gleicher Farbe wie P liegt, gehört zu P. Sicherer wird es mit einem Mischfleck aus Extrakt und P: Dort darf keine zusätzliche Bande entstehen. Die Blindprobe muss sauber bleiben.\n\n*Rechnung (Anteil am Frontweg):*\n- Laufmittel F: P = 33/55 = 0,60, also 60 %. Q = 44/55 = 0,80, also 80 %.\n- Laufmittel G: P = 33/45 = 0,733, also 73 %. Q = 27/45 = 0,60, also 60 %.\n\n*Deutung:* Beim Wechsel von F zu G steigt der Rf von P von 60 % auf 73 %. P hält sich also mehr in der mobilen Phase auf und haftet weniger an der stationären Phase. Der Rf von Q sinkt von 80 % auf 60 %. Q verteilt sich also mehr zur stationären Phase hin und wandert relativ weniger mit. Die Reihenfolge kehrt sich um. Dass P bei beiden Läufen bei 33 mm liegt, ist Zufall, weil die Fronten verschieden sind. Absolute Strecken darf ich deshalb nicht vergleichen, nur die Anteile am Frontweg.\n\n*Spektren (jede Spalte hat ihre eigene Skala, ich vergleiche nur Rangfolgen):*\n- Rangfolge der Absorption von Chlorophyll a: rot (91) > orange (26) > blau (13).\n- Rangfolge der Wirkung: rot (86) > blau (72) > orange (47).\n- Die Rangfolge von Blau und Orange kehrt sich um. Chlorophyll a nimmt Orange stärker auf als Blau (26 > 13), die Sauerstoffbildung ist aber bei Blau größer (72 > 47).\n- Gemeinsamkeit: Rot ist in beiden Messreihen am höchsten (91 und 86) und liegt über Orange (91 > 26 und 86 > 47).\n- Erklärung für Blau: P (88) und Q (51) nehmen bei 475 nm viel Licht auf, bei 605 und 664 nm fast nichts (je 1). Sie könnten also Energie an Chlorophyll a weitergeben und so die Wirkung bei Blau erhöhen.\n- Offen bleibt: Bei Orange ist die Wirkung (47) höher, als die Aufnahme von Chlorophyll a (26) erwarten lässt. P und Q können das nicht erklären, sie nehmen dort nur 1 auf. Dafür kommen andere Farbstoffe infrage, etwa Chlorophyll b, das hier nicht gemessen wurde.\n\n**Teil B · Was leistet P?**\n- Der Gedanke der Schülerin ist nicht haltbar. Aufnahme von Licht ist nicht dasselbe wie Wirkung. Sauerstoff entsteht durch die Wasserspaltung am Fotosystem. Dafür braucht es Chlorophyll a im Reaktionszentrum, die Thylakoidmembran und die Elektronentransportkette. Eine Lösung von P allein hat das nicht und bildet deshalb im blauen Licht keinen Sauerstoff.\n- Mögliche Rolle von P: P ist ein Hilfsfarbstoff (Antennenpigment, wahrscheinlich ein Carotinoid). Er nimmt blaues Licht auf und gibt die Energie an Chlorophyll a weiter. Das erklärt, warum das Wirkungsspektrum bei 475 nm höher liegt als das Absorptionsspektrum von Chlorophyll a. Carotinoide können außerdem vor Lichtschäden schützen.\n- P gegen Q: Das kann ich aus den Daten nicht sagen. P nimmt bei 475 nm mehr auf (88 gegenüber 51). Entscheidend ist aber, wie viel Energie wirklich an Chlorophyll a ankommt und wie viel von jedem Farbstoff im Blatt ist. Das zeigen diese Daten nicht. Dafür bräuchte man zum Beispiel ein Anregungsspektrum für jeden Farbstoff im Blatt.\n\n**Teil C · Papiermodell (mein Protokoll)**\n\nIch habe einen Papierstreifen (Millimeterpapier) genommen und den Start bei 0 mm gesetzt. Dann habe ich beide Banden maßgetreu mit Bleistift als Balken eingezeichnet. Geändert habe ich nur den Frontweg.\n\nRechnung: Mitte 1 = 0,5 · Front, Mitte 2 = 0,7 · Front, Bandbreite 12 mm, also Mitte ± 6 mm.\n\n| Lauf | Frontweg | Bande 1 (Mitte) | Bande 1 Rand | Bande 2 (Mitte) | Bande 2 Rand | Befund |\n| --- | --- | --- | --- | --- | --- | --- |\n| 1 | 45 mm | 22,5 | 16,5 bis 28,5 | 31,5 | 25,5 bis 37,5 | Überlappung 25,5 bis 28,5 = 3 mm, nicht getrennt |\n| 2 | 75 mm | 37,5 | 31,5 bis 43,5 | 52,5 | 46,5 bis 58,5 | Lücke 43,5 bis 46,5 = 3 mm, getrennt |\n\nWas schiefging: Bei Lauf 2 habe ich zuerst 0,7 · 75 falsch als 5,25 cm statt 52,5 mm eingezeichnet. Der Balken stand an der falschen Stelle. Ich habe den Lauf mit demselben Frontweg (75 mm) wiederholt und beim zweiten Mal die Einheit mm kontrolliert.\n\nErwartung für die Lücke: Die Bedingung ist 0,7·F − 6 > 0,5·F + 6. Das ergibt 0,2·F > 12, also F > 60 mm. Genau bei 60 mm berühren sich die Ränder bei 36 mm, es bleibt kein Platz. Ab etwa 61 mm erwarte ich eine Lücke. Meine Läufe passen dazu: Bei 45 mm liegt der Frontweg unter 60 und die Banden überlappen. Bei 75 mm liegt er darüber und es gibt 3 mm Lücke. Das Modell untersucht nur Abstände und ersetzt den Versuch mit echten Farbstoffen nicht.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 20 von 20 Punkten, bestanden.** Die Prüfung „Die gelbe Spur im Mangold“ ist gespeichert, und nach meiner Einschätzung ist das Ziel gemeistert.\n\n**Teil A, Plan (4 von 4):** Dein Plan hatte alle nötigen Bausteine. Du hast großen und kleinen Extraktfleck, P, Q und Blindprobe auf eine Platte gesetzt, den Start über dem Laufmittel gehalten, die Front sofort markiert und ab der Startlinie gemessen. Die Zuordnung zu P über gleiche Höhe und eine saubere Blindspur stimmt. Der Mischfleck ist eine gute Ergänzung. Die Musterlösung weist noch darauf hin, dass die Höhe allein die Identität nicht beweist. Das hast du mit dem Mischfleck schon abgedeckt.\n\n**Teil A, Verteilung (4 von 4):** Deine Anteile am Frontweg stimmen. P liegt bei 60 % und 73 %, Q bei 80 % und 60 %. Du hast richtig gedeutet, dass P bei G mehr Zeit in der mobilen Phase verbringt und Q mehr an der stationären Phase haftet. Dass die gleiche Strecke von 33 mm täuscht, hast du selbst erkannt.\n\n**Teil A, Spektren (4 von 4):** Du hast die Umkehr bei Blau und Orange benannt (Aufnahme 26 > 13, Wirkung 47 < 72) und die Gemeinsamkeit bei Rot mit Werten belegt (91 und 86). Außerdem hast du erkannt, dass P und Q die höhere Wirkung bei Orange nicht erklären können.\n\n**Teil B (4 von 4):** Du hast den Schluss der Schülerin richtig berichtigt. Dazu hast du die Energieweitergabe an Chlorophyll a und die fehlende Wasserspaltung in einer Lösung von P allein genannt. Dass sich P und Q wegen der getrennten Skalen und der unbekannten Mengen im Blatt nicht ordnen lassen, hast du gut begründet.\n\n**Teil C (4 von 4):** Dein Rohprotokoll ist eigenständig und stimmt (45 mm: 3 mm Überlappung, 75 mm: 3 mm Lücke). Die Grenze 0,2·F > 12, also F > 60 mm, ist richtig hergeleitet. Auch dass sich die Ränder bei genau 60 mm nur berühren, ist korrekt. Dass du den Einheitenfehler bemerkt und den Lauf wiederholt hast, passt zur Aufgabenstellung.\n\nAls Nächstes folgt das Lernziel **„Elektronenweg im Chloroplasten erklären“**. Es baut direkt auf deinem Wissen zu den Fotosystemen auf. Ist das für dich in Ordnung, oder möchtest du vorher noch Fragen zur Prüfung klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "459f34a6-c9d7-511d-aa6f-62cf6ec43869",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "459f34a6-c9d7-511d-aa6f-62cf6ec43869",
+      "expectedStateVersion": 10,
+      "language": "de",
+      "earnedPoints": 20
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "459f34a6-c9d7-511d-aa6f-62cf6ec43869",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a422ba87-8571-572b-843f-b8bf1529a3ed",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a422ba87-8571-572b-843f-b8bf1529a3ed",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 20.1,
+    "learner": 33.5
+   }
+  }
+ ]
+}

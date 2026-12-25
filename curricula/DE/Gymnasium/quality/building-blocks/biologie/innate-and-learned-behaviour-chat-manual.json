@@ -1,0 +1,1176 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "5235b494-6a0b-5db7-a8fa-57c32f045e86",
+ "label": "innate-and-learned-behaviour",
+ "title": "Angeborenes und erlerntes Verhalten",
+ "taskId": "37d590eb-52d0-59b6-9528-4b97404bf218",
+ "contentSha256": "sha256:60654ce934632a407a979cf12e246686b3ae2cd40fe8e9e7ade09ccb93482519",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "connector: turn 84: set_skillpilot_mastery answered INVALID_INPUT, repaired in the same turn",
+  "connector: turn 87: the coach mistyped the name of confirm_skillpilot_completion_contract; the host refused the call, and the coach repeated it correctly in the same turn",
+  "turn 87: working note in English before confirm_skillpilot_completion_contract: \"Tool name typo; retrying with the registered name.\""
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendBuild": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:e40d8e2ca03d5739fc1cb0a7578eb1dcf61a3a43fdc40591c5f649e0d834324f"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "8",
+  "focus": "Klasse 8",
+  "blocks": 10,
+  "sequence": [
+   "from-the-alveoli-to-the-muscles",
+   "blood-components-and-blood-groups",
+   "how-light-becomes-a-visual-impression",
+   "how-insects-move-their-wings",
+   "life-as-a-caterpillar-and-as-a-butterfly",
+   "how-bees-find-flowers",
+   "innate-and-learned-behaviour",
+   "when-enjoyment-turns-into-dependence",
+   "where-do-woodlice-live-in-the-forest",
+   "the-forest-food-web"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 147,
+  "conversations": 20,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/biologie-8/manual/walk-manual-transcript-147.json",
+   "finalSha256": "sha256:46c244e13218f239762073419d0f383f84f2b53ba699799cbb01d2ce57954af2",
+   "sha256": "sha256:7946240295022de3340d58ad107cd3c91f91ec0d32b34153db5359d169fd4b20",
+   "bytes": 507562,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 22,
+  "restoredOpenings": [
+   "2d451684-6e53-565e-a987-f362da919d2c"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 81,
+   "firstGoalId": "3d822550-c14a-52ee-9908-6bcb873afdd6",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 80
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "3d822550-c14a-52ee-9908-6bcb873afdd6",
+     "completed": true,
+     "turn": 84,
+     "conversation": 13,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "5dd66bfd-616f-5a2a-be7c-49aaf12581a0",
+     "completed": true,
+     "turn": 89,
+     "conversation": 14,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "5a5eeff5-ae97-5b5b-bc80-df03eba8e095",
+     "completed": true,
+     "turn": 91,
+     "conversation": 14,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 86,
+   "conversation": 13,
+   "stoppedAtGoalId": "5dd66bfd-616f-5a2a-be7c-49aaf12581a0",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 14,
+   "turn": 87,
+   "newLearningSession": true,
+   "resumedAtGoalId": "5dd66bfd-616f-5a2a-be7c-49aaf12581a0",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "37d590eb-52d0-59b6-9528-4b97404bf218",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:f5b11a229f419281e8aee3f1e2c80900dac0c31d46deff939ecb75560b987df3",
+    "rubricRevision": "sha256:c778109cf3652afe62e9d19376f28be22e2ec029bcab9df85249623f881289a9",
+    "fingerprint": "sha256:023e42b052660f30f89fe044888f6307edd1d47477bd1ba98c735a2cf9e6e82f",
+    "passedAt": "2026-12-25T09:41:36.244979Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 92,
+   "taskCoverage": 1,
+   "handedInTurn": 93,
+   "evaluatedInTurn": 93,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 93,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 93,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:f5b11a229f419281e8aee3f1e2c80900dac0c31d46deff939ecb75560b987df3",
+    "rubricRevision": "sha256:c778109cf3652afe62e9d19376f28be22e2ec029bcab9df85249623f881289a9",
+    "fingerprint": "sha256:023e42b052660f30f89fe044888f6307edd1d47477bd1ba98c735a2cf9e6e82f",
+    "passedAt": "2026-12-25T09:41:36.244979Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "a6f57e17-9f0c-5327-91bc-c6f31ff375a2",
+   "toTitle": "Grenze zwischen Genuss und Sucht erläutern",
+   "to": {
+    "block": "when-enjoyment-turns-into-dependence",
+    "unitId": "7a2e414a-92cb-5615-a534-7b9ddcb0bfa2"
+   },
+   "turn": 94,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 80,
+   "goalId": "3d822550-c14a-52ee-9908-6bcb873afdd6",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 8,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 4
+  },
+  {
+   "turn": 85,
+   "goalId": "5dd66bfd-616f-5a2a-be7c-49aaf12581a0",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 4
+  },
+  {
+   "turn": 90,
+   "goalId": "5a5eeff5-ae97-5b5b-bc80-df03eba8e095",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 4
+  },
+  {
+   "turn": 92,
+   "goalId": "37d590eb-52d0-59b6-9528-4b97404bf218",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 4
+  },
+  {
+   "turn": 94,
+   "goalId": "a6f57e17-9f0c-5327-91bc-c6f31ff375a2",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 6,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 4
+  }
+ ],
+ "coachTexts": [
+  {
+   "turn": 87,
+   "kind": "workingNote",
+   "language": "en",
+   "beforeTool": "confirm_skillpilot_completion_contract",
+   "text": "Tool name typo; retrying with the registered name."
+  }
+ ],
+ "conversations": [
+  {
+   "number": 13,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T09:38:21.922Z",
+   "endedAt": "2026-12-25T09:39:30.986Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-no-unexpected-errors"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 14,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T09:39:31.642Z",
+   "endedAt": "2026-12-25T09:41:53.709Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "3d822550-c14a-52ee-9908-6bcb873afdd6": "Verhalten mit Attrappenversuchen untersuchen",
+  "5dd66bfd-616f-5a2a-be7c-49aaf12581a0": "Genetische und erworbene Verhaltensanteile beurteilen",
+  "5a5eeff5-ae97-5b5b-bc80-df03eba8e095": "Konditionierung experimentell planen",
+  "37d590eb-52d0-59b6-9528-4b97404bf218": "Das Flugbuch der Hummeln",
+  "a6f57e17-9f0c-5327-91bc-c6f31ff375a2": "Grenze zwischen Genuss und Sucht erläutern",
+  "ebf5730d-4e40-5d16-ae93-05106bcd2f70": "Lebensräume typisieren"
+ },
+ "cost": {
+  "coachUsd": 1.0014,
+  "learnerUsd": 0.2806,
+  "totalUsd": 1.282
+ },
+ "startedAt": "2026-12-25T09:38:21.922Z",
+ "finishedAt": "2026-12-25T09:41:53.709Z",
+ "transcript": [
+  {
+   "index": 80,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Verhalten mit Attrappenversuchen untersuchen\n\nEin Stichling schießt in einem Film auf einen Pappfisch zu. Kurz darauf zieht eine fast gleiche Pappfigur vorbei, und er bleibt beim Nest. Was hat sich geändert?\n\n**Attrappen:** Das sind Nachbildungen, an denen du gezielt ein Merkmal änderst. Hier hat eine Attrappe einen roten Bauch, die andere einen hellen. Größe, Abstand und Bewegung bleiben gleich. Die helle Attrappe ist die Kontrolle. An ihr siehst du, wie der Fisch auch ohne das Rot reagiert.\n\n**Zählen:** Ein Vorstoß zählt, wenn der Fisch rasch auf die Attrappe zuschwimmt, bis die Schnauze fast an der Scheibe ist. Erst nach dem Abdrehen kann ein neuer Vorstoß zählen. „Er ist wütend“ kannst du im Film nicht direkt beobachten.\n\n**Beispiel:** Ein Männchen, das sein Nest verteidigt, macht 6 Vorstöße auf die rote und 1 auf die helle Attrappe. Ein Männchen außerhalb der Fortpflanzungszeit macht bei jeder 1 Vorstoß.\n\n**Deutung:** Das Rot am Bauch ist ein Reiz, der einen Vorstoß auslösen kann. Die Bereitschaft, das Nest zu verteidigen, ist ein innerer Faktor, der dabei mitwirken kann. „Rot wirkt bei jedem Stichling gleich“ passt schon zu diesen Strichlisten nicht. Sicherer wäre ein Vergleich derselben Männchen in beiden Phasen, und zwar bei vielen Tieren.\n\n**Aufgabe: Ein Streifen vor der Kröte**\n\nTeil 1: Beobachte, wenn möglich, vom Fenster aus 5 Minuten lang einen Vogel am Boden. Bleib auf Abstand. Notiere für jedes Senken des Kopfes, ob der Schnabel den Boden berührt. Wie viele Kontakte hättest du zu viel gezählt, wenn jedes Senken zählen würde? Falls kein Vogel zu sehen ist, nutze diese Beispielfolge:\n\n- Der Kopf geht hinunter, der Schnabel berührt den Boden.\n- Der Kopf geht hoch, dann wieder hinunter und ohne Berührung hoch.\n- Beim nächsten Senken berührt der Schnabel den Boden.\n\nTeil 2: Bei einer Kröte kommt es darauf an, wann sie wirklich nach einer Wurmattrappe schnappt. In diesen erfundenen Filmfolgen steht D für eine Drehung zum Streifen und M für das Öffnen des Mauls mit vorschnellender Zunge. Ein Schrägstrich trennt die Durchgänge. Der schwarze Streifen steht still oder bewegt sich der Länge nach. Die Durchgänge sind gleich lang.\n\n| Zeitpunkt | Bewegt | Still |\n| --- | --- | --- |\n| Vor der üblichen Fütterung | DM / DM / D / DM / DM | D / D / DM / D / D |\n| Nach dem Fressen | D / DM / D / D / D | D / D / D / D / D |\n\n1. Notiere für jeden Film die Zahl der Schnappbewegungen.\n2. Was spricht für ein Zusammenspiel von Bewegung und Hunger?\n3. Warum könnte auch die Zeit seit Beginn der Beobachtung eine Rolle spielen?\n4. Vor und nach dem Fressen kam jeweils zuerst der bewegte Streifen. Welche andere Erklärung ist dadurch möglich, und wie würdest du sie prüfen?\n\nAntworte gern in deinen eigenen Worten."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "3d822550-c14a-52ee-9908-6bcb873afdd6",
+      "expectedStateVersion": 58,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 59
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 59,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3d822550-c14a-52ee-9908-6bcb873afdd6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 4,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "5dd66bfd-616f-5a2a-be7c-49aaf12581a0"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3d822550-c14a-52ee-9908-6bcb873afdd6",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.5,
+    "learner": 2
+   }
+  },
+  {
+   "index": 81,
+   "conversation": 13,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Verhalten mit Attrappenversuchen untersuchen\n\nBevor wir einsteigen: Aus dieser Einheit sind 4 Lernkarten fällig. Möchtest du zuerst die Karten durchgehen? Sonst starten wir direkt mit dem Lernziel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 59,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3d822550-c14a-52ee-9908-6bcb873afdd6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 4,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "5dd66bfd-616f-5a2a-be7c-49aaf12581a0"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3d822550-c14a-52ee-9908-6bcb873afdd6",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.3
+   }
+  },
+  {
+   "index": 82,
+   "conversation": 13,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dann steigen wir direkt ein.\n\n**Das Szenario:** In einem Film schießt ein Stichling auf einen Pappfisch mit rotem Bauch zu. Kurz danach zieht eine fast gleiche Pappfigur mit hellem Bauch vorbei. Diesmal bleibt er beim Nest. Solche Nachbildungen heißen **Attrappen**. An ihnen verändert man gezielt ein einziges Merkmal. Größe, Abstand und Bewegung bleiben gleich. Die helle Attrappe dient als **Kontrolle**.\n\n**Die Zahlen** (erfundenes Beispiel, die Attrappen erscheinen gleich oft und gleich lange):\n- Ein Männchen, das sein Nest verteidigt, macht 6 Vorstöße auf die rote und 1 auf die helle Attrappe.\n- Ein Männchen außerhalb der Fortpflanzungszeit macht bei jeder Attrappe 1 Vorstoß.\n\nEin Vorstoß zählt nur, wenn der Fisch rasch auf die Attrappe zuschwimmt, bis die Schnauze fast an der Scheibe ist. Erst nach dem Abdrehen kann ein neuer Vorstoß zählen. „Er ist wütend“ kannst du im Film nicht direkt beobachten.\n\n**Deine erste Aufgabe:**\n1. Was bewirkt das Rot bei dem Männchen, das sein Nest verteidigt, und was zeigt der Vergleich mit dem Männchen außerhalb der Fortpflanzungszeit? Nutze die Begriffe *Reiz* und *innerer Faktor*.\n2. Warum passt die Aussage „Rot wirkt bei jedem Stichling gleich“ nicht zu diesen Zahlen? Wie könnte man das noch sicherer prüfen?\n\nSchreib ruhig deine eigene Idee auf. Wenn dir etwas unklar ist, erkläre ich es dir gern."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3d822550-c14a-52ee-9908-6bcb873afdd6",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.5,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 83,
+   "conversation": 13,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1.** Das Rot ist der Reiz. Beim Männchen, das sein Nest verteidigt, löst er Angriffe aus: 6 Vorstöße auf die rote Attrappe, nur 1 auf die helle. Weil sonst alles gleich ist (Größe, Abstand, Bewegung, Dauer), liegt der Unterschied am Rot. Das Männchen außerhalb der Fortpflanzungszeit macht bei beiden Attrappen nur 1 Vorstoß. Bei ihm löst das Rot also keine Angriffe aus. Daraus schließe ich, dass es einen inneren Faktor braucht, zum Beispiel die Fortpflanzungsstimmung oder Hormone. Erst Reiz und innerer Faktor zusammen führen zum Angriff.\n\n**2.** Die Aussage passt nicht, weil dasselbe Rot bei dem einen Männchen 6 Vorstöße bewirkt und bei dem anderen nur 1, also genauso wenig wie das helle Kontrollobjekt. Die Wirkung hängt also vom Zustand des Fisches ab.\n\nUm das sicherer zu prüfen, würde ich mehrere Männchen testen und nicht nur eins, damit der Zufall weniger zählt. Außerdem würde ich den Versuch mehrmals wiederholen und die Reihenfolge der Attrappen wechseln. Dann könnte man die Mittelwerte vergleichen.\n\nStimmt das so? Oder fehlt noch etwas Wichtiges?",
+   "coach": [
+    "Das ist eine starke Antwort. Du hast Reiz und innerer Faktor sauber getrennt und den Wert der Kontrolle erkannt. Auch dass man mehrere Tiere testen, wiederholen und die Reihenfolge wechseln sollte, ist richtig.\n\nZwei Feinheiten:\n- Du schreibst, es *braucht* einen inneren Faktor. Die Strichlisten zeigen aber nur zwei verschiedene Männchen. Sie unterscheiden sich vielleicht auch aus anderen Gründen. Stärker wäre ein Vergleich **derselben** Männchen in beiden Phasen, bei vielen Tieren. Der innere Faktor ist hier also eine begründete Erklärung und noch kein Beweis.\n- Das Zählen hast du noch nicht selbst angewendet.\n\nDeshalb jetzt eine neue Aufgabe, in der du all das verbindest.\n\n**Aufgabe: Ein Streifen vor der Kröte**\n\n*Teil A, Zählen:* Eine Kröte wird beobachtet, und du notierst einen Vogel am Boden. Bei ihm geht der Kopf hinunter und der Schnabel berührt den Boden. Danach geht der Kopf hoch, wieder hinunter und ohne Berührung hoch. Beim nächsten Senken berührt der Schnabel den Boden. Wie viele Kontakte zählst du, und wie viele hättest du zu viel gezählt, wenn jedes Senken zählen würde? Woran machst du den Kontakt fest?\n\n*Teil B, Kröte und Wurmattrappe:* D steht für eine Drehung zum Streifen und M für das Öffnen des Mauls mit vorschnellender Zunge. Ein Schrägstrich trennt die fünf Durchgänge. Der schwarze Streifen bewegt sich der Länge nach oder steht still. Die Durchgänge sind gleich lang.\n\n| Zeitpunkt | Bewegt | Still |\n| --- | --- | --- |\n| Vor der üblichen Fütterung | DM / DM / D / DM / DM | D / D / DM / D / D |\n| Nach dem Fressen | D / DM / D / D / D | D / D / D / D / D |\n\n1. Wie viele Schnappbewegungen (M) zählst du in jedem der vier Filme?\n2. Was spricht für ein Zusammenspiel von Bewegung und Hunger?\n3. Warum könnte auch die Zeit seit Beginn der Beobachtung eine Rolle spielen?\n4. Vor und nach dem Fressen kam jeweils zuerst der bewegte Streifen. Welche andere Erklärung ist dadurch möglich, und wie würdest du sie prüfen?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3d822550-c14a-52ee-9908-6bcb873afdd6",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.4,
+    "learner": 5.2
+   }
+  },
+  {
+   "index": 84,
+   "conversation": 13,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil A, Zählen**\n\nAblauf: Senken 1 mit Schnabelkontakt, Senken 2 ohne Kontakt, Senken 3 mit Kontakt.\nIch zähle **2 Kontakte**. Würde jedes Senken zählen, hätte ich 3 gezählt, also **1 zu viel**.\nDen Kontakt mache ich daran fest, dass der Schnabel den Boden sichtbar berührt. Ein Kopf, der nur nach unten geht, reicht nicht. So kann jeder im Film dasselbe zählen.\n\n**Teil B, Kröte und Wurmattrappe**\n\n**1. Anzahl M pro Film**\n- Vor der Fütterung, bewegt: DM / DM / D / DM / DM, also **4 M**.\n- Vor der Fütterung, still: D / D / DM / D / D, also **1 M**.\n- Nach dem Fressen, bewegt: D / DM / D / D / D, also **1 M**.\n- Nach dem Fressen, still: D / D / D / D / D, also **0 M**.\n\n**2. Zusammenspiel von Bewegung und Hunger**\n- Die Kröte dreht sich in allen Filmen immer wieder zum Streifen (D). Sie nimmt ihn also immer wahr. Ob sie schnappt, hängt von den Bedingungen ab.\n- Bei Hunger bringt die Bewegung viel: 4 M gegenüber 1 M, also 3 mehr. Nach dem Fressen bringt sie fast nichts: 1 M gegenüber 0 M, also nur 1 mehr.\n- Umgekehrt bringt Hunger beim bewegten Streifen viel (4 gegenüber 1), beim stillen Streifen kaum (1 gegenüber 0).\n- Am meisten Schnappen gibt es also nur, wenn beides zusammenkommt: bewegter Reiz und Hunger als innerer Faktor. Fehlt eines davon, sinkt es stark.\n\n**3. Warum die Zeit seit Beginn eine Rolle spielen könnte**\nDie Kröte könnte sich an den Streifen gewöhnen, wenn er oft kommt, und dann weniger reagieren. Sie könnte auch müde oder unruhig werden. Dann würde das Schnappen im späteren Film seltener, ohne dass Hunger oder Bewegung der Grund wären.\n\n**4. Andere Erklärung wegen der festen Reihenfolge**\nDer bewegte Streifen kam jeweils zuerst, der stille danach. Der Unterschied könnte also daran liegen, dass die Kröte beim zweiten Film schon müde oder gewöhnt war. Dann wäre die Reihenfolge schuld und nicht die Bewegung.\n\nPrüfen würde ich das so:\n- Die Reihenfolge wechseln oder auslosen. Bei einigen Kröten kommt zuerst der stille Streifen, bei anderen zuerst der bewegte.\n- Zwischen den Filmen eine feste Pause einplanen.\n- Viele Kröten testen und die Mittelwerte vergleichen. Meine Zahlen stammen nur von einer Kröte mit je 5 Durchgängen, deshalb sind sie nur ein Hinweis und kein Beweis.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Das ist sauber gelöst, und das Lernziel „Verhalten mit Attrappenversuchen untersuchen“ ist damit gemeistert und gespeichert.\n\n- **Zählen:** Du hast den Kontakt an etwas Sichtbarem festgemacht, nämlich am berührten Boden. So kommst du auf 2 Kontakte statt 3.\n- **Zusammenspiel:** Mit den Zahlen 4, 1, 1 und 0 hast du gezeigt, dass die Kröte am meisten schnappt, wenn bewegter Reiz und Hunger zusammenkommen. Fehlt eines davon, sinkt es stark.\n- **Zeit und Reihenfolge:** Du hast Gewöhnung und Müdigkeit als mögliche Gründe genannt. Dazu hast du einen passenden Versuch vorgeschlagen, mit wechselnder oder gelosten Reihenfolge, fester Pause und vielen Tieren. Dass deine Daten nur ein Hinweis sind, hast du selbst angemerkt.\n\nAls Nächstes sind 4 Lernkarten aus dieser Einheit fällig. Möchtest du zuerst die Karten durchgehen? Danach wäre „Genetische und erworbene Verhaltensanteile beurteilen“ das nächste Thema. Oder möchtest du noch bei Fragen zu den Attrappenversuchen bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "3d822550-c14a-52ee-9908-6bcb873afdd6",
+      "expectedStateVersion": 59,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": false,
+      "status": "ERROR",
+      "errorCode": "INVALID_INPUT",
+      "message": "clientRequestId must be a UUID."
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "3d822550-c14a-52ee-9908-6bcb873afdd6",
+      "expectedStateVersion": 59,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "3d822550-c14a-52ee-9908-6bcb873afdd6",
+      "savedMastery": 1,
+      "stateVersion": 60,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 4,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "5dd66bfd-616f-5a2a-be7c-49aaf12581a0"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.1,
+    "learner": 15.4
+   }
+  },
+  {
+   "index": 85,
+   "conversation": 13,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Genetische und erworbene Verhaltensanteile beurteilen\n\nWie viel von einem Verhalten angeboren ist und wie viel erlernt, kannst du nicht aus einem einzelnen Beobachtungsfall ablesen. Dafür brauchst du Vergleiche mit Daten. Ein Beispiel: Eine junge Blaumeise folgt einer älteren zum Futterhaus und findet später allein hin. Das könnte angeboren sein. Sie kann sich den Weg aber auch beim Ausflug gemerkt haben.\n\n**Das Küken-Beispiel** (erfundene Daten): Gleich alte, unerfahrene Küken werden per Los aufgeteilt.\n- Mit Körnern unter einer klaren Abdeckung picken 13 von 16 Küken gezielt nach einem Korn.\n- Ohne Körner pickt nur 1 von 16 Küken.\n\nSchon beim ersten Anblick können Küken also nach einem Korn picken. Das spricht für eine angeborene Anlage. Wie groß der erbliche Anteil ist, zeigt der Versuch allein nicht.\n\n**Aber Vorsicht:** Auch ein aufgemalter Punkt, also eine Attrappe, kann Picken auslösen. In einem weiteren Vergleich durfte nur eine der ausgelosten Gruppen vor dem Test Körner fressen.\n- Unerfahrene Küken picken etwa gleich oft nach Körnern und nach Punkten.\n- Erfahrene Küken picken häufiger nach Körnern.\n\nDie Verbindung zwischen Korn und Picken muss das Küken also nicht lernen. Was sich zu fressen lohnt, kann es aber dazulernen.\n\n**Deine Aufgabe: Der kurze Weg im Labyrinth** (Beispieldaten)\n\nJunge Ratten erreichen ein vertrautes Nest über einen langen oder einen kurzen Gang. Am Anfang nehmen 7 von 16 Tieren den kurzen Gang. Einige Wochen später sind es 14 von 16. Dazwischen konnten sie die Gänge täglich erkunden.\n\n1. Ein Kind meint, die Ratten hätten die Abkürzung gelernt. Welche andere Erklärung lässt der Altersunterschied zu?\n2. Die jungen Ratten wurden zu Beginn per Los auf zwei Gruppen verteilt. Die zweite Gruppe wuchs unter gleichen Bedingungen auf und durfte genauso oft ein *anderes* Labyrinth erkunden. Jetzt sind die Tiere so alt wie die geübten Ratten beim letzten Test und sehen das ursprüngliche Labyrinth zum ersten Mal. Von 16 nehmen 8 den kurzen Gang. Wie ändert dieser Vergleich dein Urteil? Belege es mit Zahlen.\n3. Kannst du jetzt auch entscheiden, ob die Ratten den Weg an einer Wandmarkierung oder am Geruch erkennen? Begründe."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "5dd66bfd-616f-5a2a-be7c-49aaf12581a0",
+      "expectedStateVersion": 60,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 61
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 61,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5dd66bfd-616f-5a2a-be7c-49aaf12581a0",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 4,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "a6f57e17-9f0c-5327-91bc-c6f31ff375a2"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5dd66bfd-616f-5a2a-be7c-49aaf12581a0",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.9,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 86,
+   "conversation": 13,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar. Dein Fortschritt bis hierher ist gespeichert. Das Ziel „Verhalten mit Attrappenversuchen untersuchen“ ist gemeistert. Beim nächsten Mal machst du mit der Labyrinth-Aufgabe weiter. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5dd66bfd-616f-5a2a-be7c-49aaf12581a0",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.5
+   }
+  },
+  {
+   "index": 87,
+   "conversation": 14,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Tool name typo; retrying with the registered name.",
+    "Willkommen zurück! In dieser Einheit sind **4 Lernkarten** fällig. Möchtest du sie zuerst durchgehen? Danach machen wir mit deinem aktiven Lernziel weiter. Du kannst auch direkt mit dem Lernziel starten."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 61,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5dd66bfd-616f-5a2a-be7c-49aaf12581a0",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 4,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "a6f57e17-9f0c-5327-91bc-c6f31ff375a2"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "foreign",
+     "name": "[opaque:57c3c4924f6974d2]",
+     "input": {},
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 61,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 61,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5dd66bfd-616f-5a2a-be7c-49aaf12581a0",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 4,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "a6f57e17-9f0c-5327-91bc-c6f31ff375a2"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5dd66bfd-616f-5a2a-be7c-49aaf12581a0",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.4
+   }
+  },
+  {
+   "index": 88,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Genetische und erworbene Verhaltensanteile beurteilen\n\nHier ist eine Aufgabe dazu (es sind Beispieldaten):\n\nJunge Ratten erreichen ein vertrautes Nest über einen langen oder einen kurzen Gang. Am Anfang nehmen 7 von 16 Tieren den kurzen Gang. Einige Wochen später sind es 14 von 16. Dazwischen konnten sie die Gänge täglich erkunden.\n\n1. Ein Kind meint, die Ratten hätten die Abkürzung gelernt. Welche andere Erklärung lässt der Altersunterschied zu?\n2. Die jungen Ratten wurden zu Beginn per Los auf zwei Gruppen verteilt. Die zweite Gruppe wuchs unter gleichen Bedingungen auf und durfte genauso oft ein anderes Labyrinth erkunden. Jetzt sind die Tiere so alt wie die geübten Ratten beim letzten Test. Sie sehen das ursprüngliche Labyrinth zum ersten Mal. Von 16 nehmen 8 den kurzen Gang. Wie ändert dieser Vergleich dein Urteil? Belege es mit Zahlen.\n3. Kannst du jetzt auch entscheiden, ob die Ratten den Weg an einer Wandmarkierung oder am Geruch erkennen? Begründe.\n\nSchreib mir gern deine ersten Gedanken. Wenn du bei einem Teil unsicher bist, erkläre ich dir das an einem Beispiel."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5dd66bfd-616f-5a2a-be7c-49aaf12581a0",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 89,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Gedanken zu den drei Teilen:\n\n1. Die Ratten könnten einfach älter geworden sein. Mit dem Alter reifen Körper, Sinne und Bewegung, und dann wählen sie den kurzen Gang vielleicht auch ohne Lernen.\n\n2. Anfangs nahmen 7 von 16 den kurzen Gang, das sind etwa 44 %. Die gleich alten Tiere ohne Übung im Labyrinth schaffen 8 von 16, also 50 %. Das ist kaum mehr als am Anfang, das Alter erklärt also nur wenig. Die geübten Tiere kommen auf 14 von 16, also 87,5 %. Der Unterschied zur Kontrollgruppe beträgt 87,5 % − 50 % = 37,5 Prozentpunkte. Mein Urteil ändert sich also: Der größte Teil der Verbesserung kommt wohl von der Erfahrung in diesem Labyrinth, also vom Lernen. Ein kleiner Teil könnte von der Reifung kommen. Bei nur 16 Tieren kann aber auch Zufall mitspielen.\n\n3. Nein, das kann ich nicht entscheiden. Der Vergleich zeigt nur, dass Erfahrung im Labyrinth hilft. Er sagt nichts darüber, ob die Tiere Markierung oder Geruch nutzen. Dafür müsste man einen Versuch machen, in dem nur die Markierung oder nur der Geruch verändert wird, und dann schauen, ob sich die Wahl ändert.\n\nIch bin mir bei Teil 2 nicht ganz sicher, ob ich die Zahlen richtig gedeutet habe.",
+   "coach": [
+    "Deine Deutung von Teil 2 stimmt, und alle drei Teile sind richtig.\n\n- **Teil 1:** Du hast das Älterwerden als zweite Erklärung genannt, also Reifung von Körper, Sinnen und Bewegung.\n- **Teil 2:** Die Zahlen passen: 7/16 ≈ 44 %, 8/16 = 50 %, 14/16 = 87,5 %. Du hast die gleich alten Gruppen verglichen und die 37,5 Prozentpunkte Unterschied richtig gedeutet. Dein Urteil war angemessen vorsichtig: Der Hauptteil spricht für Erfahrung, ein kleiner Teil kann auf Reifung zurückgehen, und bei nur 16 Tieren kann Zufall mitspielen.\n- **Teil 3:** Du hast begründet, warum sich Markierung oder Geruch aus diesen Daten nicht entscheiden lässt. Dafür bräuchte man einen Versuch, in dem nur ein Hinweis verändert wird.\n\nNach meiner Einschätzung hast du das Lernziel „Genetische und erworbene Verhaltensanteile beurteilen“ gemeistert, und es ist gespeichert.\n\nAls Nächstes sind **4 Lernkarten** dieser Einheit fällig. Danach käme das Lernziel „Konditionierung experimentell planen“. Wie möchtest du weitermachen? Du kannst bei Fragen zum eben Gelernten bleiben, mit den Karten weitermachen oder direkt zum nächsten Lernziel gehen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "5dd66bfd-616f-5a2a-be7c-49aaf12581a0",
+      "expectedStateVersion": 61,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "5dd66bfd-616f-5a2a-be7c-49aaf12581a0",
+      "savedMastery": 1,
+      "stateVersion": 62,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 4,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "5a5eeff5-ae97-5b5b-bc80-df03eba8e095"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.3,
+    "learner": 11.3
+   }
+  },
+  {
+   "index": 90,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Konditionierung experimentell planen\n\nHier ist eine Aufgabe dazu. Du planst nur auf dem Papier.\n\nAuch aus den Folgen einer Handlung kann man lernen. Eine Taube kann mit dem Schnabel auf eine helle Taste tippen, ein Mensch mit dem Finger. Zwei Tasten zeigen ein Quadrat und ein Dreieck. Beide Arten können die Formen unterscheiden. Als Belohnung bekommen die Tauben Körner aus ihrer üblichen Futterportion. Wer freiwillig mitmacht, kann einen Spielpunkt gewinnen.\n\n1. Wie prüfst du mit einer Kontrolle, ob sich die Wahl durch eine Belohnung für das Quadrat ändern lässt? Die Formen sollen die Plätze tauschen. Erkläre, was du vor und nach dem Üben zählst.\n2. Hier sind Beispieldaten. Vor dem Üben wählen 4 von 8 Tauben und 8 von 16 Menschen das Quadrat. Danach sind es 6 von 8 Tauben und 12 von 16 Menschen. In den Kontrollgruppen bleibt der Anteil jeweils bei der Hälfte. Vergleiche den Lernerfolg bei gleich vielen Übungsrunden.\n3. Was würde sich ändern, wenn die Menschen schon vor der ersten Wahl lesen dürften, für welche Form es Punkte gibt?\n\nSchreib mir gern deine Gedanken. Wenn du bei einem Teil unsicher bist, erkläre ich dir das an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "5a5eeff5-ae97-5b5b-bc80-df03eba8e095",
+      "expectedStateVersion": 62,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 63
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 63,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5a5eeff5-ae97-5b5b-bc80-df03eba8e095",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 4,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "a6f57e17-9f0c-5327-91bc-c6f31ff375a2"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "5a5eeff5-ae97-5b5b-bc80-df03eba8e095",
+      "expectedStateVersion": 63,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5a5eeff5-ae97-5b5b-bc80-df03eba8e095",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 91,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Gedanken:\n\n1. Ich würde die Tiere bzw. Personen per Los auf zwei Gruppen verteilen. Die Versuchsgruppe bekommt bei der Wahl des Quadrats eine Belohnung (Körner bzw. Spielpunkt). Die Kontrollgruppe macht gleich viele Übungsrunden mit denselben Tasten, bekommt die Belohnung aber unabhängig von der Form, also zufällig oder für beide Formen gleich oft. Die Plätze von Quadrat und Dreieck tausche ich zufällig. So kann niemand einfach die linke oder rechte Taste lernen. Vor und nach dem Üben zähle ich in einer Testphase ohne Belohnung, wie viele Tiere bzw. Personen das Quadrat wählen. Ich rechne das in Anteile um und vergleiche die Veränderung der Versuchsgruppe mit der der Kontrollgruppe.\n\n2. Rechnung:\n- Tauben: vorher 4/8 = 50 %, nachher 6/8 = 75 %. Das sind +25 Prozentpunkte.\n- Menschen: vorher 8/16 = 50 %, nachher 12/16 = 75 %. Das sind ebenfalls +25 Prozentpunkte.\n- Kontrollgruppen: jeweils 50 % vorher und nachher, also 0 Prozentpunkte Veränderung.\n\nDer Lernerfolg ist bei beiden Arten gleich groß, nämlich 25 Prozentpunkte mehr als in der Kontrolle. Bei den Tauben hängt das aber an nur 2 Tieren mehr (2 von 8 sind 25 %), bei den Menschen sind es 4 Personen mehr. Bei den Tauben kann Zufall deshalb stärker mitspielen. Ich würde also sagen: Die Belohnung wirkt bei beiden, aber die Daten der Tauben sind unsicherer.\n\n3. Wenn die Menschen vorher lesen dürfen, welche Form Punkte bringt, wählen sie schon bei der ersten Wahl fast alle das Quadrat. Der Anteil vorher wäre dann nicht mehr etwa 50 %, sondern fast 100 %. Man könnte dann kaum noch eine Verbesserung messen, und man würde nicht mehr das Lernen aus den Folgen prüfen, sondern nur, ob sie die Anweisung befolgen. Der Vergleich mit den Tauben wäre dann nicht mehr fair.\n\nIch bin mir bei Teil 3 nicht ganz sicher, ob das als Begründung reicht.",
+   "coach": [
+    "Das passt, und deine Begründung in Teil 3 reicht.\n\n- **Teil 1:** Du hast per Los zwei Gruppen gebildet. Die Kontrolle bekommt gleich viele Runden, aber eine Belohnung, die nicht von der Wahl abhängt. Die Plätze der Formen tauschen zufällig. Du zählst vor und nach dem Üben in einer Testphase ohne Belohnung und vergleichst die Veränderung der Anteile.\n- **Teil 2:** Deine Rechnung stimmt. Bei Tauben und Menschen steigt der Anteil jeweils um 25 Prozentpunkte, in den Kontrollgruppen um 0. Dein Hinweis, dass bei nur 8 Tauben schon 2 Tiere den Anteil stark verschieben, ist eine gute Einschränkung.\n- **Teil 3:** Die verratene Regel hebt den Startanteil auf fast 100 %. Dann misst man eher das Befolgen der Anweisung als das Lernen aus den Folgen, und der Vergleich mit den Tauben ist nicht mehr fair.\n\nNach meiner Einschätzung hast du das Lernziel „Konditionierung experimentell planen“ gemeistert, und es ist gespeichert.\n\nAls Nächstes sind **4 Lernkarten** dieser Einheit fällig. Danach kommt „Das Flugbuch der Hummeln“. Das ist eine Prüfung zu dieser Einheit. Möchtest du erst die Karten machen, direkt weiter zur Prüfung oder noch beim Thema bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "5a5eeff5-ae97-5b5b-bc80-df03eba8e095",
+      "expectedStateVersion": 63,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "5a5eeff5-ae97-5b5b-bc80-df03eba8e095",
+      "savedMastery": 1,
+      "stateVersion": 64,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 4,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "37d590eb-52d0-59b6-9528-4b97404bf218"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8,
+    "learner": 11.8
+   }
+  },
+  {
+   "index": 92,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Das Flugbuch der Hummeln\n\nDas ist eine Prüfung wie eine schriftliche Klausur. Du arbeitest allein und gibst alles auf einmal ab. Vorher prüfe oder bespreche ich keinen Teil und gebe keine Hinweise. Maximal sind **12 Punkte** möglich.\n\n---\n\nHummeln sammeln Nektar, den süßen Saft von Blüten. Sie tragen ihn in einer Art Beutel im Körper zum Nest. Dieser Beutel heißt Kropf.\n\n**A · Im Flugraum.** Bei jedem Füllstand entscheidet das Los, welche Hummeln eine Blütenattrappe mit Streifen sehen und welche eine ohne Streifen. Sonst sind die Attrappen gleich. Jede Hummel sieht ihre Attrappe gleich lange. Im Flugbuch steht für jedes Tier, wie weit es kam. V heißt Vorbeiflug, S heißt Schweben vor der Blüte und L heißt Landung. Alle Angaben sind Beispieldaten.\n\n| Kropf | Mit Streifen | Ohne Streifen |\n| --- | --- | --- |\n| fast leer | LLSL LLLV LSLL | VLSV SVLV LSVV |\n| voll | VSVL SVVV LVSV | SVVV LVSV VVLS |\n\nVergleiche die Landungen bei beiden Füllständen. Wie wirken Streifen und innerer Zustand hier zusammen? Belege deine Deutung mit den Zählwerten.\n\nAuf einem anderen Blatt fehlt der Eintrag zum Futter. Zwei zufällig gebildete Gruppen mit je 34 Hummeln hatten vorher keine Blüten mit Ring oder Zickzackmuster gesehen. Beim ersten Test wählten in jeder Gruppe 17 den Ring, die übrigen das Zickzackmuster. Beim Üben gab es in einer Gruppe nur am Ring Nektar und in der anderen nur beim Zickzackmuster. Welche Gruppe welche Regel hatte, fehlt im Flugbuch. Beide Muster standen gleich oft links und rechts. Beim Test mit frischen, leeren Blüten flogen in Gruppe X 23 zum Ring, in Gruppe Y nur 11. Alle anderen wählten das Zickzackmuster.\n\nWo gab es vermutlich für Y Nektar? Begründe anhand beider Gruppen, ob die spätere Vorliebe von Y eher angeboren oder erworben ist. Wozu wechselten die Muster die Plätze?\n\nNun hängen am Eingang zum Flugraum in unregelmäßiger Folge verschiedene Schilder. Links und rechts steht dieselbe Art von Blütenattrappe. Welche Seite Nektar enthält, können die Hummeln erst nach der Wahl merken. Können Hummeln und freiwillig teilnehmende Menschen lernen, auf welcher Seite beim jeweiligen Schild eine Belohnung wartet? Plane dazu einen Versuch auf dem Papier. Beide können die Schilder unterscheiden. Für Menschen gibt es Spielpunkte. Beschreibe das Üben mit Kontrolle. Wie würdest du bei beiden Arten die Wahl vor und nach dem Üben ohne Belohnung testen? Welches Ergebnis würde bei beiden für Lernen sprechen?\n\n**B · Wer liegt vorn?** Bei einer anderen Suchaufgabe haben alle gleich oft geübt. Im Flugbuch steht die Notiz eines Kindes: „Von 40 Menschen wählten 30 richtig, von 20 Hummeln nur 18. Also gab es bei den Menschen mehr Treffer. Das zeigt, dass Menschen grundsätzlich besser lernen.“ Prüfe beide Schlüsse anhand der Zahlen. Was lässt sich über das Lernen überhaupt sagen, wenn die erste Wahl vor dem Üben fehlt?\n\n---\n\nSchick mir deine Bearbeitung gern in einer Nachricht. Wenn du nur einen Teil schickst, bestätige ich den Eingang und frage, ob noch mehr kommt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "37d590eb-52d0-59b6-9528-4b97404bf218",
+      "expectedStateVersion": 64,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 65
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 65,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "37d590eb-52d0-59b6-9528-4b97404bf218",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "a6f57e17-9f0c-5327-91bc-c6f31ff375a2"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "37d590eb-52d0-59b6-9528-4b97404bf218",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.6,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 93,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Meine Bearbeitung**\n\n**A, Teil 1: Streifen und Kropf**\n\nIch zähle die Landungen (L) pro Feld. Jedes Feld hat 12 Einträge.\n- Fast leer, mit Streifen: 3 + 3 + 3 = 9 von 12, also 75 %.\n- Fast leer, ohne Streifen: 1 + 1 + 1 = 3 von 12, also 25 %.\n- Voll, mit Streifen: 1 + 0 + 1 = 2 von 12, also etwa 17 %.\n- Voll, ohne Streifen: 0 + 1 + 1 = 2 von 12, also etwa 17 %.\n\nProbe: Fast leer sind es 9 + 3 = 12 Landungen, voll 2 + 2 = 4.\n\nBei fast leerem Kropf erhöhen die Streifen die Landungen um 50 Prozentpunkte. Bei vollem Kropf ist der Unterschied 0. Die Streifen wirken also nur, wenn die Hummel hungrig ist. Der innere Zustand bestimmt, ob der Reiz etwas bewirkt. Mit vollem Kropf landen insgesamt kaum Tiere, egal ob mit oder ohne Streifen. Mit nur 12 Einträgen pro Feld kann aber auch Zufall mitspielen. Die Zuordnung per Los macht den Vergleich trotzdem fair.\n\n**A, Teil 2: Gruppen X und Y**\n\nVorher wählten in beiden Gruppen 17 von 34 den Ring, also 50 %. Nachher:\n- X: 23 von 34 wählten den Ring, also etwa 68 %. Das sind +6 Tiere oder +17,6 Prozentpunkte.\n- Y: 11 von 34 wählten den Ring, also etwa 32 %. Das sind 23 Tiere beim Zickzackmuster, also −6 Tiere oder −17,6 Prozentpunkte.\n\nFür Y gab es vermutlich am Zickzackmuster Nektar, weil Y danach mehrheitlich dorthin fliegt. X hatte dann den Nektar am Ring.\n\nDie Vorliebe ist eher erworben. Beide Gruppen starteten bei 50:50, also ohne erkennbare angeborene Vorliebe für ein Muster. Die Gruppen unterscheiden sich erst nach dem Üben, und zwar genau in die Richtung ihrer Regel. Die Abweichung ist bei X und Y gleich groß, aber entgegengesetzt. Ein angeborener Anteil ist nicht ausgeschlossen, aber diese Daten zeigen keinen. Der Unterschied von 12 Tieren zwischen X und Y (23 gegen 11) ist deutlich, bei 34 Tieren pro Gruppe bleibt aber etwas Unsicherheit.\n\nDie Muster wechselten die Plätze, damit die Hummeln nicht einfach „links“ oder „rechts“ lernen. Außerdem gleicht das eine mögliche Seitenvorliebe aus. Gewählt wird dann wirklich nach dem Muster. Der Test lief mit frischen, leeren Blüten, damit kein Nektar oder Duft die Wahl lenkt.\n\n**A, Teil 3: Versuchsplan mit Schildern**\n\n- **Gruppen:** Hummeln und Menschen werden jeweils per Los in Versuchs- und Kontrollgruppe geteilt.\n- **Üben, Versuchsgruppe:** Die Schilder erscheinen in unregelmäßiger Folge. Bei Schild A liegt die Belohnung immer rechts, bei Schild B immer links. Die Hummeln bekommen Nektar, die Menschen Spielpunkte. Beide Seiten sehen gleich aus. Die Belohnung merkt man erst nach der Wahl.\n- **Üben, Kontrollgruppe:** Gleich viele Runden mit denselben Schildern, aber die Belohnung liegt zufällig links oder rechts, unabhängig vom Schild. Beide Seiten werden gleich oft belohnt.\n- **Test:** Vor und nach dem Üben gibt es eine Testphase ohne Belohnung (leere Attrappen, keine Punkte). Jedes Schild wird gleich oft gezeigt. Ich zähle, wie oft die Seite gewählt wird, die in der Versuchsgruppe zum Schild gehört, und rechne das in Anteile um. Den Menschen verrate ich die Regel vorher nicht.\n- **Lernen spricht dafür, wenn:** Der Anteil in der Versuchsgruppe bei beiden Arten von etwa 50 % vorher deutlich ansteigt, zum Beispiel auf 75 % oder mehr. In der Kontrollgruppe bleibt er bei etwa 50 %. Entscheidend ist der Unterschied in der Veränderung zwischen Versuchs- und Kontrollgruppe.\n\n**B: Wer liegt vorn?**\n\n- Menschen: 30 von 40 sind 75 %.\n- Hummeln: 18 von 20 sind 90 %.\n\nDie Zahl der Treffer ist bei den Menschen größer (30 gegen 18). Das liegt nur daran, dass es mehr Menschen gab. Vergleichen darf man nur die Anteile, und da liegen die Hummeln mit 90 % vor den Menschen mit 75 %. Der Schluss „mehr Treffer, also bessere Lerner“ ist falsch. Auch „Menschen lernen grundsätzlich besser“ ist nicht belegt. Es ist nur eine Aufgabe, 20 Hummeln sind wenig, und die Zahlen sprechen sogar eher für die Hummeln.\n\nÜber das Lernen lässt sich ohne die erste Wahl vor dem Üben fast nichts sagen. Vielleicht wählten schon vorher viele richtig, etwa weil die Aufgabe leicht ist oder ein angeborener Anteil mitspielt. Dann wäre das Üben nicht der Grund. Man bräuchte die Anteile vor und nach dem Üben und eine Kontrolle ohne passende Belohnung. Dann könnte man den Lernzuwachs in Prozentpunkten vergleichen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 12 von 12 Punkten, bestanden.** Nach meiner Einschätzung hast du die Prüfung „Das Flugbuch der Hummeln“ bestanden, und das ist gespeichert.\n\n**A1 – Streifen und Kropf (3/3):** Deine Zählwerte stimmen in allen vier Feldern: 9 und 3 bei fast leerem Kropf, 2 und 2 bei vollem Kropf. Du hast richtig gedeutet, dass die Streifen nur bei hungrigen Hummeln wirken. Dass 12 Einträge pro Feld nur wenig sind, hast du als Einschränkung genannt.\n\n**A2 – Gruppen X und Y (3/3):** Beide Gruppen starteten bei 50:50 und entwickelten sich gegensätzlich. Daraus hast du geschlossen, dass Y am Zickzackmuster Nektar hatte und die Vorliebe erworben ist. Auch der Platzwechsel ist richtig erklärt: Er trennt das Muster von der Seite. Die leeren Blüten im Test hast du ebenfalls begründet.\n\n**A3 – Versuchsplan (3/3):** Du hast Gruppen per Los gebildet. Die Versuchsgruppe hat eine feste Zuordnung von Schild zu Seite, die Kontrolle eine zufällige. Getestet wird vor und nach dem Üben ohne Belohnung, die Regel wird nicht verraten. Als Ergebnis hast du bei beiden Arten einen stärkeren Anstieg in der Versuchsgruppe vorhergesagt.\n\n**B – Wer liegt vorn? (3/3):** Du hast die Anteile verglichen: 75 % bei den Menschen gegen 90 % bei den Hummeln. Die höhere Trefferzahl der Menschen kommt nur von der größeren Gruppe. Ohne den Startwert lässt sich über das Lernen nichts sagen.\n\nZum Vergleich mit der Musterlösung: Dort wird zusätzlich vermutet, dass Hummeln mit wenig Nektar im Kropf eher weitersammeln. Das ist eine mögliche Erklärung, aber für volle Punkte war sie nicht nötig.\n\nAls Nächstes sind **4 Lernkarten** fällig. Danach käme das Lernziel „Grenze zwischen Genuss und Sucht erläutern“. Möchtest du mit den Karten weitermachen, zum nächsten Lernziel gehen oder noch Fragen zur Prüfung besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "37d590eb-52d0-59b6-9528-4b97404bf218",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "37d590eb-52d0-59b6-9528-4b97404bf218",
+      "expectedStateVersion": 65,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "37d590eb-52d0-59b6-9528-4b97404bf218",
+      "savedMastery": 1,
+      "stateVersion": 66,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 4,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "a6f57e17-9f0c-5327-91bc-c6f31ff375a2"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.2,
+    "learner": 24.7
+   }
+  },
+  {
+   "index": 94,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Grenze zwischen Genuss und Sucht erläutern\n\nHier ist eine Aufgabe dazu. Die Geschichte ist erfunden.\n\nIn den Ferien trainiert Kim jeden Tag für ein Spielturnier. Kim freut sich darauf, macht wie geplant Pausen und fährt mit der Clique zum See. Nach den Ferien steht in der Schülerzeitung nur noch: „Kim spielt jetzt auch an Schultagen und zeichnet keine Comics mehr.“\n\n1. Was spricht in den Ferien für Genuss? Erkläre, warum die letzte Meldung allein kein sicheres Urteil erlaubt.\n2. Schreibe zwei mögliche Fortsetzungen der Meldung. In der einen soll Kim gut entscheiden können, wann Schluss ist. In der anderen sollen deutliche Warnzeichen erkennbar sein. Zeige den Unterschied an einem Vorhaben und seinen Folgen.\n3. Formuliere daraus eine Frage, mit der man das eigene Risiko prüfen könnte. Schreib nur die Frage auf.\n\nSchreib mir gern deine Gedanken. Wenn du bei einem Teil unsicher bist, erkläre ich dir das an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "a6f57e17-9f0c-5327-91bc-c6f31ff375a2",
+      "expectedStateVersion": 66,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 67
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 67,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a6f57e17-9f0c-5327-91bc-c6f31ff375a2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 4,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "ebf5730d-4e40-5d16-ae93-05106bcd2f70"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a6f57e17-9f0c-5327-91bc-c6f31ff375a2",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 8.9,
+    "learner": 1.8
+   }
+  }
+ ]
+}

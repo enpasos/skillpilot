@@ -1,0 +1,936 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "f725b460-41f3-5d6b-a9ef-285d6750f3e5",
+ "label": "inferring-relationships-from-dna",
+ "title": "Verwandtschaft aus DNA ablesen",
+ "taskId": "d3dbadad-a5a4-599d-9830-b92bd7f93e46",
+ "contentSha256": "sha256:ffc076387c554a1dfe4b316779db56b4da5336768680ef828d6d03d732afd799",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendBuild": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:d9e2b66c0e6e33e8e32cde2d508fd99f40b5bc5fa61ecf803211f178a0f84e2e"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q2-gk",
+  "focus": "Halbjahr Q2",
+  "blocks": 15,
+  "sequence": [
+   "how-a-gene-pool-changes",
+   "identifying-species-and-testing-relatedness",
+   "inferring-relationships-from-dna",
+   "how-species-shape-each-other-by-selection",
+   "testing-explanations-for-evolution",
+   "when-populations-become-species",
+   "how-one-primate-species-becomes-two",
+   "testing-evolution-with-elephant-data",
+   "costs-and-benefits-of-behaviour",
+   "what-pays-off-in-courtship",
+   "why-cats-roll-in-catnip",
+   "voltage-across-a-resting-neuron-s-membrane",
+   "recording-and-interpreting-nerve-impulses",
+   "fast-and-slow-nerve-fibres",
+   "from-nerve-impulse-to-muscle-movement"
+  ],
+  "leftOpen": [
+   "Homo sapiens systematisch einordnen"
+  ],
+  "status": "complete",
+  "turns": 157,
+  "conversations": 30,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/biologie-q2-gk/manual/walk-manual-transcript-157.json",
+   "finalSha256": "sha256:d953649465e453f7a36de02e64ee28d212d0b042ede83264f213cc763077cc91",
+   "sha256": "sha256:61b7644bd440f15395e83634326eeb8c497f6675fa0c5cc2361163d1b694fd98",
+   "bytes": 665622,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 45,
+  "restoredOpenings": [
+   "2d451684-6e53-565e-a987-f362da919d2c"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 28,
+   "firstGoalId": "4abd762a-3c24-5909-a5d4-c8dfbcfe6275",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 27
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "4abd762a-3c24-5909-a5d4-c8dfbcfe6275",
+     "completed": true,
+     "turn": 29,
+     "conversation": 5,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "35b016d8-ed2c-570c-ab64-ac39f8f962b2",
+     "completed": true,
+     "turn": 33,
+     "conversation": 6,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 31,
+   "conversation": 5,
+   "stoppedAtGoalId": "35b016d8-ed2c-570c-ab64-ac39f8f962b2",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 6,
+   "turn": 32,
+   "newLearningSession": true,
+   "resumedAtGoalId": "35b016d8-ed2c-570c-ab64-ac39f8f962b2",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "d3dbadad-a5a4-599d-9830-b92bd7f93e46",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:d3204f52c766121478a945f7203eb08a7fda8a2b790c8307854afc780eb5d146",
+    "rubricRevision": "sha256:61742aa7b3e22d74c1080eb8d1704acc0f32b5c9faccd279ae8c750ab19e6ef0",
+    "fingerprint": "sha256:c95ba2a6f2924120a1f62ee8156fa1eba028d1d833bab40174c409ecd0e796d3",
+    "passedAt": "2026-12-25T08:32:43.133391Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 34,
+   "taskCoverage": 0.987,
+   "handedInTurn": 35,
+   "evaluatedInTurn": 35,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 35,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 35,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:d3204f52c766121478a945f7203eb08a7fda8a2b790c8307854afc780eb5d146",
+    "rubricRevision": "sha256:61742aa7b3e22d74c1080eb8d1704acc0f32b5c9faccd279ae8c750ab19e6ef0",
+    "fingerprint": "sha256:c95ba2a6f2924120a1f62ee8156fa1eba028d1d833bab40174c409ecd0e796d3",
+    "passedAt": "2026-12-25T08:32:43.133391Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "6bfcb8da-e337-5395-a50a-848f6a3abf4d",
+   "toTitle": "Selektionsmodi vergleichen",
+   "to": {
+    "block": "how-species-shape-each-other-by-selection",
+    "unitId": "01bbc306-e5ab-59ac-98fd-a64e5fedca8e"
+   },
+   "turn": 36,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 27,
+   "goalId": "4abd762a-3c24-5909-a5d4-c8dfbcfe6275",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 14,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 30,
+   "goalId": "35b016d8-ed2c-570c-ab64-ac39f8f962b2",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 14,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 34,
+   "goalId": "d3dbadad-a5a4-599d-9830-b92bd7f93e46",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 14,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 36,
+   "goalId": "6bfcb8da-e337-5395-a50a-848f6a3abf4d",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 13,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 5,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T08:30:29.678Z",
+   "endedAt": "2026-12-25T08:31:19.884Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 6,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T08:31:20.666Z",
+   "endedAt": "2026-12-25T08:33:09.294Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "4abd762a-3c24-5909-a5d4-c8dfbcfe6275": "Molekulare Phylogenie",
+  "35b016d8-ed2c-570c-ab64-ac39f8f962b2": "Phylogenie-Methoden",
+  "d3dbadad-a5a4-599d-9830-b92bd7f93e46": "Schnecken aus einem Kratersee",
+  "6bfcb8da-e337-5395-a50a-848f6a3abf4d": "Selektionsmodi vergleichen",
+  "9fb0a26b-abb0-505f-b92a-320b2e6290e9": "Koevolution analysieren"
+ },
+ "cost": {
+  "coachUsd": 0.8184,
+  "learnerUsd": 0.1931,
+  "totalUsd": 1.0115
+ },
+ "startedAt": "2026-12-25T08:30:29.678Z",
+ "finishedAt": "2026-12-25T08:33:09.294Z",
+ "transcript": [
+  {
+   "index": 27,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Molekulare Phylogenie\n\nZwei Giraffen haben ein ähnliches Fellmuster. Heißt das, dass sie nah verwandt sind? Das hängt davon ab, wann das Muster entstanden ist. Bei der DNA stellt sich dieselbe Frage. Um sie zu lösen, vergleichst du homologe DNA-Abschnitte und achtest darauf, welche Basen **neu (abgeleitet)** und welche **alt** sind. Eine **Außengruppe** zeigt dir dabei den ursprünglichen Zustand.\n\n**Aufgabe: „Welche Falter gehören zusammen?“**\n\nDu vergleichst denselben DNA-Abschnitt bei den erfundenen Falterarten D, E und F. Die Außengruppe zeigt im Modell die ursprünglichen Basen. Zähle die Stellen von links. Die Leerzeichen erleichtern nur das Lesen.\n\n- Außengruppe 5'-GAC TGA-3'\n- D 5'-ATG CAT-3'\n- E 5'-ATG TGA-3'\n- F 5'-AAC TGA-3'\n\n1. Welches Paar unterscheidet sich an den wenigsten Stellen? Zeige deinen Vergleich für alle Paare unter den Faltern.\n2. Welches Paar stützen die gemeinsamen abgeleiteten Basen? Erkläre an den einzelnen Stellen, wie es zum Unterschied zwischen beiden Ergebnissen kommt.\n3. Bei weiteren Tieren der Art D findest du an Stelle 3 teils G, teils C. Wie verändert das die Begründung für dein Paar?\n\nVersuch es gern zuerst allein. Wenn du bei einem Teil unsicher bist, sag Bescheid. Dann erkläre ich dir den Punkt an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "4abd762a-3c24-5909-a5d4-c8dfbcfe6275",
+      "expectedStateVersion": 27,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 28
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 28,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4abd762a-3c24-5909-a5d4-c8dfbcfe6275",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "6bfcb8da-e337-5395-a50a-848f6a3abf4d"
+       ],
+       "offered": 13
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "4abd762a-3c24-5909-a5d4-c8dfbcfe6275",
+      "expectedStateVersion": 28,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4abd762a-3c24-5909-a5d4-c8dfbcfe6275",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.7,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 28,
+   "conversation": 5,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Molekulare Phylogenie\n\nDu kommst mit diesem Ziel gerade aus dem Bereich „Verwandtschaft aus DNA ablesen“. Wenn du schon etwas dazu gelöst hast, sag mir kurz, was. Dann baue ich die Aufgabe darauf auf.\n\n**Die Grundidee in Kürze:** Du vergleichst homologe DNA-Abschnitte mehrerer Arten, die untereinander ausgerichtet sind. Nur die Unterschiede zu zählen reicht nicht. Eine **Außengruppe** zeigt dir, welche Basen ursprünglich sind und welche neu (abgeleitet). Gemeinsame abgeleitete Basen sprechen für nahe Verwandtschaft. Gemeinsame ursprüngliche Basen sagen darüber nichts. Das Ergebnis bleibt eine Hypothese. Deshalb prüft man viele Abschnitte und mehrere Außengruppen.\n\n**Aufgabe: Welche Falter gehören zusammen?**\n\nDu vergleichst denselben DNA-Abschnitt bei den erfundenen Falterarten D, E und F. Die Außengruppe zeigt im Modell die ursprünglichen Basen. Zähle die Stellen von links. Die Leerzeichen erleichtern das Lesen.\n\n- Außengruppe 5'-GAC TGA-3'\n- D 5'-ATG CAT-3'\n- E 5'-ATG TGA-3'\n- F 5'-AAC TGA-3'\n\n1. Welches Paar unterscheidet sich an den wenigsten Stellen? Zeige deinen Vergleich für alle Paare unter den Faltern.\n2. Welches Paar stützen die gemeinsamen abgeleiteten Basen? Erkläre an den einzelnen Stellen, wie es zum Unterschied zwischen beiden Ergebnissen kommt.\n3. Bei weiteren Tieren der Art D findest du an Stelle 3 teils G, teils C. Wie verändert das die Begründung für dein Paar?\n\nSchreib mir deine Lösung. Wenn du bei einem Teil nicht weiterkommst, sag Bescheid, dann erkläre ich dir den Ansatz genauer."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 28,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4abd762a-3c24-5909-a5d4-c8dfbcfe6275",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "6bfcb8da-e337-5395-a50a-848f6a3abf4d"
+       ],
+       "offered": 13
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "4abd762a-3c24-5909-a5d4-c8dfbcfe6275",
+      "expectedStateVersion": 28,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4abd762a-3c24-5909-a5d4-c8dfbcfe6275",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10
+   }
+  },
+  {
+   "index": 29,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Vorbemerkung:** Ich schreibe die Stellen 1 bis 6 untereinander.\n\nAußengruppe: G A C T G A\nD: A T G C A T\nE: A T G T G A\nF: A A C T G A\n\n**1. Paarvergleich (Anzahl der Unterschiede)**\n- D und E: Stellen 4 (C/T), 5 (A/G) und 6 (T/A) sind verschieden. Das sind **3 Unterschiede**.\n- D und F: Stellen 2, 3, 4, 5 und 6 sind verschieden. Das sind **5 Unterschiede**.\n- E und F: Stellen 2 (T/A) und 3 (G/C) sind verschieden. Das sind **2 Unterschiede**.\n\nAm wenigsten unterscheiden sich **E und F**. Kontrolle: 3 + 5 + 2 passt zu meiner Stellenliste.\n\n**2. Gemeinsame abgeleitete Basen**\nIch vergleiche jede Stelle mit der Außengruppe:\n- Stelle 1: Außengruppe G, bei D, E und F jeweils A. Das ist abgeleitet, aber bei allen dreien gleich, also keine Info zur Paarung.\n- Stelle 2: Außengruppe A. D und E haben T (abgeleitet), F hat A (ursprünglich). Das stützt D+E.\n- Stelle 3: Außengruppe C. D und E haben G (abgeleitet), F hat C (ursprünglich). Das stützt D+E.\n- Stelle 4: Außengruppe T. Nur D hat C (neu), E und F haben T.\n- Stelle 5: Außengruppe G. Nur D hat A (neu), E und F haben G.\n- Stelle 6: Außengruppe A. Nur D hat T (neu), E und F haben A.\n\nDie gemeinsamen abgeleiteten Basen (Stellen 2 und 3) stützen **D und E**. E und F stimmen nur in ursprünglichen Basen überein (Stellen 4 bis 6), das sagt nichts über nahe Verwandtschaft.\n\nDer Unterschied kommt so zustande: D hat auf Stellen 4 bis 6 viele eigene neue Veränderungen. Deshalb sieht D im reinen Zählen weit weg von E und F aus, obwohl D und E zwei abgeleitete Basen teilen.\n\n**3. Stelle 3 bei D teils G, teils C**\nDann ist G an Stelle 3 bei D nicht für die ganze Art abgeleitet. Das C bei manchen D-Tieren ist die ursprüngliche Base, wie bei der Außengruppe und bei F. Damit stützt Stelle 3 das Paar D+E nur noch teilweise. Übrig bleibt sicher nur Stelle 2 (T bei D und E). Eine einzige Stelle könnte auch Zufall oder unabhängige Parallelentstehung sein. Meine Begründung für D+E wird also schwächer und bleibt eine Hypothese. Ich würde mehr Individuen und weitere DNA-Abschnitte vergleichen, am besten mit mehreren Außengruppen.",
+   "coach": [
+    "Das war sehr gut gelöst, und ich habe das Ziel „Molekulare Phylogenie“ als gemeistert gespeichert.\n\n**Was du gezeigt hast:**\n- **Paarvergleich:** Du hast die Unterschiede für alle drei Paare richtig gezählt (D/E = 3, D/F = 5, E/F = 2). Du hast E und F als das Paar mit den wenigsten Unterschieden erkannt.\n- **Abgeleitete Basen:** Du hast jede Stelle mit der Außengruppe verglichen. Dabei hast du erkannt, dass Stelle 1 bei allen dreien abgeleitet ist und deshalb nichts über eine Paarung aussagt. Die gemeinsamen abgeleiteten Basen an den Stellen 2 und 3 stützen D und E.\n- **Warum die Ergebnisse abweichen:** Du hast erklärt, dass die vielen eigenen Veränderungen von D (Stellen 4 bis 6) das reine Zählen verzerren. E und F teilen nur ursprüngliche Basen.\n- **Variation innerhalb einer Art:** Du hast richtig geschlossen, dass Stelle 3 als Beleg wegfällt, wenn bei D teils G und teils C vorkommt. Danach bleibt nur Stelle 2 übrig. Du hast auch gesehen, dass das Ergebnis dann eine schwächere Hypothese ist. Mehr Individuen, mehr DNA-Abschnitte und mehrere Außengruppen würden sie besser prüfen.\n\nAls Nächstes schlägt das System **„Phylogenie-Methoden“** vor. Dort wendest du kladistische und molekulare Methoden an, um selbst eine Stammbaumhypothese aufzustellen und zu stützen. Passt das für dich, oder möchtest du noch bei Molekularer Phylogenie bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "4abd762a-3c24-5909-a5d4-c8dfbcfe6275",
+      "expectedStateVersion": 28,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "4abd762a-3c24-5909-a5d4-c8dfbcfe6275",
+      "savedMastery": 1,
+      "stateVersion": 29,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "35b016d8-ed2c-570c-ab64-ac39f8f962b2"
+       ],
+       "offered": 14
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9,
+    "learner": 13.8
+   }
+  },
+  {
+   "index": 30,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Phylogenie-Methoden\n\nHier geht es darum, aus Merkmalen und DNA einen Stammbaum aufzubauen. Dabei fasst die Kladistik Arten anhand gemeinsamer Neuerungen zu Gruppen zusammen. An jeder Gabelung steht der letzte gemeinsame Vorfahr. Jeder Basenwechsel und jedes neue Merkmal gehört auf einen bestimmten Ast. Mehrere mögliche Bäume vergleichst du, indem du zählst, wie viele Änderungen jeder braucht. Wenn jede Änderung gleich zählt, ist der Baum mit weniger Änderungen die bessere Hypothese.\n\nFalls du aus früheren Sitzungen schon etwas zu diesem Ziel gelöst hast, sag mir kurz, was. Sonst starte direkt mit dieser Aufgabe.\n\n**Aufgabe: Behaarte Blätter am Berghang**\n\nAm Berghang wachsen die erfundenen Pflanzenarten K, L, M und N. Nur K und M haben behaarte Blätter. Die Außengruppe hat kahle Blätter. Sie zeigt im Modell für alle Merkmale den ursprünglichen Zustand. Die Tabelle enthält Beispieldaten zu einzelnen Stellen desselben DNA-Abschnitts.\n\n| Art | 11 | 13 | 16 | 22 |\n| --- | --- | --- | --- | --- |\n| Außengruppe | T | C | A | G |\n| K | C | C | G | G |\n| L | C | C | G | G |\n| M | T | A | A | T |\n| N | T | A | A | T |\n\n1. Entwickle zunächst nur aus der DNA einen Stammbaum in Worten. Ordne jeden Wechsel einem Ast zu.\n2. Ein anderer Baum fasst K mit M und L mit N zusammen. Vergleiche beide Bäume anhand aller Merkmale einschließlich der Blatthaare. Wie viele Änderungen sind jeweils mindestens nötig, wenn jede gleich zählt? Welchen Baum ziehst du vor?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "35b016d8-ed2c-570c-ab64-ac39f8f962b2",
+      "expectedStateVersion": 29,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 30
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 30,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "35b016d8-ed2c-570c-ab64-ac39f8f962b2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "6bfcb8da-e337-5395-a50a-848f6a3abf4d"
+       ],
+       "offered": 13
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "35b016d8-ed2c-570c-ab64-ac39f8f962b2",
+      "expectedStateVersion": 30,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "35b016d8-ed2c-570c-ab64-ac39f8f962b2",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.5,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 31,
+   "conversation": 5,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, kein Problem. Bis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "35b016d8-ed2c-570c-ab64-ac39f8f962b2",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.1
+   }
+  },
+  {
+   "index": 32,
+   "conversation": 6,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Phylogenie-Methoden\n\nHeute geht es um eine Frage aus der Stammesgeschichte. In einer Sammlung liegen Schädel von drei Tierarten. Bei Art 1 und Art 2 sitzt am gleichen Knochen ein kleiner Vorsprung, bei Art 3 fehlt er. Dazu hast du DNA-Proben. Wie wird daraus ein Stammbaum?\n\n**Die Idee in Kürze:**\n- Ein Stammbaum zeigt, wie sich Abstammungslinien geteilt haben könnten. An jeder Gabelung steht der letzte gemeinsame Vorfahr der Linien, die dort auseinandergehen. Die heutigen Arten stehen an den Astenden.\n- Die Kladistik fasst Arten anhand **gemeinsamer Neuerungen** zu Gruppen zusammen.\n- Die **Außengruppe** zeigt im Modell den ursprünglichen Zustand. Alles, was bei ihr anders ist, ist eine Neuerung.\n\nIm Beispiel haben 1 und 2 den Vorsprung, ein neues A an der 1. Stelle und ein neues G an der 2. Stelle. Das spricht für einen gemeinsamen Ast von 1 und 2. Das T an der 3. Stelle hat nur Art 2, also entstand es erst auf dem eigenen Ast von 2. Die 4. Stelle hilft nicht weiter, denn dort haben alle ein A. Ein Baum, der 1 und 3 wegen des ursprünglichen C zusammenfasst, bräuchte mehr Änderungen. Bei gleich gewichteten Änderungen zieht man den Baum mit weniger Änderungen vor.\n\n**Jetzt bist du dran: Behaarte Blätter am Berghang**\n\nAm Berghang wachsen die erfundenen Pflanzenarten K, L, M und N. Nur K und M haben behaarte Blätter. Die Außengruppe hat kahle Blätter. Sie zeigt im Modell für alle Merkmale den ursprünglichen Zustand. Die Tabelle zeigt Beispieldaten zu Stellen desselben DNA-Abschnitts:\n\n| Art | 11 | 13 | 16 | 22 |\n| --- | --- | --- | --- | --- |\n| Außengruppe | T | C | A | G |\n| K | C | C | G | G |\n| L | C | C | G | G |\n| M | T | A | A | T |\n| N | T | A | A | T |\n\n1. Entwickle zunächst nur aus der DNA einen Stammbaum in Worten. Ordne jeden Wechsel einem Ast zu.\n2. Ein anderer Baum fasst K mit M und L mit N zusammen. Vergleiche beide Bäume anhand aller Merkmale einschließlich der Blatthaare. Wie viele Änderungen sind jeweils mindestens nötig, wenn jede gleich zählt? Welchen Baum ziehst du vor?\n\nSchreib einfach, was du dir überlegst. Auch ein unfertiger Ansatz hilft mir weiter."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 30,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "35b016d8-ed2c-570c-ab64-ac39f8f962b2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "6bfcb8da-e337-5395-a50a-848f6a3abf4d"
+       ],
+       "offered": 13
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "35b016d8-ed2c-570c-ab64-ac39f8f962b2",
+      "expectedStateVersion": 30
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "35b016d8-ed2c-570c-ab64-ac39f8f962b2",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12
+   }
+  },
+  {
+   "index": 33,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich versuche es mal Schritt für Schritt.\n\n**1. Baum nur aus der DNA**\nDie Außengruppe zeigt den ursprünglichen Zustand: T, C, A, G.\n- Stelle 11: K und L haben C statt T. Das ist eine Neuerung.\n- Stelle 16: K und L haben G statt A. Das ist eine zweite gemeinsame Neuerung von K und L.\n- Stelle 13: M und N haben A statt C. Das ist eine Neuerung.\n- Stelle 22: M und N haben T statt G. Das ist eine zweite gemeinsame Neuerung von M und N.\n\nDaraus ergibt sich dieser Baum: Die Außengruppe zweigt zuerst ab. Danach teilt sich der Rest in zwei Äste, einen mit K und L und einen mit M und N.\n- Auf dem Ast zu (K, L) liegen die Wechsel T→C an Stelle 11 und A→G an Stelle 16.\n- Auf dem Ast zu (M, N) liegen die Wechsel C→A an Stelle 13 und G→T an Stelle 22.\n- Danach trennen sich K und L bzw. M und N, ohne weitere Änderungen in der Tabelle.\n\n**2. Vergleich der beiden Bäume**\nBaum 1: (K, L) und (M, N)\n- DNA: 4 Änderungen, also je 2 auf den beiden gemeinsamen Ästen.\n- Blatthaare: K und M stehen in verschiedenen Gruppen. Die Haare müssten also zweimal unabhängig entstanden sein, einmal bei K und einmal bei M. Das sind 2 Änderungen.\n- Insgesamt sind es mindestens 6 Änderungen.\n\nBaum 2: (K, M) und (L, N)\n- Blatthaare: K und M haben einen gemeinsamen Ast, also reicht 1 Änderung.\n- Stelle 11 (C): K und L haben C, stehen aber in verschiedenen Gruppen. Das sind 2 Änderungen.\n- Stelle 16 (G): Dasselbe gilt hier, also 2 Änderungen.\n- Stelle 13 (A): M und N stehen in verschiedenen Gruppen, also 2 Änderungen.\n- Stelle 22 (T): Dasselbe gilt hier, also 2 Änderungen.\n- Insgesamt sind es 1 + 8 = 9 Änderungen.\n\n**Ergebnis:** Ich ziehe Baum 1 vor, weil er mit 6 statt 9 Änderungen auskommt. Die behaarten Blätter sind dann wohl zweimal unabhängig entstanden. Das passt, weil die DNA an vier Stellen klar für (K, L) und (M, N) spricht. Ein einzelnes Merkmal wie die Haare spricht dagegen nur schwach für die andere Gruppierung.\n\nIch bin nicht sicher, ob ich bei der Außengruppe etwas übersehen habe. Wenn ja, sag es mir bitte.",
+   "coach": [
+    "Das war sauber gelöst, und in der Außengruppe hast du nichts übersehen. Ich habe „Phylogenie-Methoden“ als gemeistert gespeichert.\n\n**Was bei dir gestimmt hat:**\n- **Baum aus der DNA:** Die Außengruppe zweigt zuerst ab, danach trennen sich (K, L) und (M, N). Die Wechsel T→C an Stelle 11 und A→G an Stelle 16 liegen auf dem Ast zu (K, L). Die Wechsel C→A an Stelle 13 und G→T an Stelle 22 liegen auf dem Ast zu (M, N).\n- **Zählung:** Baum 1 braucht 4 DNA-Änderungen und 2 für die Haare, zusammen 6. Baum 2 braucht 1 Änderung für die Haare und 8 für die DNA, zusammen 9.\n- **Begründung:** Du ziehst Baum 1 vor, weil er mit weniger Änderungen auskommt, und folgerichtig sind die behaarten Blätter zweimal unabhängig entstanden. Das ist genau das Abwägen, um das es bei dieser Methode geht.\n\nDie Haare sind außerdem kein „schwaches Indiz“, sondern ein einzelnes Merkmal. Gegen sie stehen vier DNA-Merkmale, die einander stützen.\n\n**Wie geht es weiter?** Der Vorschlag ist die Prüfung **„Schnecken aus einem Kratersee“**. Dort entwickelst du aus DNA und Gehäusemerkmalen einen Stammbaum und rekonstruierst die Reihenfolge der Basenwechsel. Das knüpft direkt an das an, was du gerade gemacht hast. Ist das für dich okay, oder möchtest du vorher noch etwas zum Thema fragen oder ein anderes Ziel wählen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "35b016d8-ed2c-570c-ab64-ac39f8f962b2",
+      "expectedStateVersion": 30
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "35b016d8-ed2c-570c-ab64-ac39f8f962b2",
+      "savedMastery": 1,
+      "stateVersion": 31,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "d3dbadad-a5a4-599d-9830-b92bd7f93e46"
+       ],
+       "offered": 14
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.5,
+    "learner": 10.2
+   }
+  },
+  {
+   "index": 34,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Schnecken aus einem Kratersee\n\nDas ist eine Prüfung. Du arbeitest allein und gibst alles auf einmal ab. Vorher kann ich nichts bestätigen, korrigieren oder andeuten. Du kannst höchstens **12 Punkte** erreichen.\n\n---\n\nIm Kratersee leben die Schneckenarten P, R, S und V. Die Art X aus einem Fluss dient als Außengruppe. Die Tabelle gibt für jede Art die Basen an einander entsprechenden DNA-Stellen an. Sie zeigt auch, ob am Rand des Gehäuses ein schmaler Wulst sitzt, also eine Verdickung. Alle Arten und Daten sind erfunden. Nimm für A an, dass X die ursprünglichen Zustände zeigt und sich jedes Merkmal höchstens einmal geändert hat.\n\n| Art | 23 | 31 | 42 | 57 | 64 | 69 | Wulst |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n| X | A | G | C | T | A | C | fehlt |\n| P | G | G | T | T | A | C | fehlt |\n| R | G | A | C | C | A | T | da |\n| S | G | A | C | C | A | C | fehlt |\n| V | G | A | C | C | G | C | da |\n\n**A · Die Arten im See**\n\n1. Welche Gruppen stützt die DNA? Erkläre für jede Stelle, welche Gruppe sie stützt oder warum sie keine Gruppe stützt. Gib jeweils auch die ursprüngliche Base an.\n2. Entwirf mit der DNA und dem Gehäuserand einen Stammbaum für X und die Arten im See. Beschreibe die Verzweigungen in Worten. Erkläre, welche Verzweigung erst der Wulst klärt und auf welchem Ast er entstand.\n3. Später findet man im See die Art W. Sie hat an Stelle 31 ein G und an Stelle 57 ein C. Welche der beiden Änderungen muss früher erfolgt sein? Begründe die Reihenfolge, indem du den Abzweig von W relativ zu den beiden Wechseln einordnest. Erkläre auch, was bei der umgekehrten Reihenfolge an W nicht passen würde.\n\n**B · Eine weitere Spur**\n\nAn Stelle 88 findet sich bei X, R und S ein T, bei P und V ein A. Lass W hier weg. Für diese neue Stelle sind mehrere Wechsel möglich.\n\n„R und S haben beide ein T“, meint Lina. „Das spricht genauso für ein eigenes Paar wie das A bei P und V. Wenn ich beide Paare in den Baum einzeichne, komme ich an dieser Stelle mit einem einzigen Wechsel aus.“\n\nBetrachte nur Stelle 88 und nimm an, dass T ursprünglich ist. Prüfe Linas Argument. Welcher Teil ihrer Überlegung stimmt? Zeige in Worten an einem anders verzweigten Baum, der ebenfalls nur einen Wechsel braucht, was diese Stelle offenlässt.\n\n---\n\nSchreib deine Antworten zu allen Teilen auf und gib sie dann ab. Wenn du nicht weiterkommst, kannst du auch abgeben, was du hast. Das wird so bewertet, wie es ist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "d3dbadad-a5a4-599d-9830-b92bd7f93e46",
+      "expectedStateVersion": 31
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 32
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 32,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d3dbadad-a5a4-599d-9830-b92bd7f93e46",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "6bfcb8da-e337-5395-a50a-848f6a3abf4d"
+       ],
+       "offered": 13
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d3dbadad-a5a4-599d-9830-b92bd7f93e46",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.8,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 35,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Abgabe: Schnecken aus einem Kratersee**\n\n**A1 · Gruppen aus der DNA**\n- Stelle 23: Ursprünglich ist A (X). P, R, S und V haben G. Das ist eine gemeinsame Neuerung und stützt die Gruppe (P, R, S, V), also alle Arten im See gegenüber X.\n- Stelle 31: Ursprünglich ist G. R, S und V haben A. Das stützt die Gruppe (R, S, V). P hat noch das ursprüngliche G.\n- Stelle 42: Ursprünglich ist C. Nur P hat T. Das ist eine Neuerung nur auf dem Ast von P und stützt keine Gruppe.\n- Stelle 57: Ursprünglich ist T. R, S und V haben C. Das stützt wieder (R, S, V).\n- Stelle 64: Ursprünglich ist A. Nur V hat G. Das ist eine Neuerung nur auf dem Ast von V und stützt keine Gruppe.\n- Stelle 69: Ursprünglich ist C. Nur R hat T. Das ist eine Neuerung nur auf dem Ast von R und stützt keine Gruppe.\n\n**A2 · Stammbaum**\n- X zweigt zuerst ab.\n- Auf dem Ast zu allen Seearten liegt der Wechsel A→G an Stelle 23.\n- Dann zweigt P ab. Auf seinem eigenen Ast liegt C→T an Stelle 42.\n- Auf dem Ast zu (R, S, V) liegen G→A an Stelle 31 und T→C an Stelle 57.\n- Die DNA lässt offen, wie sich R, S und V innerhalb dieser Gruppe verzweigen. Das klärt erst der Wulst. R und V haben ihn, X, P und S nicht. Bei nur einer Änderung entstand er einmal auf dem gemeinsamen Ast von (R, V). S zweigt also vorher ab.\n- Der Baum lautet: X, dann P, dann S, dann (R, V).\n- Eigene Äste: V hat A→G an Stelle 64, R hat C→T an Stelle 69.\n- Der Wulst entstand auf dem Ast zwischen dem Abzweig von S und der Trennung von R und V. Wäre S mit R oder V gruppiert, müsste der Wulst bei S wieder verloren gegangen sein oder zweimal entstanden sein. Das sind mehr Änderungen.\n\n**A3 · Art W**\n- W hat an Stelle 31 ein G, das ist der ursprüngliche Zustand. An Stelle 57 hat W ein C, das ist die Neuerung.\n- Also muss der Wechsel an Stelle 57 früher erfolgt sein als der an Stelle 31.\n- W zweigt auf dem Ast ab, der nach dem Wechsel T→C an Stelle 57 und vor dem Wechsel G→A an Stelle 31 liegt. Das ist nach dem Abzweig von P, denn P hat noch T an Stelle 57. W wäre damit die Schwester der Gruppe (R, S, V).\n- Bei der umgekehrten Reihenfolge, also zuerst 31 und dann 57, hätten alle Nachkommen mit C an Stelle 57 schon das A an Stelle 31 geerbt. W hätte dann A statt G. Das G bei W bräuchte einen zusätzlichen Rückwechsel A→G. Das widerspricht der Annahme, dass sich jedes Merkmal höchstens einmal ändert.\n\n**B · Linas Argument**\n- Stelle 88: X, R und S haben T, P und V haben A. T ist ursprünglich.\n- Richtig ist der Teil mit P und V. Das A ist eine Neuerung, die beide teilen. Sie spricht für ein Paar (P, V) und braucht nur einen Wechsel T→A.\n- Falsch ist der Teil mit R und S. Das T bei beiden ist der ursprüngliche Zustand. Ein gemeinsamer ursprünglicher Zustand zeigt keine nähere Verwandtschaft, denn X hat ihn auch. Damit stützt Stelle 88 kein Paar (R, S). Dass Lina beide Paare einzeichnet und mit einem Wechsel auskommt, beweist das Paar (R, S) nicht.\n- Ein anders verzweigter Baum mit ebenfalls nur einem Wechsel: X zweigt zuerst ab, dann R, dann S, und zuletzt trennen sich P und V. Der einzige Wechsel T→A liegt auf dem Ast zu (P, V). R und S sind hier kein Paar, die Zählung ist trotzdem dieselbe. Stelle 88 lässt also offen, wie sich R und S zueinander verzweigen.\n- Außerdem widerspricht ein Paar (P, V) dem Baum aus Teil A. Dort zweigt P früh ab und V sitzt bei R. Das kläre ich hier nicht weiter, weil nur Stelle 88 betrachtet werden sollte.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast **12 von 12 Punkten** erreicht und die Prüfung bestanden. Ich habe sie als gemeistert gespeichert.\n\n**Bewertung nach Kriterien**\n\n- **A1: Gruppen aus der DNA (3 von 3).**\n  - Du hast die ursprünglichen Basen an allen sechs Stellen richtig angegeben: A, G, C, T, A, C.\n  - Die Stellen 23, 31 und 57 stützen gemeinsame Gruppen: alle Seearten und die Untergruppe (R, S, V).\n  - Die Stellen 42, 64 und 69 sind Einzeländerungen auf einem Ast und stützen keine Gruppe.\n- **A2: Stammbaum (3 von 3).**\n  - Dein Baum stimmt mit der Musterlösung überein: X, dann P, dann S, dann (R, V).\n  - Du hast erkannt, dass die DNA in der Gruppe (R, S, V) offenlässt, wer sich zuletzt trennt.\n  - Du hast den Wulst als Neuerung auf dem gemeinsamen Ast von R und V eingeordnet. Dabei hast du mit der Sparsamkeit argumentiert: Bei einer anderen Gruppierung bräuchte es mehr Änderungen.\n- **A3: Art W (3 von 3).** Der Wechsel an Stelle 57 liegt vor dem an Stelle 31. W zweigt dazwischen ab. Bei umgekehrter Reihenfolge müsste W an Stelle 31 schon ein A tragen, und das G bräuchte einen Rückwechsel. Den hast du über die Annahme „höchstens einmal geändert“ ausgeschlossen.\n- **B: Linas Argument (3 von 3).** Der Teil mit (P, V) stimmt, denn das A ist eine gemeinsame Neuerung mit einem Wechsel. Der Teil mit (R, S) stimmt nicht, denn ein gemeinsamer ursprünglicher Zustand verbindet keine Arten. Dein Gegenbaum (X, dann R, dann S, dann (P, V)) braucht ebenfalls nur einen Wechsel. Dein Hinweis, dass ein Paar (P, V) dem Baum aus Teil A widerspricht, war richtig und aufmerksam.\n\nDie Musterlösung geht denselben Weg wie du. Es gibt nichts nachzuarbeiten.\n\n**Wie geht es weiter?** Als Nächstes schlägt das System **„Selektionsmodi vergleichen“** vor. Dort erklärst du stabilisierende, gerichtete und disruptive Selektion an Beispielen. Ist das für dich okay, oder möchtest du vorher noch etwas zur Prüfung fragen oder ein anderes Ziel wählen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "d3dbadad-a5a4-599d-9830-b92bd7f93e46"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d3dbadad-a5a4-599d-9830-b92bd7f93e46",
+      "expectedStateVersion": 32,
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d3dbadad-a5a4-599d-9830-b92bd7f93e46",
+      "savedMastery": 1,
+      "stateVersion": 33,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "6bfcb8da-e337-5395-a50a-848f6a3abf4d"
+       ],
+       "offered": 13
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.8,
+    "learner": 25.4
+   }
+  },
+  {
+   "index": 36,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Selektionsmodi vergleichen\n\nAm Rand eines Feldes picken Vögel derselben Art Samen auf. Die meisten haben mittelgroße Schnäbel. Heißt das, dass sie mit dem Futter am besten zurechtkommen? Nicht unbedingt. Die Häufigkeit allein verrät es nicht. Entscheidend ist, wie viele Nachkommen ein Paar im Mittel bis zum Fortpflanzungsalter großzieht.\n\n**Das Modell** (erfundene Zahlen): Die Schnabelgröße ist erblich, und beide Eltern eines Paares haben gleich große Schnäbel. Die Zahlen geben die Jungen je Paar an.\n\n| Samen | kleiner Schnabel | mittlerer Schnabel | großer Schnabel |\n| --- | --- | --- | --- |\n| fast nur mittelgroße | 2 | 4 | 2 |\n| viele große, harte | 1 | 2 | 4 |\n| winzige und große, harte | 4 | 1 | 4 |\n\n- **Erste Zeile, stabilisierende Selektion:** Die Mitte ist im Vorteil, und die Unterschiede in der Schnabelgröße können über Generationen abnehmen.\n- **Zweite Zeile, gerichtete Selektion:** Der Erfolg steigt mit der Schnabelgröße, und die Verteilung kann sich zu größeren Schnäbeln verschieben.\n- **Dritte Zeile, disruptive (aufspaltende) Selektion:** Beide Ränder sind gegenüber der Mitte im Vorteil. Die Mitte kann seltener werden, und es entstehen zwei Gipfel.\n\n**Wichtig ist der Unterschied zwischen „je Paar“ und „insgesamt“.** In der letzten Zeile ziehen zehn Paare mit mittleren Schnäbeln zusammen 10·1 = 10 Junge groß. Zwei Paare mit kleinen Schnäbeln schaffen 2·4 = 8. Die Mitte hat also insgesamt mehr Junge, obwohl sie je Paar weniger hat. Deshalb kannst du aus der großen Zahl mittlerer Schnäbel am Feldrand nicht ablesen, welche Form der Selektion wirkt.\n\n**Jetzt bist du dran: Wann keimen die Samen?**\n\nBei einer erfundenen Wiesenpflanze ist der Zeitpunkt der Keimung erblich. Die Tabelle zeigt Beispieldaten für gleich große Wiesen mit gleicher Ausgangsverteilung. Die Spalten geben an, wann die Mutterpflanzen keimten. Darunter steht, wie viele ihrer Nachkommen selbst zur Blüte kamen.\n\n| | früh gekeimt | zur mittleren Zeit gekeimt | spät gekeimt |\n| --- | --- | --- | --- |\n| Mütter je Wiese | 40 | 80 | 40 |\n| Nachkommen auf Wiese F | 160 | 160 | 40 |\n| Nachkommen auf Wiese G | 80 | 320 | 80 |\n| Nachkommen auf Wiese H | 160 | 240 | 160 |\n\n1. Welche Form der Selektion wirkt auf jeder Wiese? Rechne den Erfolg je Mutter aus und erkläre, welche Keimzeiten dadurch begünstigt werden.\n2. Auf Wiese H stammen die meisten Nachkommen aus der mittleren Gruppe. Berechne den Anteil der mittleren Gruppe in beiden Generationen. Wie kann er trotzdem sinken? Nimm für die Rechnung an, dass die Nachkommen jeweils zur gleichen Zeit im Frühjahr keimen wie ihre Mütter.\n\nSchreib einfach, was du dir überlegst. Auch ein erster Ansatz hilft."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "6bfcb8da-e337-5395-a50a-848f6a3abf4d",
+      "expectedStateVersion": 33
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 34
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 34,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6bfcb8da-e337-5395-a50a-848f6a3abf4d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "9fb0a26b-abb0-505f-b92a-320b2e6290e9"
+       ],
+       "offered": 12
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "6bfcb8da-e337-5395-a50a-848f6a3abf4d",
+      "expectedStateVersion": 34
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6bfcb8da-e337-5395-a50a-848f6a3abf4d",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 17.3,
+    "learner": 1.8
+   }
+  }
+ ]
+}

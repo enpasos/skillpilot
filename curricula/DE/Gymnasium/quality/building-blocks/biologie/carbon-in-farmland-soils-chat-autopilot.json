@@ -1,0 +1,821 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "d8b172fe-5514-5620-98ae-9148ea8f9b31",
+ "label": "carbon-in-farmland-soils",
+ "title": "Kohlenstoff im Ackerboden",
+ "taskId": "0855363a-17c1-56b9-98b6-706a54cc084f",
+ "contentSha256": "sha256:06a2954813b3d240766c049ce89a6cc1c0a5934654f0f0087b19ee5c8435ecb0",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendBuild": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:f26ecfd851f43bb613339934db6f5c1cb3be5e8850730914dd0586317ecfb481"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "9",
+  "focus": "Klasse 9",
+  "blocks": 10,
+  "sequence": [
+   "what-happens-to-fallen-leaves",
+   "carbon-in-farmland-soils",
+   "the-menstrual-cycle-and-contraception",
+   "responsibilities-when-planning-a-family",
+   "how-the-body-regulates-blood-glucose",
+   "antibiotics-and-our-resident-microbes",
+   "how-the-immune-system-builds-protection",
+   "hiv-and-preventing-transmission",
+   "from-gene-to-trait",
+   "how-cells-copy-and-protect-their-dna"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 94,
+  "conversations": 20,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/biologie-9/autopilot/walk-autopilot-transcript-94.json",
+   "finalSha256": "sha256:79b54e7091744df12c622dec51d6acac5e445ffd0d0d7d2f1cec0c805faf9bb7",
+   "sha256": "sha256:48ea64029c12b07317e8a9c4f11d68fd185365af754604569ca1c88e48de1168",
+   "bytes": 341831,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 20,
+  "restoredOpenings": [
+   "2d451684-6e53-565e-a987-f362da919d2c"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 9,
+   "firstGoalId": "d8d365e0-8561-546d-b004-c72202ad460e",
+   "chosenBy": "backend",
+   "startedInTurn": 8
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "d8d365e0-8561-546d-b004-c72202ad460e",
+     "completed": true,
+     "turn": 10,
+     "conversation": 3,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "804d7449-c5b5-512f-8f55-a4a6746f678c",
+     "completed": true,
+     "turn": 13,
+     "conversation": 4,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "c1aea082-30c0-558f-8d0a-fb810c1dc51b",
+     "completed": true,
+     "turn": 15,
+     "conversation": 4,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 11,
+   "conversation": 3,
+   "stoppedAtGoalId": "804d7449-c5b5-512f-8f55-a4a6746f678c",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 4,
+   "turn": 12,
+   "newLearningSession": true,
+   "resumedAtGoalId": "804d7449-c5b5-512f-8f55-a4a6746f678c",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "0855363a-17c1-56b9-98b6-706a54cc084f",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:2d4cd67cc21e2499f26e225e312f5819e668de3173afa930e029e2a337376fc9",
+    "rubricRevision": "sha256:2f10e9e53866d8f1746d0328eb4d9ce123817bb4807a68c64c61e2a4128d2730",
+    "fingerprint": "sha256:2a28dfc648332979e91d356b0ef44f72d4b9b79e7dbe1d86cf8b4c0d20f7267f",
+    "passedAt": "2026-12-25T09:30:34.107985Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 16,
+   "taskCoverage": 1,
+   "handedInTurn": 17,
+   "evaluatedInTurn": 17,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 17,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 17,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:2d4cd67cc21e2499f26e225e312f5819e668de3173afa930e029e2a337376fc9",
+    "rubricRevision": "sha256:2f10e9e53866d8f1746d0328eb4d9ce123817bb4807a68c64c61e2a4128d2730",
+    "fingerprint": "sha256:2a28dfc648332979e91d356b0ef44f72d4b9b79e7dbe1d86cf8b4c0d20f7267f",
+    "passedAt": "2026-12-25T09:30:34.107985Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "249f4c5d-fd23-57c7-ac62-773d62c33b49",
+   "toTitle": "Hormonale Steuerung",
+   "to": {
+    "block": "the-menstrual-cycle-and-contraception",
+    "unitId": "5efe18be-440b-53ab-8212-b9f8e348e164"
+   },
+   "turn": 17,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 8,
+   "goalId": "d8d365e0-8561-546d-b004-c72202ad460e",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 10,
+   "goalId": "804d7449-c5b5-512f-8f55-a4a6746f678c",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 13,
+   "goalId": "c1aea082-30c0-558f-8d0a-fb810c1dc51b",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 15,
+   "goalId": "0855363a-17c1-56b9-98b6-706a54cc084f",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 17,
+   "goalId": "249f4c5d-fd23-57c7-ac62-773d62c33b49",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 3,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T09:28:29.142Z",
+   "endedAt": "2026-12-25T09:28:56.696Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 4,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T09:28:57.349Z",
+   "endedAt": "2026-12-25T09:30:41.205Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "d8d365e0-8561-546d-b004-c72202ad460e": "Kohlenstoffkreislauf im Bodenökosystem darstellen",
+  "804d7449-c5b5-512f-8f55-a4a6746f678c": "Boden für nachhaltige Lebensmittelproduktion beurteilen",
+  "c1aea082-30c0-558f-8d0a-fb810c1dc51b": "Folgen menschlichen Handelns für Nachhaltigkeit abwägen",
+  "0855363a-17c1-56b9-98b6-706a54cc084f": "Die Rüben am Birkenwald",
+  "249f4c5d-fd23-57c7-ac62-773d62c33b49": "Hormonale Steuerung",
+  "8ca7eb8b-3c1c-52de-85c6-09034639cd80": "Eine Spur unter den Pappeln"
+ },
+ "cost": {
+  "coachUsd": 0.6577,
+  "learnerUsd": 0.2104,
+  "totalUsd": 0.8681
+ },
+ "startedAt": "2026-12-25T09:28:29.142Z",
+ "finishedAt": "2026-12-25T09:30:41.205Z",
+ "transcript": [
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Abgabe: Eine Spur unter den Pappeln**\n\n**A · Vom Blatt zur Raubmilbe**\n\nWeg der Stoffe und der Energie:\nPappelblatt (organische Stoffe, chemische Energie aus der Fotosynthese) → Pilz baut das tote Blatt ab → Springschwänze fressen die Pilzfäden → Raubmilbe frisst Springschwänze → Reste, Kot und tote Tiere → Zersetzer → Mineralsalze → Wurzeln der Pappel.\n\nWärme geben alle Lebewesen auf dem Weg ab: Pilz, Springschwänze, Raubmilbe und die Zersetzer. Das geschieht bei der Zellatmung.\n\nDie Energie aus dem alten Blatt kommt nicht wieder in der Pappel an. Ein großer Teil ist schon als Wärme abgegeben worden. Die Mineralsalze enthalten keine nutzbare chemische Energie. Die Pappel bekommt ihre Energie neu vom Sonnenlicht. Stoffe laufen also im Kreis, Energie fließt nur in eine Richtung.\n\nTabelle (Probe: Frühjahr 45 + 7 + 22 + 16 = 90 mg, Herbst 6 + 18 + 41 + 25 = 90 mg ✓):\n- Humus: 22 → 41 mg, also +19 mg.\n- Gelöste Salze: 16 → 25 mg, also +9 mg.\n- Blattreste: 45 − 6 = **39 mg Abnahme**.\n\nDer Humus nimmt netto zu. Es wurde also mehr Humus gebildet, als aus ihm abgebaut wurde. Die Salze nehmen netto ebenfalls zu. Es wurde mehr mineralisiert, als die Pflanzen aufgenommen haben. Beides läuft gleichzeitig ab, und die Quelle ist der abgebaute Blattrest. Die Werte zeigen aber nur die Differenzen, nicht die Umsätze.\n\nSommer: 77 mg in gelösten Salzen. Im Herbst waren 25 mg schon gelöst. Es mussten also mindestens 77 − 25 = 52 mg neu mineralisiert werden. Sie können nur aus Blattresten (6 mg), Lebewesen (18 mg) oder Humus (41 mg) stammen. Aus Blattresten und Lebewesen zusammen höchstens 6 + 18 = 24 mg. Also müssen aus dem Humus **mindestens 52 − 24 = 28 mg** stammen.\nProbe: 77 − (25 + 6 + 18) = 77 − 49 = 28 ✓.\n\nAußerhalb des Humus steckten im Herbst 6 + 18 + 25 = **49 mg** (Probe: 90 − 41 = 49 ✓).\n\n**B · In der Nacht**\n\nPias erster Satz stimmt: Nachts fällt das Sonnenlicht aus. Der zweite Satz ist falsch. Die Bodenbewohner brauchen kein Licht zum Jagen, denn ihre Energie steckt in chemischer Form in der Nahrung. Die Energie stammt ursprünglich aus der Fotosynthese und ist über Pilz und Springschwänze bis zur Raubmilbe gelangt. Die Zellatmung läuft Tag und Nacht.\n\nEine Raubmilbe kann nachts zehren von:\n- Beute, die sie schon gefressen hat und noch verdaut,\n- Reservestoffen in ihrem Körper, zum Beispiel Fett.\n\nSie nutzt sie in der Zellatmung für Bewegung und Stoffumbau und gibt dabei Wärme ab.\n\n**C · Am Wegrand (mein Rohprotokoll)**\n\nQuadrat 15 cm × 15 cm (225 cm²), je 75 s, mit Lineal und Uhr, nichts berührt. Der Versuch ging auch ohne Labor am Wegrand.\n\n| Stelle | Ort | Dauer | Licht | Bodenoberfläche | Triebe |\n| --- | --- | --- | --- | --- | --- |\n| 1 | direkt am Wegrand | 75 s | Sonne | rissig, fest | 5 |\n| 2 | ca. 3 m weiter im Grün, unter einem Strauch | 75 s | Halbschatten | krümelig | 13 |\n\nDas ging dabei schief: Das Lineal verrutschte bei Stelle 1 im Wind, ich habe neu angelegt und neu gezählt. Bei Stelle 2 war ein Stängel verdeckt. Ich habe ihn erst beim zweiten Hinsehen gezählt. Ein braunes, totes Stängelstück habe ich nicht gezählt, weil es nicht lebt.\n\nVergleich:\n- **Biotop:** Stelle 1 ist sonnig und hat rissigen Boden. Stelle 2 liegt im Halbschatten und hat krümeligen Boden.\n- **Biozönose (sichtbarer Teil):** Stelle 2 hat 13 − 5 = 8 Triebe mehr, etwa 2,6-mal so viele. Tiere habe ich in den 75 s nicht gesehen.\n\nBeispieldaten (6 Triebe in der Sonne, rissig; 17 im Halbschatten, krümelig): Dort sind es 11 Triebe mehr, etwa 2,8-mal so viele. Das Muster ist dasselbe wie bei mir.\n\nGrenze des Vergleichs: Es ist nur ein Quadrat pro Stelle und nur 75 s. Außerdem zählt ein Trieb nicht eine Pflanze, denn eine Pflanze kann mehrere Triebe haben. Vor allem unterscheiden sich die Stellen in mehreren Dingen zugleich: Licht, Bodenform, wahrscheinlich Feuchte und Betreten. Deshalb kann ich nicht sagen, welcher Faktor die Unterschiede verursacht. Ich sehe nur, dass sie zusammen auftreten.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden: 20 von 20 Punkten.** Die Prüfung „Eine Spur unter den Pappeln\" ist gespeichert.\n\n**A · Vom Blatt zur Raubmilbe (12 von 12 Punkten)**\n- **Weg und Energie (4/4):** Dein Weg Blatt → Pilz → Springschwänze → Raubmilbe ist richtig. Du nennst alle Wärmequellen. Auch deine Begründung stimmt: Die Salze enthalten keine nutzbare Energie, und die Pappel bekommt ihre Energie neu vom Licht. Die Musterlösung ergänzt, dass ein Teil der Energie noch in organischen Resten gespeichert sein kann.\n- **Humus und Mineralisierung (4/4):** Humus steigt um 19 mg, Salze um 9 mg, und die Blattreste nehmen um 39 mg ab. Du hast sauber geschlossen, dass beides parallel läuft. Deine Summenprobe (90 mg) war eine gute Kontrolle.\n- **Rückwärtsfrage (4/4):** Deine Untergrenze von 28 mg und die 49 mg außerhalb des Humus stimmen. Dein Rechenweg ist gleichwertig zur Musterlösung.\n\n**B · In der Nacht (4 von 4 Punkten)**\nDu hast bestätigt, dass nachts das Sonnenlicht fehlt. Dann hast du Pias zweiten Satz widerlegt: Die Energie steckt in der Nahrung und in Körperreserven und wird in der Zellatmung auch im Dunkeln genutzt.\n\n**C · Am Wegrand (4 von 4 Punkten)**\nDein eigenes Protokoll enthält Ort, Dauer, Licht, Bodenoberfläche und Triebzahl. Dein Vergleich von Biotop und sichtbarer Biozönose ist schlüssig. Die Grenze hast du gut begründet: Eine Stichprobe pro Stelle reicht nicht, ein Trieb ist nicht eine Pflanze, und mehrere Faktoren ändern sich gleichzeitig.\n\nNach meiner Einschätzung ist dieses Ziel damit gemeistert.\n\nAls Nächstes folgt **„Kohlenstoffkreislauf im Bodenökosystem darstellen\"**. Dabei verfolgst du ein Kohlenstoffatom zwischen Lebewesen, Boden und Luft. Ist es okay, damit weiterzumachen, oder möchtest du vorher noch etwas zur Prüfung besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "8ca7eb8b-3c1c-52de-85c6-09034639cd80",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "8ca7eb8b-3c1c-52de-85c6-09034639cd80",
+      "expectedStateVersion": 9,
+      "earnedPoints": 20
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "8ca7eb8b-3c1c-52de-85c6-09034639cd80",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d8d365e0-8561-546d-b004-c72202ad460e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d8d365e0-8561-546d-b004-c72202ad460e",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 18.2,
+    "learner": 27.2
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 3,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Kohlenstoffkreislauf im Bodenökosystem darstellen\n\nUnter einem Apfelbaum bleibt ein braunes Blatt liegen. Kann ein Baustein aus diesem Blatt eines Tages in einem neuen Apfel stecken? Wir verfolgen dafür ein einzelnes Kohlenstoffatom (C).\n\n**Kurz erklärt:**\n- Eine Assel frisst vom toten Blatt. Das Atom gelangt in ihren Kot.\n- Ein Bakterium im Boden nimmt einen Stoff mit diesem Atom auf und baut ihn bei der Zellatmung ab. Das Atom kann als Teil von CO₂ in die Luft zurückkehren.\n- Ein grünes Blatt nimmt das CO₂ auf. Bei der Fotosynthese entsteht mit Lichtenergie aus CO₂ und Wasser Traubenzucker, und das Atom steckt nun im Zucker. Mit dem Zucker kann es in einen wachsenden Apfel gelangen.\n- Das Atom kann auch direkt vom Baum in die Luft zurückkehren. Auch Blatt- und Wurzelzellen bauen bei der Zellatmung Zucker ab und geben CO₂ ab.\n- Manchmal bleibt es lange im Humus.\n- Bei der Zellatmung wird der Kohlenstoff nicht zu Energie. Es wird Energie frei, und das Atom steckt danach in einem anderen Stoff.\n\n**Deine Aufgabe: „Ein Umweg unter der Erde“**\n\nIm Boden eines Gemüsebeets steckt ein markiertes Kohlenstoffatom in einer abgestorbenen Bohnenwurzel. Ein Bodenpilz nimmt Stoffe aus der Wurzel auf. Später findet sich das Atom in einem grünen Blatt der nächsten Bohnenpflanze.\n\n1. Stelle in Worten oder mit Pfeilen einen möglichen Weg dar: vom Blatt der alten Bohnenpflanze über die Wurzel, den Pilz und die Luft ins neue Blatt.\n2. Wie kommt das Atom aus dem neuen Blatt wieder in die Luft, solange die Pflanze lebt?\n3. Ein zweites markiertes Atom aus der alten Wurzel steckt nach langer Zeit noch im Boden. Erkläre, wie das zum Kreislauf passt. Welche Aussage über die Dauer einer Runde erlauben die beiden Funde?\n\nSchreib einfach los. Wenn du unsicher bist, sag Bescheid, dann gehen wir es Schritt für Schritt durch."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d8d365e0-8561-546d-b004-c72202ad460e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "c1aea082-30c0-558f-8d0a-fb810c1dc51b"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d8d365e0-8561-546d-b004-c72202ad460e",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d8d365e0-8561-546d-b004-c72202ad460e",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Möglicher Weg des Atoms:**\nBlatt der alten Bohnenpflanze (Atom steckt im Zucker, der durch Fotosynthese entstanden ist) → Zucker wird in die Wurzel transportiert und dort eingebaut → Wurzel stirbt ab → Bodenpilz nimmt Stoffe aus der toten Wurzel auf → Pilz baut den Stoff bei der Zellatmung ab → Atom geht als CO₂ in die Luft → neues Bohnenblatt nimmt das CO₂ auf → bei der Fotosynthese entsteht mit Lichtenergie aus CO₂ und Wasser Traubenzucker, das Atom steckt jetzt im Zucker im neuen Blatt.\n\n**2. Zurück in die Luft, solange die Pflanze lebt:**\nAuch die Zellen des lebenden Blattes bauen bei der Zellatmung Traubenzucker ab. Dabei wird Energie frei, und das Atom verlässt die Pflanze als Teil von CO₂ durch die Spaltöffnungen in die Luft. Es muss also nicht erst die Pflanze absterben.\n\n**3. Das zweite Atom:**\nDas Atom ist im Humus oder in einem Stoff im Boden festgelegt, der nur langsam abgebaut wird. Es ist nur vorübergehend aus dem Kreislauf \"draußen\", nicht für immer weg. Irgendwann wird der Stoff doch von Bodenlebewesen abgebaut, und das Atom kann als CO₂ wieder in die Luft gelangen.\n\nDie beiden Funde zeigen, dass eine Runde sehr unterschiedlich lang dauern kann: Das erste Atom hat den Weg vergleichsweise schnell geschafft, das zweite braucht sehr lange, weil es im Boden gespeichert bleibt. Es gibt also keine feste Dauer für eine Runde.\n\nKontrolle: In der Aufgabe taucht das Atom in 1 als CO₂ in der Luft auf, in 2 verlässt es die Pflanze ebenfalls als CO₂, das passt zusammen.",
+   "coach": [
+    "Starke Arbeit! Meiner Einschätzung nach ist dieses Lernziel damit gemeistert und gespeichert.\n\n**Das hast du gezeigt:**\n- Du hast den Weg des Atoms vollständig verfolgt. Er führt vom Zucker im alten Blatt über die Wurzel und die tote Wurzel zur Zellatmung des Pilzes, dann als CO₂ in die Luft und per Fotosynthese in den Zucker des neuen Blattes.\n- Du hast erkannt, dass auch lebende Pflanzenzellen durch Zellatmung CO₂ abgeben. Das Atom kann also die Pflanze verlassen, ohne dass sie abstirbt.\n- Das zweite Atom hast du als langfristig im Humus oder in schwer abbaubaren Stoffen gespeichert erklärt. Es ist nur vorübergehend aus dem Kreislauf heraus.\n- Du hast die Aussage über die Dauer richtig begrenzt: Eine Runde hat keine feste Dauer.\n\nAls Nächstes steht das Lernziel „Boden für nachhaltige Lebensmittelproduktion beurteilen“ an. Dabei geht es um Stroh, Erosion und Humus. Passt es dir, damit weiterzumachen, oder möchtest du vorher noch etwas zum Kohlenstoffkreislauf fragen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d8d365e0-8561-546d-b004-c72202ad460e",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d8d365e0-8561-546d-b004-c72202ad460e",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "804d7449-c5b5-512f-8f55-a4a6746f678c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "804d7449-c5b5-512f-8f55-a4a6746f678c",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.1,
+    "learner": 6.6
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 3,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, danke für die gute Arbeit heute! Dein Fortschritt ist gespeichert. Wenn du weitermachen möchtest, starte einfach wieder über „Lernen starten“ auf skillpilot.com. Bis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "804d7449-c5b5-512f-8f55-a4a6746f678c",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.3
+   }
+  },
+  {
+   "index": 12,
+   "conversation": 4,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Boden für nachhaltige Lebensmittelproduktion beurteilen\n\nWillkommen zurück! Wir machen mit diesem Ziel weiter. Falls du früher schon etwas dazu gelöst hast, kann ich das nicht sehen. Hier ist eine neue Aufgabe, bei der du alles allein zeigen kannst.\n\n**Pfützen in der Fahrspur**\n\nAuf einem Kartoffelacker stehen nach Regen lange, schmale Pfützen. Sie folgen genau den Fahrspuren. Daneben ist das Wasser schon versickert. Bei der Ernte fuhr ein schwerer Wagen mehrmals über den nassen Boden. Nasse Erde lässt sich leicht zusammendrücken. Durch die Hohlräume zwischen den Krümeln kann Wasser versickern und Luft zu den Wurzeln gelangen.\n\n1. Was könnte in den Spuren geschehen sein? Erkläre die Form der Pfützen und eine mögliche Folge für die Wurzeln der nächsten Pflanzen.\n2. Warum sind die Pfützen allein noch kein Beweis?\n3. Für die restliche Ernte könnte der Hof warten, bis der Boden abgetrocknet ist, und dann leichtere Wagen einsetzen. Das kostet Zeit. Beurteile den Vorschlag mit Blick auf die jetzige Ernte und auf die Lebensmittelproduktion in den nächsten Jahren.\n\nSchreib einfach, was dir dazu einfällt. Wenn du bei einem Teil unsicher bist, erkläre ich es dir gern zuerst."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "804d7449-c5b5-512f-8f55-a4a6746f678c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "c1aea082-30c0-558f-8d0a-fb810c1dc51b"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "804d7449-c5b5-512f-8f55-a4a6746f678c",
+      "expectedStateVersion": 11
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "804d7449-c5b5-512f-8f55-a4a6746f678c",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.3
+   }
+  },
+  {
+   "index": 13,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Was ist in den Spuren passiert?**\nDer schwere Wagen hat den nassen Boden zusammengedrückt (Verdichtung). Dabei wurden die Hohlräume zwischen den Krümeln kleiner oder ganz zusammengepresst. Das Wasser kann dann nicht mehr gut nach unten versickern und bleibt oben stehen. Deshalb bilden sich Pfützen genau in den Spuren, wo die Räder gefahren sind, und daneben ist der Boden noch locker und das Wasser versickert. Für die Wurzeln der nächsten Pflanzen heißt das: Sie kommen schwerer durch den festen Boden, wachsen flacher und bekommen weniger Luft. Steht Wasser lange, fehlt ihnen Sauerstoff, und sie können schlechter Wasser und Nährstoffe aufnehmen. Die Kartoffeln wachsen dann schlechter.\n\n**2. Warum sind die Pfützen kein Beweis?**\nPfützen können auch andere Gründe haben. Zum Beispiel könnten die Spuren tiefer liegen als der Rest, sodass das Wasser einfach dorthin läuft. Oder der Boden dort könnte schon vorher anders gewesen sein, etwa mehr Ton. Man müsste den Boden genauer prüfen, zum Beispiel mit einem Spaten graben und schauen, ob er in der Spur fester ist und weniger Hohlräume hat, und mit der Stelle daneben vergleichen.\n\n**3. Beurteilung des Vorschlags**\nFür die jetzige Ernte: Warten kostet Zeit und Geld, und die Kartoffeln könnten länger im Boden bleiben oder bei weiterem Regen schlechter geerntet werden. Leichtere Wagen sind vielleicht auch teurer oder schaffen weniger. Das ist ein Nachteil.\nFür die nächsten Jahre: Wenn der Boden nicht weiter verdichtet wird, bleiben die Hohlräume erhalten. Wasser versickert, Wurzeln bekommen Luft, und die Erträge bleiben stabil. Verdichteter Boden erholt sich nur sehr langsam, das kann Jahre dauern. Deshalb halte ich den Vorschlag insgesamt für sinnvoll: Der kurzfristige Verlust ist kleiner als der langfristige Schaden, und der Boden ist die Grundlage für die Lebensmittelproduktion in den nächsten Jahren. Wenn möglich, sollte der Hof auch abwägen, ob nur die nassesten Stellen warten müssen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Sehr gut gemacht! Deiner Einschätzung nach ist das Lernziel „Boden für nachhaltige Lebensmittelproduktion beurteilen“ damit gemeistert, und ich habe es gespeichert.\n\n**Was du gezeigt hast:**\n- **Verdichtung erkannt:** Du hast aus der Lage der Pfützen auf Verdichtung durch das Befahren bei Nässe geschlossen. Du hast erklärt, dass die Hohlräume zwischen den Krümeln verschwinden und das Wasser deshalb nicht versickert.\n- **Folgen für die Wurzeln:** Sie wachsen flacher, bekommen weniger Luft und nehmen schlechter Wasser und Nährstoffe auf.\n- **Kritisch geprüft:** Pfützen allein sind kein Beweis. Du hast Alternativen genannt, etwa eine Senke oder einen tonigeren Boden. Dazu hast du einen Spatentest mit Vergleichsstelle vorgeschlagen.\n- **Abgewogen:** Du hast die Kosten und die Zeit jetzt gegen den langfristigen Schutz der Bodenstruktur gestellt. Du hast begründet, warum Warten sinnvoll ist, und sogar gefragt, ob nur die nassesten Stellen warten müssen.\n\nAls Nächstes steht „Folgen menschlichen Handelns für Nachhaltigkeit abwägen“ an. Dabei vergleichst du Handlungsoptionen anhand von Zahlen und Argumenten, zum Beispiel Einwegschalen und Mehrwegdosen. Passt es dir, damit weiterzumachen, oder möchtest du noch bei der Bodenthematik bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "804d7449-c5b5-512f-8f55-a4a6746f678c",
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "804d7449-c5b5-512f-8f55-a4a6746f678c",
+      "savedMastery": 1,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c1aea082-30c0-558f-8d0a-fb810c1dc51b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c1aea082-30c0-558f-8d0a-fb810c1dc51b",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.1,
+    "learner": 7.8
+   }
+  },
+  {
+   "index": 14,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Folgen menschlichen Handelns für Nachhaltigkeit abwägen\n\nHier geht es darum, Folgen für den Ort und für die Welt gegeneinander abzuwägen und dein Urteil zu begründen. Das übst du an einer Aufgabe mit erfundenen Zahlen.\n\n**Wie viele Portionen braucht das Fest?**\n\nEin Verein plant ein Fest. Wer vorher bestellt, bekommt sicher eine Portion Suppe. Damit auch spontane Gäste mitessen können, würde die Küche zusätzlich 40 Portionen kochen. Sie rechnet mit 25 spontanen Gästen, die je eine Portion möchten. Übrige Suppe müsste sie entsorgen. Als Alternative könnte sie nur 15 zusätzliche Portionen kochen. Jede zusätzliche Portion verursacht vom Anbau bis zum Kochen 200 g Kohlenstoffdioxid.\n\n1. Vergleiche beide Pläne für die erwartete Gästezahl. Wie viele Portionen bleiben übrig, wie viele Gäste gehen leer aus und wie viel Kohlenstoffdioxid entsteht jeweils für die zusätzlich gekochte Suppe?\n2. Welchen der beiden Pläne würdest du wählen? Wäge den Zugang zum Essen vor Ort gegen die Folgen für das Weltklima ab.\n3. Erläutere, was sich an deinem Urteil ändern könnte, wenn die Schätzung zu hoch ist.\n\nSchreib einfach auf, wie du vorgehst. Wenn du bei einem Teil nicht weiterkommst, erkläre ich es dir gern zuerst."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c1aea082-30c0-558f-8d0a-fb810c1dc51b",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.6,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 15,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Vergleich der Pläne** (erwartet: 25 spontane Gäste)\n\nPlan A: 40 zusätzliche Portionen\n- Übrig: 40 − 25 = 15 Portionen\n- Gäste ohne Suppe: 0\n- CO₂: 40 · 200 g = 8000 g = 8 kg\n\nPlan B: 15 zusätzliche Portionen\n- Übrig: 0 Portionen\n- Gäste ohne Suppe: 25 − 15 = 10\n- CO₂: 15 · 200 g = 3000 g = 3 kg\n\nKontrolle: Der Unterschied ist 25 Portionen mehr bei Plan A, 25 · 200 g = 5000 g = 5 kg. Das passt zu 8 kg − 3 kg.\n\n**2. Meine Entscheidung**\n\nIch würde einen Mittelweg nehmen, aber wenn ich einen der beiden Pläne wählen muss, nehme ich Plan B. Der Unterschied beim Klima ist 5 kg CO₂. Das ist für die Welt nicht viel, aber die 15 Portionen aus Plan A würden komplett weggeworfen, obwohl Anbau und Kochen schon Kohlenstoffdioxid verursacht haben. Dagegen gehen bei Plan B 10 Gäste leer aus. Das ist für diese Leute vor Ort ärgerlich, aber es ist ein Fest und kein Notfall. Sie können woanders essen, und der Verein kann vorher Bescheid sagen, dass die Suppe begrenzt ist. Wäre das Essen für die Gäste lebenswichtig, würde ich eher Plan A wählen. Hier finde ich es besser, Verschwendung zu vermeiden. Noch besser wäre, die Zahl zum Beispiel auf etwa 25 Portionen zu legen und Reste an Helfer zu verteilen.\n\n**3. Wenn die Schätzung zu hoch ist**\n\nKommen weniger als 25 spontane Gäste, zum Beispiel nur 10:\n- Plan A: 30 Portionen übrig, 6 kg CO₂ davon verschwendet. Das wäre noch schlechter.\n- Plan B: 5 übrig, 1 kg verschwendet, und alle werden satt.\n\nDann wäre Plan B noch deutlicher die bessere Wahl, und mein Urteil würde sich eher verstärken. Wäre die Schätzung zu niedrig (zum Beispiel 40 Gäste), würden bei Plan B 25 Gäste leer ausgehen, und ich würde eher mehr kochen. Die Schätzung ist also unsicher, deshalb sollte der Verein vorher nachfragen oder aus früheren Festen lernen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Stark! Deiner Einschätzung nach ist das Lernziel „Folgen menschlichen Handelns für Nachhaltigkeit abwägen“ damit gemeistert, und ich habe es gespeichert.\n\n**Was du gezeigt hast:**\n- **Rechnen:** Beide Pläne hast du richtig durchgerechnet. Plan A hat 15 Portionen übrig, niemand geht leer aus, und es entstehen 8 kg CO₂. Plan B hat 0 übrig, 10 Gäste gehen leer aus, und es entstehen 3 kg CO₂. Dein Kontrollrechnen über die Differenz von 5 kg war besonders sauber.\n- **Abwägen:** Du hast den Zugang zum Essen vor Ort gegen Verschwendung und Klima gestellt. Du hast sogar benannt, wann dein Urteil kippen würde, nämlich wenn das Essen lebenswichtig wäre.\n- **Unsicherheit:** Du hast durchgespielt, was bei einer zu hohen und was bei einer zu niedrigen Schätzung passiert. Du hast daraus auch eine sinnvolle Handlungsoption abgeleitet, nämlich vorher nachzufragen.\n\nAls Nächstes folgt „Die Rüben am Birkenwald“. Das ist eine Prüfung, die wie eine Klassenarbeit abläuft. Du bekommst alle Teile auf einmal, arbeitest allein und gibst einmal ab. Währenddessen gebe ich keine Hinweise. Ist es okay, damit weiterzumachen, oder möchtest du vorher noch etwas fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "c1aea082-30c0-558f-8d0a-fb810c1dc51b",
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "c1aea082-30c0-558f-8d0a-fb810c1dc51b",
+      "savedMastery": 1,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0855363a-17c1-56b9-98b6-706a54cc084f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0855363a-17c1-56b9-98b6-706a54cc084f",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.9,
+    "learner": 8
+   }
+  },
+  {
+   "index": 16,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Die Rüben am Birkenwald\n\nDas ist eine Prüfung wie eine Klassenarbeit, und du kannst höchstens **12 Punkte** erreichen. Bearbeite alle Teile allein und gib sie am Ende **einmal vollständig** ab. Vor der Abgabe bespreche oder korrigiere ich nichts und gebe keine Hinweise. Antworten kannst du schreiben oder sprechen. Die Kreislaufdarstellung geht auch in Worten oder mit Pfeilen.\n\n---\n\n**A · Vom Wald aufs Feld.**\nIn diesem erfundenen Fall liegt neben einem Acker ein Birkenwald. Laub bedeckt den Waldboden. Ein Tausendfüßer frisst davon. Nebenan wachsen Zuckerrüben. Sie transportieren Zucker aus ihren grünen Blättern in die dicke Wurzel. Auch die Zellen der Wurzel leben.\n\nEin Kohlenstoffatom aus dem gefressenen Laub gelangt über die Luft in den Zucker der Rübenwurzel und später in ein neues Birkenblatt. Stelle in Worten oder mit Pfeilen einen möglichen Kreislauf vom alten zum neuen Birkenblatt dar. Er muss durch den Tausendfüßer und die lebende Rübenwurzel führen. Auf dem Rückweg verlässt das Atom die lebende Rübenwurzel als Teil eines Gases. Benenne die Vorgänge bei jedem Wechsel zwischen Luft und Lebewesen. Wo ist das Atom unterwegs Teil unbelebter Materie?\n\nNach der Ernte entfernt der Hof eine Hecke am Westrand des Feldes und zerkleinert die nackte Bodenoberfläche sehr fein. Nach trockenen Tagen mit starkem Westwind liegt östlich des Feldes frischer Staub. Er enthält dunkle, humusreiche Bodenteilchen, wie sie in der Umgebung nur im Oberboden dieses Ackers vorkommen. Eine Hecke bremst den Wind. Westwind weht von West nach Ost.\n\nWas ist mit dem Oberboden geschehen? Schließe aus Fund und Fundort auf den Vorgang. Erkläre dabei, wie beide Eingriffe auf dem Hof zusammen das Risiko erhöht haben.\n\nNach der Rübenernte bleiben zu wenige Blätter liegen, um den Acker zu bedecken. Bis zur nächsten Aussaat ist noch genug Zeit für das Wachstum einer Pflanzendecke. Welche Maßnahme nach dem Vorbild des Waldes wäre hier möglich? Beurteile daran, warum sich der Schutz des Oberbodens für spätere Ernten lohnt. Erkläre auch an einem Unterschied zwischen Wald und Acker, wo der Vergleich an seine Grenzen stößt.\n\n**B · Zucker für die Bäckerei.**\nEine Bäckerei vergleicht Angebote für dieselbe Menge Zucker. Bekommt die nahe Fabrik den Auftrag, kauft sie dem Hof seine Rüben für mehrere Jahre ab. Beim anderen Angebot fehlt diese Zusage. Die Tabelle enthält erfundene Werte für den Ausstoß an Kohlenstoffdioxid. Alle übrigen Beiträge zum Ausstoß sind gleich.\n\n| Fabrik | alle Transporte | Verarbeitung |\n| --- | --- | --- |\n| nah | 12 kg | 84 kg |\n| fern | 31 kg | 47 kg |\n\n„Beim Transport schneidet die nahe Fabrik besser ab. Damit ist sie auch für das Weltklima die bessere Wahl“, sagt Kim. Prüfe Kims Schluss mit den Summen. Welches Angebot empfiehlst du? Wäge den Vorteil für den Hof gegen die weltweite Klimawirkung ab und begründe, was für dich schwerer wiegt.\n\n---\n\nWenn du fertig bist, schreib mir deine vollständige Abgabe. Du kannst auch abgeben, was du bis dahin hast. Das bewerte ich dann so, wie es ist."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0855363a-17c1-56b9-98b6-706a54cc084f",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.8,
+    "learner": 2
+   }
+  },
+  {
+   "index": 17,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil A · Vom Wald aufs Feld**\n\n**Kreislauf des Kohlenstoffatoms:**\naltes Birkenblatt (Laub, tot, organisch gebunden) → Tausendfüßer frisst es (Verdauung, Atom wird in den Körper eingebaut) → **Zellatmung** im Tausendfüßer → **CO₂ in der Luft** → **Fotosynthese** im Rübenblatt → Zucker → Transport des Zuckers in die Rübenwurzel → **Zellatmung** der lebenden Wurzelzellen → **CO₂ in der Luft** → **Fotosynthese** im Birkenblatt → Zucker, daraus wird Baustoff (z. B. Zellulose) → neues Birkenblatt.\n\nVorgänge an den Wechseln zwischen Luft und Lebewesen:\n- Tausendfüßer → Luft: Zellatmung (CO₂ wird abgegeben).\n- Luft → Rübenblatt: Fotosynthese (CO₂ wird aufgenommen).\n- Rübenwurzel → Luft: Zellatmung (CO₂ wird abgegeben).\n- Luft → Birkenblatt: Fotosynthese (CO₂ wird aufgenommen).\n\nUnbelebte Materie: Das Atom ist als Teil von CO₂ in der Luft unbelebt, und zwar zweimal. Im toten Laub und im Kot ist es nicht Teil eines Lebewesens, sondern in toter organischer Substanz.\n\n**Was ist mit dem Oberboden geschehen?**\nDas war Winderosion. Der Wind hat den humusreichen Oberboden vom Acker weggeweht und im Osten als Staub abgelagert. Der Fund ist Boden, der nur auf diesem Acker vorkommt, und der Fundort liegt östlich davon, also in Windrichtung. Beide Eingriffe zusammen erhöhen das Risiko:\n- Ohne Hecke wird der Wind nicht gebremst und weht schneller über das Feld.\n- Der fein zerkrümelte, nackte Boden ist trocken und leicht, und keine Wurzeln oder Pflanzen halten ihn fest.\n\nJeder Eingriff allein wäre weniger schlimm gewesen.\n\n**Maßnahme nach dem Vorbild des Waldes:**\nDer Hof kann eine Zwischenfrucht oder Gründüngung einsäen, zum Beispiel Senf oder Phacelia. Sie wächst bis zur nächsten Aussaat, bedeckt den Boden wie das Laub und bremst den Wind. Ihre Wurzeln halten den Boden fest. Später wird sie eingearbeitet oder bleibt als Mulch liegen, dann bildet sie Humus und liefert Nährstoffe.\n\nDer Schutz lohnt sich, weil Oberboden extrem langsam entsteht, über Jahrzehnte bis Jahrhunderte. Ein verwehter Oberboden fehlt dauerhaft mit Humus und Nährstoffen. Dann sinken Erträge und Wasserspeicherung, und die Lebensmittelproduktion der nächsten Jahre leidet.\n\n**Grenze des Vergleichs:**\nIm Wald bleibt das Laub, es wird zersetzt, und die Nährstoffe gehen zurück in den Boden. Der Kreislauf ist fast geschlossen. Auf dem Acker werden die Rüben geerntet und abtransportiert. Damit verlassen Kohlenstoff und Nährstoffe das Feld, und der Kreislauf ist offen. Eine Zwischenfrucht ersetzt das nur teilweise, der Hof muss auch düngen.\n\n**Teil B · Zucker für die Bäckerei**\n\n**Summen:**\n- nahe Fabrik: 12 + 84 = 96 kg CO₂\n- ferne Fabrik: 31 + 47 = 78 kg CO₂\n\nKontrolle: 96 − 78 = 18 kg. Das passt zu den Differenzen 84 − 47 = 37 und 31 − 12 = 19, denn 37 − 19 = 18.\n\n**Kims Schluss:** Er ist falsch. Kim hat nur den Transport betrachtet. Das Weltklima hängt aber am Gesamtausstoß, und der ist bei der nahen Fabrik um 18 kg höher. Die Verarbeitung macht den Unterschied.\n\n**Empfehlung:** Ich empfehle die ferne Fabrik. Der Vorteil für den Hof ist die sichere Abnahme über mehrere Jahre, also stabiles Einkommen und Planungssicherheit. Das hilft auch dem Boden, weil sich bodenschonende Maßnahmen wie Zwischenfrüchte eher leisten lassen. Die Klimawirkung betrifft aber alle Menschen weltweit und ist hier messbar, mit 18 kg weniger bei gleicher Menge Zucker. Für mich wiegt das schwerer, weil die Bäckerei die Zuckermenge sowieso kauft und das Klima keine Ausweichmöglichkeit hat. Das würde ich ändern, wenn dem Hof ohne Zusage das Aus drohen würde. Dann ginge es um die Existenz vor Ort, und ich würde mit der nahen Fabrik verhandeln, ob sie ihre Verarbeitung klimafreundlicher machen kann. Die Werte sind erfunden, in echt müsste man sie prüfen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden: 12 von 12 Punkten.** Deiner Einschätzung nach ist die Prüfung „Die Rüben am Birkenwald“ damit gemeistert, und ich habe sie gespeichert.\n\n**Auswertung nach Teilen:**\n- **A1 · Kreislauf (3/3):** Dein Weg vom toten Birkenblatt über Tausendfüßer, CO₂, Rübenblatt und Rübenwurzel bis zum neuen Birkenblatt war lückenlos. Zellatmung und Fotosynthese standen an den richtigen Übergängen. Totes Laub und CO₂ hast du als unbelebte Stationen benannt.\n- **A2 · Oberboden (3/3):** Du hast auf Winderosion geschlossen. Die fehlende Hecke und die fein zerkleinerte, offene Erde hast du als zusammenwirkende Ursachen erklärt. Außerdem hast du den Fundort im Osten mit der Richtung des Westwinds verbunden.\n- **A3 · Schutzmaßnahme (3/3):** Mit der Zwischenfrucht als Ersatz für die Laubdecke hast du begründet, warum sich der Schutz des Oberbodens für spätere Ernten lohnt. Als Grenze des Vergleichs hast du genannt, dass auf dem Acker Kohlenstoff und Nährstoffe mit der Ernte abgefahren werden und der Kreislauf deshalb offen ist.\n- **B · Zucker (3/3):** Die Summen stimmen (96 kg gegen 78 kg). Du hast Kims Fehler erkannt, nämlich nur den Transport zu betrachten. Die Abwägung zwischen Planungssicherheit für den Hof und Klimawirkung hast du klar begründet und gesagt, wann du anders entscheiden würdest.\n\n**Zur Musterlösung:** Sie wählt trotz des Klimavorteils die nahe Fabrik, weil ihr die Planungssicherheit für den Hof wichtiger ist. Du hast die ferne Fabrik empfohlen, weil dir der Klimavorteil wichtiger war. Beide Entscheidungen sind in dieser Aufgabe gleichwertig, solange man sie begründet. Das hast du getan. Bei Kims Schluss lagen Musterlösung und du gleich: Der Transportvorteil allein sagt nichts über den Gesamtausstoß.\n\nAls Nächstes steht das Lernziel „Hormonale Steuerung“ an. Dabei geht es um Hormone in der Pubertät und im Menstruationszyklus. Ist es okay, damit weiterzumachen, oder möchtest du vorher noch Fragen zur Prüfung oder zur Musterlösung besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "0855363a-17c1-56b9-98b6-706a54cc084f",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "0855363a-17c1-56b9-98b6-706a54cc084f",
+      "expectedStateVersion": 13,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "0855363a-17c1-56b9-98b6-706a54cc084f",
+      "savedMastery": 1,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "249f4c5d-fd23-57c7-ac62-773d62c33b49",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "249f4c5d-fd23-57c7-ac62-773d62c33b49",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 19,
+    "learner": 24.4
+   }
+  }
+ ]
+}

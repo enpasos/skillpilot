@@ -1,0 +1,906 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "379b5eb0-184a-571e-9a93-e44cba906f46",
+ "label": "how-carbon-moves-through-the-ocean",
+ "title": "Der Weg des Kohlenstoffs durch das Meer",
+ "taskId": "012dd7fd-eaee-543d-98ee-c90e4a02610d",
+ "contentSha256": "sha256:7e19d2e9e75b03fa65b7abba62ab972afe072992a1d00f8448446265ea0eade4",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "connector: turn 101: the coach mistyped the name of render_skillpilot_goal_visualization; the host refused the call, and the coach repeated it correctly in the same turn"
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendBuild": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:139b362334f9c09c690bb23169468734536ee4c2bc18d4aa3cf4036e37101b55"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q3-gk",
+  "focus": "Halbjahr Q3",
+  "blocks": 13,
+  "sequence": [
+   "leaf-pigments-and-the-effects-of-light",
+   "how-light-drives-atp-synthesis",
+   "how-leaves-fix-carbon",
+   "how-much-light-a-leaf-can-use",
+   "the-balance-sheet-of-cellular-respiration",
+   "how-cells-regulate-glucose-breakdown",
+   "temperature-and-species-in-a-meadow",
+   "competition-and-ecological-niches",
+   "carbon-and-energy-in-food-webs",
+   "climate-change-and-sustainable-fisheries",
+   "how-does-a-floodplain-forest-regain-its-species",
+   "how-carbon-moves-through-the-ocean",
+   "assessing-coastal-seaweed-farms"
+  ],
+  "leftOpen": [
+   "Mischwald unter Trockenstress und Borkenkäferdruck"
+  ],
+  "status": "complete",
+  "turns": 119,
+  "conversations": 26,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/biologie-q3-gk/autopilot/walk-autopilot-transcript-119.json",
+   "finalSha256": "sha256:80c6e1ad16daaa26a7749a83d0f8538d46258748c53b401bfa83e3f289f6e233",
+   "sha256": "sha256:381f7347fdb748a1327d150a2e26f9ecca6617b1fbcaf360c88807013161461c",
+   "bytes": 496405,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 54,
+  "restoredOpenings": [
+   "2d451684-6e53-565e-a987-f362da919d2c"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 94,
+   "firstGoalId": "788cda1f-8ca3-5241-8d73-50d9952e9da3",
+   "chosenBy": "backend",
+   "startedInTurn": 97
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "788cda1f-8ca3-5241-8d73-50d9952e9da3",
+     "completed": true,
+     "turn": 99,
+     "conversation": 23,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "4d1b2991-9279-591f-a0b1-0ff184ffd8e5",
+     "completed": true,
+     "turn": 103,
+     "conversation": 24,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "4edb6169-1202-5651-b23f-dcb6eddb58ba",
+     "completed": true,
+     "turn": 106,
+     "conversation": 24,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 100,
+   "conversation": 23,
+   "stoppedAtGoalId": "4d1b2991-9279-591f-a0b1-0ff184ffd8e5",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 24,
+   "turn": 101,
+   "newLearningSession": true,
+   "resumedAtGoalId": "4d1b2991-9279-591f-a0b1-0ff184ffd8e5",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "012dd7fd-eaee-543d-98ee-c90e4a02610d",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:1b9ce143d8e20c41640845ede7bc9bf8c79b9efc19fa56e6b77ab9984a0d7c42",
+    "rubricRevision": "sha256:2cfb4e308a49b0ec3a09bd5c48c20d6fe64e99830ee3eabee85a5df39a442438",
+    "fingerprint": "sha256:693cbefe3b555a302f54fa61103aa3b945de08c5b8bbbcde6b1d432239d83776",
+    "passedAt": "2026-12-25T08:53:24.496663Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 107,
+   "taskCoverage": 0.965,
+   "handedInTurn": 108,
+   "evaluatedInTurn": 108,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 108,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 108,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:1b9ce143d8e20c41640845ede7bc9bf8c79b9efc19fa56e6b77ab9984a0d7c42",
+    "rubricRevision": "sha256:2cfb4e308a49b0ec3a09bd5c48c20d6fe64e99830ee3eabee85a5df39a442438",
+    "fingerprint": "sha256:693cbefe3b555a302f54fa61103aa3b945de08c5b8bbbcde6b1d432239d83776",
+    "passedAt": "2026-12-25T08:53:24.496663Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "85441f5a-aa66-55dd-bca4-a1c4cb0a745f",
+   "toTitle": "Biodiversität begründen und nachhaltig einordnen",
+   "to": {
+    "block": "assessing-coastal-seaweed-farms",
+    "unitId": "a598f60a-1715-51f9-9c4c-b7d3d7c5c2fe"
+   },
+   "turn": 108,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 97,
+   "goalId": "788cda1f-8ca3-5241-8d73-50d9952e9da3",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 99,
+   "goalId": "4d1b2991-9279-591f-a0b1-0ff184ffd8e5",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 103,
+   "goalId": "4edb6169-1202-5651-b23f-dcb6eddb58ba",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 106,
+   "goalId": "012dd7fd-eaee-543d-98ee-c90e4a02610d",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 108,
+   "goalId": "85441f5a-aa66-55dd-bca4-a1c4cb0a745f",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 23,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T08:49:29.424Z",
+   "endedAt": "2026-12-25T08:51:25.156Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 24,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T08:51:25.864Z",
+   "endedAt": "2026-12-25T08:53:31.182Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "788cda1f-8ca3-5241-8d73-50d9952e9da3": "Untersuchungsbefunde fachübergreifend deuten",
+  "4d1b2991-9279-591f-a0b1-0ff184ffd8e5": "Lebende Systeme über Systemebenen erschließen",
+  "4edb6169-1202-5651-b23f-dcb6eddb58ba": "Prozesse in Systemen und Umwelt erläutern",
+  "012dd7fd-eaee-543d-98ee-c90e4a02610d": "Zwei Schwärme im offenen Meer",
+  "85441f5a-aa66-55dd-bca4-a1c4cb0a745f": "Biodiversität begründen und nachhaltig einordnen",
+  "540f13dd-9876-552f-ac12-22d4a62cdd60": "Flussaue zwischen invasiver Art und Renaturierungsplan"
+ },
+ "cost": {
+  "coachUsd": 0.7291,
+  "learnerUsd": 0.3406,
+  "totalUsd": 1.0697
+ },
+ "startedAt": "2026-12-25T08:49:29.424Z",
+ "finishedAt": "2026-12-25T08:53:31.182Z",
+ "transcript": [
+  {
+   "index": 94,
+   "conversation": 23,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Wiedervernaessung eines Niedermoors\n\nDas ist eine Klausuraufgabe. Du bearbeitest alles allein und gibst am Ende einmal vollständig ab. Vor der Abgabe kann ich keine Teile prüfen oder besprechen und gebe keine Hinweise. Du kannst schriftlich oder gesprochen antworten. Es gibt maximal 30 BE.\n\n---\n\n**Kontext:**\nEin Landkreis diskutiert über die Wiedervernaessung eines entwasserten Niedermoors. Ein runder Tisch vergleicht Biodiversitaetsdaten, Treibhausgasbilanzen und drei Nutzungsoptionen.\n\n**Material 1 (Beobachtungen nach langjähriger Entwaesserung):**\n- geringe Torfmoosdeckung\n- haeufige Graeser und wenige spezialisierte Moorarten\n- tiefer Grundwasserstand im Sommer\n\n**Material 2 (Vergleich 5 Jahre nach Wiedervernaessung eines Teilbereichs):**\n- Torfmoosdeckung: 8 % -> 34 %\n- Anzahl nachgewiesener Moorpflanzenarten: 3 -> 11\n- Brutpaare eines typischen Wiesenbruters: 12 -> 6\n- Brutpaare einer moortypischen Entenart: 1 -> 5\n\n**Material 3 (jährliche Klimabilanz in t CO2-Äquivalent pro ha):**\n- weiter entwassertes Gruenland: +18\n- wiedervernaesster Bereich mit Schilfnutzung: +4\n- naturnahes Referenzmoor: -1\n\n**Material 4 (drei Managementoptionen):**\n- A. Entwaesserung beibehalten und intensive Gruenlandnutzung fortsetzen\n- B. Wiedervernaessung mit extensiver Schilfnutzung als Paludikultur\n- C. Vollstaendiger Schutz ohne wirtschaftliche Nutzung\n\n**Aufgaben:**\n1. Analysieren Sie die Folgen der Entwaesserung für abiotische Faktoren und Artenzusammensetzung anhand von Material 1. (7 BE)\n2. Werten Sie Material 2 aus. Beurteilen Sie, inwiefern die Wiedervernaessung die Biodiversitaet verändert hat. (8 BE)\n3. Erklären Sie mithilfe von Material 3, warum sich die Klimabilanz nach einer Wiedervernaessung deutlich verbessert. (7 BE)\n4. Bewerten Sie die Optionen A bis C aus Material 4 im Spannungsfeld von Biodiversitaet, Klimaschutz und Nutzung durch den Menschen. (8 BE)\n\n---\n\nSchick mir deine vollständige Bearbeitung, wenn du fertig bist. Wenn du nicht weiterkommst, kannst du auch abgeben, was du hast. Das wird so bewertet, wie es ist."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 44,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "52eda3e1-4d0c-5c41-b177-a749e068e5a7",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "788cda1f-8ca3-5241-8d73-50d9952e9da3"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "52eda3e1-4d0c-5c41-b177-a749e068e5a7",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.1
+   }
+  },
+  {
+   "index": 97,
+   "conversation": 23,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Aufgabe 1: Einfluss der invasiven Art auf die Biodiversität (7 BE)**\n\nMaterial 1 und 2 zeigen einen klaren Zusammenhang: Je höher die Deckung der invasiven Art, desto weniger heimische Krautarten gibt es.\n- Ohne Maßnahmen: 62 % Deckung, 6 Arten\n- Frühe Mahd: 37 % Deckung, 11 Arten\n- Referenz: 4 % Deckung, 18 Arten\n\nRechnung: Von 62 % auf 4 % sind es 58 Prozentpunkte weniger Deckung, dabei steigt die Artenzahl von 6 auf 18, also auf das Dreifache. Bei der Mahd sinkt die Deckung um 25 Prozentpunkte (62 - 37), und es kommen 5 Arten dazu (11 - 6). Etwa 5 Arten pro 25 Prozentpunkte, im Referenzabschnitt 12 Arten pro 58 Prozentpunkte. Der Zusammenhang ist also nicht ganz linear, aber gegenläufig.\n\nErklärung: Die invasive Art dominiert die Uferzone, sie ist konkurrenzstark (Licht, Nährstoffe, Raum) und bildet dichte Bestände. Heimische Arten werden verdrängt, die Artenvielfalt sinkt und die Zusammensetzung wird einheitlicher. Tiere, die an heimische Pflanzen gebunden sind, verlieren dadurch Nahrung und Lebensraum.\n\nEinschränkung: Das sind nur Korrelationen aus drei Abschnitten. Der Referenzabschnitt unterscheidet sich vermutlich auch in anderen Faktoren (Wasserdynamik, Boden), nicht nur in der Deckung der invasiven Art. Daher ist die Ursache nicht sicher belegt.\n\n**Aufgabe 2: Vergleich der Optionen (8 BE)**\n\nOption A (frühe Mahd, Schnittgut entfernen): Geringe Eingriffstiefe, nur die Vegetation wird beeinflusst, Gewässer und Ufer bleiben unverändert. Wirkung: Die Deckung sinkt (62 auf 37 %), die Artenzahl steigt. Langfristig muss die Mahd dauerhaft wiederholt werden, sonst kommt die invasive Art zurück. Die Ursachen (Ufer stabil, wenig Dynamik, Nährstoffe) bleiben, das Ökosystem wird nicht selbstregulierend. Das Entfernen des Schnittguts verhindert Nährstoffanreicherung und Samenverbreitung.\n\nOption B (Ufer verstärken, keine weiteren Eingriffe): Eingriff in die Struktur ist mittel bis hoch (Bau), aber es gibt keine Maßnahme gegen die invasive Art. Die Befestigung verhindert Dynamik wie Erosion und Überflutung, es entstehen keine neuen Pionierflächen. Die invasive Art breitet sich weiter aus (wie bei 62 % ohne Maßnahmen), Artenzahl bleibt niedrig. Langfristig die schlechteste Wirkung für Biodiversität.\n\nOption C (Ufer aufweiten, Dynamik zulassen, invasive Bestände zunächst reduzieren): Höchste Eingriffstiefe am Anfang (Baumaßnahmen, Reduktion), danach soll sich das System selbst erhalten. Hochwasser schafft immer wieder offene Flächen und unterschiedliche Lebensräume (Mosaik), heimische Auenarten sind daran angepasst. Langfristig am nachhaltigsten, weil Ursache und Symptom angegangen werden und kaum dauerhafter Pflegeaufwand nötig ist. Unsicherheit: Hochwasser kann auch Samen der invasiven Art verbreiten.\n\nVergleich: Eingriffstiefe C > B > A (bei B bauliche Eingriffe, aber ohne Nutzen). Langfristige Wirkung: C am besten, A mittel (nur mit Daueraufwand), B am schlechtesten.\n\n**Aufgabe 3: Bedeutung der Dynamik von Lebensgemeinschaften (7 BE)**\n\nLebensgemeinschaften verändern sich über die Zeit, zum Beispiel durch Sukzession, Störungen wie Hochwasser, Konkurrenz und Einwanderung neuer Arten. Eine Auenvegetation ist kein statischer Zustand. Deshalb muss man Maßnahmen nach ihrer langfristigen Wirkung bewerten und nicht nur nach dem Zustand direkt danach.\n\nBeispiele: Bei der Mahd (A) verbessern sich die Werte kurzfristig, aber ohne dauerhafte Pflege kann sich die invasive Art wieder durchsetzen. Bei C entstehen durch regelmäßige Überschwemmungen immer neue Pionierstandorte, es gibt Sukzession von Pionier- bis Gehölzstadien, und die Störungen halten ein Mosaik verschiedener Stadien aufrecht. Das fördert viele Arten (mittlere Störung begünstigt hohe Artenvielfalt). Invasive Arten nutzen oft Störungen und freie Flächen, deshalb muss man beobachten, ob C sie wirklich zurückdrängt. Monitoring über mehrere Jahre ist nötig, auch wegen Wechselwirkungen (Konkurrenz, Fraß, Bestäuber). Daten aus einem einzigen Zeitpunkt (wie in Material 1 und 2) reichen deshalb für eine Bewertung nicht aus.\n\n**Aufgabe 4: Bewertung der tragfähigsten Strategie (8 BE)**\n\nZiel sind Artenvielfalt und natürliche Flussdynamik. B scheidet aus, weil die Befestigung die Dynamik verhindert und nichts gegen die invasive Art tut. A fördert die Artenvielfalt kurzfristig (11 statt 6 Arten), widerspricht aber nicht der Dynamik nicht aktiv, sie ermöglicht sie aber auch nicht, und sie ist dauerhaft arbeitsintensiv. C erfüllt beide Ziele am besten: Die Aufweitung schafft Dynamik und Lebensraumvielfalt, die anfängliche Reduktion verschafft den heimischen Arten einen Vorsprung.\n\nIch halte C für biologisch am tragfähigsten, am besten kombiniert mit A als Übergang: In den ersten Jahren frühe Mahd und Entfernung des Schnittguts auf den Restflächen, bis sich heimische Bestände etabliert haben, dann nur noch Monitoring und gezielte Nachpflege. Risiken sind die Verbreitung der invasiven Art durch Hochwasser (Samen, Wurzelstücke), Kosten und der Konflikt mit Anliegern (Flächenverlust, Hochwasserschutz). Diese lassen sich durch Monitoring, Zonierung und Entschädigung verringern. Die Referenzwerte (4 % Deckung, 18 Arten) sind ein realistisches Ziel, aber nur wenn die Dynamik dauerhaft zugelassen wird.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast **29 von 30 BE** erreicht. Damit ist die Klausur bestanden. Aus meiner Bewertung ergibt sich, dass das Lernziel „Flussaue zwischen invasiver Art und Renaturierungsplan“ gemeistert ist. Ich habe es gespeichert.\n\n**Bewertung nach Kriterien**\n1. **Einfluss der invasiven Art (7/7):** Du hast die gegenläufige Entwicklung von Deckung und Artenzahl mit Zahlen belegt. Als Ursachen hast du Konkurrenz um Licht, Nährstoffe und Raum genannt. Dass die Daten nur Korrelationen zeigen, hast du ebenfalls angemerkt.\n2. **Vergleich der Optionen (8/8):** Eingriffstiefe und langfristige Wirkung hast du für A, B und C unterschieden. Dass A Daueraufwand braucht, B die Dynamik verhindert und C Ursache und Symptom angeht, passt zur Musterlösung.\n3. **Dynamik von Lebensgemeinschaften (7/7):** Du hast Sukzession, Störung, Pionierstandorte und Monitoring genannt. Dass Momentaufnahmen für die Bewertung nicht reichen, hast du ebenfalls begründet.\n4. **Tragfähigste Strategie (7/8):** Deine Begründung für C, ergänzt um A als Übergang, ist fachlich stark. Du hast auch Risiken und Gegenmaßnahmen genannt. Einen Punkt habe ich abgezogen, weil ein Satz zu Option A grammatisch verrutscht ist („widerspricht aber nicht der Dynamik nicht aktiv…“). Dadurch ist nicht eindeutig, was du über das Verhältnis von A zur Dynamik aussagen wolltest. Das ist eher ein Formulierungsfehler als ein fachlicher Fehler.\n\n**Vergleich mit der Musterlösung:** Sie deckt sich mit deiner Argumentation: C als tragfähigste Strategie, kurzfristige Kontrolle bleibt wichtig, reicht aber ohne Habitatdynamik nicht aus.\n\nAls Nächstes käme das Lernziel „Untersuchungsbefunde fachübergreifend deuten“, ein Übungsthema zu Sauerstoff, Temperatur und Zellatmung im Bach. Ist das für dich in Ordnung, oder möchtest du noch bei dieser Klausur bleiben und etwas besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "540f13dd-9876-552f-ac12-22d4a62cdd60",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "540f13dd-9876-552f-ac12-22d4a62cdd60",
+      "expectedStateVersion": 45,
+      "earnedPoints": 29,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "540f13dd-9876-552f-ac12-22d4a62cdd60",
+      "savedMastery": 1,
+      "stateVersion": 46,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "788cda1f-8ca3-5241-8d73-50d9952e9da3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "788cda1f-8ca3-5241-8d73-50d9952e9da3",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.5,
+    "learner": 18.1
+   }
+  },
+  {
+   "index": 98,
+   "conversation": 23,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Untersuchungsbefunde fachübergreifend deuten\n\nHier geht es darum, Messwerte mit Wissen aus Physik, Chemie und Biologie gemeinsam zu deuten. Als Einstieg ein Beispiel vom Bach:\n\nEine Klasse misst an einem warmen Abend weniger Sauerstoff im Bach als am kühlen Morgen. Haben die Forellen den Unterschied einfach verbraucht? Nicht unbedingt, denn mehrere Einflüsse wirken gleichzeitig:\n- **Temperatur:** Warmes Wasser kann bei gleichem Luftdruck und Salzgehalt weniger Sauerstoff lösen als kaltes. Beim Erwärmen gehen zunächst mehr Sauerstoffmoleküle aus dem Wasser in die Luft, als umgekehrt hineinkommen.\n- **Lebewesen:** Forellen und Algen verbrauchen bei der Zellatmung Sauerstoff. Im Licht liefern die Algen durch Fotosynthese Sauerstoff nach, im Dunkeln fällt diese Quelle aus.\n- **Kontrolle:** Ein Vergleichsgefäß ohne Lebewesen zeigt, was allein die Erwärmung bewirkt. Der zusätzliche Unterschied im Gefäß mit Algen passt dann zur Zellatmung.\n\nBeispieldaten aus einem Versuch im Dunkeln: Beide Gefäße starten bei 9,5 mg/L. Am Ende messen wir in der Kontrolle 8,6 mg/L und mit Algen 7,2 mg/L. Das heißt:\n- Die 0,9 mg/L Verlust in der Kontrolle passen zur Erwärmung.\n- Die zusätzlichen 1,4 mg/L mit Algen passen zur Zellatmung.\n- Als genauen Verbrauch der Algen darfst du das aber nicht lesen, denn in offenen Gefäßen kann auch Sauerstoff aus der Luft nachkommen.\n\n**Aufgabe „Durch den dunklen Kanal“**\n\nMeerwasser mit einzelligen Grünalgen fließt durch einen dunklen, vollständig gefüllten Kanal. Es gibt keinen Kontakt zur Luft und keinen Zufluss unterwegs. Temperatur und Salzgehalt bleiben gleich. Die Beispieldaten stammen aus einem Modell. In einem gleichartigen Kanal ohne Lebewesen bleibt der Sauerstoffgehalt konstant.\n\nMit Algen sinkt er von 8,7 mg/L auf 7,5 mg/L. In Vergleichsproben mit derselben Algendichte sinkt er im Dunkeln gleichmäßig um 0,3 mg/L je Stunde. Im Modell leben im Kanal nur diese Algen.\n\n1. Erkläre die Änderung im Kanal mit Algen. Was trägt die Kontrolle zu deiner Erklärung bei?\n2. Der Kanal ist 480 m lang. Die mittlere Fließgeschwindigkeit ist die Strecke geteilt durch die Fließzeit. Das Wasser fließt im Mittel mit 120 m/h. Prüfe mit der Fließzeit, ob die Vergleichsproben zur Beobachtung im Kanal passen.\n3. Welche Änderung am Auslass erwartest du bei doppelter Geschwindigkeit, wenn der Sauerstoffgehalt am Einlass und der Verbrauch je Liter und Stunde gleich bleiben? Begründe.\n\nProbier es zuerst selbst. Wenn dir etwas unklar ist oder du eine Erklärung brauchst, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "788cda1f-8ca3-5241-8d73-50d9952e9da3",
+      "expectedStateVersion": 46,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "788cda1f-8ca3-5241-8d73-50d9952e9da3",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.4,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 99,
+   "conversation": 23,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Erklärung der Änderung**\nIm Kanal ist es dunkel, also läuft keine Fotosynthese und die Algen liefern keinen Sauerstoff nach. Die Algen betreiben aber weiter Zellatmung und verbrauchen dabei Sauerstoff. Der Gehalt sinkt deshalb von 8,7 auf 7,5 mg/L, also um 1,2 mg/L.\n\nDie Kontrolle ohne Lebewesen bleibt konstant. Damit fällt Temperatur als Ursache aus, denn sie bleibt gleich. Auch Gasaustausch mit der Luft oder Zufluss kommen nicht in Frage. Der Rückgang im Kanal mit Algen geht also auf die Algen zurück, passend zur Zellatmung.\n\n**2. Prüfung mit der Fließzeit**\nFließzeit = Strecke : Geschwindigkeit = 480 m : 120 m/h = 4 h.\nErwarteter Verbrauch laut Vergleichsproben = 0,3 mg/L je h · 4 h = 1,2 mg/L.\nErwarteter Auslasswert = 8,7 - 1,2 = 7,5 mg/L.\nDas stimmt genau mit der Beobachtung im Kanal überein, die Vergleichsproben passen also.\n\n**3. Doppelte Geschwindigkeit**\nBei 240 m/h beträgt die Fließzeit 480 : 240 = 2 h.\nVerbrauch = 0,3 · 2 = 0,6 mg/L.\nAuslasswert = 8,7 - 0,6 = 8,1 mg/L.\n\nDas Wasser ist nur halb so lange bei den Algen, und der Verbrauch je Liter und Stunde bleibt gleich. Der Sauerstoffverlust halbiert sich deshalb von 1,2 auf 0,6 mg/L. Der Auslasswert ist mit 8,1 mg/L höher als vorher (7,5 mg/L).\n\nKurzer Check: 0,3 · 4 = 1,2 und 0,3 · 2 = 0,6, beide Ergebnisse passen zur Rechnung oben.",
+   "coach": [
+    "Das Lernziel „Untersuchungsbefunde fachübergreifend deuten“ ist nach meiner Einschätzung gemeistert, und ich habe es gespeichert.\n\n- **Erklärung:** Du hast richtig begründet, dass im Dunkeln keine Fotosynthese Sauerstoff nachliefert. Die Zellatmung der Algen verbraucht ihn weiter.\n- **Rolle der Kontrolle:** Du hast sauber getrennt, dass die konstante Kontrolle Temperatur, Gasaustausch mit der Luft und Zufluss als Ursachen ausschließt.\n- **Fließzeit:** Du hast 480 m ÷ 120 m/h = 4 h und 0,3 mg/L je h × 4 h = 1,2 mg/L gerechnet. Mit 8,7 − 1,2 = 7,5 mg/L stimmt das genau mit der Beobachtung überein.\n- **Doppelte Geschwindigkeit:** Du hast 2 h Fließzeit und 0,6 mg/L Verbrauch berechnet. Der Auslasswert ist dann 8,1 mg/L, und deine Begründung (halbe Zeit, gleicher Verbrauch je Liter und Stunde) stimmt.\n\nAls Nächstes käme „Lebende Systeme über Systemebenen erschließen“. Dabei geht es um den Weg vom Zucker in der Blattzelle bis zur Kohlenstoffbilanz von Wald und Biosphäre. Ist das für dich in Ordnung, oder möchtest du noch bei diesem Thema bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "788cda1f-8ca3-5241-8d73-50d9952e9da3",
+      "expectedStateVersion": 46,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "788cda1f-8ca3-5241-8d73-50d9952e9da3",
+      "savedMastery": 1,
+      "stateVersion": 47,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4d1b2991-9279-591f-a0b1-0ff184ffd8e5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4d1b2991-9279-591f-a0b1-0ff184ffd8e5",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.2,
+    "learner": 8.6
+   }
+  },
+  {
+   "index": 100,
+   "conversation": 23,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dein Fortschritt ist gespeichert. Heute hast du zwei Klausuraufgaben bestanden und ein weiteres Lernziel gemeistert. Wenn du weitermachen möchtest, starte einfach auf skillpilot.com wieder mit „Lernen starten“. Bis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4d1b2991-9279-591f-a0b1-0ff184ffd8e5",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.6
+   }
+  },
+  {
+   "index": 101,
+   "conversation": 24,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Lebende Systeme über Systemebenen erschließen\n\nWir machen mit diesem Ziel weiter. Es geht darum, vom Molekül über Zelle und Pflanze bis zur Wiese oder zum Wald zu denken, und zwar qualitativ und mit Rechnung.\n\nHier ist deine Aufgabe, „Lücken in der Salzwiese“:\n\nAm Meer wächst ein Gras auf einer Salzwiese. In einem Modell bindet jeder seiner Triebe an einem hellen Tag durch Fotosynthese im Mittel 45 mg Kohlenstoff. Die Pflanze gibt je Trieb einschließlich des zugehörigen Wurzelanteils 15 mg durch Zellatmung zurück. Andere Verluste gibt es an diesem Tag nicht. Auf jedem bewachsenen Quadratmeter stehen 300 Triebe. Von 700 m² sind 70 % bewachsen.\n\n1. Erkläre vom Molekül bis zum Trieb, wie Kohlenstoff in die Pflanze gelangt und warum nur ein Teil hinzukommt.\n2. Berechne den Zuwachs an Kohlenstoff in allen Graspflanzen der Wiese.\n3. Nach einem Sturm ist nur noch die halbe Wiese bewachsen. Wie viele Triebe je bewachsenem Quadratmeter wären bei gleicher Leistung je Trieb für den früheren Tageszuwachs nötig?\n4. Welche zwei Angaben bräuchtest du zusätzlich, um von solchen Pflanzenbilanzen auf die Kohlenstoffbilanz aller Salzwiesen der Biosphäre zu schließen? Begründe.\n\nFang gern mit deiner ersten Idee an. Wenn dir etwas unklar ist, erkläre ich es dir mit einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 47,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4d1b2991-9279-591f-a0b1-0ff184ffd8e5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "85441f5a-aa66-55dd-bca4-a1c4cb0a745f"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "foreign",
+     "name": "[opaque:255054f0fedbd878]",
+     "input": {
+      "goalId": "4d1b2991-9279-591f-a0b1-0ff184ffd8e5",
+      "expectedStateVersion": "47"
+     },
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "4d1b2991-9279-591f-a0b1-0ff184ffd8e5",
+      "expectedStateVersion": 47
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4d1b2991-9279-591f-a0b1-0ff184ffd8e5",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.1
+   }
+  },
+  {
+   "index": 102,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee: CO₂ kommt durch die Spaltöffnungen ins Blatt und wird in der Fotosynthese im Calvin-Zyklus zu Zucker gebunden, aber die Zellatmung gibt davon wieder CO₂ ab, also bleiben je Trieb nur 45 − 15 = 30 mg Kohlenstoff übrig. Für die Wiese würde ich dann 30 mg mit der Zahl der Triebe auf den bewachsenen 490 m² multiplizieren.",
+   "coach": [
+    "Das ist ein guter Start, und deine Teile 1 und 2 sind schon fast fertig.\n\n**Was stimmt:**\n- Der Weg stimmt: CO₂ kommt durch die Spaltöffnungen ins Blatt. Im Calvin-Zyklus wird der Kohlenstoff in Zucker eingebaut. Die Zellatmung gibt einen Teil als CO₂ wieder ab.\n- Der Zuwachs je Trieb ist 45 − 15 = 30 mg.\n- Die bewachsene Fläche ist richtig: 70 % von 700 m² sind 490 m².\n\n**Was noch fehlt:**\n- Zu Teil 1: Du hast Aufbau und Abbau genannt. Es fehlt, wohin der Kohlenstoff nach dem Einbau geht. Das gehört zur Erklärung vom Molekül bis zum Trieb. Der Zucker dient als Baustoff und als Betriebsstoff, und aus ihm wird auch das Pflanzengewebe aufgebaut. Der Zuwachs von 30 mg bleibt also in der Pflanze. Vervollständige das gern in einem Satz.\n- Zu Teil 2: Du hast den Ansatz, aber noch keine Zahl. Rechne ihn bitte aus. Gib das Ergebnis in einer sinnvollen Einheit an, zum Beispiel in g.\n\n**Deine nächsten Schritte:**\n1. Berechne den Gesamtzuwachs in der Wiese und gib die Einheit an.\n2. Löse Teil 3 (Sturm): Nur die halbe Wiese ist noch bewachsen, die Leistung je Trieb bleibt gleich. Wie viele Triebe je bewachsenem Quadratmeter braucht man dann für den früheren Tageszuwachs?\n3. Beantworte Teil 4: Welche zwei Angaben bräuchtest du zusätzlich, um auf alle Salzwiesen der Biosphäre zu schließen? Begründe."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4d1b2991-9279-591f-a0b1-0ff184ffd8e5",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.5,
+    "learner": 7.5
+   }
+  },
+  {
+   "index": 103,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil 1 (ergänzt):** CO₂ gelangt durch die Spaltöffnungen ins Blatt, und im Calvin-Zyklus wird der Kohlenstoff in Zucker eingebaut. Dieser Zucker ist Baustoff (z. B. für Zellwände aus Cellulose, Stärke, Wurzel und Blatt) und Betriebsstoff für die Zellatmung. Die Atmung gibt 15 mg als CO₂ wieder ab. Die übrigen 30 mg bleiben im Pflanzengewebe gebunden, deshalb kommt nur ein Teil hinzu.\n\n**Teil 2:**\n- Bewachsene Fläche: 0,7 · 700 m² = 490 m²\n- Triebe: 490 m² · 300 Triebe/m² = 147 000 Triebe\n- Zuwachs: 147 000 · 30 mg = 4 410 000 mg = 4410 g ≈ 4,4 kg Kohlenstoff pro Tag\n- Kontrolle: 147 000 · 30 mg sind etwa 150 000 · 30 mg = 4,5 Mio. mg, das passt.\n\n**Teil 3:**\nIch verstehe „die halbe Wiese\" als 50 % von 700 m², also 350 m² bewachsen. Der frühere Tageszuwachs war 4 410 000 mg, und die Leistung je Trieb bleibt bei 30 mg.\n- Nötige Triebe: 147 000 Triebe (wie vorher)\n- Triebe je m²: 147 000 : 350 m² = 420 Triebe/m²\n- Kontrolle: 350 · 420 = 147 000. Das stimmt, und es sind 40 % mehr als die früheren 300 Triebe/m².\n- Falls gemeint wäre, dass nur die Hälfte der 490 m² (also 245 m²) bewachsen ist, wären es 147 000 : 245 = 600 Triebe/m².\n\n**Teil 4:**\n1. Die Gesamtfläche (bewachsen) aller Salzwiesen der Biosphäre. Mein Modell gilt nur für 700 m², und ich muss wissen, mit wie vielen bewachsenen Quadratmetern ich hochrechnen muss.\n2. Die zeitliche Angabe, also wie viele Tage mit welcher Leistung es im Jahr gibt (helle und trübe Tage, Jahreszeiten). Die 45 mg gelten nur für einen hellen Tag. Nachts und im Winter ist die Fotosynthese geringer, die Atmung läuft aber weiter. Ohne Mittelwert über das Jahr wäre die Bilanz zu hoch.\n\nEine weitere Schwierigkeit ist, dass Triebdichte und Bewuchs je nach Standort schwanken. Das müsste ich mitteln.",
+   "coach": [
+    "Das Lernziel „Lebende Systeme über Systemebenen erschließen“ ist gemeistert und gespeichert.\n\n**Was du gezeigt hast:**\n- **Erklärung:** Du bist den Weg von den Spaltöffnungen über den Calvin-Zyklus zum Zucker gegangen. Du hast auch erklärt, warum nur ein Teil hinzukommt: Zucker dient als Bau- und Betriebsstoff, und die Atmung gibt 15 mg zurück.\n- **Rechnung:** Du hast 30 mg je Trieb auf 490 m² hochgerechnet und kommst auf etwa 4,4 kg Kohlenstoff pro Tag. Nach dem Sturm hast du 420 Triebe je m² berechnet. Dass du die zweite mögliche Lesart der Aufgabe (600 Triebe je m²) mitgerechnet hast, war sauber.\n- **Übertragung auf die Biosphäre:** Du hast die bewachsene Gesamtfläche und die zeitliche Mittelung genannt und begründet. Das ist der Schritt von der Wiese zur Biosphäre.\n\nAls Nächstes steht „Prozesse in Systemen und Umwelt erläutern“ an. Dabei verfolgst du, was aus dem Kohlenstoff eines abgestorbenen Blatts oder Algenstücks wird. Wollen wir damit weitermachen, oder möchtest du vorher noch etwas zur Salzwiese fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "4d1b2991-9279-591f-a0b1-0ff184ffd8e5",
+      "expectedStateVersion": 47,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "4d1b2991-9279-591f-a0b1-0ff184ffd8e5",
+      "savedMastery": 1,
+      "stateVersion": 48,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4edb6169-1202-5651-b23f-dcb6eddb58ba",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4edb6169-1202-5651-b23f-dcb6eddb58ba",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.1,
+    "learner": 13
+   }
+  },
+  {
+   "index": 104,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Prozesse in Systemen und Umwelt erläutern\n\nStell dir vor, im Herbst fällt ein Blatt auf den Waldboden. Im Meer reißt ein Stück von einer Braunalge ab. Beide haben im Licht Kohlenstoff aufgenommen. Was wird daraus? Das untersuchen wir jetzt.\n\nHier ist deine Aufgabe, „Ein Stück Seegras im Schlick“:\n\nIn einem Gedankenexperiment verfolgst du ein markiertes Kohlenstoffatom. Es steckt zunächst in einem abgestorbenen Seegrasblatt. Ein Flohkrebs frisst das Blattstück. Du findest das Atom später im Kot, dann in einer Bakterienzelle und schließlich im Zucker eines lebenden Seegrasblatts. Das Wasser enthält Sauerstoff.\n\n1. Erkläre einen möglichen Weg des Atoms durch diese Stationen. Nenne auch die Form, in der es von der Bakterienzelle zum lebenden Blatt gelangen kann.\n2. Was könnte sich am zeitlichen Ablauf ändern, wenn eine Strömung den Kot vor dem Abbau in eine dunkle Rinne spült? Dort leben ebenfalls Bakterien, aber kein Seegras. Das Wasser der Rinne mischt sich selten mit dem Wasser der Wiese.\n3. Wandert die Energie, die das neue Blatt zur Zuckerbildung nutzt, auf demselben Weg dorthin? Begründe.\n\nFang gern mit deiner ersten Idee an. Wenn du Hilfe brauchst, erkläre ich es dir mit einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "4edb6169-1202-5651-b23f-dcb6eddb58ba",
+      "expectedStateVersion": 48
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4edb6169-1202-5651-b23f-dcb6eddb58ba",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.4,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 105,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee: Der Flohkrebs verdaut das Blattstück teilweise, der Kohlenstoff landet im Kot, und die Bakterien bauen den Kot mit dem Sauerstoff im Wasser ab. Sie atmen dabei CO₂ aus, das gelöst im Wasser (als CO₂ oder Hydrogencarbonat) zum lebenden Seegras gelangt und dort in der Fotosynthese in Zucker eingebaut wird.",
+   "coach": [
+    "Das ist ein guter Anfang und schon fast die ganze Antwort auf Teil 1.\n\n**Was stimmt:**\n- Der Weg Blatt → Flohkrebs → Kot → Bakterien passt.\n- Die Bakterien bauen den Kot mit Sauerstoff ab. Dabei entsteht über die Zellatmung CO₂.\n- Das CO₂ liegt gelöst im Wasser vor, als CO₂ oder Hydrogencarbonat. Das Seegras nimmt es auf und baut den Kohlenstoff in der Fotosynthese in Zucker ein.\n\n**Was noch fehlt:**\n- Teil 1: Du hast noch nicht gesagt, wie der Kohlenstoff in die Bakterienzelle kommt. Die Bakterien bauen ja nicht nur ab, sie wachsen auch. Ein Teil des Kohlenstoffs steckt danach in ihrer Zelle. Ergänze gern in einem Satz, wie das Atom dort hineingelangt und wann es die Zelle als CO₂ verlässt.\n- Teil 2: Was ändert sich am zeitlichen Ablauf, wenn die Strömung den Kot in die dunkle Rinne spült? Beachte dabei, dass dort kein Seegras wächst und sich das Wasser selten mit dem der Wiese mischt.\n- Teil 3: Wandert die Energie für die Zuckerbildung im neuen Blatt auf demselben Weg wie das Kohlenstoffatom? Begründe das."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4edb6169-1202-5651-b23f-dcb6eddb58ba",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.2,
+    "learner": 4.4
+   }
+  },
+  {
+   "index": 106,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil 1 (ergänzt):** Die Bakterien nehmen den organischen Kohlenstoff aus dem Kot als gelöste Stoffe auf. Dazu geben sie Enzyme nach außen ab, die große Moleküle spalten, und nehmen die kleinen Bausteine (z. B. Zucker, Aminosäuren) auf. Ein Teil davon wird in der Zelle zu Zellbestandteilen aufgebaut, und so steckt das Atom dann in der Bakterienzelle. Verlässt es die Zelle, dann als CO₂ aus der Zellatmung. Entweder wird die Bakterienzelle selbst abgebaut oder das Atom wird direkt veratmet. Das CO₂ löst sich im Wasser (als CO₂ oder Hydrogencarbonat) und gelangt zum Seegras.\n\n**Teil 2:** Ich vermute, dass es länger dauert. In der Rinne bauen die Bakterien den Kot zwar auch ab, und das CO₂ entsteht dort. Aber es gibt kein Seegras, das es aufnimmt, und das Wasser mischt sich selten mit dem der Wiese. Das CO₂ bleibt also in der Rinne und kommt nur sehr langsam zum Seegras. Der Weg bis zum Zucker im lebenden Blatt wird dadurch verzögert. Außerdem könnte im dunklen, mit der Zeit sauerstoffarmen Wasser der Abbau langsamer sein, sodass das Atom noch länger gebunden bleibt.\n\n**Teil 3:** Nein, die Energie geht nicht den gleichen Weg. Das Kohlenstoffatom wandert im Kreislauf: Blatt, Flohkrebs, Kot, Bakterie, CO₂, neues Blatt. Die Energie für die Zuckerbildung im neuen Blatt kommt aber aus dem Licht. Das Blatt nimmt sie mit dem Chlorophyll auf und wandelt sie in der Lichtreaktion in chemische Energie (ATP und NADPH) um. Die chemische Energie aus dem alten Blatt wird dagegen von Flohkrebs und Bakterien in der Atmung genutzt, und der größte Teil geht dabei als Wärme verloren. Das CO₂ enthält keine nutzbare chemische Energie mehr. Deshalb ist es ein Stoffkreislauf, aber die Energie fließt durch das System hindurch, von der Sonne zur Wärme, und nicht im Kreis.",
+   "coach": [
+    "Das Lernziel „Prozesse in Systemen und Umwelt erläutern“ ist gemeistert und gespeichert.\n\n**Was du gezeigt hast:**\n- **Stoffweg:** Du hast den Weg des Kohlenstoffatoms vollständig erklärt. Das Blatt wird vom Flohkrebs gefressen und landet als Kot bei den Bakterien. Diese bauen es mit Enzymen ab und nehmen die Bausteine auf. Dann gelangt der Kohlenstoff über die Zellatmung als gelöstes CO₂ oder Hydrogencarbonat zum Seegras und wird dort in Zucker eingebaut.\n- **Zeitlicher Ablauf:** Du hast begründet, warum es in der dunklen Rinne länger dauert. Dort fehlt das Seegras, das das CO₂ aufnimmt, und das Wasser mischt sich selten mit dem der Wiese.\n- **Energie:** Du hast den Stoffkreislauf vom Energiefluss getrennt. Die Energie kommt aus dem Licht und geht bei der Atmung großteils als Wärme verloren.\n\nAls Nächstes steht die Prüfung „Zwei Schwärme im offenen Meer“ an. Das ist eine schriftliche Aufgabe mit mehreren Teilen. Du bearbeitest sie allein und gibst sie einmal ab. Währenddessen gibt es keine Hinweise. Ist das für dich in Ordnung, oder möchtest du vorher noch etwas zum Thema fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "4edb6169-1202-5651-b23f-dcb6eddb58ba",
+      "expectedStateVersion": 48,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "4edb6169-1202-5651-b23f-dcb6eddb58ba",
+      "savedMastery": 1,
+      "stateVersion": 49,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "012dd7fd-eaee-543d-98ee-c90e4a02610d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "012dd7fd-eaee-543d-98ee-c90e4a02610d",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.6,
+    "learner": 7.2
+   }
+  },
+  {
+   "index": 107,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Zwei Schwärme im offenen Meer\n\nDas ist eine schriftliche Prüfung mit maximal **12 Punkten**. Bearbeite alle Teile allein und gib sie einmal komplett ab. Vorher kann ich nichts prüfen oder erklären. Die Aufgabe ist rein textbasiert, du kannst schriftlich oder gesprochen antworten.\n\n---\n\nSalpen sind durchsichtige Meerestiere. Sie filtern einzellige Kieselalgen aus dem Wasser. Manche Salpen fressen nachts nahe der Oberfläche und schwimmen morgens in die Tiefe. Unverdaute Reste sinken als Kotballen ab. Alle Daten sind erfundene Beispiele.\n\n**A · Auf den Spuren einer Mahlzeit.**\nZu Beginn tragen nur die Zucker der Kieselalgen eine Markierung an ihren Kohlenstoffatomen. Später geben die Salpen selbst in der Tiefe markiertes CO₂ ins Wasser ab.\n\n1. Erkläre den Weg vom gelösten CO₂ vor der Zuckerbildung bis zu diesem Befund. Woher stammt die Energie für den Aufbau des Zuckers?\n\nEin Team zählt an einem Tag die Kotballen, die eine bestimmte Tiefe passieren. Die Mittelwerte gelten jeweils für die ganze Fläche.\n\n| Schwarm | Fläche | Ballen je m² | Kohlenstoff je Ballen in dieser Tiefe |\n| --- | --- | --- | --- |\n| West | 35 km² | 150 | 16 µg |\n| Ost | 56 km² | 225 | 8 µg |\n\n2. Berechne, wie viel Kohlenstoff die Ballen der beiden Schwärme an diesem Tag in die Tiefe tragen.\n3. Wie ändert sich die Rangfolge vom einzelnen Ballen über den Quadratmeter bis zum ganzen Schwarm? Was zeigt dieser Vergleich darüber, ob der Wert eines einzelnen Ballens für eine weltweite Schätzung des Transports durch Salpenballen genügt? Nenne eine Angabe, die für diese Schätzung fehlt.\n\nEine Million Mikrogramm ergeben ein Gramm, eine Million Quadratmeter einen Quadratkilometer.\n\n4. Im Modell sinkt jeder Ballen des westlichen Schwarms vom Ausscheiden bis zur Messung 720 m. Anfangs enthält er 20 µg Kohlenstoff. Er verliert Kohlenstoff nur durch biologischen Abbau. In ihm bleibt zu jedem Zeitpunkt derselbe Anteil des ursprünglichen Kohlenstoffs wie in den Vergleichsproben. Diese enthalten nach 12 h noch 94 %, nach 36 h noch 80 % und nach 60 h noch 68 % der Ausgangsmenge. Der Anteil sinkt dabei ohne Pause. Welche mittlere Sinkgeschwindigkeit passt zum Westwert? Begründe auch, weshalb die längste der drei Zeiten ausscheidet.\n\n**B · Ein Fund im Tiefenwasser.**\nIn einem anderen Gebiet tragen anfangs nur die Ballen im Tiefenwasser markierten Kohlenstoff. Kurz nach dem Absinken ist ein Teil der Markierung in gelöstem CO₂ nachweisbar.\n\n5. Ein Schülerbericht sagt: „Die Ballen haben Kohlenstoff an das Wasser abgegeben. Dieser Kohlenstoff gelangt in derselben Woche auch zurück in die Luft.“ Prüfe beide Sätze.\n6. Welche Angabe zum Wasser würde helfen, die Dauer der Speicherung abzuschätzen?\n\n---\n\nGib deine Lösung ab, wenn du fertig bist. Wenn du nicht weiterkommst, kannst du auch abgeben, was du hast. Dann wird es so bewertet, wie es ist."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "012dd7fd-eaee-543d-98ee-c90e4a02610d",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 108,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil A**\n\n**1. Weg des CO₂ und Energiequelle**\n- Gelöstes CO₂ (oder Hydrogencarbonat) wird von der Kieselalge aufgenommen und im Calvin-Zyklus in Zucker eingebaut. Dabei werden die Kohlenstoffatome markiert.\n- Die Salpe filtert die Alge und verdaut sie. Der markierte Zucker oder seine Bausteine gelangen in ihre Zellen.\n- Dort wird ein Teil in der Zellatmung (Mitochondrien) zu CO₂ abgebaut. Weil die Salpe morgens in die Tiefe schwimmt, gibt sie das markierte CO₂ dort ins Wasser ab. Der Rest geht in Körpersubstanz oder in den Kot.\n- Die Energie für den Zuckeraufbau stammt aus dem Licht. Das Chlorophyll fängt es ein, und die Lichtreaktion bildet ATP und NADPH. Beide treiben den Calvin-Zyklus an.\n\n**2. Kohlenstoff in die Tiefe**\n- West: 35 km² = 35 · 10⁶ m². Ballen: 35 · 10⁶ · 150 = 5,25 · 10⁹. Kohlenstoff: 5,25 · 10⁹ · 16 µg = 84 · 10⁹ µg = 84 000 g = **84 kg**.\n- Ost: 56 · 10⁶ m² · 225 = 12,6 · 10⁹ Ballen. Kohlenstoff: 12,6 · 10⁹ · 8 µg = 100,8 · 10⁹ µg = 100 800 g = **100,8 kg**.\n- Zusammen sind es 184,8 kg Kohlenstoff pro Tag.\n- Kontrolle: 150 · 35 ≈ 5 250 und 225 · 56 = 12 600. Die Zehnerpotenzen stimmen.\n\n**3. Rangfolge und Aussagekraft**\n- Je Ballen liegt West vorn (16 µg gegenüber 8 µg).\n- Je m² liegt West ebenfalls vorn: 150 · 16 = 2 400 µg gegenüber 225 · 8 = 1 800 µg.\n- Für den ganzen Schwarm liegt Ost vorn (100,8 kg gegenüber 84 kg). Die Rangfolge kehrt sich um, weil Ost mehr Fläche und mehr Ballen je m² hat.\n- Der Wert eines einzelnen Ballens genügt also nicht für eine weltweite Schätzung. Man braucht auch Ballenzahl und Fläche.\n- Eine fehlende Angabe wäre die Gesamtfläche aller Salpenschwärme weltweit. Ebenso fehlt, an wie vielen Tagen im Jahr sie auftreten.\n\n**4. Sinkgeschwindigkeit**\n- Der Ballen hat in der Messtiefe 16 µg von ursprünglich 20 µg. Das sind 16/20 = 80 %.\n- 80 % passen zur Vergleichsprobe nach 36 h.\n- Geschwindigkeit: 720 m : 36 h = **20 m/h**, das sind etwa 480 m pro Tag.\n- Die 60 h scheiden aus. Der Anteil sinkt ohne Pause, daher ist 80 % nur einmal erreicht, nämlich nach 36 h. Nach 60 h wären nur noch 68 % übrig, also 13,6 µg, und nicht die gemessenen 16 µg. Nach 12 h wären es 94 %, also 18,8 µg, was ebenfalls nicht passt.\n\n**Teil B**\n\n**5. Schülerbericht**\n- Satz 1 ist plausibel und passt zum Befund. Die Ballen geben Kohlenstoff ans Wasser ab, vor allem als CO₂ aus der Atmung der Bakterien und Tiere im Ballen. Ein Teil davon ist als gelöstes CO₂ nachweisbar.\n- Satz 2 ist sehr unwahrscheinlich. Gasaustausch mit der Luft gibt es nur an der Oberfläche. Das Tiefenwasser mischt sich aber erst nach sehr langer Zeit (Jahrzehnte bis Jahrhunderte) mit dem Oberflächenwasser. In einer Woche gelangt der Kohlenstoff also nicht zurück in die Luft.\n\n**6. Hilfreiche Angabe zum Wasser**\nHilfreich wäre das Alter des Tiefenwassers, also wie lange es braucht, bis es durch Strömung und Umwälzung wieder an die Oberfläche kommt. Diese Verweilzeit gibt ungefähr an, wie lange der Kohlenstoff gespeichert bleibt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung „Zwei Schwärme im offenen Meer“ mit **12 von 12 Punkten** bestanden. In meiner Bewertung ist das Ziel gemeistert, und es ist gespeichert.\n\n**Bewertung nach Kriterien:**\n- **A1, Weg des Kohlenstoffs (3/3):** Du hast den Weg vollständig erklärt. Die Kieselalge baut das CO₂ in Zucker ein, die Salpe frisst und verdaut die Alge, und in der Tiefe entsteht über die Zellatmung markiertes CO₂. Als Energiequelle hast du das Licht genannt.\n- **A2, Rangvergleich (3/3):** Deine Zahlen stimmen: West 84 kg, Ost 100,8 kg. Die Rangfolge kehrt sich um. West liegt je Ballen und je m² vorn, Ost beim ganzen Schwarm, weil die Fläche den Ausschlag gibt. Du hast daraus gefolgert, dass ein einzelner Ballen für eine weltweite Schätzung nicht reicht, und eine fehlende Angabe genannt.\n- **A3, Sinkgeschwindigkeit (3/3):** 16 von 20 µg sind 80 %, das passt zu 36 h und ergibt 20 m/h. Die 60 h hast du mit 13,6 µg gegen den gemessenen Wert ausgeschlossen.\n- **B, Schülerbericht (3/3):** Du hast beide Sätze getrennt geprüft. Satz 1 stützt der Befund. Satz 2 folgt nicht daraus, weil das Tiefenwasser erst sehr spät wieder mit der Oberfläche Kontakt hat. Als hilfreiche Angabe hast du die Verweilzeit des Tiefenwassers genannt.\n\n**Vergleich mit der Musterlösung:** Du hast alle Teile gelöst. Ein Hinweis zur Musterlösung: Die Salpe kann die Markierung auch ohne sinkende Ballen in die Tiefe tragen. Sie schwimmt selbst ab und veratmet dort die markierte Nahrung.\n\nAls Nächstes steht „Biodiversität begründen und nachhaltig einordnen“ an. Dabei geht es um die drei Ebenen der Vielfalt, ihre Entstehung und die Frage, wie man sie bei der Nutzung erhält. Ist das okay, oder möchtest du vorher noch etwas zur Prüfung besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "012dd7fd-eaee-543d-98ee-c90e4a02610d",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "012dd7fd-eaee-543d-98ee-c90e4a02610d",
+      "expectedStateVersion": 49,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "012dd7fd-eaee-543d-98ee-c90e4a02610d",
+      "savedMastery": 1,
+      "stateVersion": 50,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "85441f5a-aa66-55dd-bca4-a1c4cb0a745f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "85441f5a-aa66-55dd-bca4-a1c4cb0a745f",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.6,
+    "learner": 21.1
+   }
+  }
+ ]
+}

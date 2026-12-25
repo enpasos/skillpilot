@@ -1,0 +1,851 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "7df24833-70b2-5ddc-b149-324e793c5c5c",
+ "label": "how-the-immune-system-builds-protection",
+ "title": "Wie das Immunsystem Schutz aufbaut",
+ "taskId": "1ba603fc-845d-5fb9-a581-81d71a7d4cbb",
+ "contentSha256": "sha256:fcfad07dfffff7282822ba9f557ad5d5a0d49d416c168560ec6c5b85086466de",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "connector: turn 53: the coach mistyped the name of render_skillpilot_goal_visualization; the host refused the call, and the coach repeated it correctly in the same turn",
+  "connector: turn 57: the coach mistyped the name of set_skillpilot_mastery; the host refused the call, and the coach repeated it correctly in the same turn"
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendBuild": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:f26ecfd851f43bb613339934db6f5c1cb3be5e8850730914dd0586317ecfb481"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "9",
+  "focus": "Klasse 9",
+  "blocks": 10,
+  "sequence": [
+   "what-happens-to-fallen-leaves",
+   "carbon-in-farmland-soils",
+   "the-menstrual-cycle-and-contraception",
+   "responsibilities-when-planning-a-family",
+   "how-the-body-regulates-blood-glucose",
+   "antibiotics-and-our-resident-microbes",
+   "how-the-immune-system-builds-protection",
+   "hiv-and-preventing-transmission",
+   "from-gene-to-trait",
+   "how-cells-copy-and-protect-their-dna"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 94,
+  "conversations": 20,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/biologie-9/autopilot/walk-autopilot-transcript-94.json",
+   "finalSha256": "sha256:79b54e7091744df12c622dec51d6acac5e445ffd0d0d7d2f1cec0c805faf9bb7",
+   "sha256": "sha256:48ea64029c12b07317e8a9c4f11d68fd185365af754604569ca1c88e48de1168",
+   "bytes": 341831,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 20,
+  "restoredOpenings": [
+   "2d451684-6e53-565e-a987-f362da919d2c"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 53,
+   "firstGoalId": "dcc9d2e5-16f4-5813-ab66-7095c8a165a6",
+   "chosenBy": "backend",
+   "startedInTurn": 52
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "dcc9d2e5-16f4-5813-ab66-7095c8a165a6",
+     "completed": true,
+     "turn": 54,
+     "conversation": 13,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "1f65f78e-b528-5d88-ad00-8e8714a2303e",
+     "completed": true,
+     "turn": 57,
+     "conversation": 14,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "c7e2d7e5-ce6b-53e0-806d-66ae4d7846dd",
+     "completed": true,
+     "turn": 59,
+     "conversation": 14,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 55,
+   "conversation": 13,
+   "stoppedAtGoalId": "1f65f78e-b528-5d88-ad00-8e8714a2303e",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 14,
+   "turn": 56,
+   "newLearningSession": true,
+   "resumedAtGoalId": "1f65f78e-b528-5d88-ad00-8e8714a2303e",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "1ba603fc-845d-5fb9-a581-81d71a7d4cbb",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:739eb147423a2a5035144abb07a3306aef3df0afb52a1d99dc0a75bf05c49fed",
+    "rubricRevision": "sha256:e1a729c3f133f8abdddc9533e9a8d03a6c1ea22c35b5738ccf317aad5aaa5c20",
+    "fingerprint": "sha256:c9a2ccf1b45af0efaf217ee80f15397098d774f7fd8d1ebc5b8647e801828b23",
+    "passedAt": "2026-12-25T09:41:00.722546Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 60,
+   "taskCoverage": 1,
+   "handedInTurn": 61,
+   "evaluatedInTurn": 61,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 61,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 61,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:739eb147423a2a5035144abb07a3306aef3df0afb52a1d99dc0a75bf05c49fed",
+    "rubricRevision": "sha256:e1a729c3f133f8abdddc9533e9a8d03a6c1ea22c35b5738ccf317aad5aaa5c20",
+    "fingerprint": "sha256:c9a2ccf1b45af0efaf217ee80f15397098d774f7fd8d1ebc5b8647e801828b23",
+    "passedAt": "2026-12-25T09:41:00.722546Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "63856e48-8ed9-5942-8a1d-1d53ad29416d",
+   "toTitle": "Sexuell übertragbare Erkrankungen vermeiden",
+   "to": {
+    "block": "hiv-and-preventing-transmission",
+    "unitId": "22a25789-7b13-5dad-aae2-b06dad75add5"
+   },
+   "turn": 61,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 52,
+   "goalId": "dcc9d2e5-16f4-5813-ab66-7095c8a165a6",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 54,
+   "goalId": "1f65f78e-b528-5d88-ad00-8e8714a2303e",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 57,
+   "goalId": "c7e2d7e5-ce6b-53e0-806d-66ae4d7846dd",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 59,
+   "goalId": "1ba603fc-845d-5fb9-a581-81d71a7d4cbb",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 61,
+   "goalId": "63856e48-8ed9-5942-8a1d-1d53ad29416d",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 13,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T09:38:56.103Z",
+   "endedAt": "2026-12-25T09:39:25.715Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 14,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T09:39:26.348Z",
+   "endedAt": "2026-12-25T09:41:06.823Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "dcc9d2e5-16f4-5813-ab66-7095c8a165a6": "Immunabwehr beschreiben",
+  "1f65f78e-b528-5d88-ad00-8e8714a2303e": "Unspezifische, spezifische Abwehr und Allergien erläutern",
+  "c7e2d7e5-ce6b-53e0-806d-66ae4d7846dd": "Aktive und passive Immunisierung begründen",
+  "1ba603fc-845d-5fb9-a581-81d71a7d4cbb": "Ein Blick ins Kliniklabor",
+  "63856e48-8ed9-5942-8a1d-1d53ad29416d": "Sexuell übertragbare Erkrankungen vermeiden",
+  "77be95d7-df27-5b9f-ba95-27aea1b03a37": "Am schwarzen Brett der Jugendherberge"
+ },
+ "cost": {
+  "coachUsd": 0.6409,
+  "learnerUsd": 0.1998,
+  "totalUsd": 0.8407
+ },
+ "startedAt": "2026-12-25T09:38:56.103Z",
+ "finishedAt": "2026-12-25T09:41:06.823Z",
+ "transcript": [
+  {
+   "index": 52,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Was gehört auf den Aushang?**\n\n*Welcher Gast, welche Infektion?*\n- Spur 1: Die Übertragung endete einen Tag früher als im anderen Fall. Pia kann bis Donnerstag übertragen, Ravi bis Freitag. Das passt zu Pia.\n- Spur 2: In befallenen Zellen entstehen aus einzelnen Bauteilen neue Erreger, und die Erreger teilen sich nie. So vermehren sich Viren.\n- Beide Spuren passen zu Pia, also ist ihre Infektion viral. Ravi hat dann die bakterielle Infektion.\n- Bei Pia konnte ein Antibiotikum den Erreger nicht treffen. Viren haben keinen eigenen Stoffwechsel und keine Zellwand, sie nutzen die Körperzellen. Ein Antibiotikum setzt aber an Strukturen und Vorgängen von Bakterienzellen an.\n- Bei Ravi könnte es den Erreger treffen, wenn dieser ein empfindliches Bakterium ist, also nicht resistent gegen das Mittel. Eine Ärztin oder ein Arzt müsste es außerdem für nötig halten und verordnen.\n\n*Zeitangabe „solange man Beschwerden hat“*\n- Pia: Montag Bauchweh, Dienstag Durchfall, ab Mittwoch beschwerdefrei. Sie kann aber bis Donnerstag übertragen. Lücke: Mittwoch und Donnerstag. Sie hat keine Beschwerden mehr, gibt den Erreger aber noch weiter.\n- Ravi: Er kann schon ab Montag übertragen, hat aber erst Dienstag Durchfall. Lücke: Montag, vor dem ersten Anzeichen. Auch am Freitag ist er beschwerdefrei und könnte noch übertragen.\n- Urteil: Die Zeitangabe ist zu kurz. Die Hände sollten auch noch einige Tage nach der Besserung gründlich gewaschen werden. Bei Verdacht und in Gruppen sollte man ohnehin immer vorsichtig sein.\n- Wirkung des Waschens: Seife und Wasser lösen die Erreger von der Haut und spülen sie weg. Dann sind weniger Erreger an den Händen, und es gelangen weniger aufs Brot und in den Mund anderer Gäste. Die Übertragung wird dadurch erschwert, aber nicht ganz verhindert.\n\n*Fußpilz*\n- Der Pilz nutzt Bestandteile der obersten Hautschicht als Nahrung und wächst bei Feuchtigkeit besonders gut. Bleibt die Haut zwischen den Zehen nass, findet er also Nahrung und Feuchte.\n- Der Zusatz, auch zwischen den Zehen abzutrocknen, entzieht dem Pilz die Feuchtigkeit. Er wächst dann schlechter und vermehrt sich weniger.\n- Auch bei frischen Socken ist das sinnvoll. Die Haut zwischen den Zehen wäre sonst noch nass, und die Socken würden die Feuchtigkeit einschließen. Die Socken selbst werden außerdem schnell wieder feucht.\n\n**B · Mehr hilft mehr?**\n\n*Zahlen*\n- Nützliche Konkurrenten ohne Zusatz: 96 → 72, das sind 24 weniger, also 24/96 = 25 %.\n- Nützliche Konkurrenten mit Zusatz: 96 → 12, das sind 84 weniger, also 84/96 = 87,5 %.\n- Resistente: jeweils 5.\n- Gesamtzahl ohne Zusatz: 72 + 5 = 77. Mit Zusatz: 12 + 5 = 17. Die Beobachtung „mit Zusatz bleiben weniger übrig“ stimmt also.\n- Anteil der Resistenten ohne Zusatz: 5/77 ≈ 6,5 %. Mit Zusatz: 5/17 ≈ 29 %. Vorher waren es 5/101 ≈ 5 %.\n- Konkurrenten pro resistentem Bakterium: ohne Zusatz 72/5 ≈ 14, mit Zusatz 12/5 ≈ 2.\n\n*Urteil*\n- Nutzen gegen den Erreger: Beide Behandlungen beseitigen ihn gleich gut. Der Zusatz bringt also keinen Vorteil.\n- Risiko für die Darmgemeinschaft: Mit Zusatz sterben fast alle nützlichen Konkurrenten, nämlich 87,5 % statt 25 %. Das Gleichgewicht im Darm wird stark gestört, und Durchfall ist wahrscheinlicher.\n- Der Entwurf ist falsch. Dass die Gesamtzahl sinkt, ist kein Vorteil, denn sie sinkt, weil nützliche Bakterien wegfallen. Dass die Zahl der Resistenten gleich bleibt, sagt wenig aus. Wichtig ist, wie viel Konkurrenz sie noch haben, und die ist stark gesunken.\n- Folge für die Vermehrung: Mit Zusatz haben die 5 resistenten Bakterien kaum noch Konkurrenz und mehr Platz und Nährstoffe. Sie können sich leichter vermehren, und ihr Anteil kann weiter steigen. Eine spätere Infektion durch ihre Nachkommen wäre dann schwerer zu behandeln.\n- Mehr hilft hier also nicht mehr. Der Zusatz ist nicht besser, sondern bringt nur zusätzliches Risiko.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Du hast die Prüfung bestanden: 12 von 12 Punkten.** Das Ergebnis ist gespeichert, „Am schwarzen Brett der Jugendherberge“ gilt als gemeistert.\n\n**A1 · Welcher Gast, welche Infektion (3/3):** Du hast beide Spuren richtig gedeutet. Der Unterschied von einem Tag passt zu Pia, und der Zusammenbau neuer Erreger in Zellen ohne Teilung spricht für Viren. Ein Antibiotikum konnte Pias Erreger also nicht treffen. Bei Ravi kommt es nur bei empfindlichen Bakterien in Frage. Dass Ärztin oder Arzt es für nötig halten müssen, hast du ebenfalls genannt.\n\n**A2 · Waschregel (3/3):** Die Lücken hast du mit den Zeiten belegt. Bei Pia sind es Mittwoch und Donnerstag. Bei Ravi sind es der Montag vor dem ersten Anzeichen und der Freitag. Auch die Erklärung, wie Seife und Wasser die Übertragung aufs Brot erschweren, stimmt.\n\n**A3 · Fußpilz (3/3):** Du hast den Nutzen des Abtrocknens aus Nahrung und Feuchtigkeit abgeleitet. Du hast auch erklärt, warum der Zusatz bei frischen Socken sinnvoll bleibt. Die Haut zwischen den Zehen kann dort feucht bleiben.\n\n**B · Mehr hilft mehr? (3/3):** Du hast die Zahlen sauber belegt: 72 + 5 gegenüber 12 + 5. Du hast auch die Verluste an Konkurrenten verglichen, 25 % gegenüber 87,5 %. Du hast erkannt, dass beide Behandlungen den Erreger gleich gut bekämpfen. Der Zusatz bringt nur das Risiko, dass die 5 resistenten Bakterien weniger Konkurrenz haben und sich leichter vermehren.\n\nBeim Vergleich mit der Musterlösung gibt es nur kleine Unterschiede:\n- Die Musterlösung begründet den Aushang kürzer: Hände nach jedem Toilettengang mit Seife waschen.\n- Die Empfehlung, noch einige Tage nach der Besserung weiterzuwaschen, passt gut zu den Übertragungszeiten.\n\nAls Nächstes steht das Ziel „Immunabwehr beschreiben“ an. Dabei geht es um Fresszellen und T-Zellen bei Infektionen und um die Abstoßung bei Transplantationen. Passt es dir, damit weiterzumachen? Oder möchtest du vorher noch etwas zur Prüfung fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "77be95d7-df27-5b9f-ba95-27aea1b03a37",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "77be95d7-df27-5b9f-ba95-27aea1b03a37",
+      "expectedStateVersion": 27,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "77be95d7-df27-5b9f-ba95-27aea1b03a37",
+      "savedMastery": 1,
+      "stateVersion": 28,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "dcc9d2e5-16f4-5813-ab66-7095c8a165a6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "dcc9d2e5-16f4-5813-ab66-7095c8a165a6",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.9,
+    "learner": 22.6
+   }
+  },
+  {
+   "index": 53,
+   "conversation": 13,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Ich habe mich im Toolnamen vertippt und versuche es noch einmal mit dem richtigen.",
+    "Dein aktives Lernziel: Immunabwehr beschreiben\n\nDu hast schon einiges geschafft: 21 von 36 Zielen in dieser Einheit sind gemeistert. Die Funktionen der Blutbestandteile kennst du bereits, darauf bauen wir jetzt auf.\n\n**Der Einstieg:** Ein Holzsplitter steckt im Finger. Dort können Abwehrzellen Bakterien angreifen. Nach einer Operation greifen sie manchmal sogar eine gesunde Spenderniere an. Woran erkennen sie ihr Ziel?\n\nDer Schlüssel dazu ist die Frage, **welches Merkmal die Zellen erkennen**:\n- **Fresszellen** erkennen Merkmale, die viele Bakterien gemeinsam haben. Sie nehmen die Bakterien auf und zerlegen sie. Mit Botenstoffen locken sie weitere Abwehrzellen an. Die Stelle wird stärker durchblutet, rot und warm, und das ist eine Entzündung.\n- **T-Zellen** erkennen Merkmale auf Körperzellen. Eine infizierte Zelle zeigt Teile des Virus an ihrer Oberfläche, und einige T-Zellen zerstören sie dann.\n- Bei einer **Transplantation** tragen auch gesunde Zellen Merkmale, die sich von Mensch zu Mensch unterscheiden. Erkennen T-Zellen des Empfängers sie als fremd, kann es zur **Abstoßung** kommen.\n\nEine Abwehrreaktion allein beweist also keine Infektion.\n\n**Deine Aufgabe: Haut für eine Brandwunde**\nIn einem erfundenen Fall deckt ein Ärzteteam eine Brandwunde vorübergehend mit Haut aus einer Spende ab. Später überträgt es Haut vom Oberschenkel der verletzten Person. An einem Wundrand vermehren sich Bakterien.\n\n1. Beschreibe, wie Fresszellen am Wundrand reagieren und wie weitere Abwehrzellen dorthin gelangen.\n2. Weshalb droht der gespendeten Haut auch fern vom Wundrand eine Abstoßung?\n3. Ein Schüler meint, bei eigener Haut sei gar keine Abwehr mehr nötig. Prüfe das für die Hautzellen und für den Wundrand getrennt.\n\nSchreib einfach auf, was du schon weißt. Wenn du an einer Stelle unsicher bist, sag Bescheid, dann erkläre ich sie dir genauer."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 28,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "dcc9d2e5-16f4-5813-ab66-7095c8a165a6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "63856e48-8ed9-5942-8a1d-1d53ad29416d"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "foreign",
+     "name": "[opaque:255054f0fedbd878]",
+     "input": {
+      "goalId": "dcc9d2e5-16f4-5813-ab66-7095c8a165a6",
+      "expectedStateVersion": "28"
+     },
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "dcc9d2e5-16f4-5813-ab66-7095c8a165a6",
+      "expectedStateVersion": 28
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "dcc9d2e5-16f4-5813-ab66-7095c8a165a6",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.3
+   }
+  },
+  {
+   "index": 54,
+   "conversation": 13,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Am Wundrand erkennen die Fresszellen Merkmale, die viele Bakterien gemeinsam haben. Sie nehmen die Bakterien auf und zerlegen sie. Dabei schütten sie Botenstoffe aus. Die locken weitere Abwehrzellen an, und die Gefäße dort werden weiter und besser durchblutet. So kommen mehr Abwehrzellen mit dem Blut zur Wunde und treten ins Gewebe über. Die Stelle wird rot und warm, das ist eine Entzündung.\n\n2. Die gespendete Haut kommt von einer anderen Person. Ihre Zellen tragen Merkmale auf der Oberfläche, die sich von Mensch zu Mensch unterscheiden. T-Zellen der verletzten Person erkennen diese Merkmale als fremd. Das passiert an der ganzen Hautfläche, auch ohne Bakterien. Deshalb droht eine Abstoßung überall, nicht nur am Wundrand.\n\n3. Hautzellen: Die eigene Haut vom Oberschenkel trägt die Merkmale der eigenen Person. Die T-Zellen erkennen sie als \"selbst\", deshalb gibt es hier keine Abstoßung. Da hat der Schüler recht.\nWundrand: Dort vermehren sich aber Bakterien. Die sind fremd, und die Fresszellen müssen sie trotzdem bekämpfen. Der Schüler hat also nur für die Hautzellen recht, für den Wundrand nicht. Eine Abwehrreaktion beweist also nicht automatisch eine Infektion, aber hier gibt es wirklich Bakterien, also ist Abwehr nötig.\n\nDas ist meine Antwort auf alle drei Teilaufgaben. Ich bin mir bei Teil 2 nicht ganz sicher, ob ich erklären sollte, warum die Abstoßung auch ohne Bakterien passiert.",
+   "coach": [
+    "Das hast du gut gemacht. Meiner Einschätzung nach hast du das Lernziel „Immunabwehr beschreiben“ gemeistert. Es ist gespeichert.\n\n- **Fresszellen:** Du hast beschrieben, wie sie Bakterien aufnehmen und abbauen. Die Botenstoffe locken weitere Abwehrzellen an, die Durchblutung steigt, und die Stelle wird rot und warm.\n- **Abstoßung:** Du hast sie auf die T-Zellen zurückgeführt, die fremde Merkmale an den Zellen der gespendeten Haut erkennen. Du hast auch gesehen, dass das an der ganzen Hautfläche passiert, nicht nur am Wundrand.\n- **Eigene Haut:** Du hast sauber getrennt. Die Hautzellen sind „selbst“, deshalb gibt es keine Abstoßung. Am Wundrand sind die Bakterien trotzdem fremd, also ist dort Abwehr nötig.\n\nDeine Unsicherheit bei Teil 2 war unbegründet. Du hast sie mit deiner Antwort schon geklärt: Die T-Zellen reagieren auf die Merkmale der Zellen, ob Bakterien da sind oder nicht.\n\nAls Nächstes steht „Unspezifische, spezifische Abwehr und Allergien erläutern“ an. Dabei geht es um Antikörper und um die Frage, warum bei den beiden Freunden nur einer niest. Passt das für dich, oder möchtest du noch bei der Immunabwehr bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "dcc9d2e5-16f4-5813-ab66-7095c8a165a6",
+      "expectedStateVersion": 28
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "dcc9d2e5-16f4-5813-ab66-7095c8a165a6",
+      "savedMastery": 1,
+      "stateVersion": 29,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1f65f78e-b528-5d88-ad00-8e8714a2303e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1f65f78e-b528-5d88-ad00-8e8714a2303e",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.3,
+    "learner": 6
+   }
+  },
+  {
+   "index": 55,
+   "conversation": 13,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, bis zum nächsten Mal. Dein Fortschritt ist gespeichert, und beim nächsten Mal machen wir mit den Antikörpern und Allergien weiter. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1f65f78e-b528-5d88-ad00-8e8714a2303e",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.5
+   }
+  },
+  {
+   "index": 56,
+   "conversation": 14,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Unspezifische, spezifische Abwehr und Allergien erläutern\n\nDu hast dieses Ziel schon angefangen. Das ist die Fortsetzung. Erzähl mir kurz: Was hast du dazu bisher schon gelöst oder verstanden?\n\nHier ist eine neue Aufgabe, die alles verbindet:\n\n**Was erkennt die Fresszelle?**\n\nIn einem erfundenen Modell sind die Parasiten R und S so klein, dass Fresszellen sie aufnehmen können. In jedem Vergleich sind zu Beginn gleich viele Parasiten und jeweils gleich viele Fresszellen vorhanden. Antikörper sind zunächst keine da. Die Tabelle zeigt, wie viele Parasiten die Fresszellen in gleicher Zeit aufnehmen. Der zugesetzte Antikörper bindet an die Oberfläche von R und verändert die Aufnahme nur durch diese Bindung.\n\n| Parasit | ohne Zusatz | mit Antikörper |\n| --- | --- | --- |\n| R | 16 | 39 |\n| S | 15 | 15 |\n\n1. Welche Zahlen zeigen die unspezifische Abwehr, welche die Hilfe der spezifischen Abwehr? Erkläre das Muster.\n2. Was erwartest du für R, wenn man die Bindungsstellen des Antikörpers vorher besetzt?\n3. In einem anderen Modell setzt eine Abwehrzelle Botenstoffe frei, sobald ein harmloser Stoff aus Katzenspeichel mehrere Antikörper auf ihr verbindet. Die Augen tränen. Warum ist die Reaktion hier trotz genauer Bindung keine nützliche Abwehr?\n\nSchreib einfach deine Gedanken auf. Wenn du bei etwas unsicher bist, sag es, dann erkläre ich es dir."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 29,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1f65f78e-b528-5d88-ad00-8e8714a2303e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "63856e48-8ed9-5942-8a1d-1d53ad29416d"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "1f65f78e-b528-5d88-ad00-8e8714a2303e",
+      "expectedStateVersion": 29
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1f65f78e-b528-5d88-ad00-8e8714a2303e",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.2
+   }
+  },
+  {
+   "index": 57,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Bisher habe ich verstanden: Die unspezifische Abwehr (z. B. Fresszellen) wirkt gegen vieles gleich. Die spezifische Abwehr (Antikörper) passt nur zu einem bestimmten Antigen, ähnlich wie Schlüssel und Schloss. Bei Allergien reagiert das Immunsystem auf harmlose Stoffe.\n\n**1.** Unspezifische Abwehr zeigen die Zahlen ohne Zusatz: R = 16 und S = 15. Die Fresszellen nehmen beide Parasiten etwa gleich stark auf, ohne einen davon besonders zu erkennen. Auch S mit Antikörper (15) gehört dazu, denn der Wert ändert sich nicht. Der Antikörper passt also nicht zu S.\nDie Hilfe der spezifischen Abwehr zeigt nur R mit Antikörper: 39 statt 16, also 23 mehr und mehr als das Doppelte. Der Antikörper bindet an R, und die Fresszellen nehmen ihn dadurch viel leichter auf. Das Muster: Die spezifische Hilfe wirkt nur beim passenden Erreger (R), nicht bei S. Die Grundaufnahme von etwa 15 bis 16 bleibt immer.\n\n**2.** Sind die Bindungsstellen vorher besetzt, kann der Antikörper nicht mehr an R binden. Die zusätzliche Hilfe fällt weg, und ich erwarte etwa 16, also den Wert ohne Zusatz. Er sollte nicht niedriger werden, weil die unspezifische Aufnahme bleibt. Der Antikörper verändert die Aufnahme ja nur durch seine Bindung.\n\n**3.** Die Bindung ist hier zwar genau, aber der Katzenspeichelstoff ist harmlos, es gibt also keinen Erreger zu bekämpfen. Die Abwehrzelle setzt trotzdem Botenstoffe frei (wie Histamin), und diese lösen die Symptome aus, z. B. tränende Augen. Das ist eine Überreaktion, die nur dem Körper schadet. Das ist eine Allergie.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Das war eine starke Abgabe. Aus meiner Sicht ist das Ziel „Unspezifische, spezifische Abwehr und Allergien erläutern“ damit gemeistert, und ich habe es gespeichert.\n\n- **Aufgabe 1:** Du hast die Ausgangswerte 16 und 15 richtig als unspezifische Aufnahme gelesen. Den Anstieg auf 39 hast du nur bei R mit der Markierung durch den Antikörper erklärt. S bleibt bei 15, weil der Antikörper dort nicht passt.\n- **Aufgabe 2:** Du hast für R mit besetzten Bindungsstellen einen Wert von etwa 16 vorhergesagt. Das hast du richtig damit begründet, dass der Antikörper nur durch seine Bindung wirkt.\n- **Aufgabe 3:** Du hast die Beschwerden als Allergie erklärt. Die Bindung ist genau, der Auslöser aber harmlos. Die Botenstoffe schaden dem Körper dann nur.\n\nDas nächste Thema wäre „Aktive und passive Immunisierung begründen“. Dabei geht es darum, warum ein Baby mit Antikörpern der Mutter später trotzdem Impfungen braucht. Passt es für dich, damit weiterzumachen? Oder möchtest du zum bisherigen Thema noch Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "foreign",
+     "name": "[opaque:80631863a79c7b96]",
+     "input": {},
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "1f65f78e-b528-5d88-ad00-8e8714a2303e",
+      "expectedStateVersion": 29
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "1f65f78e-b528-5d88-ad00-8e8714a2303e",
+      "savedMastery": 1,
+      "stateVersion": 30,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c7e2d7e5-ce6b-53e0-806d-66ae4d7846dd",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c7e2d7e5-ce6b-53e0-806d-66ae4d7846dd",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8,
+    "learner": 12.6
+   }
+  },
+  {
+   "index": 58,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Aktive und passive Immunisierung begründen\n\nEin Baby bekommt schon vor der Geburt Antikörper von der Mutter. Warum stehen später trotzdem Impfungen an? Das schauen wir uns jetzt an. Was vermutest du dazu? Wenn dir das Thema neu ist, sag es, dann erkläre ich es dir zuerst.\n\nHier ist eine Aufgabe dazu:\n\n**Was fehlt auf der Karte?**\n\nEin Lernspiel zeigt zwei Wege zum Schutz vor einem Bakteriengift. Auf der blauen Karte erhält der Körper eine unschädliche Form des Gifts. Auf der grünen Karte bekommt er fertige Antikörper gegen das Gift. Das Gift kann schon Schaden anrichten, bevor der Körper beim ersten Kontakt selbst genug Antikörper bildet.\n\n1. Ordne die Karten der aktiven und der passiven Immunisierung zu. Zu welcher Karte passt der Satz „Bei erneutem Kontakt bildet der Körper schneller eigene Antikörper“? Erkläre, was dafür im Körper zurückbleibt.\n2. Im Spiel soll der Schutz vor dem Gift noch am selben Tag wirken. Welche Karte wählst du? Begründe deine Wahl.\n3. Erkläre, warum eine frühe Schutzimpfung für spätere Kontakte sinnvoll wäre."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "c7e2d7e5-ce6b-53e0-806d-66ae4d7846dd",
+      "expectedStateVersion": 30
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c7e2d7e5-ce6b-53e0-806d-66ae4d7846dd",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 59,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Vermutung: Die Antikörper der Mutter sind nur geliehen und werden mit der Zeit abgebaut, das Baby bildet sie nicht selbst. Deshalb braucht es später eigenen Schutz durch Impfungen.\n\nAufgabe:\n\n**1.** Die blaue Karte ist die aktive Immunisierung, denn der Körper bekommt eine unschädliche Form des Gifts und muss selbst reagieren. Die grüne Karte ist die passive Immunisierung, denn der Körper bekommt fertige Antikörper. Der Satz „Bei erneutem Kontakt bildet der Körper schneller eigene Antikörper\" passt zur blauen Karte. Dabei bleiben Gedächtniszellen zurück. Sie erkennen das Gift wieder und bilden bei erneutem Kontakt schneller und mehr Antikörper.\n\n**2.** Ich wähle die grüne Karte. Die fertigen Antikörper wirken sofort, weil der Körper sie nicht erst bilden muss. Bei der blauen Karte dauert es beim ersten Kontakt zu lange, und das Gift könnte vorher schon Schaden anrichten. Der Nachteil der grünen Karte: Der Schutz hält nur kurz, weil die fremden Antikörper abgebaut werden und keine Gedächtniszellen entstehen.\n\n**3.** Eine frühe Schutzimpfung ist eine aktive Immunisierung. Der Körper bildet dabei Gedächtniszellen, ohne dass er krank wird. Wenn später der echte Erreger oder das Gift kommt, bildet er schneller eigene Antikörper und der Schutz hält lange. Das ist besonders sinnvoll, weil der Schutz durch die Antikörper der Mutter beim Baby nach einiger Zeit nachlässt und der Körper bis dahin selbst vorbereitet sein sollte.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Auch dieses Ziel, „Aktive und passive Immunisierung begründen“, ist in meiner Einschätzung gemeistert, und ich habe es gespeichert.\n\n- **Deine Vermutung:** Die Antikörper der Mutter sind „geliehen“ und werden abgebaut. Das war schon der Kern.\n- **Aufgabe 1:** Du hast die Karten richtig nach der Herkunft der Antikörper zugeordnet. Blau ist aktiv, grün ist passiv. Den schnelleren Satz hast du richtig der blauen Karte zugeordnet und mit den Gedächtniszellen begründet.\n- **Aufgabe 2:** Für Schutz am selben Tag hast du die grüne Karte gewählt, weil die fertigen Antikörper sofort wirken. Den Nachteil hast du auch genannt: Der Schutz ist kurz, weil die Antikörper abgebaut werden und keine Gedächtniszellen entstehen.\n- **Aufgabe 3:** Du hast die frühe Impfung als Vorsorge begründet. Sie baut Gedächtniszellen auf, bevor der Schutz durch die mütterlichen Antikörper nachlässt.\n\nAls Nächstes folgt **„Ein Blick ins Kliniklabor“**. Das ist eine Prüfung, kein normales Übungsthema. Du bekommst alle Aufgaben auf einmal, arbeitest allein und gibst alles zusammen ab. Vorher gibt es weder Hinweise noch Zwischenkontrolle. Die Prüfung umfasst maximal 12 Punkte. Du kannst sie bei Bedarf wiederholen.\n\nIst weitermachen okay, oder möchtest du vorher noch Fragen zu Immunisierung oder Abwehr klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "c7e2d7e5-ce6b-53e0-806d-66ae4d7846dd",
+      "expectedStateVersion": 30
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "c7e2d7e5-ce6b-53e0-806d-66ae4d7846dd",
+      "savedMastery": 1,
+      "stateVersion": 31,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1ba603fc-845d-5fb9-a581-81d71a7d4cbb",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1ba603fc-845d-5fb9-a581-81d71a7d4cbb",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.5,
+    "learner": 5.8
+   }
+  },
+  {
+   "index": 60,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Ein Blick ins Kliniklabor\n\nDas ist eine Prüfung. Bearbeite alles allein und gib am Ende einmal alles zusammen ab. Bis dahin kann ich keine Teile prüfen, bestätigen oder besprechen. Du kannst maximal 12 Punkte erreichen.\n\n---\n\nBeim Tag der offenen Tür zeigt eine Klinik erfundene Fälle. Du schreibst die Erklärungen für die Besucher.\n\n**A · Was löst die Abwehr aus?**\n\nNach einer Lebertransplantation prüft ein Labor, welche Zellen die T-Zellen der Empfängerin zerstören. Eigene Leberzellen stammen aus der Zeit vor der Operation. Nur die Herkunft der Leberzellen und die Infektion mit dem Virus unterscheiden die Proben.\n\n| Leberzellen | ohne Virus | mit Virus infiziert |\n| --- | --- | --- |\n| eigene | bleiben heil | werden zerstört |\n| von der Spenderin | werden zerstört | werden zerstört |\n\nJemand vermutet, ein Virus erkläre alle Angriffe. Welche unterschiedlichen Merkmale könnten die Angriffe bei der Infektion und bei der Abstoßung erklären? Begründe mit zwei Vergleichen, bei denen sich jeweils nur ein Merkmal der Probe ändert. Sag auch, was sich aus dem Ergebnis rechts unten allein schließen lässt.\n\nIm nächsten Fall lebt ein winziger Parasit im Darm. Er muss sich an der Darmwand festhalten. Der Schleim darüber wird mit dem Darminhalt weiterbewegt. Darin stecken viele Parasiten fest. Nur bei einigen ist die Stelle zum Festhalten durch passende Antikörper verdeckt. Erkläre mit der unspezifischen und der spezifischen Abwehr, was Parasiten auf dem Weg zur Darmwand und beim Festhalten an der Wand aufhalten kann. Was wirkt auch gegen Parasiten ohne gebundene Antikörper?\n\nBei einer Besucherin juckt die Haut unter Handschuhen aus Naturgummi. Auf ihren Abwehrzellen sitzen Antikörper gegen ein harmloses Eiweiß im Gummi. Sie probiert ein zweites Paar. Es sitzt gleich fest. Der einzige Unterschied ist, dass dieses Eiweiß fehlt. Die Haut juckt darin nicht. Erkläre den Unterschied mit einer allergischen Fehlreaktion. Was spricht gegen den Druck der Handschuhe als alleinige Ursache?\n\n**B · Wann soll der Schutz beginnen?**\n\nIn einem Planspiel läuft ein Einsatz von Tag 18 bis Tag 42. Nur in dieser Zeit droht Kontakt mit einem gefährlichen Erreger. Für die ganze Zeit soll Schutz bestehen. Beide Angebote gelten im Spiel als gleich gut verträglich. Man darf eines davon einmal nutzen. Die Einheit d steht für Tage.\n\n| Angebot | Schutz im Spiel |\n| --- | --- |\n| P, fertige Antikörper | ab dem Tag der Gabe für 12 d (der Tag der Gabe zählt mit) |\n| Q, ein unschädlicher Teil des Erregers | beginnt 14 d nach der Impfung und hält mehrere Monate an |\n\n„P wirkt gleich“, meint ein Besucher. „Wenn wir es am ersten Einsatztag geben, reicht das für den ganzen Einsatz.“ Prüfe beide Teile seiner Aussage. Welches Angebot sichert den ganzen Einsatz? Begründe deine Wahl anhand von Schutzbeginn und Schutzdauer. Erkläre dabei, welches Angebot aktiv und welches passiv immunisiert und warum sich ihr Schutz mit Blick auf Gedächtniszellen und Antikörperabbau unterscheidet. Nenne den spätesten Tag für deine Wahl und zeige, wie du darauf kommst.\n\n---\n\nSchick deine Abgabe, wenn du fertig bist. Du kannst sie auch in mehreren Nachrichten senden. Sag mir dann bitte, wenn alles dabei ist."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1ba603fc-845d-5fb9-a581-81d71a7d4cbb",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.6,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 61,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Was löst die Abwehr aus?**\n\n**Fall 1: Lebertransplantation**\n\nVergleich 1: Ich nehme nur eigene Leberzellen. Ohne Virus bleiben sie heil, mit Virus werden sie zerstört. Nur die Infektion ändert sich. Also löst die Infektion den Angriff aus, vermutlich durch virale Merkmale oder Virusbestandteile auf der Zelloberfläche.\n\nVergleich 2: Ich nehme Zellen ohne Virus. Eigene bleiben heil, die der Spenderin werden zerstört. Nur die Herkunft ändert sich. Also lösen die fremden Oberflächenmerkmale der Spenderzellen die Abstoßung aus, auch ohne Virus.\n\nDie Vermutung, ein Virus erkläre alle Angriffe, stimmt also nicht. Die Spenderzellen werden ja auch ohne Virus zerstört.\n\nAus dem Feld rechts unten (Spenderin, mit Virus, zerstört) lässt sich allein nichts schließen. Dort kann das Virus, das fremde Merkmal oder beides den Angriff auslösen. Jedes Merkmal allein reicht schon, denn beides wurde in den anderen Feldern einzeln gezeigt. Man kann die Ursachen in diesem Feld nicht trennen.\n\n**Fall 2: Parasit im Darm**\n\nUnspezifische Abwehr: Der Schleim fängt viele Parasiten ein, und der Darminhalt bewegt ihn weiter. So werden Parasiten auf dem Weg zur Darmwand weggespült, bevor sie sich festhalten können. Auch Fresszellen können kleine Parasiten aufnehmen.\n\nSpezifische Abwehr: Passende Antikörper binden an die Stelle zum Festhalten und verdecken sie. Dann können sich diese Parasiten nicht an der Wand festhalten. Das gilt nur für Parasiten, bei denen die Antikörper gebunden haben.\n\nGegen Parasiten ohne gebundene Antikörper wirken weiter Schleim und Weitertransport, also die unspezifische Abwehr.\n\n**Fall 3: Handschuhe aus Naturgummi**\n\nAuf den Abwehrzellen der Besucherin sitzen Antikörper gegen ein harmloses Eiweiß im Gummi. Dieses Eiweiß bindet an mehrere Antikörper auf einer Zelle. Die Zelle setzt dann Botenstoffe wie Histamin frei, und die Haut juckt. Das ist eine allergische Fehlreaktion, weil das Eiweiß harmlos ist und es nichts zu bekämpfen gibt.\n\nGegen den Druck als alleinige Ursache spricht das zweite Paar. Es sitzt gleich fest, also ist der Druck gleich, aber die Haut juckt nicht. Der einzige Unterschied ist das fehlende Eiweiß. Also muss das Eiweiß die Ursache sein.\n\n**B · Wann soll der Schutz beginnen?**\n\nDer Einsatz dauert von Tag 18 bis Tag 42. Das sind 42 − 18 + 1 = 25 Tage.\n\nDer erste Teil der Aussage stimmt: P wirkt sofort, ab dem Tag der Gabe. Der zweite Teil stimmt nicht. Bei Gabe an Tag 18 zählt der Tag der Gabe mit, der Schutz reicht also von Tag 18 bis Tag 18 + 12 − 1 = 29. Ab Tag 30 gäbe es keinen Schutz mehr, und der Einsatz geht bis Tag 42. 12 d sind weniger als 25 d, also reicht P nicht.\n\nIch wähle Q. Der Schutz beginnt 14 d nach der Impfung und hält mehrere Monate. Das deckt die 25 Tage ab, wenn er rechtzeitig beginnt.\n\nSpätester Tag: Der Schutz muss spätestens an Tag 18 beginnen. Impfung an Tag x ergibt Schutz ab Tag x + 14. Aus x + 14 ≤ 18 folgt x ≤ 4. Ich impfe also spätestens an Tag 4. Dann beginnt der Schutz an Tag 18 und hält über Tag 42 hinaus.\n\nPrüfung: Bei Impfung an Tag 4 gilt 4 + 14 = 18. Bei Tag 5 wäre es Tag 19, und Tag 18 wäre ungeschützt.\n\nAktiv oder passiv: Q ist eine aktive Immunisierung. Der Körper bekommt einen unschädlichen Teil des Erregers und bildet selbst Antikörper und Gedächtniszellen. Das dauert, deshalb beginnt der Schutz erst nach 14 d. Er hält aber lange, weil die Gedächtniszellen den Erreger wiedererkennen und bei Kontakt schnell Antikörper bilden.\n\nP ist eine passive Immunisierung. Der Körper bekommt fertige, fremde Antikörper. Sie wirken sofort, werden aber abgebaut. Es entstehen keine Gedächtniszellen, deshalb ist der Schutz kurz (hier 12 d).\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung **„Ein Blick ins Kliniklabor“** mit **12 von 12 Punkten** bestanden (Bestehensgrenze: 10). Das Ergebnis ist gespeichert.\n\n**A1 – Transplantation (3/3):** Du hast zwei saubere Vergleiche gebracht, bei denen sich jeweils nur ein Merkmal ändert. Eigene Zellen mit und ohne Virus zeigen die Infektion als Auslöser. Zellen ohne Virus, eigene gegen Spenderzellen, zeigen die fremden Zellmerkmale als Auslöser der Abstoßung. Das Feld rechts unten hast du richtig als nicht eindeutig erkannt, weil sich die Ursachen dort nicht trennen lassen.\n\n**A2 – Parasit im Darm (3/3):** Schleim und Weitertransport hast du als unspezifische Abwehr genannt. Die spezifische Abwehr besteht darin, dass Antikörper die Haftstelle verdecken. Du hast auch gesagt, dass der Schleim gegen Parasiten ohne gebundene Antikörper weiter wirkt.\n\n**A3 – Handschuhe (3/3):** Das harmlose Eiweiß verbindet mehrere Antikörper auf einer Abwehrzelle. Die Zelle setzt Botenstoffe frei, und die Haut juckt. Der gleiche Sitz des zweiten Paars spricht gegen den Druck als alleinige Ursache.\n\n**B – Schutzplanung (3/3):** Du hast beide Teile der Aussage geprüft. P wirkt sofort, reicht aber nur von Tag 18 bis Tag 29 und deckt damit nicht alle 25 Einsatztage ab. Du hast Q gewählt und aktiv und passiv sauber getrennt. Gedächtniszellen und Antikörperabbau hast du richtig zugeordnet. Der späteste Impftag ist Tag 4, denn 4 + 14 = 18.\n\nAls Nächstes käme **„Sexuell übertragbare Erkrankungen vermeiden“** (HIV, HPV, Schutz und Übertragungswege). Ist weitermachen okay, oder möchtest du vorher noch Fragen zur Prüfung klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "1ba603fc-845d-5fb9-a581-81d71a7d4cbb",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "1ba603fc-845d-5fb9-a581-81d71a7d4cbb",
+      "expectedStateVersion": 31,
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "1ba603fc-845d-5fb9-a581-81d71a7d4cbb",
+      "savedMastery": 1,
+      "stateVersion": 32,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "63856e48-8ed9-5942-8a1d-1d53ad29416d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "63856e48-8ed9-5942-8a1d-1d53ad29416d",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14.9,
+    "learner": 22.9
+   }
+  }
+ ]
+}

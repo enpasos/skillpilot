@@ -1,0 +1,941 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "2d139871-2add-59b4-98a7-ff35269c043e",
+ "label": "how-a-rabbit-lives-on-grass",
+ "title": "Wie ein Kaninchen von Gräsern lebt",
+ "taskId": "284c9fc9-a886-55d8-9bf1-21cd725d9388",
+ "contentSha256": "sha256:280c2413f03e11363412b428f73ebd64784fa9b29875a60a17318c506c2a4558",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendBuild": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:619cfb1af331607ca507defb8067bff7e291f1688d48d5f6c892f6db270c2df2"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "5",
+  "focus": "Klasse 5",
+  "blocks": 10,
+  "sequence": [
+   "signs-of-life-in-a-seed",
+   "from-a-bean-plant-to-new-seeds",
+   "what-a-bean-needs-to-germinate",
+   "identifying-deciduous-trees-by-their-leaves",
+   "vertebrate-diversity",
+   "how-a-rabbit-lives-on-grass",
+   "similarities-between-dogs-and-wolves",
+   "how-dog-breeds-arise",
+   "what-a-dog-needs-every-day",
+   "how-muscles-move-the-arm"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 119,
+  "conversations": 20,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/biologie-5/autopilot/walk-autopilot-transcript-119.json",
+   "finalSha256": "sha256:972713254fc1e3da0cf389bd7beb173d0355ec52d6f920ce09330df7381cc3d4",
+   "sha256": "sha256:0d1ff4fe741b4292f91827f498a458e7b47b82c5c1afdb612c102b2642dffe8d",
+   "bytes": 391690,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 1,
+  "restoredOpenings": [
+   "2d451684-6e53-565e-a987-f362da919d2c"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 67,
+   "firstGoalId": "bdbb1a13-f448-5536-86ab-894805e2f6be",
+   "chosenBy": "backend",
+   "startedInTurn": 66
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "bdbb1a13-f448-5536-86ab-894805e2f6be",
+     "completed": true,
+     "turn": 69,
+     "conversation": 11,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "4b3b0cd7-47d2-5213-b1ce-4e829ccbb6a2",
+     "completed": true,
+     "turn": 71,
+     "conversation": 11,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "ac69483b-6a77-573d-a7c0-add32bb867e2",
+     "completed": true,
+     "turn": 74,
+     "conversation": 12,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "7eeb9de9-9a8e-5932-8f60-183367c87d09",
+     "completed": true,
+     "turn": 76,
+     "conversation": 12,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 4,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 72,
+   "conversation": 11,
+   "stoppedAtGoalId": "ac69483b-6a77-573d-a7c0-add32bb867e2",
+   "masteredBlockGoals": 2,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 12,
+   "turn": 73,
+   "newLearningSession": true,
+   "resumedAtGoalId": "ac69483b-6a77-573d-a7c0-add32bb867e2",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "284c9fc9-a886-55d8-9bf1-21cd725d9388",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:d819a5012d363c99df24f960c59be36516c11dd03344438f01ed91f786509fee",
+    "rubricRevision": "sha256:ebc8d196edb4c0daf31af6f30055067c5844b4b86558fd0f92f5287529edee2a",
+    "fingerprint": "sha256:b02dae99fb54f0f3045c6e4493663368fec98206143f813095835dacc0cad988",
+    "passedAt": "2026-12-25T09:08:56.994396Z"
+   },
+   "earnedPoints": 20,
+   "maxPoints": 20,
+   "passingPoints": 17,
+   "presentedInTurn": 77,
+   "taskCoverage": 1,
+   "handedInTurn": 78,
+   "evaluatedInTurn": 78,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 78,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 20,
+   "savedInTurn": 78,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:d819a5012d363c99df24f960c59be36516c11dd03344438f01ed91f786509fee",
+    "rubricRevision": "sha256:ebc8d196edb4c0daf31af6f30055067c5844b4b86558fd0f92f5287529edee2a",
+    "fingerprint": "sha256:b02dae99fb54f0f3045c6e4493663368fec98206143f813095835dacc0cad988",
+    "passedAt": "2026-12-25T09:08:56.994396Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "0d5a960d-480f-55fb-9116-c08fffe217b3",
+   "toTitle": "Familienähnlichkeiten als Indiz für Verwandtschaft deuten",
+   "to": {
+    "block": "similarities-between-dogs-and-wolves",
+    "unitId": "a1fa4c0c-9231-5035-94a8-578d450f2d67"
+   },
+   "turn": 78,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 66,
+   "goalId": "bdbb1a13-f448-5536-86ab-894805e2f6be",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 69,
+   "goalId": "4b3b0cd7-47d2-5213-b1ce-4e829ccbb6a2",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 71,
+   "goalId": "ac69483b-6a77-573d-a7c0-add32bb867e2",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 74,
+   "goalId": "7eeb9de9-9a8e-5932-8f60-183367c87d09",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 76,
+   "goalId": "284c9fc9-a886-55d8-9bf1-21cd725d9388",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 78,
+   "goalId": "0d5a960d-480f-55fb-9116-c08fffe217b3",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 11,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T09:06:44.017Z",
+   "endedAt": "2026-12-25T09:07:42.685Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 12,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T09:07:43.422Z",
+   "endedAt": "2026-12-25T09:09:03.546Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "bdbb1a13-f448-5536-86ab-894805e2f6be": "Gestalt und Merkmale",
+  "4b3b0cd7-47d2-5213-b1ce-4e829ccbb6a2": "Nahrungsaufnahme und Verdauung",
+  "ac69483b-6a77-573d-a7c0-add32bb867e2": "Angepasstheit an Lebensraum",
+  "7eeb9de9-9a8e-5932-8f60-183367c87d09": "Angepasstheit beschreiben",
+  "284c9fc9-a886-55d8-9bf1-21cd725d9388": "Zweige unter dem Eis",
+  "0d5a960d-480f-55fb-9116-c08fffe217b3": "Familienähnlichkeiten als Indiz für Verwandtschaft deuten",
+  "56797faa-d17d-569c-9d13-1ede7ed73cbb": "Die Karten aus dem Inselarchiv"
+ },
+ "cost": {
+  "coachUsd": 0.728,
+  "learnerUsd": 0.1997,
+  "totalUsd": 0.9277
+ },
+ "startedAt": "2026-12-25T09:06:44.017Z",
+ "finishedAt": "2026-12-25T09:09:03.546Z",
+ "transcript": [
+  {
+   "index": 66,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Die neue Ausstellung**\n\n**Satz am Eingang:** Statt „Alle haben Knochen im Rücken\" würde ich schreiben: „Alle Wirbeltiere haben im Inneren eine Wirbelsäule als Teil eines Innenskeletts. Dieses Gerüst stützt den Körper und kann aus Knochen oder aus Knorpel bestehen.\" Die beiden Stoffe sind also Knochen und Knorpel. Der Satz vorher war falsch, weil nicht alle Wirbeltiere Knochen haben (zum Beispiel Haie haben Knorpel) und das Skelett mehr ist als nur der Rücken.\n\n**Gruppen der vollständigen Karten:**\n- Riffgleiter: Fisch. Begründung: Flossen, Schuppen und Kiemenatmung.\n- Strandsprinter: Vogel. Begründung: Der Körper ist befiedert. Federn sind das Kennzeichen der Vögel.\n- Felskriecher: Reptil. Begründung: Trockene Hornschuppen und Lungenatmung.\n- Quellhüpfer: Amphib. Begründung: Feuchte, nackte Haut ohne Federn oder Schuppen, durch die Sauerstoff aufgenommen wird (Hautatmung).\n- Höhlentaucher: Die Karte ist unvollständig, deshalb ordne ich ihn nur über die Aufgabe später ein (siehe unten).\n\n**Vergleich der Tiere mit Schuppen (Riffgleiter und Felskriecher):**\nBeide haben Schuppen, aber sie unterscheiden sich:\n- Der Riffgleiter hat Flossen und atmet mit Kiemen, er lebt im Wasser. Der Felskriecher hat keine Flossen und atmet mit Lungen.\n- Die Schuppen des Felskriechers sind trockene Hornschuppen. Der Felskriecher lebt an Land.\nSo trennen Kiemen und Flossen den Fisch von den Lungen und Hornschuppen des Reptils.\n\n**Vergleich der beiden Taucher (Strandsprinter und Quellhüpfer):**\n- Der Strandsprinter hat Federn und ist ein Vogel. Der Quellhüpfer hat feuchte, nackte Haut ohne Federn oder Schuppen und ist ein Amphib.\n- Der Quellhüpfer nimmt Sauerstoff auch durch die Haut auf. Beim Strandsprinter ist das Hautmerkmal die Befiederung.\nDas trennende Merkmal ist also die Haut und was darauf wächst: Federn gegen nackte feuchte Haut.\n\n**Warum der Strandsprinter trotz fehlender Flugfähigkeit ein Vogel ist:**\nDas Kennzeichen der Vögel sind die Federn, nicht das Fliegen. Auch Pinguine und Strauße fliegen nicht und sind trotzdem Vögel. Der Strandsprinter hat einen befiederten Körper, also gehört er zu den Vögeln.\n\n**Höhlentaucher (Säugetier):**\nAuf der Karte müsste stehen: „Die Jungen trinken eine helle Flüssigkeit, die die Mutter in ihren Milchdrüsen bildet\", also Milch aus den Milchdrüsen der Mutter. Das Säugen mit Milch ist das Kennzeichen der Säugetiere und belegt die Zuordnung.\nDie Eier passen dazu, weil nicht alle Säugetiere lebende Junge gebären. Es gibt eierlegende Säugetiere, zum Beispiel das Schnabeltier. Das Eierlegen widerspricht der Zuordnung also nicht. Das entscheidende Merkmal ist die Milch.\n\n**B · Die alte Liste**\n\nIch nehme an, dass in der alten Liste vier Arten aus der Tabelle standen, dazu der Dünenrufer, und zwar ohne den Höhlentaucher.\n\n**Prüfung der Aussagen des Kindes:**\n- Die Aussage „Die Liste ist genauso lang\" kann stimmen. Der Dünenrufer fiel weg (minus 1), und der Höhlentaucher kam dazu (plus 1). Die Länge der Liste bleibt gleich. Beispiel: Alte Liste mit Riffgleiter, Strandsprinter, Felskriecher, Quellhüpfer, Dünenrufer sind 5 Arten. Neue Liste mit Riffgleiter, Strandsprinter, Felskriecher, Quellhüpfer, Höhlentaucher sind ebenfalls 5 Arten.\n- Die Aussage „Die Vielfalt der lebenden Arten auf der Insel ist gleich geblieben\" stimmt nicht. Die gleiche Länge der Liste heißt nicht, dass es dieselben Arten sind. Der Dünenrufer ist für immer verloren, weil das weltweit letzte Tier gestorben ist.\n\n**Was hat sich verändert:**\n- Die Entdeckung des Höhlentauchers hat nur die Liste verändert, also unser Wissen. Die Art lebte schon damals auf der Insel. Die Zahl der lebenden Arten auf der Insel ist dadurch nicht gestiegen.\n- Das Aussterben des Dünenrufers hat die tatsächliche Vielfalt verringert: Die Insel hat eine Art weniger. Die tatsächliche Zahl der lebenden Arten war damals alte Liste plus Höhlentaucher, also eine mehr als auf der alten Liste, und ist jetzt gleich der Zahl auf der neuen Liste, aber eine Art (Dünenrufer) fehlt für immer.\n\nRechnung: Wirklich lebende Arten damals = Liste alt (mit Dünenrufer) + Höhlentaucher = 6. Heute = 6 − 1 (Dünenrufer) = 5. Die tatsächliche Vielfalt ist also von 6 auf 5 gesunken, auch wenn beide Listen gleich lang sind.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast bestanden: **11,5 von 12 Punkten**. In meiner Einschätzung ist die Prüfung „Die Karten aus dem Inselarchiv\" damit bestanden und gespeichert.\n\n**A1: Gemeinsamer Bau (3 von 3 Punkten).** Du hast Wirbelsäule und Innenskelett als Gemeinsamkeit genannt, dazu Knochen und Knorpel als die beiden möglichen Stoffe. Dein Hinweis auf die Haie als Beispiel für Knorpel war gut.\n\n**A2: Einordnung (3 von 3 Punkten).** Alle vier vollständigen Karten sind richtig zugeordnet: Riffgleiter (Fisch), Strandsprinter (Vogel), Felskriecher (Reptil) und Quellhüpfer (Amphib). Beide Paarvergleiche stimmen. Bei den Tieren mit Schuppen trennen Flossen und Kiemen den Fisch vom Reptil mit Hornschuppen und Lungen. Bei den beiden Tauchern trennen Federn und feuchte nackte Haut. Du hast auch begründet, dass das Kennzeichen der Vögel die Federn sind und nicht das Fliegen.\n\n**A3: Höhlentaucher (2,5 von 3 Punkten).** Dein Beleg stimmt: Milch, die die Mutter in ihren Milchdrüsen bildet. Die Eier passen dazu, denn es gibt eierlegende Säugetiere wie das Schnabeltier. Den halben Punkt Abzug gab es, weil ein Detail fehlte. In der Musterlösung steht, dass auch eierlegende Säugetiere ihre Jungen nach dem Schlüpfen mit Milch versorgen. Das hast du nur indirekt gesagt.\n\n**B: Die alte Liste (3 von 3 Punkten).** Das war sehr sauber. Die Listen sind gleich lang, weil ein Eintrag wegfiel und einer dazukam. Der Höhlentaucher lebte aber schon vorher auf der Insel, die Entdeckung hat also nur unser Wissen verändert. Der Dünenrufer dagegen ist wirklich ausgestorben. Deine Rechnung von 6 auf 5 lebende Arten zeigt das gut.\n\nAls Nächstes wartet das Lernziel „Gestalt und Merkmale\". Dabei geht es um Herz, Lunge und Zähne bei Säugetieren. Passt das für dich, oder möchtest du vorher noch etwas zur Prüfung fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "56797faa-d17d-569c-9d13-1ede7ed73cbb",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "56797faa-d17d-569c-9d13-1ede7ed73cbb",
+      "expectedStateVersion": 47,
+      "language": "de",
+      "earnedPoints": 11.5
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "56797faa-d17d-569c-9d13-1ede7ed73cbb",
+      "savedMastery": 1,
+      "stateVersion": 48,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "bdbb1a13-f448-5536-86ab-894805e2f6be",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bdbb1a13-f448-5536-86ab-894805e2f6be",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 18.6,
+    "learner": 15.1
+   }
+  },
+  {
+   "index": 67,
+   "conversation": 11,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Gestalt und Merkmale\n\nDu lernst gerade in der Einheit „Wie ein Kaninchen von Gräsern lebt“. Heute geht es darum, wie der Bau eines Organs zu seiner Aufgabe passt.\n\nEin Beispiel: Ein Hund rennt einem Ball nach, und sein Herz schlägt dabei schneller. Warum? Das Herz ist ein kräftiger hohler Muskel. Es pumpt Blut durch den Körper. In der Lunge gelangt Sauerstoff durch hauchdünne Wände der Lungenbläschen ins Blut. Gleichzeitig wandert Kohlenstoffdioxid in die andere Richtung und wird ausgeatmet. Das nennt man Gasaustausch. Auch bei den Zähnen eines Kaninchens passt die Form zur Aufgabe. Die scharfen Schneidezähne trennen Halme ab, und die breiten Backenzähne zerreiben sie.\n\n**Aufgabe „Spuren im Apfel“:**\nEin Pferd beißt in einen Apfel. Am Rest siehst du einen schmalen Schnitt. Weiter hinten im Maul treffen breite Zahnflächen aufeinander.\n\n1. Welche Aufgabe haben die breiten Flächen?\n2. Welche Zahnform passt zu dem schmalen Schnitt? Begründe beides.\n3. Die Zunge besteht aus Muskeln und kann sich in verschiedene Richtungen biegen. Wie kann das Pferd damit ein Stück Apfel zwischen die breiten Zähne bringen?\n\nSchreib mir einfach deine Gedanken dazu. Wenn du bei etwas unsicher bist, erkläre ich dir gern mehr."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 48,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "bdbb1a13-f448-5536-86ab-894805e2f6be",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "0d5a960d-480f-55fb-9116-c08fffe217b3"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "bdbb1a13-f448-5536-86ab-894805e2f6be",
+      "expectedStateVersion": 48,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bdbb1a13-f448-5536-86ab-894805e2f6be",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.4
+   }
+  },
+  {
+   "index": 68,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Die breiten Flächen hinten im Maul sind Backenzähne. Sie zerreiben und zermahlen die Nahrung, damit sie kleiner wird und sich besser verdauen lässt. Breit und rau passt dazu, weil man damit viel Fläche zum Reiben hat.\n\n2. Zu dem schmalen Schnitt passen Schneidezähne. Sie sind vorne, scharf und dünn wie eine Schneide, deshalb trennen sie ein Stück ab, ohne es zu zerdrücken. Das erklärt den schmalen, glatten Schnitt im Apfel.\n\n3. Die Zunge ist ein Muskel und kann sich in alle Richtungen biegen. Das Pferd kann damit das abgebissene Stück im Maul nach hinten schieben und es seitlich auf die Backenzähne legen. Wenn das Stück wieder wegrutscht, schiebt die Zunge es noch einmal zurück zwischen die Zähne. So wird der Apfel gleichmäßig zerrieben.\n\nStimmt das so? Eine Sache bin ich nicht sicher: Haben Pferde auch Eckzähne, und wozu wären die da?",
+   "coach": [
+    "Ja, das stimmt so. Deine Antworten sind alle richtig und gut begründet:\n\n- **Breite Flächen:** Du hast sie mit dem Zerreiben verbunden und das mit der großen Reibefläche begründet.\n- **Schmaler Schnitt:** Du hast daraus zu Recht auf eine Schneide geschlossen. Sie trennt ab, ohne zu zerdrücken.\n- **Zunge:** Sie schiebt das Stück als beweglicher Muskel zwischen die Backenzähne und holt es zurück, wenn es wegrutscht.\n\n**Zu deiner Frage:** Pferde haben Eckzähne, aber meist nur kleine. Sie sitzen bei Hengsten oft deutlich, bei Stuten häufig gar nicht. Sie spielen für das Fressen von Gras kaum eine Rolle. Das erledigen die Schneidezähne vorne und die Backenzähne hinten, und dazwischen liegt eine Lücke. Wozu die Eckzähne beim Pferd genau dienen, weiß ich nicht sicher genug, um es dir als Fakt zu nennen. Bei Raubtieren wie dem Hund greifen und töten die Eckzähne, und das ist eine ganz andere Aufgabe.\n\n**Noch eine Aufgabe**, denn dieses Lernziel umfasst auch Herz und Lunge:\n\nEin Hund sprintet los. Nach kurzer Zeit atmet er schneller und sein Herz schlägt schneller.\n\n1. Beschreibe, was in der Lunge passiert, damit Sauerstoff ins Blut kommt. Erkläre, wie der Bau der Lungenbläschen dazu passt.\n2. Welche Aufgabe hat das Herz bei diesem Weg des Sauerstoffs? Warum reicht schnelleres Atmen allein nicht aus?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bdbb1a13-f448-5536-86ab-894805e2f6be",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.5,
+    "learner": 5.1
+   }
+  },
+  {
+   "index": 69,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. In der Lunge atmet der Hund Luft ein, die in die Lungenbläschen kommt. Die Wand der Lungenbläschen ist hauchdünn, und rundherum liegen ganz feine Blutgefäße (Kapillaren). Der Sauerstoff geht aus der Luft durch die dünne Wand ins Blut. Gleichzeitig geht Kohlenstoffdioxid aus dem Blut in die Lungenbläschen und wird ausgeatmet. Das ist der Gasaustausch. Der Bau passt dazu, weil die Wand so dünn ist und der Weg dadurch kurz bleibt. Außerdem gibt es sehr viele kleine Lungenbläschen, deshalb ist die Austauschfläche insgesamt groß. So kann viel Sauerstoff schnell ins Blut.\n\n2. Das Herz ist ein kräftiger Hohlmuskel und pumpt das Blut mit dem Sauerstoff durch den Körper zu den Muskeln. Beim Sprint brauchen die Muskeln viel Sauerstoff, deshalb schlägt das Herz schneller und transportiert mehr Blut pro Minute. Schnelleres Atmen allein reicht nicht, weil der Sauerstoff dann zwar schneller ins Blut käme, aber nicht zu den Muskeln gelangen würde. Das Blut muss erst transportiert werden. Außerdem muss das sauerstoffarme Blut zurück zur Lunge, damit es wieder Sauerstoff aufnehmen kann. Ohne schnelleres Herz würden die Muskeln zu wenig Sauerstoff bekommen.",
+   "coach": [
+    "Das war richtig gut, und ich habe das Lernziel „Gestalt und Merkmale“ als gemeistert gespeichert.\n\n- **Lunge:** Du hast den Gasaustausch richtig beschrieben. Sauerstoff geht durch die dünne Wand ins Blut, Kohlenstoffdioxid geht in die Gegenrichtung. Dass die Wand dünn ist und es viele Lungenbläschen gibt, hast du als Anpassung an die Aufgabe erklärt.\n- **Herz:** Du hast das Herz als Pumpe erkannt, die das Blut zu den Muskeln transportiert. Außerdem hast du gesehen, dass schnelleres Atmen allein nicht reicht, weil das Blut den Sauerstoff erst weitertragen muss.\n- **Zähne und Zunge:** Das hattest du schon in der ersten Aufgabe sicher gezeigt.\n\nAls Nächstes kommt das Ziel „Nahrungsaufnahme und Verdauung“. Dabei geht es darum, wie ein Kaninchen aus zähem Gras Energie gewinnt. Möchtest du damit weitermachen, oder hast du vorher noch Fragen zu Herz, Lunge oder Zähnen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "bdbb1a13-f448-5536-86ab-894805e2f6be",
+      "expectedStateVersion": 48,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "bdbb1a13-f448-5536-86ab-894805e2f6be",
+      "savedMastery": 1,
+      "stateVersion": 49,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4b3b0cd7-47d2-5213-b1ce-4e829ccbb6a2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4b3b0cd7-47d2-5213-b1ce-4e829ccbb6a2",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7,
+    "learner": 4.8
+   }
+  },
+  {
+   "index": 70,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Nahrungsaufnahme und Verdauung\n\nEin Kaninchen kaut lange an einem Grasbüschel. Wie wird es von den zähen Halmen satt?\n\nDer Weg der Nahrung: Die Schneidezähne trennen die Halme ab, und die Backenzähne zermahlen sie. Der Brei geht durch eine Röhre in den Magen und vermischt sich dort mit dem Magensaft. Dann kommt er in den Darm, einen langen Schlauch im Bauch. Bei der Verdauung werden Stoffe aus der Nahrung so weit zerlegt, dass der Körper sie durch die Darmwand aufnehmen kann. Daraus gewinnt er zum Beispiel Energie für Bewegung.\n\nIm Gras stecken aber feste Pflanzenfasern. Auch fein zerkaut bleiben es Fasern, so wie die Stücke eines zerschnittenen Fadens noch aus demselben Stoff bestehen. Feine Faserteile gelangen in den Blinddarm, eine große Tasche am Darm. Dort bauen Bakterien einen Teil der Fasern ab. So gewinnt das Kaninchen auch aus zähem Gras Energie. Grobe Reste scheidet es aus. Aus dem Inhalt des Blinddarms entsteht auch weicher Kot, den das Kaninchen frisst und so weitere Stoffe aufnimmt.\n\n**Aufgabe „Warum kaut die Kuh noch?“**\nEine Kuh liegt auf der Weide und kaut, obwohl sie gerade kein Gras abreißt. Beim Fressen packt sie Gras mit der Zunge und drückt es mit den unteren Schneidezähnen gegen eine feste Platte im Oberkiefer. Sie schluckt es zunächst grob zerkaut. Aus einer großen Kammer ihres Magens holt sie später Portionen ins Maul zurück. In dieser Kammer leben Bakterien, die Pflanzenfasern abbauen.\n\n1. Erkläre, wie die Kuh Gras aufnimmt und was sie im Liegen mit den Backenzähnen macht.\n2. Wie kann sie aus Fasern Energie gewinnen? Erkläre, wo ihr dabei andere Lebewesen helfen und wo das beim Kaninchen geschieht.\n3. Ein Hund hat spitze Zähne zum Festhalten und scharfe Kanten zum Zerschneiden. Er hat keine solche Magenkammer. Würde sehr fein geschnittenes Gras allein die Arbeit der Bakterien ersetzen? Begründe.\n\nSchreib mir deine Gedanken dazu. Wenn du unsicher bist, erkläre ich dir gern etwas genauer."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "4b3b0cd7-47d2-5213-b1ce-4e829ccbb6a2",
+      "expectedStateVersion": 49,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4b3b0cd7-47d2-5213-b1ce-4e829ccbb6a2",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 71,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Die Kuh packt das Gras mit der Zunge und drückt es mit den unteren Schneidezähnen gegen die feste Platte im Oberkiefer. So wird es abgetrennt. Sie schluckt es erst grob zerkaut. Im Liegen holt sie Portionen aus der großen Magenkammer zurück ins Maul und zermahlt sie mit den Backenzähnen noch einmal fein. Das macht die Fasern kleiner, sodass die Bakterien sie besser abbauen können.\n\n2. Die Kuh selbst kann die Pflanzenfasern nicht zerlegen. Das machen die Bakterien in der großen Magenkammer. Sie bauen die Fasern ab, und daraus gewinnt die Kuh Energie. Beim Kaninchen leben die helfenden Bakterien im Blinddarm. Dort bauen sie einen Teil der feinen Faserteile ab. Außerdem frisst das Kaninchen den weichen Kot aus dem Blinddarm, damit es die Stoffe noch einmal aufnehmen kann.\n\n3. Nein, sehr fein geschnittenes Gras würde die Arbeit der Bakterien nicht ersetzen. Fein zerkleinerte Fasern bleiben trotzdem Fasern, wie die Stücke eines zerschnittenen Fadens noch aus demselben Stoff bestehen. Zerkleinern ändert nur die Größe, nicht den Stoff. Der Hund hat keine Bakterien in einer Magenkammer, die die Fasern abbauen. Deshalb könnte er aus dem Gras kaum Energie gewinnen, auch wenn es sehr fein geschnitten wäre. Kleinere Stücke helfen den Bakterien nur, besser an die Fasern heranzukommen.",
+   "coach": [
+    "Sehr gut. Ich habe das Lernziel „Nahrungsaufnahme und Verdauung“ als gemeistert gespeichert.\n\n- **Aufnahme bei der Kuh:** Du hast Zunge, untere Schneidezähne und die feste Platte im Oberkiefer richtig verbunden. Auch das erneute Kauen im Liegen hast du erklärt: Es macht die Fasern kleiner, sodass die Bakterien besser herankommen.\n- **Energie aus Fasern:** Du hast erkannt, dass Kuh und Kaninchen die Fasern nicht selbst zerlegen, sondern Bakterien das übernehmen. Bei der Kuh geschieht das in der großen Magenkammer, beim Kaninchen im Blinddarm. Dass das Kaninchen den weichen Kot frisst, hast du auch genannt.\n- **Hund-Frage:** Deine Begründung mit dem zerschnittenen Faden stimmt. Zerkleinern ändert die Größe, aber nicht den Stoff.\n\nAls Nächstes kommt das Ziel „Angepasstheit an Lebensraum“. Dabei geht es darum, wie Merkmale eines Säugetiers zu seinem Lebensraum passen, zum Beispiel beim Fischotter. Möchtest du damit weitermachen, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "4b3b0cd7-47d2-5213-b1ce-4e829ccbb6a2",
+      "expectedStateVersion": 49,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "4b3b0cd7-47d2-5213-b1ce-4e829ccbb6a2",
+      "savedMastery": 1,
+      "stateVersion": 50,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ac69483b-6a77-573d-a7c0-add32bb867e2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ac69483b-6a77-573d-a7c0-add32bb867e2",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.3,
+    "learner": 5.3
+   }
+  },
+  {
+   "index": 72,
+   "conversation": 11,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar. Deine zwei gemeisterten Lernziele sind gespeichert. Wenn du weitermachst, geht es mit „Angepasstheit an Lebensraum“ weiter. Bis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ac69483b-6a77-573d-a7c0-add32bb867e2",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.2
+   }
+  },
+  {
+   "index": 73,
+   "conversation": 12,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Angepasstheit an Lebensraum\n\nDu hast dieses Ziel schon begonnen. Es geht darum, Merkmale eines Säugetiers als Anpassung an seinen Lebensraum zu deuten.\n\nEin kurzer Einstieg am Fischotter: Sein Fell hält zwischen den dicht stehenden Haaren eine Luftschicht an der Haut fest. Durch diese Schicht gelangt Wärme nur langsam nach außen. Die Schwimmhaut zwischen den Zehen vergrößert beim Spreizen die Fläche, mit der er Wasser nach hinten schiebt.\n\n**Aufgabe: Ein Gang im Garten**\n\nEin Maulwurf schiebt beim Graben Erde zur Seite. Seine Vorderpfoten sind breit und nach außen gedreht. An den Zehen sitzen kräftige Krallen.\n\n1. Erkläre, wie die Krallen und dann die Pfoten dem Maulwurf in festem Boden helfen.\n2. Was wäre bei gleich langen, aber sehr schmalen Pfoten mit denselben Krallen schwieriger?\n3. Ein Kind meint, an breiten Füßen erkenne man ein Tier, das im Wasser lebt. Prüfe das mit dem Maulwurf und dem Fischotter.\n\nDu kannst in eigenen Worten antworten. Wenn du lieber erst eine Erklärung hören möchtest, sag einfach Bescheid. Falls du dieses Ziel schon in einer früheren Sitzung bearbeitet hast, sag mir kurz, was du dabei schon gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 50,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ac69483b-6a77-573d-a7c0-add32bb867e2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "0d5a960d-480f-55fb-9116-c08fffe217b3"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "ac69483b-6a77-573d-a7c0-add32bb867e2",
+      "expectedStateVersion": 50
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ac69483b-6a77-573d-a7c0-add32bb867e2",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.2
+   }
+  },
+  {
+   "index": 74,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Die Krallen sind hart und spitz. Sie kratzen und lockern den festen Boden, sodass die Erde in kleine Stücke bricht. Danach schieben die breiten, nach außen gedrehten Pfoten die gelockerte Erde zur Seite. Weil die Fläche groß ist, kann der Maulwurf viel Erde auf einmal wegschaffen.\n\n2. Mit sehr schmalen Pfoten würde er bei jedem Schub nur wenig Erde bewegen. Er müsste viel öfter graben und käme langsamer voran. Die Erde würde auch eher zwischen den Pfoten durchrutschen, statt zur Seite geschoben zu werden.\n\n3. Das stimmt so nicht. Der Fischotter hat zwar Schwimmhäute und damit breite Füße, die Wasser nach hinten schieben. Der Maulwurf hat aber auch breite Pfoten und lebt in der Erde, nicht im Wasser. Breite Füße zeigen also nur, dass das Tier etwas mit einer großen Fläche schiebt. Ob das Wasser oder Erde ist, sieht man nicht an der Breite allein, sondern man muss auch auf andere Merkmale achten, zum Beispiel Schwimmhaut oder Krallen.",
+   "coach": [
+    "Sehr gut, das war eine saubere Antwort.\n\n- **Krallen und Pfoten:** Du hast die Arbeitsteilung richtig beschrieben. Die harten Krallen lockern den Boden, danach schieben die breiten, nach außen gedrehten Pfoten die Erde weg.\n- **Schmale Pfoten:** Du hast einen begründeten Nachteil genannt. Pro Schub bewegen sie weniger Erde, und die Erde rutscht eher durch.\n- **Schluss aus der Breite:** Du hast den Schluss des Kindes mit Maulwurf und Fischotter widerlegt. Die Breite zeigt nur, dass eine große Fläche etwas schiebt. Ob das Wasser oder Erde ist, erkennt man erst an weiteren Merkmalen wie Schwimmhaut oder Krallen.\n\nNach meiner Einschätzung hast du das Ziel „Angepasstheit an Lebensraum“ damit gemeistert. Ich habe es gespeichert.\n\nAls Nächstes käme „Angepasstheit beschreiben“. Dabei geht es um Vogelflügel, Federn und die Frage, wie Angepasstheit über viele Generationen entsteht. Passt es für dich, damit weiterzumachen? Oder möchtest du vorher noch etwas zum Maulwurf und Fischotter fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "ac69483b-6a77-573d-a7c0-add32bb867e2",
+      "expectedStateVersion": 50
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "ac69483b-6a77-573d-a7c0-add32bb867e2",
+      "savedMastery": 1,
+      "stateVersion": 51,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7eeb9de9-9a8e-5932-8f60-183367c87d09",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7eeb9de9-9a8e-5932-8f60-183367c87d09",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8,
+    "learner": 4.9
+   }
+  },
+  {
+   "index": 75,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Angepasstheit beschreiben\n\nEin Greifvogel gleitet über eine Wiese. Wie trägt ihn ein Flügel aus lauter einzelnen Federn?\n\n- **Feder:** Zu beiden Seiten des festen Stabs sitzen feine Äste. Winzige Häkchen verbinden sie, und so entsteht die Fahne. Die Federn sind leicht und stabil. Sie überlappen sich, und es entsteht eine breite Fläche, an der die Luft den Flügel nach oben drücken kann. Mit großen Lücken würde mehr Luft hindurchströmen.\n- **Körperform:** Hinten läuft der Körper schmal aus. Diese Stromlinienform verringert den Luftwiderstand.\n- **Wie es dazu kam:** Ein Wunsch ändert den Bau der Federn nicht. Wenn bei manchen Vögeln die Äste besser zusammenhielten und sie diesen Unterschied vererbten, zogen sie vielleicht mehr Junge groß. Dann wurde das Merkmal über viele Generationen häufiger. Das nennt man Anpassung. Wie gut der Flügel heute zum Fliegen passt, ist seine Angepasstheit.\n\n**Aufgabe: Spuren im lockeren Schnee**\n\nIm Winter tragen Alpenschneehühner auch an den Zehen dichte Federn. Dadurch stehen sie auf einer größeren Fläche. Auf lockerem Schnee sinkt bei gleichem Gewicht ein breiter Fuß weniger tief ein als ein schmaler.\n\n1. Wie helfen die Federn beim Laufen? Vergleiche mit einem gleich schweren Vogel mit schmalen, nackten Zehen.\n2. In einer erfundenen Geschichte wünscht sich ein Vogel nach einem Schneesturm breitere Füße. Seine Jungen schlüpfen später mit dichter befiederten Zehen. Ein Kind meint, das könne nur am Wunsch liegen. In Aufzeichnungen von vor dem Sturm sind aber schon Vögel mit dichter befiederten Zehen beschrieben. Wie hilft dieser ältere Bericht, die Erklärung des Kindes zu prüfen?\n3. Was würdest du bei den Jungen dicht befiederter Eltern erwarten, falls der Unterschied erblich ist und alle Jungen unter gleichen Bedingungen aufwachsen?\n\nAntworte gern in eigenen Worten."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "7eeb9de9-9a8e-5932-8f60-183367c87d09",
+      "expectedStateVersion": 51
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7eeb9de9-9a8e-5932-8f60-183367c87d09",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.5,
+    "learner": 2
+   }
+  },
+  {
+   "index": 76,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Die Federn an den Zehen machen die Fußfläche größer. Das Gewicht verteilt sich auf mehr Fläche, deshalb sinkt der Vogel im lockeren Schnee weniger tief ein. Ein gleich schwerer Vogel mit schmalen, nackten Zehen drückt mit weniger Fläche in den Schnee und sinkt tiefer ein. Er müsste bei jedem Schritt den Fuß wieder aus dem Schnee ziehen und käme mühsamer voran. Der Vogel mit den Federn läuft also leichter.\n\n2. Wenn schon vor dem Sturm Vögel mit dichter befiederten Zehen beschrieben sind, dann gab es dieses Merkmal bereits vorher. Es muss also nicht erst durch den Wunsch nach dem Sturm entstanden sein. Das passt eher dazu, dass es Unterschiede zwischen den Vögeln schon gab und dass der Vogel mit dem Merkmal einfach Glück oder Vorteile hatte. Die Erklärung des Kindes wird dadurch schwächer, weil der Wunsch nicht die Ursache sein kann, wenn das Merkmal schon vorher da war. Ganz sicher bewiesen ist es aber nicht, man müsste noch prüfen, ob die Eltern das Merkmal an die Jungen weitergegeben haben.\n\n3. Ich würde erwarten, dass die Jungen dicht befiederter Eltern ebenfalls meistens dicht befiederte Zehen haben, weil der Unterschied erblich ist. Da alle unter gleichen Bedingungen aufwachsen, kann der Unterschied nicht an der Umgebung liegen. Es kann einzelne Ausnahmen geben, aber im Durchschnitt hätten sie dichter befiederte Zehen als die Jungen von Eltern mit wenig befiederten Zehen.",
+   "coach": [
+    "Das war wieder eine starke Antwort, und ich habe „Angepasstheit beschreiben“ als gemeistert gespeichert.\n\n- **Federn an den Zehen:** Du hast richtig geschlossen. Die Federn vergrößern die Fläche, das Gewicht verteilt sich, und der Vogel sinkt weniger tief ein. Der Vergleich mit dem schmalen, nackten Fuß, der tiefer einsinkt und mühsamer vorankommt, war passend.\n- **Älterer Bericht:** Du hast erkannt, dass das Merkmal schon vor dem Sturm da war. Damit ist der Wunsch nicht die Ursache, und die Erklärung des Kindes wird schwächer. Dass das noch kein Beweis ist und man die Weitergabe an die Jungen prüfen müsste, war ein guter Gedanke.\n- **Erwartung bei den Jungen:** Du hast für ein erbliches Merkmal bei gleichen Bedingungen im Schnitt mehr Junge mit dichter befiederten Zehen erwartet, mit möglichen Ausnahmen. Das war richtig und gut begründet.\n\nAls Nächstes folgt eine Prüfung: „Zweige unter dem Eis“. Es ist eine schriftliche Aufgabe zum Biber mit insgesamt 20 Punkten. Sie behandelt den Bau des Zahns, die Verdauung von Rinde und das dritte Lid. Du bearbeitest sie allein und gibst sie einmal komplett ab. Währenddessen gebe ich keine Hinweise.\n\nIst es für dich in Ordnung, damit weiterzumachen? Oder möchtest du vorher noch etwas zum Schneehuhn oder zur Anpassung fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "7eeb9de9-9a8e-5932-8f60-183367c87d09",
+      "expectedStateVersion": 51
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "7eeb9de9-9a8e-5932-8f60-183367c87d09",
+      "savedMastery": 1,
+      "stateVersion": 52,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "284c9fc9-a886-55d8-9bf1-21cd725d9388",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "284c9fc9-a886-55d8-9bf1-21cd725d9388",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.6,
+    "learner": 5.9
+   }
+  },
+  {
+   "index": 77,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Prüfung: Zweige unter dem Eis** (maximal 20 Punkte)\n\nBearbeite alles allein und gib es einmal komplett ab. Bis dahin kann ich nichts prüfen oder kommentieren und keine Hinweise geben. Wenn du feststeckst, kannst du abgeben, was du hast. Das wird dann so bewertet, wie es ist.\n\n**A · Der Wintervorrat**\n\nEin Nordamerikanischer Biber hat Zweige unter Wasser gelagert. Im Winter holt er sie in seinen Bau. Er frisst die weiche innere Schicht der Rinde. Auch sie enthält zähe Fasern.\n\nBeim Nagen reibt sich weiches Zahnmaterial schneller ab als hartes. An den Schneidezähnen bleibt vorne eine scharfe Kante stehen. Dahinter ist mehr vom Zahn abgerieben.\n\n- Welche Seite ist härter? Begründe mit der stehen gebliebenen Kante.\n- Was leistet diese Kante beim Ablösen der Rinde?\n- Die Backenzähne haben breite Flächen. Erkläre, wie der Biber die Rinde mit seinen Zähnen aufnimmt und zerkleinert. Beschreibe ihren Weg nach dem Schlucken bis in den Darm.\n- Im großen Blinddarm leben winzige Helfer. Warum gewinnt der Biber mit diesen Helfern aus zähen Fasern mehr Energie als durch Kauen allein?\n- Beim Tauchen hält der Biber einen Zweig mit den Schneidezähnen fest. Seine Lippen kann er hinter diesen Zähnen dicht schließen. Warum ist gerade diese Lage beim Transport im Wasser günstig? Vergleiche mit einem Verschluss vor den Zähnen.\n\n**B · Das dritte Lid**\n\nBeim Tauchen legt sich ein dünnes, durchsichtiges drittes Lid über jedes Auge. Es hält kleine Teilchen vom Auge fern. Ein erfundener Filmtext erklärt, der Biber könne durch das Lid unter Wasser noch sehen. Weil er das beim Tauchen brauche, wachse ihm das Lid bei den ersten Tauchgängen.\n\n- Warum ist ein durchsichtiges Lid beim Tauchen hilfreicher als ein undurchsichtiges?\n- Prüfe, ob der Vorteil erklärt, wie das Lid entsteht.\n- Erkläre, unter welcher Bedingung sich ein erblicher Unterschied in der Durchsichtigkeit über viele Generationen ausbreiten könnte.\n\nSchick deine Antworten gern in einer Nachricht. Wenn du sie in mehreren Teilen schickst, sag mir bitte, wann alles komplett ist."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "284c9fc9-a886-55d8-9bf1-21cd725d9388",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.7,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 78,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Der Wintervorrat**\n\n1. Die vordere Seite ist härter. Weiches Material nutzt sich beim Nagen schneller ab, hartes bleibt stehen. Vorne bleibt die scharfe Kante stehen, hinten ist mehr abgerieben. Also ist vorne das härtere Material.\n\n2. Die scharfe Kante wirkt wie eine Meißelschneide. Sie dringt in die Rinde ein, schneidet die zähen Fasern durch und löst Streifen der Rinde vom Holz ab. Weil sich der Zahn dabei hinten abnutzt, bleibt die Kante immer scharf.\n\n3. Der Biber löst die weiche innere Rindenschicht mit den Schneidezähnen ab und schiebt sie in den Mund. Mit den Backenzähnen zerreibt und zermahlt er sie auf den breiten Flächen zu kleinen Stücken. Dann schluckt er den Brei. Er geht durch die Speiseröhre in den Magen, danach in den Dünndarm und weiter in den großen Blinddarm, der zum Darm gehört.\n\n4. Die Fasern (Zellulose) kann der Biber selbst kaum verdauen. Die winzigen Helfer (Bakterien) im Blinddarm bauen sie ab, und es entstehen Stoffe, die der Biber aufnehmen und als Energiequelle nutzen kann. Durch Kauen allein werden die Fasern nur kleiner, aber nicht chemisch aufgespalten, daher gewinnt er so weniger Energie.\n\n5. Wenn die Lippen hinter den Schneidezähnen schließen, bleibt der Mund dicht, während die Zähne den Zweig vorne halten. So kann beim Tauchen kein Wasser in Mund und Rachen und weiter in die Atemwege oder den Magen strömen. Ein Verschluss vor den Zähnen ginge nicht, weil der Zweig dazwischen läge und der Mund dann offen bliebe, sodass Wasser hineinkäme.\n\n**B · Das dritte Lid**\n\n1. Durch ein durchsichtiges Lid kann der Biber unter Wasser noch sehen und ist trotzdem geschützt, weil kleine Teilchen nicht ans Auge kommen. Ein undurchsichtiges Lid würde ihm die Sicht nehmen, er sähe beim Tauchen nichts und fände Zweige und den Weg schlechter.\n\n2. Nein, der Vorteil erklärt nicht, wie das Lid entsteht. Dass etwas nützlich ist, sagt nur, warum es hilft, aber nicht, wodurch es gebildet wird. Die Behauptung, es wachse bei den ersten Tauchgängen, ist eine Behauptung, die man prüfen müsste, zum Beispiel ob Junge, die nie tauchen, das Lid auch haben. Der Nutzen ist keine Ursache für das Wachsen.\n\n3. Der Unterschied müsste erblich sein, also von den Eltern an die Jungen weitergegeben werden. Außerdem müssten Biber mit dem durchsichtigeren Lid besser überleben oder mehr Junge großziehen, etwa weil sie unter Wasser besser sehen. Dann würden ihre Nachkommen mit diesem Merkmal über viele Generationen häufiger, und das Merkmal breitet sich aus.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 20 von 20 Punkten. Die Prüfung „Zweige unter dem Eis“ ist bestanden und gespeichert.**\n\n**A · Der Wintervorrat**\n- **Härtere Seite (4/4):** Du hast richtig geschlossen, dass die Vorderseite härter ist. Dort bleibt die Kante stehen, und hinten ist mehr abgerieben. Du hast auch erklärt, dass die Kante wie eine Meißelschneide Rinde ablöst und durch den Abrieb scharf bleibt.\n- **Aufnahme und Weg der Rinde (4/4):** Die Schneidezähne lösen die Rinde ab, und die breiten Backenzähne zermahlen sie. Danach geht der Brei in den Magen und in den Darm. Der Weg über Dünndarm und Blinddarm passt dazu.\n- **Energie aus Fasern (4/4):** Die Bakterien im Blinddarm spalten die Zellulose auf, und der Biber kann die entstehenden Stoffe aufnehmen. Du hast auch erklärt, dass Kauen die Fasern nur kleiner macht. Das ist genau der Unterschied, auf den es ankam.\n- **Lippenschluss (4/4):** Die Lippen dichten den Mund hinter den Zähnen ab, und die Zähne halten den Zweig frei. Bei einem Verschluss vor den Zähnen läge der Zweig dazwischen, und der Mund bliebe offen.\n\n**B · Das dritte Lid (4/4)**\n- Ein durchsichtiges Lid schützt das Auge und lässt trotzdem Licht durch. Der Nutzen erklärt nicht, wie das Lid entsteht. Dafür müsste der Unterschied erblich sein, und seine Träger müssten mehr Nachkommen haben. Dann breitet er sich über Generationen aus.\n\nDeine Antworten deckten sich mit der Musterlösung. Die Prüfung der Behauptung „wächst bei den ersten Tauchgängen“ mit Jungen, die nie tauchen, war ein guter eigener Gedanke.\n\nAls Nächstes käme „Familienähnlichkeiten als Indiz für Verwandtschaft deuten“. Dabei geht es darum, was Ähnlichkeiten wie Augen- oder Haarfarbe über Verwandtschaft verraten und wo ihre Grenzen liegen. Passt es für dich, damit weiterzumachen? Oder möchtest du vorher noch etwas zur Prüfung fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "284c9fc9-a886-55d8-9bf1-21cd725d9388"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "284c9fc9-a886-55d8-9bf1-21cd725d9388",
+      "expectedStateVersion": 52,
+      "earnedPoints": 20
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "284c9fc9-a886-55d8-9bf1-21cd725d9388",
+      "savedMastery": 1,
+      "stateVersion": 53,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0d5a960d-480f-55fb-9116-c08fffe217b3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0d5a960d-480f-55fb-9116-c08fffe217b3",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.7,
+    "learner": 9.5
+   }
+  }
+ ]
+}

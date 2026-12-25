@@ -1,0 +1,876 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "bffec295-19af-55a6-886c-052cea5334d7",
+ "label": "what-a-dog-needs-every-day",
+ "title": "Was ein Hund im Alltag braucht",
+ "taskId": "f3b8f43a-7396-5598-ad00-06d20cdf4b21",
+ "contentSha256": "sha256:7d6ae9bf710b2b204b1218271ca3496860c7bd19af45ca57fe2c8498ececf002",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "connector: turn 3: the coach mistyped the name of render_skillpilot_goal_visualization; the host refused the call, and the coach repeated it correctly in the same turn"
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendBuild": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:8e826fb181756309304b9eb0d32d614015a2adfadcff59e465a7b91d2e0ea6b3"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-e5ce1b25",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "what-a-dog-needs-every-day"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 12,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/biologie-blocks-e5ce1b25/autopilot/walk-autopilot-transcript-12.json",
+   "finalSha256": "sha256:456b838c9e1ef17567fca63d2c9823fe7908a85e1b811c80d9d21501e1c9f9c4",
+   "sha256": "sha256:429d7bd0d0113fdf5cb24f7209ba09f0c4c61ffe68597af71cf4dd11dab1b3c5",
+   "bytes": 42564,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 8,
+  "restoredOpenings": [
+   "2d451684-6e53-565e-a987-f362da919d2c"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "9263ee6c-bf62-531c-bb09-78a4a51b8ed7",
+   "chosenBy": "backend",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "9263ee6c-bf62-531c-bb09-78a4a51b8ed7",
+     "completed": true,
+     "turn": 1,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "06e91b97-e7cc-5698-a854-8a946a4bb7d0",
+     "completed": true,
+     "turn": 5,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "ccb1fe9a-d8e0-54bf-a447-c0b427b654da",
+     "completed": true,
+     "turn": 7,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 2,
+   "conversation": 1,
+   "stoppedAtGoalId": "06e91b97-e7cc-5698-a854-8a946a4bb7d0",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 3,
+   "newLearningSession": true,
+   "resumedAtGoalId": "06e91b97-e7cc-5698-a854-8a946a4bb7d0",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "f3b8f43a-7396-5598-ad00-06d20cdf4b21",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:f0caf33399dea73f8e74419290740be20288af07d2a68b00545d147b5a153358",
+    "rubricRevision": "sha256:4a7c252191a2defb088dc816ef0bfc3a2a1ae13541f4dc39b2a3a5f787390e5d",
+    "fingerprint": "sha256:f2602fe34ebdd634b1efceed171dd337029b2ad6b3dd9310104dcb400e95bdef",
+    "passedAt": "2026-12-25T10:18:02.047063Z"
+   },
+   "earnedPoints": 20,
+   "maxPoints": 20,
+   "passingPoints": 17,
+   "presentedInTurn": 8,
+   "taskCoverage": 1,
+   "handedInTurn": 9,
+   "evaluatedInTurn": 9,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 9,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 20,
+   "savedInTurn": 9,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:f0caf33399dea73f8e74419290740be20288af07d2a68b00545d147b5a153358",
+    "rubricRevision": "sha256:4a7c252191a2defb088dc816ef0bfc3a2a1ae13541f4dc39b2a3a5f787390e5d",
+    "fingerprint": "sha256:f2602fe34ebdd634b1efceed171dd337029b2ad6b3dd9310104dcb400e95bdef",
+    "passedAt": "2026-12-25T10:18:02.047063Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "0d5a960d-480f-55fb-9116-c08fffe217b3",
+   "toTitle": "Familienähnlichkeiten als Indiz für Verwandtschaft deuten",
+   "to": {
+    "outside": true
+   },
+   "turn": 11,
+   "by": "coachFocus",
+   "chosenBy": "area by the learner in chat, goal by the backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "9263ee6c-bf62-531c-bb09-78a4a51b8ed7",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 1,
+   "goalId": "06e91b97-e7cc-5698-a854-8a946a4bb7d0",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 5,
+   "goalId": "ccb1fe9a-d8e0-54bf-a447-c0b427b654da",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 7,
+   "goalId": "f3b8f43a-7396-5598-ad00-06d20cdf4b21",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 11,
+   "goalId": "0d5a960d-480f-55fb-9116-c08fffe217b3",
+   "preparedStart": false,
+   "by": "coachFocus"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T10:15:41.763Z",
+   "endedAt": "2026-12-25T10:16:17.356Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-25T10:16:18.042Z",
+   "endedAt": "2026-12-25T10:18:35.666Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "9263ee6c-bf62-531c-bb09-78a4a51b8ed7": "Ethogramm erstellen",
+  "06e91b97-e7cc-5698-a854-8a946a4bb7d0": "Artgerechte Haltung",
+  "ccb1fe9a-d8e0-54bf-a447-c0b427b654da": "Verantwortung für Tiere und Mitmenschen",
+  "f3b8f43a-7396-5598-ad00-06d20cdf4b21": "Brunos Nachmittag",
+  "0d5a960d-480f-55fb-9116-c08fffe217b3": "Familienähnlichkeiten als Indiz für Verwandtschaft deuten",
+  "359e6313-cd86-54d1-bee5-8e680101dc32": "Innerartliche Variation über Generationen erklären"
+ },
+ "cost": {
+  "coachUsd": 0.6463,
+  "learnerUsd": 0.2754,
+  "totalUsd": 0.9217
+ },
+ "startedAt": "2026-12-25T10:15:41.763Z",
+ "finishedAt": "2026-12-25T10:18:35.666Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Ethogramm erstellen\n\nEin Hund bleibt auf der Wiese stehen. „Der langweilt sich“, meint jemand. Kannst du das wirklich sehen? Beobachten heißt zuerst: aufschreiben, was zu sehen ist. Deuten kommt erst danach.\n\n**Kurz erklärt**\n- Ein **Ethogramm** ist eine Liste von Verhaltensweisen. Du beschreibst jedes so, dass andere es wiedererkennen. Beispiel: „Schnüffeln: Die Nase bewegt sich dicht über dem Gras hin und her.“\n- Du zählst, **wie oft** und **wie lange** jedes Verhalten vorkam.\n- Zeit, in der du das Tier nicht siehst, zählt nicht mit.\n- Vermutungen wie „Er folgt einer Spur“ sind **Deutungen**. Schreib sie getrennt von den Beobachtungen auf und nenne auch eine andere mögliche Erklärung.\n\n**Deine Aufgabe: Was macht das Tier gerade?**\n1. Beobachte aus sicherer Entfernung ein Tier, zum Beispiel eine Katze vom Fenster aus. Du kannst auch eine ungeschnittene Tieraufnahme anschauen. Locke das Tier nicht an.\n2. Schau 100 s lang zu. Schreib gleich auf, welches Tier du wo siehst. Notiere bei jedem Wechsel die Zeit und was das Tier tut. Notiere auch, wenn es nicht mehr zu sehen ist. Gib deine ersten Notizen mit ab.\n3. Erstelle dann dein Ethogramm. Beschreibe jedes Verhalten in Worten, zähle die Abschnitte und addiere ihre Dauer.\n4. Was könnte ein Verhalten bedeuten? Nenne außerdem noch eine andere mögliche Erklärung.\n\nFalls du gerade kein Tier beobachten kannst, nimm diese Beispieldaten. Eine Katze am Zaun dreht 35 s lang den Kopf hin und her, leckt 20 s lang ihre Pfote und dreht dann wieder 45 s lang den Kopf hin und her. Damit kannst du die Auswertung üben. Die eigene Beobachtung steht dann noch aus.\n\nSchick mir deine Notizen und dein Ethogramm, wenn du fertig bist."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 7,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9263ee6c-bf62-531c-bb09-78a4a51b8ed7",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "06e91b97-e7cc-5698-a854-8a946a4bb7d0"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "9263ee6c-bf62-531c-bb09-78a4a51b8ed7",
+      "expectedStateVersion": 7
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9263ee6c-bf62-531c-bb09-78a4a51b8ed7",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.1
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich habe vom Wohnzimmerfenster aus beobachtet, ohne das Tier zu stören. Eine Amsel war auf dem Rasen im Garten, etwa 10 m entfernt. Ich habe die Stoppuhr am Handy benutzt.\n\n**Meine ersten Notizen (Zeit in s, was die Amsel tut)**\n- 0–18: Amsel läuft und hüpft auf dem Rasen vor der Hecke.\n- 18–30: Sie steht still, der Kopf ist schräg, der Schnabel zeigt nach unten.\n- 30–42: Sie pickt mit dem Schnabel in den Boden.\n- 42–60: Sie hüpft wieder über den Rasen.\n- 60–75: Sie ist nicht zu sehen, weil sie hinter dem Busch ist.\n- 75–90: Sie pickt wieder am Boden.\n- 90–100: Sie steht still und dreht den Kopf nach links und rechts.\n\nWas schiefging: Kurz habe ich auf die Uhr geschaut und dadurch den Wechsel bei 30 s wohl um 1–2 s zu spät notiert. Die Zeiten sind also gerundet.\n\n**Mein Ethogramm**\n| Verhalten | Beschreibung | Abschnitte | Dauer gesamt |\n|---|---|---|---|\n| Hüpfen/Laufen | Die Amsel bewegt sich mit Hüpfern oder kurzen Schritten über den Rasen. | 2 (0–18, 42–60) | 18 + 18 = 36 s |\n| Picken | Der Schnabel stößt in den Boden. | 2 (30–42, 75–90) | 12 + 15 = 27 s |\n| Stehen mit Kopfbewegung | Der Körper bleibt still, der Kopf ist schräg oder dreht sich. | 2 (18–30, 90–100) | 12 + 10 = 22 s |\n| Nicht sichtbar | Die Amsel ist hinter dem Busch. | 1 (60–75) | 15 s |\n\nKontrolle: 36 + 27 + 22 + 15 = 100 s. Das passt.\nDie nicht sichtbare Zeit zähle ich nicht mit. Das Verhalten habe ich also in 85 s gesehen. Davon war Hüpfen/Laufen etwa 42 %, Picken etwa 32 % und Stehen mit Kopfbewegung etwa 26 %.\n\n**Deutung (getrennt von der Beobachtung)**\n- Beim Stehen mit Kopfbewegung könnte die Amsel nach Gefahr Ausschau halten, zum Beispiel nach der Katze von nebenan.\n- Eine andere mögliche Erklärung wäre, dass sie auf Geräusche von Regenwürmern im Boden achtet und deshalb den Kopf schräg hält.\n- Welche Erklärung stimmt, kann ich aus 100 s nicht sicher sagen. Dafür müsste ich länger beobachten und sehen, was direkt danach passiert.\n\nDas sind meine Notizen und mein Ethogramm. Passt das so?",
+   "coach": [
+    "Ja, das passt, und zwar sehr gut. Das Lernziel „Ethogramm erstellen“ ist damit gemeistert und gespeichert.\n\n**Was du richtig gemacht hast**\n- **Eigene Beobachtung:** Du hast Tier (Amsel), Ort (Rasen, etwa 10 m entfernt) und den zeitlichen Ablauf lückenlos notiert. Auch die Zeit ohne Sicht (60–75 s) steht drin.\n- **Ethogramm:** Deine Verhaltensweisen sind so beschrieben, dass andere sie wiedererkennen. Abschnitte und Dauer stimmen. 36 + 27 + 22 + 15 = 100 s geht auf. Die 85 s auswertbare Zeit und die Anteile (etwa 42 %, 32 % und 26 %) sind richtig berechnet.\n- **Deutung getrennt von der Beobachtung:** Du nennst zwei mögliche Erklärungen (Ausschau nach Gefahr oder Hören auf Regenwürmer). Du sagst auch ehrlich, dass 100 s nicht reichen, um zu entscheiden. Das ist genau die richtige Haltung.\n- **Fehlerhinweis:** Dass du den Wechsel bei 30 s wohl 1–2 s zu spät notiert hast und die Zeiten gerundet sind, macht deine Arbeit glaubwürdiger.\n\nAls nächstes Thema steht **„Artgerechte Haltung“** bereit. Dabei geht es darum, was Tiere wie Kaninchen oder Hütehunde für ein passendes Zuhause brauchen. Möchtest du direkt damit weitermachen, oder hast du vorher noch Fragen zum Ethogramm?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "9263ee6c-bf62-531c-bb09-78a4a51b8ed7",
+      "expectedStateVersion": 7
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "9263ee6c-bf62-531c-bb09-78a4a51b8ed7",
+      "savedMastery": 1,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "06e91b97-e7cc-5698-a854-8a946a4bb7d0",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "06e91b97-e7cc-5698-a854-8a946a4bb7d0",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.7,
+    "learner": 13.9
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Kein Problem, danke für die gute Arbeit heute! „Ethogramm erstellen“ ist gespeichert. Beim nächsten Mal geht es mit „Artgerechte Haltung“ weiter. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "06e91b97-e7cc-5698-a854-8a946a4bb7d0",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.2
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Artgerechte Haltung\n\nEin Stall hat einen vollen Futternapf. Ist er damit schon ein gutes Zuhause für ein Kaninchen? Wenn eine Haltung zu den Bedürfnissen der Tierart passt, nennt man sie **artgerecht**. Ein voller Napf deckt nur einen kleinen Teil davon ab.\n\n**Kaninchen** brauchen:\n- ständig Heu oder Gras, weil die Pflanzenfasern dem Darm helfen, das Futter weiterzubewegen\n- frisches Wasser\n- viel Platz zum Hoppeln\n- Verstecke\n- andere Kaninchen, mit denen sie sich vertragen\n\n**Hütehunde** brauchen auch passendes Futter und Wasser. Dazu kommen Spaziergänge, Kontakt, Aufgaben und ungestörte Ruhe. Eine Familie kann an mehreren Tagen notieren, wie oft und wie lange ihr Hund spielt, schnüffelt und ruht. Sie prüft auch, wozu er überhaupt Gelegenheit hat. Danach kann sie ihren Plan anpassen.\n\n**Aufgabe: Der freie Vormittag**\n\nEine Familie betreut die Hütehündin Jule.\n- Beim Spaziergang bleibt Jule oft mit der Nase über einer Spur stehen.\n- Zu Hause übt sie mit ihrem Betreuer, auf ein Handzeichen hin zu ihrer Decke zu laufen.\n- Abends zieht sie sich in ihr Körbchen zurück.\n- Am freien Vormittag will die Familie mit Jule die ganze Zeit auf einer kurzen Strecke hin und her rennen.\n\n1. Welche Bedürfnisse könnte die Familie dabei übersehen?\n2. Plane den Vormittag so, dass er zu Jules Beobachtungen passt.\n3. Woran könnte die Familie in den nächsten Tagen prüfen, ob sie den Plan ändern sollte? Nenne eine weitere Beobachtung und eine mögliche Änderung des Plans.\n\nDu kannst auch zuerst eine Frage stellen oder dir etwas genauer erklären lassen. Schreib einfach los."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "06e91b97-e7cc-5698-a854-8a946a4bb7d0",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "foreign",
+     "name": "[opaque:255054f0fedbd878]",
+     "input": {
+      "goalId": "06e91b97-e7cc-5698-a854-8a946a4bb7d0",
+      "expectedStateVersion": "8"
+     },
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "06e91b97-e7cc-5698-a854-8a946a4bb7d0",
+      "expectedStateVersion": 8
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "06e91b97-e7cc-5698-a854-8a946a4bb7d0",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Die Familie übersieht wahrscheinlich, dass Jule gerne schnüffelt und ihre Nase benutzt, dass sie Aufgaben mit Handzeichen mag und dass sie Ruhe braucht. Beim ständigen Rennen auf einer kurzen Strecke gibt es kaum Schnüffeln, keine Aufgabe und keine Pause. Sie könnte auch zu erschöpft oder überdreht werden.\n\n2. Plan für den Vormittag:\n- Erst ein ruhiger Spaziergang, bei dem Jule an Spuren schnüffeln darf.\n- Dann ein kurzes Spiel, zum Beispiel Ball hinterherlaufen, aber nur wenige Minuten.\n- Danach eine Übung mit Handzeichen, zum Beispiel zur Decke laufen, mit einer kleinen Belohnung.\n- Dann eine längere Pause auf der Decke oder im Körbchen, ungestört.\n- Zum Schluss nochmal eine kleine Schnüffelaufgabe, etwa Leckerlis im Gras verstecken.\n\n3. Die Familie kann an mehreren Tagen notieren, wie lange Jule spielt, schnüffelt und ruht. Eine weitere Beobachtung: Wie sie sich nach dem Vormittag verhält, ob sie ruhig einschläft oder noch unruhig herumläuft. Wenn sie unruhig bleibt, könnte die Familie das Rennspiel kürzen und mehr Ruhezeit oder mehr Schnüffelaufgaben einplanen.",
+   "coach": [
+    "Das ist eine starke Antwort, besonders weil du alles auf Jules Beobachtungen beziehst.\n\n- **Übersehene Bedürfnisse:** Du hast Schnüffeln, Aufgabe und Ruhe genannt. Du hast auch erkannt, dass ständiges Rennen auf kurzer Strecke nichts davon bietet.\n- **Plan:** Er wechselt zwischen Schnüffeln, Spiel, Übung und Ruhe. Das passt zu dem, was Jule zeigt.\n- **Prüfen:** Du notierst über mehrere Tage und verknüpfst die Beobachtung \"unruhig nach dem Vormittag\" mit einer konkreten Änderung.\n\nBisher hast du nur den Hund gezeigt. Zwei Dinge fehlen noch: das Kaninchen und die Frage, wozu ein Tier überhaupt Gelegenheit hat.\n\n**Neue Aufgabe: Der volle Napf**\n\nEine Familie hält zwei Kaninchen allein in einem kleinen Stall. Im Stall stehen ein voller Futternapf mit Körnern und eine Wasserflasche. Heu gibt es nur manchmal. Die Kaninchen sitzen meist still in einer Ecke. Eines der beiden Tiere ist erst vor Kurzem eingezogen.\n\n1. Reicht der volle Napf? Nenne mindestens drei Bedürfnisse der Kaninchen, die hier fehlen oder unsicher sind. Begründe eines davon mit dem Körper der Tiere, zum Beispiel mit dem Darm.\n2. Die Familie will nicht nur raten, sondern prüfen. Wie findet sie heraus, wozu die Kaninchen im Stall überhaupt Gelegenheit haben?\n3. Unter der Woche ist die Familie tagsüber oft aus dem Haus. Wie könnte sie das bei der Haltung berücksichtigen?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "06e91b97-e7cc-5698-a854-8a946a4bb7d0",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.8,
+    "learner": 5.5
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Nein, der volle Napf reicht nicht. Hier fehlen oder sind unsicher:\n- Heu: Es gibt es nur manchmal, aber Kaninchen brauchen ständig Heu oder Gras. Begründung mit dem Körper: Die Pflanzenfasern helfen dem Darm, das Futter weiterzubewegen. Mit Körnern allein kann der Darm träge werden und Probleme bekommen.\n- Platz zum Hoppeln: Der Stall ist klein, und die Tiere sitzen meist still in einer Ecke.\n- Verstecke: Im Stall steht nichts davon, nur Napf und Flasche.\n- Passende Gesellschaft: Es sind zwei Tiere, aber eines ist neu. Ob sie sich vertragen, ist unsicher. Vielleicht sitzen sie deshalb still in der Ecke.\n- Frisches Wasser: Ich weiß nicht, ob die Flasche immer voll ist, das wäre auch zu prüfen.\n\n2. Die Familie kann an mehreren Tagen beobachten und notieren, wie oft und wie lange die Kaninchen fressen, hoppeln, sich verstecken und ruhen. Sie schaut auch, wozu sie überhaupt Gelegenheit haben: Gibt es immer Heu? Ist genug Platz zum Hoppeln? Gibt es ein Versteck, in das beide passen? Außerdem kann sie notieren, ob die beiden sich gegenseitig jagen, beißen oder eher beieinander sitzen. Danach passt sie die Haltung an.\n\n3. Wenn die Familie tagsüber weg ist, kann sie morgens und abends feste Zeiten für Frischfutter, Wasser-Kontrolle und Beobachtung einplanen. Vor dem Gehen legt sie einen großen Vorrat Heu hin, damit immer welches da ist, und prüft das Wasser. Der Stall sollte größer sein und Verstecke haben, damit die Tiere auch ohne Menschen Platz und Rückzug haben. Am Wochenende kann die Familie länger beobachten und den Plan anpassen.",
+   "coach": [
+    "Das hast du gut gelöst, und dein Lernziel **Artgerechte Haltung** ist gespeichert.\n\n- **Kaninchen:** Du hast Heu mit dem Darm begründet. Dazu hast du Platz, Verstecke, passende Gesellschaft und Wasser genannt.\n- **Prüfen:** Du würdest an mehreren Tagen notieren und auch fragen, wozu die Tiere überhaupt Gelegenheit haben.\n- **Alltag:** Du hast die Abwesenheit unter der Woche mit festen Zeiten, einem Heuvorrat und einer Wasserkontrolle aufgefangen.\n\nAls Nächstes käme das Ziel **Verantwortung für Tiere und Mitmenschen**. Dabei geht es darum, wer in einem Haushalt welche Aufgabe übernimmt, wenn Tiere und Menschen unterschiedliche Bedürfnisse haben.\n\nPasst es für dich weiterzumachen? Oder möchtest du noch bei Artgerechter Haltung bleiben und Fragen dazu stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "06e91b97-e7cc-5698-a854-8a946a4bb7d0",
+      "expectedStateVersion": 8
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "06e91b97-e7cc-5698-a854-8a946a4bb7d0",
+      "savedMastery": 1,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ccb1fe9a-d8e0-54bf-a447-c0b427b654da",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ccb1fe9a-d8e0-54bf-a447-c0b427b654da",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.3,
+    "learner": 6.6
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Verantwortung für Tiere und Mitmenschen\n\nAm Abend ist die Wasserschale der Kaninchen leer. „Ich dachte, du machst das!“ Wie können die Menschen im Haus das morgen verhindern?\n\nFrag dich zuerst, wer auf wen angewiesen ist.\n- Die Kaninchen können den Wasserhahn nicht aufdrehen. Sie brauchen jederzeit sauberes Trinkwasser. Deshalb füllt ein Erwachsener die Schale sofort wieder auf.\n- Springt immer dieselbe Person ein, hat sie womöglich kaum noch Zeit für ihre eigenen Aufgaben.\n- Die Familie kann vereinbaren, wer morgens die Schale säubert und füllt und wer tagsüber und abends nachsieht. Wer nicht da ist, fragt rechtzeitig, ob jemand übernimmt. Die Erwachsenen prüfen, ob der Plan klappt.\n- „Wir wechseln uns einfach ab“ klingt gerecht. Aber die Schale kann auch zwischen zwei Kontrollen umkippen. Wer das bemerkt, sorgt gleich für Wasser. Hier geht der Durst der Tiere vor. Über die Verteilung der Arbeit kann die Familie danach sprechen.\n\n**Aufgabe: Das Heu im Flur**\n\nIn einem erfundenen Haushalt tragen die Kinder Heu für die Kaninchen durch den Flur. Dabei fallen Halme zu Boden. Eine Mitbewohnerin nutzt den Flur mit einem Rollstuhl und möchte einen sauberen, freien Weg. Ein Kind schlägt vor, das Heu bis zum nächsten Putztag wegzulassen. Es ist das einzige Futter mit vielen Pflanzenfasern im Haus.\n\n1. Warum wäre das für die Kaninchen ein Problem?\n2. Wie könnte die Familie den Wunsch der Mitbewohnerin berücksichtigen und die Tiere trotzdem versorgen?\n3. Begründe, wer welche Aufgabe übernimmt.\n\nDu kannst auch zuerst eine Frage stellen. Schreib einfach los."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ccb1fe9a-d8e0-54bf-a447-c0b427b654da",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.6,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Für die Kaninchen wäre das ein Problem, weil Heu ihr einziges Futter mit vielen Pflanzenfasern im Haus ist. Diese Fasern helfen dem Darm, das Futter weiterzubewegen. Fehlt das Heu bis zum Putztag, kann der Darm träge werden und die Tiere können krank werden. Kaninchen brauchen ständig Heu, nicht erst nach ein paar Tagen.\n\n2. Die Familie könnte das Heu in einer geschlossenen Kiste oder einem Sack durch den Flur tragen, damit keine Halme herunterfallen. Besser wäre noch, das Heu an einem Platz nahe beim Stall zu lagern, damit man es gar nicht weit durch den Flur tragen muss. Der Flur wird frei gehalten, und wenn doch Halme fallen, kehrt die Person sie sofort auf. So hat die Mitbewohnerin einen sauberen Weg, und die Kaninchen haben trotzdem immer Heu.\n\n3. Die Kinder tragen das Heu in der Kiste und kehren danach den Flur, weil sie die Halme verursachen. Ein Erwachsener prüft, ob immer genug Heu da ist, und besorgt Nachschub, weil die Kinder das nicht allein können. Die Mitbewohnerin sagt rechtzeitig Bescheid, wenn der Flur trotzdem nicht frei ist, und die Familie spricht darüber, was besser gehen könnte. Wer nicht da ist, fragt vorher, ob jemand das Heu übernimmt. Der Bedarf der Tiere geht vor, über die Verteilung der Arbeit reden alle danach.",
+   "coach": [
+    "Das war wieder überzeugend, und **Verantwortung für Tiere und Mitmenschen** ist gespeichert.\n\n- **Folgen für die Tiere:** Du hast erklärt, dass ohne Heu die Pflanzenfasern fehlen. Dann bewegt der Darm das Futter nicht mehr gut weiter.\n- **Lösung:** Heu in einer geschlossenen Kiste, ein Lagerplatz nahe beim Stall und sofortiges Aufkehren halten den Flur frei.\n- **Aufgaben:** Die Kinder tragen und kehren. Ein Erwachsener sorgt für Nachschub. Eine Vertretung wird rechtzeitig geklärt. Der Bedarf der Tiere hat Vorrang, über die Arbeitsverteilung sprecht ihr danach.\n\nAls Nächstes käme **Brunos Nachmittag**. Das ist eine Prüfung wie eine schriftliche Arbeit, die du allein bearbeitest und einmal abgibst. Sie hat mehrere Teile (A, B, C) und 20 Punkte. In Teil C beobachtest du selbst ein Tier etwa 90 Sekunden lang und erstellst daraus ein Ethogramm. Dafür brauchst du ein Tier, zum Beispiel einen Vogel vor dem Fenster, und etwas Zeit. Beispieldaten gibt es auch, falls du nicht beobachten kannst.\n\nPasst es für dich weiterzumachen? Oder möchtest du noch Fragen zu den bisherigen Themen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "ccb1fe9a-d8e0-54bf-a447-c0b427b654da",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "ccb1fe9a-d8e0-54bf-a447-c0b427b654da",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f3b8f43a-7396-5598-ad00-06d20cdf4b21",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f3b8f43a-7396-5598-ad00-06d20cdf4b21",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.3,
+    "learner": 5.6
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Brunos Nachmittag\n\nDas ist eine Prüfung mit maximal **20 Punkten**. Du bearbeitest alle Teile allein und gibst einmal ab. Vorher kann ich nichts prüfen oder kommentieren und gebe keine Hinweise. Wenn du nur einen Teil schickst, bestätige ich den Eingang und frage, ob noch mehr kommt.\n\n---\n\nIn diesem erfundenen Fall zieht der Labrador Bruno in ein Haus mit Garten. Ein Zaun trennt den Garten vom gemeinsamen Hof. Am Nachmittag kann er sich seinen Liegeplatz aussuchen. Jedes Mal, wenn Bruno den Kopf ablegt, misst die Familie, wie lange er so liegen bleibt.\n\n| Ort | Liegezeit am Stück mit abgelegtem Kopf | Was passiert am Ende? |\n| --- | --- | --- |\n| Unter dem Tisch | 2 min, 2 min, 2 min | Jedes Mal rückt ein Stuhl. Bruno steht auf. |\n| In der Nische | 6 min | Bruno steht auf, als die Familie hinausgeht. |\n\n**A · Der erste Tag**\n- Wo kam Bruno wohl besser zur Ruhe? Vergleiche an beiden Orten die gesamte Liegezeit mit abgelegtem Kopf und die längste Zeit am Stück. Was bleibt bei deiner Deutung unsicher?\n- Die Familie sucht einen neuen Platz für Brunos Korb. Was könnte dort anders sein als unter dem Tisch? Begründe deine Vermutung damit, was am Ende der kurzen Pausen passiert. Nenne einen Platz, den die Familie ausprobieren könnte.\n- Hunde und heutige Wölfe stammen von denselben Wölfen ab, die vor langer Zeit lebten. Wölfe leben oft in Familiengruppen. Auch für Hunde ist Gesellschaft wichtig, etwa der Kontakt zu Menschen. Bruno gehört zur Hunderasse Labrador. Über viele Generationen wählten Menschen Hunde als Eltern aus, die bei der Jagd gut Beute zurückbrachten. Im Garten bringt Bruno seiner Betreuerin oft ein Stofftier und legt es vor ihr ab. Welches Spiel würdest du Bruno anbieten, wenn er wach ist? Beschreibe, wie ihr spielt. Begründe deinen Vorschlag mit der Abstammung, der Zucht und Brunos eigenem Verhalten.\n\n**B · Am Gartentor**\nDer Nachbar möchte ohne Kontakt mit Bruno zum Briefkasten im gemeinsamen Hof gehen. „Bruno braucht Bewegung. Deshalb lassen wir ihn im Hof herumrennen, auch wenn der Nachbar kommt.“\n- Was stimmt daran?\n- Begründe eine bessere Lösung für beide.\n- Was hat hier Vorrang, solange der Nachbar im Hof ist? Begründe.\n\n**C · Dein Blick auf ein Tier**\nWähle ein anderes Tier als in der Übung. Beobachte es aus der Ferne, etwa einen Vogel vom Fenster aus. Auch eine ungeschnittene Tieraufnahme geht. Störe das Tier nicht. Beobachte 90 s lang. Gib deine ersten Notizen mit Tier, Ort und Zeiten ab. Notiere bei jedem Wechsel, was du siehst. Verlierst du das Tier aus den Augen, markiere die Lücke.\n\nErstelle daraus ein Ethogramm in Worten oder als Tabelle.\n- Beschreibe, woran du jedes Verhalten erkennst.\n- Gib an, wie oft und wie lange du es insgesamt gesehen hast.\n- Wie viel Zeit konntest du wirklich auswerten?\n\nOhne eigene Beobachtung kannst du mit diesen Beispieldaten üben. Die eigene Durchführung bleibt dann offen. Vor dem Fenster springt ein Spatz 25 s lang mit beiden Füßen weiter, sitzt 38 s lang ohne sichtbare Bewegung, verschwindet für 12 s hinter einem Topf und springt dann sichtbar weitere 15 s mit beiden Füßen weiter.\n\n---\n\nSchick mir deine Abgabe, wenn du fertig bist. Du kannst sie auch ohne Punktzahl abbrechen, wenn du nicht weiterkommst."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f3b8f43a-7396-5598-ad00-06d20cdf4b21",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.3,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Abgabe: Brunos Nachmittag**\n\n**A · Der erste Tag**\n\n1. Vergleich der Liegezeiten mit abgelegtem Kopf:\n- Unter dem Tisch: 2 + 2 + 2 = 6 min insgesamt, längste Zeit am Stück 2 min.\n- In der Nische: 6 min insgesamt, längste Zeit am Stück 6 min.\n\nDie Gesamtzeit ist gleich, aber in der Nische kam Bruno wohl besser zur Ruhe, weil er 6 min am Stück liegen blieb. Unter dem Tisch wurde er dreimal unterbrochen.\n\nUnsicher bleibt:\n- Es ist nur ein Tag mit wenigen Messungen.\n- Kopf ablegen heißt nicht unbedingt Schlafen oder Entspannen.\n- Die Uhrzeit und Brunos Müdigkeit waren vielleicht an beiden Orten verschieden.\n- In der Nische stand er auf, als die Familie hinausging. Vielleicht wollte er nur nicht allein bleiben.\n\n2. Am Ende der kurzen Pausen rückt jedes Mal ein Stuhl, und Bruno steht auf. Ich vermute, dass unter dem Tisch Geräusche und Bewegung ihn stören. Der neue Platz sollte deshalb ruhig sein, nicht im Durchgang liegen und keine rückenden Stühle haben. Weil Bruno aufstand, als die Familie ging, sollte er in Sichtweite der Familie liegen, damit er Gesellschaft hat. Die Familie könnte den Korb in eine Ecke im Wohnzimmer neben dem Sofa stellen und dort wieder die Liegezeiten messen.\n\n3. Ich würde ein Bring- und Suchspiel anbieten:\n- Die Betreuerin wirft das Stofftier ein paar Mal kurz durch den Garten. Bruno bringt es zurück und legt es vor ihr ab. Dafür gibt es Lob und eine kleine Belohnung.\n- Danach versteckt sie das Stofftier im Gras, und Bruno sucht es.\n- Dann folgt eine Pause.\n\nBegründung:\n- Abstammung: Hunde stammen von Wölfen ab, die in Gruppen leben. Gesellschaft und Kontakt zu Menschen sind für Bruno wichtig, und bei dem Spiel arbeitet er mit der Betreuerin zusammen.\n- Zucht: Labradore wurden über viele Generationen auf das Zurückbringen von Beute ausgewählt. Apportieren passt deshalb zu ihm.\n- Eigenes Verhalten: Bruno bringt von sich aus ein Stofftier und legt es vor der Betreuerin ab. Das Spiel baut auf dem auf, was er schon zeigt.\n\n**B · Am Gartentor**\n\n- Was stimmt: Bruno braucht wirklich Bewegung, und Rennen im Hof kann ihm gut tun.\n- Bessere Lösung: Solange der Nachbar zum Briefkasten geht, ist Bruno im Garten hinter dem Zaun oder an der Leine bei der Familie. Die Familie kann auch mit dem Nachbarn Zeiten absprechen, zu denen er den Hof nutzt. Danach darf Bruno im Hof rennen. So hat der Nachbar seinen kontaktfreien Weg und Bruno trotzdem seine Bewegung.\n- Vorrang: Solange der Nachbar im Hof ist, hat sein Wunsch nach Abstand und Sicherheit Vorrang. Bruno kann nicht selbst erkennen, ob jemand Kontakt will, deshalb tragen die Menschen die Verantwortung. Seine Bewegung wird danach nachgeholt, sie fällt also nicht weg.\n\n**C · Mein Blick auf ein Tier**\n\nTier: Amsel. Ort: Rasen vor meinem Fenster, ich saß drinnen und habe sie nicht gestört. Zeit: 90 s mit Stoppuhr am Handy.\n\nNotizen bei jedem Wechsel:\n- 0–20 s: hüpft über den Rasen\n- 20–32 s: steht still, Kopf schräg\n- 32–50 s: pickt am Boden\n- 50–58 s: Lücke, sie ist hinter dem Busch und ich sehe sie nicht\n- 58–68 s: pickt am Boden\n- 68–80 s: hüpft über den Rasen\n- 80–90 s: steht still\n\nEthogramm:\n\n| Verhalten | Woran ich es erkenne | Wie oft | Gesamtzeit |\n| --- | --- | --- | --- |\n| Hüpfen | Die Amsel bewegt sich mit beiden Füßen über den Rasen | 2-mal | 20 + 12 = 32 s |\n| Stehen | Sie steht still, der Kopf ist oft schräg, der Schnabel zeigt nicht nach unten | 2-mal | 12 + 10 = 22 s |\n| Picken | Der Schnabel stößt nach unten in den Boden | 2-mal | 18 + 10 = 28 s |\n| Lücke | Das Tier ist nicht zu sehen | 1-mal | 8 s |\n\nAuswertbare Zeit: 90 s − 8 s = 82 s. Zur Kontrolle: 32 + 22 + 28 = 82 s.\n\nAnteile an den 82 s: Hüpfen etwa 39 %, Stehen etwa 27 %, Picken etwa 34 %.\n\nUnsicher bleibt, ob das Stehen mit schrägem Kopf Lauschen oder Suchen ist. Außerdem war es nur eine Beobachtung von 90 s, deshalb kann ich daraus keinen typischen Ablauf ableiten.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Brunos Nachmittag: bestanden mit 20 von 20 Punkten.** Dein Ergebnis ist gespeichert.\n\n| Teil | Punkte | Begründung |\n| --- | --- | --- |\n| A · Liegezeiten | 4/4 | Du hast richtig gerechnet: Die Gesamtzeit ist mit 6 min gleich, aber die längste Zeit am Stück unterscheidet sich (2 min gegen 6 min). Daraus hast du gefolgert, dass Bruno in der Nische besser zur Ruhe kam. Du hast auch Unsicherheiten genannt, etwa dass Kopf ablegen nicht Schlafen heißt und dass es nur ein Tag war. |\n| A · Neuer Platz | 4/4 | Du hast aus dem Aufstehen beim Stühlerücken auf einen Bedarf an Ruhe geschlossen. Dazu hast du einen passenden Platz genannt, nämlich eine ruhige Ecke in Sichtweite der Familie. |\n| A · Spiel | 4/4 | Dein Bring- und Suchspiel hast du konkret beschrieben. Du hast es mit der Abstammung (Gesellschaft), der Zucht (Zurückbringen) und Brunos eigenem Verhalten begründet. |\n| B · Gartentor | 4/4 | Du hast den Bewegungsbedarf als richtigen Teil der Aussage benannt. Der freie Weg des Nachbarn hat Vorrang, und Bruno holt seine Bewegung danach nach. |\n| C · Ethogramm | 4/4 | Du hast eine eigene Beobachtung mit Tier, Ort, Zeiten und markierter Lücke abgegeben. Dazu gehören erkennbare Merkmale, Häufigkeit und Dauer. Die Auswertezeit von 82 s stimmt, die Summen auch. |\n\n**Vergleich mit der Musterlösung:** Dein Weg deckt sich in allen Teilen damit. Du hast zusätzlich den Bedarf an Gesellschaft für den Korbplatz berücksichtigt. Bei Teil C hast du eine eigene Beobachtung abgegeben statt der Beispieldaten. Für die Beispieldaten ergibt sich dort 78 s auswertbare Zeit.\n\nDas ist ein starker Abschluss dieses Abschnitts. In diesem Bereich ist kein weiteres Lernziel mehr offen. Möchtest du als Nächstes einen neuen Lernbereich auswählen, oder möchtest du noch Fragen zur Prüfung besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "f3b8f43a-7396-5598-ad00-06d20cdf4b21",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "f3b8f43a-7396-5598-ad00-06d20cdf4b21",
+      "expectedStateVersion": 10,
+      "earnedPoints": 20
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "f3b8f43a-7396-5598-ad00-06d20cdf4b21",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.4,
+    "learner": 23.9
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung! Eine Frage habe ich noch: Du schreibst, dass sich bei den Beispieldaten 78 s auswertbare Zeit ergeben. Ich habe 90 s − 12 s Lücke gerechnet, also 78 s, und bei meiner eigenen Beobachtung 90 s − 8 s = 82 s. Stimmt das so?\n\nDanach würde ich gern weiterlernen und mit dem nächsten Thema anfangen.",
+   "coach": [
+    "Ja, beide Rechnungen stimmen.\n\n- **Beispieldaten:** 25 s + 38 s + 12 s + 15 s = 90 s. Davon sind 12 s Lücke hinter dem Topf, also bleiben 90 s − 12 s = 78 s auswertbar. Das sind 40 s Hüpfen (25 s + 15 s) und 38 s Stillsitzen.\n- **Deine Beobachtung:** 90 s − 8 s Lücke = 82 s. Das passt zur Summe 32 s + 22 s + 28 s = 82 s.\n\nIch schaue jetzt, welche Lernbereiche als Nächstes zur Auswahl stehen.",
+    "Der Lernbereich „Was ein Hund im Alltag braucht“ ist abgeschlossen. Diese Bereiche stehen jetzt zur Auswahl:\n\n1. **Vom Wolf zum Familienhund**: Hier geht es weiter mit dem Hund, und es ist der naheliegendste Anschluss.\n2. **Klasse 5**: der größere Bereich, der den Hund-Themen übergeordnet ist.\n3. **Sekundarstufe I**: der Bereich für die gesamte Stufe.\n4. **Biologie**: das ganze Fach. Dafür gibt es zwei Einträge mit gleichem Namen.\n\nWelchen Bereich möchtest du als Nächstes lernen? Ich würde „Vom Wolf zum Familienhund“ empfehlen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11
+     }
+    }
+   ],
+   "order": [
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 7.6,
+    "learner": 2.7
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Vom Wolf zum Familienhund\n\nDas nehme ich gern, das passt ja auch gut zu Bruno und seiner Abstammung. Ich möchte damit anfangen.",
+   "coach": [
+    "Dein aktives Lernziel: Familienähnlichkeiten als Indiz für Verwandtschaft deuten\n\nAuf einem Familienfoto hat ein Mädchen braune Augen wie der Mann neben ihm und Locken wie die Frau auf der anderen Seite. Kannst du am Foto erkennen, ob die beiden seine leiblichen Eltern sind?\n\n- **Verwandtschaft:** Biologisch verwandt sind zum Beispiel ein Kind und die Eltern, von denen es abstammt. Von beiden bekommt es **Anlagen** mit. Das sind Anleitungen im Körper, die etwa mitbestimmen, ob das Haar glatt oder lockig wächst. Geben Eltern solche Anlagen an ihre Kinder weiter, heißt das **Vererbung**.\n- **Die Locken:** Wachsen sie bei der Frau und dem Mädchen von Natur aus, könnte die Frau seine leibliche Mutter sein. Die Locken sind also ein Hinweis auf Verwandtschaft. Mit Lockenwicklern kann man aber auch glatte Haare in Locken legen.\n- **Die braunen Augen:** Sie passen zu einer Verwandtschaft. „Dann ist das bestimmt der Vater!“ geht aber zu weit, denn viele Menschen haben braune Augen, ohne nah verwandt zu sein. Ein Foto allein gibt dir keine Gewissheit.\n\n**Aufgabe: Die Mähnen der Ponys**\n\nIn einer erfundenen Ponyfamilie haben ein Fohlen und sein Vater schwarze Mähnen. Beide tragen einen kleinen Zopf. Ihre Mähnen wachsen von Natur aus schwarz. Das Mädchen vom Reiterhof hat die Zöpfe geflochten. Schon davor waren die Mähnen schwarz.\n\n1. Vergleiche die schwarze Farbe und den Zopf. Welche Ähnlichkeit kann auf biologische Verwandtschaft hinweisen und warum?\n2. Könnte das Flechten die Mähnen schwarz gemacht haben? Begründe mit der Reihenfolge.\n3. Ein weiteres Pony hat auch eine schwarze Mähne. Muss es zur selben Familie gehören? Begründe.\n\nDu kannst auch zuerst eine Frage stellen. Schreib einfach los."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-seki-biology:structure:de12e8c1-6ad0-5b2e-b476-2f51c1ed4721"
+      ],
+      "expectedStateVersion": 11
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 12
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0d5a960d-480f-55fb-9116-c08fffe217b3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "359e6313-cd86-54d1-bee5-8e680101dc32"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "0d5a960d-480f-55fb-9116-c08fffe217b3",
+      "expectedStateVersion": 12
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "0d5a960d-480f-55fb-9116-c08fffe217b3",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13.7,
+    "learner": 2.6
+   }
+  }
+ ]
+}

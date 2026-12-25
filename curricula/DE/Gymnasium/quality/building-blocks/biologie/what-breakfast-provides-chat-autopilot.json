@@ -1,0 +1,860 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "19c636e8-9959-5f72-bcdb-e72352e3befc",
+ "label": "what-breakfast-provides",
+ "title": "Was ein Frühstück liefert",
+ "taskId": "69e0b9a1-113d-5a50-aeb7-2f2cff6900f7",
+ "contentSha256": "sha256:0a483e581dce38137b685cb4902d8936c983d89ca155d9d7d97e428b9c0628ce",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "connector: turn 81: set_skillpilot_mastery answered INVALID_INPUT, repaired in the same turn"
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendBuild": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:6c870b0f79bec483e4c23ea6d120d3d8ceb08fa09ca307297f078ed83d2708a8"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "6",
+  "focus": "Klasse 6",
+  "blocks": 10,
+  "sequence": [
+   "lift-in-birds-and-buoyancy-in-fish",
+   "how-young-animals-develop-inside-eggs",
+   "the-role-of-heat-in-snakes-lives",
+   "from-tadpole-to-frog",
+   "protecting-amphibian-offspring",
+   "growing-up-at-your-own-pace",
+   "respecting-personal-boundaries",
+   "from-fertilisation-to-birth",
+   "what-breakfast-provides",
+   "the-heart-and-lungs-when-climbing-stairs"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 92,
+  "conversations": 20,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/biologie-6/autopilot/walk-autopilot-transcript-92.json",
+   "finalSha256": "sha256:eb4060069e0d8b224b1c452c4d81f24322498d85fa12b16ff1971b0230c81707",
+   "sha256": "sha256:f8db92a1463d551aee20461c35d362849a8bac9f3542a287216a973ee7b5fede",
+   "bytes": 295880,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 9,
+  "restoredOpenings": [
+   "2d451684-6e53-565e-a987-f362da919d2c"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 72,
+   "firstGoalId": "c25a1bc9-c664-53d7-b2d8-500741da773c",
+   "chosenBy": "backend",
+   "startedInTurn": 71
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "c25a1bc9-c664-53d7-b2d8-500741da773c",
+     "completed": true,
+     "turn": 74,
+     "conversation": 17,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "2c60c8ad-04d3-5395-8a27-400646eb1612",
+     "completed": true,
+     "turn": 77,
+     "conversation": 18,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "5a47f591-f2ac-5457-872a-22c89c2dbe93",
+     "completed": true,
+     "turn": 79,
+     "conversation": 18,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 75,
+   "conversation": 17,
+   "stoppedAtGoalId": "2c60c8ad-04d3-5395-8a27-400646eb1612",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 18,
+   "turn": 76,
+   "newLearningSession": true,
+   "resumedAtGoalId": "2c60c8ad-04d3-5395-8a27-400646eb1612",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "69e0b9a1-113d-5a50-aeb7-2f2cff6900f7",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:c54f886f5dbcdd796e53b6be8e76cbe6b4726796a68c288769e9cb70dfb9d198",
+    "rubricRevision": "sha256:353d4f9d349b499c78c501df19656449871c9fcb25e25b357c3fbeae98052c48",
+    "fingerprint": "sha256:983c403094b7dcf5aa1bcbd3450936fee6f5c1e4dfff1eec186d6c35871aec25",
+    "passedAt": "2026-12-25T09:22:55.037841Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 80,
+   "taskCoverage": 0.974,
+   "handedInTurn": 81,
+   "evaluatedInTurn": 81,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 81,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 81,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:c54f886f5dbcdd796e53b6be8e76cbe6b4726796a68c288769e9cb70dfb9d198",
+    "rubricRevision": "sha256:353d4f9d349b499c78c501df19656449871c9fcb25e25b357c3fbeae98052c48",
+    "fingerprint": "sha256:983c403094b7dcf5aa1bcbd3450936fee6f5c1e4dfff1eec186d6c35871aec25",
+    "passedAt": "2026-12-25T09:22:55.037841Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "d773ac89-37ef-51cd-a6ee-a75a6b10c43b",
+   "toTitle": "Blutkreislauf und Atmung",
+   "to": {
+    "block": "the-heart-and-lungs-when-climbing-stairs",
+    "unitId": "b84abd49-58e0-5754-b67e-d4d2c0c45212"
+   },
+   "turn": 81,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 71,
+   "goalId": "c25a1bc9-c664-53d7-b2d8-500741da773c",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 74,
+   "goalId": "2c60c8ad-04d3-5395-8a27-400646eb1612",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 77,
+   "goalId": "5a47f591-f2ac-5457-872a-22c89c2dbe93",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 79,
+   "goalId": "69e0b9a1-113d-5a50-aeb7-2f2cff6900f7",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 81,
+   "goalId": "d773ac89-37ef-51cd-a6ee-a75a6b10c43b",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 17,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T09:21:11.027Z",
+   "endedAt": "2026-12-25T09:21:37.766Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 18,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T09:21:38.541Z",
+   "endedAt": "2026-12-25T09:23:00.754Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-no-unexpected-errors"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "c25a1bc9-c664-53d7-b2d8-500741da773c": "Ernährung und Verdauung",
+  "2c60c8ad-04d3-5395-8a27-400646eb1612": "Menschen als offenes Stoffwechselsystem beschreiben",
+  "5a47f591-f2ac-5457-872a-22c89c2dbe93": "Quellen zu biologischen Fragestellungen auswerten",
+  "69e0b9a1-113d-5a50-aeb7-2f2cff6900f7": "Das Angebot am Frühstücksstand",
+  "d773ac89-37ef-51cd-a6ee-a75a6b10c43b": "Blutkreislauf und Atmung",
+  "0b5f5fbb-4d59-58b4-b80c-e9ef1d436928": "Zwillinge in der Ausstellung"
+ },
+ "cost": {
+  "coachUsd": 0.6108,
+  "learnerUsd": 0.1565,
+  "totalUsd": 0.7673
+ },
+ "startedAt": "2026-12-25T09:21:11.027Z",
+ "finishedAt": "2026-12-25T09:23:00.754Z",
+ "transcript": [
+  {
+   "index": 71,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Ein Rundgang**\n\n**Weg von der Befruchtung bis zur Einnistung:**\n- Die Samenzelle trifft im Eileiter auf die Eizelle und dringt ein. Die Kerne verschmelzen, und es entsteht die befruchtete Eizelle.\n- Sie teilt sich mehrfach, und es entsteht ein kleiner Zellhaufen. Er wandert durch den Eileiter zur Gebärmutter.\n- Hier hat sich der Zellhaufen in zwei Gruppen getrennt. Beide Gruppen nisten sich in die Schleimhaut der Gebärmutter ein.\n- Eine Eizelle reichte, weil beide Kinder aus derselben befruchteten Eizelle entstanden sind. Erst der Zellhaufen hat sich geteilt. Es sind also eineiige Zwillinge mit gleichem Erbgut.\n- Die Schwangerschaft beginnt mit der Einnistung in der Gebärmutter. Die Befruchtung allein reicht dafür noch nicht.\n\n**Modell der Nabelschnur:**\n- Weg X (mehr Sauerstoff): Der Pfeil zeigt von der Plazenta zum Kind.\n- Weg Y (weniger Sauerstoff): Der Pfeil zeigt vom Kind zur Plazenta.\n- Begründung: In der Plazenta nimmt das Blut Sauerstoff aus dem Blut der Mutter auf. Dieses sauerstoffreichere Blut fließt zum Kind. Das Kind verbraucht Sauerstoff, deshalb hat das Blut, das zurückkommt, weniger davon. Es fließt zur Plazenta, um dort wieder Sauerstoff aufzunehmen.\n- Es ist das Blut des Kindes. Es vermischt sich nicht mit dem Blut der Mutter, nur Stoffe wechseln durch die dünne Wand.\n\n**Zweiter Zwilling bis zur Geburt:**\n- Nach der Einnistung bilden sich in der Embryonalzeit die ersten Organe. Das Herz beginnt früh zu schlagen und pumpt das Blut durch Nabelschnur und Plazenta. Die Lunge wird ebenfalls früh angelegt.\n- Später wächst das Kind weiter, und die Organe reifen. Die Lunge braucht dafür viele Monate.\n- Das Kind wird über seine eigene Plazenta und Nabelschnur mit Sauerstoff und Nährstoffen versorgt.\n- Die Wehen beim ersten Kind haben die Gebärmutter zusammengezogen, den Muttermund geöffnet und das Kind durch die Scheide geschoben. Für den zweiten Zwilling ist der Weg dadurch schon offen.\n- Weitere Wehen schieben das zweite Kind auf demselben Weg durch die Scheide nach draußen. Danach wird seine Nabelschnur durchtrennt, und es muss selbst atmen.\n- Nach der Geburt löst sich die Plazenta des zweiten Kindes von der Gebärmutterwand. Sie wird als Nachgeburt ausgestoßen, ebenfalls mit Zusammenziehungen der Gebärmutter.\n\n**B · Im Museumscafé**\n\n- Richtig ist: Die Schwangere raucht nicht selbst.\n- Falsch ist der Schluss. Sie atmet den Rauch des Gastes mit ein (Passivrauchen).\n- Weg der Stoffe: Sie gelangen über die Lunge ins Blut der Schwangeren. Das Blut fließt zur Plazenta. Dort gehen die Stoffe durch die dünne Wand ins Blut des Kindes. Über die Nabelschnur kommen sie zum Kind.\n- Mögliches Risiko: Der Sauerstofftransport im Blut wird gestört, und das Kind bekommt zu wenig Sauerstoff. Das kann sein Wachstum und seine Organe, zum Beispiel das Gehirn, beeinträchtigen. Es kann passieren, muss aber nicht.\n- Die Menge ist beim Passivrauchen vermutlich kleiner als beim eigenen Rauchen. Trotzdem sollte die Schwangere den Rauch meiden.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast **12 von 12 Punkten** erreicht und die Prüfung „Zwillinge in der Ausstellung“ bestanden. Das ist gespeichert.\n\n**Teil A, Weg bis zur Einnistung (3 von 3):**\n- Du hast richtig erklärt, dass beide Kinder aus einer befruchteten Eizelle entstehen. Sie hat sich geteilt, und der Zellhaufen hat sich vor der Einnistung in zwei Gruppen getrennt.\n- Du hast die Orte richtig zugeordnet: Die Befruchtung findet im Eileiter statt, die Einnistung in der Gebärmutter.\n- Du hast auch gesagt, dass die Schwangerschaft mit der Einnistung beginnt.\n\n**Teil A, Nabelschnur (3 von 3):**\n- Weg X führt von der Plazenta zum Kind, weil das Blut dort Sauerstoff aufnimmt. Weg Y führt vom Kind zur Plazenta, weil das Kind Sauerstoff verbraucht hat.\n- Du hast auch ausdrücklich gesagt, dass auf beiden Wegen das Blut des Kindes fließt und sich nicht mit dem der Mutter mischt.\n\n**Teil A, Verlauf bis zur Geburt (3 von 3):**\n- Du hast Herz und Lunge als frühe Organe genannt, außerdem das Reifen der Lunge über viele Monate.\n- Du hast erklärt, dass die Wehen beim ersten Kind den Weg schon geöffnet haben und das zweite Kind durch diese Öffnung schieben.\n- Du hast auch das Ablösen und Ausstoßen der Plazenta als Nachgeburt genannt.\n\n**Teil B, Aussage des Gastes (3 von 3):**\n- Du hast die richtige Beobachtung vom falschen Schluss getrennt. Die Schwangere raucht zwar nicht selbst, atmet den Rauch aber mit ein.\n- Der Weg der Stoffe stimmt: Lunge, Blut der Schwangeren, Plazenta, Kind.\n- Du hast ein mögliches Risiko genannt (Sauerstoffmangel) und es nicht als sicher dargestellt.\n\nDie Musterlösung entspricht in allen Punkten deiner Abgabe. Wenn du zu einem Punkt etwas fragen möchtest, geht das jetzt.\n\nAls Nächstes käme das Ziel **„Ernährung und Verdauung“**. Passt es für dich, damit weiterzumachen? Oder möchtest du vorher noch etwas zur Prüfung fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "0b5f5fbb-4d59-58b4-b80c-e9ef1d436928",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "0b5f5fbb-4d59-58b4-b80c-e9ef1d436928",
+      "expectedStateVersion": 33,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "0b5f5fbb-4d59-58b4-b80c-e9ef1d436928",
+      "savedMastery": 1,
+      "stateVersion": 34,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c25a1bc9-c664-53d7-b2d8-500741da773c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c25a1bc9-c664-53d7-b2d8-500741da773c",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.8,
+    "learner": 17
+   }
+  },
+  {
+   "index": 72,
+   "conversation": 17,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Ernährung und Verdauung\n\nSchön, dass du weitermachst! Los geht's mit einer Frage.\n\nAuf einem Teller liegen Brot, ein Stück Fisch und Möhren, dazu gibt es ein Glas Wasser. **Wie kann dein Körper aus dem Fisch einen Teil eines Muskels bauen?**\n\nSchreib einfach auf, was du schon weißt. Ein Ansatz reicht, er muss nicht perfekt sein. Du kannst auch sagen, dass du unsicher bist. Dann erkläre ich dir die Verdauung Schritt für Schritt an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 34,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c25a1bc9-c664-53d7-b2d8-500741da773c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "5a47f591-f2ac-5457-872a-22c89c2dbe93"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "c25a1bc9-c664-53d7-b2d8-500741da773c",
+      "expectedStateVersion": 34
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c25a1bc9-c664-53d7-b2d8-500741da773c",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.1
+   }
+  },
+  {
+   "index": 73,
+   "conversation": 17,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich glaube, der Körper muss den Fisch erst in ganz kleine Teile zerlegen, weil er ihn ja nicht als Ganzes verwenden kann. Das passiert im Magen und Darm, und die kleinen Teile gelangen dann ins Blut und werden zu den Muskeln gebracht. Wie das genau mit dem Eiweiß funktioniert, weiß ich aber nicht sicher.",
+   "coach": [
+    "Das ist ein guter Anfang. Du hast schon die wichtigste Idee: Der Fisch wird zerlegt, die kleinen Teile kommen ins Blut, und das Blut bringt sie zu den Muskeln.\n\n**Was noch fehlt, ist das Eiweiß:**\n- Im Fisch steckt viel **Eiweiß**. Aus seinen Bausteinen baut dein Körper zum Beispiel Muskeln.\n- Das Eiweiß im Fisch besteht aus Teilen, die für das Blut zu groß sind. Kauen reicht nicht, um sie in kleine Bausteine zu zerlegen.\n- **Mund:** Die Zähne zerkleinern den Bissen, und der Speichel macht ihn weich.\n- **Speiseröhre:** Dieser Muskelschlauch schiebt den Bissen in den Magen.\n- **Magen:** Er knetet den Brei und mischt ihn mit Magensaft. Der Saft beginnt, das Eiweiß zu zerlegen.\n- **Dünndarm:** Verdauungssäfte zerlegen das Eiweiß weiter in kleine Bausteine. Diese gelangen durch die Darmwand ins Blut.\n- **Muskeln:** Das Blut bringt die Bausteine dorthin. Dein Körper setzt daraus sein *eigenes* Eiweiß zusammen.\n\nDein „Magen und Darm“ stimmt also. Jetzt kannst du genauer sagen, was wo passiert.\n\n**Aufgabe für dich:**\nIn der Schulküche gibt es Kartoffeln mit Quark. Kartoffeln enthalten viel Stärke. Das ist ein Nährstoff, aus dem der Körper Energie gewinnen kann. Bei gleichem Gewicht liefert Quark deutlich mehr Eiweiß als Kartoffeln. In Beispieldaten findet man im Magen noch größere Stücke des Eiweißes, im Blut vom Darm dagegen kleine Eiweißbausteine.\n\n1. Was ist auf dem Weg vom Mund bis ins Blut mit dem Quark passiert?\n2. Warum könnte man den Quark nicht durch die gleiche Menge Kartoffeln ersetzen, wenn es gerade auf das viele Eiweiß ankommt?\n\nSchreib es in deinen eigenen Worten auf."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c25a1bc9-c664-53d7-b2d8-500741da773c",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.9,
+    "learner": 2.7
+   }
+  },
+  {
+   "index": 74,
+   "conversation": 17,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Der Quark wird im Mund zerkleinert und mit Speichel weich gemacht. Die Speiseröhre schiebt ihn in den Magen. Dort wird er geknetet und mit Magensaft gemischt, der das Eiweiß schon anfängt zu zerlegen, deshalb findet man dort noch größere Stücke. Im Dünndarm zerlegen Verdauungssäfte das Eiweiß weiter in kleine Bausteine. Diese gehen durch die Darmwand ins Blut. Deshalb findet man im Blut vom Darm nur kleine Eiweißbausteine.\n\n2. Kartoffeln enthalten viel Stärke, aber bei gleichem Gewicht deutlich weniger Eiweiß als Quark. Wenn man den Quark durch die gleiche Menge Kartoffeln ersetzt, bekommt der Körper weniger Eiweißbausteine, die er für seine Muskeln braucht. Die Stärke liefert vor allem Energie und kann das Eiweiß nicht ersetzen.",
+   "coach": [
+    "Sehr gut, das war eine starke Antwort. Ich habe das Lernziel **Ernährung und Verdauung** als gemeistert gespeichert.\n\n**Das hast du richtig gemacht:**\n- Du hast den Weg des Quarks vollständig beschrieben: Mund, Speiseröhre, Magen, Dünndarm und Blut.\n- Du hast die größeren Stücke im Magen und die kleinen Bausteine im Blut richtig erklärt. Der Magensaft beginnt mit der Zerlegung, im Dünndarm geht sie weiter, und die Bausteine gelangen durch die Darmwand ins Blut.\n- Du hast erkannt, dass Kartoffeln vor allem Energie über die Stärke liefern. Sie können die Eiweißbausteine für die Muskeln nicht ersetzen.\n\nAls Nächstes steht das Thema **„Menschen als offenes Stoffwechselsystem beschreiben“** an. Passt es dir, damit weiterzumachen? Oder möchtest du noch bei Ernährung und Verdauung bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "c25a1bc9-c664-53d7-b2d8-500741da773c",
+      "expectedStateVersion": 34,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "c25a1bc9-c664-53d7-b2d8-500741da773c",
+      "savedMastery": 1,
+      "stateVersion": 35,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2c60c8ad-04d3-5395-8a27-400646eb1612",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2c60c8ad-04d3-5395-8a27-400646eb1612",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.5,
+    "learner": 3.7
+   }
+  },
+  {
+   "index": 75,
+   "conversation": 17,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Kein Problem. Dein Fortschritt bei „Ernährung und Verdauung“ ist gespeichert. Bis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2c60c8ad-04d3-5395-8a27-400646eb1612",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.1
+   }
+  },
+  {
+   "index": 76,
+   "conversation": 18,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Menschen als offenes Stoffwechselsystem beschreiben\n\nWeiter geht es mit dem Thema Stoffwechsel. Stell dir vor, Jo schläft ganz still. Das Herz schlägt trotzdem, und unter der Decke ist es warm. Woher kommt die Energie dafür?\n\nHier ist eine Aufgabe zum Einstieg:\n\n**Wie wachsen Haare nach?**\nKim hat nach dem Haarschnitt bald wieder einen Pony, der bis zu den Augen reicht. Haare bestehen zum großen Teil aus Eiweiß. In einem erfundenen Schulheft steht der Satz „Aus Nudeln mit Ei werden neue Haare.“ Nudeln enthalten viel Stärke. Bei der Verdauung entsteht daraus Traubenzucker. Das Ei liefert viel Eiweiß.\n\n1. Wie nutzt Kims Körper die beiden Stoffe, also den Traubenzucker und das Eiweiß? Erkläre es für die Energie und für die neuen Haare.\n2. Ergänze deine Erklärung um den Austausch mit der Luft und die Abgabe von Wärme.\n3. Warum bleibt Kim auch zwischen den Mahlzeiten ein offenes System?\n\nSchreib einfach auf, was dir dazu einfällt. Wenn du bei einem Teil unsicher bist, sag Bescheid. Dann erkläre ich dir den Zusammenhang an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 35,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2c60c8ad-04d3-5395-8a27-400646eb1612",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "5a47f591-f2ac-5457-872a-22c89c2dbe93"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "2c60c8ad-04d3-5395-8a27-400646eb1612",
+      "expectedStateVersion": 35,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2c60c8ad-04d3-5395-8a27-400646eb1612",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.6
+   }
+  },
+  {
+   "index": 77,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Der Traubenzucker aus den Nudeln ist vor allem Energielieferant. Er gelangt über das Blut zu den Zellen und wird dort mit Sauerstoff abgebaut (Zellatmung). Dabei wird Energie frei, die Kims Körper für Herzschlag, Bewegung und Wärme braucht. Das Eiweiß aus dem Ei wird bei der Verdauung in Bausteine (Aminosäuren) zerlegt. Diese gelangen ins Blut, und die Haarwurzelzellen bauen daraus neues Haareiweiß auf. Die Haare wachsen also vor allem aus dem Eiweiß, der Traubenzucker liefert die Energie für diesen Aufbau.\n\n2. Für die Zellatmung nimmt Kim Sauerstoff aus der Luft auf (Lunge, dann Blut zu den Zellen). Bei der Zellatmung entstehen Kohlenstoffdioxid und Wasser, das Kohlenstoffdioxid atmet Kim wieder aus. Ein Teil der Energie wird als Wärme frei und über die Haut an die Umgebung abgegeben. Deshalb ist es unter der Decke warm.\n\n3. Auch zwischen den Mahlzeiten braucht Kims Körper ständig Energie, zum Beispiel für Herz, Atmung und Körperwärme. Kim atmet weiter ein und aus, gibt Wärme ab und scheidet Wasser und Stoffe aus. Es gibt also dauernd Stoff- und Energieaustausch mit der Umgebung. Die Energie kommt dann aus Vorräten im Körper, zum Beispiel aus gespeichertem Zucker oder Fett. Darum bleibt Kim ein offenes System.\n\nIch bin mir bei Teil 1 nicht ganz sicher, ob der Traubenzucker auch als Baustoff für die Haare gebraucht wird. Kannst du mir das an einem Beispiel erklären?",
+   "coach": [
+    "Das Lernziel „Menschen als offenes Stoffwechselsystem beschreiben“ ist nach meiner Einschätzung gemeistert und gespeichert. Deine Antworten waren in allen drei Teilen richtig:\n\n- **Teil 1:** Du hast Traubenzucker als Energieträger und Eiweiß als Quelle für Baustoffe erklärt.\n- **Teil 2:** Du hast Sauerstoffaufnahme, Kohlenstoffdioxid und Wasser sowie die Wärmeabgabe richtig eingebaut.\n- **Teil 3:** Du hast begründet, warum Kim auch zwischen den Mahlzeiten ein offenes System bleibt. Dein Beispiel dafür waren Atmung, Wärme und Ausscheidung.\n\n**Deine Frage:** Der Traubenzucker dient hauptsächlich als Energieträger. Die Haare bestehen aus Eiweiß, und dafür sind die Aminosäuren der Baustoff. Der Traubenzucker liefert aber die Energie, mit der die Haarwurzelzellen diese Bausteine zusammensetzen. Das hast du schon genau so geschrieben. Traubenzucker ist also kein Baustoff für das Haareiweiß, wird aber für den Aufbau gebraucht.\n\nAls Nächstes steht „Quellen zu biologischen Fragestellungen auswerten“ an. Dabei prüfst du zum Beispiel Werbung auf Müslipackungen mit Zutatenliste und Nährwerttabelle. Möchtest du damit weitermachen, oder hast du erst noch Fragen zum Stoffwechsel?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "2c60c8ad-04d3-5395-8a27-400646eb1612",
+      "expectedStateVersion": 35,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "2c60c8ad-04d3-5395-8a27-400646eb1612",
+      "savedMastery": 1,
+      "stateVersion": 36,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5a47f591-f2ac-5457-872a-22c89c2dbe93",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5a47f591-f2ac-5457-872a-22c89c2dbe93",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.6,
+    "learner": 6
+   }
+  },
+  {
+   "index": 78,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Quellen zu biologischen Fragestellungen auswerten\n\nWerbung auf einer Verpackung sagt nicht alles. Zuerst fragst du, wer da spricht und was er erreichen will. Danach prüfst du die Angaben mit Zutatenliste und Nährwerttabelle. Ein Beispiel: Auf einer Müslipackung steht „Voller Energie!“ Der Hersteller will das Müsli verkaufen und hebt deshalb einen Vorteil hervor. Die Tabelle zeigt, was wirklich in der Schale steckt.\n\nJetzt bist du dran:\n\n**Der Saft im Schulkiosk**\nEin erfundener Werbezettel für Apfelsaft verspricht „Ohne Zuckerzusatz!“ Laut Zutatenliste besteht der Saft nur aus gepressten Äpfeln. Die Nährwerttabelle nennt für die ganze Flasche 48 g Zucker. Äpfel enthalten von Natur aus Zucker.\n\n1. Widersprechen sich die Angaben? Deute den Werbesatz mithilfe der Zutatenliste.\n2. Wie viel Zucker steckt in einem von vier gleich großen Gläsern, auf die der ganze Saft gleichmäßig verteilt wird?\n3. Warum könnte der Verkäufer gerade diesen Satz groß drucken? Welche Angabe hilft dir bei der Frage nach der Zuckermenge?\n\nSchreib deine Gedanken einfach auf. Wenn du irgendwo nicht weiterkommst, erkläre ich es dir gern an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "5a47f591-f2ac-5457-872a-22c89c2dbe93",
+      "expectedStateVersion": 36,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5a47f591-f2ac-5457-872a-22c89c2dbe93",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 79,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Nein, die Angaben widersprechen sich nicht. „Ohne Zuckerzusatz“ heißt, dass der Hersteller keinen Zucker extra hineingetan hat. Laut Zutatenliste besteht der Saft nur aus gepressten Äpfeln. Der Zucker kommt also von Natur aus aus den Äpfeln. Zucker ist trotzdem im Saft, das zeigt die Nährwerttabelle.\n\n2. Rechenweg: 48 g Zucker ÷ 4 Gläser = 12 g pro Glas. Probe: 12 g · 4 = 48 g. Stimmt. In einem Glas stecken also 12 g Zucker.\n\n3. Der Satz klingt gesund und soll Käufer überzeugen, weil viele Zucker vermeiden wollen. Er sagt aber nichts darüber, wie viel Zucker insgesamt im Saft ist. Für die Zuckermenge hilft die Nährwerttabelle mit den 48 g für die ganze Flasche. Wichtig ist auch die Größe der Flasche oder des Glases, damit man die Menge pro Portion ausrechnen kann.",
+   "coach": [
+    "Das Lernziel „Quellen zu biologischen Fragestellungen auswerten“ ist nach meiner Einschätzung gemeistert und gespeichert. Das hast du alleine richtig gelöst:\n\n- Du hast „Ohne Zuckerzusatz“ mit der Zutatenliste gedeutet. Der Zucker stammt aus den Äpfeln, also gibt es keinen Widerspruch.\n- Du hast die Zuckermenge richtig berechnet: 48 g ÷ 4 = 12 g pro Glas, und du hast eine Probe gemacht.\n- Du hast die Verkaufsabsicht erkannt und die Nährwerttabelle als passende Quelle für die Menge genannt.\n\nAls Nächstes kommt eine Prüfung mit dem Titel „Das Angebot am Frühstücksstand“. Sie ist wie eine schriftliche Klassenarbeit aufgebaut. Du bekommst alle Teile auf einmal und bearbeitest sie allein, ohne Hinweise. Du gibst sie einmal ab, und ich bewerte sie danach. Mit der Prüfung kannst du bis zu 12 Punkte erreichen. Sie verbindet den Stoffaustausch des Körpers mit dem Auswerten von Quellen, also genau das, was du gerade geübt hast.\n\nPasst es dir, mit der Prüfung weiterzumachen, oder möchtest du vorher noch etwas zum Auswerten von Quellen fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "5a47f591-f2ac-5457-872a-22c89c2dbe93",
+      "expectedStateVersion": 36,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "5a47f591-f2ac-5457-872a-22c89c2dbe93",
+      "savedMastery": 1,
+      "stateVersion": 37,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "69e0b9a1-113d-5a50-aeb7-2f2cff6900f7",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "69e0b9a1-113d-5a50-aeb7-2f2cff6900f7",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.1,
+    "learner": 4.2
+   }
+  },
+  {
+   "index": 80,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Das Angebot am Frühstücksstand\n\nDas ist eine Prüfung. Du bearbeitest alles allein und gibst es einmal ab. Vorher kann ich nichts prüfen, bestätigen oder kommentieren und gebe keine Hinweise. Du kannst höchstens **12 Punkte** erreichen. Wenn du nicht weiterkommst, gibst du ab, was du hast, oder verlässt die Prüfung ohne Wertung.\n\n---\n\n**A · Ein warmer Fladen**\n\nAm Frühstücksstand gibt es Maisfladen mit Linsenfüllung und dazu Wasser. Der Mais liefert viel Stärke, die zu den Kohlenhydraten gehört. Die Linsen liefern unter anderem Eiweiß.\n\n**1.** Ein erfundenes Messprotokoll zeigt den Weg des Linseneiweißes mithilfe einer Markierung. Vor dem Essen steckt die Markierung in großen Eiweißteilchen. Später findet man sie in kleinen Bausteinen im Blut, das den Dünndarm verlässt. Im Blut, das dort ankommt, fehlt sie noch.\n- Was muss mit dem Eiweiß passiert sein?\n- Erkläre den Befund mit den Aufgaben von Magen und Dünndarm.\n- Woran erkennst du, wo die Bausteine ins Blut gelangt sind?\n\n**2.** Einige Zeit nach dem Frühstück fährt Sam Rad. Erkläre an diesem Beispiel, wie Sams Körper als offenes System Stoffe mit seiner Umgebung austauscht.\n- Zeige, wie er dabei Stärke aus dem Mais zur Energiegewinnung nutzt.\n- Zeige, wie er Eiweißbausteine aus der Füllung zum Körperaufbau nutzt.\n- Beziehe auch die Atemluft und die Abgabe von Wärme ein.\n\n**3.** Als Beilage gibt es Paprikastreifen mit viel Vitamin C und wenig Eiweiß oder einen Linsendip mit viel Eiweiß und wenig Vitamin C. Das gilt auch für Paprika und Linsen in der Füllung. Am nächsten Tag wird der Maisfladen mit Paprika statt mit Linsen gefüllt. Wasser und die beiden Beilagen gibt es weiter.\n- Welche Beilage ergänzt das Frühstück an jedem der beiden Tage besser, wenn sie reichlich von einem Nährstoff liefern soll, der in der Füllung nur in kleiner Menge steckt?\n- Begründe deine Wahl jeweils mit der Füllung.\n\n---\n\n**B · Ein Schild am Stand**\n\nAuf dem erfundenen Werbeschild steht: „Unser Doppelpack liefert mehr Eiweiß als ein Fladen vom Nachbarstand. Also steckt auch in jedem einzelnen unserer Fladen mehr Eiweiß.“\n\nAuf den beiden Packungen stehen folgende Beispielwerte. Die Fladen sind alle gleich schwer. Im Doppelpack sind zwei gleiche Fladen, im Einzelpack ist ein Fladen.\n\n| Packung | Eiweiß pro Packung |\n| --- | --- |\n| Doppelpack | 18 g |\n| Einzelpack vom Nachbarstand | 11 g |\n\n**4.** Prüfe beide Teile der Werbung mit den Packungsangaben. Zeige deine Rechnung.\n\n**5.** Welche Absicht könnte hinter der Wahl der Packungen für diesen Vergleich stecken?\n\n---\n\nSchick mir alle Teile gesammelt als eine Abgabe, geschrieben oder gesprochen. Dann bewerte ich sie."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "69e0b9a1-113d-5a50-aeb7-2f2cff6900f7",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.8,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 81,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A1**\n- Das Eiweiß muss in seine Bausteine, die Aminosäuren, zerlegt worden sein. Die großen Eiweißteilchen sind verdaut worden.\n- Im Magen wird das Eiweiß mit Magensaft vermischt und angedaut, also in kleinere Stücke gespalten. Im Dünndarm wird es mit Verdauungssäften fertig zu Aminosäuren zerlegt.\n- Die Bausteine sind im Dünndarm ins Blut gelangt. Man erkennt das daran, dass die Markierung im Blut, das den Dünndarm verlässt, in kleinen Bausteinen steckt. Im Blut, das dort ankommt, fehlt sie noch. Dazwischen, also in der Dünndarmwand, wurden sie aufgenommen.\n\n**A2**\nSam isst Maisfladen, atmet beim Radfahren schneller und schwitzt.\n- Energie: Die Stärke wird bei der Verdauung zu Traubenzucker zerlegt. Der gelangt über das Blut in die Muskelzellen und wird dort mit Sauerstoff abgebaut (Zellatmung). Die frei werdende Energie braucht Sam für die Muskelbewegung.\n- Aufbau: Die Aminosäuren aus den Linsen gelangen über das Blut zu den Zellen. Dort baut Sam daraus eigenes Eiweiß auf, zum Beispiel für Muskeln. Die Energie dafür kommt aus dem Traubenzucker.\n- Austausch: Sam atmet Sauerstoff ein und Kohlenstoffdioxid aus. Bei der Zellatmung entsteht auch Wasser. Ein Teil der Energie wird als Wärme frei und über die Haut abgegeben, beim Schwitzen auch mit Wasser. Er nimmt Stoffe (Essen, Wasser, Sauerstoff) auf und gibt Stoffe und Wärme ab. Das ist ein offenes System.\n\n**A3**\n- Tag 1 (Füllung mit Linsen): Die Füllung liefert viel Eiweiß, aber wenig Vitamin C. Darum ergänzt die Paprika besser, weil sie viel Vitamin C liefert.\n- Tag 2 (Füllung mit Paprika): Die Füllung liefert viel Vitamin C, aber wenig Eiweiß. Darum ergänzt der Linsendip besser, weil er viel Eiweiß liefert.\n\n**B4**\nTeil 1: Doppelpack 18 g, Einzelpack 11 g. 18 g > 11 g, der Vergleich stimmt, aber es sind zwei Fladen gegen einen.\nTeil 2: Eiweiß pro Fladen im Doppelpack: 18 g ÷ 2 = 9 g. Der Nachbar hat 11 g pro Fladen. Probe: 9 g · 2 = 18 g. Stimmt.\n9 g < 11 g. Der einzelne Fladen vom Stand hat also weniger Eiweiß als der vom Nachbarn. Die Schlussfolgerung „in jedem einzelnen Fladen mehr Eiweiß“ ist falsch.\n\n**B5**\nDer Stand vergleicht eine Packung mit zwei Fladen mit einer Packung mit einem Fladen. So wirkt das eigene Angebot besser, obwohl pro Fladen weniger Eiweiß drin ist. Die Absicht ist, mehr zu verkaufen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast **12 von 12 Punkten** erreicht und die Prüfung bestanden. Das Ergebnis ist gespeichert, das Lernziel „Das Angebot am Frühstücksstand“ ist gemeistert.\n\n**Bewertung der einzelnen Teile**\n\n- **A1, Eiweißverdauung (3 von 3):** Du hast erklärt, dass das Eiweiß in Magen und Dünndarm in Aminosäuren zerlegt wird. Den Aufnahmeort hast du richtig belegt. Im ankommenden Blut fehlt die Markierung, im abfließenden Blut ist sie da. Also wurden die Bausteine dazwischen in der Dünndarmwand aufgenommen.\n- **A2, offenes System (3 von 3):** Du hast die Stärke als Energielieferant beschrieben und die Aminosäuren als Baustoff für eigenes Eiweiß. Du hast außerdem Sauerstoff, Kohlenstoffdioxid und Wasser eingebaut. Auch die Wärmeabgabe über die Haut und das Schwitzen hast du genannt.\n- **A3, Beilagen (3 von 3):** Du hast an beiden Tagen die passende Beilage gewählt und mit der Füllung begründet. Zur Linsenfüllung passt die Paprika wegen des Vitamin C. Zur Paprikafüllung passt der Linsendip wegen des Eiweißes.\n- **B, Werbeschild (3 von 3):** Du hast die Rechnung gezeigt und die Probe gemacht. Der Doppelpack hat 18 g, das sind 9 g pro Fladen. Der Fladen vom Nachbarn hat 11 g, also ist der zweite Teil der Werbung falsch. Als Absicht hast du erkannt, dass der Stand eine Packung mit zwei Fladen mit einer Packung mit einem Fladen vergleicht, um mehr zu verkaufen.\n\nDas passt zur Musterlösung. Bei dir gab es keine Abzüge.\n\nAls Nächstes steht „Blutkreislauf und Atmung“ an. Dabei geht es darum, wie Herz, Blut und Lunge zusammenarbeiten. Ist es für dich in Ordnung weiterzumachen, oder möchtest du vorher noch Fragen zur Prüfung stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "69e0b9a1-113d-5a50-aeb7-2f2cff6900f7",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "69e0b9a1-113d-5a50-aeb7-2f2cff6900f7",
+      "expectedStateVersion": 37,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": false,
+      "status": "ERROR",
+      "errorCode": "INVALID_INPUT",
+      "message": "clientRequestId must be a UUID."
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "69e0b9a1-113d-5a50-aeb7-2f2cff6900f7",
+      "expectedStateVersion": 37,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "69e0b9a1-113d-5a50-aeb7-2f2cff6900f7",
+      "savedMastery": 1,
+      "stateVersion": 38,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d773ac89-37ef-51cd-a6ee-a75a6b10c43b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d773ac89-37ef-51cd-a6ee-a75a6b10c43b",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 20.9,
+    "learner": 9.2
+   }
+  }
+ ]
+}

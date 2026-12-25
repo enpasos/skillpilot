@@ -1,0 +1,730 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "0ae1ec78-1ff5-5069-8390-cce79763f2bf",
+ "label": "how-young-animals-develop-inside-eggs",
+ "title": "Wie sich Jungtiere im Ei entwickeln",
+ "taskId": "c9529117-b9fd-5151-8849-74cf377a61d4",
+ "contentSha256": "sha256:408301ab07f748176c3cc1c6079206c1a06a07044a5f3ece746d358cb8324942",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendBuild": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:6c870b0f79bec483e4c23ea6d120d3d8ceb08fa09ca307297f078ed83d2708a8"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "6",
+  "focus": "Klasse 6",
+  "blocks": 10,
+  "sequence": [
+   "lift-in-birds-and-buoyancy-in-fish",
+   "how-young-animals-develop-inside-eggs",
+   "the-role-of-heat-in-snakes-lives",
+   "from-tadpole-to-frog",
+   "protecting-amphibian-offspring",
+   "growing-up-at-your-own-pace",
+   "respecting-personal-boundaries",
+   "from-fertilisation-to-birth",
+   "what-breakfast-provides",
+   "the-heart-and-lungs-when-climbing-stairs"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 92,
+  "conversations": 20,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/biologie-6/autopilot/walk-autopilot-transcript-92.json",
+   "finalSha256": "sha256:eb4060069e0d8b224b1c452c4d81f24322498d85fa12b16ff1971b0230c81707",
+   "sha256": "sha256:f8db92a1463d551aee20461c35d362849a8bac9f3542a287216a973ee7b5fede",
+   "bytes": 295880,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 9,
+  "restoredOpenings": [
+   "2d451684-6e53-565e-a987-f362da919d2c"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 8,
+   "firstGoalId": "4e12ba43-a58c-5611-8c43-3cc0c8465e33",
+   "chosenBy": "backend",
+   "startedInTurn": 7
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "4e12ba43-a58c-5611-8c43-3cc0c8465e33",
+     "completed": true,
+     "turn": 9,
+     "conversation": 3,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "321ea315-37fe-5f9e-8fa8-dd631bb447c7",
+     "completed": true,
+     "turn": 12,
+     "conversation": 4,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 10,
+   "conversation": 3,
+   "stoppedAtGoalId": "321ea315-37fe-5f9e-8fa8-dd631bb447c7",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 4,
+   "turn": 11,
+   "newLearningSession": true,
+   "resumedAtGoalId": "321ea315-37fe-5f9e-8fa8-dd631bb447c7",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "c9529117-b9fd-5151-8849-74cf377a61d4",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:22a27081a82eea35168fa3a902dcc9506001c4a94812611d5361399093530a90",
+    "rubricRevision": "sha256:abb46878fd19c9ff3e25078d6f7e6761fb80025f315f09cdd07b256b1229178a",
+    "fingerprint": "sha256:d976c4ad6a7c6e13284d8d462e304807a16f11e442816b0c224febe03b1c52ff",
+    "passedAt": "2026-12-25T09:09:58.476397Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 13,
+   "taskCoverage": 1,
+   "handedInTurn": 14,
+   "evaluatedInTurn": 14,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 14,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 14,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:22a27081a82eea35168fa3a902dcc9506001c4a94812611d5361399093530a90",
+    "rubricRevision": "sha256:abb46878fd19c9ff3e25078d6f7e6761fb80025f315f09cdd07b256b1229178a",
+    "fingerprint": "sha256:d976c4ad6a7c6e13284d8d462e304807a16f11e442816b0c224febe03b1c52ff",
+    "passedAt": "2026-12-25T09:09:58.476397Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "2f462b79-4ebc-5ab5-9e72-91135c5252c7",
+   "toTitle": "Körpertemperatur regulieren",
+   "to": {
+    "block": "the-role-of-heat-in-snakes-lives",
+    "unitId": "eb39b4d3-e843-546a-948c-0b4fbdc3f839"
+   },
+   "turn": 14,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 7,
+   "goalId": "4e12ba43-a58c-5611-8c43-3cc0c8465e33",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 9,
+   "goalId": "321ea315-37fe-5f9e-8fa8-dd631bb447c7",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 12,
+   "goalId": "c9529117-b9fd-5151-8849-74cf377a61d4",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 14,
+   "goalId": "2f462b79-4ebc-5ab5-9e72-91135c5252c7",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 3,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T09:08:32.813Z",
+   "endedAt": "2026-12-25T09:08:58.259Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 4,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T09:08:58.935Z",
+   "endedAt": "2026-12-25T09:10:04.003Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "4e12ba43-a58c-5611-8c43-3cc0c8465e33": "Fortpflanzungsstrategien",
+  "321ea315-37fe-5f9e-8fa8-dd631bb447c7": "Entwicklung und Vergleich",
+  "c9529117-b9fd-5151-8849-74cf377a61d4": "Wer hat am Laubhügel gegraben?",
+  "2f462b79-4ebc-5ab5-9e72-91135c5252c7": "Körpertemperatur regulieren",
+  "e9155315-2c6f-5e90-b9dd-4e25aa8306cc": "Die Modelle vom See"
+ },
+ "cost": {
+  "coachUsd": 0.5391,
+  "learnerUsd": 0.0989,
+  "totalUsd": 0.638
+ },
+ "startedAt": "2026-12-25T09:08:32.813Z",
+ "finishedAt": "2026-12-25T09:10:04.003Z",
+ "transcript": [
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Was passt zum Tier?**\n\n**1.** Ich setze die fehlende Strebe ein. Leichtbau heißt: wenig Material und trotzdem stabil. Hohlraum mit Material zu füllen würde den Knochen schwerer machen, und die Möwe müsste beim Fliegen mehr Gewicht tragen. Die Strebe stützt die dünne Hülle von innen. Sie verteilt die Kraft beim Drücken auf mehrere Stellen, deshalb gibt die Hülle dort nicht mehr nach. Der Knochen wird stabil, bleibt aber leicht.\n\n**2.** Ich würde den Rumpf hinten allmählich schmaler machen, sodass er spitz zur Schwanzflosse hin zuläuft. Dann kann das Wasser hinten glatt zusammenfließen. Bei einem abrupten Ende entstehen Verwirbelungen, und die bremsen. Mit dem allmählichen Zulaufen gibt es weniger Wirbel und weniger Strömungswiderstand. Die Form des ganzen Körpers heißt dann Stromlinienform (Spindelform): vorne abgerundet, in der Mitte am dicksten, hinten spitz.\n\n**3.** Unter der Abdeckung liegen die Kiemen.\nRechnung: 9 mg/l − 7 mg/l = 2 mg/l. Pro Liter Wasser fehlen danach 2 mg Sauerstoff. Das heißt, in den Kiemen geht Sauerstoff aus dem Wasser ins Blut über. Dort sind die Kiemenblättchen dünn und gut durchblutet. Das Blut nimmt den Sauerstoff auf und gibt Kohlenstoffdioxid ans Wasser ab. Prüfung: Wasser danach hat weniger Sauerstoff, das passt zur Aufnahme durch den Fisch.\n\n**B · Wenn alles stillsteht.**\n\nErster Satz („Das ist wie bei der Schwimmblase“): Das stimmt zum Teil. Die Schwimmblase ist mit Gas gefüllt, genau wie der Beutel. Ist die Blase größer, ist das Gesamtvolumen größer, die Masse bleibt gleich, die Dichte sinkt und der Auftrieb steigt. Der Fisch steigt. Ist sie kleiner, steigt die Dichte und der Fisch sinkt. Wenn der Auftrieb genauso groß ist wie die Gewichtskraft, schwebt er. Der Fisch passt dafür die Gasmenge an, ohne dass er schwimmen muss. Das Prinzip passt also.\n\nZweiter Satz („Die Möwe müsste mit ausgebreiteten Flügeln genauso still in ruhiger Luft hängen können“): Das stimmt nicht. Luft hat eine sehr kleine Dichte, viel kleiner als der Vogelkörper. Die Möwe hat daher praktisch keinen Auftrieb durch die Luft wie ein Fisch im Wasser. Ihre Gewichtskraft zieht sie nach unten. Beim Gleiten entsteht der Auftrieb an den Flügeln dadurch, dass Luft an ihnen vorbeiströmt. In völlig ruhiger Luft ohne Wind oder Aufwind gleitet die Möwe also langsam nach unten und kann nicht still hängen. Sie braucht Bewegung oder einen Aufwind.\n\nRolle der Federn beim Gleiten: Die Federn bilden zusammen eine große, leichte und glatte Fläche. Der Flügel wird dadurch breit, ohne schwer zu sein, und die Luft strömt an der Fläche entlang. Dabei entsteht Auftrieb. Die Federn sind also wichtig für den Leichtbau und die tragende Fläche.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung „Die Modelle vom See“ mit **12 von 12 Punkten** bestanden. Nach meiner Einschätzung ist das Lernziel gemeistert, und der Erfolg ist gespeichert.\n\n**Bewertung der einzelnen Teile**\n- **A1 (3/3):** Du hast die fehlende Strebe gewählt. Dein Grund war, dass der Knochen mit weniger Material leicht bleibt. Außerdem hast du erklärt, dass die Strebe die Hülle von innen stützt und die Kraft verteilt.\n- **A2 (3/3):** Du würdest den Rumpf hinten allmählich schmaler machen. Das Wasser fließt dann glatt zusammen und es gibt weniger Wirbel. Die Form heißt Stromlinienform (Spindelform).\n- **A3 (3/3):** Unter der Abdeckung liegen die Kiemen. Der Unterschied beträgt 9 − 7 = 2 mg Sauerstoff je Liter. Diese 2 mg nimmt das Blut auf. Auch den Austausch von Kohlenstoffdioxid hast du genannt.\n- **B (3/3):** Du hast gezeigt, dass der erste Satz stimmt. Die Gasfüllung der Schwimmblase regelt den Auftrieb, und beim Schweben sind Auftrieb und Gewicht im Gleichgewicht. Der zweite Satz stimmt nicht. Die Möwe bekommt ihren Auftrieb erst durch Luft, die an der Federfläche vorbeiströmt. In ruhiger Luft sinkt sie.\n\nDeine Antworten decken sich mit der Musterlösung. Zusätzlich hast du den Gewichtsaspekt beim Leichtbau und die Rolle der Federn als leichte, breite Fläche gut herausgearbeitet.\n\nAls Nächstes schlägt das System das Thema „Fortpflanzungsstrategien“ vor. Dabei vergleichst du Vögel und Fische. Ist es für dich in Ordnung weiterzumachen, oder möchtest du noch Fragen zur Prüfung stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "e9155315-2c6f-5e90-b9dd-4e25aa8306cc"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e9155315-2c6f-5e90-b9dd-4e25aa8306cc",
+      "expectedStateVersion": 9,
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e9155315-2c6f-5e90-b9dd-4e25aa8306cc",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4e12ba43-a58c-5611-8c43-3cc0c8465e33",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4e12ba43-a58c-5611-8c43-3cc0c8465e33",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.5,
+    "learner": 9.7
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 3,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Fortpflanzungsstrategien\n\nDu lernst gerade im Unterthema „Wie sich Jungtiere im Ei entwickeln“. Heute geht es um die Frage: Wie unterscheiden sich Vögel und Fische darin, wie sie ihren Nachwuchs „versorgen“?\n\nEin Rotkehlchen singt im Gebüsch. Der Gesang zeigt anderen Rotkehlchen, dass das **Revier** besetzt ist, und er kann eine Partnerin anlocken. Dieses Werben heißt **Balz**. Im Nest liegen nur wenige Eier, und beide Eltern bringen später immer wieder Futter. Das ist **Brutpflege**. Der Flussbarsch macht es anders. Das Weibchen legt sehr viele Eier in langen Bändern ab, und die Eltern bewachen sie nicht. Auch wenn viele gefressen werden, schlüpfen aus den übrigen noch Junge. Beide Wege kosten Kraft, aber auf verschiedene Weise. Manche Fische bewachen ihre Eier sogar. Deshalb lohnt es sich, bei jeder Art genau hinzuschauen.\n\n**Aufgabe: „Ein leeres Nest im Wasser“**\n\nBeim Dreistachligen Stichling bewacht das Männchen die Eier im Nest und fächelt ihnen Wasser zu. Das Weibchen des Nilbuntbarschs nimmt die frisch gelegten Eier aus dem Nest ins Maul und schwimmt weg. Die Jungen schlüpfen im Maul. Bei Gefahr können sie später noch ins Maul zurückkehren.\n\n1. Vergleiche bei beiden Arten: Welcher Elternteil schützt die Eier, und wo tut er das?\n2. Bei welcher Art bleiben die Eier auch beim Wegschwimmen des Elternteils geschützt?\n3. Was übersieht jemand, der nur die beiden Nestplätze beobachtet und bei einer Art keine Brutpflege findet?\n\nSchreib gern deine eigenen Gedanken dazu auf. Wenn du lieber erst eine Erklärung möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4e12ba43-a58c-5611-8c43-3cc0c8465e33",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "2f462b79-4ebc-5ab5-9e72-91135c5252c7"
+       ],
+       "offered": 11
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "4e12ba43-a58c-5611-8c43-3cc0c8465e33",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4e12ba43-a58c-5611-8c43-3cc0c8465e33",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.4
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Beim Stichling schützt das Männchen die Eier. Es bleibt im Nest, bewacht sie und fächelt ihnen frisches Wasser zu. Beim Nilbuntbarsch schützt das Weibchen die Eier. Es trägt sie im Maul mit sich herum, und die Jungen schlüpfen dort.\n\n2. Beim Nilbuntbarsch bleiben die Eier auch beim Wegschwimmen geschützt, weil sie im Maul des Weibchens sind und mitwandern. Beim Stichling müsste das Männchen beim Nest bleiben, sonst wären die Eier ungeschützt.\n\n3. Wer nur die Nestplätze beobachtet, findet beim Nilbuntbarsch kein Elternteil beim Nest und denkt vielleicht, dass es keine Brutpflege gibt. Aber die Pflege findet im Maul statt, also an einem ganz anderen Ort. Man übersieht, dass Brutpflege auch ohne Nest möglich ist, und dass das Weibchen die Eier sogar mitnimmt und die Jungen später noch ins Maul zurückkönnen.",
+   "coach": [
+    "Sehr gut gemacht! Du hast alle drei Punkte der Aufgabe richtig gelöst.\n\n- **Wer schützt die Eier, und wo?** Beim Stichling ist es das Männchen, das am festen Nest bewacht und den Eiern Wasser zufächelt. Beim Nilbuntbarsch ist es das Weibchen, das die Eier im Maul trägt.\n- **Wann bleiben die Eier geschützt?** Beim Nilbuntbarsch wandert der Schutz mit. Beim Stichling hängt er davon ab, dass das Männchen am Nest bleibt.\n- **Was übersieht man?** Du hast erkannt, dass man Brutpflege nicht erkennt, wenn man nur auf das Nest schaut. Sie kann auch an einem anderen Ort stattfinden, hier im Maul. Dass die Jungen später noch zurückkehren können, hast du ebenfalls genannt.\n\nNach meiner Einschätzung hast du das Lernziel „Fortpflanzungsstrategien“ damit gemeistert, und es ist gespeichert.\n\nAls Nächstes steht „Entwicklung und Vergleich“ an. Dabei geht es darum, wie sich ein Reptil im Ei entwickelt und wie das im Vergleich zu Vögeln aussieht. Möchtest du damit weitermachen, oder willst du noch beim Thema Fortpflanzungsstrategien bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "4e12ba43-a58c-5611-8c43-3cc0c8465e33",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "4e12ba43-a58c-5611-8c43-3cc0c8465e33",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "321ea315-37fe-5f9e-8fa8-dd631bb447c7",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "321ea315-37fe-5f9e-8fa8-dd631bb447c7",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.7,
+    "learner": 4.6
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 3,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, bis zum nächsten Mal! Das Lernziel „Fortpflanzungsstrategien“ ist gespeichert. Beim nächsten Mal geht es mit „Entwicklung und Vergleich“ weiter."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "321ea315-37fe-5f9e-8fa8-dd631bb447c7",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.2
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 4,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Entwicklung und Vergleich\n\nWir machen mit diesem Ziel weiter. Du kennst die Fortpflanzungsstrategien schon, darauf bauen wir auf.\n\n**Einstiegsfrage:** Eine Amsel sitzt auf ihren Eiern. Eine Meeresschildkröte vergräbt ihre Eier im Sand und schwimmt davon. Warum brauchen die Amseleier Körperwärme von der Mutter, die Schildkröteneier aber nicht? Und was glaubst du, was im Ei mit dem Embryo passiert, bis das Junge schlüpft?\n\nSchreib einfach deine ersten Gedanken auf. Wenn du dir unsicher bist, erkläre ich dir die Zusammenhänge gern an einem Beispiel.\n\n**Aufgabe: Zwei Seiten aus einem Tierbuch**\n\nEin erfundenes Tierbuch zeigt auf jeder Seite ein Ei der Zauneidechse und ein Hühnerei, in dem ein Küken heranwächst. Die Seiten haben sich gelöst.\n\n- **Seite Grün:** Bei beiden Tieren erkennst du Augen und Beine. Der Dotter nimmt nur noch wenig Platz ein.\n- **Seite Blau:** Der Dotter ist groß. Die Embryos sind winzig und du erkennst noch keine Beine.\n\n1. Welche Seite kommt zuerst? Begründe mit der Entwicklung beider Tiere.\n2. Wie geht es bei der Eidechse bis zum Verlassen des Eis weiter?\n3. Auf beiden Seiten fehlt die Beschriftung der Hülle mit Flüssigkeit direkt um den Embryo. Wie heißt sie und was leistet sie bei beiden Tieren?\n\nDu kannst die Einstiegsfrage zuerst beantworten oder gleich mit der Aufgabe starten."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "321ea315-37fe-5f9e-8fa8-dd631bb447c7",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "2f462b79-4ebc-5ab5-9e72-91135c5252c7"
+       ],
+       "offered": 12
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "321ea315-37fe-5f9e-8fa8-dd631bb447c7",
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "321ea315-37fe-5f9e-8fa8-dd631bb447c7",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.4
+   }
+  },
+  {
+   "index": 12,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Einstiegsfrage:** Ich glaube, die Amsel ist gleichwarm und ihr Embryo braucht eine gleichmäßig warme Temperatur, deshalb brütet sie. Die Schildkröteneier werden vom warmen Sand und von der Sonne gewärmt. Im Ei ernährt sich der Embryo vom Dotter, wächst und bildet nach und nach seine Organe.\n\n**Aufgabe**\n\n**1. Welche Seite kommt zuerst?**\nSeite Blau kommt zuerst. Dort ist der Dotter noch groß, die Embryos sind winzig und haben noch keine Beine. Der Embryo lebt vom Dotter, also wird der Dotter im Lauf der Entwicklung kleiner, während der Embryo wächst. Auf Seite Grün sind Augen und Beine schon da und der Dotter ist fast aufgebraucht. Das gilt bei der Eidechse und beim Küken, also kommt Grün später.\n\n**2. Wie geht es bei der Eidechse weiter?**\nDer Embryo wächst weiter und verbraucht den restlichen Dotter. Die Organe und Gliedmaßen werden fertig. Dann durchbricht das Junge mit einem Eizahn die pergamentartige Schale und schlüpft als kleine Eidechse, die schon aussieht wie die erwachsene. Eine Verwandlung gibt es nicht, und die Mutter kümmert sich nicht um die Jungen.\n\n**3. Die Hülle mit Flüssigkeit**\nSie heißt Amnion (Schafshaut), die Flüssigkeit darin ist das Fruchtwasser. Bei der Eidechse und beim Küken leistet sie dasselbe: Sie hält den Embryo feucht, damit er nicht austrocknet, obwohl das Ei an Land liegt. Außerdem polstert sie ihn und schützt ihn vor Stößen. Der Embryo entwickelt sich also wie in einem kleinen \"Teich\" im Ei.\n\nPrüfung: Die Reihenfolge Blau, dann Grün passt zu beiden Tieren. Ich bin aber nicht sicher, ob die Eidechse wirklich einen Eizahn hat oder ob ich das nur von Schlangen kenne.",
+   "coach": [
+    "Das Lernziel „Entwicklung und Vergleich“ ist nach meiner Einschätzung gemeistert und gespeichert.\n\n**Was du gezeigt hast:**\n- **Reihenfolge:** Seite Blau kommt vor Seite Grün. Du hast das bei Eidechse und Küken mit dem Dotter begründet: Er wird verbraucht, während der Embryo wächst.\n- **Eidechse:** Du hast die Entwicklung bis zum Schlüpfen beschrieben. Das Junge gleicht schon der erwachsenen Eidechse, es gibt keine Verwandlung und keine Brutpflege.\n- **Fruchtblase:** Du hast sie als Amnion mit Fruchtwasser benannt. Sie schützt den Embryo bei beiden Tieren vor Austrocknung und Stößen.\n- **Vergleich mit den Vögeln:** Die Amsel ist gleichwarm und muss die Eier wärmen. Die Schildkröteneier wärmt der Sand.\n\n**Zu deiner Frage:** Der Eizahn kommt nicht nur bei Schlangen vor. Auch Eidechsen haben einen. Ihr Eizahn sitzt vorn an der Schnauze. Er fällt bald nach dem Schlüpfen ab.\n\nAls Nächstes kommt „Wer hat am Laubhügel gegraben?“. Das ist eine Prüfung wie ein schriftlicher Test. Du bearbeitest sie allein und gibst sie einmal ab. Sie geht um Brutpflege bei Vögeln und die Entwicklung von Schlange und Küken im Ei.\n\nMöchtest du direkt weitermachen, oder hast du erst noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "321ea315-37fe-5f9e-8fa8-dd631bb447c7",
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "321ea315-37fe-5f9e-8fa8-dd631bb447c7",
+      "savedMastery": 1,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c9529117-b9fd-5151-8849-74cf377a61d4",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c9529117-b9fd-5151-8849-74cf377a61d4",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.7,
+    "learner": 11
+   }
+  },
+  {
+   "index": 13,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Hier ist die Prüfung „Wer hat am Laubhügel gegraben?“. Du kannst höchstens **12 Punkte** erreichen. Bearbeite alle Teile allein und gib sie danach einmal komplett ab. Vor der Abgabe kann ich nichts prüfen oder besprechen.\n\n---\n\nIn einem erfundenen Naturfilm sitzt ein Kohlmeisenweibchen auf den Eiern. Später tragen beide Eltern Raupen zu den Jungen. In Australien filmt das Team ein Buschhuhn. Die Eier liegen in einem Laubhügel. Das Männchen prüft mit dem Schnabel, wie warm es darin ist. Es trägt Laub ab oder legt welches nach. Die Küken graben sich nach dem Schlüpfen selbst heraus und sind dann auf sich gestellt.\n\n**A · Die fehlende Szene.**\nVergleiche die Brutpflege der beiden Vogelarten vor und nach dem Schlüpfen. Woran erkennst du, dass die Buschhuhnküken beim Verlassen des Hügels keine Hilfe brauchen?\n\nBeim Buschhuhn liegt die Temperatur rund um die Eier meist zwischen etwa 33 °C und 38 °C. Eine Szene fehlt. Direkt nach einer Messung reagiert das Männchen auf zu große Hitze. Bei der nächsten Messung ist die Temperatur wieder im üblichen Bereich. Zwischen welche Aufnahmen gehört die Szene? Begründe mit beiden Messwerten. Die Tabelle enthält Beispieldaten.\n\n| Aufnahme | morgens | mittags | abends |\n| --- | --- | --- | --- |\n| im Hügel | 35 °C | 40 °C | 36 °C |\n\nIn Europa legt eine Ringelnatter ihre Eier in einen Haufen aus Pflanzenresten und verlässt ihn. Das Filmteam kann erst wieder filmen, als eine junge Schlange aus der Schale kriecht. Erkläre für den Film, wie sich die Schlange schon vorher im Ei entwickelt hat. Geh vom winzigen Embryo aus. An welchem sichtbaren Merkmal kannst du die Ähnlichkeit mit einer erwachsenen Ringelnatter erkennen?\n\n**B · Der Filmkommentar.**\nBeim Verrotten von Pflanzenresten wird Wärme frei. Im Film hörst du die Worte: „Verrottende Pflanzenreste können in beiden Haufen die Eier wärmen. Aus den Pflanzenresten kommt deshalb auch die Nahrung für Küken und Schlange.“ Prüfe den erfundenen Kommentar. Vergleiche dazu die Nahrung beider Tiere im Ei. Was geschieht während des Wachstums mit dem Vorrat?\n\n---\n\nSchreib deine Antworten zu A und B in einer Nachricht. Wenn du nicht weiterkommst, kannst du abgeben, was du hast. Das wird dann so bewertet, wie es ist."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c9529117-b9fd-5151-8849-74cf377a61d4",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.3,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 14,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Die fehlende Szene**\n\n**Brutpflege im Vergleich:**\nDie Kohlmeise brütet die Eier selbst aus, das Weibchen sitzt darauf und wärmt sie mit der Körperwärme. Nach dem Schlüpfen füttern beide Eltern die Jungen mit Raupen. Die Jungen sind Nesthocker und brauchen diese Versorgung. Beim Buschhuhn wärmt der Laubhügel die Eier. Das Männchen kontrolliert die Temperatur mit dem Schnabel und regelt sie, indem es Laub abträgt oder nachlegt. Nach dem Schlüpfen gibt es keine Brutpflege mehr.\n\n**Woran man erkennt, dass die Küken keine Hilfe brauchen:**\nSie graben sich selbst aus dem Hügel und sind dann auf sich gestellt. Das heißt, sie sind schon fit und gut entwickelt (Nestflüchter-Typ), wenn sie schlüpfen.\n\n**Die Szene mit der Hitze:**\nDer übliche Bereich ist 33 bis 38 °C. Morgens sind es 35 °C, das liegt im Bereich. Mittags sind es 40 °C, das liegt darüber, also ist es zu heiß. Abends sind es 36 °C, das liegt wieder im Bereich. Die Szene gehört zwischen die Mittagsaufnahme und die Abendaufnahme. Direkt nach der Messung mit 40 °C trägt das Männchen Laub ab, damit die Wärme entweichen kann. Danach sinkt die Temperatur auf 36 °C.\n\n**Die Ringelnatter:**\nIm Ei liegt zuerst ein winziger Embryo auf dem großen Dotter. Er ist vom Amnion mit Fruchtwasser umgeben, das ihn feucht hält und schützt. Der Embryo wächst und ernährt sich vom Dotter. Nach und nach bilden sich Kopf, Augen und die Organe. Der Dotter wird dabei immer kleiner. Wenn der Dotter fast aufgebraucht ist, ist die Schlange fertig entwickelt und durchbricht mit dem Eizahn die pergamentartige Schale. Sie ist dann eine kleine Schlange, die schon aussieht wie eine erwachsene. Eine Verwandlung gibt es nicht. Erkennbar ist die Ähnlichkeit an der Körperform: der lange Körper ohne Beine, die Schuppenhaut und bei der Ringelnatter die gelben Flecken am Hinterkopf.\n\n**B · Der Filmkommentar**\n\nDer erste Satz stimmt. Beim Verrotten wird Wärme frei, also können die Pflanzenreste in beiden Haufen die Eier wärmen. Der zweite Satz stimmt nicht. Die Nahrung kommt nicht aus den Pflanzenresten. Bei beiden Tieren ernährt sich der Embryo im Ei vom Dotter, den die Mutter mitgegeben hat. Das Ei ist vorher schon versorgt. Während des Wachstums wird der Vorrat im Dotter immer kleiner, weil der Embryo ihn verbraucht. Erst nach dem Schlüpfen suchen Küken und Schlange ihre Nahrung selbst, das Buschhuhnküken zum Beispiel am Boden. Die Raupen der Meisen spielen hier keine Rolle, denn das Buschhuhn und die Ringelnatter füttern ihre Jungen nicht.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 12 von 12 Punkten. Bestanden.** Nach meiner Einschätzung ist die Prüfung „Wer hat am Laubhügel gegraben?“ gemeistert und gespeichert.\n\n**A · Brutpflege (3/3):** Du hast die Pflege beider Vögel von den Eiern bis nach dem Schlüpfen verglichen. Die Meise wärmt die Eier selbst und füttert die Jungen weiter. Beim Buschhuhn regelt das Männchen die Wärme im Hügel, danach gibt es keine Pflege mehr. Dass die Küken sich selbst herausgraben, hast du als Beleg genannt.\n\n**A · Fehlende Szene (3/3):** Die Szene gehört zwischen Mittag und Abend. Du hast mit beiden Werten begründet: 40 °C liegen über dem Bereich, und 36 °C sind wieder im üblichen Bereich.\n\n**A · Ringelnatter (3/3):** Du bist vom Embryo auf dem Dotter ausgegangen. Dann hast du Hülle, Wachstum, Kopf, Augen und Organe und schließlich das Schlüpfen beschrieben. Als sichtbares Merkmal hast du den langen Körper ohne Beine genannt.\n\n**B · Filmkommentar (3/3):** Die Wärme von außen und die Nahrung im Ei hast du sauber getrennt. Der Dotter ist die Nahrung, und sein Vorrat wird beim Wachsen kleiner. Den zweiten Satz hast du als falsch erkannt.\n\nDie Musterlösung deckt sich mit deiner Abgabe. Du hast sie sogar um das Fruchtwasser ergänzt.\n\nAls Nächstes kommt „Körpertemperatur regulieren“. Dabei geht es um Strategien wechselwarmer Tiere, zum Beispiel einer Eidechse zwischen Sonne und Schatten. Passt das für dich, oder möchtest du zur Prüfung noch etwas besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "c9529117-b9fd-5151-8849-74cf377a61d4",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "c9529117-b9fd-5151-8849-74cf377a61d4",
+      "expectedStateVersion": 12,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "c9529117-b9fd-5151-8849-74cf377a61d4",
+      "savedMastery": 1,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2f462b79-4ebc-5ab5-9e72-91135c5252c7",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2f462b79-4ebc-5ab5-9e72-91135c5252c7",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.1,
+    "learner": 9.1
+   }
+  }
+ ]
+}

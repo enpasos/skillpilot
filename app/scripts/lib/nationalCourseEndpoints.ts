@@ -2,8 +2,8 @@
 import withdrawnTasks from '../../../backend/src/main/resources/curriculum-compatibility/withdrawn-national-tasks-20261225.json'
 import type { CompositionView, CompositionViewNode } from '../../src/utils/authoring/compositionViewAuthoring'
 
-export type NationalSubject = 'mathematik' | 'physik' | 'chemie'
-const viewNames = { mathematik: 'math', physik: 'physics', chemie: 'chemistry' } as const
+export type NationalSubject = 'mathematik' | 'physik' | 'chemie' | 'biologie'
+const viewNames = { mathematik: 'math', physik: 'physics', chemie: 'chemistry', biologie: 'biology' } as const
 export interface NationalCourse {
   subject: NationalSubject
   blocks: Array<{ id: string; term: string; level: string; goalIds: string[]; plannedGoalIds?: string[]; taskId?: string; practiceIds?: string[] }>

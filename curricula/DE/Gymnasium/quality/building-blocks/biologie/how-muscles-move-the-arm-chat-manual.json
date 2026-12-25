@@ -1,0 +1,951 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "520595f1-aab6-5534-9370-fb7a681125bb",
+ "label": "how-muscles-move-the-arm",
+ "title": "Wie Muskeln den Arm bewegen",
+ "taskId": "3e91423e-ea4d-5373-9195-e76391f0331e",
+ "contentSha256": "sha256:74bc717cd5d221b9f2d594f27b556eee219a26bb1312a00b49fdbbba7ea2d8ec",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendBuild": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:619cfb1af331607ca507defb8067bff7e291f1688d48d5f6c892f6db270c2df2"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "5",
+  "focus": "Klasse 5",
+  "blocks": 10,
+  "sequence": [
+   "signs-of-life-in-a-seed",
+   "what-a-bean-needs-to-germinate",
+   "from-a-bean-plant-to-new-seeds",
+   "identifying-deciduous-trees-by-their-leaves",
+   "vertebrate-diversity",
+   "how-a-rabbit-lives-on-grass",
+   "similarities-between-dogs-and-wolves",
+   "how-dog-breeds-arise",
+   "what-a-dog-needs-every-day",
+   "how-muscles-move-the-arm"
+  ],
+  "leftOpen": [
+   "Heimische Laubbäume: Namen und Merkmale merken"
+  ],
+  "status": "complete",
+  "turns": 121,
+  "conversations": 20,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/biologie-5/manual/walk-manual-transcript-121.json",
+   "finalSha256": "sha256:0bf30dbd693ec90b21c5a98476d9ddcbb2b4d4e110d8b4d16c6bf46d71b05eb9",
+   "sha256": "sha256:01a3e636600ca92a96251da708adba8a5ea80ddf3e795f5168ee509d995f434f",
+   "bytes": 436280,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 1,
+  "restoredOpenings": [
+   "2d451684-6e53-565e-a987-f362da919d2c"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 112,
+   "firstGoalId": "dc1c2eff-5e42-50f1-ab75-b180b4f58907",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 111
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "dc1c2eff-5e42-50f1-ab75-b180b4f58907",
+     "completed": true,
+     "turn": 113,
+     "conversation": 19,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "713e062d-2bb9-5fbc-8040-129387c7d3ca",
+     "completed": true,
+     "turn": 117,
+     "conversation": 20,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 115,
+   "conversation": 19,
+   "stoppedAtGoalId": "713e062d-2bb9-5fbc-8040-129387c7d3ca",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 20,
+   "turn": 116,
+   "newLearningSession": true,
+   "resumedAtGoalId": "713e062d-2bb9-5fbc-8040-129387c7d3ca",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "3e91423e-ea4d-5373-9195-e76391f0331e",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:723179bf1ec5cd0b1b4fb68999d77c2814384be46aafb62fc6e5ba3e22aa9436",
+    "rubricRevision": "sha256:b38bb6769775bcaae74295e5abd4a737b65011779495af174944f017ab4796b8",
+    "fingerprint": "sha256:b5ce6c9d79cfe14d73e6511c906c42ae062840c3b7446ef78b6a9e8b63e81a7d",
+    "passedAt": "2026-12-25T09:18:57.489905Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 118,
+   "taskCoverage": 1,
+   "handedInTurn": 119,
+   "evaluatedInTurn": 119,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 119,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 119,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:723179bf1ec5cd0b1b4fb68999d77c2814384be46aafb62fc6e5ba3e22aa9436",
+    "rubricRevision": "sha256:b38bb6769775bcaae74295e5abd4a737b65011779495af174944f017ab4796b8",
+    "fingerprint": "sha256:b5ce6c9d79cfe14d73e6511c906c42ae062840c3b7446ef78b6a9e8b63e81a7d",
+    "passedAt": "2026-12-25T09:18:57.489905Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "1a7d8063-5b3b-55fd-b8ea-8701d876888e",
+   "toTitle": "Heimische Laubbäume: Namen und Merkmale merken",
+   "to": {
+    "deck": true
+   },
+   "turn": 120,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 111,
+   "goalId": "dc1c2eff-5e42-50f1-ab75-b180b4f58907",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 114,
+   "goalId": "713e062d-2bb9-5fbc-8040-129387c7d3ca",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 118,
+   "goalId": "3e91423e-ea4d-5373-9195-e76391f0331e",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 120,
+   "goalId": "1a7d8063-5b3b-55fd-b8ea-8701d876888e",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true,
+   "askedByLearner": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 19,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T09:17:10.662Z",
+   "endedAt": "2026-12-25T09:17:53.731Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 20,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-25T09:17:54.493Z",
+   "endedAt": "2026-12-25T09:19:18.314Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "dc1c2eff-5e42-50f1-ab75-b180b4f58907": "Körperhaltung und Bewegung",
+  "713e062d-2bb9-5fbc-8040-129387c7d3ca": "Modelle für Wechselwirkungen nutzen und begrenzen",
+  "3e91423e-ea4d-5373-9195-e76391f0331e": "Der Trommler im Schattentheater",
+  "1a7d8063-5b3b-55fd-b8ea-8701d876888e": "Heimische Laubbäume: Namen und Merkmale merken",
+  "b00dd3d9-8589-584c-a8cf-12efb4856dfe": "Wirbeltiergruppen: Merkmale merken"
+ },
+ "cost": {
+  "coachUsd": 0.7105,
+  "learnerUsd": 0.1624,
+  "totalUsd": 0.8729
+ },
+ "startedAt": "2026-12-25T09:17:10.662Z",
+ "finishedAt": "2026-12-25T09:19:18.314Z",
+ "transcript": [
+  {
+   "index": 111,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Körperhaltung und Bewegung\n\nNora hebt am Laptop ihre Tasse zum Mund, und ihr Arm beugt sich am Ellenbogen. Warum gerade dort, und was passiert in ihrem Arm?\n\nHast du dazu eine erste Idee? Wenn du lieber zuerst eine Erklärung möchtest, sag Bescheid. Hier der Kern in Kürze:\n\n- **Knochen** geben dem Arm Halt. Am Ellenbogen sind Oberarm- und Unterarmknochen beweglich verbunden. Diese Verbindung heißt **Gelenk** und wirkt wie ein Türscharnier.\n- **Muskeln** können nur **ziehen**. Beim Beugen zieht sich der vordere Muskel am Oberarm zusammen und wird kürzer. Über eine **Sehne**, die wie eine feste Schnur ist, zieht er am Unterarmknochen. Die Hand kommt der Schulter näher.\n- Beim kräftigen Strecken zieht dagegen ein Muskel **hinten** am Oberarm. Der vordere Muskel wird dabei länger.\n- Knochen, Gelenke, Sehnen und Muskeln bilden zusammen den **Bewegungsapparat**.\n- Auch beim Stillsitzen arbeiten Noras Rückenmuskeln. Wechsel wie Anlehnen, Aufstehen und Strecken entlasten den Rücken.\n\n**Aufgabe „Die Schublade mit den Stiften“**\n\nElias zeichnet eine Burg ab. Er sitzt am Tisch und fasst den Griff einer schweren Schublade. Beim Aufziehen beugt er den Arm, beim Zuschieben streckt er ihn. Der Oberarm bleibt dabei dicht am Körper.\n\n1. Wie kommt der Griff beim Öffnen näher? Beschreibe, wie Muskel, Sehne, Knochen und Gelenk zusammenarbeiten.\n2. Beim Schließen drückt Elias mit der Hand gegen die Schublade. Wie ist das möglich, obwohl Muskeln nur ziehen können?\n3. Das Foto der Burg hängt rechts hinter Elias. Beim Zeichnen sitzt er lange mit verdrehtem Oberkörper da. Wo könnte er das Foto anbringen? Begründe, wie das seinem Rücken hilft.\n\nSchreib in eigenen Worten, so gut du kannst."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "dc1c2eff-5e42-50f1-ab75-b180b4f58907",
+      "expectedStateVersion": 92,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 93
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 93,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "dc1c2eff-5e42-50f1-ab75-b180b4f58907",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "1a7d8063-5b3b-55fd-b8ea-8701d876888e"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "dc1c2eff-5e42-50f1-ab75-b180b4f58907",
+      "expectedStateVersion": 93,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "dc1c2eff-5e42-50f1-ab75-b180b4f58907",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.4,
+    "learner": 2
+   }
+  },
+  {
+   "index": 112,
+   "conversation": 19,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Körperhaltung und Bewegung\n\nStell dir vor, Nora sitzt am Laptop und hebt ihre Tasse zum Mund. Ihr Arm beugt sich dabei am Ellenbogen. Knochen, Gelenk, Muskel und Sehne spielen dabei zusammen, und Muskeln können nur ziehen.\n\n**Aufgabe: Die Schublade mit den Stiften**\n\nElias zeichnet eine Burg ab. Er sitzt am Tisch und fasst den Griff einer schweren Schublade. Beim Aufziehen beugt er den Arm. Beim Zuschieben streckt er ihn. Der Oberarm bleibt dabei dicht am Körper.\n\n1. Wie kommt der Griff beim Öffnen näher? Beschreibe, wie Muskel, Sehne, Knochen und Gelenk zusammenarbeiten.\n2. Beim Schließen drückt Elias mit der Hand gegen die Schublade. Wie ist das möglich, obwohl Muskeln nur ziehen können?\n3. Das Foto der Burg hängt rechts hinter Elias. Beim Zeichnen sitzt er lange mit verdrehtem Oberkörper da. Wo könnte er das Foto anbringen? Begründe, wie das seinem Rücken hilft.\n\nSchreib gern deine eigenen Ideen dazu. Wenn du bei einem Teil unsicher bist, sag Bescheid. Dann erkläre ich dir diesen Teil zuerst."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 93,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "dc1c2eff-5e42-50f1-ab75-b180b4f58907",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "1a7d8063-5b3b-55fd-b8ea-8701d876888e"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "dc1c2eff-5e42-50f1-ab75-b180b4f58907",
+      "expectedStateVersion": 93
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "dc1c2eff-5e42-50f1-ab75-b180b4f58907",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.7
+   }
+  },
+  {
+   "index": 113,
+   "conversation": 19,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Zu 1 (Öffnen):** Der Beugemuskel im Oberarm (Bizeps) zieht sich zusammen und wird kürzer. Er ist über eine Sehne am Unterarmknochen (Speiche) befestigt und zieht daran. Der Unterarm dreht sich dabei um das Ellenbogengelenk, das wie ein Scharnier wirkt. So kommt die Hand mit dem Griff näher. Der Strecker (Trizeps) auf der Rückseite entspannt sich dabei.\n\n**Zu 2 (Schließen):** Muskeln können nur ziehen, deshalb gibt es Gegenspieler. Beim Schließen zieht sich der Trizeps zusammen, und der Bizeps entspannt sich. Der Trizeps zieht über seine Sehne an der Elle (dem Unterarmknochen hinten am Ellenbogen) und streckt den Arm. Die Hand drückt, obwohl der Muskel nur zieht, weil der Zug den Knochen um das Gelenk dreht und so den Arm nach vorn schiebt.\n\n**Zu 3 (Foto):** Ich würde das Foto vor Elias an die Wand hängen, ungefähr auf Augenhöhe, oder neben das Zeichenblatt. Dann kann er geradeaus schauen und muss den Oberkörper nicht drehen. Seine Wirbelsäule bleibt dadurch gerade, und die Rückenmuskeln werden gleichmäßig belastet. Bei langem verdrehtem Sitzen werden einzelne Muskeln einseitig angespannt und verspannen. Außerdem werden die Bandscheiben ungleichmäßig belastet.",
+   "coach": [
+    "Sehr gut gemacht! Du hast alle drei Teile selbstständig und fachlich richtig gelöst:\n\n- **Öffnen:** Du hast den ganzen Weg beschrieben. Der Beuger zieht sich zusammen und wird kürzer. Er zieht über die Sehne an der Speiche. Der Unterarm dreht sich um das Ellenbogengelenk, und der Strecker entspannt sich.\n- **Schließen:** Du hast erklärt, dass der Trizeps als Gegenspieler über seine Sehne an der Elle zieht. Das Drehen des Knochens im Gelenk führt dazu, dass die Hand drückt, obwohl Muskeln nur ziehen können.\n- **Foto:** Du hast einen passenden Platz gewählt, nämlich vor ihm auf Augenhöhe. Dazu hast du begründet, dass er so den Oberkörper nicht verdreht, die Rückenmuskeln gleichmäßig belastet werden und die Bandscheiben geschont werden.\n\nNach meiner Einschätzung ist dieses Lernziel (Körperhaltung und Bewegung) damit gemeistert und gespeichert.\n\nAls Nächstes schlage ich „Modelle für Wechselwirkungen nutzen und begrenzen“ vor. Passt das für dich, oder möchtest du noch bei diesem Thema bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "dc1c2eff-5e42-50f1-ab75-b180b4f58907",
+      "expectedStateVersion": 93
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "dc1c2eff-5e42-50f1-ab75-b180b4f58907",
+      "savedMastery": 1,
+      "stateVersion": 94,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "1a7d8063-5b3b-55fd-b8ea-8701d876888e"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8,
+    "learner": 9.6
+   }
+  },
+  {
+   "index": 114,
+   "conversation": 19,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Modelle für Wechselwirkungen nutzen und begrenzen\n\nIm Museum kannst du einen Arm aus Pappe bewegen. Du ziehst an einem Band, und schon beugt sich der Arm. Dieser Pappakrm ist ein **Modell**. Er zeigt vereinfacht, wie etwas funktioniert:\n\n- Die Pappstreifen stehen für die Knochen.\n- Die Klammer steht für das Gelenk.\n- Der Zug am Band steht für den Zug eines Muskels.\n\nEs gibt zwei Bänder. Das vordere läuft durch die Armbeuge, das hintere um die Rückseite des Ellenbogens. Zieht man vorn, beugt sich der Arm. Zum Strecken lässt man das vordere Band locker und zieht hinten. Solche Muskeln, die ein Gelenk in entgegengesetzte Richtungen bewegen, heißen Gegenspieler.\n\nEin Modell stimmt aber nicht in allem mit dem Original überein. Am Band muss jemand ziehen, einen Armmuskel kannst du selbst anspannen. Auch eine Zeichnung kann ein Modell sein. Ein Pfeil von den Algen zur Schnecke bedeutet nur, dass die Schnecke Algen frisst. Er zeigt nicht, wie viel sie frisst.\n\n**Aufgabe: Ein Bein mit Gummiband**\n\nStell dir Linas Schuss beim Fußball vor. Sie beugt beim Ausholen das Knie und streckt es dann mit Schwung. Auch am Knie arbeiten Muskeln als Gegenspieler.\n\nEin Modell liegt flach auf dem Tisch. Eine Schraube verbindet zwei Holzleisten. Die Leiste für den Oberschenkel liegt fest. Die andere kann sich wie ein Unterschenkel drehen. Zieht man an einer Schnur, bilden die Leisten eine gerade Linie. Dabei dehnt sich ein Gummiband. Lässt man die Schnur los, zieht das Gummiband die untere Leiste wieder zurück. Das Bein knickt am Knie ein.\n\n1. Bei welchem Teil von Linas Schuss passt der Zug an der Schnur? Erkläre das an der Stellung der Leisten und nenne das Körperteil, für das die Schraube steht.\n2. Welche Aufgabe eines Muskels übernimmt das Gummiband? Was kann Lina beim Ausholen, was das gedehnte Gummiband von sich aus nicht kann?\n3. Wie könnte man das Modell ändern, damit man selbst bestimmen kann, wann und wie kräftig das Bein ausholt?\n\nSchreib gern deine Ideen dazu. Wenn du bei einem Teil unsicher bist, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "713e062d-2bb9-5fbc-8040-129387c7d3ca",
+      "expectedStateVersion": 94
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 95
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 95,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "713e062d-2bb9-5fbc-8040-129387c7d3ca",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "1a7d8063-5b3b-55fd-b8ea-8701d876888e"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "713e062d-2bb9-5fbc-8040-129387c7d3ca",
+      "expectedStateVersion": 95
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "713e062d-2bb9-5fbc-8040-129387c7d3ca",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.7,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 115,
+   "conversation": 19,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Kein Problem, danke fürs Lernen heute! Dein Fortschritt ist gespeichert. Das Ziel „Körperhaltung und Bewegung“ hast du gemeistert. Beim nächsten Mal machen wir mit der Aufgabe „Ein Bein mit Gummiband“ weiter. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "713e062d-2bb9-5fbc-8040-129387c7d3ca",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.4
+   }
+  },
+  {
+   "index": 116,
+   "conversation": 20,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Modelle für Wechselwirkungen nutzen und begrenzen\n\nIm Museum kannst du einen Arm aus Pappe bewegen. Zieh am Band, und der Arm beugt sich. Der Pappe-Arm ist ein **Modell**, also eine vereinfachte Darstellung davon, wie etwas funktioniert.\n\n- Die Pappstreifen stehen für die Knochen.\n- Die Klammer steht für das Gelenk.\n- Der Zug am Band steht für den Zug eines Muskels.\n- Zwei Bänder bewegen den Unterarm in entgegengesetzte Richtungen. Das vordere beugt den Arm, das hintere streckt ihn. Muskeln, die so zusammenarbeiten, heißen **Gegenspieler**.\n\nDas Modell hat auch Grenzen. An einem Band muss jemand ziehen. Einen Armmuskel kannst du selbst anspannen und seinen Zug verändern.\n\nAuch eine Zeichnung kann ein Modell sein. Ein Pfeil von den Algen zur Schnecke bedeutet nur, dass die Schnecke Algen frisst. Er zeigt nicht, wie viel sie frisst.\n\n**Deine Aufgabe: Ein Bein mit Gummiband**\n\nLina beugt beim Ausholen das Knie und streckt es dann mit Schwung zum Schuss. Auch am Knie arbeiten Muskeln als Gegenspieler.\n\nEin Modell liegt flach auf dem Tisch. Eine Schraube verbindet zwei Holzleisten. Die Leiste für den Oberschenkel liegt fest. Die andere kann sich wie ein Unterschenkel drehen. Zieht man an einer Schnur, bilden die Leisten eine gerade Linie. Dabei dehnt sich ein Gummiband. Lässt man die Schnur los, zieht das Gummiband die untere Leiste zurück, und das Bein knickt am Knie ein.\n\n1. Bei welchem Teil von Linas Schuss passt der Zug an der Schnur? Erkläre das an der Stellung der Leisten und nenne das Körperteil, für das die Schraube steht.\n2. Welche Aufgabe eines Muskels übernimmt das Gummiband? Was kann Lina beim Ausholen, was das gedehnte Gummiband von sich aus nicht kann?\n3. Wie könnte man das Modell ändern, damit man selbst bestimmen kann, wann und wie kräftig das Bein ausholt?\n\nSchreib deine Antworten in eigenen Worten. Wenn du bei etwas unsicher bist, sag es, dann erkläre ich dir das."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 95,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "713e062d-2bb9-5fbc-8040-129387c7d3ca",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "1a7d8063-5b3b-55fd-b8ea-8701d876888e"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "713e062d-2bb9-5fbc-8040-129387c7d3ca",
+      "expectedStateVersion": 95,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "713e062d-2bb9-5fbc-8040-129387c7d3ca",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.7
+   }
+  },
+  {
+   "index": 117,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Der Zug an der Schnur passt zum Strecken des Knies, also zum Schwung beim Schuss. Dann bilden die Leisten eine gerade Linie: Ober- und Unterschenkel liegen in einer Reihe. Die Schraube steht für das Kniegelenk.\n\n2. Das Gummiband übernimmt die Aufgabe des Muskels, der das Knie beugt, also des Gegenspielers zum Streckmuskel. Es zieht den Unterschenkel zurück, sodass das Bein einknickt. Lina kann beim Ausholen selbst bestimmen, wann und wie stark sie den Muskel anspannt. Das gedehnte Gummiband zieht nur von allein zurück, sobald man die Schnur loslässt, und man kann seinen Zug nicht steuern.\n\n3. Man könnte ein zweites Band oder eine zweite Schnur auf der anderen Seite anbringen, sodass es zwei Züge als Gegenspieler gibt. Dann könnte man selbst entscheiden, an welcher Schnur man wann und wie fest zieht, und so das Beugen und Strecken steuern. Das Modell bleibt aber trotzdem begrenzt, weil immer noch jemand ziehen muss.\n\nBei Aufgabe 2 bin ich nicht ganz sicher, ob das Gummiband wirklich den Beuger darstellt. Stimmt das so?",
+   "coach": [
+    "Ja, das stimmt. Das Gummiband steht für den Beuger.\n\nAlle drei Teile deiner Antworten waren richtig:\n\n1. **Strecken:** Die gerade Stellung der Leisten passt zum Strecken des Knies beim Schuss. Die Schraube steht für das Kniegelenk.\n2. **Gegenspieler:** Beim Loslassen zieht das Gummiband den Unterschenkel zurück, das Bein knickt ein. Das ist die Aufgabe des Beugers, des Gegenspielers zum Streckmuskel. Außerdem hast du den Unterschied zum echten Muskel genannt. Lina steuert Zeitpunkt und Kraft selbst, das Gummiband zieht nur von allein.\n3. **Modelländerung:** Mit einem zweiten Band als Gegenspieler lässt sich Beugen und Strecken selbst steuern. Du hast auch gesehen, dass das Modell begrenzt bleibt, weil immer noch jemand ziehen muss.\n\nDas Ziel „Modelle für Wechselwirkungen nutzen und begrenzen“ ist damit gemeistert und gespeichert.\n\nAls Nächstes schlage ich die Prüfung **„Der Trommler im Schattentheater“** vor. Dort berichtigst du eine Zeichnung zur Armstreckung, wählst passende Zugbänder für eine Figur und prüfst, was die Figur über das Halten einer Last zeigt. Passt das für dich, oder möchtest du vorher noch etwas fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "713e062d-2bb9-5fbc-8040-129387c7d3ca",
+      "expectedStateVersion": 95,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "713e062d-2bb9-5fbc-8040-129387c7d3ca",
+      "savedMastery": 1,
+      "stateVersion": 96,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "1a7d8063-5b3b-55fd-b8ea-8701d876888e"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.3,
+    "learner": 4.9
+   }
+  },
+  {
+   "index": 118,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Der Trommler im Schattentheater\n\nDas ist eine Prüfung. Du bearbeitest sie allein und gibst sie einmal komplett ab. Vorher kann ich nichts prüfen, bestätigen oder Tipps geben. Du kannst höchstens **12 Punkte** erreichen.\n\n---\n\n**A · Die Probe**\n\nStell dir ein Schattentheater vor. Eine Holzfigur spielt den Trommler. Hinter der Leinwand trommelt Mira. Beim Schlag auf die Trommel streckt sie den gebeugten Arm kräftig im Ellenbogen.\n\nMira zeichnet ihren Arm beim Trommelschlag. In ihrer Zeichnung endet die Sehne des Muskels hinten am Oberarm schon oberhalb des Ellenbogens. Berichtige die Zeichnung in Worten. Erkläre dabei, wie der Muskel den Unterarm im Gelenk streckt. Was geschieht mit dem Muskel vorn am Oberarm?\n\nDer Holzarm soll Miras Bewegung nachmachen. Der Oberarm sitzt fest. Unterarm und Hand bestehen aus einem geraden Stück Holz. Nur am Ellenbogen kann der Arm sich beugen und strecken. Aus festen Schlaufen am Ärmel hängen drei Bänder. Der Zug an einem Band bewegt den Arm jeweils nur in eine der beiden Richtungen. Die Gruppe zieht an jedem Band einzeln aus derselben Ausgangsstellung. Die Hand ist zu Beginn jedes Mal 24 cm von der Schulter entfernt.\n\n| Band | Abstand von der Hand zur Schulter nach dem Ziehen (Beispieldaten) |\n| --- | --- |\n| K | 16 cm |\n| L | 31 cm |\n| M | 19 cm |\n\nBand K bleibt. Welches Band passt dazu, damit die Figur ausholen und zuschlagen kann? Erkläre mit den Abständen, welche Aufgabe eines Armmuskels jedes der beiden Bänder übernimmt. Um wie viel ändert sich der Abstand beim übrigen Band und warum scheidet es aus?\n\nDie Enden der Bänder hängen so hoch, dass Jona beim Spielen ständig die Schultern hochzieht. Die Figur muss an ihrem Platz bleiben. Was kann die Gruppe an den Bändern ändern? Begründe, wie das Jonas Muskeln entlastet. Erkläre auch, warum die Figur dabei an ihrem Platz bleiben kann.\n\n**B · Die Laterne**\n\nZum Schluss hält die Figur eine Laterne. Der Oberarm hängt nach unten, der Unterarm zeigt waagerecht nach vorn. Eine Klammer hält den Ellenbogen fest.\n\n„Wenn Mira die Laterne genauso hält, bleibt ihr Unterarm auch ganz still“, meint Jona. „Also können ihre Armmuskeln dabei Pause machen.“\n\nMira stützt den Arm nirgends ab. Was stimmt an Jonas Vergleich? Wo endet der Vergleich? Begründe deine Antwort damit, was den Unterarm jeweils oben hält.\n\n---\n\nDu kannst schriftlich oder gesprochen antworten. Schick am Ende alles zusammen ab. Wenn du nicht weiterkommst, kannst du abgeben, was du hast. Das wird dann so bewertet."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "3e91423e-ea4d-5373-9195-e76391f0331e",
+      "expectedStateVersion": 96,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 97
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 97,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3e91423e-ea4d-5373-9195-e76391f0331e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "1a7d8063-5b3b-55fd-b8ea-8701d876888e"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3e91423e-ea4d-5373-9195-e76391f0331e",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.5,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 119,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Abgabe: Der Trommler im Schattentheater**\n\n**A · Die Probe**\n\n**Zeichnung berichtigen:** Die Sehne des Muskels hinten am Oberarm (Strecker, Trizeps) darf nicht oberhalb des Ellenbogens enden. Sie muss über das Ellenbogengelenk hinwegführen und hinter dem Gelenk am Knochen des Unterarms ansetzen (an der Elle). Beim Schlag zieht sich der Muskel zusammen und wird kürzer. Er zieht über die Sehne am Unterarmknochen, und der Unterarm streckt sich im Gelenk. Der Muskel vorn am Oberarm (Beuger, Bizeps) erschlafft dabei und wird gedehnt. Er ist der Gegenspieler.\n\n**Bänder:** Die Hand ist am Anfang 24 cm von der Schulter entfernt.\n- K: 16 cm, also 8 cm näher. Der Arm beugt sich. K übernimmt die Aufgabe des Beugers und passt zum Ausholen.\n- L: 31 cm, also 7 cm weiter weg. Der Arm streckt sich. L übernimmt die Aufgabe des Streckers und passt zum Zuschlagen.\n- M: 19 cm, also 5 cm näher. M beugt den Arm ebenfalls, genau wie K, nur weniger stark.\n\nPassend zu K ist also **L**. K und L sind Gegenspieler. M scheidet aus, weil es nur eine zweite Beugung macht. Mit K und M gäbe es kein Band zum Strecken, die Figur könnte nicht zuschlagen.\n\n**Jonas Schultern:** Die Gruppe kann die Bänder verlängern oder die Aufhängung tiefer setzen. Jona muss die Enden dann nicht mehr hochhalten und die Schultern nicht mehr hochziehen. Seine Schulter- und Nackenmuskeln werden entlastet. Die Figur kann an ihrem Platz bleiben, weil der Oberarm fest sitzt und die Schlaufen am Ärmel fest sind. Der Zug bewegt nur den Unterarm am Ellenbogen. Längere Bänder ändern daran nichts, nur die Stelle, an der Jona sie hält.\n\n**B · Die Laterne**\n\n**Was stimmt:** Beide Unterarme bleiben ruhig und waagerecht. Es gibt keine Bewegung, weil die Kräfte sich ausgleichen. Die Laterne und der Unterarm ziehen nach unten, und etwas hält gleich stark dagegen.\n\n**Wo der Vergleich endet:** Bei der Figur hält die feste Klammer den Arm oben. Sie kostet keine Kraft und wird nicht müde. Bei Mira halten die Muskeln den Unterarm oben, vor allem der Beuger vorn am Oberarm. Er bleibt dafür angespannt und arbeitet gegen das Gewicht, auch wenn sich nichts bewegt. Das braucht Energie, und der Muskel ermüdet. Die Armmuskeln machen also keine Pause. Jonas Schluss stimmt nicht, weil das Modell diese Muskelarbeit nicht zeigt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast **12 von 12 Punkten** erreicht. Die Prüfung „Der Trommler im Schattentheater“ ist bestanden und gespeichert.\n\n**A · Die Probe**\n- **Zeichnung berichtigen (3/3):** Du hast die Sehne des hinteren Oberarmmuskels bis zum Unterarmknochen (Elle) geführt. Der Muskel zieht sich zusammen und streckt den Unterarm im Gelenk. Der vordere Muskel erschlafft und wird gedehnt.\n- **Bänder (3/3):** K verkürzt den Abstand um 8 cm und wirkt wie der Beuger. L vergrößert ihn um 7 cm und wirkt wie der Strecker. M beugt mit 5 cm weniger Abstand ebenfalls und scheidet deshalb aus. Mit K und M gäbe es kein Band zum Strecken.\n- **Jonas Schultern (3/3):** Längere Bänder entlasten Schulter und Nacken. Die Figur bleibt an ihrem Platz, weil Oberarm und Schlaufen fest sitzen und nur der Unterarm am Ellenbogen bewegt wird.\n\n**B · Die Laterne (3/3)**\nDu hast die Gemeinsamkeit genannt: Beide Unterarme bleiben still, weil sich die Kräfte ausgleichen. Dann hast du den Unterschied begründet. Bei der Figur hält die Klammer ohne Kraftaufwand. Bei Mira halten die angespannten Muskeln gegen das Gewicht, das kostet Energie, und sie ermüden. Jonas Schluss stimmt also nicht.\n\nAuch deine Musterlösung deckt sich mit meiner. Du hast an anderer Stelle nur einen anderen Weg gewählt: Die Bänder zu verlängern ist so gut wie ein Stück Schnur an jedes freie Ende zu knoten.\n\nAls Nächstes schlage ich die Lernkarten **„Heimische Laubbäume: Namen und Merkmale merken“** vor. Passt das, oder möchtest du vorher noch etwas zur Prüfung fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "3e91423e-ea4d-5373-9195-e76391f0331e",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "3e91423e-ea4d-5373-9195-e76391f0331e",
+      "expectedStateVersion": 97,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "3e91423e-ea4d-5373-9195-e76391f0331e",
+      "savedMastery": 1,
+      "stateVersion": 98,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "1a7d8063-5b3b-55fd-b8ea-8701d876888e"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.5,
+    "learner": 16.1
+   }
+  },
+  {
+   "index": 120,
+   "conversation": 20,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung! Zur Prüfung habe ich keine offene Frage mehr. Ich habe heute noch Zeit und möchte gern weiterlernen. Die Lernkarten „Heimische Laubbäume: Namen und Merkmale merken“ passen für mich, damit fange ich gern an.",
+   "coach": [
+    "Dein aktives Lernziel: Heimische Laubbäume: Namen und Merkmale merken\n\nHeute ist hier nichts mehr zu üben. Die 4 Karten dieses Decks sind schon eingeplant, und keine ist gerade fällig. Sie kommen automatisch wieder, wenn die Wiederholung dran ist.\n\nDu kannst dein Wissen aber auch ohne Hilfen abfragen lassen. Das wäre die Option **„Mit Lerncoach prüfen“**. Das ist eine harte Abfrage der Karten und zeigt, ob du die Namen und Merkmale sicher abrufen kannst. Möchtest du das jetzt machen?\n\nFalls nicht, wäre **„Wirbeltiergruppen: Merkmale merken“** das nächste Ziel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "1a7d8063-5b3b-55fd-b8ea-8701d876888e",
+      "expectedStateVersion": 98,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 99
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 99,
+      "offer": {
+       "requiredAction": "chooseMemoryMode",
+       "guidance": "paused",
+       "activeGoalId": "1a7d8063-5b3b-55fd-b8ea-8701d876888e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "b00dd3d9-8589-584c-a8cf-12efb4856dfe"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "1a7d8063-5b3b-55fd-b8ea-8701d876888e",
+      "expectedStateVersion": 99,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "complete",
+      "stateVersion": 99,
+      "dueCards": 0
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "1a7d8063-5b3b-55fd-b8ea-8701d876888e",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.7,
+    "learner": 2.3
+   }
+  }
+ ]
+}

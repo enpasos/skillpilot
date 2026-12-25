@@ -1,0 +1,1115 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "4448465a-1cd2-51e9-bd6e-8e075f61b71a",
+ "label": "what-a-karyogram-can-reveal",
+ "title": "Was ein Chromosomenbild verrät",
+ "taskId": "5c60aafc-88af-572f-a4ed-d0b89dee0df4",
+ "contentSha256": "sha256:de3a6b83ab3ff5b80c542ffbd42ed893a3aa4fce2b9bb517f6f332e9f710ecd0",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendBuild": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:11062a74d7a39e22b61b163040d8c433076559d91cd492d757999f96eb4f3028"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-f68a3f73",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "what-a-karyogram-can-reveal"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 17,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/biologie-blocks-f68a3f73/autopilot/walk-autopilot-transcript-17.json",
+   "finalSha256": "sha256:ce9a9f19519542b173f1271fe7f70e9da3fcc9ab09e689751ed8fb654adc31a2",
+   "sha256": "sha256:d9aa89b6ed91eec0bab62ee36626e52670d9e1bbde264d471a08fece6f80f570",
+   "bytes": 47671,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 6,
+  "restoredOpenings": [
+   "2d451684-6e53-565e-a987-f362da919d2c"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "74740709-fc77-5a54-88a6-bb14c3777941",
+   "chosenBy": "backend",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "74740709-fc77-5a54-88a6-bb14c3777941",
+     "completed": true,
+     "turn": 1,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "62e52002-b8df-533e-9972-028f3ee60cd1",
+     "completed": true,
+     "turn": 5,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "797a233c-56ed-58a0-b451-5ae5d4bd21bf",
+     "completed": true,
+     "turn": 9,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "2a5b22f5-5ef3-5d95-8f75-21ca76ad1ce2",
+     "completed": true,
+     "turn": 12,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 4,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 6,
+   "conversation": 1,
+   "stoppedAtGoalId": "797a233c-56ed-58a0-b451-5ae5d4bd21bf",
+   "masteredBlockGoals": 2,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 7,
+   "newLearningSession": true,
+   "resumedAtGoalId": "797a233c-56ed-58a0-b451-5ae5d4bd21bf",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "5c60aafc-88af-572f-a4ed-d0b89dee0df4",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:eb0a5988fcac66a4cab6e84da0c30fe37e91bc17e90b10ab5915a2100448d540",
+    "rubricRevision": "sha256:6809d8e0f3566c697737ba2e67084a19780a8f5007a4dec9c8ace178f47162c6",
+    "fingerprint": "sha256:44914faf143c6832619e9adf72e62f644bb740c3dde5aa3ca62767abc38a8c74",
+    "passedAt": "2026-12-25T10:18:30.028902Z"
+   },
+   "earnedPoints": 20,
+   "maxPoints": 20,
+   "passingPoints": 17,
+   "presentedInTurn": 13,
+   "taskCoverage": 1,
+   "handedInTurn": 14,
+   "evaluatedInTurn": 14,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 14,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 20,
+   "savedInTurn": 14,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:eb0a5988fcac66a4cab6e84da0c30fe37e91bc17e90b10ab5915a2100448d540",
+    "rubricRevision": "sha256:6809d8e0f3566c697737ba2e67084a19780a8f5007a4dec9c8ace178f47162c6",
+    "fingerprint": "sha256:44914faf143c6832619e9adf72e62f644bb740c3dde5aa3ca62767abc38a8c74",
+    "passedAt": "2026-12-25T10:18:30.028902Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "05358518-f66c-5c1b-ad3f-d16211d0fc1c",
+   "toTitle": "Zellzyklus und biologische Bedeutung erklären",
+   "to": {
+    "outside": true
+   },
+   "turn": 16,
+   "by": "coachFocus",
+   "chosenBy": "area by the learner in chat, goal by the backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "74740709-fc77-5a54-88a6-bb14c3777941",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 1,
+   "goalId": "62e52002-b8df-533e-9972-028f3ee60cd1",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 5,
+   "goalId": "797a233c-56ed-58a0-b451-5ae5d4bd21bf",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 9,
+   "goalId": "2a5b22f5-5ef3-5d95-8f75-21ca76ad1ce2",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 12,
+   "goalId": "5c60aafc-88af-572f-a4ed-d0b89dee0df4",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 16,
+   "goalId": "05358518-f66c-5c1b-ad3f-d16211d0fc1c",
+   "preparedStart": false,
+   "by": "coachFocus"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T10:15:41.966Z",
+   "endedAt": "2026-12-25T10:16:45.373Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-25T10:16:46.039Z",
+   "endedAt": "2026-12-25T10:18:58.040Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "74740709-fc77-5a54-88a6-bb14c3777941": "Karyogramm und Chromosomenfehler",
+  "62e52002-b8df-533e-9972-028f3ee60cd1": "Geschlechtschromosomen bei der Geschlechtsbestimmung erklären",
+  "797a233c-56ed-58a0-b451-5ae5d4bd21bf": "Genommutationen durch Meiosefehler erklären",
+  "2a5b22f5-5ef3-5d95-8f75-21ca76ad1ce2": "Phänotypänderung und Krankheit bei Genommutationen unterscheiden",
+  "5c60aafc-88af-572f-a4ed-d0b89dee0df4": "Die letzten Karten auf dem Labortisch",
+  "05358518-f66c-5c1b-ad3f-d16211d0fc1c": "Zellzyklus und biologische Bedeutung erklären",
+  "9e51741b-f952-5f62-9b6b-080eee6c5590": "Lernkarten - Biologie Kernbegriffe",
+  "36d3bf01-e68b-55be-8e20-5652ada36a51": "Erbgleichheit durch Mitose am Chromosomenmodell begründen"
+ },
+ "cost": {
+  "coachUsd": 0.8183,
+  "learnerUsd": 0.3136,
+  "totalUsd": 1.1319
+ },
+ "startedAt": "2026-12-25T10:15:41.966Z",
+ "finishedAt": "2026-12-25T10:18:58.040Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Karyogramm und Chromosomenfehler\n\nLos geht's mit einem Rätsel. Zwei Gruppen zählen die Chromosomen derselben menschlichen Zelle. Die eine kommt auf 47, die andere auf 94. Wie kann das sein?\n\nEin Karyogramm zeigt die Chromosomen einer Zelle geordnet, nach Größe, Lage der Einschnürung und Bandenmuster. Meist nimmt man dafür eine Zelle in Teilung. Dort hängen die beiden Schwesterchromatiden jedes Chromosoms noch zusammen. Solange sie verbunden sind, zählst du sie als ein Chromosom. Wer jede Hälfte einzeln zählt, kommt auf 94 Chromatiden.\n\nEine normale menschliche Körperzelle hat 46 Chromosomen: 22 Paare mit den Nummern 1 bis 22 und zwei Geschlechtschromosomen, also \\(22 \\cdot 2 + 2 = 46\\). Liegen an Platz 21 drei Chromosomen statt zwei, zählst du \\(46 + 1 = 47\\). Das nennt man Trisomie 21. Eine veränderte Chromosomenzahl heißt numerische Aberration. Die Zahl 47 allein reicht für diese Bezeichnung nicht. Auch ein anderes Chromosom könnte zusätzlich vorliegen. Deshalb musst du nachsehen, an welchem Platz das dritte Chromosom liegt.\n\n**Deine Aufgabe: Zwei Ausschnitte mit derselben Gesamtzahl**\n\nZwei erfundene Laborblätter beschreiben je ein vollständiges Karyogramm einer menschlichen Körperzelle. Auf beiden steht als Gesamtzahl 47. Die Tabelle zeigt, wie oft einzelne Chromosomen vorkommen. Alle übrigen nummerierten Chromosomen liegen paarweise vor. Beide Zellen haben je zwei Geschlechtschromosomen.\n\n| Blatt | Chromosom 13 | Chromosom 18 | Chromosom 21 |\n| --- | --- | --- | --- |\n| Rot | 2 | 3 | 2 |\n| Gelb | 3 | 2 | 2 |\n\n1. Benenne die Abweichung auf jedem Blatt.\n2. Prüfe für beide Blätter, ob die Gesamtzahl 47 stimmt.\n3. Eine Kopie hat keine Blattbezeichnung. Bisher hast du nur Platz 21 geprüft und dort zwei Chromosomen gezählt. Welchen weiteren Platz würdest du prüfen, um das Blatt zuzuordnen? Was erwartest du dort jeweils?\n\nSchreib einfach auf, wie du denkst. Wenn dir etwas unklar ist, erkläre ich es dir gern noch einmal."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 7,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "74740709-fc77-5a54-88a6-bb14c3777941",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "797a233c-56ed-58a0-b451-5ae5d4bd21bf"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "74740709-fc77-5a54-88a6-bb14c3777941",
+      "expectedStateVersion": 7,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "74740709-fc77-5a54-88a6-bb14c3777941",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Abweichung auf jedem Blatt**\n- Rot: Chromosom 18 liegt dreimal vor. Das ist eine Trisomie 18.\n- Gelb: Chromosom 13 liegt dreimal vor. Das ist eine Trisomie 13.\nBeides sind numerische Aberrationen.\n\n**2. Gesamtzahl prüfen**\nNormal sind 22 · 2 + 2 = 46.\n- Rot: Ein Chromosom zusätzlich, also 46 + 1 = 47. Stimmt.\n- Gelb: Auch ein Chromosom zusätzlich, also 46 + 1 = 47. Stimmt.\nDie Gesamtzahl ist gleich, aber die Abweichung sitzt an einem anderen Platz.\n\n**3. Welchen Platz prüfen?**\nIch würde Platz 18 prüfen. Dort erwarte ich:\n- Rot: drei Chromosomen 18.\n- Gelb: zwei Chromosomen 18.\n\nAlternativ könnte ich Platz 13 prüfen. Dort würde ich bei Rot zwei und bei Gelb drei erwarten. Ein Platz reicht aber, weil nur eine der beiden Abweichungen vorkommt.",
+   "coach": [
+    "Sehr gut gelöst, [name]. Aus meiner Sicht ist dieses Lernziel gemeistert, und ich habe es gespeichert.\n\n- **Abweichungen:** Du hast Rot als Trisomie 18 und Gelb als Trisomie 13 benannt, jeweils nach der dreifach vorhandenen Nummer.\n- **Gesamtzahl:** Du hast \\(22 \\cdot 2 + 2 = 46\\) gerechnet und mit dem einen zusätzlichen Chromosom auf 47 gekommen. Das stimmt auf beiden Blättern.\n- **Zuordnung:** Platz 18 trennt die Blätter. Du erwartest dort bei Rot drei und bei Gelb zwei Chromosomen. Platz 13 wäre genauso gut gegangen, und du hast richtig erkannt, dass ein Platz reicht.\n\nAls Nächstes sind in dieser Einheit 3 Lernkarten fällig. Ich würde sie dir zuerst anbieten. Danach käme das Ziel „Geschlechtschromosomen bei der Geschlechtsbestimmung erklären“.\n\nPasst es dir, so weiterzumachen, oder möchtest du vorher noch etwas zu Karyogrammen und Chromosomenfehlern fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "74740709-fc77-5a54-88a6-bb14c3777941",
+      "expectedStateVersion": 7,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "74740709-fc77-5a54-88a6-bb14c3777941",
+      "savedMastery": 1,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "62e52002-b8df-533e-9972-028f3ee60cd1",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 3,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "62e52002-b8df-533e-9972-028f3ee60cd1",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.7,
+    "learner": 4.4
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "In dieser Einheit sind 3 Lernkarten fällig. Du kannst sie jetzt im Kartenfenster durchgehen. Sag mir Bescheid, wenn du fertig bist. Dann mache ich mit dem nächsten Ziel weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "9e51741b-f952-5f62-9b6b-080eee6c5590",
+      "practiceScopeId": "4448465a-1cd2-51e9-bd6e-8e075f61b71a",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 8,
+      "dueCards": 3
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 3,
+    "storedRatings": 3,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": "62e52002-b8df-533e-9972-028f3ee60cd1",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "62e52002-b8df-533e-9972-028f3ee60cd1",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.8,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Ich lade zuerst den aktuellen Stand neu, weil sich durch die Karten etwas geändert haben kann.",
+    "Neues Paar (Ziel, Version 11) → rendern.",
+    "Dein aktives Lernziel: Geschlechtschromosomen bei der Geschlechtsbestimmung erklären\n\nZwei Geschwister haben unterschiedliche Geschlechtschromosomen. Das eine Kind hat XX, das andere XY. Beide Eizellen haben ein X beigetragen. Wie kommt der Unterschied zustande?\n\nHast du dazu schon eine Idee? Versuch es gern selbst, bevor ich etwas erkläre. Wenn das Thema neu für dich ist, erkläre ich es dir auch direkt.\n\nDanach gibt es eine Aufgabe, bei der du zeigen kannst, dass du es anwenden kannst."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "62e52002-b8df-533e-9972-028f3ee60cd1",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "797a233c-56ed-58a0-b451-5ae5d4bd21bf"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "62e52002-b8df-533e-9972-028f3ee60cd1",
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "coach",
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "62e52002-b8df-533e-9972-028f3ee60cd1",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, dass der Unterschied von der Spermienzelle kommt. Eine Eizelle trägt immer ein X bei, aber ein Spermium kann entweder ein X oder ein Y haben. Bei X entsteht XX, bei Y entsteht XY.",
+   "coach": [
+    "Genau, das ist die Grundidee. Die Eizelle trägt gewöhnlich ein X bei. Das Spermium trägt entweder ein X oder ein Y bei. Bei der Spermienbildung aus einer XY-Zelle werden X und Y in der ersten Teilung getrennt. Das Spermium entscheidet also über die Kombination: X + X ergibt XX, X + Y ergibt XY.\n\nJetzt kommt eine Anwendungsaufgabe, in der die Buchstaben allein nicht ausreichen.\n\n**Ein Gen an einem anderen Platz**\n\nIn einem vereinfachten Fall trägt eine Eizelle ein X. Das Spermium trägt ebenfalls ein X. Auf diesem X liegt ausnahmsweise ein funktionsfähiges SRY-Gen. Es gelangte mit einem kleinen Stück des Y auf das X. Ein ganzes Y ist nicht vorhanden.\n\n1. Welche Geschlechtschromosomen hat die befruchtete Eizelle?\n2. Welche körperliche Entwicklung kann das versetzte Gen trotzdem anstoßen?\n3. Jemand kennt nur die Buchstaben der Geschlechtschromosomen. Warum könnte seine Vorhersage hier täuschen?\n\nFür die Frage 2 hilft dir: Auf dem Y liegt gewöhnlich das Gen SRY. Wenn es aktiv ist, kann es die Entwicklung der Hoden anstoßen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "62e52002-b8df-533e-9972-028f3ee60cd1",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.6,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Geschlechtschromosomen der befruchteten Eizelle**\nDie Eizelle bringt ein X mit, das Spermium ebenfalls ein X. Also ist die Kombination XX. Ein ganzes Y ist nicht dabei.\n\n**2. Was das versetzte Gen anstoßen kann**\nDas SRY-Gen liegt hier auf einem X, ist aber funktionsfähig. Es kann deshalb trotzdem die Entwicklung der Hoden anstoßen. Dann könnte sich ein männlicher Körperbau entwickeln, obwohl die Chromosomen XX sind.\n\n**3. Warum die Vorhersage täuschen könnte**\nWer nur die Buchstaben kennt, denkt: XX bedeutet weiblich, XY bedeutet männlich. Entscheidend ist aber, welche Gene tatsächlich vorhanden und aktiv sind, hier das SRY. Das Gen kann auf einem anderen Chromosom liegen als gewöhnlich. Dann passen Buchstaben und körperliche Entwicklung nicht zusammen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Das passt, [name]. Aus meiner Sicht ist auch dieses Lernziel gemeistert, und ich habe es gespeichert.\n\n- **Kombination:** Du hast aus Eizelle (X) und Spermium (X) die Kombination XX abgeleitet. Ein ganzes Y fehlt.\n- **Verschobenes SRY-Gen:** Du hast erklärt, dass es trotzdem die Entwicklung der Hoden anstoßen kann, obwohl die Chromosomen XX sind.\n- **Grenze der Buchstaben:** Ein XX oder XY allein sagt nicht sicher etwas über die Körperentwicklung. Entscheidend ist, welche Gene vorhanden und aktiv sind. Das hast du richtig erkannt.\n\nAls Nächstes käme „Genommutationen durch Meiosefehler erklären“. Dabei geht es darum, wie Chromosom 21 bei einem Kind dreimal vorkommen kann, obwohl es bei beiden Eltern paarweise vorliegt.\n\nPasst es dir, damit weiterzumachen, oder möchtest du vorher noch etwas fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "62e52002-b8df-533e-9972-028f3ee60cd1",
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "62e52002-b8df-533e-9972-028f3ee60cd1",
+      "savedMastery": 1,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "797a233c-56ed-58a0-b451-5ae5d4bd21bf",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "797a233c-56ed-58a0-b451-5ae5d4bd21bf",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.3,
+    "learner": 4.1
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, [name]. Zwei Ziele hast du heute geschafft und gespeichert. Beim nächsten Mal geht es mit „Genommutationen durch Meiosefehler erklären“ weiter. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "797a233c-56ed-58a0-b451-5ae5d4bd21bf",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.1
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Genommutationen durch Meiosefehler erklären\n\nWillkommen zurück! Ich starte mit einer Frage aus dem Karyogramm eines Kindes.\n\nDas Kind hat Chromosom 21 dreimal. Beide Eltern haben es in ihren Körperzellen nur zweimal, also paarweise. **Wie kann es dann in den Zellen des Kindes dreimal vorkommen?**\n\nSchreib einfach, was dir dazu einfällt, auch wenn es nur eine Idee ist. Wenn dir das Thema neu ist, erkläre ich es dir gern an einem Beispiel.\n\nFalls du dieses Ziel schon früher bearbeitet hast: Sag mir kurz, was du schon allein gelöst hast. Dann bekommst du eine neue Aufgabe, die darauf aufbaut."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "797a233c-56ed-58a0-b451-5ae5d4bd21bf",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "797a233c-56ed-58a0-b451-5ae5d4bd21bf",
+      "expectedStateVersion": 12
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "797a233c-56ed-58a0-b451-5ae5d4bd21bf",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.7
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Vielleicht ist bei der Bildung einer Keimzelle etwas schiefgelaufen. Ich glaube, bei der Meiose haben sich die beiden Chromosomen 21 nicht getrennt, sodass eine Ei- oder Spermienzelle zwei davon hatte. Mit dem einen Chromosom 21 der anderen Keimzelle sind es dann drei.",
+   "coach": [
+    "Genau, das ist der Kern. Eine Keimzelle hat zwei Exemplare von Chromosom 21 bekommen. Bei der Befruchtung kommt ein Exemplar der anderen Keimzelle dazu, also sind es drei. Diese Veränderung der Chromosomenzahl heißt numerische Aberration oder Genommutation.\n\nFür die nächste Aufgabe brauchst du genauer, **wo** die Verteilung schiefgehen kann. Das ist die Aufgabe:\n\n**Wohin gelangt Chromosom 16?**\nIn einem Modell der menschlichen Spermienbildung läuft die Meiose I wie üblich. In der Meiose II gelangen in einer der beiden Zellen beide Schwesterchromatiden von Chromosom 16 in dieselbe Endzelle. Alle anderen Chromosomen werden gleichmäßig verteilt.\n\n1. Wie viele Exemplare von Chromosom 16 hat jede der vier Endzellen? Beschreibe beide Wege ab der ersten Teilung.\n2. Aus der Endzelle mit den wenigsten Chromosomen entsteht ein Spermium. Es befruchtet eine Eizelle mit dem üblichen einfachen Chromosomensatz. Das sind ein Exemplar jedes nummerierten Chromosoms und ein X. Wie oft liegt Chromosom 16 in der befruchteten Eizelle vor? Berechne auch die Gesamtzahl ihrer Chromosomen.\n3. Könnte stattdessen eine einzige Fehlverteilung in Meiose I dieselben vier Endzellen ergeben? Begründe.\n\nNimm dir Zeit und schreib deine Lösung auf. Ich gebe dir danach Rückmeldung."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "797a233c-56ed-58a0-b451-5ae5d4bd21bf",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.9,
+    "learner": 2.8
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Verteilung von Chromosom 16**\n\nVor der Meiose I hat die Zelle Chromosom 16 zweimal (ein homologes Paar), jedes mit zwei Chromatiden. Nach der Replikation sind das insgesamt 4 Chromatiden.\n\nMeiose I verläuft normal: Die homologen Chromosomen werden getrennt. Es entstehen zwei Zellen, jede mit einem Chromosom 16 (aus zwei Schwesterchromatiden).\n\n- **Weg A (Meiose II normal):** Die Schwesterchromatiden werden getrennt. Es entstehen zwei Endzellen mit je 1 Exemplar von Chromosom 16.\n- **Weg B (Meiose II fehlerhaft):** Beide Schwesterchromatiden gelangen in dieselbe Endzelle. Eine Endzelle hat dann 2 Exemplare von Chromosom 16, die andere hat 0.\n\nDie vier Endzellen haben also: 1, 1, 2 und 0 Exemplare von Chromosom 16.\n\n**2. Befruchtung**\n\nDie Endzelle mit den wenigsten Chromosomen hat 0 Exemplare von Chromosom 16. Ihre Chromosomenzahl ist 22 (statt 23). Die Rechnung: 23 − 1 = 22.\n\nDie Eizelle hat 1 Exemplar von Chromosom 16. Nach der Befruchtung liegt Chromosom 16 also 0 + 1 = **1-mal** vor (Monosomie).\n\nGesamtzahl: 22 + 23 = **45 Chromosomen**.\n\nKontrolle: Normal sind 46, hier fehlt ein Chromosom, also 45. Das passt.\n\n**3. Könnte eine einzige Fehlverteilung in Meiose I dasselbe ergeben?**\n\nNein. Wenn in Meiose I die homologen Chromosomen 16 nicht getrennt würden, bekäme eine Zelle beide Chromosomen 16 (4 Chromatiden), die andere keins. Meiose II verläuft dann normal. Die Endzellen hätten: 2, 2, 0, 0 Exemplare.\n\nBeim Fehler in Meiose II sind es dagegen 1, 1, 2, 0. Die Muster sind verschieden. Bei einem Fehler in Meiose I gibt es keine Endzellen mit genau einem Exemplar, hier aber schon zwei. Deshalb kann eine einzige Fehlverteilung in Meiose I nicht dieselben vier Endzellen ergeben.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Sehr gut, das war eine saubere Lösung.\n\n- **Verteilung:** Du hast beide Wege ab Meiose I hergeleitet und kommst auf 1, 1, 2 und 0 Exemplare von Chromosom 16.\n- **Befruchtung:** Das Spermium ohne Chromosom 16 hat 22 Chromosomen. Mit der Eizelle ergibt das 1 Exemplar von Chromosom 16 (Monosomie) und insgesamt 45 Chromosomen. Deine Kontrolle gegen die normalen 46 passt.\n- **Vergleich mit Meiose I:** Ein Fehler in Meiose I ergäbe 2, 2, 0 und 0. Du hast richtig begründet, dass das ein anderes Muster ist.\n\nAuch deine erste Idee war richtig. Nach meiner Einschätzung ist **dieses Lernziel** gemeistert und gespeichert.\n\nDas nächste Thema ist: „Phänotypänderung und Krankheit bei Genommutationen unterscheiden“. Dabei geht es darum, was ein Karyogramm zeigt und was nicht. Passt es für dich weiterzumachen, oder möchtest du noch bei der Meiose bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "797a233c-56ed-58a0-b451-5ae5d4bd21bf",
+      "expectedStateVersion": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "797a233c-56ed-58a0-b451-5ae5d4bd21bf",
+      "savedMastery": 1,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2a5b22f5-5ef3-5d95-8f75-21ca76ad1ce2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2a5b22f5-5ef3-5d95-8f75-21ca76ad1ce2",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.5,
+    "learner": 7.2
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Phänotypänderung und Krankheit bei Genommutationen unterscheiden\n\nHier ein erfundener Fall: Lou und Toni haben beide eine Trisomie 21. Bei Lou hat eine Ärztin per Ultraschall einen angeborenen Herzfehler festgestellt. Toni hat bisher nur ein Karyogramm.\n\n**Kannst du aus Tonis Karyogramm ablesen, ob auch Tonis Herz so gebaut ist?** Begründe deine Antwort. Trenne dabei drei Fragen:\n1. Was zeigen die Chromosomen?\n2. Welche Merkmale kann man beobachten?\n3. Was weiß man über die Gesundheit?\n\nSchreib auf, wie du darüber denkst. Wenn dir die Unterscheidung noch unklar ist, erkläre ich sie dir gern an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "2a5b22f5-5ef3-5d95-8f75-21ca76ad1ce2",
+      "expectedStateVersion": 13
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2a5b22f5-5ef3-5d95-8f75-21ca76ad1ce2",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.2,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Nein, aus Tonis Karyogramm allein kann man das nicht ablesen.\n\n**1. Was zeigen die Chromosomen?**\nDas Karyogramm zeigt nur, wie viele Chromosomen Toni hat und wie sie aussehen. Bei Toni ist Chromosom 21 dreimal da, also 47 Chromosomen insgesamt. Das ist die Genommutation (Trisomie 21). Über einzelne Organe sagt es nichts.\n\n**2. Welche Merkmale kann man beobachten?**\nMerkmale (Phänotyp) sieht man am Körper, zum Beispiel Gesichtszüge, oder man misst sie, etwa mit Ultraschall. Den Bau des Herzens müsste man bei Toni untersuchen, so wie die Ärztin es bei Lou gemacht hat. Die Trisomie verändert den Phänotyp oft, aber nicht bei jeder Person gleich. Nicht jede Person mit Trisomie 21 hat dieselben Merkmale.\n\n**3. Was weiß man über die Gesundheit?**\nEin Herzfehler ist ein Gesundheitsproblem. Er kommt bei Trisomie 21 häufiger vor, aber nicht bei allen. Ob Toni einen hat, weiß man erst nach einer Untersuchung. Gleiche Chromosomenveränderung heißt also nicht automatisch gleiche Merkmale oder gleiche Krankheiten. Bei Lou ist der Herzfehler eine Beobachtung, die man nicht auf Toni übertragen darf.\n\nMein Fazit: Das Karyogramm zeigt die Ursache auf Chromosomenebene. Ob Toni ein verändertes Herz hat oder gesundheitliche Probleme, zeigt erst eine Untersuchung.",
+   "coach": [
+    "Das ist ein guter Anfang. Du hast sauber getrennt, was das Karyogramm zeigt, nämlich den Befund Trisomie 21 mit 47 Chromosomen. Außerdem hast du erkannt, dass man Lous Herzfehler nicht auf Toni übertragen darf. Ohne Untersuchung weiß man bei Toni nichts über das Herz.\n\nNoch offen ist die Unterscheidung innerhalb des Phänotyps. Ein sichtbares Merkmal ist nicht automatisch eine Krankheit. Eine Krankheit ist erst belegt, wenn eine Untersuchung eine eingeschränkte Körperfunktion zeigt. Das übst du an der nächsten Aufgabe.\n\n**Was gehört in den Bericht?**\nÜber die erfundene Schülerin Alva gibt es drei Notizen:\n- In den untersuchten Zellen liegt ein zusätzliches X-Chromosom vor.\n- Alva hat lockige Haare.\n- Bei einem Sehtest in einer Augenarztpraxis wurde Kurzsichtigkeit festgestellt. Das bedeutet, dass Alva ohne Sehhilfe entfernte Dinge unscharf sieht.\n\n1. Ordne die Notizen ein. Was zeigt das Karyogramm? Welches sichtbare Merkmal belegt für sich genommen keine Krankheit? Welche Untersuchung zeigt, dass eine Körperfunktion eingeschränkt ist?\n2. Ein Entwurf für den Bericht lautet: „Wegen des zusätzlichen X hat Alva Locken und ist kurzsichtig.“ Warum geht das zu weit? Schreibe den Satz so um, dass er nur Belegtes enthält."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2a5b22f5-5ef3-5d95-8f75-21ca76ad1ce2",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.8,
+    "learner": 5.7
+   }
+  },
+  {
+   "index": 12,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Einordnung der Notizen**\n\n- **Karyogramm:** Das zusätzliche X-Chromosom ist ein Befund auf Chromosomenebene. Es zeigt nur die Zahl der Chromosomen, also eine Genommutation. Über Haare oder Augen sagt es nichts.\n- **Sichtbares Merkmal ohne Krankheit:** Die lockigen Haare. Man sieht sie, aber sie schränken keine Körperfunktion ein. Das ist ein Merkmal, keine Krankheit.\n- **Untersuchung, die eine eingeschränkte Funktion zeigt:** Der Sehtest in der Augenarztpraxis. Er zeigt, dass Alva ohne Sehhilfe entfernte Dinge unscharf sieht. Das ist eine eingeschränkte Körperfunktion, also ein Gesundheitsproblem.\n\n**2. Der Entwurfssatz**\n\n„Wegen des zusätzlichen X hat Alva Locken und ist kurzsichtig.\" geht zu weit, denn:\n- Das Wort „wegen\" behauptet einen Zusammenhang. Die drei Notizen belegen aber nur, dass alles bei Alva vorliegt, nicht dass das X die Ursache ist.\n- Locken und Kurzsichtigkeit kommen bei vielen Menschen ohne zusätzliches X vor.\n- Locken sind keine Krankheit und passen nicht in eine Aussage über Folgen einer Genommutation.\n\nUmgeschrieben, nur mit Belegtem:\n„In den untersuchten Zellen von Alva liegt ein zusätzliches X-Chromosom vor. Alva hat lockige Haare. Ein Sehtest in einer Augenarztpraxis ergab Kurzsichtigkeit. Ob das zusätzliche X mit einem dieser Merkmale zusammenhängt, zeigen diese Notizen nicht.\"\n\nKontrolle: Jeder Satz stammt direkt aus einer der drei Notizen, und es steht keine Ursache darin, die nicht belegt ist.",
+   "coach": [
+    "Sehr gut, das war eine saubere Lösung.\n\n- **Einordnung:** Das zusätzliche X ist ein Befund im Karyogramm. Er sagt nichts über Haare oder Augen. Die Locken sind ein Merkmal und belegen keine Krankheit. Erst der Sehtest in der Augenarztpraxis belegt eine eingeschränkte Körperfunktion.\n- **Der Entwurfssatz:** Du hast erkannt, dass „wegen“ eine Ursache behauptet, die die Notizen nicht belegen. Deine Umformulierung enthält nur Belegtes.\n\nNach meiner Einschätzung ist **dieses Lernziel** gemeistert und gespeichert. Damit ist auch das Wichtigste aus dieser Einheit geschafft.\n\nAls Nächstes folgt eine **Abschlussprüfung** mit dem Titel „Die letzten Karten auf dem Labortisch“. Sie ist wie eine schriftliche Klausur aufgebaut. Du bekommst alle Aufgaben auf einmal, arbeitest allein und gibst einmal ab. Während der Prüfung gibt es keine Hilfen oder Rückmeldungen. Passt es für dich, jetzt damit weiterzumachen, oder möchtest du vorher noch etwas wiederholen oder Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "2a5b22f5-5ef3-5d95-8f75-21ca76ad1ce2",
+      "expectedStateVersion": 13
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "2a5b22f5-5ef3-5d95-8f75-21ca76ad1ce2",
+      "savedMastery": 1,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5c60aafc-88af-572f-a4ed-d0b89dee0df4",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5c60aafc-88af-572f-a4ed-d0b89dee0df4",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.8,
+    "learner": 5.7
+   }
+  },
+  {
+   "index": 13,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Die letzten Karten auf dem Labortisch\n\nDas ist eine Prüfung. Du arbeitest allein und gibst alles auf einmal ab. Vorher gibt es keine Hilfen, keine Rückmeldungen und keine Zwischenkontrolle. Du kannst höchstens **20 Punkte** erreichen. Wenn du Teile deiner Lösung als Skizze darstellst, schick sie als gut lesbares Foto.\n\n---\n\n**A · Ein Karyogramm aus Karten.**\nFür ein Modell hat eine Klasse das Karyogramm einer menschlichen Körperzelle zerschnitten. Jedes Chromosom steht auf einer eigenen Karte. Keine Karte fehlt. Alle nummerierten Chromosomen liegen schon paarweise auf dem Tisch. Übrig sind diese Karten:\n\n| Karte | Vergleich mit den Mustern für X und Y |\n| --- | --- |\n| Grün | Größe und Banden passen zu X. |\n| Blau | Größe und Banden passen zu Y. |\n| Grau | Die Karte stimmt in Größe und Banden mit Blau überein. |\n\n1. Benenne die Abweichung der Chromosomenzahl. Begründe mit den Karten und schreib die Kombination der Geschlechtschromosomen in Buchstaben auf.\n\n2. Im Modell trug die Eizelle ein X. Die Zelle, aus der die Spermien entstanden, hatte XY. Bei der Bildung der Spermien gab es genau eine Fehlverteilung der Geschlechtschromosomen. Zwei Chromosomen oder zwei Schwesterchromatiden gelangten gemeinsam in eine Zelle, obwohl sie sich bei dieser Teilung auf zwei Zellen hätten verteilen sollen. Bei allen späteren Mitosen blieb die Kombination erhalten.\n   Welche Geschlechtschromosomen steuerten Eizelle und Spermium bei? Erkläre an der entstandenen Kombination, welche körperliche Geschlechtsentwicklung zu erwarten ist. Gehe dabei auf das beteiligte Gen ein. Nimm an, dass es am üblichen Ort liegt und wie üblich funktioniert.\n\n3. Rekonstruiere die Meiose, aus der das beteiligte Spermium stammt. Begründe, bei welcher Teilung die Fehlverteilung passiert sein muss. Welche Geschlechtschromosomen hätten die Spermien bei einer Fehlverteilung in der anderen Teilung? Kehre nun zum Fall auf dem Labortisch zurück. Leite für jede Endzelle der Meiose ab, welche Geschlechtschromosomen sie erhalten hat. Gib an, aus welcher Endzelle das beteiligte Spermium hervorging. Du kannst die Rekonstruktion in Worten, in einer Tabelle oder als Skizze darstellen.\n\n**B · Was folgt aus gleicher Körpergröße?**\nIn einem anderen Modellfall haben alle Personen dieselbe Genommutation. Die Tabelle enthält erfundene Daten von gleichaltrigen Erwachsenen. Als Vergleichswert für ihre Körpergröße gilt 179 cm. Asthma ist eine Erkrankung der Atemwege.\n\n| Person | Körpergröße | Asthma laut ärztlicher Untersuchung |\n| --- | --- | --- |\n| Jan | 193 cm | ja |\n| Pit | 193 cm | nein |\n| Kim | 176 cm | ja |\n\n1. Mika sagt: „Jan und Pit liegen beide deutlich über dem Vergleichswert. Bei dieser Genommutation reicht deshalb ein Blick auf die Größe. Wer darüber liegt, hat Asthma, wer darunter liegt, hat keines.“\n   Was stimmt an Mikas Beobachtung? Prüfe die Regel für beide Seiten des Vergleichswerts. Welcher Befund gibt hier tatsächlich Auskunft über die Krankheit?\n\n2. Mika sagt außerdem: „Wenn die Genommutation dazu beiträgt, dass Jan und Pit so groß sind, dann ist ihre Körpergröße selbst schon eine Krankheit.“\n   Prüfe diese Aussage. Welche Angabe in der Tabelle beschreibt ein Merkmal des Phänotyps? Welche belegt eine Krankheit?\n\n---\n\nSchick deine Lösung, wenn sie fertig ist. Ich bewerte erst, wenn du die vollständige Abgabe geschickt hast."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5c60aafc-88af-572f-a4ed-d0b89dee0df4",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.5,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 14,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil A**\n\n**A1: Abweichung der Chromosomenzahl**\nAlle nummerierten Chromosomen liegen paarweise auf dem Tisch, das sind 44 Autosomen. Übrig sind Grün (X), Blau (Y) und Grau (stimmt mit Blau überein, also ebenfalls Y). Es gibt also drei Geschlechtschromosomen: X, Y und Y.\nRechnung: 44 + 3 = 47 Chromosomen statt 46.\nDas ist eine Genommutation (numerische Aberration), nämlich eine Trisomie der Geschlechtschromosomen. Die Kombination ist **XYY**.\nKontrolle: Keine Karte fehlt, 22 Paare plus 3 ergibt 47.\n\n**A2: Beitrag von Eizelle und Spermium, Geschlechtsentwicklung**\nDie Eizelle steuerte X bei. Damit XYY entsteht, muss das Spermium **YY** beigesteuert haben. Das Ausgangsspermium war XY.\nDas Gen SRY liegt auf dem Y-Chromosom. Es löst die Entwicklung der Hoden aus, also die männliche Geschlechtsentwicklung. Hier sind zwei Kopien von SRY vorhanden, und das Gen liegt am üblichen Ort und funktioniert wie üblich. Zu erwarten ist daher eine **männliche Geschlechtsentwicklung**, wie bei XY. Entscheidend ist, dass ein Y mit SRY vorhanden ist, nicht die Zahl der Y-Chromosomen.\n\n**A3: Rekonstruktion der Meiose**\n- Ausgangszelle: XY. Nach der Replikation hat sie ein X mit 2 Chromatiden und ein Y mit 2 Chromatiden.\n- Meiose I (normal): Die Homologen X und Y werden getrennt. Es entsteht Zelle 1 mit X (2 Chromatiden) und Zelle 2 mit Y (2 Chromatiden).\n- Meiose II: Zelle 1 teilt sich normal in X und X. In Zelle 2 gelangen beide Schwesterchromatiden von Y in dieselbe Endzelle. Es entstehen YY und eine Zelle ohne Geschlechtschromosom (0).\n- Die vier Endzellen haben also: **X, X, YY und 0**.\n- Das beteiligte Spermium stammt aus der Endzelle **YY**.\n\nBegründung: Beide Chromosomen im Spermium sind Y, es sind also identische Schwesterchromatiden. Das geht nur, wenn sich in der Meiose II die Schwesterchromatiden nicht getrennt haben. Die Fehlverteilung passierte in **Meiose II**.\n\nBei einer Fehlverteilung in Meiose I wären X und Y nicht getrennt worden. Die Spermien hätten dann **XY, XY, 0, 0**. Mit einer Eizelle X ergäbe das XXY oder X0, aber nicht XYY.\n\nDas ist meine vollständige Abgabe für A. Teil B folgt unten.\n\n**Teil B**\n\n**B1: Mikas Regel**\nRichtig ist: Jan und Pit sind beide 193 cm und liegen deutlich über dem Vergleichswert von 179 cm.\nDie Regel „darüber hat Asthma, darunter nicht\" stimmt auf beiden Seiten nicht:\n- Oben: Jan hat Asthma, Pit mit derselben Größe hat keins.\n- Unten: Kim ist mit 176 cm unter 179 cm und hat trotzdem Asthma.\n\nDie Körpergröße sagt also nichts über Asthma. Auskunft gibt nur der Befund **„Asthma laut ärztlicher Untersuchung\"**, weil er die Atemwege prüft.\n\n**B2: Ist die Größe eine Krankheit?**\nDie Aussage stimmt nicht.\n- Die **Körpergröße** ist ein Merkmal des Phänotyps. Sie wird gemessen, belegt aber keine eingeschränkte Körperfunktion.\n- **Asthma** belegt eine Krankheit, denn die ärztliche Untersuchung zeigt eine Einschränkung der Atemwege.\n\nPit ist 193 cm groß und laut Untersuchung gesund. Das zeigt, dass Größe allein keine Krankheit ist, auch wenn die Genommutation zu ihr beitragen sollte.\n\nDas ist meine vollständige Abgabe für die ganze Prüfung.",
+   "coach": [
+    "Du hast die Prüfung bestanden: **20 von 20 Punkten**. Zum Bestehen waren 17 nötig.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| A1 | 4/4 | Grau stimmt mit Blau überein, also ein zweites Y. Mit den 44 Autosomen sind das 47 Chromosomen, eine Trisomie der Geschlechtschromosomen. Die Kombination ist XYY. |\n| A2 | 4/4 | Die Eizelle steuerte X bei, das Spermium YY. Das SRY-Gen auf dem Y löst die Hodenentwicklung aus, also ist eine männliche Entwicklung zu erwarten. Du hast richtig betont, dass ein funktionierendes Y entscheidend ist und nicht die Zahl der Y. |\n| A3 | 4/4 | Zwei identische Y können nur durch nicht getrennte Schwesterchromatiden in Meiose II entstehen. Ein Fehler in Meiose I hätte XY, XY, 0 und 0 ergeben. |\n| A4 | 4/4 | Die Endzellen haben X, X, YY und 0. Das Spermium stammt aus der Endzelle mit YY. |\n| B | 4/4 | Mikas Regel scheitert in beide Richtungen: Pit ist groß ohne Asthma, Kim ist klein mit Asthma. Die Körpergröße ist ein Merkmal des Phänotyps, nur die ärztliche Untersuchung belegt Asthma. |\n\nNach meiner Einschätzung ist **dieses Lernziel** bestanden und gespeichert. Damit hast du alle fünf Ziele dieser Einheit „Was ein Chromosomenbild verrät“ geschafft.\n\nIm aktuellen Bereich ist kein weiteres Ziel mehr offen. Wenn du weitermachen möchtest, schauen wir gemeinsam, welchen Lernbereich du als Nächstes wählst. Möchtest du das, oder legst du hier eine Pause ein?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "5c60aafc-88af-572f-a4ed-d0b89dee0df4"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "5c60aafc-88af-572f-a4ed-d0b89dee0df4",
+      "expectedStateVersion": 14,
+      "earnedPoints": 20
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "5c60aafc-88af-572f-a4ed-d0b89dee0df4",
+      "savedMastery": 1,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14.8,
+    "learner": 18.6
+   }
+  },
+  {
+   "index": 15,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Vielen Dank für die Bewertung! Ich möchte gern weiterlernen und mit dem nächsten Lernbereich anfangen. Welche Bereiche stehen zur Auswahl?",
+   "coach": [
+    "Diese Lernbereiche stehen zur Auswahl:\n\n1. **Klasse 10**: der Lernbereich, in dem du gerade gearbeitet hast. Er enthält noch weitere Themen.\n2. **Sekundarstufe I**: der größere Bereich, der die ganze Sekundarstufe I in Biologie umfasst.\n3. **Biologie**: der gesamte Fachbereich, mit der Sekundarstufe I als Einstieg und darüber hinaus der Oberstufe.\n4. **Biologie** (Gesamtübersicht): ebenfalls das Fach als Ganzes, aber als geplanter Lernbereich aus der Curriculum-Ansicht.\n\nDie beiden Einträge „Biologie“ führen beide auf das ganze Fach. Am einfachsten machst du mit **Klasse 10** weiter, weil dort die nächsten Themen zu deinem bisherigen Stoff passen. Welchen Bereich möchtest du?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 5.8,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 16,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich nehme **Klasse 10**, so wie du es empfiehlst. Dort passen die nächsten Themen zu dem, was ich gerade gelernt habe.",
+   "coach": [
+    "Dein Fokus liegt jetzt auf **Klasse 10**.\n\nDein aktives Lernziel: Zellzyklus und biologische Bedeutung erklären\n\nZum Einstieg ein Beispiel: Ein abgeschnittener Minztrieb steht im Wasserglas, und nach einiger Zeit sprießen Wurzeln. Der Trieb hat keinen Samen gebildet.\n\n**Wo kommen die vielen neuen Zellen für die Wurzeln her?** Beschreibe, was deiner Meinung nach in einer Zelle passiert, von ihrer Entstehung bis zur nächsten Teilung. Eine erste Idee reicht. Wenn du lieber zuerst eine Erklärung mit einem Beispiel möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-seki-biology:structure:biology-j10"
+      ],
+      "expectedStateVersion": 15
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 16
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "05358518-f66c-5c1b-ad3f-d16211d0fc1c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "36d3bf01-e68b-55be-8e20-5652ada36a51"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "05358518-f66c-5c1b-ad3f-d16211d0fc1c",
+      "expectedStateVersion": 16
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "05358518-f66c-5c1b-ad3f-d16211d0fc1c",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12,
+    "learner": 2
+   }
+  }
+ ]
+}

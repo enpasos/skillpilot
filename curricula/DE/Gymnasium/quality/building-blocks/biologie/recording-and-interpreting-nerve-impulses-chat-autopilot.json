@@ -1,0 +1,727 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "8be5c298-ccbf-54d1-9830-b721fe1d5b24",
+ "label": "recording-and-interpreting-nerve-impulses",
+ "title": "Nervenimpulse messen und deuten",
+ "taskId": "035a98c3-51e6-53fc-816b-40d1a5b981c7",
+ "contentSha256": "sha256:0f478c0732e062a8989dfbd0a3915efa895db06eafc7bf7c767b90a20de22f46",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendBuild": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:d9e2b66c0e6e33e8e32cde2d508fd99f40b5bc5fa61ecf803211f178a0f84e2e"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q2-gk",
+  "focus": "Halbjahr Q2",
+  "blocks": 15,
+  "sequence": [
+   "how-a-gene-pool-changes",
+   "identifying-species-and-testing-relatedness",
+   "inferring-relationships-from-dna",
+   "how-species-shape-each-other-by-selection",
+   "testing-explanations-for-evolution",
+   "when-populations-become-species",
+   "how-one-primate-species-becomes-two",
+   "testing-evolution-with-elephant-data",
+   "costs-and-benefits-of-behaviour",
+   "what-pays-off-in-courtship",
+   "why-cats-roll-in-catnip",
+   "voltage-across-a-resting-neuron-s-membrane",
+   "recording-and-interpreting-nerve-impulses",
+   "fast-and-slow-nerve-fibres",
+   "from-nerve-impulse-to-muscle-movement"
+  ],
+  "leftOpen": [
+   "Homo sapiens systematisch einordnen"
+  ],
+  "status": "complete",
+  "turns": 128,
+  "conversations": 30,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/biologie-q2-gk/autopilot/walk-autopilot-transcript-128.json",
+   "finalSha256": "sha256:52056be757548a6de25998a1ac10882bfc6d8d22ab67a092b516b6ec3e34bbb5",
+   "sha256": "sha256:b824814fae2b0e35ee0ff6f61dd06129cabd2697a129862e6be4d61982455a69",
+   "bytes": 502806,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 45,
+  "restoredOpenings": [
+   "2d451684-6e53-565e-a987-f362da919d2c"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 109,
+   "firstGoalId": "04d770b3-ba5e-5438-88ca-110cbaeba62c",
+   "chosenBy": "backend",
+   "startedInTurn": 108
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "04d770b3-ba5e-5438-88ca-110cbaeba62c",
+     "completed": true,
+     "turn": 110,
+     "conversation": 25,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "2381d2bb-176c-5903-8c6e-82f4bd5023a4",
+     "completed": true,
+     "turn": 113,
+     "conversation": 26,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 111,
+   "conversation": 25,
+   "stoppedAtGoalId": "2381d2bb-176c-5903-8c6e-82f4bd5023a4",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 26,
+   "turn": 112,
+   "newLearningSession": true,
+   "resumedAtGoalId": "2381d2bb-176c-5903-8c6e-82f4bd5023a4",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "035a98c3-51e6-53fc-816b-40d1a5b981c7",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:7039a1f62e06706f3bb26369f0cd34bba0309ab4766ed0282febc1824a22ed35",
+    "rubricRevision": "sha256:ae77cda3d677dcdf32c75deb6eee89a16be9bdffecfcfac6d11a5a16fabe4530",
+    "fingerprint": "sha256:f61308f0d93ff090959e1b9c607534090b39da97067c72c5e84c7de5b2343a46",
+    "passedAt": "2026-12-25T08:54:56.214402Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 114,
+   "taskCoverage": 0.924,
+   "handedInTurn": 115,
+   "evaluatedInTurn": 115,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 115,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 115,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:7039a1f62e06706f3bb26369f0cd34bba0309ab4766ed0282febc1824a22ed35",
+    "rubricRevision": "sha256:ae77cda3d677dcdf32c75deb6eee89a16be9bdffecfcfac6d11a5a16fabe4530",
+    "fingerprint": "sha256:f61308f0d93ff090959e1b9c607534090b39da97067c72c5e84c7de5b2343a46",
+    "passedAt": "2026-12-25T08:54:56.214402Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "080b10c7-f308-57ff-b067-3bd189e37fea",
+   "toTitle": "Erregungsleitung an Nervenfasern vergleichen",
+   "to": {
+    "block": "fast-and-slow-nerve-fibres",
+    "unitId": "bbac906a-108a-50c4-9b5e-1ed13a9e4680"
+   },
+   "turn": 115,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 108,
+   "goalId": "04d770b3-ba5e-5438-88ca-110cbaeba62c",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 110,
+   "goalId": "2381d2bb-176c-5903-8c6e-82f4bd5023a4",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 113,
+   "goalId": "035a98c3-51e6-53fc-816b-40d1a5b981c7",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 115,
+   "goalId": "080b10c7-f308-57ff-b067-3bd189e37fea",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 25,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T08:53:11.081Z",
+   "endedAt": "2026-12-25T08:53:40.839Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 26,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T08:53:41.530Z",
+   "endedAt": "2026-12-25T08:55:03.255Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "04d770b3-ba5e-5438-88ca-110cbaeba62c": "Aktionspotential und Codierung erklären",
+  "2381d2bb-176c-5903-8c6e-82f4bd5023a4": "Potenzialmessungen planen und auswerten",
+  "035a98c3-51e6-53fc-816b-40d1a5b981c7": "Ein Tasthaar in Bewegung",
+  "080b10c7-f308-57ff-b067-3bd189e37fea": "Erregungsleitung an Nervenfasern vergleichen",
+  "90a64f33-d13d-555d-9478-d44adcbf3d27": "Eine Zelle im Schaltplan",
+  "5c7f0085-7ca8-5a67-bc87-57319acec749": "Homo sapiens systematisch einordnen"
+ },
+ "cost": {
+  "coachUsd": 0.5946,
+  "learnerUsd": 0.1825,
+  "totalUsd": 0.7771
+ },
+ "startedAt": "2026-12-25T08:53:11.081Z",
+ "finishedAt": "2026-12-25T08:55:03.255Z",
+ "transcript": [
+  {
+   "index": 108,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil A**\n\n**Skizze in Worten (Bau von M):**\n- Die Dendriten und der Zellkörper (Soma) von M tragen die Synapsen von P und Q.\n- Am Soma schließt der Axonhügel an, danach folgt das Axon.\n- Das Axon ist zuerst ein gemeinsamer Abschnitt, dann verzweigt es sich in zwei Äste.\n- Ein Ast endet mit einem Endknöpfchen an R, der andere mit einem Endknöpfchen an S.\n\n**Weg des Signals:**\n1. Bei P und Q wird an der Synapse Transmitter in den synaptischen Spalt freigesetzt.\n2. Der Transmitter bindet an Rezeptoren an M und löst dort postsynaptische Potenziale aus. Das sind erregende (EPSP) oder hemmende (IPSP).\n3. Die Potenziale laufen zum Axonhügel und werden dort summiert.\n4. Erreicht die Summe den Schwellenwert, entsteht ein Aktionspotenzial.\n5. Das Aktionspotenzial läuft über die gemeinsame Strecke des Axons und teilt sich an der Verzweigung auf beide Äste auf.\n6. An den Endknöpfchen wird Transmitter freigesetzt, und das Signal wird an R und S übertragen.\n\n**Unterbrechung nur für S:** Man muss den Ast des Axons zwischen der Verzweigung und dem Endknöpfchen an S unterbrechen. R bekommt das Signal dann weiter. Eine Unterbrechung in der gemeinsamen Strecke würde dagegen beide abschneiden.\n\n**Membran (Flüssig-Mosaik-Modell):**\n- Die Membran ist eine Phospholipid-Doppelschicht. Die hydrophilen Köpfe zeigen nach außen und innen zum Wasser. Die hydrophoben Fettsäureschwänze zeigen zueinander in die Mitte.\n- In diese Schicht sind Proteine eingelagert (Mosaik). Lipide und Proteine sind seitlich beweglich (flüssig). Deshalb kann das Kanalprotein seitlich wandern.\n- Die Wanderung hat mit dem Durchtritt nichts zu tun. Der Kanal ist ein Transmembranprotein mit einer hydrophilen Pore. Durch sie können geladene K⁺ die hydrophobe Mitte der Lipide durchqueren, auch wenn der Kanal festgehalten wird.\n- Verschließt man die Pore, endet der Durchtritt an dieser Stelle. Die Ionen gehen also durch das Protein und nicht durch die Lipide.\n\n**Welche Kanäle öffnet der Schalter? Kaliumkanäle.**\n- Das Potenzial sinkt von −66 auf −74 mV. Das heißt, innen wird es negativer.\n- Bei Kalium ist das Gefälle nach außen gerichtet (136 innen, 6 außen). Öffnen zusätzliche K⁺-Kanäle, strömen mehr K⁺ aus der Zelle. Damit verlässt positive Ladung die Zelle. Die Zellinnenseite der Membran wird negativer, die Außenseite positiver. Das passt zu den Messwerten.\n- Bei Natrium ist das Gefälle nach innen gerichtet (148 außen, 13 innen), und auch die negative Innenseite zieht Na⁺ an. Mehr offene Na⁺-Kanäle bedeuten mehr Na⁺-Einstrom. Es käme positive Ladung ins Innere, und das Potenzial würde Richtung 0 mV steigen. Das widerspricht der Messung. Natriumkanäle scheiden also aus.\n\n**Wirkung der stärker negativen Spannung auf die zusätzlichen K⁺-Kanäle:**\n- Das Konzentrationsgefälle treibt K⁺ weiter nach außen.\n- Die stärker negative Innenseite zieht die positiven K⁺ aber stärker in die Zelle zurück. Dadurch sinkt die Triebkraft, und der Netto-Ausstrom durch die zusätzlichen offenen Kanäle wird kleiner.\n- Der Ausstrom käme erst beim Gleichgewichtspotenzial für K⁺ zum Stillstand. Das liegt nach der Nernst-Gleichung bei etwa 61 mV · log(6/136) ≈ −83 mV. Bei −74 mV fließt also noch netto K⁺ nach außen, aber weniger als bei −66 mV.\n\n**Teil B**\n\n**Rechnung:** Eine Pumpe transportiert pro Zyklus 3 Na⁺ hinaus und 2 K⁺ hinein und verbraucht 1 ATP. Die Konzentrationen sind konstant. Also müssen die Pumpen genau so viele Ionen zurückbringen, wie durch die Kanäle netto wandern.\n- **Variante X:** Na⁺: 216 : 3 = 72 Zyklen. K⁺: 144 : 2 = 72 Zyklen. Beide Werte passen zusammen, also 72 Zyklen und damit 72 ATP.\n- **Variante Y:** Na⁺: 324 : 3 = 108 Zyklen. K⁺: 216 : 2 = 108 Zyklen. Die Werte passen zusammen, also 108 Zyklen und damit 108 ATP.\n\n**Ladungsbilanz:**\n- Bei X bringen die Kanäle netto 216 − 144 = 72 positive Ladungen in die Zelle. Die Pumpen bringen 3 · 72 − 2 · 72 = 72 positive Ladungen hinaus. Die Bilanz ist null.\n- Bei Y gilt entsprechend 324 − 216 = 108 und 3 · 108 − 2 · 108 = 108. Die Bilanz ist ebenfalls null.\n\n**Urteil über Leas Schluss:** Richtig ist der erste Teil. Bei konstanter Spannung bleibt die Ladung auf beiden Seiten gleich, in beiden Varianten. Falsch ist der Schluss, dass deshalb der ATP-Verbrauch gleich sein müsse. Die Ladungsbilanz sagt nur, dass sich die Ströme ausgleichen, nicht wie groß sie sind. Die Ströme sind bei Y größer, und die Pumpen müssen jedes Ion einzeln zurückbringen. Y verbraucht 108 ATP und X nur 72 ATP, also 1,5-mal so viel (108 : 72 = 1,5).\n\nDas ist meine vollständige Abgabe, es folgt nichts mehr.",
+   "coach": [
+    "Du hast die Prüfung **„Eine Zelle im Schaltplan“** mit **12 von 12 Punkten** bestanden. Das Ergebnis ist gespeichert.\n\n**Bewertung nach Kriterien:**\n\n- **A1 – Signalweg (3/3):** Du hast den Weg richtig beschrieben: Dendriten und Soma empfangen die Signale, die Potenziale werden am Axonhügel summiert, das Aktionspotenzial läuft das Axon entlang und teilt sich an der Gabelung. Der Transmitter wird erst an den Endknöpfchen freigesetzt. Die Unterbrechung auf dem Ast zu S hinter der Gabelung ist die richtige Stelle.\n- **A2 – Flüssig-Mosaik-Modell (3/3):** Die Köpfe zeigen zum Wasser, die Schwänze liegen zueinander. Die seitliche Beweglichkeit ist von der Pore getrennt. Dass die Ionen durch die offene Pore gehen und nicht durch die Lipide, hast du sauber begründet.\n- **A3 – Kaliumkanäle (3/3):** Du hast Kalium gewählt und Natrium über die Richtung des Ladungsstroms ausgeschlossen. Bei −74 mV zieht die Innenseite das Kalium stärker zurück, deshalb ist der Ausstrom schwächer. Deine Nernst-Abschätzung von etwa −83 mV passt dazu und ist ein schöner Zusatz.\n- **B – Leas Schluss (3/3):** Du hast den richtigen Teil benannt: Die Ladungstrennung bleibt konstant. Dein Fehler-Hinweis stimmt auch: Daraus folgt nicht der gleiche ATP-Verbrauch. Die Rechnung 216 : 3 = 144 : 2 = 72 ATP bei X und 324 : 3 = 216 : 2 = 108 ATP bei Y ist richtig. Y braucht das 1,5-Fache.\n\nDie Prüfung ist damit bestanden. Das nächste Thema ist **„Aktionspotential und Codierung erklären“**. Soll ich damit weitermachen, oder möchtest du vorher noch etwas zur Prüfung besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "90a64f33-d13d-555d-9478-d44adcbf3d27"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "90a64f33-d13d-555d-9478-d44adcbf3d27",
+      "expectedStateVersion": 50,
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "90a64f33-d13d-555d-9478-d44adcbf3d27",
+      "savedMastery": 1,
+      "stateVersion": 51,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "04d770b3-ba5e-5438-88ca-110cbaeba62c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "04d770b3-ba5e-5438-88ca-110cbaeba62c",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.9,
+    "learner": 27.6
+   }
+  },
+  {
+   "index": 109,
+   "conversation": 25,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Aktionspotential und Codierung erklären\n\nDu kennst das Ruhepotenzial schon, und darauf baut dieses Ziel auf. Hier ist eine Aufgabe dazu:\n\n**Ein Duft in zwei Schüben**\n\nIn einem Modell trifft ein Duftstoff in zwei Schüben auf eine Riechsinneszelle. In reiner Luft sendet sie keine Impulse. Beim ersten Schub zählt das Gerät im Axon in der ersten Sekunde zwölf Impulse, in der nächsten vier. Beim zweiten Schub sind es in jeder der beiden Sekunden acht. Die Spitzen erreichen jeweils +28 mV. Das Ruhepotenzial liegt bei −68 mV. Die Spannung steigt nach Erreichen der Schwelle steil an und fällt nach der Spitze kurz auf −75 mV. Das sind Beispieldaten.\n\n1. Erkläre den steilen Anstieg und den Abfall unter den Ruhewert auf der Ebene der Teilchen. Was würde sich am Anstieg ändern, wenn sich die spannungsabhängigen Natriumkanäle gar nicht öffnen könnten?\n2. Berechne für jeden Schub die mittlere Frequenz über beide Sekunden. Vergleiche auch, wie sich die Impulse auf die beiden Sekunden verteilen. Welche Information geht verloren, wenn du nur den Mittelwert angibst?\n\nProbier es gern zuerst allein. Wenn du bei einem Teil unsicher bist, sag Bescheid, dann erkläre ich ihn dir mit einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 51,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "04d770b3-ba5e-5438-88ca-110cbaeba62c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "5c7f0085-7ca8-5a67-bc87-57319acec749"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "04d770b3-ba5e-5438-88ca-110cbaeba62c",
+      "expectedStateVersion": 51,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "04d770b3-ba5e-5438-88ca-110cbaeba62c",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.6
+   }
+  },
+  {
+   "index": 110,
+   "conversation": 25,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil 1**\n\nAnstieg: Wenn die Schwelle erreicht ist, öffnen sich spannungsabhängige Na⁺-Kanäle. Na⁺-Ionen strömen in die Zelle, weil außen mehr Na⁺ ist und das Innere negativ geladen ist. Dadurch wird das Innere positiver, noch mehr Kanäle öffnen sich, und die Spannung steigt steil bis etwa +28 mV. Das ist eine positive Rückkopplung.\n\nAbfall: Danach werden die Na⁺-Kanäle inaktiviert. Spannungsabhängige K⁺-Kanäle öffnen sich etwas verzögert, und K⁺ strömt aus der Zelle. Dadurch wird das Innere wieder negativ (Repolarisation). Die K⁺-Kanäle schließen erst etwas später. Deshalb fließt noch kurz zu viel K⁺ aus, und die Spannung fällt auf −75 mV, also unter den Ruhewert von −68 mV. Danach stellt sich das Ruhepotenzial wieder ein, und die Na⁺/K⁺-Pumpe stellt langfristig die Konzentrationen wieder her.\n\nOhne öffnungsfähige Na⁺-Kanäle gäbe es keinen steilen Anstieg und keine Spitze bei +28 mV. Es bliebe bei einer kleinen, schwachen Depolarisation durch den Reiz. Diese würde sich nicht verstärken und sich beim Weiterleiten abschwächen. Es entstünde also kein Aktionspotenzial.\n\n**Teil 2**\n\nRechenweg:\n- Schub 1: 12 + 4 = 16 Impulse in 2 s, 16 : 2 = 8 Impulse pro Sekunde (8 Hz).\n- Schub 2: 8 + 8 = 16 Impulse in 2 s, 16 : 2 = 8 Hz.\n- Kontrolle: Beide Schübe haben 16 Impulse in 2 s, also gleiche Mittelwerte.\n\nVerteilung: Bei Schub 1 sinkt die Frequenz von 12 auf 4 Impulse pro Sekunde. Das sieht nach Adaptation aus, die Zelle reagiert auf den anhaltenden Reiz schwächer. Bei Schub 2 bleibt die Frequenz mit 8 pro Sekunde konstant.\n\nVerlust: Mit dem Mittelwert allein sieht man den zeitlichen Verlauf nicht mehr. Man erkennt nicht, ob die Reizantwort abnimmt oder gleich bleibt, und auch nicht, dass der Duft am Anfang besonders stark gemeldet wird. Die Höhe der Spitzen ist immer +28 mV und trägt daher keine Information. Die Information steckt in der Frequenz und ihrem Verlauf (Frequenzcodierung).",
+   "coach": [
+    "Das hast du sauber gelöst, und ich habe das Lernziel „Aktionspotential und Codierung erklären“ als gemeistert gespeichert.\n\n**Teil 1:** Du hast den steilen Anstieg richtig erklärt. Die spannungsabhängigen Na⁺-Kanäle öffnen sich an der Schwelle, Na⁺ strömt ein, und die positive Rückkopplung treibt die Spannung hoch. Beim Abfall unter den Ruhewert hast du die Inaktivierung der Na⁺-Kanäle genannt und den verzögerten K⁺-Ausstrom. Dass die K⁺-Kanäle zu spät schließen, erklärt die Hyperpolarisation. Ohne öffnungsfähige Na⁺-Kanäle bleibt nur eine schwache Depolarisation, es entsteht kein Aktionspotenzial.\n\n**Teil 2:** Beide Schübe haben 16 Impulse in 2 s, also 8 Hz. Das Muster unterscheidet sich aber: 12 und 4 bei Schub 1, 8 und 8 bei Schub 2. Du hast richtig erkannt, dass der Mittelwert den zeitlichen Verlauf verbirgt. Die Information steckt in der Frequenz und ihrem Verlauf, denn die Spitzenhöhe bleibt konstant (Alles-oder-nichts-Prinzip).\n\nMöchtest du mit dem nächsten Thema weitermachen, oder hast du vorher noch Fragen zum Aktionspotenzial?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "04d770b3-ba5e-5438-88ca-110cbaeba62c",
+      "expectedStateVersion": 51,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "04d770b3-ba5e-5438-88ca-110cbaeba62c",
+      "savedMastery": 1,
+      "stateVersion": 52,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2381d2bb-176c-5903-8c6e-82f4bd5023a4",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2381d2bb-176c-5903-8c6e-82f4bd5023a4",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.2,
+    "learner": 12.1
+   }
+  },
+  {
+   "index": 111,
+   "conversation": 25,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, du hast heute gut gearbeitet. Dein Fortschritt ist gespeichert. Bis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2381d2bb-176c-5903-8c6e-82f4bd5023a4",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.1
+   }
+  },
+  {
+   "index": 112,
+   "conversation": 26,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Potenzialmessungen planen und auswerten\n\nEin Wecker beginnt leise zu klingeln und wird lauter. Sendet eine Nervenfaser aus dem Ohr beim lauteren Ton mehr Impulse pro Sekunde? Wie würdest du das messen? Du planst die Messung in einer Simulation, denn echte Messungen im Axon brauchen ein Speziallabor.\n\n**Aufgabe „Eine Spitze nach unten“**\n\nEin Programm kann ein Axon mit einem kurzen Stromstoß reizen. Du vermutest, dass ein schwacher Stoß die Spannung nur wenig verändert, ein stärkerer aber ein Aktionspotenzial auslöst.\n\n**Teil 1: Planung.** Plane die Messung direkt an der Reizstelle vom Ruhewert bis zur Erholung. Gib an:\n- die Lage und die Anschlüsse der Messspitzen,\n- den zeitlichen Abstand der Messwerte,\n- den Kontrolldurchgang,\n- die gleich gehaltenen Bedingungen.\n\nBegründe, welche Kurven du erwartest.\n\n**Teil 2: Auswertung.** Ein anderes Team hat die Messspitzen richtig platziert. Die Kabel sind entweder richtig angeschlossen oder vertauscht. Mit den richtigen Anschlüssen beträgt die Schwelle −52 mV.\n\n| Durchgang | vorher | Anzeige beim größten Ausschlag | danach |\n| --- | --- | --- | --- |\n| ohne Stoß | +64 mV | +64 mV | +64 mV |\n| schwach | +64 mV | +58 mV | +64 mV |\n| stark | +64 mV | −33 mV | +64 mV |\n\n- Wie waren die Kabel angeschlossen?\n- Wie hoch ist das tatsächliche Ruhepotenzial?\n- Welche Spannung liegt beim größten Ausschlag in jedem Reizversuch vor?\n- Stimmt deine Vermutung?\n- Wie groß ist die Amplitude des Aktionspotenzials?\n\nSchreib mir gern zuerst deine Idee zur Planung. Wenn du bei einem Teil unsicher bist, erkläre ich dir den Ansatz."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 52,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2381d2bb-176c-5903-8c6e-82f4bd5023a4",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "080b10c7-f308-57ff-b067-3bd189e37fea"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "2381d2bb-176c-5903-8c6e-82f4bd5023a4",
+      "expectedStateVersion": 52,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2381d2bb-176c-5903-8c6e-82f4bd5023a4",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10
+   }
+  },
+  {
+   "index": 113,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil 1: Planung**\n\n- **Messspitzen:** Eine Spitze (Messelektrode) sticht direkt an der Reizstelle ins Innere des Axons. Die zweite (Bezugselektrode) liegt außen in der Badlösung, ebenfalls an der Reizstelle. Innen kommt an den Messeingang (+), außen an die Masse/Bezug. Gemessen wird also innen minus außen.\n- **Zeitlicher Abstand:** Ein Aktionspotenzial dauert nur etwa 1 bis 2 ms. Ich messe deshalb alle 0,1 ms, von etwa 5 ms vor dem Reiz bis etwa 10 ms danach. So sehe ich Ruhewert, Anstieg, Spitze, Rückgang und Erholung.\n- **Kontrolldurchgang:** Ein Durchgang ohne Stoß (Scheinreiz) mit sonst gleichem Ablauf. Er zeigt, ob sich der Ruhewert von allein ändert oder die Messung selbst stört.\n- **Gleich gehaltene Bedingungen:** Dasselbe Axon, dieselbe Temperatur, dieselbe Badlösung, gleiche Lage der Spitzen, gleiche Reizdauer, gleiche Pause zwischen den Durchgängen, damit sich das Axon erholt. Nur die Reizstärke ändere ich.\n- **Erwartete Kurven:**\n  - Ohne Stoß: eine flache Linie beim Ruhepotenzial.\n  - Schwacher Stoß: eine kleine Auslenkung in Richtung positiv, die unter der Schwelle bleibt und wieder zurückgeht.\n  - Starker Stoß: Die Schwelle wird überschritten, es folgt ein Aktionspotenzial nach dem Alles-oder-Nichts-Prinzip. Die Spannung steigt schnell an, wird kurz positiv und fällt wieder ab, vielleicht mit einem kleinen Nachpotenzial unter dem Ruhewert. Danach kehrt sie zum Ruhewert zurück.\n\n**Teil 2: Auswertung**\n\n- **Kabel:** Sie waren vertauscht. Ohne Stoß zeigt das Gerät +64 mV, ein Axon in Ruhe ist innen aber negativ. Das Vorzeichen ist also umgedreht.\n- **Ruhepotenzial:** −64 mV (die Anzeige +64 mit umgekehrtem Vorzeichen).\n- **Spannung beim größten Ausschlag:**\n  - schwach: Anzeige +58, also tatsächlich −58 mV.\n  - stark: Anzeige −33, also tatsächlich +33 mV.\n  - ohne Stoß: −64 mV, keine Änderung.\n- **Vermutung:** Sie stimmt. Der schwache Stoß hebt die Spannung nur von −64 auf −58 mV, das liegt unter der Schwelle von −52 mV. Beim starken Stoß wird die Schwelle überschritten, die Spannung erreicht +33 mV, es gibt ein Aktionspotenzial.\n- **Amplitude:** Vom Ruhewert −64 mV bis zur Spitze +33 mV sind es 33 − (−64) = 97 mV.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Das Lernziel „Potenzialmessungen planen und auswerten“ ist nach meiner Einschätzung gemeistert und gespeichert. Du hast beide Teile ohne Hilfe und richtig gelöst.\n\n**Planung**\n- Die Messelektrode sitzt innen am Plusanschluss und die Bezugselektrode außen am Minusanschluss. Damit misst du innen minus außen.\n- Mit Messwerten alle 0,1 ms, einem Scheinreiz-Durchgang als Kontrolle und gleich gehaltenen Bedingungen ist der Aufbau sauber. Nur die Reizstärke wird verändert.\n- Deine erwarteten Kurven (flache Linie, unterschwellige Auslenkung, Alles-oder-Nichts-Aktionspotenzial mit Nachpotenzial) passen zur Schwelle.\n\n**Auswertung**\n- Du hast die vertauschten Kabel am Vorzeichen erkannt: Ein ruhendes Axon ist innen negativ, das Gerät zeigte aber +64 mV.\n- Die korrigierten Werte stimmen: Ruhepotenzial −64 mV, schwacher Stoß −58 mV, starker Stoß +33 mV.\n- Dass der schwache Stoß unter der Schwelle von −52 mV bleibt und der starke sie überschreitet, bestätigt deine Vermutung.\n- Die Amplitude von 97 mV hast du als Differenz zwischen Spitze und Ruhewert berechnet und damit nicht mit dem Spitzenwert verwechselt.\n\nAls Nächstes steht im Lernpfad „Ein Tasthaar in Bewegung“ an. Das ist eine Prüfung mit mehreren Teilen. Passt es dir, damit weiterzumachen, oder möchtest du vorher noch etwas zu den Potenzialmessungen fragen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "2381d2bb-176c-5903-8c6e-82f4bd5023a4",
+      "expectedStateVersion": 52,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "2381d2bb-176c-5903-8c6e-82f4bd5023a4",
+      "savedMastery": 1,
+      "stateVersion": 53,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "035a98c3-51e6-53fc-816b-40d1a5b981c7",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "035a98c3-51e6-53fc-816b-40d1a5b981c7",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9,
+    "learner": 15.7
+   }
+  },
+  {
+   "index": 114,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Hier ist die Prüfung „Ein Tasthaar in Bewegung“. Du bearbeitest sie allein und gibst sie einmal komplett ab. Bis dahin kann ich dir keine Hinweise geben und keinen Teil prüfen. Die Höchstpunktzahl beträgt 12 Punkte.\n\n---\n\nIn einer Simulation bewegt eine Bürste ein Tasthaar. Eine Nervenzelle an der Haarwurzel antwortet auf einen einzelnen kurzen Stoß zuverlässig mit einem Impuls. Alle Messwerte sind erfundene Beispieldaten.\n\n**A · Wenn die Bürste zweimal anstößt**\n\nDie Vermutung lautet, dass kurz nach einem Impuls ein weiterer, gleich starker Stoß keinen eigenen Impuls auslöst. Das Modell liefert bei jedem Stoß am Ort der Impulsentstehung denselben kurzen erregenden Eingang.\n\n1. Plane eine Messreihe am Axon, die das prüft.\n   - Wo liegen die Elektroden und wie schließt du sie an?\n   - Wie zeichnest du Ruhe und Antwort auf?\n   - Was hältst du gleich?\n   - Welche Durchgänge brauchst du zur Kontrolle und zum Vergleich?\n   - Welches Ergebnis erwartest du aufgrund des Zustands der Natriumkanäle?\n\nBeim Einzelstoß zeichnet das Gerät folgende Werte in zeitlicher Reihenfolge auf. Der steile Anstieg beginnt hier an der Schwelle.\n\n| Abschnitt | Membranpotenzial |\n| --- | --- |\n| vor dem Stoß | −67 mV |\n| Beginn des steilen Anstiegs | −49 mV |\n| Spitze | +31 mV |\n| tiefster Wert danach | −79 mV |\n| nach der Erholung | −67 mV |\n\n2. Erkläre die Kurve ab der Schwelle bis zur Erholung. Wie ändern sich die Zustände der beteiligten Kanäle und wohin bewegen sich die Ionen? Um wie viel steigt die Spannung vom Ruhewert bis zur Spitze?\n\n3. In einer veränderten Version verläuft die Kurve beim Einzelstoß bis einschließlich des tiefsten Werts genauso. Nach 4,5 ms ist die ursprüngliche Zelle schon wieder bei ihrem Ruhewert, die veränderte noch bei −76 mV. Erst nach 7,5 ms erreicht auch sie den Ruhewert. Nur eine Einstellung wurde verändert. Es war entweder die Öffnungsdauer der spannungsabhängigen Kaliumkanäle oder die Schwelle für den steilen Anstieg. Welche war es und wie hat sie sich geändert? Begründe deine Wahl mit dem Verlauf und nenne den Messwert, der die andere Erklärung ausschließt.\n\n**B · Zwei Ausschnitte**\n\nNun hält die Bürste das Haar in der ursprünglichen Version unterschiedlich weit gebogen. Je weiter das Haar aus seiner Ruhelage gebogen wird, desto stärker ist der Reiz. In diesem Bereich folgt die Modellfaser der beschriebenen Frequenzcodierung. Bei fester Auslenkung bleibt die Frequenz konstant. Alle Spitzen in diesen Aufnahmen sind gleich hoch.\n\n| Ausschnitt | Dauer | Zahl der Impulse |\n| --- | --- | --- |\n| L | 0,24 s | 9 |\n| M | 0,56 s | 14 |\n\nNoah schreibt, die gleichen Spitzen passten zum Alles-oder-nichts-Prinzip. In M sei das Haar weiter gebogen, denn dort zähle er mehr Impulse.\n\n4. Prüfe beide Aussagen. Belege dein Urteil zur Auslenkung rechnerisch und erkläre, was die Spitzenhöhe hier über die Reizstärke aussagt.\n\n---\n\nDu kannst schriftlich antworten oder die Antworten sprechen. Schick mir deine Abgabe, wenn du fertig bist."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "035a98c3-51e6-53fc-816b-40d1a5b981c7",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.2,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 115,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil A, Aufgabe 1: Planung**\n\n- **Elektroden:** Die Messelektrode sticht innen ins Axon, nahe an die Stelle, an der der Impuls entsteht. Die Bezugselektrode liegt außen in der Badlösung. Innen kommt an den Messeingang (+), außen an den Bezug (−). Gemessen wird also innen minus außen.\n- **Aufzeichnung:** Ich messe alle 0,1 ms, von 5 ms vor dem ersten Stoß bis etwa 20 ms danach. So sehe ich Ruhewert, beide Antworten und die Erholung.\n- **Gleich gehalten:** Dasselbe Axon, dieselbe Temperatur und Badlösung, gleiche Lage der Elektroden, gleiche Stärke und Dauer jedes Stoßes, gleiche Pause zwischen den Durchgängen. Nur der Abstand zwischen den zwei Stößen ändert sich.\n- **Durchgänge:**\n  - Kontrolle ohne Stoß: Der Ruhewert bleibt stabil und die Messung stört nicht.\n  - Einzelstoß als Vergleich: Er zeigt, dass ein Stoß allein sicher einen Impuls auslöst.\n  - Doppelstoß mit verschiedenen Abständen, z. B. 1, 2, 3, 5 und 10 ms, jeweils mehrfach wiederholt.\n- **Erwartung:** Nach dem ersten Impuls sind die spannungsabhängigen Natriumkanäle inaktiviert und lassen sich nicht sofort wieder öffnen. Bei kurzem Abstand löst der zweite Stoß deshalb keinen Impuls aus. Bei größerem Abstand haben sich die Natriumkanäle erholt, und der zweite Stoß löst wieder einen Impuls aus. Die Vermutung stimmt also für kurze Abstände.\n\n**Aufgabe 2: Kurve ab der Schwelle**\n\n- **Anstieg:** Bei −49 mV öffnen die spannungsabhängigen Natriumkanäle. Na⁺ strömt ein, getrieben vom Konzentrationsgefälle und vom elektrischen Gefälle. Das Innere wird positiver, dadurch öffnen noch mehr Kanäle, bis die Spitze bei +31 mV erreicht ist.\n- **Spitze und Rückgang:** Die Natriumkanäle inaktivieren. Die Kaliumkanäle öffnen verzögert, und K⁺ strömt nach außen. Die Spannung fällt (Repolarisation).\n- **Tiefster Wert:** Die Kaliumkanäle sind noch offen, daher liegt die Spannung mit −79 mV unter dem Ruhewert (Nachpotenzial).\n- **Erholung:** Die Kaliumkanäle schließen. Die Natriumkanäle gehen aus der Inaktivierung zurück in den geschlossenen, wieder erregbaren Zustand. Die Spannung kehrt zu −67 mV zurück. Die Na⁺/K⁺-Pumpe stellt langfristig die Ionenverteilung wieder her.\n- **Anstieg vom Ruhewert bis zur Spitze:** 31 − (−67) = 98 mV.\n\n**Aufgabe 3: Veränderte Version**\n\nVerändert wurde die **Öffnungsdauer der Kaliumkanäle**, und zwar verlängert.\n\n- Begründung: Der Abfall nach der Spitze und der tiefste Wert sind gleich, nur die Rückkehr zum Ruhewert dauert länger (7,5 statt 4,5 ms). Bei −76 mV sind die Kaliumkanäle noch offen und K⁺ strömt weiter aus, die Zelle bleibt also länger hyperpolarisiert.\n- Ausschlusswert: Der Beginn des steilen Anstiegs liegt unverändert bei −49 mV. Eine andere Schwelle würde diesen Wert verschieben. Da die Kurve bis zum tiefsten Wert identisch ist, bleibt die Schwelle gleich.\n\n**Teil B, Aufgabe 4**\n\n- **Rechnung:**\n  - L: 9 Impulse : 0,24 s = 37,5 Impulse pro Sekunde.\n  - M: 14 Impulse : 0,56 s = 25 Impulse pro Sekunde.\n- **Noahs erste Aussage:** Richtig. Gleich hohe Spitzen passen zum Alles-oder-nichts-Prinzip. Ein Impuls hat immer dieselbe Größe, sobald die Schwelle überschritten ist.\n- **Noahs zweite Aussage:** Falsch. Mehr Impulse in M entstehen nur, weil M länger dauert (0,56 s gegenüber 0,24 s). Entscheidend ist die Frequenz, und die ist in L höher. Das Haar ist also in L weiter gebogen.\n- **Spitzenhöhe:** Sie sagt hier nichts über die Reizstärke aus. Sie zeigt nur, dass die Schwelle überschritten wurde. Die Reizstärke wird über die Frequenz der Impulse codiert, nicht über ihre Höhe.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung „Ein Tasthaar in Bewegung“ mit **12 von 12 Punkten** bestanden. Nach meiner Einschätzung ist sie gemeistert und gespeichert.\n\n**A1: Planung (3/3)**\n- Die Messelektrode sitzt innen am Plusanschluss, die Bezugselektrode außen. Die Messung läuft in kurzen Zeitabständen.\n- Du hast Kontrolle ohne Stoß, Einzelstoß und Doppelstoß mit variierten Abständen eingeplant und alles andere gleich gehalten.\n- Du hast richtig erwartet, dass bei kurzem Abstand der zweite Impuls ausbleibt, weil die Natriumkanäle inaktiviert sind. Bei längerem Abstand sind sie wieder erregbar.\n\n**A2: Kurve erklären (3/3)**\n- Du hast die Abfolge richtig beschrieben: Natriumkanäle öffnen und Na⁺ strömt ein, dann inaktivieren die Natriumkanäle, und die Kaliumkanäle öffnen verzögert, sodass K⁺ ausströmt. Das tiefe Nachpotenzial entsteht, weil die Kaliumkanäle noch offen sind.\n- Der Anstieg vom Ruhewert zur Spitze ist 31 − (−67) = 98 mV.\n\n**A3: Veränderte Version (3/3)**\n- Du hast auf eine länger offene Kaliumkanalphase geschlossen.\n- Als Beleg hast du den unveränderten Beginn des steilen Anstiegs bei −49 mV genannt. Er schließt eine veränderte Schwelle aus.\n\n**B: Zwei Ausschnitte (3/3)**\n- Du hast die Frequenzen berechnet: L ≈ 37,5 Hz, M = 25 Hz. Das Haar ist also in L weiter gebogen.\n- Noahs erste Aussage stimmt: Gleich hohe Spitzen passen zum Alles-oder-nichts-Prinzip. Seine zweite stimmt nicht, weil M länger dauert.\n- Die Spitzenhöhe sagt hier nichts über die Reizstärke aus. Die Reizstärke steckt in der Frequenz.\n\nDas stimmt auch mit der Musterlösung überein. Dort ist die Planung in derselben Weise aufgebaut, und die Rechnungen sind identisch.\n\nAls Nächstes steht im Lernpfad „Erregungsleitung an Nervenfasern vergleichen“ an. Dabei geht es um kontinuierliche und sprunghafte Erregungsleitung und darum, warum ein Stich zweimal wehtun kann. Passt es dir, damit weiterzumachen, oder möchtest du vorher noch etwas zur Prüfung besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "035a98c3-51e6-53fc-816b-40d1a5b981c7",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "035a98c3-51e6-53fc-816b-40d1a5b981c7",
+      "expectedStateVersion": 53,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "035a98c3-51e6-53fc-816b-40d1a5b981c7",
+      "savedMastery": 1,
+      "stateVersion": 54,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "080b10c7-f308-57ff-b067-3bd189e37fea",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "080b10c7-f308-57ff-b067-3bd189e37fea",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.1,
+    "learner": 19.9
+   }
+  }
+ ]
+}

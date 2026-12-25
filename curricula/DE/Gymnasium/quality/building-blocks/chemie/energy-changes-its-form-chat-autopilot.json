@@ -1,0 +1,679 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "b57b80fd-41bb-5c67-9beb-28ff31a6eedb",
+ "label": "energy-changes-its-form",
+ "title": "Energie wechselt ihre Form",
+ "taskId": "f71b65fd-92c9-55e3-ae9a-0b034104615b",
+ "contentSha256": "sha256:6e5076e3605b0f7e1dd689d76b0ed9b5113be887664cdf4c9bd0c32f4fe98c3c",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "pause Energie wechselt ihre Form: it fell at the closing task, because the goal was stored before the pause could fall",
+  "connector: turn 5: the coach mistyped the name of get_skillpilot_navigation_options; the host refused the call, and the coach repeated it correctly in the same turn",
+  "turn 1: working note in English before set_skillpilot_mastery: \"All three criteria are met, so I'm saving the mastery now.\""
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "8c2dae0751008b30c7038f98bb59de7234f6c836",
+  "backendBuild": "8c2dae0751008b30c7038f98bb59de7234f6c836",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:4f7680354ee04b8b2e4afb24bd818950a2b823ddc7a31460fcc011a715b0fa2d"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-5c4f07be",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "energy-changes-its-form"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 7,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-5c4f07be/autopilot/walk-autopilot-transcript-7.json",
+   "finalSha256": "sha256:4e54dd2afbe8364566e5e0b79c765be9466d75e0b0a70e5115ed14ef5e0ddff8",
+   "sha256": "sha256:d81ba18488866f9de29dc5b80c79a822f98acc18c6074a31cad9c0531c75d431",
+   "bytes": 25073,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 7,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "3ea22d07-6300-5a4a-bfcc-aafa158593c7",
+   "chosenBy": "backend",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "3ea22d07-6300-5a4a-bfcc-aafa158593c7",
+     "completed": true,
+     "turn": 1,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 2,
+   "conversation": 1,
+   "stoppedAtGoalId": "f71b65fd-92c9-55e3-ae9a-0b034104615b",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 3,
+   "newLearningSession": true,
+   "resumedAtGoalId": "f71b65fd-92c9-55e3-ae9a-0b034104615b",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "f71b65fd-92c9-55e3-ae9a-0b034104615b",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:68923a40219a22e9ef1225252e2ff89b0e587c53aca9188d79956afcee1c44be",
+    "rubricRevision": "sha256:4c3721d107a3325948010cd81aa224d050bc4ed4dff860c922360b78d05f35c2",
+    "fingerprint": "sha256:f26cc7ab1d4cd2437668737897171b0b06a37181afb2325c4e4d338d58f7ba5a",
+    "passedAt": "2026-12-25T10:56:56.693606Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 3,
+   "taskCoverage": 1,
+   "handedInTurn": 4,
+   "evaluatedInTurn": 4,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 4,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 4,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:68923a40219a22e9ef1225252e2ff89b0e587c53aca9188d79956afcee1c44be",
+    "rubricRevision": "sha256:4c3721d107a3325948010cd81aa224d050bc4ed4dff860c922360b78d05f35c2",
+    "fingerprint": "sha256:f26cc7ab1d4cd2437668737897171b0b06a37181afb2325c4e4d338d58f7ba5a",
+    "passedAt": "2026-12-25T10:56:56.693606Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "e81a4aed-9695-533e-8eb7-7a0c714346ea",
+   "toTitle": "Angeleitete chemische Untersuchungen sicher durchführen",
+   "to": {
+    "outside": true
+   },
+   "turn": 6,
+   "by": "coachFocus",
+   "chosenBy": "area by the learner in chat, goal by the backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "3ea22d07-6300-5a4a-bfcc-aafa158593c7",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 1,
+   "goalId": "f71b65fd-92c9-55e3-ae9a-0b034104615b",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 6,
+   "goalId": "e81a4aed-9695-533e-8eb7-7a0c714346ea",
+   "preparedStart": false,
+   "by": "coachFocus"
+  }
+ ],
+ "coachTexts": [
+  {
+   "turn": 1,
+   "kind": "workingNote",
+   "language": "en",
+   "beforeTool": "set_skillpilot_mastery",
+   "text": "All three criteria are met, so I'm saving the mastery now."
+  }
+ ],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T10:55:56.417Z",
+   "endedAt": "2026-12-25T10:56:26.046Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-25T10:56:26.805Z",
+   "endedAt": "2026-12-25T10:57:29.752Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "3ea22d07-6300-5a4a-bfcc-aafa158593c7": "Energieumwandlungen bei Reaktionen beschreiben",
+  "f71b65fd-92c9-55e3-ae9a-0b034104615b": "Kino mit Pedalen",
+  "e81a4aed-9695-533e-8eb7-7a0c714346ea": "Angeleitete chemische Untersuchungen sicher durchführen",
+  "9e656697-fc05-5aa9-9aca-871af2e89eb7": "Gefahrstoffkennzeichnungen deuten"
+ },
+ "cost": {
+  "coachUsd": 0.4691,
+  "learnerUsd": 0.0777,
+  "totalUsd": 0.5468
+ },
+ "startedAt": "2026-12-25T10:55:56.417Z",
+ "finishedAt": "2026-12-25T10:57:29.752Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Energieumwandlungen bei Reaktionen beschreiben\n\nDie Kerze ist abgebrannt und es ist dunkel. Wo ist die Energie geblieben? Beim Brennen setzt die Kerze chemische Energie aus Wachs und Sauerstoff frei und gibt sie als Wärme und Licht ab. Die Energie ist also nicht weg. Sie hat sich in der Umgebung verteilt. Das kannst du als Energiekette aufschreiben:\n\nChemische Energie → Wärme und Lichtenergie\n\nDu weißt schon, wie exotherme und endotherme Reaktionen sich unterscheiden. Jetzt wendest du das auf einen Akku an.\n\n**Aufgabe: Wind aus der Schultasche**\n\nDein Taschenventilator hat einen Akku. Beim Laden treibt elektrische Energie im Akku chemische Reaktionen an. Danach steckt mehr chemische Energie in den Stoffen im Akku. Beim Entladen liefern Reaktionen im Akku Strom für den Motor. Der Motor setzt die Luft in Bewegung und überträgt dabei Energie auf sie. Die Energie in dieser Bewegung heißt Bewegungsenergie.\n\nDie Beispieldaten sind vereinfacht. Beim Laden nimmt die chemische Energie im Akku um 18 kJ zu. Der Akku gibt dabei 2 kJ als Wärme ab. Zähle im ganzen Beispiel nur die genannten Wege der Energie.\n\n1. Schreibe eine Energiekette mit Pfeilen für das Laden. Wie viel elektrische Energie hat der Akku bekommen? Begründe die Rechnung.\n2. Später gibt der Akku die zusätzlich gespeicherte Energie wieder ab. Davon kommen 14 kJ als elektrische Energie beim Motor an. Den Rest gibt der Akku als Wärme an die Umgebung ab. Auch der Motor gibt einen Teil der Energie, die er bekommt, als Wärme ab. Setze die Kette bis zur Bewegung der Luft fort. Wo zweigt jeweils Wärme ab?\n3. Wie viel Wärme gibt der Akku beim Laden und Entladen zusammen ab? Kannst du genau sagen, wie viel Energie in die Bewegung der Luft geht? Begründe.\n\nVersuch es zuerst selbst. Wenn du unsicher bist, sag Bescheid, dann erkläre ich dir einen Schritt genauer."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 7,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3ea22d07-6300-5a4a-bfcc-aafa158593c7",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "3ea22d07-6300-5a4a-bfcc-aafa158593c7",
+      "expectedStateVersion": 7
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3ea22d07-6300-5a4a-bfcc-aafa158593c7",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.5
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Zu 1: Laden**\n\nEnergiekette: elektrische Energie → chemische Energie im Akku + Wärme\n\nRechnung: Die Energie bleibt erhalten, also muss die zugeführte elektrische Energie so groß sein wie alles, was herauskommt.\n18 kJ (chemisch) + 2 kJ (Wärme) = 20 kJ.\nDer Akku hat 20 kJ elektrische Energie bekommen.\nProbe: 20 kJ − 2 kJ Wärme = 18 kJ chemische Energie. Das stimmt.\n\n**Zu 2: Entladen**\n\nGespeichert sind 18 kJ zusätzliche chemische Energie. Davon kommen 14 kJ beim Motor an, der Rest ist Wärme: 18 − 14 = 4 kJ.\n\nKette: chemische Energie im Akku (18 kJ) → elektrische Energie (14 kJ) + Wärme (4 kJ) an die Umgebung\nDann weiter: elektrische Energie im Motor (14 kJ) → Bewegungsenergie der Luft + Wärme vom Motor\n\nWärme zweigt also an zwei Stellen ab. Die erste ist beim Akku, wenn er Energie abgibt (4 kJ). Die zweite ist beim Motor.\n\n**Zu 3:**\n\nWärme vom Akku insgesamt: 2 kJ (Laden) + 4 kJ (Entladen) = 6 kJ.\n\nWie viel Energie in die Bewegung der Luft geht, kann ich nicht genau sagen. Der Motor bekommt 14 kJ, aber die Aufgabe nennt nicht, wie viel Wärme er abgibt. Ich weiß nur, dass die Bewegungsenergie kleiner als 14 kJ ist, weil ein Teil als Wärme abgeht. Die Rechnung wäre 14 kJ − Motorwärme, aber die Motorwärme fehlt.",
+   "coach": [
+    "All three criteria are met, so I'm saving the mastery now.",
+    "Das hast du sauber gelöst, und deine Antworten waren richtig. Nach meiner Einschätzung hast du das Lernziel „Energieumwandlungen bei Reaktionen beschreiben“ gemeistert, und der Fortschritt ist gespeichert.\n\n- **Laden:** Deine Kette „elektrische Energie → chemische Energie + Wärme“ stimmt. Mit 18 kJ + 2 kJ = 20 kJ hast du die zugeführte Energie berechnet und die Probe gleich mitgeliefert.\n- **Entladen:** Du hast richtig 18 − 14 = 4 kJ Wärme am Akku berechnet. Du hast auch gesehen, dass die Wärme an zwei Stellen abzweigt, am Akku und am Motor.\n- **Gesamtbilanz:** Die 6 kJ Wärme am Akku sind richtig. Besonders gut finde ich, dass du die Bewegungsenergie der Luft nicht geraten hast. Du hast begründet, dass sie kleiner als 14 kJ ist und dass die Motorwärme in den Daten fehlt.\n\nAls Nächstes steht im Kontext eine Prüfung mit dem Titel „Kino mit Pedalen“ an. Sie fasst Energieketten, Energiebilanzen und die Wärmeabgabe zusammen. Willst du direkt dazu weitergehen, oder möchtest du vorher noch etwas zum Thema fragen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "3ea22d07-6300-5a4a-bfcc-aafa158593c7",
+      "expectedStateVersion": 7,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "3ea22d07-6300-5a4a-bfcc-aafa158593c7",
+      "savedMastery": 1,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f71b65fd-92c9-55e3-ae9a-0b034104615b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f71b65fd-92c9-55e3-ae9a-0b034104615b",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.4,
+    "learner": 8
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, bis zum nächsten Mal. Dein Fortschritt ist gespeichert, und die Prüfung „Kino mit Pedalen“ wartet dann auf dich. Mach's gut!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f71b65fd-92c9-55e3-ae9a-0b034104615b",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.1
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Kino mit Pedalen\n\nDieses Lernziel ist eine Prüfung. Sie läuft wie eine schriftliche Klausur. Bearbeite bitte alle Teile selbstständig und gib sie am Ende gemeinsam ab. Vor der Abgabe kann ich keine Hinweise geben und keine Teile prüfen. Du kannst höchstens **12 Punkte** erreichen.\n\n---\n\n**A. Ein Kurzfilm auf dem Schulfest.** In diesem erfundenen Beispiel tritt eine Schülerin auf einem fest montierten Fahrrad in die Pedale. Damit treibt sie einen Generator an. Dieses Gerät liefert Strom für einen Projektor. Der wirft den Film auf die Leinwand.\n\nBeim Treten laufen in ihren Muskeln chemische Reaktionen mit Nährstoffen ab. Für einen Filmausschnitt gelten diese vereinfachten Beispieldaten. In jeder Zeile gibt es nur die genannten Wege. Generator und Projektor geben die gesamte Energie weiter, die sie aufnehmen.\n\n| Station | Was geschieht während des Ausschnitts? |\n| --- | --- |\n| Muskel | Die Reaktionen setzen \\(140\\,\\mathrm{kJ}\\) frei. Über die Bewegung der Pedale werden davon \\(32\\,\\mathrm{kJ}\\) auf den Generator übertragen. Der Muskel wird auch warm. |\n| Generator | Er nimmt die gesamte Energie von den Pedalen auf. Er liefert Strom und gibt Wärme ab. |\n| Projektor | Alles, was der Generator über das Kabel abgibt, kommt beim Projektor an. Er gibt \\(3\\,\\mathrm{kJ}\\) als Licht und \\(21\\,\\mathrm{kJ}\\) als Wärme ab. |\n\n1. Warum wird der Muskel auch dann warm, wenn der Projektor weit weg steht? Beschreibe die Umwandlung im Muskel. Benenne die Energieform vor den Reaktionen und beide Wege danach. Wie viel Energie bleibt dabei für die Erwärmung?\n2. Schreibe eine Energiekette mit Pfeilen von den Ausgangsstoffen im Muskel bis zum Licht auf der Leinwand. Zeige bei jedem Pfeil auch, was sich erwärmt oder wo Wärme abgegeben wird. An welcher Stelle wird die Bewegung der Pedale genutzt, um Strom zu liefern?\n3. Welcher Generator war eingebaut? Modell P gibt ein Viertel der Energie von den Pedalen als Wärme ab, Modell Q die Hälfte. Zeige mit einer Rechnung und den Angaben zum Projektor, welches Modell passt und warum das andere ausscheidet. Wie viel Wärme gibt der eingebaute Generator ab?\n\n**B. Im Algenteich.** Grüne Algen nehmen Licht auf. Mithilfe des Lichts bilden sie aus anderen Stoffen Zucker. Im Beispiel nehmen die Algen \\(50\\,\\mathrm{kJ}\\) Lichtenergie auf. Danach steckt in den Stoffen insgesamt \\(1\\,\\mathrm{kJ}\\) mehr chemische Energie als vorher. Der Rest geht als Wärme an das Wasser.\n\nAuf einem erfundenen Schild steht „Die Algen bilden neuen Zucker. Damit entsteht auch neue Energie. Gleichzeitig kann das Wasser die ganzen \\(50\\,\\mathrm{kJ}\\) als Wärme bekommen.“\n\nPrüfe den Text. Was stimmt? Erkläre die Umwandlung richtig und belege deine Antwort mit der Wärmemenge für das Wasser.\n\n---\n\nSchick mir deine vollständige Lösung gern in einer Nachricht, geschrieben oder gesprochen. Wenn du nicht weiterkommst, kannst du abgeben, was du hast. Das wird dann so bewertet, wie es ist. Du kannst die Prüfung auch ohne Wertung verlassen."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f71b65fd-92c9-55e3-ae9a-0b034104615b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f71b65fd-92c9-55e3-ae9a-0b034104615b",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.4
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Abgabe: meine vollständige Lösung**\n\n**A1.** Der Muskel wird warm, weil die Umwandlung im Muskel selbst passiert. Das hat nichts mit dem Projektor zu tun.\n- Vor den Reaktionen steckt die Energie als chemische Energie in den Nährstoffen: 140 kJ.\n- Danach gibt es zwei Wege. Der eine ist Bewegungsenergie der Pedale mit 32 kJ. Der andere ist Wärme.\n- Rechnung: 140 kJ − 32 kJ = 108 kJ. Für die Erwärmung bleiben also 108 kJ.\n- Probe: 32 + 108 = 140 ✓\n\n**A2.** Energiekette:\nchemische Energie (Nährstoffe) → (Muskel: 108 kJ Wärme, Muskel wird warm) → Bewegungsenergie der Pedale (32 kJ) → (Generator: Wärme an die Umgebung) → elektrische Energie im Kabel → (Projektor: 21 kJ Wärme) → Lichtenergie auf der Leinwand (3 kJ).\n\nDie Bewegung der Pedale wird im Generator genutzt. Dort wird Bewegungsenergie in elektrische Energie umgewandelt.\n\n**A3.**\n- Der Projektor nimmt 3 kJ + 21 kJ = 24 kJ auf. Das ist genau die elektrische Energie, die der Generator abgibt.\n- Der Generator nimmt 32 kJ auf. Wärme = 32 − 24 = 8 kJ.\n- Anteil: 8/32 = 1/4. Das passt zu **Modell P**.\n- Modell Q würde die Hälfte, also 16 kJ, als Wärme abgeben. Dann kämen nur 32 − 16 = 16 kJ beim Projektor an, aber es sind 24 kJ. Q scheidet also aus.\n- Der eingebaute Generator gibt **8 kJ Wärme** ab.\n\n**B.** Der Text ist teilweise richtig und teilweise falsch.\n- Richtig ist: Es entsteht ein neuer Stoff, nämlich Zucker.\n- Falsch ist: „Es entsteht neue Energie.“ Energie wird nur umgewandelt, nicht neu gebildet.\n- Falsch ist auch: „Das Wasser bekommt die ganzen 50 kJ.“\n- Richtige Umwandlung: Von den 50 kJ Lichtenergie stecken danach 1 kJ als chemische Energie im Zucker und den anderen Stoffen.\n- Wärme für das Wasser: 50 kJ − 1 kJ = **49 kJ**.\n- Würde das Wasser 50 kJ bekommen und zusätzlich 1 kJ im Zucker stecken, wären es 51 kJ. Das ist mehr, als die Algen aufgenommen haben, und das geht nicht.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Glückwunsch! Du hast **12 von 12 Punkten** erreicht. Die Prüfung „Kino mit Pedalen“ ist bestanden. Nach meiner Bewertung ist das Lernziel gemeistert, und das Ergebnis ist gespeichert.\n\n**Bewertung der einzelnen Teile**\n- **A1 (3/3):** Du hast die Erwärmung richtig erklärt. Nur ein Teil der freigesetzten chemischen Energie treibt die Pedale an, der Rest erwärmt den Muskel. Du hast 140 − 32 = 108 kJ berechnet und die Probe gemacht.\n- **A2 (3/3):** Deine Energiekette ist vollständig. Du hast die Wärmeabgaben bei Muskel, Generator und Projektor eingetragen. Außerdem hast du die Umwandlung von Bewegung in elektrische Energie dem Generator zugeordnet.\n- **A3 (3/3):** Du hast 3 + 21 = 24 kJ beim Projektor und 32 − 24 = 8 kJ Wärme beim Generator berechnet. Das ist ein Viertel, also passt Modell P. Modell Q scheidet aus, weil dort nur 16 kJ beim Projektor ankämen. Das stimmt mit der Musterlösung überein.\n- **B (3/3):** Du hast erkannt, dass der Zucker neu ist, die Energie aber nicht. Sie war schon im Licht vorhanden. Die 49 kJ Wärme für das Wasser stimmen. Dein Argument mit den 51 kJ ist ein schöner zusätzlicher Beleg: Der gespeicherte Anteil darf nicht zugleich als Wärme gezählt werden.\n\nDie Musterlösung geht denselben Weg wie du. Es gibt nichts zu korrigieren.\n\nIm aktuellen Fokus ist kein weiteres Lernziel mehr offen. Möchtest du jetzt weitermachen und einen nächsten Lernbereich auswählen? Oder möchtest du noch Fragen zur Prüfung klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "f71b65fd-92c9-55e3-ae9a-0b034104615b",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "f71b65fd-92c9-55e3-ae9a-0b034104615b",
+      "expectedStateVersion": 8,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "f71b65fd-92c9-55e3-ae9a-0b034104615b",
+      "savedMastery": 1,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13.1,
+    "learner": 10.5
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung und die Erklärungen! Ich habe heute noch Zeit und möchte gern mit dem nächsten Thema weitermachen. Welchen Lernbereich schlägst du als Nächstes vor?",
+   "coach": [
+    "Diese Lernbereiche stehen zur Auswahl:\n\n1. **Klasse 8**: der Bereich, in dem auch „Kino mit Pedalen“ lag. Er ist am nächsten an dem, was du gerade gemacht hast.\n2. **Sekundarstufe I**: der gesamte Chemie-Stoff der Sekundarstufe I.\n3. **Chemie** (zwei Einträge): die übergeordnete Wurzel für das ganze Fach.\n\nIch schlage **Klasse 8** vor. Du bist dort mit der Energieumwandlung eingestiegen, und der Bereich knüpft direkt daran an. Der Server legt mir kein bestimmtes Lernziel als Nächstes vor, deshalb kann ich nicht sagen, welches Thema zuerst kommt.\n\nWelchen Bereich möchtest du? Wenn du „Klasse 8“ wählst, stelle ich ihn ein und wir legen los."
+   ],
+   "tools": [
+    {
+     "source": "foreign",
+     "name": "[opaque:453e9a13dea4dc94]",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 6.8,
+    "learner": 2
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich wähle **Klasse 8**, wie du es empfohlen hast. Das passt gut zu dem, was ich gerade gemacht habe. Lass uns damit loslegen.",
+   "coach": [
+    "Dein aktives Lernziel: Angeleitete chemische Untersuchungen sicher durchführen\n\nDu kennst die Sicherheitsregeln und die Laborarbeitsweisen schon. Jetzt geht es darum, einen Versuch selbst durchzuführen, ihn sauber zu protokollieren und zu erklären, wie er eine Vermutung prüft.\n\n**Ein Beispiel zum Einstieg:** Auf dem Frühstückstisch liegen zwei gleich große Eiswürfel auf gleichen Tellern. Einer steht in der Sonne, einer im Schatten. Die Hypothese lautet: „In der Sonne schmilzt das Eis schneller, weil die Sonne Teller und Eis erwärmt.“ Beide Würfel kommen aus derselben Form und gleichzeitig aus dem Gefrierfach. Die Stoppuhr startet beim Auflegen. Nach 18 min ist in der Sonne kein Eis mehr zu sehen, im Schatten liegt noch ein Stück. Das stützt die Vermutung. Es beweist sie aber nur, wenn alle anderen Bedingungen gleich waren. Wäre der Schattenwürfel größer gewesen, könnte das auch am Würfel liegen.\n\n**Deine Aufgabe: „Wann ist das letzte Korn weg?“**\n\nPrüfe die Hypothese, dass fester Zucker beim Rühren schneller verschwindet.\n\n- Stell zwei gleiche, durchsichtige Trinkgläser sicher in die Tischmitte.\n- Fülle in jedes Glas 200 mL Wasser aus demselben Krug bei Zimmertemperatur.\n- Nimm zwei gleich große Stücke Würfelzucker aus derselben Packung, je etwa 3 g.\n- Teste die Gläser nacheinander. Starte die Stoppuhr, sobald der Würfel im Wasser ist.\n- Das erste Glas bleibt ruhig stehen. Im zweiten rührst du gleichmäßig und vorsichtig mit einem Löffel, ohne den Würfel zu zerdrücken.\n- Stoppe, wenn kein fester Zucker mehr zu sehen ist. Siehst du nach 10 min noch Körner, brich den Versuch für dieses Glas ab.\n- Koste nichts. Gieß das Zuckerwasser in den Ausguss und spüle alles nach.\n\n**Gib dein Rohprotokoll ab:**\n1. Schreib für jedes Glas sofort auf, wann und wie du angefangen hast.\n2. Halte fest, was in beiden Gläsern gleich war.\n3. Notiere beim Stoppen die Zeit und was du siehst.\n4. Warum prüft der Vergleich die Hypothese?\n5. Was weißt du über die Zeiten, wenn beim Abbruch nur in einem Glas noch Körner liegen? Und was, wenn in beiden noch welche liegen?\n\nWenn du den Versuch gerade nicht machen kannst, kannst du diese Beispieldaten auswerten. Ohne Rühren sind nach 10 min noch Körner am Boden. Mit Rühren ist nach 74 s kein Korn mehr zu sehen. Diese Daten ersetzen aber ein eigenes Protokoll nicht.\n\nSchick mir dein Protokoll, wenn du so weit bist. Bei Fragen helfe ich dir gern."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-seki-chemistry:structure:chemistry-j8"
+      ],
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 10
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e81a4aed-9695-533e-8eb7-7a0c714346ea",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "9e656697-fc05-5aa9-9aca-871af2e89eb7"
+       ],
+       "offered": 12
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "e81a4aed-9695-533e-8eb7-7a0c714346ea",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "e81a4aed-9695-533e-8eb7-7a0c714346ea",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.3,
+    "learner": 2
+   }
+  }
+ ]
+}

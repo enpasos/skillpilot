@@ -1,0 +1,1037 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "cd014d61-f7a4-5a8c-a2cb-69a566ec1169",
+ "label": "how-does-a-child-s-development-begin",
+ "title": "Wie beginnt die Entwicklung eines Kindes?",
+ "taskId": "6ab98126-cb05-5edf-9072-267e357cdd80",
+ "contentSha256": "sha256:e4a6f44650a1cccd6b9ef6f824d3c20751f4cbf0bc39afb3f098bbba0c546b7d",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendBuild": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:107e29c5ef13362ade1a311494247573631777062b6ed1f8abacd8cab2f15490"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "e2",
+  "focus": "E2 · Einführungsphase",
+  "blocks": 5,
+  "sequence": [
+   "chromosomes-during-cell-division",
+   "counting-chromosomes-and-interpreting-results",
+   "how-does-a-child-s-development-begin",
+   "success-rates-at-fertility-clinics",
+   "presenting-success-rates-clearly"
+  ],
+  "leftOpen": [
+   "Keimende Bohnen zwischen Atmung und Temperatur"
+  ],
+  "status": "complete",
+  "turns": 71,
+  "conversations": 10,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/biologie-e2/manual/walk-manual-transcript-71.json",
+   "finalSha256": "sha256:535ee75e39d9ff5ddef67a5bee46178837bf36040f6fc522dcf84e12094fb9d3",
+   "sha256": "sha256:a0832c9b43f9a550fd6a3110308f392c518ea915b58b06f741245ef2cd1eb54f",
+   "bytes": 270525,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 14,
+  "restoredOpenings": [
+   "2d451684-6e53-565e-a987-f362da919d2c"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 33,
+   "firstGoalId": "2517be3f-e42f-5e41-889d-70f00dc24686",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 32
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "2517be3f-e42f-5e41-889d-70f00dc24686",
+     "completed": true,
+     "turn": 35,
+     "conversation": 5,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "c5435624-7b6a-5330-b8cc-0d3186e19911",
+     "completed": true,
+     "turn": 39,
+     "conversation": 6,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 37,
+   "conversation": 5,
+   "stoppedAtGoalId": "c5435624-7b6a-5330-b8cc-0d3186e19911",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 6,
+   "turn": 38,
+   "newLearningSession": true,
+   "resumedAtGoalId": "c5435624-7b6a-5330-b8cc-0d3186e19911",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "6ab98126-cb05-5edf-9072-267e357cdd80",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:e5ae95c099d3452c29ef05c988d46e332b6e4becb73b75b43fd1e01b69fe16f2",
+    "rubricRevision": "sha256:f51acfe2ece356618b86b963ace6b566aed6c8c557d08f177dabff7d1cbd84a9",
+    "fingerprint": "sha256:32389afb83f762516f204ca16e1278a3d1c19817184fe194516f38dac0b9c565",
+    "passedAt": "2026-12-25T09:44:19.491Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 41,
+   "taskCoverage": 1,
+   "handedInTurn": 42,
+   "evaluatedInTurn": 42,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 42,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 42,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:e5ae95c099d3452c29ef05c988d46e332b6e4becb73b75b43fd1e01b69fe16f2",
+    "rubricRevision": "sha256:f51acfe2ece356618b86b963ace6b566aed6c8c557d08f177dabff7d1cbd84a9",
+    "fingerprint": "sha256:32389afb83f762516f204ca16e1278a3d1c19817184fe194516f38dac0b9c565",
+    "passedAt": "2026-12-25T09:44:19.491Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "38c0259a-cba2-5305-a352-20023afc2dfc",
+   "toTitle": "Zu biologischen Fragestellungen zielgerichtet recherchieren",
+   "to": {
+    "block": "success-rates-at-fertility-clinics",
+    "unitId": "6794b54a-10f3-5723-b21f-702361052e8e"
+   },
+   "turn": 43,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 32,
+   "goalId": "2517be3f-e42f-5e41-889d-70f00dc24686",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 7
+  },
+  {
+   "turn": 36,
+   "goalId": "c5435624-7b6a-5330-b8cc-0d3186e19911",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 7
+  },
+  {
+   "turn": 41,
+   "goalId": "6ab98126-cb05-5edf-9072-267e357cdd80",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 5,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 43,
+   "goalId": "38c0259a-cba2-5305-a352-20023afc2dfc",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 5,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T09:41:49.971Z",
+   "endedAt": "2026-12-25T09:42:47.614Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 6,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T09:42:48.276Z",
+   "endedAt": "2026-12-25T09:44:44.178Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "2517be3f-e42f-5e41-889d-70f00dc24686": "Frühe Embryonalentwicklung skizzieren",
+  "c5435624-7b6a-5330-b8cc-0d3186e19911": "Embryonale Schädigungen anhand von Befunden beurteilen",
+  "6ab98126-cb05-5edf-9072-267e357cdd80": "Lücken im Entwicklungsprotokoll",
+  "38c0259a-cba2-5305-a352-20023afc2dfc": "Zu biologischen Fragestellungen zielgerichtet recherchieren",
+  "9e51741b-f952-5f62-9b6b-080eee6c5590": "Lernkarten - Biologie Kernbegriffe",
+  "12511dc3-b214-5f55-8d05-70cd2db784b9": "Informationen strukturieren und Darstellungen wechseln"
+ },
+ "cost": {
+  "coachUsd": 0.8471,
+  "learnerUsd": 0.215,
+  "totalUsd": 1.0621
+ },
+ "startedAt": "2026-12-25T09:41:49.971Z",
+ "finishedAt": "2026-12-25T09:44:44.178Z",
+ "transcript": [
+  {
+   "index": 32,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Frühe Embryonalentwicklung skizzieren\n\nDie Karten hast du übersprungen. Sie bleiben später jederzeit möglich.\n\n**Eine Frage zum Einstieg:** In einem Zeitrafferfilm füllt erst eine einzige Zelle die durchsichtige Hülle fast ganz aus. Bald liegen darin vier Zellen, und die Hülle ist noch genauso groß. Woher kommt der Platz?\n\n**Das Wichtigste in Kürze:**\n- **Befruchtung:** Ein Spermium verschmilzt mit der Eizelle, und die Eizelle schließt die Meiose II ab. Es entsteht die Zygote, eine einzige Zelle. Die Erbinformation aus beiden Keimzellen liegt zunächst noch in zwei getrennten Vorkernen.\n- **Furchungsteilungen:** Die erste Mitose teilt die verdoppelte Erbinformation und den Zellkörper, es entstehen zwei Zellen, dann vier. Der Embryo wächst dabei kaum. Dasselbe Zellmaterial verteilt sich auf immer mehr, immer kleinere Zellen. Zwischendurch kann man auch drei Zellen sehen.\n- **Morula:** Nach weiteren Teilungen liegen die Zellen als kompakte Kugel dicht beieinander.\n- **Blastocyste:** Die äußeren Zellen bilden eine dichte Schicht und befördern Flüssigkeit nach innen. Die Flüssigkeit sammelt sich in einem Hohlraum. An der Innenwand sitzt die innere Zellmasse. Aus ihr geht unter anderem der Körper des Kindes hervor, die äußere Schicht trägt zur Plazenta bei. Eine Blastocyste ist also keine bloß größere Morula.\n\n**Deine Aufgabe: „Ein Modell aus Knete“**\n\nEine Klasse baut für eine Ausstellung ein Modell aus Knete. Der erste Entwurf zeigt eine Eizelle und eine Samenzelle. Am Ende soll man im aufgeschnittenen Modell einer Blastocyste erkennen, welche Zellen später zur Plazenta beitragen.\n\n1. Skizziere die Folge der Modelle von der Befruchtung bis zum letzten Schnitt in Worten oder als Zeichnung mit Beschriftung.\n2. Wie kannst du mit einer einzigen Portion Knete die ersten Teilungen darstellen?\n3. Für den letzten Schnitt hat die Klasse eine hohle Kugel mit überall gleich dünner Wand gebaut. Was würdest du daran ändern, und wie würdest du die Zellen kennzeichnen, die zur Plazenta beitragen?\n\nSchreib gern zuerst deine eigene Idee. Wenn du unsicher bist, erkläre ich dir einzelne Schritte noch genauer."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "2517be3f-e42f-5e41-889d-70f00dc24686",
+      "expectedStateVersion": 29,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 30
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 30,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2517be3f-e42f-5e41-889d-70f00dc24686",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 7,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "38c0259a-cba2-5305-a352-20023afc2dfc"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "2517be3f-e42f-5e41-889d-70f00dc24686",
+      "expectedStateVersion": 30
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2517be3f-e42f-5e41-889d-70f00dc24686",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.3,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 33,
+   "conversation": 5,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Frühe Embryonalentwicklung skizzieren\n\nBevor wir einsteigen: In dieser Einheit sind 7 Lernkarten fällig. Möchtest du zuerst damit üben, oder starten wir direkt mit dem Lernziel?\n\nZum Einstieg ins Thema: In einem Zeitrafferfilm siehst du die ersten Tage eines menschlichen Embryos. Zuerst füllt eine einzige Zelle die durchsichtige Hülle fast ganz aus. Wenig später liegen vier Zellen darin, und die Hülle ist **genauso groß** geblieben.\n\n**Wie erklärst du dir das?** Schreib mir gern deine erste Idee. Es muss nicht perfekt sein. Wenn du unsicher bist, erkläre ich dir den Ablauf Schritt für Schritt von der Befruchtung bis zur Blastocyste."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 30,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2517be3f-e42f-5e41-889d-70f00dc24686",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 7,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "38c0259a-cba2-5305-a352-20023afc2dfc"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "2517be3f-e42f-5e41-889d-70f00dc24686",
+      "expectedStateVersion": 30
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2517be3f-e42f-5e41-889d-70f00dc24686",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.9
+   }
+  },
+  {
+   "index": 34,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich glaube, die Zelle teilt sich einfach, ohne dabei zu wachsen. Die Tochterzellen werden dadurch immer kleiner und passen weiter in dieselbe Hülle. Ich starte direkt mit dem Lernziel.",
+   "coach": [
+    "Genau, das ist der Kern. Bei diesen ersten Furchungsteilungen wächst der Embryo insgesamt kaum. Das vorhandene Zellmaterial verteilt sich auf immer mehr Zellen. Bei gleichmäßiger Teilung hat jede der vier Zellen nur etwa ein Viertel des Volumens der Zygote. Deshalb passen alle in dieselbe Hülle.\n\nZwei Dinge fehlen noch, damit die ganze Abfolge steht:\n\n- **Vor den Teilungen:** Bei der Befruchtung verschmilzt ein Spermium mit der Eizelle. Die Eizelle schließt dann die Meiose II ab. Die Erbinformation liegt zunächst noch getrennt in zwei Vorkernen. Ist die Zygote trotzdem eine Zelle oder sind es zwei?\n- **Nach den Teilungen:** Aus den Zellen wird erst eine kompakte Kugel, die Morula. Danach entsteht die Blastocyste. Sie ist keine bloß größere Morula.\n\n**Aufgabe: Ein Modell aus Knete**\n\nEine Klasse baut für eine Ausstellung ein Modell aus Knete. Der erste Entwurf zeigt eine Eizelle und eine Samenzelle. Am Ende soll man im aufgeschnittenen Modell einer Blastocyste erkennen, welche Zellen später zur Plazenta beitragen.\n\n1. Skizziere die Folge der Modelle von der Befruchtung bis zum letzten Schnitt, in Worten oder als beschriftete Zeichnung. Wie kannst du mit **einer einzigen Portion Knete** die ersten Teilungen darstellen?\n2. Für den letzten Schnitt hat die Klasse eine hohle Kugel mit überall gleich dünner Wand gebaut. Was würdest du daran ändern? Wie würdest du die Zellen kennzeichnen, die zur Plazenta beitragen?\n\nNimm dir Zeit und schreib mir deine Lösung."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2517be3f-e42f-5e41-889d-70f00dc24686",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.7,
+    "learner": 3.9
+   }
+  },
+  {
+   "index": 35,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Vorab:** Die Zygote ist eine Zelle. Sie hat zunächst zwei Vorkerne, einen von der Eizelle und einen vom Spermium. Deren Erbinformation kommt erst bei der ersten Teilung zusammen.\n\n**1. Folge der Modelle (mit einer einzigen Portion Knete)**\n\n- **Modell 1:** Eizelle und Samenzelle, die Samenzelle viel kleiner. Die Eizelle liegt in einer Hülle, die ich als Ring aus Pappe oder Draht um die Knete lege.\n- **Modell 2 (Zygote):** Ich forme aus der Knete eine Kugel in der Hülle. Darin sind zwei kleine Kugeln als Vorkerne, später ein gemeinsamer Kern.\n- **Modell 3:** Ich schneide die Kugel in zwei gleich große Hälften. Jede hat die Hälfte des Volumens, und beide liegen in derselben Hülle.\n- **Modell 4:** Ich halbiere jede Hälfte noch einmal, sodass vier Viertel entstehen. Dann teile ich weiter zu 8 und 16 kleinen Kugeln. Die Gesamtmenge Knete bleibt gleich, nur die einzelnen Zellen werden kleiner.\n- **Modell 5 (Morula):** Die vielen kleinen Kugeln drücke ich zu einer kompakten Kugel zusammen, die wie eine Brombeere aussieht.\n- **Modell 6 (Blastocyste):** Im Inneren entsteht ein Hohlraum mit Flüssigkeit. Die Zellen bilden außen eine Schicht und innen einen kleinen Zellhaufen. Am Ende schneide ich die Kugel auf.\n\n**2. Änderung am letzten Schnitt**\n\nEine hohle Kugel mit überall gleich dünner Wand reicht nicht. Bei der Blastocyste liegt an einer Stelle innen ein Zellhaufen an der Wand, die innere Zellmasse (Embryoblast). Daraus wird später der Embryo selbst.\n\nDie äußere Zellschicht heißt Trophoblast, und aus ihr entsteht der embryonale Teil der Plazenta. Deshalb würde ich:\n\n- die Wand außen als dünne Schicht aus einer Farbe machen, z. B. blau für den Trophoblast (Plazenta),\n- innen an einer Seite einen Klumpen in einer anderen Farbe ankleben, z. B. rot für die innere Zellmasse (Embryo),\n- beides beschriften und den Hohlraum offen lassen.\n\nDann sieht man im Schnitt, dass nur die blauen Zellen zur Plazenta beitragen.\n\nBin ich damit richtig, oder fehlt noch etwas Wichtiges, zum Beispiel zur Einnistung?",
+   "coach": [
+    "Ja, deine Lösung ist richtig. Ich habe das Lernziel „Frühe Embryonalentwicklung skizzieren“ als gemeistert gespeichert.\n\n**Was du gezeigt hast:**\n- **Zygote:** Sie ist trotz zwei Vorkernen eine einzige Zelle. Die Erbinformationen aus beiden Keimzellen werden erst bei der ersten Mitose zusammengeführt.\n- **Furchung:** Du hast eine Portion Knete immer weiter geteilt. Die Gesamtmenge bleibt gleich und nur die Einzelstücke werden kleiner. Das erklärt, warum alle Zellen in dieselbe Hülle passen.\n- **Morula und Blastocyste:** Du hast die kompakte Zellkugel von der Blastocyste unterschieden. Die Blastocyste hat einen Hohlraum, eine innere Zellmasse und eine äußere Schicht.\n- **Schnittmodell:** Du hast die Wand an einer Stelle verdickt und die innere Zellmasse als Klumpen innen angeklebt. Die äußere Schicht hast du als Beitrag zur Plazenta markiert.\n\nZu deiner Frage: Die Einnistung musst du hier nicht ergänzen. Sie gehört nicht zu diesem Ziel.\n\nAls Nächstes sind in dieser Einheit 7 Lernkarten fällig. Danach käme das Ziel „Embryonale Schädigungen anhand von Befunden beurteilen“.\n\nPasst es dir, mit den Lernkarten weiterzumachen? Oder möchtest du noch bei diesem Thema bleiben und etwas fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "2517be3f-e42f-5e41-889d-70f00dc24686",
+      "expectedStateVersion": 30
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "2517be3f-e42f-5e41-889d-70f00dc24686",
+      "savedMastery": 1,
+      "stateVersion": 31,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 7,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "c5435624-7b6a-5330-b8cc-0d3186e19911"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.4,
+    "learner": 13
+   }
+  },
+  {
+   "index": 36,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Embryonale Schädigungen anhand von Befunden beurteilen\n\nStell dir vor, nach einem Unfall in einer Fabrik wird kurz ein Stoff frei. Ein Forschungsteam fragt später auch, wie weit die Schwangerschaften damals schon waren. Warum ist das wichtig? Ein äußerer Einfluss, der die Entwicklung vor der Geburt stört, heißt **teratogen**. Seine Wirkung hängt davon ab, welche Zellen gerade welche Aufgabe haben.\n\n- **Sehr früh**, während der ersten Teilungen: Die übrigen Zellen können den Verlust einzelner Zellen manchmal ausgleichen. Gehen sehr viele zugrunde, kann die Entwicklung ganz stillstehen.\n- **Später**, wenn sich Organe bilden: Derselbe Stoff trifft vor allem das Organ, das gerade entsteht. Teilen sich die Zellen des Herzens zu wenig, können Teile des Herzens zu klein bleiben.\n\nBei einem Vergleich verschieden großer Gruppen rechnet man mit **Anteilen**. Beispiel: 9 von 75 Kindern mit Kontakt sind 12 %, 7 von 175 ohne Kontakt sind 4 %. Das passt zur Vermutung, beweist aber keine Ursache. Die Gruppen könnten sich auch in anderen Punkten unterscheiden. Und aus Gruppenunterschieden kannst du nichts über ein einzelnes Kind ablesen.\n\n**Aufgabe: Wann sind die Finger getrennt?**\n\nIn einem erfundenen Modell bildet sich das Gewebe zwischen den entstehenden Fingern nach und nach zurück. 80 Embryonen kommen in dieser Phase kurz mit Stoff S in Kontakt. Beim ersten Vergleich sind die Finger bei 32 von ihnen noch durch Gewebe verbunden. In der Kontrollgruppe ohne S sind es 8 von 80. Im Protokoll steht, dass die Gruppe mit S beim Vergleich **jünger** war. Sonst waren die Bedingungen gleich.\n\n1. Beurteile anhand der Anteile, ob S den Abbau des Gewebes verzögert haben könnte.\n2. Welche andere Erklärung lässt das Protokoll zu?\n3. Wie würdest du den Vergleich ändern? Welches Ergebnis spräche dann gegen eine Verzögerung durch S?\n\nSchreib mir deine Überlegungen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "c5435624-7b6a-5330-b8cc-0d3186e19911",
+      "expectedStateVersion": 31
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 32
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 32,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c5435624-7b6a-5330-b8cc-0d3186e19911",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 7,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "38c0259a-cba2-5305-a352-20023afc2dfc"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "c5435624-7b6a-5330-b8cc-0d3186e19911",
+      "expectedStateVersion": 32
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c5435624-7b6a-5330-b8cc-0d3186e19911",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.6,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 37,
+   "conversation": 5,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, bis zum nächsten Mal. Deine gespeicherten Fortschritte bleiben erhalten. Dein Lernziel „Frühe Embryonalentwicklung skizzieren\" hast du heute abgeschlossen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c5435624-7b6a-5330-b8cc-0d3186e19911",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.3
+   }
+  },
+  {
+   "index": 38,
+   "conversation": 6,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Willkommen zurück! Dein aktives Lernziel: **Embryonale Schädigungen anhand von Befunden beurteilen**\n\nVorab: In dieser Einheit sind 7 Lernkarten fällig. Möchtest du zuerst damit üben? Sag einfach Bescheid. Sonst starten wir direkt mit dem Lernziel.\n\n**Worum geht es?** Ein Stoff kann die Entwicklung vor der Geburt stören, dann nennt man ihn teratogen. Was er bewirkt, hängt davon ab, wann der Kontakt stattfand. Früh kann er die ganze Entwicklung gefährden. Später trifft er vor allem ein Organ, das gerade entsteht. Mit Zahlen aus Gruppenvergleichen kannst du solche Vermutungen prüfen, musst aber vorsichtig bei den Schlüssen sein.\n\n**Aufgabe: Wann sind die Finger getrennt?**\n\nIn einem erfundenen Modell bildet sich das Gewebe zwischen den entstehenden Fingern nach und nach zurück. 80 Embryonen kommen in dieser Phase kurz mit Stoff S in Kontakt. Beim ersten Vergleich sind die Finger bei 32 von ihnen noch durch Gewebe verbunden. In der Kontrollgruppe ohne S sind es 8 von 80. Im Protokoll steht, dass die Gruppe mit S beim Vergleich jünger war. Sonst waren die Bedingungen gleich.\n\n1. Beurteile anhand der Anteile, ob S den Abbau des Gewebes verzögert haben könnte.\n2. Welche andere Erklärung lässt das Protokoll zu?\n3. Beschreibe, wie du den Vergleich ändern würdest und welches Ergebnis dann gegen eine Verzögerung durch S spräche.\n\nSchreib gern deine eigenen Gedanken dazu. Wenn du bei etwas unsicher bist, erkläre ich es dir an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 32,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c5435624-7b6a-5330-b8cc-0d3186e19911",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 7,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "38c0259a-cba2-5305-a352-20023afc2dfc"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "c5435624-7b6a-5330-b8cc-0d3186e19911",
+      "expectedStateVersion": 32
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c5435624-7b6a-5330-b8cc-0d3186e19911",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.4
+   }
+  },
+  {
+   "index": 39,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Mein Rechenweg:\nS-Gruppe: 32 von 80 = 0,40, also 40 %. Kontrolle: 8 von 80 = 0,10, also 10 %. Der Unterschied beträgt 30 Prozentpunkte, in der S-Gruppe also das Vierfache. Probe: 40 % von 80 = 32 ✓, 10 % von 80 = 8 ✓.\n\n1. Bei gleich großen Gruppen sind die Anteile direkt vergleichbar. Dass bei S viermal so viele Embryonen noch verbundene Finger haben, passt zu einer Verzögerung des Gewebeabbaus durch S. Es beweist sie aber nicht, denn dafür muss der Rest des Vergleichs stimmen.\n\n2. Laut Protokoll war die S-Gruppe beim Vergleich jünger. Das Gewebe bildet sich nach und nach zurück, und jüngere Embryonen hatten dafür weniger Zeit. Sie hätten also auch ohne S häufiger noch verbundene Finger. Das Alter könnte den Unterschied erklären, zumindest teilweise.\n\n3. Ich würde Embryonen mit gleichem Alter vergleichen, also die Kontrolle zum gleichen Alter oder Entwicklungsstand untersuchen wie die S-Gruppe. Oder ich würde beide Gruppen zu mehreren gleichen Zeitpunkten ansehen. Wenn dann in der S-Gruppe etwa gleich viele noch verbundene Finger hätten wie in der Kontrolle (z. B. um 10 %, also rund 8 von 80), spräche das gegen eine Verzögerung durch S. Dann hätte nur das Alter den Unterschied gemacht.\n\nPasst das so? Und wenn ja, würde ich danach gern mit den Lernkarten weitermachen.",
+   "coach": [
+    "Das passt, und dein Rechenweg ist sauber. Nach meiner Einschätzung ist dieses Lernziel gemeistert und gespeichert.\n\n**Was du gezeigt hast:**\n- **Anteile:** Du hast 40 % gegen 10 % berechnet, per Probe geprüft und richtig gedeutet. Die Anteile passen zu einer Verzögerung, beweisen sie aber nicht.\n- **Andere Erklärung:** Die S-Gruppe war jünger. Jüngere Embryonen hatten weniger Zeit zum Gewebeabbau, also könnte das Alter den Unterschied zumindest teilweise erklären.\n- **Besserer Vergleich:** Du würdest Embryonen gleichen Alters oder Entwicklungsstands vergleichen. Außerdem würdest du beide Gruppen zu mehreren gleichen Zeitpunkten ansehen. Wenn die S-Gruppe dann bei etwa 10 % läge, spräche das gegen eine Verzögerung durch S.\n\nAls Nächstes sind in dieser Einheit 7 Lernkarten fällig. Danach würde ich mit der Prüfung **„Lücken im Entwicklungsprotokoll“** weitermachen. Sie ist der vorgeschlagene nächste Schritt.\n\nPasst das für dich, oder möchtest du noch bei diesem Thema bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "c5435624-7b6a-5330-b8cc-0d3186e19911",
+      "expectedStateVersion": 32,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "c5435624-7b6a-5330-b8cc-0d3186e19911",
+      "savedMastery": 1,
+      "stateVersion": 33,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 7,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "6ab98126-cb05-5edf-9072-267e357cdd80"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.6,
+    "learner": 9.2
+   }
+  },
+  {
+   "index": 40,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Lernkarten sind bereit. Dort sind 7 Karten fällig. Üben kannst du direkt in der Kartenansicht.\n\nSag mir Bescheid, wenn du fertig bist. Dann geht es mit der Prüfung „Lücken im Entwicklungsprotokoll“ weiter. Wenn du lieber eine Pause machst, ist das auch in Ordnung."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "9e51741b-f952-5f62-9b6b-080eee6c5590",
+      "practiceScopeId": "biology-e2",
+      "expectedStateVersion": 33,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 33,
+      "dueCards": 7
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 7,
+    "storedRatings": 7,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.4,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 41,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "\"weiter\" wählt das vorgeschlagene Ziel. Ich aktiviere es.",
+    "Dein aktives Lernziel: **Lücken im Entwicklungsprotokoll**. Das ist eine Prüfung. Du bearbeitest sie allein und gibst sie einmal komplett ab. Vor der Abgabe kann ich nichts prüfen oder kommentieren. Gesamtpunktzahl: 12.\n\n---\n\nEin Computerprogramm zeigt die Entwicklung eines erfundenen Säugetiers. Bis zur Blastocyste verläuft sie wie beim Menschen. Du prüfst, was geschieht, wenn der Stoff R kurz auf die Zellen einwirkt. Alle Zahlen sind Beispieldaten.\n\n**A · Was geschieht wann?**\n\nFür den Film ohne R fehlt der Sprechertext. Skizziere in Worten den Weg von der Befruchtung über die ersten Teilungen bis zur Blastocyste. Im letzten Bild leuchten die Zellen gelb, aus denen später der Körper des Tieres hervorgeht. Wo liegt der gelbe Fleck?\n\nIn einem anderen Film wirkt R kurz ein, während sich im Embryo ein kleiner, mit Flüssigkeit gefüllter Hohlraum bildet. Das Programm färbt nur diese Flüssigkeit blau. Der Farbstoff kann im Modell nicht durch Zellen hindurchtreten. Ohne R bleibt der Farbstoff unter sonst gleichen Bedingungen im Hohlraum. Mit R schrumpft der Hohlraum und jenseits der äußeren Zellschicht erscheint blaue Flüssigkeit. Welche Funktion der äußeren Zellschicht ist gestört? Begründe mit dem Weg des Farbstoffs. Woran erkennst du außerdem, dass der Zufluss anfangs nicht völlig blockiert war?\n\nViel später wächst das Dach der Mundhöhle, der Gaumen, von beiden Seiten her zusammen. Die Tabelle zeigt, bei wie vielen Tieren im Modell noch ein Spalt offen ist. Das Programm prüft dieselben Tiere erneut kurz vor der Geburt. Ein geschlossener Gaumen bleibt geschlossen. Beim ersten Termin sind alle Tiere gleich alt. Die Gruppen mit R unterscheiden sich nur im Zeitpunkt des Kontakts. Die Kontrolle läuft unter denselben Bedingungen ohne R.\n\n| Kontakt mit R | Tiere | Spalt beim ersten Termin | Spalt kurz vor der Geburt |\n| --- | --- | --- | --- |\n| keiner | 150 | 30 | 6 |\n| während die Seiten aufeinander zuwachsen | 150 | 66 | 6 |\n| wenn sich die Seiten berühren | 150 | 66 | 39 |\n\nBeurteile für beide Zeitpunkte des Kontakts, ob sich das Schließen des Gaumens verzögert und die Tiere bis zum letzten Termin aufholen oder ob dann noch häufiger Spalten offen sind. Belege dein Urteil mit beiden Terminen und der Kontrolle. Wie viele Gaumen schließen sich in jeder Gruppe zwischen den Terminen?\n\n**B · Ein weiterer Durchlauf**\n\nHier wirkt R schon bei den ersten Zellteilungen. Der Film startet in jeder Gruppe mit 180 befruchteten Eizellen. Mit R erreichen 90 Embryonen das Stadium der Gaumenbildung, ohne R sind es unter sonst gleichen Bedingungen 160. Beim letzten Termin kurz vor der Geburt beurteilt das Programm nur die Gaumen der Embryonen, die bis dahin das Stadium der Gaumenbildung erreicht haben. Bei allen untersuchten Tieren ist der Gaumen geschlossen.\n\nIm Protokoll einer Schülerin steht dazu: „Beim letzten Termin gibt es in beiden Gruppen keinen offenen Gaumen. Also hat R die frühe Entwicklung nicht gestört.\"\n\nPrüfe ihren Schluss. Für welche Tiere trifft ihre Beobachtung zu? Gib für beide Gruppen an, wie viele Embryonen bis zum letzten Termin das Stadium der Gaumenbildung noch nicht erreicht haben.\n\n---\n\nAntworte schriftlich. Wenn du fertig bist, schick alles zusammen ab."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 40,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "6ab98126-cb05-5edf-9072-267e357cdd80"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "6ab98126-cb05-5edf-9072-267e357cdd80",
+      "expectedStateVersion": 40,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 41
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 41,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6ab98126-cb05-5edf-9072-267e357cdd80",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "38c0259a-cba2-5305-a352-20023afc2dfc"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6ab98126-cb05-5edf-9072-267e357cdd80",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.6,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 42,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Abgabe: Lücken im Entwicklungsprotokoll**\n\n**A · Was geschieht wann?**\n\n**Sprechertext ohne R:**\nDie Befruchtung findet im Eileiter statt. Die Eizelle und ein Spermium verschmelzen zur Zygote. Danach teilt sich die Zygote mehrfach (Furchung): 2 Zellen, 4, 8 und so weiter. Die Zellen wachsen dazwischen nicht, deshalb werden sie bei jeder Teilung kleiner. Der Keim wandert dabei durch den Eileiter zur Gebärmutter. Er ist zuerst ein Zellhaufen (Morula). Dann bildet sich ein flüssigkeitsgefüllter Hohlraum, und es entsteht die Blastocyste. Sie hat eine äußere Zellschicht (Trophoblast) und innen an einer Seite eine Gruppe von Zellen, die innere Zellmasse (Embryoblast).\n\n**Gelber Fleck:** Er liegt im Inneren der Blastocyste an einer Seite. Dort sitzt die innere Zellmasse der äußeren Zellschicht von innen an, und sie ragt in den Hohlraum. Aus ihr geht der Körper des Tieres hervor.\n\n**Film mit blauer Flüssigkeit:**\n- **Gestörte Funktion:** Gestört ist die Barrierefunktion der äußeren Zellschicht, also das dichte Abschließen des Hohlraums. Wahrscheinlich ist auch die Aufnahme von Flüssigkeit gestört.\n- **Begründung mit dem Weg des Farbstoffs:** Der Farbstoff kann nicht durch Zellen hindurch. Dass er trotzdem außerhalb der Zellschicht erscheint, heißt, dass er zwischen den Zellen hindurchgelaufen ist. Die Zellschicht ist also undicht. Dadurch fließt Flüssigkeit aus dem Hohlraum ab, und der Hohlraum schrumpft.\n- **Zufluss nicht völlig blockiert:** Der Hohlraum hatte sich erst gebildet und war mit blauer Flüssigkeit gefüllt, bevor er schrumpfte. Wäre der Zufluss von Anfang an ganz blockiert gewesen, hätte sich gar kein Hohlraum mit Farbstoff gefüllt. Es kam also anfangs noch Flüssigkeit hinein, aber sie lief wieder aus.\n\n**Gaumen:**\n\nRechenweg: Anteile = Zahl der Tiere mit Spalt geteilt durch 150. Gaumen, die sich zwischen den Terminen schließen = Spalt beim ersten Termin minus Spalt kurz vor der Geburt.\n\n| Gruppe | Spalt 1. Termin | Spalt letzter Termin | Zwischen den Terminen geschlossen |\n| --- | --- | --- | --- |\n| Kontrolle | 30 von 150 = 20 % | 6 von 150 = 4 % | 30 − 6 = **24** |\n| R während des Zuwachsens | 66 von 150 = 44 % | 6 von 150 = 4 % | 66 − 6 = **60** |\n| R bei Berührung | 66 von 150 = 44 % | 39 von 150 = 26 % | 66 − 39 = **27** |\n\nProbe: 24 + 6 = 30 ✓, 60 + 6 = 66 ✓, 27 + 39 = 66 ✓.\n\n**Urteil:**\n- **R während die Seiten aufeinander zuwachsen:** Das Schließen ist verzögert, die Tiere holen aber auf. Beim ersten Termin haben 44 % einen Spalt, in der Kontrolle nur 20 %. Kurz vor der Geburt sind es 6 von 150, also 4 %, genau wie in der Kontrolle. Es bleiben nicht mehr Spalten offen.\n- **R wenn sich die Seiten berühren:** Hier holen die Tiere nicht auf. Die Tiere haben beim ersten Termin 44 % Spalten, kurz vor der Geburt noch 26 %, in der Kontrolle nur 4 %. Es sind also dauerhaft deutlich mehr Spalten offen (39 statt 6). Es schließen sich nur 27 Gaumen, in der Kontrolle 24, obwohl in der R-Gruppe viel mehr Spalten offen waren. Das passt zu einer bleibenden Schädigung und nicht nur zu einer Verzögerung.\n\n**B · Ein weiterer Durchlauf**\n\n**Prüfung des Schlusses:** Der Schluss der Schülerin ist falsch. Das Programm beurteilt nur die Embryonen, die das Stadium der Gaumenbildung erreicht haben. Ihre Beobachtung „kein offener Gaumen\" gilt also nur für diese Tiere. Sie sagt nichts über die Embryonen, die vorher ausgefallen sind oder sich nicht so weit entwickelt haben. Gerade sie könnten durch R gestört worden sein.\n\n**Embryonen, die das Stadium nicht erreicht haben:**\n- **Mit R:** 180 − 90 = **90** Embryonen, das sind 50 %.\n- **Ohne R:** 180 − 160 = **20** Embryonen, das sind etwa 11 %.\n\nProbe: 90 + 90 = 180 ✓, 160 + 20 = 180 ✓.\n\nMit R erreicht also nur die Hälfte das Stadium der Gaumenbildung, ohne R etwa 89 %. R hat die frühe Entwicklung also sehr wohl gestört, nur sieht man das nicht am Gaumen. Die Schülerin hätte auch diese Zahlen vergleichen müssen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 12 von 12 Punkten. Bestanden.** Nach meiner Einschätzung ist dieses Lernziel gemeistert und gespeichert.\n\n**Bewertung nach Kriterium**\n- **A, Weg bis zur Blastocyste (3/3):** Du hast die Schritte von der Befruchtung über Furchung und Morula bis zur Blastocyste mit äußerer Zellschicht und Hohlraum richtig beschrieben. Der gelbe Fleck gehört zur inneren Zellmasse, die innen an einer Seite sitzt. Das hast du richtig zugeordnet.\n- **A, blauer Farbstoff (3/3):** Der Farbstoff kann nicht durch Zellen hindurch. Dass er außen erscheint, zeigt, dass die äußere Zellschicht nicht mehr dicht abschließt. Dass sich zuerst ein gefüllter Hohlraum bildete, belegt den anfänglichen Zufluss.\n- **A, Gaumen (3/3):** Die Zahlen stimmen: 24, 60 und 27 geschlossene Gaumen. Auch dein Urteil passt. Bei Kontakt beim Zuwachsen kommt es zu einer Verzögerung mit Aufholen auf 4 %. Bei Kontakt beim Berühren bleiben 26 % offen, in der Kontrolle sind es nur 4 %.\n- **B, Auswahl der Tiere (3/3):** Du hast erkannt, dass der Schluss der Schülerin nur für Embryonen gilt, die das Stadium der Gaumenbildung erreicht haben. Die fehlenden Tiere sind 90 mit R und 20 ohne R. Gerade dieser Unterschied zeigt eine mögliche frühe Störung durch R.\n\n**Zur Musterlösung:** Bei der Gaumenaufgabe hat die Musterlösung noch eine Einschränkung. Wie es nach der Geburt weitergeht, steht nicht in der Tabelle. Bei der Gruppe mit offenen Spalten bleibt es deshalb eine Deutung, dass R das Zusammenwachsen länger stört. Dein Urteil „dauerhaft\" ging dort einen kleinen Schritt weiter als die Daten. Auf die Punkte hatte das keinen Einfluss.\n\nAls Nächstes schlägt das System **„Zu biologischen Fragestellungen zielgerichtet recherchieren“** vor. Passt das für dich, oder möchtest du noch bei dieser Prüfung bleiben und Fragen zur Lösung stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "6ab98126-cb05-5edf-9072-267e357cdd80",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "6ab98126-cb05-5edf-9072-267e357cdd80",
+      "expectedStateVersion": 41,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "6ab98126-cb05-5edf-9072-267e357cdd80",
+      "savedMastery": 1,
+      "stateVersion": 42,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "38c0259a-cba2-5305-a352-20023afc2dfc"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.9,
+    "learner": 22.9
+   }
+  },
+  {
+   "index": 43,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: **Zu biologischen Fragestellungen zielgerichtet recherchieren**\n\n**Worum geht es?** Zwei Quellen nennen für dieselbe Klinik im selben Jahr verschiedene „Erfolgsquoten“: 40 % und 24 %. Beides kann stimmen. Entscheidend ist, was gezählt wird (Schwangerschaften oder Lebendgeburten) und worauf es sich bezieht (Transfers oder alle begonnenen Behandlungen). Um das zu klären, machst du aus „Erfolg“ eine genaue Frage, suchst gezielt in passenden Quellen und liest die Tabellen samt Überschrift und Anmerkungen genau.\n\nHast du schon eine eigene Idee, wie man so eine Recherche angeht? Wenn du magst, erkläre ich es dir vorher an einem Beispiel. Sonst starte direkt mit der Aufgabe:\n\n**Aufgabe: Wie oft kommt es überhaupt zum Transfer?**\n\nFür ein Schullexikon suchst du eine Erklärung für „Embryotransfer“. Außerdem brauchst du für die erfundene Klinik J den Anteil der im Frühjahr begonnenen Behandlungen, die ohne Transfer endeten.\n\nSchlage den Begriff in einem gedruckten Biologiebuch nach. Wenn du keines zur Hand hast, nutze das folgende Mini-Lexikon auf Papier. Du kannst es ausdrucken oder auf Karteikarten abschreiben. Suche dann im digitalen Archiv unten mit der Textsuche oder durch gezieltes Lesen nach den Zahlen. Notiere für beide Suchen Stichwort und Fundstelle. Welche Quelle hilft wobei?\n\n*Mini-Lexikon (erfunden):* Im Register steht „Befruchtung, Blatt A. Embryotransfer, siehe Übertragung. Übertragung, Blatt C.“ Auf Blatt A steht „Bei der Befruchtung verschmelzen Ei- und Samenzelle.“ Auf Blatt C steht „Beim Embryotransfer wird ein Embryo in die Gebärmutter übertragen.“\n\n*Digitales Archiv der Klinik J (Beispieldaten):* Die Seite „Nach dem Transfer“ nennt 21 Schwangerschaften im Frühjahr. Der Bericht „Behandlungsbeginn“ ordnet jeden Versuch nach dem Beginn der Behandlung ein. Alle Versuche sind abgeschlossen.\n\n| Beginn | begonnene Behandlungen | davon mit Transfer |\n| --- | --- | --- |\n| Frühjahr | 120 | 96 |\n| Herbst | 160 | 128 |\n\nSchreibe den Lexikoneintrag mit Erklärung und berechnetem Anteil. Warum reicht die Seite „Nach dem Transfer“ für die Rechnung nicht aus?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "38c0259a-cba2-5305-a352-20023afc2dfc",
+      "expectedStateVersion": 42,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 43
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 43,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "38c0259a-cba2-5305-a352-20023afc2dfc",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "12511dc3-b214-5f55-8d05-70cd2db784b9"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "38c0259a-cba2-5305-a352-20023afc2dfc",
+      "expectedStateVersion": 43
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "38c0259a-cba2-5305-a352-20023afc2dfc",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.8,
+    "learner": 1.8
+   }
+  }
+ ]
+}

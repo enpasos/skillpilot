@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 /**
- * Reader packets for the recorded criteria of M9: one building block of the canonical Mathematics, Physics or Chemistry course,
+ * Reader packets for the recorded criteria of M9: one building block of the canonical Mathematics, Physics, Chemistry or Biology course,
  * for a reader who did not build it.
  *
  *   tsx scripts/schoolBuildingBlockPacket.ts --out <directory outside the repository> --block <unitId prefix>... [--lang de|en]
@@ -23,7 +23,7 @@ import { evaluateSchoolCourse, withLesson } from './lib/schoolBuildingBlocks'
 import { checkTwoLanguages, compareTexts } from './lib/twoLanguageCheck'
 
 type Language = 'de' | 'en'
-const courseNames: Record<string, string> = { mathematik: 'Mathematics', physik: 'Physics', chemie: 'Chemistry' }
+const courseNames: Record<string, string> = { mathematik: 'Mathematics', physik: 'Physics', chemie: 'Chemistry', biologie: 'Biology' }
 type Goal = LearningGoal & { titleEn?: string; descriptionEn?: string; semanticKind?: string; resourceLinks?: ResourceLink[]
   examData?: { taskContent?: string; taskContentEn?: string; solutionContent?: string; solutionContentEn?: string
     scoring?: { maxPoints: number; passingPoints: number; steps: { id: string; points: number; description?: string; descriptionEn?: string }[] } } }

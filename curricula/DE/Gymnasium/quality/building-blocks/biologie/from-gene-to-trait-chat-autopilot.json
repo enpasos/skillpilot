@@ -1,0 +1,842 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "0fc49f13-3bc0-5d9b-8b03-c1598883056d",
+ "label": "from-gene-to-trait",
+ "title": "Vom Gen zum Merkmal",
+ "taskId": "e7bcf519-dfba-5c20-b000-87cd440fc014",
+ "contentSha256": "sha256:5ad7da9984f5cd452b95b57802760a223d1a4de83ccf427ef75f9cdf7c6f06b6",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendBuild": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:f26ecfd851f43bb613339934db6f5c1cb3be5e8850730914dd0586317ecfb481"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "9",
+  "focus": "Klasse 9",
+  "blocks": 10,
+  "sequence": [
+   "what-happens-to-fallen-leaves",
+   "carbon-in-farmland-soils",
+   "the-menstrual-cycle-and-contraception",
+   "responsibilities-when-planning-a-family",
+   "how-the-body-regulates-blood-glucose",
+   "antibiotics-and-our-resident-microbes",
+   "how-the-immune-system-builds-protection",
+   "hiv-and-preventing-transmission",
+   "from-gene-to-trait",
+   "how-cells-copy-and-protect-their-dna"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 94,
+  "conversations": 20,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/biologie-9/autopilot/walk-autopilot-transcript-94.json",
+   "finalSha256": "sha256:79b54e7091744df12c622dec51d6acac5e445ffd0d0d7d2f1cec0c805faf9bb7",
+   "sha256": "sha256:48ea64029c12b07317e8a9c4f11d68fd185365af754604569ca1c88e48de1168",
+   "bytes": 341831,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 20,
+  "restoredOpenings": [
+   "2d451684-6e53-565e-a987-f362da919d2c"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 70,
+   "firstGoalId": "ac9e824f-003c-50ac-8751-2b8456004c63",
+   "chosenBy": "backend",
+   "startedInTurn": 69
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "ac9e824f-003c-50ac-8751-2b8456004c63",
+     "completed": true,
+     "turn": 71,
+     "conversation": 17,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "0263fb84-33b1-52a3-a47e-dad56be7c9bc",
+     "completed": true,
+     "turn": 75,
+     "conversation": 18,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "1b7f08a1-33df-5779-af66-430c91d699b7",
+     "completed": true,
+     "turn": 77,
+     "conversation": 18,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 72,
+   "conversation": 17,
+   "stoppedAtGoalId": "0263fb84-33b1-52a3-a47e-dad56be7c9bc",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 18,
+   "turn": 73,
+   "newLearningSession": true,
+   "resumedAtGoalId": "0263fb84-33b1-52a3-a47e-dad56be7c9bc",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "e7bcf519-dfba-5c20-b000-87cd440fc014",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:11e3f74758af62e0a71caf8dd212d121d2544ba278c2884c5f896194b5dc458e",
+    "rubricRevision": "sha256:864c821f853b34128c15f56a2977ce5820b56d6b506953ef487bc34ce2d0c7de",
+    "fingerprint": "sha256:42f529085a3cb407377011a5c6675ba3295bf36ec16b1b5e80a4b5d4a9df6f68",
+    "passedAt": "2026-12-25T09:44:57.335869Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 78,
+   "taskCoverage": 1,
+   "handedInTurn": 79,
+   "evaluatedInTurn": 79,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 79,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 79,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:11e3f74758af62e0a71caf8dd212d121d2544ba278c2884c5f896194b5dc458e",
+    "rubricRevision": "sha256:864c821f853b34128c15f56a2977ce5820b56d6b506953ef487bc34ce2d0c7de",
+    "fingerprint": "sha256:42f529085a3cb407377011a5c6675ba3295bf36ec16b1b5e80a4b5d4a9df6f68",
+    "passedAt": "2026-12-25T09:44:57.335869Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "e70d8a85-2dea-5165-919b-200fee9f4db4",
+   "toTitle": "DNA-Replikation modellhaft erklären",
+   "to": {
+    "block": "how-cells-copy-and-protect-their-dna",
+    "unitId": "0b2d18be-5851-559f-96f5-e5526588f333"
+   },
+   "turn": 79,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 69,
+   "goalId": "ac9e824f-003c-50ac-8751-2b8456004c63",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 71,
+   "goalId": "0263fb84-33b1-52a3-a47e-dad56be7c9bc",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 75,
+   "goalId": "1b7f08a1-33df-5779-af66-430c91d699b7",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 77,
+   "goalId": "e7bcf519-dfba-5c20-b000-87cd440fc014",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 79,
+   "goalId": "e70d8a85-2dea-5165-919b-200fee9f4db4",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 17,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T09:42:50.770Z",
+   "endedAt": "2026-12-25T09:43:18.789Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 18,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T09:43:19.443Z",
+   "endedAt": "2026-12-25T09:45:03.723Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "ac9e824f-003c-50ac-8751-2b8456004c63": "DNA, Gen und Chromosom als Informationsträger verknüpfen",
+  "0263fb84-33b1-52a3-a47e-dad56be7c9bc": "Gen, Genprodukt und Merkmal im einfachen Modell verknüpfen",
+  "1b7f08a1-33df-5779-af66-430c91d699b7": "Grundbegriffe der Gentechnik",
+  "e7bcf519-dfba-5c20-b000-87cd440fc014": "Ein Haus aus Sandkörnern",
+  "e70d8a85-2dea-5165-919b-200fee9f4db4": "DNA-Replikation modellhaft erklären",
+  "54fbb029-d816-5d24-bb14-7a75d9237221": "Vor der Sendung"
+ },
+ "cost": {
+  "coachUsd": 0.63,
+  "learnerUsd": 0.1879,
+  "totalUsd": 0.8179
+ },
+ "startedAt": "2026-12-25T09:42:50.770Z",
+ "finishedAt": "2026-12-25T09:45:03.723Z",
+ "transcript": [
+  {
+   "index": 69,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Vom Kontakt zur Abwehr**\n\n*Infektion vor dem Kondom:*\nChlamydien können schon in der Flüssigkeit aus dem Penis sein, nicht erst im Sperma beim Samenerguss. Wenn der Penis ohne Kondom in die Scheide eindringt, kommt die Schleimhaut der Harnröhre mit der Flüssigkeit in der Scheide in Kontakt. Enthält diese Chlamydien, können sie auf die Schleimhaut übergehen und sich in ihren Zellen vermehren. Dann entzündet sich die Harnröhre. Umgekehrt kann die Flüssigkeit aus dem Penis Bakterien in die Scheide bringen, wenn die Person mit Penis infiziert ist.\n\n*Bessere Änderung:*\nDas Kondom muss von Anfang an benutzt werden, vor dem ersten Eindringen. Es wirkt als Barriere in beide Richtungen. Es hält die Flüssigkeit aus der Scheide von der Harnröhrenschleimhaut fern. Es hält auch die Flüssigkeit aus dem Penis, samt Bakterien, von der Scheidenschleimhaut fern.\n\n*Modell mit den Fresszellen:*\nZerstörte Pilze:\n- ohne Hilfe: 60 − 48 = 12 zerstört\n- mit Signal: 60 − 9 = 51 zerstört\n\nMit zusätzlichem Signal werden viel mehr Pilze zerstört (51 statt 12). Also können die Fresszellen das Signal empfangen und reagieren darauf. Es fehlt nur das Signal. Der Fehler liegt bei den Helferzellen: Sie geben das Signal nicht ab.\n\nBeim anderen Fehler (Fresszellen können das Signal nicht empfangen) würde ich erwarten, dass das zusätzliche Signal nichts ändert. Es würden mit und ohne Signal etwa gleich viele Pilze zerstört, also etwa 12, und es blieben jeweils etwa 48 am Leben.\n\n*HIV, AIDS und der Pilz:*\nHIV befällt und zerstört CD4-Helferzellen. Bei unbehandeltem HIV gehen über Jahre viele davon verloren. Im Modell fehlt dann das Signal an die Fresszellen. Die Fresszellen zerstören die Pilze nur noch schlecht. *Pneumocystis jirovecii* wird dann nicht mehr gut abgewehrt und kann in der Lunge eine schwere Entzündung auslösen. Bei einer gesunden Abwehr kommt das kaum vor. Der Pilz ist also nicht die Ursache der Abwehrschwäche. Er nutzt sie aus. Weil diese Lungenentzündung bei HIV zu den AIDS-kennzeichnenden Krankheiten gehört, zeigt sie, dass aus der HIV-Infektion das Stadium AIDS geworden ist.\n\n**B · Zwei Stimmen im Studio**\n\n*Satz 1 (zweite Person):* Richtig. Wenn die Virusmenge unter der Behandlung dauerhaft unter der Nachweisgrenze liegt und das regelmäßig kontrolliert wird, wird HIV beim Sex nicht übertragen.\n\n*Satz 2 (erste Person):* Nicht belegt. Dass sie sich gesund fühlt und mehr Helferzellen hat, sagt nichts über die Virusmenge. Gemessen wurden nur die Helferzellen. Es kann sein, dass die Viren trotzdem noch nachweisbar sind. Dann könnte HIV übertragen werden. Der Schluss der Moderatorin ist also falsch.\n\n*Richtige Aussage für die erste Person:* Ihre Helferzellzahl ist gestiegen, das spricht dafür, dass sich die Abwehr erholt. Ob HIV bei ihr beim Sex übertragen werden kann, lässt sich aus diesem Test nicht sagen.\n\n*Fehlende Angabe:* Ich bräuchte die gemessene Virusmenge im Blut. Sie müsste unter Behandlung dauerhaft unter der Nachweisgrenze liegen, bestätigt durch regelmäßige Kontrollen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden: 12 von 12 Punkten.** Die Prüfung „Vor der Sendung“ ist gespeichert und gilt als bestanden. Der Bestehenswert lag bei 10 Punkten.\n\n**Bewertung der Teile:**\n- **A1, Kondom (3 von 3):** Du hast erklärt, dass Chlamydien schon vor dem Samenerguss über die Scheidenflüssigkeit an die Harnröhrenschleimhaut gelangen können. Ein Kondom von Anfang an schützt in beide Richtungen. Es hält die Flüssigkeit aus der Scheide und die Flüssigkeit aus dem Penis zurück.\n- **A2, Fresszellen-Modell (3 von 3):** Du hast die Zahlen richtig berechnet: 12 Pilze wurden ohne Hilfe zerstört, 51 mit Signal. Daraus hast du geschlossen, dass die Helferzellen das Signal nicht abgeben. Beim anderen Fehler hättest du kaum eine Veränderung erwartet, und das stimmt auch.\n- **A3, HIV, AIDS und Pilz (3 von 3):** Du hast den Verlust der Helferzellen mit den fehlenden Signalen und der schwachen Pilzabwehr verknüpft. Der Pilz löst die Lungenentzündung aus, nutzt aber nur die vorhandene Abwehrschwäche aus. Du hast HIV und AIDS dabei nicht gleichgesetzt.\n- **B, Zwei Stimmen (3 von 3):** Du hast gesehen, dass nur für die zweite Person der Schutz durch die Therapie belegt ist. Für die erste fehlt die gemessene Virusmenge, die dauerhaft unter der Nachweisgrenze liegen müsste.\n\nNach der Musterlösung gab es nichts abzuziehen. Deine Antwort war gleichwertig und teils ausführlicher.\n\n**Wie geht es weiter?** Das nächste Thema ist „DNA, Gen und Chromosom als Informationsträger verknüpfen“. Dabei geht es um Erbinformation und darum, wie sie in der Zelle verpackt ist. Möchtest du damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "54fbb029-d816-5d24-bb14-7a75d9237221",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "54fbb029-d816-5d24-bb14-7a75d9237221",
+      "expectedStateVersion": 34,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "54fbb029-d816-5d24-bb14-7a75d9237221",
+      "savedMastery": 1,
+      "stateVersion": 35,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ac9e824f-003c-50ac-8751-2b8456004c63",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ac9e824f-003c-50ac-8751-2b8456004c63",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.6,
+    "learner": 10.7
+   }
+  },
+  {
+   "index": 70,
+   "conversation": 17,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: DNA, Gen und Chromosom als Informationsträger verknüpfen\n\nStell dir eine Zwiebel auf der Fensterbank vor. Aus ihr wächst ein grüner Trieb. In der winzigen Triebspitze müssen die Bauanleitungen für die ganze Pflanze Platz haben. Wie kann das gehen?\n\nHier ist eine Aufgabe, an der du es ausprobieren kannst. **Die Schrift auf der Rolle:**\n\nIm Modell einer Pilzzelle liegt im Zellkern eine Rolle aus einem langen Papierstreifen und einem Wickelkern. Der Streifen ist durchgehend beschriftet. Ein Rahmen umfasst die Anleitung für ein Eiweiß, ein weiterer die für ein anderes. Dazwischen stehen Zeichen ohne Rahmen.\n\n1. Ordne **DNA, Gen und Chromosom** den Teilen des Modells zu. Wie ist die Information gespeichert?\n2. Was zeigt das Modell noch, wenn du den Streifen ganz abrollst und den Wickelkern beiseitelegst?\n3. Begründe auch für das Stück zwischen den Rahmen, was es ist.\n\nSchreib einfach auf, was du schon weißt. Wenn du unsicher bist, sag es mir. Dann erkläre ich dir die Begriffe zuerst an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 35,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ac9e824f-003c-50ac-8751-2b8456004c63",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ac9e824f-003c-50ac-8751-2b8456004c63",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.8
+   }
+  },
+  {
+   "index": 71,
+   "conversation": 17,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Das ist mein Versuch:\n\n1. Der lange beschriftete Papierstreifen ist die DNA. Die Information steckt in der Reihenfolge der Zeichen, bei der echten DNA sind das die Basen A, T, G und C. Ein Rahmen ist ein Gen, also ein Abschnitt der DNA mit der Bauanleitung für ein Eiweiß. Die ganze aufgewickelte Rolle mit dem Wickelkern ist das Chromosom.\n\n2. Wenn ich den Streifen abrolle, sehe ich, dass die DNA sehr lang ist und nur durch das Aufwickeln in den winzigen Zellkern passt. Das Chromosom ist also eine Art Verpackung. Ohne Wickelkern bleibt die Information trotzdem die gleiche, nur liegt sie nicht mehr so kompakt.\n\n3. Das Stück zwischen den Rahmen ist auch DNA, denn es gehört zum selben durchgehenden Streifen. Es ist aber kein Gen, weil dort keine Anleitung für ein Eiweiß steht. Ich glaube, dass dort vielleicht Abschnitte liegen, die steuern, wann ein Gen abgelesen wird, aber da bin ich unsicher. Kannst du mir dazu ein Beispiel zeigen?",
+   "coach": [
+    "Sehr gut gemacht, [name]. Nach meiner Einschätzung ist dieses Lernziel (DNA, Gen und Chromosom als Informationsträger verknüpfen) damit gemeistert und gespeichert.\n\nDas hast du gezeigt:\n- **DNA:** Du hast den ganzen Streifen als DNA gedeutet. Die Information steckt in der Reihenfolge der Zeichen, bei der echten DNA in der Reihenfolge der Basen A, T, G und C.\n- **Gen:** Du hast jeden Rahmen als Abschnitt auf demselben Streifen eingeordnet, der die Bauanleitung für ein Eiweiß enthält.\n- **Zwischenstück:** Du hast richtig begründet, dass es DNA, aber kein Gen ist. Deine Vermutung zu den Abschnitten, die das Ablesen steuern, geht in eine sinnvolle Richtung. Sie wird später noch wichtig.\n- **Chromosom:** Du hast es als Verpackung erkannt. Die Information bleibt dieselbe, aber ohne Wickelkern liegt die DNA nicht mehr kompakt im Zellkern.\n\nAls kleine Ergänzung: Beim Wickelkern denkt man in der Zelle an Eiweiße. Die DNA mit diesen Eiweißen zusammen bildet das Chromosom.\n\nAls Nächstes kommt das Lernziel „Gen, Genprodukt und Merkmal im einfachen Modell verknüpfen\". Dabei geht es darum, wie aus einem Gen über ein Eiweiß ein sichtbares Merkmal wird. Passt es für dich, damit weiterzumachen? Oder möchtest du noch bei diesem Thema bleiben, zum Beispiel für Fragen zu deiner Vermutung zum Zwischenstück?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "ac9e824f-003c-50ac-8751-2b8456004c63",
+      "expectedStateVersion": 35,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "ac9e824f-003c-50ac-8751-2b8456004c63",
+      "savedMastery": 1,
+      "stateVersion": 36,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0263fb84-33b1-52a3-a47e-dad56be7c9bc",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0263fb84-33b1-52a3-a47e-dad56be7c9bc",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.5,
+    "learner": 8
+   }
+  },
+  {
+   "index": 72,
+   "conversation": 17,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, [name]. Dein Fortschritt ist gespeichert. Beim nächsten Mal machst du mit „Gen, Genprodukt und Merkmal im einfachen Modell verknüpfen\" weiter. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0263fb84-33b1-52a3-a47e-dad56be7c9bc",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.2
+   }
+  },
+  {
+   "index": 73,
+   "conversation": 18,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Gen, Genprodukt und Merkmal im einfachen Modell verknüpfen\n\nDu hast dieses Thema schon begonnen. Du bist im Abschnitt „Vom Gen zum Merkmal“ und hast 29 von 36 Zielen gemeistert. Ich sehe dein früheres Gespräch nicht. Deshalb zuerst eine Frage: Was hast du bei diesem Ziel schon selbst gelöst?\n\nZum Einstieg ein Beispiel. Ein Bohnenkeimling wächst im Dunkeln und hat blasse Blätter. Am Fenster werden sie grün. Hat die Pflanze dort neue Gene bekommen? Was denkst du?\n\nWenn du magst, kannst du auch gleich diese Aufgabe versuchen:\n\n**Duft erst am Abend**\nBei einer erfundenen Blume lesen die Blütenzellen ein bestimmtes Gen erst abends ab. Das zugehörige Enzym wandelt einen geruchlosen Stoff in einen Duftstoff um. Bis zum Morgen sind Enzym und Duftstoff wieder abgebaut. Der geruchlose Stoff ist auch tagsüber vorhanden.\n\n1. Wie kommt es vom Gen auf dem Chromosom zum abendlichen Duft?\n2. Welcher Stoff ist hier das Genprodukt?\n3. Eine andere Pflanze liest das gleiche Gen schon mittags ab. Was erwartest du kurz danach, wenn sonst alles gleich ist? Begründe.\n\nWenn du unsicher bist, erkläre ich dir das Beispiel erst in Ruhe."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 36,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0263fb84-33b1-52a3-a47e-dad56be7c9bc",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e70d8a85-2dea-5165-919b-200fee9f4db4"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "0263fb84-33b1-52a3-a47e-dad56be7c9bc",
+      "expectedStateVersion": 36
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0263fb84-33b1-52a3-a47e-dad56be7c9bc",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.3
+   }
+  },
+  {
+   "index": 74,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich glaube nicht, dass die Pflanze neue Gene bekommen hat. Die Gene waren schon im Dunkeln da, aber durch das Licht werden wohl Gene für die Bildung des grünen Farbstoffs abgelesen, und so werden die Blätter grün. Was ich vorher genau gelöst habe, weiß ich nicht mehr sicher, deshalb fange ich gern mit diesem Beispiel an.",
+   "coach": [
+    "Genau, die Pflanze hat keine neuen Gene bekommen. Die Gene waren schon im Dunkeln da. Ein Teil deiner Idee passt zum Bohnenbeispiel nicht ganz, und das ist der Punkt mit dem Ablesen:\n\n- **Gen:** Ein Abschnitt auf einem Chromosom mit der Bauanleitung für ein Eiweiß.\n- **Genprodukt:** Das, was nach dieser Anleitung entsteht. Hier ist es ein Enzym. Der grüne Farbstoff Chlorophyll ist es nicht.\n- **Merkmal:** Das, was man am Lebewesen sieht, hier also die Blattfarbe. Das Enzym hilft, den Farbstoff herzustellen.\n\nIn unserem Bohnenbeispiel war es nicht das Ablesen, das vom Licht abhing. Das Enzym kann einen bestimmten Schritt nur mit Licht ausführen. Die Umgebung beeinflusst also, wie das Merkmal ausfällt. Das Gen selbst bleibt gleich.\n\nBei der Blume ist es anders herum: Dort hängt der Duft vom Zeitpunkt des Ablesens ab. Das ist ein guter Vergleich für deine Antwort.\n\nVersuch jetzt die Aufgabe „Duft erst am Abend“ in deinen eigenen Worten:\n\n1. Wie kommt es vom Gen auf dem Chromosom zum abendlichen Duft?\n2. Welcher Stoff ist hier das Genprodukt?\n3. Eine andere Pflanze liest das gleiche Gen schon mittags ab. Was erwartest du kurz danach, wenn sonst alles gleich ist? Begründe."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0263fb84-33b1-52a3-a47e-dad56be7c9bc",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.4,
+    "learner": 5.1
+   }
+  },
+  {
+   "index": 75,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Danke, jetzt sehe ich den Unterschied zum Bohnenbeispiel. Hier meine Antworten:\n\n1. Das Gen ist ein Abschnitt auf dem Chromosom mit der Bauanleitung für ein Enzym. Abends wird das Gen in den Blütenzellen abgelesen, und nach dieser Anleitung entsteht das Enzym. Das Enzym wandelt den geruchlosen Stoff, der ja schon da ist, in den Duftstoff um. Der Duftstoff ist das Merkmal, das man riecht.\n\n2. Das Genprodukt ist das Enzym, also ein Eiweiß. Der Duftstoff ist nicht das Genprodukt, er entsteht erst durch die Arbeit des Enzyms. Der geruchlose Stoff ist es auch nicht, denn der ist auch tagsüber da.\n\n3. Wenn die andere Pflanze das Gen schon mittags abliest, erwarte ich, dass sie kurz danach schon Enzym hat und dadurch auch Duft bildet, also mittags statt abends. Begründung: Der geruchlose Ausgangsstoff ist tagsüber vorhanden, und das Enzym fehlt nur, weil das Gen nicht abgelesen wird. Sobald es abgelesen wird, entsteht das Enzym und damit der Duft. Das Gen selbst ist dabei bei beiden Pflanzen gleich, nur der Zeitpunkt des Ablesens ist anders.",
+   "coach": [
+    "Das hast du sauber gelöst, und in deiner Einschätzung nach ist dieses Lernziel gemeistert. Ich habe es gespeichert.\n\n- **Gen auf dem Chromosom:** Du hast das Gen als Abschnitt mit der Bauanleitung für ein Enzym beschrieben.\n- **Genprodukt und Merkmal:** Du hast das Enzym als Genprodukt vom Duftstoff getrennt. Den Duftstoff hast du als das Merkmal benannt, das man riecht. Den geruchlosen Ausgangsstoff hast du richtig ausgeschlossen, weil er auch tagsüber da ist.\n- **Transfer:** Bei der Pflanze, die das Gen mittags abliest, hast du richtig geschlossen, dass sie schon mittags duftet. Das Enzym fehlt nur, solange das Gen nicht abgelesen wird. Das Gen selbst ist bei beiden Pflanzen gleich.\n\nAls Nächstes käme „Grundbegriffe der Gentechnik“. Dort geht es um Gentest, Gentherapie und DNA-Klonierung, zum Beispiel darum, wie Bakterien Insulin herstellen können. Passt es für dich, damit weiterzumachen, oder möchtest du vorher noch bei diesem Thema bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "0263fb84-33b1-52a3-a47e-dad56be7c9bc",
+      "expectedStateVersion": 36
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "0263fb84-33b1-52a3-a47e-dad56be7c9bc",
+      "savedMastery": 1,
+      "stateVersion": 37,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1b7f08a1-33df-5779-af66-430c91d699b7",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1b7f08a1-33df-5779-af66-430c91d699b7",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.6,
+    "learner": 4.6
+   }
+  },
+  {
+   "index": 76,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Grundbegriffe der Gentechnik\n\nZum Einstieg eine Frage: Das Hormon Insulin ist ein Eiweiß und hilft, den Blutzucker zu regeln. Wie können Bakterien menschliches Insulin herstellen? Was vermutest du?\n\nHier die Grundidee:\n\n- Eine Bakterienzelle liest Bauanleitungen nach fast denselben Regeln wie eine menschliche Zelle. Sie kann also auch eine fremde Anleitung nutzen, wenn diese in einer für sie lesbaren Form vorliegt.\n- Fachleute fügen die Anleitung in ein **Plasmid** ein, einen kleinen DNA-Ring. Das Plasmid ist der **Vektor**, also der Träger der Anleitung.\n- Kopieren die Bakterien das Plasmid, entstehen viele gleiche Kopien des eingefügten Abschnitts. Das heißt **DNA-Klonierung**. Das ist aber noch kein Insulin, sondern erst die Anleitung dafür. Das Eiweiß entsteht erst beim Ablesen und Zusammenbauen.\n- Bei einer **Gentherapie** bringt ein Vektor ein funktionsfähiges Gen in bestimmte Körperzellen. Diese Zellen können dann ein fehlendes Eiweiß bilden.\n- Ein **Gentest** hat eine andere Aufgabe. Er zeigt, welche Fassung eines Gens in einer DNA-Probe vorliegt. Ob die Zelle die Anleitung nutzt, verrät er allein nicht.\n\nJetzt bist du dran, mit der Aufgabe **„Welche Karte passt?“**:\n\nIn einem erfundenen Lernspiel fehlt bestimmten Körperzellen ein Eiweiß. Ihre Anleitung dafür ist unvollständig. Du hast folgende Karten:\n\n| Karte | Wirkung im Spiel |\n| --- | --- |\n| Lupe | vergleicht die Anleitung mit einer vollständigen Fassung |\n| Ring | liefert in Bakterien viele Kopien der vollständigen Anleitung |\n| Fähre | bringt eine vollständige, lesbare Anleitung in die Körperzellen |\n\n1. Ordne den Karten Gentest, Gentherapie und DNA-Klonierung zu.\n2. Wie funktionieren Ring und Fähre als Träger?\n3. Erkläre, mit welcher Karte die Körperzellen das Eiweiß selbst bilden könnten und warum die anderen Karten allein nicht reichen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "1b7f08a1-33df-5779-af66-430c91d699b7",
+      "expectedStateVersion": 37
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1b7f08a1-33df-5779-af66-430c91d699b7",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.4,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 77,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Antworten zu „Welche Karte passt?“:\n\n1. Die Lupe ist der Gentest, denn sie vergleicht die Anleitung mit einer vollständigen Fassung. Der Ring ist die DNA-Klonierung, denn er liefert in Bakterien viele Kopien der Anleitung. Die Fähre ist die Gentherapie, denn sie bringt eine vollständige Anleitung in die Körperzellen.\n\n2. Beide Karten sind Vektoren, also Träger der Anleitung. Der Ring entspricht einem Plasmid, einem kleinen DNA-Ring. Die vollständige Anleitung wird in ihn eingefügt, und die Bakterien kopieren ihn, sodass viele gleiche Kopien entstehen. Die Fähre bringt die vollständige, lesbare Anleitung in die Körperzellen hinein. Dort kann sie genutzt werden.\n\n3. Mit der Fähre (Gentherapie) könnten die Körperzellen das Eiweiß selbst bilden. Die Zellen bekommen dann eine vollständige Anleitung, lesen sie ab und bauen das Eiweiß zusammen. Die Lupe reicht allein nicht, weil sie nur zeigt, dass die Anleitung unvollständig ist. Sie ändert nichts an den Zellen. Der Ring reicht allein nicht, weil er nur viele Kopien der Anleitung in Bakterien liefert. Das ist noch kein Eiweiß in den Körperzellen, sondern nur die Anleitung dafür, und sie ist dabei nicht in den Körperzellen.",
+   "coach": [
+    "Auch dieses Lernziel ist in meiner Einschätzung gemeistert, und ich habe es gespeichert.\n\n- **Zuordnung:** Du hast Lupe, Ring und Fähre richtig den Methoden Gentest, DNA-Klonierung und Gentherapie zugeordnet.\n- **Träger:** Du hast den Ring als Plasmid beschrieben, in das die vollständige Anleitung eingefügt wird und das die Bakterien kopieren. Die Fähre hast du als Vektor gesehen, der die lesbare Anleitung in die Körperzellen bringt.\n- **Begründung:** Du hast erklärt, warum nur die Gentherapie die Körperzellen das Eiweiß selbst bilden lässt. Der Gentest vergleicht nur, und die Klonierung liefert Kopien der Anleitung in Bakterien, aber nicht in den Körperzellen.\n\nAls Nächstes folgt „Ein Haus aus Sandkörnern“. Das ist eine **Prüfung** mit mehreren Teilen. Du bearbeitest sie allein und gibst sie einmal komplett ab. Währenddessen gebe ich keine Hinweise.\n\nIst es für dich in Ordnung, damit weiterzumachen? Oder möchtest du vorher noch bei der Gentechnik bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "1b7f08a1-33df-5779-af66-430c91d699b7",
+      "expectedStateVersion": 37
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "1b7f08a1-33df-5779-af66-430c91d699b7",
+      "savedMastery": 1,
+      "stateVersion": 38,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e7bcf519-dfba-5c20-b000-87cd440fc014",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e7bcf519-dfba-5c20-b000-87cd440fc014",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.4,
+    "learner": 5.3
+   }
+  },
+  {
+   "index": 78,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Ein Haus aus Sandkörnern\n\nDas ist eine Prüfung mit **12 Punkten** insgesamt. Bearbeite alle Teile allein und gib sie einmal komplett ab. Bis dahin kann ich nichts prüfen, bestätigen oder dir Hinweise geben. Wenn du nur einen Teil schickst, bestätige ich nur den Eingang und frage, ob noch mehr kommt. Antworten kannst du schreiben oder sprechen.\n\n---\n\n**Aufgabe**\n\nEine erfundene Tierart lebt im Bach. Die Tiere kleben Sandkörner zu einer Wohnröhre zusammen. Dazu geben sie eine Flüssigkeit ab. Darin macht das Enzym E aus dem Stoff S einen festen Kleber. Im Modell gelingt das nur, wenn beide in ausreichender Menge vorhanden sind.\n\n**A · Die Röhre zerfällt.**\n\nEin Modell aus dem Museum zeigt ein langes beschriftetes Band, das um Spulen gewickelt und zu einem Paket gefaltet ist. Zwei Spulen berühren sich. Auf der einen beginnt die Anleitung für E, auf der anderen endet sie. Das Band verläuft dazwischen in einer weiten Schlaufe.\n\nBeschreibe, welche Teile du als DNA, Gen für E und Chromosom markieren würdest und wo die Erbinformation steckt. Gehört die Schlaufe zum Gen? Begründe.\n\nBei einem Tier hält die Röhre nicht. In seiner Flüssigkeit fehlt entweder wirksames E oder S ganz. Der andere Bestandteil reicht aus. Das Labor mischt gleiche Portionen der Flüssigkeit mit gleich viel Sand. Alle Proben erhalten die gleiche Menge Wasser. Die Tabelle zeigt, ob dieses Wasser zusätzlich E oder S enthält. Hier sind die Beispieldaten:\n\n| Zugabe | nur Wasser | E in Wasser | S in Wasser |\n| --- | --- | --- | --- |\n| Sandkörner | lose | fest verbunden | lose |\n\nWas fehlt? Begründe mit den Zugaben und dem Vergleich mit Wasser. Erkläre dabei den Weg von der Bauanleitung bis zum Halt der Röhre.\n\nEine Werkstatt hat S und möchte nasse Fliesen mit dem Kleber verzieren. Hefen sind einzellige Pilze. Im Modell können geeignete Hefezellen E nach einer passenden Anleitung bilden. Sie geben das wirksame Enzym in die Flüssigkeit um sie herum ab. Skizziere in Worten einen gentechnischen Weg von der Anleitung bis zum Kleber auf der Fliese. Wie lässt sich dabei die Hefe vom fertigen Belag fernhalten?\n\n**B · Eine Abkürzung?**\n\nEin Händler bietet getrocknete Flüssigkeit der Tiere an. Beim Trocknen kann E seine Wirkung verlieren. Ein Gentest findet darin die vollständige Bauanleitung für E. „Die Anleitung ist noch da“, sagt der Händler. „Das beweist, dass mein Pulver mit Wasser und genügend S klebt.“\n\nPrüfe seinen Schluss. Was belegt der Test tatsächlich? Beschreibe einen Test mit und ohne Pulver. Halte die übrigen Bedingungen gleich und nenne das Ergebnis, das für die Klebewirkung des Pulvers sprechen würde.\n\n---\n\nSchick mir deine vollständige Abgabe, wenn du fertig bist. Wenn du nicht weiterkommst, kannst du auch abgeben, was du hast. Das wird dann so bewertet, wie es ist."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e7bcf519-dfba-5c20-b000-87cd440fc014",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.3,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 79,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Abgabe: Ein Haus aus Sandkörnern**\n\n**A · Die Röhre zerfällt**\n\n*Modell:*\n- Das ganze lange beschriftete Band ist die **DNA**. Die Erbinformation steckt in der Abfolge der Zeichen auf dem Band, nicht in den Spulen.\n- Das **Gen für E** ist der Abschnitt vom Anfang der Anleitung auf der einen Spule bis zu ihrem Ende auf der anderen Spule.\n- Das **Chromosom** ist das ganze gewickelte und zu einem Paket gefaltete Band.\n- Die **Schlaufe gehört zum Gen**. Die Anleitung läuft dort zwischen Anfang und Ende durchgehend weiter. Dass sich die Spulen räumlich berühren, liegt nur an der Faltung. Es ändert nichts daran, dass der Abschnitt dazwischen zur Anleitung gehört.\n\n*Was fehlt?*\n- Nur Wasser: Die Sandkörner bleiben lose. Das Wasser allein klebt also nicht, es ist die Vergleichsprobe.\n- Mit E in Wasser: Die Sandkörner sind fest verbunden. Das zugegebene E macht den Mangel wett. Es fehlt also **wirksames E**.\n- Mit S in Wasser: Die Sandkörner bleiben lose, genauso wie bei nur Wasser. S war also schon genug da.\n\n*Weg von der Anleitung zum Halt:*\n1. Das Gen für E wird in den Zellen abgelesen.\n2. Nach dieser Anleitung entsteht das Enzym E, ein Eiweiß. Das ist das Genprodukt.\n3. E macht in der Flüssigkeit aus S den festen Kleber.\n4. Der Kleber verbindet die Sandkörner, und die Röhre hält.\n\nBeim Tier mit dem Problem fehlt wirksames E. Das kann daran liegen, dass das Gen verändert ist oder nicht abgelesen wird. Dann entsteht kein Kleber und die Röhre zerfällt.\n\n*Gentechnischer Weg zur Fliese:*\n1. Die vollständige Anleitung für E (das Gen) wird aus der DNA der Tiere herausgeholt.\n2. Sie wird in ein Plasmid eingefügt. Das Plasmid ist der Vektor, der die Anleitung trägt.\n3. Das Plasmid wird in Hefezellen gebracht. Die Hefen vermehren sich, und mit ihnen die Anleitung (Klonierung).\n4. Die Hefen lesen das Gen ab und bilden E. Sie geben das wirksame Enzym in die Flüssigkeit um sich herum ab.\n5. Die Flüssigkeit mit E wird mit S gemischt und auf die nasse Fliese aufgetragen. Dort entsteht der Kleber.\n\n*Hefe vom Belag fernhalten:* Die Hefen geben E nach außen ab. Ich trenne sie deshalb vorher von der Flüssigkeit ab, zum Beispiel durch Filtern oder Absetzenlassen. Auf die Fliese kommt nur die zellfreie Flüssigkeit mit E. Die Hefezellen bleiben im Filter zurück.\n\n**B · Eine Abkürzung?**\n\n*Prüfung des Schlusses:* Der Händler schließt falsch. Der Gentest zeigt nur, dass die vollständige Bauanleitung (die Fassung des Gens) im Pulver vorhanden ist. Er zeigt nicht, dass noch wirksames E da ist. E ist ein Eiweiß und kann beim Trocknen seine Wirkung verlieren, während die DNA erhalten bleibt. Der Test belegt also nur die Anleitung, nicht die Klebewirkung.\n\n*Test mit und ohne Pulver:*\n- Ansatz 1: gleiche Menge Sand, gleiche Menge Wasser, genügend S und eine abgemessene Portion Pulver.\n- Ansatz 2 (Vergleich): genau dasselbe, aber ohne Pulver.\n- Alle übrigen Bedingungen sind gleich, also Sandmenge, Wassermenge, S-Menge und Wartezeit. Nur das Pulver unterscheidet sich. Ich würde den Test mehrmals wiederholen.\n- Als zusätzliche Kontrolle könnte man einen dritten Ansatz mit frischer Flüssigkeit der Tiere nehmen, um zu sehen, dass der Aufbau überhaupt klebt.\n\n*Ergebnis, das für die Klebewirkung spricht:* Mit Pulver sind die Sandkörner fest verbunden, ohne Pulver bleiben sie lose. Dann ist im Pulver noch wirksames E. Bleiben auch die Körner mit Pulver lose, hat E seine Wirkung verloren, obwohl der Gentest die Anleitung findet.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung bestanden, mit **12 von 12 Punkten**. Das Ergebnis ist gespeichert, und in meiner Einschätzung ist dieses Lernziel gemeistert.\n\n**Auswertung nach Teilen**\n\n- **A1, Modell (3/3):** Du hast das Band als DNA und das Gen für E als Abschnitt darauf eingeordnet. Das ganze gefaltete Paket ist das Chromosom, und die Erbinformation steckt in der Zeichenfolge. Die Schlaufe gehört zum Gen. Dass sich die Spulen berühren, liegt nur an der Faltung. Das hast du gut begründet.\n- **A2, Was fehlt? (3/3):** Nur die Probe mit E klebt, also fehlt wirksames E. Dass S reicht, hast du aus der Probe mit S abgeleitet. Mit der Vergleichsprobe hast du ausgeschlossen, dass Wasser allein wirkt. Den Weg vom Gen über Ablesen und Enzym E bis zum Kleber hast du vollständig beschrieben.\n- **A3, Hefe und Fliese (3/3):** Du hast das Gen in ein Plasmid eingefügt und in Hefezellen gebracht. Die Hefen bilden E und geben es in die Flüssigkeit ab. Auf der Fliese entsteht der Kleber aus S. Die Hefezellen hast du vorher durch Filtern entfernt. Das entspricht der Musterlösung. Ein Hinweis zur Vertiefung: In der Musterlösung steht eine für Hefe lesbare Fassung des Gens. Das hast du nicht erwähnt, es hat aber keine Punkte gekostet.\n- **B, Der Händler (3/3):** Du hast erkannt, dass der Gentest nur die Anleitung nachweist und nicht, ob E noch wirkt. Beim Trocknen kann das Eiweiß seine Wirkung verlieren, während die DNA erhalten bleibt. Dein Test mit und ohne Pulver hält die übrigen Bedingungen gleich. Das Ergebnis, das für das Pulver spräche, hast du richtig benannt.\n\nAls Nächstes käme „DNA-Replikation modellhaft erklären“. Dabei geht es darum, wie die Zelle vor der Teilung ihre DNA verdoppelt. Passt es für dich, damit weiterzumachen, oder möchtest du vorher noch bei der Prüfung bleiben und Fragen zu einzelnen Punkten stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "e7bcf519-dfba-5c20-b000-87cd440fc014",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e7bcf519-dfba-5c20-b000-87cd440fc014",
+      "expectedStateVersion": 38,
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e7bcf519-dfba-5c20-b000-87cd440fc014",
+      "savedMastery": 1,
+      "stateVersion": 39,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e70d8a85-2dea-5165-919b-200fee9f4db4",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e70d8a85-2dea-5165-919b-200fee9f4db4",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.4,
+    "learner": 20.4
+   }
+  }
+ ]
+}

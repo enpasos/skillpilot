@@ -1,0 +1,826 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "f4c54596-20b2-56ca-a905-7b406643d7c1",
+ "label": "transcription-and-translation-in-eukaryotes",
+ "title": "Transkription und Translation bei Eukaryoten",
+ "taskId": "89c79841-f619-5051-9ef5-53e1cbb5fe3a",
+ "contentSha256": "sha256:1c7d544a9aae41940cc142e160f441549cdb90dec660b794f33e13545604b6f3",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendBuild": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:5af96a18dcb57ac55e07f0549e9e24704a9230e07648b2bf3ee5e9e2f1c9a21e"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q1-gk",
+  "focus": "Halbjahr Q1",
+  "blocks": 8,
+  "sequence": [
+   "how-cells-copy-their-dna",
+   "transcription-and-translation-in-eukaryotes",
+   "how-gene-mutations-change-traits",
+   "gene-activity-in-specialised-cells",
+   "inheritance-patterns-and-genetic-tests",
+   "which-values-matter-in-genetic-testing",
+   "deciding-whether-to-take-a-genetic-test",
+   "genetic-counselling-about-gene-therapy"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 79,
+  "conversations": 16,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/biologie-q1-gk/autopilot/walk-autopilot-transcript-79.json",
+   "finalSha256": "sha256:d3648a33d2ad6707f592d667c69e3c8131ca83a644790d621386740238e3e5a6",
+   "sha256": "sha256:d41dd4c7e5a739d45300fcbce48e2983863f8f5102d85e98e2273b6e6eecbef9",
+   "bytes": 297649,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 15,
+  "restoredOpenings": [
+   "2d451684-6e53-565e-a987-f362da919d2c"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 9,
+   "firstGoalId": "475eebb4-4eb0-524f-b1ec-4a672bf856d2",
+   "chosenBy": "backend",
+   "startedInTurn": 8
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "475eebb4-4eb0-524f-b1ec-4a672bf856d2",
+     "completed": true,
+     "turn": 10,
+     "conversation": 3,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "e349d8c4-2ba3-5360-bd44-13457e5c0aa3",
+     "completed": true,
+     "turn": 13,
+     "conversation": 4,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "1ec4e3c2-f302-5246-b531-f2cebc3efb1d",
+     "completed": true,
+     "turn": 15,
+     "conversation": 4,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 11,
+   "conversation": 3,
+   "stoppedAtGoalId": "e349d8c4-2ba3-5360-bd44-13457e5c0aa3",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 4,
+   "turn": 12,
+   "newLearningSession": true,
+   "resumedAtGoalId": "e349d8c4-2ba3-5360-bd44-13457e5c0aa3",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "89c79841-f619-5051-9ef5-53e1cbb5fe3a",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:22d6e55a2a8f8302a04b6bcb6ac4b1e4f46b4e64f61d0ef3453a2a00da32b9b7",
+    "rubricRevision": "sha256:32f5dca6f72e1701e1a9033cab732b4521ae1445bdbb69f2e86778b86ca84c2d",
+    "fingerprint": "sha256:9e4fb72a79152fbbc1886cabe55623766ae62cc32626f8094b60efce9663d992",
+    "passedAt": "2026-12-25T08:28:13.641365Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 16,
+   "taskCoverage": 1,
+   "handedInTurn": 17,
+   "evaluatedInTurn": 17,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 17,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 17,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:22d6e55a2a8f8302a04b6bcb6ac4b1e4f46b4e64f61d0ef3453a2a00da32b9b7",
+    "rubricRevision": "sha256:32f5dca6f72e1701e1a9033cab732b4521ae1445bdbb69f2e86778b86ca84c2d",
+    "fingerprint": "sha256:9e4fb72a79152fbbc1886cabe55623766ae62cc32626f8094b60efce9663d992",
+    "passedAt": "2026-12-25T08:28:13.641365Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "18b3540e-4379-5d13-b3ec-dc7fe21c5e6a",
+   "toTitle": "Proteinaufgaben und Genwirkketten für Merkmale erklären",
+   "to": {
+    "block": "how-gene-mutations-change-traits",
+    "unitId": "46d249e2-65db-5b72-ae71-d935484fd79c"
+   },
+   "turn": 17,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 8,
+   "goalId": "475eebb4-4eb0-524f-b1ec-4a672bf856d2",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 10,
+   "goalId": "e349d8c4-2ba3-5360-bd44-13457e5c0aa3",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 13,
+   "goalId": "1ec4e3c2-f302-5246-b531-f2cebc3efb1d",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 15,
+   "goalId": "89c79841-f619-5051-9ef5-53e1cbb5fe3a",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 17,
+   "goalId": "18b3540e-4379-5d13-b3ec-dc7fe21c5e6a",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 3,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T08:25:53.109Z",
+   "endedAt": "2026-12-25T08:26:23.202Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 4,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T08:26:23.894Z",
+   "endedAt": "2026-12-25T08:28:20.905Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "475eebb4-4eb0-524f-b1ec-4a672bf856d2": "Proteinbiosynthese erklären",
+  "e349d8c4-2ba3-5360-bd44-13457e5c0aa3": "Genetischen Code in beide Richtungen anwenden",
+  "1ec4e3c2-f302-5246-b531-f2cebc3efb1d": "Proteinbiosynthese und Lebensbedeutung erklären",
+  "89c79841-f619-5051-9ef5-53e1cbb5fe3a": "Ein Riss im Schneckenhaus",
+  "18b3540e-4379-5d13-b3ec-dc7fe21c5e6a": "Proteinaufgaben und Genwirkketten für Merkmale erklären",
+  "be32c1b7-61dc-5966-aa07-6b9f21562fc4": "Was fehlt im Trickfilm?",
+  "440854be-7f06-5678-91cb-ba8dcab56959": "Stammbäume analysieren",
+  "946ce2e7-c30d-5670-839d-003b0619c284": "Transkriptionsfaktoren bei Eukaryoten erklären"
+ },
+ "cost": {
+  "coachUsd": 0.6939,
+  "learnerUsd": 0.2211,
+  "totalUsd": 0.915
+ },
+ "startedAt": "2026-12-25T08:25:53.109Z",
+ "finishedAt": "2026-12-25T08:28:20.905Z",
+ "transcript": [
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A1 Modell des Ausschnitts**\n\nRechenweg: Die Stränge sind antiparallel, also läuft unten von links nach rechts 3'→5'. Ich paare Base für Base: A-T, G-C.\n- Obere linke Hälfte: 5'-GAT CCA-3'. Der untere Partner links ist 3'-CTA GGT-5' (G-C, A-T, T-A, C-G, C-G, A-T).\n- Untere rechte Hälfte: 3'-CTA TGC-5'. Der obere Partner rechts ist 5'-GAT ACG-3' (C-G, T-A, A-T, T-A, G-C, C-G).\n\nDer ganze Ausschnitt sieht so aus:\n- oben: 5'-GATCCA GATACG-3'\n- unten: 3'-CTAGGT CTATGC-5'\n\nDie Probe stimmt: Beide Seiten lesen sich gegenläufig und jede Base hat ihren Partner.\n\nBau: Jedes Nukleotid besteht aus Desoxyribose, einem Phosphat und einer Base. Die Base hängt am C1' des Zuckers. Innerhalb eines Strangs verbinden Phosphodiesterbindungen das 3'-C des einen Zuckers über das Phosphat mit dem 5'-C des nächsten Zuckers. So entsteht das Zucker-Phosphat-Rückgrat. Zwischen den Strängen liegen Wasserstoffbrücken, bei A-T zwei und bei G-C drei. Die Information steckt in der Basenfolge. Weil die Paarung komplementär ist, trägt jeder Strang die Information des anderen mit. Deshalb kann ich die verdeckten Stellen aus der sichtbaren Gegenseite zurückgewinnen.\n\n**A2 Kurzer Strang 5'-AGC GGA-3'**\n\n- DNA im Zellkern: Doppelstrang, Zucker Desoxyribose, Basen A, T, G, C.\n- RNA: meist Einzelstrang, Zucker Ribose (mit OH an C2'), Basen A, U, G, C.\n\nDie Buchstaben allein verraten nichts, denn die Folge enthält weder T noch U. Sie passt also zu DNA und zu RNA. Die Zeichnerin sollte den Zucker (Ribose oder Desoxyribose) beschriften, etwa durch das 2'-OH, oder ein T oder U in der Folge zeigen. Bei einem kurzen Strang an einer Vorlage könnte es ein Primer sein, also RNA. Das ist aber nur eine Vermutung und folgt nicht aus den Buchstaben.\n\n**A3 Gabel und Stücke**\n\n- Die obere Vorlage läuft links nach rechts 5'→3'. Die neuen Stücke sind antiparallel dazu. Die Markierung links bedeutet das wachsende Ende, also das 3'-Ende. Die Stücke werden demnach von rechts nach links gebaut (5' rechts, 3' links).\n- Die Polymerase baut nur 5'→3', und diese Stücke wachsen von der Gabel weg. Es sind also Okazaki-Fragmente, die Gabel läuft folglich nach rechts.\n- Oben entsteht damit der Folgestrang aus Stücken. Unten entsteht der Leitstrang. Er läuft 5'→3' von links nach rechts, also in Öffnungsrichtung, und wird fortlaufend gebaut.\n- Die Helicase öffnet die Doppelhelix nach rechts und legt immer neue Vorlage frei. Die Primase setzt auf der Folgestrangvorlage immer wieder einen neuen Primer. Die Polymerase braucht ein freies 3'-Ende und kann erst dort anbauen. Am Leitstrang genügt ein Primer, am Folgestrang braucht jedes Stück einen eigenen.\n- Das jüngste Stück liegt am nächsten an der Gabel, also ganz rechts. Sein Startpunkt (Primer, 5'-Ende) liegt an seiner rechten Seite.\n\n**B Die letzte Szene**\n\n- Richtig ist: Alle Basen sind da, die Information kann also schon vollständig sein. Es fehlt nur eine Phosphodiesterbindung im Rückgrat, also ein Nick.\n- Falsch ist: Die Ligase verbindet nicht zwei neue Stränge miteinander. Sie schließt den Nick innerhalb eines neuen Strangs. Sie verknüpft das 3'-OH des einen Fragments mit dem 5'-Phosphat des nächsten.\n- Die RNA-Primer wurden vorher entfernt und durch DNA ersetzt, das übernimmt eine DNA-Polymerase. Dann fehlt keine Base mehr und nur der Nick bleibt.\n- Auch das Ende stimmt nicht. Die Replikation ist semikonservativ. Der rote alte Strang paart mit einem neuen Strang, der blaue alte Strang paart mit dem anderen neuen Strang. Es entstehen zwei Doppelhelices, jeweils Rot und neu sowie Blau und neu. Rot und Blau liegen nicht wieder zusammen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung „Was fehlt im Trickfilm?“ mit **12 von 12 Punkten** bestanden. Das Ergebnis ist gespeichert.\n\n**Bewertung nach Teilaufgaben**\n\n- **A1 (3/3):** Du hast die verdeckten Stellen über die Basenpaarung richtig ergänzt. Dein Ergebnis oben 5'-GATCCA GATACG-3' und unten 3'-CTAGGT CTATGC-5' stimmt mit der Musterlösung überein. Die Information steckt in der Basenfolge, nicht im gleichförmigen Rückgrat. Auch die Wasserstoffbrücken (2 bei A–T, 3 bei G–C) hast du benannt.\n- **A2 (3/3):** Du hast DNA und RNA nach Strangbau, Zucker und Basen verglichen. Du hast den Zucker (Ribose oder Desoxyribose) als eindeutiges Merkmal gewählt. Du hast auch erkannt, dass weder T noch U im Ausschnitt vorkommen. Deshalb verraten die Buchstaben allein nichts.\n- **A3 (3/3):** Du hast die Richtung richtig abgeleitet. Die 3'-Enden liegen links, die Gabel läuft nach rechts, oben entsteht der Folgestrang und unten der Leitstrang. Die Rollen von Helicase, Primase und Polymerase hast du schlüssig erklärt. Der Startpunkt des jüngsten Stücks liegt rechts.\n- **B (3/3):** Du hast richtig bestätigt, dass die Basenfolge schon vollständig sein kann. Die Ligase schließt den Nick innerhalb eines neuen Strangs, nachdem die Primer durch DNA ersetzt wurden. Rot und Blau liegen am Ende nicht zusammen, sondern jeweils mit einem neuen Strang.\n\nDu hast die Prüfung ohne Hilfe gelöst. Ich sehe keinen Punkt, den du noch nachholen müsstest.\n\nAls Nächstes folgt „Proteinbiosynthese erklären“. Dabei geht es um den Weg von der DNA über prä-mRNA und mRNA bis zum Polypeptid, also um Transkription und Translation. Passt es für dich weiterzumachen, oder möchtest du vorher noch Fragen zur Prüfung stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "be32c1b7-61dc-5966-aa07-6b9f21562fc4"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "be32c1b7-61dc-5966-aa07-6b9f21562fc4",
+      "expectedStateVersion": 12,
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "be32c1b7-61dc-5966-aa07-6b9f21562fc4",
+      "savedMastery": 1,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "475eebb4-4eb0-524f-b1ec-4a672bf856d2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "475eebb4-4eb0-524f-b1ec-4a672bf856d2",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.1,
+    "learner": 23.4
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 3,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Proteinbiosynthese erklären\n\nWillkommen zurück! Wir machen mit der Proteinbiosynthese weiter. Ich kann nicht sehen, was du in früheren Sitzungen schon gelöst hast. Deshalb frage ich kurz: Hast du zu diesem Ziel schon etwas bearbeitet, zum Beispiel Transkription, Spleißen oder Translation?\n\n**Der Einstieg**\n\nWenn du Brot lange kaust, schmeckt es süßlich. Das liegt an der Amylase im Speichel, einem Protein, das Stärke zerlegt. Die Drüsenzelle stellt es außerhalb des Zellkerns her, obwohl das Gen im Kern bleibt. Wie kommt die Information hinaus?\n\nKurz erklärt: Im Kern wird das Gen **transkribiert**. Die RNA-Polymerase liest den Matrizenstrang von 3′ nach 5′ und baut eine komplementäre RNA von 5′ nach 3′. Dabei steht in der RNA U statt T. Die erste Abschrift (prä-mRNA) wird im Kern **gespleißt**. Die Introns werden herausgeschnitten und die Exons verbunden. Die reife mRNA geht durch eine Kernpore ins Zellplasma. Dort liest das Ribosom sie in Dreiergruppen von 5′ nach 3′. Bei der **Translation** entsteht so die Aminosäurekette. Die DNA bleibt dabei im Kern.\n\n**Deine Aufgabe: „Eine Abschrift in zwei Räumen“**\n\nIn einer erfundenen Algenzelle lautet ein Ausschnitt des Matrizenstrangs:\n\n3′-TAC AAA [Intron] CGA-5′\n\nDie Translation beginnt bei der ersten Dreiergruppe der zugehörigen mRNA. Für die mRNA gilt:\n\n| Dreiergruppe | Bedeutung |\n| --- | --- |\n| 5′-AUG-3′ | Start mit Methionin |\n| 5′-UUU-3′ | Phenylalanin |\n| 5′-GCU-3′ | Alanin |\n\n1. Stell den Weg von der DNA über die erste Abschrift und die reife mRNA bis zum Kettenanfang als Tabelle oder in Worten dar. Ordne jedem Schritt seinen Ort zu.\n2. Im Modell kann diese reife mRNA die Kernporen nicht passieren. Im Zellplasma gibt es noch keine Abschrift des Gens. Bis zu welcher Stufe kommt die Zelle dann bei diesem Gen? Begründe.\n\nVersuch es zuerst allein. Wenn du unsicher bist, sag Bescheid, dann erkläre ich dir gern etwas genauer."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "475eebb4-4eb0-524f-b1ec-4a672bf856d2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "440854be-7f06-5678-91cb-ba8dcab56959"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "475eebb4-4eb0-524f-b1ec-4a672bf856d2",
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "475eebb4-4eb0-524f-b1ec-4a672bf856d2",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.9
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Zu deiner Frage: Transkription und Translation kenne ich grob aus dem Unterricht, Spleißen habe ich noch nicht richtig geübt.\n\n**1. Der Weg**\n\nDie mRNA ist komplementär zum Matrizenstrang, mit U statt T. Aus 3′-TAC AAA [Intron] CGA-5′ wird 5′-AUG UUU [Intron-RNA] GCU-3′.\n\n| Schritt | Ort | Ergebnis |\n| --- | --- | --- |\n| Transkription | Zellkern | prä-mRNA: 5′-AUG UUU [Intron] GCU-3′ |\n| Spleißen | Zellkern | Intron raus, reife mRNA: 5′-AUG UUU GCU-3′ |\n| Export durch die Kernpore | Kernhülle | reife mRNA gelangt ins Zellplasma |\n| Translation | Ribosom im Zellplasma | Met-Phe-Ala |\n\nDie Dreiergruppen sind AUG = Methionin, UUU = Phenylalanin und GCU = Alanin. Der Kettenanfang ist also Met-Phe-Ala. Prüfung: Ich habe jede Dreiergruppe mit dem Matrizenstrang verglichen (TAC→AUG, AAA→UUU, CGA→GCU), das passt.\n\n**2. mRNA kommt nicht durch die Kernporen**\n\nDie Zelle schafft bei diesem Gen die Transkription und das Spleißen. Beides läuft im Kern ab, und dort liegt dann die reife mRNA. Sie kommt aber nicht ins Zellplasma. Die Translation findet an den Ribosomen im Plasma statt, und dort gibt es keine mRNA von diesem Gen. Es entsteht also keine Aminosäurekette und damit auch kein Protein, hier keine Amylase. Die Zelle kommt nur bis zur reifen mRNA im Kern. Die DNA allein kann nicht ins Plasma, deshalb ersetzt sie die mRNA dort nicht.",
+   "coach": [
+    "Das war sauber gelöst, und ich habe das Ziel **Proteinbiosynthese erklären** als gemeistert gespeichert.\n\n- **Weg der Information:** Du hast die komplementäre prä-mRNA aus der Matrize gebildet (TAC→AUG, AAA→UUU, CGA→GCU) und die Orte richtig zugeordnet. Transkription und Spleißen laufen im Kern, der Export geht durch die Kernpore, und die Translation findet am Ribosom im Zellplasma statt. Der Kettenanfang Met‑Phe‑Ala stimmt.\n- **Spleißen:** Du hast das Intron korrekt entfernt, obwohl du das bisher kaum geübt hattest.\n- **Begründung bei blockierter Kernpore:** Du hast erkannt, dass die Zelle bis zur reifen mRNA im Kern kommt. Ohne mRNA im Zellplasma gibt es keine Translation und damit kein Protein. Außerdem hast du richtig angemerkt, dass die DNA die mRNA dort nicht ersetzen kann.\n\nMöchtest du mit dem nächsten Thema weitermachen, **„Genetischen Code in beide Richtungen anwenden“**? Oder hast du vorher noch Fragen zur Proteinbiosynthese?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "475eebb4-4eb0-524f-b1ec-4a672bf856d2",
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "475eebb4-4eb0-524f-b1ec-4a672bf856d2",
+      "savedMastery": 1,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e349d8c4-2ba3-5360-bd44-13457e5c0aa3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e349d8c4-2ba3-5360-bd44-13457e5c0aa3",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8,
+    "learner": 8.6
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 3,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, danke für die gute Arbeit heute! Dein Fortschritt ist gespeichert. Wenn du weitermachen möchtest, starte einfach wieder über „Lernen starten“ auf skillpilot.com. Bis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e349d8c4-2ba3-5360-bd44-13457e5c0aa3",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.5
+   }
+  },
+  {
+   "index": 12,
+   "conversation": 4,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Genetischen Code in beide Richtungen anwenden\n\nKein Lernplan eingerichtet. Einen Lernplan richtest du auf skillpilot.com unter „Kurse planen“ ein.\n\nStell dir vor, im Labor liegen zu demselben Anfang einer Proteinkette (Met–Glu) zwei verschiedene DNA-Folgen auf dem Tisch: 5'-ATG GAA-3' und 5'-ATG GAG-3'. Hat sich jemand verschrieben? Nein, beide können stimmen. Der Grund ist, dass man den genetischen Code in zwei Richtungen anwenden kann und dass die Richtungen nicht gleich eindeutig sind.\n\n**Kurz erklärt:**\n- **Codierender Strang → mRNA:** Der codierende Strang stimmt mit der mRNA überein, nur steht U statt T. Beide laufen in 5'→3'-Richtung.\n- **Matrize gegeben:** Prüfe zuerst die Richtung. Lies die Matrize von 3' nach 5' und ergänze dann die RNA-Basen. Aus 5'-TTC CAT-3' wird 3'-TAC CTT-5' und daraus 5'-AUG GAA-3'.\n- **Codesonne:** Sie gilt für die mRNA. Lies das Codon von 5' nach 3': erste Base innen, zweite in der Mitte, dritte außen.\n- **Rückwärts:** Met hat nur 5'-AUG-3'. Glu hat 5'-GAA-3' oder 5'-GAG-3'. Aus einer Aminosäurekette lässt sich deshalb oft nicht eindeutig auf die DNA schließen.\n\n**Deine Aufgabe: „Das Etikett am Kettenende“**\n\nAuf einer Modellkarte steht das Ende eines übersetzten Bereichs mit anschließendem Stoppsignal. Der codierende DNA-Strang lautet 5'-TGT GAC TGA-3'. Das Leseraster stimmt mit den Leerzeichen überein. Cys und Asp stehen für Cystein und Asparaginsäure.\n\n| Innen | Mitte | Außen | Bedeutung |\n| --- | --- | --- | --- |\n| U | G | U, C | Cys |\n| G | A | U, C | Asp |\n| U | G | A | Stopp |\n\n1. Welche mRNA und welches Kettenende gehören auf das Etikett? Begründe, wie du das letzte Codon behandelst.\n2. Eine weitere Karte soll dasselbe Kettenende und dasselbe Stoppsignal ergeben. An beiden Stellen für Aminosäuren soll sich das DNA-Triplett ändern. Rekonstruiere den codierenden Strang und schreib auch seine Matrize mit dem 5'-Ende zuerst auf.\n\nWenn du magst, fang mit deiner ersten Idee an. Frag auch gern nach, falls dir ein Schritt unklar ist."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e349d8c4-2ba3-5360-bd44-13457e5c0aa3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "946ce2e7-c30d-5670-839d-003b0619c284"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "e349d8c4-2ba3-5360-bd44-13457e5c0aa3",
+      "expectedStateVersion": 14,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e349d8c4-2ba3-5360-bd44-13457e5c0aa3",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.3
+   }
+  },
+  {
+   "index": 13,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1.** Der codierende Strang stimmt mit der mRNA überein, nur steht U statt T. Beide laufen 5'→3'.\n- DNA codierend: 5'-TGT GAC TGA-3'\n- mRNA: 5'-UGU GAC UGA-3'\n- UGU: innen U, Mitte G, außen U. Das ist Cys.\n- GAC: innen G, Mitte A, außen C. Das ist Asp.\n- UGA: innen U, Mitte G, außen A. Das ist Stopp.\n\nAuf das Etikett kommt die mRNA 5'-UGU GAC UGA-3' und das Kettenende Cys–Asp. Das letzte Codon UGA ist ein Stoppsignal. Es codiert keine Aminosäure und kommt deshalb nicht in die Kette.\n\n**2.** Der Code ist redundant, also suche ich andere Tripletts für dieselben Aminosäuren:\n- Cys: UGU oder UGC. Ich nehme UGC. Das gehört zum DNA-Triplett TGC statt TGT.\n- Asp: GAU oder GAC. Ich nehme GAU. Das gehört zum DNA-Triplett GAT statt GAC.\n- Stopp: bleibt UGA, also TGA.\n\nCodierender Strang: 5'-TGC GAT TGA-3'\n\nDie Matrize ist komplementär und antiparallel. Erst komplementär: 3'-ACG CTA ACT-5'. Dann mit dem 5'-Ende zuerst geschrieben, also umgedreht:\n\nMatrize: 5'-TCA ATC GCA-3'\n\nProbe: Ich lese die Matrize von 3' nach 5', also ACG CTA ACT. Daraus ergibt sich die mRNA 5'-UGC GAU UGA-3'. Das ist Cys, Asp, Stopp, wie verlangt.",
+   "coach": [
+    "Sauber gelöst, und alles stimmt.\n\n- **Teil 1:** Du hast den codierenden Strang richtig in die gleichgerichtete mRNA 5'-UGU GAC UGA-3' übertragen. Mit der Codesonne hast du Cys–Asp bestimmt. Du hast außerdem erkannt, dass UGA ein Stoppsignal ist und keine Aminosäure in die Kette kommt.\n- **Teil 2:** Du hast die Redundanz des Codes genutzt (TGC statt TGT, GAT statt GAC, Stopp bleibt TGA). Die Matrize hast du komplementär und antiparallel richtig aufgeschrieben: 5'-TCA ATC GCA-3'. Deine Rückprobe über die Leserichtung 3'→5' zeigt, dass du die Richtung wirklich beherrschst.\n\nNach meiner Einschätzung hast du das Lernziel „Genetischen Code in beide Richtungen anwenden“ gemeistert, und es ist gespeichert.\n\nAls Nächstes steht „Proteinbiosynthese und Lebensbedeutung erklären“ an. Dort geht es um tRNA, Anticodon und darum, warum Proteine für Lebewesen so wichtig sind. Passt es dir, damit weiterzumachen, oder möchtest du vorher noch etwas zum genetischen Code besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e349d8c4-2ba3-5360-bd44-13457e5c0aa3",
+      "expectedStateVersion": 14,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e349d8c4-2ba3-5360-bd44-13457e5c0aa3",
+      "savedMastery": 1,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1ec4e3c2-f302-5246-b531-f2cebc3efb1d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1ec4e3c2-f302-5246-b531-f2cebc3efb1d",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.9,
+    "learner": 9
+   }
+  },
+  {
+   "index": 14,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Proteinbiosynthese und Lebensbedeutung erklären\n\nEine Spinne zieht einen neuen Faden. In ihren Spinndrüsen entstehen lange Proteinketten. Wie kommt beim Bau einer solchen Kette immer wieder die passende Aminosäure an die Reihe?\n\n**Der Weg vom Gen zur Kette (Proteinbiosynthese):**\n- **Transkription:** Bei der Spinne entsteht die mRNA im Zellkern. Sie gelangt durch eine Kernpore ins Zellplasma. Bakterien haben keinen Zellkern. Bei ihnen kann ein Ribosom schon mit der Translation beginnen, während die RNA noch entsteht.\n- **tRNA:** Diese kleinen RNA-Moleküle transportieren Aminosäuren. Ein Enzym belädt jede tRNA mit der zu ihr passenden Aminosäure. An einer anderen Stelle trägt die tRNA drei Basen, das Anticodon.\n- **Translation am Ribosom:** Nehmen wir die mRNA 5'-GGU UUC UAA-3'. Zum Codon 5'-GGU-3' (Glycin) passt im einfachen Modell das Anticodon 3'-CCA-5'. Die Basen paaren sich gegenläufig. Das Ribosom überträgt die wachsende Kette auf das Glycin, dabei entsteht eine Peptidbindung. Dann rückt es um ein Codon in Richtung des 3'-Endes weiter. Als Nächstes kommt Phenylalanin an die Reihe.\n- **Stopp:** Bei 5'-UAA-3' kommt keine Aminosäure mehr hinzu. Ein Protein löst die Freigabe der Kette aus.\n- **Wichtig:** Nur die Aminosäure bleibt in der Kette. Die freie tRNA kann erneut beladen werden.\n\n**Wozu das Ganze?** Die Ketten falten sich und lagern sich oft zusammen. So entstehen zugfeste Fäden, Enzyme, Transportproteine in der Zellmembran und Antikörper für die Abwehr.\n\n**Deine Aufgabe: „Die vertauschte Ladung“**\n\nIn einem erfundenen Modell bildet eine Wurzelzelle ein Protein, das Stoffe durch ihre Membran transportiert. Nur mit diesem Protein kann sie einen bestimmten Mineralstoff aufnehmen. An einer entscheidenden Stelle muss Valin sitzen. Mit Serin an dieser Stelle funktioniert der Transport nicht.\n\nAm Ribosom liegt an dieser Stelle das mRNA-Codon 5'-GUC-3'. Es steht für Valin. Eine tRNA trägt das Anticodon 3'-CAG-5', ist im Modell aber mit Serin beladen. Das Ribosom nimmt diese tRNA an.\n\n1. Erkläre, warum die Basen passen und welche Aminosäure über eine Peptidbindung eingebaut wird. Was geschieht mit der tRNA danach?\n2. Was folgt für die Aufnahme, wenn das bei jeder neuen Kette geschieht und alle alten Transportproteine abgebaut sind? Begründe, weshalb eine richtige mRNA allein die Aufnahme nicht sichert.\n\nFang gern mit deiner ersten Idee an. Frag nach, wenn dir ein Schritt unklar ist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "1ec4e3c2-f302-5246-b531-f2cebc3efb1d",
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1ec4e3c2-f302-5246-b531-f2cebc3efb1d",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 15,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1.** Ich lese das Codon 5'-GUC-3' und das Anticodon 3'-CAG-5' gegenläufig gegeneinander:\n- G (Codon) paart mit C (Anticodon).\n- U paart mit A.\n- C paart mit G.\n\nAlle drei Paare passen, also bindet die tRNA am Codon. Das Ribosom prüft nur diese Basenpaarung. Es prüft nicht, welche Aminosäure die tRNA trägt. Deshalb wird Serin eingebaut, obwohl das Codon für Valin steht. Das Ribosom überträgt die wachsende Kette per Peptidbindung auf das Serin. Danach rückt es ein Codon weiter. Die tRNA löst sich ab, trägt nun keine Aminosäure mehr und kann neu beladen werden. Im Modell wäre das wieder die falsche Beladung, wenn der Fehler an der Beladung liegt.\n\n**2.** Wenn das bei jeder neuen Kette passiert und alle alten Transportproteine abgebaut sind, sitzt in jedem Transportprotein an der entscheidenden Stelle Serin statt Valin. Dann funktioniert der Transport nicht mehr. Die Wurzelzelle kann den Mineralstoff nicht mehr aufnehmen, und es entsteht ein Mangel. Die mRNA ist in diesem Fall richtig, aber das hilft nicht. Welche Aminosäure am Ende in der Kette sitzt, entscheidet die Beladung der tRNA, denn das Ribosom prüft nur die Codon-Anticodon-Paarung. Die richtige mRNA sichert die Aufnahme also nicht allein. Die tRNA muss auch mit der zu ihrem Anticodon passenden Aminosäure beladen sein. Die Aminosäurefolge bestimmt die Faltung und damit die Funktion des Proteins.",
+   "coach": [
+    "Das hast du gut gelöst.\n\n- **Basenpaarung:** Du hast Codon 5'-GUC-3' und Anticodon 3'-CAG-5' gegenläufig gelesen und G–C, U–A, C–G richtig zugeordnet.\n- **Einbau:** Du hast erkannt, dass das Ribosom nur die Paarung prüft. Deshalb wird Serin über eine Peptidbindung eingebaut, obwohl das Codon für Valin steht.\n- **tRNA:** Sie löst sich ab und kann neu beladen werden.\n- **Folgen:** Du hast richtig geschlossen, dass die Aufnahme ausfällt, obwohl die mRNA korrekt ist. Die Beladung der tRNA bestimmt, welche Aminosäure sitzt. Die Aminosäurefolge bestimmt Faltung und Funktion.\n\nNach meiner Einschätzung hast du das Lernziel „Proteinbiosynthese und Lebensbedeutung erklären“ gemeistert, und es ist gespeichert.\n\nAls Nächstes steht eine **Prüfung** an: „Ein Riss im Schneckenhaus“. Sie läuft wie eine schriftliche Klausur. Du bekommst alle Teile auf einmal, arbeitest allein und gibst einmal ab. Währenddessen gibt es keine Hinweise. Dabei geht es um Transkription, Reifung der mRNA, Translation und die Frage, welche DNA-Folgen möglich sind. Passt es dir, damit weiterzumachen, oder möchtest du vorher noch etwas zur Proteinbiosynthese besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "1ec4e3c2-f302-5246-b531-f2cebc3efb1d",
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "1ec4e3c2-f302-5246-b531-f2cebc3efb1d",
+      "savedMastery": 1,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "89c79841-f619-5051-9ef5-53e1cbb5fe3a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "89c79841-f619-5051-9ef5-53e1cbb5fe3a",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.1,
+    "learner": 8.3
+   }
+  },
+  {
+   "index": 16,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Ein Riss im Schneckenhaus\n\nDas ist eine Prüfung, sie läuft wie eine schriftliche Klausur. Du arbeitest allein an allen Teilen und gibst einmal ab. Vorher gibt es keine Hinweise und keine Rückmeldung zu einzelnen Teilen. Wenn du nur einen Teil schickst, bestätige ich nur den Eingang und frage, ob noch etwas folgt. Wenn du nicht weiterkommst, kannst du abgeben, was du hast. Es wird dann so bewertet, wie es ist. Du kannst die Prüfung auch ohne Wertung verlassen. Höchstpunktzahl: 12.\n\n---\n\nBei einer erfundenen Meeresschnecke reparieren Zellen am Schalenrand kleine Risse. Sie geben das Protein P ab. Auf dem Netz aus P lagert sich Kalk ab. Abgegebenes P wird vor Ort ins Netz eingebaut. Ein Riss kann nur zuwachsen, wenn sich dort ein eigenes Netz aus frisch abgegebenem P bildet.\n\n**A · Die Bauanleitung für P**\n\nDie Tabelle zeigt einen durchgehenden Ausschnitt des Matrizenstrangs. Beide Folgen sind von links nach rechts eingetragen. Die Endangaben markieren die Richtung der jeweiligen Teilfolge. Der Ausschnitt enthält die Vorlage für den Kettenanfang ab dem Startcodon.\n\n| Links | Dazwischen | Rechts |\n| --- | --- | --- |\n| 5'-GTA CTG-3' | Intron, Folge ausgelassen | 5'-AGG CAT-3' |\n\n- Zeig in Worten, wie die Information von dieser DNA zum Ribosom gelangt. Wo läuft jeder Schritt ab?\n- Schreib die erste Abschrift mit einem Platzhalter für das Intron und die reife mRNA für den Ausschnitt auf.\n- Gib an, in welcher Richtung die Zelle den Matrizenstrang liest.\n- Nenne auch die Veränderungen an den Enden der Abschrift.\n- Leite mit dem Tabellenausschnitt der Codesonne den Kettenanfang ab.\n- Zeig am Codon gleich nach dem Start, wie die passende tRNA die Reihenfolge der Aminosäuren mitbestimmt und wie die Kette wächst. Gib das genau komplementäre Anticodon mit Richtung an.\n- Weiter hinten in der Kette liegt das Stück Asn–His–Trp–Pro–His. Der zugehörige Abschnitt des codierenden DNA-Strangs enthält kein Intron. In ihm kommt C genau fünfmal vor. Welche codierenden DNA-Folgen sind möglich? Zeig mit dem Code, dass du alle erfasst hast. Du kannst Varianten zusammenfassen. Zeig auch eine Folge, die allein wegen der C-Zahl ausscheidet.\n\nDie Tabelle zeigt einen Ausschnitt der Codesonne. Die Kürzel stehen für Aminosäuren. Lies die mRNA von 5' nach 3'.\n\n| Innen | Mitte | Außen | Bedeutung |\n| --- | --- | --- | --- |\n| A | U | G | Met, Start |\n| A | A | U, C | Asn |\n| C | A | U, C | His |\n| C | A | A, G | Gln |\n| C | C | U, C, A, G | Pro |\n| U | A | U, C | Tyr |\n| U | G | G | Trp |\n\n**B · Die Reparatur**\n\nIm Modell kommt nur die Transkription des Gens für P zum Erliegen. Zu diesem Zeitpunkt sind noch viele reife Abschriften vorhanden. Die Zellen bauen sie nach und nach ab. Es gibt keinen Vorrat an fertigem P.\n\nEine Schülerin meint: „Anfangs könnte der Riss noch kleiner werden. Wenn die Schnecke mit der Nahrung weiter alle Aminosäuren bekommt, kann sie auch später jeden neuen Riss schließen.“\n\nPrüfe beide Vorhersagen. Erkläre dazu, was bei der Herstellung von P mit der Zeit anders wird und welche Folgen das für die Schale hat.\n\n---\n\nDu kannst schriftlich antworten, und gern auch in mehreren Nachrichten. Schreib am Ende, dass das deine vollständige Abgabe ist."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "89c79841-f619-5051-9ef5-53e1cbb5fe3a",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.8,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 17,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil A**\n\n**Weg der Information:**\n- Im Zellkern liest die RNA-Polymerase den Matrizenstrang ab und bildet die erste Abschrift (Transkription).\n- Ebenfalls im Zellkern wird das Intron herausgeschnitten und die Exons werden verbunden (Spleißen). Am 5'-Ende kommt eine Kappe dazu, am 3'-Ende ein Poly-A-Schwanz.\n- Die reife mRNA gelangt durch eine Kernpore ins Zellplasma.\n- Dort liest ein Ribosom sie ab (Translation). Weil P abgegeben wird, geschieht das vermutlich am rauen ER.\n\n**Leserichtung:** Die Zelle liest den Matrizenstrang von 3' nach 5'. Die RNA wächst dabei von 5' nach 3'. Die Matrize ist 5'-GTA CTG … AGG CAT-3'. Das Gen beginnt deshalb rechts, denn das 3'-Ende der Matrize liefert das 5'-Ende der RNA.\n\n**Abschrift:** Ich bilde die Abschrift komplementär und antiparallel.\n- Rechtes Stück: AGG CAT wird zu 5'-AUG CCU-3'.\n- Linkes Stück: GTA CTG wird zu 5'-CAG UAC-3'.\n- Erste Abschrift: 5'-AUG CCU [Intron] CAG UAC-3'\n- Reife mRNA: 5'-AUG CCU CAG UAC-3' (mit 5'-Kappe und Poly-A-Schwanz)\n\n**Kettenanfang:** AUG ist Met (Start), CCU ist Pro, CAG ist Gln, UAC ist Tyr. Der Kettenanfang lautet also Met–Pro–Gln–Tyr.\n\n**tRNA am Codon nach dem Start:**\n- Das Codon ist 5'-CCU-3' (Pro). Das genau komplementäre Anticodon ist 3'-GGA-5'.\n- Nur die tRNA, die mit Prolin beladen ist und dieses Anticodon trägt, paart sich mit dem Codon. So bestimmt sie die Reihenfolge der Aminosäuren mit.\n- Die Met-tRNA sitzt am Start-Codon, die Pro-tRNA kommt am nächsten Codon dazu.\n- Das Ribosom überträgt Met auf Pro und knüpft eine Peptidbindung.\n- Dann rückt es um ein Codon Richtung 3'-Ende weiter. Die tRNA ohne Aminosäure löst sich ab.\n\n**Stück Asn–His–Trp–Pro–His:**\n- Codons im codierenden Strang: Asn = AAT oder AAC, His = CAT oder CAC, Trp = TGG, Pro = CCN (N = A, C, G oder T), His = CAT oder CAC.\n- C-Zahl: Asn hat 0 oder 1 C, His hat 1 oder 2, Trp hat 0, Pro hat 2 (CCA, CCG, CCT) oder 3 (CCC), das zweite His hat 1 oder 2.\n- Das Minimum ist 0+1+0+2+1 = 4 C. Für genau 5 C muss deshalb genau eine Stelle ein zusätzliches C liefern.\n\nMögliche Folgen:\n1. AAC CAT TGG CCN CAT mit N = A, G oder T (3 Folgen)\n2. AAT CAC TGG CCN CAT mit N = A, G oder T (3 Folgen)\n3. AAT CAT TGG CCC CAT (1 Folge)\n4. AAT CAT TGG CCN CAC mit N = A, G oder T (3 Folgen)\n\nDas sind 10 Folgen. Von den 2·2·4·2 = 32 möglichen Folgen passen nur diese 10.\n\nAusgeschieden wegen der C-Zahl:\n- AAT CAT TGG CCA CAT hat nur 4 C.\n- AAC CAC TGG CCC CAC hat 1+2+3+2 = 8 C.\n\n**Teil B**\n\n- **Anfangs:** Die Schülerin hat recht, dass der Riss anfangs noch kleiner werden kann. Die Transkription ist zwar gestoppt, aber es gibt noch reife mRNA. Sie wird weiter translatiert, also wird noch frisches P gebildet und ins Netz eingebaut.\n- **Mit der Zeit:** Die Zellen bauen die mRNA nach und nach ab. Es entstehen weniger neue Ketten und irgendwann gar keine mehr. Es gibt auch keinen Vorrat an fertigem P. Das Netz kann sich nicht mehr bilden, der Kalk lagert sich nicht ab und der Riss wächst nicht mehr zu. Die Reparatur wird also erst langsamer und hört dann auf.\n- **Zweite Vorhersage:** Sie ist falsch. Aminosäuren aus der Nahrung sind nur das Baumaterial. Die Reihenfolge, also die Information, kommt von der mRNA. Ohne Transkription gibt es keine neue mRNA und damit kein neues P, egal wie viele Aminosäuren da sind.\n- **Folge für die Schale:** Neue Risse bleiben offen, die Schale bleibt an diesen Stellen schwach, und die Schnecke ist schlechter geschützt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 12 von 12 Punkten. Bestanden.** Nach meiner Einschätzung ist das Lernziel „Ein Riss im Schneckenhaus“ gemeistert und gespeichert.\n\n**A · Weg der Information (3 von 3):**\n- Du hast die Leserichtung der Matrize richtig bestimmt (3'→5', Start rechts) und beide Abschriftstücke korrekt gebildet: 5'-AUG CCU [Intron] CAG UAC-3'.\n- Spleißen, die Kappe am 5'-Ende, der Poly-A-Schwanz am 3'-Ende und der Weg durch die Kernpore ins Zellplasma stimmen.\n\n**A · Kettenanfang und tRNA (3 von 3):**\n- Du hast Met–Pro–Gln–Tyr richtig mit der Codesonne abgeleitet.\n- Das Anticodon 3'-GGA-5' zu 5'-CCU-3' ist richtig. Auch Peptidbindung, Weiterrücken des Ribosoms und Ablösen der tRNA hast du korrekt beschrieben.\n\n**A · Rückwärtsfrage (3 von 3):**\n- Du bist systematisch vorgegangen. Mindestens 4 C ergeben sich aus den festen Positionen, und das fünfte C kann an genau vier Stellen stehen (3 + 3 + 1 + 3 = 10 Folgen).\n- Mit AAT CAT TGG CCA CAT (nur 4 C) und AAC CAC TGG CCC CAC (8 C) hast du zwei Folgen genannt, die wegen der C-Zahl ausscheiden. Gefordert war eine.\n\n**B · Reparatur (3 von 3):**\n- Du hast richtig erkannt, dass der Riss anfangs noch kleiner werden kann, solange reife mRNA übrig ist.\n- Mit dem Abbau der letzten mRNA fehlt die Vorlage. Aminosäuren aus der Nahrung liefern nur Bausteine, nicht die Reihenfolge. Deshalb kann später kein neues Netz mehr entstehen.\n\nZur Musterlösung: Dein Weg ist gleichwertig. Die Musterlösung nennt als Hilfe die gelesene Matrize 3'-TAC GGA-5' und nach dem Intron 3'-GTC ATG-5'. Das entspricht deinem Ergebnis.\n\nAls Nächstes folgt „Proteinaufgaben und Genwirkketten für Merkmale erklären“. Dort geht es darum, was Proteine tun (zum Beispiel als Enzyme oder Transportkanäle) und wie Gene in einer Kette zusammenwirken, bis ein Merkmal entsteht. Passt es dir, damit weiterzumachen, oder möchtest du vorher noch etwas zur Prüfung besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "89c79841-f619-5051-9ef5-53e1cbb5fe3a",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "89c79841-f619-5051-9ef5-53e1cbb5fe3a",
+      "expectedStateVersion": 16,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "89c79841-f619-5051-9ef5-53e1cbb5fe3a",
+      "savedMastery": 1,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "18b3540e-4379-5d13-b3ec-dc7fe21c5e6a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "18b3540e-4379-5d13-b3ec-dc7fe21c5e6a",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 19.8,
+    "learner": 25.3
+   }
+  }
+ ]
+}

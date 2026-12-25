@@ -192,14 +192,14 @@ export const testGoalBookSourceAtlasInputs = (prerequisiteReductionContext?: Ver
   const hasBiologyReductions = prerequisiteReductionContext !== undefined
     && verifiedPrerequisiteReductionSummary(prerequisiteReductionContext)!.affectedGoalIds
       .some(id => id.startsWith('08a43a1b-d97e-522c-9dfa-c950a493364e:'))
-  if (hasBiologyReductions) {
-    assert.throws(() => buildGoalBookSourceAtlasInputs(readGoalBookSourceAtlasInputConfig(biologyConfigPath, root), root),
-      /Stale semantic-kind binding/, 'The real reduced Biology source remains stale without a verified context')
-  }
+  // Every Biology goal with changed prerequisites has a fresh semantic-kind binding since 25 December 2026,
+  // so the atlas holds on the current goals alone. The verified context must not change what it says.
+  assert.deepEqual(checkGoalBookSourceAtlasInputs(biologyConfigPath, root).receipt,
+    checkGoalBookSourceAtlasInputs(biologyConfigPath, root, prerequisiteReductionContext).receipt)
   const biology = checkGoalBookSourceAtlasInputs(biologyConfigPath, root, prerequisiteReductionContext)
-  // The reviewed current universe has four new atoms and two former atoms
-  // converted to clusters. The source atlas must publish the current397 atoms.
-  assert.deepEqual(biology.receipt.counts, { canonicalCurricularAtomicGoals: 397, publishedCurricularAtomicGoals: 397, sourceViews: 24, unresolvedSourceScopeDecisions: 0, omittedGoals: 0 })
+  // The atlas publishes the 397 atoms an official row supports. The 13 atoms the
+  // course added on 25 December 2026 have no such row and stay out.
+  assert.deepEqual(biology.receipt.counts, { canonicalCurricularAtomicGoals: 410, publishedCurricularAtomicGoals: 397, sourceViews: 24, unresolvedSourceScopeDecisions: 0, omittedGoals: 13 })
   const reflectionGoalId = '55036b74-af78-5217-9e43-c5bdc975c958'
   const hbReflectionSourceId = 'hb-biology-seki-bp2006-2022-3-1-koerperleistungen-gesundheit-037-a47d64cd'
   const hbAddictionSourceId = 'hb-biology-seki-bp2006-2022-3-2-sinne-wahrnehmung-051-a74ab90c'
@@ -409,7 +409,8 @@ export const testGoalBookSourceAtlasInputs = (prerequisiteReductionContext?: Ver
   // 32 goals remain omitted and all504 source-scope HOLDs remain.
   // The resonance goal split from the valence-line formulas adds one published goal (23 December 2026).
   // So does telling pure substances from mixtures, split from the separation of mixtures (24 December 2026).
-  assert.deepEqual(chemistry.receipt.counts, { canonicalCurricularAtomicGoals: 457, publishedCurricularAtomicGoals: 425, sourceViews: 48, unresolvedSourceScopeDecisions: 504, omittedGoals: 32 })
+  // The 23 goals on topics several Länder require each have an official row (25 December 2026).
+  assert.deepEqual(chemistry.receipt.counts, { canonicalCurricularAtomicGoals: 480, publishedCurricularAtomicGoals: 448, sourceViews: 48, unresolvedSourceScopeDecisions: 504, omittedGoals: 32 })
   const stEnergyGoalId = '87d8cc68-fe82-5273-9e43-c18b566ecb6c'
   const stMathematicalMethodsSourceId = 'st-chemistry-sekii-process-standard-q-e-mathematical-methods'
   assert.deepEqual(chemistry.receipt.scopes.filter(scope => scope.jurisdiction === 'DE-ST')
@@ -619,8 +620,9 @@ export const testGoalBookSourceAtlasInputs = (prerequisiteReductionContext?: Ver
   assert.ok(chemistry.receipt.scopes.find(s => s.key === 'DE-HE/SekII/LK')!.goalIds.includes(quantitativeGibbsGoalId))
   assert.ok(!chemistry.receipt.scopes.find(s => s.key === 'DE-HE/SekII/GK')!.goalIds.includes(quantitativeGibbsGoalId),
     'The reviewed LK calculation must not widen the HE GK scope')
+  // Two coarse BY rows name the whole petroleum cluster, so its new comparison goal is inherited there (103 -> 104).
   assert.deepEqual(chemistry.receipt.scopes.filter(s => s.jurisdiction === 'DE-BY' || (s.jurisdiction === 'DE-HE' && s.stage === 'SekII')).map(s => [s.key, s.goalIds.length]), [
-    ['DE-BY/SekI/', 103], ['DE-BY/SekII/GK', 119], ['DE-BY/SekII/LK', 150], ['DE-HE/SekII/GK', 150], ['DE-HE/SekII/LK', 178],
+    ['DE-BY/SekI/', 104], ['DE-BY/SekII/GK', 119], ['DE-BY/SekII/LK', 150], ['DE-HE/SekII/GK', 150], ['DE-HE/SekII/LK', 178],
   ], 'Reviewed Chemistry routes must retain their exact BY/HE source scopes')
   assert.deepEqual([...new Set(chemistry.receipt.scopes.flatMap(s => s.witnesses.filter(w => w.profileBasis === 'authored-view').map(() => s.jurisdiction)))].sort(), ['DE-BB', 'DE-BE'])
   // Every grouped witness expands back to the exact original provenance record.

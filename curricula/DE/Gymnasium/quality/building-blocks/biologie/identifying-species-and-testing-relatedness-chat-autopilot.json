@@ -1,0 +1,754 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "c1f6ee7b-2218-54b6-8de2-5b40ed1ef4fe",
+ "label": "identifying-species-and-testing-relatedness",
+ "title": "Arten erkennen und Verwandtschaft prüfen",
+ "taskId": "deeaff6d-7363-5305-9ea9-36d871144aaa",
+ "contentSha256": "sha256:5d1be083fc94e9311b7d256ae86502db574f421841bd0f2f60fc34440b2cc6ff",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "connector: turn 18: the coach mistyped the name of render_skillpilot_goal_visualization; the host refused the call, and the coach repeated it correctly in the same turn",
+  "turn 18: working note in German before render_skillpilot_goal_visualization: \"Der Name war falsch, ich nutze das registrierte Tool.\""
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendBuild": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:d9e2b66c0e6e33e8e32cde2d508fd99f40b5bc5fa61ecf803211f178a0f84e2e"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q2-gk",
+  "focus": "Halbjahr Q2",
+  "blocks": 15,
+  "sequence": [
+   "how-a-gene-pool-changes",
+   "identifying-species-and-testing-relatedness",
+   "inferring-relationships-from-dna",
+   "how-species-shape-each-other-by-selection",
+   "testing-explanations-for-evolution",
+   "when-populations-become-species",
+   "how-one-primate-species-becomes-two",
+   "testing-evolution-with-elephant-data",
+   "costs-and-benefits-of-behaviour",
+   "what-pays-off-in-courtship",
+   "why-cats-roll-in-catnip",
+   "voltage-across-a-resting-neuron-s-membrane",
+   "recording-and-interpreting-nerve-impulses",
+   "fast-and-slow-nerve-fibres",
+   "from-nerve-impulse-to-muscle-movement"
+  ],
+  "leftOpen": [
+   "Homo sapiens systematisch einordnen"
+  ],
+  "status": "complete",
+  "turns": 128,
+  "conversations": 30,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/biologie-q2-gk/autopilot/walk-autopilot-transcript-128.json",
+   "finalSha256": "sha256:52056be757548a6de25998a1ac10882bfc6d8d22ab67a092b516b6ec3e34bbb5",
+   "sha256": "sha256:b824814fae2b0e35ee0ff6f61dd06129cabd2697a129862e6be4d61982455a69",
+   "bytes": 502806,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 45,
+  "restoredOpenings": [
+   "2d451684-6e53-565e-a987-f362da919d2c"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 18,
+   "firstGoalId": "0db20819-ee94-54c6-8ecb-aff8c9b7419e",
+   "chosenBy": "backend",
+   "startedInTurn": 17
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "0db20819-ee94-54c6-8ecb-aff8c9b7419e",
+     "completed": true,
+     "turn": 19,
+     "conversation": 3,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "7008979d-7890-5f7b-ad07-27b8bb597cbe",
+     "completed": true,
+     "turn": 22,
+     "conversation": 4,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 20,
+   "conversation": 3,
+   "stoppedAtGoalId": "7008979d-7890-5f7b-ad07-27b8bb597cbe",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 4,
+   "turn": 21,
+   "newLearningSession": true,
+   "resumedAtGoalId": "7008979d-7890-5f7b-ad07-27b8bb597cbe",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "deeaff6d-7363-5305-9ea9-36d871144aaa",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:e48109c8e97fcd0c7985081ab0ccc06629aee25bfdb562c5e188a5c9c2c5b494",
+    "rubricRevision": "sha256:b7c4c4ade826ff04fd8fe827299015d8331129c165fcd253a3163206df47adde",
+    "fingerprint": "sha256:087fbfca8bef59276b6cf81de0ccc0b1b0a669477d6ebd9c60a9df42553d5739",
+    "passedAt": "2026-12-25T08:29:00.918495Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 23,
+   "taskCoverage": 1,
+   "handedInTurn": 24,
+   "evaluatedInTurn": 24,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 24,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 24,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:e48109c8e97fcd0c7985081ab0ccc06629aee25bfdb562c5e188a5c9c2c5b494",
+    "rubricRevision": "sha256:b7c4c4ade826ff04fd8fe827299015d8331129c165fcd253a3163206df47adde",
+    "fingerprint": "sha256:087fbfca8bef59276b6cf81de0ccc0b1b0a669477d6ebd9c60a9df42553d5739",
+    "passedAt": "2026-12-25T08:29:00.918495Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "4abd762a-3c24-5909-a5d4-c8dfbcfe6275",
+   "toTitle": "Molekulare Phylogenie",
+   "to": {
+    "block": "inferring-relationships-from-dna",
+    "unitId": "f725b460-41f3-5d6b-a9ef-285d6750f3e5"
+   },
+   "turn": 24,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 17,
+   "goalId": "0db20819-ee94-54c6-8ecb-aff8c9b7419e",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 19,
+   "goalId": "7008979d-7890-5f7b-ad07-27b8bb597cbe",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 22,
+   "goalId": "deeaff6d-7363-5305-9ea9-36d871144aaa",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 24,
+   "goalId": "4abd762a-3c24-5909-a5d4-c8dfbcfe6275",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [
+  {
+   "turn": 18,
+   "kind": "workingNote",
+   "language": "de",
+   "beforeTool": "render_skillpilot_goal_visualization",
+   "text": "Der Name war falsch, ich nutze das registrierte Tool."
+  }
+ ],
+ "conversations": [
+  {
+   "number": 3,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T08:27:20.957Z",
+   "endedAt": "2026-12-25T08:27:49.824Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 4,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T08:27:50.521Z",
+   "endedAt": "2026-12-25T08:29:06.792Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "0db20819-ee94-54c6-8ecb-aff8c9b7419e": "Tier- und Pflanzenarten bestimmen",
+  "7008979d-7890-5f7b-ad07-27b8bb597cbe": "Evolutionsbelege bewerten",
+  "deeaff6d-7363-5305-9ea9-36d871144aaa": "Die Fundkarte aus der Lagune",
+  "4abd762a-3c24-5909-a5d4-c8dfbcfe6275": "Molekulare Phylogenie",
+  "ec06005c-b8b1-5180-a1a3-0e10f42bd1e3": "Was geschah in den Tümpeln im Steinbruch?",
+  "6bfcb8da-e337-5395-a50a-848f6a3abf4d": "Selektionsmodi vergleichen"
+ },
+ "cost": {
+  "coachUsd": 0.6243,
+  "learnerUsd": 0.1819,
+  "totalUsd": 0.8062
+ },
+ "startedAt": "2026-12-25T08:27:20.957Z",
+ "finishedAt": "2026-12-25T08:29:06.792Z",
+ "transcript": [
+  {
+   "index": 17,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil A**\n\n**1. Genotypen der Überlebenden**\n- 35 Tiere haben 70 Kopien. R liegt bei 60 %, also 0,6 · 70 = 42 R-Kopien und 28 r-Kopien.\n- 23 Tiere tragen mindestens ein R, also sind 35 − 23 = 12 Tiere rr. Sie haben 24 r-Kopien.\n- Von den 28 r-Kopien bleiben 28 − 24 = 4 für die Rr-Tiere. Jedes Rr-Tier hat genau ein r, also gibt es 4 Rr.\n- Es bleiben 23 − 4 = 19 RR.\n- Ergebnis: 19 RR, 4 Rr, 12 rr.\n- Kontrolle: 19 + 4 + 12 = 35. R-Kopien: 19·2 + 4 = 42. Das passt zu 60 %.\n- Verbunden sind die Tiere durch den gemeinsamen Genpool. Sie paaren sich untereinander, bilden also eine Fortpflanzungsgemeinschaft, und die Allele werden zwischen ihnen neu gemischt.\n\n**2. Deutung mit Zwischenstand**\n- Anfang: R = 30 %.\n- Nach dem Felssturz: R = 60 %.\n- Im neuen Tümpel: 15 Tiere haben 30 Kopien, davon 9 R, also R = 9/30 = 30 %.\n- Der Vergleich von Anfang (30 %) und Ende (30 %) sieht keine Veränderung. Dazwischen lag aber ein Sprung auf 60 % und wieder zurück. Dass der Wert am Ende wieder gleich ist, ist Zufall.\n- Der Felssturz war ein Flaschenhals und die Gründung im neuen Tümpel ein Gründereffekt. Beides ist genetische Drift.\n- Selektion ist es nicht, denn laut Aufgabe entschied jeweils der Zufall, nicht der Genotyp und keine Eigenschaft, die Überleben oder Nachwuchs verbessert. Bei Selektion würde R systematisch in eine Richtung gehen.\n\n**3. Schalendicke**\n- Ich nehme an, dass beide Gruppen je 90 junge Weibchen umfassen.\n- Dick: 72 · 11 = 792 Junge.\n- Dünn: 54 · 17 = 918 Junge.\n- Die dünne Schale hat mehr Nachkommen (918 gegenüber 792), und zwar bei sonst gleichen Bedingungen. Sie wird also durch Selektion begünstigt, obwohl mehr dicke Weibchen die Fortpflanzung erreichen (72 gegenüber 54). Der Vorteil beim Überleben wird durch die geringere Zahl Junge je Weibchen mehr als ausgeglichen.\n- Im gesamten Nachwuchs sind es 792 + 918 = 1710 Junge, also 3420 Kopien.\n- Die Mütter geben 792 Kopien der dicken und 918 der dünnen Variante weiter. Die Väter tragen je 1710/2 = 855 Kopien jeder Variante bei.\n- Dick: 792 + 855 = 1647, das sind 1647/3420 ≈ 48,2 %.\n- Dünn: 918 + 855 = 1773, das sind ≈ 51,8 %.\n- Kontrolle: 1647 + 1773 = 3420.\n- Die dünne Variante ist im Nachwuchs häufiger.\n\n**Teil B**\n\n**4. Anwesenheit der Gäste**\nDie bloße Anwesenheit ist noch kein Genfluss. Genfluss entsteht erst durch Fortpflanzung. Das ist hier der Fall: 13 Junge tragen W, jeweils von einem Gast. Die Gäste haben sich also im Tümpel fortgepflanzt, obwohl sie weitergezogen sind.\n\n**5. Mias Folgerung**\nMia hat nicht recht. Vorher gab es am Genort nur w, also nur ein Allel. Jetzt tragen 13 Junge W (alle Ww). Das neue Allel bleibt im Tümpel, auch wenn alle 18 Gäste weg sind. Die Vielfalt ist von einem Allel auf zwei gestiegen, und es gibt neue Heterozygote. Genetisch ist nicht alles wie vorher. Nur die Zahl der Krebse ist wieder gesunken.\n\n**6. Zeitliche Reichweite**\nDer Befund gilt nur für die untersuchte Generation der Jungen. Ob W in späteren Generationen bleibt, sagen die Daten nicht. Durch Drift (bei wenigen Trägern) oder Selektion könnte W wieder verschwinden oder häufiger werden. Es ist eine Momentaufnahme.\n\n**Teil C**\n\n**7. Entstehung der Kombination**\n- Anfangs gab es nur k. K ist durch Mutation von k entstanden, und zwar auf einem Chromosom mit m. So entstand das Chromosom Km, neben dem schon vorhandenen kM.\n- Später kam es in einem Tier mit Km und kM bei der Meiose zu Crossing-over zwischen den beiden Genorten. Dabei entstand ein Chromosom KM. Rekombination kombiniert also vorhandene Allele neu.\n\n**8. Grenze der heutigen Vielfalt**\nIm Tümpel fehlt M völlig. Ohne M kann auch durch noch so viel Rekombination nie wieder ein Chromosom mit K und M entstehen. Rekombination erzeugt keine neuen Allele, sie mischt nur vorhandene. Die Kombination KM wäre nur durch Mutation (k→M-Allel neu entstehen) oder Zuwanderung (Genfluss) wieder möglich.\n\n**9. Bedingung für die Ausbreitung**\nSelektion: Wenn die Kombination KM den Tieren einen Vorteil bei Überleben oder Fortpflanzung brachte, hatten ihre Träger mehr Nachkommen, und KM breitete sich aus. Auch Drift in einer kleinen Population wäre möglich, dann aber zufällig und ohne Vorteil.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 19,5 von 20 Punkten. Bestanden, die Prüfung ist gespeichert.**\n\n| Teil | Punkte | Begründung |\n| --- | --- | --- |\n| A1 · Genotypen | 4 / 4 | 19 RR, 4 Rr, 12 rr. Du bist von den 42 R-Kopien und den 23 Trägern ausgegangen, hast die Probe gemacht und den gemeinsamen Genpool über die Paarung untereinander erklärt. |\n| A2 · Flaschenhals und Gründung | 4 / 4 | 30 % → 60 % → 30 %. Du hast Drift deutlich von Selektion abgegrenzt und gezeigt, dass der Vergleich von Anfang und Ende die Schwankung dazwischen übersieht. |\n| A3 · Schalendicke | 4 / 4 | 792 gegenüber 918 Junge, väterlicher Gleichstand, dünne Variante bei etwa 51,8 %. Deine Annahme gleich großer Gruppen war richtig. |\n| B · Besuch | 4 / 4 | Du hast Mias Schluss mit den 13 Jungen und beiden Allelen widerlegt und die zeitliche Grenze genannt. |\n| C · Alte Proben | 3,5 / 4 | Mutation zu K, Crossing-over und fehlendes M waren richtig, ebenso die Bedingung für die Ausbreitung. Abzug von 0,5 Punkten: „Mutation (k→M-Allel neu entstehen)\" war ungenau formuliert. Gemeint war, dass ein M-Allel nur durch Mutation oder Zuwanderung neu in den Tümpel kommen kann. |\n\nDie Musterlösung deckt sich mit deinen Wegen. Bei A1 zählt sie die Zweitkopien etwas anders: 42 − 23 = 19 RR. Bei dir kam derselbe Wert über die rr-Tiere heraus.\n\nAls Nächstes steht „Tier- und Pflanzenarten bestimmen\" an. Dabei geht es um Bestimmungsschlüssel und darum, was man mit unvollständigen Beobachtungen sicher sagen kann. Passt es dir, damit weiterzumachen, oder möchtest du vorher etwas zur Prüfung besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "ec06005c-b8b1-5180-a1a3-0e10f42bd1e3",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "ec06005c-b8b1-5180-a1a3-0e10f42bd1e3",
+      "expectedStateVersion": 14,
+      "earnedPoints": 19.5
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "ec06005c-b8b1-5180-a1a3-0e10f42bd1e3",
+      "savedMastery": 1,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0db20819-ee94-54c6-8ecb-aff8c9b7419e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0db20819-ee94-54c6-8ecb-aff8c9b7419e",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.6,
+    "learner": 30.6
+   }
+  },
+  {
+   "index": 18,
+   "conversation": 3,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Der Name war falsch, ich nutze das registrierte Tool.",
+    "Dein aktives Lernziel: Tier- und Pflanzenarten bestimmen\n\nDu kannst schon mit Bestimmungshilfen arbeiten. Hier geht es darum, Arten anhand der passenden Merkmale zu bestimmen und zu erkennen, wann eine Beobachtung nicht reicht.\n\nKurz zur Idee: Ein Bestimmungsschlüssel hilft nur bei den Arten, die in ihm stehen. Beim Eichenzweig mit Eicheln und gelappten Blättern bleiben Stieleiche und Traubeneiche übrig. Dann braucht man ein Merkmal, in dem sie sich unterscheiden, zum Beispiel die Länge des Eichelstiels. Beim roten Käfer mit schwarzen Punkten genügt „schwarze Punkte“ nicht. Dann bleibt die Art offen, bis man weitere Merkmale kennt, etwa die Verteilung der Punkte auf den Flügeldecken. Was man nicht sehen kann, trägt man auch nicht als „fehlt“ ein.\n\n**Aufgabe: Ein Vogel zwischen den Zweigen**\n\nIn einem Park siehst du einen erwachsenen Vogel mit gelbem Bauch, weißen Wangen und blauem Scheitel. So heißt die Oberseite des Kopfes. Am Baum unter ihm gehen von einem langen Blattstiel fünf einzelne Blättchen wie Finger einer Hand aus. Zwischen ihnen reichen die Lücken bis zum Ende des Stiels.\n\nNutze diese Bestimmungshilfe. Für die Beobachtungen kommen nur die genannten Arten infrage.\n\n| Art | Typische Merkmale |\n| --- | --- |\n| Kohlmeise | gelber Bauch, weiße Wangen, schwarzer Scheitel |\n| Blaumeise | gelber Bauch, weiße Wangen, blauer Scheitel |\n| Bergahorn | eine zusammenhängende Blattfläche mit fünf Lappen |\n| Gewöhnliche Rosskastanie | mehrere getrennte Blättchen am Ende eines Blattstiels |\n\n1. Bestimme Vogel und Baum. Nenne jeweils das entscheidende Merkmal.\n2. Warum hilft die Zahl der Blattspitzen allein wenig?\n3. Ein zweiter erwachsener Vogel hat ebenfalls weiße Wangen und einen gelben Bauch. Sein Kopf ist oben verdeckt. Was kannst du angeben und welche Beobachtung fehlt?\n\nSchreib mir gern deine Antworten. Wenn du erst eine Erklärung brauchst, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0db20819-ee94-54c6-8ecb-aff8c9b7419e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "7008979d-7890-5f7b-ad07-27b8bb597cbe"
+       ],
+       "offered": 14
+      }
+     }
+    },
+    {
+     "source": "foreign",
+     "name": "[opaque:255054f0fedbd878]",
+     "input": {
+      "goalId": "0db20819-ee94-54c6-8ecb-aff8c9b7419e",
+      "expectedStateVersion": "15"
+     },
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "0db20819-ee94-54c6-8ecb-aff8c9b7419e",
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0db20819-ee94-54c6-8ecb-aff8c9b7419e",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.1
+   }
+  },
+  {
+   "index": 19,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Der Vogel ist eine Blaumeise. Entscheidend ist der blaue Scheitel, denn gelber Bauch und weiße Wangen passen auch zur Kohlmeise. Der Baum ist eine Gewöhnliche Rosskastanie. Entscheidend ist, dass die fünf Blättchen getrennt sind und die Lücken bis zum Ende des Stiels reichen. Beim Bergahorn wäre es eine zusammenhängende Blattfläche mit fünf Lappen.\n\n2. Die Zahl der Blattspitzen hilft wenig, weil beide Bäume auf den ersten Blick ähnlich viele Spitzen haben können, nämlich fünf Lappen beim Ahorn und fünf Blättchen bei der Kastanie. Es kommt darauf an, ob die Blattfläche zusammenhängt (ein Blatt mit Lappen) oder ob es getrennte Blättchen an einem Stiel sind.\n\n3. Ich kann angeben: gelber Bauch und weiße Wangen, also Kohlmeise oder Blaumeise. Die Art bleibt offen. Es fehlt die Farbe des Scheitels (schwarz oder blau). Ich trage das nicht als „schwarz\" oder „blau\" ein, solange ich es nicht gesehen habe.",
+   "coach": [
+    "Das war sauber gelöst. Nach meiner Einschätzung hast du das Lernziel „Tier- und Pflanzenarten bestimmen“ gemeistert, und es ist gespeichert.\n\n- **Vogel und Baum:** Du hast die Blaumeise am blauen Scheitel erkannt. Gelber Bauch und weiße Wangen passen auch zur Kohlmeise. Die Rosskastanie hast du an den getrennten Blättchen erkannt, deren Lücken bis zum Stielende reichen. Beim Bergahorn wäre die Blattfläche zusammenhängend.\n- **Blattspitzen:** Du hast richtig erklärt, dass die Zahl allein nicht entscheidet. Fünf Spitzen gibt es bei beiden Bäumen, und der Unterschied liegt darin, ob die Blattfläche zusammenhängt oder getrennt ist.\n- **Verdeckter Kopf:** Du hast beide Möglichkeiten genannt und die fehlende Beobachtung benannt, nämlich die Scheitelfarbe. Du hast sie nicht einfach eingetragen, ohne sie gesehen zu haben.\n\nAls Nächstes kommt „Evolutionsbelege bewerten“. Dabei geht es um Fossilien, Homologien und die Endosymbiontentheorie als Belege für Evolution. Möchtest du damit weitermachen, oder bleibst du noch bei diesem Thema und hast Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "0db20819-ee94-54c6-8ecb-aff8c9b7419e",
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "0db20819-ee94-54c6-8ecb-aff8c9b7419e",
+      "savedMastery": 1,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7008979d-7890-5f7b-ad07-27b8bb597cbe",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7008979d-7890-5f7b-ad07-27b8bb597cbe",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.4,
+    "learner": 4.5
+   }
+  },
+  {
+   "index": 20,
+   "conversation": 3,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, danke fürs Lernen heute. Dein Fortschritt bei „Tier- und Pflanzenarten bestimmen“ ist gespeichert. Bis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7008979d-7890-5f7b-ad07-27b8bb597cbe",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.1
+   }
+  },
+  {
+   "index": 21,
+   "conversation": 4,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Evolutionsbelege bewerten\n\nHier geht es darum, Belege für Evolution zu prüfen: Homologien, Fossilfunde und die Herkunft der Mitochondrien.\n\n**Kurz zur Idee:**\n- Die Hand eines Menschen, die Pfote eines Hundes und die Flosse eines Wals folgen demselben Knochenbauplan. Das spricht für einen gemeinsamen Ursprung, also für Homologie. Die Aufgaben der Glieder können sich dabei geändert haben.\n- Für eine *besonders enge* Verwandtschaft eines Paares zählt eine später entstandene Besonderheit, die beide teilen. Teilen auch entferntere Verwandte dieses Merkmal, kann es schon älter sein.\n- Ein Fossil zeigt nur, dass ein Merkmal spätestens zu Lebzeiten des Tiers existierte. Es muss kein direkter Vorfahr sein.\n- Mitochondrien teilen sich, besitzen eigene DNA und ähneln darin bestimmten Bakterien. Das passt zur Endosymbiontentheorie. Sie sind aber trotzdem auf Stoffe aus dem Zellkern angewiesen.\n\n**Aufgabe „Ein Haken am Kiefer“** (erfundene Daten):\nBei den Fischarten Rotmaul und Spitzmaul sitzt am hinteren Ende desselben Kieferknochens ein Haken mit einer feinen Rinne. Beim Breitmaul sitzt ein ähnlich aussehender Haken ohne Rinne an einem anderen Knochen. Auch entfernter verwandte Fische besitzen den Haken mit Rinne an derselben Stelle wie das Rotmaul. Ein Fossil aus einer alten Schicht hat einen Kiefer wie das Rotmaul, aber das hintere Ende des Knochens ist abgebrochen.\n\n1. Welche Haken sind wahrscheinlich homolog? Begründe, ob sie auch für eine besonders enge Verwandtschaft der Träger sprechen.\n2. Kannst du den Fund als Beleg dafür nutzen, dass der Haken mit Rinne damals schon da war? Beschreibe einen Fund, der das klären würde.\n3. In den Muskelzellen heutiger Fische beobachtet ein Team die Teilung von Mitochondrien. Was würde ein Vergleich ihrer DNA mit der von Bakterien zusätzlich zur Frage nach ihrer Herkunft beitragen? Unterscheide dabei Beobachtung und Erklärung.\n\nSchreib gern deine eigenen Ideen auf. Wenn dir ein Teil unklar ist, erkläre ich ihn dir."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7008979d-7890-5f7b-ad07-27b8bb597cbe",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "6bfcb8da-e337-5395-a50a-848f6a3abf4d"
+       ],
+       "offered": 13
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "7008979d-7890-5f7b-ad07-27b8bb597cbe",
+      "expectedStateVersion": 16
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7008979d-7890-5f7b-ad07-27b8bb597cbe",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.5
+   }
+  },
+  {
+   "index": 22,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Zu 1:**\nDie Haken mit Rinne bei Rotmaul und Spitzmaul sind wahrscheinlich homolog. Sie sitzen am selben Knochen, an derselben Stelle, und haben denselben Feinbau (die Rinne). Der Haken des Breitmauls sieht nur ähnlich aus. Er sitzt an einem anderen Knochen und hat keine Rinne, deshalb ist er eher unabhängig entstanden (Analogie) und nicht homolog.\n\nFür eine *besonders enge* Verwandtschaft von Rotmaul und Spitzmaul spricht der Haken mit Rinne trotzdem nicht. Auch entferntere Fische haben ihn an derselben Stelle, er ist also wahrscheinlich älter und wurde nur weitergegeben. Eine enge Verwandtschaft bräuchte ein später entstandenes Merkmal, das nur diese beiden teilen. Der Haken des Breitmauls zeigt gar keine Verwandtschaft, weil er nicht homolog ist.\n\n**Zu 2:**\nNein, als Beleg kann ich das Fossil nicht nutzen. Der Kiefer ähnelt zwar dem des Rotmauls, aber das hintere Ende ist abgebrochen, und genau dort säße der Haken. Ob er da war, weiß man also nicht. Die Ähnlichkeit des restlichen Kiefers sagt darüber nichts.\n\nKlären würde es ein Fossil aus derselben oder einer älteren Schicht, bei dem das hintere Kieferende erhalten ist und dort den Haken mit Rinne am selben Knochen zeigt. Dann hätte das Merkmal spätestens zu dessen Lebzeiten existiert. Ein direkter Vorfahr müsste das Tier aber nicht sein.\n\n**Zu 3:**\n- Beobachtung: Die Mitochondrien teilen sich in den Muskelzellen. Ein DNA-Vergleich würde zeigen, ob ihre DNA den Sequenzen bestimmter Bakterien ähnlicher ist als der DNA aus dem Zellkern. Das wäre ein zusätzlicher Hinweis auf die Herkunft, weil die Teilung allein nur zeigt, dass sie sich selbst vermehren.\n- Erklärung: Die Endosymbiontentheorie sagt, dass Vorfahren der Mitochondrien aufgenommene Bakterien waren. Die DNA-Ähnlichkeit passt dazu, aber sie ist eine Beobachtung und kein Beweis. Dass Mitochondrien trotzdem Stoffe aus dem Zellkern brauchen, passt dazu, dass sie ihre Eigenständigkeit teilweise verloren haben. Wie genau das ablief, ist aber schon eine Deutung.",
+   "coach": [
+    "Sehr gut, das Lernziel „Evolutionsbelege bewerten“ ist in meiner Einschätzung gemeistert und gespeichert.\n\n**Was bei dir gestimmt hat:**\n- **Homologie:** Du hast Lage am selben Knochen und die Rinne als Kriterien genutzt. Den Haken des Breitmauls hast du als bloße Ähnlichkeit (Analogie) eingeordnet.\n- **Grenze der Aussage:** Der Haken kommt auch bei entfernteren Verwandten vor. Deshalb ist er wohl ein älteres Merkmal und kein Hinweis auf besonders enge Verwandtschaft.\n- **Fossil:** Das abgebrochene Ende lässt die Frage offen. Dein Vorschlag eines Fundes mit erhaltenem Kieferende wäre aussagekräftig. Du hast auch bedacht, dass das Tier kein direkter Vorfahr sein muss.\n- **Mitochondrien:** Du hast Beobachtung (Teilung, DNA-Ähnlichkeit) und Deutung (Endosymbiose) sauber getrennt. Außerdem hast du erkannt, dass die Abhängigkeit vom Zellkern zur Theorie passt.\n\nAls Nächstes steht eine Prüfung an: „Die Fundkarte aus der Lagune“. Sie fasst Bestimmen, Stammbaum-Überlegungen, Fossilien und Zellbefunde zusammen.\n\nPasst es für dich, damit weiterzumachen? Oder möchtest du noch bei Fragen zum eben Gelernten bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "7008979d-7890-5f7b-ad07-27b8bb597cbe",
+      "expectedStateVersion": 16,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "7008979d-7890-5f7b-ad07-27b8bb597cbe",
+      "savedMastery": 1,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "deeaff6d-7363-5305-9ea9-36d871144aaa",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "deeaff6d-7363-5305-9ea9-36d871144aaa",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.9,
+    "learner": 12.6
+   }
+  },
+  {
+   "index": 23,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Die Fundkarte aus der Lagune\n\nDas ist eine Prüfung. Du bearbeitest sie allein und gibst sie einmal komplett ab. Vorher kommentiere ich keine Teile und gebe keine Hinweise. Maximal sind **12 Punkte** möglich.\n\n---\n\nIn einer Lagune, einem flachen Gewässer an der Küste, untersucht ein Team Muscheln und Wasserpflanzen. Muscheln sind Tiere mit einer Schale aus zwei Hälften. Die Arten, Funde und Aussagen sind erfunden.\n\n**A · Die Fundkarte.** Auf einer Karte steht nur noch „Muschel am Stängel, Schale außen gerippt, Blätter paarweise auf gleicher Höhe“. Zum Glück gibt es weitere Notizen. Der Schalenrand ist glatt. An jedem Blattansatz ragt eine kleine Spitze aus dem Stängel. Der Schlüssel enthält alle Arten, die hier infrage kommen.\n\n| Muschel | Schale außen | Rand |\n| --- | --- | --- |\n| Sandmuschel | gerippt | glatt |\n| Bogenmuschel | gerippt | gezähnt |\n| Glanzmuschel | glatt | glatt |\n\n| Pflanze | Blätter am Stängel | Spitze am Blattansatz |\n| --- | --- | --- |\n| Bandkraut | paarweise | fehlt |\n| Fadenkraut | einzeln | vorhanden |\n| Sternkraut | paarweise | vorhanden |\n\nWelches Artenpaar gehört auf die Karte? Zeige für Tier und Pflanze, wie du die Angaben kombinierst. Welche Möglichkeiten blieben jeweils ohne die zusätzlichen Notizen?\n\nInnen besitzen alle drei Muschelarten ein Gelenk mit denselben ineinandergreifenden Teilen in gleicher Reihenfolge. Bei Sandmuschel und Glanzmuschel führt ein gebogener Kanal durch denselben Gelenkteil und mündet unter derselben kleinen Leiste. Bei der Bogenmuschel und bei entfernter verwandten Vergleichsarten ist dieser Teil massiv. Das gilt im Modell als der ältere Zustand.\n\nWelche beiden Arten sind nach diesen Befunden vermutlich am nächsten verwandt? Vergleiche den Wert der Rippen und des Kanals als Beleg. Achte auf die Lage der Teile und den älteren Zustand. Erkläre dabei, wie viel das gemeinsame Gelenk allein zur Entscheidung beiträgt.\n\nEine zweite Leiste am Gelenk kommt heute nur bei der Glanzmuschel vor. In einer ungestörten, sicher datierten Schicht liegen fossile Gelenke mit Kanal, aber ohne zweite Leiste. In jüngeren Schichten gibt es auch Gelenke mit Kanal und zweiter Leiste. Alle Gelenke sind vollständig erhalten. Nimm für diese Funde eine gemeinsame Entwicklungslinie an, in der jedes der beiden Merkmale einmal entstand und keines wieder verloren ging.\n\nWelche Reihenfolge der Veränderungen kannst du daraus erschließen? Zeige am älteren Fund, warum die umgekehrte Reihenfolge ausscheidet. Gib auch an, ob der älteste bekannte Fund mit Kanal dessen Entstehungszeit genau festlegt.\n\n**B · Grüne Körper in der Zelle.** In den Zellen einer weiteren Wasserpflanze liegen grüne Körper. In ihnen bildet die Pflanze mithilfe von Licht Zucker. Sie teilen sich und gelangen bei der Teilung der Pflanzenzelle in die neuen Zellen. Das geschieht über viele Generationen ohne Aufnahme neuer Bakterien. Die Körper haben eigene DNA. Viele ihrer DNA-Abschnitte stimmen in besonderen Einzelheiten mit denen einer bestimmten Gruppe von Bakterien überein. Für ihre Teilung brauchen sie auch Stoffe, deren Bauanleitung in der DNA der Pflanzenzelle außerhalb dieser Körper liegt.\n\nEin Schüler meint: „Die Ähnlichkeiten der DNA sprechen für eine Herkunft von Bakterien. Dann sind die grünen Körper wohl gerade erst aufgenommene Bakterien, die in der Zelle auch allein zurechtkommen.“ Prüfe beide Teile seiner Aussage. Welche Erklärung passt besser zu den Befunden über die Generationen hinweg? Nenne den Befund, der gegen die heutige Unabhängigkeit spricht.\n\n---\n\nSchick deine Bearbeitung gern in einer Nachricht ab. Du kannst sie schreiben oder sprechen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "deeaff6d-7363-5305-9ea9-36d871144aaa",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.6,
+    "learner": 2
+   }
+  },
+  {
+   "index": 24,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Abgabe: Die Fundkarte aus der Lagune**\n\n**A · Die Fundkarte**\n\n*Tier:* Auf der Karte steht „Schale außen gerippt“. Das passt zu Sandmuschel und Bogenmuschel. Der Rand ist glatt, die Bogenmuschel hat aber einen gezähnten Rand. Übrig bleibt die **Sandmuschel**. Ohne die Notiz zum Rand wären es Sandmuschel und Bogenmuschel.\n\n*Pflanze:* Die Blätter stehen paarweise, das passt zu Bandkraut und Sternkraut. An jedem Blattansatz ragt eine Spitze heraus. Das Bandkraut hat keine, das Sternkraut hat eine. Übrig bleibt das **Sternkraut**. Ohne die Notiz zur Spitze wären es Bandkraut und Sternkraut.\n\nAuf die Karte gehört also das Paar **Sandmuschel und Sternkraut**.\n\n*Nächste Verwandte:* Ich nehme **Sandmuschel und Glanzmuschel**.\n- **Kanal:** Er sitzt bei beiden im selben Gelenkteil und mündet unter derselben Leiste. Lage und Bau stimmen also überein, das spricht für Homologie. Bei der Bogenmuschel und den entfernteren Vergleichsarten ist der Teil massiv, das ist der ältere Zustand. Der Kanal ist also ein später entstandenes Merkmal, das nur diese beiden teilen. Das ist ein starker Beleg.\n- **Rippen:** Sandmuschel und Bogenmuschel sind gerippt, die Glanzmuschel ist glatt. Über Lage, Feinbau oder Alter der Rippen wissen wir nichts. Sie könnten ein älteres Merkmal sein, das die Glanzmuschel verloren hat, oder unabhängig entstanden sein. Als Beleg ist das schwächer.\n- **Gemeinsames Gelenk:** Alle drei Arten haben dasselbe Gelenk mit denselben Teilen in gleicher Reihenfolge. Das spricht nur dafür, dass es ein altes Merkmal der ganzen Gruppe ist. Zur Entscheidung, welche zwei Arten am nächsten verwandt sind, trägt es nichts bei.\n\n*Reihenfolge der Veränderungen:* Zuerst entstand der Kanal, später die zweite Leiste.\n- **Älterer Fund:** In der ungestörten, sicher datierten Schicht liegen Gelenke mit Kanal, aber ohne zweite Leiste. Ohne Kanal gibt es dort nichts.\n- **Umgekehrte Reihenfolge:** Wäre die zweite Leiste zuerst entstanden, müsste die Linie davor Gelenke mit Leiste, aber ohne Kanal gehabt haben. Dann könnte ein Gelenk mit Kanal ohne Leiste nur durch Verlust der Leiste entstanden sein. Das ist laut Annahme ausgeschlossen. Die umgekehrte Reihenfolge scheidet also aus.\n- **Entstehungszeit des Kanals:** Der älteste Fund mit Kanal legt sie nicht genau fest. Er zeigt nur, dass der Kanal spätestens zu dieser Zeit existierte. Er kann schon früher entstanden sein, weil die Fossilüberlieferung Lücken hat.\n\n**B · Grüne Körper in der Zelle**\n\n*Teil 1 der Aussage („DNA-Ähnlichkeit spricht für Herkunft von Bakterien“):* Das stimmt. Die Übereinstimmung in besonderen Einzelheiten passt zu einer Herkunft von dieser Bakteriengruppe. Es ist eine Beobachtung, die zur Endosymbiontentheorie passt.\n\n*Teil 2 („gerade erst aufgenommen und allein lebensfähig“):* Das stimmt nicht.\n- Die Körper werden über viele Generationen bei der Zellteilung weitergegeben, ohne dass neue Bakterien aufgenommen werden. Das spricht für eine alte, feste Verbindung.\n- Sie haben eigene DNA, brauchen aber Stoffe aus der Zelle. Das spricht gegen heutige Unabhängigkeit.\n\n*Bessere Erklärung:* Die Vorfahren der grünen Körper waren vor langer Zeit aufgenommene Bakterien (Endosymbiose). Sie haben seitdem einen Teil ihrer Eigenständigkeit verloren und sind heute Organellen der Zelle.\n\n*Befund gegen die heutige Unabhängigkeit:* Für ihre Teilung brauchen die Körper Stoffe, deren Bauanleitung in der DNA der Pflanzenzelle außerhalb der Körper liegt. Allein kämen sie also nicht zurecht.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung „Die Fundkarte aus der Lagune“ mit **12 von 12 Punkten** bestanden. Sie ist als gemeistert gespeichert.\n\n| Teil | Punkte | Bewertung |\n| --- | --- | --- |\n| A1 · Bestimmung | 3 von 3 | Sandmuschel und Sternkraut sind richtig. Du hast die Merkmale kombiniert und jeweils genannt, welche Arten ohne die Zusatznotizen übrig blieben. |\n| A2 · Verwandtschaft | 3 von 3 | Der Kanal ist eine gemeinsam geerbte Neuerung von Sandmuschel und Glanzmuschel. Bei den Rippen fehlt ein Vergleich, deshalb ist ihr Ursprung offen. Du hast auch erkannt, dass das Gelenk, das alle drei Arten haben, die Paarwahl nicht entscheidet. |\n| A3 · Reihenfolge | 3 von 3 | Erst entstand der Kanal, dann die zweite Leiste. Du hast gezeigt, dass die umgekehrte Reihenfolge einen Verlust der Leiste verlangen würde, und der ist laut Annahme ausgeschlossen. Außerdem hast du den ältesten Fund als Mindestalter des Kanals eingeordnet. |\n| B · Grüne Körper | 3 von 3 | Du hast beide Teile der Schüleraussage geprüft. Die DNA-Ähnlichkeit stützt die bakterielle Herkunft. Die Weitergabe über viele Generationen und die Abhängigkeit von Stoffen aus der Zell-DNA widersprechen einer gerade erst aufgenommenen, unabhängigen Zelle. |\n\nDie Musterlösung deckt sich mit deinen Überlegungen. Besonders gut war, dass du die Aussagekraft jedes Belegs eingeschätzt hast: Rippen, gemeinsames Gelenk und Fossilalter.\n\nAls Nächstes wäre „Molekulare Phylogenie“ dran. Dabei vergleichst du DNA-Sequenzen und schließt daraus auf Verwandtschaft. Passt das für dich, oder möchtest du vorher noch etwas zur Prüfung besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "deeaff6d-7363-5305-9ea9-36d871144aaa",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "deeaff6d-7363-5305-9ea9-36d871144aaa",
+      "expectedStateVersion": 17,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "deeaff6d-7363-5305-9ea9-36d871144aaa",
+      "savedMastery": 1,
+      "stateVersion": 18,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4abd762a-3c24-5909-a5d4-c8dfbcfe6275",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4abd762a-3c24-5909-a5d4-c8dfbcfe6275",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.2,
+    "learner": 18.7
+   }
+  }
+ ]
+}

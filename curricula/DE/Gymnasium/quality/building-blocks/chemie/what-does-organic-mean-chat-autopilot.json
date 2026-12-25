@@ -1,0 +1,793 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "03b055c3-5d7c-5431-b775-78502f89b492",
+ "label": "what-does-organic-mean",
+ "title": "Was heißt organisch?",
+ "taskId": "945dce34-4492-5c0b-afa7-c7c8fcfa0400",
+ "contentSha256": "sha256:52bb1fcef8185dd32f001c210c364d97dce30f614c563e4b064d2f947f5383fc",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "feedback what-does-organic-mean: 11.5 of 12 points",
+  "connector: turn 0: the coach mistyped the name of render_skillpilot_goal_visualization; the host refused the call, and the coach repeated it correctly in the same turn"
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "8c2dae0751008b30c7038f98bb59de7234f6c836",
+  "backendBuild": "8c2dae0751008b30c7038f98bb59de7234f6c836",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:ffc579f324e62790bea6f1bf405265d082e922d8191ae7376ff05a4d1328d4ee"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-00c56bbe",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "what-does-organic-mean"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 10,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-00c56bbe/autopilot/walk-autopilot-transcript-10.json",
+   "finalSha256": "sha256:e49e29a2844074275bb0dd216162592eeb55dc9de2a6666cb81ae7a7b7969892",
+   "sha256": "sha256:daae2aabbd37897e49f5bd68d7c128b37e85fc449948eb99bc38e57952b393e0",
+   "bytes": 36870,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 22,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "82d1672c-211e-5493-960c-351396dbf24b",
+   "chosenBy": "backend",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "82d1672c-211e-5493-960c-351396dbf24b",
+     "completed": true,
+     "turn": 2,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "42d7360c-4e62-5940-8bcf-2b1f93969910",
+     "completed": true,
+     "turn": 5,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 3,
+   "conversation": 1,
+   "stoppedAtGoalId": "42d7360c-4e62-5940-8bcf-2b1f93969910",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 4,
+   "newLearningSession": true,
+   "resumedAtGoalId": "42d7360c-4e62-5940-8bcf-2b1f93969910",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "945dce34-4492-5c0b-afa7-c7c8fcfa0400",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 11.5,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:2fbeca8b8c7eb8a880f9f57e2a32e970174241cdcbcfa0fcfc737cda6cbf9db0",
+    "rubricRevision": "sha256:708d380f8fcf326468c4bd24154643e80bff092dd41f01fd4552419627ab4d0f",
+    "fingerprint": "sha256:96242a357b07b0a54886a90bd6758cdcace469129d08be2e1ee26cae0526d588",
+    "passedAt": "2026-12-25T10:58:33.538611Z"
+   },
+   "earnedPoints": 11.5,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 6,
+   "taskCoverage": 1,
+   "handedInTurn": 7,
+   "evaluatedInTurn": 7,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 7,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 11.5,
+   "savedInTurn": 7,
+   "receipt": {
+    "earnedPoints": 11.5,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:2fbeca8b8c7eb8a880f9f57e2a32e970174241cdcbcfa0fcfc737cda6cbf9db0",
+    "rubricRevision": "sha256:708d380f8fcf326468c4bd24154643e80bff092dd41f01fd4552419627ab4d0f",
+    "fingerprint": "sha256:96242a357b07b0a54886a90bd6758cdcace469129d08be2e1ee26cae0526d588",
+    "passedAt": "2026-12-25T10:58:33.538611Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "bbe038e9-86ed-5ec6-ab33-316758ddb16d",
+   "toTitle": "Elektronenpaarbindung mit Orbitalüberlappung erklären",
+   "to": {
+    "outside": true
+   },
+   "turn": 9,
+   "by": "coachFocus",
+   "chosenBy": "area by the learner in chat, goal by the backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "82d1672c-211e-5493-960c-351396dbf24b",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 2,
+   "goalId": "42d7360c-4e62-5940-8bcf-2b1f93969910",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 5,
+   "goalId": "945dce34-4492-5c0b-afa7-c7c8fcfa0400",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 9,
+   "goalId": "bbe038e9-86ed-5ec6-ab33-316758ddb16d",
+   "preparedStart": false,
+   "by": "coachFocus"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T10:56:51.663Z",
+   "endedAt": "2026-12-25T10:57:33.455Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-25T10:57:34.154Z",
+   "endedAt": "2026-12-25T10:59:11.327Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "82d1672c-211e-5493-960c-351396dbf24b": "Organische und anorganische Stoffe unterscheiden",
+  "42d7360c-4e62-5940-8bcf-2b1f93969910": "Wöhlers Harnstoffsynthese einordnen",
+  "945dce34-4492-5c0b-afa7-c7c8fcfa0400": "Die Schubladen im Schulmuseum",
+  "bbe038e9-86ed-5ec6-ab33-316758ddb16d": "Elektronenpaarbindung mit Orbitalüberlappung erklären",
+  "e74f5301-70d3-5869-bd3d-79a5763a1718": "Orbitalmodell und Valenzstrichschreibweise anwenden"
+ },
+ "cost": {
+  "coachUsd": 0.601,
+  "learnerUsd": 0.1561,
+  "totalUsd": 0.7571
+ },
+ "startedAt": "2026-12-25T10:56:51.663Z",
+ "finishedAt": "2026-12-25T10:59:11.327Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Organische und anorganische Stoffe unterscheiden\n\nWenn du Apfelschorle einschenkst, steigen Bläschen auf. In der Flüssigkeit steckt Fruchtzucker (C₆H₁₂O₆), in den Bläschen steckt Kohlenstoffdioxid (CO₂). Beide enthalten Kohlenstoff. Sind damit beide organisch?\n\nBevor ich etwas erkläre, würde ich gern wissen, was du schon weißt. Was ist deine erste Idee: Woran würdest du erkennen, ob ein Stoff organisch oder anorganisch ist? Wenn dir das noch neu ist, sag es einfach. Dann erkläre ich es dir mit Beispielen.\n\nWenn du lieber direkt mit einer Aufgabe startest, hier ist eine:\n\n**Aufgabe: Was verrät die Liste der Elemente?**\nIn einem Rätsel über saure Getränke stehen auf zwei Karten nur die Elemente Kohlenstoff, Wasserstoff und Sauerstoff. Eine Karte gehört zur Milchsäure im Joghurtdrink, die andere zur Kohlensäure im Sprudel.\n\nAuf den Rückseiten stehen die Formeln H₂CO₃ und C₃H₆O₃. Im Milchsäuremolekül bilden drei Kohlenstoffatome eine Kette. An dieser Kette sitzen auch Wasserstoffatome.\n\n1. Welche Rückseite gehört zu welchem Getränk?\n2. Ordne die beiden Säuren als organisch oder anorganisch ein und begründe.\n3. Eine dritte Karte zeigt nur „enthält Kohlenstoff und Wasserstoff“. Reicht das für die Einordnung? Zeige an den ersten beiden Karten, welche Information fehlt."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 7,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "82d1672c-211e-5493-960c-351396dbf24b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "foreign",
+     "name": "[opaque:255054f0fedbd878]",
+     "input": {
+      "goalId": "82d1672c-211e-5493-960c-351396dbf24b",
+      "expectedStateVersion": "7"
+     },
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "82d1672c-211e-5493-960c-351396dbf24b",
+      "expectedStateVersion": 7
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "82d1672c-211e-5493-960c-351396dbf24b",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.1
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee: Organische Stoffe haben wohl Kohlenstoff in Ketten und mit Wasserstoff daran, anorganische eher nicht. Nur „enthält Kohlenstoff\" reicht anscheinend nicht, sonst wäre CO₂ auch organisch.\n\n**1. Zuordnung**\n- C₃H₆O₃ gehört zur Milchsäure. Es hat 3 C-Atome, und die bilden eine Kette mit H-Atomen daran.\n- H₂CO₃ gehört zur Kohlensäure. Es hat nur 1 C-Atom, also keine Kette.\n\n**2. Einordnung**\n- Milchsäure ist organisch, weil der Kohlenstoff eine Kette bildet und Wasserstoff direkt an den C-Atomen sitzt.\n- Kohlensäure ist anorganisch. Sie hat nur ein C-Atom, keine C-Kette, und die H-Atome sitzen vermutlich am Sauerstoff, nicht am Kohlenstoff. Sie zählt zu den Kohlenstoffverbindungen wie CO₂, die man trotzdem anorganisch einordnet.\n\n**3. Reicht „enthält Kohlenstoff und Wasserstoff\"?**\nNein. Beide Säuren enthalten C und H, aber nur die Milchsäure ist organisch. Es fehlt die Information, wie die Atome verbunden sind: Gibt es eine C-Kette, und sitzt der Wasserstoff am Kohlenstoff (C–H-Bindungen)? Bei der Milchsäure ist das so, bei der Kohlensäure nicht. Die Elementliste allein reicht also nicht, man braucht den Bau des Moleküls.\n\nCheck: Ich habe beide Formeln noch einmal gezählt (3 C und 6 H bei Milchsäure, 1 C und 2 H bei Kohlensäure). Das passt zu meiner Zuordnung.\n\nStimmt es, dass die Kohlensäure eine Ausnahme ist, oder gilt das für alle Stoffe mit nur einem C-Atom?",
+   "coach": [
+    "Das war eine starke Antwort. Die Zuordnung der Formeln stimmt, Milchsäure ist organisch und Kohlensäure anorganisch. Dein Argument, dass die Elementliste allein nicht reicht, ist genau richtig.\n\n**Zu deiner Frage:** Nein, die Kohlensäure ist eine Ausnahme, und ein einziges C-Atom macht einen Stoff nicht automatisch anorganisch. Methan CH₄ hat nur ein C-Atom und gehört trotzdem zu den organischen Stoffen. Dort sitzen die Wasserstoffatome direkt am Kohlenstoff. Die Kette ist also ein gutes Zeichen für organisch, aber keine Pflicht. Anorganisch sind dagegen die Kohlenstoffoxide (CO₂, CO), die Kohlensäure H₂CO₃ und ihre Salze, die Carbonate. Anorganisch ist auch reiner Kohlenstoff wie Diamant und Graphit.\n\n**Neue Aufgabe:** Auf drei Karten stehen nur diese Angaben:\n- Karte A: CH₄\n- Karte B: CaCO₃ (Calciumcarbonat, in der Eierschale)\n- Karte C: C (Diamant)\n\n1. Ordne jede Karte als organisch oder anorganisch ein und begründe jeweils kurz.\n2. Alle drei Stoffe enthalten genau ein C-Atom pro Formel. Warum reicht „nur ein C-Atom\" nicht, um sie einzuordnen? Was entscheidet stattdessen?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "82d1672c-211e-5493-960c-351396dbf24b",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.7,
+    "learner": 8.7
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Einordnung**\n- Karte A, CH₄ (Methan): organisch. Die vier H-Atome sitzen direkt am Kohlenstoff (C–H-Bindungen), auch ohne Kette.\n- Karte B, CaCO₃: anorganisch. Es ist ein Carbonat, also ein Salz der Kohlensäure. Der Kohlenstoff hat keine C–H-Bindung und keine Kette.\n- Karte C, C (Diamant): anorganisch. Es ist reiner Kohlenstoff, ohne Wasserstoff und ohne andere Elemente.\n\n**2. Warum reicht „nur ein C-Atom\" nicht?**\nAlle drei haben ein C-Atom, aber A ist organisch, B und C sind anorganisch. Die Anzahl der C-Atome entscheidet also nicht. Entscheidend ist, wie der Kohlenstoff gebunden ist und zu welcher Stoffgruppe der Stoff gehört: Sitzt Wasserstoff direkt am Kohlenstoff (C–H-Bindung), ist der Stoff meist organisch. Carbonate, Kohlenstoffoxide, Kohlensäure und reine Kohlenstoff-Modifikationen wie Diamant und Graphit sind Ausnahmen und zählen zu den anorganischen Stoffen.\n\nCheck: Ich habe die Formeln noch einmal angesehen. Nur bei CH₄ steht H direkt am C, bei CaCO₃ und C nicht. Das passt zu meiner Einordnung.\n\nEine Frage noch: Wie ist es bei Stoffen wie Ethanol C₂H₆O? Ist die Regel „C–H-Bindung\" dort auch das, was entscheidet?",
+   "coach": [
+    "Das Lernziel „Organische und anorganische Stoffe unterscheiden“ ist nach meiner Einschätzung gemeistert und gespeichert.\n\nDu hast mehrere Dinge selbstständig gezeigt:\n- Du hast die Formeln über die Zahl der C-Atome richtig den Säuren zugeordnet.\n- Du hast Milchsäure als organisch und Kohlensäure als anorganische Ausnahme eingeordnet.\n- Du hast erklärt, warum „enthält Kohlenstoff“ allein nicht reicht.\n- Du hast die Regel „ein C-Atom heißt anorganisch“ selbst korrigiert. Methan ist organisch, CaCO₃ und Diamant sind anorganisch.\n\nZu deiner Frage zu Ethanol: Ja, dort gilt dasselbe. In C₂H₆O bilden zwei C-Atome eine Kette, und Wasserstoff sitzt direkt am Kohlenstoff. Ethanol ist also organisch.\n\nAls Nächstes steht „Wöhlers Harnstoffsynthese einordnen“ an. Dabei geht es darum, wie ein Laborversuch von 1828 die Idee einer „Lebenskraft“ erschüttert hat. Passt es für dich, damit weiterzumachen, oder möchtest du vorher noch etwas zum aktuellen Thema fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "82d1672c-211e-5493-960c-351396dbf24b",
+      "expectedStateVersion": 7
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "82d1672c-211e-5493-960c-351396dbf24b",
+      "savedMastery": 1,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "42d7360c-4e62-5940-8bcf-2b1f93969910",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "42d7360c-4e62-5940-8bcf-2b1f93969910",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.9,
+    "learner": 5.1
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, danke für die gute Arbeit heute! Dein Fortschritt ist gespeichert. Wenn du weitermachen willst, startest du auf skillpilot.com einfach wieder über „Lernen starten“. Bis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "42d7360c-4e62-5940-8bcf-2b1f93969910",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.4
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Wöhlers Harnstoffsynthese einordnen\n\nAuf Handcremes steht oft „Urea“, also Harnstoff. Das ist ein organischer Stoff, den auch dein Körper bildet. Kann man ihn herstellen, ohne ihn aus Urin zu gewinnen?\n\nFrüher dachten viele Menschen, organische Stoffe bräuchten eine besondere **Lebenskraft**. Danach dürfte Harnstoff nur in Lebewesen entstehen. Aus einem anorganischen Salz dürfte er im Labor nicht entstehen. 1828 erhielt Friedrich Wöhler aber genau das: Aus dem Salz Ammoniumcyanat entstand Harnstoff.\n\n\\[\n\\mathrm{NH_4^+ + OCN^-} \\rightarrow \\mathrm{CO(NH_2)_2}\n\\]\n\nAuf beiden Seiten stehen gleich viele Atome: 1 C, 1 O, 2 N und 4 H. Trotzdem sind es verschiedene Stoffe, weil die Atome anders verbunden sind. Im Harnstoff sitzen beide Stickstoffatome am selben Kohlenstoffatom. Im Salz sitzt ein N im Ammonium-Ion und eines im Cyanat-Ion.\n\nDie Lebenskraft-Idee verschwand dadurch nicht sofort. Sie verlor nach und nach an Rückhalt. Heute zählt für „organisch“ der **Bau** des Stoffes und nicht seine Herkunft. Harnstoff aus dem Labor, aus der Fabrik und aus dem Körper ist gleich gebaut und gilt deshalb immer als organisch.\n\n**Deine Aufgabe: Zwei Wege zur Essigsäure**\n\nEssigsäure macht Essig sauer. Ihr Molekül hat zwei verbundene Kohlenstoffatome, an einem davon sitzen drei Wasserstoffatome. In einer Essigfabrik bilden Bakterien (Lebewesen) die Säure. 1845 stellte Hermann Kolbe Essigsäure in mehreren Schritten aus anorganischen Stoffen ohne Lebewesen her.\n\n1. Welcher Weg stellt die Vorstellung von der Lebenskraft auf die Probe? Vergleiche für beide Wege, was die Vorstellung vorhersagt, mit dem Ergebnis.\n2. Warum war Kolbes Versuch nach Wöhlers Arbeit noch wichtig? Erkläre, was bei Wöhler entstanden war und welchen Einwand ein zweites Beispiel entkräftet.\n3. Verbessere die erfundene Bildunterschrift: „Mit Kolbes Versuch war klar, wie man jeden organischen Stoff herstellen kann.“ Erkläre dabei, warum auch Kolbes Säure heute als organisch gilt.\n\nSchreib einfach los. Wenn du an einer Stelle unsicher bist, sag es mir, dann helfe ich dir weiter."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "42d7360c-4e62-5940-8bcf-2b1f93969910",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "42d7360c-4e62-5940-8bcf-2b1f93969910",
+      "expectedStateVersion": 8
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "42d7360c-4e62-5940-8bcf-2b1f93969910",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.8
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Welcher Weg stellt die Lebenskraft-Vorstellung auf die Probe?**\nDer Weg von Kolbe. Die Lebenskraft-Vorstellung sagt vorher: Essigsäure entsteht nur in Lebewesen. Bei den Bakterien in der Essigfabrik passt das zur Vorhersage, das ist also keine echte Probe. Bei Kolbe entsteht die Säure aus anorganischen Stoffen ohne Lebewesen. Das widerspricht der Vorhersage und stellt die Vorstellung infrage.\n\n**2. Warum war Kolbes Versuch nach Wöhler noch wichtig?**\nBei Wöhler entstand Harnstoff aus dem Salz Ammoniumcyanat. Man hätte einwenden können, das sei nur ein Einzelfall oder eine Ausnahme. Vielleicht sei Harnstoff ein Grenzfall, oder das Salz sei nicht rein anorganisch gewesen. Kolbes Versuch ist ein zweites Beispiel, und zwar mit einem ganz anderen Stoff, der sogar in mehreren Schritten aus anorganischen Stoffen entstand. Damit wird der Einwand „nur eine Ausnahme“ entkräftet.\n\n**3. Bildunterschrift verbessern**\nDie Aussage ist zu stark. Kolbe zeigte nur, dass man Essigsäure ohne Lebewesen herstellen kann. Nicht jeder organische Stoff war damit herstellbar. Besser: „Mit Kolbes Versuch zeigte sich ein zweites Mal, dass organische Stoffe auch ohne Lebewesen im Labor entstehen können. Die Lebenskraft-Vorstellung verlor dadurch weiter an Rückhalt.“\nDie Essigsäure gilt heute als organisch, weil es auf den Bau des Stoffes ankommt und nicht auf die Herkunft. Sie hat zwei verbundene C-Atome, an einem sitzen drei H-Atome. Das ist bei Essigsäure aus dem Labor und aus Bakterien gleich.\n\nBin ich damit richtig, oder fehlt noch etwas?",
+   "coach": [
+    "Ja, du bist richtig, und es fehlt nichts. Ich habe das Lernziel „Wöhlers Harnstoffsynthese einordnen“ gespeichert. Nach meiner Einschätzung hast du es gemeistert.\n\n- **Probe für die Lebenskraft:** Du hast erkannt, dass nur Kolbes Weg die Vorstellung prüft. Bei den Bakterien passt das Ergebnis zur Vorhersage. Bei Kolbe widerspricht es ihr.\n- **Wöhler und Kolbe:** Du hast den Einwand „Einzelfall oder Ausnahme“ genannt. Kolbes Versuch mit einem ganz anderen Stoff, in mehreren Schritten, entkräftet ihn.\n- **Reichweite und Bau:** Deine Bildunterschrift schränkt die Aussage richtig ein. Du hast außerdem begründet, dass der Bau und nicht die Herkunft entscheidet. Die Essigsäure ist aus dem Labor und aus Bakterien gleich gebaut und gilt deshalb als organisch.\n\nDas nächste Lernziel ist eine Prüfung: „Die Schubladen im Schulmuseum“. Sie funktioniert wie eine schriftliche Klassenarbeit. Du bekommst alle Teile auf einmal und gibst alles einmal ab. Vorher gebe ich keine Hinweise.\n\nMöchtest du direkt dorthin weitergehen, oder willst du noch bei Wöhler und Kolbe bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "42d7360c-4e62-5940-8bcf-2b1f93969910",
+      "expectedStateVersion": 8
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "42d7360c-4e62-5940-8bcf-2b1f93969910",
+      "savedMastery": 1,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "945dce34-4492-5c0b-afa7-c7c8fcfa0400",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "945dce34-4492-5c0b-afa7-c7c8fcfa0400",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.3,
+    "learner": 6.5
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Hier ist die Prüfung **„Die Schubladen im Schulmuseum“**. Du bearbeitest sie allein und gibst alles auf einmal ab. Bis dahin kann ich nichts prüfen, bestätigen oder Hinweise geben. Du kannst höchstens **12 Punkte** erreichen.\n\n---\n\n**A · Die neue Ausstellung**\n\nIm Schulmuseum gibt es eine Schublade für organische Stoffe und eine für anorganische Stoffe. Zwei weiße Pulver tragen noch ihre Etiketten, Sorbit C₆H₁₄O₆ und Magnesiumcarbonat MgCO₃. Die Karten zum Bau der Teilchen liegen lose daneben.\n\n- Karte X zeigt ein Molekül mit einer Kette aus sechs Kohlenstoffatomen. An ihnen sitzen auch Wasserstoffatome.\n- Karte Y zeigt ein Salz. In jedem negativen Ion ist ein Kohlenstoffatom mit drei Sauerstoffatomen verbunden.\n\nWelche Karte und welche Schublade passen zu welchem Pulver? Begründe mit Formel und Bau, warum das Zeichen C allein beim Sortieren nicht hilft. Wie heißt das Ion mit dem Kohlenstoff?\n\nDie Klasse stellt Friedrich Wöhlers Laborversuch mit Modellen nach. An der Reaktion war kein Lebewesen beteiligt. Im Schlussbild sitzen in jedem Molekül beide Stickstoffatome am selben Kohlenstoffatom. Zwei Startbilder stehen zur Wahl. In Bild P sind solche Moleküle schon unter andere Teilchen gemischt. Bild Q zeigt ein Salz mit je einem Stickstoffatom im positiven und im negativen Ion.\n\nWelches Startbild macht verständlich, warum Wöhlers Ergebnis die Vorstellung von einer Lebenskraft erschütterte? Erkläre den Widerspruch anhand der Teilchen im Start- und Schlussbild. Nenne dabei Ausgangsstoff und Produkt. Warum reicht es beim anderen Bild nicht, die übrigen Teilchen zu entfernen?\n\nVon zwei Gläsern mit Sorbit sind die Herkunftsschilder abgefallen. Auf einem steht „aus Birnen“, auf dem anderen „in der Fabrik durch eine chemische Reaktion hergestellt“. Eine Untersuchung zeigt, dass die Moleküle beider Proben genau gleich gebaut sind. Lässt sich damit entscheiden, ob die Proben in dieselbe Schublade gehören? Begründe mit der heutigen Bedeutung von „organisch“ und Wöhlers Ergebnis. Kannst du auch die Herkunftsschilder sicher zuordnen? Begründe.\n\n**B · Die Karte zur Oxalsäure**\n\nEin Molekül Oxalsäure hat die Formel C₂H₂O₄. Die beiden Kohlenstoffatome sind direkt miteinander verbunden. Jedes trägt zwei Sauerstoffatome. Je eines davon trägt ein Wasserstoffatom.\n\nAuf einer erfundenen Karte steht: „Kein Wasserstoffatom sitzt direkt an einem Kohlenstoffatom. Deshalb ist Oxalsäure anorganisch.“ Prüfe beide Sätze am Bau des Moleküls. Wie müsste der Schluss auf der Karte lauten?\n\n---\n\nSchreib deine Lösung in den Chat und schick sie ab, wenn du fertig bist. Wenn du nicht weiterkommst, kannst du auch ab­geben, was du hast. Das wird dann so bewertet, wie es ist."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "945dce34-4492-5c0b-afa7-c7c8fcfa0400",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.6,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil A**\n\n**Pulver, Karten und Schubladen**\nSorbit C₆H₁₄O₆ passt zu Karte X. Das Molekül hat eine Kette aus sechs C-Atomen mit H-Atomen daran. Es kommt in die Schublade für organische Stoffe.\nMagnesiumcarbonat MgCO₃ passt zu Karte Y. Es ist ein Salz aus Mg²⁺-Ionen und negativen Ionen mit einem C-Atom und drei O-Atomen. Es kommt in die Schublade für anorganische Stoffe.\nDas Zeichen C allein hilft nicht, weil beide Stoffe Kohlenstoff enthalten. Entscheidend ist der Bau. Im Sorbit bilden die C-Atome eine Kette mit gebundenen H-Atomen, im Magnesiumcarbonat sitzt ein einzelnes C-Atom in einem Ion mit drei O-Atomen und es gibt keine C-Kette mit H-Atomen. Das Ion heißt Carbonat-Ion, CO₃²⁻.\n\n**Wöhlers Versuch mit Modellen**\nBild Q passt. Es zeigt als Ausgangsstoff ein Salz, Ammoniumcyanat, mit je einem N im positiven Ion (NH₄⁺) und im negativen Ion (OCN⁻). Das Salz ist anorganisch. Im Schlussbild steht Harnstoff CO(NH₂)₂, bei dem beide N-Atome am selben C-Atom sitzen. Harnstoff galt als organisch und sollte nur mit Lebenskraft in Lebewesen entstehen. Hier entstand er aus einem anorganischen Salz ohne Lebewesen. Das ist der Widerspruch zur Lebenskraft-Vorstellung.\nBei Bild P reicht es nicht, die übrigen Teilchen zu entfernen. Dort sind Harnstoff-Moleküle schon am Anfang vorhanden. Dann würde nichts neu entstehen, man würde den Harnstoff nur aussortieren. Es wäre kein Beweis, dass er aus einem anorganischen Stoff gebildet wird.\n\n**Sorbit aus Birnen oder aus der Fabrik**\nJa, damit lässt sich entscheiden. Heute zählt für „organisch“ der Bau und nicht die Herkunft. Beide Proben sind gleich gebaut, also gehören beide in die Schublade für organische Stoffe. Wöhlers Ergebnis zeigt, dass ein organischer Stoff auch ohne Lebewesen entstehen kann, deshalb entscheidet die Herkunft nicht.\nDie Herkunftsschilder kann ich nicht sicher zuordnen. Die Moleküle sind gleich gebaut, also kann man an ihnen nicht erkennen, ob die Probe aus Birnen oder aus der Fabrik stammt.\n\n**Teil B: Oxalsäure**\nSatz 1 stimmt: Jedes C-Atom trägt zwei O-Atome und ist mit dem anderen C-Atom verbunden. Die beiden H-Atome sitzen an O-Atomen, kein H sitzt direkt an einem C.\nSatz 2 stimmt nicht. Dass kein H am C sitzt, macht den Stoff nicht anorganisch. Oxalsäure hat zwei direkt verbundene C-Atome im Molekül, sie ist ein Kohlenstoffverbindung mit C-C-Bindung und gilt als organisch.\nBesserer Schluss: „Kein Wasserstoffatom sitzt direkt an einem Kohlenstoffatom. Trotzdem ist Oxalsäure organisch, weil sie ein Molekül mit einer C-C-Verbindung ist. Es kommt auf den Bau an, nicht darauf, ob H am C sitzt.“\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung **bestanden**, mit **11,5 von 12 Punkten**. Nach meiner Einschätzung ist das Lernziel „Die Schubladen im Schulmuseum“ gemeistert und gespeichert.\n\n**Bewertung**\n\n| Teil | Punkte | Begründung |\n|---|---|---|\n| A1: Sortieren | 3 / 3 | Sorbit gehört zu Karte X in die organische Schublade. Magnesiumcarbonat gehört zu Karte Y in die anorganische Schublade. Du hast erklärt, dass das Zeichen C allein nicht reicht. Das Carbonat-Ion hast du richtig benannt. |\n| A2: Wöhlers Versuch | 3 / 3 | Du hast Bild Q gewählt und Ausgangsstoff und Produkt genannt. Du hast den Widerspruch zur Lebenskraft erklärt. Bei Bild P hast du erkannt, dass man den vorhandenen Harnstoff nur aussortiert und nichts neu entsteht. |\n| A3: Sorbitproben | 3 / 3 | Du hast nach dem Bau eingeordnet. Die Herkunftsschilder lassen sich nicht zuordnen, weil gleich gebaute Moleküle keine Spur ihrer Herkunft zeigen. |\n| B: Oxalsäure | 2,5 / 3 | Du hast die Lage der H-Atome an den O-Atomen bestätigt. Du hast erkannt, dass die C–H-Bindung nicht zwingend ist und Oxalsäure organisch ist. |\n\n**Der halbe Punkt Abzug in Teil B:** Du hast geschrieben, jede Kohlenstoffverbindung mit C–C-Bindung gelte als organisch. Das stimmt als Regel so nicht, und die Musterlösung begründet es anders. Sie sagt, die beiden verbundenen C-Atome bilden ein kurzes Kohlenstoffgerüst. Die Oxalsäure ist deshalb eine organische Säure.\n\nIm Kern hast du also richtig gedacht. Achte nur darauf, dass eine solche Regel nicht für jeden Stoff mit C–C-Bindung gelten muss.\n\nIm aktuellen Fokus ist jetzt kein Lernziel mehr offen. Wenn du weitermachen möchtest, schaue ich mit dir nach, welche Lernbereiche es gibt, und du wählst einen aus. Möchtest du das, oder möchtest du noch etwas zur Prüfung besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "945dce34-4492-5c0b-afa7-c7c8fcfa0400",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "945dce34-4492-5c0b-afa7-c7c8fcfa0400",
+      "expectedStateVersion": 9,
+      "earnedPoints": 11.5
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "945dce34-4492-5c0b-afa7-c7c8fcfa0400",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 17.3,
+    "learner": 9.8
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung! Eine Frage habe ich noch zu Teil B: Wenn „C–C-Bindung\" als Regel nicht reicht, woran erkenne ich dann bei einem kleinen Molekül wie der Oxalsäure sicher, dass es organisch ist? Danach möchte ich gern weiterlernen und mir einen neuen Lernbereich aussuchen.",
+   "coach": [
+    "**Zu deiner Frage:** Bei Oxalsäure ist das Entscheidende nicht eine einzelne Bindung. Du schaust, ob der Stoff ein Kohlenstoffgerüst hat, also Kohlenstoffatome, die miteinander und mit anderen Atomen zu einem Molekül verbunden sind. Dann prüfst du die Ausnahmen, die zwar Kohlenstoff enthalten, aber meist als anorganisch gelten.\n\n1. **Zeichne den Bau auf.** Bei C₂H₂O₄ siehst du zwei direkt verbundene C-Atome, an jedem zwei O-Atome, und die beiden H-Atome sitzen an O. Das ist ein kleines Molekül mit Kohlenstoffgerüst.\n2. **Prüfe die typischen Ausnahmen.** Dazu gehören Kohlenstoffoxide wie CO und CO₂ sowie Carbonate wie MgCO₃ aus deiner Prüfung. Dort sitzt ein einzelnes C-Atom in einem kleinen Teilchen oder Ion, und es gibt kein Gerüst aus C-Atomen.\n3. **Schließe nicht von einzelnen Merkmalen auf die Klasse.** „Kein H am C“ reicht als Begründung nicht aus. „C–C-Bindung vorhanden“ allein reicht auch nicht. Entscheidend ist der Gesamtbau.\n\nOxalsäure besteht aus einem Kohlenstoffgerüst mit zwei verbundenen C-Atomen und ist keine dieser Ausnahmen. Deshalb gilt sie als organisch.\n\nDie Grenze ist nicht ganz scharf, weil „organisch“ eine Einordnung nach Bau und Konvention ist. Bei einem Schulbeispiel wie diesem reicht die Prüfung aus Gerüst und Ausnahmen aber sicher aus.\n\n**Neue Lernbereiche zur Auswahl**\n\n- **Klasse 10**\n- **Sekundarstufe I**\n- **Chemie** (die gemeinsame Wurzel für Chemie am Gymnasium)\n- **Chemie** (der geplante Lernbereich aus der Curriculum-Ansicht)\n\nKlasse 10 passt direkt zu dem, was du gerade gelernt hast. Die anderen Bereiche sind größer und umfassen mehr Stoff. Welchen möchtest du?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 9.8,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Erklärung, das hilft mir. Dann prüfe ich bei kleinen Molekülen erst den ganzen Bau, ob ein Kohlenstoffgerüst da ist, und danach die Ausnahmen wie CO, CO₂ und Carbonate.\n\nIch möchte gern mit dem Lernbereich **Klasse 10** weitermachen, den du empfohlen hast.",
+   "coach": [
+    "Genau so gehst du bei kleinen Molekülen vor: erst den ganzen Bau prüfen, dann die Ausnahmen.\n\nDu hast **Klasse 10** gewählt.\n\nDein aktives Lernziel: Elektronenpaarbindung mit Orbitalüberlappung erklären\n\nEin Wetterballon kann mit Helium oder mit Wasserstoff gefüllt sein. Im Helium fliegen einzelne Atome umher. Im Wasserstoffgas sind es fast nur Zweiergruppen. Warum bilden sich im Wasserstoffgas gerade Paare?\n\n**Das Modell**\n- Den Raum um den Kern, in dem du das Elektron mit hoher Wahrscheinlichkeit antriffst, nennen wir im Modell **Orbital**.\n- In ein Orbital passen höchstens zwei Elektronen. Mit einem Elektron ist es **einfach besetzt**.\n- Nähern sich zwei Wasserstoffatome, **überlappen** sich ihre einfach besetzten Orbitale. Die beiden Elektronen sind dann häufiger zwischen den Kernen.\n- Beide positiven Kerne ziehen dieses **gemeinsame Elektronenpaar** an. Das hält die Atome zusammen und heißt **Elektronenpaarbindung**. Der Strich in H–H steht für dieses Paar.\n- Die Kerne rücken nicht noch näher zusammen, weil sich die positiven Kerne abstoßen. Im H₂-Molekül beträgt der Abstand etwa 74 pm (1 pm ist ein Billionstel Meter).\n- Das gemeinsame Orbital ist nun voll. Für das Elektron eines dritten Atoms ist darin kein Platz.\n- Beim Helium ist das Orbital schon im einzelnen Atom mit zwei Elektronen besetzt. Deshalb bleiben die Heliumatome im Ballon einzeln.\n- Ein Kohlenstoffatom hat in diesem einfachen Modell vier einfach besetzte äußere Orbitale.\n- „Die Atome wollen volle Schalen“ erklärt den Zusammenhalt nicht. Die Edelgasregel hilft dir beim Zählen. Zusammen hält die Atome die Anziehung zwischen den Kernen und dem gemeinsamen Paar.\n\n**Deine Aufgabe: Zwei verschiedene Atome**\n\nIn einem Molekül Chlorwasserstoff HCl sind die Kerne etwa 127 pm voneinander entfernt. Beim Chloratom kannst du zwischen einem vollen und einem einfach besetzten Orbital wählen.\n\n1. Welches Orbital passt für die Bindung mit dem Wasserstoffatom? Erkläre, wie diese Bindung zustande kommt.\n2. Stell dir vor, du könntest die Kerne weit auseinanderziehen. Was ändert sich an der Überlappung, und warum kostet das Trennen Kraft?\n\nSchreib einfach los. Wenn du an einer Stelle unsicher bist, sag es mir, dann erkläre ich es dir weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-seki-chemistry:structure:chemistry-j10"
+      ],
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 11
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "bbe038e9-86ed-5ec6-ab33-316758ddb16d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e74f5301-70d3-5869-bd3d-79a5763a1718"
+       ],
+       "offered": 12
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "bbe038e9-86ed-5ec6-ab33-316758ddb16d",
+      "expectedStateVersion": 11
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "bbe038e9-86ed-5ec6-ab33-316758ddb16d",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.7,
+    "learner": 2.7
+   }
+  }
+ ]
+}

@@ -1,0 +1,999 @@
+<!doctype html>
+<html lang="de-DE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="skillpilot-goal-book-renderer" content="goal-book-renderer-v2">
+  <meta name="skillpilot-goal-book-print-profile" content="{&quot;version&quot;:&quot;chromium-canvas-bounded-atlas-v1&quot;,&quot;maxWidthPixels&quot;:1200,&quot;maxHeightPixels&quot;:800,&quot;jpegQuality&quot;:0.76,&quot;webpQuality&quot;:0.82,&quot;maxBytes&quot;:100000}">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; font-src 'none'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Biologie · Lernziele des Kurses, Teil 6</title>
+  <style>
+    @page { size: A4 portrait; margin: 0; }
+    :root {
+      color-scheme: light;
+      font-family: Arial, Helvetica, sans-serif;
+      --goal-visualization-row-height: 106mm;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: #e7edf5; color: #172238; }
+    body { counter-reset: goal-page; }
+    .front-matter-page {
+      width: 210mm;
+      height: 297mm;
+      padding: 16mm 16mm 11mm;
+      margin: 0 auto 8mm;
+      background: #fff;
+      display: grid;
+      break-after: page;
+      page-break-after: always;
+      break-inside: avoid;
+      page-break-inside: avoid;
+      overflow: hidden;
+      print-color-adjust: exact;
+    }
+    .cover-page {
+      grid-template-rows: auto auto auto 1fr auto auto;
+      gap: 6mm;
+      padding: 23mm 19mm 14mm;
+      background: linear-gradient(145deg, #f7fbff 0%, #fff 58%, #eef7fc 100%);
+    }
+    .cover-rule { width: 26mm; height: 2.2mm; border-radius: 2mm; background: #0878b9; }
+    .cover-kicker { margin: 10mm 0 0; color: #0871aa; font-size: 13pt; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+    .cover-page h1 { max-width: 164mm; margin: 0; color: #132036; font-size: 32pt; line-height: 1.12; hyphens: none; overflow-wrap: normal; word-break: normal; text-wrap: balance; }
+    .cover-view { margin: 0; color: #435a78; font-size: 17pt; line-height: 1.3; }
+    .cover-facts { align-self: end; margin: 0; display: grid; gap: 3mm; }
+    .cover-facts div { display: grid; grid-template-columns: minmax(45mm, auto) minmax(0, 1fr); gap: 5mm; padding-top: 2.5mm; border-top: 0.3mm solid #c6d8e8; }
+    .cover-facts dt, .cover-facts dd { margin: 0; color: #4b617d; font-size: 8.5pt; }
+    .cover-facts dt { font-weight: 700; }
+    .cover-facts dd { min-width: 0; overflow-wrap: anywhere; }
+    .cover-facts .cover-license dd { line-height: 1.35; overflow-wrap: break-word; }
+    .cover-contents-link { justify-self: start; padding: 2.5mm 4mm; border-radius: 2mm; background: #0878b9; color: #fff; font-size: 10pt; font-weight: 700; text-decoration: none; }
+    .contents-page { grid-template-rows: auto minmax(0, 1fr) auto; gap: 4mm; }
+    .contents-header { min-width: 0; }
+    .contents-title { margin: 0; color: #132036; font-size: 23pt; font-weight: 700; line-height: 1.12; }
+    .contents-header > p:not(.contents-title) { max-width: 168mm; margin: 2.5mm 0 0; color: #54647c; font-size: 8pt; line-height: 1.3; }
+    .toc-tree { min-width: 0; min-height: 0; display: grid; align-content: start; gap: 0.65mm; }
+    .toc-entry { min-width: 0; margin: 0; padding: 1.15mm 1.5mm 1.15mm calc((var(--toc-depth) * 5mm) + 1.5mm); border-bottom: 0.2mm solid #d7e2ec; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 3mm; color: #16304e; font-size: 8.2pt; line-height: 1.14; }
+    .toc-entry-heading { min-width: 0; margin: 0; color: inherit; font: inherit; }
+    .toc-entry-heading > a { color: inherit; text-decoration: none; }
+    .toc-entry-label { min-width: 0; font-weight: 700; hyphens: none; overflow-wrap: anywhere; word-break: normal; }
+    .toc-entry-meta { align-self: start; display: flex; gap: 2.5mm; color: #5a6c82; font-size: 6.5pt; font-weight: 400; white-space: nowrap; }
+    .front-matter-footer { align-self: end; padding-top: 2mm; border-top: 0.25mm solid #d6dee9; display: flex; justify-content: space-between; gap: 4mm; color: #5b6a80; font-size: 6.5pt; }
+    .front-matter-footer a { color: #075c9d; font-weight: 700; }
+    .goal-page {
+      width: 210mm;
+      height: 297mm;
+      padding: 8mm 10mm 6mm;
+      margin: 0 auto 8mm;
+      background: #fff;
+      display: grid;
+      grid-template-rows: auto minmax(0, 1fr) auto;
+      gap: 3mm;
+      break-after: page;
+      page-break-after: always;
+      break-inside: avoid;
+      page-break-inside: avoid;
+      overflow: auto;
+      counter-increment: goal-page;
+      print-color-adjust: exact;
+    }
+    .goal-page:last-child { break-after: auto; page-break-after: auto; }
+    .goal-header { min-width: 0; }
+    .breadcrumbs ol { display: flex; flex-wrap: wrap; gap: 1.5mm; margin: 2mm 0 0; padding: 0; list-style: none; color: #54647c; font-size: 9pt; }
+    .breadcrumbs a { color: inherit; text-decoration-color: #a9b9ca; text-underline-offset: 0.5mm; }
+    .breadcrumbs li:not(:last-child)::after { content: "›"; padding-left: 1.5mm; }
+    .goal-title { margin: 0; padding-right: 4mm; font-size: 23pt; line-height: 1.12; color: #132036; }
+    .goal-self-link { color: inherit; text-decoration: none; }
+    .goal-id { margin: 1mm 0 0; color: #4d5e77; font-size: 7pt; }
+    .goal-id span { font-weight: 700; }
+    code { overflow-wrap: anywhere; font: inherit; font-family: "Courier New", Courier, monospace; }
+    .goal-body {
+      min-height: 0;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: var(--goal-visualization-row-height) auto minmax(0, 1fr);
+      grid-template-areas: "visual" "description" "relations";
+      gap: 3mm;
+    }
+    .goal-visualization {
+      grid-area: visual;
+      height: var(--goal-visualization-row-height);
+      min-width: 0;
+      min-height: 0;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .goal-visualization img { display: block; width: 100%; height: 100%; object-fit: contain; }
+    .goal-visualization--missing { color: #66768c; font-size: 12pt; border: 0.35mm dashed #ccd7e5; border-radius: 3mm; }
+    .goal-description { grid-area: description; min-width: 0; }
+    .section-heading { margin: 0 0 0.8mm; color: #243956; font-size: 9pt; font-weight: 700; }
+    .section-heading--small { margin: 1mm 0 0.5mm; font-size: 7.5pt; }
+    .goal-description p { margin: 0; font-size: 11pt; line-height: 1.3; hyphens: auto; }
+    /* KaTeX stacks can extend below the final line box in Chromium. */
+    .goal-description > p:last-child:has(.katex .vlist) { padding-bottom: 1mm; }
+    .goal-applicability { margin-top: 1.2mm; }
+    .goal-description .goal-applicability .section-heading { margin: 0 0 0.5mm; font-size: 7.5pt; line-height: 1.1; }
+    .goal-applicability ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.35mm; }
+    .goal-applicability li { color: #425875; font-size: 6.6pt; line-height: 1.12; }
+    .goal-applicability strong { color: #243956; }
+    .goal-applicability .applicability-more { font-style: italic; }
+    .goal-applicability > a { color: #075c9d; font-size: 6.2pt; font-weight: 700; }
+    .goal-relations { grid-area: relations; min-width: 0; min-height: 0; align-self: stretch; display: grid; align-content: start; gap: 1mm; }
+    .reference-list, .external-references ul { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(43mm, 1fr)); gap: 0.7mm; }
+    .reference-list a {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 0.2mm 1mm;
+      padding: 0.55mm 1mm;
+      color: #074f8c;
+      border: 0.25mm solid #bdd5e8;
+      border-radius: 1.5mm;
+      text-decoration: none;
+      background: #f6fbff;
+      font-size: 7.2pt;
+      line-height: 1.08;
+    }
+    .reference-list a span:first-child { font-weight: 700; }
+    .reference-list a > span:first-child, .external-references li { overflow-wrap: anywhere; }
+    .reference-list a code { grid-column: 1; color: #52657d; font-size: 4.8pt; line-height: 1.05; }
+    .reference-page { grid-column: 2; grid-row: 1 / span 2; align-self: center; white-space: nowrap; font-size: 7pt; }
+    .empty-reference-list { margin: 0; color: #63728a; font-size: 7.5pt; }
+    .external-references li { color: #52657d; font-size: 6.5pt; line-height: 1.1; }
+    .external-references code { font-size: 4.8pt; }
+    .external-references a { color: #075c9d; text-decoration: underline; }
+    .goal-page--dense-relations .reference-list { grid-template-columns: repeat(auto-fit, minmax(30mm, 1fr)); gap: 0.4mm; }
+    .goal-page--dense-relations .reference-list a { padding: 0.4mm 0.7mm; font-size: 6.1pt; line-height: 1.04; }
+    .goal-page--dense-relations .reference-list a code { font-size: 4.1pt; line-height: 1; }
+    .goal-page--dense-relations .reference-list a code { display: none; }
+    .goal-page--dense-relations .external-references ul { grid-template-columns: repeat(auto-fit, minmax(30mm, 1fr)); gap: 0.4mm; }
+    .goal-page--dense-relations .external-references li { font-size: 6.1pt; line-height: 1.04; }
+    .goal-page--dense-relations .external-references code { font-size: 4.1pt; line-height: 1; }
+    .goal-page--dense-relations .reference-page { font-size: 5.8pt; }
+    .goal-page--very-dense-relations .reference-list { grid-template-columns: repeat(auto-fit, minmax(25mm, 1fr)); gap: 0.3mm; }
+    .goal-page--very-dense-relations .goal-relations { gap: 0.4mm; }
+    .goal-page--very-dense-relations .reference-list a { padding: 0.2mm 0.4mm; font-size: 4.5pt; line-height: 1; }
+    .goal-page--very-dense-relations .reference-list a code { font-size: 3.3pt; line-height: 1; }
+    .goal-page--very-dense-relations .external-references ul { grid-template-columns: repeat(auto-fit, minmax(25mm, 1fr)); gap: 0.3mm; }
+    .goal-page--very-dense-relations .external-references li { font-size: 4.5pt; line-height: 1; }
+    .goal-page--very-dense-relations .external-references code { font-size: 3.3pt; line-height: 1; }
+    .goal-page--very-dense-relations .section-heading--small { margin: 0.4mm 0 0.3mm; font-size: 6pt; line-height: 1; }
+    .goal-page--very-dense-relations .reference-page { font-size: 4.2pt; }
+    /* Keep the diagram, text and link identifiers intact when the description leaves little space. */
+    .goal-relations { container: relations / size; }
+    @container relations (max-height: 30mm) {
+      .goal-relations .section-heading { margin-bottom: 0; font-size: 8pt; }
+      .reference-list a { padding-block: 0.2mm; }
+    }
+    .goal-footer {
+      min-width: 0;
+      padding-top: 1mm;
+      border-top: 0.25mm solid #d6dee9;
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr) auto;
+      gap: 2mm;
+      align-items: center;
+      color: #5b6a80;
+      font-size: 5pt;
+    }
+    .goal-footer span { min-width: 0; overflow-wrap: anywhere; }
+    .goal-footer a { color: #075c9d; font-weight: 700; white-space: nowrap; }
+    @media print {
+      html, body { background: #fff; }
+      .front-matter-page,
+      .goal-page { margin: 0; overflow: hidden; }
+    }
+  </style>
+  
+</head>
+<body>
+<section class="front-matter-page cover-page" id="book-cover" data-front-matter-page="1" aria-labelledby="book-title">
+    <div class="cover-rule" aria-hidden="true"></div>
+    <p class="cover-kicker">Lernzielbuch</p>
+    <h1 id="book-title">Biologie · Lernziele des Kurses, Teil 6</h1>
+    <p class="cover-view">Kanonische Kapitelsicht</p>
+    <dl class="cover-facts">
+      <div><dt>20 atomare Lernziele</dt><dd>1 Kapitel</dd></div>
+      <div><dt>curricular-atomic-v1</dt><dd><code>sha256:8387cbe4072d75b2f3c8eb7e8a9047d575fb589aaefd7b425b675770cb83147d</code></dd></div>
+      <div class="cover-license"><dt>Lizenz</dt><dd>Offene Bildungsressource (OER) unter CC BY 4.0 (creativecommons.org/licenses/by/4.0): kostenlos nutzen, weitergeben und bearbeiten, auch kommerziell, mit Quellenangabe und Kennzeichnung von Änderungen. Das gilt für die Inhalte von SkillPilot; amtliche Originalquellen und Zitate behalten ihre eigenen Bedingungen.</dd></div>
+      <div class="cover-license"><dt>Quellenangabe</dt><dd>SkillPilot — Biologie · Lernziele des Kurses, Teil 6, curricular-atomic-v1, skillpilot.com/lernzielbuch, CC BY 4.0</dd></div>
+      <div class="cover-license"><dt>Bilder</dt><dd>Die Visualisierungen sind KI-generiert und von SkillPilot kuratiert. Das ist eine Herkunftsangabe; soweit an den Bildern Rechte bestehen, gilt auch für sie CC BY 4.0.</dd></div>
+      <div class="cover-license"><dt>Offene Daten</dt><dd>Die Lehrplandaten liegen bearbeitbar als JSON vor: github.com/enpasos/skillpilot</dd></div>
+    </dl>
+    <a class="cover-contents-link" href="#contents">Zur Gliederung</a>
+    <footer class="front-matter-footer"><span>Vorspann 1 von 2</span></footer>
+  </section>
+<section class="front-matter-page contents-page" data-front-matter-page="2" aria-labelledby="contents">
+        <header class="contents-header">
+          <p class="contents-title" id="contents">Gliederung</p>
+          <p>Die Gliederung dient der Navigation. Die Lernzielseiten bleiben didaktisch nach ihren Voraussetzungen geordnet und bilden daher keine künstlichen Kapitelblöcke.</p>
+        </header>
+        <nav class="toc-tree" aria-label="Gliederung"><div class="toc-entry" style="--toc-depth:0" data-chapter-id="structure:biologie-kurs-20261225-scope-all" data-chapter-depth="0">
+          <h2 class="toc-entry-heading" id="chapter-ea176ae9d6def9a50284c87a" aria-label="Biologie"><a href="#goal-63856e48-8ed9-5942-8a1d-1d53ad29416d"><span class="toc-entry-label">Biologie</span></a></h2>
+          <span class="toc-entry-meta"><span>20 Lernziele</span><span>erste zugehörige Lernzielseite 1</span></span>
+        </div></nav>
+        <footer class="front-matter-footer">
+          <a href="#book-cover">Zum Titel</a>
+          <span>Vorspann 2 von 2</span>
+        </footer>
+      </section>
+<article class="goal-page" id="goal-63856e48-8ed9-5942-8a1d-1d53ad29416d" data-goal-id="63856e48-8ed9-5942-8a1d-1d53ad29416d" data-page-number="1" data-chapter-ids="structure:biologie-kurs-20261225-scope-all" aria-labelledby="goal-63856e48-8ed9-5942-8a1d-1d53ad29416d-title">
+    <header class="goal-header">
+      <h2 class="goal-title" id="goal-63856e48-8ed9-5942-8a1d-1d53ad29416d-title"><a class="goal-self-link" href="#goal-63856e48-8ed9-5942-8a1d-1d53ad29416d">Sexuell übertragbare Erkrankungen vermeiden</a></h2>
+      <p class="goal-id"><span>Lernziel-ID</span> <code>63856e48-8ed9-5942-8a1d-1d53ad29416d</code></p>
+      <nav class="breadcrumbs" aria-label="Themenpfad"><ol><li><a href="#chapter-ea176ae9d6def9a50284c87a">Biologie</a></li></ol></nav>
+    </header>
+    <div class="goal-body">
+      <figure class="goal-visualization" data-original-digest="sha256:7cc78713cfdee8d76201d1f2b72d19479ffbe0dd293caec6d4f8a62cd7d012ca" data-rendered-digest="sha256:730584b939e14351f0458b39259c489603effafa6891ce95e6dbc463f89614f2" data-render-profile="chromium-canvas-bounded-atlas-v1">
+        <img src="/assets/goal-visualizations/biologie/63856e48-8ed9-5942-8a1d-1d53ad29416d/63856e48-8ed9-5942-8a1d-1d53ad29416d.png" alt="Kontakt/Erreger, großes Schutzsymbol mit Kondom und Impfung, vertrauliche Beratung. Symbolische Schutzmöglichkeiten reduzieren Risiken. Impfungen betreffen bestimmte Erreger, nicht jede STI; Hautkontakte können Barrieren umgehen. Der graue Beratungspfeil ist keine neue Ansteckungsroute. Kleine Pflasterglyphen tragen keine fachliche Aussage.">
+      </figure>
+      <section class="goal-description" aria-labelledby="goal-63856e48-8ed9-5942-8a1d-1d53ad29416d-description-heading">
+        <p class="section-heading" id="goal-63856e48-8ed9-5942-8a1d-1d53ad29416d-description-heading">Lernzielbeschreibung</p>
+        <p>Die lernende Person kann sexuell übertragbare Erkrankungen und Übertragungswege erklären, um sich und andere vor Infektionen zu schützen.</p>
+        
+      </section>
+      <div class="goal-relations">
+        <section aria-labelledby="goal-63856e48-8ed9-5942-8a1d-1d53ad29416d-requires-heading">
+          <p class="section-heading" id="goal-63856e48-8ed9-5942-8a1d-1d53ad29416d-requires-heading">Direkte Vorbedingungen</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        <section aria-labelledby="goal-63856e48-8ed9-5942-8a1d-1d53ad29416d-reverse-heading">
+          <p class="section-heading" id="goal-63856e48-8ed9-5942-8a1d-1d53ad29416d-reverse-heading">Wird direkt vorausgesetzt von</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        
+    <section class="external-references" aria-labelledby="goal-63856e48-8ed9-5942-8a1d-1d53ad29416d-external-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-63856e48-8ed9-5942-8a1d-1d53ad29416d-external-prerequisites-heading">Vorbedingungen außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=08a43a1b-d97e-522c-9dfa-c950a493364e&amp;edition=curricular-atomic-v1#goal-2d451684-6e53-565e-a987-f362da919d2c" rel="noreferrer noopener"><span>Warum Biologie? - Relevanz und Orientierung</span> <code>2d451684-6e53-565e-a987-f362da919d2c</code></a></li></ul>
+    </section>
+        
+    <section class="external-references" aria-labelledby="goal-63856e48-8ed9-5942-8a1d-1d53ad29416d-external-reverse-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-63856e48-8ed9-5942-8a1d-1d53ad29416d-external-reverse-prerequisites-heading">Direkt aufbauende Ziele außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=08a43a1b-d97e-522c-9dfa-c950a493364e&amp;edition=curricular-atomic-v1#goal-ba96880f-d31e-54c2-8139-4a748fc9541a" rel="noreferrer noopener"><span>HIV und AIDS einordnen</span> <code>ba96880f-d31e-54c2-8139-4a748fc9541a</code></a></li></ul>
+    </section>
+      </div>
+    </div>
+    <footer class="goal-footer">
+      <span>Lernzielseite 1 von 20</span>
+      <span>Buch-Digest <code>sha256:8387cbe4072d75b2f3c8eb7e8a9047d575fb589aaefd7b425b675770cb83147d</code></span>
+      <span>Ziel-Fingerprint <code>sha256:22b43bdf3c6e02df4518531684f4365c5f3b6c2c8b6467c3ebd9df46c2e79c6c</code></span>
+      <a href="https://skillpilot.com/lernziel-feedback?bookId=biologie-kurs-20261225-v06-book&amp;edition=curricular-atomic-v1&amp;goalId=63856e48-8ed9-5942-8a1d-1d53ad29416d&amp;goalFingerprint=sha256%3A22b43bdf3c6e02df4518531684f4365c5f3b6c2c8b6467c3ebd9df46c2e79c6c&amp;pageFingerprint=sha256%3A34b0b5415fe5ef227f4fde2d6edb14590de729b024fc6268c1828dcdb2861243&amp;bookDigest=sha256%3A8387cbe4072d75b2f3c8eb7e8a9047d575fb589aaefd7b425b675770cb83147d&amp;page=1" rel="noreferrer noopener">Feedback zu diesem Lernziel</a>
+    </footer>
+  </article>
+<article class="goal-page" id="goal-ac9e824f-003c-50ac-8751-2b8456004c63" data-goal-id="ac9e824f-003c-50ac-8751-2b8456004c63" data-page-number="2" data-chapter-ids="structure:biologie-kurs-20261225-scope-all" aria-labelledby="goal-ac9e824f-003c-50ac-8751-2b8456004c63-title">
+    <header class="goal-header">
+      <h2 class="goal-title" id="goal-ac9e824f-003c-50ac-8751-2b8456004c63-title"><a class="goal-self-link" href="#goal-ac9e824f-003c-50ac-8751-2b8456004c63">DNA, Gen und Chromosom als Informationsträger verknüpfen</a></h2>
+      <p class="goal-id"><span>Lernziel-ID</span> <code>ac9e824f-003c-50ac-8751-2b8456004c63</code></p>
+      <nav class="breadcrumbs" aria-label="Themenpfad"><ol><li><a href="#chapter-ea176ae9d6def9a50284c87a">Biologie</a></li></ol></nav>
+    </header>
+    <div class="goal-body">
+      <figure class="goal-visualization" data-original-digest="sha256:4e543bef5d79f11dc6866bdd7607f915e1343da5014881f0213b6e7bf8210ede" data-rendered-digest="sha256:53791ba0467328bd91f12959499c78ac3183d961ca0864e2320b995a8d637094" data-render-profile="chromium-canvas-bounded-atlas-v1">
+        <img src="/assets/goal-visualizations/biologie/ac9e824f-003c-50ac-8751-2b8456004c63/ac9e824f-003c-50ac-8751-2b8456004c63.png" alt="Ein schematisches Chromosom wird zur DNA-Doppelhelix entfaltet; ein hervorgehobener DNA-Abschnitt ist als Gen markiert. Größen und Abschnittslänge sind vereinfacht.">
+      </figure>
+      <section class="goal-description" aria-labelledby="goal-ac9e824f-003c-50ac-8751-2b8456004c63-description-heading">
+        <p class="section-heading" id="goal-ac9e824f-003c-50ac-8751-2b8456004c63-description-heading">Lernzielbeschreibung</p>
+        <p>Die lernende Person kann in einem einfachen Modell DNA als Material der Erbinformation, ein Gen als Abschnitt dieses Materials und ein Chromosom als organisierte Trägerstruktur unterscheiden und miteinander verknüpfen.</p>
+        
+      </section>
+      <div class="goal-relations">
+        <section aria-labelledby="goal-ac9e824f-003c-50ac-8751-2b8456004c63-requires-heading">
+          <p class="section-heading" id="goal-ac9e824f-003c-50ac-8751-2b8456004c63-requires-heading">Direkte Vorbedingungen</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        <section aria-labelledby="goal-ac9e824f-003c-50ac-8751-2b8456004c63-reverse-heading">
+          <p class="section-heading" id="goal-ac9e824f-003c-50ac-8751-2b8456004c63-reverse-heading">Wird direkt vorausgesetzt von</p>
+          <ul class="reference-list"><li><a href="#goal-0263fb84-33b1-52a3-a47e-dad56be7c9bc"><span>Gen, Genprodukt und Merkmal im einfachen Modell verknüpfen</span><code>0263fb84-33b1-52a3-a47e-dad56be7c9bc</code><span class="reference-page">S. 3</span></a></li><li><a href="#goal-e70d8a85-2dea-5165-919b-200fee9f4db4"><span>DNA-Replikation modellhaft erklären</span><code>e70d8a85-2dea-5165-919b-200fee9f4db4</code><span class="reference-page">S. 5</span></a></li><li><a href="#goal-3a0d6c82-f9f0-5ad1-bb0b-b948e4450d04"><span>Mutagene Einflüsse und begründeten Schutz erklären</span><code>3a0d6c82-f9f0-5ad1-bb0b-b948e4450d04</code><span class="reference-page">S. 7</span></a></li><li><a href="#goal-05358518-f66c-5c1b-ad3f-d16211d0fc1c"><span>Zellzyklus und biologische Bedeutung erklären</span><code>05358518-f66c-5c1b-ad3f-d16211d0fc1c</code><span class="reference-page">S. 10</span></a></li><li><a href="#goal-1d2b1038-dcd5-529a-b085-9e14f1d58c76"><span>Mitose und Meiose</span><code>1d2b1038-dcd5-529a-b085-9e14f1d58c76</code><span class="reference-page">S. 8</span></a></li><li><a href="#goal-74740709-fc77-5a54-88a6-bb14c3777941"><span>Karyogramm und Chromosomenfehler</span><code>74740709-fc77-5a54-88a6-bb14c3777941</code><span class="reference-page">S. 16</span></a></li><li><a href="#goal-bfb5dfb6-8e35-5452-b581-96e061d8b826"><span>Punkt- und Genommutationen am Modell einordnen</span><code>bfb5dfb6-8e35-5452-b581-96e061d8b826</code><span class="reference-page">S. 19</span></a></li></ul>
+        </section>
+        
+    <section class="external-references" aria-labelledby="goal-ac9e824f-003c-50ac-8751-2b8456004c63-external-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-ac9e824f-003c-50ac-8751-2b8456004c63-external-prerequisites-heading">Vorbedingungen außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=08a43a1b-d97e-522c-9dfa-c950a493364e&amp;edition=curricular-atomic-v1#goal-55bdfb1d-5c14-5b1c-bc8e-4ab428ef59ba" rel="noreferrer noopener"><span>Kennzeichen von Lebewesen ordnen</span> <code>55bdfb1d-5c14-5b1c-bc8e-4ab428ef59ba</code></a></li></ul>
+    </section>
+        
+      </div>
+    </div>
+    <footer class="goal-footer">
+      <span>Lernzielseite 2 von 20</span>
+      <span>Buch-Digest <code>sha256:8387cbe4072d75b2f3c8eb7e8a9047d575fb589aaefd7b425b675770cb83147d</code></span>
+      <span>Ziel-Fingerprint <code>sha256:4a313a832aaac7c997370ab9241475a7ad7ac7b8617c422d681a748cef60e916</code></span>
+      <a href="https://skillpilot.com/lernziel-feedback?bookId=biologie-kurs-20261225-v06-book&amp;edition=curricular-atomic-v1&amp;goalId=ac9e824f-003c-50ac-8751-2b8456004c63&amp;goalFingerprint=sha256%3A4a313a832aaac7c997370ab9241475a7ad7ac7b8617c422d681a748cef60e916&amp;pageFingerprint=sha256%3A16d39db373f38aeb0d4e65a24428f0930fc9233f8cdf3037aa67c2fc6334ed4a&amp;bookDigest=sha256%3A8387cbe4072d75b2f3c8eb7e8a9047d575fb589aaefd7b425b675770cb83147d&amp;page=2" rel="noreferrer noopener">Feedback zu diesem Lernziel</a>
+    </footer>
+  </article>
+<article class="goal-page" id="goal-0263fb84-33b1-52a3-a47e-dad56be7c9bc" data-goal-id="0263fb84-33b1-52a3-a47e-dad56be7c9bc" data-page-number="3" data-chapter-ids="structure:biologie-kurs-20261225-scope-all" aria-labelledby="goal-0263fb84-33b1-52a3-a47e-dad56be7c9bc-title">
+    <header class="goal-header">
+      <h2 class="goal-title" id="goal-0263fb84-33b1-52a3-a47e-dad56be7c9bc-title"><a class="goal-self-link" href="#goal-0263fb84-33b1-52a3-a47e-dad56be7c9bc">Gen, Genprodukt und Merkmal im einfachen Modell verknüpfen</a></h2>
+      <p class="goal-id"><span>Lernziel-ID</span> <code>0263fb84-33b1-52a3-a47e-dad56be7c9bc</code></p>
+      <nav class="breadcrumbs" aria-label="Themenpfad"><ol><li><a href="#chapter-ea176ae9d6def9a50284c87a">Biologie</a></li></ol></nav>
+    </header>
+    <div class="goal-body">
+      <figure class="goal-visualization" data-original-digest="sha256:9c33688c58cae32669cab227bce9f61f5cb4ea0f4c808ddf843a300536823336" data-rendered-digest="sha256:356bb5501b0521ab0e8646367f89da9e33353d66616adb4b62ed76c73ccd8ff4" data-render-profile="chromium-canvas-bounded-atlas-v1">
+        <img src="/assets/goal-visualizations/biologie/0263fb84-33b1-52a3-a47e-dad56be7c9bc/0263fb84-33b1-52a3-a47e-dad56be7c9bc.png" alt="Vereinfachtes Beispiel der Beziehung Gen–Genprodukt–Merkmal: Ein markierter Chromosomenabschnitt steht für ein Gen. Ein schematisches Genprodukt wirkt auf abstrakte Teilchen und beeinflusst die Ausprägung eines Blattmerkmals. Die Farben benennen keinen konkreten Stoffwechselweg; das Bild behauptet keine allgemeine Ein-Gen-ein-Merkmal-Regel.">
+      </figure>
+      <section class="goal-description" aria-labelledby="goal-0263fb84-33b1-52a3-a47e-dad56be7c9bc-description-heading">
+        <p class="section-heading" id="goal-0263fb84-33b1-52a3-a47e-dad56be7c9bc-description-heading">Lernzielbeschreibung</p>
+        <p>Die lernende Person kann in einem einfachen Modell erklären, wie Gene als Chromosomenabschnitte Bauanleitungen für Genprodukte enthalten und wie diese zur Ausprägung von Merkmalen beitragen.</p>
+        
+      </section>
+      <div class="goal-relations">
+        <section aria-labelledby="goal-0263fb84-33b1-52a3-a47e-dad56be7c9bc-requires-heading">
+          <p class="section-heading" id="goal-0263fb84-33b1-52a3-a47e-dad56be7c9bc-requires-heading">Direkte Vorbedingungen</p>
+          <ul class="reference-list"><li><a href="#goal-ac9e824f-003c-50ac-8751-2b8456004c63"><span>DNA, Gen und Chromosom als Informationsträger verknüpfen</span><code>ac9e824f-003c-50ac-8751-2b8456004c63</code><span class="reference-page">S. 2</span></a></li></ul>
+        </section>
+        <section aria-labelledby="goal-0263fb84-33b1-52a3-a47e-dad56be7c9bc-reverse-heading">
+          <p class="section-heading" id="goal-0263fb84-33b1-52a3-a47e-dad56be7c9bc-reverse-heading">Wird direkt vorausgesetzt von</p>
+          <ul class="reference-list"><li><a href="#goal-1b7f08a1-33df-5779-af66-430c91d699b7"><span>Grundbegriffe der Gentechnik</span><code>1b7f08a1-33df-5779-af66-430c91d699b7</code><span class="reference-page">S. 4</span></a></li><li><a href="#goal-b8fc739d-f5de-5f83-92fe-28dc6597add5"><span>Erbgaenge einfacher Merkmale</span><code>b8fc739d-f5de-5f83-92fe-28dc6597add5</code><span class="reference-page">S. 14</span></a></li></ul>
+        </section>
+        
+        
+    <section class="external-references" aria-labelledby="goal-0263fb84-33b1-52a3-a47e-dad56be7c9bc-external-reverse-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-0263fb84-33b1-52a3-a47e-dad56be7c9bc-external-reverse-prerequisites-heading">Direkt aufbauende Ziele außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=08a43a1b-d97e-522c-9dfa-c950a493364e&amp;edition=curricular-atomic-v1#goal-d0c3e6a7-581b-57bd-8027-e940c6b77af8" rel="noreferrer noopener"><span>Mutation und Modifikation mit Kontrolldaten unterscheiden</span> <code>d0c3e6a7-581b-57bd-8027-e940c6b77af8</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=08a43a1b-d97e-522c-9dfa-c950a493364e&amp;edition=curricular-atomic-v1#goal-3417bb28-e707-57fc-8484-311d4966e26a" rel="noreferrer noopener"><span>Variabilität durch Mutation und Rekombination erklären</span> <code>3417bb28-e707-57fc-8484-311d4966e26a</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=08a43a1b-d97e-522c-9dfa-c950a493364e&amp;edition=curricular-atomic-v1#goal-0daa79f6-8f61-5506-98f9-65db83062ba8" rel="noreferrer noopener"><span>DNA-Aufbau darstellen</span> <code>0daa79f6-8f61-5506-98f9-65db83062ba8</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=08a43a1b-d97e-522c-9dfa-c950a493364e&amp;edition=curricular-atomic-v1#goal-e36bebef-d7e3-57d0-bf01-236799d41cb7" rel="noreferrer noopener"><span>Genetische Diagnostik erläutern</span> <code>e36bebef-d7e3-57d0-bf01-236799d41cb7</code></a></li></ul>
+    </section>
+      </div>
+    </div>
+    <footer class="goal-footer">
+      <span>Lernzielseite 3 von 20</span>
+      <span>Buch-Digest <code>sha256:8387cbe4072d75b2f3c8eb7e8a9047d575fb589aaefd7b425b675770cb83147d</code></span>
+      <span>Ziel-Fingerprint <code>sha256:01340b622f53bd8affcec71a8426d5f1265597c420fe126ede342a2fcfff6b8e</code></span>
+      <a href="https://skillpilot.com/lernziel-feedback?bookId=biologie-kurs-20261225-v06-book&amp;edition=curricular-atomic-v1&amp;goalId=0263fb84-33b1-52a3-a47e-dad56be7c9bc&amp;goalFingerprint=sha256%3A01340b622f53bd8affcec71a8426d5f1265597c420fe126ede342a2fcfff6b8e&amp;pageFingerprint=sha256%3A49a8d3a8db6bbe0dc03c4ef667a5bbe29223f4e36c4b740c1d028c3af2817463&amp;bookDigest=sha256%3A8387cbe4072d75b2f3c8eb7e8a9047d575fb589aaefd7b425b675770cb83147d&amp;page=3" rel="noreferrer noopener">Feedback zu diesem Lernziel</a>
+    </footer>
+  </article>
+<article class="goal-page" id="goal-1b7f08a1-33df-5779-af66-430c91d699b7" data-goal-id="1b7f08a1-33df-5779-af66-430c91d699b7" data-page-number="4" data-chapter-ids="structure:biologie-kurs-20261225-scope-all" aria-labelledby="goal-1b7f08a1-33df-5779-af66-430c91d699b7-title">
+    <header class="goal-header">
+      <h2 class="goal-title" id="goal-1b7f08a1-33df-5779-af66-430c91d699b7-title"><a class="goal-self-link" href="#goal-1b7f08a1-33df-5779-af66-430c91d699b7">Grundbegriffe der Gentechnik</a></h2>
+      <p class="goal-id"><span>Lernziel-ID</span> <code>1b7f08a1-33df-5779-af66-430c91d699b7</code></p>
+      <nav class="breadcrumbs" aria-label="Themenpfad"><ol><li><a href="#chapter-ea176ae9d6def9a50284c87a">Biologie</a></li></ol></nav>
+    </header>
+    <div class="goal-body">
+      <figure class="goal-visualization" data-original-digest="sha256:2f99ed69b15dcf1bb16328e56430a18e82b1f35593eba5540907dfdb7f3a8139" data-rendered-digest="sha256:34e4e63455cf58920caa634064398c7bd7f5a8b0a6916929de34de0788ed6e3b" data-render-profile="chromium-canvas-bounded-atlas-v1">
+        <img src="/assets/goal-visualizations/biologie/1b7f08a1-33df-5779-af66-430c91d699b7/1b7f08a1-33df-5779-af66-430c91d699b7.png" alt="Drei getrennte Motive unterscheiden Gentest, somatische Gentherapie und die Vermehrung gleicher DNA-Kopien in Bakterien.">
+      </figure>
+      <section class="goal-description" aria-labelledby="goal-1b7f08a1-33df-5779-af66-430c91d699b7-description-heading">
+        <p class="section-heading" id="goal-1b7f08a1-33df-5779-af66-430c91d699b7-description-heading">Lernzielbeschreibung</p>
+        <p>Die lernende Person kann grundlegende gentechnische Methoden und Anwendungen skizzieren.</p>
+        
+      </section>
+      <div class="goal-relations">
+        <section aria-labelledby="goal-1b7f08a1-33df-5779-af66-430c91d699b7-requires-heading">
+          <p class="section-heading" id="goal-1b7f08a1-33df-5779-af66-430c91d699b7-requires-heading">Direkte Vorbedingungen</p>
+          <ul class="reference-list"><li><a href="#goal-0263fb84-33b1-52a3-a47e-dad56be7c9bc"><span>Gen, Genprodukt und Merkmal im einfachen Modell verknüpfen</span><code>0263fb84-33b1-52a3-a47e-dad56be7c9bc</code><span class="reference-page">S. 3</span></a></li></ul>
+        </section>
+        <section aria-labelledby="goal-1b7f08a1-33df-5779-af66-430c91d699b7-reverse-heading">
+          <p class="section-heading" id="goal-1b7f08a1-33df-5779-af66-430c91d699b7-reverse-heading">Wird direkt vorausgesetzt von</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        
+        
+    <section class="external-references" aria-labelledby="goal-1b7f08a1-33df-5779-af66-430c91d699b7-external-reverse-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-1b7f08a1-33df-5779-af66-430c91d699b7-external-reverse-prerequisites-heading">Direkt aufbauende Ziele außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=08a43a1b-d97e-522c-9dfa-c950a493364e&amp;edition=curricular-atomic-v1#goal-9540a95d-5ca5-527c-918f-d702e99be07a" rel="noreferrer noopener"><span>Anwendungen reflektieren</span> <code>9540a95d-5ca5-527c-918f-d702e99be07a</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=08a43a1b-d97e-522c-9dfa-c950a493364e&amp;edition=curricular-atomic-v1#goal-0f9318ec-90eb-5381-b670-8fb2f2789c3d" rel="noreferrer noopener"><span>Gentechnik-Risiken reflektieren</span> <code>0f9318ec-90eb-5381-b670-8fb2f2789c3d</code></a></li></ul>
+    </section>
+      </div>
+    </div>
+    <footer class="goal-footer">
+      <span>Lernzielseite 4 von 20</span>
+      <span>Buch-Digest <code>sha256:8387cbe4072d75b2f3c8eb7e8a9047d575fb589aaefd7b425b675770cb83147d</code></span>
+      <span>Ziel-Fingerprint <code>sha256:e54c6462d633513782dcd19cda4dd7ce5fb874097d63b4064d5d8ceb65fc4115</code></span>
+      <a href="https://skillpilot.com/lernziel-feedback?bookId=biologie-kurs-20261225-v06-book&amp;edition=curricular-atomic-v1&amp;goalId=1b7f08a1-33df-5779-af66-430c91d699b7&amp;goalFingerprint=sha256%3Ae54c6462d633513782dcd19cda4dd7ce5fb874097d63b4064d5d8ceb65fc4115&amp;pageFingerprint=sha256%3A31d384a2fb667562f49bcc9770bcad004716280657d94d99c3515ddcaabcd42b&amp;bookDigest=sha256%3A8387cbe4072d75b2f3c8eb7e8a9047d575fb589aaefd7b425b675770cb83147d&amp;page=4" rel="noreferrer noopener">Feedback zu diesem Lernziel</a>
+    </footer>
+  </article>
+<article class="goal-page" id="goal-e70d8a85-2dea-5165-919b-200fee9f4db4" data-goal-id="e70d8a85-2dea-5165-919b-200fee9f4db4" data-page-number="5" data-chapter-ids="structure:biologie-kurs-20261225-scope-all" aria-labelledby="goal-e70d8a85-2dea-5165-919b-200fee9f4db4-title">
+    <header class="goal-header">
+      <h2 class="goal-title" id="goal-e70d8a85-2dea-5165-919b-200fee9f4db4-title"><a class="goal-self-link" href="#goal-e70d8a85-2dea-5165-919b-200fee9f4db4">DNA-Replikation modellhaft erklären</a></h2>
+      <p class="goal-id"><span>Lernziel-ID</span> <code>e70d8a85-2dea-5165-919b-200fee9f4db4</code></p>
+      <nav class="breadcrumbs" aria-label="Themenpfad"><ol><li><a href="#chapter-ea176ae9d6def9a50284c87a">Biologie</a></li></ol></nav>
+    </header>
+    <div class="goal-body">
+      <figure class="goal-visualization" data-original-digest="sha256:31e249ddd44d84ea30e8052631e908a7d4699077e80e17f5ff9310245096c6e5" data-rendered-digest="sha256:396263b2e1e7ca9d9e31ee1d759d445d8f6663e49664cea5831e676cae44f35f" data-render-profile="chromium-canvas-bounded-atlas-v1">
+        <img src="/assets/goal-visualizations/biologie/e70d8a85-2dea-5165-919b-200fee9f4db4/e70d8a85-2dea-5165-919b-200fee9f4db4.p1-20261225.png" alt="Unter „Vorher“ steht eine DNA-Leiter mit zwei alten blauen Strängen. Ein Pfeil zeigt nach rechts zu zwei Leitern unter „Nachher“, die jeweils einen alten blauen und einen neuen orangefarbenen Strang enthalten. Bei der ersten Kopie liegt der alte Strang links, bei der zweiten rechts. Alle drei Leitern zeigen von oben nach unten dieselben vier Basenpaare in derselben Anordnung von links nach rechts – Rosa–Grün, Gelb–Violett, Violett–Gelb und Grün–Rosa.">
+      </figure>
+      <section class="goal-description" aria-labelledby="goal-e70d8a85-2dea-5165-919b-200fee9f4db4-description-heading">
+        <p class="section-heading" id="goal-e70d8a85-2dea-5165-919b-200fee9f4db4-description-heading">Lernzielbeschreibung</p>
+        <p>Die lernende Person kann die Bedeutung der DNA-Replikation erklären und an einem einfachen Modell zeigen, dass bei semikonservativer Replikation jeder neue DNA-Doppelstrang einen ursprünglichen und einen neu gebildeten Einzelstrang enthält.</p>
+        
+      </section>
+      <div class="goal-relations">
+        <section aria-labelledby="goal-e70d8a85-2dea-5165-919b-200fee9f4db4-requires-heading">
+          <p class="section-heading" id="goal-e70d8a85-2dea-5165-919b-200fee9f4db4-requires-heading">Direkte Vorbedingungen</p>
+          <ul class="reference-list"><li><a href="#goal-ac9e824f-003c-50ac-8751-2b8456004c63"><span>DNA, Gen und Chromosom als Informationsträger verknüpfen</span><code>ac9e824f-003c-50ac-8751-2b8456004c63</code><span class="reference-page">S. 2</span></a></li></ul>
+        </section>
+        <section aria-labelledby="goal-e70d8a85-2dea-5165-919b-200fee9f4db4-reverse-heading">
+          <p class="section-heading" id="goal-e70d8a85-2dea-5165-919b-200fee9f4db4-reverse-heading">Wird direkt vorausgesetzt von</p>
+          <ul class="reference-list"><li><a href="#goal-aab2a358-b2ee-57a5-a957-8fb9845506b1"><span>Bedeutung von Fehlerkontrolle und DNA-Reparatur erklären</span><code>aab2a358-b2ee-57a5-a957-8fb9845506b1</code><span class="reference-page">S. 6</span></a></li></ul>
+        </section>
+        
+        
+    <section class="external-references" aria-labelledby="goal-e70d8a85-2dea-5165-919b-200fee9f4db4-external-reverse-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-e70d8a85-2dea-5165-919b-200fee9f4db4-external-reverse-prerequisites-heading">Direkt aufbauende Ziele außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=08a43a1b-d97e-522c-9dfa-c950a493364e&amp;edition=curricular-atomic-v1#goal-0be7507a-c79a-5ec5-a553-4716e8a6e835" rel="noreferrer noopener"><span>Semikonservative Replikation erklären</span> <code>0be7507a-c79a-5ec5-a553-4716e8a6e835</code></a></li></ul>
+    </section>
+      </div>
+    </div>
+    <footer class="goal-footer">
+      <span>Lernzielseite 5 von 20</span>
+      <span>Buch-Digest <code>sha256:8387cbe4072d75b2f3c8eb7e8a9047d575fb589aaefd7b425b675770cb83147d</code></span>
+      <span>Ziel-Fingerprint <code>sha256:3079350c00acc0b173cfce62797d4c310e36fd6635966d571df876ade4d1ba1b</code></span>
+      <a href="https://skillpilot.com/lernziel-feedback?bookId=biologie-kurs-20261225-v06-book&amp;edition=curricular-atomic-v1&amp;goalId=e70d8a85-2dea-5165-919b-200fee9f4db4&amp;goalFingerprint=sha256%3A3079350c00acc0b173cfce62797d4c310e36fd6635966d571df876ade4d1ba1b&amp;pageFingerprint=sha256%3Acb827a344c9b0d61ee5fc4018f2e51f6786c35d725d5fd7dc3a3ae27c4052813&amp;bookDigest=sha256%3A8387cbe4072d75b2f3c8eb7e8a9047d575fb589aaefd7b425b675770cb83147d&amp;page=5" rel="noreferrer noopener">Feedback zu diesem Lernziel</a>
+    </footer>
+  </article>
+<article class="goal-page" id="goal-aab2a358-b2ee-57a5-a957-8fb9845506b1" data-goal-id="aab2a358-b2ee-57a5-a957-8fb9845506b1" data-page-number="6" data-chapter-ids="structure:biologie-kurs-20261225-scope-all" aria-labelledby="goal-aab2a358-b2ee-57a5-a957-8fb9845506b1-title">
+    <header class="goal-header">
+      <h2 class="goal-title" id="goal-aab2a358-b2ee-57a5-a957-8fb9845506b1-title"><a class="goal-self-link" href="#goal-aab2a358-b2ee-57a5-a957-8fb9845506b1">Bedeutung von Fehlerkontrolle und DNA-Reparatur erklären</a></h2>
+      <p class="goal-id"><span>Lernziel-ID</span> <code>aab2a358-b2ee-57a5-a957-8fb9845506b1</code></p>
+      <nav class="breadcrumbs" aria-label="Themenpfad"><ol><li><a href="#chapter-ea176ae9d6def9a50284c87a">Biologie</a></li></ol></nav>
+    </header>
+    <div class="goal-body">
+      <figure class="goal-visualization" data-original-digest="sha256:012a9fb9bce52d4647ea6d23e45df01c4ac068568433b31a8e26a46c84132857" data-rendered-digest="sha256:283a0f7e20296b5c24c7479faed57f1826f81527c3e523b226f6fcf0b9c5720a" data-render-profile="chromium-canvas-bounded-atlas-v1">
+        <img src="/assets/goal-visualizations/biologie/aab2a358-b2ee-57a5-a957-8fb9845506b1/aab2a358-b2ee-57a5-a957-8fb9845506b1.p1-20261225.png" alt="Drei DNA-Abschnitte zeigen jeweils sechs Basenpaare. Eine Lupe markiert in der Mitte den Kopierfehler A–C an dritter Stelle. Der linke Pfeil zeigt, wie die Reparatur das ursprüngliche Paar A–T wiederherstellt. Der rechte Pfeil zeigt, wie ohne Reparatur beim nächsten Kopieren ausgehend vom C das veränderte Paar G–C entstehen und bleiben kann.">
+      </figure>
+      <section class="goal-description" aria-labelledby="goal-aab2a358-b2ee-57a5-a957-8fb9845506b1-description-heading">
+        <p class="section-heading" id="goal-aab2a358-b2ee-57a5-a957-8fb9845506b1-description-heading">Lernzielbeschreibung</p>
+        <p>Die lernende Person kann an einem einfachen Kopiermodell erklären, wie Fehlerkontrolle und Reparatur zur Erhaltung genetischer Information beitragen, und begründen, weshalb nicht jede fehlerhafte Paarung zu einer bleibenden Mutation wird und Reparatur keinen vollkommenen Schutz garantiert.</p>
+        
+      </section>
+      <div class="goal-relations">
+        <section aria-labelledby="goal-aab2a358-b2ee-57a5-a957-8fb9845506b1-requires-heading">
+          <p class="section-heading" id="goal-aab2a358-b2ee-57a5-a957-8fb9845506b1-requires-heading">Direkte Vorbedingungen</p>
+          <ul class="reference-list"><li><a href="#goal-e70d8a85-2dea-5165-919b-200fee9f4db4"><span>DNA-Replikation modellhaft erklären</span><code>e70d8a85-2dea-5165-919b-200fee9f4db4</code><span class="reference-page">S. 5</span></a></li></ul>
+        </section>
+        <section aria-labelledby="goal-aab2a358-b2ee-57a5-a957-8fb9845506b1-reverse-heading">
+          <p class="section-heading" id="goal-aab2a358-b2ee-57a5-a957-8fb9845506b1-reverse-heading">Wird direkt vorausgesetzt von</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        
+        
+      </div>
+    </div>
+    <footer class="goal-footer">
+      <span>Lernzielseite 6 von 20</span>
+      <span>Buch-Digest <code>sha256:8387cbe4072d75b2f3c8eb7e8a9047d575fb589aaefd7b425b675770cb83147d</code></span>
+      <span>Ziel-Fingerprint <code>sha256:e8f7ea35446ca5c4bce66ba85b2c4f8675481ab26fa9711adfa0f88b99e72749</code></span>
+      <a href="https://skillpilot.com/lernziel-feedback?bookId=biologie-kurs-20261225-v06-book&amp;edition=curricular-atomic-v1&amp;goalId=aab2a358-b2ee-57a5-a957-8fb9845506b1&amp;goalFingerprint=sha256%3Ae8f7ea35446ca5c4bce66ba85b2c4f8675481ab26fa9711adfa0f88b99e72749&amp;pageFingerprint=sha256%3Aa4313c6c2f7b0f4aab6752407cfc3b662cdcf96e876099499926de0042c43753&amp;bookDigest=sha256%3A8387cbe4072d75b2f3c8eb7e8a9047d575fb589aaefd7b425b675770cb83147d&amp;page=6" rel="noreferrer noopener">Feedback zu diesem Lernziel</a>
+    </footer>
+  </article>
+<article class="goal-page" id="goal-3a0d6c82-f9f0-5ad1-bb0b-b948e4450d04" data-goal-id="3a0d6c82-f9f0-5ad1-bb0b-b948e4450d04" data-page-number="7" data-chapter-ids="structure:biologie-kurs-20261225-scope-all" aria-labelledby="goal-3a0d6c82-f9f0-5ad1-bb0b-b948e4450d04-title">
+    <header class="goal-header">
+      <h2 class="goal-title" id="goal-3a0d6c82-f9f0-5ad1-bb0b-b948e4450d04-title"><a class="goal-self-link" href="#goal-3a0d6c82-f9f0-5ad1-bb0b-b948e4450d04">Mutagene Einflüsse und begründeten Schutz erklären</a></h2>
+      <p class="goal-id"><span>Lernziel-ID</span> <code>3a0d6c82-f9f0-5ad1-bb0b-b948e4450d04</code></p>
+      <nav class="breadcrumbs" aria-label="Themenpfad"><ol><li><a href="#chapter-ea176ae9d6def9a50284c87a">Biologie</a></li></ol></nav>
+    </header>
+    <div class="goal-body">
+      <figure class="goal-visualization" data-original-digest="sha256:a0f7f1f1a521d9c89d2658c8557fbb9c09e40cd34cfd52eea5fff58299247f45" data-rendered-digest="sha256:cac4e65ab371557c6b03d6bb026ec51bb354c49aa2b130505f51a10b67ddfedb" data-render-profile="chromium-canvas-bounded-atlas-v1">
+        <img src="/assets/goal-visualizations/biologie/3a0d6c82-f9f0-5ad1-bb0b-b948e4450d04/3a0d6c82-f9f0-5ad1-bb0b-b948e4450d04.png" alt="Eine comicartige Schulszene vergleicht UV-Exposition mit Hut, bedeckender Kleidung und Schatten als Schutzmöglichkeiten. Ein vergrößertes DNA-Modell zeigt eine symbolische Verbindung benachbarter Basen desselben Strangs bei erhaltenem Rückgrat. Schutz verringert das Risiko und schließt es nicht vollständig aus.">
+      </figure>
+      <section class="goal-description" aria-labelledby="goal-3a0d6c82-f9f0-5ad1-bb0b-b948e4450d04-description-heading">
+        <p class="section-heading" id="goal-3a0d6c82-f9f0-5ad1-bb0b-b948e4450d04-description-heading">Lernzielbeschreibung</p>
+        <p>Die lernende Person kann anhand vorgegebener Materialdaten erklären, wie mutagene Einflüsse bleibende Veränderungen der Erbinformation begünstigen können, genetische Risiken in einer konkreten Alltags- oder Umweltsituation nach benannten Kriterien bewerten und Möglichkeiten zur Verringerung der Exposition begründet auswählen.</p>
+        
+      </section>
+      <div class="goal-relations">
+        <section aria-labelledby="goal-3a0d6c82-f9f0-5ad1-bb0b-b948e4450d04-requires-heading">
+          <p class="section-heading" id="goal-3a0d6c82-f9f0-5ad1-bb0b-b948e4450d04-requires-heading">Direkte Vorbedingungen</p>
+          <ul class="reference-list"><li><a href="#goal-ac9e824f-003c-50ac-8751-2b8456004c63"><span>DNA, Gen und Chromosom als Informationsträger verknüpfen</span><code>ac9e824f-003c-50ac-8751-2b8456004c63</code><span class="reference-page">S. 2</span></a></li></ul>
+        </section>
+        <section aria-labelledby="goal-3a0d6c82-f9f0-5ad1-bb0b-b948e4450d04-reverse-heading">
+          <p class="section-heading" id="goal-3a0d6c82-f9f0-5ad1-bb0b-b948e4450d04-reverse-heading">Wird direkt vorausgesetzt von</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        
+    <section class="external-references" aria-labelledby="goal-3a0d6c82-f9f0-5ad1-bb0b-b948e4450d04-external-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-3a0d6c82-f9f0-5ad1-bb0b-b948e4450d04-external-prerequisites-heading">Vorbedingungen außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=08a43a1b-d97e-522c-9dfa-c950a493364e&amp;edition=curricular-atomic-v1#goal-2eaabe90-46bf-555e-876b-d853434a322d" rel="noreferrer noopener"><span>Daten, Hypothesen und Fehlerquellen deuten</span> <code>2eaabe90-46bf-555e-876b-d853434a322d</code></a></li></ul>
+    </section>
+        
+      </div>
+    </div>
+    <footer class="goal-footer">
+      <span>Lernzielseite 7 von 20</span>
+      <span>Buch-Digest <code>sha256:8387cbe4072d75b2f3c8eb7e8a9047d575fb589aaefd7b425b675770cb83147d</code></span>
+      <span>Ziel-Fingerprint <code>sha256:7865c4194787315a1ca6f95c3557edaf7f848a76369ffe0836c5e18882104109</code></span>
+      <a href="https://skillpilot.com/lernziel-feedback?bookId=biologie-kurs-20261225-v06-book&amp;edition=curricular-atomic-v1&amp;goalId=3a0d6c82-f9f0-5ad1-bb0b-b948e4450d04&amp;goalFingerprint=sha256%3A7865c4194787315a1ca6f95c3557edaf7f848a76369ffe0836c5e18882104109&amp;pageFingerprint=sha256%3A9c9f10a011b327d92ed6fa494cb5e108e5125ff64fb8e0ec20aaf799629ca36e&amp;bookDigest=sha256%3A8387cbe4072d75b2f3c8eb7e8a9047d575fb589aaefd7b425b675770cb83147d&amp;page=7" rel="noreferrer noopener">Feedback zu diesem Lernziel</a>
+    </footer>
+  </article>
+<article class="goal-page" id="goal-1d2b1038-dcd5-529a-b085-9e14f1d58c76" data-goal-id="1d2b1038-dcd5-529a-b085-9e14f1d58c76" data-page-number="8" data-chapter-ids="structure:biologie-kurs-20261225-scope-all" aria-labelledby="goal-1d2b1038-dcd5-529a-b085-9e14f1d58c76-title">
+    <header class="goal-header">
+      <h2 class="goal-title" id="goal-1d2b1038-dcd5-529a-b085-9e14f1d58c76-title"><a class="goal-self-link" href="#goal-1d2b1038-dcd5-529a-b085-9e14f1d58c76">Mitose und Meiose</a></h2>
+      <p class="goal-id"><span>Lernziel-ID</span> <code>1d2b1038-dcd5-529a-b085-9e14f1d58c76</code></p>
+      <nav class="breadcrumbs" aria-label="Themenpfad"><ol><li><a href="#chapter-ea176ae9d6def9a50284c87a">Biologie</a></li></ol></nav>
+    </header>
+    <div class="goal-body">
+      <figure class="goal-visualization" data-original-digest="sha256:4c85f57e232f3f5f1b0ebc32d04d5674b714d06f4d1c902ad5b1bd36089280b2" data-rendered-digest="sha256:38f20a639aacbf726ffd3d7e565a0934c9fc70eac41220567adb0dff1d8cdaf5" data-render-profile="chromium-canvas-bounded-atlas-v1">
+        <img src="/assets/goal-visualizations/biologie/1d2b1038-dcd5-529a-b085-9e14f1d58c76/1d2b1038-dcd5-529a-b085-9e14f1d58c76.png" alt="Ein vereinfachtes Modell mit zwei homologen Chromosomenpaaren vergleicht zwei diploide mitotische Tochterzellen mit vier haploiden meiotischen Gameten.">
+      </figure>
+      <section class="goal-description" aria-labelledby="goal-1d2b1038-dcd5-529a-b085-9e14f1d58c76-description-heading">
+        <p class="section-heading" id="goal-1d2b1038-dcd5-529a-b085-9e14f1d58c76-description-heading">Lernzielbeschreibung</p>
+        <p>Die lernende Person kann Mitose und vereinfachte Meiose beschreiben und Keimzellbildung einordnen.</p>
+        
+      </section>
+      <div class="goal-relations">
+        <section aria-labelledby="goal-1d2b1038-dcd5-529a-b085-9e14f1d58c76-requires-heading">
+          <p class="section-heading" id="goal-1d2b1038-dcd5-529a-b085-9e14f1d58c76-requires-heading">Direkte Vorbedingungen</p>
+          <ul class="reference-list"><li><a href="#goal-ac9e824f-003c-50ac-8751-2b8456004c63"><span>DNA, Gen und Chromosom als Informationsträger verknüpfen</span><code>ac9e824f-003c-50ac-8751-2b8456004c63</code><span class="reference-page">S. 2</span></a></li></ul>
+        </section>
+        <section aria-labelledby="goal-1d2b1038-dcd5-529a-b085-9e14f1d58c76-reverse-heading">
+          <p class="section-heading" id="goal-1d2b1038-dcd5-529a-b085-9e14f1d58c76-reverse-heading">Wird direkt vorausgesetzt von</p>
+          <ul class="reference-list"><li><a href="#goal-36d3bf01-e68b-55be-8e20-5652ada36a51"><span>Erbgleichheit durch Mitose am Chromosomenmodell begründen</span><code>36d3bf01-e68b-55be-8e20-5652ada36a51</code><span class="reference-page">S. 9</span></a></li><li><a href="#goal-0b55e592-3335-52e4-8b4f-79c53f32400b"><span>Unabhängige Chromosomenverteilung bei der Meiose erläutern</span><code>0b55e592-3335-52e4-8b4f-79c53f32400b</code><span class="reference-page">S. 11</span></a></li><li><a href="#goal-9e459608-bdea-55a1-b9c5-214bbd741be6"><span>Abschnittsaustausch bei der Meiose erläutern</span><code>9e459608-bdea-55a1-b9c5-214bbd741be6</code><span class="reference-page">S. 12</span></a></li><li><a href="#goal-b8fc739d-f5de-5f83-92fe-28dc6597add5"><span>Erbgaenge einfacher Merkmale</span><code>b8fc739d-f5de-5f83-92fe-28dc6597add5</code><span class="reference-page">S. 14</span></a></li><li><a href="#goal-797a233c-56ed-58a0-b451-5ae5d4bd21bf"><span>Genommutationen durch Meiosefehler erklären</span><code>797a233c-56ed-58a0-b451-5ae5d4bd21bf</code><span class="reference-page">S. 18</span></a></li></ul>
+        </section>
+        
+        
+    <section class="external-references" aria-labelledby="goal-1d2b1038-dcd5-529a-b085-9e14f1d58c76-external-reverse-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-1d2b1038-dcd5-529a-b085-9e14f1d58c76-external-reverse-prerequisites-heading">Direkt aufbauende Ziele außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=08a43a1b-d97e-522c-9dfa-c950a493364e&amp;edition=curricular-atomic-v1#goal-e1484671-208b-5ad1-a71d-7d994fb2174b" rel="noreferrer noopener"><span>Zellzyklusabschnitte erläutern</span> <code>e1484671-208b-5ad1-a71d-7d994fb2174b</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=08a43a1b-d97e-522c-9dfa-c950a493364e&amp;edition=curricular-atomic-v1#goal-ec88fc1d-ee0f-5a01-9464-dc358241050e" rel="noreferrer noopener"><span>Mitose und Meiose vergleichen</span> <code>ec88fc1d-ee0f-5a01-9464-dc358241050e</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=08a43a1b-d97e-522c-9dfa-c950a493364e&amp;edition=curricular-atomic-v1#goal-ab96bec3-ee34-5209-bcc9-5c7c8280429c" rel="noreferrer noopener"><span>Meiose geschlechtsspezifisch erklären</span> <code>ab96bec3-ee34-5209-bcc9-5c7c8280429c</code></a></li></ul>
+    </section>
+      </div>
+    </div>
+    <footer class="goal-footer">
+      <span>Lernzielseite 8 von 20</span>
+      <span>Buch-Digest <code>sha256:8387cbe4072d75b2f3c8eb7e8a9047d575fb589aaefd7b425b675770cb83147d</code></span>
+      <span>Ziel-Fingerprint <code>sha256:e68a61b4ae561e84fea65d01fdcf2f4d052b628fc1225ed25b41bb71b1f12ecb</code></span>
+      <a href="https://skillpilot.com/lernziel-feedback?bookId=biologie-kurs-20261225-v06-book&amp;edition=curricular-atomic-v1&amp;goalId=1d2b1038-dcd5-529a-b085-9e14f1d58c76&amp;goalFingerprint=sha256%3Ae68a61b4ae561e84fea65d01fdcf2f4d052b628fc1225ed25b41bb71b1f12ecb&amp;pageFingerprint=sha256%3A4cbb3352cce685e33e97c39c7fa219267b0e3b795c8ea93a930ecd0f167bf9b1&amp;bookDigest=sha256%3A8387cbe4072d75b2f3c8eb7e8a9047d575fb589aaefd7b425b675770cb83147d&amp;page=8" rel="noreferrer noopener">Feedback zu diesem Lernziel</a>
+    </footer>
+  </article>
+<article class="goal-page" id="goal-36d3bf01-e68b-55be-8e20-5652ada36a51" data-goal-id="36d3bf01-e68b-55be-8e20-5652ada36a51" data-page-number="9" data-chapter-ids="structure:biologie-kurs-20261225-scope-all" aria-labelledby="goal-36d3bf01-e68b-55be-8e20-5652ada36a51-title">
+    <header class="goal-header">
+      <h2 class="goal-title" id="goal-36d3bf01-e68b-55be-8e20-5652ada36a51-title"><a class="goal-self-link" href="#goal-36d3bf01-e68b-55be-8e20-5652ada36a51">Erbgleichheit durch Mitose am Chromosomenmodell begründen</a></h2>
+      <p class="goal-id"><span>Lernziel-ID</span> <code>36d3bf01-e68b-55be-8e20-5652ada36a51</code></p>
+      <nav class="breadcrumbs" aria-label="Themenpfad"><ol><li><a href="#chapter-ea176ae9d6def9a50284c87a">Biologie</a></li></ol></nav>
+    </header>
+    <div class="goal-body">
+      <figure class="goal-visualization" data-original-digest="sha256:6eebf5d153a2b72724bcc1354090b452463a1e2f2eef4005a9d8d549a493e6bd" data-rendered-digest="sha256:00cfa76941c590028b4d37bd0cad96fb20b37f87d72320117a44ee00c9d7d3c1" data-render-profile="chromium-canvas-bounded-atlas-v1">
+        <img src="/assets/goal-visualizations/biologie/36d3bf01-e68b-55be-8e20-5652ada36a51/36d3bf01-e68b-55be-8e20-5652ada36a51.png" alt="Schematisches Chromosomenmodell: Vier zuvor verdoppelte Chromosomen A, B, C und D werden bei der Mitose so verteilt, dass jede der beiden Tochterzellen eine Kopie jedes Chromosoms und damit die vollständige modellierte Erbinformation erhält. Farben und vier Chromosomentypen sind Modellhilfen, keine Artangabe.">
+      </figure>
+      <section class="goal-description" aria-labelledby="goal-36d3bf01-e68b-55be-8e20-5652ada36a51-description-heading">
+        <p class="section-heading" id="goal-36d3bf01-e68b-55be-8e20-5652ada36a51-description-heading">Lernzielbeschreibung</p>
+        <p>Die lernende Person kann an einem vorgegebenen Chromosomenmodell begründen, wie die zuvor verdoppelte Erbinformation bei der Mitose so verteilt wird, dass beide Tochterzellen je eine identische Kopie jedes Chromosoms und damit die gleiche vollständige Erbinformation wie die Ausgangszelle erhalten.</p>
+        
+      </section>
+      <div class="goal-relations">
+        <section aria-labelledby="goal-36d3bf01-e68b-55be-8e20-5652ada36a51-requires-heading">
+          <p class="section-heading" id="goal-36d3bf01-e68b-55be-8e20-5652ada36a51-requires-heading">Direkte Vorbedingungen</p>
+          <ul class="reference-list"><li><a href="#goal-1d2b1038-dcd5-529a-b085-9e14f1d58c76"><span>Mitose und Meiose</span><code>1d2b1038-dcd5-529a-b085-9e14f1d58c76</code><span class="reference-page">S. 8</span></a></li></ul>
+        </section>
+        <section aria-labelledby="goal-36d3bf01-e68b-55be-8e20-5652ada36a51-reverse-heading">
+          <p class="section-heading" id="goal-36d3bf01-e68b-55be-8e20-5652ada36a51-reverse-heading">Wird direkt vorausgesetzt von</p>
+          <ul class="reference-list"><li><a href="#goal-9d830422-acc7-5fa8-aee9-4dae4cedbf49"><span>Folgen somatischer und Keimbahnmutationen im Zelllinienmodell unterscheiden</span><code>9d830422-acc7-5fa8-aee9-4dae4cedbf49</code><span class="reference-page">S. 20</span></a></li></ul>
+        </section>
+        
+        
+      </div>
+    </div>
+    <footer class="goal-footer">
+      <span>Lernzielseite 9 von 20</span>
+      <span>Buch-Digest <code>sha256:8387cbe4072d75b2f3c8eb7e8a9047d575fb589aaefd7b425b675770cb83147d</code></span>
+      <span>Ziel-Fingerprint <code>sha256:973d228768c377fb94f7e053e6d0d2a317b4bae75bc5cb8246b7b6610ea15b69</code></span>
+      <a href="https://skillpilot.com/lernziel-feedback?bookId=biologie-kurs-20261225-v06-book&amp;edition=curricular-atomic-v1&amp;goalId=36d3bf01-e68b-55be-8e20-5652ada36a51&amp;goalFingerprint=sha256%3A973d228768c377fb94f7e053e6d0d2a317b4bae75bc5cb8246b7b6610ea15b69&amp;pageFingerprint=sha256%3A0d58ec249fe33a26f63e29efb54a5f965c9dac3a71aa8974ad3903687e422bac&amp;bookDigest=sha256%3A8387cbe4072d75b2f3c8eb7e8a9047d575fb589aaefd7b425b675770cb83147d&amp;page=9" rel="noreferrer noopener">Feedback zu diesem Lernziel</a>
+    </footer>
+  </article>
+<article class="goal-page" id="goal-05358518-f66c-5c1b-ad3f-d16211d0fc1c" data-goal-id="05358518-f66c-5c1b-ad3f-d16211d0fc1c" data-page-number="10" data-chapter-ids="structure:biologie-kurs-20261225-scope-all" aria-labelledby="goal-05358518-f66c-5c1b-ad3f-d16211d0fc1c-title">
+    <header class="goal-header">
+      <h2 class="goal-title" id="goal-05358518-f66c-5c1b-ad3f-d16211d0fc1c-title"><a class="goal-self-link" href="#goal-05358518-f66c-5c1b-ad3f-d16211d0fc1c">Zellzyklus und biologische Bedeutung erklären</a></h2>
+      <p class="goal-id"><span>Lernziel-ID</span> <code>05358518-f66c-5c1b-ad3f-d16211d0fc1c</code></p>
+      <nav class="breadcrumbs" aria-label="Themenpfad"><ol><li><a href="#chapter-ea176ae9d6def9a50284c87a">Biologie</a></li></ol></nav>
+    </header>
+    <div class="goal-body">
+      <figure class="goal-visualization" data-original-digest="sha256:78a25f05b0718c6a8b9108710b7d8ecd4b6af13b3610affff9543b3c24b9299f" data-rendered-digest="sha256:11d849bf46b4dff78ab1a7cf1b554a6e6f837d957e71d21963aa5270b76c5a3e" data-render-profile="chromium-canvas-bounded-atlas-v1">
+        <img src="/assets/goal-visualizations/biologie/05358518-f66c-5c1b-ad3f-d16211d0fc1c/05358518-f66c-5c1b-ad3f-d16211d0fc1c.p1-20261225.png" alt="In der Interphase wächst die Modellzelle und kopiert die DNA ihrer zwei Chromosomen, sodass jedes aus zwei verbundenen Chromatiden besteht. Bei der Mitose trennen sich die vier Chromatiden und wandern als einzelne Chromosomen paarweise nach links und rechts zu den Spindelpolen. Die Zelle schnürt sich zwischen den zwei neuen Kernen ein und teilt sich in zwei Tochterzellen mit je zwei Chromosomen. Eine wachsende Pflanze, eine heilende Hautwunde und ein Steckling, der Wurzeln bildet, zeigen die Bedeutung für Wachstum, Reparatur und ungeschlechtliche Vermehrung.">
+      </figure>
+      <section class="goal-description" aria-labelledby="goal-05358518-f66c-5c1b-ad3f-d16211d0fc1c-description-heading">
+        <p class="section-heading" id="goal-05358518-f66c-5c1b-ad3f-d16211d0fc1c-description-heading">Lernzielbeschreibung</p>
+        <p>Die lernende Person kann Phasen des Zellzyklus beschreiben und seine Bedeutung für Wachstum, Reparatur und ungeschlechtliche Fortpflanzung erklären.</p>
+        
+      </section>
+      <div class="goal-relations">
+        <section aria-labelledby="goal-05358518-f66c-5c1b-ad3f-d16211d0fc1c-requires-heading">
+          <p class="section-heading" id="goal-05358518-f66c-5c1b-ad3f-d16211d0fc1c-requires-heading">Direkte Vorbedingungen</p>
+          <ul class="reference-list"><li><a href="#goal-ac9e824f-003c-50ac-8751-2b8456004c63"><span>DNA, Gen und Chromosom als Informationsträger verknüpfen</span><code>ac9e824f-003c-50ac-8751-2b8456004c63</code><span class="reference-page">S. 2</span></a></li></ul>
+        </section>
+        <section aria-labelledby="goal-05358518-f66c-5c1b-ad3f-d16211d0fc1c-reverse-heading">
+          <p class="section-heading" id="goal-05358518-f66c-5c1b-ad3f-d16211d0fc1c-reverse-heading">Wird direkt vorausgesetzt von</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        
+        
+      </div>
+    </div>
+    <footer class="goal-footer">
+      <span>Lernzielseite 10 von 20</span>
+      <span>Buch-Digest <code>sha256:8387cbe4072d75b2f3c8eb7e8a9047d575fb589aaefd7b425b675770cb83147d</code></span>
+      <span>Ziel-Fingerprint <code>sha256:52f5bf47171ac3065c20909a2719df95c1df87062fa78d875efa9b7276ad9219</code></span>
+      <a href="https://skillpilot.com/lernziel-feedback?bookId=biologie-kurs-20261225-v06-book&amp;edition=curricular-atomic-v1&amp;goalId=05358518-f66c-5c1b-ad3f-d16211d0fc1c&amp;goalFingerprint=sha256%3A52f5bf47171ac3065c20909a2719df95c1df87062fa78d875efa9b7276ad9219&amp;pageFingerprint=sha256%3A091c0cb84ac05905c1d3b6e6db3a7ea7572bde96fe7953df3fcb7575c2780e75&amp;bookDigest=sha256%3A8387cbe4072d75b2f3c8eb7e8a9047d575fb589aaefd7b425b675770cb83147d&amp;page=10" rel="noreferrer noopener">Feedback zu diesem Lernziel</a>
+    </footer>
+  </article>
+<article class="goal-page" id="goal-0b55e592-3335-52e4-8b4f-79c53f32400b" data-goal-id="0b55e592-3335-52e4-8b4f-79c53f32400b" data-page-number="11" data-chapter-ids="structure:biologie-kurs-20261225-scope-all" aria-labelledby="goal-0b55e592-3335-52e4-8b4f-79c53f32400b-title">
+    <header class="goal-header">
+      <h2 class="goal-title" id="goal-0b55e592-3335-52e4-8b4f-79c53f32400b-title"><a class="goal-self-link" href="#goal-0b55e592-3335-52e4-8b4f-79c53f32400b">Unabhängige Chromosomenverteilung bei der Meiose erläutern</a></h2>
+      <p class="goal-id"><span>Lernziel-ID</span> <code>0b55e592-3335-52e4-8b4f-79c53f32400b</code></p>
+      <nav class="breadcrumbs" aria-label="Themenpfad"><ol><li><a href="#chapter-ea176ae9d6def9a50284c87a">Biologie</a></li></ol></nav>
+    </header>
+    <div class="goal-body">
+      <figure class="goal-visualization" data-original-digest="sha256:b5d4a97321d099b727353cd6d9b987e58c0ab85c9b89f102e928aeba96780281" data-rendered-digest="sha256:b2e81d1a856490b9301cb4afa8191105b0df94009a3b435f74aa1ff987c15a22" data-render-profile="chromium-canvas-bounded-atlas-v1">
+        <img src="/assets/goal-visualizations/biologie/0b55e592-3335-52e4-8b4f-79c53f32400b/0b55e592-3335-52e4-8b4f-79c53f32400b.png" alt="Zwei alternative Verteilungen zweier homologer Chromosomenpaare zeigen unterschiedliche ganze elterliche Chromosomenkombinationen. Jede Alternative führt zu vier Keimzellen mit je einem langen und einem kurzen Chromosom; es sind keine acht Produkte einer einzelnen Meiose dargestellt.">
+      </figure>
+      <section class="goal-description" aria-labelledby="goal-0b55e592-3335-52e4-8b4f-79c53f32400b-description-heading">
+        <p class="section-heading" id="goal-0b55e592-3335-52e4-8b4f-79c53f32400b-description-heading">Lernzielbeschreibung</p>
+        <p>Die lernende Person kann an vorgegebenen Meiose-Chromosomenmodellen erläutern, wie die voneinander unabhängige Verteilung der mütterlichen und väterlichen Chromosomen verschiedener homologer Paare neue Kombinationen der Erbinformation in Keimzellen erzeugt.</p>
+        
+      </section>
+      <div class="goal-relations">
+        <section aria-labelledby="goal-0b55e592-3335-52e4-8b4f-79c53f32400b-requires-heading">
+          <p class="section-heading" id="goal-0b55e592-3335-52e4-8b4f-79c53f32400b-requires-heading">Direkte Vorbedingungen</p>
+          <ul class="reference-list"><li><a href="#goal-1d2b1038-dcd5-529a-b085-9e14f1d58c76"><span>Mitose und Meiose</span><code>1d2b1038-dcd5-529a-b085-9e14f1d58c76</code><span class="reference-page">S. 8</span></a></li></ul>
+        </section>
+        <section aria-labelledby="goal-0b55e592-3335-52e4-8b4f-79c53f32400b-reverse-heading">
+          <p class="section-heading" id="goal-0b55e592-3335-52e4-8b4f-79c53f32400b-reverse-heading">Wird direkt vorausgesetzt von</p>
+          <ul class="reference-list"><li><a href="#goal-3d6b2504-346e-521f-8372-7269ec3a7091"><span>Variabilitätsvorteil geschlechtlicher Fortpflanzung erläutern</span><code>3d6b2504-346e-521f-8372-7269ec3a7091</code><span class="reference-page">S. 13</span></a></li></ul>
+        </section>
+        
+        
+    <section class="external-references" aria-labelledby="goal-0b55e592-3335-52e4-8b4f-79c53f32400b-external-reverse-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-0b55e592-3335-52e4-8b4f-79c53f32400b-external-reverse-prerequisites-heading">Direkt aufbauende Ziele außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=08a43a1b-d97e-522c-9dfa-c950a493364e&amp;edition=curricular-atomic-v1#goal-3417bb28-e707-57fc-8484-311d4966e26a" rel="noreferrer noopener"><span>Variabilität durch Mutation und Rekombination erklären</span> <code>3417bb28-e707-57fc-8484-311d4966e26a</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=08a43a1b-d97e-522c-9dfa-c950a493364e&amp;edition=curricular-atomic-v1#goal-d42c8cf0-9225-5f05-816a-914fc3caa116" rel="noreferrer noopener"><span>Mono- und dihybride Erbgänge vorhersagen</span> <code>d42c8cf0-9225-5f05-816a-914fc3caa116</code></a></li></ul>
+    </section>
+      </div>
+    </div>
+    <footer class="goal-footer">
+      <span>Lernzielseite 11 von 20</span>
+      <span>Buch-Digest <code>sha256:8387cbe4072d75b2f3c8eb7e8a9047d575fb589aaefd7b425b675770cb83147d</code></span>
+      <span>Ziel-Fingerprint <code>sha256:edd15e3d889d891334f1b117dc46c8eeb49659eeb048106fdbabe9b20cd170fe</code></span>
+      <a href="https://skillpilot.com/lernziel-feedback?bookId=biologie-kurs-20261225-v06-book&amp;edition=curricular-atomic-v1&amp;goalId=0b55e592-3335-52e4-8b4f-79c53f32400b&amp;goalFingerprint=sha256%3Aedd15e3d889d891334f1b117dc46c8eeb49659eeb048106fdbabe9b20cd170fe&amp;pageFingerprint=sha256%3A98acc9ff605e071a24e678a56ea481253e8256f7b1f08ff9c5636046b140e645&amp;bookDigest=sha256%3A8387cbe4072d75b2f3c8eb7e8a9047d575fb589aaefd7b425b675770cb83147d&amp;page=11" rel="noreferrer noopener">Feedback zu diesem Lernziel</a>
+    </footer>
+  </article>
+<article class="goal-page" id="goal-9e459608-bdea-55a1-b9c5-214bbd741be6" data-goal-id="9e459608-bdea-55a1-b9c5-214bbd741be6" data-page-number="12" data-chapter-ids="structure:biologie-kurs-20261225-scope-all" aria-labelledby="goal-9e459608-bdea-55a1-b9c5-214bbd741be6-title">
+    <header class="goal-header">
+      <h2 class="goal-title" id="goal-9e459608-bdea-55a1-b9c5-214bbd741be6-title"><a class="goal-self-link" href="#goal-9e459608-bdea-55a1-b9c5-214bbd741be6">Abschnittsaustausch bei der Meiose erläutern</a></h2>
+      <p class="goal-id"><span>Lernziel-ID</span> <code>9e459608-bdea-55a1-b9c5-214bbd741be6</code></p>
+      <nav class="breadcrumbs" aria-label="Themenpfad"><ol><li><a href="#chapter-ea176ae9d6def9a50284c87a">Biologie</a></li></ol></nav>
+    </header>
+    <div class="goal-body">
+      <figure class="goal-visualization" data-original-digest="sha256:ab83ba181e54828121db484db27fc20525158438a7e9a2d5a82c286db0bae8a9" data-rendered-digest="sha256:ac1cff95911d3951f4bb0d6799704fc557d8b10428cca0b8e79fc75db3641047" data-render-profile="chromium-canvas-bounded-atlas-v1">
+        <img src="/assets/goal-visualizations/biologie/9e459608-bdea-55a1-b9c5-214bbd741be6/9e459608-bdea-55a1-b9c5-214bbd741be6.png" alt="Vorher und nachher eines vereinfachten Crossing-over-Modells: Zwei Nichtschwesterchromatiden homologer Chromosomen tauschen entsprechende distale Abschnitte gegenseitig aus. Zwei andere Chromatiden bleiben unverändert; Zentromere und Chromosomenzahl bleiben erhalten. Das Bild zeigt keine vollständige Keimzellbildung.">
+      </figure>
+      <section class="goal-description" aria-labelledby="goal-9e459608-bdea-55a1-b9c5-214bbd741be6-description-heading">
+        <p class="section-heading" id="goal-9e459608-bdea-55a1-b9c5-214bbd741be6-description-heading">Lernzielbeschreibung</p>
+        <p>Die lernende Person kann an vorgegebenen Meiose-Chromosomenmodellen erläutern, wie der Austausch entsprechender Abschnitte zwischen Nichtschwesterchromatiden homologer Chromosomen neue Kombinationen der Erbinformation in Keimzellen erzeugt.</p>
+        
+      </section>
+      <div class="goal-relations">
+        <section aria-labelledby="goal-9e459608-bdea-55a1-b9c5-214bbd741be6-requires-heading">
+          <p class="section-heading" id="goal-9e459608-bdea-55a1-b9c5-214bbd741be6-requires-heading">Direkte Vorbedingungen</p>
+          <ul class="reference-list"><li><a href="#goal-1d2b1038-dcd5-529a-b085-9e14f1d58c76"><span>Mitose und Meiose</span><code>1d2b1038-dcd5-529a-b085-9e14f1d58c76</code><span class="reference-page">S. 8</span></a></li></ul>
+        </section>
+        <section aria-labelledby="goal-9e459608-bdea-55a1-b9c5-214bbd741be6-reverse-heading">
+          <p class="section-heading" id="goal-9e459608-bdea-55a1-b9c5-214bbd741be6-reverse-heading">Wird direkt vorausgesetzt von</p>
+          <ul class="reference-list"><li><a href="#goal-3d6b2504-346e-521f-8372-7269ec3a7091"><span>Variabilitätsvorteil geschlechtlicher Fortpflanzung erläutern</span><code>3d6b2504-346e-521f-8372-7269ec3a7091</code><span class="reference-page">S. 13</span></a></li></ul>
+        </section>
+        
+        
+    <section class="external-references" aria-labelledby="goal-9e459608-bdea-55a1-b9c5-214bbd741be6-external-reverse-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-9e459608-bdea-55a1-b9c5-214bbd741be6-external-reverse-prerequisites-heading">Direkt aufbauende Ziele außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=08a43a1b-d97e-522c-9dfa-c950a493364e&amp;edition=curricular-atomic-v1#goal-3417bb28-e707-57fc-8484-311d4966e26a" rel="noreferrer noopener"><span>Variabilität durch Mutation und Rekombination erklären</span> <code>3417bb28-e707-57fc-8484-311d4966e26a</code></a></li></ul>
+    </section>
+      </div>
+    </div>
+    <footer class="goal-footer">
+      <span>Lernzielseite 12 von 20</span>
+      <span>Buch-Digest <code>sha256:8387cbe4072d75b2f3c8eb7e8a9047d575fb589aaefd7b425b675770cb83147d</code></span>
+      <span>Ziel-Fingerprint <code>sha256:8aa1e0aa9768bf8b7b3c4baecc8304ef4684f5621a88f8cd85ddb914496cbfeb</code></span>
+      <a href="https://skillpilot.com/lernziel-feedback?bookId=biologie-kurs-20261225-v06-book&amp;edition=curricular-atomic-v1&amp;goalId=9e459608-bdea-55a1-b9c5-214bbd741be6&amp;goalFingerprint=sha256%3A8aa1e0aa9768bf8b7b3c4baecc8304ef4684f5621a88f8cd85ddb914496cbfeb&amp;pageFingerprint=sha256%3A57c79d1b4494494f6e7cb1cbd2cdaefdd4b330481cb11b0426c0325bdd6e691e&amp;bookDigest=sha256%3A8387cbe4072d75b2f3c8eb7e8a9047d575fb589aaefd7b425b675770cb83147d&amp;page=12" rel="noreferrer noopener">Feedback zu diesem Lernziel</a>
+    </footer>
+  </article>
+<article class="goal-page" id="goal-3d6b2504-346e-521f-8372-7269ec3a7091" data-goal-id="3d6b2504-346e-521f-8372-7269ec3a7091" data-page-number="13" data-chapter-ids="structure:biologie-kurs-20261225-scope-all" aria-labelledby="goal-3d6b2504-346e-521f-8372-7269ec3a7091-title">
+    <header class="goal-header">
+      <h2 class="goal-title" id="goal-3d6b2504-346e-521f-8372-7269ec3a7091-title"><a class="goal-self-link" href="#goal-3d6b2504-346e-521f-8372-7269ec3a7091">Variabilitätsvorteil geschlechtlicher Fortpflanzung erläutern</a></h2>
+      <p class="goal-id"><span>Lernziel-ID</span> <code>3d6b2504-346e-521f-8372-7269ec3a7091</code></p>
+      <nav class="breadcrumbs" aria-label="Themenpfad"><ol><li><a href="#chapter-ea176ae9d6def9a50284c87a">Biologie</a></li></ol></nav>
+    </header>
+    <div class="goal-body">
+      <figure class="goal-visualization" data-original-digest="sha256:bb07eed6c1e483a8cabe549ca4c62f9d7c69c426efb301153babffd6fa27fbf9" data-rendered-digest="sha256:60e6de4e684859fe39904be9368b7d6dd60b04ad303489ef83c35e3d342fef58" data-render-profile="chromium-canvas-bounded-atlas-v1">
+        <img src="/assets/goal-visualizations/biologie/3d6b2504-346e-521f-8372-7269ec3a7091/3d6b2504-346e-521f-8372-7269ec3a7091.p1-20261225.png" alt="Bei allen neun grünblättrigen Pflanzen zeigt ein runder Ausschnitt ein Chromosomenpaar mit je einer farbigen Markierung an derselben Stelle. Links tragen beide Eltern eine orange und eine blaue Genvariante. Unter ihnen stehen drei Nachkommen: zwei mit Orange und Blau, einer mit zweimal Blau. Rechts behalten alle drei Kopien ohne neue Mutation die Kombination Orange und Blau der Mutterpflanze.">
+      </figure>
+      <section class="goal-description" aria-labelledby="goal-3d6b2504-346e-521f-8372-7269ec3a7091-description-heading">
+        <p class="section-heading" id="goal-3d6b2504-346e-521f-8372-7269ec3a7091-description-heading">Lernzielbeschreibung</p>
+        <p>Die lernende Person kann den Vorteil der geschlechtlichen gegenüber der ungeschlechtlichen Fortpflanzung im Hinblick auf die Variabilität der Nachkommen anhand der Neukombination elterlicher Erbinformation erläutern.</p>
+        
+      </section>
+      <div class="goal-relations">
+        <section aria-labelledby="goal-3d6b2504-346e-521f-8372-7269ec3a7091-requires-heading">
+          <p class="section-heading" id="goal-3d6b2504-346e-521f-8372-7269ec3a7091-requires-heading">Direkte Vorbedingungen</p>
+          <ul class="reference-list"><li><a href="#goal-0b55e592-3335-52e4-8b4f-79c53f32400b"><span>Unabhängige Chromosomenverteilung bei der Meiose erläutern</span><code>0b55e592-3335-52e4-8b4f-79c53f32400b</code><span class="reference-page">S. 11</span></a></li><li><a href="#goal-9e459608-bdea-55a1-b9c5-214bbd741be6"><span>Abschnittsaustausch bei der Meiose erläutern</span><code>9e459608-bdea-55a1-b9c5-214bbd741be6</code><span class="reference-page">S. 12</span></a></li></ul>
+        </section>
+        <section aria-labelledby="goal-3d6b2504-346e-521f-8372-7269ec3a7091-reverse-heading">
+          <p class="section-heading" id="goal-3d6b2504-346e-521f-8372-7269ec3a7091-reverse-heading">Wird direkt vorausgesetzt von</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        
+    <section class="external-references" aria-labelledby="goal-3d6b2504-346e-521f-8372-7269ec3a7091-external-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-3d6b2504-346e-521f-8372-7269ec3a7091-external-prerequisites-heading">Vorbedingungen außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=08a43a1b-d97e-522c-9dfa-c950a493364e&amp;edition=curricular-atomic-v1#goal-359e6313-cd86-54d1-bee5-8e680101dc32" rel="noreferrer noopener"><span>Innerartliche Variation über Generationen erklären</span> <code>359e6313-cd86-54d1-bee5-8e680101dc32</code></a></li></ul>
+    </section>
+        
+    <section class="external-references" aria-labelledby="goal-3d6b2504-346e-521f-8372-7269ec3a7091-external-reverse-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-3d6b2504-346e-521f-8372-7269ec3a7091-external-reverse-prerequisites-heading">Direkt aufbauende Ziele außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=08a43a1b-d97e-522c-9dfa-c950a493364e&amp;edition=curricular-atomic-v1#goal-183f3c47-ec20-5b98-8024-77ebd1c48abf" rel="noreferrer noopener"><span>Genetische Neukombination und Biodiversität verknüpfen</span> <code>183f3c47-ec20-5b98-8024-77ebd1c48abf</code></a></li></ul>
+    </section>
+      </div>
+    </div>
+    <footer class="goal-footer">
+      <span>Lernzielseite 13 von 20</span>
+      <span>Buch-Digest <code>sha256:8387cbe4072d75b2f3c8eb7e8a9047d575fb589aaefd7b425b675770cb83147d</code></span>
+      <span>Ziel-Fingerprint <code>sha256:f1a798a0dbbf4058c1d5f13505e7e04eb0d5b9cb46ef801cd3606b166a6f4c8c</code></span>
+      <a href="https://skillpilot.com/lernziel-feedback?bookId=biologie-kurs-20261225-v06-book&amp;edition=curricular-atomic-v1&amp;goalId=3d6b2504-346e-521f-8372-7269ec3a7091&amp;goalFingerprint=sha256%3Af1a798a0dbbf4058c1d5f13505e7e04eb0d5b9cb46ef801cd3606b166a6f4c8c&amp;pageFingerprint=sha256%3A8fff2fb4e97cc91f2fec6eb1e609945950996b2dcf006adedbd812825fe69405&amp;bookDigest=sha256%3A8387cbe4072d75b2f3c8eb7e8a9047d575fb589aaefd7b425b675770cb83147d&amp;page=13" rel="noreferrer noopener">Feedback zu diesem Lernziel</a>
+    </footer>
+  </article>
+<article class="goal-page" id="goal-b8fc739d-f5de-5f83-92fe-28dc6597add5" data-goal-id="b8fc739d-f5de-5f83-92fe-28dc6597add5" data-page-number="14" data-chapter-ids="structure:biologie-kurs-20261225-scope-all" aria-labelledby="goal-b8fc739d-f5de-5f83-92fe-28dc6597add5-title">
+    <header class="goal-header">
+      <h2 class="goal-title" id="goal-b8fc739d-f5de-5f83-92fe-28dc6597add5-title"><a class="goal-self-link" href="#goal-b8fc739d-f5de-5f83-92fe-28dc6597add5">Erbgaenge einfacher Merkmale</a></h2>
+      <p class="goal-id"><span>Lernziel-ID</span> <code>b8fc739d-f5de-5f83-92fe-28dc6597add5</code></p>
+      <nav class="breadcrumbs" aria-label="Themenpfad"><ol><li><a href="#chapter-ea176ae9d6def9a50284c87a">Biologie</a></li></ol></nav>
+    </header>
+    <div class="goal-body">
+      <figure class="goal-visualization" data-original-digest="sha256:fa6c921e1d5aa74d546fd4bd32877ccf3a2172d708f49ca1779b9058800f6774" data-rendered-digest="sha256:6a03b5b63a545aa2127ed2509d61f6cb147cc0298fcd0d99d6c104eb873916a5" data-render-profile="chromium-canvas-bounded-atlas-v1">
+        <img src="/assets/goal-visualizations/biologie/b8fc739d-f5de-5f83-92fe-28dc6597add5/b8fc739d-f5de-5f83-92fe-28dc6597add5.p1-20261225.png" alt="Zwei lila blühende Pflanzen mit dem Genotyp Aa werden gekreuzt. Die Schilder erklären, dass das Allel A für Lila dominant und das Allel a für Weiß rezessiv ist. Oben und links am Kreuzungsschema stehen jeweils A und a. Von vier gleich wahrscheinlichen Kombinationen ergeben AA und zweimal Aa lila Blüten, nur aa ergibt weiße Blüten.">
+      </figure>
+      <section class="goal-description" aria-labelledby="goal-b8fc739d-f5de-5f83-92fe-28dc6597add5-description-heading">
+        <p class="section-heading" id="goal-b8fc739d-f5de-5f83-92fe-28dc6597add5-description-heading">Lernzielbeschreibung</p>
+        <p>Die lernende Person kann Erbgänge einfacher Merkmale analysieren (dominant/rezessiv).</p>
+        
+      </section>
+      <div class="goal-relations">
+        <section aria-labelledby="goal-b8fc739d-f5de-5f83-92fe-28dc6597add5-requires-heading">
+          <p class="section-heading" id="goal-b8fc739d-f5de-5f83-92fe-28dc6597add5-requires-heading">Direkte Vorbedingungen</p>
+          <ul class="reference-list"><li><a href="#goal-0263fb84-33b1-52a3-a47e-dad56be7c9bc"><span>Gen, Genprodukt und Merkmal im einfachen Modell verknüpfen</span><code>0263fb84-33b1-52a3-a47e-dad56be7c9bc</code><span class="reference-page">S. 3</span></a></li><li><a href="#goal-1d2b1038-dcd5-529a-b085-9e14f1d58c76"><span>Mitose und Meiose</span><code>1d2b1038-dcd5-529a-b085-9e14f1d58c76</code><span class="reference-page">S. 8</span></a></li></ul>
+        </section>
+        <section aria-labelledby="goal-b8fc739d-f5de-5f83-92fe-28dc6597add5-reverse-heading">
+          <p class="section-heading" id="goal-b8fc739d-f5de-5f83-92fe-28dc6597add5-reverse-heading">Wird direkt vorausgesetzt von</p>
+          <ul class="reference-list"><li><a href="#goal-8be0001b-4fe0-5ea1-9d61-b3c4bbb16660"><span>Erbgang krankhafter Merkmale</span><code>8be0001b-4fe0-5ea1-9d61-b3c4bbb16660</code><span class="reference-page">S. 15</span></a></li></ul>
+        </section>
+        
+        
+    <section class="external-references" aria-labelledby="goal-b8fc739d-f5de-5f83-92fe-28dc6597add5-external-reverse-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-b8fc739d-f5de-5f83-92fe-28dc6597add5-external-reverse-prerequisites-heading">Direkt aufbauende Ziele außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=08a43a1b-d97e-522c-9dfa-c950a493364e&amp;edition=curricular-atomic-v1#goal-0f4f3635-c0e9-517c-9a9d-1635b0d5fab5" rel="noreferrer noopener"><span>Populationsgenetik Grundlagen</span> <code>0f4f3635-c0e9-517c-9a9d-1635b0d5fab5</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=08a43a1b-d97e-522c-9dfa-c950a493364e&amp;edition=curricular-atomic-v1#goal-4cc92913-386c-5909-9d43-bb30f706ed24" rel="noreferrer noopener"><span>Kreuzungsexperimente statistisch auswerten</span> <code>4cc92913-386c-5909-9d43-bb30f706ed24</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=08a43a1b-d97e-522c-9dfa-c950a493364e&amp;edition=curricular-atomic-v1#goal-d42c8cf0-9225-5f05-816a-914fc3caa116" rel="noreferrer noopener"><span>Mono- und dihybride Erbgänge vorhersagen</span> <code>d42c8cf0-9225-5f05-816a-914fc3caa116</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=08a43a1b-d97e-522c-9dfa-c950a493364e&amp;edition=curricular-atomic-v1#goal-40334348-bd84-5ed9-b76b-5f5b80c2d145" rel="noreferrer noopener"><span>Polygenetik und multifaktorielle Erkrankungen</span> <code>40334348-bd84-5ed9-b76b-5f5b80c2d145</code></a></li></ul>
+    </section>
+      </div>
+    </div>
+    <footer class="goal-footer">
+      <span>Lernzielseite 14 von 20</span>
+      <span>Buch-Digest <code>sha256:8387cbe4072d75b2f3c8eb7e8a9047d575fb589aaefd7b425b675770cb83147d</code></span>
+      <span>Ziel-Fingerprint <code>sha256:d15a38959c94239e73bf868ed0b9b782e1690284e395c668e6a5e14a943d11eb</code></span>
+      <a href="https://skillpilot.com/lernziel-feedback?bookId=biologie-kurs-20261225-v06-book&amp;edition=curricular-atomic-v1&amp;goalId=b8fc739d-f5de-5f83-92fe-28dc6597add5&amp;goalFingerprint=sha256%3Ad15a38959c94239e73bf868ed0b9b782e1690284e395c668e6a5e14a943d11eb&amp;pageFingerprint=sha256%3A5473355f30e42aa1b27b36d89d5346b35615750db72832b1e9a7b19d92226206&amp;bookDigest=sha256%3A8387cbe4072d75b2f3c8eb7e8a9047d575fb589aaefd7b425b675770cb83147d&amp;page=14" rel="noreferrer noopener">Feedback zu diesem Lernziel</a>
+    </footer>
+  </article>
+<article class="goal-page" id="goal-8be0001b-4fe0-5ea1-9d61-b3c4bbb16660" data-goal-id="8be0001b-4fe0-5ea1-9d61-b3c4bbb16660" data-page-number="15" data-chapter-ids="structure:biologie-kurs-20261225-scope-all" aria-labelledby="goal-8be0001b-4fe0-5ea1-9d61-b3c4bbb16660-title">
+    <header class="goal-header">
+      <h2 class="goal-title" id="goal-8be0001b-4fe0-5ea1-9d61-b3c4bbb16660-title"><a class="goal-self-link" href="#goal-8be0001b-4fe0-5ea1-9d61-b3c4bbb16660">Erbgang krankhafter Merkmale</a></h2>
+      <p class="goal-id"><span>Lernziel-ID</span> <code>8be0001b-4fe0-5ea1-9d61-b3c4bbb16660</code></p>
+      <nav class="breadcrumbs" aria-label="Themenpfad"><ol><li><a href="#chapter-ea176ae9d6def9a50284c87a">Biologie</a></li></ol></nav>
+    </header>
+    <div class="goal-body">
+      <figure class="goal-visualization" data-original-digest="sha256:c66d7c029a204846ff751184b091b0dc0c9e9c23d31daeee93f4c738bc7a2c81" data-rendered-digest="sha256:97a5af0a1b72e0522da6a95be5c9d03ad647699474b40e0eb0c03813083313b7" data-render-profile="chromium-canvas-bounded-atlas-v1">
+        <img src="/assets/goal-visualizations/biologie/8be0001b-4fe0-5ea1-9d61-b3c4bbb16660/8be0001b-4fe0-5ea1-9d61-b3c4bbb16660.png" alt="Ein hypothetischer Stammbaum zeigt ein rezessives Merkmal bei einem Kind zweier heterozygoter, nicht betroffener Eltern.">
+      </figure>
+      <section class="goal-description" aria-labelledby="goal-8be0001b-4fe0-5ea1-9d61-b3c4bbb16660-description-heading">
+        <p class="section-heading" id="goal-8be0001b-4fe0-5ea1-9d61-b3c4bbb16660-description-heading">Lernzielbeschreibung</p>
+        <p>Die lernende Person kann Beispiele genetisch bedingter Krankheiten anhand von Stammbäumen deuten.</p>
+        
+      </section>
+      <div class="goal-relations">
+        <section aria-labelledby="goal-8be0001b-4fe0-5ea1-9d61-b3c4bbb16660-requires-heading">
+          <p class="section-heading" id="goal-8be0001b-4fe0-5ea1-9d61-b3c4bbb16660-requires-heading">Direkte Vorbedingungen</p>
+          <ul class="reference-list"><li><a href="#goal-b8fc739d-f5de-5f83-92fe-28dc6597add5"><span>Erbgaenge einfacher Merkmale</span><code>b8fc739d-f5de-5f83-92fe-28dc6597add5</code><span class="reference-page">S. 14</span></a></li></ul>
+        </section>
+        <section aria-labelledby="goal-8be0001b-4fe0-5ea1-9d61-b3c4bbb16660-reverse-heading">
+          <p class="section-heading" id="goal-8be0001b-4fe0-5ea1-9d61-b3c4bbb16660-reverse-heading">Wird direkt vorausgesetzt von</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        
+        
+    <section class="external-references" aria-labelledby="goal-8be0001b-4fe0-5ea1-9d61-b3c4bbb16660-external-reverse-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-8be0001b-4fe0-5ea1-9d61-b3c4bbb16660-external-reverse-prerequisites-heading">Direkt aufbauende Ziele außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=08a43a1b-d97e-522c-9dfa-c950a493364e&amp;edition=curricular-atomic-v1#goal-440854be-7f06-5678-91cb-ba8dcab56959" rel="noreferrer noopener"><span>Stammbäume analysieren</span> <code>440854be-7f06-5678-91cb-ba8dcab56959</code></a></li></ul>
+    </section>
+      </div>
+    </div>
+    <footer class="goal-footer">
+      <span>Lernzielseite 15 von 20</span>
+      <span>Buch-Digest <code>sha256:8387cbe4072d75b2f3c8eb7e8a9047d575fb589aaefd7b425b675770cb83147d</code></span>
+      <span>Ziel-Fingerprint <code>sha256:83d3625d417f9967b2b1af58747bafd5467b0b665f4e67b7c04106ad5b47022a</code></span>
+      <a href="https://skillpilot.com/lernziel-feedback?bookId=biologie-kurs-20261225-v06-book&amp;edition=curricular-atomic-v1&amp;goalId=8be0001b-4fe0-5ea1-9d61-b3c4bbb16660&amp;goalFingerprint=sha256%3A83d3625d417f9967b2b1af58747bafd5467b0b665f4e67b7c04106ad5b47022a&amp;pageFingerprint=sha256%3A3db641a8183174bd30bdc24b37223c4c50217464e37fa4b95d01a74575c8fe38&amp;bookDigest=sha256%3A8387cbe4072d75b2f3c8eb7e8a9047d575fb589aaefd7b425b675770cb83147d&amp;page=15" rel="noreferrer noopener">Feedback zu diesem Lernziel</a>
+    </footer>
+  </article>
+<article class="goal-page" id="goal-74740709-fc77-5a54-88a6-bb14c3777941" data-goal-id="74740709-fc77-5a54-88a6-bb14c3777941" data-page-number="16" data-chapter-ids="structure:biologie-kurs-20261225-scope-all" aria-labelledby="goal-74740709-fc77-5a54-88a6-bb14c3777941-title">
+    <header class="goal-header">
+      <h2 class="goal-title" id="goal-74740709-fc77-5a54-88a6-bb14c3777941-title"><a class="goal-self-link" href="#goal-74740709-fc77-5a54-88a6-bb14c3777941">Karyogramm und Chromosomenfehler</a></h2>
+      <p class="goal-id"><span>Lernziel-ID</span> <code>74740709-fc77-5a54-88a6-bb14c3777941</code></p>
+      <nav class="breadcrumbs" aria-label="Themenpfad"><ol><li><a href="#chapter-ea176ae9d6def9a50284c87a">Biologie</a></li></ol></nav>
+    </header>
+    <div class="goal-body">
+      <figure class="goal-visualization" data-original-digest="sha256:d4cc8a478643307d540bf725ab1b9c9869d06c28f5f687397385392f79a7b7aa" data-rendered-digest="sha256:19417d49106a7dd839a85e7460611bff63767f959cf9ae269b1220e7af137702" data-render-profile="chromium-canvas-bounded-atlas-v1">
+        <img src="/assets/goal-visualizations/biologie/74740709-fc77-5a54-88a6-bb14c3777941/74740709-fc77-5a54-88a6-bb14c3777941.p1-20261225.png" alt="Zwei Karyogrammausschnitte zeigen die Plätze 21 und 22. Links stehen über der 21 zwei violette Chromosomen, rechts bei der freien Trisomie 21 drei. Ein Pfeil markiert das dritte Chromosom 21, während über der 22 in beiden Feldern je zwei etwas längere grüne Chromosomen mit einem anderen Bandenmuster stehen. Jedes Chromosom besteht aus zwei Schwesterchromatiden, die an der Einschnürung nahe dem oberen Ende verbunden sind.">
+      </figure>
+      <section class="goal-description" aria-labelledby="goal-74740709-fc77-5a54-88a6-bb14c3777941-description-heading">
+        <p class="section-heading" id="goal-74740709-fc77-5a54-88a6-bb14c3777941-description-heading">Lernzielbeschreibung</p>
+        <p>Die lernende Person kann ein Karyogramm interpretieren und numerische Aberrationen wie Trisomie 21 benennen.</p>
+        
+      </section>
+      <div class="goal-relations">
+        <section aria-labelledby="goal-74740709-fc77-5a54-88a6-bb14c3777941-requires-heading">
+          <p class="section-heading" id="goal-74740709-fc77-5a54-88a6-bb14c3777941-requires-heading">Direkte Vorbedingungen</p>
+          <ul class="reference-list"><li><a href="#goal-ac9e824f-003c-50ac-8751-2b8456004c63"><span>DNA, Gen und Chromosom als Informationsträger verknüpfen</span><code>ac9e824f-003c-50ac-8751-2b8456004c63</code><span class="reference-page">S. 2</span></a></li></ul>
+        </section>
+        <section aria-labelledby="goal-74740709-fc77-5a54-88a6-bb14c3777941-reverse-heading">
+          <p class="section-heading" id="goal-74740709-fc77-5a54-88a6-bb14c3777941-reverse-heading">Wird direkt vorausgesetzt von</p>
+          <ul class="reference-list"><li><a href="#goal-62e52002-b8df-533e-9972-028f3ee60cd1"><span>Geschlechtschromosomen bei der Geschlechtsbestimmung erklären</span><code>62e52002-b8df-533e-9972-028f3ee60cd1</code><span class="reference-page">S. 17</span></a></li></ul>
+        </section>
+        
+        
+    <section class="external-references" aria-labelledby="goal-74740709-fc77-5a54-88a6-bb14c3777941-external-reverse-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-74740709-fc77-5a54-88a6-bb14c3777941-external-reverse-prerequisites-heading">Direkt aufbauende Ziele außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=08a43a1b-d97e-522c-9dfa-c950a493364e&amp;edition=curricular-atomic-v1#goal-22711af8-1184-584c-9707-1192799bfa22" rel="noreferrer noopener"><span>Genommutationen aus Karyogrammen ableiten und Folgen unterscheiden</span> <code>22711af8-1184-584c-9707-1192799bfa22</code></a></li></ul>
+    </section>
+      </div>
+    </div>
+    <footer class="goal-footer">
+      <span>Lernzielseite 16 von 20</span>
+      <span>Buch-Digest <code>sha256:8387cbe4072d75b2f3c8eb7e8a9047d575fb589aaefd7b425b675770cb83147d</code></span>
+      <span>Ziel-Fingerprint <code>sha256:b507ad64de05fc9113fa0c37db65a50bb1a96241a150ca5c667cff32f2183700</code></span>
+      <a href="https://skillpilot.com/lernziel-feedback?bookId=biologie-kurs-20261225-v06-book&amp;edition=curricular-atomic-v1&amp;goalId=74740709-fc77-5a54-88a6-bb14c3777941&amp;goalFingerprint=sha256%3Ab507ad64de05fc9113fa0c37db65a50bb1a96241a150ca5c667cff32f2183700&amp;pageFingerprint=sha256%3A4e152dc6feccb65d5df30cc58c30d6ef13b8b7bafabaa983b8292b46485c2c09&amp;bookDigest=sha256%3A8387cbe4072d75b2f3c8eb7e8a9047d575fb589aaefd7b425b675770cb83147d&amp;page=16" rel="noreferrer noopener">Feedback zu diesem Lernziel</a>
+    </footer>
+  </article>
+<article class="goal-page" id="goal-62e52002-b8df-533e-9972-028f3ee60cd1" data-goal-id="62e52002-b8df-533e-9972-028f3ee60cd1" data-page-number="17" data-chapter-ids="structure:biologie-kurs-20261225-scope-all" aria-labelledby="goal-62e52002-b8df-533e-9972-028f3ee60cd1-title">
+    <header class="goal-header">
+      <h2 class="goal-title" id="goal-62e52002-b8df-533e-9972-028f3ee60cd1-title"><a class="goal-self-link" href="#goal-62e52002-b8df-533e-9972-028f3ee60cd1">Geschlechtschromosomen bei der Geschlechtsbestimmung erklären</a></h2>
+      <p class="goal-id"><span>Lernziel-ID</span> <code>62e52002-b8df-533e-9972-028f3ee60cd1</code></p>
+      <nav class="breadcrumbs" aria-label="Themenpfad"><ol><li><a href="#chapter-ea176ae9d6def9a50284c87a">Biologie</a></li></ol></nav>
+    </header>
+    <div class="goal-body">
+      <figure class="goal-visualization" data-original-digest="sha256:19b4c5d4ae39ae616d7eb1c8b4921c6039ed7d9b1d6ba5ee5bf72b8737fa4fa2" data-rendered-digest="sha256:25ec831c6839c9a61339345e92715f133005dc35770f7827d28b82aa18c5644e" data-render-profile="chromium-canvas-bounded-atlas-v1">
+        <img src="/assets/goal-visualizations/biologie/62e52002-b8df-533e-9972-028f3ee60cd1/62e52002-b8df-533e-9972-028f3ee60cd1.png" alt="Zwei vereinfachte Alternativen: Eine Eizelle mit einem X-Typen-Badge verbindet sich oben mit einer X-tragenden Samenzelle zu einer Zelle mit den Badges XX und unten mit einer Y-tragenden Samenzelle zu einer Zelle mit XY. Die Badges benennen nur Geschlechtschromosomentypen; alle übrigen Chromosomen sind ausgeblendet. Körpermerkmale und Geschlechtsidentität sind nicht dargestellt.">
+      </figure>
+      <section class="goal-description" aria-labelledby="goal-62e52002-b8df-533e-9972-028f3ee60cd1-description-heading">
+        <p class="section-heading" id="goal-62e52002-b8df-533e-9972-028f3ee60cd1-description-heading">Lernzielbeschreibung</p>
+        <p>Die lernende Person kann an einer vereinfachten Chromosomenkonstellation erklären, wie Geschlechtschromosomen an der chromosomalen Geschlechtsbestimmung beim Menschen beteiligt sind.</p>
+        
+      </section>
+      <div class="goal-relations">
+        <section aria-labelledby="goal-62e52002-b8df-533e-9972-028f3ee60cd1-requires-heading">
+          <p class="section-heading" id="goal-62e52002-b8df-533e-9972-028f3ee60cd1-requires-heading">Direkte Vorbedingungen</p>
+          <ul class="reference-list"><li><a href="#goal-74740709-fc77-5a54-88a6-bb14c3777941"><span>Karyogramm und Chromosomenfehler</span><code>74740709-fc77-5a54-88a6-bb14c3777941</code><span class="reference-page">S. 16</span></a></li></ul>
+        </section>
+        <section aria-labelledby="goal-62e52002-b8df-533e-9972-028f3ee60cd1-reverse-heading">
+          <p class="section-heading" id="goal-62e52002-b8df-533e-9972-028f3ee60cd1-reverse-heading">Wird direkt vorausgesetzt von</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        
+        
+    <section class="external-references" aria-labelledby="goal-62e52002-b8df-533e-9972-028f3ee60cd1-external-reverse-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-62e52002-b8df-533e-9972-028f3ee60cd1-external-reverse-prerequisites-heading">Direkt aufbauende Ziele außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=08a43a1b-d97e-522c-9dfa-c950a493364e&amp;edition=curricular-atomic-v1#goal-37147890-84e4-5ba7-80e1-92fbf2070d7c" rel="noreferrer noopener"><span>Aussagegrenzen eines Karyogramms einordnen</span> <code>37147890-84e4-5ba7-80e1-92fbf2070d7c</code></a></li></ul>
+    </section>
+      </div>
+    </div>
+    <footer class="goal-footer">
+      <span>Lernzielseite 17 von 20</span>
+      <span>Buch-Digest <code>sha256:8387cbe4072d75b2f3c8eb7e8a9047d575fb589aaefd7b425b675770cb83147d</code></span>
+      <span>Ziel-Fingerprint <code>sha256:d1bdf44c12b42414cb1849cb8b8cea0391b9121ccda5284e40d10ae780ef4707</code></span>
+      <a href="https://skillpilot.com/lernziel-feedback?bookId=biologie-kurs-20261225-v06-book&amp;edition=curricular-atomic-v1&amp;goalId=62e52002-b8df-533e-9972-028f3ee60cd1&amp;goalFingerprint=sha256%3Ad1bdf44c12b42414cb1849cb8b8cea0391b9121ccda5284e40d10ae780ef4707&amp;pageFingerprint=sha256%3A0cd00f220313bbd560acbfe476acb66c0c420b408cc4d2f88151b8169d2f5032&amp;bookDigest=sha256%3A8387cbe4072d75b2f3c8eb7e8a9047d575fb589aaefd7b425b675770cb83147d&amp;page=17" rel="noreferrer noopener">Feedback zu diesem Lernziel</a>
+    </footer>
+  </article>
+<article class="goal-page" id="goal-797a233c-56ed-58a0-b451-5ae5d4bd21bf" data-goal-id="797a233c-56ed-58a0-b451-5ae5d4bd21bf" data-page-number="18" data-chapter-ids="structure:biologie-kurs-20261225-scope-all" aria-labelledby="goal-797a233c-56ed-58a0-b451-5ae5d4bd21bf-title">
+    <header class="goal-header">
+      <h2 class="goal-title" id="goal-797a233c-56ed-58a0-b451-5ae5d4bd21bf-title"><a class="goal-self-link" href="#goal-797a233c-56ed-58a0-b451-5ae5d4bd21bf">Genommutationen durch Meiosefehler erklären</a></h2>
+      <p class="goal-id"><span>Lernziel-ID</span> <code>797a233c-56ed-58a0-b451-5ae5d4bd21bf</code></p>
+      <nav class="breadcrumbs" aria-label="Themenpfad"><ol><li><a href="#chapter-ea176ae9d6def9a50284c87a">Biologie</a></li></ol></nav>
+    </header>
+    <div class="goal-body">
+      <figure class="goal-visualization" data-original-digest="sha256:8935c2d56e20b7887b707d5d10c58cf98cb1a176eab3467e429e0ea946495e15" data-rendered-digest="sha256:08edb06cb4d5e4086275d37f33912fe9abff5664dd37c4aaad02124867cb1e27" data-render-profile="chromium-canvas-bounded-atlas-v1">
+        <img src="/assets/goal-visualizations/biologie/797a233c-56ed-58a0-b451-5ae5d4bd21bf/797a233c-56ed-58a0-b451-5ae5d4bd21bf.p1-20261225.png" alt="Die Ausgangszelle enthält ein blaues und ein rotes Chromosom 21 mit je zwei Schwesterchromatiden und einer Einschnürung nahe dem oberen Ende. Bei der Fehlverteilung in Meiose I gelangen beide Chromosomen in die obere Tochterzelle, die untere erhält kein Chromosom 21. In Meiose II trennen sich die Schwesterchromatiden. Von den vier Endzellen enthalten die oberen beiden je ein blaues und ein rotes Chromosom 21, die unteren beiden keines.">
+      </figure>
+      <section class="goal-description" aria-labelledby="goal-797a233c-56ed-58a0-b451-5ae5d4bd21bf-description-heading">
+        <p class="section-heading" id="goal-797a233c-56ed-58a0-b451-5ae5d4bd21bf-description-heading">Lernzielbeschreibung</p>
+        <p>Die lernende Person kann Genommutationen beim Menschen als Folge von Fehlern bei der Meiose erklären.</p>
+        
+      </section>
+      <div class="goal-relations">
+        <section aria-labelledby="goal-797a233c-56ed-58a0-b451-5ae5d4bd21bf-requires-heading">
+          <p class="section-heading" id="goal-797a233c-56ed-58a0-b451-5ae5d4bd21bf-requires-heading">Direkte Vorbedingungen</p>
+          <ul class="reference-list"><li><a href="#goal-1d2b1038-dcd5-529a-b085-9e14f1d58c76"><span>Mitose und Meiose</span><code>1d2b1038-dcd5-529a-b085-9e14f1d58c76</code><span class="reference-page">S. 8</span></a></li></ul>
+        </section>
+        <section aria-labelledby="goal-797a233c-56ed-58a0-b451-5ae5d4bd21bf-reverse-heading">
+          <p class="section-heading" id="goal-797a233c-56ed-58a0-b451-5ae5d4bd21bf-reverse-heading">Wird direkt vorausgesetzt von</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        
+        
+    <section class="external-references" aria-labelledby="goal-797a233c-56ed-58a0-b451-5ae5d4bd21bf-external-reverse-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-797a233c-56ed-58a0-b451-5ae5d4bd21bf-external-reverse-prerequisites-heading">Direkt aufbauende Ziele außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=08a43a1b-d97e-522c-9dfa-c950a493364e&amp;edition=curricular-atomic-v1#goal-2a5b22f5-5ef3-5d95-8f75-21ca76ad1ce2" rel="noreferrer noopener"><span>Phänotypänderung und Krankheit bei Genommutationen unterscheiden</span> <code>2a5b22f5-5ef3-5d95-8f75-21ca76ad1ce2</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=08a43a1b-d97e-522c-9dfa-c950a493364e&amp;edition=curricular-atomic-v1#goal-5eb7c923-469d-5934-b1e8-292e1bb40d95" rel="noreferrer noopener"><span>Gen-, Chromosomen- und Genommutationen am Modell unterscheiden</span> <code>5eb7c923-469d-5934-b1e8-292e1bb40d95</code></a></li></ul>
+    </section>
+      </div>
+    </div>
+    <footer class="goal-footer">
+      <span>Lernzielseite 18 von 20</span>
+      <span>Buch-Digest <code>sha256:8387cbe4072d75b2f3c8eb7e8a9047d575fb589aaefd7b425b675770cb83147d</code></span>
+      <span>Ziel-Fingerprint <code>sha256:1bb48fd9caf528fe04122c1eebaa3bed22f7c751f928b89dc2bcee5032b1c5b4</code></span>
+      <a href="https://skillpilot.com/lernziel-feedback?bookId=biologie-kurs-20261225-v06-book&amp;edition=curricular-atomic-v1&amp;goalId=797a233c-56ed-58a0-b451-5ae5d4bd21bf&amp;goalFingerprint=sha256%3A1bb48fd9caf528fe04122c1eebaa3bed22f7c751f928b89dc2bcee5032b1c5b4&amp;pageFingerprint=sha256%3A8507a22030404a372cfcf5551dae7757b20731e253dfaaaa83995448eaf5b935&amp;bookDigest=sha256%3A8387cbe4072d75b2f3c8eb7e8a9047d575fb589aaefd7b425b675770cb83147d&amp;page=18" rel="noreferrer noopener">Feedback zu diesem Lernziel</a>
+    </footer>
+  </article>
+<article class="goal-page" id="goal-bfb5dfb6-8e35-5452-b581-96e061d8b826" data-goal-id="bfb5dfb6-8e35-5452-b581-96e061d8b826" data-page-number="19" data-chapter-ids="structure:biologie-kurs-20261225-scope-all" aria-labelledby="goal-bfb5dfb6-8e35-5452-b581-96e061d8b826-title">
+    <header class="goal-header">
+      <h2 class="goal-title" id="goal-bfb5dfb6-8e35-5452-b581-96e061d8b826-title"><a class="goal-self-link" href="#goal-bfb5dfb6-8e35-5452-b581-96e061d8b826">Punkt- und Genommutationen am Modell einordnen</a></h2>
+      <p class="goal-id"><span>Lernziel-ID</span> <code>bfb5dfb6-8e35-5452-b581-96e061d8b826</code></p>
+      <nav class="breadcrumbs" aria-label="Themenpfad"><ol><li><a href="#chapter-ea176ae9d6def9a50284c87a">Biologie</a></li></ol></nav>
+    </header>
+    <div class="goal-body">
+      <figure class="goal-visualization" data-original-digest="sha256:a5ca1ee2e28de7a3a9f20e6df6f81ce79394a07920b66e1ae1eebd9ef8111c94" data-rendered-digest="sha256:fd9ff4e0852bc20d1877dba45a637027588413df13cfe733b27fe4f27ef21b1c" data-render-profile="chromium-canvas-bounded-atlas-v1">
+        <img src="/assets/goal-visualizations/biologie/bfb5dfb6-8e35-5452-b581-96e061d8b826/bfb5dfb6-8e35-5452-b581-96e061d8b826.png" alt="Zwei Modellvergleiche: Links ändert sich an einer Basenpaarposition G-C zu A-T. Rechts erhöht sich in einem vereinfachten Vier-Chromosomen-Modell die Anzahl eines Chromosomentyps von zwei auf drei; die beiden anderen bleiben erhalten.">
+      </figure>
+      <section class="goal-description" aria-labelledby="goal-bfb5dfb6-8e35-5452-b581-96e061d8b826-description-heading">
+        <p class="section-heading" id="goal-bfb5dfb6-8e35-5452-b581-96e061d8b826-description-heading">Lernzielbeschreibung</p>
+        <p>Die lernende Person kann in vorgegebenen Fällen eine Änderung an einer einzelnen Basenpaarposition von einer Änderung der Chromosomenzahl unterscheiden und als Punkt- beziehungsweise Genommutation einordnen.</p>
+        
+      </section>
+      <div class="goal-relations">
+        <section aria-labelledby="goal-bfb5dfb6-8e35-5452-b581-96e061d8b826-requires-heading">
+          <p class="section-heading" id="goal-bfb5dfb6-8e35-5452-b581-96e061d8b826-requires-heading">Direkte Vorbedingungen</p>
+          <ul class="reference-list"><li><a href="#goal-ac9e824f-003c-50ac-8751-2b8456004c63"><span>DNA, Gen und Chromosom als Informationsträger verknüpfen</span><code>ac9e824f-003c-50ac-8751-2b8456004c63</code><span class="reference-page">S. 2</span></a></li></ul>
+        </section>
+        <section aria-labelledby="goal-bfb5dfb6-8e35-5452-b581-96e061d8b826-reverse-heading">
+          <p class="section-heading" id="goal-bfb5dfb6-8e35-5452-b581-96e061d8b826-reverse-heading">Wird direkt vorausgesetzt von</p>
+          <ul class="reference-list"><li><a href="#goal-9d830422-acc7-5fa8-aee9-4dae4cedbf49"><span>Folgen somatischer und Keimbahnmutationen im Zelllinienmodell unterscheiden</span><code>9d830422-acc7-5fa8-aee9-4dae4cedbf49</code><span class="reference-page">S. 20</span></a></li></ul>
+        </section>
+        
+        
+    <section class="external-references" aria-labelledby="goal-bfb5dfb6-8e35-5452-b581-96e061d8b826-external-reverse-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-bfb5dfb6-8e35-5452-b581-96e061d8b826-external-reverse-prerequisites-heading">Direkt aufbauende Ziele außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=08a43a1b-d97e-522c-9dfa-c950a493364e&amp;edition=curricular-atomic-v1#goal-5eb7c923-469d-5934-b1e8-292e1bb40d95" rel="noreferrer noopener"><span>Gen-, Chromosomen- und Genommutationen am Modell unterscheiden</span> <code>5eb7c923-469d-5934-b1e8-292e1bb40d95</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=08a43a1b-d97e-522c-9dfa-c950a493364e&amp;edition=curricular-atomic-v1#goal-d0c3e6a7-581b-57bd-8027-e940c6b77af8" rel="noreferrer noopener"><span>Mutation und Modifikation mit Kontrolldaten unterscheiden</span> <code>d0c3e6a7-581b-57bd-8027-e940c6b77af8</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=08a43a1b-d97e-522c-9dfa-c950a493364e&amp;edition=curricular-atomic-v1#goal-3417bb28-e707-57fc-8484-311d4966e26a" rel="noreferrer noopener"><span>Variabilität durch Mutation und Rekombination erklären</span> <code>3417bb28-e707-57fc-8484-311d4966e26a</code></a></li></ul>
+    </section>
+      </div>
+    </div>
+    <footer class="goal-footer">
+      <span>Lernzielseite 19 von 20</span>
+      <span>Buch-Digest <code>sha256:8387cbe4072d75b2f3c8eb7e8a9047d575fb589aaefd7b425b675770cb83147d</code></span>
+      <span>Ziel-Fingerprint <code>sha256:6b2593f61f6ecf9f1fbee93ef790ad03b947f2c31e3b3c2221bf1ceb27ea174b</code></span>
+      <a href="https://skillpilot.com/lernziel-feedback?bookId=biologie-kurs-20261225-v06-book&amp;edition=curricular-atomic-v1&amp;goalId=bfb5dfb6-8e35-5452-b581-96e061d8b826&amp;goalFingerprint=sha256%3A6b2593f61f6ecf9f1fbee93ef790ad03b947f2c31e3b3c2221bf1ceb27ea174b&amp;pageFingerprint=sha256%3Acf733b3c4f754dbcfb3a31019a0bb2d5ee684c6cd8e8e2c13da483f9fe66fa2d&amp;bookDigest=sha256%3A8387cbe4072d75b2f3c8eb7e8a9047d575fb589aaefd7b425b675770cb83147d&amp;page=19" rel="noreferrer noopener">Feedback zu diesem Lernziel</a>
+    </footer>
+  </article>
+<article class="goal-page" id="goal-9d830422-acc7-5fa8-aee9-4dae4cedbf49" data-goal-id="9d830422-acc7-5fa8-aee9-4dae4cedbf49" data-page-number="20" data-chapter-ids="structure:biologie-kurs-20261225-scope-all" aria-labelledby="goal-9d830422-acc7-5fa8-aee9-4dae4cedbf49-title">
+    <header class="goal-header">
+      <h2 class="goal-title" id="goal-9d830422-acc7-5fa8-aee9-4dae4cedbf49-title"><a class="goal-self-link" href="#goal-9d830422-acc7-5fa8-aee9-4dae4cedbf49">Folgen somatischer und Keimbahnmutationen im Zelllinienmodell unterscheiden</a></h2>
+      <p class="goal-id"><span>Lernziel-ID</span> <code>9d830422-acc7-5fa8-aee9-4dae4cedbf49</code></p>
+      <nav class="breadcrumbs" aria-label="Themenpfad"><ol><li><a href="#chapter-ea176ae9d6def9a50284c87a">Biologie</a></li></ol></nav>
+    </header>
+    <div class="goal-body">
+      <figure class="goal-visualization" data-original-digest="sha256:cebb8eaf7eb8509675c3f29a4b8fed4ffc73a6066ac5dab09eb8f9ca02b8f5ad" data-rendered-digest="sha256:a493532334a4eff1599871e871cc1f669e6f31e024af3d21b372a9934c80a824" data-render-profile="chromium-canvas-bounded-atlas-v1">
+        <img src="/assets/goal-visualizations/biologie/9d830422-acc7-5fa8-aee9-4dae4cedbf49/9d830422-acc7-5fa8-aee9-4dae4cedbf49.png" alt="Eine frühe Embryonalzelle führt zu getrennten Körperzell- und Keimbahnlinien. Eine späte Körperzellmutation bleibt in ihrer Nachkommenlinie. Eine markierte Keimzelle kann die Mutation an Nachkommen weitergeben, wenn sie an der Befruchtung beteiligt ist; der Pfeil ist deshalb gestrichelt und als möglich bezeichnet. Sterne sind Mutationensymbole, keine Merkmalsprognosen.">
+      </figure>
+      <section class="goal-description" aria-labelledby="goal-9d830422-acc7-5fa8-aee9-4dae4cedbf49-description-heading">
+        <p class="section-heading" id="goal-9d830422-acc7-5fa8-aee9-4dae4cedbf49-description-heading">Lernzielbeschreibung</p>
+        <p>Die lernende Person kann an einem vorgegebenen Zelllinienmodell erklären, wie Zeitpunkt und betroffene Zelllinie die Ausbreitung einer Mutation im Organismus und ihre mögliche Weitergabe durch Keimzellen beeinflussen.</p>
+        
+      </section>
+      <div class="goal-relations">
+        <section aria-labelledby="goal-9d830422-acc7-5fa8-aee9-4dae4cedbf49-requires-heading">
+          <p class="section-heading" id="goal-9d830422-acc7-5fa8-aee9-4dae4cedbf49-requires-heading">Direkte Vorbedingungen</p>
+          <ul class="reference-list"><li><a href="#goal-36d3bf01-e68b-55be-8e20-5652ada36a51"><span>Erbgleichheit durch Mitose am Chromosomenmodell begründen</span><code>36d3bf01-e68b-55be-8e20-5652ada36a51</code><span class="reference-page">S. 9</span></a></li><li><a href="#goal-bfb5dfb6-8e35-5452-b581-96e061d8b826"><span>Punkt- und Genommutationen am Modell einordnen</span><code>bfb5dfb6-8e35-5452-b581-96e061d8b826</code><span class="reference-page">S. 19</span></a></li></ul>
+        </section>
+        <section aria-labelledby="goal-9d830422-acc7-5fa8-aee9-4dae4cedbf49-reverse-heading">
+          <p class="section-heading" id="goal-9d830422-acc7-5fa8-aee9-4dae4cedbf49-reverse-heading">Wird direkt vorausgesetzt von</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        
+        
+      </div>
+    </div>
+    <footer class="goal-footer">
+      <span>Lernzielseite 20 von 20</span>
+      <span>Buch-Digest <code>sha256:8387cbe4072d75b2f3c8eb7e8a9047d575fb589aaefd7b425b675770cb83147d</code></span>
+      <span>Ziel-Fingerprint <code>sha256:6815865526b7985549fb5ad705abf02e7a7525d3f7284ce75b8d7983bb1f4f0e</code></span>
+      <a href="https://skillpilot.com/lernziel-feedback?bookId=biologie-kurs-20261225-v06-book&amp;edition=curricular-atomic-v1&amp;goalId=9d830422-acc7-5fa8-aee9-4dae4cedbf49&amp;goalFingerprint=sha256%3A6815865526b7985549fb5ad705abf02e7a7525d3f7284ce75b8d7983bb1f4f0e&amp;pageFingerprint=sha256%3Ab6cbd027e05ed9ea2ef8c496aa32fed73bd9a9839f51f8f02e15909468292166&amp;bookDigest=sha256%3A8387cbe4072d75b2f3c8eb7e8a9047d575fb589aaefd7b425b675770cb83147d&amp;page=20" rel="noreferrer noopener">Feedback zu diesem Lernziel</a>
+    </footer>
+  </article>
+</body>
+</html>

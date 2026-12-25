@@ -1,0 +1,1155 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "4a87c0ab-7676-5b7d-a063-ce77b551bc11",
+ "label": "the-forest-food-web",
+ "title": "Das Nahrungsnetz des Waldes",
+ "taskId": "2bebe2be-bfbf-5ff5-b220-5b3354d2f919",
+ "contentSha256": "sha256:756c66be85a466995302cd4195a889a0abff4d8b9e443820f827cf413f6bc6a7",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "turn 5: working note in English before set_skillpilot_mastery: \"All three criteria are met, so I'm saving the goal now.\""
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendBuild": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:3f6384f6ae529ca20632dead75844ff2d121920dbc98250767f82bf8a6759e9d"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-aba942af",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "the-forest-food-web"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 13,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/biologie-w3-food-web/manual/walk-manual-transcript-13.json",
+   "finalSha256": "sha256:29a85353a2e2f9a74e604ebe782bb4c8fdc1a2b7a13f7ffda054623ae4c856a5",
+   "sha256": "sha256:9c488d43ae99b28bebf76451cc3183ed520965653596287e953c6611dec6035b",
+   "bytes": 45743,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 4,
+  "restoredOpenings": [
+   "2d451684-6e53-565e-a987-f362da919d2c"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "d137e36c-bcdd-5e81-98fa-59af778f1439",
+   "chosenBy": "learner by a plain request to continue",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "d137e36c-bcdd-5e81-98fa-59af778f1439",
+     "completed": true,
+     "turn": 1,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "a8af382c-0410-5aef-8908-b72b2fb8a476",
+     "completed": true,
+     "turn": 5,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "b6b82292-471b-577e-bff9-9e7951b0a642",
+     "completed": true,
+     "turn": 7,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 3,
+   "conversation": 1,
+   "stoppedAtGoalId": "a8af382c-0410-5aef-8908-b72b2fb8a476",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 4,
+   "newLearningSession": true,
+   "resumedAtGoalId": "a8af382c-0410-5aef-8908-b72b2fb8a476",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "2bebe2be-bfbf-5ff5-b220-5b3354d2f919",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:1da62be219726c91181d567478040e286a6f0f9d1293020b008b8409a755e475",
+    "rubricRevision": "sha256:8a43fa956ba399ff19de79a90ce75accfbbd812506d6e5db3d82e0da6ae55b64",
+    "fingerprint": "sha256:ac90eec395028e5a49e23b98c656079a749ee4c102d408b052fdab1f3cd4c27d",
+    "passedAt": "2026-12-25T10:37:22.480789Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 8,
+   "taskCoverage": 0.952,
+   "handedInTurn": 9,
+   "evaluatedInTurn": 9,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 9,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 9,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:1da62be219726c91181d567478040e286a6f0f9d1293020b008b8409a755e475",
+    "rubricRevision": "sha256:8a43fa956ba399ff19de79a90ce75accfbbd812506d6e5db3d82e0da6ae55b64",
+    "fingerprint": "sha256:ac90eec395028e5a49e23b98c656079a749ee4c102d408b052fdab1f3cd4c27d",
+    "passedAt": "2026-12-25T10:37:22.480789Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "848fcbe0-dc25-53eb-a1a8-38313b65cf6d",
+   "toTitle": "Gasaustausch durch Diffusion erklären",
+   "to": {
+    "outside": true
+   },
+   "turn": 12,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "d137e36c-bcdd-5e81-98fa-59af778f1439",
+   "preparedStart": true,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 2,
+   "goalId": "a8af382c-0410-5aef-8908-b72b2fb8a476",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 6,
+   "goalId": "b6b82292-471b-577e-bff9-9e7951b0a642",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 8,
+   "goalId": "2bebe2be-bfbf-5ff5-b220-5b3354d2f919",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 12,
+   "goalId": "848fcbe0-dc25-53eb-a1a8-38313b65cf6d",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 11,
+   "offeredWithoutBackendChoice": true,
+   "askedByLearner": true
+  }
+ ],
+ "coachTexts": [
+  {
+   "turn": 5,
+   "kind": "workingNote",
+   "language": "en",
+   "beforeTool": "set_skillpilot_mastery",
+   "text": "All three criteria are met, so I'm saving the goal now."
+  }
+ ],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T10:34:57.503Z",
+   "endedAt": "2026-12-25T10:35:46.880Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-25T10:35:47.514Z",
+   "endedAt": "2026-12-25T10:38:07.724Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "d137e36c-bcdd-5e81-98fa-59af778f1439": "Individuum und Population unterscheiden",
+  "a8af382c-0410-5aef-8908-b72b2fb8a476": "Beziehungen im Ökosystem",
+  "b6b82292-471b-577e-bff9-9e7951b0a642": "Biodiversität und Biotopschutz",
+  "2bebe2be-bfbf-5ff5-b220-5b3354d2f919": "Ein Wald unter der Wasseroberfläche",
+  "848fcbe0-dc25-53eb-a1a8-38313b65cf6d": "Gasaustausch durch Diffusion erklären",
+  "480146f6-4749-52e3-a5e5-d08629e0c38f": "Bau des Blutes"
+ },
+ "cost": {
+  "coachUsd": 0.9057,
+  "learnerUsd": 0.2477,
+  "totalUsd": 1.1534
+ },
+ "startedAt": "2026-12-25T10:34:57.503Z",
+ "finishedAt": "2026-12-25T10:38:07.724Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Individuum und Population unterscheiden\n\nWir machen mit Biologie weiter. Ein einzelnes Lebewesen ist ein **Individuum**. Alle Tiere einer Art, die zur selben Zeit im selben Gebiet leben, bilden zusammen eine **Population**.\n\nEin Beispiel: „Der Goldfisch mit dem hellen Fleck schwamm fünfmal nach oben“ handelt von einem Individuum. „Im Teich leben sieben Goldfische“ handelt von der Population.\n\nJetzt bist du dran. Das Beispiel ist erfunden:\n\nEine Wildkamera macht in einer Frühlingsnacht zwölf Fotos. Auf jedem Bild ist genau ein Reh zu sehen. Die Tiere lassen sich auf den Bildern nicht voneinander unterscheiden. Für das ganze Waldgebiet schätzt ein Team den Bestand in diesem Frühjahr auf etwa 80 Rehe.\n\n1. Welche Ebene zeigt ein einzelnes Foto, und auf welche Ebene bezieht sich die Schätzung? Begründe.\n2. Wie viele verschiedene Rehe sind auf den Fotos mindestens zu sehen und wie viele höchstens?\n3. Was müsste auf den Bildern erkennbar sein, damit du sicher mehr als ein Reh nachweisen könntest?\n\nSchreib einfach deine Gedanken auf. Wenn du unsicher bist, sag Bescheid, dann erkläre ich dir mehr."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "d137e36c-bcdd-5e81-98fa-59af778f1439"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "d137e36c-bcdd-5e81-98fa-59af778f1439",
+      "expectedStateVersion": 8
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 9
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d137e36c-bcdd-5e81-98fa-59af778f1439",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "a8af382c-0410-5aef-8908-b72b2fb8a476"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d137e36c-bcdd-5e81-98fa-59af778f1439",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d137e36c-bcdd-5e81-98fa-59af778f1439",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.3
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Ein einzelnes Foto zeigt ein Individuum, weil darauf genau ein Reh zu sehen ist. Die Schätzung von etwa 80 Rehen bezieht sich auf die Population. Das sind alle Rehe im Waldgebiet in diesem Frühjahr, also eine Art, ein Gebiet und eine Zeit.\n\n2. Mindestens ist es 1 Reh, wenn auf allen zwölf Fotos immer dasselbe Tier vorbeikommt. Höchstens sind es 12 Rehe, wenn auf jedem Foto ein anderes Tier ist. Man kann die Tiere ja nicht unterscheiden.\n\n3. Ich wäre sicher, wenn man Unterschiede sieht, zum Beispiel ein Reh mit Geweih und eines ohne, ein großes Tier und ein kleines Kitz, eine auffällige Verletzung oder eine Ohrmarke. Auch zwei Rehe auf demselben Foto oder zwei Fotos mit genau derselben Uhrzeit würden zeigen, dass es mehr als ein Reh ist.",
+   "coach": [
+    "Sehr gut gemacht, das war überzeugend.\n\n- **Ebenen:** Du hast erkannt, dass ein Foto ein Individuum zeigt. Die Schätzung von etwa 80 Rehen hast du als Angabe über die Population begründet, mit Art, Gebiet und Zeit.\n- **Mindestens und höchstens:** Mindestens 1 Reh, wenn immer dasselbe Tier vorbeikommt. Höchstens 12 Rehe, wenn auf jedem Foto ein anderes zu sehen ist. Beides stimmt, weil man die Tiere auf den Bildern nicht unterscheiden kann.\n- **Sichere Unterscheidung:** Deine Merkmale funktionieren: Geweih oder nicht, Kitz oder ausgewachsenes Tier, Verletzung, Ohrmarke. Auch Fotos mit gleicher Uhrzeit beweisen mehr als ein Reh. Zwei Rehe auf einem Bild hätten die Aufgabe nicht mehr erfüllt, weil dort genau ein Reh zu sehen ist. Als allgemeine Überlegung ist das aber richtig.\n\nNach meiner Einschätzung hast du dieses Lernziel gemeistert, und es ist gespeichert.\n\nAls Nächstes schlage ich „Beziehungen im Ökosystem“ vor. Dabei geht es um Nahrungsketten und Nahrungsnetze. Ist das okay, oder möchtest du noch bei diesem Thema bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d137e36c-bcdd-5e81-98fa-59af778f1439",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d137e36c-bcdd-5e81-98fa-59af778f1439",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "a8af382c-0410-5aef-8908-b72b2fb8a476"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.2,
+    "learner": 6
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Beziehungen im Ökosystem\n\nHier geht es um Nahrungsketten und Nahrungsnetze. Ein Beispiel aus dem Wald:\n\nEichenblatt → Raupe → Meise → Waldkauz\n\nJeder Pfeil zeigt von der Nahrung zu dem Lebewesen, das sie frisst. Der Waldkauz frisst aber auch Waldmäuse, und die fressen Eicheln:\n\nEichel → Waldmaus → Waldkauz\n\nBeide Ketten beginnen bei der Eiche und treffen sich beim Waldkauz. So verbundene Ketten bilden ein **Nahrungsnetz**. Die Eiche stellt mit Licht selbst Zucker her und ist ein **Produzent**. Raupe, Meise, Waldmaus und Waldkauz sind **Konsumenten**. Pilze und Bakterien, die totes Laub abbauen, heißen **Zersetzer**.\n\nEin Jäger kann auch Pflanzen schützen. Fressen Meisen viele Raupen, bleiben mehr Eichenblätter übrig. Fehlen im Frühjahr die Raupen, können junge Meisen zu wenig Futter bekommen. Für jedes einzelne Nest lässt sich das aber nicht sicher vorhersagen. Meisen fressen auch Spinnen, die dann einen Teil ersetzen können.\n\n**Deine Aufgabe: Zwei Jäger über der Wiese**\n\nAuf einer Wiese fressen Erdmäuse die Blätter von Gräsern. Turmfalken und Schleiereulen erbeuten Erdmäuse.\n\n1. Stell diese Beziehungen als Nahrungsnetz dar. Schreib alle Ketten mit Pfeilen auf.\n2. Wenn beide Vogelarten im selben Gebiet zu wenig Beute finden, kann zwischen ihnen Konkurrenz entstehen. Erkläre das an einer Maus, auch wenn der Falke am Tag und die Eule nachts jagt.\n3. Eine Kamera zeigt, dass eine Schleiereule neuerdings seltener Erdmäuse zum Nest bringt. Kannst du daraus schließen, dass der Turmfalke mehr Mäuse fängt als früher? Begründe das und nenne dabei eine weitere mögliche Erklärung.\n\nSchreib einfach los. Wenn etwas unklar ist, frag gern nach."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "a8af382c-0410-5aef-8908-b72b2fb8a476",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 11
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a8af382c-0410-5aef-8908-b72b2fb8a476",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "b6b82292-471b-577e-bff9-9e7951b0a642"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "a8af382c-0410-5aef-8908-b72b2fb8a476",
+      "expectedStateVersion": 11
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a8af382c-0410-5aef-8908-b72b2fb8a476",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.1,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, bis zum nächsten Mal! Das Lernziel „Individuum und Population unterscheiden“ hast du heute geschafft. Mach's gut und schöne Feiertage!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a8af382c-0410-5aef-8908-b72b2fb8a476",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.2
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Beziehungen im Ökosystem\n\nWillkommen zurück! Wir arbeiten an Nahrungsketten und Nahrungsnetzen. Du lernst, wie Lebewesen über ihre Nahrung voneinander abhängen.\n\n**Kurz zur Idee:** Eine Meise bringt eine Raupe zum Nest. Die Raupe hat vorher Eichenblätter gefressen. Deshalb hängt die Meise mit der Eiche zusammen. Die Pfeile zeigen immer von der Nahrung zum Fresser:\n\nEichenblatt → Raupe → Meise → Waldkauz\n\nWenn mehrere solche Ketten sich verbinden, entsteht ein Nahrungsnetz.\n\n**Deine Aufgabe: „Zwei Jäger über der Wiese“**\n\nAuf einer Wiese fressen Erdmäuse die Blätter von Gräsern. Turmfalken und Schleiereulen erbeuten Erdmäuse.\n\n1. Stell diese Beziehungen als Nahrungsnetz dar. Schreib dafür alle Ketten mit Pfeilen auf.\n2. Wenn beide Vogelarten im selben Gebiet zu wenig Beute finden, kann zwischen ihnen Konkurrenz entstehen. Das heißt, dass die eine Art der anderen etwas streitig macht. Erkläre das an einer Maus, auch wenn der Falke am Tag und die Eule nachts jagt.\n3. Eine Kamera zeigt, dass eine Schleiereule neuerdings seltener Erdmäuse zum Nest bringt. Kannst du daraus schließen, dass der Turmfalke mehr Mäuse fängt als früher? Begründe das und nenne dabei eine weitere mögliche Erklärung.\n\nVersuch es gern zuerst allein. Wenn du Hilfe oder eine Erklärung brauchst, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a8af382c-0410-5aef-8908-b72b2fb8a476",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "b6b82292-471b-577e-bff9-9e7951b0a642"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "a8af382c-0410-5aef-8908-b72b2fb8a476",
+      "expectedStateVersion": 11
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a8af382c-0410-5aef-8908-b72b2fb8a476",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.1
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Nahrungsnetz (Ketten mit Pfeilen):**\n- Gras → Erdmaus → Turmfalke\n- Gras → Erdmaus → Schleiereule\n\nDie Erdmaus ist der gemeinsame Punkt. Von ihr gehen zwei Pfeile aus, einer zum Turmfalken und einer zur Schleiereule. So entsteht ein kleines Netz.\n\n**2. Konkurrenz:**\nTurmfalke und Schleiereule fressen dieselbe Nahrung, nämlich Erdmäuse. Eine Maus kann nur einmal gefressen werden. Wenn der Falke sie am Tag fängt, ist sie nachts nicht mehr da für die Eule. Wenn es insgesamt nur wenige Mäuse gibt, bleibt für die Eule weniger übrig und umgekehrt. Auch wenn sie zu verschiedenen Zeiten jagen, nutzen sie dieselbe Ressource, und der Mäusebestand wird kleiner. Das ist die Konkurrenz.\n\n**3. Schluss aus der Kamera:**\nNein, das kann man daraus nicht sicher schließen. Die Beobachtung passt zwar dazu, dass der Turmfalke mehr Mäuse fängt, aber sie beweist es nicht. Eine andere mögliche Erklärung ist, dass es insgesamt weniger Erdmäuse gibt, zum Beispiel nach einem harten Winter oder wegen einer Krankheit. Dann findet die Eule weniger Beute, auch wenn der Falke gar nicht mehr fängt. Eine weitere Möglichkeit wäre, dass die Eule gerade andere Beute wie Spitzmäuse bringt oder keine Jungen mehr im Nest hat. Um das zu prüfen, müsste man auch die Mäusezahl und die Beute des Falken beobachten.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "All three criteria are met, so I'm saving the goal now.",
+    "Super gemacht! Nach meiner Einschätzung ist dieses Lernziel („Beziehungen im Ökosystem“) gemeistert, und ich habe es gespeichert.\n\n**Das hast du gezeigt:**\n- **Nahrungsnetz:** Du hast beide Ketten richtig notiert, mit den Pfeilen von der Nahrung zum Fresser (Gras → Erdmaus → Turmfalke und Gras → Erdmaus → Schleiereule). Du hast auch erkannt, dass die Erdmaus beide Ketten verbindet.\n- **Konkurrenz:** Du hast sauber erklärt, dass beide Vögel dieselbe begrenzte Beute nutzen. Eine gefangene Maus fehlt dem anderen Jäger, auch wenn Falke und Eule zu unterschiedlichen Zeiten jagen.\n- **Vorsichtig schließen:** Du hast die Kamerabeobachtung nicht vorschnell als Beweis genommen. Du hast Alternativen genannt: weniger Mäuse insgesamt, andere Beute der Eule oder keine Jungen mehr im Nest. Dazu hast du gesagt, welche Daten fehlen, nämlich der Mäusebestand und die Beute des Falken.\n\nAls Nächstes schlage ich **„Biodiversität und Biotopschutz“** vor. Dabei geht es darum, warum Artenvielfalt und der Schutz von Lebensräumen wichtig sind. Passt das für dich, oder möchtest du lieber noch beim Nahrungsnetz bleiben und Fragen klären?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "a8af382c-0410-5aef-8908-b72b2fb8a476",
+      "expectedStateVersion": 11
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "a8af382c-0410-5aef-8908-b72b2fb8a476",
+      "savedMastery": 1,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "b6b82292-471b-577e-bff9-9e7951b0a642"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.6,
+    "learner": 5.8
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Biodiversität und Biotopschutz\n\nHier geht es darum, warum Artenvielfalt und der Schutz von Lebensräumen wichtig sind.\n\n**Zum Einstieg:** Am Waldrand ist die Wiese frisch gemäht. Nur an der Hecke bleibt ein Streifen mit hohem Gras und bunten Blüten stehen. Warum lässt man ausgerechnet dort etwas stehen? Ein Hinweis: Wenn im Mai die erste Pflanzenart blüht und im Juni eine andere, finden Hummeln auch im Juni noch Nektar. Mit nur einer Art gäbe es danach eine Lücke. Einen abgegrenzten Lebensraum nennt man **Biotop**. Biotopschutz heißt, die Bedingungen zu erhalten, unter denen die Arten dort leben können.\n\n**Deine Aufgabe: „Was bleibt vom alten Stamm?“**\n\nIn einem erfundenen Waldstück fern von Wegen stehen alte, abgestorbene Bäume. Pilze bauen ihr Holz ab, und das Holz wird dabei weicher. Ein Specht hackt seine Bruthöhle hinein. In verlassenen Spechthöhlen schlafen tagsüber Fledermäuse.\n\n1. Begründe an diesem Beispiel, welchen Vorteil es für die Fledermäuse hat, dass hier auch andere Arten leben.\n2. Wie würdest du diesen Lebensraum schützen?\n3. Prüfe den Vorschlag, alle Stämme zu zersägen und das gesamte Holz als kleine Stücke am Boden liegen zu lassen.\n\nSchreib gern, was dir einfällt. Wenn du vorher etwas erklärt haben möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "b6b82292-471b-577e-bff9-9e7951b0a642",
+      "expectedStateVersion": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 13
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b6b82292-471b-577e-bff9-9e7951b0a642",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "b6b82292-471b-577e-bff9-9e7951b0a642",
+      "expectedStateVersion": 13
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b6b82292-471b-577e-bff9-9e7951b0a642",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.6,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Vorteil für die Fledermäuse:**\nDie Fledermäuse haben selbst keine Höhle gebaut. Sie brauchen den Specht, denn er hackt die Bruthöhle ins Holz. Die Pilze sind auch wichtig, weil sie das tote Holz weich machen. Erst dann kann der Specht hineinhacken. Die Kette ist also: Pilze machen das Holz weich, der Specht baut die Höhle, die Fledermäuse nutzen sie als Schlafplatz. Wenn eine dieser Arten fehlt, gibt es keinen Schlafplatz für die Fledermäuse. Je mehr Arten da sind, desto sicherer ist der Lebensraum auch bei Veränderungen. Wenn zum Beispiel ein Spechtpaar wegzieht, kann vielleicht eine andere Art Höhlen anlegen.\n\n**2. Schutz des Lebensraums:**\nIch würde die alten, abgestorbenen Bäume stehen lassen und nicht fällen. Das Waldstück sollte nicht forstwirtschaftlich genutzt werden, auch kein Totholz einsammeln. Die Wege sollten weiter weg bleiben, damit die Tiere nicht gestört werden. Außerdem würde ich auch junge Bäume wachsen lassen, damit später neue alte Bäume nachkommen.\n\n**3. Prüfung des Vorschlags (alle Stämme zersägen und als kleine Stücke am Boden liegen lassen):**\nEin Vorteil wäre, dass die Pilze und andere Zersetzer das Holz am Boden gut abbauen können, und Käfer und andere Kleintiere finden dort Nahrung und Verstecke. Der Nachteil ist aber groß: Die Specht-Höhlen gibt es nur in stehenden, dicken Stämmen. Wenn alle Stämme zersägt sind, kann der Specht keine Höhle mehr hacken, und die Fledermäuse verlieren ihren Schlafplatz. Auch die Kette würde dann abbrechen. Der Vorschlag ist also nicht gut, weil er nur einen Teil der Arten schützt. Besser wäre ein Mix: Einige Stämme bleiben stehen, andere dürfen am Boden liegen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Alle drei Kriterien sind erfüllt, deshalb speichere ich das Lernziel jetzt.",
+    "Stark! Nach meiner Einschätzung ist auch dieses Lernziel („Biodiversität und Biotopschutz“) gemeistert, und ich habe es gespeichert.\n\n**Das hast du gezeigt:**\n- **Beitrag der Arten:** Du hast die Kette Pilze → weiches Holz → Specht baut die Höhle → Fledermäuse schlafen darin erklärt. Du hast auch gesehen, dass der Schlafplatz fehlt, wenn eine Art ausfällt. Dein Gedanke, dass mehr Arten den Lebensraum bei Veränderungen sicherer machen, passt gut.\n- **Schutzmaßnahme:** Du würdest die alten Stämme stehen lassen und nicht nutzen, Störungen fernhalten und junge Bäume wachsen lassen, damit später neue alte Bäume nachkommen. Das hast du begründet.\n- **Zersägtes Holz prüfen:** Du hast den verbleibenden Nutzen genannt, nämlich Nahrung und Verstecke für Zersetzer und Kleintiere. Du hast auch die verlorene Funktion genannt, denn ohne stehende, dicke Stämme gibt es keine Spechthöhlen und keinen Schlafplatz. Dein Kompromiss aus stehenden und liegenden Stämmen ist eine gute Lösung.\n\nAls Nächstes kommt der Abschluss dieser Einheit: die Prüfung **„Ein Wald unter der Wasseroberfläche“**. Dort verbindest du alles, was du bisher gelernt hast: Individuum und Population, Nahrungsnetz, Änderung der Jagd und Schutz eines artenreichen Lebensraums. Sollen wir damit weitermachen, oder möchtest du vorher noch etwas klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "b6b82292-471b-577e-bff9-9e7951b0a642",
+      "expectedStateVersion": 13
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "b6b82292-471b-577e-bff9-9e7951b0a642",
+      "savedMastery": 1,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "2bebe2be-bfbf-5ff5-b220-5b3354d2f919"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.4,
+    "learner": 7.1
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Ein Wald unter der Wasseroberfläche\n\nDas ist eine Prüfung, wie eine Klassenarbeit. Du bearbeitest alles allein und gibst am Ende einmal vollständig ab. Vorher kann ich nichts prüfen, bestätigen oder Tipps geben. Maximal sind **12 Punkte** möglich. Wenn du nicht weiterkommst, kannst du abgeben, was du hast, oder die Prüfung ohne Punktzahl verlassen.\n\n---\n\nIn einer Bucht vor der kalifornischen Pazifikküste wächst Riesentang, eine große Braunalge. Seine langen Wedel bilden unter Wasser einen Wald. Die Bucht und ihre Beobachtungsdaten sind erfunden.\n\n**A · Die Notizen der Tauchgruppe**\n\nRote Seeohren sind Meeresschnecken. Anfang Juli war die Schale eines markierten Roten Seeohrs 82 mm lang, Anfang Dezember 91 mm. Im selben Zeitraum sank die Zahl aller Roten Seeohren in der Bucht von 460 auf 390.\n\n1. Auf welche Ebene bezieht sich die Messung, auf welche die Zählung? Gib für jede Ebene in einem Satz an, was sich um wie viel verändert hat.\n\nSeeigel fressen am Riesentang. Rote Seeohren fressen abgerissene Stücke davon. Seeotter erbeuten hier beide Tiere. Der Sonnenblumen-Seestern frisst hier Seeigel.\n\n2. Stelle alle beschriebenen Nahrungsbeziehungen als Netz aus vollständigen Ketten dar. Du kannst die Ketten mit Pfeilen auflisten oder in Worten angeben, wer jeweils wen oder was frisst. Erkläre für ein Paar, in welche Richtung der Pfeil zeigt.\n\n3. Für ein vereinfachtes Modell gelten nur diese Beziehungen. Anfangs fangen beide Jägerarten jede für sie genannte Beuteart. Dann hört eine der beiden Jägerarten ganz auf zu jagen. Die andere erbeutet weiterhin von jeder ihrer Beutearten genauso viele Tiere wie zuvor. Nun werden in gleich langer Zeit weniger Seeigel, aber gleich viele Rote Seeohren erbeutet.\n   - Welche Jägerart hat aufgehört?\n   - Begründe, welche Beobachtung den Ausschlag gibt.\n   - Warum wäre die Zahl der erbeuteten Seeigel allein zu wenig?\n\n**B · Sand über den Felsen**\n\nDer Riesentang hält sich mit einem dichten Geflecht am Fels fest. Darin leben kleine Tiere, die Schlangensterne. Auf losem Sand findet der Tang hier keinen Halt. In der Bucht sollen die Felsen dauerhaft unter Sand verschwinden.\n\n„Wenn wir die Jäger schützen, können sie verhindern, dass zu viel Tang abgefressen wird“, sagt Mira. „Damit ist der ganze Wald geschützt.“\n\n4. Beurteile, ob Miras Vorschlag unter diesen Bedingungen die Artenvielfalt im Tangwald erhalten kann.\n   - Erkläre dabei, was verschiedene Jägerarten für den Tang leisten können.\n   - Erkläre, was mit dem Tang und den Schlangensternen passiert, wenn die Felsen unter Sand liegen.\n   - Nenne auch einen Grund, warum das Nahrungsnetz allein nicht verrät, ob der Tang bei freien Felsen erhalten bleibt.\n\n---\n\nSchick deine Bearbeitung gern in einer Nachricht ab. Sag dazu, dass das deine vollständige Abgabe ist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "2bebe2be-bfbf-5ff5-b220-5b3354d2f919",
+      "expectedStateVersion": 14
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 15
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2bebe2be-bfbf-5ff5-b220-5b3354d2f919",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2bebe2be-bfbf-5ff5-b220-5b3354d2f919",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.5,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil A**\n\n**1. Ebenen**\n- Die Messung der Schalenlänge betrifft ein einzelnes Tier, also das Individuum. Die Schale des markierten Seeohrs wuchs von 82 mm auf 91 mm, das sind 9 mm mehr.\n- Die Zählung betrifft alle Roten Seeohren in der Bucht, also die Population. Sie sank von 460 auf 390, das sind 70 Tiere weniger (etwa 15 %).\n\n**2. Nahrungsnetz**\n- Riesentang → Seeigel → Seeotter\n- Riesentang → Seeigel → Sonnenblumen-Seestern\n- Riesentang → Rotes Seeohr → Seeotter\n\nDie Seeohren fressen abgerissene Tangstücke, deshalb steht der Tang am Anfang ihrer Kette. Der Seeotter ist mit beiden Beutetieren verbunden, der Seeigel mit zwei Jägern.\n\nDer Pfeil zeigt immer von der Nahrung zum Fresser. Bei Seeigel → Seeotter geht er vom Seeigel zum Seeotter, weil der Seeotter den Seeigel frisst. Die Stoffe und die Energie wandern vom Gefressenen zum Fresser.\n\n**3. Welche Jägerart hat aufgehört?**\n- **Es hat der Sonnenblumen-Seestern aufgehört.**\n- **Begründung:** Den Ausschlag gibt, dass gleich viele Rote Seeohren erbeutet werden. Seeohren frisst nur der Seeotter. Hätte er aufgehört, würden gar keine Seeohren mehr erbeutet. Der Seeotter jagt also weiter. Der Seestern frisst nur Seeigel. Fällt er weg, werden weniger Seeigel erbeutet, und das passt zur Beobachtung.\n- **Warum nur die Seeigelzahl nicht reicht:** Seeigel werden von beiden Jägern gefressen. Weniger erbeutete Seeigel würden auch passen, wenn der Seeotter aufgehört hätte. Die Seeigelzahl allein sagt also nicht, wer weggefallen ist. Erst die Seeohren trennen die beiden Fälle.\n\n**Teil B**\n\n**4. Beurteilung von Miras Vorschlag**\n- **Was verschiedene Jäger leisten:** Seeotter und Seestern fressen beide Seeigel und halten so deren Zahl klein. Dann wird weniger Tang abgefressen. Zwei Jägerarten sind sicherer als eine. Fällt eine aus, bremst die andere die Seeigel weiter. Der Seeotter hält zusätzlich die Seeohren in Schach.\n- **Felsen unter Sand:** Der Tang findet auf losem Sand keinen Halt, sein Haftgeflecht kann sich nicht festhalten. Er wird vermutlich nach und nach weggespült oder stirbt. Dann verlieren die Schlangensterne ihren Lebensraum im Geflecht und verschwinden aus der Bucht. Der Wald und seine Artenvielfalt gehen verloren, auch wenn die Jäger geschützt sind. Mira hat also nicht recht, dass damit der ganze Wald geschützt ist. Der Schutz der Jäger reicht nicht, wenn der Lebensraum, also die Felsen als Untergrund, fehlt. Biotopschutz muss auch den Untergrund sichern.\n- **Warum das Nahrungsnetz allein nicht reicht:** Das Netz zeigt nur, wer wen frisst. Es sagt nicht, wie viele Tiere gefressen werden, wie schnell der Tang nachwächst oder ob andere Faktoren wirken, zum Beispiel Wassertemperatur, Licht, Nährstoffe, Krankheiten oder Stürme. Ob der Tang bei freien Felsen erhalten bleibt, hängt von diesen Größen ab. Dafür braucht man Zahlen und Messungen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Herzlichen Glückwunsch, du hast die Prüfung bestanden. Du hast **12 von 12 Punkten** erreicht. Nach meiner Einschätzung ist das Lernziel „Ein Wald unter der Wasseroberfläche“ gemeistert, und ich habe es gespeichert.\n\n**Bewertung nach Aufgabenteilen:**\n- **A1 (3 von 3):** Du hast die Schalenlänge richtig dem Individuum zugeordnet (+9 mm) und die Zählung der Population (−70 Tiere). Beide Beträge stimmen.\n- **A2 (3 von 3):** Dein Netz enthält alle drei Ketten vollständig. Du hast erklärt, dass der Pfeil von der Nahrung zum Fresser zeigt, und das am Paar Seeigel → Seeotter gezeigt.\n- **A3 (3 von 3):** Du hast richtig erkannt, dass der Sonnenblumen-Seestern aufgehört hat. Den Ausschlag geben die gleich gebliebenen Seeohren, denn die jagt nur der Seeotter. Du hast auch begründet, dass die Seeigel allein nicht reichen, weil beide Jäger sie fressen.\n- **B (3 von 3):** Du hast Miras Vorschlag differenziert beurteilt. Mehrere Jägerarten bremsen den Fraß und sichern sich gegenseitig ab. Ohne Felsen verliert der Tang den Halt, und die Schlangensterne verlieren ihren Lebensraum. Das Netz allein sagt nichts über Mengen, Nachwuchs oder andere Faktoren, das hast du als Grund genannt.\n\n**Vergleich mit der Musterlösung:** Deine Lösung stimmt in allen wesentlichen Punkten überein. Dein Hinweis auf den Biotopschutz, der auch den Untergrund sichern muss, trifft den Kern von Teil B sehr gut. Auch deine Prozentangabe (etwa 15 %) war richtig.\n\nDamit hast du alle vier Lernziele dieser Einheit geschafft. Der aktuelle Lernbereich hat kein Ziel mehr. Möchtest du jetzt einen neuen Lernbereich auswählen, oder machst du für heute Schluss?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "2bebe2be-bfbf-5ff5-b220-5b3354d2f919"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "2bebe2be-bfbf-5ff5-b220-5b3354d2f919",
+      "expectedStateVersion": 15,
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "2bebe2be-bfbf-5ff5-b220-5b3354d2f919",
+      "savedMastery": 1,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14.6,
+    "learner": 16.5
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung! Eine Frage habe ich noch: Beim Vergleich mit der Musterlösung hast du die 15 % erwähnt. Muss man bei so einer Zählung eigentlich immer die Prozentzahl angeben, oder reicht die Anzahl der Tiere?\n\nDanach würde ich heute gern noch weiterlernen und mit dem nächsten Lernbereich anfangen.",
+   "coach": [
+    "**Zu deiner Frage:** Die 15 % hattest du selbst genannt, ich habe sie nur bestätigt (70 von 460 sind etwa 15,2 %). In der Prüfung wurde nur die Anzahl verlangt, also „70 Tiere weniger“. Ob du zusätzlich eine Prozentzahl brauchst, hängt von der Aufgabe ab:\n\n- **Die Anzahl reicht,** wenn nur gefragt ist, was sich verändert hat. Das war hier so.\n- **Die Prozentzahl hilft beim Vergleichen.** 70 Tiere weniger wiegen bei 460 Tieren mehr als bei 46.000. Sie ist sinnvoll, wenn du Bestände unterschiedlicher Größe vergleichst oder wenn die Aufgabe nach der relativen Änderung fragt.\n- **Am besten nennst du beides,** wenn du dir nicht sicher bist. Die Anzahl ist die Rohangabe, die Prozentzahl hilft bei der Einordnung.\n\n**Zum nächsten Lernbereich:** Zur Auswahl stehen diese Bereiche:\n\n1. **Klasse 8** (geplanter Lernbereich)\n2. **Sekundarstufe I** (geplanter Lernbereich)\n3. **Biologie** (gemeinsame Wurzel, die das ganze Fach umfasst)\n\nWelchen davon möchtest du als Nächstes lernen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 16
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 7.9,
+    "learner": 3.1
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke, das war verständlich: Die Anzahl reicht, wenn nur nach der Veränderung gefragt ist, und die Prozentzahl hilft beim Vergleichen unterschiedlich großer Bestände.\n\nDer Coach hat keine Empfehlung genannt, also nehme ich den ersten Eintrag: **Klasse 8**. Damit würde ich gern weitermachen.",
+   "coach": [
+    "Der Fokus steht jetzt auf **Klasse 8**. Hier sind die Lernziele, mit denen du anfangen kannst. Das erste ist der Vorschlag des Systems:\n\n1. **Gasaustausch durch Diffusion erklären** (Vorschlag)\n2. Bau des Blutes\n3. Bau von Auge oder Ohr\n4. Bewegungsapparat von Insekten und Wirbeltieren vergleichen\n5. Mundwerkzeuge von Insekten als Nahrungsanpassung vergleichen\n6. Fortpflanzung von Insekten und Wirbeltieren vergleichen\n7. Verhalten mit Attrappenversuchen untersuchen\n8. Genetische und erworbene Verhaltensanteile beurteilen\n9. Grenze zwischen Genuss und Sucht erläutern\n10. Lebensräume typisieren\n11. Ekelreaktionen beim Umgang mit Naturobjekten reflektieren\n\nMöchtest du mit dem Vorschlag **„Gasaustausch durch Diffusion erklären“** anfangen, oder lieber mit einem anderen Ziel?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-seki-biology:structure:biology-j8"
+      ],
+      "expectedStateVersion": 16
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 17
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "848fcbe0-dc25-53eb-a1a8-38313b65cf6d"
+       ],
+       "offered": 11
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 9.1,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 12,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ja, ich fange gern mit dem Vorschlag an: **Gasaustausch durch Diffusion erklären**.",
+   "coach": [
+    "Dein aktives Lernziel: Gasaustausch durch Diffusion erklären\n\nHier geht es darum, wie Sauerstoff und Kohlenstoffdioxid in der Lunge in entgegengesetzte Richtungen durch dieselbe Wand kommen.\n\n**Die Idee in Kürze:** Die Teilchen eines Gases bewegen sich zufällig und verteilen sich dadurch. Das nennt man **Diffusion**. Sie durchqueren die Wand in beide Richtungen. Ist der Druck eines Gases (der Partialdruck) auf einer Seite höher, wechseln von dort mehr Teilchen hinüber als zurück. Insgesamt wandert das Gas also vom höheren zum niedrigeren Druck. Dünne Wände und viel Fläche erhöhen den Gewinn pro Minute.\n\n**Deine Aufgabe: „Fenster für Gase“**\n\nIn einem Modell trennt eine Haut Luft von einer Flüssigkeit. Nur an kleinen Stellen, den Fenstern, können Gase durch die Haut treten. Die Fenster sind alle gleich groß und bestehen aus demselben Material. Der Sauerstoffdruck ist in der Luft höher, der Druck von Kohlenstoffdioxid in der Flüssigkeit. Bei allen drei Modellen sind die Druckunterschiede gleich.\n\n| Modell | Durchlässige Fenster | Haut an den Fenstern |\n| --- | --- | --- |\n| P | 8 | dünn |\n| Q | 8 | dick |\n| R | 15 | dünn |\n\n1. In welche Richtung wandert jedes Gas insgesamt? Erkläre das mit der Bewegung der Teilchen.\n2. Vergleiche P zuerst mit Q, dann mit R. In welchem Modell gewinnt die Flüssigkeit jeweils in derselben Zeit mehr Sauerstoff dazu? Begründe beide Vergleiche.\n3. Was geschieht in R mit den Sauerstoffteilchen, wenn der Sauerstoffdruck auf beiden Seiten gleich wird?\n\nVersuch es gern zuerst allein. Wenn du vorher etwas erklärt haben möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "848fcbe0-dc25-53eb-a1a8-38313b65cf6d",
+      "expectedStateVersion": 17
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 18
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 18,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "848fcbe0-dc25-53eb-a1a8-38313b65cf6d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "480146f6-4749-52e3-a5e5-d08629e0c38f"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "848fcbe0-dc25-53eb-a1a8-38313b65cf6d",
+      "expectedStateVersion": 18
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "848fcbe0-dc25-53eb-a1a8-38313b65cf6d",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14,
+    "learner": 2.3
+   }
+  }
+ ]
+}

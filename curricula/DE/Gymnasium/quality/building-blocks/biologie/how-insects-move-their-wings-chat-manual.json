@@ -1,0 +1,1148 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "cab71e39-0f5e-5f0f-8866-df5f59bd2549",
+ "label": "how-insects-move-their-wings",
+ "title": "Wie Insekten ihre Flügel bewegen",
+ "taskId": "80cf8056-3285-5384-a79e-f23eac6dbb41",
+ "contentSha256": "sha256:75deaf93bd5d7f725654766c9513463e863ab413b430b86bffd9a48cb428acab",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendBuild": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:e40d8e2ca03d5739fc1cb0a7578eb1dcf61a3a43fdc40591c5f649e0d834324f"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "8",
+  "focus": "Klasse 8",
+  "blocks": 10,
+  "sequence": [
+   "from-the-alveoli-to-the-muscles",
+   "blood-components-and-blood-groups",
+   "how-light-becomes-a-visual-impression",
+   "how-insects-move-their-wings",
+   "life-as-a-caterpillar-and-as-a-butterfly",
+   "how-bees-find-flowers",
+   "innate-and-learned-behaviour",
+   "when-enjoyment-turns-into-dependence",
+   "where-do-woodlice-live-in-the-forest",
+   "the-forest-food-web"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 147,
+  "conversations": 20,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/biologie-8/manual/walk-manual-transcript-147.json",
+   "finalSha256": "sha256:46c244e13218f239762073419d0f383f84f2b53ba699799cbb01d2ce57954af2",
+   "sha256": "sha256:7946240295022de3340d58ad107cd3c91f91ec0d32b34153db5359d169fd4b20",
+   "bytes": 507562,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 22,
+  "restoredOpenings": [
+   "2d451684-6e53-565e-a987-f362da919d2c"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 41,
+   "firstGoalId": "e1ce88af-3cb7-599a-8a27-fd2ea2f6d492",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 40
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "e1ce88af-3cb7-599a-8a27-fd2ea2f6d492",
+     "completed": true,
+     "turn": 43,
+     "conversation": 7,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "fa59721d-fdee-50dd-b0de-0082abd33741",
+     "completed": true,
+     "turn": 48,
+     "conversation": 8,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "6ff8baef-ba6f-51ca-adb7-b9f785cf5b35",
+     "completed": true,
+     "turn": 51,
+     "conversation": 8,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 45,
+   "conversation": 7,
+   "stoppedAtGoalId": "fa59721d-fdee-50dd-b0de-0082abd33741",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 8,
+   "turn": 46,
+   "newLearningSession": true,
+   "resumedAtGoalId": "fa59721d-fdee-50dd-b0de-0082abd33741",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "80cf8056-3285-5384-a79e-f23eac6dbb41",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:13a4d35245a1da946427e1de72c322b538a12d7c7049ece07b23cf41a3ffbaeb",
+    "rubricRevision": "sha256:d3b5f669d0e24717a314395646637fcaf3ac682ae01b8ccb94edacdf219b2a6a",
+    "fingerprint": "sha256:a725a7befac9613dd9400df495c9eb32a72cf54d06da9a6c016f73b2ee7560cc",
+    "passedAt": "2026-12-25T09:32:06.710727Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 52,
+   "taskCoverage": 1,
+   "handedInTurn": 53,
+   "evaluatedInTurn": 53,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 53,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 53,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:13a4d35245a1da946427e1de72c322b538a12d7c7049ece07b23cf41a3ffbaeb",
+    "rubricRevision": "sha256:d3b5f669d0e24717a314395646637fcaf3ac682ae01b8ccb94edacdf219b2a6a",
+    "fingerprint": "sha256:a725a7befac9613dd9400df495c9eb32a72cf54d06da9a6c016f73b2ee7560cc",
+    "passedAt": "2026-12-25T09:32:06.710727Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "64569988-1fbe-5a0b-a685-3a7da99d0229",
+   "toTitle": "Mundwerkzeuge von Insekten als Nahrungsanpassung vergleichen",
+   "to": {
+    "block": "life-as-a-caterpillar-and-as-a-butterfly",
+    "unitId": "3d579068-c51f-52c0-95c6-5e80e9ff8bee"
+   },
+   "turn": 54,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 40,
+   "goalId": "e1ce88af-3cb7-599a-8a27-fd2ea2f6d492",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 12,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 4
+  },
+  {
+   "turn": 44,
+   "goalId": "fa59721d-fdee-50dd-b0de-0082abd33741",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 14,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 4
+  },
+  {
+   "turn": 49,
+   "goalId": "6ff8baef-ba6f-51ca-adb7-b9f785cf5b35",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 13,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 4
+  },
+  {
+   "turn": 52,
+   "goalId": "80cf8056-3285-5384-a79e-f23eac6dbb41",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 13,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 4
+  },
+  {
+   "turn": 54,
+   "goalId": "64569988-1fbe-5a0b-a685-3a7da99d0229",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 12,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 4
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 7,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T09:29:13.547Z",
+   "endedAt": "2026-12-25T09:30:02.370Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 8,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T09:30:03.008Z",
+   "endedAt": "2026-12-25T09:32:27.770Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "e1ce88af-3cb7-599a-8a27-fd2ea2f6d492": "Bewegungsapparat von Insekten und Wirbeltieren vergleichen",
+  "fa59721d-fdee-50dd-b0de-0082abd33741": "Aktive Bewegung von Insekten als Lebensraumanpassung vergleichen",
+  "6ff8baef-ba6f-51ca-adb7-b9f785cf5b35": "Stofftransport und Stoffaustausch bei Insekten vergleichen",
+  "80cf8056-3285-5384-a79e-f23eac6dbb41": "Unter der Wiese und am Baumstamm",
+  "64569988-1fbe-5a0b-a685-3a7da99d0229": "Mundwerkzeuge von Insekten als Nahrungsanpassung vergleichen",
+  "47391e58-6937-5a47-bef0-19c6fcd27b4b": "Fortpflanzung von Insekten und Wirbeltieren vergleichen"
+ },
+ "cost": {
+  "coachUsd": 0.9979,
+  "learnerUsd": 0.2796,
+  "totalUsd": 1.2775
+ },
+ "startedAt": "2026-12-25T09:29:13.547Z",
+ "finishedAt": "2026-12-25T09:32:27.770Z",
+ "transcript": [
+  {
+   "index": 40,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Bewegungsapparat von Insekten und Wirbeltieren vergleichen\n\nEin Kaninchen springt auf, und eine Feldheuschrecke schnellt aus dem Gras. Beide strecken beim Absprung die Hinterbeine. Aber woran ziehen die Muskeln der Feldheuschrecke? Sie hat doch keine Knochen.\n\nSchreib mir gern deine Idee, auch wenn du dir nicht sicher bist. Wenn dir das Thema neu ist, erkläre ich es dir zuerst an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "e1ce88af-3cb7-599a-8a27-fd2ea2f6d492",
+      "expectedStateVersion": 34
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 35
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 35,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e1ce88af-3cb7-599a-8a27-fd2ea2f6d492",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 4,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "64569988-1fbe-5a0b-a685-3a7da99d0229"
+       ],
+       "offered": 11
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "e1ce88af-3cb7-599a-8a27-fd2ea2f6d492",
+      "expectedStateVersion": 35
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e1ce88af-3cb7-599a-8a27-fd2ea2f6d492",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.3,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 41,
+   "conversation": 7,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Bewegungsapparat von Insekten und Wirbeltieren vergleichen\n\nBevor wir einsteigen: In dieser Einheit sind 4 Lernkarten fällig. Möchtest du zuerst damit üben, oder starten wir direkt mit dem Lernziel?\n\nHier ist die Einstiegsfrage. Ein Kaninchen springt auf, und eine Feldheuschrecke schnellt aus dem Gras. Beide strecken beim Absprung die Hinterbeine. Die Heuschrecke hat aber keine Knochen. **Woran ziehen ihre Muskeln dann?** Schreib mir gern deine erste Idee. Wenn du unsicher bist, erkläre ich es dir an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 35,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e1ce88af-3cb7-599a-8a27-fd2ea2f6d492",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 4,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "64569988-1fbe-5a0b-a685-3a7da99d0229"
+       ],
+       "offered": 11
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "e1ce88af-3cb7-599a-8a27-fd2ea2f6d492",
+      "expectedStateVersion": 35,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e1ce88af-3cb7-599a-8a27-fd2ea2f6d492",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.8
+   }
+  },
+  {
+   "index": 42,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dann gehen wir direkt ins Lernziel. Ich erkläre dir zuerst die Antwort auf die Einstiegsfrage.\n\n**Kaninchen (Innenskelett):** Die Knochen liegen innen im Bein. Die Muskeln sitzen außen an ihnen und ziehen über Sehnen an den Knochen. Zieht sich der Streckmuskel am Oberschenkel zusammen, zieht er über das Knie hinweg am Unterschenkel. Das Bein streckt sich.\n\n**Feldheuschrecke (Außenskelett):** Eine harte Hülle aus Chitin umgibt jeden Beinabschnitt. Die Muskeln liegen *innen* in dieser Hülle und ziehen von innen am nächsten Abschnitt. Am Gelenk verbindet eine biegsame Haut die harten Teile. Vor dem Sprung spannt der Muskel elastische Teile des Beins wie eine Feder.\n\n**Gemeinsam:** Die festen Teile wirken bei beiden Tieren wie Hebel. Sie drehen sich um das Gelenk, ähnlich wie eine Tür um ihr Scharnier. Ein Muskel kann nur ziehen, nie aktiv schieben. Zum Beugen und zum Strecken braucht es deshalb jeweils einen eigenen Muskel auf der Gegenseite.\n\n„Kein Knochen, also kein Skelett“ stimmt also nicht. Die Heuschrecke hat ein Skelett, nur außen.\n\n**Jetzt bist du dran: „Ein Schritt auf dem Zweig“**\n\nEine Stabheuschrecke (Insekt) und eine Eidechse (Wirbeltier) laufen auf einem Zweig. In einem Trickfilm beugen beide ein Vorderbein und strecken es wieder.\n\n1. Zu welchem Tier passt ein Schnitt durch das Bein mit einem Knochen in der Mitte? Zu welchem passt eine feste Hülle um die Muskeln?\n2. Vergleiche, woran die Muskeln beim Beugen ziehen und wozu das Gelenk dient.\n3. Im Film wird derselbe Muskel anschließend länger und schiebt das Bein wieder gerade. Wie würdest du diese Szene verbessern?\n\nAntworte gern in eigenen Worten."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e1ce88af-3cb7-599a-8a27-fd2ea2f6d492",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.9,
+    "learner": 4.2
+   }
+  },
+  {
+   "index": 43,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Der Schnitt mit einem Knochen in der Mitte passt zur Eidechse, denn sie hat ein Innenskelett. Die feste Hülle um die Muskeln passt zur Stabheuschrecke, denn sie hat ein Außenskelett aus Chitin.\n\n2. Bei der Eidechse sitzen die Muskeln außen am Knochen und ziehen über Sehnen am nächsten Knochen. Bei der Stabheuschrecke liegen die Muskeln innen in der Hülle und ziehen von innen am nächsten Abschnitt. Bei beiden dient das Gelenk als Drehpunkt. Die festen Teile wirken wie Hebel und drehen sich um das Gelenk. Bei der Stabheuschrecke ist das Gelenk eine biegsame Haut zwischen den harten Teilen.\n\n3. Die Szene ist falsch, weil ein Muskel nur ziehen kann und nicht schieben. Ich würde zeigen, dass zwei Muskeln gegeneinander arbeiten. Zum Beugen zieht sich der Beugemuskel zusammen und wird kürzer, der Streckmuskel ist dann entspannt. Zum Strecken zieht sich der Streckmuskel zusammen und wird kürzer, und der Beugemuskel wird entspannt und länger. So sieht man, dass jeder Muskel nur durch Zusammenziehen zieht.",
+   "coach": [
+    "Das ist richtig und vollständig. Ich habe das Lernziel „Bewegungsapparat von Insekten und Wirbeltieren vergleichen“ als gemeistert gespeichert.\n\n- **Zuordnung:** Du hast den Knochen in der Mitte der Eidechse mit ihrem Innenskelett zugeordnet. Die feste Chitinhülle hast du der Stabheuschrecke mit ihrem Außenskelett zugeordnet.\n- **Vergleich:** Die Muskeln ziehen bei der Eidechse von außen über Sehnen am Knochen. Bei der Stabheuschrecke ziehen sie von innen an der Hülle. Bei beiden wirken die festen Teile als Hebel, die sich um das Gelenk drehen.\n- **Transfer:** Du hast die Trickfilmszene richtig korrigiert. Ein Muskel kann nur ziehen. Gestreckt wird das Bein, wenn sich der Gegenspieler zusammenzieht und der Beugemuskel dabei erschlafft und länger wird.\n\nAls Nächstes sind 4 Lernkarten dieser Einheit fällig. Danach wäre „Aktive Bewegung von Insekten als Lebensraumanpassung vergleichen“ das nächste Thema.\n\nMöchtest du mit den Lernkarten weitermachen? Oder bleibst du noch bei Fragen zum Bewegungsapparat?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e1ce88af-3cb7-599a-8a27-fd2ea2f6d492",
+      "expectedStateVersion": 35,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e1ce88af-3cb7-599a-8a27-fd2ea2f6d492",
+      "savedMastery": 1,
+      "stateVersion": 36,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 4,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "fa59721d-fdee-50dd-b0de-0082abd33741"
+       ],
+       "offered": 14
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.2,
+    "learner": 4.8
+   }
+  },
+  {
+   "index": 44,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Aktive Bewegung von Insekten als Lebensraumanpassung vergleichen\n\nAm Teich springt eine Feldheuschrecke vom Ufer ab. Unter ihr schwimmt ein Gelbrandkäfer, und über ihr schwebt eine Libelle. Die Heuschrecke stößt sich am Boden ab. **Wogegen drücken die anderen beiden?** Achte darauf, was das Insekt mit seiner Bewegung wegdrückt.\n\n- **Feldheuschrecke:** Die langen Hinterbeine drücken den Boden nach hinten und unten. Der Boden gibt kaum nach und drückt das Tier nach vorn und oben.\n- **Gelbrandkäfer:** Seine Hinterbeine sind flach und tragen am Rand lange Haare. Beim Ruderschlag bilden Bein und Haare eine breite Fläche. Sie schiebt Wasser nach hinten, und das Wasser drückt den Käfer nach vorn.\n- **Libelle:** Die Flügel sitzen an der Brust. Dort ziehen Flugmuskeln direkt an kleinen festen Teilen am Flügelansatz. Der Flügel wirkt wie ein Hebel, denn ein kurzer Zug am Ansatz bewegt die Flügelspitze ein weites Stück. Drückt sie im Mittel Luft nach unten, gleicht die Kraft nach oben ihr Gewicht aus. So bleibt sie auf der Stelle in der Luft.\n\nDie breiten, behaarten Beine helfen dem Käfer beim Schwimmen. Eine Anpassung über Generationen entsteht, wenn solche Unterschiede erblich sind. Käfer mit dichteren Schwimmhaaren haben dann im Schnitt mehr Junge, und das Merkmal wird häufiger. Verliert ein Käfer beim Rudern ein Haar, vererbt er diesen Verlust nicht.\n\n**Aufgabe: „Über den Sand und am Halm entlang“**\n\nEine Klasse baut Insektenbeine nach. Bei Modell P stehen lange Borsten wie ein Fächer seitlich vom Fuß ab. Bei Modell Q lässt sich der Fuß wie eine Zange schließen. Beide Modelle tragen dasselbe Gewicht. Die Beobachtungen sind erfunden:\n\n| Fuß | lockerer Sand | dünner, runder Halm |\n| --- | --- | --- |\n| P | sinkt kaum ein | rutscht ab |\n| Q | sinkt tief ein | hält beim Zuziehen |\n\n1. Vergleiche, wie die Füße einem Insekt beim Laufen auf Sand und beim Klettern an Halmen helfen könnten.\n2. Was erwartest du auf Sand, wenn die Borsten von P eng am Fuß anliegen?\n3. Wie prüfst du am Modell, ob es auf die Stellung der Borsten ankommt?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "fa59721d-fdee-50dd-b0de-0082abd33741",
+      "expectedStateVersion": 36,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 37
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 37,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "fa59721d-fdee-50dd-b0de-0082abd33741",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 4,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "6ff8baef-ba6f-51ca-adb7-b9f785cf5b35"
+       ],
+       "offered": 13
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "fa59721d-fdee-50dd-b0de-0082abd33741",
+      "expectedStateVersion": 37,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fa59721d-fdee-50dd-b0de-0082abd33741",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.7,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 45,
+   "conversation": 7,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, bis zum nächsten Mal! Das Lernziel „Aktive Bewegung von Insekten als Lebensraumanpassung vergleichen“ ist noch offen. Mach's gut und schöne Feiertage! 🌿"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fa59721d-fdee-50dd-b0de-0082abd33741",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.4
+   }
+  },
+  {
+   "index": 46,
+   "conversation": 8,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Weiter geht's. Dein aktives Lernziel: Aktive Bewegung von Insekten als Lebensraumanpassung vergleichen\n\nVorab: In dieser Einheit sind 4 Lernkarten fällig. Möchtest du zuerst damit üben? Sonst steigen wir direkt ins Lernziel ein.\n\n**Einstieg:** Am Teich springt eine Feldheuschrecke vom Ufer ab. Unter ihr schwimmt ein Gelbrandkäfer, über ihr schwebt eine Libelle. Alle drei bewegen sich aktiv, aber in ganz verschiedenen Umgebungen.\n\n**Meine Frage an dich:** Was drückt jedes der drei Tiere bei seiner Bewegung weg, und woran erkennst du, dass der Körperbau dazu passt? Schreib einfach auf, was dir dazu einfällt. Wenn du unsicher bist, erkläre ich es dir gern Schritt für Schritt."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 37,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "fa59721d-fdee-50dd-b0de-0082abd33741",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 4,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "6ff8baef-ba6f-51ca-adb7-b9f785cf5b35"
+       ],
+       "offered": 13
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "fa59721d-fdee-50dd-b0de-0082abd33741",
+      "expectedStateVersion": 37
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fa59721d-fdee-50dd-b0de-0082abd33741",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9
+   }
+  },
+  {
+   "index": 47,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich würde gleich ins Lernziel einsteigen. Die Heuschrecke drückt sich mit ihren kräftigen, langen Hinterbeinen vom Boden ab, der Gelbrandkäfer drückt mit seinen abgeflachten Hinterbeinen, die wie Ruder aussehen, das Wasser nach hinten weg, und die Libelle drückt mit ihren großen Flügeln die Luft nach unten. Die Körperform passt also jeweils zum Untergrund: Sprungbeine für festen Boden, Ruderbeine für Wasser und Flügel für Luft.",
+   "coach": [
+    "Das ist eine gute Grundlage. Du hast jedem Tier den passenden Untergrund und das passende Bauteil zugeordnet. Es fehlen noch zwei Dinge, die zu diesem Ziel gehören. Ich gebe dir dazu zwei Aufgaben.\n\n**Aufgabe 1 (Übertragung):** Eine Klasse baut Insektenbeine nach. Modell P hat lange Borsten, die wie ein Fächer seitlich vom Fuß abstehen. Modell Q hat einen Fuß, der sich wie eine Zange schließen lässt. Beide Modelle tragen dasselbe Gewicht. Die Beobachtungen sind erfunden:\n\n| Fuß | lockerer Sand | dünner, runder Halm |\n| --- | --- | --- |\n| P | sinkt kaum ein | rutscht ab |\n| Q | sinkt tief ein | hält beim Zuziehen |\n\na) Vergleiche, wie die beiden Füße einem Insekt beim Laufen auf Sand und beim Klettern an Halmen helfen könnten.\nb) Was erwartest du auf Sand, wenn die Borsten von P eng am Fuß anliegen? Begründe das.\nc) Wie prüfst du am Modell, ob es auf die Stellung der Borsten ankommt?\n\n**Aufgabe 2 (Anpassung über Generationen):** Manche Gelbrandkäfer erben dichtere Schwimmhaare. Ein anderer Käfer verliert beim Rudern ein Haar. Erkläre, wie sich bei diesen beiden Fällen das Merkmal „dichte Schwimmhaare\" in der Population entwickelt.\n\nDu kannst beide Aufgaben in einer Antwort bearbeiten."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fa59721d-fdee-50dd-b0de-0082abd33741",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.4,
+    "learner": 5.9
+   }
+  },
+  {
+   "index": 48,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Aufgabe 1**\n\na) Modell P hat einen Fuß mit Borsten, die wie ein Fächer abstehen. Dadurch verteilt sich das Gewicht auf eine größere Fläche, und der Fuß sinkt auf lockerem Sand kaum ein. Auf einem dünnen Halm rutscht P aber ab, weil er nichts umgreifen kann. Modell Q sinkt im Sand tief ein, weil die Auflagefläche klein ist. Dafür kann Q sich am Halm festklammern, weil sich der Fuß wie eine Zange schließt. P hilft also beim Laufen auf Sand, Q beim Klettern an Halmen.\n\nb) Wenn die Borsten eng am Fuß anliegen, ist die Auflagefläche kleiner. Dasselbe Gewicht verteilt sich dann auf weniger Fläche. Ich erwarte, dass P dann tiefer einsinkt, ähnlich wie Q.\n\nc) Ich baue Modell P mehrmals mit gleichem Fuß und gleichem Gewicht und verändere nur die Stellung der Borsten, also einmal abgespreizt und einmal angelegt. Alles andere bleibt gleich: derselbe Sand, dieselbe Menge, dieselbe Höhe, aus der das Modell aufgesetzt wird. Dann messe ich jedes Mal, wie tief es einsinkt, und wiederhole das mehrmals. Wenn das Modell mit abgespreizten Borsten immer weniger tief einsinkt, kommt es auf die Stellung an.\n\n**Aufgabe 2**\n\nFall 1: Erbliche dichtere Schwimmhaare sind ein Merkmal, das in den Genen liegt und an die Nachkommen weitergegeben wird. Wenn Käfer mit dichteren Haaren besser schwimmen, entkommen sie Feinden leichter und finden besser Nahrung. Sie überleben deshalb eher und bekommen mehr Nachkommen. Diese erben das Merkmal ebenfalls. Über viele Generationen wird der Anteil der Käfer mit dichten Schwimmhaaren in der Population größer.\n\nFall 2: Ein Käfer, der beim Rudern ein Haar verliert, hat sich nur im Laufe seines Lebens verändert. Das ist keine Veränderung der Gene in den Keimzellen und wird nicht vererbt. Seine Nachkommen haben wieder normale Haare. Auf die Population hat dieser Fall also keinen Einfluss.",
+   "coach": [
+    "Das Lernziel „Aktive Bewegung von Insekten als Lebensraumanpassung vergleichen“ ist gemeistert und gespeichert.\n\n**Was du gezeigt hast:**\n- Du hast für jedes Tier den passenden Untergrund und das passende Bauteil genannt. Die Heuschrecke stößt sich mit Sprungbeinen vom festen Boden ab. Der Käfer rudert mit flachen Beinen im Wasser. Die Libelle drückt mit den Flügeln Luft nach unten.\n- Du hast die große Fläche im Sand mit dem Zangengriff am Halm verglichen. Außerdem hast du richtig geschlossen, dass angelegte Borsten die Auflagefläche verkleinern und das Einsinken vergrößern.\n- Dein Versuchsplan war sauber: Du hast nur die Borstenstellung verändert, alles andere gleich gehalten und mehrfach gemessen.\n- Du hast die Anpassung über Generationen richtig erklärt. Erbliche Merkmale können durch mehr Nachkommen häufiger werden. Ein verlorenes Haar wird nicht vererbt.\n\nDie 4 fälligen Lernkarten dieser Einheit stehen noch an. Danach schlage ich als Nächstes „Stofftransport und Stoffaustausch bei Insekten vergleichen“ vor.\n\nMöchtest du mit den Karten oder direkt mit dem nächsten Thema weitermachen? Oder hast du vorher noch Fragen zu diesem Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "fa59721d-fdee-50dd-b0de-0082abd33741",
+      "expectedStateVersion": 37
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "fa59721d-fdee-50dd-b0de-0082abd33741",
+      "savedMastery": 1,
+      "stateVersion": 38,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 4,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "6ff8baef-ba6f-51ca-adb7-b9f785cf5b35"
+       ],
+       "offered": 13
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8,
+    "learner": 7.2
+   }
+  },
+  {
+   "index": 49,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Stofftransport und Stoffaustausch bei Insekten vergleichen\n\n**Einstieg:** Eine Libelle jagt über dem Teich, ein Fisch schwimmt darunter. Bei beiden arbeiten die Muskeln ausdauernd. Die Libelle hat aber weder Knochen noch Lungen oder Kiemen.\n\n**Meine Frage an dich:** Wie kommt der Sauerstoff bei der Libelle zu den Flugmuskeln, und wie bei einem Fisch? Was ist dabei ähnlich, und was ist anders? Schreib auf, was du schon weißt. Wenn dir etwas fehlt, erkläre ich es dir gern."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "6ff8baef-ba6f-51ca-adb7-b9f785cf5b35",
+      "expectedStateVersion": 38
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 39
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 39,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6ff8baef-ba6f-51ca-adb7-b9f785cf5b35",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 4,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "64569988-1fbe-5a0b-a685-3a7da99d0229"
+       ],
+       "offered": 12
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "6ff8baef-ba6f-51ca-adb7-b9f785cf5b35",
+      "expectedStateVersion": 39
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6ff8baef-ba6f-51ca-adb7-b9f785cf5b35",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 50,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Beim Fisch strömt Wasser über die Kiemen, dort geht der Sauerstoff ins Blut über, und das Blut bringt ihn in einem Kreislauf zu den Muskeln. Bei der Libelle weiß ich, dass Insekten kleine Öffnungen am Körper haben, die Tracheen heißen, und dass die Luft darüber in den Körper kommt. Ich vermute, dass die Tracheen sich verzweigen und die Luft direkt zu den Muskeln bringen, ohne dass das Blut den Sauerstoff transportiert. Ähnlich ist, dass bei beiden der Sauerstoff aus der Umgebung aufgenommen wird, anders ist der Weg zu den Muskeln. Ganz sicher bin ich aber nicht, wie die Luft in den Tracheen bewegt wird.",
+   "coach": [
+    "Das ist ein guter Anfang, und deine Vermutung stimmt. Eine Kleinigkeit zur Begriffsklärung: Die Öffnungen an den Körperseiten heißen Stigmen. Die **Tracheen** sind die Röhren dahinter, die sich immer feiner verzweigen. Sie enden direkt neben den Muskelzellen. Der Sauerstoff geht durch die dünne Wand auf kurzem Weg in die Zellen, und das Kohlenstoffdioxid nimmt den umgekehrten Weg. Zu deiner offenen Frage: Wie die Luft in den Röhren bewegt wird, brauchen wir für dieses Ziel nicht. Wichtig ist hier der kurze Weg am Ende der Verzweigungen.\n\nDein Bild ist noch nicht vollständig, denn die Libelle hat durchaus einen Kreislauf. Dazu die nächste Aufgabe:\n\n**Aufgabe:** In einem Lernspiel versorgst du die Flugmuskeln einer Hummel (Insekt) und einer Fledermaus (Säugetier). Du hast Karten für Sauerstoff aus der Luft und für Nährstoffe aus dem Darm.\n\na) Bei welchem Tier dürfen beide Karten im selben Blutgefäß zum Muskel reisen? Beschreibe für beide Tiere die Wege bis zu den Muskelzellen.\nb) Für die Rückreise gibt es eine Karte für Kohlenstoffdioxid aus dem Muskel. Wie gelangt es bei jedem der beiden Tiere bis in die Außenluft?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6ff8baef-ba6f-51ca-adb7-b9f785cf5b35",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.6,
+    "learner": 2.9
+   }
+  },
+  {
+   "index": 51,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Bei der Fledermaus dürfen beide Karten im selben Blutgefäß reisen. Der Sauerstoff geht in der Lunge ins Blut, die Nährstoffe gehen im Darm ins Blut. Das Herz pumpt das Blut in Arterien und Kapillaren bis zu den Muskelzellen, dort geben die Gefäße beides ab. Beides reist also im Blut.\n\nBei der Hummel reisen sie getrennt. Der Sauerstoff kommt durch die Stigmen in die Tracheen und wird in den immer feineren Verzweigungen direkt bis neben die Muskelzellen geleitet. Er geht durch die dünne Wand in die Zellen. Die Nährstoffe gehen im Darm in die Körperflüssigkeit (Hämolymphe), die von einem Rückengefäß bewegt wird und die Muskeln umspült. Sie kommen dort also über den Kreislauf an, der Sauerstoff aber über die Tracheen.\n\n**b)** Bei der Fledermaus geht das Kohlenstoffdioxid aus der Muskelzelle ins Blut, wird zum Herzen und weiter zur Lunge transportiert, dort geht es in die Lungenbläschen über und wird beim Ausatmen in die Außenluft abgegeben.\n\nBei der Hummel geht es aus der Muskelzelle durch die dünne Wand in die Tracheenenden. Es wandert durch die Tracheen zu den Stigmen und gelangt von dort in die Außenluft. Das Blut ist dafür nicht nötig.\n\nIst das so richtig, dass die Hummel einen Kreislauf hat, der aber den Sauerstoff nicht transportiert?",
+   "coach": [
+    "Ja, das stimmt genau. Die Hummel hat einen offenen Kreislauf. Ihr Rückengefäß pumpt die Hämolymphe, die frei um die Organe strömt und die Nährstoffe aus dem Darm verteilt. Den Sauerstoff transportiert sie nicht. Der kommt über die Tracheen.\n\nDas Lernziel „Stofftransport und Stoffaustausch bei Insekten vergleichen“ ist gemeistert und gespeichert.\n\n**Was du gezeigt hast:**\n- Bei der Fledermaus reisen Sauerstoff und Nährstoffe gemeinsam im Blut zum Muskel.\n- Bei der Hummel hast du die Wege richtig zugeordnet. Der Sauerstoff kommt über Stigmen und Tracheen, die Nährstoffe über die Hämolymphe.\n- Du hast die Rückwege des Kohlenstoffdioxids verglichen. Bei der Fledermaus geht es über Blut und Lunge, bei der Hummel über die Tracheen und Stigmen.\n- Der Fisch mit Kiemen und geschlossenem Kreislauf war deine Vergleichsbasis.\n\nDie 4 fälligen Lernkarten dieser Einheit stehen noch an. Als Nächstes schlägt das System die Prüfung „Unter der Wiese und am Baumstamm“ vor.\n\nMöchtest du mit den Karten oder mit dem nächsten Schritt weitermachen? Oder bleibst du noch für Fragen zu diesem Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "6ff8baef-ba6f-51ca-adb7-b9f785cf5b35",
+      "expectedStateVersion": 39
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "6ff8baef-ba6f-51ca-adb7-b9f785cf5b35",
+      "savedMastery": 1,
+      "stateVersion": 40,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 4,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "80cf8056-3285-5384-a79e-f23eac6dbb41"
+       ],
+       "offered": 13
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.5,
+    "learner": 5.8
+   }
+  },
+  {
+   "index": 52,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel ist die Prüfung **Unter der Wiese und am Baumstamm**. Die Prüfung läuft wie eine Klassenarbeit. Du bearbeitest alles allein und gibst einmal ab. Vorher kann ich nichts prüfen, bestätigen oder Hinweise geben. Du kannst höchstens **12 Punkte** erreichen.\n\n---\n\nEine Maulwurfsgrille ist ein Insekt. Wie der Maulwurf, ein Säugetier, gräbt sie Gänge in der Erde. Beide drücken mit breiten Vorderbeinen Erde zur Seite.\n\n**A · Beine im Einsatz**\n\nFür eine Ausstellung baut eine Klasse bewegliche Modelle der Grabbeine. Eine Schnur ersetzt jeweils einen Muskel. Vergleiche, wo die Schnur bei beiden Modellen am festen Teil des Beins ansetzen muss, damit ihr Zug den breiten Teil am Gelenk dreht. Erkläre auch, warum die Schnur seitlich am Drehpunkt des Gelenks vorbeilaufen muss. Der Drehpunkt ist der Punkt, um den sich der bewegliche Teil dreht.\n\nZur Ausstellung gehört auch der Fuß eines erfundenen Kletterinsekts. Eine Kappe verdeckt den Fuß. Unter ihr steckt entweder ein Haftpolster, das das Modell an einer glatten, ebenen Fläche halten kann, oder eine gebogene Spitze. Die Kappe berührt das Brett nicht. Die Klasse drückt den Fuß immer gleich fest an dasselbe senkrechte Brett und lässt ihn dann los. Für den letzten Test setzt sie das herausgeschnittene Stück genau wieder ein. Hier sind erfundene Ergebnisse.\n\n| Oberfläche | Hält der Fuß das Modell? |\n| --- | --- |\n| glatt | nein |\n| glatt mit einer schmalen Kerbe | ja, wenn der Fuß am Rand der Kerbe sitzt |\n| wieder glatt, Kerbe bündig gefüllt | nein |\n\nWas steckt wohl unter der Kappe? Vergleiche anhand der Ergebnisse, wie dieser Fuß beim Klettern an rissiger Rinde und das breite Bein der Maulwurfsgrille beim Graben in lockerer Erde helfen. Erkläre auch, wozu der letzte Test gut ist.\n\nFür jedes Grabbein gibt es auch ein Modell zur Versorgung des Muskels. In beiden Modellen stoppt ein Schalter nur den Strom der Körperflüssigkeit zum Bein. Die Luftwege bleiben in beiden Modellen offen und werden weiter mit frischer Luft versorgt. Vergleiche den Weg des Sauerstoffs von der Luft bis ins Muskelgewebe vor und nach dem Stopp. Sag dabei, wo der Sauerstoff aus der Luft übertritt. Was ändert sich bei der Lieferung neuer Nährstoffe aus dem Darm?\n\n**B · Wiese und Waldrand**\n\nIn einer erfundenen Gruppe von Maulwurfsgrillen ist die Breite der Vorderbeine erblich. Auf der Wiese haben Tiere mit breiteren Beinen im Schnitt mehr Nachwuchs. Am Waldrand haben Tiere mit schmalen und breiten Beinen im Schnitt gleich viel Nachwuchs.\n\nFür ein Schild schlägt jemand vor: „Auf der Wiese könnte der Anteil der Grillen mit breiten Beinen steigen. Am Waldrand muss er genauso steigen, weil jede Grille durch Übung breitere Beine bekommt und sie vererbt.“ Prüfe beide Vorhersagen. Begründe mit den Angaben, was über viele Generationen zu erwarten ist.\n\n---\n\nSchick mir deine Antworten zu allen Teilen gesammelt als eine Abgabe. Wenn du nur einen Teil schickst, bestätige ich nur den Eingang und frage, ob noch mehr kommt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "80cf8056-3285-5384-a79e-f23eac6dbb41",
+      "expectedStateVersion": 40
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 41
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 41,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "80cf8056-3285-5384-a79e-f23eac6dbb41",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "64569988-1fbe-5a0b-a685-3a7da99d0229"
+       ],
+       "offered": 12
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "80cf8056-3285-5384-a79e-f23eac6dbb41",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.8,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 53,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Beine im Einsatz**\n\n**Schnur am Modell:** Bei beiden Modellen setzt die Schnur am festen Teil des Beins an. Von dort läuft sie über das Gelenk hinweg und ist am beweglichen, breiten Teil befestigt. Zieht die Schnur, dreht sich der breite Teil um das Gelenk. Beim Maulwurf sitzt der Muskel außen am Knochen, also am Innenskelett. Bei der Maulwurfsgrille sitzt er innen an der Wand des harten Außenskeletts. Das Prinzip ist gleich.\n\n**Warum seitlich am Drehpunkt vorbei:** Läuft die Schnur genau durch den Drehpunkt, hat der Zug keinen Abstand zur Drehachse und kann nicht drehen. Er würde das Teil nur ins Gelenk drücken. Läuft die Schnur seitlich vorbei, wirkt der Zug mit einem Abstand zum Drehpunkt, wie bei einem Hebel. Dann dreht sich der bewegliche Teil.\n\n**Kletterfuß:**\n- Auf glattem Brett hält der Fuß nicht. Ein Haftpolster müsste aber gerade an glatten, ebenen Flächen halten. Also steckt unter der Kappe die gebogene Spitze, eine Kralle.\n- Mit Kerbe hält der Fuß, wenn er am Rand sitzt. Die Spitze hakt sich an der Kante ein.\n- Rissige Rinde hat viele kleine Kerben und Kanten. Darin kann sich die Kralle verhaken und das Insekt hält sich fest.\n- Das breite Bein der Maulwurfsgrille hat eine andere Aufgabe. Wie eine Schaufel schiebt es mit großer Fläche viel lockere Erde zur Seite. Zum Festhalten ist es nicht gedacht.\n- **Zweck des letzten Tests:** Er ist eine Kontrolle. Das Stück wird wieder bündig eingesetzt und das Brett ist wieder glatt. Hält der Fuß dann nicht mehr, lag der Halt wirklich an der Kerbe. Das Herausschneiden und Einsetzen des Stücks hat also nichts bewirkt.\n\n**Versorgung des Muskels:**\n- **Insekt vor dem Stopp:** Luft → Stigmen → Tracheen → feine Verzweigungen. Der Sauerstoff tritt am Ende der Tracheen durch die dünne Wand direkt in die Muskelzellen über.\n- **Insekt nach dem Stopp:** Der Sauerstoffweg bleibt gleich, weil die Luftwege offen sind. Der Sauerstoff kommt weiter an. Neue Nährstoffe aus dem Darm kommen aber nicht mehr an, denn sie reisen in der Hämolymphe, und deren Strom ist gestoppt.\n- **Maulwurf vor dem Stopp:** Luft → Lunge → Lungenbläschen. Dort tritt der Sauerstoff ins Blut über. Dann geht es über Herz, Arterien und Kapillaren zu den Muskelzellen, wo er abgegeben wird.\n- **Maulwurf nach dem Stopp:** Der Sauerstoff geht in der Lunge weiter ins Blut. Der Blutstrom zum Bein ist aber gestoppt, deshalb kommt er nicht mehr im Muskel an. Auch neue Nährstoffe kommen nicht an. Dem Muskel fehlen also beide Stoffe.\n- **Unterschied:** Beim Insekt fällt nur die Nährstofflieferung aus. Beim Maulwurf fallen Sauerstoff und Nährstoffe aus, weil beides im Blut transportiert wird.\n\n**B · Wiese und Waldrand**\n\n**Vorhersage 1 (Wiese):** Das ist plausibel. Die Beinbreite ist erblich, und breitbeinige Tiere haben im Schnitt mehr Nachwuchs. Sie geben das Merkmal an mehr Nachkommen weiter. Über viele Generationen kann der Anteil der Grillen mit breiten Beinen steigen.\n\n**Vorhersage 2 (Waldrand):** Das ist falsch. Am Waldrand haben schmale und breite Tiere gleich viel Nachwuchs. Breite Beine bringen dort keinen Vorteil. Deshalb ist kein gerichteter Anstieg zu erwarten. Der Anteil bleibt etwa gleich und schwankt höchstens zufällig.\n\nDie Begründung des Schilds stimmt auch nicht. Breitere Beine durch Übung sind eine Veränderung im Leben eines Tieres und liegen nicht in den Keimzellen. Sie werden nicht vererbt. Vererbt wird nur die erbliche Breite, und die hilft nur dort, wo sie zu mehr Nachwuchs führt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung **bestanden: 12 von 12 Punkten**. Sie ist als gemeistert gespeichert.\n\n**Bewertung der einzelnen Teile**\n\n- **A1, Zug am Bein (3 von 3):** Du hast die Schnur richtig verglichen. Sie liegt bei der Grille innen am Außenskelett und beim Maulwurf außen am Knochen, und sie zieht jeweils am beweglichen Teil hinter dem Gelenk. Du hast auch erklärt, dass der seitliche Abstand zum Drehpunkt die Drehung erst möglich macht. Ein Zug direkt durch den Drehpunkt drückt nur ins Gelenk.\n- **A2, Kletterfuß (3 von 3):** Du hast aus den Ergebnissen auf die gebogene Spitze geschlossen. Das Haftpolster hätte schon auf glattem Brett gehalten. Die Spitze hakt an Kanten ein, wie sie rissige Rinde hat. Das breite Bein schiebt dagegen mit großer Fläche Erde weg. Den letzten Test hast du als Kontrolle erkannt: Der Halt kommt von der Kante, nicht vom herausgeschnittenen und wieder eingesetzten Stück.\n- **A3, Sauerstoffweg (3 von 3):** Beim Maulwurf geht der Sauerstoff in der Lunge ins Blut über, und der Blutstopp unterbricht die Lieferung. Bei der Grille tritt er direkt aus den Tracheen in die Muskelzellen über, und dieser Weg bleibt offen. Bei beiden fehlt nach dem Stopp der Nährstoffnachschub. Deine Zusammenfassung war richtig: Beim Insekt fällt nur die Nährstofflieferung aus, beim Maulwurf fallen beide aus.\n- **B, Wiese und Waldrand (3 von 3):** Du hast die Vorhersage für die Wiese bestätigt. Dort ist die Beinbreite erblich und bringt mehr Nachwuchs. Für den Waldrand hast du sie zurückgewiesen, weil der Vorteil dort fehlt. Außerdem hast du den vererbten Übungseffekt als Denkfehler erkannt.\n\nDeine Antworten stimmen mit der Musterlösung überein. Du hast die Fehlerquellen sauber vermieden: keine Knochen bei der Grille, keine Hämolymphe als Sauerstoffweg und keinen vererbten Übungseffekt.\n\nVor dem nächsten Thema stehen noch 4 fällige Lernkarten an. Danach schlägt das System „Mundwerkzeuge von Insekten als Nahrungsanpassung vergleichen“ vor.\n\nMöchtest du mit den Karten oder direkt mit dem nächsten Thema weitermachen? Oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "80cf8056-3285-5384-a79e-f23eac6dbb41"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "80cf8056-3285-5384-a79e-f23eac6dbb41",
+      "expectedStateVersion": 41,
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "80cf8056-3285-5384-a79e-f23eac6dbb41",
+      "savedMastery": 1,
+      "stateVersion": 42,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 4,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "64569988-1fbe-5a0b-a685-3a7da99d0229"
+       ],
+       "offered": 12
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 18.8,
+    "learner": 22.7
+   }
+  },
+  {
+   "index": 54,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Mundwerkzeuge von Insekten als Nahrungsanpassung vergleichen\n\n**Einstieg:** Auf einem Kohlblatt sitzt ein weißer Schmetterling, und am Blattrand fehlen Stücke. Hat der Falter sie abgebissen?\n\n**Meine Frage an dich:** Was meinst du, und woran machst du das fest? Überlege auch, wie sich die Mundwerkzeuge einer Heuschrecke, eines Schmetterlings und einer Stechmücke unterscheiden. Schreib auf, was du schon weißt. Wenn dir etwas fehlt, erkläre ich es dir gern."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "64569988-1fbe-5a0b-a685-3a7da99d0229",
+      "expectedStateVersion": 42
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 43
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 43,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "64569988-1fbe-5a0b-a685-3a7da99d0229",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 4,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "47391e58-6937-5a47-bef0-19c6fcd27b4b"
+       ],
+       "offered": 11
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "64569988-1fbe-5a0b-a685-3a7da99d0229",
+      "expectedStateVersion": 43
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "64569988-1fbe-5a0b-a685-3a7da99d0229",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11.4,
+    "learner": 1.8
+   }
+  }
+ ]
+}

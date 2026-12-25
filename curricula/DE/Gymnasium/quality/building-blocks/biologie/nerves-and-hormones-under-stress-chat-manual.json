@@ -1,0 +1,966 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "7184f324-b25a-5d43-a635-cd51f96024ce",
+ "label": "nerves-and-hormones-under-stress",
+ "title": "Nerven und Hormone bei Stress",
+ "taskId": "3a01a5a4-03c8-5e6a-84f2-cdd2ba2e6ffe",
+ "contentSha256": "sha256:4ada81bc815b7e788bc9d4576d335a9e0178a984b7288317fe8c9456267a3644",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "connector: turn 46: the coach mistyped the name of render_skillpilot_goal_visualization; the host refused the call, and the coach repeated it correctly in the same turn"
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendBuild": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:5295340fc4e67e19fc5dc7e3a36c2e6465a7f1a70703064908f92bc56e5da113"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q2-lk",
+  "focus": "the selected building blocks",
+  "blocks": 9,
+  "sequence": [
+   "mating-and-competition-in-primates",
+   "the-african-origins-of-our-species",
+   "tools-language-and-dispersal",
+   "how-sensory-cells-convert-stimuli",
+   "nerves-and-hormones-under-stress",
+   "how-excitation-and-inhibition-interact",
+   "how-learning-changes-connections",
+   "recording-and-imaging-neural-activity",
+   "when-signals-in-the-brain-change"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 96,
+  "conversations": 18,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/biologie-q2-lk/manual/walk-manual-transcript-96.json",
+   "finalSha256": "sha256:cad2c3d4789c1300c7f79867c47b0015b78f46280e4644bc70b19045befe86b3",
+   "sha256": "sha256:33bd15e680139936be19c62a117e0fac0ba0d9eac7dab30d8805621a8fc6ce17",
+   "bytes": 406916,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 39,
+  "restoredOpenings": [
+   "2d451684-6e53-565e-a987-f362da919d2c"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 42,
+   "firstGoalId": "19758e09-1bc4-5ee4-bf52-89b3bc28e947",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 41
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "19758e09-1bc4-5ee4-bf52-89b3bc28e947",
+     "completed": true,
+     "turn": 43,
+     "conversation": 9,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "c05e217f-33fc-5a11-ba75-1397fad3ae0a",
+     "completed": true,
+     "turn": 47,
+     "conversation": 10,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 45,
+   "conversation": 9,
+   "stoppedAtGoalId": "c05e217f-33fc-5a11-ba75-1397fad3ae0a",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 10,
+   "turn": 46,
+   "newLearningSession": true,
+   "resumedAtGoalId": "c05e217f-33fc-5a11-ba75-1397fad3ae0a",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "3a01a5a4-03c8-5e6a-84f2-cdd2ba2e6ffe",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:7bec87bb3827a9d69a2c841ef6fe2aed3bc1fc29963df0260b742904274ca11c",
+    "rubricRevision": "sha256:fe523d72d685d080abe169ad7fcf3ef13934dc9e3b939cd1e693d185f3ce0fb8",
+    "fingerprint": "sha256:a0f66f3d2446e9ddd6e79b47ac52a6c9256699a27e4b3a3cfc5b35f6ce6462ee",
+    "passedAt": "2026-12-25T08:37:29.059129Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 48,
+   "taskCoverage": 1,
+   "handedInTurn": 49,
+   "evaluatedInTurn": 49,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 49,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 49,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:7bec87bb3827a9d69a2c841ef6fe2aed3bc1fc29963df0260b742904274ca11c",
+    "rubricRevision": "sha256:fe523d72d685d080abe169ad7fcf3ef13934dc9e3b939cd1e693d185f3ce0fb8",
+    "fingerprint": "sha256:a0f66f3d2446e9ddd6e79b47ac52a6c9256699a27e4b3a3cfc5b35f6ce6462ee",
+    "passedAt": "2026-12-25T08:37:29.059129Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "e1117126-4e78-5a37-a645-2debc167219b",
+   "toTitle": "Synaptische Integration analysieren",
+   "to": {
+    "block": "how-excitation-and-inhibition-interact",
+    "unitId": "97d3527d-c6be-5dd5-951d-e13b5086c918"
+   },
+   "turn": 50,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 41,
+   "goalId": "19758e09-1bc4-5ee4-bf52-89b3bc28e947",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 44,
+   "goalId": "c05e217f-33fc-5a11-ba75-1397fad3ae0a",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 48,
+   "goalId": "3a01a5a4-03c8-5e6a-84f2-cdd2ba2e6ffe",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 50,
+   "goalId": "e1117126-4e78-5a37-a645-2debc167219b",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 6,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 9,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T08:35:22.833Z",
+   "endedAt": "2026-12-25T08:36:15.700Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 10,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T08:36:16.562Z",
+   "endedAt": "2026-12-25T08:37:53.351Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "19758e09-1bc4-5ee4-bf52-89b3bc28e947": "Hormonelle Steuerung verknüpfen",
+  "c05e217f-33fc-5a11-ba75-1397fad3ae0a": "Hormonregulation und Stressfolgen erklären",
+  "3a01a5a4-03c8-5e6a-84f2-cdd2ba2e6ffe": "Wenn das Geräusch wiederkehrt",
+  "e1117126-4e78-5a37-a645-2debc167219b": "Synaptische Integration analysieren",
+  "347110a1-1d2e-5195-8acc-64e7e3893ce5": "Zelluläre Lernprozesse"
+ },
+ "cost": {
+  "coachUsd": 0.8871,
+  "learnerUsd": 0.1686,
+  "totalUsd": 1.0557
+ },
+ "startedAt": "2026-12-25T08:35:22.833Z",
+ "finishedAt": "2026-12-25T08:37:53.351Z",
+ "transcript": [
+  {
+   "index": 41,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Hormonelle Steuerung verknüpfen\n\nEin Ball rollt vor ein Fahrrad. Die Fahrerin bremst, und der Ball ist schon wieder weg. Ihr Herz klopft aber noch immer schnell. Warum reagiert der Körper noch auf den Schreck, obwohl die Gefahr längst vorbei ist?\n\nHast du dazu schon eine Idee? Schreib sie gern auf, auch wenn sie noch lückenhaft ist. Wenn du lieber zuerst eine Erklärung möchtest, sag Bescheid. Dann gehe ich das Beispiel mit dir durch.\n\nWenn du direkt mit einer Aufgabe starten möchtest, nimm diese:\n\n**Wie spart die Niere Wasser?**\n\nNach einem langen Lauf hat eine Läuferin durch Schwitzen viel Wasser verloren. Im flüssigen Teil ihres Blutes sind nun pro Liter mehr Teilchen gelöst. Im Gehirn gibt es Zellen, die auf diese Änderung ansprechen. Sie regen Nervenzellen an, deren Fortsätze an Blutgefäßen einer Drüse unter dem Gehirn enden. Treffen dort elektrische Impulse ein, geben die Nervenenden das Hormon ADH ins Blut ab.\n\nWenn ADH an passende Rezeptoren bestimmter Nierenzellen bindet, bauen diese mehr Wasserkanäle in die Zellmembran auf der Seite zum entstehenden Urin ein. So kann mehr Wasser durch diese Zellen ins Blut zurückgelangen.\n\n1. Erkläre den Weg vom Wasserverlust bis zur Änderung der Urinmenge. Wo wechselt die Art der Signalübertragung?\n2. In einem Modell erreicht das Blut mit ADH beide Nieren. Die zweite hat keine Nervenverbindung, und ihre Zellen tragen dieselben ADH-Rezeptoren wie die der ersten. Vergleiche die Wirkung von ADH auf beide Nieren.\n3. Vergleiche nun mit einem Verlauf ohne zusätzliche Wasserrückgewinnung. Wie unterscheiden sich der Reiz im Gehirn und der Antrieb zur weiteren ADH-Abgabe bei gleicher Menge gelöster Teilchen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "19758e09-1bc4-5ee4-bf52-89b3bc28e947",
+      "expectedStateVersion": 33,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 34
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 34,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "19758e09-1bc4-5ee4-bf52-89b3bc28e947",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e1117126-4e78-5a37-a645-2debc167219b"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "19758e09-1bc4-5ee4-bf52-89b3bc28e947",
+      "expectedStateVersion": 34,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "19758e09-1bc4-5ee4-bf52-89b3bc28e947",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.3,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 42,
+   "conversation": 9,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Hormonelle Steuerung verknüpfen\n\nEin Ball rollt vor ein Fahrrad, die Fahrerin bremst, und der Ball ist längst weg. Ihr Herz schlägt aber noch immer schnell. Warum reagiert der Körper noch auf den Schreck, obwohl die Gefahr vorbei ist?\n\nZwei Wege führen zum Herzen:\n- **Direkter Weg:** Der Sympathikus setzt an den Nervenenden am Herzen einen Botenstoff frei. Dadurch arbeiten die Taktgeberzellen schneller.\n- **Weg über das Blut:** Nervenimpulse erreichen das Nebennierenmark. Dort setzt der Botenstoff der Nervenenden die Freisetzung von Adrenalin ins Blut in Gang. Das Blut verteilt das Hormon im Körper. Es wirkt aber nur dort direkt, wo die Zellen den passenden Rezeptor tragen. Das sind die Zielzellen, zum Beispiel die Taktgeberzellen des Herzens.\n\nHören die Nervenimpulse auf, fällt der direkte Antrieb schnell weg. Das Adrenalin im Blut muss aber erst aufgenommen und abgebaut werden, und seine Wirkung in den Zielzellen muss abklingen. Das braucht Zeit, deshalb wirkt der Schreck nach.\n\n**Deine Aufgabe (ein Regelkreis mit Nerven und Hormon):**\nNach einem langen Lauf hat eine Läuferin viel Wasser verloren. Im Blutplasma sind pro Liter mehr Teilchen gelöst. Zellen im Gehirn reagieren auf diese Änderung. Sie regen Nervenzellen an, deren Fortsätze an Blutgefäßen einer Drüse unter dem Gehirn enden. Treffen dort elektrische Impulse ein, geben die Nervenenden das Hormon ADH ins Blut ab. Bindet ADH an passende Rezeptoren bestimmter Nierenzellen, bauen diese mehr Wasserkanäle in die Membran zur Urinseite ein. So gelangt mehr Wasser zurück ins Blut.\n\n1. Erkläre den Weg vom Wasserverlust bis zur Änderung der Urinmenge. Wo wechselt die Art der Signalübertragung?\n2. In einem Modell erreicht das Blut mit ADH beide Nieren. Die zweite hat keine Nervenverbindung, ihre Zellen tragen aber dieselben ADH-Rezeptoren. Vergleiche die Wirkung von ADH auf beide Nieren.\n3. Vergleiche nun mit einem Verlauf ohne zusätzliche Wasserrückgewinnung. Wie unterscheiden sich der Reiz im Gehirn und der Antrieb zur weiteren ADH-Abgabe bei gleicher Menge gelöster Teilchen?\n\nSchreib mir gern deine eigenen Gedanken dazu. Wenn du bei einem Teil unsicher bist, sag Bescheid, dann erkläre ich ihn dir."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 34,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "19758e09-1bc4-5ee4-bf52-89b3bc28e947",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e1117126-4e78-5a37-a645-2debc167219b"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "19758e09-1bc4-5ee4-bf52-89b3bc28e947",
+      "expectedStateVersion": 34,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "19758e09-1bc4-5ee4-bf52-89b3bc28e947",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.1
+   }
+  },
+  {
+   "index": 43,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Weg vom Wasserverlust bis zur Urinmenge**\nWasserverlust → Blutplasma ist konzentrierter (mehr gelöste Teilchen pro Liter) → Zellen im Gehirn registrieren das als Reiz → sie regen Nervenzellen an, die elektrische Impulse bis zu den Nervenenden an den Blutgefäßen der Drüse unter dem Gehirn leiten → dort geben die Nervenenden ADH ins Blut ab → das Blut transportiert ADH zu den Nieren → ADH bindet an Rezeptoren der Nierenzellen → diese bauen mehr Wasserkanäle in die Membran zur Urinseite ein → mehr Wasser geht zurück ins Blut → die Urinmenge sinkt, der Urin wird konzentrierter.\nDie Signalübertragung wechselt an den Nervenenden in der Drüse: Bis dahin elektrisch (Nervenimpulse), danach chemisch über das Hormon ADH im Blut.\n\n**2. Vergleich der beiden Nieren**\nADH wirkt auf beide Nieren gleich. Die zweite Niere hat keine Nervenverbindung, aber das ist egal, weil das Hormon über das Blut kommt und nicht über Nerven. Entscheidend sind die passenden Rezeptoren, und die sind bei beiden da. Also bauen auch ihre Zellen mehr Wasserkanäle ein, und es wird mehr Wasser zurückgewonnen. Die Nerven brauchen die Nieren dafür nicht.\n\n**3. Vergleich mit einem Verlauf ohne zusätzliche Wasserrückgewinnung**\nBei gleicher Menge gelöster Teilchen ist der Reiz im Gehirn zunächst gleich. Ohne zusätzliche Wasserrückgewinnung bleibt das Plasma aber konzentriert, weil kein Wasser zurück ins Blut kommt. Der Reiz bleibt also stark, und die Zellen im Gehirn regen die Nervenzellen weiter an, sodass der Antrieb zur ADH-Abgabe bestehen bleibt oder sogar weiter steigt. Mit Wasserrückgewinnung wird das Plasma wieder verdünnt, der Reiz wird schwächer und der Antrieb zur ADH-Abgabe sinkt. Das ist eine negative Rückkopplung: Die Wirkung (Wasser zurück) verringert den Auslöser (hohe Konzentration).\n\nIch bin mir bei Teil 3 nicht ganz sicher, ob ich \"bei gleicher Menge gelöster Teilchen\" richtig verstanden habe. Meinst du, dass beim Verlauf mit Wasserrückgewinnung die Konzentration später sinkt, während sie ohne gleich bleibt?",
+   "coach": [
+    "Du hast das Lernziel „Hormonelle Steuerung verknüpfen“ gemeistert, und ich habe es gespeichert.\n\n- **Teil 1:** Du hast die Kette vollständig erklärt: Plasma konzentrierter, Reiz im Gehirn, elektrische Impulse, ADH-Freisetzung ins Blut, Rezeptoren in der Niere, mehr Wasserkanäle, weniger Urin. Den Wechsel von elektrisch zu chemisch hast du richtig an den Nervenenden in der Drüse gesetzt.\n- **Teil 2:** Dein Argument stimmt. ADH kommt über das Blut, deshalb wirkt es auch auf die Niere ohne Nervenverbindung. Entscheidend sind die passenden Rezeptoren.\n- **Teil 3:** Du hast das Prinzip der negativen Rückkopplung richtig erkannt. Dein Verständnis von „bei gleicher Menge gelöster Teilchen“ passt. Gemeint ist der Vergleich bei gleichem Ausgangsreiz. Ohne Wasserrückgewinnung bleibt das Plasma konzentriert, der Reiz und der Antrieb zur ADH-Abgabe bleiben hoch. Mit Wasserrückgewinnung sinken beide.\n\nAls Nächstes schlägt das System „Hormonregulation und Stressfolgen erklären“ vor. Dabei geht es um die Regulation einer Hormonkonzentration und um chronischen Stress als Eingriff in hormonelle Regelkreise. Passt das für dich, oder möchtest du noch bei diesem Thema bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "19758e09-1bc4-5ee4-bf52-89b3bc28e947",
+      "expectedStateVersion": 34,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "19758e09-1bc4-5ee4-bf52-89b3bc28e947",
+      "savedMastery": 1,
+      "stateVersion": 35,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "c05e217f-33fc-5a11-ba75-1397fad3ae0a"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9,
+    "learner": 7.8
+   }
+  },
+  {
+   "index": 44,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Hormonregulation und Stressfolgen erklären\n\nVor der Premiere probt eine Theatergruppe jeden Abend bis spät in die Nacht. Schon die erste Probe vor Publikum ist für die Hauptdarstellerin aufregend. Zwei Fragen dazu:\n- Was begrenzt die Stressreaktion nach der Probe?\n- Was kann sich ändern, wenn die Anspannung wochenlang anhält?\n\nNeben dem schnellen Weg über Adrenalin gibt es einen langsameren, den du als Kette kennen solltest:\n- Im Hypothalamus lösen Nervensignale die Freisetzung von **CRH** aus.\n- CRH gelangt zur Hypophyse und regt sie an, **ACTH** ins Blut abzugeben.\n- ACTH wirkt auf die Nebennierenrinde, die daraufhin mehr **Cortisol** abgibt. Cortisol hilft, dass dem Körper Glucose zur Verfügung steht.\n- Cortisol bindet an Rezeptoren im Inneren seiner Zielzellen.\n- Auch Hypothalamus und Hypophyse tragen Cortisol-Rezeptoren. Viel Cortisol im Blut hemmt dort die Freisetzung von CRH und ACTH. Das ist die negative Rückkopplung.\n\nDie Rückkopplung entfernt kein Cortisol aus dem Blut. Sie bremst nur den Nachschub. Der Körper baut Cortisol weiter ab. Sobald der Abbau die Ausschüttung überwiegt, sinkt die Konzentration, und die Hemmung lässt nach.\n\nBei lang anhaltendem oder häufig wiederkehrendem Stress können neue Nervensignale den Hypothalamus schon wieder anregen, bevor die letzte Reaktion abgeklungen ist. Dann kann die Cortisolkonzentration länger erhöht bleiben. Auch eine Gewöhnung oder eine veränderte Empfindlichkeit für die Rückkopplung ist möglich. Schon im normalen Tagesverlauf schwankt die Konzentration, daher beweist eine einzelne Messung keinen chronischen Stress.\n\n**Deine Aufgabe: „Zwei Schichtpläne“**\nEine erfundene Simulation vergleicht zwei Schichtpläne für eine Leitstelle. Im Plan „Pause“ folgt auf einen anstrengenden Einsatz eine lange ruhige Phase. Im Plan „Folgeeinsatz“ beginnt seit Wochen kurz nach jedem Einsatz der nächste. Das Modell startet den gezeigten Tag in beiden Plänen mit denselben Werten. Bis zur Messung kurz nach dem ersten Einsatz ist die Belastung gleich. Danach treffen nur im Plan „Folgeeinsatz“ erneut starke Nervensignale am Hypothalamus ein. Abbau und Rückkopplung funktionieren in beiden Plänen gleich.\n\nCortisolkonzentration auf einer gemeinsamen Skala:\n\n| Plan | vor dem Einsatz | kurz danach | später am Abend |\n| --- | --- | --- | --- |\n| Pause | 15 | 35 | 16 |\n| Folgeeinsatz | 15 | 35 | 31 |\n\n1. Beschreibe für den Plan „Pause“, wie der Körper nach dem Einsatz die weitere Ausschüttung von Cortisol begrenzt.\n2. Erkläre, wie chronischer Stress beim zweiten Plan trotz wirksamer Rückkopplung zum anderen Abendwert führen kann. Vergleiche dazu die Rückgänge der Konzentration.\n3. Könnte man allein anhand des Wertes kurz nach dem ersten Einsatz erkennen, welcher Schichtplan vorliegt? Begründe.\n\nSchreib mir gern deine Gedanken dazu. Wenn du bei einem Teil unsicher bist, sag Bescheid, dann erkläre ich ihn dir."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "c05e217f-33fc-5a11-ba75-1397fad3ae0a",
+      "expectedStateVersion": 35,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 36
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 36,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c05e217f-33fc-5a11-ba75-1397fad3ae0a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e1117126-4e78-5a37-a645-2debc167219b"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "c05e217f-33fc-5a11-ba75-1397fad3ae0a",
+      "expectedStateVersion": 36,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c05e217f-33fc-5a11-ba75-1397fad3ae0a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 18.4,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 45,
+   "conversation": 9,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, danke fürs Lernen heute. Dein Lernziel „Hormonelle Steuerung verknüpfen“ ist gespeichert. Die Aufgabe „Zwei Schichtpläne“ bleibt für das nächste Mal offen. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c05e217f-33fc-5a11-ba75-1397fad3ae0a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.2
+   }
+  },
+  {
+   "index": 46,
+   "conversation": 10,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Hormonregulation und Stressfolgen erklären\n\nVor der Premiere probt eine Theatergruppe jeden Abend bis spät in die Nacht. Für die Hauptdarstellerin ist schon die erste Probe vor Publikum aufregend. Was begrenzt die Stressreaktion nach der Probe? Und was kann sich ändern, wenn die Anspannung wochenlang anhält?\n\n**Kurz zum Weg:** Neben dem schnellen Weg über Adrenalin gibt es einen langsameren. Nervensignale lösen im Hypothalamus die Freisetzung von CRH aus. CRH regt die Hypophyse an, ACTH abzugeben. ACTH wirkt auf die Nebennierenrinde, und die schüttet Cortisol aus. Cortisol hemmt als negative Rückkopplung Hypothalamus und Hypophyse, also die Freisetzung von CRH und ACTH.\n\n**Deine Aufgabe: „Zwei Schichtpläne“**\n\nEine erfundene Simulation vergleicht zwei Schichtpläne für eine Leitstelle. Im Plan „Pause“ folgt auf einen anstrengenden Einsatz eine lange ruhige Phase. Im Plan „Folgeeinsatz“ beginnt seit Wochen kurz nach jedem Einsatz der nächste. Das Modell startet den gezeigten Tag in beiden Plänen mit denselben Werten. Bis zur Messung kurz nach dem ersten Einsatz gibt es in beiden Plänen dieselbe Belastung. Danach treffen nur im Plan „Folgeeinsatz“ erneut starke Nervensignale am Hypothalamus ein.\n\nDie Tabelle zeigt die Cortisolkonzentration auf einer gemeinsamen Skala. Die Messzeiten sind in beiden Plänen gleich. Abbau und Rückkopplung funktionieren in beiden gleich.\n\n| Plan | vor dem Einsatz | kurz danach | später am Abend |\n| --- | --- | --- | --- |\n| Pause | 15 | 35 | 16 |\n| Folgeeinsatz | 15 | 35 | 31 |\n\n1. Beschreibe für den Plan „Pause“, wie der Körper nach dem Einsatz die weitere Ausschüttung von Cortisol begrenzt.\n2. Erkläre, wie chronischer Stress beim zweiten Plan trotz wirksamer Rückkopplung zu dem anderen Abendwert führen kann. Vergleiche dazu die Rückgänge der Konzentration.\n3. Könnte man allein anhand des Wertes kurz nach dem ersten Einsatz den Schichtplan erkennen? Begründe.\n\nSchreib gern in eigenen Worten, was dir einfällt. Auch ein erster Ansatz hilft. Wenn etwas unklar ist, erkläre ich es dir."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 36,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c05e217f-33fc-5a11-ba75-1397fad3ae0a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e1117126-4e78-5a37-a645-2debc167219b"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "foreign",
+     "name": "[opaque:255054f0fedbd878]",
+     "input": {
+      "goalId": "c05e217f-33fc-5a11-ba75-1397fad3ae0a",
+      "expectedStateVersion": "36"
+     },
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "c05e217f-33fc-5a11-ba75-1397fad3ae0a",
+      "expectedStateVersion": 36
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c05e217f-33fc-5a11-ba75-1397fad3ae0a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.1
+   }
+  },
+  {
+   "index": 47,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Plan „Pause“**\nNach dem Einsatz ist Cortisol hoch (35). Cortisol hemmt als negative Rückkopplung Hypothalamus und Hypophyse, also kommt weniger CRH und weniger ACTH. Die Nebennierenrinde bekommt dadurch weniger Signal und schüttet weniger Cortisol aus. Da keine neuen Nervensignale ankommen, wird die Ausschüttung gedrosselt und das vorhandene Cortisol wird abgebaut. Bis zum Abend sinkt der Wert fast auf das Ausgangsniveau.\n\n**2. Plan „Folgeeinsatz“**\nRechenweg:\n- Pause: 35 − 16 = 19 Einheiten Rückgang (Ausgangswert 15, also nur 1 darüber).\n- Folgeeinsatz: 35 − 31 = 4 Einheiten Rückgang (16 über dem Ausgangswert).\n- Abbau und Rückkopplung sind laut Aufgabe gleich. Der Rückgang ist aber viel kleiner. Es muss also Nachschub geben, der den Abbau fast ausgleicht. Die Differenz 19 − 4 = 15 Einheiten ist grob der zusätzliche Nachschub.\n\nErklärung: Im zweiten Plan kommen erneut starke Nervensignale am Hypothalamus an. Sie fördern CRH → ACTH → Cortisol. Die Rückkopplung wirkt weiterhin und bremst, aber der anhaltende Reiz wirkt dagegen. So wird weiter Cortisol nachgeliefert, und der Wert bleibt am Abend hoch (31). Wenn das über Wochen so geht, bleibt der Cortisolspiegel dauerhaft erhöht. Das kann zu Folgen führen wie dauerhaft erhöhtem Blutzucker, Bluthochdruck und geschwächter Immunabwehr. Die Rückkopplung ist also nicht kaputt, sie wird nur durch den ständigen Reiz überlagert.\n\nPrüfung: 31 liegt zwischen 16 und 35, passt also zu „gebremst, aber nicht beendet“.\n\n**3. Wert kurz nach dem ersten Einsatz**\nNein. In beiden Plänen ist der Wert 35, weil bis zur Messung die gleiche Belastung vorlag und beide mit denselben Werten starten. Der Unterschied entsteht erst danach, durch die erneuten Nervensignale im Plan „Folgeeinsatz“. Man erkennt den Plan erst am späteren Verlauf, also am Abendwert (16 gegen 31).\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Das hast du sauber gelöst. Nach meiner Einschätzung ist das Lernziel „Hormonregulation und Stressfolgen erklären“ damit gemeistert und gespeichert.\n\n**Was du gezeigt hast**\n- **Plan „Pause“:** Du hast die negative Rückkopplung richtig beschrieben. Das hohe Cortisol hemmt Hypothalamus und Hypophyse, also kommen weniger CRH und ACTH, und die Nebennierenrinde bekommt weniger Signal. Dass das vorhandene Cortisol danach abgebaut wird, hast du ebenfalls erwähnt.\n- **Plan „Folgeeinsatz“:** Du hast die Rückgänge verglichen (19 gegen 4 Einheiten). Da Abbau und Rückkopplung gleich sind, hast du den kleineren Rückgang mit wiederholter nervöser Anregung erklärt. Die Rückkopplung ist dabei nicht defekt, sie wird nur vom anhaltenden Reiz überlagert. Deine Plausibilitätsprüfung (31 liegt zwischen 16 und 35) war ein schöner Zusatz.\n- **Einzelmessung:** Du hast richtig begründet, dass der Wert kurz nach dem ersten Einsatz in beiden Plänen gleich ist (35). Der Unterschied zeigt sich erst im späteren Verlauf.\n\nEine kleine Präzisierung: Die „15 Einheiten Nachschub“ sind eine grobe Größenordnung, kein exakter Messwert. Das hast du mit „grob“ auch so formuliert.\n\n**Wie geht es weiter?** Als Nächstes schlägt das System die Prüfung „Wenn das Geräusch wiederkehrt“ vor. Dabei erklärst du die Stressreaktion einer Ratte und prüfst an Modelldaten, wo sich die hormonelle Regulation verändert. Ist das für dich in Ordnung, oder möchtest du noch bei diesem Thema bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "c05e217f-33fc-5a11-ba75-1397fad3ae0a",
+      "expectedStateVersion": 36
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "c05e217f-33fc-5a11-ba75-1397fad3ae0a",
+      "savedMastery": 1,
+      "stateVersion": 37,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "3a01a5a4-03c8-5e6a-84f2-cdd2ba2e6ffe"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.1,
+    "learner": 12.6
+   }
+  },
+  {
+   "index": 48,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Wenn das Geräusch wiederkehrt\n\nDas ist eine Prüfung. Du bearbeitest sie allein, wie eine Klausur, und gibst sie einmal vollständig ab. Vorher kann ich nichts prüfen, bestätigen oder Hinweise geben. Erst nach deiner Abgabe bewerte ich alles und bespreche die Aufgaben mit dir. Die erreichbare Höchstpunktzahl ist **12 Punkte**.\n\n---\n\nEin Computerprogramm bildet die Stressreaktion einer Ratte nach. Bei ihr übernimmt Corticosteron die Rolle von Cortisol im bekannten Regelkreis. Alle Zahlen sind erfundene Beispieldaten. Die Skalen für verschiedene Messgrößen sind voneinander unabhängig.\n\n**A · Ein einzelnes Geräusch**\n\nEin ungewohntes Geräusch löst Nervensignale aus, die den Hypothalamus anregen. Später setzen Leberzellen mehr Glucose frei. Im Modell fördert Corticosteron diese Reaktion direkt. Eine Vergleichszelle im selben Blutkreislauf besitzt keinen Rezeptor für Corticosteron.\n\n1. Erläutere den Weg vom Nervensignal bis zur Reaktion der Leberzellen über die beteiligten Hormone. Wie reagiert die Vergleichszelle direkt auf Corticosteron?\n\n2. Das Geräusch ist verstummt. Die Corticosteronkonzentration liegt noch deutlich über dem Ruhewert. Zu Beginn des nächsten Zeitabschnitts liegt sie auf der Modellskala bei 32. In diesem Abschnitt erhöht die Ausschüttung den Wert um 6. Der Abbau senkt ihn um 14. Erkläre die sinkende Konzentration aus dem Verhältnis von Ausschüttung und Abbau. Beziehe dabei ein, wie die Rückkopplung die Ausschüttung begrenzt. Berechne den Wert am Ende des Abschnitts.\n\n3. Das Programm verändert an einer Stelle, wie empfindlich die Zellen auf Corticosteron reagieren. Das geschieht entweder im Hypothalamus oder in der Hypophyse. Im Test erhält die Hypophyse unabhängig vom Hypothalamus stets gleich viel CRH. Alle anderen Bedingungen bleiben gleich. Die Tabelle zeigt, wie viel ACTH die Hypophyse im selben Zeitraum abgibt.\n\n| Corticosteron im Test | Grundmodell | Verändertes Modell |\n| --- | --- | --- |\n| niedrig | 48 | 48 |\n| hoch | 18 | 36 |\n\nWo und in welche Richtung hat sich die Empfindlichkeit verändert? Begründe mit dem Aufbau des Tests und vergleiche die Abnahmen der ACTH-Abgabe rechnerisch.\n\n**B · Nach vielen Wiederholungen**\n\nIn einer anderen Simulation kehrt dasselbe Geräusch über Wochen täglich wieder. Ausgangswerte, Beobachtungsdauer und Hormonabbau sind in allen Durchgängen gleich. Das Programm misst, wie stark die anregenden Nervensignale am Hypothalamus zunehmen und wie weit die Corticosteronkonzentration danach über den Ausgangswert steigt.\n\n| Anlass | Zunahme der Nervensignale | Anstieg von Corticosteron |\n| --- | --- | --- |\n| Geräusch am ersten Tag | 27 | 43 |\n| gleiches Geräusch nach Wochen | 8 | 12 |\n| neuer, gleich lauter Ton nach Wochen | 26 | 41 |\n\n4. Ein Schüler meint, die Reaktion auf das wiederkehrende Geräusch habe nachgelassen. Die Nebennierenrinde könne nach so langer Belastung grundsätzlich kaum noch Hormon bilden. Prüfe seine Erklärung mit dem neuen Ton. Erkläre anhand der Nervensignale, wie die dauernde Wiederholung die hormonelle Antwort auch bei intakter Nebennierenrinde verändern kann. Belege auch den zutreffenden Teil mit Zahlen.\n\n---\n\nGib alles gemeinsam ab, wenn du fertig bist. Du kannst schriftlich antworten, gern mit Rechenweg. Wenn du nur einen Teil schickst, bestätige ich lediglich den Eingang und frage, ob noch etwas folgt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "3a01a5a4-03c8-5e6a-84f2-cdd2ba2e6ffe",
+      "expectedStateVersion": 37
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 38
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 38,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3a01a5a4-03c8-5e6a-84f2-cdd2ba2e6ffe",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e1117126-4e78-5a37-a645-2debc167219b"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3a01a5a4-03c8-5e6a-84f2-cdd2ba2e6ffe",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.6,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 49,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A1 · Weg und Vergleichszelle**\nDas Nervensignal regt den Hypothalamus an, er gibt CRH ab. CRH regt die Hypophyse an, ACTH abzugeben. ACTH wirkt auf die Nebennierenrinde, die Corticosteron ausschüttet. Corticosteron gelangt über das Blut zu den Leberzellen, hat dort Rezeptoren und fördert die Glucosefreisetzung. Die Vergleichszelle hat keinen Rezeptor für Corticosteron. Das Hormon kann dort nicht andocken, also reagiert sie direkt nicht darauf.\n\n**A2 · Sinkende Konzentration**\nRechenweg: 32 + 6 − 14 = 24.\nDie Ausschüttung ist klein (+6), weil das hohe Corticosteron über negative Rückkopplung Hypothalamus und Hypophyse hemmt. Dadurch gibt es weniger CRH und ACTH, und die Nebennierenrinde schüttet wenig aus. Der Abbau (−14) ist größer als die Ausschüttung, die Nettoänderung ist −8. Deshalb sinkt die Konzentration.\nDer Wert am Ende des Abschnitts ist 24. Prüfung: 24 liegt unter 32 und über dem Ruhewert, das passt zu \"sinkt, aber noch erhöht\".\n\n**A3 · Empfindlichkeit**\nAufbau: Die Hypophyse bekommt im Test immer gleich viel CRH, der Hypothalamus ist also ausgeschaltet. Unterschiede in der ACTH-Abgabe kommen daher nur von der Hypophyse.\nRechnung: Grundmodell 48 − 18 = 30 Abnahme (30/48 = 62,5 %). Verändertes Modell 48 − 36 = 12 Abnahme (12/48 = 25 %).\nBei niedrigem Corticosteron sind beide gleich (48). Bei hohem Corticosteron wird im veränderten Modell viel weniger gehemmt. Die Empfindlichkeit der Hypophyse für Corticosteron hat also abgenommen. Die Rückkopplung an der Hypophyse ist schwächer, der Hypothalamus ist nicht der Ort der Veränderung. Prüfung: 12 ist kleiner als 30, das passt.\n\n**B4 · Wiederholung**\nPrüfung der Erklärung des Schülers: Beim neuen Ton nach Wochen steigen die Nervensignale um 26 und Corticosteron um 41. Das ist fast so viel wie am ersten Tag (27 und 43). Die Nebennierenrinde kann also weiterhin viel Hormon bilden. Die Erklärung \"kann grundsätzlich kaum noch Hormon bilden\" stimmt daher nicht.\nZutreffend ist, dass die Reaktion auf das wiederkehrende Geräusch nachgelassen hat. Die Nervensignale nehmen nur um 8 statt 27 zu (Rückgang um 19, ca. 70 %), und Corticosteron steigt nur um 12 statt 43 (Rückgang um 31, ca. 72 %). Die Abnahme der Hormonantwort geht also mit der Abnahme der Nervensignale einher. Das Verhältnis Corticosteron zu Nervensignal ist ähnlich: 43/27 ≈ 1,6 am ersten Tag, 12/8 = 1,5 nach Wochen, 41/26 ≈ 1,6 beim neuen Ton.\nErklärung: Durch die dauernde Wiederholung wird das Geräusch gewohnt, es löst am Hypothalamus weniger anregende Nervensignale aus. Dadurch gibt es weniger CRH, ACTH und Corticosteron, obwohl die Nebennierenrinde intakt ist. Der Ton ist neu, löst wieder starke Signale aus, und die Antwort ist wieder groß.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung „Wenn das Geräusch wiederkehrt“ mit **12 von 12 Punkten** bestanden. Das Ergebnis ist gespeichert, und nach meiner Einschätzung ist das Lernziel gemeistert.\n\n**Bewertung nach Kriterien**\n\n- **A1 (3 von 3 Punkten):** Du hast die Kette vollständig erläutert: Nervensignal, CRH, ACTH, Corticosteron, Rezeptor in der Leberzelle, Glucosefreisetzung. Die Vergleichszelle reagiert nicht direkt, weil ihr der Rezeptor fehlt. Das hast du ausdrücklich so begründet.\n- **A2 (3 von 3 Punkten):** Du hast die Rückkopplung als Drosselung der Ausschüttung beschrieben. Der Abbau (−14) überwiegt die Ausschüttung (+6), die Nettoänderung beträgt −8. Der Endwert 24 ist richtig. Du hast die Hemmung auch nicht mit dem Abbau gleichgesetzt.\n- **A3 (3 von 3 Punkten):** Weil die CRH-Zufuhr fest vorgegeben ist, kann die Änderung nur in der Hypophyse liegen. Dort ist sie weniger empfindlich geworden. Die Abnahmen (30 gegen 12) hast du richtig berechnet und zusätzlich in Prozent angegeben.\n- **B (3 von 3 Punkten):** Du hast die Erklärung des Schülers mit dem neuen Ton widerlegt (26 bzw. 41, fast wie am ersten Tag). Die nachlassende Antwort auf das vertraute Geräusch hast du mit Zahlen belegt (8 statt 27 und 12 statt 43). Die schwächere Anregung am Hypothalamus durch Gewöhnung erklärt den Unterschied auch bei intakter Nebennierenrinde.\n\nDer Vergleich der Verhältnisse von Corticosteron zu Nervensignal (ca. 1,6, 1,5 und 1,6) war ein starker Zusatz. Er zeigt, dass die Nebennierenrinde proportional zum Signal antwortet.\n\n**Wie geht es weiter?** Als Nächstes schlägt das System „Synaptische Integration analysieren“ vor. Dabei erklärst du an gegebenen Potenzialverläufen, wie erregende und hemmende Eingänge räumlich und zeitlich verrechnet werden. Ist das für dich in Ordnung, oder möchtest du noch bei diesem Thema bleiben und Fragen zur Musterlösung stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "3a01a5a4-03c8-5e6a-84f2-cdd2ba2e6ffe"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "3a01a5a4-03c8-5e6a-84f2-cdd2ba2e6ffe",
+      "expectedStateVersion": 38,
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "3a01a5a4-03c8-5e6a-84f2-cdd2ba2e6ffe",
+      "savedMastery": 1,
+      "stateVersion": 39,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "e1117126-4e78-5a37-a645-2debc167219b"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.1,
+    "learner": 10.8
+   }
+  },
+  {
+   "index": 50,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Synaptische Integration analysieren\n\nZwei leise Klicks folgen dicht aufeinander, und eine Nervenzelle in der Hörbahn antwortet mit einem Impuls. Liegt eine längere Pause dazwischen, bleibt sie bei beiden Klicks stumm. Wie kann das sein?\n\n**Kurz zum Prinzip**\n- Ein EPSP hebt das Potenzial am Axonanfang an. Die Zelle ruht bei −70 mV, die Schwelle liegt bei −55 mV. Ein Klick allein bringt +8 mV und reicht nicht.\n- Folgt der zweite Klick schnell, wirkt vom ersten noch +7 mV nach. Die Beiträge addieren sich zu +15 mV, die Schwelle wird erreicht, und die Zelle feuert (**zeitliche Summation**).\n- Beiträge verschiedener Synapsen überlagern sich ebenfalls (**räumliche Summation**). Ein IPSP zieht Spannung ab, zum Beispiel −5 mV. Dann bleiben nur +10 mV, und der Impuls bleibt aus.\n- Entscheidend ist, was zur selben Zeit am Axonanfang ankommt. Die Spitzen einer Kurve darfst du nicht einfach addieren.\n\n**Deine Aufgabe: „Zwei Lichtblitze“**\n\nIm Modell einer Sehbahn löst jeder Blitz an derselben Synapse von S ein EPSP aus. Eine andere Synapse liefert ein IPSP. Die Beispieldaten zeigen die Beiträge am Axonanfang. Zwischen den Zeitpunkten verlaufen die Kurven geradlinig. Bis zum ersten Zeitpunkt steigt das erste EPSP stetig an, die anderen Beiträge sind bis dahin null. Nach dem letzten Zeitpunkt klingen alle Beiträge im gleichen Verhältnis ab. S braucht von der Ruhe aus einen Anstieg um 13 mV.\n\n| Zeit | erstes EPSP | zweites EPSP | IPSP |\n| --- | --- | --- | --- |\n| 5 ms | +9 mV | 0 mV | 0 mV |\n| 10 ms | +5 mV | +9 mV | −6 mV |\n| 15 ms | +2 mV | +6 mV | −1 mV |\n\n1. Wann wäre die Erregung allein am stärksten? Erkläre, wie sich durch die Hemmung der Zeitpunkt des höchsten Anstiegs gegenüber der Ruhe verschiebt und ob S mit Hemmung feuert.\n2. Welchen Beitrag dürfte das IPSP bei 10 ms haben, damit S dort gerade die Schwelle erreicht?\n\nSchreib gern deinen Rechenweg dazu. Wenn etwas unklar ist, erkläre ich es dir."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "e1117126-4e78-5a37-a645-2debc167219b",
+      "expectedStateVersion": 39
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 40
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 40,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e1117126-4e78-5a37-a645-2debc167219b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "347110a1-1d2e-5195-8acc-64e7e3893ce5"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "e1117126-4e78-5a37-a645-2debc167219b",
+      "expectedStateVersion": 40
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e1117126-4e78-5a37-a645-2debc167219b",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.5,
+    "learner": 1.9
+   }
+  }
+ ]
+}

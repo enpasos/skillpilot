@@ -1,0 +1,1008 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "8ea3d622-5310-5fa4-943b-52b9fb28d414",
+ "label": "comparing-plant-and-animal-cells",
+ "title": "Pflanzenzellen und Tierzellen im Vergleich",
+ "taskId": "73ac1ad7-171a-550c-8f55-7ef5ac781ef0",
+ "contentSha256": "sha256:f3ef0246b5b3e3f1f8618c541e93c343d47e22792175ba197568e2521eaf1b16",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendBuild": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:bab2c597926a1d2af16442cbbc3ac4c8542ffe9e6d1aab544827943633870c89"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "7",
+  "focus": "Klasse 7",
+  "blocks": 10,
+  "sequence": [
+   "onion-skin-under-the-microscope",
+   "comparing-plant-and-animal-cells",
+   "evidence-of-photosynthesis-in-leaves",
+   "from-sunlight-to-sugar",
+   "how-plants-obtain-energy-at-night",
+   "microorganisms-in-milk-and-yoghurt",
+   "nutrients-for-a-hike",
+   "why-bread-tastes-sweet-as-you-chew",
+   "how-nutrients-enter-the-body",
+   "energy-for-sprinting-and-distance-running"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 117,
+  "conversations": 20,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/biologie-7/manual/walk-manual-transcript-117.json",
+   "finalSha256": "sha256:dc309c56016bc6b330283130f477d6e8f00a86fc4024ac4ba0c3cd7265ae1354",
+   "sha256": "sha256:0b2321877e1d54be3c813e299243480f32c3abee21c7918d49a0d80230173036",
+   "bytes": 392749,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 10,
+  "restoredOpenings": [
+   "2d451684-6e53-565e-a987-f362da919d2c"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 11,
+   "firstGoalId": "e0d04e58-1591-5230-bfa6-5c685b56d25b",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 10
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "e0d04e58-1591-5230-bfa6-5c685b56d25b",
+     "completed": true,
+     "turn": 14,
+     "conversation": 3,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "b1dff57f-329e-5264-b2b9-2db71a0b2172",
+     "completed": true,
+     "turn": 19,
+     "conversation": 4,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 16,
+   "conversation": 3,
+   "stoppedAtGoalId": "b1dff57f-329e-5264-b2b9-2db71a0b2172",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 4,
+   "turn": 17,
+   "newLearningSession": true,
+   "resumedAtGoalId": "b1dff57f-329e-5264-b2b9-2db71a0b2172",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "73ac1ad7-171a-550c-8f55-7ef5ac781ef0",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:ed50105da83fb8a4dd92507d6528eaa29476fddc22c70662ecd71cb9724e1737",
+    "rubricRevision": "sha256:c3df16d5389feb624f36f7a9b8b53ce290cd25196f1bd580c4dae41c3d2098d3",
+    "fingerprint": "sha256:2829d70f93be4d37dfb06dfc63dc847897d7974867527e7da793e08a7cada0ed",
+    "passedAt": "2026-12-25T09:11:32.290941Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 20,
+   "taskCoverage": 1,
+   "handedInTurn": 21,
+   "evaluatedInTurn": 21,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 21,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 21,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:ed50105da83fb8a4dd92507d6528eaa29476fddc22c70662ecd71cb9724e1737",
+    "rubricRevision": "sha256:c3df16d5389feb624f36f7a9b8b53ce290cd25196f1bd580c4dae41c3d2098d3",
+    "fingerprint": "sha256:2829d70f93be4d37dfb06dfc63dc847897d7974867527e7da793e08a7cada0ed",
+    "passedAt": "2026-12-25T09:11:32.290941Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "e6f128c8-b38e-5167-9367-77e079a994c3",
+   "toTitle": "Stärkeproduktion und Sauerstoffentwicklung nachweisen",
+   "to": {
+    "block": "evidence-of-photosynthesis-in-leaves",
+    "unitId": "6a81007a-7509-5497-bb46-305b95a884f3"
+   },
+   "turn": 22,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 10,
+   "goalId": "e0d04e58-1591-5230-bfa6-5c685b56d25b",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 15,
+   "goalId": "b1dff57f-329e-5264-b2b9-2db71a0b2172",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 4
+  },
+  {
+   "turn": 20,
+   "goalId": "73ac1ad7-171a-550c-8f55-7ef5ac781ef0",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 4
+  },
+  {
+   "turn": 22,
+   "goalId": "e6f128c8-b38e-5167-9367-77e079a994c3",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 6,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 4
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 3,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T09:09:32.651Z",
+   "endedAt": "2026-12-25T09:10:26.694Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 4,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T09:10:27.330Z",
+   "endedAt": "2026-12-25T09:11:54.897Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "e0d04e58-1591-5230-bfa6-5c685b56d25b": "Bau der Pflanzenzelle beschreiben",
+  "b1dff57f-329e-5264-b2b9-2db71a0b2172": "Pflanzen- und Tierzellen vergleichen",
+  "73ac1ad7-171a-550c-8f55-7ef5ac781ef0": "Ein Teich im Schaukasten",
+  "e6f128c8-b38e-5167-9367-77e079a994c3": "Stärkeproduktion und Sauerstoffentwicklung nachweisen",
+  "0d96a802-2a8d-5445-a7fa-02387f6b1f2d": "Kohlenstoffdioxid und Wasser als Voraussetzungen zeigen"
+ },
+ "cost": {
+  "coachUsd": 0.7564,
+  "learnerUsd": 0.1666,
+  "totalUsd": 0.923
+ },
+ "startedAt": "2026-12-25T09:09:32.651Z",
+ "finishedAt": "2026-12-25T09:11:54.897Z",
+ "transcript": [
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Bau der Pflanzenzelle beschreiben\n\n**Einstieg:** Ein Salatblatt hängt schlaff über den Schüsselrand. Nach einer Weile im Wasser fühlt es sich wieder knackig an. Was hat sich im Blatt verändert? Hat das Blatt seine Zellwände verloren? Schreib mir deine erste Idee. Wenn dir das neu ist, erkläre ich es dir an einem Beispiel.\n\n**Aufgabe „Wo sitzt das Rot?“**\n\nIn einer roten Rosenblüte untersuchst du eine Zelle aus einem Blütenblatt. Der rote Farbstoff ist in der Flüssigkeit der Vakuole gelöst. Diese Flüssigkeit heißt Zellsaft. Zwischen dem großen roten Raum und der dünnen Haut am Rand des Zellinhalts liegt eine schmale Schicht aus Zellplasma, einer zähflüssigen Masse. Darin baut die Zelle viele Stoffe auf und ab.\n\n1. Ordne Zellwand, Zellmembran, Zellplasma und Vakuole von außen nach innen. Welche Aufgabe hat jeder dieser Teile?\n2. In einem Modell verliert die Zelle Wasser. Die Menge an rotem Farbstoff bleibt gleich. Was ändert sich an der Größe des roten Raums und an der Farbe des Zellsafts? Begründe, warum der äußere Umriss dabei fast gleich bleiben kann.\n\nDu kannst mit der Einstiegsfrage beginnen oder gleich die Aufgabe bearbeiten."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "e0d04e58-1591-5230-bfa6-5c685b56d25b",
+      "expectedStateVersion": 14,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 15
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e0d04e58-1591-5230-bfa6-5c685b56d25b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e6f128c8-b38e-5167-9367-77e079a994c3"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "e0d04e58-1591-5230-bfa6-5c685b56d25b",
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e0d04e58-1591-5230-bfa6-5c685b56d25b",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.4,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 3,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Bau der Pflanzenzelle beschreiben\n\nLos geht's mit einer Alltagsfrage. Ein Salatblatt hängt schlaff über den Schüsselrand. Nach einer Weile im Wasser fühlt es sich wieder knackig an. **Was hat sich im Blatt verändert?**\n\nSchreib einfach auf, was du vermutest. Wenn du dir unsicher bist, erkläre ich dir gern den Aufbau einer Pflanzenzelle an diesem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e0d04e58-1591-5230-bfa6-5c685b56d25b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e6f128c8-b38e-5167-9367-77e079a994c3"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "e0d04e58-1591-5230-bfa6-5c685b56d25b",
+      "expectedStateVersion": 15
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e0d04e58-1591-5230-bfa6-5c685b56d25b",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.8
+   }
+  },
+  {
+   "index": 12,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, dass das Blatt Wasser aufgenommen hat und die Zellen wieder voller geworden sind. Dadurch wird das Blatt fest, so ähnlich wie ein aufgepumpter Ballon.",
+   "coach": [
+    "Das passt schon gut. Das Blatt hat Wasser aufgenommen, und viele pralle Zellen machen es zusammen fest. Der Ballon ist ein guter Vergleich. Jetzt fehlt noch, **welche Teile der Zelle** dabei eine Rolle spielen.\n\n**Der Aufbau, von außen nach innen:**\n- **Zellwand:** Sie ist fest und gibt der Zelle Form und Schutz. Wasser kann durch sie hindurch. Sie ist wie die Ballonhülle, die dem Druck von innen standhält.\n- **Zellmembran:** Das ist eine dünne, biegsame Haut direkt hinter der Wand. Sie regelt, welche Stoffe in die Zelle hinein und wieder hinaus gelangen. Für manche Stoffe ist sie wie eine geschlossene Tür.\n- **Zellplasma:** Das ist eine zähflüssige Masse, in der die Zelle viele Stoffe auf- und abbaut.\n- **Vakuole:** Das ist ein großer, von einer dünnen Haut umschlossener Raum mit Wasser und gelösten Stoffen. Er füllt sich beim Wasseraufnehmen und macht die Zelle prall.\n\nHat das schlaffe Blatt seine Zellwände verloren? Nein. Die Wände waren die ganze Zeit da. Nur der Druck von innen war geringer, weil in den Vakuolen weniger Wasser war.\n\n**Jetzt bist du dran, Aufgabe „Wo sitzt das Rot?\"**\n\nIn einer roten Rosenblüte untersuchst du eine Zelle aus einem Blütenblatt. Der rote Farbstoff ist in der Flüssigkeit der Vakuole gelöst. Diese Flüssigkeit heißt Zellsaft. Zwischen dem großen roten Raum und der dünnen Haut am Rand des Zellinhalts liegt eine schmale Schicht aus Zellplasma.\n\n1. Ordne Zellwand, Zellmembran, Zellplasma und Vakuole von außen nach innen. Welche Aufgabe hat jeder dieser Teile?\n2. In einem Modell verliert die Zelle Wasser. Die Menge an rotem Farbstoff bleibt gleich. Was ändert sich an der Größe des roten Raums und an der Farbe des Zellsafts? Begründe, warum der äußere Umriss dabei fast gleich bleiben kann."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e0d04e58-1591-5230-bfa6-5c685b56d25b",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.7,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 13,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Reihenfolge von außen nach innen:**\n- **Zellwand:** Sie ist fest, gibt der Zelle Form und Schutz und hält dem Druck von innen stand. Wasser kann hindurch.\n- **Zellmembran:** Sie ist eine dünne Haut direkt hinter der Wand und regelt, welche Stoffe in die Zelle hinein und hinaus gelangen.\n- **Zellplasma:** Das ist die schmale, zähflüssige Schicht, in der die Zelle Stoffe auf- und abbaut.\n- **Vakuole:** Das ist der große Raum innen mit dem roten Zellsaft. Sie speichert Wasser und gelöste Stoffe und macht die Zelle prall.\n\n**2. Wasserverlust im Modell:**\nDie Vakuole verliert Wasser, also wird der rote Raum kleiner. Der Farbstoff bleibt gleich, steckt aber in weniger Wasser. Deshalb ist er stärker konzentriert und der Zellsaft wird dunkler und intensiver rot.\nDer äußere Umriss kann fast gleich bleiben, weil die Zellwand fest ist und ihre Form hält. Nur der Zellinhalt schrumpft, die Membran kann sich dabei von der Wand lösen. Dann bleibt außen die Wand als Umriss, und innen ist ein Zwischenraum entstanden.\n\nStimmt das so?",
+   "coach": [
+    "Ja, das stimmt. Dein zweiter Teil ist besonders stark. Der rote Raum wird kleiner, und der Zellsaft wird dunkler, weil derselbe Farbstoff in weniger Wasser steckt. Der Umriss bleibt, weil die feste Zellwand die Form hält. Die Membran kann sich dabei von der Wand lösen. Das hast du selbst gut erklärt.\n\nBei Teil 1 hast du vor allem wiedergegeben, was ich dir vorher erklärt habe. Deshalb möchte ich noch einmal prüfen, ob du die Teile auch in einem neuen Fall selbst unterscheiden kannst.\n\n**Neue Aufgabe:** Eine Schülerin zeichnet eine Pflanzenzelle und beschriftet sie so:\n- „Die **Zellmembran** ist die äußerste Schicht. Sie ist fest und gibt der Zelle ihre Form.\"\n- „Im **Zellplasma** liegt der große Raum mit dem Zellsaft.\"\n- „Die **Vakuole** ist die zähflüssige Masse, in der Stoffe auf- und abgebaut werden.\"\n\n1. Finde alle Fehler in ihrer Beschriftung. Berichtige jeden Fehler und erkläre in eigenen Worten, woran man die Teile nach Lage und Aufgabe unterscheidet.\n2. Eine Zelle in einer Wurzel nimmt wieder viel Wasser auf. Was passiert in der Zelle, und warum platzt sie trotzdem nicht?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e0d04e58-1591-5230-bfa6-5c685b56d25b",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.9,
+    "learner": 4.8
+   }
+  },
+  {
+   "index": 14,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Fehler in der Beschriftung:**\n\n- **Fehler 1:** „Die Zellmembran ist die äußerste Schicht. Sie ist fest und gibt der Zelle ihre Form.\"\n Das stimmt nicht. Die äußerste Schicht ist die **Zellwand**, und sie ist fest und gibt die Form. Die Zellmembran liegt direkt dahinter, ist dünn und biegsam und regelt, welche Stoffe hinein und hinaus gelangen.\n- **Fehler 2:** „Im Zellplasma liegt der große Raum mit dem Zellsaft.\"\n Das ist die **Vakuole**. In ihr ist der Zellsaft. Das Zellplasma ist nur die schmale Schicht um die Vakuole herum.\n- **Fehler 3:** „Die Vakuole ist die zähflüssige Masse, in der Stoffe auf- und abgebaut werden.\"\n Das ist das **Zellplasma**. Die Vakuole ist dagegen ein großer, von einer dünnen Haut umschlossener Raum mit Wasser und gelösten Stoffen.\n\n**Woran man die Teile unterscheidet:**\n- Zellwand: ganz außen, fest, gibt Form und Schutz.\n- Zellmembran: direkt innen an der Wand, dünne Haut, kontrolliert den Stoffaustausch.\n- Zellplasma: zähflüssige Schicht innen, Ort des Stoffauf- und -abbaus.\n- Vakuole: großer Raum im Inneren, speichert Wasser und gelöste Stoffe, hier ist der Zellsaft.\n\n**2. Wurzelzelle nimmt viel Wasser auf:**\nDas Wasser fließt in die Vakuole, sie wird größer und drückt von innen auf Zellplasma und Membran, und diese drücken gegen die Zellwand. Die Zelle wird prall, so wie der aufgepumpte Ballon. Sie platzt trotzdem nicht, weil die feste Zellwand dem Druck von innen standhält und die Zelle nicht beliebig dehnbar ist. Irgendwann hält die Wand dagegen, und die Zelle bleibt prall, aber ganz.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Das war eine starke Abgabe, und das Lernziel „Bau der Pflanzenzelle beschreiben\" ist gespeichert. Aus meiner Sicht beherrschst du es.\n\n- **Fehler gefunden:** Du hast alle drei vertauschten Beschriftungen selbst entdeckt und berichtigt.\n- **Teile unterschieden:** Zellwand, Zellmembran, Zellplasma und Vakuole hast du nach Lage und Aufgabe auseinandergehalten.\n- **Neuer Fall:** Die Wurzelzelle hast du richtig erklärt. Die Vakuole füllt sich, die Zelle wird prall, und die feste Wand hält dem Druck stand.\n\nFür diese Einheit sind 4 Karteikarten fällig. Möchtest du zuerst die Karten üben? Danach wäre als nächstes Ziel „Pflanzen- und Tierzellen vergleichen\" dran. Oder hast du vorher noch Fragen zur Pflanzenzelle?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e0d04e58-1591-5230-bfa6-5c685b56d25b",
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e0d04e58-1591-5230-bfa6-5c685b56d25b",
+      "savedMastery": 1,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 4,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "b1dff57f-329e-5264-b2b9-2db71a0b2172"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.6,
+    "learner": 6.2
+   }
+  },
+  {
+   "index": 15,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Pflanzen- und Tierzellen vergleichen\n\nIch beginne mit einer Frage. Unter dem Mikroskop sehen die Zellen der Zwiebelhaut deutlich eckig aus. Die Zellen der Mundschleimhaut aus der Wange haben dagegen keine so klaren Umrisse. **Woran könnte das liegen?**\n\nDu kennst schon den Aufbau der Pflanzenzelle. Überleg, was die Zwiebelzelle hat, das der Wangenzelle fehlt. Schreib deine Idee auf, auch wenn du unsicher bist. Danach überlegen wir gemeinsam, was beide Zelltypen gemeinsam haben."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "b1dff57f-329e-5264-b2b9-2db71a0b2172",
+      "expectedStateVersion": 16,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 17
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b1dff57f-329e-5264-b2b9-2db71a0b2172",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 4,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "e6f128c8-b38e-5167-9367-77e079a994c3"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "b1dff57f-329e-5264-b2b9-2db71a0b2172",
+      "expectedStateVersion": 17
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b1dff57f-329e-5264-b2b9-2db71a0b2172",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.5,
+    "learner": 2
+   }
+  },
+  {
+   "index": 16,
+   "conversation": 3,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, danke für das Lernen heute. Das Ziel „Bau der Pflanzenzelle beschreiben\" ist gespeichert. Beim nächsten Mal machst du bei „Pflanzen- und Tierzellen vergleichen\" weiter. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b1dff57f-329e-5264-b2b9-2db71a0b2172",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.3
+   }
+  },
+  {
+   "index": 17,
+   "conversation": 4,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Willkommen zurück! Dein aktives Lernziel: Pflanzen- und Tierzellen vergleichen\n\nVorab: Zu diesem Unterrichtsabschnitt sind 4 Lernkarten fällig. Möchtest du sie zuerst durchgehen? Wenn nicht, starten wir direkt mit dem Lernziel.\n\n**Einstieg:** Warum haben die Zellen der Zwiebelhaut deutlich eckige Umrisse, die Zellen der Mundschleimhaut aber nicht? Was fällt dir dazu ein? Wenn du dir unsicher bist, erkläre ich es dir gern mit einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b1dff57f-329e-5264-b2b9-2db71a0b2172",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 4,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "e6f128c8-b38e-5167-9367-77e079a994c3"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "b1dff57f-329e-5264-b2b9-2db71a0b2172",
+      "expectedStateVersion": 17
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b1dff57f-329e-5264-b2b9-2db71a0b2172",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8
+   }
+  },
+  {
+   "index": 18,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich glaube, das liegt an der Zellwand: Pflanzenzellen haben eine feste Zellwand, die ihnen eine starre, eckige Form gibt. Tierzellen wie die der Mundschleimhaut haben nur eine dünne Zellmembran und sind deshalb weicher und runder. Wir können direkt mit dem Lernziel starten.",
+   "coach": [
+    "Genau, die feste Zellwand der Pflanzenzelle stützt die Zelle und gibt ihr die eckige Form. Die Zellmembran haben beide Zelltypen. Tierzellen haben keine Zellwand, deshalb können ihre Umrisse sehr unterschiedlich aussehen.\n\nJetzt kommt eine Aufgabe, bei der du das anwendest. Löse sie bitte selbst.\n\n**Die Zelle aus der Wurzel**\n\nFür ein Lernspiel gibt es Karten zu einer grünen Blattzelle, einer ausgewachsenen Zelle aus dem Inneren einer unterirdischen Wurzel und einer Hautzelle vom Rücken eines Frosches. Auf jeder Karte steht, dass der Zellkern die meisten Bauanleitungen der Zelle enthält. Diese Anleitungen nennt man Erbinformation.\n\n| Karte | Feste Zellwand | Chloroplasten | Große Vakuole mit Zellsaft |\n| --- | --- | --- | --- |\n| P | ja | nein | ja |\n| Q | nein | nein | nein |\n| R | ja | ja | ja |\n\n1. Ordne die Karten zu: Welche Karte gehört zu welcher Zelle?\n2. Worin gleichen sich P und Q laut Tabelle, und wie kannst du sie trotzdem unterscheiden?\n3. Nenne außer dem Kern einen Zellteil, den alle drei Zellen haben. Was leistet er?\n4. Auf welche Karte passt zusätzlich der Satz „Hier kann mit Licht Zucker entstehen\"? Erkläre, warum die Pflanze den Zucker auch in andere Teile bringen muss."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b1dff57f-329e-5264-b2b9-2db71a0b2172",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.8,
+    "learner": 5.3
+   }
+  },
+  {
+   "index": 19,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Zuordnung:**\n- R hat Zellwand, Chloroplasten und Vakuole, das ist die grüne Blattzelle.\n- P hat Zellwand und Vakuole, aber keine Chloroplasten. Das passt zur Wurzelzelle, weil im Boden kein Licht ankommt.\n- Q hat nichts davon, das ist die Froschhautzelle (Tierzelle).\n\n**2. P und Q:**\nBeide haben laut Tabelle keine Chloroplasten. Unterscheiden kann ich sie an der Zellwand und der großen Vakuole: P hat beides, Q nicht. P ist also eine Pflanzenzelle, Q eine Tierzelle.\n\n**3. Gemeinsamer Zellteil:**\nDie Zellmembran. Sie umgibt die Zelle und regelt, welche Stoffe hinein- und hinausgelangen.\n\n**4. Satz „Hier kann mit Licht Zucker entstehen\":**\nDer Satz passt auf Karte R, weil nur dort Chloroplasten sind. Dort läuft die Fotosynthese ab. Die Wurzelzelle (P) hat keine Chloroplasten und kann deshalb selbst keinen Zucker herstellen. Sie braucht aber Energie und Baustoffe zum Leben und Wachsen. Deshalb muss die Pflanze den Zucker aus den Blättern in andere Teile wie die Wurzel transportieren.\n\nIch habe das Ergebnis kurz geprüft: Jede Karte ist genau einer Zelle zugeordnet, und die Zuordnung passt zu allen drei Spalten der Tabelle.",
+   "coach": [
+    "Das hast du sauber gelöst:\n\n- Du hast alle drei Karten richtig zugeordnet. Bei der Wurzelzelle hast du außerdem begründet, warum sie keine Chloroplasten hat.\n- Du hast P und Q richtig verglichen. Beide haben keine Chloroplasten, aber nur P hat Zellwand und Vakuole.\n- Als gemeinsamen Zellteil hast du die Zellmembran mit ihrer Aufgabe genannt.\n- Du hast den Zuckeraufbau den Chloroplasten zugeordnet. Du hast auch erklärt, warum der Zucker in die Wurzel transportiert werden muss.\n\nNach meiner Einschätzung hast du das Lernziel „Pflanzen- und Tierzellen vergleichen\" gemeistert, und es ist gespeichert.\n\nAls Nächstes sind 4 Lernkarten aus diesem Unterrichtsabschnitt fällig. Danach käme als Vorschlag die Prüfung „Ein Teich im Schaukasten“.\n\nPasst das für dich, oder möchtest du noch bei Fragen zu den Zellen bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "b1dff57f-329e-5264-b2b9-2db71a0b2172",
+      "expectedStateVersion": 17
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "b1dff57f-329e-5264-b2b9-2db71a0b2172",
+      "savedMastery": 1,
+      "stateVersion": 18,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 4,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "73ac1ad7-171a-550c-8f55-7ef5ac781ef0"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.5,
+    "learner": 4.9
+   }
+  },
+  {
+   "index": 20,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Ein Teich im Schaukasten\n\nDas ist eine Prüfung. Du arbeitest allein und gibst alles auf einmal ab. Bis dahin kann ich nichts prüfen oder kommentieren und gebe keine Hinweise. Du kannst höchstens **12 Punkte** erreichen.\n\n**Aufgabe**\n\nFür eine Ausstellung über einen Teich baut eine Klasse Modelle einer grünen Zelle aus einem Seerosenblatt und einer Muskelzelle aus dem Herzen eines Karpfens. Beide Zellen haben genug Zucker und Sauerstoff. Bei jedem Herzschlag zieht sich der Herzmuskel zusammen.\n\n**A · Die Schilder fehlen.**\n\n1. Ein Pfeil am Blattmodell zeigt auf einen großen Raum voller Zellsaft, also Wasser mit gelösten Stoffen. Schreibe ein Schild mit seinem Namen. Erkläre darauf, wie er zum Halt beiträgt. Bei einem zweiten Modell gibt die Außenwand schon bei leichtem Druck von innen nach. Warum erklärt dieses Modell den Halt des Blattes schlechter?\n\n2. In einem erfundenen Vergleich folgt die Klasse einem blauen Farbstoff. An einem Stück Zellwand ohne den übrigen Zellinhalt gelangt der Farbstoff auf die andere Seite. An einer ganzen Zelle färbt er die Wand bis zu ihrer Innenseite blau. Der Zellinhalt bleibt ungefärbt. Dort wäre der Farbstoff ebenfalls blau. Welcher Zellteil hält ihn auf? Erkläre anhand beider Beobachtungen, wo er im Modell liegt.\n\n3. Die Ausstellung zeigt den Teich bei Licht und im Dunkeln. Vergleiche die Zellen beim Umgang mit Zucker. Welche Zelle kann mit Licht Zucker aufbauen und mit welchem Zellteil? Welcher gemeinsame Zellteil macht auch im Dunkeln mit Sauerstoff Energie aus Zucker nutzbar? Wofür kann die Muskelzelle die Energie verwenden?\n\n**B · Die Karte aus dem Drucker.**\n\nAuf einer erfundenen Karte steht, dass die Muskelzelle die meisten ihrer Bauanleitungen im Zellkern trägt. Beim Blattmodell könne man den Kern weglassen, weil die feste Wand schon die Form vorgibt. Überarbeite die Karte. Erkläre mit einem Beispiel aus der Blattzelle, warum das Blattmodell einen Zellkern braucht. Welche richtige Aussage zur Muskelzelle behältst du bei?\n\nSchick deine Lösung gern in einer Nachricht. Wenn du nur einen Teil schickst, bestätige ich nur den Eingang und frage, ob noch etwas folgt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "73ac1ad7-171a-550c-8f55-7ef5ac781ef0",
+      "expectedStateVersion": 18
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 19
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "73ac1ad7-171a-550c-8f55-7ef5ac781ef0",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e6f128c8-b38e-5167-9367-77e079a994c3"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "73ac1ad7-171a-550c-8f55-7ef5ac781ef0",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.8,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 21,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Die Schilder**\n\n**1. Großer Raum mit Zellsaft:**\nSchild: „Vakuole\". Sie ist mit Zellsaft gefüllt und drückt von innen gegen die Zellwand. Dadurch ist die Zelle prall und gespannt, und das Blatt bleibt aufrecht. Beim zweiten Modell gibt die Außenwand schon bei leichtem Druck nach. Die Vakuole kann dann nicht gegen eine feste Wand drücken, die Zelle wird nicht stabil und das Blatt würde schlaff werden. Zum Halt gehören also der Druck der Vakuole und eine feste Zellwand.\n\n**2. Blauer Farbstoff:**\nEs hält die Zellmembran den Farbstoff auf. \n- Beobachtung 1: Am Stück Zellwand ohne Zellinhalt kommt der Farbstoff durch. Die Zellwand ist also durchlässig und hält ihn nicht auf.\n- Beobachtung 2: Bei der ganzen Zelle ist die Wand bis zur Innenseite blau, aber der Zellinhalt bleibt ungefärbt. Der Farbstoff kommt also bis zur Innenseite der Wand, aber nicht weiter hinein.\n\nIm Modell liegt die Zellmembran deshalb direkt innen an der Zellwand, zwischen Wand und Zellinhalt (Zellplasma). Sie regelt, welche Stoffe hinein- und hinausgelangen.\n\n**3. Zucker bei Licht und im Dunkeln:**\n- Die grüne Blattzelle kann mit Licht Zucker aufbauen, und zwar mit den Chloroplasten (Fotosynthese). Die Muskelzelle des Karpfens hat keine Chloroplasten und kann das nicht. Sie muss Zucker aufnehmen.\n- Der gemeinsame Zellteil, der auch im Dunkeln mit Sauerstoff Energie aus Zucker nutzbar macht, sind die Mitochondrien (Zellatmung).\n- Die Muskelzelle kann die Energie für das Zusammenziehen beim Herzschlag verwenden.\n\n**B · Die Karte**\n\nÜberarbeitete Karte: „Die Muskelzelle des Karpfens und die Blattzelle haben beide einen Zellkern. Er enthält die meisten Bauanleitungen (Erbinformation) der Zelle. Bei der Blattzelle gibt die feste Zellwand zwar die Form vor, aber der Kern darf im Modell nicht fehlen.\"\n\nBeispiel aus der Blattzelle: Die Zelle muss Chloroplasten mit ihren Bauteilen und Stoffen aufbauen, die die Fotosynthese möglich machen, zum Beispiel Eiweiße. Die Anleitungen dafür stehen im Zellkern. Ohne Kern könnte die Zelle solche Teile nicht erneuern und würde mit der Zeit nicht mehr funktionieren. Die Zellwand gibt nur die Form vor und enthält keine Bauanleitungen.\n\nRichtige Aussage zur Muskelzelle, die ich beibehalte: Die Muskelzelle trägt die meisten ihrer Bauanleitungen im Zellkern.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast **12 von 12 Punkten** erreicht. Nach meiner Einschätzung hast du die Prüfung „Ein Teich im Schaukasten“ bestanden, und das Ergebnis ist gespeichert.\n\n**Bewertung der Teile**\n\n- **A1, Vakuole (3/3):** Du hast die Vakuole richtig benannt. Sie drückt mit dem Zellsaft von innen gegen die feste Wand, deshalb ist die Zelle prall. Bei der nachgiebigen Wand fehlt der Gegendruck. Dann kann die Zelle dem Blatt weniger Halt geben.\n- **A2, Farbstoff (3/3):** Die Wand allein lässt den Farbstoff durch. Bei der ganzen Zelle reicht das Blau bis zur Wandinnenseite. Daraus hast du richtig geschlossen, dass die Zellmembran direkt innen an der Wand liegt und den Farbstoff aufhält.\n- **A3, Zucker und Energie (3/3):** Nur die Blattzelle baut mit Licht in den Chloroplasten Zucker auf. Die Mitochondrien beider Zellen machen mit Sauerstoff auch im Dunkeln Energie nutzbar. Die Muskelzelle verwendet diese Energie für das Zusammenziehen beim Herzschlag.\n- **B, Karte (3/3):** Du hast richtig gesehen, dass die Wand die Form vorgibt, aber keine Bauanleitungen liefert. Dein Beispiel mit den Teilen der Chloroplasten, die erneuert werden müssen, passt. Die Aussage zum Zellkern der Muskelzelle hast du bestätigt.\n\nDie Musterlösung nennt als Beispiel für B neue Teile der Zellmembran. Dein Beispiel ist gleichwertig.\n\nAls Nächstes schlägt das System das Lernziel „Stärkeproduktion und Sauerstoffentwicklung nachweisen“ vor. Außerdem sind 4 Lernkarten aus diesem Unterrichtsabschnitt fällig. Die würde ich dir zuerst anbieten.\n\nIst es für dich in Ordnung weiterzumachen, oder möchtest du noch bei Fragen zur Prüfung bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "73ac1ad7-171a-550c-8f55-7ef5ac781ef0"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "73ac1ad7-171a-550c-8f55-7ef5ac781ef0",
+      "expectedStateVersion": 19,
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "73ac1ad7-171a-550c-8f55-7ef5ac781ef0",
+      "savedMastery": 1,
+      "stateVersion": 20,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 4,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "e6f128c8-b38e-5167-9367-77e079a994c3"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.8,
+    "learner": 8.1
+   }
+  },
+  {
+   "index": 22,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Stärkeproduktion und Sauerstoffentwicklung nachweisen\n\nDie Karten heben wir uns für später auf. Hier geht es darum, wie man die Produkte der Fotosynthese **nachweist**.\n\nBei der Fotosynthese bilden die Chloroplasten mit Licht aus Wasser und Kohlenstoffdioxid Traubenzucker. Dabei entsteht auch Sauerstoff. Das Blatt speichert einen Teil des Zuckers als Stärke. Beides lässt sich mit einem Test zeigen:\n\n- **Stärke:** Iodlösung ist gelbbraun und färbt Stärke blauschwarz.\n- **Sauerstoff:** Ein glimmender Holzspan flammt in sauerstoffreichem Gas wieder auf, in gewöhnlicher Luft nicht.\n\nBläschen an der Wasserpest allein beweisen noch keinen Sauerstoff, denn auch gelöste Luft kann Bläschen bilden.\n\n**Aufgabe: Gas aus dem Hornblatt**\n\nIm Fachraum stehen Gefäße mit Hornblatt, einer grünen Wasserpflanze. Die Lehrkraft hat Blattproben vom Start und vom Ende eines hellen Vormittags entfärbt. Auch Gas aus dem Versuch steht bereit. Die Iodprobe kannst du unter Anleitung selbst durchführen. Den Versuch mit dem glimmenden Span zeigt die Lehrkraft.\n\n1. Plane für beide Nachweise je einen Vergleich. Was erwartest du bei erfolgreicher Fotosynthese, und warum?\n\n2. Werte nun die Beispieldaten aus. Die Blattproben sind gleich groß und stammen von vergleichbaren Pflanzen.\n   - Mit Iodlösung wird die Startprobe an wenigen Stellen blauschwarz, die Endprobe fast überall.\n   - Der glimmende Span flammt im gesammelten Gas auf, in Raumluft nicht.\n   - Im gleich warmen, beleuchteten Wasser ohne Hornblatt sammeln sich nur einzelne Blasen.\n\n3. Was kannst du trotz der wenigen blauschwarzen Stellen am Anfang über die Stärke sagen? Darfst du das Gas als reinen Sauerstoff beschriften?\n\nSchreib deine Antworten gern in deinen eigenen Worten."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "e6f128c8-b38e-5167-9367-77e079a994c3",
+      "expectedStateVersion": 20
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 21
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 21,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e6f128c8-b38e-5167-9367-77e079a994c3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 4,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "0d96a802-2a8d-5445-a7fa-02387f6b1f2d"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "e6f128c8-b38e-5167-9367-77e079a994c3",
+      "expectedStateVersion": 21
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e6f128c8-b38e-5167-9367-77e079a994c3",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14.6,
+    "learner": 1.8
+   }
+  }
+ ]
+}

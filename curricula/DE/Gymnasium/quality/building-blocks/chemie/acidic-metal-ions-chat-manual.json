@@ -1,0 +1,843 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "c799313e-aec7-5d3a-bc8e-c824189f96fa",
+ "label": "acidic-metal-ions",
+ "title": "Saure Metall-Ionen",
+ "taskId": "404ac698-bd44-5231-b126-6ac6c6f92bc6",
+ "contentSha256": "sha256:dfb78fcf4df3d9886c949d5f5e37799dbd43fc26aec9f9a3c6cd7a86b6d674d0",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "8c2dae0751008b30c7038f98bb59de7234f6c836",
+  "backendBuild": "8c2dae0751008b30c7038f98bb59de7234f6c836",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:b971b089486a73f7107ea77dcbd23506f0b3a20e2bb413d9eea77f97554883b6"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-144a9c00",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "acidic-metal-ions"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 10,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-144a9c00/manual/walk-manual-transcript-10.json",
+   "finalSha256": "sha256:623e0dd02980b89afb5be34f88e614e5729f1e0b623603974983f9a099f4cd71",
+   "sha256": "sha256:289124891ed7822635b5d92aee85ee4854d2d465ddf5ebd0c2b8c4274d61341c",
+   "bytes": 41586,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 49,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "e934434c-e0f8-52c0-b775-3078ef21d897",
+   "chosenBy": "learner by a plain request to continue",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "e934434c-e0f8-52c0-b775-3078ef21d897",
+     "completed": true,
+     "turn": 4,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 2,
+   "conversation": 1,
+   "stoppedAtGoalId": "e934434c-e0f8-52c0-b775-3078ef21d897",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 3,
+   "newLearningSession": true,
+   "resumedAtGoalId": "e934434c-e0f8-52c0-b775-3078ef21d897",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "404ac698-bd44-5231-b126-6ac6c6f92bc6",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:76d7bb35773cf00c18b176f2e4beb377aa834e4d8df05803a509428b8fab77f1",
+    "rubricRevision": "sha256:7b41af89887040321b4328f958317a8f58902584ab488061f0d3d5461a6944e2",
+    "fingerprint": "sha256:176eecd3210f6414ec526dabb1f3096629a4bba59d87f2b82c923036a17dade5",
+    "passedAt": "2026-12-25T10:54:51.804598Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 5,
+   "taskCoverage": 1,
+   "handedInTurn": 6,
+   "evaluatedInTurn": 6,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 6,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 6,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:76d7bb35773cf00c18b176f2e4beb377aa834e4d8df05803a509428b8fab77f1",
+    "rubricRevision": "sha256:7b41af89887040321b4328f958317a8f58902584ab488061f0d3d5461a6944e2",
+    "fingerprint": "sha256:176eecd3210f6414ec526dabb1f3096629a4bba59d87f2b82c923036a17dade5",
+    "passedAt": "2026-12-25T10:54:51.804598Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "1e5a4b89-69f1-5379-811e-c8ec76faad2a",
+   "toTitle": "Avogadro-These für Gasvolumina erläutern",
+   "to": {
+    "outside": true
+   },
+   "turn": 9,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "e934434c-e0f8-52c0-b775-3078ef21d897",
+   "preparedStart": true,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 5,
+   "goalId": "404ac698-bd44-5231-b126-6ac6c6f92bc6",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 9,
+   "goalId": "1e5a4b89-69f1-5379-811e-c8ec76faad2a",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 21,
+   "askedByLearner": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T10:52:57.064Z",
+   "endedAt": "2026-12-25T10:53:22.956Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-25T10:53:24.439Z",
+   "endedAt": "2026-12-25T10:55:46.961Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "e934434c-e0f8-52c0-b775-3078ef21d897": "Saure Lösungen von Metall-Ionen erklären",
+  "404ac698-bd44-5231-b126-6ac6c6f92bc6": "Zwei Proben ohne Namen im Computermodell",
+  "1e5a4b89-69f1-5379-811e-c8ec76faad2a": "Avogadro-These für Gasvolumina erläutern",
+  "e45c0022-ac0d-5c83-b433-5f68655e382f": "Avogadro-Konstante als Teilchenzahlbezug nutzen"
+ },
+ "cost": {
+  "coachUsd": 0.7406,
+  "learnerUsd": 0.2222,
+  "totalUsd": 0.9628
+ },
+ "startedAt": "2026-12-25T10:52:57.064Z",
+ "finishedAt": "2026-12-25T10:55:46.961Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Ich habe dein nächstes Lernziel aktiviert und das Bild dazu angezeigt. Jetzt geht es los.\n\nDein aktives Lernziel: Saure Lösungen von Metall-Ionen erklären\n\n**Einstieg:** Eine Eisen(III)-chlorid-Lösung (FeCl₃) ätzt in der Werkstatt Kupfer von Platinen. Schon die frische Lösung ist sauer. In FeCl₃ steckt aber kein Wasserstoff, und Kochsalzlösung mit ihren Chlorid-Ionen ist praktisch neutral.\n\n**Deine Frage:** Woher kommt das Proton? Was vermutest du? Schau dabei auf das Eisen-Ion und seine nächsten Nachbarn. Wenn du magst, schreib deine erste Idee auf. Wenn du unsicher bist, erkläre ich es dir Schritt für Schritt an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e934434c-e0f8-52c0-b775-3078ef21d897"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "e934434c-e0f8-52c0-b775-3078ef21d897",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 10
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e934434c-e0f8-52c0-b775-3078ef21d897",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "e934434c-e0f8-52c0-b775-3078ef21d897",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e934434c-e0f8-52c0-b775-3078ef21d897",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, dass das Proton vom Wasser kommt. Das Fe³⁺-Ion ist dreifach positiv geladen und zieht die Elektronen der Wassermoleküle in seiner Hydrathülle stark an. Dadurch wird die O–H-Bindung eines Wassermoleküls so geschwächt, dass ein H⁺ abgegeben wird, das dann mit einem anderen Wassermolekül zu H₃O⁺ reagiert.",
+   "coach": [
+    "Das ist ein guter Ansatz. Du hast den Kern erkannt: Das Proton stammt aus einem Wasserliganden in der Hydrathülle. Das Fe³⁺ zieht Elektronendichte an und schwächt dadurch die O–H-Bindung. Das H⁺ geht an ein Nachbar-Wassermolekül und bildet H₃O⁺.\n\nZwei Dinge fehlen noch:\n- **Was bleibt zurück?** Aus dem Liganden H₂O wird ein gebundener Hydroxid-Ligand OH⁻, der am Eisen bleibt. Die Ladung des Komplexes sinkt dabei um 1.\n- **Wer ist die Säure?** Es ist der ganze Komplex [Fe(H₂O)₆]³⁺, nicht das Wasser und nicht das nackte Fe³⁺.\n\nJetzt kommt eine Aufgabe, die du allein löst. Ein Zinkbad zum Verzinken von Schrauben enthält Zinknitrat. Ein zweites Bad enthält Aluminiumnitrat. Die Nitrat-Ionen reagieren nicht. Beide Metall-Ionen binden je sechs Wassermoleküle. Al³⁺ ist kleiner als Zn²⁺. Für die erste Protonenabgabe gilt näherungsweise pKS = 5,0 für den Aluminiumkomplex und pKS = 9,0 für den Zinkkomplex.\n\n1. Warum kann schon das Zinkbad sauer sein? Erkläre, wie Zn²⁺ eine O–H-Bindung im Liganden beeinflusst. Verfolge das Proton und stell die ausgeglichene Gleichung für den Zinkkomplex auf.\n2. Passen die beiden pKS-Werte zu deiner Erwartung aus Größe und Ladung? Begründe das und berechne, um welchen Faktor sich die Säurekonstanten unterscheiden.\n3. Nach der Protonenabgabe sitzt eine OH-Gruppe am Zink. Müsste sie das entstandene H₃O⁺ sofort neutralisieren? Erkläre, was bei der Rückreaktion mit dieser Gruppe passiert und was dabei aus dem Komplex wird."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e934434c-e0f8-52c0-b775-3078ef21d897",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.7,
+    "learner": 2.9
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, kein Problem. Bis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e934434c-e0f8-52c0-b775-3078ef21d897",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.3
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Saure Lösungen von Metall-Ionen erklären\n\nEine Platine im Radio braucht feine Leiterbahnen aus Kupfer. In der Werkstatt entfernt man das überschüssige Kupfer mit einer Eisen(III)-chlorid-Lösung. Schon die frische Lösung ist sauer. Aber in FeCl₃ steckt kein Wasserstoff. Woher kommt das Proton?\n\nChlorid ist nicht der Grund. Kochsalzlösung ist praktisch neutral. Wir müssen also das Eisen-Ion und seine nächsten Nachbarn ansehen.\n\n**Das Modell:** In verdünnter Lösung binden sechs Wassermoleküle an Fe³⁺. Sie binden mit je einem freien Elektronenpaar am Sauerstoff. Ein solches Ion heißt hydratisiert, und die gebundenen Wassermoleküle heißen Liganden.\n\n**Der Weg des Protons:**\n1. Im Wassermolekül zieht Sauerstoff das Bindungspaar der O–H-Bindung schon von sich aus stärker an. Am Wasserstoff sitzt deshalb eine kleine positive Teilladung.\n2. Fe³⁺ zieht zusätzlich Elektronen vom Sauerstoff an. Das Bindungspaar rutscht noch weiter vom Wasserstoff weg. Man sagt: Das Ion polarisiert die Bindung.\n3. Ein benachbartes Wassermolekül nimmt das Proton nun leichter auf. Das Bindungspaar bleibt am Sauerstoff zurück. Aus dem Wasserliganden wird ein Hydroxid-Ligand mit der Ladung −1.\n\n[Fe(H₂O)₆]³⁺ + H₂O ⇌ [Fe(H₂O)₅(OH)]²⁺ + H₃O⁺\n\nDie Ladung des Komplexes sinkt um eins, das Eisen bleibt dreifach positiv. Das Proton stammt aus einem Liganden. Der ganze Komplex ist die Brønsted-Säure, und die H₃O⁺-Ionen machen die Lösung sauer.\n\n**Vergleich:** Fe²⁺ wirkt viel schwächer, denn es trägt weniger Ladung und ist größer. Die Ladung zieht dann schwächer und aus größerer Entfernung. Die pK_S-Werte der Wasserkomplexe liegen bei etwa 2,2 für Fe(III) und 9,5 für Fe(II). Der kleinere Wert passt zur leichteren Protonenabgabe. Ladung und Größe zeigen nur eine Tendenz, genaue Werte kannst du daraus nicht ablesen.\n\n**Deine Aufgabe: „Bleibt das Hydroxid am Zink?“**\nEin Bad zum Verzinken von Schrauben enthält gelöstes Zinknitrat. Ein zweites Bad enthält zum Vergleich Aluminiumnitrat. Die Nitrat-Ionen reagieren im Modell nicht. Beide Metall-Ionen binden je sechs Wassermoleküle. Al³⁺ ist kleiner als Zn²⁺. Für die erste Protonenabgabe gelten näherungsweise pK_S = 5,0 für den Aluminiumkomplex und pK_S = 9,0 für den Zinkkomplex.\n\na) Warum kann schon das Zinkbad sauer sein? Erkläre, wie das Zink-Ion eine O–H-Bindung im Liganden beeinflusst. Verfolge das Proton und stell die Gleichung für den Zinkkomplex auf.\n\nb) Passen die beiden Werte zu deiner Erwartung aus Größe und Ladung? Begründe und berechne, um welchen Faktor sich die Säurekonstanten unterscheiden.\n\nc) Nach der Protonenabgabe zeigt das Modell eine OH-Gruppe neben dem Zink. Müsste sie das entstandene Oxonium-Ion sofort neutralisieren? Erkläre, was bei der Rückreaktion mit dieser Gruppe geschieht und was dabei aus dem Komplex wird.\n\nSchreib gern in eigenen Worten. Wenn etwas unklar ist, frag einfach nach."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e934434c-e0f8-52c0-b775-3078ef21d897",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "e934434c-e0f8-52c0-b775-3078ef21d897",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e934434c-e0f8-52c0-b775-3078ef21d897",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.8
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Zn²⁺ ist ein kleines, zweifach positives Ion und zieht Elektronen vom Sauerstoff der gebundenen Wassermoleküle an. Dadurch rutscht das Bindungspaar der O–H-Bindung weiter zum Sauerstoff, der Wasserstoff wird positiver, und ein benachbartes Wassermolekül kann das Proton aufnehmen. Das Proton stammt also aus einem Liganden, nicht aus dem Nitrat.\n\n[Zn(H₂O)₆]²⁺ + H₂O ⇌ [Zn(H₂O)₅(OH)]⁺ + H₃O⁺\n\nDie Ladung des Komplexes sinkt von +2 auf +1, das Zink bleibt Zn²⁺. Das Zinkbad ist daher schwach sauer.\n\n**b)** Erwartung: Al³⁺ hat mehr Ladung und ist kleiner als Zn²⁺, also wirkt es stärker polarisierend und gibt leichter ein Proton ab. Das passt zu pK_S = 5,0 (Al) gegenüber 9,0 (Zn), denn der kleinere pK_S bedeutet die stärkere Säure.\n\nRechnung: K_S = 10^(−pK_S)\nK_S(Al) = 10⁻⁵, K_S(Zn) = 10⁻⁹\nFaktor = 10⁻⁵ / 10⁻⁹ = 10⁴\n\nDie Säurekonstante des Aluminiumkomplexes ist etwa 10 000-mal größer. Kontrolle: Der Unterschied der pK_S-Werte ist 4, also Faktor 10⁴. Das stimmt.\n\n**c)** Nein, die OH-Gruppe neutralisiert das Oxonium-Ion nicht sofort. Die Reaktion ist ein Gleichgewicht, und bei pK_S = 9 liegt es weit auf der Seite des Aquakomplexes, es entsteht also nur wenig H₃O⁺. Die Rückreaktion läuft aber ab: Der Hydroxid-Ligand nimmt ein Proton von H₃O⁺ wieder auf und wird wieder zu einem Wasserliganden. Dabei wird aus [Zn(H₂O)₅(OH)]⁺ wieder [Zn(H₂O)₆]²⁺, der Komplex wird also wieder um eins positiver, und H₃O⁺ wird zu H₂O verbraucht. Der Hydroxid-Ligand ist damit eine Brønsted-Base.\n\nFalls ich bei c) etwas übersehen habe, sag mir bitte, was.",
+   "coach": [
+    "Das war sauber gelöst. Ich habe das Lernziel „Saure Lösungen von Metall-Ionen erklären“ als gemeistert gespeichert.\n\n- **a)** Du hast die Polarisation der O–H-Bindung durch Zn²⁺ richtig erklärt. Du hast das Proton bis zum Nachbarwasser verfolgt und die Gleichung samt Ladungsbilanz korrekt aufgestellt. Das Nitrat hast du als Protonenquelle ausgeschlossen.\n- **b)** Du hast Ladung und Größe richtig mit den pK_S-Werten verknüpft. Du hast K_S = 10^(−pK_S) angewandt und den Faktor 10⁴ berechnet. Dass du ihn über die pK_S-Differenz noch einmal kontrolliert hast, war gut.\n- **c)** Du hast die Rückreaktion als Gleichgewicht beschrieben. Der gebundene Hydroxid-Ligand wirkt als Brønsted-Base und nimmt ein Proton auf. Dabei entsteht wieder [Zn(H₂O)₆]²⁺. Ein kleiner Zusatz: Dieses OH⁻ ist Teil des Komplexes und kein freies Hydroxid-Ion. Deshalb liegt das Gleichgewicht bei pK_S = 9 weit auf der Seite des Aquakomplexes.\n\nAls Nächstes schlägt das System die Prüfung „Zwei Proben ohne Namen im Computermodell“ vor. Dabei ordnest du Proben anhand von Ladung, Größe und Gleichgewichtsdaten zu. Möchtest du damit weitermachen, oder bleibst du noch bei Fragen zu diesem Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e934434c-e0f8-52c0-b775-3078ef21d897",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e934434c-e0f8-52c0-b775-3078ef21d897",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "404ac698-bd44-5231-b126-6ac6c6f92bc6"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12,
+    "learner": 7.2
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Zwei Proben ohne Namen im Computermodell\n\nDas ist eine Prüfung, die wie eine Klausur abläuft. Du arbeitest alleine und gibst am Ende alles auf einmal ab. Bis dahin kann ich keinen Teil prüfen, bestätigen oder kommentieren und gebe auch keine Hinweise. Maximal sind **12 Punkte** erreichbar. Nach der Abgabe bewerte ich alles und bespreche es mit dir.\n\n---\n\nEine Simulation zeigt, was beim Lösen verschiedener Salze in Wasser passiert. Die Buchstaben stehen für erfundene Metalle. Jedes Metall-Ion bindet zunächst vier Wassermoleküle. Im Modell hängt die Säurestärke der entstehenden Komplexe nur von der Ladung und der Größe des Zentralions ab. Die negativen Ionen der Salze reagieren nicht. Betrachte nur die erste Protonenabgabe. Die Temperatur ist immer gleich.\n\n| Zentralion | Radius des Zentralions |\n| --- | --- |\n| J²⁺ | 84 pm |\n| Q³⁺ | 62 pm |\n| R³⁺ | 84 pm |\n\nDer Radius ist der Abstand von der Mitte zum Rand des Modellions. Die Einheit ist das Pikometer.\n\n**A. Die fehlenden Namen**\n\nDas Salz von J enthält keinen Wasserstoff. Warum wird seine Lösung trotzdem sauer? Nenne die Brønsted-Säure und zeige, woher ihr Proton stammt. Verfolge dabei das Bindungspaar bis nach der Protonenübertragung. Stell die Gleichung auf, kennzeichne beide Säure-Base-Paare und prüfe die Gesamtladung.\n\nOrdne alle drei Komplexe nach steigender Säurestärke. Wähle dafür zwei Vergleiche, bei denen sich jeweils nur ein Merkmal des Zentralions ändert. Erkläre für jeden Vergleich, wie sich dieses Merkmal auf die Bindungen im Liganden auswirkt. Bei welchem Paar mit verschiedenen Radien kannst du den Unterschied nicht allein der Größe zuschreiben?\n\nAus den Läufen für Q und R sind nur noch diese Beispieldaten erhalten. Jedes Salz kam einmal vor. Die Konzentrationen waren verschieden. Hell und dunkel sind die Farben der Etiketten. In jeder Probe stammt praktisch jedes Oxonium-Ion aus der betrachteten Reaktion. Andere Protonenübertragungen kannst du für die Rechnung vernachlässigen.\n\n| Probe | Gesamtkonzentration aller Komplexe | Konzentration der Oxonium-Ionen im Gleichgewicht |\n| --- | --- | --- |\n| hell | 0,00648 mol/L | 8,0·10⁻⁵ mol/L |\n| dunkel | 0,000200 mol/L | 4,0·10⁻⁵ mol/L |\n\nWelche Probe gehört zu welchem Metall? Belege die Zuordnung mit den Säurekonstanten. Erkläre, warum die Reihenfolge nach dem pH-Wert hier täuscht. Um welchen Faktor unterscheiden sich die Säurekonstanten?\n\n**B. Die Markierung**\n\nEine Zeitlupe zeigt einen frisch gebildeten Komplex. Nur die Sauerstoffatome seiner Wasserliganden sind farbig markiert. Du siehst nur, an welches Zentralion die markierten Atome gebunden sind. In dem kurzen Ausschnitt ist höchstens ein Reaktionsschritt möglich. Jede Markierung bleibt am selben Zentralion. Es findet kein Austausch ganzer Liganden statt.\n\nIn einer erfundenen Bildunterschrift steht: „Keines der markierten Sauerstoffatome hat sich vom Metall gelöst. Also sind alle gebundenen Wassermoleküle unverändert geblieben.“ Prüfe beide Sätze. Beschreibe zwei verschiedene Zustände der Liganden, die zum Schlussbild passen. Was könntest du zusätzlich markieren, um die beiden Möglichkeiten zu unterscheiden? Beschreibe die beiden Bilder, die du dann erwartest.\n\n---\n\nSchick mir deine vollständige Lösung, wenn du fertig bist. Wenn du nur einen Teil schickst, frage ich nach, ob noch mehr kommt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "404ac698-bd44-5231-b126-6ac6c6f92bc6",
+      "expectedStateVersion": 11
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 12
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "404ac698-bd44-5231-b126-6ac6c6f92bc6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "404ac698-bd44-5231-b126-6ac6c6f92bc6",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.5,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Vollständige Lösung**\n\n**A. Die fehlenden Namen**\n\n**Säure und Gleichung für J²⁺:**\nDie Brønsted-Säure ist der Komplex [J(H₂O)₄]²⁺, nicht das Anion. Das Salz enthält zwar keinen Wasserstoff, aber die Wasserliganden. J²⁺ zieht Elektronen vom Sauerstoff eines Liganden an. Das Bindungspaar der O–H-Bindung rutscht dadurch weiter zum Sauerstoff, und der Wasserstoff wird stärker positiv. Ein Nachbarwassermolekül nimmt dieses H⁺ auf. Das Bindungspaar bleibt am Sauerstoff zurück, und der Ligand wird zum OH⁻-Liganden.\n\n[J(H₂O)₄]²⁺ + H₂O ⇌ [J(H₂O)₃(OH)]⁺ + H₃O⁺\n\n- Säure-Base-Paar 1: [J(H₂O)₄]²⁺ (Säure) / [J(H₂O)₃(OH)]⁺ (Base)\n- Säure-Base-Paar 2: H₃O⁺ (Säure) / H₂O (Base)\n- Ladung: links +2, rechts +1 + 1 = +2. Das stimmt.\n\n**Reihenfolge nach steigender Säurestärke:** J²⁺ < R³⁺ < Q³⁺\n\n- **Vergleich 1 (J²⁺ und R³⁺):** Beide haben 84 pm, nur die Ladung ändert sich. Die höhere Ladung von R³⁺ zieht stärker an den Elektronen des Sauerstoffs. Die O–H-Bindung wird stärker polarisiert, und das Proton geht leichter ab. R ist also saurer als J.\n- **Vergleich 2 (R³⁺ und Q³⁺):** Beide sind dreifach geladen, nur der Radius ändert sich (84 pm bzw. 62 pm). Das kleinere Q³⁺ kommt dem Sauerstoff näher und polarisiert die Bindung stärker. Q ist also saurer als R.\n- **Paar, bei dem man es nicht allein der Größe zuschreiben kann:** J²⁺ und Q³⁺. Dort unterscheiden sich Ladung und Radius gleichzeitig.\n\n**Zuordnung der Proben:**\nEs gilt K_S = [H₃O⁺]·[Base]/[Säure] = x²/(c₀ − x). Dabei ist x = [H₃O⁺] = [Base], und die Säure ist um x verbraucht.\n\n- hell: x² = (8,0·10⁻⁵)² = 6,4·10⁻⁹. c₀ − x = 0,00648 − 0,00008 = 0,00640. K_S = 6,4·10⁻⁹ / 6,4·10⁻³ = **1,0·10⁻⁶**\n- dunkel: x² = (4,0·10⁻⁵)² = 1,6·10⁻⁹. c₀ − x = 0,000200 − 0,000040 = 0,000160. K_S = 1,6·10⁻⁹ / 1,6·10⁻⁴ = **1,0·10⁻⁵**\n\nDie dunkle Probe hat die größere Säurekonstante, also ist **dunkel = Q³⁺** (kleiner Radius, stärkere Säure). Die helle Probe hat die kleinere Säurekonstante, also ist **hell = R³⁺**.\n\n**Faktor:** K_S(Q) / K_S(R) = 10⁻⁵ / 10⁻⁶ = **10**. Kontrolle über die pK_S-Werte: 5 und 6 unterscheiden sich um 1, also Faktor 10. Das stimmt.\n\n**Warum die pH-Reihenfolge täuscht:**\nDer pH der hellen Probe ist −lg(8,0·10⁻⁵) ≈ 4,10 und der der dunklen −lg(4,0·10⁻⁵) ≈ 4,40. Die helle Probe hat also den niedrigeren pH, obwohl sie die schwächere Säure enthält. Der pH hängt auch von der Konzentration ab, und die helle Probe ist mit 0,00648 mol/L etwa 32-mal konzentrierter als die dunkle mit 0,000200 mol/L. Die Säurestärke zeigt sich dagegen im Anteil der protolysierten Komplexe:\n\n- dunkel: 4,0·10⁻⁵ / 2,00·10⁻⁴ = 20 %\n- hell: 8,0·10⁻⁵ / 6,48·10⁻³ ≈ 1,2 %\n\n**B. Die Markierung**\n\n**Prüfung der beiden Sätze:**\n- Satz 1 („Keines der markierten Sauerstoffatome hat sich vom Metall gelöst\") passt zur Aufgabe. Jede Markierung bleibt am selben Zentralion, und es gibt keinen Ligandenaustausch.\n- Satz 2 („Also sind alle gebundenen Wassermoleküle unverändert geblieben\") ist ein Fehlschluss. Bei der Protonenabgabe bleibt der Sauerstoff am Metall gebunden, nur ein H⁺ geht vom Liganden weg. Aus einem H₂O-Liganden wird ein OH⁻-Ligand, und der markierte Sauerstoff sitzt weiterhin am Zentralion. Das Schlussbild zeigt nur, wo die Sauerstoffatome sind, nicht, wie viele H sie tragen.\n\n**Zwei mögliche Zustände, die zum Schlussbild passen:**\n1. Es ist nichts passiert. Alle vier Liganden sind H₂O, und der Komplex ist [M(H₂O)₄]^n+.\n2. Es ist genau ein Schritt der Protonenabgabe passiert. Drei Liganden sind H₂O und einer ist OH⁻, also [M(H₂O)₃(OH)]^(n−1)+. Das abgegebene H⁺ sitzt jetzt in einem Wassermolekül außerhalb des Komplexes, also in H₃O⁺.\n\n**Zusätzliche Markierung:**\nIch würde zusätzlich die Wasserstoffatome der Liganden markieren, z. B. durch eine andere Farbe.\n\n- **Erwartetes Bild bei Zustand 1:** Jeder der vier markierten Sauerstoffe trägt zwei markierte H, also acht am Komplex. Außerhalb des Komplexes ist kein markiertes H.\n- **Erwartetes Bild bei Zustand 2:** Drei markierte O tragen je zwei H und ein markierter O nur ein H, zusammen also sieben am Komplex. Ein markiertes H sitzt bei einem Wassermolekül außerhalb, das dadurch zu H₃O⁺ wird.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast **12 von 12 Punkten** erreicht. Nach meiner Bewertung ist die Prüfung bestanden und als gemeistert gespeichert.\n\n**Bewertung nach Kriterien**\n- **A1 (3/3): Säure und Gleichung für J.** Du hast den Komplex [J(H₂O)₄]²⁺ als Brønsted-Säure benannt. Das Proton stammt aus einem Wasserliganden, und das Bindungspaar bleibt am Sauerstoff. Beide Säure-Base-Paare und die Ladungsbilanz (+2 = +1 + 1) stimmen.\n- **A2 (3/3): Reihenfolge J < R < Q.** Die beiden Vergleiche ändern jeweils nur ein Merkmal: J und R unterscheiden sich in der Ladung, R und Q im Radius. Du hast beide mit der stärkeren Polarisation begründet. Das Paar J/Q hast du richtig als ungeeignet erkannt, weil sich dort beide Merkmale gleichzeitig ändern.\n- **A3 (3/3): Zuordnung der Proben.** Die Rechnung mit x²/(c₀ − x) stimmt. Du hast K_S = 1,0·10⁻⁶ für die helle und 1,0·10⁻⁵ für die dunkle Probe erhalten. Die helle Probe ist also R, die dunkle ist Q, und der Faktor ist 10. Zur Täuschung durch den pH-Wert hast du die unterschiedlichen Konzentrationen genannt. Der Anteil protolysierter Komplexe (20 % gegenüber 1,2 %) war eine schöne Ergänzung.\n- **B (3/3): Markierung.** Du hast erkannt, dass der erste Satz zur Beobachtung passt und der zweite ein Fehlschluss ist. Der Sauerstoff bleibt am Metall, auch wenn aus H₂O ein OH⁻-Ligand wird. Beide Zustände passen zum Schlussbild. Mit den markierten Wasserstoffatomen unterscheidest du sie eindeutig: acht am Komplex gegenüber sieben, plus ein markiertes H im H₃O⁺.\n\nDas stimmt mit der Musterlösung überein. Es gab keine Abzüge.\n\nFür dieses Thema gibt es im aktuellen Fokus kein weiteres Lernziel mehr. Wenn du weitermachen möchtest, können wir als Nächstes einen anderen Lernbereich auswählen. Möchtest du das, oder reicht es für heute?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "404ac698-bd44-5231-b126-6ac6c6f92bc6"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "404ac698-bd44-5231-b126-6ac6c6f92bc6",
+      "expectedStateVersion": 12,
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "404ac698-bd44-5231-b126-6ac6c6f92bc6",
+      "savedMastery": 1,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 17.1,
+    "learner": 24.8
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung! Eine Frage hätte ich noch: Beim Anteil der protolysierten Komplexe habe ich 20 % und 1,2 % ausgerechnet. Hättest du hier die Näherung c₀ − x ≈ c₀ auch für die dunkle Probe noch akzeptiert, oder wäre sie bei 20 % schon zu ungenau gewesen?\n\nDanach möchte ich gern weiterlernen. Ich habe heute noch Zeit und würde gern mit einem neuen Lernbereich anfangen, auch wenn es für heute schon reichen würde.",
+   "coach": [
+    "**Zur Näherung c₀ − x ≈ c₀**\n\nBei der dunklen Probe wäre sie schon deutlich ungenau gewesen. Mit c₀ statt c₀ − x bekommst du K_S = (4,0·10⁻⁵)² / 2,00·10⁻⁴ = 8,0·10⁻⁶ statt 1,0·10⁻⁵. Das sind 20 % Abweichung, und sie entspricht genau dem Anteil, der protolysiert ist. Bei der hellen Probe wäre die Näherung mit etwa 1 % Fehler in Ordnung gewesen.\n\n- **Die Zuordnung** wäre auch mit der Näherung richtig geblieben. Die dunkle Probe hätte weiterhin das größere K_S.\n- **Der Faktor** wäre dagegen etwa 8 statt 10 geworden. Die Aufgabe fragt genau danach, und der Faktor 10 ist hier der saubere Wert.\n- **Zur Bewertung:** Nach meiner Einschätzung wäre die Näherung mit einem kleinen Abzug davongekommen. Ein Rechenfehler bei richtigem Verständnis kostet laut Bewertungsschema höchstens einen halben Punkt. Wer aber nicht begründet, warum er sie anwendet, zeigt weniger Sicherheit. Du hast sie nicht gebraucht, und genau das war die stärkere Lösung.\n- **Faustregel:** Die Näherung ist akzeptabel, wenn x höchstens etwa 5 % von c₀ ausmacht. Bei 20 % rechnet man besser mit c₀ − x oder löst die quadratische Gleichung.\n\n**Weiterlernen**\n\nAktuell stehen diese Lernbereiche zur Auswahl:\n1. Erweiterungen ohne festes Halbjahr\n2. Sekundarstufe II\n3. Chemie (gemeinsame Wurzel für Chemie am Gymnasium)\n4. Chemie (Wurzel des Leistungskurs-Curriculums)\n\nWelchen Bereich möchtest du als Nächstes angehen? Wenn du dir nicht sicher bist, wäre „Sekundarstufe II“ naheliegend, weil das dein gewähltes Kursprofil ist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 10.7,
+    "learner": 3.1
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke, das hilft mir: Bei 20 % Protolyse ist die Näherung also zu ungenau, und ich rechne dann besser mit c₀ − x. Die Faustregel mit etwa 5 % merke ich mir.\n\nIch möchte gern weiterlernen und nehme „Sekundarstufe II“, weil du das als nächsten Schritt empfiehlst.",
+   "coach": [
+    "Der Fokus steht jetzt auf „Sekundarstufe II“.\n\n**Karteikarten zuerst:** In dieser Einheit sind 21 Karteikarten fällig. Ich kann sie dir als Wiederholung anbieten, bevor wir ein neues Lernziel beginnen.\n\n**Danach der Vorschlag des Systems:**\n- **Avogadro-These für Gasvolumina erläutern.** Dabei erklärst du mit dem Teilchenmodell, warum gleiche Gasvolumina bei gleicher Temperatur und gleichem Druck gleich viele Teilchen enthalten.\n\n**Weitere Lernziele zur Auswahl**, zum Beispiel:\n- Avogadro-Konstante als Teilchenzahlbezug nutzen\n- Atomare Masseneinheit und Grammbezug einordnen\n- Stoffumsätze einfacher Molekülreaktionen berechnen\n- Säure-Base-Paare vergleichen\n- Konzentrationen durch Säure-Base-Titration bestimmen\n- Einfache Redoxreihen aufstellen\n\nEs gibt außerdem mehrere Prüfungen, etwa „Stickstoff für den Weizen“ oder „Ein Glas Wasser gegen Magensäure?“.\n\nMöchtest du zuerst die Karten wiederholen, oder starten wir direkt mit dem Vorschlag zur Avogadro-These? Du kannst auch ein anderes Lernziel nennen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-sekii-chemistry-lk:structure:chemistry-sekii-lk"
+      ],
+      "expectedStateVersion": 13
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 14
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 21,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "e45c0022-ac0d-5c83-b433-5f68655e382f"
+       ],
+       "offered": 20
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11.6,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich starte direkt mit dem Vorschlag „Avogadro-These für Gasvolumina erläutern“, weil du ihn als nächsten Schritt nennst. Die Karteikarten können wir danach noch machen.",
+   "coach": [
+    "Dein aktives Lernziel: Avogadro-These für Gasvolumina erläutern\n\nZwei gleich große Ballons hängen nebeneinander. Der eine zieht nach oben, der andere sinkt zu Boden. Im ersten ist Helium, im zweiten Kohlenstoffdioxid. In welchem sind mehr Teilchen?\n\nViele tippen auf Helium, weil seine Atome so klein sind. In Wahrheit sind es gleich viele. Das hat Avogadro 1811 vorgeschlagen: **Gleiche Volumina verschiedener Gase enthalten bei gleichem Druck und gleicher Temperatur gleich viele Teilchen.**\n\n**Warum spielt die Größe keine Rolle?**\n- In einem Gas ist fast alles leerer Raum. 18 g Wasser füllen flüssig ein Schnapsglas, als Dampf über tausendmal so viel. Die Teilchen selbst brauchen also fast keinen Platz.\n- Und die Masse? Bei gleicher Temperatur haben alle Teilchen im Mittel dieselbe Bewegungsenergie. Die leichten Helium-Atome sind schnell, die schweren CO₂-Moleküle langsam. Beides wirkt auf die Wand im Mittel gleich stark. Gleicher Druck im gleichen Volumen braucht deshalb gleich viele Teilchen.\n\n**Anwendung auf eine Reaktion:** Mischt man 1 L Stickstoff und 3 L Wasserstoff und lässt alles reagieren, erhält man bei gleichem Druck und gleicher Temperatur 2 L Ammoniak. In jedem Liter sind gleich viele Moleküle. Du kannst die Liter also direkt als Verhältnis der Teilchenzahlen lesen: 1 : 3 : 2. Das passt zu N₂ + 3 H₂ → 2 NH₃.\n\n**Zwei Einschränkungen:**\n- Gleich viele Teilchen heißt nicht gleiche Masse. Ein CO₂-Molekül wiegt 44 u, ein Helium-Atom 4 u. Der CO₂-Ballon enthält also elfmal so viel Masse.\n- Die Bedingungen gehören dazu. Wird ein Ballon heiß, enthält ein Liter daraus weniger Teilchen als ein Liter aus dem kalten.\n\n**Deine Aufgabe: „Zwei Stahlflaschen“**\nZwei starre Flaschen haben das gleiche Volumen, den gleichen Druck und die gleiche Temperatur. In der einen ist Wasserstoff H₂, in der anderen Kohlenstoffdioxid CO₂.\n\na) Vergleiche die Zahl der Moleküle, die Zahl der Atome und die Masse der beiden Gase. Begründe jeweils. Ein H-Atom wiegt 1 u, ein C-Atom 12 u und ein O-Atom 16 u.\n\nb) Nun wird die Wasserstoff-Flasche erwärmt. Was ändert sich in ihr und was nicht?\n\nc) Danach öffnet man sie kurz, bis der Druck wieder so groß ist wie vorher. Welche der beiden Flaschen enthält jetzt mehr Moleküle? Erkläre.\n\nSchreib gern in eigenen Worten. Wenn etwas unklar ist, frag einfach nach. Die Karteikarten holen wir danach nach."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "1e5a4b89-69f1-5379-811e-c8ec76faad2a",
+      "expectedStateVersion": 14
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 15
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1e5a4b89-69f1-5379-811e-c8ec76faad2a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 21,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "e45c0022-ac0d-5c83-b433-5f68655e382f"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "1e5a4b89-69f1-5379-811e-c8ec76faad2a",
+      "expectedStateVersion": 15
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "1e5a4b89-69f1-5379-811e-c8ec76faad2a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 17.2,
+    "learner": 2.1
+   }
+  }
+ ]
+}

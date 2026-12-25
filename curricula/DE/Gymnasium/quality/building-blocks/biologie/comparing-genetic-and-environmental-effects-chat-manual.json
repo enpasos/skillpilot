@@ -1,0 +1,967 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "6d58f0a0-af94-5238-9b7f-4872863cadeb",
+ "label": "comparing-genetic-and-environmental-effects",
+ "title": "Erbgut und Umwelt im Vergleich",
+ "taskId": "0271dd17-5e74-591a-9730-5872b942416f",
+ "contentSha256": "sha256:4788958328c4baf6433cc8e3f99cc001ef2a0153fbebdd7563ae2790277237a3",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "connector: turn 70: the coach mistyped the name of set_skillpilot_active_goal; the host refused the call, and the coach repeated it correctly in the same turn"
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendBuild": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:eb8aea64b974a16cfe84a6bac350d04c55bf73b68c86f13e987265c9a52a2f24"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "10",
+  "focus": "Klasse 10",
+  "blocks": 10,
+  "sequence": [
+   "how-new-cells-receive-their-genetic-material",
+   "how-gametes-generate-diversity",
+   "inheritance-in-family-pedigrees",
+   "what-a-karyogram-can-reveal",
+   "where-genetic-changes-occur",
+   "comparing-genetic-and-environmental-effects",
+   "how-inherited-traits-become-more-common",
+   "similar-animals-different-species",
+   "tracing-humans-through-geological-time",
+   "what-people-learn-from-each-other"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 117,
+  "conversations": 20,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/biologie-10/manual/walk-manual-transcript-117.json",
+   "finalSha256": "sha256:3f95e41e261bc544760cda66ba7192ede51a4f14353d3814a595963164753d19",
+   "sha256": "sha256:54b2d0b9460c0aacc3876dbed6bf5706a3cf0d5e157caebf840d8efc4f8e02c4",
+   "bytes": 427779,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 13,
+  "restoredOpenings": [
+   "2d451684-6e53-565e-a987-f362da919d2c"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 64,
+   "firstGoalId": "d0c3e6a7-581b-57bd-8027-e940c6b77af8",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 63
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "d0c3e6a7-581b-57bd-8027-e940c6b77af8",
+     "completed": true,
+     "turn": 65,
+     "conversation": 11,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "3417bb28-e707-57fc-8484-311d4966e26a",
+     "completed": true,
+     "turn": 69,
+     "conversation": 12,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 67,
+   "conversation": 11,
+   "stoppedAtGoalId": "3417bb28-e707-57fc-8484-311d4966e26a",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 12,
+   "turn": 68,
+   "newLearningSession": true,
+   "resumedAtGoalId": "3417bb28-e707-57fc-8484-311d4966e26a",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "0271dd17-5e74-591a-9730-5872b942416f",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:d5ce6e3689358b957ec9de7da6faa12c422e9f5cc0320b72f69ba0ac4d7494fc",
+    "rubricRevision": "sha256:5552d7ab218ddd4bc41c19e005228859ea7138a684371dd44253f5a5fba784e1",
+    "fingerprint": "sha256:32856c43e3ce2d79f8d9c160fe02689eeaeb9cdc0e317742d22e4f4b12a914f8",
+    "passedAt": "2026-12-25T09:47:06.249576Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 70,
+   "taskCoverage": 0.989,
+   "handedInTurn": 71,
+   "evaluatedInTurn": 71,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 71,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 71,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:d5ce6e3689358b957ec9de7da6faa12c422e9f5cc0320b72f69ba0ac4d7494fc",
+    "rubricRevision": "sha256:5552d7ab218ddd4bc41c19e005228859ea7138a684371dd44253f5a5fba784e1",
+    "fingerprint": "sha256:32856c43e3ce2d79f8d9c160fe02689eeaeb9cdc0e317742d22e4f4b12a914f8",
+    "passedAt": "2026-12-25T09:47:06.249576Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "72fac740-85c5-593f-9115-8a98d0106bf1",
+   "toTitle": "Evolution durch Variabilität und Selektion erklären",
+   "to": {
+    "block": "how-inherited-traits-become-more-common",
+    "unitId": "9514d0e5-9cbb-5e01-a6e2-c6197209af9a"
+   },
+   "turn": 72,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 63,
+   "goalId": "d0c3e6a7-581b-57bd-8027-e940c6b77af8",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 66,
+   "goalId": "3417bb28-e707-57fc-8484-311d4966e26a",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 6,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 70,
+   "goalId": "0271dd17-5e74-591a-9730-5872b942416f",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 72,
+   "goalId": "72fac740-85c5-593f-9115-8a98d0106bf1",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 6,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 11,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T09:45:17.942Z",
+   "endedAt": "2026-12-25T09:46:00.236Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 12,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T09:46:00.830Z",
+   "endedAt": "2026-12-25T09:47:29.791Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "d0c3e6a7-581b-57bd-8027-e940c6b77af8": "Mutation und Modifikation mit Kontrolldaten unterscheiden",
+  "3417bb28-e707-57fc-8484-311d4966e26a": "Variabilität durch Mutation und Rekombination erklären",
+  "0271dd17-5e74-591a-9730-5872b942416f": "Ein Streifen auf dem Flügel",
+  "72fac740-85c5-593f-9115-8a98d0106bf1": "Evolution durch Variabilität und Selektion erklären",
+  "2ae2da43-73d5-578f-84f4-be0585a7d8f9": "Arten anhand körperlicher Merkmale hierarchisch einordnen"
+ },
+ "cost": {
+  "coachUsd": 0.7809,
+  "learnerUsd": 0.1495,
+  "totalUsd": 0.9304
+ },
+ "startedAt": "2026-12-25T09:45:17.942Z",
+ "finishedAt": "2026-12-25T09:47:29.791Z",
+ "transcript": [
+  {
+   "index": 63,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Mutation und Modifikation mit Kontrolldaten unterscheiden\n\nEin Rätsel zum Einstieg: Am Fenster steht eine Pflanze mit schmalen Blättern. Weiter hinten im Zimmer wächst eine mit breiteren Blättern. Beide sind Stecklinge derselben Pflanze. Ein Steckling ist ein abgetrennter Trieb, der eigene Wurzeln bildet.\n\n**Wie können die beiden bei gleichem Erbgut so verschieden aussehen?** Und was müsste man vergleichen, um zu prüfen, ob wirklich das Licht der Grund ist? Schreib mir kurz deine Idee.\n\nWenn dir das Thema neu ist, erkläre ich es dir gern an einem Beispiel mit Daten."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "d0c3e6a7-581b-57bd-8027-e940c6b77af8",
+      "expectedStateVersion": 51,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 52
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 52,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d0c3e6a7-581b-57bd-8027-e940c6b77af8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "3417bb28-e707-57fc-8484-311d4966e26a"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d0c3e6a7-581b-57bd-8027-e940c6b77af8",
+      "expectedStateVersion": 52,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d0c3e6a7-581b-57bd-8027-e940c6b77af8",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.7,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 64,
+   "conversation": 11,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Mutation und Modifikation mit Kontrolldaten unterscheiden\n\nSchön, dass du weiterlernst. Du hast die Voraussetzungen dafür schon gesammelt: Gen und Merkmal verknüpfen, Mutationen einordnen und Daten deuten.\n\n**Der Einstieg:** Am Fenster steht eine Pflanze mit schmalen Blättern, weiter hinten im Zimmer eine mit breiteren. Beide sind Stecklinge derselben Pflanze, haben also dasselbe Erbgut. Wie können sie trotzdem verschieden aussehen?\n\n**Kurz erklärt:** Wenn man die Wirkung des Lichts prüfen will, muss man einen Vergleich bauen, bei dem sich *nur* das Licht unterscheidet. Dazu verteilt man gleiche Stecklinge per Los auf helle und schattige Plätze und hält Temperatur, Wasser und Erde gleich.\n\n- Beispieldaten: Bei gleicher Blattlänge (65 mm) sind die Blätter im hellen Licht im Mittel 32 mm breit, bei wenig Licht 46 mm. Das sind 14 mm Unterschied bei gleicher DNA. Eine solche Umweltwirkung heißt **Modifikation**.\n- Eine Pflanze mit besonders schmalen Blättern bei *gleichem* Licht ist noch kein Beweis für eine **Mutation**. Das Blatt allein zeigt nicht, ob sich das Erbgut verändert hat. Selbst ein DNA-Unterschied könnte mit der Blattform nichts zu tun haben. Überzeugend ist erst ein Vergleich mehrerer Pflanzen bei gleicher Umwelt, die sich im Erbgut nur an dieser Stelle unterscheiden. Zeigt sich der Unterschied dabei immer wieder, spricht das für eine Wirkung der DNA-Änderung.\n\n**Deine Aufgabe: „Die kleinen Knollen“** (erfundenes Kartoffelmodell)\n\nEine Knolle wiegt in Gruppe J im Mittel 96 g, in L nur 63 g. In L hat sich ein Basenpaar in einem Gen geändert. Außerdem bekam L weniger Wasser. Die Pflanzen mit dem ursprünglichen Erbgut wurden per Los auf J und K verteilt. Nur die genannte Stelle im Erbgut und die Wassermenge unterscheiden sich zwischen den Gruppen. Bei Wiederholungen ergeben sich dieselben Mittelwerte.\n\n| Gruppe | Erbgut | Wasser | Masse je Knolle im Mittel |\n| --- | --- | --- | --- |\n| J | ursprünglich | reichlich | 96 g |\n| K | ursprünglich | wenig | 78 g |\n| L | verändert | wenig | 63 g |\n\n1. Warum kannst du aus dem Vergleich von J und L allein nicht sagen, wie viel die Änderung im Gen ausmacht?\n2. Welcher Unterschied spricht für eine Modifikation, welcher für eine Wirkung der Mutation? Begründe mit den passenden Gruppen und berechne jeweils den Unterschied.\n3. Eine weitere Gruppe mit verändertem Erbgut bekommt reichlich Wasser. Kannst du ihre mittlere Knollenmasse sicher vorhersagen? Begründe.\n\nProbier es gern in eigenen Worten. Wenn du irgendwo unsicher bist, sag Bescheid, dann erkläre ich es dir noch einmal."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 52,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d0c3e6a7-581b-57bd-8027-e940c6b77af8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "3417bb28-e707-57fc-8484-311d4966e26a"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d0c3e6a7-581b-57bd-8027-e940c6b77af8",
+      "expectedStateVersion": 52,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d0c3e6a7-581b-57bd-8027-e940c6b77af8",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.7
+   }
+  },
+  {
+   "index": 65,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1.** J und L unterscheiden sich in zwei Dingen gleichzeitig: im Erbgut (Gen verändert) und in der Wassermenge (reichlich gegen wenig). Der Unterschied von 96 g − 63 g = 33 g kommt also aus beidem zusammen, und man kann nicht sagen, wie viel davon die Genänderung ausmacht.\n\n**2.** \n- Modifikation: J und K haben dasselbe Erbgut und unterscheiden sich nur im Wasser. 96 g − 78 g = 18 g. Das ist die Umweltwirkung.\n- Mutation: K und L haben gleich wenig Wasser und unterscheiden sich nur im Erbgut. 78 g − 63 g = 15 g. Das spricht für eine Wirkung der Mutation.\n- Kontrolle: 18 g + 15 g = 33 g, das passt zum Gesamtunterschied von J und L.\n\n**3.** Nein, nicht sicher. Man könnte denken: 96 g − 15 g = 81 g. Das gilt aber nur, wenn sich die Wirkungen einfach addieren. Wir haben nur Daten für wenig Wasser, nicht für reichlich Wasser bei verändertem Erbgut. Die Mutation könnte bei viel Wasser einen anderen Effekt haben, vielleicht größer, kleiner oder gar keinen. 81 g wäre nur eine Vermutung, die man erst mit so einer Gruppe prüfen müsste.",
+   "coach": [
+    "Das war sauber gelöst, und das Lernziel „Mutation und Modifikation mit Kontrolldaten unterscheiden“ ist damit gemeistert und gespeichert.\n\n- **Grenze des Vergleichs:** Du hast erkannt, dass sich J und L gleichzeitig in Erbgut und Wasser unterscheiden. Deshalb lassen sich die 33 g nicht auf das Gen allein zurückführen.\n- **Passende Vergleichsgruppen:** J gegen K hat gleiches Erbgut und nur andere Wassermengen. Die 18 g sprechen also für eine Modifikation. K gegen L hat gleiche Wassermenge und anderes Erbgut. Die 15 g sprechen also für eine Wirkung der Mutation. Mit 18 g + 15 g = 33 g hast du außerdem selbst kontrolliert, dass alles zusammenpasst.\n- **Grenze der Vorhersage:** Du hast gesehen, dass 81 g nur eine Vermutung ist, weil für verändertes Erbgut bei reichlich Wasser keine Messung vorliegt.\n\nAls Nächstes schlage ich **„Variabilität durch Mutation und Rekombination erklären“** vor. Passt das für dich, oder möchtest du noch bei diesem Thema bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d0c3e6a7-581b-57bd-8027-e940c6b77af8",
+      "expectedStateVersion": 52,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d0c3e6a7-581b-57bd-8027-e940c6b77af8",
+      "savedMastery": 1,
+      "stateVersion": 53,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "3417bb28-e707-57fc-8484-311d4966e26a"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.7,
+    "learner": 5
+   }
+  },
+  {
+   "index": 66,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Variabilität durch Mutation und Rekombination erklären\n\n**Der Einstieg:** Zwischen grünen Jungpflanzen derselben Art fällt eine mit gelblichen Blättern auf. Eine andere hat grüne Blätter mit gewelltem Rand. Keine der beiden Elternpflanzen hatte diese Kombination. Muss in beiden Pflanzen eine neue Genvariante entstanden sein?\n\n**Kurz erklärt:**\n- **Mutation:** Beim Kopieren eines Gens ändert sich ein Basenpaar dauerhaft. Das ergibt eine neue Variante des Gens, ein neues Allel. Das veränderte Genprodukt hilft im Modell weniger gut beim Aufbau von Blattgrün, und die Blätter wirken gelblich. Eine Mutation muss aber nicht sichtbar wirken.\n- **Rekombination:** Bei der anderen Pflanze gab es beide Allele schon. Eines stammt vom einen Elternteil und trägt zur grünen Farbe bei. Das andere stammt vom anderen Elternteil und sorgt für den gewellten Rand. Bei der Befruchtung kamen sie in einer Pflanze zusammen. Das ist eine neue Zusammenstellung vorhandener Erbinformation.\n- **Schon in der Meiose** können neue Kombinationen entstehen. Liegen Gene auf verschiedenen Chromosomenpaaren, verteilen sich die Partner der Paare unabhängig auf die Keimzellen. Liegen beide Gene auf demselben Chromosom, können Nichtschwesterchromatiden Abschnitte tauschen. Liegt die Tauschstelle zwischen den Genen, trägt jedes der beiden Chromatiden danach je ein Allel von jedem Partnerchromosom.\n- **Die Leitfrage:** Hat sich in einem Gen etwas geändert, oder sind bekannte Allele neu zusammengekommen?\n\n**Deine Aufgabe: „Das gescheckte Jungtier“** (erfundene Säugetierart)\n\nEs gibt glattes und lockiges Fell, jeweils einfarbig oder gescheckt, also mit verschiedenfarbigen Flecken. Im Modell liegen die Gene für Haarform und Muster auf verschiedenen Chromosomenpaaren.\n\nEin Weibchen hat von seiner Mutter die Allele für glatt und gescheckt geerbt, von seinem Vater die für lockig und einfarbig. An ein Jungtier gibt das Weibchen die Allele für lockig und gescheckt weiter. Beide wirken sich beim Jungtier sichtbar aus.\n\n1. Wie konnte diese Kombination schon in der Eizelle entstehen? Erkläre, was dabei neu ist.\n2. Ein Geschwistertier trägt ein neues Allel. Beim Kopieren des Gens für die Haarform hat sich ein Basenpaar geändert. Das neue Genprodukt lässt die Haare im Modell noch enger gekrümmt wachsen. Wodurch unterscheidet sich diese Ursache für Vielfalt von der beim ersten Jungtier?\n3. Könnte das Geschwistertier zugleich eine neue Kombination geerbt haben? Begründe mit einem möglichen Ablauf.\n\nSchreib gern in eigenen Worten, was dir dazu einfällt. Wenn du etwas nochmal erklärt haben möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "3417bb28-e707-57fc-8484-311d4966e26a",
+      "expectedStateVersion": 53,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 54
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 54,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3417bb28-e707-57fc-8484-311d4966e26a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "2ae2da43-73d5-578f-84f4-be0585a7d8f9"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "3417bb28-e707-57fc-8484-311d4966e26a",
+      "expectedStateVersion": 54,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3417bb28-e707-57fc-8484-311d4966e26a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 67,
+   "conversation": 11,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Kein Problem, danke fürs Lernen heute. Dein Fortschritt ist gespeichert: Das Ziel „Mutation und Modifikation mit Kontrolldaten unterscheiden“ ist gemeistert. Beim nächsten Mal machst du mit „Variabilität durch Mutation und Rekombination erklären“ weiter. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3417bb28-e707-57fc-8484-311d4966e26a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.3
+   }
+  },
+  {
+   "index": 68,
+   "conversation": 12,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Variabilität durch Mutation und Rekombination erklären\n\nSchön, dass du weitermachst. Du hast die Grundlagen dafür schon gesammelt: Gen und Merkmal, die Meiose und Punktmutationen.\n\nHier ist ein Beispiel, an dem du es ausprobieren kannst. Es geht um **Das gescheckte Jungtier**.\n\nBei einer erfundenen Säugetierart gibt es glattes und lockiges Fell, jeweils einfarbig oder gescheckt, also mit verschiedenfarbigen Flecken. Im Modell liegen die Gene für Haarform und Muster auf verschiedenen Chromosomenpaaren.\n\nEin Weibchen hat von seiner Mutter die Allele für glatt und gescheckt geerbt, von seinem Vater die für lockig und einfarbig. An ein Jungtier gibt das Weibchen die Allele für lockig und gescheckt weiter. Beide wirken sich beim Jungtier sichtbar aus.\n\n1. Wie konnte diese Kombination schon in der Eizelle entstehen? Erkläre, was dabei neu ist.\n2. Ein Geschwistertier trägt ein neues Allel. Beim Kopieren des Gens für die Haarform hat sich ein Basenpaar geändert. Das neue Genprodukt lässt die Haare im Modell noch enger gekrümmt wachsen. Wodurch unterscheidet sich diese Ursache für Vielfalt von der beim ersten Jungtier?\n3. Könnte das Geschwistertier zugleich eine neue Kombination geerbt haben? Begründe mit einem möglichen Ablauf.\n\nSchreib einfach auf, wie du es dir erklärst. Wenn du bei einem Teil unsicher bist, sag Bescheid. Dann erkläre ich dir das gern zuerst."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 54,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3417bb28-e707-57fc-8484-311d4966e26a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "2ae2da43-73d5-578f-84f4-be0585a7d8f9"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "3417bb28-e707-57fc-8484-311d4966e26a",
+      "expectedStateVersion": 54
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3417bb28-e707-57fc-8484-311d4966e26a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.5
+   }
+  },
+  {
+   "index": 69,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Neue Kombination in der Eizelle**\nGen für Haarform und Gen für Muster liegen auf verschiedenen Chromosomenpaaren. In der Meiose I werden die Chromosomenpaare getrennt, und jedes Paar ordnet sich dabei unabhängig vom anderen an. Die Eizelle kann also das väterliche Chromosom mit „lockig\" und das mütterliche Chromosom mit „gescheckt\" bekommen. Das Weibchen selbst hatte diese Kombination nie auf seinen Chromosomen, denn von der Mutter kam glatt und gescheckt, vom Vater lockig und einfarbig. Neu ist also nur die Kombination der Allele. Die Allele selbst gab es schon.\n\n**2. Unterschied zur Mutation**\nBeim ersten Jungtier wurden vorhandene Allele neu gemischt (Rekombination). Beim Geschwistertier hat sich beim Kopieren der DNA eine Base geändert (Punktmutation), und dadurch ist ein neues Allel entstanden. Das Genprodukt ist anders, deshalb sind die Haare noch enger gekrümmt. Rekombination macht also neue Kombinationen, Mutation macht neue Allele.\n\n**3. Beides zugleich?**\nJa, das geht. Mögliche Abfolge:\n- Beim Weibchen wird in einer Vorläuferzelle der Eizelle das Allel für „lockig\" kopiert, und dabei entsteht die Mutation (noch engere Locken). Sie muss in einer Keimzelle oder ihrer Vorstufe passieren, sonst wird sie nicht vererbt.\n- In der Meiose gelangt dieses mutierte Chromosom zufällig zusammen mit dem Chromosom für „gescheckt\" in dieselbe Eizelle.\n- Das Geschwistertier hat dann ein neues Allel (Mutation) in einer neuen Kombination mit „gescheckt\" (Rekombination).\n\nIch bin bei 3 nicht ganz sicher, ob die Mutation wirklich schon vor der Meiose passieren muss oder ob sie auch während des Kopierens in der Meiose passieren kann. Kannst du mir das kurz erklären?",
+   "coach": [
+    "Das war stark. Meiner Einschätzung nach ist **dieses Lernziel** damit gemeistert, und ich habe es gespeichert.\n\n- **Eizelle:** Du hast richtig erklärt, dass die Chromosomenpaare sich in der Meiose unabhängig verteilen. So kommt „lockig\" vom väterlichen und „gescheckt\" vom mütterlichen Chromosom in dieselbe Eizelle. Du hast auch betont, dass nur die Kombination neu ist und die Allele schon vorher da waren.\n- **Unterschied:** Du hast Rekombination („neue Kombination\") und Mutation („neues Allel durch geänderte Base und verändertes Genprodukt\") sauber getrennt.\n- **Beides zugleich:** Dein Ablauf stimmt. Die Mutation muss in einer Keimzelle oder deren Vorstufe passieren, sonst wird sie nicht vererbt. Danach kommt das neue Allel durch die Chromosomenverteilung in eine neue Kombination.\n\nZu deiner Frage: Die Mutation kann auch während der Keimzellbildung entstehen, zum Beispiel beim Kopieren der DNA vor der Meiose oder in den Teilungsschritten davor. Wichtig ist nur, dass sie in der Keimbahn passiert und nicht in einer Körperzelle. Dann steckt sie in der Eizelle und wird vererbt.\n\nAls Nächstes schlägt das System die Prüfung „Ein Streifen auf dem Flügel\" vor. Passt es für dich, damit weiterzumachen? Oder möchtest du noch beim Thema bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "3417bb28-e707-57fc-8484-311d4966e26a",
+      "expectedStateVersion": 54,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "3417bb28-e707-57fc-8484-311d4966e26a",
+      "savedMastery": 1,
+      "stateVersion": 55,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "0271dd17-5e74-591a-9730-5872b942416f"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.1,
+    "learner": 10.4
+   }
+  },
+  {
+   "index": 70,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Ein Streifen auf dem Flügel\n\nDas ist eine Prüfung, und sie funktioniert wie eine Klassenarbeit. Du bearbeitest alles allein und gibst am Ende einmal alles ab. Vorher kommentiere ich nichts und gebe keine Hinweise. Du kannst maximal **12 Punkte** erreichen.\n\n---\n\nBei einer erfundenen Insektenart schlüpfen Männchen aus unbefruchteten Eiern. Sie haben von jedem Gen nur die Kopie aus der Eizelle. Ein Gen beeinflusst die Farbe des Flügelstreifens, ein anderes seine Breite.\n\n**A · Die Söhne eines Weibchens**\n\nBeide Gene liegen auf demselben Chromosom. Auf einem der beiden Partner trägt die Mutter die Allele für Gold und breite Streifen, auf dem anderen die für Silber und schmale Streifen. Bei gleicher Temperatur hat ein Sohn einen breiten goldenen Streifen, sein Bruder einen breiten silbernen. Bei diesen Brüdern verrät der Streifen genau, welche Allele sie tragen. Die Söhne haben nur unveränderte Allele der Mutter. Im Modell bleiben die Allele auf den DNA-Stücken, auf denen sie bei der Mutter lagen.\n\n1. Welcher Vorgang bei der Meiose erklärt den Unterschied zwischen den Brüdern? Leite aus dem Streifen des silbernen Bruders ab, wo auf dem Chromosom der entscheidende Vorgang stattgefunden haben muss. Erkläre auch, warum es nicht reicht, ganze Chromosomen zu verteilen.\n\nIn einer anderen Familie hat sich beim Kopieren im Allel für breite Streifen ein Basenpaar geändert. Das neue Allel heißt W. Mit dem Genprodukt von W bilden die äußersten Zellreihen an beiden Rändern des Streifens keinen Farbstoff.\n\nDie Tabelle zeigt Beispieldaten für Männchen mit silbernem Streifen. Sie unterscheiden sich im Erbgut nur an dieser Stelle. Tiere jeder Variante wurden zufällig auf beide Temperaturen verteilt. Alle übrigen Bedingungen waren gleich. Im vereinfachten Modell hat jedes Tier einer Gruppe die angegebene Streifenbreite.\n\n| Allel für die Breite | kühl aufgewachsen | warm aufgewachsen |\n| --- | --- | --- |\n| ursprüngliches Allel | 1,9 mm | 1,3 mm |\n| W | 1,4 mm | 1,1 mm |\n\n2. Wie erklärt die Änderung im Gen einen Unterschied in der Streifenbreite? Benenne den Vorgang und belege seine Wirkung mit einem passenden Vergleich samt Breitenunterschied.\n3. Wie wirkt sich Wärme bei unverändertem Erbgut auf die Streifenbreite aus? Ordne die Veränderung fachlich ein und vergleiche anhand der Werte, wie stark die beiden Varianten reagieren.\n\n**B · Ein Fund ohne Etikett**\n\nBei derselben Insektenart wurde die Fühlerlänge untersucht. Die Gruppen unterschieden sich nur in der Futtersorte und im Allel für die Fühlerlänge. Die Tabelle enthält Beispieldaten. Jedes Tier einer Gruppe hat die angegebene Fühlerlänge.\n\n| Allel für die Fühlerlänge | Futter A | Futter B |\n| --- | --- | --- |\n| ursprüngliches Allel | 5,4 mm | 4,7 mm |\n| R | 4,7 mm | 4,1 mm |\n\nZu einem Tier aus dieser Untersuchung fehlt das Etikett. „Die Fühler sind 4,7 mm lang. Das passt zu R. Also kann ich R auf das neue Etikett schreiben\", meint Jo.\n\n4. Prüfe den Schluss anhand aller passenden Tabellenfelder. Welche Angabe zum Futter würde die Zuordnung zu R sichern?\n\n---\n\nSchick mir deine Antworten gesammelt als eine Abgabe. Wenn du nicht weiterkommst, kannst du abgeben, was du hast, und es wird so bewertet. Du kannst auch ohne Punktzahl aussteigen."
+   ],
+   "tools": [
+    {
+     "source": "foreign",
+     "name": "[opaque:10879ac77661cafd]",
+     "input": {
+      "goalId": "0271dd17-5e74-591a-9730-5872b942416f",
+      "expectedStateVersion": "55",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "0271dd17-5e74-591a-9730-5872b942416f",
+      "expectedStateVersion": 55,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 56
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 56,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0271dd17-5e74-591a-9730-5872b942416f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "72fac740-85c5-593f-9115-8a98d0106bf1"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0271dd17-5e74-591a-9730-5872b942416f",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.1,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 71,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil A**\n\n**1.** Der Vorgang ist das Crossing-over in der Prophase der Meiose I. Dabei tauschen die beiden homologen Chromosomen Stücke aus. Der silberne Bruder hat einen breiten Streifen. Die Mutter trägt aber Silber zusammen mit schmal. Er hat also Silber vom einen Chromosom und breit vom anderen. Der Bruch und Austausch muss deshalb zwischen dem Gen für die Farbe und dem Gen für die Breite stattgefunden haben. Es reicht nicht, ganze Chromosomen zu verteilen, denn dann gäbe es nur die Kombinationen Gold/breit oder Silber/schmal. Weil beide Gene auf demselben Chromosom liegen, bleiben sie ohne Crossing-over gekoppelt. Erst der Stückaustausch bringt Allele von verschiedenen Partnern auf ein Chromosom.\n\n**2.** Der Vorgang ist eine Punktmutation, also der Austausch eines Basenpaars beim Kopieren. Dadurch entsteht das neue Allel W, dessen Genprodukt die Farbstoffbildung in den Randzellen verhindert. Der Streifen wird schmaler. Beleg: Bei gleicher Temperatur und gleichem Rest-Erbgut ist der Streifen mit W schmaler. Kühl sind es 1,4 mm statt 1,9 mm, also 0,5 mm weniger. Warm sind es 1,1 mm statt 1,3 mm, also 0,2 mm weniger.\n\n**3.** Wärme ist ein Umwelteinfluss. Das Erbgut bleibt gleich, deshalb ist die Veränderung nicht erblich, sondern eine Modifikation. Beim ursprünglichen Allel sinkt die Breite von 1,9 auf 1,3 mm, also um 0,6 mm. Bei W sinkt sie von 1,4 auf 1,1 mm, also um 0,3 mm. Das ursprüngliche Allel reagiert doppelt so stark auf Wärme wie W. Die Reaktion hängt also auch vom Allel ab.\n\n**Teil B**\n\n**4.** Jos Schluss ist nicht sicher. 4,7 mm passt zwar zu R bei Futter A. Aber es passt auch zum ursprünglichen Allel bei Futter B, denn dort sind es auch 4,7 mm. Mit nur der Länge sind also zwei Felder möglich: R mit Futter A oder ursprüngliches Allel mit Futter B. Man kann R nur eintragen, wenn man weiß, dass das Tier Futter A bekam. Dann bleibt als einziges Feld mit 4,7 mm R/Futter A übrig. Wenn es Futter B bekam, wäre es das ursprüngliche Allel. Die nötige Angabe ist also: Das Tier wurde mit Futter A aufgezogen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast **12 von 12 Punkten** erreicht und die Prüfung bestanden. Meiner Einschätzung nach ist das Lernziel „Ein Streifen auf dem Flügel“ damit gemeistert, und ich habe es gespeichert.\n\n**Bewertung der Teile**\n\n- **A1 (3/3):** Du hast aus dem silbernen, breiten Bruder geschlossen, dass die Partnerchromosomen zwischen den beiden Genen Stücke getauscht haben müssen (Crossing-over). Du hast auch erklärt, warum ganze Chromosomen nur Gold/breit oder Silber/schmal liefern würden.\n- **A2 (3/3):** Du hast die Punktmutation und das neue Allel W richtig benannt. Das Genprodukt lässt die Randzellen ungefärbt, der Streifen wird schmaler. Mit dem Vergleich bei gleicher Temperatur hast du den Unterschied richtig beziffert: kühl 0,5 mm, warm 0,2 mm.\n- **A3 (3/3):** Du hast die Wärmewirkung bei gleichem Erbgut als Modifikation eingeordnet. Beide Breitenunterschiede stimmen: 0,6 mm beim ursprünglichen Allel und 0,3 mm bei W. Daraus hast du richtig gefolgert, dass das ursprüngliche Allel doppelt so stark reagiert.\n- **B (3/3):** Du hast gezeigt, dass 4,7 mm sowohl zu R mit Futter A als auch zum ursprünglichen Allel mit Futter B passt. Die Länge allein reicht also nicht. Die entscheidende Zusatzangabe, Futter A, hast du richtig genannt.\n\nDas passt zur Musterlösung. Ein Hinweis zum Ausdruck: In A1 sagst du, der Austausch finde „in der Prophase der Meiose I“ statt, und das stimmt.\n\nAls Nächstes schlägt das System **„Evolution durch Variabilität und Selektion erklären“** vor. Passt es für dich, damit weiterzumachen? Oder möchtest du noch bei der Prüfung bleiben und etwas besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "0271dd17-5e74-591a-9730-5872b942416f",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "0271dd17-5e74-591a-9730-5872b942416f",
+      "expectedStateVersion": 56,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "0271dd17-5e74-591a-9730-5872b942416f",
+      "savedMastery": 1,
+      "stateVersion": 57,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "72fac740-85c5-593f-9115-8a98d0106bf1"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14.4,
+    "learner": 8.2
+   }
+  },
+  {
+   "index": 72,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Evolution durch Variabilität und Selektion erklären\n\nAuf dunklem Lavagestein leben helle und dunkle Mäuse derselben Art. Nach vielen Generationen sind dort die meisten Mäuse dunkel, obwohl jede Maus ihre Fellfarbe behält. Wie kann das sein? Das schauen wir uns jetzt an. Du kennst schon die Variabilität durch Mutation und Rekombination und den Unterschied zwischen Individuum und Population. Dazu kommt jetzt die Selektion.\n\nWenn du magst, sag mir zuerst in ein, zwei Sätzen, wie du dir das bei den Mäusen erklärst. Wenn dir das Thema neu ist, erkläre ich es dir gern direkt. Dann kannst du dich an der Aufgabe unten versuchen.\n\n**Aufgabe: Schnecken in der Brandung**\n\nBei einer erfundenen Meeresschnecke helfen ein breiter Fuß und besonders klebriger Schleim beim Festhalten am Fels. Beide Merkmale sind erblich. Im Modell tritt jedes Merkmal genau dann auf, wenn die Schnecke die entsprechende Genvariante trägt. Die Varianten betreffen verschiedene Gene. Bei einem Weibchen liegen beide Varianten auf demselben Chromosom. Auf dem Partnerchromosom liegt keine der beiden.\n\n1. Wie könnten die beiden Varianten ursprünglich entstanden sein? Erkläre, wie das Weibchen durch Rekombination nur die Variante für den breiten Fuß an ein Jungtier weitergeben kann.\n2. Einige Generationen später haben im Modell 30 junge Weibchen beide Merkmale und 30 keines davon. Aus der ersten Gruppe überleben 18 bis zur Fortpflanzung, aus der zweiten 12. Jedes überlebende Weibchen hat im Schnitt 4 Junge. Bei jedem der beiden Gene haben alle Jungen, deren Mutter die Variante trägt, dieselbe Chance, sie zu erben. Ob ein Junges eine der Varianten vom Vater erbt, hängt im Modell nicht von der Gruppe der Mutter ab. Wie könnte sich die Häufigkeit der beiden Varianten ändern, wenn die Bedingungen über Generationen gleich bleiben? Begründe mit den Zahlen.\n3. An einem anderen Fels überleben aus jeder Gruppe genauso viele Weibchen wie am ersten. Die überlebenden Weibchen ohne die Merkmale haben dort im Schnitt 3 Junge. Die Gruppe mit beiden Merkmalen hat insgesamt mindestens so viele Junge wie diese Gruppe, aber weniger als am ersten Fels. In welchem Bereich liegt dort die mittlere Jungenzahl pro überlebendem Weibchen mit beiden Merkmalen? Was gilt an der unteren Grenze für den Fortpflanzungserfolg der Gruppen?\n\nSchreib auf, wie du es dir erklärst. Wenn du bei einem Teil unsicher bist, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "72fac740-85c5-593f-9115-8a98d0106bf1",
+      "expectedStateVersion": 57,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 58
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 58,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "72fac740-85c5-593f-9115-8a98d0106bf1",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "2ae2da43-73d5-578f-84f4-be0585a7d8f9"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "72fac740-85c5-593f-9115-8a98d0106bf1",
+      "expectedStateVersion": 58,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "72fac740-85c5-593f-9115-8a98d0106bf1",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.9,
+    "learner": 1.9
+   }
+  }
+ ]
+}

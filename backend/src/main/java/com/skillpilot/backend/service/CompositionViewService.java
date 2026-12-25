@@ -186,7 +186,26 @@ public class CompositionViewService {
             "merged:de-de-gym-chemistry-lk+de-de-gym-chemistry-gk",
             "de-de-gym-sekii-chemistry-gk",
             "de-de-gym-sekii-chemistry-lk",
-            "merged:de-de-gym-sekii-chemistry-lk+de-de-gym-sekii-chemistry-gk");
+            "merged:de-de-gym-sekii-chemistry-lk+de-de-gym-sekii-chemistry-gk",
+            "de-de-gym-seki-biology",
+            "de-de-gym-biology-gk",
+            "de-de-gym-biology-lk",
+            "merged:de-de-gym-biology-lk+de-de-gym-biology-gk",
+            "de-de-gym-sekii-biology-gk",
+            "de-de-gym-sekii-biology-lk",
+            "merged:de-de-gym-sekii-biology-lk+de-de-gym-sekii-biology-gk");
+
+    /**
+     * The course without a Land leaves out what single Länder require. Few Länder have a Biology view of their own for
+     * these stages and courses yet, so a learner of any other Land keeps the catalog as the structure (25 December 2026).
+     */
+    private static final Set<String> COURSES_ONLY_WITHOUT_A_LAND = Set.of(
+            "de-de-gym-biology-lk", "de-de-gym-sekii-biology-gk", "de-de-gym-sekii-biology-lk");
+
+    private static boolean servesRequestedLand(List<String> viewIds, Map<String, String> normalizedRequestedScope) {
+        return !StringUtils.hasText(normalizedRequestedScope.get("jurisdiction"))
+                || viewIds.stream().noneMatch(COURSES_ONLY_WITHOUT_A_LAND::contains);
+    }
 
     /** The active national course of this subject, including a course supplied by a package. */
     boolean isNationalCourse(String viewId, Supplier<String> landscapeId) {
@@ -270,7 +289,7 @@ public class CompositionViewService {
 
     /**
      * A stored plan can name a section before the national course was regrouped on 17 December 2026
-     * (Chemistry on 23 December 2026).
+     * (Chemistry on 23 December, Biology on 25 December 2026).
      * Resolve its address only in the same repository course. The old tree contributes no offerings,
      * learning places or new targets. LearnerService intersects the references with the current targets
      * and the plan keeps the atoms it actually captured. A combined course uses its original merge.
@@ -280,6 +299,7 @@ public class CompositionViewService {
             case "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced" -> "mathematik-20261217";
             case "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a" -> "physik-20261217";
             case "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0" -> "chemie-20261223";
+            case "08a43a1b-d97e-522c-9dfa-c950a493364e" -> "biologie-20261225";
             default -> null;
         };
         if (history == null || asMap(view.get("scope")).containsKey("jurisdiction")) return null;
@@ -804,6 +824,7 @@ public class CompositionViewService {
                 .byLandscapeId()
                 .getOrDefault(normalizeValue(landscapeId), List.of())
                 .stream()
+                .filter(view -> servesRequestedLand(List.of(asString(view.get("viewId"))), normalizedRequestedScope))
                 .map(view -> new ViewMatch(
                         view,
                         scoreScopeMatch(normalizeScope(asMap(view.get("scope"))), normalizedRequestedScope)))
@@ -893,6 +914,7 @@ public class CompositionViewService {
         List<PackageOfferingMatch> matches = packageState.offeringsByLandscapeId()
                 .getOrDefault(landscapeId.trim(), List.of())
                 .stream()
+                .filter(offering -> servesRequestedLand(offering.viewIds(), normalizedRequestedScope))
                 .map(offering -> new PackageOfferingMatch(
                         offering,
                         scoreScopeMatch(offering.scope(), normalizedRequestedScope)))

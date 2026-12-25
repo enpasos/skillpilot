@@ -1,0 +1,974 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "49339bdc-7924-5bd0-be97-d76155db2ddf",
+ "label": "public-decisions-on-genetic-engineering",
+ "title": "Über Gentechnik mitentscheiden",
+ "taskId": "e26485c3-9662-5a06-adfc-a378117be8e0",
+ "contentSha256": "sha256:ebaf145e42355f659bf4e57942ba4c5fa0ddf2201221b83f8a1e739165ce9829",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "connector: turn 144: the coach mistyped the name of render_skillpilot_goal_visualization; the host refused the call, and the coach repeated it correctly in the same turn",
+  "turn 144: working note in English before render_skillpilot_goal_visualization: \"I used the wrong tool name. The tool is registered as `[opaque:1f4cea965bea95dd]`.\""
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendBuild": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:1fdd54d0e25fa16d1bca2def2313686f8c7e03a48ffd792d8dd60209d08e8780"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "frei",
+  "focus": "Erweiterungen ohne festes Halbjahr",
+  "blocks": 32,
+  "sequence": [
+   "temperature-and-enzyme-inhibition",
+   "when-rubisco-binds-oxygen",
+   "fat-reserves-during-hibernation",
+   "the-fruit-fly-as-a-model-for-development",
+   "how-leaves-form-at-the-shoot-tip",
+   "predicting-inheritance-in-peas",
+   "hardy-weinberg-and-inherited-risks",
+   "genes-environment-and-family-patterns",
+   "dna-in-bacterial-binary-fission",
+   "protein-synthesis-in-bacteria-and-viruses",
+   "coordinated-control-of-several-genes",
+   "how-rna-determines-protein-variants",
+   "feedback-in-gene-regulation",
+   "checking-variants-in-sequence-data",
+   "genetic-testing-before-and-during-pregnancy",
+   "stem-cells-in-research-and-medicine",
+   "public-decisions-on-genetic-engineering",
+   "where-is-the-boundary-between-species",
+   "species-boundaries-and-hybridisation",
+   "the-age-of-evolutionary-lineages",
+   "selection-pressure-from-offspring-counts",
+   "limits-on-the-evolution-of-body-shapes",
+   "how-humans-change-selection",
+   "misuse-of-evolutionary-theory",
+   "from-the-eye-and-ear-to-the-cerebral-cortex",
+   "how-the-body-modulates-pain",
+   "learning-in-models-and-experiments",
+   "predators-and-prey-in-a-computer-model",
+   "amphibians-in-pond-networks",
+   "persistent-pollutants-in-food-chains",
+   "when-a-kelp-forest-recovers",
+   "use-or-rewet-a-peatland"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 271,
+  "conversations": 64,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/biologie-frei/autopilot/walk-autopilot-transcript-271.json",
+   "finalSha256": "sha256:a4c0359da96262af937f5cfa355b0731b3e0f21a57665a610f9e3ac4a5b65e03",
+   "sha256": "sha256:960be1f59c1dc951bcbe31d0fd54d7f38cd403aaf6d62f93347f196ff098b588",
+   "bytes": 1083376,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 123,
+  "restoredOpenings": [
+   "2d451684-6e53-565e-a987-f362da919d2c"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 139,
+   "firstGoalId": "9540a95d-5ca5-527c-918f-d702e99be07a",
+   "chosenBy": "backend",
+   "startedInTurn": 138
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "9540a95d-5ca5-527c-918f-d702e99be07a",
+     "completed": true,
+     "turn": 140,
+     "conversation": 33,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "0f9318ec-90eb-5381-b670-8fb2f2789c3d",
+     "completed": true,
+     "turn": 142,
+     "conversation": 33,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "5ee0f660-66f1-5aa6-a01d-e3b010db01ff",
+     "completed": true,
+     "turn": 145,
+     "conversation": 34,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "96001dbf-ef37-584a-98f0-d5351d9cdeaf",
+     "completed": true,
+     "turn": 147,
+     "conversation": 34,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 4,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 143,
+   "conversation": 33,
+   "stoppedAtGoalId": "5ee0f660-66f1-5aa6-a01d-e3b010db01ff",
+   "masteredBlockGoals": 2,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 34,
+   "turn": 144,
+   "newLearningSession": true,
+   "resumedAtGoalId": "5ee0f660-66f1-5aa6-a01d-e3b010db01ff",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "e26485c3-9662-5a06-adfc-a378117be8e0",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:4332c78dd0ac8f5c552f4f65d43f35a654f01fe7b0db0b342230ce80cbcd4051",
+    "rubricRevision": "sha256:5d13cb59282b8c528ea820055c395bad4853e5ea1dea56f6535e238781a0977d",
+    "fingerprint": "sha256:8e01af4800f53c82e5f380c294d99a492a6cc725be051bf0cdf80dbd92aabf74",
+    "passedAt": "2026-12-25T09:01:54.112394Z"
+   },
+   "earnedPoints": 20,
+   "maxPoints": 20,
+   "passingPoints": 17,
+   "presentedInTurn": 148,
+   "taskCoverage": 1,
+   "handedInTurn": 149,
+   "evaluatedInTurn": 149,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 149,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 20,
+   "savedInTurn": 149,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:4332c78dd0ac8f5c552f4f65d43f35a654f01fe7b0db0b342230ce80cbcd4051",
+    "rubricRevision": "sha256:5d13cb59282b8c528ea820055c395bad4853e5ea1dea56f6535e238781a0977d",
+    "fingerprint": "sha256:8e01af4800f53c82e5f380c294d99a492a6cc725be051bf0cdf80dbd92aabf74",
+    "passedAt": "2026-12-25T09:01:54.112394Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "b56a5408-ed84-57f2-a9dd-d1a67496fdd1",
+   "toTitle": "Artkonzepte vergleichen",
+   "to": {
+    "block": "where-is-the-boundary-between-species",
+    "unitId": "db06b718-2833-5d8b-82f4-9813ac726240"
+   },
+   "turn": 149,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 138,
+   "goalId": "9540a95d-5ca5-527c-918f-d702e99be07a",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 140,
+   "goalId": "0f9318ec-90eb-5381-b670-8fb2f2789c3d",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 142,
+   "goalId": "5ee0f660-66f1-5aa6-a01d-e3b010db01ff",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 145,
+   "goalId": "96001dbf-ef37-584a-98f0-d5351d9cdeaf",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 147,
+   "goalId": "e26485c3-9662-5a06-adfc-a378117be8e0",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 149,
+   "goalId": "b56a5408-ed84-57f2-a9dd-d1a67496fdd1",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [
+  {
+   "turn": 144,
+   "kind": "workingNote",
+   "language": "en",
+   "beforeTool": "render_skillpilot_goal_visualization",
+   "text": "I used the wrong tool name. The tool is registered as `[opaque:1f4cea965bea95dd]`."
+  }
+ ],
+ "conversations": [
+  {
+   "number": 33,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T08:59:18.042Z",
+   "endedAt": "2026-12-25T09:00:16.374Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 34,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T09:00:17.257Z",
+   "endedAt": "2026-12-25T09:02:00.762Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "9540a95d-5ca5-527c-918f-d702e99be07a": "Anwendungen reflektieren",
+  "0f9318ec-90eb-5381-b670-8fb2f2789c3d": "Gentechnik-Risiken reflektieren",
+  "5ee0f660-66f1-5aa6-a01d-e3b010db01ff": "Ethische Perspektiven diskutieren",
+  "96001dbf-ef37-584a-98f0-d5351d9cdeaf": "Regulatorische Rahmen einordnen",
+  "e26485c3-9662-5a06-adfc-a378117be8e0": "Was bleibt nach der Ernte übrig?",
+  "b56a5408-ed84-57f2-a9dd-d1a67496fdd1": "Artkonzepte vergleichen",
+  "ac9bc955-64ff-55ab-8bcc-0f7c8ec6c303": "Wann läuft das Pferd wieder rund?"
+ },
+ "cost": {
+  "coachUsd": 0.7996,
+  "learnerUsd": 0.2389,
+  "totalUsd": 1.0385
+ },
+ "startedAt": "2026-12-25T08:59:18.042Z",
+ "finishedAt": "2026-12-25T09:02:00.762Z",
+ "transcript": [
+  {
+   "index": 138,
+   "conversation": 32,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil A**\n\n**Vorteil der einen Probe:** Alle Versuche laufen mit Zellen desselben Pferdes, also mit gleichem Erbgut, Alter und Gesundheitszustand. Unterschiede zwischen den Ansätzen gehen dann eher auf die Behandlung zurück als auf Unterschiede zwischen Tieren. Die Stammzellen lassen sich vermehren, deshalb kann man die Versuche wiederholen, ohne neu zu entnehmen. Es ist auch weniger Belastung für Tiere.\n**Grenze:** Es ist nur ein Tier. Die Wirkung kann von diesem Pferd abhängen (Alter, Erbgut, Gesundheit). Ob andere Pferde genauso reagieren, ist offen. Dafür bräuchte man Proben mehrerer Pferde.\n\n**Weg der Stammzellen:** Die Wand lässt gelöste Stoffe durch, aber keine Zellen und Ausläufer. In der Schale mit Stammzellen bilden die Knorpelzellen trotzdem jedes Mal mehr Baustoff. In der Kontrolle fehlt nur die Stammzellgruppe. Also müssen die Stammzellen über abgegebene Stoffe wirken, etwa Botenstoffe, die durch die Wand gelangen. Eine Berührung ist hier nicht möglich. Offen bleibt, welche Stoffe es sind und ob Berührung im Körper zusätzlich etwas bewirkt.\n\n**Reicht der Laborbefund?** Nein. In der Schale sieht man nur, dass mehr Baustoff gebildet wird. Im Körper kommen Gelenkflüssigkeit, Entzündung, Belastung und das Immunsystem dazu. Ob das Pferd besser läuft, muss man am Pferd prüfen.\n\n**Studie:** Sie ist zufällig zugeteilt und der Beurteiler ist verblindet. Das spricht dafür, dass Unterschiede an der Behandlung liegen.\n- Nach 6 Wochen: mit Stammzellen 21/30 = 70 %, ohne 12/30 = 40 %. Der Unterschied beträgt 30 Prozentpunkte, also 9 Pferde mehr ohne Lahmen.\n- Nach 1 Jahr: 24/30 = 80 % in beiden Gruppen. Der Unterschied beträgt 0.\n\nDer Zusatznutzen liegt also in einer schnelleren Besserung, nicht in einem besseren Ergebnis nach einem Jahr. Die Gruppen sind klein (je 30), und ein Test auf Zufall ist nicht angegeben. Der Unterschied nach 6 Wochen ist deutlich, aber nicht sicher.\n\n**Offen zum Knorpel:** Der Gang zeigt nur indirekt, wie der Knorpel aussieht. Vielleicht lindern die Stammzellen nur Entzündung oder Schmerz, ohne dass der Knorpel besser wird. Auch gleiche Gangwerte nach einem Jahr schließen Unterschiede im Knorpel nicht aus. Man müsste Dicke, Aufbau und Baustoffe des Knorpels prüfen, etwa mit Bildgebung oder Gewebeproben.\n\n**Teil B**\n\n**Was an der Begründung trägt:** Es stimmt, dass die eigene Entnahme früher Ergebnisse bringt. Das ist ein Nutzen für die Forschung. Es trägt nicht, daraus zu schließen, dass diese Entnahme ethisch besser ist. Sie verursacht Schmerzen, die vermeidbar wären. Von dem Termin hängt keine Behandlung ab, der Zeitgewinn ist also nur bequem und nicht dringend. Schnelligkeit allein rechtfertigt keine zusätzliche Belastung.\n\n**Meine Wahl:** Ich würde die Gewebereste aus ohnehin nötigen Operationen nehmen. Den Ausschlag gibt, dass die Belastung des Tieres vermieden wird und das Warten nur Zeit kostet. Das entspricht dem Prinzip, Belastung zu vermeiden und zu verringern. Die Besitzer müssen der Verwendung zustimmen. Es muss geprüft werden, ob die Reste die gleiche Qualität haben, denn sie kommen von operierten, also kranken Tieren. Wäre die Qualität für die Frage zu schlecht oder wäre das Warten medizinisch wichtig, würde ich neu abwägen. Dann wäre eine Entnahme unter Schmerzlinderung vertretbar.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung mit **12 von 12 Punkten** bestanden. Nach meiner Einschätzung ist das Ziel „Wann läuft das Pferd wieder rund?“ gemeistert und gespeichert.\n\n**Auswertung nach Kriterien**\n\n- **A1: Forschungswert der einen Probe (3/3).** Du hast die Vergleichbarkeit begründet: gleiches Erbgut, gleiches Alter, wiederholbare Versuche. Du hast auch die Grenze benannt, dass die Probe nur ein Tier betrifft und nichts über Unterschiede zwischen Pferden aussagt.\n- **A2: Weg der Stammzellen (3/3).** Du hast aus der Mehrproduktion bei durchlässiger Wand gelöste Botenstoffe abgeleitet. Du hast direkten Kontakt ausgeschlossen. Offen ließest du richtig, welche Stoffe beteiligt sind.\n- **A3: Laborbefund und Studie (3/3).** Du hast erkannt, dass der Laborbefund allein nicht reicht. Du hast die Gruppenunterschiede richtig gelesen: 9 Pferde mehr ohne Lahmen nach sechs Wochen, nach einem Jahr kein Unterschied. Daraus hast du einen frühen, aber keinen späteren Zusatznutzen abgeleitet. Dass der Knorpelzustand ungeklärt bleibt, hast du ebenfalls benannt. Deine Hinweise zu Gruppengröße und Zufall gehen über die Musterlösung hinaus.\n- **B: Entnahme oder Gewebereste (3/3).** Du hast den Zeitgewinn als echten, aber nicht ausreichenden Vorteil gewertet. Du hast dich für die Gewebereste entschieden und die Belastung des Tieres als Ausschlag genannt. Deine Bedingungen waren Zustimmung der Besitzer, Qualität der Proben und eine neue Abwägung bei medizinischer Dringlichkeit.\n\nDie Musterlösung kommt zum selben Ergebnis, und du bist ihr in einigen Punkten voraus.\n\nAls Nächstes wäre **„Anwendungen reflektieren“** dran. Dabei geht es um Chancen und Risiken gentechnischer Anwendungen, etwa um Mais bei Trockenheit und um die Frage nach den Bienen. Passt es für dich, damit weiterzumachen? Oder möchtest du zuerst noch Fragen zur Prüfung besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "ac9bc955-64ff-55ab-8bcc-0f7c8ec6c303",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "ac9bc955-64ff-55ab-8bcc-0f7c8ec6c303",
+      "expectedStateVersion": 60,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "ac9bc955-64ff-55ab-8bcc-0f7c8ec6c303",
+      "savedMastery": 1,
+      "stateVersion": 61,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9540a95d-5ca5-527c-918f-d702e99be07a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9540a95d-5ca5-527c-918f-d702e99be07a",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.6,
+    "learner": 18.9
+   }
+  },
+  {
+   "index": 139,
+   "conversation": 33,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Anwendungen reflektieren\n\nDu kannst danach Chancen und Risiken gentechnischer Anwendungen anhand von Daten diskutieren. Dabei sagst du genau, für wen ein Vergleich etwas zeigt und welche Frage noch offen ist.\n\nEin Beispiel: Im trockenen Sommer holt ein Hof mit gentechnisch verändertem Mais mehr Ernte vom Feld als sein Nachbar. Reicht das als Grund, dasselbe Saatgut nochmal zu kaufen? Nicht unbedingt. Der Boden oder die Pflege könnten anders sein. Ein fairer Vergleich setzt voraus:\n- gleich große Flächen,\n- die Sorten werden den Flächen per Los zugeteilt,\n- verschiedene Wassermengen werden getestet.\n\nIn einem erfundenen Versuch kam das heraus (mittlere Ernte je Fläche):\n\n| | Wenig Wasser | Reichlich Wasser |\n| --- | --- | --- |\n| Ausgangssorte | 32 kg | 54 kg |\n| Veränderte Sorte | 39 kg | 51 kg |\n\nBei wenig Wasser bringt die veränderte Sorte 7 kg mehr, bei reichlich Wasser 3 kg weniger. Wie stark die Ernte von Fläche zu Fläche schwankt, zeigen die Mittelwerte nicht. Über die Bienen am Feldrand sagt das Erntegewicht ebenfalls nichts. „Nicht gemessen“ heißt weder „kein Schaden“ noch „sicher gefährdet“.\n\n**Deine Aufgabe: Wie viel Wasser spart die Färberei?**\n\nEine Färberei prüft in einem erfundenen Fall Baumwolle, deren Fasern durch eine gentechnische Veränderung schon an der Pflanze braun sind. Für gleich große Stoffbahnen im gleichen Braunton hat sie diese Wassermengen gemessen. Der Anbau ist in der Rechnung noch nicht enthalten.\n\n| Arbeitsschritt | Weiße Baumwolle | Braune Baumwolle |\n| --- | --- | --- |\n| Waschen | 26 L | 38 L |\n| Färben und Spülen | 46 L | 0 L |\n\n1. Was spricht beim Wasserverbrauch für den Wechsel, was dagegen?\n2. Berechne, wie viel Wasser die Färberei pro Stoffbahn insgesamt spart.\n3. In der Anbauregion ist Wasser knapp. Unter welcher Bedingung könnte der Wechsel den gesamten Wasserverbrauch für Anbau und Verarbeitung sogar erhöhen? Welche Daten müsstest du dafür vergleichen?\n\nSchreib mir einfach deine Gedanken dazu. Wenn du bei einem Punkt unsicher bist, sag Bescheid, dann erklären wir ihn gemeinsam."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 61,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9540a95d-5ca5-527c-918f-d702e99be07a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "0f9318ec-90eb-5381-b670-8fb2f2789c3d"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "9540a95d-5ca5-527c-918f-d702e99be07a",
+      "expectedStateVersion": 61
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9540a95d-5ca5-527c-918f-d702e99be07a",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.2
+   }
+  },
+  {
+   "index": 140,
+   "conversation": 33,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Mein Rechenweg:\n\nWeiße Baumwolle: 26 L + 46 L = 72 L pro Stoffbahn.\nBraune Baumwolle: 38 L + 0 L = 38 L pro Stoffbahn.\nErsparnis: 72 L − 38 L = 34 L pro Stoffbahn. Probe: 12 L mehr beim Waschen und 46 L weniger beim Färben ergeben 46 − 12 = 34 L. Das sind etwa 47 % weniger als bei weißer Baumwolle.\n\n**1.** Dafür spricht, dass das Färben und Spülen ganz wegfällt (46 L). Dagegen spricht, dass die braune Baumwolle beim Waschen 12 L mehr braucht (38 statt 26 L). Unterm Strich überwiegt das Einsparen, aber der Mehrverbrauch beim Waschen gehört mit in die Bilanz.\n\n**2.** Die Färberei spart pro Stoffbahn 34 L Wasser (siehe Rechnung oben).\n\n**3.** Der Wechsel könnte den Gesamtverbrauch erhöhen, wenn der Anbau der braunen Baumwolle pro Stoffbahn mehr als 34 L Wasser mehr braucht als der Anbau der weißen. Dann wäre die Ersparnis in der Färberei aufgebraucht. Das wäre zum Beispiel der Fall, wenn die braune Sorte weniger Fasern pro Fläche liefert oder mehr Bewässerung braucht.\n\nDafür müsste ich vergleichen:\n- Bewässerungsmenge pro Fläche für beide Sorten\n- Faserertrag pro Fläche für beide Sorten. Daraus kann ich das Anbauwasser pro Stoffbahn umrechnen.\n- Die Daten sollten aus fairen Versuchen stammen: gleich große Flächen, Sorten per Los zugeteilt, und auch die Schwankung zwischen den Flächen sollte angegeben sein.\n\nOffen bleibt außerdem, wo das Wasser gespart wird. Spart die Färberei an einem anderen Ort als dem, wo Wasser knapp ist, hilft das der trockenen Anbauregion nicht unbedingt. Die Rechnung zeigt nur etwas über die Wassermenge, nichts über andere Folgen wie Boden oder Insekten.",
+   "coach": [
+    "Das war sauber gerechnet, und du hast die Aufgabe selbstständig gelöst:\n\n- **Rechnung:** 72 L gegenüber 38 L ergibt 34 L Ersparnis pro Stoffbahn. Deine Probe (46 L weniger beim Färben, 12 L mehr beim Waschen) bestätigt das Ergebnis.\n- **Abwägung:** Du hast die Ersparnis beim Färben dem Mehrverbrauch beim Waschen gegenübergestellt.\n- **Risiko:** Du hast eine konkrete Bedingung genannt. Der Wechsel erhöht den Gesamtverbrauch, wenn der Anbau pro Stoffbahn mehr als 34 L zusätzlich braucht.\n- **Vergleichsdaten:** Du würdest Bewässerung und Faserertrag je Fläche vergleichen. Die Daten sollten aus fairen Versuchen mit Losverfahren und Angabe der Schwankung stammen.\n- **Offene Fragen:** Du hast festgehalten, dass der Ort der Ersparnis nicht der Ort der Wasserknappheit sein muss. Außerdem sagt die Wasserbilanz nichts über Boden oder Insekten.\n\nNach meiner Einschätzung hast du dieses Lernziel, „Anwendungen reflektieren“, damit gemeistert, und ich habe es gespeichert.\n\nAls Nächstes steht „Gentechnik-Risiken reflektieren“ an. Dort geht es darum, Nutzen und Risiken gezielter Eingriffe in die DNA abzuwägen. Möchtest du damit weitermachen, oder hast du vorher noch Fragen zu diesem Thema?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "9540a95d-5ca5-527c-918f-d702e99be07a",
+      "expectedStateVersion": 61
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "9540a95d-5ca5-527c-918f-d702e99be07a",
+      "savedMastery": 1,
+      "stateVersion": 62,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0f9318ec-90eb-5381-b670-8fb2f2789c3d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0f9318ec-90eb-5381-b670-8fb2f2789c3d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.3,
+    "learner": 8.8
+   }
+  },
+  {
+   "index": 141,
+   "conversation": 33,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Gentechnik-Risiken reflektieren\n\nHier geht es darum, Chancen und Risiken eines gezielten Eingriffs in die DNA abzuwägen. Auch wenn genau die geplante Änderung gelingt, hängt ihre Wirkung von den Bedingungen ab.\n\nEin Beispiel: Ein Obstbaum blüht so früh, dass oft Blüten erfrieren. Ein Team verändert gezielt ein Gen, das den Blühzeitpunkt beeinflusst, und der Baum blüht später. Die Blütenknospen sind weniger frostempfindlich als geöffnete Blüten. Wenn der letzte Frost vorbei ist, bevor sich die Blüten öffnen, überleben mehr Blüten.\n\nDer Baum braucht aber Pollen einer zweiten Sorte, den Insekten übertragen, sonst setzt er keine Früchte an. Dafür müssen sich die Blütezeiten überschneiden. Überstehen fast alle Blüten den Frost und der Baum trägt trotzdem kaum Früchte, könnte die zweite Sorte schon verblüht gewesen sein. Prüfen würdest du das, indem du die Blütezeiten beider Sorten vergleichst. Überschneiden sie sich lange, schaust du, ob Insekten die Blüten besucht haben. Von der Genauigkeit des Eingriffs kannst du also nicht auf eine sichere Ernte schließen.\n\n**Deine Aufgabe: Weniger mähen auf dem Sportplatz?**\n\nBei einem erfundenen Rasengras wurde ein Gen gezielt so verändert, dass die Blätter langsamer nachwachsen. Die Platzwartin hat die neue und die ursprüngliche Sorte auf gleich großen, unbespielten Flächen verglichen. Sie mähte immer, wenn das Gras dieselbe Höhe erreichte. Bei gleicher Pflege musste sie die neue Sorte seltener mähen.\n\n1. Was spricht für den Einsatz auf dem Sportplatz?\n2. Nach einem Turnier sind viele Blätter abgerissen. Leite aus der gewünschten Änderung ein mögliches Risiko ab.\n3. Wie könntest du mit einem Vergleich prüfen, ob dieses Risiko auf dem Platz tatsächlich ins Gewicht fällt? Nenne außerdem ein Ergebnis, das deine Bedenken abschwächen würde.\n\nSchreib mir deine Gedanken dazu. Wenn du bei einem Punkt Hilfe brauchst, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "0f9318ec-90eb-5381-b670-8fb2f2789c3d",
+      "expectedStateVersion": 62
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0f9318ec-90eb-5381-b670-8fb2f2789c3d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.8,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 142,
+   "conversation": 33,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Dafür:** Die Platzwartin muss die neue Sorte bei gleicher Pflege seltener mähen. Das spart Arbeitszeit, Sprit oder Strom und Lärm. Der Vergleich war fair, weil die Flächen gleich groß und unbespielt waren und sie immer bei derselben Höhe gemäht hat.\n\n**2. Risiko:** Wenn die Blätter langsamer nachwachsen, könnte das Gras abgerissene Blätter nach dem Turnier auch langsamer ersetzen. Dann gäbe es länger kahle Stellen oder eine dünne Narbe. Die Erde wäre länger offen, und Unkraut könnte sich ansiedeln. Das ist nur eine Ableitung und noch nicht gezeigt, denn der Versuch war auf unbespielten Flächen.\n\n**3. Prüfung:** Ich würde beide Sorten auf gleich große Flächen säen, die Sorten per Los zuteilen und beide gleich stark belasten, zum Beispiel mit derselben Zahl an Läufern oder einer Walze. Danach würde ich über mehrere Wochen messen, wie viel Prozent der Fläche bewachsen sind, und das für beide Sorten vergleichen. Dazu bräuchte ich mehrere Wiederholungsflächen, damit ich die Schwankung zwischen den Flächen sehe. Auch Wetter und Wassermenge müssten gleich sein.\n\n**Abschwächendes Ergebnis:** Wenn die neue Sorte nach der Belastung im Mittel genauso schnell wieder zu mindestens 90 % bewachsen ist wie die alte und die Schwankung zwischen den Flächen klein ist, wären meine Bedenken schwächer. Dann gilt das aber nur für diese Bedingungen. Offen bliebe, ob es auch bei Trockenheit oder auf anderem Boden so wäre.",
+   "coach": [
+    "Auch diese Aufgabe hast du überzeugend gelöst:\n\n- **Nutzen:** Du hast den Gewinn aus dem fairen Vergleich abgeleitet. Weniger Mähen spart Arbeit, Sprit und Lärm.\n- **Risiko:** Du hast aus dem langsameren Nachwachsen die Folge nach dem Turnier abgeleitet, also kahle Stellen und mögliches Unkraut. Du hast auch gesagt, dass das nur eine Ableitung ist, weil der Versuch auf unbespielten Flächen lief.\n- **Prüfung:** Dein Versuchsplan hatte gleich belastete Flächen, Losverfahren, Wiederholungsflächen und gleiche Bedingungen. Dein Ergebnis, das die Bedenken abschwächt, war klar. Du hast außerdem genannt, was offen bleibt, nämlich Trockenheit und anderer Boden.\n\nNach meiner Einschätzung hast du das Lernziel „Gentechnik-Risiken reflektieren“ damit gemeistert, und ich habe es gespeichert.\n\nAls Nächstes steht „Ethische Perspektiven diskutieren“ an. Dort begründest du eine eigene Position zu einem Gentechnikfall und trennst dabei Befund und Wert. Möchtest du damit weitermachen, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "0f9318ec-90eb-5381-b670-8fb2f2789c3d",
+      "expectedStateVersion": 62
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "0f9318ec-90eb-5381-b670-8fb2f2789c3d",
+      "savedMastery": 1,
+      "stateVersion": 63,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5ee0f660-66f1-5aa6-a01d-e3b010db01ff",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5ee0f660-66f1-5aa6-a01d-e3b010db01ff",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.9,
+    "learner": 5.8
+   }
+  },
+  {
+   "index": 143,
+   "conversation": 33,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, danke für die gute Arbeit heute! Beide Lernziele sind gespeichert. Wenn du wieder lernen möchtest, starte einfach eine neue Lernsitzung auf skillpilot.com. Bis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5ee0f660-66f1-5aa6-a01d-e3b010db01ff",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.4
+   }
+  },
+  {
+   "index": 144,
+   "conversation": 34,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "I used the wrong tool name. The tool is registered as `[opaque:1f4cea965bea95dd]`.",
+    "Dein aktives Lernziel: Ethische Perspektiven diskutieren\n\nHeute geht es darum, bei Gentechnikfällen eine Position zu begründen. Dabei trennst du Befunde von Werten, nutzt Kriterien und gewichtest Interessen.\n\nHier ist eine Aufgabe zum Üben.\n\n**Was soll im Duftgarten wachsen?**\n\nIn einem erfundenen Park führt ein Weg an duftenden Stauden vorbei. Das sind Pflanzen, die mehrere Jahre leben und immer wieder austreiben. Bei Führungen unterscheiden blinde Gäste die Pflanzen am Duft. Eine neue, dort zugelassene Sorte blüht nach einer gentechnischen Veränderung länger, duftet aber kaum. Auf gleich großen Beeten zählte die Gärtnerin über die ganze Saison bei der neuen Sorte mehr Besuche von Wildbienen. Für den Park stehen beide Sorten zur Wahl.\n\nDie Gärtnerin will alle Stauden am Weg ersetzen. Ein Gast will die bisherige Sorte behalten.\n\n1. Welche Gründe und Werte könnten hinter diesen beiden Positionen stehen? Stütze jede Position mit einer Angabe aus dem Fall.\n2. Was lässt sich aus den Besuchen der Wildbienen über ihren Nachwuchs schließen?\n3. Wie würdest du die Beete bepflanzen? Begründe, wie du die Interessen gewichtest. Nenne eine Beobachtung, die dein Urteil ändern könnte.\n\nSchreib einfach los. Wenn du unsicher bist, sag Bescheid. Dann erkläre ich dir zuerst an einem Beispiel, wie man so eine Position aufbaut."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 63,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5ee0f660-66f1-5aa6-a01d-e3b010db01ff",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "b56a5408-ed84-57f2-a9dd-d1a67496fdd1"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "foreign",
+     "name": "[opaque:255054f0fedbd878]",
+     "input": {
+      "goalId": "5ee0f660-66f1-5aa6-a01d-e3b010db01ff",
+      "expectedStateVersion": "63"
+     },
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "5ee0f660-66f1-5aa6-a01d-e3b010db01ff",
+      "expectedStateVersion": 63
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5ee0f660-66f1-5aa6-a01d-e3b010db01ff",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12
+   }
+  },
+  {
+   "index": 145,
+   "conversation": 34,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Gründe und Werte**\n\nGärtnerin (alle Stauden ersetzen): Sie könnte Naturschutz und Artenvielfalt wichtig finden. Angabe aus dem Fall: Auf gleich großen Beeten zählte sie über die ganze Saison bei der neuen Sorte mehr Wildbienenbesuche. Außerdem blüht die Sorte länger, also gibt es länger Nahrung.\n\nGast (bisherige Sorte behalten): Er könnte Teilhabe und Inklusion wichtig finden, also dass blinde Gäste den Park gleichwertig nutzen können. Angabe aus dem Fall: Blinde Gäste unterscheiden die Pflanzen am Duft, und die neue Sorte duftet kaum.\n\n**2. Schluss auf den Nachwuchs**\n\nDaraus lässt sich nur wenig schließen. Besuche sind ein Befund über Anflug, nicht über Fortpflanzung. Die Bienen könnten Nektar oder Pollen holen, ohne dass mehr Nachkommen entstehen. Dafür müsste man zum Beispiel Nester, Brutzellen oder geschlüpfte Jungtiere zählen. Auch die Zählung nur an einem Park sagt wenig darüber aus, ob die Sorte langfristig Bestände fördert.\n\n**3. Meine Bepflanzung**\n\nIch würde die Beete mischen: Entlang des Führungswegs bleibt die bisherige, duftende Sorte, weil dort der Duft die Orientierung für blinde Gäste ist. Die neue Sorte käme auf einige Beete abseits des Wegs.\n\nGewichtung: Das Interesse der blinden Gäste wiegt für mich hier schwerer, weil es um einen direkten Zugang geht, der sonst wegfällt, und der Nutzen für die Bienen bisher nur als Besuche belegt ist, nicht als Nachwuchs. Der Mischansatz berücksichtigt beide Interessen und ist rückgängig zu machen, da es Stauden sind und man später umpflanzen kann.\n\nEine Beobachtung, die mein Urteil ändern könnte: Wenn sich zeigt, dass bei der neuen Sorte deutlich mehr Brutzellen oder Jungbienen entstehen, würde ich mehr Fläche für sie vergeben. Das gilt auch, wenn die Bienen die duftende Sorte kaum noch anfliegen und dort etwas fehlt.",
+   "coach": [
+    "Das Lernziel „Ethische Perspektiven diskutieren“ ist nach meiner Einschätzung gemeistert, und ich habe es gespeichert. Das hast du gut gelöst:\n\n- **Positionen:** Du hast beiden Seiten einen Wert zugeordnet, nämlich Naturschutz und Teilhabe. Dazu hast du jeweils eine passende Angabe aus dem Fall genannt, die längere Blüte und die Wildbienenbesuche auf der einen Seite und den fehlenden Duft auf der anderen.\n- **Befund und Schluss:** Besuche zeigen den Anflug, aber nicht den Nachwuchs. Du hast auch gesagt, welche Daten fehlen, nämlich Brutzellen und geschlüpfte Jungtiere.\n- **Eigenes Urteil:** Dein Mischansatz ist klar gewichtet. Du hast begründet, warum der Zugang für die blinden Gäste hier schwerer wiegt. Dazu hast du die Umkehrbarkeit angeführt und eine Beobachtung genannt, die dein Urteil ändern würde.\n\nAls Nächstes steht „Regulatorische Rahmen einordnen“ an. Dabei geht es um Genehmigungsverfahren, Anhörung und Einwendungen bei Freisetzungen. Passt das für dich, oder möchtest du zuerst noch etwas zum Duftgarten oder zum bisherigen Thema fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "5ee0f660-66f1-5aa6-a01d-e3b010db01ff",
+      "expectedStateVersion": 63
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "5ee0f660-66f1-5aa6-a01d-e3b010db01ff",
+      "savedMastery": 1,
+      "stateVersion": 64,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "96001dbf-ef37-584a-98f0-d5351d9cdeaf",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "96001dbf-ef37-584a-98f0-d5351d9cdeaf",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.2,
+    "learner": 6.8
+   }
+  },
+  {
+   "index": 146,
+   "conversation": 34,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Regulatorische Rahmen einordnen\n\nHier geht es darum, wie bei einem Freilandversuch mit gentechnisch veränderten Pflanzen entschieden wird und wie Anwohner mitwirken können. Zum Einstieg schildere ich dir einen Fall.\n\n**Kartoffeln vom Vorjahr**\n\nEin Team beantragt in Deutschland einen Freilandversuch mit Kartoffeln, denen es ein Gen aus einer anderen Art hinzugefügt hat. Im regulären Verfahren liegen die Unterlagen öffentlich aus. In diesem erfundenen Fall will das Team nach der Ernte nur im Herbst nach übrig gebliebenen Knollen suchen.\n\nEine Anwohnerin hat auf dem Nachbarfeld schon im Frühjahr Kartoffelpflanzen aus Knollen des Vorjahres wachsen sehen. Sie möchte ihren Einwand vor Ablauf der Frist persönlich vorbringen und nichts selbst schreiben.\n\n1. Wie kann sie das tun? Formuliere ihren Einwand mit einem Vorschlag für eine Kontrolle.\n2. Wer entscheidet über den Versuch, und wie kann die Behörde auf den Vorschlag reagieren?\n3. Das Team möchte später Knollen aus der Ernte zum Anpflanzen verkaufen. Was sagt eine Genehmigung allein für den Versuch über diesen Plan aus?\n\nVersuch es zuerst mit deinem eigenen Vorwissen. Wenn du an einer Stelle unsicher bist, erkläre ich dir das Verfahren kurz an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "96001dbf-ef37-584a-98f0-d5351d9cdeaf",
+      "expectedStateVersion": 64
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "96001dbf-ef37-584a-98f0-d5351d9cdeaf",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.8,
+    "learner": 2
+   }
+  },
+  {
+   "index": 147,
+   "conversation": 34,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Einwand der Anwohnerin**\n\nSie kann ihren Einwand mündlich zur Niederschrift bei der zuständigen Behörde vorbringen, also dort, wo die Unterlagen ausliegen. Das muss innerhalb der Einwendungsfrist passieren. Die Behörde schreibt es dann auf, sie muss nichts selbst verfassen.\n\nMöglicher Einwand: \"Ich habe im Frühjahr auf dem Nachbarfeld Kartoffelpflanzen aus Knollen des Vorjahres gesehen. Das zeigt, dass Knollen im Boden überdauern und austreiben können. Eine Suche nur im Herbst nach der Ernte reicht deshalb nicht. Ich schlage vor, auch im folgenden Frühjahr und Sommer die Fläche und die Nachbarfelder zu kontrollieren und aufgelaufene Pflanzen zu entfernen.\"\n\n**2. Entscheidung und Reaktion**\n\nIch vermute, dass eine Bundesbehörde (BVL) entscheidet, nach Beteiligung anderer Stellen. Die Behörde kann den Vorschlag als Auflage in die Genehmigung aufnehmen, zum Beispiel eine Nachkontrolle über mehrere Jahre. Sie kann ihn auch ablehnen, muss das aber begründen. Sicher bin ich mir bei der genauen Zuständigkeit und beim Ablauf der Anhörung nicht.\n\n**3. Verkauf zum Anpflanzen**\n\nEine Genehmigung nur für den Versuch erlaubt nicht, die Knollen in Verkehr zu bringen. Dafür wäre vermutlich ein eigenes Verfahren nötig, mit einer eigenen Prüfung. Der Versuch sagt über den Verkauf nur etwas als mögliche Datengrundlage aus.\n\nFalls ich bei 2 oder 3 etwas Wichtiges übersehe, erkläre es mir gern an einem Beispiel.",
+   "coach": [
+    "Das Lernziel „Regulatorische Rahmen einordnen“ ist nach meiner Einschätzung gemeistert, und ich habe es gespeichert. Das war richtig:\n\n- **Einwand:** Die Anwohnerin kann ihn innerhalb der Frist mündlich zu Protokoll geben, und zwar dort, wo die Unterlagen ausliegen. Du hast einen konkreten Einwand mit Kontrollvorschlag formuliert, nämlich eine Nachkontrolle im Frühjahr und Sommer, auch auf den Nachbarfeldern.\n- **Entscheidung:** Das BVL entscheidet. Es kann Kontrollen als Auflage vorschreiben oder den Vorschlag begründet ablehnen. Deine Vermutung dazu war richtig, du kannst dir also sicherer sein.\n- **Verkauf:** Die Genehmigung gilt nur für den Versuch und erlaubt keinen Verkauf von Saatgut.\n\nAls Nächstes folgt die Prüfung „Was bleibt nach der Ernte übrig?“. Sie verbindet Erntedaten, Mitsprache beim Freilandversuch und eine begründete Entscheidung. Sie läuft wie eine schriftliche Klausur: Du bekommst alle Aufgaben auf einmal, bearbeitest sie allein und gibst einmal ab. Während der Bearbeitung gibt es keine Hinweise.\n\nPasst es dir, mit der Prüfung weiterzumachen, oder möchtest du vorher noch etwas zum Verfahren fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "96001dbf-ef37-584a-98f0-d5351d9cdeaf",
+      "expectedStateVersion": 64
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "96001dbf-ef37-584a-98f0-d5351d9cdeaf",
+      "savedMastery": 1,
+      "stateVersion": 65,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e26485c3-9662-5a06-adfc-a378117be8e0",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e26485c3-9662-5a06-adfc-a378117be8e0",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9,
+    "learner": 6.5
+   }
+  },
+  {
+   "index": 148,
+   "conversation": 34,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Was bleibt nach der Ernte übrig?\n\nDas ist eine Prüfung mit maximal **20 Punkten**. Bearbeite alle Teile allein und gib sie einmal komplett ab. Vorher gibt es keine Hinweise und keine Rückmeldung zu einzelnen Teilen. Du kannst schriftlich antworten. Wenn du nicht weiterkommst, kannst du abgeben, was du hast, oder die Prüfung ohne Wertung verlassen.\n\n---\n\nBei einer Ölpflanze sitzen die Samen in länglichen Früchten, den Schoten. Reife Schoten platzen leicht auf. Ein Team hat an einer ausgewählten Stelle der DNA ein Gen aus einer anderen Pflanzenart eingefügt. Die Schoten halten jetzt fester zusammen. Der Fall und die Daten sind erfunden.\n\n**A · Die Ernte im Gewächshaus.** Das Team vergleicht die veränderte Pflanze mit der unveränderten Ausgangssorte. In beiden Gruppen reifen gleich viele Samen. Dieselbe Maschine soll bei gleicher Einstellung die Samen aus den Schoten lösen. Für die spätere Aussaat zählt das Team die unbeschädigt aufgefangenen Samen als brauchbar.\n\n| Von jeweils 1 000 reifen Samen | Ausgangssorte | Veränderte Sorte |\n| --- | --- | --- |\n| Vor der Ernte auf den Boden gefallen | 190 | 50 |\n| Unbeschädigt im Behälter der Maschine | 740 | 780 |\n| Zerquetscht im Behälter der Maschine | 30 | 70 |\n\n1. Wie wägst du beim Ernten der veränderten Sorte den Nutzen für die Aussaat gegen das Risiko für die Samen ab? Vergleiche dazu beide Zeilen zum Behälter und gib den Gewinn an unbeschädigten Samen als Zahl an.\n2. Alle übrigen Samen stecken nach der Ernte noch in Schoten. Welche Schwierigkeit hat die Maschine offenbar bei der veränderten Sorte? Berechne für beide Sorten, wie viele Samen in den Schoten bleiben. Erkläre damit, welche Rolle der Bau der Schoten spielt.\n3. Ein Betrieb, der nur Öl gewinnen will, kann auch alle zerquetschten Samen sofort verarbeiten. Im Mittel liefern die Samen gleich viel Öl, unabhängig von Sorte und Zustand. Bei Regen muss der Betrieb die Ernte manchmal verschieben. Wie wägst du bei diesem Betrieb den Vorteil der gezielten Änderung gegen ein mögliches Risiko bei später Ernte ab? Belege deine Einschätzung mit der Gesamtzahl aufgefangener Samen je Sorte. Beschreibe, wie ein Vergleich bei üblichem und spätem Erntetermin zeigen kann, ob der Vorteil bei später Ernte bestehen bleibt.\n\n**B · Ein Leserbrief.** Das Team beantragt in Deutschland einen ersten Freilandversuch im regulären Verfahren nach dem Gentechnikgesetz. In den ausgelegten Unterlagen zeigt ein Plan den Weg der Maschine zur Reinigung. Eine Anwohnerin weiß, dass die Maschine dabei über den Hof eines Saatgutbetriebs fahren soll, wo offenes Saatgut lagert. Unterwegs könnten Samen aus der Maschine fallen. Die Frist für Einwendungen läuft noch.\n\n„Durch meinen Leserbrief erfahren andere von dem Problem. Damit habe ich meine Einwendung schon an der richtigen Stelle eingereicht“, meint die Anwohnerin.\n\nPrüfe ihre Überlegung. Erkläre am Beispiel ihres Hinweises, wie sie sich nach dem Gesetz beteiligen kann und wer über den Versuch entscheidet.\n\n**C · Wessen Ernte zählt?** Für den Versuch müsste die einzige Erntemaschine der Gegend während der Haupternte lange gereinigt werden. Andere Höfe haben für diese Zeit mit der Maschine gerechnet. Wenn sie deshalb später ernten müssen, könnten sie einen Teil ihrer Ernte verlieren. Nächstes Jahr wäre eine eigene Maschine für den Versuch verfügbar. Dann kämen die Ergebnisse später.\n\nWelchen Zeitpunkt für den Versuch hältst du angesichts der Interessen des Teams und der anderen Höfe für vertretbar? Begründe deine Wahl. Erkläre, welcher Wert für dich den Ausschlag gibt und unter welcher Bedingung du anders urteilen würdest."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e26485c3-9662-5a06-adfc-a378117be8e0",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.1,
+    "learner": 2
+   }
+  },
+  {
+   "index": 149,
+   "conversation": 34,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Prüfung: Was bleibt nach der Ernte übrig?**\n\n**A1 Abwägung beim Ernten**\n\nBehälter, unbeschädigt: 780 − 740 = **+40** brauchbare Samen je 1000 bei der veränderten Sorte.\nBehälter, zerquetscht: 70 − 30 = **+40** zerquetschte Samen, also mehr als doppelt so viele.\n\nFür die Aussaat ist der Nutzen klein, aber da: 4 % mehr brauchbare Samen je 1000 (780 statt 740). Das Risiko ist, dass mehr Samen beschädigt werden (7 % statt 3 %). Beschädigte Samen taugen nicht zur Aussaat. Dazu fallen vor der Ernte nur 50 statt 190 Samen auf den Boden, das sind 140 weniger. Der Nutzen überwiegt für mich leicht. Die Zerquetschung sollte man aber über die Maschineneinstellung verringern.\n\n**A2 Samen, die in den Schoten bleiben**\n\nAusgangssorte: 1000 − 190 − 740 − 30 = **40**.\nVeränderte Sorte: 1000 − 50 − 780 − 70 = **100**.\nProbe: 190 + 740 + 30 + 40 = 1000 und 50 + 780 + 70 + 100 = 1000.\n\nBei der veränderten Sorte bleiben 60 Samen mehr in den Schoten. Die Maschine löst die Samen aus den fester zusammenhaltenden Schoten offenbar schlechter heraus. Die festen Schoten sind also ein Vorteil auf dem Feld, weil sie weniger aufplatzen. Beim Ausdreschen sind sie ein Nachteil. Vielleicht erklärt das auch die höhere Zahl zerquetschter Samen, weil die Maschine mehr Kraft braucht. Das ist aber nur eine Vermutung, die Daten zeigen es nicht.\n\n**A3 Betrieb, der nur Öl gewinnen will**\n\nAufgefangene Samen im Behälter, zerquetschte eingeschlossen:\nAusgangssorte: 740 + 30 = **770**.\nVeränderte Sorte: 780 + 70 = **850**.\n\nDas sind 80 Samen mehr je 1000, also etwa 10 % mehr Ausbeute. Bei gleichem Ölgehalt je Samen ist das ein klarer Vorteil für diesen Betrieb. Das Risiko liegt in der späten Ernte nach Regen. Dann könnten nasse Schoten oder noch mehr in den Schoten verbliebene Samen den Vorteil verkleinern. Auch das ist nur eine Vermutung.\n\nVergleich: Beide Sorten werden an einem üblichen und an einem späten Erntetermin mit derselben Maschine und Einstellung geerntet. Ich nehme mehrere Wiederholungen mit je 1000 Samen und zähle Boden, Behälter (unbeschädigt und zerquetscht) und Rest in den Schoten. Dann vergleiche ich die Gesamtzahl im Behälter beider Sorten an beiden Terminen. Der Vorteil bleibt bei später Ernte bestehen, wenn die veränderte Sorte dann immer noch deutlich mehr als die Ausgangssorte liefert, also deutlich mehr als nur die Streuung zwischen den Wiederholungen.\n\n**B Leserbrief**\n\nIhre Überlegung stimmt nicht. Ein Leserbrief informiert andere, ist aber keine Einwendung im Verfahren. Eine Einwendung muss innerhalb der Frist bei der Behörde eingehen, bei der die Unterlagen ausliegen. Sie kann schriftlich oder mündlich zur Niederschrift erfolgen.\n\nIhr Hinweis wäre ein sinnvoller Einwand: „Die Maschine fährt über den Hof des Saatgutbetriebs. Dort lagert offenes Saatgut. Fallen Samen aus der Maschine, können sie sich mit dem Saatgut vermischen.“ Als Vorschlag kann sie einen anderen Weg oder eine Reinigung vor der Fahrt fordern, außerdem eine Kontrolle der Strecke danach.\n\nÜber den Versuch entscheidet nach meinem Wissen das BVL, eine Bundesbehörde, nach Beteiligung anderer Stellen. Es kann die Maßnahme als Auflage in die Genehmigung aufnehmen oder den Vorschlag begründet ablehnen.\n\n**C Wessen Ernte zählt?**\n\nIch halte den Versuch **im nächsten Jahr** für vertretbar. Dann gibt es eine eigene Maschine, und die anderen Höfe verlieren keine Ernte. Das Team verliert dadurch Zeit, aber keine Ernte. Das ist ein Nachteil, der sich ausgleichen lässt, ein Ernteverlust nicht.\n\nDen Ausschlag gibt für mich der Wert, Dritte nicht ohne ihre Zustimmung zu schädigen, also Fairness. Höfe haben mit der Maschine gerechnet und tragen sonst die Kosten eines Versuchs, von dem sie nichts haben.\n\nIch würde anders urteilen, wenn die Höfe zustimmen oder für einen möglichen Verlust angemessen entschädigt werden. Das gilt auch, wenn die Reinigung kurz außerhalb der Haupternte möglich ist. Ein weiterer Grund wäre, dass die Verzögerung für das Team einen schweren Schaden bedeutet, zum Beispiel wenn eine Förderung ausläuft. Dann würde ich die Interessen anders gewichten.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung „Was bleibt nach der Ernte übrig?“ mit **20 von 20 Punkten** bestanden. Das Ergebnis ist gespeichert, und nach meiner Einschätzung ist das Lernziel gemeistert.\n\n| Teil | Punkte | Bewertung |\n| --- | --- | --- |\n| A1 | 4/4 | Die +40 unbeschädigten Samen hast du beziffert und gegen die mehr zerquetschten Samen abgewogen. Dazu kam, dass weniger Samen vor der Ernte ausfallen. |\n| A2 | 4/4 | Die Restmengen 40 und 100 stimmen, die Probe auf 1000 auch. Du hast sie mit den festeren Schoten erklärt und deine Vermutung zu den Quetschungen als Vermutung gekennzeichnet. |\n| A3 | 4/4 | Die Gesamtzahlen 770 und 850 belegen den Vorteil. Das Risiko bei später Ernte hast du nicht als sicher dargestellt. Der Vergleich zu zwei Terminen mit Wiederholungen und Streuung war sauber beschrieben. |\n| B | 4/4 | Du hast richtig erkannt, dass ein Leserbrief keine förmliche Einwendung ist. Er informiert aber andere. Die Einwendung muss fristgerecht bei der Behörde eingehen, schriftlich oder mündlich zur Niederschrift. Das BVL entscheidet. |\n| C | 4/4 | Du hast eine klare Position bezogen, nämlich den Versuch im nächsten Jahr. Den Ausschlag gibt der Wert Fairness, und du hast mehrere Bedingungen für ein anderes Urteil genannt. |\n\nDie Musterlösung deckt sich weitgehend mit deiner Abgabe. Ein Unterschied betrifft A1: Dort fällt die Aussaat-Abwägung bei dir etwas vorsichtiger aus („überwiegt leicht“). Die Musterlösung nennt den Vorteil klar überwiegend. Beide Sichtweisen sind gleichwertig begründet.\n\nAls Nächstes steht „Artkonzepte vergleichen“ an. Dabei geht es um biologisches, morphologisches und phylogenetisches Artkonzept, zum Beispiel am Fall von Feld- und Schneehase. Passt das, oder möchtest du vorher noch etwas zur Prüfung besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "e26485c3-9662-5a06-adfc-a378117be8e0"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e26485c3-9662-5a06-adfc-a378117be8e0",
+      "expectedStateVersion": 65,
+      "earnedPoints": 20
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e26485c3-9662-5a06-adfc-a378117be8e0",
+      "savedMastery": 1,
+      "stateVersion": 66,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b56a5408-ed84-57f2-a9dd-d1a67496fdd1",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b56a5408-ed84-57f2-a9dd-d1a67496fdd1",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.8,
+    "learner": 22.9
+   }
+  }
+ ]
+}

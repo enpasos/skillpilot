@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 /**
- * M9 report for the building blocks of the canonical Mathematics, Physics and Chemistry courses.
+ * M9 report for the building blocks of the canonical Mathematics, Physics, Chemistry and Biology courses.
  * `--write` updates docs/qa-ci/status/school-building-block-quality-status.json, `--check` compares it.
  *
  * The report names no digests. It changes when the state of a block changes, not with every edit of a catalog.
@@ -26,6 +26,7 @@ export const schoolCourses = [
   { subject: 'mathematik', catalog: 'DE_DEU_S_GYM_CANONICAL_MATHEMATIK.de.json', materials: 'mathematik' },
   { subject: 'physik', catalog: 'DE_DEU_S_GYM_CANONICAL_PHYSIK.de.json', materials: 'physics' },
   { subject: 'chemie', catalog: 'DE_DEU_S_GYM_CANONICAL_CHEMIE.de.json', materials: 'chemie' },
+  { subject: 'biologie', catalog: 'DE_DEU_S_GYM_CANONICAL_BIOLOGIE.de.json', materials: 'biologie' },
 ].map(course => ({ ...course, directory: `${gymnasium}/quality/building-blocks/${course.subject}`,
   assessments: `${gymnasium}/assessments/${course.subject}` }))
 

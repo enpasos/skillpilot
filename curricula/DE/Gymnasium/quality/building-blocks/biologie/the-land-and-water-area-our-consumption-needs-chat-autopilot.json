@@ -1,0 +1,748 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "7818e40d-d59b-5a85-981d-c81499a6240a",
+ "label": "the-land-and-water-area-our-consumption-needs",
+ "title": "Der Flächenbedarf unseres Konsums",
+ "taskId": "b76372ad-0dcb-5572-96ac-03307f6f752f",
+ "contentSha256": "sha256:c3db254fb97e90cd422ddc4da2276f982baa9739b7c2d0d5869cbf6719fca91e",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "pause Der Flächenbedarf unseres Konsums: it fell at the closing task, because the goal was stored before the pause could fall",
+  "turn 59: working note in English before render_skillpilot_goal_visualization: \"Goal visualization must be rendered first.\""
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendBuild": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:e9aa873f2fc1b5f4a822f49e0692ce5e9afe3a22c5b02abc1fa240a7e00136a9"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q3-lk",
+  "focus": "the selected building blocks",
+  "blocks": 8,
+  "sequence": [
+   "two-photosystems-and-the-path-of-electrons",
+   "the-path-of-carbon-in-maize-and-wheat",
+   "energy-levels-in-the-respiratory-chain",
+   "fermentation-in-yeast-and-muscle-cells",
+   "from-population-counts-to-growth-curves",
+   "nitrogen-in-air-soil-and-plants",
+   "hormonal-signals-in-rivers",
+   "the-land-and-water-area-our-consumption-needs"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 60,
+  "conversations": 16,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/biologie-q3-lk/autopilot/walk-autopilot-transcript-60.json",
+   "finalSha256": "sha256:f0fec8e15c4ba2765ef11f8b7347027601bc76824127ac3361baa506e1e094ba",
+   "sha256": "sha256:81a8dd0c722d50c7188e69122c57e4e32abb95c14e8e79fa44fe386f21622a87",
+   "bytes": 251204,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 51,
+  "restoredOpenings": [
+   "2d451684-6e53-565e-a987-f362da919d2c"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 53,
+   "firstGoalId": "68bb29c8-7ef2-5c0c-a072-0c7dfc87a76c",
+   "chosenBy": "backend",
+   "startedInTurn": 52
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "68bb29c8-7ef2-5c0c-a072-0c7dfc87a76c",
+     "completed": true,
+     "turn": 54,
+     "conversation": 15,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 55,
+   "conversation": 15,
+   "stoppedAtGoalId": "b76372ad-0dcb-5572-96ac-03307f6f752f",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 16,
+   "turn": 56,
+   "newLearningSession": true,
+   "resumedAtGoalId": "b76372ad-0dcb-5572-96ac-03307f6f752f",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "b76372ad-0dcb-5572-96ac-03307f6f752f",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:fbd140d8090f014666e0f429b76e4f4f79e4b49c1d7c82cd557aa053a9963254",
+    "rubricRevision": "sha256:2ab49d46e0bac02c540550dc2f54454cd88f9fabfd5754dba8a0ae68086b84ee",
+    "fingerprint": "sha256:dcaa10620e4f36c35fb4b4f0c3511b49bc6fab5fe0a0e5af8145eb6bf07de217",
+    "passedAt": "2026-12-25T10:10:17.701253Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 56,
+   "taskCoverage": 0.99,
+   "handedInTurn": 57,
+   "evaluatedInTurn": 57,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 57,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 57,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:fbd140d8090f014666e0f429b76e4f4f79e4b49c1d7c82cd557aa053a9963254",
+    "rubricRevision": "sha256:2ab49d46e0bac02c540550dc2f54454cd88f9fabfd5754dba8a0ae68086b84ee",
+    "fingerprint": "sha256:dcaa10620e4f36c35fb4b4f0c3511b49bc6fab5fe0a0e5af8145eb6bf07de217",
+    "passedAt": "2026-12-25T10:10:17.701253Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "80a61704-a372-5ba3-adb8-340fbde05433",
+   "toTitle": "Abiotische Faktoren und Klima",
+   "to": {
+    "outside": true
+   },
+   "turn": 59,
+   "by": "coachFocus",
+   "chosenBy": "area by the learner in chat, goal by the backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 52,
+   "goalId": "68bb29c8-7ef2-5c0c-a072-0c7dfc87a76c",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 54,
+   "goalId": "b76372ad-0dcb-5572-96ac-03307f6f752f",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 59,
+   "goalId": "80a61704-a372-5ba3-adb8-340fbde05433",
+   "preparedStart": false,
+   "by": "coachFocus"
+  }
+ ],
+ "coachTexts": [
+  {
+   "turn": 59,
+   "kind": "workingNote",
+   "language": "en",
+   "beforeTool": "render_skillpilot_goal_visualization",
+   "text": "Goal visualization must be rendered first."
+  }
+ ],
+ "conversations": [
+  {
+   "number": 15,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T10:09:04.669Z",
+   "endedAt": "2026-12-25T10:09:42.525Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 16,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-25T10:09:43.332Z",
+   "endedAt": "2026-12-25T10:10:58.710Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "68bb29c8-7ef2-5c0c-a072-0c7dfc87a76c": "Ökologischen Fußabdruck beurteilen",
+  "b76372ad-0dcb-5572-96ac-03307f6f752f": "Kostüme für die nächste Spielzeit",
+  "80a61704-a372-5ba3-adb8-340fbde05433": "Abiotische Faktoren und Klima",
+  "f8346c1d-0d8f-594b-8bd2-64a3f51549fd": "Die Larven im Schilfteich",
+  "5bfb8ede-235c-580f-b2c9-4eb84bba4d0a": "Tierische Anpassungen"
+ },
+ "cost": {
+  "coachUsd": 0.6401,
+  "learnerUsd": 0.1271,
+  "totalUsd": 0.7672
+ },
+ "startedAt": "2026-12-25T10:09:04.669Z",
+ "finishedAt": "2026-12-25T10:10:58.710Z",
+ "transcript": [
+  {
+   "index": 52,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil A**\n\n**A1:** X bindet an dieselbe Stelle wie H, löst aber ein schwächeres Signal aus. Bei allen Rezeptoren besetzt gilt: H gibt 90 und X gibt 36. Das ergibt 36/90 = 0,4, also 40 % der Signalstärke von H. X wirkt also wie ein schwacher Ersatz für H. Im Gemisch liegt das Signal (54) zwischen 36 und 90. Das passt dazu, dass sich beide Stoffe um dieselben Rezeptoren streiten.\n\n**A2:** Beitrag pro besetztem Rezeptor:\n- H: 90/120 = 0,75\n- X: 36/120 = 0,3\n\nSei h der Anteil der von H besetzten Rezeptoren. Im Gemisch sind alle Rezeptoren besetzt, X hat also den Rest (1 − h).\n120 · (0,75·h + 0,3·(1 − h)) = 54\n0,75h + 0,3 − 0,3h = 0,45\n0,45h = 0,15, also h = 1/3.\n\nH besetzt also ein Drittel der Rezeptoren.\n\nProbe: H besetzt 40 Rezeptoren, 40 · 0,75 = 30. X besetzt 80 Rezeptoren, 80 · 0,3 = 24. Zusammen 30 + 24 = 54. ✔\n\n**A3:**\n- Phase 1 (Wachstum, Schwelle ≥ 50): Kontrolle nur mit H: 90, also normales Wachstum. Mit X zusätzlich (Zeile H und X): 54. Das ist ≥ 50, also wächst die Larve auch normal. X stört hier nicht.\n- Phase 2 (Verpuppung bei Signal < 30): Kontrolle ohne H und ohne X: 0. Das ist < 30, die Larve verpuppt sich normal. Mit X allein (Zeile X): 36. Das ist ≥ 30, also verpuppt sich die Larve nicht.\n\nX stört die Entwicklung also nur in Phase 2. X ersetzt das fehlende H teilweise und hält das Signal über der Schwelle, obwohl es unter 30 fallen müsste. Die Verpuppung bleibt aus. Ohne Puppe schlüpft kein fortpflanzungsfähiges Insekt. Die Fortpflanzung kann dadurch ausfallen oder stark sinken.\n\n**Teil B**\n\nBeitrag pro besetztem Rezeptor: X 0,3 und Z 72/120 = 0,6. Ich nehme dabei wieder 120 Rezeptoren an.\n\n- Nur X: 18/0,3 = 60 Rezeptoren besetzt, also 50 %.\n- Nur Z: 18/0,6 = 30 Rezeptoren besetzt, also 25 %.\n\nBeide Belegungen sind möglich, denn 60 und 30 liegen unter 120. Auch ein Gemisch aus beiden wäre denkbar.\n\n- Miras erster Satz ist richtig. X allein könnte den Wert erklären, wenn 60 Rezeptoren besetzt sind.\n- Der zweite Satz ist falsch. Z allein könnte den Wert genauso erklären, mit 30 besetzten Rezeptoren. Der Messwert 18 allein unterscheidet X und Z nicht. Damit ist X nicht nachgewiesen. Man bräuchte zum Beispiel die Konzentration oder eine weitere Messung.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Glückwunsch, du hast die volle Punktzahl erreicht: **12 von 12 Punkten**. Die Prüfung „Die Larven im Schilfteich“ ist bestanden, und ich habe das Lernziel als gemeistert gespeichert.\n\n**Bewertung der Teile**\n- **A1 (3/3):** Du hast X richtig als schwächeren Ersatz für H beschrieben, der an dieselbe Stelle bindet. Die 36/90 = 40 % hast du korrekt angegeben.\n- **A2 (3/3):** Dein Ansatz mit den Beiträgen pro Rezeptor (0,75 und 0,3) führt sauber auf h = 1/3. Die Probe mit 30 + 24 = 54 weist beide Beiträge einzeln aus. Die Musterlösung rechnet über den Austausch X gegen H, kommt aber zum selben Ergebnis.\n- **A3 (3/3):** Du hast beide Phasen mit den passenden Zeilenwerten verglichen.\n  - In der frühen Phase liegen 90 und 54 beide über 50.\n  - In der späten Phase unterschreitet nur die Kontrolle mit 0 die Grenze von 30. Mit X bleibt das Signal bei 36, deshalb bleibt die Verpuppung aus.\n  - Daraus hast du den möglichen Ausfall fortpflanzungsfähiger Tiere abgeleitet.\n- **B (3/3):** Du hast Miras ersten Satz mit 60 besetzten Rezeptoren bestätigt. Den zweiten Satz hast du mit Z allein bei 30 besetzten Rezeptoren widerlegt. Dein Hinweis, dass man eine weitere Messung braucht, rundet das gut ab.\n\nEine Kleinigkeit zum Schluss: Du hast die 120 Rezeptoren in Teil B ausdrücklich als Annahme genannt. Das ist sauber, weil die Aufgabe sie dort nicht erneut nennt.\n\nAls Nächstes steht das Lernziel **„Ökologischen Fußabdruck beurteilen“** an. Willst du direkt damit weitermachen, oder möchtest du vorher noch etwas zur Prüfung besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "f8346c1d-0d8f-594b-8bd2-64a3f51549fd",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "f8346c1d-0d8f-594b-8bd2-64a3f51549fd",
+      "expectedStateVersion": 27,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "f8346c1d-0d8f-594b-8bd2-64a3f51549fd",
+      "savedMastery": 1,
+      "stateVersion": 28,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "68bb29c8-7ef2-5c0c-a072-0c7dfc87a76c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "68bb29c8-7ef2-5c0c-a072-0c7dfc87a76c",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.3,
+    "learner": 13.9
+   }
+  },
+  {
+   "index": 53,
+   "conversation": 15,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Ökologischen Fußabdruck beurteilen\n\nDu hast schon 22 von 24 Zielen in diesem Abschnitt geschafft. Das hier ist eines der letzten.\n\n**Zum Einstieg:** Im Laden liegen Tomaten aus einem beheizten Gewächshaus am Stadtrand neben Tomaten aus einem wärmeren Land. Haben die Tomaten aus der Nähe immer den kleineren ökologischen Fußabdruck? Was ist dein erster Gedanke dazu? Wenn dir der Begriff noch unklar ist, erkläre ich ihn dir gern mit einem Beispiel.\n\nWenn du gleich einsteigen willst, rechne diese Aufgabe:\n\n**Saft für das Schulfrühstück**\n\nEine Schule presst jedes Jahr Saft aus 20 Kisten Äpfeln. Jede Kiste ergibt gleich viel Saft.\n- Die Hütte mit der Presse belegt das ganze Jahr über 60 m².\n- Pro Kiste braucht die Schule 8 m² Obstwiese.\n- Beim Pressen und Kühlen fällt je Kiste 1 kg CO₂ an. Dafür setzt die Schule je Kiste weitere 2 m² Wald an.\n- Alle Flächen sind auf dieselbe biologische Produktivität umgerechnet.\n\nBisher standen für den Saft umgerechnet 280 m² Biokapazität zur Verfügung. Wegen einer Dürre sinkt dieser Anteil im nächsten Jahr auf 230 m². Auf der eigenen Wiese erntet die Schule dann nur noch 16 Kisten. Die Schule kann Äpfel zukaufen. In dieser Modellbilanz wird in beiden Jahren pro Kiste dieselbe Anbaufläche angesetzt, auch für zugekaufte Äpfel.\n\n1. Wie verändert sich die Flächenbilanz, wenn die Schule gleich viel Saft presst? Zeige deine Rechnung.\n2. Durch Stromeinsparungen könnte die rechnerische Waldfläche sinken. Wie viel Waldfläche dürfte dann pro Kiste höchstens für das Pressen und Kühlen nötig sein, wenn alle 20 Kisten in den kleineren Flächenanteil passen sollen? Zeige, welche Flächen du zuerst abziehst.\n3. Die Schule hat noch keine Stromeinsparung eingeplant. Ein Vorschlag lautet, die fehlenden Äpfel zuzukaufen, damit jede Klasse ihre bisherige Menge Saft bekommt. Beurteile den Vorschlag aus Sicht der Schule. Welche Rolle spielen für dich der Flächenbedarf und die Verteilung des Safts?\n\nSchreib mir deine Gedanken oder deine Rechnung. Du kannst auch mit der Tomatenfrage anfangen."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 28,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "68bb29c8-7ef2-5c0c-a072-0c7dfc87a76c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "68bb29c8-7ef2-5c0c-a072-0c7dfc87a76c",
+      "expectedStateVersion": 28
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "68bb29c8-7ef2-5c0c-a072-0c7dfc87a76c",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.2
+   }
+  },
+  {
+   "index": 54,
+   "conversation": 15,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Zu 1: Flächenbilanz bei gleich viel Saft (20 Kisten)**\n\nBisher:\n- Hütte: 60 m²\n- Obstwiese: 20 · 8 = 160 m²\n- Wald: 20 · 2 = 40 m²\n- Summe: 260 m², bei 280 m² Biokapazität. Das ergibt 280 − 260 = **+20 m²** Reserve.\n\nNächstes Jahr:\n- Der Bedarf bleibt gleich, weil auch zugekaufte Äpfel mit 8 m² pro Kiste zählen. Er liegt bei 260 m².\n- Die Biokapazität ist nur noch 230 m². Das ergibt 230 − 260 = **−30 m²**, also ein Defizit.\n- Die Bilanz verschlechtert sich um 50 m², von +20 auf −30. Die Schule verbraucht dann rund 13 % mehr, als zur Verfügung steht (260 : 230 ≈ 1,13).\n\nProbe: 20 + 30 = 50. Das passt.\n\n**Zu 2: Maximale Waldfläche pro Kiste**\n\nZuerst ziehe ich die festen Flächen ab:\n- 230 − 60 (Hütte) = 170 m²\n- 170 − 160 (Obstwiese für 20 Kisten) = 10 m²\n\nFür den Wald bleiben 10 m² übrig. Bei 20 Kisten sind das 10 : 20 = **0,5 m² pro Kiste** (statt 2 m²). Probe: 60 + 160 + 20 · 0,5 = 230. Das passt. Der Strombedarf für Pressen und Kühlen müsste also auf etwa ein Viertel sinken.\n\n**Zu 3: Beurteilung des Vorschlags**\n\n- Der Zukauf löst das Flächenproblem nicht. Der Fußabdruck bleibt bei 260 m² und damit 30 m² über der Biokapazität. Er wird nur nach außen verlagert: Die Fläche fehlt jetzt woanders, und die Dürre zeigt, dass diese Flächen knapp sein können.\n- Er ist aber sozial einfach, weil jede Klasse ihre gewohnte Menge bekommt, und er braucht keinen Streit um die Verteilung.\n- Aus meiner Sicht wäre es besser, den Zukauf mit Maßnahmen zu kombinieren: Strom sparen (Ziel 0,5 m² Wald pro Kiste), vielleicht etwas weniger Saft pressen und die Kürzung gleichmäßig auf alle Klassen verteilen. Bei 16 statt 20 Kisten bekäme jede Klasse 80 % der bisherigen Menge. Dann läge der Bedarf bei 60 + 128 + 32 = 220 m² und damit unter 230 m².\n- Offen ist für mich, ob die zugekauften Äpfel wirklich dieselbe Anbaufläche brauchen. Das ist nur eine Annahme des Modells.",
+   "coach": [
+    "Das war eine saubere Lösung. Nach meiner Einschätzung ist **dieses Lernziel gemeistert und gespeichert**.\n\n- **Teil 1:** Du hast Bedarf und Biokapazität richtig gegenübergestellt. Vorher lag die Bilanz bei +20 m², jetzt bei −30 m². Die Veränderung von 50 m² hast du mit einer Probe bestätigt.\n- **Teil 2:** Du hast zuerst Hütte und Anbau abgezogen. Daraus ergeben sich 10 m² für den Wald, also höchstens 0,5 m² pro Kiste. Auch das hast du mit einer Probe geprüft.\n- **Teil 3:** Du hast gesehen, dass der Zukauf den Flächenbedarf nur verlagert. Dazu hast du den sozialen Vorteil der gleichen Verteilung gegen das Defizit abgewogen. Dein Kombi-Vorschlag mit 16 Kisten und 220 m² passt in die Grenze. Dass die Annahme des Modells zur Anbaufläche der zugekauften Äpfel offen bleibt, hast du selbst angemerkt.\n\nAls Nächstes steht eine **Prüfung** an: „Kostüme für die nächste Spielzeit“. Sie läuft wie eine Klausur. Du bekommst alle Teilaufgaben auf einmal und gibst deine Lösung am Ende einmal ab. Währenddessen gibt es keine Hinweise.\n\nMöchtest du direkt damit weitermachen, oder hast du vorher noch Fragen zu diesem Ziel?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "68bb29c8-7ef2-5c0c-a072-0c7dfc87a76c",
+      "expectedStateVersion": 28
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "68bb29c8-7ef2-5c0c-a072-0c7dfc87a76c",
+      "savedMastery": 1,
+      "stateVersion": 29,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b76372ad-0dcb-5572-96ac-03307f6f752f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b76372ad-0dcb-5572-96ac-03307f6f752f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.6,
+    "learner": 13.8
+   }
+  },
+  {
+   "index": 55,
+   "conversation": 15,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, bis zum nächsten Mal! Dein Fortschritt ist gespeichert. Wenn du weitermachst, geht es mit der Prüfung „Kostüme für die nächste Spielzeit“ los. Du kannst dir bis dahin gern noch einmal anschauen, wie du die Flächenbilanz aufgebaut hast."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b76372ad-0dcb-5572-96ac-03307f6f752f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.6
+   }
+  },
+  {
+   "index": 56,
+   "conversation": 16,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Kostüme für die nächste Spielzeit\n\nDas ist eine Prüfungsaufgabe, wie eine Klausur. Du bearbeitest sie allein und gibst alles auf einmal ab. Vorher kommentiere ich nichts und gebe keine Hinweise. Du kannst höchstens **12 Punkte** erreichen. Antworten kannst du schriftlich oder gesprochen geben.\n\n---\n\n**Aufgabe**\n\nEin Jugendtheater spielt bisher \\(36\\) Vorstellungen im Jahr mit eigenen Kostümen. Künftig könnte es Kostüme mit anderen Bühnen teilen. Dann braucht es weniger neuen Stoff. Dafür müssen die Kostüme öfter von einer Bühne zur anderen gebracht werden.\n\n**A · Der Spielplan**\nDie Beispieldaten gelten für ein Jahr. Für jeden Plan steht fest, wie viel Stoff das Theater im Jahr kauft. Jede Vorstellung bringt zusätzliche Fahrten und Wäsche mit sich. Vom Anteil des Theaters an der Biokapazität bleiben für Anbau, Fahrten und Wäsche zusammen \\(1\\,404\\,\\mathrm{m^2}\\). Alle Flächen sind auf dieselbe biologische Produktivität umgerechnet. Das Modell rechnet die Emissionen an Kohlenstoffdioxid (\\(\\mathrm{CO_2}\\)) mit dem Faktor \\(3\\,\\mathrm{m^2/kg}\\) in Waldfläche um. Für die Bilanz zählen nur die angegebenen Beiträge.\n\n| Plan | Anbaufläche für die Fasern des neuen Stoffs | \\(\\mathrm{CO_2}\\) für Fahrten und Wäsche je Vorstellung |\n| --- | --- | --- |\n| eigene Kostüme | \\(540\\,\\mathrm{m^2}\\) | \\(7\\,\\mathrm{kg}\\) |\n| geteilte Kostüme | \\(288\\,\\mathrm{m^2}\\) | \\(9\\,\\mathrm{kg}\\) |\n\n1. Vergleiche im Modell die jährlichen ökologischen Fußabdrücke beider Kostümpläne bei der bisherigen Zahl an Vorstellungen. Zeige den Rechenweg und gib den Unterschied in Quadratmetern an.\n2. Wie viele ganze Vorstellungen sind mit geteilten Kostümen höchstens möglich, wenn das Theater seinen Flächenanteil einhält? Leite die Grenze her und prüfe sie an der nächsten Vorstellung.\n3. Zur Wahl stehen der bisherige Betrieb mit eigenen Kostümen und eine Tour mit geteilten Kostümen und \\(45\\) Vorstellungen. Nur auf der Tour erreicht das Theater auch Orte, aus denen Jugendliche abends nicht zur Bühne und wieder nach Hause kommen. Beurteile die Tour im Vergleich zum bisherigen Betrieb. Wie schwer wiegt für dich der Zugang zum Theater im Verhältnis zur jährlichen Flächengrenze? Belege dein Urteil mit der Flächenbilanz und gib für beide Pläne an, wie viel Fläche übrig bleibt oder fehlt.\n\n**B · Der Stadtwald**\nDie Stadt prüft in einem eigenen Modell ihre Jahresbilanz. Ein Waldstück von umgerechnet \\(650\\,\\mathrm{m^2}\\) ist schon vollständig für die Holzernte verplant. Im Modell kommen beim Wachsen der Bäume im Jahr \\(82\\,\\mathrm{kg}\\) zum Kohlenstoffvorrat hinzu, also zu der Menge an Kohlenstoff, die im Wald gespeichert ist. Mit der Holzernte werden \\(59\\,\\mathrm{kg}\\) Kohlenstoff entnommen. Beim Abbau abgestorbener Pflanzenteile gelangen weitere \\(23\\,\\mathrm{kg}\\) Kohlenstoff zurück in die Luft. Andere Zu- und Abgänge gibt es in diesem Modell nicht.\n\n„Beim Nachwachsen nehmen die Bäume Kohlenstoffdioxid auf“, sagt ein Mitglied des Stadtrats. „Deshalb können wir die ganzen \\(650\\,\\mathrm{m^2}\\) zusätzlich für die Aufnahme von Kohlenstoffdioxid aus dem Verkehr anrechnen.“\n\n4. Prüfe beide Teile der Aussage mit den Angaben zur Kohlenstoffbilanz. Wie viel zusätzliche Fläche darf die Stadt hier ansetzen?\n\n---\n\nSchick mir deine vollständige Abgabe, wenn du fertig bist. Wenn du nur einen Teil schickst, bestätige ich nur den Eingang und frage, ob noch etwas folgt."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 29,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b76372ad-0dcb-5572-96ac-03307f6f752f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b76372ad-0dcb-5572-96ac-03307f6f752f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.9
+   }
+  },
+  {
+   "index": 57,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teilaufgabe 1**\nRechenweg: Fläche = Anbaufläche + CO₂ · 3 m²/kg, bei 36 Vorstellungen.\n- Eigene Kostüme: 36 · 7 kg = 252 kg CO₂. Dann 252 · 3 = 756 m². Insgesamt 540 + 756 = **1296 m²**.\n- Geteilte Kostüme: 36 · 9 kg = 324 kg CO₂. Dann 324 · 3 = 972 m². Insgesamt 288 + 972 = **1260 m²**.\n\nUnterschied: 1296 − 1260 = **36 m²**. Bei 36 Vorstellungen ist der Fußabdruck mit geteilten Kostümen um 36 m² kleiner.\nKontrolle: Der Anbau spart 252 m², die Fahrten und die Wäsche kosten 216 m² mehr (36 · 2 kg · 3). Und 252 − 216 = 36. ✔\n\n**Teilaufgabe 2**\nJede Vorstellung kostet 9 kg · 3 m²/kg = 27 m².\nBedingung: 288 + 27·n ≤ 1404. Also 27·n ≤ 1116 und n ≤ 41,33.\nHöchstens **41 Vorstellungen** sind möglich.\nProbe:\n- n = 41: 288 + 1107 = 1395 m² ≤ 1404 ✔ (9 m² bleiben übrig).\n- n = 42: 288 + 1134 = 1422 m² > 1404 ✘ (18 m² zu viel).\n\n**Teilaufgabe 3**\n- Bisheriger Betrieb: 1296 m². Davon bleiben 1404 − 1296 = **108 m² übrig**.\n- Tour mit 45 Vorstellungen: 288 + 45 · 27 = 288 + 1215 = 1503 m². Es **fehlen 99 m²**, das sind etwa 7 % über der Grenze.\n\nMein Urteil: Die Tour in dieser Form würde ich nicht wählen. Die Flächengrenze ist eine Obergrenze, die das Theater einhalten muss. Mit der Tour lebt es ökologisch auf Kosten anderer oder künftiger Generationen. Der Zugang für Jugendliche aus entfernten Orten ist mir trotzdem sehr wichtig, denn das ist ein echter sozialer Gewinn. Beides lässt sich vereinen, wenn die Tour auf höchstens 41 Vorstellungen gekürzt wird. Mit 41 Vorstellungen bleibt das Theater innerhalb der Grenze (1395 m²) und erreicht trotzdem die abgelegenen Orte. Der Zugang rechtfertigt also eine Anpassung des Plans, aber keine Überschreitung der Grenze.\n\n**Teilaufgabe 4**\nBilanz des Kohlenstoffvorrats: +82 − 59 − 23 = **0 kg**.\n- Erster Teil: Dass Bäume beim Wachsen CO₂ aufnehmen, stimmt. Das sind die +82 kg. Aber die Aussage ist unvollständig. Die Ernte entnimmt 59 kg und der Abbau gibt 23 kg an die Luft zurück. Netto nimmt der Wald nichts zusätzlich auf.\n- Zweiter Teil: Die 650 m² können deshalb nicht zusätzlich angerechnet werden. Sie sind außerdem schon für die Holzernte verplant. Eine Doppelzählung ist nicht zulässig.\n\nDie Stadt darf **0 m²** zusätzlich ansetzen (0 kg · 3 m²/kg = 0 m²).\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Glückwunsch, du hast **12 von 12 Punkten** erreicht. Nach meiner Bewertung ist das Lernziel „Kostüme für die nächste Spielzeit“ damit gemeistert und gespeichert.\n\n**Bewertung nach Kriterien**\n- **A1 · Fußabdrücke vergleichen (3/3):** Du hast korrekt gerechnet: 1296 m² bei eigenen und 1260 m² bei geteilten Kostümen. Den Vorteil von 36 m² hast du beziffert. Deine Kontrollrechnung (252 m² Anbau gespart, 216 m² Mehrbedarf bei Fahrten und Wäsche) war eine schöne Zusatzprobe.\n- **A2 · Höchstzahl der Vorstellungen (3/3):** 27 m² je Vorstellung, 1116/27 ≈ 41,33, also höchstens 41. Die Probe an der 42. Vorstellung zeigt die Überschreitung um 18 m².\n- **A3 · Tour abwägen (3/3):** Du hast beide Pläne mit dem Abstand zur Grenze angegeben: 108 m² übrig bei eigenen Kostümen, 99 m² zu viel bei der Tour mit 45 Vorstellungen. Dein Urteil ist begründet. Die Flächengrenze bindet, der Zugang ist wichtig, und die gekürzte Tour mit 41 Vorstellungen verbindet beides. Die Musterlösung gewichtet die Grenze ebenfalls höher und wählt den bisherigen Betrieb. Jede gut begründete Gewichtung zählt aber voll.\n- **B · Stadtwald (3/3):** Die Bilanz 82 − 59 − 23 = 0 kg ist richtig. Du hast außerdem getrennt geprüft, dass die Aufnahme beim Wachsen stimmt, die Aussage aber unvollständig ist. Das Ergebnis ist 0 m² zusätzlich, und die Doppelzählung hast du zu Recht angemerkt.\n\nDeine Lösung deckt sich mit der Musterlösung. Es gab keine inhaltlichen Abzüge.\n\nIm aktuellen Lernbereich ist kein weiteres Lernziel mehr offen. Möchtest du dir einen neuen Lernbereich aussuchen und weitermachen, oder hast du noch Fragen zur Aufgabe oder zur Lösung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "b76372ad-0dcb-5572-96ac-03307f6f752f",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "b76372ad-0dcb-5572-96ac-03307f6f752f",
+      "expectedStateVersion": 29,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "b76372ad-0dcb-5572-96ac-03307f6f752f",
+      "savedMastery": 1,
+      "stateVersion": 30,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14.2,
+    "learner": 13.1
+   }
+  },
+  {
+   "index": 58,
+   "conversation": 16,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung! Eine offene Frage habe ich noch: Bei Teilaufgabe 3 hast du geschrieben, dass jede gut begründete Gewichtung voll zählt. Hätte ich auch die Tour wählen können, wenn ich die Überschreitung von 99 m² klar benenne und den Zugang für die Jugendlichen höher gewichte?\n\nDanach möchte ich gern weiterlernen und mir einen neuen Lernbereich aussuchen.",
+   "coach": [
+    "Ja, nach dem Bewertungsschema wäre das möglich gewesen. Der Kern des Kriteriums ist, dass du den jährlichen Flächenbedarf beider Pläne gegen den Zugang zum Theater abwägst. Das Schema sagt ausdrücklich, dass jede fachlich begründete Gewichtung zählt. Es schreibt dir also keine bestimmte Entscheidung vor.\n\nEine Entscheidung für die Tour hätte volle Punkte bekommen, wenn du Folgendes gezeigt hättest:\n- Du nennst die Überschreitung von 99 m² und den Abstand des bisherigen Plans (108 m² übrig) als Zahlen.\n- Du begründest, warum der Zugang für dich schwerer wiegt, und tust die Überschreitung nicht als Nebensache ab.\n- Du sagst offen, was die Entscheidung kostet. Die Grenze wird dann verletzt, und das Theater müsste sie anderswo ausgleichen.\n\nOhne die Flächenbilanz als Beleg wäre das Urteil nur eine Meinung gewesen. Die Musterlösung wählt den bisherigen Betrieb. Das ist eine mögliche Gewichtung und keine Pflicht.\n\nJetzt suche ich dir die Lernbereiche heraus.",
+    "Diese Lernbereiche stehen zur Auswahl:\n\n1. **Arten in einer Lebensgemeinschaft**\n2. **Halbjahr Q3**\n3. **Sekundarstufe II**\n4. **Biologie** (die gemeinsame Wurzel des Fachs)\n5. **Vom Sonnenlicht zum Zucker**\n6. **Zucker als Energielieferant und Baustoff**\n7. **Gewässer nutzen und schützen**\n8. **Biologie** (Gesamtübersicht des Leistungskurses)\n\nWelchen Bereich möchtest du als Nächstes angehen? Nenn mir einfach den Titel. Bei „Biologie“ sag mir bitte dazu, ob du die gemeinsame Wurzel oder die Gesamtübersicht meinst. Danach lege ich den Fokus fest und wir starten."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 30
+     }
+    }
+   ],
+   "order": [
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 9.4,
+    "learner": 2.7
+   }
+  },
+  {
+   "index": 59,
+   "conversation": 16,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Erklärung, das ist jetzt klar. Der Coach hat keinen Bereich empfohlen, deshalb nehme ich den zuerst genannten: **Arten in einer Lebensgemeinschaft**. Da starte ich gern.",
+   "coach": [
+    "Goal visualization must be rendered first.",
+    "Dein aktives Lernziel: Abiotische Faktoren und Klima\n\nDu startest in „Arten in einer Lebensgemeinschaft“ mit der Frage: Warum hängen nach einem heißen Sommer die Blätter auf der Böschung schlaff, während dieselben Pflanzenarten am Bach daneben aufrecht stehen? Dort fällt an beiden Stellen gleich viel Regen.\n\n**Zum Einstieg:** Was vermutest du? Sag mir kurz, welche Faktoren am Standort den Unterschied machen könnten. Eine grobe Idee reicht, und wenn du unsicher bist, erkläre ich dir den Zusammenhang gern zuerst.\n\n**Ein Beispiel zum Mitdenken:** Bei gleich großen Blättern derselben Art und gleichem Licht wurde die Zuckerbildung pro Stunde gemessen. Das ist ein Maß für die Fotosyntheserate. Die Werte stehen in gemeinsamen Vergleichseinheiten:\n\n| Blatttemperatur | 16 °C | 24 °C | 32 °C |\n| --- | --- | --- | --- |\n| feuchter Boden | 40 | 80 | 50 |\n| trockener Boden | 20 | 24 | 12 |\n\nAuffällig ist, dass die Rate auf feuchtem Boden beim ersten Temperaturschritt von 16 auf 24 °C von 40 auf 80 steigt, sich also verdoppelt. Auf trockenem Boden steigt sie nur von 20 auf 24, das sind 4/20 = 20 %. Beim nächsten Schritt fällt sie in beiden Reihen. „Je wärmer, desto besser“ stimmt also nicht. Bei 24 °C macht die Wasserversorgung besonders viel aus. Bei Wassermangel schließen die Pflanzen ihre Spaltöffnungen. Dann entweicht weniger Wasserdampf, aber es kommt auch weniger Kohlenstoffdioxid für den Zuckeraufbau ins Blatt.\n\nMagst du mir deine Idee zur Böschung und zum Bach in ein, zwei Sätzen schreiben? Danach bekommst du eine Aufgabe, in der du das Gelernte selbst anwendest."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-sekii-biology-lk:structure:f1993b6a-445e-5262-8d87-7579852f8afd",
+       "composition:de-de-gym-sekii-biology-lk:structure:6eca5266-4e51-58fe-9c6c-d6c98dea05fc",
+       "composition:de-de-gym-sekii-biology-lk:structure:1208dc48-8a74-5124-8f20-b52d857f7e43",
+       "composition:de-de-gym-sekii-biology-lk:structure:af9bad2d-d935-5be6-a273-d5ae445bb5b6",
+       "composition:de-de-gym-sekii-biology-lk:structure:c54f7e43-7803-560c-a3c2-3bdea13d9fd4",
+       "composition:de-de-gym-sekii-biology-lk:structure:ac505708-4ce8-5fc2-bb09-9a930fb7a155",
+       "composition:de-de-gym-sekii-biology-lk:structure:cd1c8ed4-231a-513b-b3f5-6e3a4e65ebb7",
+       "composition:de-de-gym-sekii-biology-lk:structure:7818e40d-d59b-5a85-981d-c81499a6240a"
+      ],
+      "expectedStateVersion": 30,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 31
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 31,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "80a61704-a372-5ba3-adb8-340fbde05433",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "5bfb8ede-235c-580f-b2c9-4eb84bba4d0a"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "80a61704-a372-5ba3-adb8-340fbde05433",
+      "expectedStateVersion": 31,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "80a61704-a372-5ba3-adb8-340fbde05433",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 19.8,
+    "learner": 2.1
+   }
+  }
+ ]
+}

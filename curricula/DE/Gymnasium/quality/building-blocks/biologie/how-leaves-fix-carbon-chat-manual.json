@@ -1,0 +1,839 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "b1fdc632-a194-5d54-9e32-75d108a2845e",
+ "label": "how-leaves-fix-carbon",
+ "title": "Wie das Blatt Kohlenstoff bindet",
+ "taskId": "60c0a7fb-613d-5c7f-81ea-6f32f5510b5e",
+ "contentSha256": "sha256:258c7f0af5694ca5387648d05b488d0295f4d893e698333953b72e9eec872b68",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "connector: turn 25: the coach mistyped the name of render_skillpilot_goal_visualization; the host refused the call, and the coach repeated it correctly in the same turn"
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendBuild": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:139b362334f9c09c690bb23169468734536ee4c2bc18d4aa3cf4036e37101b55"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q3-gk",
+  "focus": "Halbjahr Q3",
+  "blocks": 13,
+  "sequence": [
+   "leaf-pigments-and-the-effects-of-light",
+   "how-light-drives-atp-synthesis",
+   "how-leaves-fix-carbon",
+   "how-much-light-a-leaf-can-use",
+   "the-balance-sheet-of-cellular-respiration",
+   "how-cells-regulate-glucose-breakdown",
+   "temperature-and-species-in-a-meadow",
+   "competition-and-ecological-niches",
+   "carbon-and-energy-in-food-webs",
+   "climate-change-and-sustainable-fisheries",
+   "how-does-a-floodplain-forest-regain-its-species",
+   "how-carbon-moves-through-the-ocean",
+   "assessing-coastal-seaweed-farms"
+  ],
+  "leftOpen": [
+   "Mischwald unter Trockenstress und Borkenkäferdruck"
+  ],
+  "status": "complete",
+  "turns": 146,
+  "conversations": 26,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/biologie-q3-gk/manual/walk-manual-transcript-146.json",
+   "finalSha256": "sha256:23aefd3951133c3ae9c1766c0c71dcf211eabc6c53e912e8d703a596d355136a",
+   "sha256": "sha256:5dd864e1f4999f74fff83962423750e1edecf8942e36572f7403958fa8d675a4",
+   "bytes": 672724,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 54,
+  "restoredOpenings": [
+   "2d451684-6e53-565e-a987-f362da919d2c"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 22,
+   "firstGoalId": "232125a4-d269-5935-b696-e5dc77190e3d",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 21
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "232125a4-d269-5935-b696-e5dc77190e3d",
+     "completed": true,
+     "turn": 27,
+     "conversation": 6,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 24,
+   "conversation": 5,
+   "stoppedAtGoalId": "232125a4-d269-5935-b696-e5dc77190e3d",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 6,
+   "turn": 25,
+   "newLearningSession": true,
+   "resumedAtGoalId": "232125a4-d269-5935-b696-e5dc77190e3d",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "60c0a7fb-613d-5c7f-81ea-6f32f5510b5e",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:f24ca5398165edcb8edcbffce0dce757e08b56b63228ec8748cca45f611f2684",
+    "rubricRevision": "sha256:cadd2fbee9766e1b887c7bdfb692728ffa0f761c2cd5cdd042030b60d1d82ddd",
+    "fingerprint": "sha256:9a1d2ca98d071d003833327146679c3fb3a8e27752b6ce4328581d64b8df003c",
+    "passedAt": "2026-12-25T08:31:28.504139Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 28,
+   "taskCoverage": 0.966,
+   "handedInTurn": 29,
+   "evaluatedInTurn": 29,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 29,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 29,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:f24ca5398165edcb8edcbffce0dce757e08b56b63228ec8748cca45f611f2684",
+    "rubricRevision": "sha256:cadd2fbee9766e1b887c7bdfb692728ffa0f761c2cd5cdd042030b60d1d82ddd",
+    "fingerprint": "sha256:9a1d2ca98d071d003833327146679c3fb3a8e27752b6ce4328581d64b8df003c",
+    "passedAt": "2026-12-25T08:31:28.504139Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "5ef8ffbf-aed6-5952-910a-1553580bac54",
+   "toTitle": "Pflanzliche Anpassungen",
+   "to": {
+    "block": "how-much-light-a-leaf-can-use",
+    "unitId": "9c1c6bef-dbe8-5051-9d53-73fdb4dc7ea6"
+   },
+   "turn": 30,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 21,
+   "goalId": "232125a4-d269-5935-b696-e5dc77190e3d",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 28,
+   "goalId": "60c0a7fb-613d-5c7f-81ea-6f32f5510b5e",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 30,
+   "goalId": "5ef8ffbf-aed6-5952-910a-1553580bac54",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 5,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T08:29:25.696Z",
+   "endedAt": "2026-12-25T08:29:42.867Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 6,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T08:29:43.585Z",
+   "endedAt": "2026-12-25T08:31:50.094Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "232125a4-d269-5935-b696-e5dc77190e3d": "Kopplung von Lichtreaktion und Calvin-Zyklus",
+  "60c0a7fb-613d-5c7f-81ea-6f32f5510b5e": "Was fehlt beim nächsten Durchgang?",
+  "5ef8ffbf-aed6-5952-910a-1553580bac54": "Pflanzliche Anpassungen",
+  "32f47903-0788-5c27-ac88-7464f481f2f7": "Fotosynthese modellieren"
+ },
+ "cost": {
+  "coachUsd": 0.7422,
+  "learnerUsd": 0.1981,
+  "totalUsd": 0.9403
+ },
+ "startedAt": "2026-12-25T08:29:25.696Z",
+ "finishedAt": "2026-12-25T08:31:50.094Z",
+ "transcript": [
+  {
+   "index": 21,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Kopplung von Lichtreaktion und Calvin-Zyklus\n\nÜber einem Basilikumblatt geht die Pflanzenlampe aus. Kohlenstoffdioxid ist noch reichlich in der Luft. Warum kann das Blatt es trotzdem nur noch kurz für den Zuckeraufbau nutzen?\n\nDu kennst schon den Elektronenweg und die ATP-Bildung an der Thylakoidmembran. Jetzt geht es um das Stroma, also um das, was mit diesen Produkten passiert. Hast du schon eine Idee, warum das Blatt ohne Licht den Zuckeraufbau bald einstellt, obwohl das Licht im Calvin-Zyklus selbst nicht direkt gebraucht wird? Wenn dir das noch unklar ist, sag es einfach. Dann erkläre ich den Kreislauf an einem Beispiel.\n\nWenn du direkt starten möchtest, kannst du diese Aufgabe lösen:\n\n**Aufgabe: Eine Markierung im Akzeptor**\n\nIn einem Modell für ein Weizenblatt trägt anfangs jedes Akzeptormolekül genau ein markiertes Kohlenstoffatom. Alle anderen Kohlenstoffatome sind unmarkiert. Die Markierung bleibt am Atom. Das Blatt bekommt im Licht unmarkiertes CO₂.\n\n1. Verfolge in Worten oder als Schema den markierten Akzeptor im Chloroplasten bis zu den Zuckerbausteinen. Gib den Ort sowie die Anzahl der Bausteine mit und ohne Markierung an. Erkläre, wie die Markierung wieder in einen Akzeptor gelangen kann und wovon das abhängt. Nenne für die Reduktion und die Regeneration jeweils die Produkte der Lichtreaktionen, die der Zyklus dabei nutzt.\n2. In einem zweiten Modelllauf fällt Rubisco vollständig aus. Erkläre, warum bei unverändertem Licht mit der Zeit auch die Neubildung von ATP und NADPH stockt. Im Modell verbraucht nur der Calvin-Zyklus diese Stoffe. Nur dabei entstehen die Rückprodukte für die Lichtreaktionen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "232125a4-d269-5935-b696-e5dc77190e3d",
+      "expectedStateVersion": 21,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 22
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 22,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "232125a4-d269-5935-b696-e5dc77190e3d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "5ef8ffbf-aed6-5952-910a-1553580bac54"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "232125a4-d269-5935-b696-e5dc77190e3d",
+      "expectedStateVersion": 22,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "232125a4-d269-5935-b696-e5dc77190e3d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.9,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 22,
+   "conversation": 5,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Kopplung von Lichtreaktion und Calvin-Zyklus\n\nDu hast die Vorstufen schon: Elektronenweg im Chloroplasten, chemiosmotische ATP-Bildung und Enzymkatalyse. Darauf bauen wir jetzt auf.\n\n**Der Einstieg:** Über einem Basilikumblatt geht die Pflanzenlampe aus. CO₂ ist noch reichlich in der Luft. Trotzdem kann das Blatt es nur noch kurz für den Zuckeraufbau nutzen. Warum?\n\nSag mir, was du dazu schon vermutest, auch wenn es nur eine grobe Idee ist. Wenn dir das Thema neu ist oder du unsicher bist, erkläre ich dir den Calvin-Zyklus zuerst an einem Beispiel. Sag mir einfach, was dir lieber ist."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 22,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "232125a4-d269-5935-b696-e5dc77190e3d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "5ef8ffbf-aed6-5952-910a-1553580bac54"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "232125a4-d269-5935-b696-e5dc77190e3d",
+      "expectedStateVersion": 22
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "232125a4-d269-5935-b696-e5dc77190e3d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.8
+   }
+  },
+  {
+   "index": 23,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, dass die Lichtreaktion ATP und NADPH liefert, und die braucht der Calvin-Zyklus für den Zuckeraufbau. Ohne Licht gibt es davon bald nichts mehr nach, deshalb reicht das CO₂ allein nicht. Stimmt das so ungefähr?",
+   "coach": [
+    "Ja, das stimmt. Du hast den Kern schon getroffen. Die Lichtreaktionen an der Thylakoidmembran liefern ATP und NADPH. Der Calvin-Zyklus im Stroma braucht beides für die Reduktion und die Regeneration. Der Vorrat reicht nur kurz, danach stockt der Zyklus, auch wenn noch CO₂ da ist.\n\nEine Ergänzung fehlt noch: Die Kopplung läuft in beide Richtungen. Der Calvin-Zyklus gibt ADP, Phosphat und NADP⁺ zurück. Die Lichtreaktionen brauchen diese Stoffe, um daraus wieder ATP und NADPH zu bilden.\n\nJetzt kommt die Anwendung. Das Modell ist ein Weizenblatt, in dem jedes Akzeptormolekül (Ribulosebisphosphat) genau ein markiertes Kohlenstoffatom trägt. Alle anderen C-Atome sind unmarkiert. Die Markierung bleibt am Atom. Das Blatt bekommt im Licht unmarkiertes CO₂.\n\n**Teil 1:** Verfolge den markierten Akzeptor im Chloroplasten bis zu den Zuckerbausteinen. Rechne mit drei Akzeptoren und drei CO₂.\n- Nenne den Ort.\n- Nenne die Anzahl der Bausteine mit Markierung und ohne Markierung.\n- Erkläre, wie die Markierung wieder in einen Akzeptor gelangen kann und wovon das abhängt.\n- Nenne für die Reduktion und für die Regeneration jeweils, welche Produkte der Lichtreaktionen der Zyklus nutzt.\n\n**Teil 2:** In einem zweiten Modelllauf fällt Rubisco vollständig aus. Das Licht bleibt unverändert. Erkläre, warum mit der Zeit auch die Neubildung von ATP und NADPH stockt. Im Modell verbraucht nur der Calvin-Zyklus diese Stoffe. Nur dabei entstehen die Rückprodukte für die Lichtreaktionen.\n\nDu kannst in Worten oder als Schema antworten."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "232125a4-d269-5935-b696-e5dc77190e3d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.1,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 24,
+   "conversation": 5,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, bis zum nächsten Mal. Die Aufgabe mit dem markierten Akzeptor bleibt dann offen, und du kannst dort weitermachen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "232125a4-d269-5935-b696-e5dc77190e3d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.2
+   }
+  },
+  {
+   "index": 25,
+   "conversation": 6,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Kopplung von Lichtreaktion und Calvin-Zyklus\n\nStell dir ein Basilikumblatt vor. Die Pflanzenlampe geht aus, aber CO₂ ist noch reichlich in der Luft. Trotzdem kann das Blatt es nur noch kurz für den Zuckeraufbau nutzen. Warum?\n\nDafür verfolgst du den Kohlenstoff im Stroma. Das Bild oben zeigt den Kreislauf.\n\n**Deine Aufgabe: Eine Markierung im Akzeptor**\n\nIn einem Modell für ein Weizenblatt trägt anfangs jedes Akzeptormolekül genau ein markiertes Kohlenstoffatom. Alle anderen Kohlenstoffatome sind unmarkiert. Die Markierung bleibt am Atom. Das Blatt bekommt im Licht unmarkiertes CO₂.\n\n1. Verfolge den markierten Akzeptor im Chloroplasten bis zu den Zuckerbausteinen. Du kannst das in Worten oder als Schema tun. Gib den Ort an und die Anzahl der Bausteine mit und ohne Markierung.\n2. Erkläre, wie die Markierung wieder in einen Akzeptor gelangen kann und wovon das abhängt.\n3. Nenne für die Reduktion und für die Regeneration jeweils die Produkte der Lichtreaktionen, die der Zyklus dabei nutzt.\n4. In einem zweiten Modelllauf fällt Rubisco vollständig aus. Erkläre, warum bei unverändertem Licht mit der Zeit auch die Neubildung von ATP und NADPH stockt. Im Modell verbraucht nur der Calvin-Zyklus diese Stoffe. Nur dabei entstehen die Rückprodukte für die Lichtreaktionen.\n\nFang gern mit deiner ersten Idee an. Wenn dir etwas unklar ist, erkläre ich es dir mit einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 22,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "232125a4-d269-5935-b696-e5dc77190e3d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "5ef8ffbf-aed6-5952-910a-1553580bac54"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "foreign",
+     "name": "[opaque:255054f0fedbd878]",
+     "input": {},
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "232125a4-d269-5935-b696-e5dc77190e3d",
+      "expectedStateVersion": 22
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "232125a4-d269-5935-b696-e5dc77190e3d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.4
+   }
+  },
+  {
+   "index": 26,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee: Rubisco bindet im Stroma das unmarkierte CO₂ an den markierten Akzeptor, und das C₆-Zwischenprodukt zerfällt in zwei C₃-Moleküle (3-Phosphoglycerat). Die Markierung steckt dann nur in einem davon, also ist ein Baustein markiert und einer unmarkiert, und die Markierung kann später über die Regeneration wieder in einen Akzeptor gelangen.",
+   "coach": [
+    "Das ist ein guter Anfang. Fixierung im Stroma, Zerfall in zwei 3-Phosphoglycerat-Moleküle und die Markierung in nur einem davon stimmen. Die Markierung kann auch über die Regeneration zurück in einen Akzeptor gelangen.\n\nEin Punkt fehlt noch: Du hast die Bausteine pro einzelnem Akzeptor gezählt. Ein Akzeptor hat 5 C-Atome, mit CO₂ sind es 6. Daraus entstehen 2 Moleküle 3-Phosphoglycerat, von denen eines die Markierung trägt. Für den Zyklus rechnet man aber mit drei CO₂ und drei markierten Akzeptoren gleichzeitig. Dann entstehen 6 Moleküle 3-Phosphoglycerat. Das ist die Rechnung aus der Aufgabe.\n\nBitte führe die Aufgabe damit weiter:\n\n1. Wie viele der 6 Triosephosphate sind nach der Reduktion markiert und wie viele unmarkiert? Mit welchen Produkten der Lichtreaktionen läuft die Reduktion?\n2. Ein Triosephosphat verlässt den Kreis, fünf bleiben. Die Markierung kann dabei in zwei Richtungen gehen: in den Abzweig oder zurück in die Regeneration. Wovon hängt das ab? Nenne auch hier, was die Regeneration an Energie braucht.\n3. Der Rubisco-Ausfall: Was passiert mit ATP und NADPH, und was bekommen die Lichtreaktionen nicht mehr zurück?\n\nSchreib gern auch nur einen Teil, dann machen wir von dort aus weiter."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "232125a4-d269-5935-b696-e5dc77190e3d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.5,
+    "learner": 5.9
+   }
+  },
+  {
+   "index": 27,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich rechne mit drei Akzeptoren und drei CO₂.\n\n**1. Reduktion**\nRechenweg: Jeder markierte Akzeptor (C₅) nimmt ein unmarkiertes CO₂ auf, das ergibt ein C₆. Das zerfällt in 2 Moleküle 3-Phosphoglycerat, von denen eines die Markierung trägt. Bei 3 Akzeptoren sind das 3 × 2 = 6 Moleküle, davon 3 markiert und 3 unmarkiert.\nDie Reduktion ändert das Kohlenstoffgerüst nicht. Nach ihr sind also 3 Triosephosphate markiert und 3 unmarkiert (Kontrolle: 3 + 3 = 6, passt).\nDie Reduktion nutzt ATP (zuerst Phosphorylierung zu 1,3-Bisphosphoglycerat) und NADPH (Reduktion zum Triosephosphat). Pro 6 Moleküle sind das 6 ATP und 6 NADPH.\n\n**2. Abzweig oder Regeneration**\nEin Triosephosphat verlässt den Kreis. Ob die Markierung in den Abzweig geht, hängt davon ab, welches der 6 Moleküle das ist. Ist es eines der 3 markierten, steckt die Markierung im Zuckerbaustein, und es bleiben 2 markierte und 3 unmarkierte im Kreis. Ist es ein unmarkiertes, bleiben alle 3 markierten im Kreis. Im Modell ist das also eine Frage der Wahrscheinlichkeit, 3 von 6, also 50 %.\nDie 5 verbleibenden Triosephosphate werden über Zucker mit 4, 5, 6 und 7 C-Atomen umgebaut, dabei werden Kohlenstoffatome neu verteilt. Die Markierung kann so in jedem der 3 neuen Akzeptoren landen. Die Regeneration braucht ATP, nämlich 3 ATP für die Phosphorylierung zum Akzeptor. NADPH braucht sie nicht.\nPro 3 CO₂ sind das insgesamt 9 ATP und 6 NADPH.\n\n**3. Rubisco-Ausfall**\nOhne Rubisco wird kein CO₂ fixiert, es entsteht kein 3-Phosphoglycerat, und Reduktion und Regeneration laufen nicht. ATP und NADPH werden nicht mehr verbraucht und stauen sich im Stroma. Die Lichtreaktionen bekommen dann kein ADP + Pᵢ und kein NADP⁺ mehr zurück. Ohne NADP⁺ kann die Elektronentransportkette ihre Elektronen nicht mehr abgeben, und ohne ADP kann die ATP-Synthase nicht mehr arbeiten. Trotz gleichem Licht stockt deshalb die Neubildung von ATP und NADPH.\n\nBei Teil 2 bin ich mir mit der genauen Verteilung der Markierung bei der Regeneration nicht ganz sicher.",
+   "coach": [
+    "Das Lernziel „Kopplung von Lichtreaktion und Calvin-Zyklus\" ist nach meiner Einschätzung gemeistert und gespeichert.\n\n**Was du gezeigt hast:**\n- **Markierung verfolgt:** Du hast mit drei Akzeptoren und drei CO₂ gerechnet. Daraus entstehen 6 Moleküle 3-Phosphoglycerat, 3 davon markiert und 3 unmarkiert. Die Reduktion ändert das Kohlenstoffgerüst nicht, deshalb sind es danach 3 markierte und 3 unmarkierte Triosephosphate.\n- **Produkte der Lichtreaktionen:** Die Reduktion nutzt ATP und NADPH. Die Regeneration braucht nur ATP. Das ergibt 9 ATP und 6 NADPH pro 3 CO₂.\n- **Abzweig und Regeneration:** Du hast beide Fälle unterschieden. Verlässt ein markiertes Triosephosphat den Kreis, bleiben 2 markierte im Kreis. Verlässt ein unmarkiertes den Kreis, bleiben alle 3 markierten im Kreis. Deine Unsicherheit bei der genauen Verteilung in der Regeneration ist unproblematisch. Entscheidend ist, dass die Atome dort neu verteilt werden und die Markierung in einem der neuen Akzeptoren landen kann.\n- **Rubisco-Ausfall:** ATP und NADPH werden nicht mehr verbraucht. Die Lichtreaktionen bekommen kein ADP, kein Phosphat und kein NADP⁺ mehr zurück. Dann stockt die Neubildung von ATP und NADPH. Das beantwortet auch die Eingangsfrage zum Basilikumblatt.\n\nAls Nächstes schlägt das System die Prüfung „Was fehlt beim nächsten Durchgang?\" vor. Dort stellst du den Calvin-Zyklus dar, erklärst den Stoffaustausch mit den Lichtreaktionen und prüfst anhand einer Kohlenstoffbilanz und einer Markierung, was mit gebundenem Kohlenstoff geschieht.\n\nPasst es für dich, damit weiterzumachen? Oder möchtest du vorher noch Fragen zu diesem Thema klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "232125a4-d269-5935-b696-e5dc77190e3d",
+      "expectedStateVersion": 22
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "232125a4-d269-5935-b696-e5dc77190e3d",
+      "savedMastery": 1,
+      "stateVersion": 23,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "60c0a7fb-613d-5c7f-81ea-6f32f5510b5e"
+       ],
+       "offered": 20
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.6,
+    "learner": 17
+   }
+  },
+  {
+   "index": 28,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Was fehlt beim nächsten Durchgang?\n\nDas ist eine Prüfung. Sie läuft wie eine Klausur: Du bearbeitest alles allein und gibst einmal ab. Vorher kann ich nichts prüfen, bestätigen oder kommentieren und gebe keine Hinweise. Maximal sind **12 Punkte** erreichbar.\n\n---\n\n**Aufgabe**\n\nEin Modell für ein Radieschenblatt fasst die Reaktionen eines Chloroplasten zu Durchgängen zusammen. Kontrolle und Variante starten jeweils mit 21 Akzeptormolekülen. Alle binden je ein Molekül CO₂. Am Ende steckt der gesamte Kohlenstoff aus den Akzeptoren und dem gebundenen Gas entweder in neu gebildeten Akzeptoren oder in Zuckerbausteinen, die den Zyklus verlassen haben. Die Tabelle enthält Beispieldaten.\n\n| Durchgang | gebundene Moleküle CO₂ | Akzeptormoleküle am Ende |\n| --- | --- | --- |\n| Kontrolle | 21 | 21 |\n| Variante | 21 | 12 |\n\n**A · Die Spur des Kohlenstoffs**\n\nIn einer Zwischenprobe aus der Kontrolle steckt der gesamte Kohlenstoff aus dem gebundenen Gas und den Akzeptoren in Triosephosphaten.\n\n1. Ordne die Probe in eine Darstellung des Calvin-Zyklus ein. Zeige von der Fixierung bis zur Regeneration, welche Phasen vor und welche nach der Probe liegen und wo Zuckerbausteine abzweigen. Antworte in Worten oder als beschriftetes Schema. Gib den Ort im Chloroplasten an und benenne das Enzym der Fixierung.\n2. In einem getrennten Lauf bei Licht kann der Elektronenakzeptor aus dem Calvin-Zyklus nicht für die Lichtreaktionen wiederverwendet werden. Die anderen Stoffe können weiterhin ausgetauscht werden. Erkläre an den ausgetauschten Stoffen, warum der Calvin-Zyklus unter dieser Bedingung auf Dauer stockt. Zeige, was die Lichtreaktionen aus den Rückprodukten bilden und wofür der Zyklus ihre Produkte nutzt. Wo laufen die Lichtreaktionen ab?\n3. Rekonstruiere aus der Kohlenstoffbilanz, wie viele Zuckerbausteine in der Variante abgezweigt sein müssen. Wie viele Moleküle CO₂ können mit den am Ende neu gebildeten Akzeptoren höchstens gebunden werden, bevor weitere Akzeptoren entstehen?\n\n**B · Eine Spur im Dunkeln**\n\nIn einem anderen Modelllauf erhält das Blatt bei Licht Kohlenstoffdioxid mit markierten Kohlenstoffatomen. Nur dieses Gas bringt die Markierung ins Blatt. Die Markierung bleibt bei allen Umwandlungen am jeweiligen Atom. Beim Ausschalten der Lampe wird das freie Gas vollständig durch unmarkiertes Gas ersetzt. Zu diesem Zeitpunkt sind bereits markierte Zuckerbausteine vorhanden. Später findet sich mehr markierter Kohlenstoff in Glucose als beim Ausschalten.\n\nAus einem erfundenen Protokoll stammt diese Deutung:\n\n> „Der markierte Kohlenstoff stammt aus dem Gas. Dass jetzt mehr davon in Glucose steckt, zeigt, dass die Dunkelreaktion die ganze Nacht frisches Gas binden kann.\"\n\n1. Prüfe diese Deutung.\n2. Zeige, wie der Befund auch ohne neue Fixierung entstehen kann.\n3. Erkläre, was der Name „Dunkelreaktion\" über den direkten Lichtbedarf aussagt.\n4. Erkläre, wie der fehlende Nachschub im Dunkeln den Zyklus begrenzt.\n\n---\n\nSchick deine Bearbeitung gern in einer Nachricht ab, in Worten oder als beschriftetes Schema. Wenn du nur einen Teil schickst, bestätige ich nur den Eingang und frage, ob noch etwas folgt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "60c0a7fb-613d-5c7f-81ea-6f32f5510b5e",
+      "expectedStateVersion": 23
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 24
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 24,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "60c0a7fb-613d-5c7f-81ea-6f32f5510b5e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "5ef8ffbf-aed6-5952-910a-1553580bac54"
+       ],
+       "offered": 19
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "60c0a7fb-613d-5c7f-81ea-6f32f5510b5e",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.3,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 29,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil A · Die Spur des Kohlenstoffs**\n\n**A1. Einordnung der Probe (Triosephosphate)**\nOrt: Stroma des Chloroplasten.\n1. **Fixierung** (davor): Das Enzym Rubisco bindet CO₂ an den Akzeptor (C₅). Das C₆-Zwischenprodukt zerfällt in 2 Moleküle 3-Phosphoglycerat.\n2. **Reduktion** (davor): 3-Phosphoglycerat wird mit ATP zu 1,3-Bisphosphoglycerat phosphoryliert. Mit NADPH wird es dann zum Triosephosphat reduziert. **Hier liegt die Probe.**\n3. **Abzweig** (danach): Pro 3 fixierten CO₂ entstehen 6 Triosephosphate. Eines verlässt den Kreis und wird zu Zuckerbausteinen (z. B. Glucose) weiterverarbeitet.\n4. **Regeneration** (danach): Die 5 übrigen Triosephosphate werden über C₄-, C₅-, C₆- und C₇-Zucker umgebaut. Mit 3 ATP entstehen daraus wieder 3 Akzeptoren (C₅). Der Kreis ist geschlossen.\n\n**A2. Elektronenakzeptor (NADP⁺) wird nicht zurückgegeben**\n- Die Reduktion verbraucht NADPH und bildet NADP⁺. Wird NADP⁺ nicht in die Lichtreaktionen zurückgegeben, können diese kein neues NADPH bilden.\n- ADP + Pᵢ werden weiter ausgetauscht, also entsteht weiter ATP. Ohne NADPH kann aber die Reduktion nicht laufen.\n- Dann staut sich 3-Phosphoglycerat. Es entstehen keine Triosephosphate mehr, also fehlt auch das Material für die Regeneration. Es werden keine neuen Akzeptoren gebildet, und Rubisco findet keinen Akzeptor mehr. Der Zyklus stockt deshalb auf Dauer.\n- Die Lichtreaktionen bilden aus den Rückprodukten ATP (aus ADP + Pᵢ) und NADPH (aus NADP⁺ + H⁺ + 2 e⁻). Der Zyklus nutzt ATP für Reduktion und Regeneration und NADPH für die Reduktion.\n- Ort der Lichtreaktionen: Thylakoidmembran im Chloroplasten.\n\n**A3. Kohlenstoffbilanz**\nRechenweg:\n- Gesamtkohlenstoff: 21 Akzeptoren × 5 C = 105 C, dazu 21 CO₂ = 21 C, zusammen 126 C.\n- Kontrolle: 21 Akzeptoren am Ende = 105 C. Abgezweigt sind 126 − 105 = 21 C, das sind 7 Triosephosphate. Das passt zur Regel 1 pro 3 CO₂ (21 : 3 = 7).\n- Variante: 12 Akzeptoren am Ende = 60 C. Abgezweigt sind 126 − 60 = 66 C. Bei 3 C pro Triosephosphat sind das 66 : 3 = **22 Zuckerbausteine**.\n- Kontrolle der Rechnung: 60 + 22 × 3 = 126 ✓.\n- Mit 12 neuen Akzeptoren können höchstens **12 CO₂** gebunden werden (ein CO₂ pro Akzeptor), bevor weitere Akzeptoren entstehen.\n\n**Teil B · Eine Spur im Dunkeln**\n\n**B1. Prüfung der Deutung**\nDer erste Teil stimmt: Der markierte Kohlenstoff stammt ursprünglich aus dem Gas. Der Schluss ist aber falsch. Nach dem Ausschalten ist das freie Gas unmarkiert, und neu fixiertes CO₂ bringt keine Markierung mehr ins Blatt. Mehr Markierung in Glucose kann also nicht von neu gebundenem Gas stammen. Zudem fehlen im Dunkeln ATP und NADPH, sodass der Zyklus nicht „die ganze Nacht\" fixieren kann.\n\n**B2. Entstehung des Befunds ohne neue Fixierung**\nBeim Ausschalten steckt die Markierung schon in Zwischenprodukten: Triosephosphaten, Zuckerphosphaten und Akzeptoren. Die Markierung geht beim Umbau nicht verloren, sie bleibt am Atom. Werden diese markierten Zwischenprodukte danach zu Glucose umgebaut, steigt der markierte Anteil in Glucose. Gleichzeitig sinkt er in den Zwischenprodukten. Die Gesamtmarkierung im Blatt nimmt dabei nicht zu, sie wird nur umverteilt.\n\n**B3. Aussage des Namens „Dunkelreaktion\"**\nDer Name sagt nur, dass die Reaktionen keine direkte Lichtabsorption brauchen. Rubisco, Reduktion und Regeneration brauchen kein Licht selbst. Sie brauchen aber ATP und NADPH aus den Lichtreaktionen und sind damit indirekt vom Licht abhängig. „Lichtunabhängige Reaktionen\" ist daher irreführend. Der Zyklus läuft nicht beliebig lange im Dunkeln.\n\n**B4. Begrenzung durch fehlenden Nachschub**\nIm Dunkeln werden ATP und NADPH nicht neu gebildet. Der Vorrat wird aufgebraucht. Dann stoppt die Reduktion, 3-Phosphoglycerat staut sich, und es entstehen keine Triosephosphate mehr. Die Regeneration stoppt, weil Triosephosphate und ATP fehlen, und es werden keine Akzeptoren nachgebildet. Rubisco kann kein CO₂ mehr binden, und der Zyklus kommt nach kurzer Zeit zum Erliegen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast **12 von 12 Punkten** erreicht. Damit hast du die Prüfung „Was fehlt beim nächsten Durchgang?\" bestanden und gespeichert.\n\n**Teil A1 (3/3):** Du hast die Probe im Stroma nach der Fixierung und der Reduktion eingeordnet. Der Abzweig und die Regeneration liegen danach. Rubisco hast du als Enzym der Fixierung genannt.\n\n**Teil A2 (3/3):** Du hast richtig erklärt, dass ohne NADP⁺ kein neues NADPH entsteht. ATP wird zwar weiter gebildet, aber die Reduktion stockt. Die Thylakoidmembran hast du als Ort der Lichtreaktionen genannt.\n\n**Teil A3 (3/3):** Die Kohlenstoffbilanz stimmt: 105 C plus 21 C ergibt 126 C. Davon stecken 60 C in den 12 Akzeptoren, also wurden 66 C : 3 = 22 Zuckerbausteine abgezweigt. Mit den 12 neuen Akzeptoren können höchstens 12 CO₂ gebunden werden.\n\n**Teil B (3/3):** Du hast die Deutung zerlegt. Die Markierung stammt zwar aus dem Gas, aber nach dem Ausschalten ist das Gas unmarkiert. Mehr Markierung in der Glucose entsteht, weil bereits markierte Zwischenprodukte umgebaut werden. „Dunkelreaktion\" heißt nur, dass kein Schritt direkt Licht braucht. Ohne ATP und NADPH aus den Lichtreaktionen stockt der Zyklus trotzdem.\n\nDie Musterlösung deckt sich mit deiner Abgabe. Sie nennt zusätzlich, dass der Befund offenlässt, ob nach dem Ausschalten noch kurz neues Gas gebunden wurde. Das ist eine Feinheit, für die es keinen Punktabzug gab.\n\nAls Nächstes schlägt das System „Pflanzliche Anpassungen\" vor. Dort geht es darum, strukturelle Anpassungen von Pflanzen an Umweltfaktoren zu erläutern. Passt es für dich, damit weiterzumachen, oder möchtest du vorher noch Fragen zur Prüfung klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "60c0a7fb-613d-5c7f-81ea-6f32f5510b5e",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "60c0a7fb-613d-5c7f-81ea-6f32f5510b5e",
+      "expectedStateVersion": 24,
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "60c0a7fb-613d-5c7f-81ea-6f32f5510b5e",
+      "savedMastery": 1,
+      "stateVersion": 25,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "5ef8ffbf-aed6-5952-910a-1553580bac54"
+       ],
+       "offered": 20
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 17.5,
+    "learner": 26.2
+   }
+  },
+  {
+   "index": 30,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Pflanzliche Anpassungen\n\nNach einem trockenen Sommer stehen am sonnigen Hang noch Sträucher mit schmalen, festen Blättern. Unten am feuchten Bach breiten sich große, weiche Blätter aus. Was hat die Form eines Blatts mit seinem Wasservorrat zu tun?\n\nAls Einstieg: Wasser gelangt aus dem Boden über die Wurzel und die Leitungsbahnen bis in die Blattadern. Im Blatt verdunstet es an feuchten Zellwänden und entweicht als Wasserdampf durch die Spaltöffnungen. Die Poren lassen aber auch CO₂ ins Blatt. Deshalb kann das Blatt sie nicht einfach dauerhaft schließen.\n\n**Deine Aufgabe: Wasser unter dem Kies**\n\nAuf einer Kiesbank ist der Boden oben oft trocken. Erst in größerer Tiefe bleibt er feucht. In diesem erfundenen Beispiel reichen die Wurzeln von Kraut R bis in diese Schicht. Seine Blätter haben eine dicke, kaum wasserdurchlässige Cuticula. Kraut S wurzelt flach. Seine Cuticula lässt mehr Wasser durch.\n\n1. Wie helfen die beiden Merkmale von R bei langer Trockenheit?\n2. Welcher Unterschied im Wasserverlust durch die Cuticula ist selbst dann noch zu erwarten, wenn beide Kräuter ihre Spaltöffnungen vollständig schließen? Vergleiche gleich große Blattflächen bei gleicher Temperatur, Luftfeuchte und Windstärke.\n3. Nach einem kurzen Schauer sind nur die obersten Bodenschichten neu durchfeuchtet. S öffnet seine Poren wieder. Erkläre, wie das den Zellen im Palisadengewebe zugutekommt und welchen Preis das Kraut dafür zahlt.\n\nFang gern mit deiner ersten Idee an. Wenn dir etwas unklar ist, erkläre ich es dir mit einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "5ef8ffbf-aed6-5952-910a-1553580bac54",
+      "expectedStateVersion": 25
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 26
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 26,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5ef8ffbf-aed6-5952-910a-1553580bac54",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "32f47903-0788-5c27-ac88-7464f481f2f7"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "5ef8ffbf-aed6-5952-910a-1553580bac54",
+      "expectedStateVersion": 26
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5ef8ffbf-aed6-5952-910a-1553580bac54",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13.3,
+    "learner": 1.9
+   }
+  }
+ ]
+}

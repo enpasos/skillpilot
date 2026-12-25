@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+  "exercises": [
+    {
+      "goalId": "bd0ba375-a1f6-5156-baac-cd55a4ab48fc",
+      "de": {
+        "title": "Bäume am Weg",
+        "prompt": "Stehen an zwei Parkwegen im Mittel gleich viele Bäume einer Art pro Probefläche? Wähle eine Baumart, die du sicher erkennst, etwa anhand der Schilder in einem Park. Bleib auf sicheren Wegen. Plane etwa eine Viertelstunde ein.\n\nLege vor dem Zählen an jedem Weg zwei getrennte Streifen gleicher Größe fest, etwa je $20\\,\\mathrm{m}$ lang und $5\\,\\mathrm{m}$ breit. Miss sie mit gleich langen Schritten näherungsweise ab. Wie zählst du an der Grenze? Halte in deinem Rohprotokoll Datum, Ortstyp, Art, Regel, Maße, Lage und jede Zählung fest.\n\nVergleiche Mittelwerte und Unterschiede innerhalb jedes Wegs. Was kannst du für den ganzen Park schließen? Wie würdest du die Stichprobe erweitern?\n\nBeispieldaten für die Auswertung, falls du keinen Zugang hast. Am Teichweg stehen in den Streifen null und acht Winterlinden, am Wiesenweg vier und vier. Die eigene Zählung bleibt dann offen.",
+        "hint": "Überlege, welche Stellen im Park bei deiner Auswahl gar keine Chance hatten, untersucht zu werden.",
+        "solution": "Ein Protokoll könnte so beginnen. Am 8. Juni zähle ich in einem Park Winterlinden. Ich erkenne sie an den Baumschildern. An jedem Weg liegen rechts vom Eingang aus zwei Streifen von je $20\\,\\mathrm{m}$ mal $5\\,\\mathrm{m}$ mit einer Streifenlänge Abstand. Ich zähle nach der Stammmitte und schließe die vordere und die wegnahe Grenze ein, die anderen aus. Die Einzelwerte trage ich direkt ein.\n\nMit den Beispieldaten ergibt sich am Teichweg $(0+8)/2=4$, am Wiesenweg $(4+4)/2=4$. Nur am Teichweg ist einer der Streifen ganz leer. Die Mittelwerte stimmen überein, die Verteilung in den Streifen unterscheidet sich.\n\nDie Wege könnten eigens mit Winterlinden bepflanzt sein. Über den Park abseits der Wege sagen die Zahlen wenig. Ich würde auf einem Plan weitere gleich große Streifen über den ganzen Park auslosen und auch solche ohne Winterlinden erfassen.",
+        "evidenceCriteria": [
+          "Die gewählte Art in gleich großen Streifen selbst zählen und das Rohprotokoll mit Lage und Randregel vorlegen.",
+          "Für dieselbe Art beide Mittelwerte berechnen und die Einzelwerte innerhalb der Wege vergleichen.",
+          "Die Aussage für den Park begrenzen und eine besser verteilte Stichprobe vorschlagen."
+        ]
+      },
+      "en": {
+        "title": "Trees beside the path",
+        "prompt": "Do two paths in a park have the same mean number of trees of a particular species per plot? Choose a tree species you can identify confidently, perhaps from labels in a park. Stay on safe paths. Allow about a quarter of an hour.\n\nBefore counting, mark out two separate strips of equal size along each path, say $20\\,\\mathrm{m}$ long and $5\\,\\mathrm{m}$ wide. Estimate distances using paces of equal length. How will you treat trees on a boundary? Record the date, type of site, species, rule, dimensions, positions and each count in your raw notes.\n\nCompare the means and the differences within each path. What can you conclude about the whole park? How would you extend the sample?\n\nIf you have no access, use these sample data for analysis. The strips along the pond path contain zero and eight small-leaved limes, those along the meadow path four and four. You still need to do your own count.",
+        "hint": "Think about which sites in the park had no chance of being surveyed under your design.",
+        "solution": "A record might start like this. On 8 June I count small-leaved limes in a park. I identify them from the tree labels. Starting at the entrance, I use two strips on the right of each path, each $20\\,\\mathrm{m}$ by $5\\,\\mathrm{m}$, with a gap of one strip length. I use the centre of each trunk, including the starting edge and the edge nearest the path and excluding the others. I enter individual counts on the spot.\n\nThe sample data give $(0+8)/2=4$ on the pond path and $(4+4)/2=4$ on the meadow path. Only the pond path has an empty strip. The means agree but the distribution across strips differs.\n\nSmall-leaved limes may have been planted specifically along paths. The counts tell us little about the rest of the park. I would select more strips of equal size at random on a plan of the whole park and include those without small-leaved limes.",
+        "evidenceCriteria": [
+          "Count the chosen species yourself in equal strips and submit your raw record with positions and a boundary rule.",
+          "Calculate both means for the same species and compare individual counts within each path.",
+          "Limit the conclusion about the park and suggest a more widely distributed sample."
+        ]
+      }
+    },
+    {
+      "goalId": "89ce2fc2-67ff-587a-b448-227cb68f53e1",
+      "de": {
+        "title": "Zwei Becken mit Wasserflöhen",
+        "prompt": "In gleich großen Becken leben Wasserflöhe derselben Art. Licht, Temperatur und Futtermenge je Becken sind gleich. Es wandern keine Tiere zu oder ab. In einem Zeitschritt steigt die Zahl in Becken X von $50$ auf $66$, in Y von $200$ auf $216$ (Beispieldaten).\n\nKann ein gemeinsames exponentielles Modell mit demselben $r$ beide Änderungen genau beschreiben? Rechne nach.\n\nIm logistischen Modell gilt für beide Becken $K=250$. Erschließe aus X den Wert für $r$ und prüfe ihn an Y. Erkläre, weshalb die Futtermenge dabei eine Rolle spielen könnte. Wie sicher ist diese Erklärung?",
+        "hint": "Berechne zuerst für jedes Becken den Zuwachs je Tier. Welcher Anteil von $r$ bleibt nach dem Faktor $1-N/K$ jeweils übrig?",
+        "solution": "Für X erhalte ich $(66-50)/50=0{,}32$, für Y $(216-200)/200=0{,}08$. Ein einziges exponentielles $r$ kann nicht beide Werte haben.\n\nIn X ist $1-50/250=0{,}8$. Also gilt $0{,}8r=0{,}32$ und damit $r=0{,}4$. Für Y ergibt sich $200+0{,}4\\cdot200\\cdot(1-200/250)=216$. Das logistische Modell passt zu beiden Werten. In Y teilen sich mehr Tiere dieselbe Futtermenge. Das könnte den Nachwuchs je Tier verringern. Die beiden Becken allein belegen diese Ursache nicht.",
+        "evidenceCriteria": [
+          "Das gemeinsame exponentielle Modell anhand der beiden relativen Zuwächse prüfen.",
+          "Aus der Dichte in X den ungebremsten Zuwachs je Tier berechnen und damit Y vorhersagen.",
+          "Eine mögliche Wirkung der Dichte über das Futterangebot erklären und die Aussagekraft begrenzen."
+        ]
+      },
+      "en": {
+        "title": "Water fleas in two tanks",
+        "prompt": "Two tanks of equal size contain water fleas of the same species. Light, temperature and the amount of food per tank are the same. No animals enter or leave. In one time step the count rises from $50$ to $66$ in tank X and from $200$ to $216$ in Y (sample data).\n\nCan a common exponential model with the same $r$ describe both changes exactly? Show your calculations.\n\nIn the logistic model both tanks have $K=250$. Infer $r$ from X and test it on Y. Explain why the amount of food might matter here. How certain is this explanation?",
+        "hint": "First calculate the increase per individual in each tank. What fraction of $r$ remains after applying the factor $1-N/K$ in each case?",
+        "solution": "For X I get $(66-50)/50=0{.}32$ and for Y $(216-200)/200=0{.}08$. A single exponential $r$ cannot take both values.\n\nIn X the factor is $1-50/250=0{.}8$. So $0{.}8r=0{.}32$ and $r=0{.}4$. For Y this gives $200+0{.}4\\cdot200\\cdot(1-200/250)=216$. The logistic model fits both counts. In Y more animals share the same amount of food. This might reduce the number of offspring per individual. The two tanks alone cannot establish this cause.",
+        "evidenceCriteria": [
+          "Test the common exponential model using both relative increases.",
+          "Calculate the unrestricted increase per individual from the density in X and use it to predict Y.",
+          "Explain a possible effect of density through food supply and qualify the conclusion."
+        ]
+      }
+    },
+    {
+      "goalId": "e6120e08-b704-553c-a038-b4e7a82828d1",
+      "de": {
+        "title": "Einmal oder mehrmals Eier legen?",
+        "prompt": "Zwei erfundene Fischarten leben in einem See. Die Weibchen von F legen schon in jungem Alter viele kleine Eier und sterben danach. Die Weibchen von G legen erst später im Leben wenige große Eier. Sie bewachen die Eier und können in mehreren Jahren Nachwuchs haben.\n\nOrdne beide Lebenszyklen begründet zwischen den Idealtypen ein. Vergleiche den Erfolg pro Weibchen mit diesen Beispieldaten. Die Eier einer Eiablage bilden ein Gelege. Bei F pflanzen sich aus dem einzigen Gelege im Mittel acht Junge später selbst fort. Bei G sind es je Gelege vier, und jedes Weibchen hat hier fünf Gelege in fünf verschiedenen Jahren.\n\nNun fallen in einem Jahr alle Gelege wegen Sauerstoffmangels aus. Die erwachsenen Fische überstehen den Sauerstoffmangel. Sie legen im selben Jahr keine weiteren Eier. Was ändert sich für die Weibchen, die in diesem Jahr zum ersten Mal Eier legen, wenn die übrigen Jahre wie zuvor verlaufen?",
+        "hint": "Unterscheide den Erfolg eines Geleges vom Erfolg über das ganze Leben.",
+        "solution": "F liegt mit früher Fortpflanzung und vielen kleinen Eiern näher am $r$-Typ. Die späte Reife, die großen Eier und die Bewachung sprechen bei G eher für den $K$-Typ. Die Zahl der Brutjahre ist eine zusätzliche Eigenschaft.\n\nBei F kommen im Mittel acht Nachkommen selbst zur Fortpflanzung, bei G über alle Jahre $5\\cdot4=20$. G hat unter diesen Bedingungen trotz des geringeren Erfolgs je Gelege den höheren Erfolg je Weibchen.\n\nBei F fällt die einzige Gelegenheit aus. Das Weibchen stirbt nach der Eiablage ohnehin. Den Weibchen von G bleiben vier weitere Gelege mit insgesamt $4\\cdot4=16$ erwarteten Nachkommen, die sich selbst fortpflanzen. Verteilte Brutzeiten mindern hier das Risiko eines Totalausfalls.",
+        "evidenceCriteria": [
+          "Beide Lebenszyklen mit Reifezeit und Aufwand je Nachkomme zu den Idealtypen in Beziehung setzen.",
+          "Den Erfolg über alle Gelege je Weibchen vergleichen.",
+          "Den Ausfall eines Brutjahres für beide Arten anhand der verbleibenden Gelege bewerten."
+        ]
+      },
+      "en": {
+        "title": "Laying eggs once or repeatedly?",
+        "prompt": "Two fictional fish species live in a lake. In F each female lays many small eggs early in life just once and then dies. In G she first lays a few large eggs later in life, guards them and can breed in several years.\n\nPlace each life cycle between the ideal types and explain your choice. Compare success per female using these sample data. The eggs laid at one time form a clutch. In F an average of eight young from the single clutch go on to reproduce. In G four do so per clutch and each female here produces five clutches in five different years.\n\nNow all clutches fail in one year because of low oxygen levels. The adult fish survive the oxygen shortage. They lay no more eggs that year. What changes for females laying eggs for the first time that year if all other years are as before?",
+        "hint": "Distinguish success per clutch from success over a lifetime.",
+        "solution": "F is closer to the $r$ type because it reproduces early and lays many small eggs. Late maturity, large eggs and guarding put G closer to the $K$ type. The number of breeding years is a separate trait.\n\nIn F an average of eight offspring go on to reproduce. In G the total over all years is $5\\cdot4=20$. Under these conditions G has greater success per female despite lower success per clutch.\n\nF loses its only opportunity. The female dies after laying anyway. Females of G have four remaining clutches with an expected total of $4\\cdot4=16$ offspring that go on to reproduce. Spreading breeding across years reduces the risk of complete failure here.",
+        "evidenceCriteria": [
+          "Relate both life cycles to the ideal types using timing of maturity and investment per offspring.",
+          "Compare success across all clutches per female.",
+          "Evaluate the loss of a breeding year for each species using the remaining clutches."
+        ]
+      }
+    },
+    {
+      "goalId": "1a3d8f28-b10f-54a8-81ef-b366b91ed025",
+      "de": {
+        "title": "Zwei Wege im See",
+        "prompt": "In einem See binden manche Bakterien gelöstes Stickstoffgas. Beim Abbau ihrer Reste wird Ammonium frei. Nahe der Oberfläche ist das Wasser sauerstoffreich. Dort nehmen Grünalgen Nitrat auf. Abgestorbene Algen sinken zum Grund. Im Schlamm ist Sauerstoff knapp.\n\nStelle den Kreislauf mit Pfeilen oder in Worten dar. Verbinde die fünf Fachbegriffe mit den passenden Stoffen. Zeige, wo sich der Weg zum Algenprotein und der Weg zurück zum Gas trennen.\n\nEin Sturm mischt sauerstoffreiches Wasser bis an den Grund. Wie ändern sich dort bei reichlich Ammonium und Nitrat zunächst die beiden mikrobiellen Umsetzungen, die Nitrat bilden und verbrauchen?\n\nNach dem Sturm enthält das Wasser am Grund trotzdem weniger Nitrat pro Liter als vorher. Erkläre das mit der Durchmischung, wenn das Wasser von oben besonders nitratarm war.",
+        "hint": "Zeichne für jede Form des Stickstoffs ein Feld oder schreibe ihren Namen auf. Unterscheide beim letzten Schritt, was im Wasser entsteht und was mit dem Wasser an einen anderen Ort gelangt.",
+        "solution": "Durch Stickstofffixierung entsteht aus gelöstem Stickstoffgas Ammoniak und daraus Ammonium. Die Bakterien bauen Stickstoff in eigene Stoffe ein. Beim Abbau ihrer Reste wird durch Ammonifikation Ammonium frei. Im sauerstoffreichen Wasser führt die Nitrifikation vom Ammonium über Nitrit zu Nitrat.\n\nVom Nitrat zweigen zwei Wege ab. Durch Assimilation gelangt sein Stickstoff in Algenprotein. Aus toten Algen wird durch Ammonifikation wieder Ammonium frei. Gelangt Nitrat in den sauerstoffarmen Schlamm, kann es durch Denitrifikation zu Stickstoffgas werden.\n\nMit mehr Sauerstoff kann am Grund die Nitrifikation zunehmen und die Denitrifikation abnehmen. Beides begünstigt dort eine Zunahme der Nitratmenge pro Liter.\n\nDer Sturm kann zugleich nitratreiches Wasser nach oben und nitratarmes nach unten verlagern. Ist der Effekt der Verdünnung stärker als der Effekt der veränderten Umsetzungen, enthält ein Liter am Grund nach dem Sturm weniger Nitrat.",
+        "evidenceCriteria": [
+          "Die fünf Umsetzungen mit den richtigen Stickstoffformen zu einem Kreislauf mit Verzweigung beim Nitrat verbinden.",
+          "Aus der besseren Sauerstoffversorgung am Grund die gegenläufigen Änderungen von Nitrifikation und Denitrifikation und ihre gemeinsame Wirkung auf die Nitratmenge pro Liter ableiten.",
+          "Den Rückgang am Grund durch einen hinreichend großen Austausch mit nitratarmem Wasser erklären."
+        ]
+      },
+      "en": {
+        "title": "Two routes in a lake",
+        "prompt": "Some bacteria in a lake fix dissolved nitrogen gas. Ammonium is released when their remains decay. Near the surface the water is rich in oxygen. Green algae take up nitrate there. Dead algae sink to the bottom. Oxygen is scarce in the mud.\n\nShow the cycle with arrows or in words. Link the five technical terms to the appropriate substances. Show where the routes to algal protein and back to gas diverge.\n\nA storm mixes oxygen-rich water down to the bottom. With plenty of ammonium and nitrate present, how do the two microbial processes that form and consume nitrate change there at first?\n\nAfter the storm the bottom water still contains less nitrate per litre than before. Explain how mixing could account for this if the water from above was particularly low in nitrate.",
+        "hint": "Draw a box for each form of nitrogen or write down its name. For the last part, distinguish what forms in the water from what moves elsewhere with the water.",
+        "solution": "Nitrogen fixation converts dissolved nitrogen gas into ammonia, which then forms ammonium. The bacteria incorporate nitrogen into their own compounds. When their remains decay, ammonification releases ammonium. In oxygen-rich water nitrification converts ammonium through nitrite to nitrate.\n\nTwo routes branch off at nitrate. Assimilation incorporates its nitrogen into algal protein. Ammonification releases ammonium again from dead algae. If nitrate reaches the oxygen-poor mud, denitrification can convert it to nitrogen gas.\n\nWith more oxygen at the bottom, nitrification can increase and denitrification can decrease. Both changes favour an increase in the amount of nitrate per litre there.\n\nThe storm can also move nitrate-rich water upwards and water low in nitrate downwards. If dilution has a greater effect than the changes in microbial activity, a litre of bottom water contains less nitrate after the storm.",
+        "evidenceCriteria": [
+          "Link the five processes to the correct forms of nitrogen in a cycle that branches at nitrate.",
+          "Use the improved oxygen supply at the bottom to predict opposite changes in nitrification and denitrification and their combined effect on the amount of nitrate per litre.",
+          "Explain the decrease at the bottom by sufficient exchange with water low in nitrate."
+        ]
+      }
+    }
+  ]
+}

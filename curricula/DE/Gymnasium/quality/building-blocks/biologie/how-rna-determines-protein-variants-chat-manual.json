@@ -1,0 +1,987 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "e40c27e5-0c16-5395-a27f-10ce364a3b20",
+ "label": "how-rna-determines-protein-variants",
+ "title": "Wie RNA die Proteinform bestimmt",
+ "taskId": "e931c5a2-e09d-527a-b188-baa2b7f1c24c",
+ "contentSha256": "sha256:d7b46bf0d3e88b79ca7e366c51ead51f699669927b0409596c916916f87510c1",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "turn 111: working note before render_skillpilot_goal_visualization: \"Neues unbekanntes Paar (goalId, stateVersion 81): Bild rendern.\""
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendBuild": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:1fdd54d0e25fa16d1bca2def2313686f8c7e03a48ffd792d8dd60209d08e8780"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "frei",
+  "focus": "Erweiterungen ohne festes Halbjahr",
+  "blocks": 32,
+  "sequence": [
+   "temperature-and-enzyme-inhibition",
+   "when-rubisco-binds-oxygen",
+   "fat-reserves-during-hibernation",
+   "the-fruit-fly-as-a-model-for-development",
+   "how-leaves-form-at-the-shoot-tip",
+   "predicting-inheritance-in-peas",
+   "hardy-weinberg-and-inherited-risks",
+   "genes-environment-and-family-patterns",
+   "dna-in-bacterial-binary-fission",
+   "protein-synthesis-in-bacteria-and-viruses",
+   "coordinated-control-of-several-genes",
+   "how-rna-determines-protein-variants",
+   "feedback-in-gene-regulation",
+   "checking-variants-in-sequence-data",
+   "genetic-testing-before-and-during-pregnancy",
+   "stem-cells-in-research-and-medicine",
+   "public-decisions-on-genetic-engineering",
+   "where-is-the-boundary-between-species",
+   "species-boundaries-and-hybridisation",
+   "the-age-of-evolutionary-lineages",
+   "selection-pressure-from-offspring-counts",
+   "limits-on-the-evolution-of-body-shapes",
+   "how-humans-change-selection",
+   "misuse-of-evolutionary-theory",
+   "from-the-eye-and-ear-to-the-cerebral-cortex",
+   "how-the-body-modulates-pain",
+   "learning-in-models-and-experiments",
+   "predators-and-prey-in-a-computer-model",
+   "amphibians-in-pond-networks",
+   "persistent-pollutants-in-food-chains",
+   "when-a-kelp-forest-recovers",
+   "use-or-rewet-a-peatland"
+  ],
+  "leftOpen": [
+   "Operonsteuerung zwischen Nährlösung und Enzymaktivität"
+  ],
+  "status": "complete",
+  "turns": 329,
+  "conversations": 64,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/biologie-frei/manual/walk-manual-transcript-329.json",
+   "finalSha256": "sha256:39e601b4aaa68c4d2879f358ad6a57fd1a4796916030f54a5d56d8a15cc6d22a",
+   "sha256": "sha256:e96cfaa6f1874e8203102ed8d8874ce79956189f83ccec007158ba52cd170363",
+   "bytes": 1484578,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 123,
+  "restoredOpenings": [
+   "2d451684-6e53-565e-a987-f362da919d2c"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 112,
+   "firstGoalId": "0eddd781-90aa-5120-a24f-c7e38327162c",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 111
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "0eddd781-90aa-5120-a24f-c7e38327162c",
+     "completed": true,
+     "turn": 113,
+     "conversation": 23,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "a9493b6d-5810-5d52-b32c-54ce32fd0dd8",
+     "completed": true,
+     "turn": 118,
+     "conversation": 24,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 115,
+   "conversation": 23,
+   "stoppedAtGoalId": "a9493b6d-5810-5d52-b32c-54ce32fd0dd8",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 24,
+   "turn": 116,
+   "newLearningSession": true,
+   "resumedAtGoalId": "a9493b6d-5810-5d52-b32c-54ce32fd0dd8",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "e931c5a2-e09d-527a-b188-baa2b7f1c24c",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:c83c98aa226a94fa6e3c3c8e08d73fe7c6118beb4f07ebde9865a0a15a3bf53b",
+    "rubricRevision": "sha256:622b034f871ca4a7492cd295c627bebdbc89b66c3b5d028235c6f17a36a60520",
+    "fingerprint": "sha256:a829cd51867144c3b263b6a51fee99ad50a527bf359add967666f5b430b7d531",
+    "passedAt": "2026-12-25T08:55:06.770969Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 119,
+   "taskCoverage": 1,
+   "handedInTurn": 120,
+   "evaluatedInTurn": 120,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 120,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 120,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:c83c98aa226a94fa6e3c3c8e08d73fe7c6118beb4f07ebde9865a0a15a3bf53b",
+    "rubricRevision": "sha256:622b034f871ca4a7492cd295c627bebdbc89b66c3b5d028235c6f17a36a60520",
+    "fingerprint": "sha256:a829cd51867144c3b263b6a51fee99ad50a527bf359add967666f5b430b7d531",
+    "passedAt": "2026-12-25T08:55:06.770969Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "3312b2bb-bc90-5c0f-a859-4b4f9b8ff117",
+   "toTitle": "Komplexe Rückkopplungen oder Signalwege beschreiben",
+   "to": {
+    "block": "feedback-in-gene-regulation",
+    "unitId": "4e34900d-af0d-5145-ac51-fd91917a20b2"
+   },
+   "turn": 121,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 111,
+   "goalId": "0eddd781-90aa-5120-a24f-c7e38327162c",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 114,
+   "goalId": "a9493b6d-5810-5d52-b32c-54ce32fd0dd8",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 119,
+   "goalId": "e931c5a2-e09d-527a-b188-baa2b7f1c24c",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 121,
+   "goalId": "3312b2bb-bc90-5c0f-a859-4b4f9b8ff117",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [
+  {
+   "turn": 111,
+   "kind": "workingNote",
+   "language": "unknown",
+   "beforeTool": "render_skillpilot_goal_visualization",
+   "text": "Neues unbekanntes Paar (goalId, stateVersion 81): Bild rendern."
+  }
+ ],
+ "conversations": [
+  {
+   "number": 23,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T08:52:52.567Z",
+   "endedAt": "2026-12-25T08:53:43.635Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 24,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T08:53:43.886Z",
+   "endedAt": "2026-12-25T08:55:29.451Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "0eddd781-90aa-5120-a24f-c7e38327162c": "Alternatives Spleißen für Proteinvielfalt erklären",
+  "a9493b6d-5810-5d52-b32c-54ce32fd0dd8": "Antisense-RNA als medizinisches Prinzip erläutern",
+  "e931c5a2-e09d-527a-b188-baa2b7f1c24c": "Ein Protein aus dem Teich",
+  "3312b2bb-bc90-5c0f-a859-4b4f9b8ff117": "Komplexe Rückkopplungen oder Signalwege beschreiben",
+  "3f969b9e-68b0-5442-b8e4-df4e35e83087": "NGS-Workflows einordnen"
+ },
+ "cost": {
+  "coachUsd": 0.8787,
+  "learnerUsd": 0.2016,
+  "totalUsd": 1.0803
+ },
+ "startedAt": "2026-12-25T08:52:52.567Z",
+ "finishedAt": "2026-12-25T08:55:29.451Z",
+ "transcript": [
+  {
+   "index": 111,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Neues unbekanntes Paar (goalId, stateVersion 81): Bild rendern.",
+    "Dein aktives Lernziel: Alternatives Spleißen für Proteinvielfalt erklären\n\n**Zum Einstieg:** Ein Vogel setzt beim Fliegen andere Muskeln ein als beim Laufen. In beiden Muskeln findest du leicht verschiedene Formen eines Proteins, die vom selben Gen stammen. Wie kann das sein? Hast du schon eine Idee? Sonst erkläre ich es dir kurz.\n\n**Das Modell:** Die prä-mRNA enthält die Exons E1 bis E4, dazwischen liegen Introns. Beim Spleißen entfernt die Zelle die Introns und verbindet Exons.\n- **Flugmuskel:** E1 – E2 – E4, E3 fällt weg.\n- **Beinmuskel:** E1 – E3 – E4, E2 fällt weg.\n\nDas nennt man alternatives Spleißen. Aus derselben Abschrift entstehen verschiedene reife mRNAs und damit Proteine mit anderem Mittelstück. Die DNA ist in beiden Muskeln gleich. Der Unterschied zwischen den Muskeln zeigt aber nur, was ein Vogel bilden kann. Für Selektion brauchst du erbliche Unterschiede zwischen Vögeln, die den Fortpflanzungserfolg beeinflussen.\n\n**Aufgabe: „Blüten in kalten Nächten“**\n\nIn einem erfundenen Modell einer Wiesenpflanze enthält die prä-mRNA eines Gens die Exons A, B und C. Nach warmen Nächten findet man in den Blüten meist reife mRNA mit A und C, nach kalten Nächten meist mit A, B und C. B umfasst 33 Basen. Es beginnt und endet an einer Triplettgrenze und enthält kein Stoppcodon. Start und Stopp liegen in A und C.\n\n1. Wie entstehen die beiden Proteinformen, und um wie viele Aminosäuren unterscheiden sie sich? Erkläre auch, warum das Ribosom den Abschnitt C in beiden Fällen gleich liest.\n2. Alle untersuchten Pflanzen reagieren gleich auf die Temperatur. Weshalb belegt das noch keine Selektion zugunsten der längeren Form?\n3. Später findet man Pflanzen, die B auch in kalten Nächten selten einbauen. Dieser Unterschied ist erblich. Beide Gruppen hinterlassen unter den untersuchten Bedingungen im Mittel gleich viele Nachkommen, die sich selbst fortpflanzen. Was folgt daraus für einen möglichen Selektionsvorteil?\n\nSchreib deine Antworten in eigenen Worten."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "0eddd781-90aa-5120-a24f-c7e38327162c",
+      "expectedStateVersion": 80,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 81
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 81,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0eddd781-90aa-5120-a24f-c7e38327162c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "a9493b6d-5810-5d52-b32c-54ce32fd0dd8"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "0eddd781-90aa-5120-a24f-c7e38327162c",
+      "expectedStateVersion": 81,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0eddd781-90aa-5120-a24f-c7e38327162c",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.8,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 112,
+   "conversation": 23,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Alternatives Spleißen für Proteinvielfalt erklären\n\nEin Vogel setzt beim Fliegen andere Muskeln ein als beim Laufen. Stell dir vor, du findest in beiden Muskeln leicht verschiedene Formen eines Proteins, und beide stammen vom selben Gen. Wie kann das sein?\n\n**Das Modell:** Die prä-mRNA enthält die Exons E1, E2, E3 und E4, dazwischen jeweils ein Intron.\n- Im Flugmuskel verbindet die Zelle E1 mit E2 und dann mit E4. E3 lässt sie aus.\n- Im Beinmuskel verbindet sie E1 mit E3 und dann mit E4. E2 lässt sie aus.\n\nWenn aus gleich aufgebauten Abschriften verschiedene reife mRNAs entstehen, nennt man das **alternatives Spleißen**. E2 und E3 codieren unterschiedliche Aminosäurefolgen. Beide beginnen und enden an Triplettgrenzen. So entstehen zwei Proteinvarianten mit unterschiedlichem Mittelstück. In der DNA sind in beiden Muskeln alle Exons vorhanden.\n\n**Selektion?** Der Vergleich der beiden Muskeln zeigt nur, was ein Vogel bilden kann. Für Selektion braucht es erbliche Unterschiede zwischen Vögeln. Ein Beispiel wäre eine DNA-Variante, die beeinflusst, wie oft E2 eingebaut wird. Hinterlassen diese Vögel unter bestimmten Bedingungen im Mittel mehr fortpflanzungsfähige Nachkommen, kann die Variante über Generationen häufiger werden.\n\n**Deine Aufgabe: „Blüten in kalten Nächten“**\nIn einem erfundenen Modell einer Wiesenpflanze enthält die prä-mRNA eines Gens die Exons A, B und C. Nach warmen Nächten findet man in den Blüten meist reife mRNA mit A und C. Nach kalten Nächten findet man meist mRNA mit A, B und C. B umfasst 33 Basen. Es beginnt und endet an einer Triplettgrenze und enthält kein Stoppcodon. Start und Stopp liegen in A und C.\n\n1. Wie entstehen die beiden Proteinformen, und um wie viele Aminosäuren unterscheiden sie sich? Erkläre auch, warum das Ribosom den Abschnitt C in beiden Fällen gleich liest.\n2. Alle untersuchten Pflanzen reagieren gleich auf die Temperatur. Warum belegt das noch keine Selektion zugunsten der längeren Form?\n3. Später findet man Pflanzen, die B auch in kalten Nächten selten einbauen. Dieser Unterschied ist erblich. Beide Gruppen hinterlassen unter den untersuchten Bedingungen im Mittel gleich viele Nachkommen, die sich selbst fortpflanzen. Was folgt daraus für einen möglichen Selektionsvorteil?\n\nSchreib einfach deine Gedanken auf. Wenn du bei einem Teil unsicher bist, sag Bescheid, dann erkläre ich ihn dir genauer."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 81,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0eddd781-90aa-5120-a24f-c7e38327162c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "a9493b6d-5810-5d52-b32c-54ce32fd0dd8"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "0eddd781-90aa-5120-a24f-c7e38327162c",
+      "expectedStateVersion": 81,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0eddd781-90aa-5120-a24f-c7e38327162c",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.3
+   }
+  },
+  {
+   "index": 113,
+   "conversation": 23,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Entstehung der Proteinformen und Unterschied**\nAlle Exons stehen in der DNA und werden zur prä-mRNA transkribiert. Beim Spleißen werden die Introns entfernt.\n- Warme Nacht: Die Zelle verbindet A direkt mit C. B wird mit seinen Introns herausgeschnitten.\n- Kalte Nacht: Die Zelle verbindet A mit B und B mit C. B bleibt also in der mRNA.\n\nRechnung: 33 Basen : 3 = 11 Tripletts, also 11 Aminosäuren. Die Form aus kalten Nächten ist daher um 11 Aminosäuren länger, weil B in der Mitte eingefügt wird. Das ist ein Einschub von 11 Aminosäuren im Protein.\n\nWarum C gleich gelesen wird: B hat 33 Basen, also ein Vielfaches von 3. Außerdem beginnt und endet B an Triplettgrenzen. Dadurch bleibt das Leseraster erhalten, egal ob B drin ist oder nicht. Das Ribosom liest ab dem Start in A Triplett für Triplett. Ohne B geht es direkt von A in C, mit B erst durch B und dann in C. In beiden Fällen beginnt C im gleichen Raster, also werden die gleichen Codons in C gelesen. Weil B kein Stoppcodon enthält, bricht die Translation auch nicht ab. Der Stopp in C wird in beiden Fällen erreicht.\n\n**2. Warum das noch keine Selektion belegt**\nWenn alle Pflanzen gleich reagieren, gibt es keine erblichen Unterschiede zwischen den Pflanzen. Selektion braucht aber Variation zwischen Individuen, die erblich ist, und Unterschiede im Fortpflanzungserfolg. Die Temperaturreaktion zeigt nur, was die Pflanzen alle können (Plastizität). Ob die lange Form einen Vorteil bringt, wissen wir daraus nicht, denn es fehlt der Vergleich mit Pflanzen, die es anders machen. Auch wurde nicht gemessen, wie viele Nachkommen sie hinterlassen.\n\n**3. Folgerung für den Selektionsvorteil**\nHier gibt es erbliche Variation: Manche Pflanzen bauen B auch in der Kälte selten ein. Aber beide Gruppen hinterlassen im Mittel gleich viele fortpflanzungsfähige Nachkommen. Unter den untersuchten Bedingungen gibt es also keinen Unterschied im Fortpflanzungserfolg und damit keinen Selektionsvorteil. Die Häufigkeit der Variante würde sich durch Selektion nicht systematisch verändern. Es könnte aber unter anderen Bedingungen (z. B. noch kältere Nächte oder andere Standorte) einen Vorteil geben. Das müsste man eigens untersuchen. Zufällige Veränderungen der Häufigkeit (Gendrift) wären trotzdem möglich.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Sehr gut gemacht. Nach meiner Einschätzung hast du dieses Lernziel gemeistert, und das ist gespeichert.\n\n- **Entstehung der Proteinformen:** Du hast beide Exonfolgen sauber beschrieben, A–C nach warmen Nächten und A–B–C nach kalten. Die 33 Basen hast du richtig als 11 Tripletts, also 11 zusätzliche Aminosäuren, gerechnet. Du hast auch erklärt, warum C im selben Leseraster bleibt: B ist ein Vielfaches von 3, liegt auf Triplettgrenzen und enthält kein Stoppcodon.\n- **Reaktion und Erblichkeit:** Du hast die gemeinsame Reaktion auf Kälte (Plastizität) von erblichen Unterschieden zwischen Pflanzen unterschieden. Für Selektion braucht es Variation zwischen Individuen und Unterschiede im Fortpflanzungserfolg.\n- **Fortpflanzungserfolg:** Du hast richtig geschlossen, dass bei gleich vielen Nachkommen kein Selektionsvorteil nachweisbar ist. Dass sich das unter anderen Bedingungen ändern könnte und dass Gendrift möglich bleibt, war eine schöne Ergänzung.\n\nAls Nächstes schlägt das System **„Antisense-RNA als medizinisches Prinzip erläutern“** vor. Es baut auf dem Thema Genexpression auf. Passt das für dich, oder möchtest du lieber noch beim Spleißen bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "0eddd781-90aa-5120-a24f-c7e38327162c",
+      "expectedStateVersion": 81,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "0eddd781-90aa-5120-a24f-c7e38327162c",
+      "savedMastery": 1,
+      "stateVersion": 82,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "a9493b6d-5810-5d52-b32c-54ce32fd0dd8"
+       ],
+       "offered": 20
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.5,
+    "learner": 8.5
+   }
+  },
+  {
+   "index": 114,
+   "conversation": 23,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Antisense-RNA als medizinisches Prinzip erläutern\n\n**Die Idee:** Eine Antisense-RNA ist ein kurzer RNA-Strang. Seine Basenfolge passt komplementär zu einer Stelle auf einer anderen RNA. A paart sich mit U, G mit C, und die Stränge verlaufen gegenläufig. Liest du die Zielstelle von links nach rechts als 5'-GAC UUC-3', dann liegt direkt darunter 3'-CUG AAG-5'.\n\nDie gebundene Antisense-RNA verdeckt die Stelle für andere Moleküle. Welche Wirkung das hat, hängt davon ab, welche Stelle sie verdeckt:\n- **Auf der prä-mRNA im Zellkern:** Sie kann die Bindestelle eines Proteins besetzen, das beim Spleißen ein Exon überspringen lässt. Dann bleibt das Exon häufiger erhalten, und es entsteht mehr von der langen, wirksamen Proteinform. Antisense-RNA hemmt also nicht nur.\n- **Auf der reifen mRNA am Translationsstart:** Sie blockiert den Start, das Ribosom kann dort nicht beginnen, und es entstehen weniger neue Ketten. Das könnte nützen, wenn zu viel von einem Protein schadet.\n\nIn beiden Fällen bleibt die DNA unverändert. Künstliche, chemisch veränderte Stränge muss man außerdem eigens darauf prüfen, ob sie die richtigen Zellen erreichen und sicher wirken.\n\n**Deine Aufgabe: „Viele Abschriften, wenig Protein“**\nIm erfundenen Modell einer Hautzelle schadet ein Überschuss an Protein P. Eine kurze RNA bindet an die reife mRNA für P. Ein Ausschnitt der Zielstelle mit dem Startcodon lautet 5'-AUG GCU-3'.\n\n1. Schreibe die passenden Basen der Antisense-RNA so auf, wie sie direkt darunterliegen. Gib die Richtung an.\n2. Die Tabelle zeigt Beispieldaten für gleich viele Zellen in gleicher Zeit. Die Kontrolle erhält eine gleich lange RNA, die im Modell an keine relevante RNA bindet. In beiden Gruppen bleiben die Zahl und die Exonfolge der reifen mRNAs für P während der Messung gleich.\n\n| Gruppe | reife mRNAs für P | neu gebildete Moleküle von P |\n| --- | --- | --- |\n| Kontrolle | 120 | 600 |\n| passende RNA | 120 | 150 |\n\nWie viele neue Proteinmoleküle entstehen im Mittel je mRNA in jeder Gruppe? Erkläre den Unterschied über die Lage der Zielstelle.\n\n3. Welche medizinische Anwendung wäre denkbar, und welche Frage zur Sicherheit bleibt offen?\n\nWenn du bei einem Teil unsicher bist, sag Bescheid, dann erkläre ich ihn genauer."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "a9493b6d-5810-5d52-b32c-54ce32fd0dd8",
+      "expectedStateVersion": 82,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 83
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 83,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a9493b6d-5810-5d52-b32c-54ce32fd0dd8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "3312b2bb-bc90-5c0f-a859-4b4f9b8ff117"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "a9493b6d-5810-5d52-b32c-54ce32fd0dd8",
+      "expectedStateVersion": 83,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a9493b6d-5810-5d52-b32c-54ce32fd0dd8",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.4,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 115,
+   "conversation": 23,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, bis zum nächsten Mal. Heute hast du „Alternatives Spleißen für Proteinvielfalt erklären“ gemeistert, das ist gespeichert. Die Aufgabe zur Antisense-RNA bleibt für später offen. Wenn du weitermachen möchtest, starte einfach wieder über skillpilot.com mit „Lernen starten“."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a9493b6d-5810-5d52-b32c-54ce32fd0dd8",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.6
+   }
+  },
+  {
+   "index": 116,
+   "conversation": 24,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Antisense-RNA als medizinisches Prinzip erläutern\n\nWillkommen zurück! Wir machen mit diesem Ziel weiter. Falls du dazu schon etwas gelöst hast, sag mir bitte kurz, was. Von früheren Gesprächen sehe ich nichts.\n\n**Worum es geht:** Eine Antisense-RNA ist ein kurzer RNA-Strang. Er bindet über komplementäre Basenpaare (A–U, G–C) gegenläufig an eine passende Stelle einer anderen RNA. Was dann passiert, hängt davon ab, welche Stelle sie verdeckt:\n- Sitzt sie am Translationsstart der reifen mRNA, kann das Ribosom dort nicht beginnen. Es entsteht weniger Protein.\n- Sitzt sie auf der prä-mRNA an der Bindestelle eines Spleiß-Hemmers, wird ein Exon häufiger beibehalten. Dann kann sogar *mehr* von einer wirksamen Proteinform entstehen.\n\nDie DNA bleibt in beiden Fällen unverändert.\n\n**Deine Aufgabe: „Viele Abschriften, wenig Protein“**\n\nIm erfundenen Modell einer Hautzelle schadet ein Überschuss an Protein P. Eine kurze RNA bindet an die reife mRNA für P. Ein Ausschnitt der Zielstelle mit dem Startcodon lautet 5'-AUG GCU-3'.\n\n1. Schreibe die passenden Basen der Antisense-RNA so auf, wie sie direkt darunterliegen. Gib die Richtung an.\n2. Die Tabelle zeigt Beispieldaten für gleich viele Zellen in gleicher Zeit. Die Kontrolle erhält eine gleich lange RNA, die an keine relevante RNA bindet. In beiden Gruppen bleiben die Zahl und die Exonfolge der reifen mRNAs für P gleich.\n\n| Gruppe | reife mRNAs für P | neu gebildete Moleküle von P |\n| --- | --- | --- |\n| Kontrolle | 120 | 600 |\n| passende RNA | 120 | 150 |\n\n   Wie viele neue Proteinmoleküle entstehen im Mittel je mRNA in jeder Gruppe? Erkläre den Unterschied über die Lage der Zielstelle.\n3. Welche medizinische Anwendung wäre denkbar, und welche Frage zur Sicherheit bleibt offen?\n\nVersuch es gern allein. Wenn du irgendwo hängst, erkläre ich dir den Schritt."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 83,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a9493b6d-5810-5d52-b32c-54ce32fd0dd8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "3312b2bb-bc90-5c0f-a859-4b4f9b8ff117"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "a9493b6d-5810-5d52-b32c-54ce32fd0dd8",
+      "expectedStateVersion": 83
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a9493b6d-5810-5d52-b32c-54ce32fd0dd8",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.4
+   }
+  },
+  {
+   "index": 117,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1.** Zielstelle: 5'-AUG GCU-3'. Die Antisense-RNA ist komplementär und gegenläufig. \nKomplementäre Basen, direkt darunter gelesen von links nach rechts: A→U, U→A, G→C, G→C, C→G, U→A, also 3'-UAC CGA-5'.\nRichtig herum geschrieben (5'→3'): 5'-AGC CAU-3'.\nKontrolle: A–U, G–C, C–G, C–G, A–U, U–A passt zu AUG GCU.\n\n**2.** Rechnung je mRNA:\n- Kontrolle: 600 : 120 = 5 Proteinmoleküle je mRNA.\n- passende RNA: 150 : 120 = 1,25 Proteinmoleküle je mRNA.\n\nDas ist ein Rückgang auf 1,25/5 = 25 %, also um 75 %.\nErklärung: Die Zahl der reifen mRNAs bleibt gleich, die Transkription und das Spleißen sind also nicht verändert. Die Zielstelle liegt am Startcodon AUG der reifen mRNA. Dort bindet die Antisense-RNA und blockiert, dass das Ribosom die Translation beginnen kann. Deshalb wird von derselben Zahl mRNAs viel seltener abgelesen, und es entsteht weniger Protein. Die Kontroll-RNA bindet nirgends, daher läuft die Translation normal.\n\n**3.** Denkbare Anwendung: In der Haut könnte man die Antisense-RNA als Salbe oder Injektion einsetzen, wenn ein Überschuss an Protein P die Krankheit verursacht (im Modell z. B. eine Hauterkrankung mit zu viel P). Die Menge an P sinkt, die DNA bleibt unverändert.\nOffene Sicherheitsfrage: Bindet die RNA auch an andere mRNAs mit ähnlicher Sequenz (Off-Target-Effekte) und senkt dadurch versehentlich andere, nötige Proteine? Außerdem: Wie lange wirkt sie, und wird sie im Körper schnell abgebaut oder löst sie Immunreaktionen aus?",
+   "coach": [
+    "Alle drei Teile stimmen.\n\n- **Teil 1:** 5'-AGC CAU-3' ist richtig, und deine Kontrolle über die Paarung passt.\n- **Teil 2:** 5 gegenüber 1,25 Proteinmolekülen je mRNA stimmt. Die Begründung ist schlüssig: Die Zahl der mRNAs bleibt gleich, also liegt der Unterschied bei der Translation, und die Blockade am Startcodon erklärt ihn.\n- **Teil 3:** Die Anwendung ist sinnvoll. Mit den Off-Target-Effekten, dem Abbau und den Immunreaktionen nennst du mehrere gute Sicherheitsfragen.\n\nDein Ziel umfasst aber noch einen zweiten Weg, den du bisher nicht gezeigt hast. Eine Antisense-RNA kann auch dafür sorgen, dass *mehr* von einem Protein entsteht. Dazu passt die folgende Aufgabe.\n\n**Aufgabe: „Das übersprungene Exon“**\n\nIm erfundenen Modell bilden Zellen einer Drüse zu wenig von der langen, wirksamen Form eines Proteins Q. Die kurze Form entsteht reichlich. Ein hemmendes Protein H bindet an die prä-mRNA von Q im Zellkern und sorgt dafür, dass beim Spleißen ein bestimmtes Exon oft übersprungen wird. Genau dieses Exon codiert das Stück, das der kurzen Form fehlt. Die Zellen tragen dieselbe DNA, und die Gesamtzahl der gebildeten mRNAs bleibt gleich.\n\n1. Beschreibe, wie eine Antisense-RNA dafür sorgen könnte, dass mehr von der langen Form entsteht. Gib an, an welcher Stelle und in welchem Zellbereich sie bindet und was dadurch beim Spleißen geschieht.\n2. Vergleiche diesen Weg mit deiner Lösung von vorhin: Worin unterscheiden sich Bindestelle, Zeitpunkt und Wirkung auf die Proteinmenge?\n3. Eine Mitschülerin sagt: „Antisense-RNA kann Proteine immer nur verringern.“ Widerlege das mit diesem Beispiel."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a9493b6d-5810-5d52-b32c-54ce32fd0dd8",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.1,
+    "learner": 6.8
+   }
+  },
+  {
+   "index": 118,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1.** Die Antisense-RNA müsste komplementär zu der Stelle der prä-mRNA von Q sein, an der das hemmende Protein H bindet. Diese Stelle liegt im Zellkern, in der Nähe des betroffenen Exons. Die Antisense-RNA bindet dort gegenläufig über A–U und G–C und verdeckt die Bindestelle. H kann dann nicht mehr binden. Beim Spleißen wird das Exon seltener übersprungen und häufiger beibehalten. Es entstehen mehr mRNAs mit dem Exon, und daraus wird mehr von der langen, wirksamen Form von Q gebildet. Die Gesamtzahl der mRNAs bleibt gleich, nur ihre Zusammensetzung ändert sich. Die DNA bleibt unverändert.\n\n**2.** Vergleich mit der Aufgabe vorhin:\n- Bindestelle: Vorhin band die RNA am Startcodon der reifen mRNA. Jetzt bindet sie an der prä-mRNA an der Bindestelle von H nahe dem Exon.\n- Zeitpunkt und Ort: Vorhin wirkte sie bei der Translation, also am Ribosom im Zytoplasma. Jetzt wirkt sie früher, beim Spleißen im Zellkern, noch vor der fertigen mRNA.\n- Wirkung auf die Proteinmenge: Vorhin sank die Menge an Protein P, weil das Ribosom nicht starten konnte. Jetzt steigt die Menge der langen Form von Q, weil das Exon erhalten bleibt. Die Zahl der mRNAs ändert sich in beiden Fällen nicht, aber vorhin blieb die mRNA gleich und wurde schlechter abgelesen, jetzt wird die mRNA anders zusammengesetzt.\n\n**3.** Die Aussage „Antisense-RNA kann Proteine immer nur verringern“ stimmt nicht. Im Beispiel von Q blockiert die Antisense-RNA nicht die Translation, sondern die Bindestelle des Spleiß-Hemmers H. Dadurch bleibt das Exon erhalten, und es entsteht mehr von der wirksamen langen Form. Antisense-RNA verringert also nicht immer die Proteinmenge, sondern verändert je nach Bindestelle, was aus der RNA wird. In diesem Fall steigt die Menge der lang wirksamen Form.",
+   "coach": [
+    "Das Ziel „Antisense-RNA als medizinisches Prinzip erläutern“ ist gemeistert und gespeichert.\n\nDu hast beide Wege der Antisense-RNA sicher gezeigt:\n- **Translationsblockade:** Du hast die gegenläufige Basenfolge richtig bestimmt (5'-AGC CAU-3') und die Mittelwerte berechnet (5 gegenüber 1,25 Proteinmoleküle je mRNA). Den Rückgang hast du mit der Blockade am Startcodon begründet.\n- **Spleißmodulation:** Du hast erklärt, wie die Antisense-RNA die Bindestelle des hemmenden Proteins verdeckt, sodass das Exon erhalten bleibt und mehr von der langen Form entsteht. Den Vergleich der beiden Wege und die Widerlegung von „immer nur verringern“ hast du ebenfalls sauber gelöst.\n- **Anwendung:** Du hast eine mögliche medizinische Anwendung und mehrere Sicherheitsfragen genannt.\n\nAls Nächstes schlägt das System **„Ein Protein aus dem Teich“** vor. Das ist eine Prüfung. Du sollst dort aus Proteinlängen die Wirkung einer Antisense-RNA erschließen, eine medizinische Anwendung begründen und erklären, wie Selektion die Häufigkeit erblicher Spleißvarianten verändert. Wollen wir damit weitermachen, oder möchtest du noch bei Antisense-RNA bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "a9493b6d-5810-5d52-b32c-54ce32fd0dd8",
+      "expectedStateVersion": 83
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "a9493b6d-5810-5d52-b32c-54ce32fd0dd8",
+      "savedMastery": 1,
+      "stateVersion": 84,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "e931c5a2-e09d-527a-b188-baa2b7f1c24c"
+       ],
+       "offered": 20
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.5,
+    "learner": 6.3
+   }
+  },
+  {
+   "index": 119,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Ein Protein aus dem Teich\n\nDas ist eine Prüfung, die wie eine Klausur abläuft. Bearbeite alles allein und gib am Ende einmal alles zusammen ab. Vor der Abgabe prüfe oder bespreche ich keine Teilaufgabe und gebe keine Hinweise. Du kannst maximal **12 Punkte** erreichen.\n\n---\n\n**Aufgabe**\n\nBei einem erfundenen Wasserfloh kommt ein Protein in mehreren Längen vor. Alle Formen stammen von demselben Gen. In seiner prä-mRNA liegen die Exons F, J, K und L in dieser Reihenfolge. F und L bleiben immer erhalten. Das Startcodon liegt in F, das Stoppcodon in L. Zusammen liefern F und L 156 Aminosäuren. J enthält 27 Basen und K enthält 42 Basen. Beide bestehen aus vollständigen Tripletts für Aminosäuren. Die Zelle kann jedes der beiden unabhängig vom anderen einbauen oder überspringen. Nach der Translation wird nichts abgespalten.\n\n**A · Die Spur im Protein.** Erkläre, wie die verschiedenen Proteinformen entstehen. Ordne jeder möglichen Exonfolge der reifen mRNA die Länge der Aminosäurekette zu. Zeige, wie du die Beiträge von J und K berechnest.\n\nEin Protein fördert den Einbau von J, ein anderes den Einbau von K. Jeder dieser Helfer bindet an eine eigene Stelle der prä-mRNA. Eine kurze Antisense-RNA verdeckt genau eine dieser Stellen vollständig. Ohne den jeweiligen Helfer entfällt das zugehörige Exon. Die Auswahl des anderen Exons bleibt unverändert. Mit einer unpassenden RNA als Kontrolle findet man alle möglichen Längen. Mit der passenden RNA entstehen nur noch Ketten mit 156 und 170 Aminosäuren.\n\nWelche Bindestelle hat die Antisense-RNA verdeckt? Begründe mit den verbliebenen Längen. Erkläre, was die Kontrolle über die Bildung der fehlenden Formen zeigt.\n\nEin erfundenes medizinisches Zellmodell hat denselben Genaufbau und dieselben Helfer. Hier schaden alle Proteinformen mit dem von K codierten Stück. Die übrigen Formen sind nützlich und sollen weiter entstehen. Wie könnte man hier mit Antisense-RNA beim Spleißen eingreifen, um die Zellen zu schützen? Erkläre die Wirkung von der Basenpaarung bis zum Protein und begründe, warum der gemeinsame Translationsstart als Ziel ungünstig wäre.\n\n**B · Nach dem Winter.** Bei den Wasserflöhen gibt es erbliche Unterschiede darin, wie oft J eingebaut wird. In diesem Modell geben Weibchen ihre Erbanlagen unverändert an ihre Töchter weiter. Die Tabelle zeigt Beispieldaten für ein Jahr. Die fortpflanzungsfähigen Töchter bilden die nächste Generation. Nur die Weibchen, die den Winter überleben, bekommen Nachwuchs.\n\n| Gruppe | Weibchen vor dem Winter | davon überleben | fortpflanzungsfähige Töchter pro überlebendem Weibchen |\n| --- | --- | --- | --- |\n| J häufig | 90 | 54 | 8 |\n| J selten | 90 | 36 | 13 |\n\nEine Schülerin meint: „Von den Weibchen mit häufigem Einbau überleben mehr. Also nimmt der Anteil dieser Gruppe durch Selektion in der nächsten Generation zu.“ Prüfe zunächst die Aussage zum Überleben. Beurteile dann anhand der Gesamtzahlen fortpflanzungsfähiger Töchter, wie sich der Anteil der erblichen Anlage für häufigen Einbau in der nächsten Generation verändert.\n\n---\n\nSchick mir deine Lösung gern als Text, wenn du fertig bist. Du kannst auch ohne Wertung abbrechen, wenn du nicht weiterkommst."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "e931c5a2-e09d-527a-b188-baa2b7f1c24c",
+      "expectedStateVersion": 84
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 85
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 85,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e931c5a2-e09d-527a-b188-baa2b7f1c24c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "3312b2bb-bc90-5c0f-a859-4b4f9b8ff117"
+       ],
+       "offered": 19
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e931c5a2-e09d-527a-b188-baa2b7f1c24c",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.4,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 120,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil A**\n\n**Entstehung der Formen:** Alle Formen stammen von demselben Gen. Beim alternativen Spleißen der prä-mRNA im Zellkern werden J und K unabhängig voneinander eingebaut oder übersprungen. F und L bleiben immer erhalten. Daraus entstehen vier verschiedene reife mRNAs.\n\nRechenweg:\n- J: 27 Basen : 3 = 9 Aminosäuren.\n- K: 42 Basen : 3 = 14 Aminosäuren.\n- F+L: 156 Aminosäuren.\n\n| Exonfolge | Rechnung | Länge |\n| --- | --- | --- |\n| F-L | 156 | 156 |\n| F-J-L | 156 + 9 | 165 |\n| F-K-L | 156 + 14 | 170 |\n| F-J-K-L | 156 + 9 + 14 | 179 |\n\nDa beide Exons aus vollständigen Tripletts bestehen, bleibt der Leseraster erhalten. Nach der Translation wird nichts abgespalten, daher entspricht die Länge der Kette der Rechnung.\n\n**Welche Bindestelle wurde verdeckt?**\n- Mit der passenden RNA entstehen nur 156 und 170 Aminosäuren. Das sind die Formen ohne J (F-L und F-K-L).\n- Formen mit J (165 und 179) fehlen vollständig. K wird weiterhin mal eingebaut, mal übersprungen.\n- Die Antisense-RNA hat also die Bindestelle des J-Förderers verdeckt. Ohne diesen Helfer entfällt J, während die Auswahl von K unverändert bleibt.\n- Hätte sie die K-Stelle verdeckt, gäbe es nur 156 und 165.\n\n**Was zeigt die Kontrolle?** Mit der unpassenden RNA entstehen alle vier Längen (156, 165, 170, 179). Die fehlenden Formen mit J fallen also nicht deshalb weg, weil eine RNA in die Zelle gebracht wurde. Die Spezifität der Basenpaarung bewirkt es. Die Kontrolle zeigt außerdem, dass alle vier Formen grundsätzlich gebildet werden können.\n\n**Medizinisches Zellmodell:**\n- **Eingriff:** Die Antisense-RNA soll die Bindestelle des K-Förderers auf der prä-mRNA verdecken.\n- **Wirkung:** Sie bindet im Zellkern gegenläufig und komplementär (A–U, G–C) an diese Stelle. Der Helfer kann nicht mehr binden. Beim Spleißen wird K übersprungen, J bleibt weiter frei wählbar. Die reifen mRNAs enthalten dann kein K. Bei der Translation entstehen nur die Formen mit 156 und 165 Aminosäuren, also die nützlichen Formen ohne das schädliche K-Stück. Die DNA bleibt unverändert.\n- **Warum nicht der Translationsstart?** Das Startcodon liegt in F und ist in allen Formen gleich. Eine Blockade dort würde alle mRNAs treffen, also auch die nützlichen Formen ohne K. Insgesamt würde weniger Protein entstehen, und die Auswahl der Formen bliebe unverändert. Nur der Eingriff beim Spleißen kann gezielt die schädlichen Formen ausschalten.\n\n**Teil B**\n\n**Überleben:**\n- J häufig: 54 : 90 = 60 %.\n- J selten: 36 : 90 = 40 %.\n\nDer erste Teil der Aussage stimmt also: Von den Weibchen mit häufigem Einbau überleben mehr.\n\n**Fortpflanzungsfähige Töchter insgesamt:**\n- J häufig: 54 · 8 = 432.\n- J selten: 36 · 13 = 468.\n- Summe: 900.\n\n**Anteil der Anlage für häufigen Einbau:**\n- Vor dem Winter: 90 : 180 = 50 %.\n- Nächste Generation: 432 : 900 = 48 %. Der Anteil für seltenen Einbau steigt auf 468 : 900 = 52 %.\n\nVoraussetzung ist, dass die Töchter die Anlage unverändert erben.\n\n**Beurteilung:** Die Schlussfolgerung der Schülerin ist falsch. Für Selektion zählt nicht das Überleben allein, sondern die Zahl der fortpflanzungsfähigen Nachkommen. Die Weibchen mit seltenem Einbau überleben zwar weniger, bekommen aber viel mehr Töchter (13 statt 8 pro überlebendem Weibchen). Insgesamt gibt es mehr Töchter mit der Anlage für seltenen Einbau. Der Anteil der Anlage für häufigen Einbau nimmt daher von 50 % auf 48 % ab.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung „Ein Protein aus dem Teich“ mit **12 von 12 Punkten** bestanden. Das Ergebnis ist gespeichert.\n\n**Bewertung nach Kriterien**\n\n- **A1: Proteinformen, 3 von 3 Punkten.** Du hast die Formen über alternatives Spleißen desselben Gens erklärt. Die Beiträge hast du richtig berechnet: J = 27 : 3 = 9 und K = 42 : 3 = 14 Aminosäuren. Die Längen 156, 165, 170 und 179 passen alle. Du hast auch bemerkt, dass der Leseraster erhalten bleibt.\n- **A2: Rückwärtsfrage, 3 von 3 Punkten.** Du hast aus den verbliebenen Längen 156 und 170 geschlossen, dass die Bindestelle des J-Helfers verdeckt wurde. Die Gegenprobe mit der K-Stelle (dann nur 156 und 165) war ein schöner zusätzlicher Beleg. Die Kontrolle hast du richtig gedeutet: Mit der unpassenden RNA entstehen alle vier Längen, also auch die Formen mit J. Die passende RNA wirkt über ihre Sequenz, nicht allein dadurch, dass eine RNA in die Zelle gelangt.\n- **A3: Medizinischer Ansatz, 3 von 3 Punkten.** Du hast eine Antisense-RNA gegen die Bindestelle des K-Helfers vorgeschlagen und die Wirkung vollständig beschrieben: gegenläufige Basenpaarung in der prä-mRNA, K wird übersprungen, es entstehen nur Formen ohne K. Du hast betont, dass die DNA unverändert bleibt. Dass eine Blockade am gemeinsamen Start auch die nützlichen Formen hemmen würde, hast du korrekt begründet.\n- **B: Selektion, 3 von 3 Punkten.** Du hast den Überlebensvorteil bestätigt (60 % gegenüber 40 %). Dann hast du die Töchterzahlen verglichen: 54 · 8 = 432 gegenüber 36 · 13 = 468. Der Anteil der Anlage für häufigen Einbau sinkt damit von 50 % auf 48 %. Dass nicht das Überleben allein zählt, sondern der Fortpflanzungserfolg, hast du klar begründet.\n\nDie Musterlösung deckt sich mit deinem Weg. Ein Vorschlag zum Wiederholen: Wenn du magst, rechne den Anteil in Teil B noch einmal mit anderen Töchterzahlen durch. Wie weit ein Überlebensvorteil reicht, hängt immer vom Fortpflanzungserfolg ab.\n\nAls Nächstes schlägt das System **„Komplexe Rückkopplungen oder Signalwege beschreiben“** vor. Ist das für dich in Ordnung, oder möchtest du erst noch bei der Prüfung bleiben und Fragen dazu stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "e931c5a2-e09d-527a-b188-baa2b7f1c24c"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e931c5a2-e09d-527a-b188-baa2b7f1c24c",
+      "expectedStateVersion": 85,
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e931c5a2-e09d-527a-b188-baa2b7f1c24c",
+      "savedMastery": 1,
+      "stateVersion": 86,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "3312b2bb-bc90-5c0f-a859-4b4f9b8ff117"
+       ],
+       "offered": 20
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.9,
+    "learner": 16.1
+   }
+  },
+  {
+   "index": 121,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Komplexe Rückkopplungen oder Signalwege beschreiben\n\n**Die Ausgangsfrage:** Bei starker Hitze verlieren manche Proteine ihre Form. Andere Proteine, die „Helfer“, bringen sie wieder in die richtige Faltung. Wie kann die Zelle die Bildung dieser Helfer drosseln, sobald genug davon da sind?\n\n**Das vereinfachte Modell**\n1. Die Hitze ist das Signal. Ein Transkriptionsfaktor, der **Regulator**, wird aktiv.\n2. Der aktive Regulator bindet an die DNA beim Gen des Helfers. Die Zelle bildet mehr mRNA, und die Ribosomen übersetzen sie in Helfer. Das dauert, bis sich viele Helfer angesammelt haben.\n3. Zuerst sind fast alle Helfer an verformte Proteine gebunden. Sobald mehr Proteine wieder richtig gefaltet sind, bleiben Helfer frei. Diese binden den Regulator, der dann die Transkription nicht mehr fördern kann.\n4. Das Genprodukt bremst also seine eigene Bildung. Das nennt man **negative Rückkopplung**. Verstärkt die zurückkehrende Wirkung dagegen die anfängliche Änderung, ist es eine **positive Rückkopplung**.\n5. Verlieren plötzlich wieder viele Proteine ihre Form, binden sie die freien Helfer. Der Regulator wird frei und kann das Gen wieder stärker aktivieren.\n\nWichtig ist auch: Weniger neue mRNA heißt nicht, dass die Zahl der Helfer sofort sinkt. Vorhandene mRNA wird weiter abgelesen, bis sie abgebaut wird. Die Helfer bleiben ebenfalls eine Weile erhalten. Ihre Zahl sinkt erst, wenn mehr verloren gehen als neu entstehen.\n\n**Deine Aufgabe: „Duft einer reifen Frucht“**\n\nIn einer erfundenen Frucht setzt die Reifung ein. Ein Duftstoff gelangt in eine Zelle und aktiviert dort den Transkriptionsfaktor F. F fördert das Ablesen des Gens für das Protein D. D beschleunigt die Bildung desselben Duftstoffs aus einem reichlich vorhandenen Vorrat. Auch der in der Zelle gebildete Duftstoff aktiviert F.\n\n1. Beschreibe den Weg vom ersten Duftstoffmolekül bis zur erneuten Wirkung auf F und ordne die Rückkopplung ein.\n2. In einem Zeitabschnitt entstehen laut Beispieldaten 36 Moleküle D und 41 werden abgebaut. Berechne die Bestandsänderung, wenn sonst kein D hinzukommt oder verloren geht. Erkläre, warum sie mit der Art der Rückkopplung vereinbar ist.\n3. Was könntest du über Bildung und Abbau sagen, wenn du nur die Änderung des Bestands kennen würdest?\n\nVersuch es gern zuerst allein. Wenn du irgendwo hängst, erkläre ich dir den Schritt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "3312b2bb-bc90-5c0f-a859-4b4f9b8ff117",
+      "expectedStateVersion": 86
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 87
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 87,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3312b2bb-bc90-5c0f-a859-4b4f9b8ff117",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "3f969b9e-68b0-5442-b8e4-df4e35e83087"
+       ],
+       "offered": 19
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3312b2bb-bc90-5c0f-a859-4b4f9b8ff117",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.7,
+    "learner": 2
+   }
+  }
+ ]
+}

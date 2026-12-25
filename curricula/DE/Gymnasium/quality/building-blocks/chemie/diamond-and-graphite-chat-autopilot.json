@@ -1,0 +1,807 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "9aa1a7f6-27de-5916-85ab-79bef6fb7502",
+ "label": "diamond-and-graphite",
+ "title": "Diamant und Graphit",
+ "taskId": "bb2b2754-e028-59dc-b13f-81c39d4a64b1",
+ "contentSha256": "sha256:204f582faa861b9cd44075fca840d3eee2ef751198b10c4ac1c73c8bf5ada141",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "turn 5: working note in English before set_skillpilot_mastery: \"All three criteria are met. I'll save the mastery now.\""
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "8c2dae0751008b30c7038f98bb59de7234f6c836",
+  "backendBuild": "8c2dae0751008b30c7038f98bb59de7234f6c836",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:8b4f69c03a19816a19a9c50319b6491e8ecbc17977f89ede6466a1e45bded009"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-ee042c5b",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "diamond-and-graphite"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 10,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-ee042c5b/autopilot/walk-autopilot-transcript-10.json",
+   "finalSha256": "sha256:b842f4c2b9905bf77d7b920763dcbaf2427c66421d99f209ae6c2a8716ba89ee",
+   "sha256": "sha256:901b33a1a0e68e035eeb7c7666e5318b60c892571a68549cee86815667b07587",
+   "bytes": 33551,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 22,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "61aa214d-882a-54a8-85c2-106d32a528c6",
+   "chosenBy": "backend",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "61aa214d-882a-54a8-85c2-106d32a528c6",
+     "completed": true,
+     "turn": 2,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "d264def7-540e-5c31-9172-d4a5e9ee86b9",
+     "completed": true,
+     "turn": 5,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 3,
+   "conversation": 1,
+   "stoppedAtGoalId": "d264def7-540e-5c31-9172-d4a5e9ee86b9",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 4,
+   "newLearningSession": true,
+   "resumedAtGoalId": "d264def7-540e-5c31-9172-d4a5e9ee86b9",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "bb2b2754-e028-59dc-b13f-81c39d4a64b1",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:d267e8e70e27b38cf66229d0efc9df66fb6257b0601b9335c21f203e08daa370",
+    "rubricRevision": "sha256:199f7cd143b0a980b03c20b73a799ac16db9bbd74d3760096081efc85f0b51a8",
+    "fingerprint": "sha256:8928abf0fca5c1de2945cea556a49d65be70b7b42759ad700486170ff9447639",
+    "passedAt": "2026-12-25T10:57:58.160889Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 6,
+   "taskCoverage": 0.975,
+   "handedInTurn": 7,
+   "evaluatedInTurn": 7,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 7,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 7,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:d267e8e70e27b38cf66229d0efc9df66fb6257b0601b9335c21f203e08daa370",
+    "rubricRevision": "sha256:199f7cd143b0a980b03c20b73a799ac16db9bbd74d3760096081efc85f0b51a8",
+    "fingerprint": "sha256:8928abf0fca5c1de2945cea556a49d65be70b7b42759ad700486170ff9447639",
+    "passedAt": "2026-12-25T10:57:58.160889Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "e74f5301-70d3-5869-bd3d-79a5763a1718",
+   "toTitle": "Orbitalmodell und Valenzstrichschreibweise anwenden",
+   "to": {
+    "outside": true
+   },
+   "turn": 9,
+   "by": "coachFocus",
+   "chosenBy": "area by the learner in chat, goal by the backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "61aa214d-882a-54a8-85c2-106d32a528c6",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 2,
+   "goalId": "d264def7-540e-5c31-9172-d4a5e9ee86b9",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 5,
+   "goalId": "bb2b2754-e028-59dc-b13f-81c39d4a64b1",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 9,
+   "goalId": "e74f5301-70d3-5869-bd3d-79a5763a1718",
+   "preparedStart": false,
+   "by": "coachFocus"
+  }
+ ],
+ "coachTexts": [
+  {
+   "turn": 5,
+   "kind": "workingNote",
+   "language": "en",
+   "beforeTool": "set_skillpilot_mastery",
+   "text": "All three criteria are met. I'll save the mastery now."
+  }
+ ],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T10:56:22.310Z",
+   "endedAt": "2026-12-25T10:56:56.918Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-25T10:56:57.642Z",
+   "endedAt": "2026-12-25T10:58:26.334Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "61aa214d-882a-54a8-85c2-106d32a528c6": "Diamant und Graphit als Modifikationen beschreiben",
+  "d264def7-540e-5c31-9172-d4a5e9ee86b9": "Eigenschaften von Diamant und Graphit aus dem Bau erklären",
+  "bb2b2754-e028-59dc-b13f-81c39d4a64b1": "Der Schreibkopf auf der Schiene",
+  "e74f5301-70d3-5869-bd3d-79a5763a1718": "Orbitalmodell und Valenzstrichschreibweise anwenden",
+  "23533087-89ea-5f29-8ec1-9f2e01197bb6": "Valenzstrichformeln aufstellen",
+  "1e519951-9850-5a07-ac82-d9f0075e3d05": "Lernkarten - Atombau und Bindung"
+ },
+ "cost": {
+  "coachUsd": 0.5617,
+  "learnerUsd": 0.1494,
+  "totalUsd": 0.7111
+ },
+ "startedAt": "2026-12-25T10:56:22.310Z",
+ "finishedAt": "2026-12-25T10:58:26.334Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Diamant und Graphit als Modifikationen beschreiben\n\nEin Schmuckstein und der dunkle Strich in deinem Heft können aus derselben Atomsorte bestehen. Bei reinem Diamant und bei Graphit ist das so, beide sind Kohlenstoff. Um sie zu unterscheiden, prüfst du zwei Dinge: Welche Atome sind da, und wie sind sie verknüpft?\n\n**Diamant:** Stell dir ein Kugel-Stab-Modell vor. Jede Kugel ist ein C-Atom, jeder Stab eine starke Bindung. Um eine mittlere Kugel sitzen vier Nachbarn an den Ecken eines Tetraeders, also einer Pyramide aus vier gleichen Dreiecken. Das Muster setzt sich an jedem Nachbarn fort. So entsteht ein Netz durch den ganzen Kristall, nicht ein einzelnes Diamantmolekül.\n\n**Graphit:** Sechsecke liegen wie Bienenwaben nebeneinander. An jeder inneren Kugel treffen drei Stäbe zusammen, und alle vier Kugeln liegen in einer Ebene. Eine einzelne Lage heißt Graphen. Graphit besteht aus vielen solchen Lagen mit Abstand, und zwischen den Lagen fehlen die Stäbe.\n\n**Fulleren C₆₀:** 60 C-Atome bilden einen geschlossenen Käfig aus Fünf- und Sechsecken, wie ein Fußball. Hier ist der Käfig ein einzelnes Molekül.\n\nVerschiedene Formen desselben Elements heißen **Modifikationen**.\n\n**Aufgabe: Vier Stäbe und doch ein Fehler**\n\nEine Klasse baut für ein Schaufenster Modelle aus schwarzen Kugeln (Kohlenstoff) und Stäben (starke Bindungen). Beim Diamantmodell gehen von jeder inneren Kugel vier Stäbe aus. Von oben sieht man lauter Quadrate, und alle Kugeln liegen flach auf dem Tisch.\n\n1. Warum genügt es hier nicht, die Nachbarn zu zählen? Beschreibe, wie du die Kugeln um eine mittlere Kugel neu anordnest und das Modell fortsetzt.\n2. Für das nächste Modell hat die Klasse viele gleiche, flache Netze aus Sechsecken. Wie zeigst du damit Graphen und Graphit? Wie viele Stäbe treffen an jeder inneren Kugel zusammen? Wo gehören keine Stäbe hin?\n3. Für die Ausstellung sollen die Kugeln je nach Element gefärbt werden. Wie viele Farben braucht ihr für die drei Modelle zusammen (Diamant, Graphen, Graphit)? Begründe das und erkläre, was die Modelle trotzdem unterscheidet.\n\nSchreib gern in eigenen Worten, was dir dazu einfällt. Wenn du irgendwo unsicher bist, sag Bescheid, dann erkläre ich es dir."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 7,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "61aa214d-882a-54a8-85c2-106d32a528c6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "61aa214d-882a-54a8-85c2-106d32a528c6",
+      "expectedStateVersion": 7
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "61aa214d-882a-54a8-85c2-106d32a528c6",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.9
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1.** Nur Nachbarn zählen reicht nicht, weil auch beim flachen Quadratmodell jede Kugel vier Nachbarn hat. Beim Diamanten sitzen die vier Nachbarn aber räumlich an den Ecken eines Tetraeders, nicht flach in einer Ebene. Ich nehme eine mittlere Kugel und ordne die vier Nachbarn so an, dass sie wie die Spitzen einer Pyramide aus vier gleichen Dreiecken stehen. Dann setze ich das an jedem Nachbarn genauso fort, sodass ein Netz in alle Richtungen entsteht, auch nach oben und unten.\n\n**2.** Ich lege die flachen Sechseck-Netze einzeln hin. Ein einzelnes Netz ist Graphen. Für Graphit staple ich viele Netze übereinander mit Abstand. An jeder inneren Kugel treffen drei Stäbe zusammen. Keine Stäbe gehören zwischen die Lagen, dort ist nur Abstand.\n\n**3.** Ich brauche nur eine Farbe (schwarz), weil in allen drei Modellen nur Kohlenstoff-Atome sind. Unterscheiden tun sich die Modelle in der Anordnung und Verknüpfung der Atome: Diamant hat ein räumliches Tetraeder-Netz mit vier Bindungen pro Atom, Graphen nur eine flache Lage mit drei Bindungen pro Atom, Graphit viele Lagen ohne Stäbe dazwischen.",
+   "coach": [
+    "Das ist sehr gut, besonders deine Begründung bei Aufgabe 1: Vier Nachbarn gibt es auch im flachen Quadratmodell, entscheidend ist die tetraedrische Anordnung im Raum. Auch Graphen und Graphit hast du richtig getrennt (drei Stäbe pro Atom, keine Stäbe zwischen den Lagen). Dass nur eine Farbe nötig ist, weil nur Kohlenstoff vorkommt, hast du ebenfalls sauber begründet.\n\nEine Sache fehlt noch. In diesem Lernziel gehören auch Fullerene dazu, und die hast du noch nicht eingeordnet.\n\n**Nächste Aufgabe:** Die Klasse bekommt für die Ausstellung ein viertes Modell, einen Käfig aus 60 schwarzen Kugeln. Er besteht aus Fünf- und Sechsecken, wie ein Fußball. Das Modell heißt C₆₀.\n\n1. Wie viele Farben brauchst du für dieses Modell, wenn du es neben die anderen drei stellst? Begründe das.\n2. Ordne C₆₀ ein: Ist es ebenfalls eine Modifikation von Kohlenstoff? Was ist an seinem Bau mit Graphen verwandt, und was ist anders?\n3. Ein Besucher fragt: „Ist der Käfig ein Netz durch den ganzen Kristall wie beim Diamanten, oder ein einzelnes Teilchen?“ Was antwortest du?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "61aa214d-882a-54a8-85c2-106d32a528c6",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.7,
+    "learner": 4.9
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1.** Ich brauche auch hier nur eine Farbe, schwarz. Der Käfig besteht nur aus Kohlenstoff-Atomen, also dieselbe Atomsorte wie bei den anderen drei Modellen. Die Farbe sagt nur das Element, nicht den Bau.\n\n**2.** Ja, C₆₀ ist auch eine Modifikation von Kohlenstoff, weil es dieselben Atome in einer anderen Anordnung sind. Mit Graphen verwandt ist, dass es Sechsecke gibt und jedes Atom wohl drei Nachbarn hat, also eine Lage aus Sechsecken. Anders ist, dass auch Fünfecke dabei sind und die Lage nicht flach bleibt, sondern sich zu einem geschlossenen Käfig wie ein Fußball krümmt. Graphen ist dagegen eine flache Lage, die einfach weitergeht.\n\n**3.** Ich antworte: Der Käfig ist ein einzelnes Teilchen, ein Molekül aus 60 C-Atomen. Er ist geschlossen und endet, anders als beim Diamanten, wo das Netz durch den ganzen Kristall geht.",
+   "coach": [
+    "Alle Aspekte sind gezeigt, ich speichere das.",
+    "Das Lernziel „Diamant und Graphit als Modifikationen beschreiben“ ist erreicht und gespeichert.\n\nDeine Einordnung von C₆₀ war richtig: Es ist ebenfalls eine Modifikation von Kohlenstoff. Sechsecke hat es mit Graphen gemeinsam. Dazu kommen Fünfecke, die die Lage zu einem geschlossenen Käfig krümmen. Der Käfig ist ein einzelnes Molekül und kein Netz durch den ganzen Kristall wie beim Diamanten.\n\nAls Nächstes kommt „Eigenschaften von Diamant und Graphit aus dem Bau erklären“. Dort erklärst du, warum Diamant hart ist und Strom nicht leitet, Graphit aber weich ist und Strom leitet. Passt es für dich, damit weiterzumachen, oder möchtest du vorher noch etwas zum Thema fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "61aa214d-882a-54a8-85c2-106d32a528c6",
+      "expectedStateVersion": 7,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "61aa214d-882a-54a8-85c2-106d32a528c6",
+      "savedMastery": 1,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d264def7-540e-5c31-9172-d4a5e9ee86b9",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d264def7-540e-5c31-9172-d4a5e9ee86b9",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.9,
+    "learner": 4.2
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, bis zum nächsten Mal. Das Ziel „Diamant und Graphit als Modifikationen beschreiben“ ist gespeichert. Beim nächsten Mal geht es mit den Eigenschaften von Diamant und Graphit weiter. Mach's gut!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d264def7-540e-5c31-9172-d4a5e9ee86b9",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.2
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Eigenschaften von Diamant und Graphit aus dem Bau erklären\n\nDu hast „Diamant und Graphit als Modifikationen beschreiben“ schon geschafft. Heute geht es darum, aus dem Bau zu erklären, warum sich die beiden Stoffe so unterschiedlich verhalten.\n\n**Aufgabe: Das knarrende Scharnier**\n\nDie Tür eines Puppenhauses knarrt. Zwischen den Teilen des Scharniers soll ein Pulver die Reibung verringern. Zur Wahl stehen feiner Graphit und feine Diamantkörner.\n\n1. Welches Pulver würdest du als Schmiermittel wählen? Erkläre mit dem Bau beider Stoffe, warum das eine Pulver schmiert und das andere die Metallflächen sogar zerkratzen könnte.\n2. Eine Probe aus festem Graphit wird zwischen zwei elektrischen Anschlüssen fest eingespannt. Die Schichten verlaufen von einem Anschluss zum anderen. Kann Strom fließen, wenn sich keine Schicht verschiebt? Begründe.\n3. Ein Plättchen aus reinem Diamant leitet Wärme sehr gut. Könnte es deshalb bei Raumtemperatur den Graphit zwischen den Anschlüssen als Stromleiter ersetzen? Begründe mit den Außenelektronen.\n\nSchreib einfach auf, was dir dazu einfällt. Wenn dir ein Teil unklar ist, sag Bescheid, dann erkläre ich es dir mit einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d264def7-540e-5c31-9172-d4a5e9ee86b9",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d264def7-540e-5c31-9172-d4a5e9ee86b9",
+      "expectedStateVersion": 8
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d264def7-540e-5c31-9172-d4a5e9ee86b9",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.6
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Wahl des Pulvers:** Ich würde Graphit nehmen. Im Graphit ist jedes Kohlenstoff-Atom mit drei anderen fest verbunden (Atombindung). So entstehen ebene Schichten aus Sechsecken. Zwischen den Schichten wirken nur schwache Kräfte. Deshalb lassen sich die Schichten leicht gegeneinander verschieben, und das Pulver wirkt wie kleine Plättchen, die aufeinander gleiten. Das schmiert.\nIm Diamant ist jedes C-Atom mit vier anderen verbunden (Tetraeder), und das in alle Richtungen. Das ist ein sehr festes, starres Gitter, nichts kann abgleiten. Die Körner sind extrem hart und könnten das Metall zerkratzen.\n\n**2. Strom im festen Graphit:** Ja, es kann Strom fließen. Jedes C-Atom nutzt nur drei seiner vier Außenelektronen für die Bindungen. Das vierte Elektron ist frei beweglich (delokalisiert) innerhalb der Schicht. Weil die Schichten von Anschluss zu Anschluss verlaufen, können die Elektronen entlang der Schichten wandern. Dafür muss sich nichts verschieben.\n\n**3. Diamant als Ersatz:** Nein, das geht nicht. Im Diamant sind alle vier Außenelektronen jedes C-Atoms in Atombindungen festgelegt. Es gibt keine frei beweglichen Elektronen, also fließt kein Strom. Dass Diamant Wärme gut leitet, ändert daran nichts. Die Wärme wird über Schwingungen im starren Gitter weitergegeben, dafür braucht man keine beweglichen Elektronen. Bei Raumtemperatur ist Diamant also ein Isolator.\n\nKurze Kontrolle: Bei 1 habe ich Graphit gewählt und beide Stoffe mit dem Bau begründet. Bei 2 und 3 hängt alles an der Zahl der frei beweglichen Elektronen (eins pro Atom im Graphit, keins im Diamant).",
+   "coach": [
+    "All three criteria are met. I'll save the mastery now.",
+    "Das Lernziel „Eigenschaften von Diamant und Graphit aus dem Bau erklären“ ist nach meiner Einschätzung gemeistert und gespeichert.\n\n**Das hast du gezeigt:**\n- **Schmieren und Kratzen:** Du hast Graphit gewählt. Im Graphit bilden die Atome feste Schichten aus Sechsecken, die nur durch schwache Kräfte zusammenhalten und deshalb übereinander gleiten. Im Diamant hat jedes Atom vier Nachbarn in alle Richtungen, das Gitter ist starr und die Körner sind hart genug, um Metall zu zerkratzen.\n- **Strom im Graphit:** Das vierte Außenelektron jedes Atoms ist innerhalb der Schicht frei beweglich. Deshalb fließt Strom entlang der Schichten, auch wenn sich keine Schicht verschiebt.\n- **Diamant als Isolator:** Alle vier Außenelektronen sitzen fest in Bindungen. Die gute Wärmeleitung kommt von Gitterschwingungen und braucht keine frei beweglichen Elektronen. Du hast die Wärmeleitung also richtig von der elektrischen Leitfähigkeit getrennt.\n\nWie es weitergeht: Das nächste Ziel im Abschnitt „Diamant und Graphit“ ist die Prüfung „Der Schreibkopf auf der Schiene“. Sie ist wie eine schriftliche Arbeit aufgebaut. Du bekommst alle Teile auf einmal und gibst deine Lösung am Ende einmal ab, ohne Hinweise zwischendurch. Möchtest du damit weitermachen, oder möchtest du noch bei Diamant und Graphit bleiben und Fragen klären?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d264def7-540e-5c31-9172-d4a5e9ee86b9",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d264def7-540e-5c31-9172-d4a5e9ee86b9",
+      "savedMastery": 1,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "bb2b2754-e028-59dc-b13f-81c39d4a64b1",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bb2b2754-e028-59dc-b13f-81c39d4a64b1",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.3,
+    "learner": 6.5
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Hier ist die Prüfung „Der Schreibkopf auf der Schiene“. Du bearbeitest alles allein und gibst deine Lösung einmal ab. Bis dahin gebe ich keine Hinweise und prüfe keine Teilantworten. Höchstpunktzahl: 12 Punkte. Zeichnungen sind nicht verlangt, du kannst schriftlich oder gesprochen antworten.\n\n---\n\n**A. Die Spur im Metall.**\nEin erfundener Schreibkopf fährt auf einer Metallschiene. Vorn ritzt eine Spitze eine feine Spur in die Schiene. Hinten gleitet ein Kontakt über einen glatten Streifen daneben. Der Kontakt soll sich dabei leicht abreiben, damit er die Schiene schont. Ein Teil besteht aus reinem Diamant, das andere aus reinem Graphit.\n\nDie Bauanleitung zeigt zwei Modelle der Stoffe. Die Namen fehlen. Jede Kugel steht für ein Atom, jeder Stab für eine starke Bindung. In Modell Rot kannst du von einer Kugel aus über Stäbe jede andere Kugel im Kristall erreichen. In Modell Blau erreichst du selbst nach beliebig vielen Schritten nur einen Teil der Kugeln.\n\n1. Rekonstruiere beide Modelle in Worten. Gib für jeden Kristall den Namen, die Zahl der direkt gebundenen Nachbarn im Inneren und ihre räumliche Anordnung an. Welches Muster bilden die Stäbe in Blau? Erkläre die unterschiedlichen Wege und warum die beiden Stoffe Modifikationen desselben Elements sind.\n2. Welches Modell gehört zur Spitze, welches zum Kontakt? Begründe die Wahl für beide Teile mit dem Verhalten der Bindungen beim Ritzen und Reiben. Welche sichtbare Spur könnte eine lange Fahrt am Kontakt selbst hinterlassen?\n3. Der Schreibkopf arbeitet bei Raumtemperatur. Der Kontakt soll Strom vom Anschluss zur Schiene leiten. Die Spitze soll die Schiene ritzen, ohne dabei merklich Strom zu leiten. Prüfe für beide Teile anhand der Außenelektronen, ob das gelingt. Wie sollte man das Material des Kontakts ausrichten, damit der Strom besonders gut vom Anschluss zur Schiene fließt?\n\n**B. Zwei Ränder treffen sich.**\nStell dir ein biegsames Modell eines rechteckigen Stücks Graphen vor. Du biegst den linken und den rechten Rand aufeinander zu. Du verbindest sie so, dass das Muster ohne Lücke weiterläuft. Der obere und der untere Rand bleiben frei.\n\nEine erfundene Bildunterschrift lautet: „Quer über die Verbindungsstelle kann ich eine ganze Runde bis zum Start laufen. Damit ist das Modell ein rundum geschlossener Käfig.“\n\n1. Prüfe beide Sätze.\n2. Welche weitere Kohlenstoffmodifikation zeigt das gebogene Modell? Eine Beschreibung der Form genügt.\n3. Wie viele direkt gebundene Nachbarn hat ein Atom in der Mitte der Verbindungsstelle?\n\n---\n\nSchick mir deine vollständige Lösung, wenn du fertig bist. Wenn du nicht weiterkommst, kannst du auch abgeben, was du hast. Das wird so bewertet, wie es ist."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bb2b2754-e028-59dc-b13f-81c39d4a64b1",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.1,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Lösung \"Der Schreibkopf auf der Schiene\"**\n\n**A. Die Spur im Metall**\n\n**A1. Die beiden Modelle**\n- **Modell Rot = Diamant:** Jedes C-Atom hat im Inneren 4 direkt gebundene Nachbarn. Sie sitzen in den Ecken eines Tetraeders. Das setzt sich in alle drei Raumrichtungen fort, es entsteht ein durchgehendes Atomgitter. Deshalb komme ich von jeder Kugel zu jeder anderen.\n- **Modell Blau = Graphit:** Jedes C-Atom hat 3 Nachbarn, alle in einer Ebene. Die Stäbe bilden ein Muster aus Sechsecken (Wabenmuster). So entstehen ebene Schichten. Zwischen den Schichten gibt es keine starken Bindungen, nur schwache Kräfte. Deshalb erreiche ich nur die Atome meiner eigenen Schicht.\n- **Modifikationen:** Beide Stoffe bestehen nur aus Kohlenstoff-Atomen. Sie unterscheiden sich nur in der Anordnung und Bindung der Atome. Das nennt man Modifikationen desselben Elements.\n\n**A2. Spitze und Kontakt**\n- **Spitze = Diamant (Rot):** Alle Atome sind in alle Richtungen fest gebunden. Beim Ritzen verschiebt oder löst sich nichts, das Gitter ist hart und starr. Deshalb kann es das Metall ritzen.\n- **Kontakt = Graphit (Blau):** Zwischen den Schichten wirken nur schwache Kräfte. Beim Reiben gleiten die Schichten ab und einzelne Schichtpakete lösen sich. Dadurch reibt sich der Kontakt leicht ab und schont die Schiene.\n- **Sichtbare Spur:** Nach einer langen Fahrt bleibt ein grauschwarzer Strich aus Graphitabrieb auf der Schiene. Der Kontakt selbst wird dabei dünner und nutzt sich ab.\n\n**A3. Außenelektronen und Strom**\n- **Kontakt (Graphit):** Jedes C-Atom nutzt nur 3 seiner 4 Außenelektronen für Bindungen. Das vierte Elektron ist innerhalb der Schicht frei beweglich (delokalisiert). Der Kontakt leitet also Strom, das gelingt.\n- **Spitze (Diamant):** Alle 4 Außenelektronen sitzen fest in Atombindungen. Es gibt keine frei beweglichen Elektronen, Diamant ist bei Raumtemperatur ein Isolator. Die Spitze leitet also nicht merklich, das gelingt auch.\n- **Ausrichtung:** Die Schichten des Graphits sollen vom Anschluss zur Schiene verlaufen, also parallel zur Stromrichtung. Dann können die Elektronen entlang der Schichten wandern. Quer zu den Schichten leitet Graphit schlechter.\n\n**B. Zwei Ränder treffen sich**\n\n**B1. Prüfung der beiden Sätze**\n- **Satz 1** (\"Quer über die Verbindungsstelle kann ich eine ganze Runde bis zum Start laufen\"): Das stimmt. Die Ränder sind ohne Lücke verbunden, das Muster läuft weiter. So kann ich rundherum laufen.\n- **Satz 2** (\"Damit ist das Modell ein rundum geschlossener Käfig\"): Das stimmt nicht. Der obere und der untere Rand bleiben frei, an beiden Enden ist das Modell offen. Es ist also ein Rohr und kein geschlossener Käfig. Ein geschlossener Käfig wäre z. B. ein Fulleren. Aus Satz 1 folgt Satz 2 nicht, denn eine Runde in eine Richtung bedeutet nicht, dass alles geschlossen ist.\n\n**B2. Weitere Modifikation**\nDas gebogene Modell zeigt eine Kohlenstoff-Nanoröhre (Nanotube). Sie ist ein langes, hohles Rohr, dessen Wand aus einer aufgerollten Schicht von Sechsecken besteht.\n\n**B3. Nachbarn in der Mitte der Verbindungsstelle**\nDas Wabenmuster läuft an der Verbindungsstelle ohne Lücke weiter. Dort ist ein Atom also wie jedes andere im Muster gebunden und hat 3 direkt gebundene Nachbarn.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung mit **12 von 12 Punkten** bestanden. Nach meiner Einschätzung ist das Lernziel „Der Schreibkopf auf der Schiene“ gemeistert und gespeichert.\n\n**Bewertung nach Kriterien**\n- **A1, Modelle rekonstruieren (3/3):** Du hast Rot als Diamant erkannt: vier Nachbarn im Tetraeder und ein durchgehendes räumliches Netz. Blau hast du als Graphit erkannt: drei Nachbarn in einer Ebene, Sechseckmuster und keine starken Bindungen zwischen den Schichten. Auch die Begründung, warum es Modifikationen desselben Elements sind, stimmt.\n- **A2, Spitze und Kontakt (3/3):** Du hast die harte Diamantspitze mit dem starren Netz begründet. Den weichen Graphitkontakt hast du mit den schwachen Kräften zwischen den Schichten begründet, nicht mit schwachen Bindungen innerhalb der Schichten. Als sichtbare Spur hast du den grauschwarzen Abrieb und den dünner werdenden Kontakt genannt.\n- **A3, Außenelektronen und Strom (3/3):** Das vierte Elektron im Graphit ist in der Schicht beweglich. Im Diamant sind alle vier Elektronen fest gebunden. Du hast die Schichten richtig parallel zur Stromrichtung ausgerichtet.\n- **B, Zwei Ränder treffen sich (3/3):** Du hast gesehen, dass die geschlossene Runde nicht auf einen geschlossenen Käfig schließen lässt, weil oben und unten offen bleibt. Das Modell ist eine Kohlenstoffnanoröhre, und ein Atom an der Verbindungsstelle hat drei Nachbarn.\n\nDie Musterlösung deckt sich in allen Punkten mit deiner Abgabe.\n\nIm aktuellen Fokus ist jetzt kein Lernziel mehr offen. Möchtest du dir ein neues Lernthema aussuchen? Dann zeige ich dir die verfügbaren Bereiche. Oder möchtest du für heute Schluss machen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "bb2b2754-e028-59dc-b13f-81c39d4a64b1",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "bb2b2754-e028-59dc-b13f-81c39d4a64b1",
+      "expectedStateVersion": 9,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "bb2b2754-e028-59dc-b13f-81c39d4a64b1",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14.7,
+    "learner": 16.3
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung, das ist alles klar. Ich habe heute noch Zeit und möchte gern mit einem neuen Thema weitermachen. Bitte zeig mir die verfügbaren Bereiche.",
+   "coach": [
+    "Diese Lernbereiche stehen zur Auswahl:\n\n1. **Klasse 10:** der geplante Lernbereich für Klasse 10.\n2. **Sekundarstufe I:** der geplante Lernbereich für die gesamte Sekundarstufe I.\n3. **Chemie** (Gemeinsame Wurzel für Chemie am Gymnasium in Deutschland): der Bereich mit dem gesamten Fach.\n4. **Chemie** (geplanter Lernbereich aus der Curriculum-Ansicht): das Fach als geplanter Bereich.\n\nDu hast „Diamant und Graphit“ bereits abgeschlossen. Wenn du in Klasse 10 weitermachen möchtest, wäre der Bereich „Klasse 10“ naheliegend. Die anderen Bereiche sind weiter gefasst.\n\nWelchen Bereich möchtest du? Dann setze ich ihn als Fokus."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 5,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich nehme den Bereich „Klasse 10“, den du als naheliegend genannt hast. Damit würde ich gern weitermachen.",
+   "coach": [
+    "Der Fokus liegt jetzt auf „Klasse 10“. In dieser Einheit ist **1 Lernkarte** fällig. Du kannst sie jetzt in der Karten-Komponente durchgehen.\n\nSag mir danach Bescheid, dann geht es mit dem Lernziel „Orbitalmodell und Valenzstrichschreibweise anwenden“ weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-seki-chemistry:structure:chemistry-j10"
+      ],
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 11
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e74f5301-70d3-5869-bd3d-79a5763a1718",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "23533087-89ea-5f29-8ec1-9f2e01197bb6"
+       ],
+       "offered": 13
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "1e519951-9850-5a07-ac82-d9f0075e3d05",
+      "practiceScopeId": "chemistry-j10",
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 11,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": "e74f5301-70d3-5869-bd3d-79a5763a1718",
+    "completed": true
+   },
+   "escalated": true,
+   "state": {
+    "activeGoalId": "e74f5301-70d3-5869-bd3d-79a5763a1718",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11.3,
+    "learner": 2.1
+   }
+  }
+ ]
+}

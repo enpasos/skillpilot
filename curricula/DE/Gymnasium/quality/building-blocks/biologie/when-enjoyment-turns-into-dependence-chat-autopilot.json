@@ -1,0 +1,800 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "7a2e414a-92cb-5615-a534-7b9ddcb0bfa2",
+ "label": "when-enjoyment-turns-into-dependence",
+ "title": "Wenn aus Genuss Abhängigkeit wird",
+ "taskId": "d90302cb-d80e-51bd-b64f-c3d736318659",
+ "contentSha256": "sha256:7c0ea07d4f20814185646357d0fb17491b1161b7645debd0db8e6e54ada851cd",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendBuild": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:e40d8e2ca03d5739fc1cb0a7578eb1dcf61a3a43fdc40591c5f649e0d834324f"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "8",
+  "focus": "Klasse 8",
+  "blocks": 10,
+  "sequence": [
+   "from-the-alveoli-to-the-muscles",
+   "blood-components-and-blood-groups",
+   "how-light-becomes-a-visual-impression",
+   "how-insects-move-their-wings",
+   "life-as-a-caterpillar-and-as-a-butterfly",
+   "how-bees-find-flowers",
+   "innate-and-learned-behaviour",
+   "when-enjoyment-turns-into-dependence",
+   "where-do-woodlice-live-in-the-forest",
+   "the-forest-food-web"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 114,
+  "conversations": 20,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/biologie-8/autopilot/walk-autopilot-transcript-114.json",
+   "finalSha256": "sha256:a3077ac1a8bc760e07505dcecffd23ce5b9282d219f44267bf81c598a8cd44da",
+   "sha256": "sha256:ca56f459e7c059a258a3378c1691414e3dd86bb3711fadb5442db1ecdb2a2de3",
+   "bytes": 395064,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 22,
+  "restoredOpenings": [
+   "2d451684-6e53-565e-a987-f362da919d2c"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 75,
+   "firstGoalId": "a6f57e17-9f0c-5327-91bc-c6f31ff375a2",
+   "chosenBy": "backend",
+   "startedInTurn": 74
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "a6f57e17-9f0c-5327-91bc-c6f31ff375a2",
+     "completed": true,
+     "turn": 77,
+     "conversation": 15,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "773a297d-49bf-5c8a-a62a-1bd2558e323c",
+     "completed": true,
+     "turn": 80,
+     "conversation": 16,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "0e1065b9-9d1d-5299-b900-32c74d352e56",
+     "completed": true,
+     "turn": 82,
+     "conversation": 16,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 78,
+   "conversation": 15,
+   "stoppedAtGoalId": "773a297d-49bf-5c8a-a62a-1bd2558e323c",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 16,
+   "turn": 79,
+   "newLearningSession": true,
+   "resumedAtGoalId": "773a297d-49bf-5c8a-a62a-1bd2558e323c",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "d90302cb-d80e-51bd-b64f-c3d736318659",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:af88d2f15204ee3fdbdb82dc20b0dc6857d0161ab44e5013a128e9ec73a9c527",
+    "rubricRevision": "sha256:f1fefbfbd1f82caa2c652c5aa606ed9fc28f24acf7e256ef0dfa7e4314982289",
+    "fingerprint": "sha256:e5b8aa3cee5a9a45e7127fce019d6a2e1c2d92dc8c32bb8981453828db83a0e6",
+    "passedAt": "2026-12-25T09:39:02.081610Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 83,
+   "taskCoverage": 0.989,
+   "handedInTurn": 84,
+   "evaluatedInTurn": 84,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 84,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 84,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:af88d2f15204ee3fdbdb82dc20b0dc6857d0161ab44e5013a128e9ec73a9c527",
+    "rubricRevision": "sha256:f1fefbfbd1f82caa2c652c5aa606ed9fc28f24acf7e256ef0dfa7e4314982289",
+    "fingerprint": "sha256:e5b8aa3cee5a9a45e7127fce019d6a2e1c2d92dc8c32bb8981453828db83a0e6",
+    "passedAt": "2026-12-25T09:39:02.081610Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "ebf5730d-4e40-5d16-ae93-05106bcd2f70",
+   "toTitle": "Lebensräume typisieren",
+   "to": {
+    "block": "where-do-woodlice-live-in-the-forest",
+    "unitId": "3a907f81-d99c-55cb-824c-0c0e7f2d8725"
+   },
+   "turn": 84,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 74,
+   "goalId": "a6f57e17-9f0c-5327-91bc-c6f31ff375a2",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 77,
+   "goalId": "773a297d-49bf-5c8a-a62a-1bd2558e323c",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 80,
+   "goalId": "0e1065b9-9d1d-5299-b900-32c74d352e56",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 82,
+   "goalId": "d90302cb-d80e-51bd-b64f-c3d736318659",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 84,
+   "goalId": "ebf5730d-4e40-5d16-ae93-05106bcd2f70",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 15,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T09:37:10.244Z",
+   "endedAt": "2026-12-25T09:37:39.508Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 16,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T09:37:40.150Z",
+   "endedAt": "2026-12-25T09:39:09.229Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "a6f57e17-9f0c-5327-91bc-c6f31ff375a2": "Grenze zwischen Genuss und Sucht erläutern",
+  "773a297d-49bf-5c8a-a62a-1bd2558e323c": "Entstehung und Folgen von Sucht erklären",
+  "0e1065b9-9d1d-5299-b900-32c74d352e56": "Lebenskompetenzen zur Suchtprävention ableiten",
+  "d90302cb-d80e-51bd-b64f-c3d736318659": "Vor dem Gartentor",
+  "ebf5730d-4e40-5d16-ae93-05106bcd2f70": "Lebensräume typisieren",
+  "37d590eb-52d0-59b6-9528-4b97404bf218": "Das Flugbuch der Hummeln"
+ },
+ "cost": {
+  "coachUsd": 0.6132,
+  "learnerUsd": 0.2095,
+  "totalUsd": 0.8227
+ },
+ "startedAt": "2026-12-25T09:37:10.244Z",
+ "finishedAt": "2026-12-25T09:39:09.229Z",
+ "transcript": [
+  {
+   "index": 74,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Prüfung: Das Flugbuch der Hummeln, meine Abgabe**\n\n**Teil A, Flugraum**\n\n*Zählwerte (je 12 Hummeln pro Feld):*\n\n| Kropf | Streifen | Landungen L | Schweben S | Vorbeiflug V |\n| --- | --- | --- | --- | --- |\n| fast leer | mit | 9 | 2 | 1 |\n| fast leer | ohne | 3 | 3 | 6 |\n| voll | mit | 2 | 3 | 7 |\n| voll | ohne | 2 | 3 | 7 |\n\n*Landungen im Vergleich:*\n- Fast leer: mit Streifen 9 von 12 = 75 %, ohne Streifen 3 von 12 = 25 %. Das sind 6 Landungen mehr, also 50 Prozentpunkte Unterschied.\n- Voll: mit Streifen 2 von 12 ≈ 16,7 %, ohne Streifen 2 von 12 ≈ 16,7 %. Der Unterschied ist 0.\n\n*Zusammenwirken:* Die Streifen helfen nur, wenn der Kropf fast leer ist. Dann landen dreimal so viele Hummeln. Bei vollem Kropf macht das Muster keinen Unterschied, und es landen insgesamt kaum Tiere (2 von 12 statt 9 von 12 bei leerem Kropf mit Streifen). Das Verhalten hängt also vom Reiz und vom inneren Zustand zusammen ab. Das Los und die gleiche Zeit vor der Attrappe machen den Vergleich fair. Mit 12 Tieren pro Feld kann der Zufall aber mitspielen.\n\n*Gruppen X und Y:*\n- Anfangs wählten in beiden Gruppen 17 von 34 (50 %) den Ring.\n- Im Test wählten in X 23 von 34 (≈ 67,6 %) den Ring. In Y waren es 11 von 34 (≈ 32,4 %), also wählten 23 von 34 das Zickzackmuster.\n- X hat 6 Tiere mehr beim Ring als vorher, Y hat 6 weniger.\n- Y bekam vermutlich beim **Zickzackmuster** Nektar, X beim Ring.\n- Die Vorliebe von Y ist eher **erworben**. Beide Gruppen starteten gleich (50:50), waren per Los verteilt und hatten die Muster vorher nie gesehen. Eine angeborene Vorliebe hätte beide Gruppen gleich geprägt. Der Unterschied von 23 zu 11 (12 Tiere) entsteht erst durch die Erfahrung mit dem Nektar.\n- Wie groß ein erblicher Anteil ist, kann ich daraus nicht sagen. Mit 34 Tieren kann der Zufall auch etwas beitragen.\n- Die Muster wechselten die Plätze, damit nicht die Seite (links oder rechts) gelernt wird, sondern das Muster selbst.\n\n*Versuchsplan mit den Schildern:*\n- **Gruppen:** Hummeln und Menschen werden jeweils per Los auf eine Übungsgruppe und eine Kontrollgruppe verteilt.\n- **Zuordnung:** In der Übungsgruppe gilt zum Beispiel: Bei Schild A wartet Nektar (bei Menschen ein Spielpunkt) links, bei Schild B rechts. Bei der Hälfte der Tiere und Menschen wird diese Zuordnung vertauscht, damit nicht eine bestimmte Seite oder ein bestimmtes Schild bevorzugt wird.\n- **Übung:** Die Schilder erscheinen in unregelmäßiger Folge. Die Belohnung gibt es nur nach der richtigen Seite.\n- **Kontrolle:** Sie sieht gleich oft dieselben Schilder und bekommt gleich viele Belohnungen, aber die belohnte Seite ist unabhängig vom Schild (zufällig).\n- **Test vorher und nachher:** Gleiche Schilder, leere Blüten bzw. keine Punkte. Ich zähle, wie viele pro Gruppe bei jedem Schild die Seite wählen, die in der Übungsgruppe belohnt wurde.\n- **Menschen:** Sie machen freiwillig mit und bekommen keine Information darüber, welche Seite zu welchem Schild gehört. Sonst würde Sprache das Lernen ersetzen.\n- **Für Lernen spricht:** Vor dem Üben liegen beide Gruppen bei etwa 50 %. Danach ist die Übungsgruppe deutlich über 50 %, die Kontrolle bleibt bei etwa 50 %. Das gilt bei Hummeln und Menschen. Wegen der Gruppengröße sollte der Unterschied deutlich sein und nicht nur 1 oder 2 Tiere betragen.\n\n**Teil B, Wer liegt vorn?**\n\n- **Zahlen:** Menschen 30 von 40 = 75 %, Hummeln 18 von 20 = 90 %.\n- **Erster Schluss:** „Mehr Treffer bei den Menschen\" stimmt nur in absoluten Zahlen (30 gegenüber 18), weil es doppelt so viele Menschen waren. Im Anteil liegen die Hummeln vorn, mit 15 Prozentpunkten mehr.\n- **Zweiter Schluss:** „Menschen lernen grundsätzlich besser\" ist nicht belegt. Er widerspricht sogar den Anteilen. Außerdem sind 20 Hummeln wenig, und eine Suchaufgabe sagt nichts über Lernen im Allgemeinen.\n- **Ohne die erste Wahl vor dem Üben:** Man weiß nicht, wie viele schon vorher richtig gewählt hätten, etwa durch eine angeborene Vorliebe oder Raten (bei zwei Möglichkeiten etwa 50 %). Dann kann man keinen Zuwachs berechnen. Ohne Kontrollgruppe ließe sich auch nicht sagen, ob die Übung oder bloße Gewöhnung etwas verändert hat. Über das Lernen lässt sich also nichts Sicheres sagen. Man sieht nur das Endergebnis.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 12 von 12 Punkten. Bestanden.** Meiner Einschätzung nach ist „Das Flugbuch der Hummeln“ damit gemeistert, und das Ergebnis ist gespeichert.\n\n**A · Flugraum**\n- **Landungen (3/3):** Alle Zählwerte stimmen. Bei fast leerem Kropf landen 9 mit Streifen und 3 ohne, bei vollem Kropf beide Male 2. Du hast richtig gedeutet, dass die Streifen nur bei leerem Kropf wirken.\n- **Gruppen X und Y (3/3):** Du hast geschlossen, dass Y beim Zickzackmuster Nektar bekam. Die Vorliebe ist erworben, weil beide Gruppen gleich starteten und die Muster vorher nicht kannten. Auch die Platzwechsel hast du richtig erklärt: Sie trennen das Muster von der Seite.\n- **Versuchsplan (3/3):** Du hast Übungs- und Kontrollgruppe per Los gebildet, die Schilder in unregelmäßiger Folge gezeigt und beide Arten gleich behandelt. Die Wahlprobe läuft vorher und nachher ohne Belohnung. Die Menschen erfahren die Regel nicht vorher. Du hast ein klares Ergebnis für Lernen vorhergesagt.\n\n**B · Wer liegt vorn? (3/3)**\n\nDu hast die Anteile verglichen: 75 % bei den Menschen und 90 % bei den Hummeln. Mehr Treffer bei den Menschen gab es nur, weil doppelt so viele teilnahmen. Den Schluss auf „Menschen lernen grundsätzlich besser“ hast du zurückgewiesen. Ohne Startwert und Kontrolle lässt sich über das Lernen nichts sagen.\n\nDie Musterlösung kommt zu denselben Ergebnissen. Dein Weg über die Anteile und die Kontrollgruppen entspricht ihr.\n\nAls Nächstes käme das Lernziel „Grenze zwischen Genuss und Sucht erläutern“. Ist es okay, damit weiterzumachen, oder möchtest du vorher etwas zur Prüfung besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "37d590eb-52d0-59b6-9528-4b97404bf218",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "37d590eb-52d0-59b6-9528-4b97404bf218",
+      "expectedStateVersion": 39,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "37d590eb-52d0-59b6-9528-4b97404bf218",
+      "savedMastery": 1,
+      "stateVersion": 40,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a6f57e17-9f0c-5327-91bc-c6f31ff375a2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a6f57e17-9f0c-5327-91bc-c6f31ff375a2",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.6,
+    "learner": 25.6
+   }
+  },
+  {
+   "index": 75,
+   "conversation": 15,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Grenze zwischen Genuss und Sucht erläutern\n\nZum Einstieg ein kleines Beispiel. Ari spielt gern ein neues Handyspiel. Am Abend legt Ari das Handy trotz einer Einladung zur nächsten Runde weg und schläft. Ist schon die Vorfreude auf die nächste Runde ein Warnzeichen?\n\nWie würdest du das einschätzen? Woran könnte man deiner Meinung nach erkennen, ob etwas noch Genuss ist oder schon in Richtung Sucht geht? Schreib einfach deine erste Idee auf. Wenn dir das Thema noch unklar ist, erkläre ich es dir gern an einem Beispiel.\n\nDanach bekommst du eine Aufgabe, bei der du das selbst anwendest: **„Das Turnier in den Ferien“**."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 40,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a6f57e17-9f0c-5327-91bc-c6f31ff375a2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "ebf5730d-4e40-5d16-ae93-05106bcd2f70"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a6f57e17-9f0c-5327-91bc-c6f31ff375a2",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.7
+   }
+  },
+  {
+   "index": 76,
+   "conversation": 15,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich glaube, die Vorfreude allein ist noch kein Warnzeichen, die gehört auch zum Genuss. Ari kann das Handy weglegen und schlafen, also hat Ari die Kontrolle. Bei Sucht würde man wohl nicht mehr aufhören können, auch wenn man es eigentlich will, und andere Dinge wie Schlaf oder Freunde würden darunter leiden.",
+   "coach": [
+    "Das ist ein guter Anfang. Du hast drei Dinge erkannt:\n\n- Vorfreude gehört zum Genuss.\n- Ari kann aufhören, also steuert Ari das Spielen.\n- Bei Sucht klappt das trotz eigenem Willen nicht mehr, und Schlaf oder Freunde leiden.\n\nEin Punkt fehlt noch. Auch ein sehr langer Spieleabend allein sagt wenig. Entscheidend ist, wie der Alltag über längere Zeit aussieht.\n\nJetzt wendest du das selbst an.\n\n**Das Turnier in den Ferien**\nKim trainiert in den Ferien jeden Tag für ein Spielturnier. Kim freut sich darauf, macht wie geplant Pausen und fährt mit der Clique zum See. Nach den Ferien steht in der Schülerzeitung nur noch: „Kim spielt jetzt auch an Schultagen und zeichnet keine Comics mehr.“\n\n1. Was spricht in den Ferien für Genuss? Erkläre, warum die letzte Meldung allein kein sicheres Urteil erlaubt.\n2. Schreibe zwei mögliche Fortsetzungen der Meldung. In der einen kann Kim gut entscheiden, wann Schluss ist. In der anderen sind deutliche Warnzeichen erkennbar. Zeige den Unterschied an einem Vorhaben und seinen Folgen.\n3. Formuliere daraus eine Frage, mit der man das eigene Risiko prüfen könnte. Schreib nur die Frage auf."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a6f57e17-9f0c-5327-91bc-c6f31ff375a2",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.9,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 77,
+   "conversation": 15,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Genuss in den Ferien und Grenze der Meldung**\nFür Genuss spricht: Kim freut sich auf das Turnier, hat ein klares Ziel, macht wie geplant Pausen und trifft trotzdem die Clique am See. Kim hält sich also an eigene Regeln und hat andere Dinge im Leben. Die Meldung allein reicht nicht, weil sie nur zwei Beobachtungen nennt (spielt auch an Schultagen, zeichnet nicht mehr). Sie sagt nicht, warum das so ist. Vielleicht ist Kim nur im Turnierfieber oder hat gerade einfach andere Interessen. Man müsste wissen, ob Kim aufhören kann, wenn Kim will, und ob Schule, Schlaf und Freunde leiden. Außerdem zählt der Alltag über längere Zeit, nicht nur ein Moment.\n\n**2. Zwei Fortsetzungen**\nVorhaben: Kim will vor einer Mathearbeit am Mittwoch lernen.\n\n- Fortsetzung A (Kontrolle): „Kim spielt nach dem Turnier an Schultagen noch eine Stunde, stellt sich einen Wecker und hört dann auf. Das Zeichnen hat Kim pausiert, weil gerade das Turnierteam wichtig ist, nach dem Turnier fängt Kim wieder an. Die Mathearbeit läuft gut, die Freundschaften bleiben.“ Kim hält das Vorhaben ein und kann selbst entscheiden, wann Schluss ist.\n\n- Fortsetzung B (Warnzeichen): „Kim nimmt sich vor, nur eine Stunde zu spielen und dann zu lernen, spielt aber jedes Mal bis spät in die Nacht. Kim ärgert sich darüber, schafft es aber nicht aufzuhören. Die Mathearbeit geht schief, Kim ist müde und gereizt, sagt Treffen mit der Clique ab und zeichnet gar nicht mehr, obwohl es früher Spaß gemacht hat.“ Hier klappt das Vorhaben trotz eigenem Willen nicht, und die Folgen für Schule, Schlaf und Freunde halten über längere Zeit an.\n\n**3. Frage zur Risikoprüfung**\nSchaffe ich es immer wieder nicht, mit etwas aufzuhören, obwohl ich es mir vorgenommen habe, und leiden deshalb über längere Zeit Schule, Schlaf oder Freunde darunter?",
+   "coach": [
+    "Sehr gut, das Lernziel „Grenze zwischen Genuss und Sucht erläutern“ ist aus meiner Sicht erreicht und gespeichert.\n\n- **Genuss und Lücke der Meldung:** Du hast Kims Planung, die Pausen und die Treffen mit der Clique als Zeichen für Genuss gedeutet. Du hast auch erkannt, dass die Meldung nichts über Kontrolle und Folgen aussagt.\n- **Zwei Fortsetzungen:** Mit dem Vorhaben „Lernen vor der Mathearbeit“ hast du den Unterschied deutlich gemacht. In A hält Kim sich an den Plan, in B misslingt er trotz eigenem Willen, und die Folgen bleiben über längere Zeit.\n- **Prüffrage:** Deine Frage lässt sich auf das eigene Verhalten übertragen. Sie enthält die Kernpunkte: nicht aufhören können, obwohl man es will, und anhaltende Folgen für Schule, Schlaf und Freunde.\n\nAls Nächstes steht „Entstehung und Folgen von Sucht erklären“ an. Dabei geht es um den Kreislauf aus Belohnung und Gewohnheit. Passt es dir, damit weiterzumachen, oder möchtest du vorher noch etwas zu diesem Thema fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "a6f57e17-9f0c-5327-91bc-c6f31ff375a2",
+      "expectedStateVersion": 40,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "a6f57e17-9f0c-5327-91bc-c6f31ff375a2",
+      "savedMastery": 1,
+      "stateVersion": 41,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "773a297d-49bf-5c8a-a62a-1bd2558e323c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "773a297d-49bf-5c8a-a62a-1bd2558e323c",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.1,
+    "learner": 8.2
+   }
+  },
+  {
+   "index": 78,
+   "conversation": 15,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar. Dein Fortschritt ist gespeichert. Bis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "773a297d-49bf-5c8a-a62a-1bd2558e323c",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1
+   }
+  },
+  {
+   "index": 79,
+   "conversation": 16,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Entstehung und Folgen von Sucht erklären\n\nDu hast schon die Grenze zwischen Genuss und Sucht erarbeitet. Jetzt geht es darum, wie aus einer Gewohnheit ein Kreislauf werden kann.\n\n**Ausgangsfall: Mika**\nMika soll morgen einen Vortrag halten, aber der erste Satz fehlt noch. Das Handy meldet sich, und im Spiel wartet ein goldener Stern. Mika spielt und vergisst den Vortrag für eine Weile. Warum kann es gerade morgen noch schwerer werden, das Handy liegen zu lassen?\n\nEin Modell hilft dabei: ein **Kreislauf**, den du an jeder Stelle beginnen kannst.\n- **Sorge:** Mika denkt an den Vortrag.\n- **Anstoß:** Die Nachricht kommt.\n- **Spielen:** Mika tippt auf den Stern.\n- **Sofortige Wirkung:** Mika freut sich über den Stern, und die Sorge lässt kurz nach. Beides kann wie eine Belohnung wirken.\n- **Späte Folge:** Mika spielt bis tief in die Nacht, übt nicht und ist am Morgen müde. Die Sorge wächst, und der Kreis schließt sich.\n\nWichtig: Ein gewonnener Stern bedeutet noch keine Sucht. Wenn sich der Kreis aber oft wiederholt, kann das Aufhören immer schwerer fallen. Ob es so weit kommt, hängt auch von anderem ab, zum Beispiel von der Unterstützung im Alltag. Hilfe gibt es auch in Arztpraxen und Beratungsstellen.\n\n**Deine Aufgabe: Warten auf den Bus**\nNuri findet das Warten an der Haltestelle langweilig. Im Rätselspiel ist nach jeder Lösung sofort das nächste Rätsel da. Nuri freut sich, wenn ein schwieriges Wort endlich passt. In dieser erfundenen Geschichte bemerkt Nuri beim Spielen öfter erst die Rücklichter des Busses. Bis der nächste kommt, dauert es lange.\n\n1. Erkläre mit einem Kreislauf, wie das Spielen an der Haltestelle zur Gewohnheit werden könnte. Nenne eine sofortige Wirkung und eine mögliche Folge für Nuris Alltag.\n2. Das Spiel zeigt jetzt nach jedem gelösten Rätsel eine Pause an. Nuri muss das nächste Rätsel selbst aufrufen. An welchen Stellen könnte sich der Kreislauf dadurch ändern, und was könnte gleich bleiben?\n3. Beim nächsten Mal erwischt Nuri den Bus. Warum reicht das als Beleg für die Wirkung der Pause noch nicht?\n\nAntworte in deinen eigenen Worten. Wenn du bei einem Teil unsicher bist, sag es mir, dann erkläre ich dir diesen Teil genauer."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 41,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "773a297d-49bf-5c8a-a62a-1bd2558e323c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "ebf5730d-4e40-5d16-ae93-05106bcd2f70"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "773a297d-49bf-5c8a-a62a-1bd2558e323c",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.7
+   }
+  },
+  {
+   "index": 80,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Kreislauf bei Nuri:**\n- Sorge/Gefühl: Nuri langweilt sich an der Haltestelle.\n- Anstoß: Das Warten, das Handy ist in der Hand.\n- Spielen: Nuri löst ein Rätsel.\n- Sofortige Wirkung: Nuri freut sich, wenn das schwierige Wort passt, und die Langeweile ist weg. Das wirkt wie eine Belohnung. Außerdem ist sofort das nächste Rätsel da, also geht es gleich weiter.\n- Späte Folge: Nuri merkt die Umgebung nicht mehr und verpasst den Bus. Dann muss Nuri lange warten, es gibt wieder Langeweile, und Nuri greift noch eher zum Handy. So schließt sich der Kreis. Wenn das oft passiert, wird es zur Gewohnheit.\n\n**2. Mit der Pause:**\nEs ändert sich der Übergang nach der Lösung. Das nächste Rätsel kommt nicht mehr automatisch, Nuri muss selbst entscheiden und tippen. In der Pause kann Nuri aufschauen und den Bus bemerken. Der Kreis wird also an der Stelle \"Spielen geht sofort weiter\" unterbrochen.\n\nGleich bleiben könnte: die Langeweile beim Warten, das Handy in der Hand, die Freude über ein gelöstes Rätsel. Nuri könnte also trotzdem sofort weitertippen, die Pause hilft nur, wenn Nuri sie wirklich nutzt.\n\n**3. Warum ein Bus nicht reicht:**\nDas war nur ein einziges Mal. Vielleicht kam der Bus zufällig früher oder später, oder Nuri hat zufällig gerade aufgeschaut. Man weiß nicht, ob es an der Pause lag. Um es zu belegen, müsste man es öfter beobachten, zum Beispiel über mehrere Tage, und mit den Tagen ohne Pause vergleichen.",
+   "coach": [
+    "Das war eine starke Antwort, und das Lernziel „Entstehung und Folgen von Sucht erklären“ ist in meiner Einschätzung gemeistert und gespeichert.\n\n- **Kreislauf:** Du hast Langeweile, Spielen, sofortige Belohnung (Freude und weg mit der Langeweile) und späte Folge (Bus verpasst, wieder Langeweile) sauber verbunden. Dass das nächste Rätsel sofort da ist, hast du als Teil der Belohnung erkannt.\n- **Pause:** Du hast genau benannt, wo sich der Kreislauf ändern kann: am automatischen Übergang zum nächsten Rätsel. Dazu hast du gesehen, was gleich bleibt, nämlich Langeweile, Handy und Freude am Lösen. Auch dass die Pause nur hilft, wenn Nuri sie nutzt, war ein guter Gedanke.\n- **Ein Bus ist kein Beleg:** Du hast Zufall als andere Erklärung genannt und vorgeschlagen, über mehrere Tage zu vergleichen.\n\nAls Nächstes steht „Lebenskompetenzen zur Suchtprävention ableiten“ an. Dort geht es darum, wie Fähigkeiten für den Alltag und Wenn-dann-Pläne helfen können, nicht in ein Suchtverhalten zu rutschen.\n\nPasst es dir, damit weiterzumachen, oder möchtest du vorher noch etwas zum Thema Sucht fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "773a297d-49bf-5c8a-a62a-1bd2558e323c",
+      "expectedStateVersion": 41,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "773a297d-49bf-5c8a-a62a-1bd2558e323c",
+      "savedMastery": 1,
+      "stateVersion": 42,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0e1065b9-9d1d-5299-b900-32c74d352e56",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0e1065b9-9d1d-5299-b900-32c74d352e56",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.4,
+    "learner": 6.6
+   }
+  },
+  {
+   "index": 81,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Lebenskompetenzen zur Suchtprävention ableiten\n\n**Der Fall: Jo nach dem Streit**\nNach einem Streit hat Jo nur noch Lust, sich mit einem Spiel abzulenken. Eine Freundin schlägt einen Spaziergang vor. Jo winkt ab: „Wenn ich zurückkomme, haben wir immer noch Streit.“ Was könnte der Spaziergang trotzdem bringen?\n\nJo könnte unterwegs zur Ruhe kommen. Dann fällt es leichter, die richtigen Worte zu finden. Mit Ärger umgehen und ein schwieriges Gespräch beginnen kann man üben. Solche Fähigkeiten für den Alltag heißen **Lebenskompetenzen**.\n\n**Wenn-dann-Plan**\nEin Vorsatz wie „Ich bleibe ab jetzt ruhig“ lässt offen, was Jo im entscheidenden Moment tut. Ein Wenn-dann-Plan verbindet eine Situation mit einem ersten Schritt. Zum Beispiel: „Wenn ich nach einem Streit sofort das Spiel öffnen will, gehe ich erst mit meiner Freundin eine Runde. Unterwegs überlege ich, was ich sagen möchte.“\n\n**Woran erkennt man den Erfolg?**\nDer Spaziergang löst den Streit nicht. Aber Jo traut sich danach, den ersten Satz zu sagen: „Mich hat geärgert, dass du einfach gegangen bist. Können wir noch mal reden?“ Daran kann Jo erkennen, dass der Plan geholfen hat.\n\n**Warum beugt das vor?**\nWer mehrere Wege kennt, sich zu beruhigen und etwas Schönes zu erleben, zum Beispiel Gitarre spielen, ist weniger auf ein bestimmtes Spiel angewiesen. Ein Kalender kann an den Plan erinnern, garantiert aber keinen Erfolg. Wenn das Spielen trotzdem immer mehr den Tag bestimmt, können eine Vertrauensperson oder eine Beratungsstelle helfen.\n\n**Deine Aufgabe: Der freie Mittwoch**\nIm erfundenen Fall von Elif fällt der Tanzkurs für längere Zeit aus. Elif vermisst die Bewegung und das Lachen mit den anderen. Beim Spielen im Sitzen kann Elif mit der Gruppe reden. „Wenn ich mich mittwochs gut fühlen will, bleibt mir wohl nur noch das Spiel.“\n\n1. Was bietet das Spiel Elif, und was fehlt? Erkläre, wie eine Fähigkeit für den Alltag helfen könnte, beides wieder zu verbinden.\n2. Schreibe für Elifs Mittwoch einen Wenn-dann-Plan in der Ich-Form, den auch andere nutzen könnten. Gib eine zweite Möglichkeit an, falls der erste Plan am Wetter scheitert.\n3. Woran ließe sich am Abend erkennen, ob der Plan etwas gebracht hat? Erkläre, warum das auch für die Vorbeugung wichtig ist.\n\nAntworte in deinen eigenen Worten. Wenn du bei einem Teil unsicher bist, sag es mir."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0e1065b9-9d1d-5299-b900-32c74d352e56",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.7,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 82,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Was das Spiel bietet und was fehlt:**\nDas Spiel bietet Elif Kontakt zur Gruppe: Elif kann reden und fühlt sich dazugehörig. Was fehlt, sind die Bewegung und das gemeinsame Lachen aus dem Tanzkurs. Eine Lebenskompetenz wie \"sich selbst Ziele setzen und Alternativen finden\" oder \"Kontakt zu anderen aufnehmen\" könnte helfen. Elif könnte lernen, andere aktiv zu fragen, ob sie sich bewegen wollen, und so Bewegung, Lachen und Kontakt wieder zu verbinden. Dann ist Elif nicht nur auf das Spiel angewiesen, um sich gut zu fühlen.\n\n**2. Wenn-dann-Plan:**\nPlan A: \"Wenn es Mittwoch ist und ich Lust auf das Spiel bekomme, weil ich den Tanzkurs vermisse, dann frage ich eine Freundin, ob wir zusammen eine Runde tanzen oder spazieren gehen. Danach darf ich mit der Gruppe spielen.\"\nPlan B bei schlechtem Wetter: \"Wenn es regnet, dann mache ich zu Hause ein Tanzvideo an und rufe dabei eine Freundin an, damit wir zusammen tanzen und lachen.\"\n\n**3. Erkennen am Abend:**\nElif könnte am Abend prüfen: Habe ich mich bewegt? Habe ich gelacht? Habe ich mit jemandem geredet, und habe ich das Spiel nur danach statt als Ersatz genutzt? Wenn ja, hat der Plan etwas gebracht. Das ist für die Vorbeugung wichtig, weil man so merkt, ob der Plan wirklich funktioniert oder ob er angepasst werden muss. Außerdem sieht Elif, dass es auch ohne Spiel geht, und dadurch wird die Gewohnheit nicht so stark. Ein einzelner Abend reicht aber nicht als Beleg, deshalb sollte Elif es über mehrere Mittwoche beobachten.",
+   "coach": [
+    "Das Lernziel „Lebenskompetenzen zur Suchtprävention ableiten“ ist in meiner Einschätzung gemeistert und gespeichert.\n\n- **Lebenskompetenz:** Du hast klar gesehen, was das Spiel Elif bietet, nämlich Kontakt, und was fehlt, nämlich Bewegung und gemeinsames Lachen. Dazu hast du eine passende Fähigkeit genannt: andere aktiv ansprechen und Alternativen finden.\n- **Wenn-dann-Plan:** Er ist konkret und übertragbar, und Plan B für den Regen passt gut. Er verbindet Bewegung, Lachen und Kontakt.\n- **Erfolg erkennen:** Du hast Zeichen für Zufriedenheit am Abend genannt. Du hast auch erklärt, dass Elif so merkt, dass es ohne Spiel geht, und dass ein einzelner Abend als Beleg nicht reicht.\n\nAls Nächstes steht eine **Prüfung** an: „Vor dem Gartentor“. Sie läuft wie eine schriftliche Klausur. Du bekommst alle Teile auf einmal, arbeitest allein und gibst einmal ab. Vorher gebe ich keine Hinweise und kommentiere nichts.\n\nMöchtest du damit weitermachen, oder hast du vorher noch Fragen zum Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "0e1065b9-9d1d-5299-b900-32c74d352e56",
+      "expectedStateVersion": 42,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "0e1065b9-9d1d-5299-b900-32c74d352e56",
+      "savedMastery": 1,
+      "stateVersion": 43,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d90302cb-d80e-51bd-b64f-c3d736318659",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d90302cb-d80e-51bd-b64f-c3d736318659",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.9,
+    "learner": 5.9
+   }
+  },
+  {
+   "index": 83,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Vor dem Gartentor\n\nDu kannst bis zu **12 Punkte** erreichen. Bearbeite alles allein und gib am Ende einmal ab. Während der Bearbeitung gebe ich keine Hinweise und prüfe nichts.\n\nToni baut im Schulgarten gern Wege aus flachen Steinen. Im Onlinespiel baut Toni Brücken. Der Fall und die Einträge sind erfunden.\n\n**A · Die Gartenliste**\n\nFrüher spielte Toni fast jeden Nachmittag und hörte rechtzeitig für die Gartenarbeit auf. Seit einigen Wochen ist der einzige Computer zu Hause seltener frei. Die Spielzeit pro Woche ist gesunken.\n\n„Wenn ich spielen kann, nehme ich mir jedes Mal vor, zum Gartentreffen aufzuhören. Fast nie klappt es. Weil ich so oft fehle, plant die Gruppe den neuen Weg jetzt ohne mich. Das tut weh. Gestern habe ich trotzdem bis nach dem Treffen weitergespielt.“\n\n1. Welche Frage zum eigenen Spielverhalten könnte auf ein Warnzeichen aufmerksam machen, das bei Toni zu sehen ist? Lass die Frage für dich unbeantwortet. Erkläre an Tonis Verlauf, was die Frage über die Kontrolle zeigen kann und warum der Zugang zum Computer für die Spielzeit eine Rolle spielt.\n\n2. Toni hat im Spieltagebuch festgehalten, wie die Runden ausgehen. Wie sich das anfühlt, steht dort nicht.\n\n| Was im Spiel passiert | Was Toni danach tut |\n| --- | --- |\n| Allein einen Rekord aufgestellt | das Spiel beendet |\n| Mit dem Team verloren, im Chat steht „Ohne deine Brücke wären wir gar nicht so weit gekommen!“ | sofort die nächste Runde begonnen |\n\nBeide Abläufe kommen häufig vor. Welche Belohnung könnte erklären, warum Toni in einem Fall weiterspielt? Nutze beide Einträge, um einen möglichen Kreislauf vom Gefühl nach dem Ausschluss aus der Planung bis zu den Folgen eines weiteren verpassten Treffens zu erklären. Warum bleibt die Belohnung eine Vermutung?\n\n3. Beim Schulfest soll Toni am Gartenstand Kräuter vorstellen. Die Idee macht Toni Spaß, aber vor vielen Leuten zu sprechen macht Toni nervös. Entwirf einen übertragbaren Wenn-dann-Plan in der Ich-Form, mit dem Toni die Aufgabe trotz der Aufregung angehen kann. Woran könnte Toni erkennen, ob der Schritt gelingt?\n\n**B · Hilfe am Computer**\n\nEin Freund hat eine Idee. „Ich komme vor jedem Treffen vorbei und schalte mit Tonis Einverständnis den Computer aus. So kommt Toni pünktlich los und übt dabei, das Spiel selbst zu beenden.“\n\n4. Prüfe, was die Hilfe leisten kann und wo der Gedanke zu weit geht.\n\n5. Wie könnte Toni die Hilfe so nutzen, dass Toni dabei selbst eine alltagstaugliche Fähigkeit übt? Erkläre, wie diese Fähigkeit Toni im Alltag helfen, zur Zufriedenheit beitragen und einer Abhängigkeit vorbeugen könnte.\n\nDu kannst schriftlich antworten. Wenn du nur Teile abgibst, frage ich nach, ob noch mehr kommt. Wenn du nicht weiterkommst, kannst du abgeben, was du hast, oder die Prüfung ohne Punktzahl verlassen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d90302cb-d80e-51bd-b64f-c3d736318659",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.3,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 84,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Die Gartenliste**\n\n**1. Warnzeichen-Frage:**\nDie Frage könnte lauten: „Gelingt es mir oft nicht, mit dem Spielen aufzuhören, obwohl ich es mir vorgenommen habe?“ Das ist ein Warnzeichen für Kontrollverlust. Bei Toni sieht man es: Toni nimmt sich jedes Mal vor, zum Treffen aufzuhören, und es klappt fast nie. Gestern hat Toni sogar bis nach dem Treffen weitergespielt. Die Frage zeigt also, ob der Vorsatz im entscheidenden Moment noch trägt. Der Zugang zum Computer spielt eine Rolle, weil die Spielzeit auch davon abhängt, wann der Computer frei ist. Toni spielt nicht deshalb weniger, weil das Aufhören leichter wurde, sondern weil der Computer seltener frei ist. Die kürzere Spielzeit pro Woche allein sagt also nichts darüber, ob Toni sich besser im Griff hat. Die Kontrollschwierigkeit ist trotzdem da.\n\n**2. Belohnung und Kreislauf:**\nBeim Rekord allein hört Toni auf. Beim Verlust mit dem Team steht im Chat das Lob „Ohne deine Brücke wären wir gar nicht so weit gekommen!“, und Toni startet sofort die nächste Runde. Die mögliche Belohnung ist deshalb die Anerkennung und das Zugehörigkeitsgefühl im Team. Der Rekord allein bringt das nicht, und dort hört Toni auf. Vielleicht lindert das Lob auch den Schmerz, aus der Gartenplanung ausgeschlossen zu sein.\n\nKreislauf:\n- Gefühl: Toni fühlt sich ausgeschlossen und traurig, weil die Gruppe ohne Toni plant.\n- Anstoß: Der Computer ist frei, und das Spiel wartet.\n- Spielen: Toni spielt mit dem Team.\n- Sofortige Wirkung: Lob im Chat, Dazugehören, der Schmerz lässt nach.\n- Späte Folge: Toni verpasst wieder das Gartentreffen. Die Gruppe plant noch mehr ohne Toni, der Schmerz wird größer, und Toni greift noch eher zum Spiel.\n\nEs bleibt eine Vermutung, weil wir nur zwei Einträge kennen und nicht wissen, wie Toni sich dabei fühlt. Das Gefühl steht nicht im Tagebuch. Es könnten auch andere Gründe mitspielen, zum Beispiel, dass Toni die Runde einfach zu Ende bringen wollte.\n\n**3. Wenn-dann-Plan fürs Schulfest:**\n„Wenn ich am Gartenstand vor Leuten sprechen soll und nervös werde, dann atme ich dreimal langsam aus und sage zuerst nur den ersten Satz: ‚Das hier ist Pfefferminze, sie riecht frisch.' Danach zeige ich die Pflanze und erzähle, was ich daran mag.“\nToni könnte erkennen, dass der Schritt gelingt, wenn Toni den ersten Satz wirklich sagt und beim ersten Besucher bleibt, statt wegzugehen. Noch besser: Toni stellt mindestens drei Kräuter vor. Ein einzelnes Mal ist aber noch kein Beleg, dafür müsste man es öfter probieren.\n\n**B · Hilfe am Computer**\n\n**4. Was die Hilfe leistet und wo sie zu weit geht:**\nDie Hilfe kann sinnvoll sein, weil Toni einverstanden ist und der Freund zur richtigen Zeit kommt. Toni kommt dadurch pünktlich zum Treffen, die Gruppe plant wieder mit Toni, und das kann den Kreislauf unterbrechen. Zu weit geht der Gedanke, wenn man meint, Toni übe dabei schon, das Spiel selbst zu beenden. Wenn der Freund den Computer ausschaltet, beendet nicht Toni, sondern der Freund. Das Üben findet dann nicht statt. Außerdem hängt Toni dann vom Freund ab. Wenn der Freund mal nicht kommt, ist alles wieder wie vorher. Und die Ursache, nämlich das Gefühl, ausgeschlossen zu sein, bleibt unberührt. Wenn das Aufhören trotzdem nicht klappt, wären eine Vertrauensperson oder eine Beratungsstelle sinnvoll.\n\n**5. Fähigkeit selbst üben:**\nToni könnte mit dem Freund einen Wenn-dann-Plan ausmachen: „Wenn mein Freund klingelt, dann speichere ich selbst den Spielstand, sage dem Team, dass ich gehe, und schalte den Computer selbst aus.“ Der Freund erinnert nur und schaut zu. Mit der Zeit könnte Toni den Wecker selbst stellen und den Freund seltener brauchen. Die Fähigkeit heißt: sich selbst Grenzen setzen und rechtzeitig aufhören. Im Alltag hilft sie Toni, pünktlich zu sein und Verabredungen einzuhalten. Das trägt zur Zufriedenheit bei, weil Toni wieder in der Gartengruppe mitplant und sich dazugehörig fühlt. Der Abhängigkeit beugt sie vor, weil Toni dann nicht mehr nur im Spiel Anerkennung bekommt und das Aufhören selbst steuern kann.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast bestanden: **12 von 12 Punkten**, und „Vor dem Gartentor“ ist gespeichert.\n\n**Bewertung**\n- **A1 (3/3):** Deine Prüffrage zielt auf den Kontrollverlust: „Gelingt es mir oft nicht, aufzuhören, obwohl ich es mir vorgenommen habe?“ Du hast sie an Tonis Verlauf belegt. Du hast auch gesehen, dass die kürzere Spielzeit am selteneren Computerzugang liegt und nichts über bessere Kontrolle sagt. Das entspricht der Musterlösung.\n- **A2 (3/3):** Du hast beide Einträge verglichen und die Anerkennung im Team als mögliche Belohnung erkannt. Dein Kreislauf reicht vom Ausschluss über das Lob bis zum verpassten Treffen und zu noch mehr Ausschluss. Du hast auch erklärt, warum es eine Vermutung bleibt: Das Gefühl steht nicht im Tagebuch, und es gibt andere Gründe, etwa die Runde noch zu Ende bringen zu wollen.\n- **A3 (3/3):** Dein Plan ist in Ich-Form, übertragbar und hat einen machbaren ersten Schritt: dreimal ausatmen und nur den ersten Satz sagen. Als Zeichen für das Gelingen hast du genannt, dass Toni den Satz wirklich sagt. Dazu kam der Hinweis, dass ein einzelnes Mal nicht reicht.\n- **B (3/3):** Du hast anerkannt, dass die Hilfe Toni pünktlich zum Treffen bringt. Du hast auch erkannt, dass das Ausschalten durch den Freund noch kein Üben ist. Dein Gegenvorschlag lässt Toni den Spielstand speichern, dem Team Bescheid sagen und den Computer selbst ausschalten. Du hast erklärt, wie das im Alltag hilft, zur Zufriedenheit beiträgt und einer Abhängigkeit vorbeugt.\n\nDie Musterlösung setzt ähnlich an. Sie betont zusätzlich, dass Warnzeichen noch keine sichere Diagnose sind. Das hast du mit deinem Hinweis auf Vertrauensperson und Beratungsstelle abgedeckt.\n\nAls Nächstes steht „Lebensräume typisieren“ an. Dabei geht es darum, Lebensräume wie Wald oder Teich einzuordnen und ihre Teilbereiche zu unterscheiden. Passt es dir, damit weiterzumachen, oder möchtest du vorher noch etwas zur Prüfung besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "d90302cb-d80e-51bd-b64f-c3d736318659",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d90302cb-d80e-51bd-b64f-c3d736318659",
+      "expectedStateVersion": 43,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d90302cb-d80e-51bd-b64f-c3d736318659",
+      "savedMastery": 1,
+      "stateVersion": 44,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ebf5730d-4e40-5d16-ae93-05106bcd2f70",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ebf5730d-4e40-5d16-ae93-05106bcd2f70",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 17.2,
+    "learner": 14.7
+   }
+  }
+ ]
+}

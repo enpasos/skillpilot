@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 1,
+  "validationContract": "goal-description-dual-round-v1",
+  "automaticAcceptance": false,
+  "bundleFingerprint": "sha256:d381c0a106b3b793f950213dff67c357975dab5581948408472d1e5983affc20",
+  "reviewInputFingerprint": "sha256:53e52247d31f693d5cae05bd2910ff636a9daa253ac76174d55d3052f983a4c8",
+  "goalCount": 3,
+  "rounds": {
+    "first": {
+      "campaignId": "biologie-kurs-20261225-v28-a",
+      "roundId": "biologie-kurs-20261225-v28-first-pass-a",
+      "independenceGroupId": "biologie-kurs-20261225-v28-independent-a",
+      "runIds": [
+        "biologie-kurs-20261225-v28-first-pass-a.batch-001-claude"
+      ],
+      "providers": [
+        "Anthropic Claude"
+      ],
+      "modelIdentities": [
+        "Anthropic Claude::Claude Sonnet 5.6 (claude-sonnet-5-6)::(unspecified-version)"
+      ]
+    },
+    "second": {
+      "campaignId": "biologie-kurs-20261225-v28-b",
+      "roundId": "biologie-kurs-20261225-v28-first-pass-b",
+      "independenceGroupId": "biologie-kurs-20261225-v28-independent-b",
+      "runIds": [
+        "biologie-kurs-20261225-v28-first-pass-b.batch-001-codex"
+      ],
+      "providers": [
+        "OpenAI Codex"
+      ],
+      "modelIdentities": [
+        "OpenAI Codex::GPT-6.3 Astra (gpt-6.3-astra)::(unspecified-version)"
+      ]
+    }
+  },
+  "diversity": {
+    "policy": "report_only",
+    "sharedProviders": [],
+    "sharedModelIdentities": [],
+    "distinctProviderOrModel": true,
+    "policySatisfied": true
+  },
+  "counts": {
+    "exactAgreement": 0,
+    "disagreement": 3,
+    "unavailable": 0,
+    "requiresSynthesis": 3
+  },
+  "goals": [
+    {
+      "goalId": "5f39afac-897c-5ed3-95b5-89ccf66b2532",
+      "firstRecordId": "biologie-kurs-20261225-v28-first-pass-a.batch-001-claude-5f39afac-897c-5ed3-95b5-89ccf66b2532",
+      "secondRecordId": "biologie-kurs-20261225-v28-first-pass-b.batch-001-codex-5f39afac-897c-5ed3-95b5-89ccf66b2532",
+      "firstRunId": "biologie-kurs-20261225-v28-first-pass-a.batch-001-claude",
+      "secondRunId": "biologie-kurs-20261225-v28-first-pass-b.batch-001-codex",
+      "firstDecision": "keep",
+      "secondDecision": "keep",
+      "agreement": "disagreement",
+      "disagreementFields": [
+        "understandingEvidence",
+        "rationale"
+      ],
+      "requiresSynthesis": true,
+      "automaticAcceptance": false
+    },
+    {
+      "goalId": "3718c6fe-0b58-5ff7-996c-25ca45b609d2",
+      "firstRecordId": "biologie-kurs-20261225-v28-first-pass-a.batch-001-claude-3718c6fe-0b58-5ff7-996c-25ca45b609d2",
+      "secondRecordId": "biologie-kurs-20261225-v28-first-pass-b.batch-001-codex-3718c6fe-0b58-5ff7-996c-25ca45b609d2",
+      "firstRunId": "biologie-kurs-20261225-v28-first-pass-a.batch-001-claude",
+      "secondRunId": "biologie-kurs-20261225-v28-first-pass-b.batch-001-codex",
+      "firstDecision": "keep",
+      "secondDecision": "keep",
+      "agreement": "disagreement",
+      "disagreementFields": [
+        "understandingEvidence",
+        "rationale"
+      ],
+      "requiresSynthesis": true,
+      "automaticAcceptance": false
+    },
+    {
+      "goalId": "16499073-567c-56b7-8667-f572165ffcb1",
+      "firstRecordId": "biologie-kurs-20261225-v28-first-pass-a.batch-001-claude-16499073-567c-56b7-8667-f572165ffcb1",
+      "secondRecordId": "biologie-kurs-20261225-v28-first-pass-b.batch-001-codex-16499073-567c-56b7-8667-f572165ffcb1",
+      "firstRunId": "biologie-kurs-20261225-v28-first-pass-a.batch-001-claude",
+      "secondRunId": "biologie-kurs-20261225-v28-first-pass-b.batch-001-codex",
+      "firstDecision": "keep",
+      "secondDecision": "revise",
+      "agreement": "disagreement",
+      "disagreementFields": [
+        "decision",
+        "proposedDescriptionDe",
+        "proposedDescriptionEn",
+        "understandingEvidence",
+        "rationale"
+      ],
+      "requiresSynthesis": true,
+      "automaticAcceptance": false
+    }
+  ]
+}

@@ -59,7 +59,7 @@ const allowedLeitideen = new Set([
   'WW_GESELLSCHAFT',
   'WW_NACHHALTIGKEIT',
 ])
-const kompetenzPattern = /^(PK[0-9]+(_[A-ZÄÖÜ]+)?|P[1-5](\.[0-9]+)?|K(1[0-4]|[1-9])(\.[0-9]+)?|E(1[0-7]|[1-9])(\.[0-9]+)?|B(1[0-2]|[1-9])(\.[0-9]+)?)$/
+const kompetenzPattern = /^(PK[0-9]+(_[A-ZÄÖÜ]+)?|P[1-5](\.[0-9]+)?|K(1[0-4]|[1-9])(\.[0-9]+)?|E(1[0-7]|[1-9])(\.[0-9]+)?|S[1-8](\.[0-9]+)?|B(1[0-2]|[1-9])(\.[0-9]+)?)$/
 
 const CANONICAL_GYM_MATH_LANDSCAPE_ID = '68a8ac50-f5f5-4e24-8aa9-5e408ca01ced'
 const RULE_REQUIRES_ANCESTOR = 'GVR-001'
