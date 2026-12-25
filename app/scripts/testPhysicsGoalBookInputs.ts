@@ -7025,6 +7025,22 @@ assert(landsNamingGraphicalWeight?.length === 5)
 const widenedExclusions = 3 * activeDurationPolicy.decisions
   .filter(row => row.jurisdiction && !landsNamingGraphicalWeight.includes(row.jurisdiction)).length
 assert.equal(widenedExclusions, 36)
+// The older tasks of the introductory phase left the national GK and LK, and the Länder keep them. A lower stage
+// that holds one now takes it from the full exposure. The others no longer have to leave it out.
+const withdrawnInCourses = [['GK', 'LK'], ['LK', 'GK']].flatMap(([course, other]) => [...withdrawnNationalTasks].filter(id => {
+  const task = goalById.get(id)
+  return task && (task.tags?.includes(course) || !task.tags?.includes(other))
+}))
+const withdrawnOccurrences = { held: 0, leftOut: 0 }
+for (const path of lowerAuthorities) {
+  const view = normalizeCompositionView(readJson(path))
+  const { targetGoalIds } = collectCompositionProjectionRoleGoalIds(view.rootNodes, physicsAndMathGoalById)
+  for (const id of withdrawnInCourses) {
+    const lands = physicsApplicabilityReport.goals.find(row => row.goalId === id)!.compiledApplicability.jurisdiction
+    if (lands?.includes(view.scope.jurisdiction!)) withdrawnOccurrences[targetGoalIds.has(id) ? 'held' : 'leftOut'] += 1
+  }
+}
+assert.deepEqual(withdrawnOccurrences, { held: 92, leftOut: 760 })
 // Sek I has no upper-course choice. The three national views now expose
 // the whole lower stage of each Land. Bind the measured changes separately
 // from the earlier editions and keep every other metric exactly as before.
@@ -7041,9 +7057,10 @@ function withPhysicsCourse(rule: BellMvRouteRule, control?: 'noMv' | 'interferen
   const extraExclusions = control === 'noMv' ? 3 : control === 'both' ? 16 : 0
   return { status: tagControl ? 'fail' : rule.status, metrics: { ...metrics,
     [excluded]: metrics[excluded] - 1266 - extraExclusions + additionalExclusions + nationalGoalExclusions + widenedExclusions
-      - lowerAuthorities.length * movedToAdvancedBlocks.length - (control === 'noMv' ? 0 : extensionExclusions),
+      - lowerAuthorities.length * movedToAdvancedBlocks.length - (control === 'noMv' ? 0 : extensionExclusions)
+      - withdrawnOccurrences.leftOut,
     [selected]: metrics[selected] + 945 + widenedExclusions,
-    [imported]: metrics[imported] + 53,
+    [imported]: metrics[imported] + 53 + withdrawnOccurrences.held,
     [preparations]: metrics[preparations] + 26,
     nationalProjectionScopesWithInvalidExposureFamily: tagControl ? 2 : 0,
     visibleSelectedAtomicGoalOccurrences: metrics.visibleSelectedAtomicGoalOccurrences + SHARED_SEKI_ALL,
