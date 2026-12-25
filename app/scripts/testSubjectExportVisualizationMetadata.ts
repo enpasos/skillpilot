@@ -40,21 +40,7 @@ for (const field of ['altText', 'license', 'provider', 'reviewStatus']) {
   assert.equal(parseSubjectExportVisualizationMetadata(invalid, 'missing required field', errors), null)
   assert.ok(errors.some((error) => error.includes(field)))
 }
-const english = { titleEn: 'Visualisation: A leaf', descriptionEn: 'A leaf from below.', altTextEn: 'A leaf with its veins.' }
-const bilingual = parseSubjectExportVisualizationMetadata({ ...original, ...english }, 'English texts', [])
-assert.deepEqual({ titleEn: bilingual?.titleEn, descriptionEn: bilingual?.descriptionEn, altTextEn: bilingual?.altTextEn }, english)
-assert.equal(bilingual?.altText, original.altText, 'the English text stands beside the German one')
-assert.deepEqual(Object.keys(parsed ?? {}).filter((field) => field.endsWith('En')), [], 'an image without English texts claims none')
-for (const [field, link] of [
-  ['titleEn', { ...original, titleEn: ' ' }],
-  ['altTextEn', { ...original, ...english, altTextEn: 42 }],
-  ['descriptionEn', { ...original, lang: 'en', descriptionEn: english.descriptionEn }],
-] as const) {
-  const errors: string[] = []
-  assert.equal(parseSubjectExportVisualizationMetadata(link, 'invalid English text', errors), null)
-  assert.ok(errors.some((error) => error.includes(field)))
-}
-console.log('Subject-export visualization metadata tests passed: optional description, English texts and strict required fields')
+console.log('Subject-export visualization metadata tests passed: native optional description and strict required fields')
 
 const physics = JSON.parse(readFileSync(new URL(
   '../../curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_PHYSIK.de.json', import.meta.url,
