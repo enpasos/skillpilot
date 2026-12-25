@@ -63,8 +63,8 @@ class ProvisionedCurriculumPackageConformanceTest {
                 throw new AssertionError("real package deck is not readable JSON", error);
             }
         }).sum();
-        // Path B adds three probability cards in each language.
-        assertThat(cardCount).isEqualTo(152);
+        // Path B adds three probability cards in each language, grades 5 to 10 add 179.
+        assertThat(cardCount).isEqualTo(510);
         assertThat(snapshot.resourcesById().values())
                 .filteredOn(resource -> resource.delivery().equals("embedded"))
                 .hasSize(879);
@@ -74,23 +74,23 @@ class ProvisionedCurriculumPackageConformanceTest {
                         .map(CurriculumRuntimeSnapshot.ResourceDescriptor::artifact)
                         .mapToLong(CurriculumRuntimeSnapshot.Artifact::bytes)
                         .sum())
-                .isEqualTo(1_285_318_253L);
+                .isEqualTo(1_078_098_935L);
         assertThat(snapshot.resourcesById().values().stream()
                         .filter(resource -> resource.delivery().equals("embedded"))
                         .filter(resource -> resource.mediaType().equals("image/jpeg"))
                         .count())
-                .isEqualTo(539);
+                .isEqualTo(509);
         assertThat(snapshot.resourcesById().values().stream()
                         .filter(resource -> resource.delivery().equals("embedded"))
                         .filter(resource -> resource.mediaType().equals("image/png"))
                         .count())
-                .isEqualTo(316);
+                .isEqualTo(346);
         assertThat(snapshot.resourcesById().values().stream()
                         .filter(resource -> resource.delivery().equals("embedded"))
                         .filter(resource -> resource.mediaType().equals("image/svg+xml"))
                         .count())
                 .isEqualTo(24);
-        assertThat(snapshot.artifactsByKey()).hasSize(1280);
+        assertThat(snapshot.artifactsByKey()).hasSize(1391);
         assertThat(snapshot.artifactsByRole().get("mapping"))
                 .singleElement()
                 .satisfies(artifact -> {
@@ -100,7 +100,7 @@ class ProvisionedCurriculumPackageConformanceTest {
         assertThat(snapshot.artifactsByRole().get("quality-evidence"))
                 .singleElement()
                 .satisfies(artifact -> assertThat(artifact.runtimeRequired()).isFalse());
-        assertThat(snapshot.definitionCount()).isEqualTo(3058);
+        assertThat(snapshot.definitionCount()).isEqualTo(3523);
 
         PackageCompositionViewState compositionViews = PackageCompositionViewState.load(snapshot, mapper);
         assertThat(compositionViews.generationSha256()).isEqualTo(snapshot.generationSha256());
@@ -134,7 +134,7 @@ class ProvisionedCurriculumPackageConformanceTest {
                 mapper);
         assertThat(domainState.generationSha256()).isEqualTo(snapshot.generationSha256());
         assertThat(domainState.landscapes()).hasSize(1);
-        assertThat(domainState.landscapeIdByGoalId()).hasSize(1466);
+        assertThat(domainState.landscapeIdByGoalId()).hasSize(1577);
         // Reading coordinates precedes arithmetic. Interpreting a translation is a separate goal.
         String coordinates = "b2fab23f-4b80-5f94-97a8-4e821a1bb642";
         String arithmetic = "22b66c1e-50b1-505f-a388-c39131a4e1c3";

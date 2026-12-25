@@ -57,7 +57,8 @@ test('closing tasks of the lower-stage course end its routes and bind a Land vie
     assert(tasks.length > 20, `${profileId} reads its closing tasks from the course`)
     assert(tasks.every(id => lower.terminalAutonomyGoalIds!.includes(id)))
     const upper = routeProfiles.find(item => item.profileId === profileId.replace('sek1', 'sek2'))!
-    assert(!upper.courseTaskGoalIds && !tasks.some(id => upper.terminalAutonomyGoalIds?.includes(id)))
+    // Some Länder teach goals of the lower-stage course in the upper stage, so a task may end routes there as well.
+    assert(!upper.courseTaskGoalIds, 'Only the lower stage reads its duty from the course')
     assert(viewOwesCourseTask(tasks[0], lower, undefined, new Set()), 'A view without a Land owes every task')
     assert(!viewOwesCourseTask(tasks[0], lower, 'DE-HE', new Set()))
     assert(viewOwesCourseTask(tasks[0], lower, 'DE-HE', new Set([tasks[0]])), 'A placed task keeps its complete check')
@@ -65,7 +66,7 @@ test('closing tasks of the lower-stage course end its routes and bind a Land vie
   }
   // The task examines a goal of this stage and one whose own tags file it elsewhere.
   const landscape = { landscapeId: 'L', goals: [goal('a'), goal('g', ['a']), goal('h', ['a']), goal('e', ['g', 'h'])] } as SkillLandscape
-  landscape.goals[3].examData = { coveredGoalIds: ['g', 'h'] } as LearningGoal['examData']
+  Object.assign(landscape.goals[3], { type: 'atomic', examData: { coveredGoalIds: ['g', 'h'], reviewStatus: 'released' } })
   const scope = { ...profile, terminalAutonomyClusterIds: [], terminalAutonomyGoalIds: ['e'] }
   assert.deepEqual(evaluateDirectAtomicRouteCoverage(landscape, scope).terminalGoalIds, [])
   assert.deepEqual(evaluateDirectAtomicRouteCoverage(landscape,
