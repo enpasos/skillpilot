@@ -210,6 +210,7 @@ class LearnerServiceCanonicalProjectionTest {
     private static final String CANONICAL_BIOLOGY_Q3_METABOLISM_CLUSTER_ID = "c7f2fc89-543d-5ad1-9875-d6fcedf0d1fb";
     private static final String CANONICAL_BIOLOGY_PHOTOSYNTHESIS_MODEL_ID = "32f47903-0788-5c27-ac88-7464f481f2f7";
     private static final String CANONICAL_BIOLOGY_CELL_RESPIRATION_ID = "135447a0-5d55-564a-afc3-3e3fbed77819";
+    private static final String CANONICAL_BIOLOGY_RESPIRATION_STEPS_ID = "160b3f07-7eca-5583-b83f-2f925d3af208";
     private static final String CANONICAL_BIOLOGY_ENZYME_CATALYSIS_ID = "0dbe758c-73c8-530b-bbbd-fb55540f942f";
 
     private static ObjectMapper objectMapper;
@@ -894,11 +895,12 @@ class LearnerServiceCanonicalProjectionTest {
 
         assertThat(frontier)
                 .extracting(FrontierGoal::id)
-                .contains(CANONICAL_BIOLOGY_PHOTOSYNTHESIS_MODEL_ID)
+                // Cell respiration builds on its own lower-stage goal, not on the photosynthesis model.
+                .contains(CANONICAL_BIOLOGY_PHOTOSYNTHESIS_MODEL_ID, CANONICAL_BIOLOGY_CELL_RESPIRATION_ID)
                 .doesNotContain(
                         CANONICAL_BIOLOGY_SEK1_WORD_EQUATION_ID,
                         CANONICAL_BIOLOGY_SEK1_IMPORTANCE_ID,
-                        CANONICAL_BIOLOGY_CELL_RESPIRATION_ID,
+                        CANONICAL_BIOLOGY_RESPIRATION_STEPS_ID,
                         LEGACY_SEK1_BIOLOGY_IMPORTANCE_ID);
     }
 
