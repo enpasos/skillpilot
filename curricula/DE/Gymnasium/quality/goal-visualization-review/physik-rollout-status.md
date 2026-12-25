@@ -8,7 +8,7 @@
 > Source of truth: `curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_PHYSIK.de.json`
 > Source of truth: `curricula/DE/Gymnasium/quality/goal-visualization-review`
 
-Generated: 2026-12-25T02:57:57.095Z
+Generated: 2026-12-25T11:30:06.324Z
 
 Scope: canonical `DE Gymnasium Physik`, atomic goal visualizations.
 
@@ -37,8 +37,8 @@ Scope: canonical `DE Gymnasium Physik`, atomic goal visualizations.
 
 | Status | Count |
 | --- | --- |
-| `accepted` | 78 |
-| `pilot` | 432 |
+| `accepted` | 73 |
+| `pilot` | 437 |
 
 ## Ledger Decisions
 
@@ -145,11 +145,11 @@ Keine Eintraege.
 | `14fc5a25-0c9b-510f-8bdc-b3ec14704d07` | Den Widerstand aus einem Messwertpaar bestimmen | `pilot` | - |
 | `f76f047b-afb1-579e-8701-4a58a498ca65` | Die Ablenkung eines Elektronenstrahls im Querfeld berechnen | `pilot` | - |
 | `b1cd5ae5-035f-5ce6-8b85-1ac9755b3b8c` | Die Flussdichte in einer langen Spule untersuchen | `pilot` | - |
-| `68034218-8f3e-5f7f-ae4e-ed057dd4e44e` | Die Funktion eines thermischen Kernreaktors erklären | `accepted` | - |
+| `68034218-8f3e-5f7f-ae4e-ed057dd4e44e` | Die Funktion eines thermischen Kernreaktors erklären | `pilot` | - |
 | `6d9cfc4f-2464-5ca6-9e50-361fa4cf658e` | Die Ladung aus einer Stromkurve schätzen | `pilot` | - |
 | `e5843313-d5b4-590c-95c0-e770c7d8ad67` | Die Periodendauer eines Federpendels bestimmen | `pilot` | - |
 | `9f265f49-1342-5ba7-9c5d-54e97fdb2f19` | Dotierung mit einem einfachen Ladungsträgermodell erklären | `accepted` | - |
-| `dc55adac-91a5-5cc3-ab47-be008480616f` | Durchlass- und Sperrverhalten einer Diode an einer Kennlinie erklären | `accepted` | - |
+| `dc55adac-91a5-5cc3-ab47-be008480616f` | Durchlass- und Sperrverhalten einer Diode an einer Kennlinie erklären | `pilot` | - |
 | `bf8517a9-142b-5789-826a-767f3b277998` | Durchschnitts- und Momentangeschwindigkeit unterscheiden | `pilot` | `deferred_provider_limitation` |
 | `677a192d-8bbe-57fc-bb7a-1c1ed5fba32b` | Einen angeleiteten Versuch zur mittleren Beschleunigung planen und auswerten | `pilot` | - |
 | `922f32ba-f214-5a82-be5c-1111aca51d4a` | Einen Audio-Licht-Übertragungsversuch funktional umsetzen | `accepted` | - |

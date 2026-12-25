@@ -8,7 +8,7 @@
 > Source of truth: `curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_MATHEMATIK.de.json`
 > Source of truth: `curricula/DE/Gymnasium/quality/goal-visualization-review`
 
-Generated: 2026-12-25T02:57:52.795Z
+Generated: 2026-12-25T11:30:02.844Z
 
 Scope: canonical `DE Gymnasium Mathematik`, atomic goal visualizations.
 
@@ -193,7 +193,7 @@ Weitere 27 Eintraege stehen in der JSON-Begleitdatei.
 | `570d5931-f126-5bb4-8b7f-db236d6b727f` | Eine Kreistangente im Berührpunkt konstruieren | `deferred_provider_limitation` | `sha256:48971c7fddbb8ab7fdf890a2a65f0063ad7ea617df5341823ae5c23f84031778` |
 | `976def9e-c81c-5875-9d87-a1024318ce48` | Eine Raumgerade an einem Punkt spiegeln (LK) | - | `sha256:a88da81e42825ebffe3a81e5cbc811116e820bce467b320d65d53f99e4aaf2a9` |
 | `e712d450-9fd7-5f99-8148-4ae27f4f777e` | Einen unbekannten Anteil aus einer Stichprobe schätzen | - | `sha256:405a1b3bb1769e8e37cfa93fd3066e50739db6a9d177ab8491fb1a83b05b126b` |
-| `ce2eb0a8-8f4e-5a94-b81d-8d7502dccf9c` | Empirische und theoretische Wahrscheinlichkeit unterscheiden | `deferred_provider_limitation` | `sha256:4fbd8328581da6ab5f79903b9d874bcf0c5d2f765c4582897e222c4b4240332e` |
+| `ce2eb0a8-8f4e-5a94-b81d-8d7502dccf9c` | Empirische und theoretische Wahrscheinlichkeit unterscheiden | `deferred_provider_limitation` | `sha256:08580d32fe8336a28369b1e555010d7c3bedcc15e36b330e96c505778b34e0cd` |
 | `a1c79897-6ded-57f8-bee1-2d365a5083c9` | Extremwert, Wertemenge und Monotonie quadratischer Funktionen aus dem Graphen bestimmen | - | `sha256:b47ac1ee383f4d801093bc7f5864e5bdfed23afdd0ac96561fca05e19ccc29f1` |
 | `53d52b0c-1fd7-4a36-bc14-ba41e7dc6d5d` | Fixgeraden affiner Abbildungen untersuchen (LK, A1) | - | `sha256:cf5253f1819d27b671c6d780fc3e22b46ff24b127508603bb069771aa890863c` |
 | `1a63bf83-1dd5-4eb2-bd8e-f9cfa02f4c42` | Fixpunktmengen affiner Abbildungen bestimmen (LK, A1) | - | `sha256:e8432615942c82fd684f6e33994eeaa20e7e278d40a8483c4e41cd4979cae88e` |
