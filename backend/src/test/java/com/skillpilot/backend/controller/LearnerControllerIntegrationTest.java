@@ -2212,6 +2212,8 @@ public class LearnerControllerIntegrationTest {
         attachReviewedPreparations(scopes, "/course-order-reviewed-preparations.json", 20, 56, 131);
         attachReviewedPreparations(scopes, "/path-b-reviewed-preparations.json", 8, 6, 20);
         attachReviewedPreparations(scopes, "/q2-q3-reviewed-preparations.json", 9, 4, 18);
+        attachReviewedPreparations(scopes, "/grades-5-10-mathematics-reviewed-preparations.json", 7, 22, 35);
+        attachReviewedPreparations(scopes, "/grades-5-10-physics-reviewed-preparations.json", 32, 20, 350);
         return scopes;
     }
 
@@ -2396,8 +2398,15 @@ public class LearnerControllerIntegrationTest {
                     var row = (com.fasterxml.jackson.databind.node.ObjectNode) scopes.required(key);
                     assertThat(row.has("currentLearningAtomicGoalIds") || row.has("currentLearningAtomicGoalIdsSha256"))
                             .as(key + " has a reviewed closure").isTrue();
+                    // A later review can bring a released preparation back, or release one an earlier review added.
+                    var opposite = row.withArray(("added".equals(direction) ? "released" : "added") + "Preparations");
+                    var reversed = new LinkedHashSet<>(jsonTextValues(opposite));
+                    reversed.retainAll(ids);
+                    for (int at = opposite.size() - 1; at >= 0; at--) {
+                        if (reversed.contains(opposite.get(at).asText())) opposite.remove(at);
+                    }
                     var preparations = row.withArray(direction + "Preparations");
-                    ids.forEach(preparations::add);
+                    ids.stream().filter(id -> !reversed.contains(id)).forEach(preparations::add);
                     reviewedScopes.add(key);
                     assignments += ids.size();
                 }
@@ -2516,6 +2525,7 @@ public class LearnerControllerIntegrationTest {
             additions.add("14fc5a25-0c9b-510f-8bdc-b3ec14704d07"); // simultaneous voltage and current
             additions.add("af4ed192-0202-509a-8e01-8c23844aa54c"); // component selection
             additions.add("616e5896-9ad0-53a4-96ca-4c941aebe431"); // resistance cards
+            additions.add("d01eab0c-35d5-5b3f-b683-4e591dc19b00"); // basic knowledge cards of grades 7 to 10
         }
         List<String> seeds = new ArrayList<>(jsonTextValues(fixture.path("currentSeedAtomicGoalIds")));
         if (!removals.isEmpty()) assertThat(seeds).as(key).containsAll(removals);
@@ -2848,17 +2858,17 @@ public class LearnerControllerIntegrationTest {
                 { "Chemie", CANONICAL_CHEMISTRY_ID, "DE-SN", "67", "67" },
                 { "Chemie", CANONICAL_CHEMISTRY_ID, "DE-ST", "65", "65" },
                 { "Chemie", CANONICAL_CHEMISTRY_ID, "DE-TH", "67", "67" },
-                { "Physik", CANONICAL_PHYSICS_ID, "DE-BW", "172", "172" },
-                { "Physik", CANONICAL_PHYSICS_ID, "DE-BY", "175", "175" },
-                { "Physik", CANONICAL_PHYSICS_ID, "DE-HB", "131", "131" },
-                { "Physik", CANONICAL_PHYSICS_ID, "DE-HE", "135", "135" },
+                { "Physik", CANONICAL_PHYSICS_ID, "DE-BW", "173", "173" },
+                { "Physik", CANONICAL_PHYSICS_ID, "DE-BY", "176", "176" },
+                { "Physik", CANONICAL_PHYSICS_ID, "DE-HB", "132", "132" },
+                { "Physik", CANONICAL_PHYSICS_ID, "DE-HE", "136", "136" },
                 // New LAWS source-link activation is deferred; source corrections remain.
-                { "Physik", CANONICAL_PHYSICS_ID, "DE-HH", "133", "133" },
-                { "Physik", CANONICAL_PHYSICS_ID, "DE-MV", "133", "133" },
-                { "Physik", CANONICAL_PHYSICS_ID, "DE-SL", "163", "163" },
-                { "Physik", CANONICAL_PHYSICS_ID, "DE-SN", "171", "171" },
-                { "Physik", CANONICAL_PHYSICS_ID, "DE-ST", "153", "153" },
-                { "Physik", CANONICAL_PHYSICS_ID, "DE-TH", "145", "145" }
+                { "Physik", CANONICAL_PHYSICS_ID, "DE-HH", "134", "134" },
+                { "Physik", CANONICAL_PHYSICS_ID, "DE-MV", "134", "134" },
+                { "Physik", CANONICAL_PHYSICS_ID, "DE-SL", "164", "164" },
+                { "Physik", CANONICAL_PHYSICS_ID, "DE-SN", "172", "172" },
+                { "Physik", CANONICAL_PHYSICS_ID, "DE-ST", "154", "154" },
+                { "Physik", CANONICAL_PHYSICS_ID, "DE-TH", "146", "146" }
         };
         Set<String> formerBroadBavarianPhysicsSeeds = Set.of(
                 "00e2ddfe-18c1-57a4-86ad-ee467a1a3d61", "1ab5f599-0927-579d-94cc-feecdf3b5603",

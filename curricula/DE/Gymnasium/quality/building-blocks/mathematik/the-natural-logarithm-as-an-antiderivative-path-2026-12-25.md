@@ -1,0 +1,24 @@
+Verdict: confirmed
+Edition: sha256:0d8b70c00888bbc0132d30a0424c7e376997d187e210c2adff5ba9aa71cebcef
+
+Path:
+- Natural logarithm: $\ln'=1/x$ by reflecting the tangent of $e^x$, ratio law for areas, reverse examples; example and exercise ($u=12$) correct.
+
+Closing task:
+- A: the only goal; transfer: check a proposed area function with a constant term and justify the derivative.
+- B: same goal; transfer: strip width as difference of two edges, $26\ln2$ m².
+- C: same goal; transfer: general impossibility proof for equal sections.
+- D: same goal; transfer: recover both ends of a gap from area and length, $14$ and $36$.
+
+Must fix: none.
+Should improve: none.
+
+Edition change of 23 December 2026: an independent reader (Claude Sonnet 5.6) who had no part in the block compared the former edition sha256:c2548fe0f671f7420bb07c074217ed967d5c870bc0c65587732b36f8a94d0599 with this one. Lesson 1 (DE, EN) now states that the area under a graph above the axis is the difference of antiderivative values, replacing the lost Hauptsatz; integral, e^x-derivative and area goals left the prior knowledge. I read lesson, exercise, closing task and solutions against the remaining 64 goals (e^x'=e^x and ln as inverse are still there) and recomputed u=12, b=7e^2, a=17 and b=68, task B 26 ln 2, task D (63/8)/(49/16)=18/7 with gap 14 to 36.
+
+Edition change of 23 December 2026: an independent reader (Claude Sonnet 5.6) who had no part in the block compared the former edition sha256:486f82591f5cfd2179b869df3eeb762cb4f2e0f92016c23c611908abb9ac498c with this one. Against the recorded edition only the area sentence of lesson 1 changed (it now introduces the integral notation), while the prior knowledge shrank from 90 to 64 goals, including the fundamental theorem and the integral as area. Checked that lesson 1 itself states area = difference of antiderivative values for a graph above the axis, which carries closing A (11 ln x − 11 ln 11), B (width 7+26/x, excess 26 ln 2) and D (29 ln(18/7), a=14, b=36), and that no closing part uses the integral sign; German and English agree.
+
+Prior knowledge of 2026-12-25: at that check the block was unchanged. Goals before it in the course were reworded, or gained or lost prerequisites. An independent reader (Claude Sonnet 5.6) who had no part in the block or the changes checked whether the path still holds. ln(b/a) as area under 1/x uses logarithm and power goals that remain or are added; W2, W1, W6 are unused.
+
+Last reading of 25 December 2026, edition sha256:40d426c1676f3f57fcd3be88d203a92b7455d737f5d9201f4df4f1ffae9d07fe: an independent reader (Claude Opus 5.6) who had no part in the block read it completely in German and English, with its pictures and the closing task. I read the lesson, the exercise, the closing task, the solution, the rubric and both cards in German and English and recomputed them: ln 20 − ln 10 = ln 2 ≈ 0.69, the end point 7e² ≈ 51.7 for the area 6, the limits 17 and 68 from the ratio 4 and the length 51, and the cut u=12 to the left of the midpoint 15. In the closing task A needs the reflected tangent and S(11)=0, B leaves the width 7+26/x and the excess 26 ln 2 ≈ 18.02 square metres, C is impossible because 1+d/u > 1+d/v, and D gives the ratio (63/8)/(49/16)=18/7 and the gap from 14 to 36. Four cores without details give exactly the pass mark 10 and each omission gives 9 of 12, and everything the task needs stands in the lesson or in the 78 prior goals, which include the derivative of e^x, the inverse function and its mirrored graph. Only the English text of the picture 3bf1ce9e was added and it agrees with the German one, so the three records hold apart from the dated sentence that calls the block unchanged. The open point is older than the change: the detail of closing task C scores the direction of the difference in area, which the task does not ask for.
+
+Edition sha256:0d8b70c00888bbc0132d30a0424c7e376997d187e210c2adff5ba9aa71cebcef: an editor decided about the findings of that reading (1 to be fixed, 1 suggestions) and of an earlier cross-check of the closing tasks, and corrected the texts. Another independent reader (Claude Opus 5.6) checked every changed passage. I compared the new description with the picture, where the green region under 1/x from 1 to e has area exactly 1, and the reflected points (p|e^p) and (e^p|p) in both languages. I solved all parts: S'(x) = 11/x with S(11) = 0, the excess area 26 ln 2, the comparison 1 + d/u > 1 + d/v for every d > 0, and the gap from 14 to 36 from the ratio 18/7 and the length 22. Part C now asks which stretch has the greater area, which the detail already scored, and its conditional wording gives nothing away because the core needs the proof for every length. The records hold because C is still a general proof of impossibility and leaving out any part still gives 9 of 12 points.

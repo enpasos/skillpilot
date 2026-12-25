@@ -1,0 +1,13 @@
+Verdict: confirmed
+Edition: sha256:7ba722d99a2e103a5e145b94d30b97ab747162aa1dc1f135c548206751aa7ae7
+Remaining must fix: none.
+Omission scripts:
+- screw-length-gauge-a: 9 of 12, pass mark 10, fails.
+- screw-length-gauge-b: 9 of 12, pass mark 10, fails.
+- screw-length-gauge-c: 9 of 12, pass mark 10, fails.
+- screw-length-gauge-d: 9 of 12, pass mark 10, fails.
+Fair pass: a solution with all four cores and no detail reaches 10 of 12, and other correct routes count.
+
+Last reading of 25 December 2026, edition sha256:65a564ac4a514c8c041868603a5dc4053b55368a162cbec201483172ce6da5bb: an independent reader (Claude Opus 5.6) who had no part in the block read it completely in German and English, with its pictures and the closing task. I solved the closing task first and agree with every value: A mean 37.03 and sigma 0.08 from 0.0073 - 0.0009 = 0.0064, B 0.1056 + 0.0401 = 0.1457 below 0.15, C a limit between 0.0614 and 0.0617, so 0.061 with 3.84 % works and 0.062 with 4.09 % does not, D 4.06 % and 9.88 % against 4.01 % with 68.1 % in both middle bands. The lesson (46.02, 0.10, z = 2.05, 2.02 % against 6 %, 67.8 %), the exercise (sigma 4, 6.68 % against 10.55 %) and all 32 table rows are right, and the lesson derives the variance formula for A and has a model for the missing guarantee in B, the next larger setting in C and the comparison beyond the limit in D. Only the English text of the picture is new. The twelve bars I read off add up to 1, the four from 17 to 19 g to 69 %, with mean 18.0 g and standard deviation 1.0 g, as both texts say. Each question is scored once and a missing core leaves 9 of 12, so acceptance and level hold, and in the path record only the remark on where the spread is taught is inexact.
+
+Edition sha256:7ba722d99a2e103a5e145b94d30b97ab747162aa1dc1f135c548206751aa7ae7: an editor decided about the findings of that reading (0 to be fixed, 5 suggestions) and of an earlier cross-check of the closing tasks, and corrected the texts. Another independent reader (Claude Opus 5.6) checked every changed passage. I solved all four parts, with most care for C, where a right tail of at most 0.04 needs a z between 1.75 and 1.76, so 0.061 millimetres passes with 0.0384 and 0.062 fails with 0.0409. The new detail of C accepts the reject fraction as well as the comparison with the limit of about 0.0617, and both answer the request to check the next larger setting. The bars of the picture add up to 100 per cent with 69 per cent between 17 and 19 grams, and the new explanation limits the verdict on the model to this range and leads to the comparison beyond a limit that part D needs. This settles the one open suggestion in the path record, and no other sentence of the records depends on the reworded passages.

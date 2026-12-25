@@ -39,7 +39,7 @@
       },
       "en": {
         "title": "Counting starts in the middle",
-        "prompt": "A graph consists of straight segments joining $(24,-4)$, $(27,-4)$, $(31,4)$ and $(34,4)$. Its signed area function starts at $27$. Sketch it on both sides of the start. Give its heights at the listed positions and at every interior turning point. Describe its shape between them.",
+        "prompt": "A graph consists of straight segments joining $(24\\mid-4)$, $(27\\mid-4)$, $(31\\mid4)$ and $(34\\mid4)$. Its signed area function starts at $27$. Sketch it on both sides of the start. Give its heights at the listed positions and at every interior turning point. Describe its shape between them.",
         "hint": "What contribution does the first segment make when traversed from right to left?",
         "solution": "Traversing an interval backwards reverses the sign. At $24$ the balance is $-(-4\\cdot3)=12$. It falls in a straight line to zero at $27$. The boundary graph crosses the axis at $29$. The contribution up to that crossing is $-2\\cdot4/2=-4$. This is the minimum. The positive triangle then brings the balance back to zero at $31$. Across the middle section the slope increases from $-4$ to $4$. Finally the graph rises in a straight line to $12$ at $34$.",
         "evidenceCriteria": [
@@ -271,7 +271,7 @@
         "title": "A winning square closes",
         "prompt": "A board has eight squares, three of them winners. Exactly four squares are selected per round, one at a time with equal chance among the remaining squares. Each chosen square closes until the round ends. In $80$ rounds the frequencies for zero to four successes were $6,32,36,6,0$. Is a binomial model suitable for predicting the count? Check each condition and compare the final bar with the model.",
         "hint": "What is left to choose from after the first success?",
-        "solution": "There are two outcomes and exactly four trials. The initial probability is $3/8$. After a success the conditional chance is only $2/7$, after a loss it is $3/7$. The chance given the history changes and trials are dependent, even though each position in the sequence has the same marginal success probability. The last observed bar is empty. A binomial model with $p=3/8$ would give it height $(3/8)^4>0$. Four successes are impossible under the rules. The rules settle the issue here. An empty bar alone would not prove it.",
+        "solution": "There are two outcomes and exactly four trials. The initial probability is $3/8$. After a success the conditional chance is only $2/7$, after a loss it is $3/7$. The chance given the history changes and trials are dependent, even though each position in the sequence has the same unconditional success probability. The last observed bar is empty. A binomial model with $p=3/8$ would give it height $(3/8)^4>0$. Four successes are impossible under the rules. The rules settle the issue here. An empty bar alone would not prove it.",
         "evidenceCriteria": [
           "Check outcomes, trial count, probability and independence against the selection rule.",
           "Compare the last bar and justify your decision for prediction."

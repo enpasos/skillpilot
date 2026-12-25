@@ -324,16 +324,19 @@ export function checkCisternCourses(root: string, write = false) {
   const key = graph.resolve(taskId, landscapeId)
   assert.deepEqual(new Set(graph.directAtomicRequires(key).map(k => graph.goal(k).id)), new Set(required))
   const prior = context.securedKeys(key).map(k => graph.goal(k).id)
-  // The new prerequisite graph no longer brings in the three steps below.
+  // The prerequisites read for grades 5 to 10 replace four steps of path A by five others.
   // Verify the exact change against the complete published path A catalog.
   const published = replayMathCoursePrerequisites(projectOutLearningUnits(math),
     JSON.parse(read('app/scripts/config/math-course-prerequisite-replay-20261217.json')))
   const earlier = new KnowledgeContextIndex([{ landscapeId, subject: published.subject, goals: published.goals }])
   const pathA = earlier.securedKeys(earlier.graph.resolve(taskId, landscapeId)).map(k => earlier.graph.goal(k).id)
-  const retired = ['26f668a0-6425-5466-9cf7-6295dd189005', 'e331a425-e9c6-46eb-89cb-dedf72857974',
-    'd658e26a-e351-4bca-824e-f346deaa87c5']
-  assert.equal(prior.length, 85)
-  assert.deepEqual([...prior, ...retired].sort(), [...pathA].sort())
+  const retired = ['02013455-72a0-5213-9509-ed77f7ede62b', '1a25ef44-f310-4c23-9ba8-44baec60d3b0',
+    '2ae76eae-799c-463e-9ec9-82327f8209a8', 'b5de0574-93ed-409c-80ee-312211420cd6']
+  const introduced = ['0bd7dc9b-c7f9-52e6-b374-a019edfd821c', '74dc4b0d-a167-564c-bdc1-5cf510aee280',
+    '96c55cb6-d2c7-5145-8567-b5f570f55a8a', 'a6469c01-6ca3-5eb2-a82c-94f3d0560b32',
+    'f39c49c7-003b-471a-a33e-6cfea1d7b7b1']
+  assert.equal(prior.length, 89)
+  assert.deepEqual([...prior, ...retired].sort(), [...pathA, ...introduced].sort())
   // The cistern needs the area model and the bridge from average to instantaneous change.
   // Check the previous 76 prerequisites as well, so replacing an unrelated skill cannot pass.
   const added = new Set([
@@ -353,7 +356,7 @@ export function checkCisternCourses(root: string, write = false) {
   ])
   const removed = '858113c5-e53b-57bb-b01f-ba95c3ddcb6f'
   assert.equal(pathA.length, 88)
-  for (const id of added) assert(prior.includes(id), id)
+  for (const id of added) assert(pathA.includes(id) && (retired.includes(id) || prior.includes(id)), id)
   assert(!prior.includes(removed))
   const previous = [...pathA.filter(id => !added.has(id)), removed].sort()
   assert.equal(previous.length, 76)

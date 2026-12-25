@@ -2298,6 +2298,7 @@ def main():
             path.write_text(json.dumps(generated, ensure_ascii=False, indent=2) + "\n")
         elif json.loads(path.read_text()) != generated:
             raise ValueError("Stale Physics stage placement: " + path.name)
+    graph.settle_revisions({view["viewId"]: projection.revisions.get(view["viewId"]) for _, view in outputs}, args.write)
     for (_, generated), record in zip(outputs, report):
         record["acquisitionTemplateWitnesses"] = actual_acquisition_evidence(generated)
     if args.report:
@@ -2316,7 +2317,7 @@ def source_plans(args, projection):
             continue
         if state != "DE" and current["scope"]["stage"] == "SekI":
             continue  # Derived from the source-authoritative full view below.
-        current = projection.source(current)
+        current = projection.source(current, verify=args.check)
         generate = generate_canonical if state == "DE" else generate_bavaria if state == "BY" else generate_source_land
         if args.report:
             print("Physics authoring: " + path.name, flush=True)
@@ -2357,7 +2358,7 @@ def source_plans(args, projection):
             generated, momentum_preparation_places = momentum_preparation_sibling(Author(generated), state)
             path = outputs[index][0]
             generated = apply_arrow_places(generated, graph.GOALS)
-            previous = projection.source(json.loads(path.read_text()))
+            previous = projection.source(json.loads(path.read_text()), verify=args.check)
             if state in ("SN", "SL") and stage == "CrossStage":
                 previous = graph.motion_generation_input(previous)
             generated = preserve_unchanged_sibling_presentation_order(generated, previous)
@@ -2383,7 +2384,7 @@ def source_plans(args, projection):
         retain_motion_references(generated)
         place_early_motion(generated)
         graph.join_motion_topic(generated)
-        previous = projection.source(json.loads(path.read_text()))
+        previous = projection.source(json.loads(path.read_text()), verify=args.check)
         if graph.upper_motion(generated):
             # Apply the recorded spectrum delta to the same references as before
             # the local motion grouping. The planner still owns every goal.

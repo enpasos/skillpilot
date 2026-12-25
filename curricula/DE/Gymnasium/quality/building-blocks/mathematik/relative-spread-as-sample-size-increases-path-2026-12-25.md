@@ -1,0 +1,22 @@
+Verdict: confirmed
+Edition: sha256:7f6bdcd396477025e5a8735c2ef7e7009d7873f1b6f4c34905927394ccf17246
+Path:
+- 5b54f272 relative spread σ/μ: derivation, decrease as 1/√n for fixed p and three reverse cases with the inequality step shown; example and exercise correct.
+Closing task:
+- A: formula of the goal; transfer: compare complementary chances and derive the factor.
+- B: 1/√n scaling; transfer: factor one third for pooled series and judging the absolute claim.
+- C: reverse case with known mean; transfer: from p to the number of winning tickets.
+- D: planning with a bound; transfer: whole series only, hitless series stays possible.
+Must fix: none.
+Should improve:
+- "Auch wenn du mit n multiplizierst" reads as "even if"; use "Auch beim Multiplizieren". (solved)
+
+Edition change of 23 December 2026: an independent reader (Claude Sonnet 5.6) who had no part in the block compared the former edition sha256:0c86ea34d667e663bb9dfdd8235186f3860b2bf46fff4262c595edcf927fa3ef with this one. One German lesson sentence on the reverse planning case was reworded from “Auch wenn du” to “Auch beim Multiplizieren … Teilen”; the inequality keeps its direction because n and 0.12² are positive. Recomputed 2.5/0.0144=3125/18≈173.6, hence at least 174 trials.
+
+Prior knowledge of 23 December 2026: at that check the block was unchanged, goals before it in the course were reworded or gained prerequisites. An independent reader (Claude Sonnet 5.6) who had no part in the block checked the path against the changed prior knowledge. The one changed prior goal writes P(B|A), P(A|B) and P(A∩B) in TeX with identical wording. The relative-spread lessons and closing task keep everything the path record relies on.
+
+Prior knowledge of 2026-12-25: at that check the block was unchanged. Goals before it in the course were reworded, or gained or lost prerequisites. An independent reader (Claude Sonnet 5.6) who had no part in the block or the changes checked whether the path still holds. Relative spread uses σ and μ from 'Kenngrößen binomialverteilter Zufallsgrößen', still prior; bracket evaluation (W34) is routine within that formula and the two percent marks rest on the relative-frequency goal.
+
+Last reading of 25 December 2026, edition sha256:d58997edda941a63b40721940ebfeabfd9500ffc663cac2d0d4b46bf6388a5e3: an independent reader (Claude Opus 5.6) who had no part in the block read it completely in German and English, with its pictures and the closing task. I read the lesson, the exercise, the closing task, the solution and the rubric in German and English and recomputed them: 180 and 720 rolls give the absolute spreads 5 and 10 and the relative spreads 1/6 and 1/12, 3125/18 ≈ 173.6 needs 174 trials because 173 still give 12.02 %, the reverse cases give p=1/6 and p=1/4, and the exercise compares 1/√90 with 1/√72 at equal means of 54. The closing task gives the factor 11/7 in A, nine series with three times the absolute spread in B, p=3/8 and 18 tickets (n=240) in C, and 120000/3185 ≈ 37.7 in D, so that 37 series still have 7.06 % and 38 have 6.97 %. Four cores without details give exactly the pass mark 10 and each omission gives 9 of 12, as the acceptance record says. Only the English text of the picture 5b54f272 was added; its values 0.87, 1.73, 3.46 and 0.87, 0.43, 0.22 are correct and match the German text, so the records hold apart from the two dated sentences that call the block unchanged. The open point is older than the change: closing task D ends with a question that a bare no answers, but the detail scores an explanation.
+
+Edition sha256:7f6bdcd396477025e5a8735c2ef7e7009d7873f1b6f4c34905927394ccf17246: an editor decided about the findings of that reading (1 to be fixed, 2 suggestions) and of an earlier cross-check of the closing tasks, and corrected the texts. Another independent reader (Claude Opus 5.6) checked every changed passage. I solved B with 1/√m = 1/3, so nine series, while the absolute spread becomes three times as large, and D with 12/(65m) ≤ 0.07², so m ≥ 120000/3185 ≈ 37.7 and 38 series. The reworded question in B now names the single series as the reference, and D now asks for the reason that a hitless series stays possible, which the detail scores; a wrong answer there no longer costs the core of the minimum. The three charts for p = 0.25 with means 1, 4 and 16, standard deviations 0.87, 1.73 and 3.46 and relative spreads 0.87, 0.43 and 0.22 agree with both descriptions. The records hold because the four cores still decide the pass, and leaving one out gives 9 of 12, below 10.

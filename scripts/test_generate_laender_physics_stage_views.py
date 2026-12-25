@@ -1220,14 +1220,20 @@ class PhysicsStageAuthoring(unittest.TestCase):
         self.assertEqual(seen, by_profile.keys())
 
     def test_math_course_cannot_restore_an_unneeded_or_remove_a_needed_preparation(self):
-        # The lower course no longer acquires negative powers. Natural
-        # powers still have a consumer in the full course.
-        for filename, prefix, retired in (("de-by-seki.view.json", "26f668a0", True),
-                                           ("de-by-gk.view.json", "d658e26a", False)):
-            with self.subTest(view=filename, goal=prefix):
+        # A reference that no goal of the lower course needs is no learning place.
+        # Natural powers still have a consumer in the full course.
+        def unneeded(view):
+            entries = [node for node in authoring.graph.walk(view["rootNodes"])
+                       if node.get("projectionRole") == "prerequisiteOnly"]
+            return min({node["goalId"] for node in entries} - authoring.graph.role_atoms(view)["target"]
+                       - {node["goalId"] for node in entries if node.get("acquisitionPlacement")})
+
+        for filename, goal, retired in (("de-by-seki.view.json", unneeded(self.views["de-by-seki.view.json"]), True),
+                                        ("de-by-gk.view.json", "d658e26a", False)):
+            with self.subTest(view=filename, goal=goal):
                 altered = copy.deepcopy(self.views[filename])
                 rows = [node for node in authoring.graph.walk(altered["rootNodes"])
-                        if node.get("goalId", "").startswith(prefix)]
+                        if node.get("goalId", "").startswith(goal)]
                 self.assertEqual(rows[0]["projectionRole"], "prerequisiteOnly")
                 if retired:
                     self.assertFalse(any("acquisitionPlacement" in row for row in rows))
@@ -1239,7 +1245,8 @@ class PhysicsStageAuthoring(unittest.TestCase):
                     CIRCUITS.source(altered)
 
     def test_circuit_lessons_keep_each_learning_place_and_course_boundary(self):
-        from generate_physics_circuit_places import AFTER, NEW_IDS, FLASH, FLASH_SECTION, PREPARATION, CAPACITOR, EQUATION, RESISTANCE, VOLTAGE
+        from generate_physics_circuit_places import (
+            AFTER, CAPACITOR, EQUATION, ESSENTIALS, FLASH, FLASH_SECTION, NEW_IDS, PREPARATION, RESISTANCE, VOLTAGE)
         graph = authoring.graph
         counts = collections.Counter()
         for filename, live in self.views.items():
@@ -1247,6 +1254,8 @@ class PhysicsStageAuthoring(unittest.TestCase):
             current = self.before_national_course[filename]
             with self.subTest(view=live["viewId"]):
                 roles, now = map(graph.role_atoms, (previous, current))
+                # The essentials deck joined the Land courses later and has its own test.
+                now["target"].discard(ESSENTIALS)
                 seeds = course_seeds(roles["target"], graph.GOALS, current["scope"])
                 expected = {key for source, keys in AFTER.items() if source in seeds for key in keys}
                 if CAPACITOR in seeds:
@@ -2036,9 +2045,11 @@ class PhysicsStageAuthoring(unittest.TestCase):
 
         for filename in UPPER_CART_FILES:
             live = self.views[filename]
+            # The motion replay reads the published course, before a corrected prerequisite adds a preparation.
+            published = physics_view_before_physics_course(live)
             for change in ("replace", "swap"):
                 with self.subTest(view=filename, change=change, replay="motion"):
-                    view = altered(self.before_national_course[filename], change, old)
+                    view = altered(published, change, old)
                     with self.assertRaisesRegex(ValueError, "Unexpected upper motion section"):
                         authoring.graph.motion_generation_input(view)
                 if not live["scope"].get("jurisdiction"):
@@ -2048,10 +2059,14 @@ class PhysicsStageAuthoring(unittest.TestCase):
                             CIRCUITS.source(view)
 
     def test_a_corrected_goal_title_renames_its_preparation_and_nothing_else(self):
-        self.assertTrue(CIRCUITS.titles)
+        # A goal without a section of its own has no label that repeats its title.
+        named = {goal: next(((view, key) for view in self.views.values() if view["scope"].get("jurisdiction")
+                             for key in view_sections(view) if key.endswith(goal)), None) for goal in CIRCUITS.titles}
+        self.assertTrue(any(named.values()))
         for goal, (former, title) in CIRCUITS.titles.items():
-            live, identifier = next((view, key) for view in self.views.values() if view["scope"].get("jurisdiction")
-                                    for key in view_sections(view) if key.endswith(goal))
+            if not named[goal]:
+                continue
+            live, identifier = named[goal]
             with self.subTest(view=live["viewId"], section=identifier):
                 self.assertTrue(view_sections(live)[identifier]["label"].endswith(": " + title))
                 published = CIRCUITS.source(live)
@@ -2061,6 +2076,58 @@ class PhysicsStageAuthoring(unittest.TestCase):
                 view_sections(other)["physics-root"]["label"] += " (neu)"
                 with self.assertRaisesRegex(ValueError, "Invalid circuit edition in " + live["viewId"]):
                     CIRCUITS.source(other)
+
+    def test_the_essentials_deck_closes_the_first_stage_that_teaches_one_of_its_goals(self):
+        from generate_physics_circuit_places import ESSENTIALS
+        origins = card_origins(authoring.graph.GOALS[ESSENTIALS])
+        for name, view in self.views.items():
+            with self.subTest(view=name):
+                target = authoring.graph.role_atoms(view)["target"]
+                seeds = course_seeds(target, authoring.graph.GOALS, view["scope"])
+                places = [(stage, child) for root in view["rootNodes"] for stage in root.get("children", ())
+                          for child in authoring.graph.walk(stage.get("children", ()))
+                          if child.get("goalId") == ESSENTIALS]
+                if not origins & seeds:
+                    self.assertEqual(places, [])
+                    continue
+                (stage, entry), = places
+                self.assertEqual(entry, {"kind": "goalEntry", "goalId": ESSENTIALS})
+                self.assertIs(stage["children"][-1], entry)
+                first = next(stage for root in view["rootNodes"] for stage in root.get("children", ())
+                             if stage["kind"] == "structure"
+                             and authoring.graph.role_atoms({"rootNodes": [stage]})["target"] & origins & seeds)
+                self.assertIs(stage, first)
+                if view["scope"].get("jurisdiction"):
+                    # Without the deck the published course comes back. It adds no preparation.
+                    published = CIRCUITS.source(view)
+                    self.assertNotIn(ESSENTIALS, authoring.graph.role_atoms(published)["target"])
+
+    def test_a_corrected_prerequisite_has_one_checked_receipt_per_land_view(self):
+        from generate_physics_circuit_places import fingerprint, revisions, settle_revisions, undo
+        receipts = revisions()
+        views = {view["viewId"]: view for view in self.views.values()}
+        self.assertTrue(receipts)
+        self.assertTrue(all(views[key]["scope"].get("jurisdiction") for key in receipts))
+        for key, receipt in receipts.items():
+            with self.subTest(view=key):
+                view = views[key]
+                published = undo(view, receipt)
+                self.assertEqual(fingerprint(published), receipt["beforeSha256"])
+                # Only preparations and their order may differ. The targets of the course stay.
+                targets = [authoring.graph.role_atoms(v)["target"] - {"d01eab0c-35d5-5b3f-b683-4e591dc19b00"}
+                           for v in (view, published)]
+                self.assertEqual(*targets)
+        key, receipt = next((k, r) for k, r in receipts.items() if r["inserted"])
+        view = views[key]
+        with self.assertRaisesRegex(ValueError, "Invalid circuit edition in " + key):
+            undo(view, dict(receipt, inserted=receipt["inserted"][1:]))
+        with self.assertRaisesRegex(ValueError, "Invalid circuit places in " + key):
+            undo(view, dict(receipt, inserted=[*receipt["inserted"], 10 ** 6]))
+        settle_revisions({key: receipt})
+        for stale in (None, dict(receipt, inserted=receipt["inserted"][1:])):
+            with self.assertRaisesRegex(ValueError, "Stale receipts of corrected Physics prerequisites"):
+                settle_revisions({key: stale})
+        self.assertEqual(revisions(), receipts)
 
     def test_rolling_cart_opens_only_the_local_motion_core(self):
         intro = CART_OPENING

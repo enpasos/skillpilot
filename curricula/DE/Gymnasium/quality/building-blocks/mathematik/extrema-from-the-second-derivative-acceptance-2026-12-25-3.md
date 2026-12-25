@@ -1,0 +1,20 @@
+Verdict: confirmed
+Edition: sha256:08c18560c12c97152bea1042c75bbbdf9a8a0aaa60bd5828f3b72a508b63e6a5
+
+Remaining must fix: none.
+Omission scripts:
+- setting: 9/12, pass mark 10, fails.
+- minimum-crossing: 9/12, pass mark 10, fails.
+- labels: 9/12, pass mark 10, fails.
+- flat-reading: 9/12, pass mark 10, fails.
+Fair pass: a correct solution by any valid route that gives the required conclusion in B, with a small slip costing at most half a mark, passes.
+
+Last reading of 25 December 2026, edition sha256:0a84b4974a2cecced219da5e411e704c7f1f14afbd121cc2e4f7c15759e7ad6c: an independent reader (Claude Opus 5.6) who had no part in the block read it completely in German and English, with its pictures and the closing task. I read the lesson, the exercise, the closing task, the rubric and the three cards in both languages and opened the picture. In the lesson f′ = 3(x−3)(x+1) gives the points (3 | −15) and (−1 | 17) with second derivatives 12 and −12, and the backward example gives b = −30. In the closing task the thickness is D = x³/3−4x²+(a−5)x+42, so a = 17, D(6) = 42 tenths of a millimetre, D′(6) = 0 and D″(6) = 4. The rule in C fails at x = 1 with D′ = 5 and D″ = −6 and at x = 2 with D′ = 0 and D″ = −4. In D the slope (7−x)³(x+1) goes from plus to minus, which is a local maximum. Only the English picture text is new. It agrees with the picture of x³−3x with H(−1 | 2), T(1 | −2) and the slopes −6 and 6. B asks for the reason and for a decision from the two numbers alone, so its strict rubric is announced, and each missing core leaves 9 of 12 below the pass mark 10.
+
+Edition sha256:08c18560c12c97152bea1042c75bbbdf9a8a0aaa60bd5828f3b72a508b63e6a5: an editor decided about the findings of that reading and of an earlier cross-check of the closing tasks, and corrected the texts. Another independent reader (Claude Opus 5.6) checked every changed passage. Only the English notation of three points changed. I recomputed f(3)=−15, f(−1)=17 and p(0)=2, so (3|−15), (−1|17) and (0|2) agree with the German text. I also solved the unchanged closing task (a=17, D(6)=42, D″(6)=4, D′(1)=5, D″(2)=−4, and the sign of (7−x)³(x+1) changes from plus to minus at 7), and task, solution and scoring fit together. The records describe the stationary condition, the second derivative test and the undecided case, none of which has moved.
+
+Idea comics, 25 December 2026: an independent reader (Claude Opus 5.6) who had no part in the block or its comics read this edition together with its present comics (e2-kurv-02-zweite-ableitung) in both languages. The page answer is right and reachable with first and second derivatives alone: g=x³−6x²+9x+2 has the maximum (1|6) with g″(1)=−6 and the minimum (3|2) with g″(3)=6, and −2x⁴ has a maximum at (0|0) because −8x³ changes from plus to minus. The tangents drawn at the zeros of f′ have the slopes ∓12 on the scale of the axes. Terms agree with the lesson (waagerechte Tangente, Hochpunkt, Tiefpunkt; horizontal tangent, maximum, minimum), and 'necessary condition' is wording of the goal itself. The comic gives away no result of the closing task (wedge, a=17, 42 tenths of a millimetre) and explains the criterion only as far as the lesson does. Part B of the rubric demands the reason behind the criterion, which is just what lesson and comic teach: f′ rises through zero.
+
+Remarks of that reading, handed to the author of the comics:
+- Suggestion: e2-kurv-02-zweite-ableitung, German page question, last clause '… an der Stelle x = 0, wo h″(0) = 0 offenbleibt?' is not correct German: the value is known, the decision is open. '… an der Stelle x = 0, wo der Test wegen h″(0) = 0 die Frage offenlässt?'
+- Suggestion: e2-kurv-02-zweite-ableitung, second half of the page question and panel 4, German and English h(x)=−2x⁴ with h′(x)=−8x³ is the example that the lesson and the core idea on the same page have already decided (change from plus to minus, maximum). The learner only repeats a sentence just read. Another term, for example h(x)=3x⁶ with h′(x)=18x⁵ and h″(x)=90x⁴ (minimum (0|0)).

@@ -1,0 +1,17 @@
+Verdict: confirmed
+Edition: sha256:0f72329dc10becd5e9a6102c52a72b38bf09b00b9882c4904dab9019aeb816dd
+Path:
+- Sigma-Regeln für Verteilungen anwenden: central and one-sided shares in sigma bands, recovery of mean and standard deviation, histogram classes; worked example and exercise recomputed and correct.
+Closing task:
+- A: uses goal 1; transfer: two marks with unequal sigma distances from two tail shares.
+- B: uses goal 1; transfer: an asymmetric band.
+- C: uses goal 1 (cut class); transfer: bounds in sigma units against a required count.
+- D: uses goal 1 (two equally frequent values); transfer: testing the rule on a two-point distribution.
+Must fix: none.
+Should improve: none.
+
+Prior knowledge of 2026-12-25: the block was unchanged at that check. Goals before it in the course were reworded, or gained or lost prerequisites. An independent reader (Claude Sonnet 5.6) who had no part in the block or the changes checked whether the path still holds. Sigma bands as percentages rest on percent notation with relative frequencies, plus 'Kenngrößen' and histograms still in de-prior; μ and σ are explained in the lesson, so W30–W40 are not missed.
+
+Last reading of 25 December 2026, edition sha256:0586459fbab9a3e82af17c2020d8be01d3ecb01466f0d8f71d107d9b30e7ec2a: an independent reader (Claude Opus 5.6) who had no part in the block read it completely in German and English, with its pictures and the closing task. I recomputed the six rule values (68.3, 90, 95, 95.4, 99 and 99.7 %), the lesson examples (sigma 5 and 6, 13.55 %, 138/204 = 67.6 %) and the exercise (4.5 %), and I solved the closing task first: A sigma 3 and mean 58.24 from 8.88 = 2.96 sigma, B 94.5 %, C 216/240 = 90 % to 233/240 = 97.1 % around the required 228, D mean 134, sigma 8 and 100 % in all three bands. Only the English text of the picture is new, and it matches the picture: 90 % in the middle, 5 % in each tail and the same six rows in the table. Part B asks the learner to judge the colleague's central fraction of 99 %, but the model solution gives no judgement and no step scores one. The level record names exactly this judgement as part of the demand of B, so the solution and the rubric have to carry it. The records themselves hold: four cores without details give 10 of 12, a missing core leaves 9, and averaging the two central shares in B stays a correct way.
+
+Edition sha256:0f72329dc10becd5e9a6102c52a72b38bf09b00b9882c4904dab9019aeb816dd: an editor decided about the findings of that reading (2 to be fixed, 4 suggestions) and of an earlier cross-check of the closing tasks, and corrected the texts. Another independent reader (Claude Opus 5.6) checked every changed passage. I solved all four parts again and compared the reworded lesson sentence, the picture description, the texts of A and C and the new solution and scoring of B in both languages. The two marks are 2.96 standard deviations apart, which gives 3 and 58.24 centimetres, the uneven band holds 100 minus 5 minus 0.5, so 94.5 per cent, and the required 228 readings lie between the possible 216 and 233. In the lesson 138 of 204 times between 85 and 95 seconds are the one-sigma band of the group with mean 90 and standard deviation 5. The detail of B now scores the judgement on the method that the task has always asked for, while its core and the route of averaging the two central shares are unchanged, so the records hold. After this confirmation the improvement this reader proposed was inserted word for word: closing task, model solution, part B, third sentence.

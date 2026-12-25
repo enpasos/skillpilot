@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "validationContract": "goal-description-dual-round-v1",
+  "automaticAcceptance": false,
+  "bundleFingerprint": "sha256:d8118dc22c1fc30b518fb8fecca2cf5f2c6380cb13cc58c588cb13efc90ab4a3",
+  "reviewInputFingerprint": "sha256:f2e353e6896d94bf2f7f24ef02c938171bcb9cc3498eab0bb4303e0b77cfdde1",
+  "goalCount": 3,
+  "rounds": {
+    "first": {
+      "campaignId": "math-m9-sek1-20261224-v64-a",
+      "roundId": "math-m9-sek1-20261224-v64-first-pass-a",
+      "independenceGroupId": "math-m9-sek1-20261224-v64-independent-a",
+      "runIds": [
+        "math-m9-sek1-20261224-v64-first-pass-a.batch-001-sonnet"
+      ],
+      "providers": [
+        "Anthropic Claude Code"
+      ],
+      "modelIdentities": [
+        "Anthropic Claude Code::claude-sonnet-5-6::(unspecified-version)"
+      ]
+    },
+    "second": {
+      "campaignId": "math-m9-sek1-20261224-v64-b",
+      "roundId": "math-m9-sek1-20261224-v64-first-pass-b",
+      "independenceGroupId": "math-m9-sek1-20261224-v64-independent-b",
+      "runIds": [
+        "math-m9-sek1-20261224-v64-first-pass-b.batch-001-opus"
+      ],
+      "providers": [
+        "Anthropic Claude Code"
+      ],
+      "modelIdentities": [
+        "Anthropic Claude Code::claude-opus-5-6::(unspecified-version)"
+      ]
+    }
+  },
+  "diversity": {
+    "policy": "report_only",
+    "sharedProviders": [
+      "Anthropic Claude Code"
+    ],
+    "sharedModelIdentities": [],
+    "distinctProviderOrModel": true,
+    "policySatisfied": true
+  },
+  "counts": {
+    "exactAgreement": 0,
+    "disagreement": 3,
+    "unavailable": 0,
+    "requiresSynthesis": 3
+  },
+  "goals": [
+    {
+      "goalId": "56b4acb5-6024-573f-9890-35fbd21ee343",
+      "firstRecordId": "math-m9-sek1-20261224-v64-first-pass-a.batch-001-sonnet-56b4acb5-6024-573f-9890-35fbd21ee343",
+      "secondRecordId": "math-m9-sek1-20261224-v64-first-pass-b.batch-001-opus-56b4acb5-6024-573f-9890-35fbd21ee343",
+      "firstRunId": "math-m9-sek1-20261224-v64-first-pass-a.batch-001-sonnet",
+      "secondRunId": "math-m9-sek1-20261224-v64-first-pass-b.batch-001-opus",
+      "firstDecision": "keep",
+      "secondDecision": "keep",
+      "agreement": "disagreement",
+      "disagreementFields": [
+        "understandingEvidence",
+        "rationale"
+      ],
+      "requiresSynthesis": true,
+      "automaticAcceptance": false
+    },
+    {
+      "goalId": "1675fdde-cba7-5456-ae70-a846e1924a68",
+      "firstRecordId": "math-m9-sek1-20261224-v64-first-pass-a.batch-001-sonnet-1675fdde-cba7-5456-ae70-a846e1924a68",
+      "secondRecordId": "math-m9-sek1-20261224-v64-first-pass-b.batch-001-opus-1675fdde-cba7-5456-ae70-a846e1924a68",
+      "firstRunId": "math-m9-sek1-20261224-v64-first-pass-a.batch-001-sonnet",
+      "secondRunId": "math-m9-sek1-20261224-v64-first-pass-b.batch-001-opus",
+      "firstDecision": "revise",
+      "secondDecision": "keep",
+      "agreement": "disagreement",
+      "disagreementFields": [
+        "decision",
+        "proposedDescriptionDe",
+        "proposedDescriptionEn",
+        "understandingEvidence",
+        "rationale"
+      ],
+      "requiresSynthesis": true,
+      "automaticAcceptance": false
+    },
+    {
+      "goalId": "f76d00dc-6b31-59cd-b01a-3610eadc9908",
+      "firstRecordId": "math-m9-sek1-20261224-v64-first-pass-a.batch-001-sonnet-f76d00dc-6b31-59cd-b01a-3610eadc9908",
+      "secondRecordId": "math-m9-sek1-20261224-v64-first-pass-b.batch-001-opus-f76d00dc-6b31-59cd-b01a-3610eadc9908",
+      "firstRunId": "math-m9-sek1-20261224-v64-first-pass-a.batch-001-sonnet",
+      "secondRunId": "math-m9-sek1-20261224-v64-first-pass-b.batch-001-opus",
+      "firstDecision": "keep",
+      "secondDecision": "keep",
+      "agreement": "disagreement",
+      "disagreementFields": [
+        "understandingEvidence",
+        "rationale"
+      ],
+      "requiresSynthesis": true,
+      "automaticAcceptance": false
+    }
+  ]
+}

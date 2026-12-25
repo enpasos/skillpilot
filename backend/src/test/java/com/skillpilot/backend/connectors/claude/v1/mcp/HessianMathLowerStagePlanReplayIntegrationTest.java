@@ -35,7 +35,7 @@ class HessianMathLowerStagePlanReplayIntegrationTest extends HessianPlanReplaySu
         // A replay must retain every captured preparation without offering it to a new selection.
         assertThat(learners.getPlanningScope(learnerId, MATH).scopeAtomicGoalIds())
                 .containsAll(block.atomicGoalIds());
-        var moved = mathSekIMovedGoals(stage, duration, section);
+        var moved = mathSekIMovedGoals(stage, duration, course, section);
         var fresh = freshLearningPlanSelection(section, block);
         assertThat(moved.getKey()).allMatch(block.atomicGoalIds()::contains);
         assertThat(moved.getValue()).noneMatch(block.atomicGoalIds()::contains);
@@ -61,7 +61,8 @@ class HessianMathLowerStagePlanReplayIntegrationTest extends HessianPlanReplaySu
     }
 
     /** Goals removed from (key) and added to (value) a fresh selection of the captured focus. */
-    private static Map.Entry<List<String>, List<String>> mathSekIMovedGoals(String stage, String duration, String section) {
+    private static Map.Entry<List<String>, List<String>> mathSekIMovedGoals(String stage, String duration, String course,
+                                                                           String section) {
         var from101 = List.of("302a857d-ad71-4bdf-81f3-851c95aeefe1", "46bdcc16-418f-417a-89cf-033d7ae6c8cc",
                 "82597dfb-0ec6-4a77-abaf-e1d6bdd12041", "895a60ea-606a-4e77-a5af-ecc13d68e8fb",
                 "a6c8db0a-a8a2-46bf-af04-d73d69d6c8b1");
@@ -78,7 +79,25 @@ class HessianMathLowerStagePlanReplayIntegrationTest extends HessianPlanReplaySu
         var tasksFrom103 = List.of("4d46f8c4-b83a-5f7a-aba4-6d0e03dff998");
         var out = new java.util.ArrayList<String>();
         var in = new java.util.ArrayList<String>();
+        // Adding fractions and decimals needs their forms, so these preparations now stand before it in year 5. Figures in
+        // a coordinate system need the number line with negative numbers (25 December 2026). A stored year 6 plan keeps them.
+        var fractionForms = List.of("6b0075bb-f71c-59f6-ab98-fb894568cc26", "f6a54a49-b6cf-4ab7-a185-aa08bfcb6c97",
+                "2f565855-bcd6-4da5-bc80-4b72a2d93d50", "339a7bf5-f1df-5d5a-9ec4-41f471f0c111");
+        String numberLine = "199fe2ed-2576-4611-b8de-fd56fb9f78fc";
         switch (section.substring(section.indexOf('/') + 1)) {
+            case "he-lower-5-g9-5-1" -> in.addAll(fractionForms);
+            case "he-lower-5-g9-5-2" -> in.add(numberLine);
+            case "j5", "j5-g9" -> {
+                in.addAll(fractionForms);
+                in.add(numberLine);
+                // Reading an assignment from a table needs the table.
+                if ("G9".equals(duration)) in.add("f39c49c7-003b-471a-a33e-6cfea1d7b7b1");
+            }
+            case "he-lower-6-g9-6-1", "j6", "j6-g9" -> { out.addAll(fractionForms); out.add(numberLine); }
+            case "j7-g9" -> {
+                // Drawing and reading a representation needs axes and scales. Only the captured Grundkurs block lacked them.
+                if (stage.equals("CrossStage") && "GK".equals(course)) in.add("80c232f1-8f72-5829-9dbe-5a610ccab3be");
+            }
             case "j8-g9" -> {
                 // Precise use of a term no longer requires the general notation lesson.
                 if (stage.equals("CrossStage")) out.add("9278bc5e-a77f-5f72-8636-0d0d3e3d32ae");

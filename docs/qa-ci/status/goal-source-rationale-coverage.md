@@ -8,7 +8,7 @@
 > Source of truth: `curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_MATHEMATIK.de.json`
 > Source of truth: `app/public/data/goal-source-rationales-math-public.json`
 
-Generated: 2026-12-25T11:04:14.392Z
+Generated: 2026-12-25T14:03:06.877Z
 
 Dieser Report misst, wie weit die oeffentliche Mathematik-Quellenbegruendung schon skaliert. Er ist ein Status- und Arbeitslisten-Artefakt: offene Eintraege blockieren die Runtime nicht, machen aber sichtbar, welche Ziel- und Relationstexte noch aufgebaut werden muessen.
 
@@ -16,10 +16,10 @@ Dieser Report misst, wie weit die oeffentliche Mathematik-Quellenbegruendung sch
 
 | Metric | Value |
 | --- | --- |
-| Alle Mathematik-Ziele | 1466 |
-| Atomare Blattleernziele | 1188 |
+| Alle Mathematik-Ziele | 1577 |
+| Atomare Blattleernziele | 1299 |
 | Davon relevant fuer Quellenbegruendung | 815 |
-| Memory-/Nicht-Content-Blattziele | 373 |
+| Memory-/Nicht-Content-Blattziele | 484 |
 | Clusterziele | 278 |
 | Runtime-Quellenbegruendungen | 759 |
 | Runtime-Ziele mit klassischem Quellenweg | 759 |
@@ -30,8 +30,8 @@ Dieser Report misst, wie weit die oeffentliche Mathematik-Quellenbegruendung sch
 | Relevante Blattziele mit Runtime-Classic-Gap | 0 |
 | Cluster mit direkter Runtime-Quellenbegruendung | 0/278 |
 | Cluster ohne direkte Runtime-Quellenbegruendung | 278 |
-| contains-Relationen mit Begruendungstext | 0/1600 |
-| requires-Relationen mit Begruendungstext | 0/1971 |
+| contains-Relationen mit Begruendungstext | 0/1711 |
+| requires-Relationen mit Begruendungstext | 0/2186 |
 
 ## Interpretation
 
@@ -115,14 +115,14 @@ Dieser Report misst, wie weit die oeffentliche Mathematik-Quellenbegruendung sch
 | Aussagekraft und Grenzen diskutieren (LK) | Q4 | unknown | - | Mathematik > Funktionenscharen, Argumentieren und komplexe Zahlen > Funktionenscharen, Argumentieren und komplexe Zahlen (Sek II) > Problemlösen und Argumentieren > Komplexe Visualisierungen entwickeln (LK) > Aussagekraft und Grenzen diskutieren (LK) |
 | Mehrere Darstellungen kombinieren (LK) | Q4 | unknown | - | Mathematik > Funktionenscharen, Argumentieren und komplexe Zahlen > Funktionenscharen, Argumentieren und komplexe Zahlen (Sek II) > Problemlösen und Argumentieren > Komplexe Visualisierungen entwickeln (LK) > Mehrere Darstellungen kombinieren (LK) |
 | Visualisierung für komplexe Situation entwerfen (LK) | Q4 | unknown | - | Mathematik > Funktionenscharen, Argumentieren und komplexe Zahlen > Funktionenscharen, Argumentieren und komplexe Zahlen (Sek II) > Problemlösen und Argumentieren > Komplexe Visualisierungen entwickeln (LK) > Visualisierung für komplexe Situation entwerfen (LK) |
+| Anfangswerte und Nebenbedingungen festlegen | Q4 | unknown | - | Mathematik > Funktionenscharen, Argumentieren und komplexe Zahlen > Funktionenscharen, Argumentieren und komplexe Zahlen (Sek II) > Problemlösen und Argumentieren > Mathematische Modelle bilden > Anfangswerte und Nebenbedingungen festlegen |
 | Beziehungen als Gleichungen, Funktionen oder Ungleichungen formulieren | Q4 | unknown | - | Mathematik > Funktionenscharen, Argumentieren und komplexe Zahlen > Funktionenscharen, Argumentieren und komplexe Zahlen (Sek II) > Problemlösen und Argumentieren > Mathematische Modelle bilden > Beziehungen als Gleichungen, Funktionen oder Ungleichungen formulieren |
 | Modell vollständig notieren | Q4 | unknown | - | Mathematik > Funktionenscharen, Argumentieren und komplexe Zahlen > Funktionenscharen, Argumentieren und komplexe Zahlen (Sek II) > Problemlösen und Argumentieren > Mathematische Modelle bilden > Modell vollständig notieren |
-| Rand- und Anfangsbedingungen festlegen | Q4 | unknown | - | Mathematik > Funktionenscharen, Argumentieren und komplexe Zahlen > Funktionenscharen, Argumentieren und komplexe Zahlen (Sek II) > Problemlösen und Argumentieren > Mathematische Modelle bilden > Rand- und Anfangsbedingungen festlegen |
 | Variablen und Parameter definieren | Q4 | unknown | - | Mathematik > Funktionenscharen, Argumentieren und komplexe Zahlen > Funktionenscharen, Argumentieren und komplexe Zahlen (Sek II) > Problemlösen und Argumentieren > Mathematische Modelle bilden > Variablen und Parameter definieren |
 | Alternative Modelle entwickeln (LK) | Q4 | unknown | - | Mathematik > Funktionenscharen, Argumentieren und komplexe Zahlen > Funktionenscharen, Argumentieren und komplexe Zahlen (Sek II) > Problemlösen und Argumentieren > Mehrere Modelle vergleichen (LK) > Alternative Modelle entwickeln (LK) |
 | Modelle nach Kriterien vergleichen (LK) | Q4 | unknown | - | Mathematik > Funktionenscharen, Argumentieren und komplexe Zahlen > Funktionenscharen, Argumentieren und komplexe Zahlen (Sek II) > Problemlösen und Argumentieren > Mehrere Modelle vergleichen (LK) > Modelle nach Kriterien vergleichen (LK) |
 | Modellentscheidung begründen (LK) | Q4 | unknown | - | Mathematik > Funktionenscharen, Argumentieren und komplexe Zahlen > Funktionenscharen, Argumentieren und komplexe Zahlen (Sek II) > Problemlösen und Argumentieren > Mehrere Modelle vergleichen (LK) > Modellentscheidung begründen (LK) |
-| Annahmen und Idealisationen formulieren | Q4 | unknown | - | Mathematik > Funktionenscharen, Argumentieren und komplexe Zahlen > Funktionenscharen, Argumentieren und komplexe Zahlen (Sek II) > Problemlösen und Argumentieren > Sachverhalte strukturieren und vereinfachen > Annahmen und Idealisationen formulieren |
+| Annahmen und Idealisierungen formulieren | Q4 | unknown | - | Mathematik > Funktionenscharen, Argumentieren und komplexe Zahlen > Funktionenscharen, Argumentieren und komplexe Zahlen (Sek II) > Problemlösen und Argumentieren > Sachverhalte strukturieren und vereinfachen > Annahmen und Idealisierungen formulieren |
 | Größen und Einheiten identifizieren | Q4 | unknown | - | Mathematik > Funktionenscharen, Argumentieren und komplexe Zahlen > Funktionenscharen, Argumentieren und komplexe Zahlen (Sek II) > Problemlösen und Argumentieren > Sachverhalte strukturieren und vereinfachen > Größen und Einheiten identifizieren |
 | Sachskizze mit Variablen erstellen | Q4 | unknown | - | Mathematik > Funktionenscharen, Argumentieren und komplexe Zahlen > Funktionenscharen, Argumentieren und komplexe Zahlen (Sek II) > Problemlösen und Argumentieren > Sachverhalte strukturieren und vereinfachen > Sachskizze mit Variablen erstellen |
 | Sachverhalt vereinfachen und strukturieren | Q4 | unknown | - | Mathematik > Funktionenscharen, Argumentieren und komplexe Zahlen > Funktionenscharen, Argumentieren und komplexe Zahlen (Sek II) > Problemlösen und Argumentieren > Sachverhalte strukturieren und vereinfachen > Sachverhalt vereinfachen und strukturieren |
@@ -300,5 +300,5 @@ Weitere 218 Eintraege stehen in der JSON-Begleitdatei.
 
 - Landscape: `curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_MATHEMATIK.de.json`
 - Runtime index: `app/public/data/goal-source-rationales-math-public.json`
-- Runtime index generated: 2026-12-24T09:02:38.901Z
+- Runtime index generated: 2026-12-25T12:23:55.734Z
 

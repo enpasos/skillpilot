@@ -130,7 +130,8 @@ const landscapes = [{
   // Weg A adds a measured circuit and a charge balance (14fc5a25 and 6d9cfc4f).
   // The open blocks from E1 to Q3 add six goals of the national course: 185bba34, f76f047b, b1cd5ae5,
   // e5843313, e8a2f235 and 73d52175.
-  curricularAtomicCount: 509,
+  // The blocks of grades 5 to 10 add air resistance at terminal speed (de332859).
+  curricularAtomicCount: 510,
   // Physics cluster weights are authored workload weights, not counts of atomic descendants,
   // and Physics marks an assessment by its exam data alone; the projection adds the node kind.
   countedClusterWeights: false,

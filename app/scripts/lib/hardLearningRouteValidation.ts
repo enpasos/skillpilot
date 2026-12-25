@@ -42,6 +42,8 @@ export interface HardRouteProfile<TGoal extends HardRouteGoal> {
    * ordinary curricular goals that need their own coverage finding.
    */
   routeGoalSelector?: (goal: TGoal) => boolean
+  /** Goals the learner of this scope knows although they are not selected, so an explicit endpoint may need them. */
+  learningBasisSelector?: (goal: TGoal) => boolean
   goalSelector: (goal: TGoal) => boolean
 }
 
@@ -254,6 +256,7 @@ export const validateHardDirectAtomicRoutes = <TGoal extends HardRouteGoal>(
     sourceLearningBasis.add(id)
     pendingLearning.push(...(directAtomicEdges.get(id) ?? []))
   }
+  if (profile.learningBasisSelector) for (const goal of goals) if (profile.learningBasisSelector(goal)) sourceLearningBasis.add(goal.id)
   explicit.goals.forEach(reportInvalidRequirements)
   const terminalIds = [...clusterTerminalIds, ...explicit.goals
     .filter(goal => explicitAtomicEndpointApplies(goal, selectedCurricularIds, sourceLearningBasis))

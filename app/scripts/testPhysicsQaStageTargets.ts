@@ -24,6 +24,7 @@ function fixture(repositoryRoot: string, suffix = '') {
       landscapeId: PHYSICS_QA_LANDSCAPE_ID,
       goals: [target, support, inherited, goal('support-parent', ['explicit-target', 'support']), goal('target-parent', ['inherited-target']), task],
     }],
+    [resolve(repositoryRoot, 'scripts/config/canonical-course-mathematik.json'), { blocks: [] }],
     [resolve(repositoryRoot, 'curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_MATHEMATIK.de.json'), {
       landscapeId: '68a8ac50-f5f5-4e24-8aa9-5e408ca01ced', goals: [goal('foreign-support')],
     }],
@@ -169,7 +170,7 @@ test('both Physics profiles retain the reviewed positions and cover all subject 
   const ordinary = ledger.decisions.filter(row => row.semanticKind === 'curricularAtomic').map(row => row.goalId).sort()
   const selected = new Set<string>()
   for (const [scope, count, digest] of [
-    ['canonical-physics-sek1', 135, '0afc5ef9867c282311f5d5ad14d3c333ccd0c84ed0f965208ca12c5340285e19'],
+    ['canonical-physics-sek1', 136, '1faa60792dc5d88cd0264c403cd39c4c81609e22139a1abca2cd3b2b1f9b1c53'],
     ['canonical-physics-sek2', 405, '86269288654546aa875305d233b7002bf630d5c443773761d5b3d43e15d3023b'],
   ] as const) {
     const profile = createRouteProfiles(root).find(item => item.profileId === scope)!
@@ -181,6 +182,6 @@ test('both Physics profiles retain the reviewed positions and cover all subject 
       selected.add(id)
     }
   }
-  assert.equal(ordinary.length, 509)
+  assert.equal(ordinary.length, 510)
   assert.deepEqual([...selected].sort(), ordinary)
 })

@@ -1,0 +1,32 @@
+Verdict: confirmed
+Edition: sha256:4022fa631c82cc2bdae47d0d20944c9a653963ba8202fe7c56dc2b70f2c4d4dd
+
+Comics: sha256:adbfa6accb858ffa74e1a5d253c8aef7cce135d891c55e1329ed97fec731101e
+
+Task and rubric: unchanged from the edition confirmed on 23 December 2026 (`12` points, pass mark `10`, four steps of `3` points: `A1`, `A2`, `A3`, `B`). Solved anew from Part A and the stated prior knowledge; model solution agrees in both languages.
+
+Comic & coach delivery review:
+- Idea comic `e1-abl-01-momentane-rate` (goal `2143e9e8-b176-545b-b2fa-91bbb6c8cf5c`) was checked in German and English across page texts, 2K pictures (`de.png` `sha256:83a379c41df0094e3d11d956b0265e7795b64deb31eedb324edeb85540f28300`, `en.png` `sha256:c74df7fcd49910339e1f68789d7375b67c95ccba306ae8941714055c1e221d8b`) and `content/skillpilot-comics-mathematik/1.0.0/package.json` (`math-e1-abl-01-momentane-rate`). All slopes, grid coordinates and tangent vs. curve statements are exact and free of false generalisations.
+- Level carry-over: the comic reuses goal 2's kiln lesson example and adds a hot-air balloon check at $10\text{ s}$; it discloses none of the closing task's data, functions or scored steps, so `rates-of-change-level-2026-12-23.md` remains valid.
+- Coach & chat carry-over: by default the coach receives nothing from the comics. When a learner selects the optional package `"SkillPilot Ideen-Comics · Mathematik (Gymnasium)"`, the coach receives only the comic's title, public link and accurate `sections[0]` sentence for the active learning goal being taught—never for goals on offer and never during a closing task.
+
+Omission scripts:
+- `recover-distance`: 9/12, fails
+- `interval-slope`: 9/12, fails
+- `approaching-secants`: 9/12, fails
+- `read-tangent`: 9/12, fails
+
+Fair pass: 12/12 reachable from the path. A learner with small arithmetic, notation or unit slips passes, since each costs at most half a mark (`10/12` pass mark).
+
+Remaining must fix: none. Open notes: repeat "smooth" in the English package one-liner as in German, and ask for readings as close as possible in A3.
+
+Edition change of 25 December 2026: 2 goal pictures received English texts. A first reading earlier that day found no error, and single passages it had named were then made clearer. An independent reader (Claude Sonnet 5.6) who had no part in the block had the three reports, every changed passage, the goal pictures and the complete new edition in both languages, and compared it with the former edition sha256:edde4b884c847aa87d8dc50c7b52635be03882901470c7ef5e799cef6920a617. A1 = 27 m, A2 = 8/3 m/s, A3 ≈ −3 m/s and B = −2 °C/min still solve the task, A3 now agrees with the rubric's "nearest reading on each side", and omitting any one step still gives at most 9/12. Changed passages: All agree between German and English and are clear; I recomputed the nearest-reading slopes (−2.9 at 3.9 s and −3.2 at 4.2 s), 8 m in 3 s from 4 s to 7 s, and the bottle figures (at least 18 sold; 22 if 4 were added in the first interval). The added term "secant" is correct, and both translated picture descriptions match their pictures, including 130 km / 2 h = 65 km/h and Q approaching the fixed point P from the right.
+
+Idea comics, 25 December 2026: an independent reader (Claude Opus 5.6) who had no part in the block or its comics read this edition together with its present comics (e1-abl-01-momentane-rate) in both languages. I opened both pictures and measured panel 3: the drawn tangent has the slope -2.95 (German) and -2.99 °C/min (English), runs through about 43, 40 and 34 °C at minutes 4, 5 and 7, and the drawn cooling curve stays above it (about 37 °C at minute 7). Panel 1 shows the slope triangle with -2 °C over +1 min, and the note lists all four slopes correctly in both languages. The page question can be answered with the means of the block: 0.41/0.1 = 4.1 and 0.39/0.1 = 3.9 m/s give about 4 m/s, and 50 + 3*4 = 62 m is a point of the tangent only. Terms and caveats are those of the lesson (secant, tangent, estimate from finitely many readings, no direction when both points coincide). The closing task uses two boats and a cooling plate with other readings, so the comic gives away nothing beyond the lesson. The only wrong passage is a doubled minus in the German alternative text; it touches no picture and no calculation, so the block can be confirmed with it.
+
+Remarks of that reading, handed to the author of the comics:
+- Must fix: Comic e1-abl-01-momentane-rate, German alternative text, first clause „sinkt die Ofentemperatur … im Schnitt um −2 Grad pro Minute“: to fall by −2 would be to rise by 2. Goal 1 teaches that the minus gives the direction, so a learner who relies on the alternative text gets the sign doubled. A slip of one word, not so serious that the block cannot be confirmed; the picture and the English alternative text are right. „sinkt … im Schnitt um 2 Grad pro Minute (Sekantensteigung −2)“.
+- Suggestion: Comic e1-abl-01-momentane-rate, core idea on the page, German and English „glatt (ohne Sprung, ohne Knick und ohne senkrechte Tangente)“ / “smooth (no jump, no corner and no vertical tangent)”: the lesson says only that a smooth graph has no jumps and no corners. The vertical tangent comes in the next block, and here it stands before the core idea has explained the word tangent. „glatt (ohne Sprung und ohne Knick)“ / “smooth (no jump and no corner)”; the vertical tangent belongs to the comic on differentiability.
+- Suggestion: Comic e1-abl-01-momentane-rate, prerequisites line, German and English It names the slope of a line from a slope triangle and Δy/Δt. None of the 38 prior goals treats slope, and the lesson of goal 1 uses neither the slope triangle nor Δ; it explains the slope itself and writes change divided by duration. „mittlere Änderungsrate als Änderung durch Dauer und als Steigung der Sekante“ / “average rate of change as change divided by duration and as slope of the secant”.
+- Suggestion: Comic e1-abl-01-momentane-rate, English picture, panel 3, tangent point at minute 7 The point is an open circle, in the German picture it is filled. In the comic on signed areas an open circle marks an excluded point, but the point (7|34) does belong to the tangent. A filled orange point as in the German picture.
+- Suggestion: Comic e1-abl-01-momentane-rate, English page answer, last sentence “can bend gentler after 10 s” is not idiomatic English. “can flatten after 10 s”.

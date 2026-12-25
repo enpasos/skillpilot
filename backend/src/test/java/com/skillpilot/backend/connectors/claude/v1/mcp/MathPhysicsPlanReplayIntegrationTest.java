@@ -25,6 +25,7 @@ class MathPhysicsPlanReplayIntegrationTest extends HessianPlanReplaySupport {
     private static final String CURRENT = "bbee4c52-4e95-5529-990f-706aa99316a3";
     private static final String CURRENT_TASK = "28884133-b448-5eb2-a589-8907a78d7687";
     private static final String CHARGE = "dc7dd287-6eac-574d-818d-65cfb23a2d94";
+    private static final String MASS_AND_WEIGHT = "9c328f68-41ed-55dd-9e02-34414a6246f2";
     private static final String FORCE = "c6355a22-24cf-5d8b-88af-ea11711460fb";
 
     @Override
@@ -67,8 +68,14 @@ class MathPhysicsPlanReplayIntegrationTest extends HessianPlanReplaySupport {
         }
 
         // In the combined stages charge and directed arrows already have their own earlier places.
-        var moved = stage.equals("SekII") ? Set.of(CURRENT, CURRENT_TASK, CHARGE,
-                "b77a7e93-22f9-5722-a4cc-f18a149ab030") : Set.of(CURRENT, CURRENT_TASK);
+        Set<String> moved = new LinkedHashSet<>(stage.equals("SekII") ? Set.of(CURRENT, CURRENT_TASK, CHARGE,
+                "b77a7e93-22f9-5722-a4cc-f18a149ab030") : Set.of(CURRENT, CURRENT_TASK));
+        // Without Sek I, four foundations of force and field have their first learning place in induction (25 December 2026).
+        Set<String> enteredDestination = stage.equals("SekII")
+                ? Set.of(MASS_AND_WEIGHT, "af0e2efb-f634-5f2d-abea-b2e1a67a2894",
+                        "67ffd0f0-a5ab-518f-8c45-4c0e7eb18390", "f778a659-1467-4aa7-97b2-bed78c530634") : Set.of();
+        // Both separate courses also keep mass and weight as a prerequisite of the former section.
+        if (stage.equals("SekII") && course.equals("GK+LK")) moved.add(MASS_AND_WEIGHT);
         // The combined stages now teach oscillations and waves here, after the colour comparison.
         // New selections also pick up the charge estimate, deck and lab task alongside
         // the capacitor. Its mathematical preparations belong to the Mathematics plan.
@@ -122,7 +129,7 @@ class MathPhysicsPlanReplayIntegrationTest extends HessianPlanReplaySupport {
             leftDestination.addAll(List.of("5c44b9ba-9b05-4774-95d5-073230d3fc4f", "ae67bcf1-f3ee-50d6-9a12-25a159dff659",
                     "e4b38061-1f28-43ad-8371-a3e7c0e81856"));
         }
-        assertNewSelections(PHYSICS, capture, moved, added, leftDestination);
+        assertNewSelections(PHYSICS, capture, moved, added, leftDestination, enteredDestination);
 
         var today = LocalDate.now(ZoneId.of("Europe/Berlin"));
         var next = offerHistoricalHessianGoal(PHYSICS, block, CURRENT,
@@ -152,7 +159,7 @@ class MathPhysicsPlanReplayIntegrationTest extends HessianPlanReplaySupport {
         assertThat(learners.getMastery(learnerId)).containsEntry(preparation, 1.0);
         // The year 8 assessment waits for the cylinder and tangent preparations in the exam section.
         Set<String> added = year.equals("J8") ? Set.of("3045f00d-a5b9-547c-b568-593aeac9ffa3") : Set.of();
-        assertNewSelections(MATH, capture, Set.of(preparation), added, Set.of());
+        assertNewSelections(MATH, capture, Set.of(preparation), added, Set.of(), Set.of());
 
         var plan = learningPlans.getPlan(learnerId, MATH, block.startDate());
         assertThat(plan.stale()).isFalse();
@@ -170,7 +177,7 @@ class MathPhysicsPlanReplayIntegrationTest extends HessianPlanReplaySupport {
     }
 
     private void assertNewSelections(String subject, JsonNode capture, Set<String> moved, Set<String> added,
-                                     Set<String> leftDestination) throws Exception {
+                                     Set<String> leftDestination, Set<String> enteredDestination) throws Exception {
         var block = capture.required("block");
         var former = new LinkedHashSet<>(List.of(mapper.treeToValue(block.required("atomicGoalIds"), String[].class)));
         var destination = new LinkedHashSet<>(List.of(mapper.treeToValue(capture.required("destinationIds"), String[].class)));
@@ -178,7 +185,9 @@ class MathPhysicsPlanReplayIntegrationTest extends HessianPlanReplaySupport {
         assertThat(destination).doesNotContainAnyElementsOf(moved);
         if (!added.isEmpty()) assertThat(former).doesNotContainAnyElementsOf(added);
         if (!leftDestination.isEmpty()) assertThat(destination).containsAll(leftDestination);
+        if (!enteredDestination.isEmpty()) assertThat(destination).doesNotContainAnyElementsOf(enteredDestination);
         destination.removeAll(leftDestination);
+        destination.addAll(enteredDestination);
         former.removeAll(moved);
         former.addAll(added);
         destination.addAll(moved);

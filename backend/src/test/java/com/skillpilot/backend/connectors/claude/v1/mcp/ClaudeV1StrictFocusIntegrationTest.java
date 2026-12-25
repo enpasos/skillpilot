@@ -273,7 +273,9 @@ class ClaudeV1StrictFocusIntegrationTest {
             context = context();
         }
         System.out.println("StrictFocus catalog: chosen " + path + ", then frontier " + frontierIds(context));
-        assertThat(frontierIds(context)).as("the open target outside the cluster").contains(open);
+        // The coach reads at most 20 entries. The broader focus offers more, so the complete offer is asked.
+        assertThat(learnerService.getUncompactedRichFrontier(learnerId)).as("the open target outside the cluster")
+                .extracting(FrontierGoal::id).contains(open).containsAll(frontierIds(context));
         assertThat(learnerService.getLearnerState(learnerId).goals().scope_completed()).isFalse();
         assertThat(masteries.findByLearner_SkillpilotId(learnerId)).hasSize(credited.size());
 

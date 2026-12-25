@@ -8,7 +8,7 @@
 > Source of truth: `curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_MATHEMATIK.de.json`
 > Source of truth: `curricula/DE/Gymnasium/quality/goal-visualization-review`
 
-Generated: 2026-12-25T03:10:21.568Z
+Generated: 2026-12-25T14:02:19.107Z
 
 Scope: canonical `DE Gymnasium Mathematik`, atomic goal visualizations.
 
@@ -16,7 +16,7 @@ Scope: canonical `DE Gymnasium Mathematik`, atomic goal visualizations.
 
 | Metric | Value |
 | --- | --- |
-| Alle Ziele in der Landschaft | 1466 |
+| Alle Ziele in der Landschaft | 1577 |
 | Atomare Ziele im Visualisierungs-Scope | 815 |
 | Ziele mit primaerem Visualisierungslink | 815 |
 | Coverage | 100.0% |
@@ -40,8 +40,8 @@ Scope: canonical `DE Gymnasium Mathematik`, atomic goal visualizations.
 | --- | --- |
 | `accepted` | 23 |
 | `ai-reviewed` | 7 |
-| `approved` | 9 |
-| `pilot` | 776 |
+| `approved` | 7 |
+| `pilot` | 778 |
 
 ## Ledger Decisions
 
@@ -137,7 +137,7 @@ Keine Eintraege.
 | --- | --- | --- | --- |
 | 035 | `68505a32-3b1d-57b2-a495-00b4097eb50d` | Potenzen von Wurzeltermen vereinfachen | `rejected_not_linked` |
 | 038 | `2041f4ec-620d-4a20-9922-6ebf16f8f8fa` | Kongruente sowie maßstäblich vergrößerte und verkleinerte Figuren zeichnen und begründen | `rejected_not_linked` |
-| 040 | `53b47494-ec60-4128-840d-2a4c4bab6d32` | Sinus- und Kosinuswerte für Winkel größer als 2π und für negative Winkel auf den Grundbereich zurückführen | `rejected_not_linked` |
+| 040 | `53b47494-ec60-4128-840d-2a4c4bab6d32` | Sinus- und Kosinuswerte für Winkel größer als $2\pi$ und für negative Winkel auf den Grundbereich zurückführen | `rejected_not_linked` |
 | 077 | `311ab2f2-3364-5166-ac22-3ef01419fee4` | Aufgabe 1 (Jahrgangsstufe 5, 6 BE) | `rejected_not_linked` |
 
 ### User Review Corrections
@@ -146,7 +146,7 @@ Keine Eintraege.
 | --- | --- | --- | --- |
 | 037 | `895a60ea-606a-4e77-a5af-ecc13d68e8fb` | Parameter trigonometrischer Funktionen deuten | `accepted_pilot_after_user_review_correction` |
 | 040 | `a6c8db0a-a8a2-46bf-af04-d73d69d6c8b1` | Trigonometrische Graphen aus Funktionstermen zeichnen | `accepted_pilot_after_user_review_correction` |
-| 040 | `53b47494-ec60-4128-840d-2a4c4bab6d32` | Sinus- und Kosinuswerte für Winkel größer als 2π und für negative Winkel auf den Grundbereich zurückführen | `accepted_pilot_after_user_review_correction` |
+| 040 | `53b47494-ec60-4128-840d-2a4c4bab6d32` | Sinus- und Kosinuswerte für Winkel größer als $2\pi$ und für negative Winkel auf den Grundbereich zurückführen | `accepted_pilot_after_user_review_correction` |
 | 040 | `66077296-a8f8-4645-938b-7c3424cb2f14` | Wurzelfunktionen graphisch untersuchen | `accepted_pilot_after_user_review_correction` |
 | 041 | `fa72cf74-a31e-402e-90d7-422c118f4a5b` | Umgekehrt proportionale Größen mit Hyperbeln beschreiben | `accepted_pilot_after_user_review_correction` |
 | 042 | `11c88ea2-8502-5008-bec2-3e491c75ace4` | Darstellungsformen gerader Körper verknüpfen | `accepted_pilot_after_user_review_correction` |
@@ -155,7 +155,7 @@ Keine Eintraege.
 | 119 | `5e893892-393e-5df0-b705-fb3b3458122f` | Übergangsprozesse mit Zustands- und Übergangsgraphen beschreiben | `accepted_pilot_after_user_review_correction` |
 | 136 | `0c5e2ed1-4efb-5bdb-a8e5-fe830eb92c85` | Eigenschaften von Funktionsprodukten graphisch begründen (LK) | `accepted_pilot_after_user_review_correction` |
 | 139 | `9f9c7ece-b81c-55fa-8073-dd816d7d4778` | Oberflächeninhalte von Körpern berechnen | `accepted_pilot_after_user_review_correction` |
-| 143 | `2331caf2-ccb2-5492-9fc6-48763b848bae` | Winkelzeichnungen und Gradmaße ineinander überführen | `accepted_pilot_after_user_review_correction` |
+| 143 | `2331caf2-ccb2-5492-9fc6-48763b848bae` | Winkel messen, zeichnen und benennen | `accepted_pilot_after_user_review_correction` |
 | 144 | `ebc41c8b-5754-5161-9b07-f4525b9fd9b4` | Eigenschaften von Funktionssummen graphisch begründen (LK) | `accepted_pilot_after_user_review_correction` |
 | 146 | `2411b2e9-75d7-5e8f-8eb4-f37c4ac555c2` | Ableitungen von Sinus und Kosinus grafisch begründen | `accepted_pilot_after_user_review_correction` |
 | 147 | `3401d95d-2191-5929-ac78-4de51d71a6be` | Ableitungen von Sinus- und Kosinusfunktionen anwenden | `accepted_pilot_after_user_review_correction` |
@@ -173,7 +173,7 @@ Weitere 27 Eintraege stehen in der JSON-Begleitdatei.
 
 | Goal ID | Title | Latest ledger decision | Current QA asset SHA-256 |
 | --- | --- | --- | --- |
-| `6c26a00a-ad1e-59cc-93e2-a38e1683665c` | Achsenschnittpunkte und Vorzeichen quadratischer Funktionen aus Graphen deuten | - | `sha256:8697ead37c9f52e0dbf5474a6a2f964fb249118e0f52b3d29134dbf660d57a23` |
+| `6c26a00a-ad1e-59cc-93e2-a38e1683665c` | Achsenschnittpunkte und Vorzeichen quadratischer Funktionen aus Graphen deuten | - | `sha256:7f23f1dfb7903ecce6738b2ad42e259b8c13d7b83d616e877e7ffc5b10901606` |
 | `f198e1c7-2c58-4c41-a444-7b3b4040b07e` | Addition und Subtraktion komplexer Zahlen als Verschiebungen deuten | - | `sha256:1fed23dcd25e967ea7ced02214c81c2f7e247e925d1120fc889b269a045c508c` |
 | `74dc4b0d-a167-564c-bdc1-5cf510aee280` | Algebraische Terme ausmultiplizieren | `deferred_provider_limitation` | `sha256:a03a52c3259669e99836770640c2e19ad1e77a7b15a119f5a167ba10c5c539fd` |
 | `96c55cb6-d2c7-5145-8567-b5f570f55a8a` | Algebraische Terme faktorisieren | `deferred_provider_limitation` | `sha256:ad705c2b94b1e59d06d82d6834e4fcef28fb58bcd0750afb75c4a1109e2f920b` |
@@ -193,8 +193,8 @@ Weitere 27 Eintraege stehen in der JSON-Begleitdatei.
 | `570d5931-f126-5bb4-8b7f-db236d6b727f` | Eine Kreistangente im Berührpunkt konstruieren | `deferred_provider_limitation` | `sha256:48971c7fddbb8ab7fdf890a2a65f0063ad7ea617df5341823ae5c23f84031778` |
 | `976def9e-c81c-5875-9d87-a1024318ce48` | Eine Raumgerade an einem Punkt spiegeln (LK) | - | `sha256:a88da81e42825ebffe3a81e5cbc811116e820bce467b320d65d53f99e4aaf2a9` |
 | `e712d450-9fd7-5f99-8148-4ae27f4f777e` | Einen unbekannten Anteil aus einer Stichprobe schätzen | - | `sha256:405a1b3bb1769e8e37cfa93fd3066e50739db6a9d177ab8491fb1a83b05b126b` |
-| `ce2eb0a8-8f4e-5a94-b81d-8d7502dccf9c` | Empirische und theoretische Wahrscheinlichkeit unterscheiden | `deferred_provider_limitation` | `sha256:4fbd8328581da6ab5f79903b9d874bcf0c5d2f765c4582897e222c4b4240332e` |
-| `a1c79897-6ded-57f8-bee1-2d365a5083c9` | Extremwert, Wertemenge und Monotonie quadratischer Funktionen aus dem Graphen bestimmen | - | `sha256:8697ead37c9f52e0dbf5474a6a2f964fb249118e0f52b3d29134dbf660d57a23` |
+| `ce2eb0a8-8f4e-5a94-b81d-8d7502dccf9c` | Empirische und theoretische Wahrscheinlichkeit unterscheiden | `deferred_provider_limitation` | `sha256:08580d32fe8336a28369b1e555010d7c3bedcc15e36b330e96c505778b34e0cd` |
+| `a1c79897-6ded-57f8-bee1-2d365a5083c9` | Extremwert, Wertemenge und Monotonie quadratischer Funktionen aus dem Graphen bestimmen | - | `sha256:b47ac1ee383f4d801093bc7f5864e5bdfed23afdd0ac96561fca05e19ccc29f1` |
 | `53d52b0c-1fd7-4a36-bc14-ba41e7dc6d5d` | Fixgeraden affiner Abbildungen untersuchen (LK, A1) | - | `sha256:cf5253f1819d27b671c6d780fc3e22b46ff24b127508603bb069771aa890863c` |
 | `1a63bf83-1dd5-4eb2-bd8e-f9cfa02f4c42` | Fixpunktmengen affiner Abbildungen bestimmen (LK, A1) | - | `sha256:e8432615942c82fd684f6e33994eeaa20e7e278d40a8483c4e41cd4979cae88e` |
 | `2f073195-52ef-5219-926c-f3f58ebdc556` | Flächeninhalte von Kreisen und Kreisausschnitten bestimmen | - | `sha256:75f10fcf70cc0e3b7c2c34a1cabd50eab3d6f10657256e207210b948c53968f5` |

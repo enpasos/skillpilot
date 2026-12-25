@@ -37,7 +37,7 @@ for (const [field, value] of [['reviewStatus', 'draft'], ['points', 11]] as cons
 }
 assert.deepEqual(live, saved)
 
-// An ordinary goal the course received later leaves by its pin, wherever it stands. Both subjects share this rule.
+// An ordinary goal or a card deck the course received later leaves by its pin, wherever it stands. Both subjects share this rule.
 const cluster = { id: 'cluster', type: 'cluster', contains: ['earlier'] }
 const added = { id: 'added', type: 'atomic', contains: [], requires: ['earlier'] }
 const pin = { goalId: 'added', parentId: 'cluster', currentSha256: digest(added) }
@@ -48,6 +48,8 @@ const without = (goals: object[], pins = [pin]) => {
 }
 const holder = { ...cluster, contains: ['earlier', 'added'] }
 assert.deepEqual(without([holder, added, earlier]), [cluster, earlier])
+const deck = { ...added, nodeKind: 'memory' }
+assert.deepEqual(without([holder, deck, earlier], [{ ...pin, currentSha256: digest(deck) }]), [cluster, earlier])
 const task = { ...added, nodeKind: 'exam', examData: {} }
 for (const [goals, pins] of [
   [[holder, { ...added, title: 'other' }, earlier], [pin]], [[cluster, added, earlier], [pin]], [[holder, earlier], [pin]],

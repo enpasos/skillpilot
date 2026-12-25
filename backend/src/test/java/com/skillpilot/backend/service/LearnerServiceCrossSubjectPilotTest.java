@@ -1273,7 +1273,10 @@ class LearnerServiceCrossSubjectPilotTest {
         when(plannedGoalRepository.findByLearner_SkillpilotId(LEARNER_ID))
                 .thenReturn(List.of(new PlannedGoal(learner, CANONICAL_PHYSICS_SEK1_OPTICS_CLUSTER_ID)));
         when(masteryRepository.findByLearner_SkillpilotId(LEARNER_ID))
-                .thenReturn(List.of(new Mastery(learner, LEGACY_SEK1_PHYSICS_RAY_MODEL_ID, 1.0)));
+                .thenReturn(List.of(
+                        new Mastery(learner, LEGACY_SEK1_PHYSICS_RAY_MODEL_ID, 1.0),
+                        // Refraction comes before images formed by lenses.
+                        new Mastery(learner, "6a4c6042-052b-502b-a39a-0ed8941247ac", 1.0)));
 
         List<FrontierGoal> frontier = learnerService.getRichFrontier(LEARNER_ID);
 
@@ -1400,7 +1403,6 @@ class LearnerServiceCrossSubjectPilotTest {
         // Transitive reduction changes direct adjacency, not the reviewed preparation demand.
         assertThat(graph.get(CANONICAL_PHYSICS_UPPER_SECONDARY_RADIATION_ID).getRequires())
                 .containsExactly(
-                        CANONICAL_PHYSICS_SEK1_RADIATION_TYPES_ID,
                         CANONICAL_PHYSICS_SEK1_RADIATION_DETECTION_ID,
                         CANONICAL_PHYSICS_SEK1_RADIATION_EFFECTS_ID);
         Set<String> reviewedSeeds = Set.of(
@@ -1465,8 +1467,8 @@ class LearnerServiceCrossSubjectPilotTest {
 
         assertThat(frontier)
                 .extracting(FrontierGoal::id)
-                .contains(CANONICAL_PHYSICS_SEK1_BUOYANCY_ID)
-                .doesNotContain(CANONICAL_PHYSICS_SEK1_FLIGHT_ID);
+                // Lift on a wing needs pressure in gases, not the principle of Archimedes.
+                .contains(CANONICAL_PHYSICS_SEK1_BUOYANCY_ID, CANONICAL_PHYSICS_SEK1_FLIGHT_ID);
     }
 
     @Test
@@ -1516,9 +1518,11 @@ class LearnerServiceCrossSubjectPilotTest {
                 .extracting(FrontierGoal::id)
                 .contains(
                         CANONICAL_PHYSICS_SEK1_RADIATION_TYPES_ID,
-                        CANONICAL_PHYSICS_SEK1_RADIATION_DETECTION_ID,
-                        CANONICAL_PHYSICS_SEK1_RADIATION_EFFECTS_ID)
-                .doesNotContain(CANONICAL_PHYSICS_SEK1_RADIATION_APPLICATIONS_ID);
+                        CANONICAL_PHYSICS_SEK1_RADIATION_DETECTION_ID)
+                // The effects follow once the three types of radiation are told apart.
+                .doesNotContain(
+                        CANONICAL_PHYSICS_SEK1_RADIATION_EFFECTS_ID,
+                        CANONICAL_PHYSICS_SEK1_RADIATION_APPLICATIONS_ID);
     }
 
     @Test

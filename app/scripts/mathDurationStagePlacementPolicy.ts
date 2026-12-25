@@ -54,17 +54,21 @@ interface CourseGoalLayer {
   previousCatalogSha256WithoutLearningUnits: string
 }
 
-/** What a goal had before a reviewed edit: texts, prerequisites, tags and the data of its picture. An exam never changes here. */
+/**
+ * What a goal had before a reviewed edit: texts, prerequisites, tags and the data of its picture. An exam keeps its steps
+ * and points. Only its wording may be corrected here, any other change makes a new edition with an ID of its own.
+ */
 interface GoalEditionLayer {
   goals: Record<string, {
     currentSha256: string
     previous: Partial<Record<typeof editedTexts[number], string>> & Partial<Record<typeof editedLists[number], string[]>>
-      & { picture?: Partial<Record<typeof editedPictureFields[number], string | null>> }
+      & { picture?: Partial<Record<typeof editedPictureFields[number], string | null>>; exam?: Partial<Record<typeof editedExamFields[number], unknown>> }
   }>
   previousCatalogSha256WithoutLearningUnits: string
 }
 const editedTexts = ['title', 'titleEn', 'description', 'descriptionEn'] as const
 const editedLists = ['requires', 'tags'] as const
+const editedExamFields = ['taskContent', 'taskContentEn', 'solutionContent', 'solutionContentEn', 'scoring'] as const
 // Most pictures got their English texts after the calendar. `null` says that the picture had none.
 const englishPictureTexts = ['titleEn', 'descriptionEn', 'altTextEn'] as const
 const editedPictureFields = ['title', 'url', 'provider', 'description', 'altText', 'license', 'reviewStatus', ...englishPictureTexts] as const
@@ -280,26 +284,40 @@ const pictureOf = (goal: EditedGoal) => {
 const same = (left: unknown, right: unknown) => JSON.stringify(left) === JSON.stringify(right)
 const formerText = (old: unknown, current: unknown) => typeof old === 'string' && !!old.trim() && typeof current === 'string' && old !== current
 
-/** Give every edited goal back the text, prerequisites and picture data the calendar knows. */
+/** The former wording of a released exam: the same steps with the same points, and only texts that really changed. */
+function isFormerWording(goal: EditedGoal | undefined, former: Record<string, unknown>) {
+  const exam = goal?.examData as Record<string, unknown> | undefined
+  const points = (scoring: unknown) => {
+    const { steps, ...rest } = scoring as { steps?: { id: string; points: number }[] }
+    return { ...rest, steps: steps?.map(step => [step.id, step.points]) }
+  }
+  return goal?.nodeKind === 'exam' && !!exam && Object.keys(former).length > 0 && Object.entries(former).every(([key, old]) =>
+    editedExamFields.some(field => field === key) && (key === 'scoring'
+      ? !!old && !!exam[key] && !same(old, exam[key]) && same(points(old), points(exam[key])) : formerText(old, exam[key])))
+}
+
+/** Give every edited goal back the text, prerequisites, picture data and exam wording the calendar knows. */
 function restoreGoalEditions(catalog: MathCatalog, layer: GoalEditionLayer) {
   const goals = new Map(catalog.goals?.map(goal => [goal.id, goal] as const))
   const entries = Object.entries(layer.goals)
   if (Object.keys(layer).length !== 2 || !entries.length) throw new Error('Invalid Mathematics goal editions')
   for (const [id, edition] of entries) {
     const goal = goals.get(id)
-    const { picture, ...fields } = edition.previous
+    const { picture, exam, ...fields } = edition.previous
     const link = goal && pictureOf(goal)
     if (goal?.type !== 'atomic' || Object.keys(edition).length !== 2 || differs(goal, edition, 'currentSha256')
       || !Object.keys(edition.previous).length
       || Object.entries(fields).some(([key, old]) => editedTexts.some(field => field === key)
         ? !formerText(old, goal[key as typeof editedTexts[number]])
         : !editedLists.some(field => field === key) || !identifiers(old) || same(old, goal[key as typeof editedLists[number]]))
+      || (exam !== undefined && !isFormerWording(goal, exam))
       || (picture !== undefined && (!link || !Object.keys(picture).length || Object.entries(picture).some(([key, old]) =>
         !editedPictureFields.some(field => field === key) || !(formerText(old, link[key])
           || (old === null && englishPictureTexts.some(field => field === key) && typeof link[key] === 'string')))))) {
       throw new Error('Invalid Mathematics goal edition: ' + id)
     }
     Object.assign(goal, structuredClone(fields))
+    if (exam) Object.assign(goal.examData as object, structuredClone(exam))
     for (const [key, old] of link ? Object.entries(picture ?? {}) : []) {
       if (old === null) delete link[key]
       else link[key] = old
@@ -312,7 +330,8 @@ function restoreGoalEditions(catalog: MathCatalog, layer: GoalEditionLayer) {
 
 /**
  * Record what the edited goals had before. An entry keeps the value of the first edit, so that the calendar still finds
- * its own catalog. An edit of any other field needs a rule of its own, and the replay refuses it.
+ * its own catalog. An edit of any other field needs a rule of its own, and the replay refuses it. An exam whose steps or
+ * points change is refused as well.
  */
 export function recordMathGoalEditions(live: MathCatalog, before: MathCatalog, layer: GoalEditionLayer | undefined): GoalEditionLayer | undefined {
   const former = new Map(before.goals?.map(goal => [goal.id, goal] as const))
@@ -334,6 +353,14 @@ export function recordMathGoalEditions(live: MathCatalog, before: MathCatalog, l
     }
     if (Object.keys(data).length) previous.picture = data
     else delete previous.picture
+    const [oldExam, exam] = [old.examData, goal.examData] as (Record<string, unknown> | undefined)[]
+    const wording: Record<string, unknown> = { ...previous.exam }
+    for (const key of oldExam && exam ? editedExamFields : []) {
+      if (!same(oldExam![key], exam![key]) && !(key in wording)) wording[key] = oldExam![key]
+      if (key in wording && same(wording[key], exam![key])) delete wording[key]
+    }
+    if (Object.keys(wording).length) previous.exam = wording
+    else delete previous.exam
     if (Object.keys(previous).length) goals[goal.id] = { currentSha256: goals[goal.id]?.currentSha256 ?? '', previous }
     else delete goals[goal.id]
   }

@@ -1,0 +1,29 @@
+Verdict: confirmed
+Edition: sha256:f44b168f5ecc0101bbf3e6e479ceddd8928678a834395d15551e103343901406
+Path:
+- Goal 1: counting meetings with horizontal and slanted lines, tangent not decisive; examples and exercise correct.
+- Goal 2: sign change, bisection, width and error guarantee, also backwards; example and exercise correct.
+- Goal 3: existence by the intermediate value idea, uniqueness by strict change, jumps; example and exercise correct.
+
+Closing task:
+- A: goals 1 and 3; transfer is reading a slanted target line as a difference.
+- B: goal 3; transfer is two target differences and a held display.
+- C: goals 2 and 3; transfer is bounding the common temperature.
+- D: goal 2; transfer is the greatest starting width worked backwards.
+
+Must fix: none.
+
+Should improve:
+- Goal 1: justify the rising and falling of d by the sign of d'. (solved)
+
+Edition change of 23 December 2026: an independent reader (Claude Sonnet 5.6) who had no part in the block compared the former edition sha256:3fc22c508d097d0d251e381c597de11a02bf4c16bc97526d5d5a8925aa6334bd with this one. Lesson 1 now justifies the rise and fall of d(x)=x³−3x+2 by the sign of d′=3x²−3 in both languages; d(−3)=−16, d(−1)=4, d(−2)=0, d(1)=0 and the common slope 3 recompute. The only prior-knowledge change is the removed angle-convention paragraph, which this block does not use.
+
+Prior knowledge of 23 December 2026: the block is unchanged, goals before it in the course were reworded or gained prerequisites. An independent reader (Claude Sonnet 5.6) who had no part in the block checked the path against the changed prior knowledge. Block unchanged; the only prior change against the lesen-16 packet is the reworded intersection-angle goal. Counting, bisection and the intermediate value argument of this block do not use angles, so the path holds.
+
+Prior knowledge of 2026-12-25: the block was unchanged at that check. Goals before it in the course were reworded, or gained or lost prerequisites. An independent reader (Claude Sonnet 5.6) who had no part in the block or the changes checked whether the path still holds. The six added goals are lower-secondary material that precedes this E2 block; intersections are still bracketed by sign change, so the additions are harmless background.
+
+Prior knowledge of 2026-12-25: the block was unchanged at that check. Its goal now requires tangent equations, extracting information from representations, intersections of graphs and the derivatives of polynomials, and no longer normals and angles between graphs. An independent reader (Claude Sonnet 5.6) who had no part in the block or the changes read the block again. I walked the three lessons, three exercises and closing parts A to D; nothing uses normals or the angle between graphs, which are no longer secured, and nothing uses slope angles, which the prior goal on tangent equations still teaches. Tangents, slopes, derivatives of polynomials and intersections are in the prior knowledge, while the step from the sign of d' to growth of the difference, the intermediate value idea, continuity, bisection, interval nesting and error bounds are explained inside the block. Uniqueness from one rising and one falling graph, needed in part B, is taught in lesson 3, and the backward start width in part D in lesson 2. The only untaught-looking wording, 'streng' for rising or falling, is described in plain terms in lesson 1 and did not come from any of the removed goals.
+
+Last reading of 25 December 2026, edition sha256:8bca5eee68b12ae641442b1776b473115cde25b12259315f08403eec1df1d838: an independent reader (Claude Opus 5.6) who had no part in the block read it completely in German and English, with its pictures and the closing task. I read lessons 1 to 3, their three exercises, the closing task, solution and rubric in both languages and recomputed d(x)=x³−3x+2 (−16 at −3, 0 at −2, 4 at −1, 0 at 1, common slope 3), p(3.5)=−7.125, p(3.75)=2.734375, q(4.5)=1.125, q(4.25)=−13.234375 and the widths 1/32, 1/64 and 0.8. My own solution gives two meetings in A (minute 8 and once between 11 and 16), the differences −7, −4, −1, 2, 8 in B, [26;29] with 27.5±1.5 minutes and 64 to 65 degrees in C, and w/128≤0.03, so 3.84 minutes, in D, all as in the model solution. Every question is scored, one missing part leaves 9 of 12 against a pass mark of 10, and four missing details still leave 10. The three pictures show what the German and the new English texts say, including the new explanation with $x$-axis in TeX. The added difference A(x+h)−A(x) in the prior goal is correct in both languages and only makes a known step visible, so the path, acceptance and level records hold; one sentence of the path record on slope angles contradicts the prior file and is corrected below.
+
+Edition sha256:f44b168f5ecc0101bbf3e6e479ceddd8928678a834395d15551e103343901406: an editor decided about the findings of that reading (0 to be fixed, 2 suggestions) and of an earlier cross-check of the closing tasks, and corrected the texts. Another independent reader (Claude Opus 5.6) checked every changed passage. I checked the uniqueness argument in the third lesson, which now names the difference d(x) running from −8 to 22, the new opening of part D and the English changes in the solution of A and in part B. Solved again, the contact at minute 8 and one crossing between minutes 11 and 16 make two meetings, the differences −7, −4, −1, 2 and 8 pass zero and four exactly once each, and w/128 ≤ 0.03 gives a starting width of 3.84 minutes. Part D now states that both temperatures run without a jump, which the halving with opposite signs needs, and this reveals nothing about the backward calculation. The records hold because all four parts ask for the same abilities with the same points and the pass mark is still 10 out of 12.

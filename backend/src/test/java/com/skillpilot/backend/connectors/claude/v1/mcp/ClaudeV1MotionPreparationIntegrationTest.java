@@ -43,6 +43,18 @@ class ClaudeV1MotionPreparationIntegrationTest extends ClaudeV1SectionWalkSuppor
         assertThat(active.at("/cardStep/checkAction").isObject()).isFalse();
     }
 
+    /** Cards of earlier topics may wait in the box. The preparation itself must add none. */
+    private int boxWithoutMotionCards(JsonNode context, int before) {
+        if (!activeId(context).isBlank()) {
+            assertNoMotionCards(context);
+            return before;
+        }
+        int box = context.at("/cardStep/boxCards").asInt(-1);
+        assertThat(box).isNotNegative();
+        if (before >= 0) assertThat(box).isEqualTo(before);
+        return box;
+    }
+
     private Set<String> segment(Walk walk, boolean withPreparation) throws Exception {
         var ids = new LinkedHashSet<>(placedUnder(walk, withPreparation));
         if ("GK+LK".equals(walk.course())) {
@@ -97,6 +109,7 @@ class ClaudeV1MotionPreparationIntegrationTest extends ClaudeV1SectionWalkSuppor
         // On returning in the next Bavarian section the speed comparison comes first.
         // Both that comparison and the signed area must precede the ramp.
         var order = split ? List.of(MEASURE, UNIFORM, TANGENT, AREA, CHANGE) : PREPARATION;
+        int earlierCards = -1;
         for (String id : order) {
             if (split && TANGENT.equals(id)) {
                 var learned = learnerService.getMastery(learnerId);
@@ -106,8 +119,10 @@ class ClaudeV1MotionPreparationIntegrationTest extends ClaudeV1SectionWalkSuppor
                 }
                 newChat();
                 assertThat(descend(chain(ramp))).as("return to %s in chat", ramp).isTrue();
+                earlierCards = -1;
             }
             JsonNode offer = context();
+            earlierCards = boxWithoutMotionCards(offer, earlierCards);
             String next = autoPilot ? chooseGoal(offer, true) : id;
             assertThat(next).as(walk.name()).isEqualTo(id);
             JsonNode active = activate(offer, next);
@@ -128,7 +143,7 @@ class ClaudeV1MotionPreparationIntegrationTest extends ClaudeV1SectionWalkSuppor
             complete(active);
             motionTrace.add(Map.of("step", "learning", "goal", id));
         }
-        assertNoMotionCards(context());
+        boxWithoutMotionCards(context(), earlierCards);
         motionTrace.add(Map.of("step", "cards", "offered", false));
         var learned = learnerService.getMastery(learnerId);
         for (String id : PREPARATION) assertThat(learned).containsEntry(id, 1.0);
