@@ -77,7 +77,7 @@ for (const theme of ['', 'dark:']) {
     const darker = Math.min(luminance(bg), luminance(fg))
     assert((lighter + 0.05) / (darker + 0.05) >= 4.5, `${level} ${theme || 'light'} normal text contrast`)
   }
-  assert.equal(backgrounds.size, 9, 'M0 and all eight steps have distinct fixed styles in each theme')
+  assert.equal(backgrounds.size, 10, 'M0 and all nine steps have distinct fixed styles in each theme')
 }
 for (const language of ['de', 'en'] as const) {
   const legend = renderToStaticMarkup(createElement(QualityLegend, { language }))
