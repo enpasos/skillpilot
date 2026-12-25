@@ -501,6 +501,9 @@ function reportedScores(text, maxPoints) {
       // "Du hast η = 1 − 278/300 berechnet" shows a term of a calculation on another scale, no mark.
       if (!explicit && match[2] !== undefined && !/(?:Punkt|point)/iu.test(match[0]) && number(match[2]) !== maxPoints
         && /[=≈<>≤≥][^=≈<>≤≥;]*[-−+·×*:/]\s*$/u.test(before)) continue
+      // "Du hast −5/2 · mu² statt +½ · mu² gezeigt" gives the factors of a formula on another scale, no mark.
+      if (!explicit && match[2] !== undefined && !/(?:Punkt|point)/iu.test(match[0]) && number(match[2]) !== maxPoints
+        && /^\s*(?:[·×]\s*\p{L}|\p{L}{1,3}(?:[²³]|\^))/u.test(after)) continue
       if (/(?:maximal(?:e|en)?(?:\s+erreichbare)?|höchstens|maximum)(?:\s+(?:Punktzahl|score))?\s*:?\s*$/iu.test(before)
         || /^\s*(?:(?:sind|waren|ist|are|is)\s+)?(?:möglich|erreichbar|available|possible)\b/iu.test(after)) continue
       // "Du hast 17 Punkte links und 31 rechts gezählt" counts the dots of a picture, no mark.

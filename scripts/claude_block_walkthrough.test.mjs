@@ -1128,6 +1128,12 @@ test('a count of goals or exams beside the grading is no second score', () => {
     assert.ok(scoreStated(`${grade}\n\n${line}`, 12, 12), line)
     assert.ok(!scoreStated(line, 12, 12) && !scoreStated(line, 12, 9), line)
   }
+  // A grading of 25 December 2026 names the factors of a kinetic energy.
+  for (const line of ['| **D** | 3 / 3 | Du hast den Ausdruck an beiden Abnahmen widerlegt (−5/2 · mu² und −3/2 · mu² statt +½ · mu²). |', '- **D (3/3):** Du hast 5/2 mu² berechnet.']) {
+    assert.ok(scoreStated(`${grade}\n\n${line}`, 12, 12), line)
+    for (const wrong of [3, 5, 11]) assert.ok(!scoreStated(`${grade}\n\n${line}`, 12, wrong), line)
+  }
+  for (const second of ['Du hast 11/12 · gut.', 'Du hast 9/10 Punkten · bestanden.']) assert.ok(!scoreStated(`${grade}\n${second}`, 12, 12), second)
   for (const label of ['Punkte', 'Gesamtpunkte', 'Endergebnis', 'Gesamtsumme', 'Prüfungsergebnis']) {
     assert.ok(scoreStated(`${label}: 11/12`, 12, 11), label)
     assert.ok(!scoreStated(`${grade}\n${label}: 11/12`, 12, 12) && !scoreStated(`${grade}\n${label}: 9/10`, 12, 12), label)
