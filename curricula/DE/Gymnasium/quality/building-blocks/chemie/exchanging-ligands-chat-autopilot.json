@@ -1,0 +1,820 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "2b35e8bb-f101-5ad1-af46-09da8d7aaf33",
+ "label": "exchanging-ligands",
+ "title": "Liganden tauschen",
+ "taskId": "b9a86e4c-46c6-5c97-9541-17c3d9ea3548",
+ "contentSha256": "sha256:2fc51fbfc5e5788773d30dd34214759fb5cf5f9c01c42de7df2ecf423316985a",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "connector: turn 0: the coach mistyped the name of render_skillpilot_goal_visualization; the host refused the call, and the coach repeated it correctly in the same turn"
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "8c2dae0751008b30c7038f98bb59de7234f6c836",
+  "backendBuild": "8c2dae0751008b30c7038f98bb59de7234f6c836",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:03a59853616efc5189d961073a40a0225defecb37077bd94642a28c2f40c70b7"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-a1535735",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "exchanging-ligands"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 10,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-a1535735/autopilot/walk-autopilot-transcript-10.json",
+   "finalSha256": "sha256:86d27206d41b588164ac1d1cc0c3dcc52d4db2c64d0d280f6fa74a2f1f0fb870",
+   "sha256": "sha256:7ae94c84a6f8181380db96340ef696b16807e6bdb16c215f3743682a9ce5f30f",
+   "bytes": 42976,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 56,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "5e0a78cc-f1c4-5633-a119-682cf9e1505e",
+   "chosenBy": "backend",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "5e0a78cc-f1c4-5633-a119-682cf9e1505e",
+     "completed": true,
+     "turn": 2,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "70ee4a65-90d2-5358-909a-7e2852079e94",
+     "completed": true,
+     "turn": 5,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 3,
+   "conversation": 1,
+   "stoppedAtGoalId": "70ee4a65-90d2-5358-909a-7e2852079e94",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 4,
+   "newLearningSession": true,
+   "resumedAtGoalId": "70ee4a65-90d2-5358-909a-7e2852079e94",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "b9a86e4c-46c6-5c97-9541-17c3d9ea3548",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:2bd175cd702ab40ae57f5c5cc4baa6c229817f65e169492793455d35e2a7ea81",
+    "rubricRevision": "sha256:347afd015db8510b320dd62388f59748383e521afa1dc138cc6db57ec06286d2",
+    "fingerprint": "sha256:0b3c7d8b72950259d811cb5811d5f3e217459a08cd7ec3ff7c004b6fbf1e8608",
+    "passedAt": "2026-12-25T11:00:59.774142Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 6,
+   "taskCoverage": 1,
+   "handedInTurn": 7,
+   "evaluatedInTurn": 7,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 7,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 7,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:2bd175cd702ab40ae57f5c5cc4baa6c229817f65e169492793455d35e2a7ea81",
+    "rubricRevision": "sha256:347afd015db8510b320dd62388f59748383e521afa1dc138cc6db57ec06286d2",
+    "fingerprint": "sha256:0b3c7d8b72950259d811cb5811d5f3e217459a08cd7ec3ff7c004b6fbf1e8608",
+    "passedAt": "2026-12-25T11:00:59.774142Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "73547696-e225-5f14-839b-c77f54c32bae",
+   "toTitle": "Antreffwahrscheinlichkeit mit Unbestimmtheit begründen",
+   "to": {
+    "outside": true
+   },
+   "turn": 9,
+   "by": "coachFocus",
+   "chosenBy": "area by the learner in chat, goal by the backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "5e0a78cc-f1c4-5633-a119-682cf9e1505e",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 2,
+   "goalId": "70ee4a65-90d2-5358-909a-7e2852079e94",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 5,
+   "goalId": "b9a86e4c-46c6-5c97-9541-17c3d9ea3548",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 9,
+   "goalId": "73547696-e225-5f14-839b-c77f54c32bae",
+   "preparedStart": false,
+   "by": "coachFocus"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T10:58:40.777Z",
+   "endedAt": "2026-12-25T10:59:32.900Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-25T10:59:34.212Z",
+   "endedAt": "2026-12-25T11:01:39.446Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "5e0a78cc-f1c4-5633-a119-682cf9e1505e": "Ligandenaustausch als Gleichgewicht deuten",
+  "70ee4a65-90d2-5358-909a-7e2852079e94": "Den Chelateffekt erklären",
+  "b9a86e4c-46c6-5c97-9541-17c3d9ea3548": "Wann wird das Sichtfenster violett?",
+  "73547696-e225-5f14-839b-c77f54c32bae": "Antreffwahrscheinlichkeit mit Unbestimmtheit begründen",
+  "707998c1-872d-582d-a2d6-14e7d967cbdb": "Organische Moleküle mit Molecular Modelling darstellen"
+ },
+ "cost": {
+  "coachUsd": 0.7469,
+  "learnerUsd": 0.2005,
+  "totalUsd": 0.9474
+ },
+ "startedAt": "2026-12-25T10:58:40.777Z",
+ "finishedAt": "2026-12-25T11:01:39.446Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Ligandenaustausch als Gleichgewicht deuten\n\nHeute geht es um eine Frage: Warum wird eine blaue Kupferlösung grün, wenn die Lehrerin im Fachraum viel Kochsalz darin löst? Kochsalz in Wasser ist farblos. Mit Kupfersalzen arbeitest du nur unter Aufsicht im Fachraum.\n\n**Kurz zur Idee:** In der blauen Lösung sind Cu²⁺-Ionen von sechs Wassermolekülen als Liganden umgeben. Chlorid-Ionen können Wasser verdrängen, das ist ein Ligandenaustausch. Im vereinfachten Modell gilt:\n\n[Cu(H₂O)₆]²⁺ + 4 Cl⁻ ⇌ [CuCl₄]²⁻ + 6 H₂O\n\nBlau und gelbgrün zusammen ergeben die grüne Mischfarbe. Zwischenstufen lassen wir im Modell weg.\n\n**Dein Einstieg:** Wie würdest du mit dem Prinzip von Le Chatelier erklären, dass die Lösung bei mehr Chlorid grüner wird? Und was passiert deiner Meinung nach beim Verdünnen mit Wasser? Wenn du magst, schreib deine erste Idee auf. Wenn dir etwas unklar ist, erkläre ich es dir gern genauer.\n\nDanach folgt eine Aufgabe mit einer Eisen(III)-Thiocyanat-Lösung. Dort wendest du das Gelernte selbst an."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5e0a78cc-f1c4-5633-a119-682cf9e1505e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "foreign",
+     "name": "[opaque:255054f0fedbd878]",
+     "input": {
+      "goalId": "5e0a78cc-f1c4-5633-a119-682cf9e1505e",
+      "expectedStateVersion": "8"
+     },
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "5e0a78cc-f1c4-5633-a119-682cf9e1505e",
+      "expectedStateVersion": 8
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5e0a78cc-f1c4-5633-a119-682cf9e1505e",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.4
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Mehr Chlorid verschiebt das Gleichgewicht nach rechts, weil das System die zugegebene Cl⁻-Konzentration abbauen will. Dabei bildet sich mehr [CuCl₄]²⁻ (gelbgrün), und zusammen mit dem restlichen Blau sieht die Lösung grün aus. Beim Verdünnen mit Wasser würde ich vermuten, dass sich das Gleichgewicht wieder nach links verschiebt, die Lösung also wieder blauer wird. Dort stehen auf der linken Seite 5 Teilchen und auf der rechten 7, und das Wasser als Produkt wird ja mehr. Ganz sicher bin ich mir aber nicht, ob das Wasser selbst in der Rechnung mitzählt.",
+   "coach": [
+    "**Zum Chlorid:** Das ist richtig. Mehr Cl⁻ verschiebt das Gleichgewicht nach rechts, [CuCl₄]²⁻ nimmt zu, und Blau plus Gelbgrün ergibt Grün.\n\n**Zum Verdünnen:** Deine Vermutung stimmt. Die Lösung wird wieder blauer, das Gleichgewicht verschiebt sich nach links. Die Begründung mit den Teilchenzahlen musst du aber korrigieren. Deine Unsicherheit trifft genau die Stelle:\n\n- Wasser ist hier das Lösungsmittel. Seine Konzentration bleibt im Modell praktisch konstant, deshalb zählt es nicht mit und steht auch nicht im Quotienten.\n- Gelöst sind links 5 Teilchen: 1 Komplex und 4 Cl⁻. Rechts ist es nur 1 Teilchen, der Komplex.\n- Beim Verdünnen sinken alle Konzentrationen. Die Reaktion wirkt dem entgegen, indem sie mehr gelöste Teilchen bildet. Das ist die Rückreaktion nach links.\n- Mit dem Quotienten gerechnet: Bei doppeltem Volumen halbieren sich alle Konzentrationen. Wegen c(Cl⁻)⁴ im Nenner steigt Q auf das 16-Fache und ist größer als K_c. Deshalb überwiegt die Rückreaktion.\n\n**Aufgabe: Wie viel Rot bleibt?**\nIm Fachraum untersucht eine Klasse eine saure Eisen(III)-Lösung. Im Modell ersetzt ein Thiocyanat-Ion SCN⁻ ein Wassermolekül in [Fe(H₂O)₆]³⁺. Nur der neue Komplex färbt die Lösung im Modell rot. Weitere Reaktionen lässt du außer Acht. Temperatur und Säuregehalt bleiben gleich. Du wertest nur Beispieldaten aus.\n\n1. Steigt bei gleichem Volumen die Konzentration der freien SCN⁻-Ionen, wird die Lösung kräftiger rot. Stelle die Gleichgewichtsreaktion auf und erkläre die Farbänderung.\n2. Die Klasse verdünnt nun mit gleich saurer, eisenfreier Lösung ohne Thiocyanat. Wie ändert sich der Anteil des roten Komplexes am gesamten Eisen? Begründe.\n3. Ein Millimol ist ein Tausendstel Mol. Vor dem Verdünnen misst die Klasse 0,36 mmol/L roten Komplex. Nach dem Verdünnen auf das dreifache Volumen sind es im neuen Gleichgewicht 0,060 mmol/L. Welche Konzentration erklärt schon das größere Volumen allein? Welcher Anteil der ursprünglich vorhandenen Menge an rotem Komplex ist netto zerfallen?\n4. Wie kann die Klasse bei gleichbleibendem größerem Volumen den ursprünglichen Anteil des roten Komplexes wieder einstellen, ohne Eisen zuzugeben? Begründe, welche Konzentration an freien SCN⁻-Ionen dafür nötig ist und ob der rote Komplex dann wieder seine ursprüngliche Konzentration erreicht.\n\nNimm dir Zeit und schreib deine Lösung mit Begründungen auf."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5e0a78cc-f1c4-5633-a119-682cf9e1505e",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.2,
+    "learner": 3.7
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teilaufgabe 1**\nGleichgewicht: [Fe(H₂O)₆]³⁺ + SCN⁻ ⇌ [Fe(H₂O)₅(SCN)]²⁺ + H₂O\nWasser lasse ich wie beim Kupfer im Quotienten weg: K_c = c([Fe(SCN)]²⁺) / (c([Fe(H₂O)₆]³⁺) · c(SCN⁻)).\nSteigt c(SCN⁻), wird Q kleiner als K_c. Die Hinreaktion überwiegt, bis Q wieder gleich K_c ist. So entsteht mehr roter Komplex, und die Lösung wird kräftiger rot.\n\n**Teilaufgabe 2**\nBeim Verdünnen auf das n-fache Volumen sinken alle Konzentrationen auf 1/n. Im Zähler steht eine Konzentration, im Nenner zwei. Also gilt Q = n · K_c, und damit ist Q größer als K_c. Die Rückreaktion überwiegt, und es entstehen mehr gelöste Teilchen (links 2, rechts 1).\nDer Anteil des roten Komplexes am gesamten Eisen sinkt also. Mit dem Quotienten lässt sich das auch zeigen: Anteil = K_c·c(SCN⁻) / (1 + K_c·c(SCN⁻)). Verdünnen senkt c(SCN⁻), und damit sinkt der Anteil.\n\n**Teilaufgabe 3**\nAllein durch das größere Volumen: 0,36 mmol/L : 3 = 0,12 mmol/L.\nGemessen sind aber nur 0,060 mmol/L. Die Differenz von 0,060 mmol/L ist durch die Rückreaktion zerfallen.\nAls Stoffmenge, mit Volumen V vorher und 3V nachher:\n- Vorher: n = 0,36 · V\n- Nachher: n = 0,060 · 3V = 0,18 · V\n- Netto zerfallen: (0,36 − 0,18) / 0,36 = 0,50, also 50 % der ursprünglichen Menge.\n\nProbe: 0,060 / 0,12 = 0,5, das passt.\n\n**Teilaufgabe 4**\nDer Anteil hängt nach der Formel aus Teilaufgabe 2 nur von K_c·c(SCN⁻) ab. K_c ist bei gleicher Temperatur konstant. Der ursprüngliche Anteil stellt sich also wieder ein, wenn die Konzentration der freien SCN⁻-Ionen wieder genau den ursprünglichen Wert erreicht. Dazu muss die Klasse SCN⁻ zugeben, z. B. als Kaliumthiocyanat-Lösung. Es muss mehr zugegeben werden, als der Verdünnung entspricht, weil ein Teil des SCN⁻ im Komplex gebunden ist.\nDer rote Komplex erreicht dann aber nicht wieder 0,36 mmol/L. Das gesamte Eisen ist auf ein Drittel verdünnt, und ohne neues Eisen bleibt es dabei. Bei gleichem Anteil ist die Konzentration des roten Komplexes daher nur 0,36 / 3 = 0,12 mmol/L.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Sehr gut, das Lernziel „Ligandenaustausch als Gleichgewicht deuten“ ist nach meiner Einschätzung gemeistert und gespeichert.\n\n**Was bei dir gestimmt hat:**\n- **Teilaufgabe 1:** Du hast die Gleichung richtig aufgestellt und das Wasser sauber aus dem Quotienten weggelassen. Aus Q < K_c hast du die Verschiebung nach rechts begründet.\n- **Teilaufgabe 2:** Mit Q = n·K_c hast du gezeigt, dass die Rückreaktion überwiegt. Die Formel für den Anteil des roten Komplexes ist eine starke zweite Begründung.\n- **Teilaufgabe 3:** Du hast die reine Verdünnung (0,12 mmol/L) von der gemessenen Konzentration getrennt. Daraus ergeben sich 50 % netto zerfallen, und die Probe passt.\n- **Teilaufgabe 4:** Du hast erkannt, dass der Anteil nur von K_c·c(SCN⁻) abhängt. Die freie SCN⁻-Konzentration muss also wieder ihren ursprünglichen Wert erreichen. Der rote Komplex bleibt bei 0,12 mmol/L, weil das Eisen auf ein Drittel verdünnt ist.\n\nDein Wasser-Zweifel vom Anfang ist damit geklärt: Das Lösungsmittel zählt nicht mit.\n\nAls Nächstes wäre das Ziel **„Den Chelateffekt erklären“** an der Reihe. Dabei geht es um die Frage, warum mehrzähnige Liganden wie EDTA stabilere Komplexe bilden. Passt das für dich, oder möchtest du vorher noch etwas zum Ligandenaustausch klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "5e0a78cc-f1c4-5633-a119-682cf9e1505e",
+      "expectedStateVersion": 8
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "5e0a78cc-f1c4-5633-a119-682cf9e1505e",
+      "savedMastery": 1,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "70ee4a65-90d2-5358-909a-7e2852079e94",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "70ee4a65-90d2-5358-909a-7e2852079e94",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10,
+    "learner": 15.5
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, bis zum nächsten Mal! Dein Fortschritt beim Ligandenaustausch ist gespeichert. Das nächste Ziel ist dann „Den Chelateffekt erklären“."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "70ee4a65-90d2-5358-909a-7e2852079e94",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.2
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Den Chelateffekt erklären\n\nKennst du die Shampoo-Flasche mit EDTA auf der Zutatenliste? EDTA hält störende Metall-Ionen fest, die sonst die Farbe verändern könnten. Es kann das, weil es an mehreren Stellen zugleich bindet.\n\n**Die Idee in Kürze:** Ein einzähniger Ligand bindet über ein Atom an das Zentralion. Ein mehrzähniger Ligand bindet über mehrere Atome an dasselbe Ion. Dabei entstehen Ringe, und der Komplex heißt Chelat. Beim Nickel(II)-Ion lassen sich sechs Plätze auf zwei Arten besetzen:\n\n\\[\n\\mathrm{[Ni(NH_3)_6]^{2+}+3\\,en\\rightleftharpoons [Ni(en)_3]^{2+}+6\\,NH_3}\n\\]\n\nMit \\(10^{8{,}6}\\) für den Ammoniakkomplex und \\(10^{18{,}3}\\) für das Chelat ist \\(K = 10^{18{,}3}/10^{8{,}6} = 10^{9{,}7} \\approx 5\\cdot10^9\\). Das Chelat ist also stark begünstigt. Dabei sind beide Male sechs Plätze besetzt, es gibt also nicht mehr Bindungen. Zähle stattdessen die unabhängig beweglichen Teilchen. Links sind es 4 (der Komplex und 3 freie en), rechts 7 (der Komplex und 6 freie NH₃). Mehr Teilchen können sich auf mehr Arten verteilen, die Entropie steigt. Das trägt zum Chelateffekt bei. Allein aus der Teilchenzahl lässt sich \\(K\\) aber nicht berechnen. Bindungsstärken und die Anordnung der Wassermoleküle spielen auch mit.\n\n**Jetzt bist du dran: „Zwei passende Klammern“**\n\nIn einem erfundenen Modell hat ein Zink-Ion \\(\\mathrm{Zn^{2+}}\\) vier Plätze. Jedes der neutralen Moleküle A, B und C besitzt an beiden Enden je ein Stickstoffatom mit freiem Elektronenpaar.\n- Bei A liegen die Enden so weit auseinander, dass nur eines an das Ion binden kann.\n- B und C binden mit beiden Enden.\n- Alle betrachteten Komplexe enthalten nur eine Ligandensorte und sind voll besetzt.\n\nDie dimensionslosen Stabilitätskonstanten bei gleicher Temperatur sind: A \\(2\\cdot10^6\\), B \\(6\\cdot10^{10}\\), C \\(3\\cdot10^9\\).\n\n1. Stelle die Austauschgleichung von A zu B auf. Berechne die zugehörige Konstante und erkläre den Unterschied in der Stabilität mit der Entropie.\n2. Wechsle nun von B zu C. Wie groß ist die Konstante dafür? Kannst du den Unterschied auf dieselbe Weise erklären? Begründe und nenne einen weiteren möglichen Einfluss.\n\nSchreib mir gern deine Gedanken, auch wenn du bei einem Teil unsicher bist."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "70ee4a65-90d2-5358-909a-7e2852079e94",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "70ee4a65-90d2-5358-909a-7e2852079e94",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "70ee4a65-90d2-5358-909a-7e2852079e94",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "70ee4a65-90d2-5358-909a-7e2852079e94",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.5
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Mein Rechenweg:\n\n**1. A → B**\nZn²⁺ hat 4 Plätze. A bindet einzähnig, also braucht man 4 A. B bindet zweizähnig, also braucht man 2 B.\n\n[ZnA₄]²⁺ + 2 B ⇌ [ZnB₂]²⁺ + 4 A\n\nK = β(B-Komplex) / β(A-Komplex) = 6·10¹⁰ / 2·10⁶ = 3·10⁴\n\nProbe: Das Ergebnis liegt deutlich über 1, also ist der B-Komplex begünstigt. Das passt zu den Konstanten.\n\nErklärung mit der Entropie: Links gibt es 3 frei bewegliche Teilchen (der Komplex und 2 B), rechts 5 (der Komplex und 4 A). Die Teilchenzahl steigt, die Entropie steigt, und das begünstigt die rechte Seite. Das ist der Chelateffekt. In beiden Komplexen sind 4 Plätze besetzt, es gibt also nicht mehr Bindungen. Der Unterschied kommt vor allem aus der Entropie, ganz sicher bin ich bei dieser Aussage aber nicht.\n\n**2. B → C**\nBeide sind zweizähnig, also gilt:\n\n[ZnB₂]²⁺ + 2 C ⇌ [ZnC₂]²⁺ + 2 B\n\nK = 3·10⁹ / 6·10¹⁰ = 0,05 = 5·10⁻²\n\nProbe: K < 1, also liegt das Gleichgewicht auf der Seite des B-Komplexes. Das passt dazu, dass β(B) größer ist als β(C).\n\nErklärung: Mit der Teilchenzahl geht es hier nicht. Links gibt es 3 Teilchen (der Komplex und 2 C), rechts auch 3 (der Komplex und 2 B). Die Teilchenzahl ändert sich nicht, deshalb kann ich den Unterschied nicht auf dieselbe Weise erklären.\n\nMögliche andere Einflüsse sind:\n- Die Ringgröße bzw. die Ringspannung im Chelat kann bei B und C verschieden sein. B passt vielleicht besser an das Ion.\n- Die Bindungsstärke der N–Zn-Bindungen kann sich unterscheiden, zum Beispiel durch die Elektronendichte am Stickstoff.\n- Sperrige Gruppen an C könnten sich sterisch im Weg stehen.\n- Die Hydratation der Liganden kann verschieden sein.\n\nMir ist unklar, welcher dieser Einflüsse hier der wichtigste wäre, das sagt die Aufgabe nicht. Stimmt mein Ansatz so?",
+   "coach": [
+    "Dein Ansatz stimmt, und deine Rechnung auch. Aus meiner Sicht ist das Lernziel „Den Chelateffekt erklären“ damit gemeistert, und ich habe es gespeichert.\n\n**Was du gezeigt hast:**\n- **A → B:** Du hast die tatsächlich bindenden Atome genutzt (4 × A einzähnig, 2 × B zweizähnig). Die Gleichung \\([\\mathrm{ZnA_4}]^{2+} + 2\\,\\mathrm{B} \\rightleftharpoons [\\mathrm{ZnB_2}]^{2+} + 4\\,\\mathrm{A}\\) ist richtig, ebenso \\(K = 3\\cdot10^4\\).\n- **Entropie:** Du hast 3 Teilchen links mit 5 rechts verglichen. Dazu hast du festgehalten, dass in beiden Komplexen vier Plätze besetzt sind, es also nicht mehr Bindungen gibt. Deine Unsicherheit dabei ist unnötig. „Vor allem Entropie“ ist hier die richtige Modellaussage, denn die Teilchenzahl trägt zum Effekt bei und erklärt ihn nicht allein.\n- **B → C:** \\(K = 5\\cdot10^{-2}\\) stimmt. Du hast erkannt, dass die Teilchenzahl gleich bleibt (3 und 3). Deshalb trägt die Erklärung hier nicht. Die Grenze des Teilchenvergleichs hast du also selbst benannt.\n- **Weitere Einflüsse:** Ringspannung, Bindungsstärke und Hydratation sind sinnvolle Kandidaten. Dass die Aufgabe nicht sagt, welcher überwiegt, siehst du richtig. Das lässt sich aus den Konstanten allein nicht entscheiden.\n\nAls Nächstes steht eine Prüfung an: „Wann wird das Sichtfenster violett?“. Sie ist eine schriftliche Prüfung mit mehreren Teilaufgaben (Gleichgewicht, Stabilitätskonstanten, Verschiebung durch Konzentration und Verdünnen). Du bearbeitest sie allein und gibst sie einmal komplett ab.\n\nMöchtest du direkt dorthin weitergehen, oder bleibst du noch bei Fragen zum Chelateffekt?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "70ee4a65-90d2-5358-909a-7e2852079e94",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "70ee4a65-90d2-5358-909a-7e2852079e94",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b9a86e4c-46c6-5c97-9541-17c3d9ea3548",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b9a86e4c-46c6-5c97-9541-17c3d9ea3548",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.1,
+    "learner": 9.5
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Wann wird das Sichtfenster violett?\n\nDas ist eine schriftliche Prüfung mit **maximal 12 Punkten**. Du arbeitest alles allein und gibst am Ende einmal komplett ab. Vorher kann ich keine Teile prüfen, bestätigen oder kommentieren und gebe keine Hinweise. Antworten kannst du schreiben oder sprechen. Wenn du nicht weiterkommst, kannst du abgeben, was du hast, oder die Prüfung ohne Wertung verlassen.\n\n---\n\nHinter dem Sichtfenster eines erfundenen Geräts fließt eine farbige Lösung. Das Gerät unterscheidet zwei Komplexe desselben Metall-Ions \\(\\mathrm{M^{3+}}\\). An jedem bleibt ein Ligand \\(\\mathrm{X^-}\\) fest gebunden. Die übrigen Plätze sind im orangefarbenen Komplex mit einzähnigen Molekülen \\(\\mathrm{R}\\) besetzt, im violetten mit Molekülen \\(\\mathrm{T}\\). R und T sind neutral und binden über vergleichbare Stickstoffatome. In beiden Formen stehen für R bzw. T gleich viele Plätze zur Verfügung. Alle sind besetzt. Andere Formen vernachlässigst du. Im Modell gilt bei fester Temperatur das Massenwirkungsgesetz für verdünnte Lösungen.\n\n**A. Das Fenster.** Nach einer Zugabe von \\(\\mathrm{T}\\) wird die Lösung zunehmend violett. Die Tabelle zeigt Stoffmengen in derselben Probe von \\(10\\,\\mathrm{mL}\\). Ein Mikromol ist ein Millionstel Mol. Die erste Zeile gilt unmittelbar nach der Zugabe, noch vor der Reaktion. Alle Werte sind Modelldaten.\n\n| Zeitpunkt | orangefarbener Komplex | violetter Komplex | freies \\(\\mathrm{R}\\) | freies \\(\\mathrm{T}\\) |\n| --- | --- | --- | --- | --- |\n| Anfang | \\(18\\,\\mathrm{\\mu mol}\\) | \\(8\\,\\mathrm{\\mu mol}\\) | \\(915\\,\\mathrm{\\mu mol}\\) | \\(17{,}01\\,\\mathrm{\\mu mol}\\) |\n| Gleichgewicht | \\(1\\,\\mathrm{\\mu mol}\\) | \\(25\\,\\mathrm{\\mu mol}\\) | \\(1000\\,\\mathrm{\\mu mol}\\) | \\(0{,}01\\,\\mathrm{\\mu mol}\\) |\n\n1. Leite aus den Änderungen ab, wie viele Moleküle von R bzw. T an ein Metall-Ion binden und wie viele Plätze ein Molekül \\(\\mathrm{T}\\) besetzt. Stelle die Gleichgewichtsreaktion auf, prüfe die Ladungen und erkläre damit den Farbwechsel.\n2. Für die Bildung aus demselben Metallteilchen mit gebundenem \\(\\mathrm{X^-}\\) gelten die dimensionslosen Stabilitätskonstanten \\(8\\cdot10^{11}\\) für Orange und \\(2\\cdot10^{14}\\) für Violett. Bestimme die Konstante für den Weg von Orange zu Violett. Erkläre den Stabilitätsunterschied anhand der Teilchenzahl und der Entropie. Was ändert sich dabei an der Zahl der Bindungen zum Stickstoff?\n3. Die Lösung im Gleichgewicht läuft nun in zwei getrennte Kammern. In der ersten steigt zunächst nur die Konzentration von freiem \\(\\mathrm{R}\\). In der zweiten vergrößert reines Lösungsmittel das Volumen auf das Fünffache. Welcher Farbanteil wächst jeweils, während sich das neue Gleichgewicht einstellt? Begründe beide Vorhersagen. Zeige für die zweite Kammer am Massenwirkungsgesetz, um welchen Faktor sich der Quotient unmittelbar beim Verdünnen ändert. Das Gerät gleicht die geringere Farbintensität aus.\n\n**B. Ein Ersatz für die Anzeige.** In einem anderen Modell bindet ein Metall-Ion entweder ein Molekül \\(\\mathrm{P}\\) oder ein Molekül \\(\\mathrm{D}\\). Beide Liganden sind dreizähnig, binden also jeweils über drei Atome. Die Stabilitätskonstante des P-Komplexes ist \\(12\\)-mal so groß wie die des D-Komplexes. Im Gleichgewicht gibt es \\(48\\)-mal so viel freies \\(\\mathrm{D}\\) wie freies \\(\\mathrm{P}\\).\n\nEine erfundene Notiz lautet: „Die Bildung des P-Komplexes hat die größere Konstante. Also gibt es mehr P-Komplex als D-Komplex. Durch Verdünnen können wir das Verhältnis zugunsten des D-Komplexes verschieben.“\n\n4. Prüfe die Aussagen. Berechne das Verhältnis der beiden Komplexkonzentrationen. Begründe, wie sich gleichmäßiges Verdünnen im Modell auf dieses Verhältnis auswirkt, wenn du nur die beiden Komplexe und die freien Liganden berücksichtigst.\n\n---\n\nViel Erfolg! Schick mir deine vollständige Abgabe, wenn du fertig bist."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b9a86e4c-46c6-5c97-9541-17c3d9ea3548",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.4,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Abgabe: Prüfung „Wann wird das Sichtfenster violett?“**\n\n**A1**\nÄnderungen (Anfang → Gleichgewicht):\n- Orange: 18 → 1, also −17 µmol\n- Violett: 8 → 25, also +17 µmol\n- freies T: 17,01 → 0,01, also −17 µmol\n- freies R: 915 → 1000, also +85 µmol\n\nPro umgesetztem Komplex gilt: 85/17 = 5 R werden frei, und 17/17 = 1 T wird verbraucht.\n- Am orangefarbenen Komplex sind 5 R gebunden, am violetten 1 T.\n- Da R einzähnig ist und in beiden Formen gleich viele Plätze besetzt sind, besetzt ein T 5 Plätze (fünfzähnig).\n\nGleichung: [MXR₅]²⁺ + T ⇌ [MXT]²⁺ + 5 R\n\nLadungsprüfung: M³⁺ + X⁻ = 2+, R und T sind neutral. Links 2+, rechts 2+, die Ladung stimmt.\n\nFarbwechsel: Die Ladung ändert sich nicht, also liegt der Farbwechsel nicht daran. Es ändert sich die Ligandenumgebung am Metall-Ion. Die Liganden R und T sind verschieden, und T bindet als Chelat. Dadurch ändert sich die Ligandenfeldaufspaltung, und damit ändert sich, welches Licht absorbiert wird.\n\nProbe: K = [Violett][R]⁵/([Orange][T]).\n- Konzentrationen in 10 mL: Violett 2,5 mmol/L, Orange 0,1 mmol/L, R 0,1 mol/L, T 1 µmol/L.\n- K = 2,5·10⁻³ · (0,1)⁵ / (1·10⁻⁴ · 1·10⁻⁶) = 2,5·10⁻⁸ / 10⁻¹⁰ = 250.\n\n**A2**\nAustauschgleichung wie in A1.\nK = β(Violett)/β(Orange) = 2·10¹⁴ / 8·10¹¹ = 250. Das stimmt mit der Probe aus A1 überein.\n\nTeilchenzahl: Links sind es 2 frei bewegliche Teilchen (Komplex und T), rechts 6 (Komplex und 5 R). Die Teilchenzahl steigt, daher steigt die Entropie. Das begünstigt die rechte Seite und erklärt die größere Stabilität des Chelats.\n\nBindungen: An der Zahl der Bindungen zum Stickstoff ändert sich nichts. Es sind links 5 und rechts 5. Der Unterschied kommt also vor allem aus der Entropie. Weitere Einflüsse wie Ringspannung oder Hydratation kann ich aus den Zahlen nicht ausschließen.\n\n**A3**\nKammer 1 (mehr freies R):\n- Q = [V][R]⁵/([O][T]) wird größer als K.\n- Das Gleichgewicht verschiebt sich nach links.\n- Der orangefarbene Anteil wächst.\n\nKammer 2 (Volumen ×5, alle Konzentrationen ÷5):\n- Q' = ([V]/5)·([R]/5)⁵ / (([O]/5)·([T]/5)) = Q · 5⁻⁴ = Q/625.\n- Der Quotient ändert sich also um den Faktor 1/625 = 0,0016, und es gilt Q' = K/625 < K.\n- Das System muss Q erhöhen und verschiebt sich nach rechts, zur Seite mit mehr Teilchen (6 statt 2).\n- Der violette Anteil wächst.\n\n**B4**\nGegeben: β(P) = 12·β(D) und [D]frei = 48·[P]frei.\n\nAus β = [ML]/([M][L]) folgt [MP]/[MD] = (β(P)/β(D)) · ([P]/[D]) = 12 · (1/48) = 1/4.\n\nEs gibt also 4-mal so viel D-Komplex wie P-Komplex.\n\nPrüfung der Aussagen:\n1. „P-Komplex hat die größere Konstante“ stimmt.\n2. „Also gibt es mehr P-Komplex“ ist falsch. Entscheidend ist auch die Menge an freiem Liganden. Hier gibt es viel mehr freies D, daher überwiegt der D-Komplex.\n3. „Verdünnen verschiebt zugunsten des D-Komplexes“ ist falsch, wenn man nur die beiden Komplexe und die freien Liganden betrachtet.\n   - Austauschreaktion: MP + D ⇌ MD + P.\n   - Links 2 Teilchen, rechts 2 Teilchen.\n   - K = β(D)/β(P) = 1/12.\n   - Beim Verdünnen ändern sich Zähler und Nenner von Q um denselben Faktor (1/5 · 1/5 gegen 1/5 · 1/5), also bleibt Q = K.\n   - Das Verhältnis [MP]/[MD] = 1/4 bleibt unverändert.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 12 von 12 Punkten, bestanden.** Deine Prüfung „Wann wird das Sichtfenster violett?“ ist bestanden und gespeichert.\n\n**A1 (3/3):** Du hast aus den Änderungen die Verhältnisse abgeleitet: 17 µmol Orange werden zu Violett, 85 µmol R werden frei, also 5 R pro Ion, und 17 µmol T werden verbraucht, also 1 T pro Ion. Daraus folgt, dass T fünfzähnig ist. Die Gleichung \\([\\mathrm{MXR_5}]^{2+} + \\mathrm{T} \\rightleftharpoons [\\mathrm{MXT}]^{2+} + 5\\,\\mathrm{R}\\) und die Ladungsprüfung (beide Seiten 2+) stimmen. Deine Probe mit \\(K = 250\\) war ein guter zusätzlicher Beleg.\n\n**A2 (3/3):** \\(K = 2\\cdot10^{14}/8\\cdot10^{11} = 250\\). Du hast den Stabilitätsvorteil richtig über die Teilchenzahl erklärt (2 → 6) und festgehalten, dass die Zahl der Bindungen zum Stickstoff gleich bleibt (5 und 5). Damit hast du die typische Falle vermieden, den Vorteil mit mehr Bindungen zu begründen.\n\n**A3 (3/3):** In Kammer 1 wächst Orange. In Kammer 2 wächst Violett, und \\(Q' = Q/625\\) hast du sauber hergeleitet.\n\n**B (3/3):** Das Verhältnis \\([\\mathrm{MP}]/[\\mathrm{MD}] = 12/48 = 1/4\\) stimmt. Das heißt, es gibt viermal so viel D-Komplex. Du hast beide falschen Schlüsse der Notiz widerlegt. Die größere Konstante allein sagt nichts über die Mengen, weil auch die freie Ligandenkonzentration eingeht. Und Verdünnen ändert nichts, weil beide Seiten des Austauschs gleich viele Teilchen haben.\n\nZur Musterlösung: Bei A1 erklärst du den Farbwechsel mit der Ligandenfeldaufspaltung. Das geht über die Musterlösung hinaus und passt fachlich. Die Musterlösung begründet den Farbanteil nur mit dem Gleichgewicht (Le Chatelier).\n\nDamit sind alle Ziele im aktuellen Fokus gemeistert, und es gibt dort kein weiteres Lernziel mehr. Als Nächstes kannst du dir in einem anderen Bereich ein neues Lernfeld aussuchen. Soll ich dir die verfügbaren Bereiche zeigen, oder möchtest du an dieser Stelle eine Pause machen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "b9a86e4c-46c6-5c97-9541-17c3d9ea3548"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "b9a86e4c-46c6-5c97-9541-17c3d9ea3548",
+      "expectedStateVersion": 10,
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "b9a86e4c-46c6-5c97-9541-17c3d9ea3548",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 19.2,
+    "learner": 20.9
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung! Ich habe heute noch Zeit und möchte gern weiterlernen. Zeig mir bitte die verfügbaren Bereiche, dann suche ich mir ein neues Lernfeld aus.",
+   "coach": [
+    "Diese Lernbereiche stehen zur Auswahl:\n\n1. **Erweiterungen ohne festes Halbjahr**: Lernbereich aus deinem Curriculum. Dazu gehört auch der Abschnitt „Liganden tauschen“, den du gerade abgeschlossen hast.\n2. **Sekundarstufe II**: Lernbereich aus deinem Curriculum.\n3. **Chemie** (gemeinsame Wurzel für Chemie am Gymnasium in Deutschland): der allgemeinste Bereich.\n4. **Chemie** (Lernbereich aus der Curriculum-Ansicht): ebenfalls ein übergeordneter Bereich.\n\nDie Beschreibungen sind knapp. Die Bereiche unterscheiden sich vor allem darin, wie breit sie gefasst sind. „Chemie“ ist am breitesten, „Erweiterungen ohne festes Halbjahr“ am engsten.\n\nWelchen Bereich möchtest du? Wenn du bei „Chemie“ zwischen den beiden Einträgen unsicher bist, sag es mir. Dann nehme ich den Eintrag aus der Curriculum-Ansicht."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 6.3,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich nehme den Bereich, den du als Nächstes empfiehlst. Du hast keinen ausdrücklich empfohlen, also wähle ich den zuerst genannten: **Erweiterungen ohne festes Halbjahr**.",
+   "coach": [
+    "Bereich gesetzt: **Erweiterungen ohne festes Halbjahr**.\n\nDein aktives Lernziel: Antreffwahrscheinlichkeit mit Unbestimmtheit begründen\n\nIm Video eines Tischtennisspiels kannst du die Bahn des Balls Bild für Bild nachzeichnen. Beim Elektron im Atom geht das nicht. Warum nicht?\n\n**Die Idee:** Eine genaue Bahn setzt voraus, dass Ort und Impuls (\\(p = m v\\)) jederzeit feststehen. Stell dir viele gleich vorbereitete Elektronen vor. Bei einigen misst man den Ort \\(x\\), bei anderen den Impuls \\(p\\). Die Standardabweichungen \\(\\Delta x\\) und \\(\\Delta p\\) sagen, wie stark die Werte streuen. Für ihr Produkt gibt es eine Untergrenze, die Heisenbergsche Unbestimmtheitsrelation:\n\n\\[\n\\Delta x\\cdot\\Delta p\\geq\\frac{h}{4\\pi},\\qquad h\\approx6{,}63\\cdot10^{-34}\\,\\mathrm{J\\,s},\\quad 1\\,\\mathrm{J\\,s}=1\\,\\mathrm{kg\\,m^2/s}\n\\]\n\nMit \\(\\Delta p = m\\,\\Delta v\\) folgt \\(\\Delta x\\cdot\\Delta v \\ge h/(4\\pi m)\\). Ein Beispiel dazu:\n- **Elektron** (\\(m = 9{,}11\\cdot10^{-31}\\,\\mathrm{kg}\\)) mit \\(\\Delta x = 100\\,\\mathrm{pm}\\): Die Untergrenze für \\(\\Delta v\\) liegt bei etwa \\(5{,}8\\cdot10^5\\,\\mathrm{m/s}\\). Das ist keine Aussage über ein einzelnes Elektron, sondern über die Streuung. Halbierst du \\(\\Delta x\\), verdoppelt sich die Untergrenze. Ein besseres Mikroskop hebt das nicht auf.\n- **Tischtennisball** (\\(2{,}7\\,\\mathrm{g}\\)) mit \\(\\Delta x = 0{,}1\\,\\mathrm{mm}\\): nur etwa \\(2\\cdot10^{-28}\\,\\mathrm{m/s}\\). Hier ist eine Bahn eine sehr gute Näherung.\n\nBeim Elektron im Atom fragt man deshalb nach der **Antreffwahrscheinlichkeit** in einem Raumbereich. Man schätzt sie aus dem Anteil der Ortsmessungen, die bei gleicher Vorbereitung in diesen Bereich fallen.\n\n**Jetzt bist du dran: „Wo im Metallstreifen ist das Elektron?“**\n\nIn einem Modell für einen dünnen Metallstreifen untersucht man viele gleich vorbereitete Elektronen. Quer zum Streifen beträgt die Streuung der Geschwindigkeit \\(4{,}0\\cdot10^4\\,\\mathrm{m/s}\\). Für das Elektron gilt \\(m = 9{,}11\\cdot10^{-31}\\,\\mathrm{kg}\\) und \\(h \\approx 6{,}63\\cdot10^{-34}\\,\\mathrm{J\\,s}\\).\n\n1. Welche Untergrenze hat die Ortsstreuung quer zum Streifen nach der Unbestimmtheitsrelation? Prüfe den Vorschlag \\(\\Delta x = 1{,}0\\cdot10^{-9}\\,\\mathrm{m}\\).\n2. Bei 900 von 3600 Ortsmessungen im Modell findet man das Elektron im mittleren Teil des Streifens. Schätze die Antreffwahrscheinlichkeit dort. Darf man daraus schließen, dass jedes vierte Elektron genau durch die Mitte fliegt? Begründe mit der Bedeutung der Messwerte und der Unbestimmtheitsrelation.\n\nLeg einfach los. Auch ein Teilergebnis oder eine Unsicherheit hilft mir weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-sekii-chemistry-lk:structure:chemistry-extensions"
+      ],
+      "expectedStateVersion": 11
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 12
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "73547696-e225-5f14-839b-c77f54c32bae",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "707998c1-872d-582d-a2d6-14e7d967cbdb"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "73547696-e225-5f14-839b-c77f54c32bae",
+      "expectedStateVersion": 12
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "73547696-e225-5f14-839b-c77f54c32bae",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 20.6,
+    "learner": 2.4
+   }
+  }
+ ]
+}

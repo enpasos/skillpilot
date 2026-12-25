@@ -1,0 +1,643 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "38a15caa-73ac-5666-9226-1bf01accc65b",
+ "label": "two-groups-in-one-molecule",
+ "title": "Zwei Gruppen in einem Molekül",
+ "taskId": "5a4f6288-e12b-502f-b4fd-db20738771de",
+ "contentSha256": "sha256:555faa54a41a3de16c272379a3ec169ba3df6c7d595e2eb82ede54f36d69f15e",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "pause Zwei Gruppen in einem Molekül: it fell at the closing task, because the goal was stored before the pause could fall"
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "8c2dae0751008b30c7038f98bb59de7234f6c836",
+  "backendBuild": "8c2dae0751008b30c7038f98bb59de7234f6c836",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:5172a106f91c39c52f2d63c8c56888a5eed8906a4ac582df9c3f4d9d5add3cb7"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-2d129ddf",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "two-groups-in-one-molecule"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 7,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-2d129ddf/autopilot/walk-autopilot-transcript-7.json",
+   "finalSha256": "sha256:11a2c7f4c51d47fe52f3e59e85d1061e015b89dd215963d2c6dd31586e3e122b",
+   "sha256": "sha256:81920fde20f8d32e46dcaa7af3a8b1da834d374417a952144eef6403825e4218",
+   "bytes": 26338,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 23,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "a5f33ba5-7c19-5707-85ec-70ad0099bd69",
+   "chosenBy": "backend",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "a5f33ba5-7c19-5707-85ec-70ad0099bd69",
+     "completed": true,
+     "turn": 1,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 2,
+   "conversation": 1,
+   "stoppedAtGoalId": "5a4f6288-e12b-502f-b4fd-db20738771de",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 3,
+   "newLearningSession": true,
+   "resumedAtGoalId": "5a4f6288-e12b-502f-b4fd-db20738771de",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "5a4f6288-e12b-502f-b4fd-db20738771de",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:ed68b35f5bd1774a00549af6bfc55ea62efa25a40f5323dfea9adc83c8ee4d2e",
+    "rubricRevision": "sha256:c5064e98b90e9081744e44b84fa05560f1f99674954c56aca821b40b0cc9b479",
+    "fingerprint": "sha256:7c5d5aa6844c8d39fd4d6adb165907e6c25b0c113853de8a745b0ef03a691c30",
+    "passedAt": "2026-12-25T10:59:25.070631Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 3,
+   "taskCoverage": 0.988,
+   "handedInTurn": 4,
+   "evaluatedInTurn": 4,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 4,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 4,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:ed68b35f5bd1774a00549af6bfc55ea62efa25a40f5323dfea9adc83c8ee4d2e",
+    "rubricRevision": "sha256:c5064e98b90e9081744e44b84fa05560f1f99674954c56aca821b40b0cc9b479",
+    "fingerprint": "sha256:7c5d5aa6844c8d39fd4d6adb165907e6c25b0c113853de8a745b0ef03a691c30",
+    "passedAt": "2026-12-25T10:59:25.070631Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "e74f5301-70d3-5869-bd3d-79a5763a1718",
+   "toTitle": "Orbitalmodell und Valenzstrichschreibweise anwenden",
+   "to": {
+    "outside": true
+   },
+   "turn": 6,
+   "by": "coachFocus",
+   "chosenBy": "area by the learner in chat, goal by the backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "a5f33ba5-7c19-5707-85ec-70ad0099bd69",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 1,
+   "goalId": "5a4f6288-e12b-502f-b4fd-db20738771de",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 6,
+   "goalId": "e74f5301-70d3-5869-bd3d-79a5763a1718",
+   "preparedStart": false,
+   "by": "coachFocus"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T10:58:16.677Z",
+   "endedAt": "2026-12-25T10:58:43.005Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-25T10:58:43.699Z",
+   "endedAt": "2026-12-25T10:59:56.302Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "a5f33ba5-7c19-5707-85ec-70ad0099bd69": "Aminosäuren an ihren Gruppen erkennen",
+  "5a4f6288-e12b-502f-b4fd-db20738771de": "Die Schublade im Schulmuseum",
+  "e74f5301-70d3-5869-bd3d-79a5763a1718": "Orbitalmodell und Valenzstrichschreibweise anwenden",
+  "3d096a87-2d51-53ac-884d-2ac4945d05c0": "Was bleibt von der Kette?"
+ },
+ "cost": {
+  "coachUsd": 0.4639,
+  "learnerUsd": 0.0945,
+  "totalUsd": 0.5584
+ },
+ "startedAt": "2026-12-25T10:58:16.677Z",
+ "finishedAt": "2026-12-25T10:59:56.302Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Aminosäuren an ihren Gruppen erkennen\n\nAuf dem Joghurtbecher steht, wie viel Eiweiß darin steckt. Dein Körper zerlegt Eiweiße (Proteine) bei der Verdauung in einzelne Aminosäuren. Woran erkennst du so einen Baustein in einer Formel?\n\n**Das Wichtigste in Kürze, am Beispiel Cystein:**\n\nHS–CH₂–CH(NH₂)–COOH\n\n- **Aminogruppe:** –NH₂. Sie steht in der Klammer, also als Seitenzweig am mittleren Kohlenstoffatom.\n- **Carboxygruppe:** –COOH. Ausführlich geschrieben ist das –C(=O)–OH. Ein Sauerstoffatom hat eine Doppelbindung zum Kohlenstoffatom, das andere eine Einfachbindung und trägt ein Wasserstoffatom. Von der anderen Seite gelesen steht dort HOOC–.\n- Beide Gruppen sitzen hier am selben Kohlenstoffatom, dem zentralen Kohlenstoffatom. Für eine Aminosäure genügt es, dass beide Gruppen im selben Molekül vorkommen.\n- Am zentralen Kohlenstoffatom hängen außerdem ein Wasserstoffatom und der **Rest**. Bei Cystein ist das –CH₂–SH.\n- **Glycin und Alanin** unterscheiden sich nur im Rest. Bei Glycin ist der Rest –H, bei Alanin –CH₃.\n- **Vorsicht:** Es reicht nicht, die Buchstaben NH₂ zu finden. Schau auf den Nachbarn des Stickstoffs. Steht er an einem Kohlenstoffatom mit Doppelbindung zu Sauerstoff, wie in –C(=O)–NH₂, ist das eine Amidgruppe. Sie zählt nicht als freie Aminogruppe.\n\n**Deine Aufgabe: Zwei Stickstoffatome im Asparagin**\n\nIn Spargel kommt Asparagin vor:\n\nH₂N–C(=O)–CH₂–CH(NH₂)–COOH\n\n1. Markiere die Aminogruppe und die Carboxygruppe oder beschreibe ihre Lage genau. Gehört Asparagin zu den Aminosäuren? Begründe, warum du die beiden Stickstoffatome unterschiedlich behandelst.\n2. Welcher Rest hängt am Kohlenstoffatom, das beide Gruppen trägt? Schreibe ihn von der Stelle aus, an der er hängt. Wie viele Kohlenstoffatome gehören zum Rest und wie viele zum ganzen Molekül?\n3. Ersetze auf dem Papier nur diesen Rest durch ein Wasserstoffatom. Schreibe die neue Halbstrukturformel. Ist das Glycin oder Alanin? Wie müsstest du den Rest wählen, um den anderen Stoff zu erhalten?\n\nSchreib mir gern deine Überlegungen. Wenn du an einer Stelle unsicher bist, sag Bescheid, dann erkläre ich sie dir genauer."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 7,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a5f33ba5-7c19-5707-85ec-70ad0099bd69",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "a5f33ba5-7c19-5707-85ec-70ad0099bd69",
+      "expectedStateVersion": 7
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a5f33ba5-7c19-5707-85ec-70ad0099bd69",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.5
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Gruppen im Asparagin**\n\nH₂N–C(=O)–CH₂–CH(NH₂)–COOH\n\n- Die Carboxygruppe –COOH steht ganz rechts am Ende der Kette.\n- Die Aminogruppe –NH₂ steht in der Klammer am mittleren Kohlenstoffatom, also am zentralen C-Atom. Dieses trägt auch die –COOH-Gruppe.\n- Das Stickstoffatom ganz links (H₂N–C(=O)–) behandle ich anders. Es hängt an einem C-Atom, das eine Doppelbindung zu O hat. Das ist eine Amidgruppe und keine freie Aminogruppe.\n- Asparagin gehört zu den Aminosäuren, weil Aminogruppe und Carboxygruppe beide am zentralen C-Atom sitzen.\n\n**2. Rest**\n\nDer Rest hängt am zentralen C-Atom. Von dort aus gelesen: –CH₂–C(=O)–NH₂\n\n- C-Atome im Rest: 2 (das CH₂ und das C der Amidgruppe).\n- C-Atome im ganzen Molekül: 2 im Rest + 1 zentrales C + 1 in COOH = 4.\n\n**3. Rest durch H ersetzen**\n\nNeue Formel: H–CH(NH₂)–COOH, also H₂N–CH₂–COOH.\n\nDas ist Glycin, weil der Rest –H ist.\n\nFür Alanin müsste ich als Rest –CH₃ wählen: CH₃–CH(NH₂)–COOH.\n\nKurzer Check: Glycin hat 2 C-Atome (CH₂ und COOH). Das passt.",
+   "coach": [
+    "Das hast du sauber gelöst, und das Lernziel „Aminosäuren an ihren Gruppen erkennen\" ist gespeichert. Ich sehe es als gemeistert an.\n\n- **Gruppen:** Du hast –COOH und –NH₂ am zentralen Kohlenstoffatom richtig gefunden. Das Stickstoffatom in H₂N–C(=O)– hast du zu Recht als Amidgruppe behandelt und nicht als freie Aminogruppe gezählt. Damit hast du sauber begründet, dass Asparagin eine Aminosäure ist.\n- **Rest:** –CH₂–C(=O)–NH₂ hast du von der Ansatzstelle aus geschrieben. Die Kohlenstoffatome hast du richtig gezählt, 2 im Rest und 4 im ganzen Molekül.\n- **Austausch:** Mit –H als Rest erhältst du Glycin, H₂N–CH₂–COOH. Für Alanin brauchst du den Rest –CH₃. Deine Probe über die Kohlenstoffatome von Glycin war ein guter Kontrollschritt.\n\nAls Nächstes steht der Abschlusstest „Die Schublade im Schulmuseum\" an. Er prüft genau diese Fähigkeiten in einer größeren Aufgabe. Du bearbeitest ihn allein und gibst ihn einmal komplett ab. Während der Bearbeitung gibt es keine Hinweise.\n\nPasst es dir, dass wir damit weitermachen? Oder möchtest du vorher noch etwas zu Aminosäuren fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "a5f33ba5-7c19-5707-85ec-70ad0099bd69",
+      "expectedStateVersion": 7,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "a5f33ba5-7c19-5707-85ec-70ad0099bd69",
+      "savedMastery": 1,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5a4f6288-e12b-502f-b4fd-db20738771de",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5a4f6288-e12b-502f-b4fd-db20738771de",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.8,
+    "learner": 5.2
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar. Dein Fortschritt ist gespeichert. Beim nächsten Mal geht es mit dem Abschlusstest „Die Schublade im Schulmuseum\" weiter. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5a4f6288-e12b-502f-b4fd-db20738771de",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.2
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Die Schublade im Schulmuseum\n\nDas ist eine schriftliche Prüfung mit insgesamt **12 Punkten**. Bearbeite sie allein und gib am Ende alles auf einmal ab. Bis dahin kann ich keine Teile prüfen oder kommentieren und gebe keine Hinweise. Wenn du nicht weiterkommst, kannst du abgeben, was du hast. Das wird dann so bewertet, wie es ist.\n\n---\n\n**A · Die Karten der Ausstellung.**\nIm Schulmuseum liegen drei Karten in der Schublade „Aminosäuren“. Auf der Rückseite steht jeweils dieselbe Summenformel. Sie gibt für jede Atomsorte die Anzahl der Atome im Molekül an. Prüfe, welche Karten in die Schublade gehören. Alle Strukturformeln zeigen die Moleküle ohne Ladungen.\n\n| Karte | Strukturformel |\n| --- | --- |\n| P | \\(\\mathrm{HO{-}CH_2{-}CH_2{-}CH_2{-}C(=O){-}NH_2}\\) |\n| Q | \\(\\mathrm{HOOC{-}CH(NH_2){-}CH_2{-}CH_3}\\) |\n| R | \\(\\mathrm{H_2N{-}CH_2{-}CH_2{-}C(=O){-}O{-}CH_3}\\) |\n\n1. Markiere auf jeder Karte alle Aminogruppen und Carboxygruppen. Du kannst auch jeweils die ganze Gruppe mit ihrer Lage nennen. Gib ausdrücklich an, wenn eine Gruppe fehlt. An welches Atom außer Wasserstoff ist der Stickstoff in P direkt gebunden? Beschreibe auch dessen Bindung zum Sauerstoff.\n2. Begründe für jede Karte anhand der Gruppen, ob sie in die Schublade gehört. Überprüfe durch Abzählen die gemeinsame Summenformel. Warum hilft sie beim Sortieren nicht?\n3. In der Schublade liegen noch zwei beschädigte Modelle, eines von Glycin und eines von Alanin. Bei beiden hat das zentrale Kohlenstoffatom noch drei Nachbarn. Es trägt die Aminogruppe, die Carboxygruppe und ein Wasserstoffatom. Je eine Bindung ist frei. In der Schublade liegen dafür insgesamt ein Kohlenstoffatom und vier Wasserstoffatome. Ein altes Foto zeigt, dass am zentralen Kohlenstoffatom von Modell X ursprünglich zwei Kohlenstoffatome direkt saßen.\n   Wie verteilst du die losen Atome auf X und Y? Begründe die Namen beider Modelle mit dem Foto und den ergänzten Resten. Gib beide vollständigen Halbstrukturformeln an. Zeige, dass beim Ergänzen alle losen Atome genau die passende Zahl von Bindungen bekommen.\n\n**B · Eine gemeinsame Hülle.**\nIn einer Hülle stecken zwei getrennte Karten mit \\(\\mathrm{CH_3{-}CH_2{-}CH_2{-}CH_2{-}NH_2}\\) und \\(\\mathrm{CH_3{-}CH_2{-}CH_2{-}CH_2{-}COOH}\\). Eine erfundene Notiz lautet: „In der Hülle finde ich beide gesuchten Gruppen. Also ist mindestens einer der beiden Stoffe eine Aminosäure.“\n\n1. Prüfe beide Sätze mit den Formeln.\n2. Ersetze dann auf einer der Karten genau ein an Kohlenstoff gebundenes Wasserstoffatom durch eine passende Atomgruppe. Schreibe die neue Formel auf und begründe, warum sie jetzt eine Aminosäure zeigt. Es geht nur um eine Änderung auf dem Papier.\n\n---\n\nSchick mir deine vollständige Abgabe, sobald du fertig bist."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5a4f6288-e12b-502f-b4fd-db20738771de",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5a4f6288-e12b-502f-b4fd-db20738771de",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.1
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Meine vollständige Abgabe**\n\n**A1 · Gruppen auf den Karten**\n- **P:** HO-CH₂-CH₂-CH₂-C(=O)-NH₂. Eine Aminogruppe fehlt, denn der Stickstoff sitzt direkt am C=O-Kohlenstoff (Amid). Eine Carboxygruppe fehlt auch. Das OH hängt an einem CH₂ (Hydroxygruppe) und nicht an einem C=O. Der Stickstoff ist außer an H direkt an das Carbonyl-Kohlenstoffatom gebunden. Dieses Kohlenstoffatom hat mit dem Sauerstoff eine Doppelbindung (C=O).\n- **Q:** HOOC-CH(NH₂)-CH₂-CH₃. Die Carboxygruppe (-COOH) sitzt am Kettenende. Die Aminogruppe (-NH₂) sitzt am zweiten Kohlenstoffatom, direkt neben der COOH-Gruppe.\n- **R:** H₂N-CH₂-CH₂-C(=O)-O-CH₃. Die Aminogruppe ist am Kettenende vorhanden. Eine Carboxygruppe fehlt, weil der Sauerstoff am CH₃ hängt und nicht an einem H (Ester).\n\n**A2 · Zuordnung und Summenformel**\n- Nur Q gehört in die Schublade, weil Aminogruppe und Carboxygruppe im selben Molekül sind. P hat keine der beiden Gruppen. R hat nur die Aminogruppe.\n- Abzählen:\n  - P: C = 4 (3·CH₂ und C=O). H = 1 (OH) + 6 + 2 (NH₂) = 9. N = 1. O = 2. Das ergibt C₄H₉NO₂.\n  - Q: C = 4. H = 1 (COOH) + 1 (CH) + 2 (NH₂) + 2 (CH₂) + 3 (CH₃) = 9. N = 1. O = 2. Das ergibt C₄H₉NO₂.\n  - R: C = 4. H = 2 (NH₂) + 2 + 2 + 3 = 9. N = 1. O = 2. Das ergibt C₄H₉NO₂.\n- Alle drei haben dieselbe Summenformel, sind aber verschieden gebaut (Isomere). Die Summenformel sagt nur, wie viele Atome es sind, aber nicht, wie sie verbunden sind. Deshalb hilft sie beim Sortieren nicht.\n\n**A3 · Die Modelle**\n- Lose Atome: 1 C und 4 H. Die freie Bindung am zentralen C wird so besetzt:\n  - Y bekommt 1 H.\n  - X bekommt CH₃ (1 C und 3 H).\n  - Zusammen sind das 1 C und 4 H. Es bleibt nichts übrig.\n- **X = Alanin:** H₂N-CH(CH₃)-COOH. Auf dem Foto sitzen am zentralen C zwei Kohlenstoffatome direkt, nämlich das C der COOH-Gruppe und das C der CH₃-Gruppe.\n- **Y = Glycin:** H₂N-CH₂-COOH. Hier sitzt am zentralen C nur ein Kohlenstoffatom, das der COOH-Gruppe, und dazu zwei H.\n- Bindungen prüfen:\n  - Das zentrale C hat in Alanin vier Nachbarn: N, C(OOH), CH₃ und H. In Glycin sind es N, C(OOH), H und H. Das sind jeweils 4 Bindungen.\n  - Das neue C im CH₃ hat 1 Bindung zum zentralen C und 3 zu H, zusammen 4.\n  - Jedes H hat genau 1 Bindung.\n\n**B1 · Prüfung der Notiz**\n- Beide Gruppen sind in der Hülle zwar vorhanden, aber auf verschiedene Moleküle verteilt. CH₃-CH₂-CH₂-CH₂-NH₂ hat nur die Aminogruppe. CH₃-CH₂-CH₂-CH₂-COOH hat nur die Carboxygruppe.\n- Eine Aminosäure braucht beide Gruppen im selben Molekül. Der Schluss ist also falsch, denn keiner der beiden Stoffe ist eine Aminosäure.\n\n**B2 · Änderung auf dem Papier**\n- Ich nehme die Karte mit der COOH-Gruppe und ersetze ein H am Kohlenstoffatom neben der COOH-Gruppe durch NH₂.\n- Neue Formel: CH₃-CH₂-CH₂-CH(NH₂)-COOH.\n- Begründung: Jetzt sind eine Carboxygruppe und eine Aminogruppe im selben Molekül, und die Aminogruppe sitzt am Kohlenstoffatom direkt neben der COOH-Gruppe. Das ist eine Aminosäure.\n- Prüfung: Das C mit NH₂ hat vier Nachbarn (CH₂, N, H und C von COOH). Das ist stimmig.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung bestanden: **12 von 12 Punkten**. Ich habe Die Schublade im Schulmuseum als gemeistert gespeichert.\n\n**Bewertung nach Kriterium**\n- **A1 (3/3):** Du hast die Gruppen richtig zugeordnet. Q hat COOH und NH₂, R hat nur NH₂, P hat keine von beiden. Du hast P richtig als Amid erkannt: Der Stickstoff sitzt am C=O-Kohlenstoff. Das OH an P hast du als Hydroxygruppe benannt.\n- **A2 (3/3):** Nur Q gehört in die Schublade, weil beide Gruppen im selben Molekül sitzen. Das Abzählen ergibt für alle drei Karten C₄H₉NO₂. Du hast auch begründet, warum die Summenformel nicht hilft: Sie sagt nichts darüber, welche Atome miteinander verbunden sind.\n- **A3 (3/3):** X ist Alanin mit CH₃, Y ist Glycin mit H. Beide Halbstrukturformeln stimmen. Dein Bindungscheck ist schlüssig: Jedes ergänzte C hat vier Bindungen, jedes H hat eine.\n- **B (3/3):** Du hast den Schluss in der Notiz richtig widerlegt. Die Gruppen sitzen auf verschiedenen Molekülen. Mit CH₃-CH₂-CH₂-CH(NH₂)-COOH hast du eine gültige Aminosäure gebildet. Deine Begründung dazu war korrekt.\n\nDas passt zur Musterlösung. Bei der Lösung zu A3 hast du den Gedanken, dass das Kohlenstoffatom der COOH-Gruppe nicht zum Rest zählt, nur kurz im Foto-Argument angedeutet. Das reicht aber.\n\nDer aktuelle Fokus hat jetzt kein Lernziel mehr. Wenn du weitermachen möchtest, kann ich dir die nächsten Lernbereiche zur Auswahl zeigen. Möchtest du das, oder hast du vorher noch Fragen zur Aufgabe oder zur Lösung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "5a4f6288-e12b-502f-b4fd-db20738771de",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "5a4f6288-e12b-502f-b4fd-db20738771de",
+      "expectedStateVersion": 8,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "5a4f6288-e12b-502f-b4fd-db20738771de",
+      "savedMastery": 1,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.2,
+    "learner": 20.8
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung, die ist für mich klar. Ich habe heute noch Zeit und möchte gern weiterlernen. Zeig mir bitte die nächsten Lernbereiche zur Auswahl.",
+   "coach": [
+    "Das sind die Lernbereiche, die ich dir zurzeit anbieten kann:\n\n1. **Klasse 10**\n2. **Sekundarstufe I**\n3. **Chemie** (gemeinsame Wurzel für Chemie am Gymnasium in Deutschland)\n4. **Chemie** (geplanter Lernbereich aus der Curriculum-Ansicht)\n\nDa du Chemie in der Sekundarstufe I lernst, passen **Klasse 10** und **Sekundarstufe I** am besten. Klasse 10 ist enger gefasst. Die anderen Bereiche sind breiter und umfassen mehr.\n\nWelchen Bereich möchtest du nehmen? Dann stelle ich ihn ein und wir machen mit dem nächsten Lernziel weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 5.2,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich nehme **Klasse 10**, weil du das als passend und enger gefasst empfiehlst. Damit können wir gleich mit dem nächsten Lernziel weitermachen.",
+   "coach": [
+    "Dein aktives Lernziel: Orbitalmodell und Valenzstrichschreibweise anwenden\n\nDer Fokus steht jetzt auf Klasse 10. Dein Vorwissen „Ionenbildung mit der Edelgasregel deuten“ ist erfasst. Darauf bauen wir auf.\n\n**Worum es geht:** Auf einer Zahnpasta-Tube steht „mit Fluorid“. Wie zeigst du auf einem Zettel, was ein Fluorid-Ion von einem Fluoratom unterscheidet?\n\n- Du brauchst nur die Valenzelektronen, also die äußeren Elektronen.\n- Für jedes äußere Orbital zeichnest du einen kleinen Kreis. Er steht für den Raum um den Kern, in dem du ein Elektron sehr wahrscheinlich antriffst.\n- Ein Punkt im Kreis heißt einfach besetzt, zwei Punkte heißen voll.\n- Für Atome der 2. und 3. Periode zeichnest du vier gleichwertige Kreise. Zuerst bekommt jeder Kreis einen Punkt, erst danach bilden sich Paare.\n- In der Valenzstrichschreibweise steht an jeder Seite des Symbols ein Kreis. Ein Punkt steht für ein einzelnes Elektron und ein Strich für ein Paar.\n\n**Beispiel Fluor:** F hat 7 Valenzelektronen. Vier davon besetzen je einen Kreis einzeln. Die übrigen drei bilden dazu Paare. Es entstehen drei Paare und ein einzelnes Elektron, also **drei Striche und ein Punkt** um das F. Nimmt es ein Elektron auf, entsteht F⁻. Dann sind alle vier Kreise voll, also **vier Striche** in eckigen Klammern mit dem Minus rechts oben außen. Bei Na⁺ gibt das Atom sein einziges Valenzelektron ab. Du schreibst es ohne Punkt, und die volle Schale darunter zeichnest du nicht mit.\n\n**Deine Aufgabe: Ein Strich zu früh?**\nEin Stickstoffatom hat fünf Valenzelektronen. In einem erfundenen Hefteintrag stehen um N zwei Striche und ein Punkt.\n\n1. Stimmt die Zahl der Elektronen? Zeige mit vier Kreisen, wie du die Elektronen im Modell verteilst. Erkläre und berichtige den Fehler.\n2. In einem Salz kommt Stickstoff als Nitrid-Ion N³⁻ vor. Was ändert sich in den Kreisen und am Symbol? Zeichne beide Darstellungen für das Ion.\n\nDu kannst alle Zeichnungen auch in Worten beschreiben, zum Beispiel „oben ein Strich, rechts ein Punkt“. Probier es zuerst selbst. Wenn du eine Idee oder eine Frage hast, schreib sie einfach dazu."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-seki-chemistry:structure:chemistry-j10"
+      ],
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 10
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e74f5301-70d3-5869-bd3d-79a5763a1718",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "3d096a87-2d51-53ac-884d-2ac4945d05c0"
+       ],
+       "offered": 16
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "e74f5301-70d3-5869-bd3d-79a5763a1718",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "e74f5301-70d3-5869-bd3d-79a5763a1718",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.2,
+    "learner": 2.2
+   }
+  }
+ ]
+}

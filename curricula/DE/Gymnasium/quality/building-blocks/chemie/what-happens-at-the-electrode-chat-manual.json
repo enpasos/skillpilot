@@ -1,0 +1,1023 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "cf706ee9-c2b0-5f7d-8fef-2c4995e3520d",
+ "label": "what-happens-at-the-electrode",
+ "title": "Was an der Elektrode passiert",
+ "taskId": "ddf1d43e-dbfe-5382-a32a-5261240016c4",
+ "contentSha256": "sha256:8f6ef3258da3724faa30f3b8f052ac3314f25d414475de8ac7e1a5948bc86081",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "8c2dae0751008b30c7038f98bb59de7234f6c836",
+  "backendBuild": "8c2dae0751008b30c7038f98bb59de7234f6c836",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:10fa1c64833fb26ea2f85d65d1a31a8328b4809b643ee84e7ec07a43a7063c5e"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-f4f5a359",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "what-happens-at-the-electrode"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 12,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-f4f5a359/manual/walk-manual-transcript-12.json",
+   "finalSha256": "sha256:732749c54f1c346aeb999b1d2f00b9fb5341a6ed0c92c1c26b63415cf8e25338",
+   "sha256": "sha256:cb7b4c30186d514588bb03bde2b522b4a6ebbe44310977dd52134d2d6d812e5d",
+   "bytes": 49323,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 27,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "0798cf32-8cc4-5524-b514-312ae8c086ee",
+   "chosenBy": "learner by a plain request to continue",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "0798cf32-8cc4-5524-b514-312ae8c086ee",
+     "completed": true,
+     "turn": 2,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "868e13e6-b73f-5b26-9c8e-267334276562",
+     "completed": true,
+     "turn": 6,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 4,
+   "conversation": 1,
+   "stoppedAtGoalId": "868e13e6-b73f-5b26-9c8e-267334276562",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 5,
+   "newLearningSession": true,
+   "resumedAtGoalId": "868e13e6-b73f-5b26-9c8e-267334276562",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "ddf1d43e-dbfe-5382-a32a-5261240016c4",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:cc3f3fab53b9cbfabb2d55efd456c502914b22837dd104dae1266b7d1d6a1499",
+    "rubricRevision": "sha256:fc733514cfae312f4d1fefc909b855fe05452f0aaea68daf73b1bae21fce6081",
+    "fingerprint": "sha256:6e076f5c57b305b953876917444a4166f3230a3ee577c6d74a331a3b2d0f286f",
+    "passedAt": "2026-12-25T10:55:46.577331Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 7,
+   "taskCoverage": 1,
+   "handedInTurn": 8,
+   "evaluatedInTurn": 8,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 8,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 8,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:cc3f3fab53b9cbfabb2d55efd456c502914b22837dd104dae1266b7d1d6a1499",
+    "rubricRevision": "sha256:fc733514cfae312f4d1fefc909b855fe05452f0aaea68daf73b1bae21fce6081",
+    "fingerprint": "sha256:6e076f5c57b305b953876917444a4166f3230a3ee577c6d74a331a3b2d0f286f",
+    "passedAt": "2026-12-25T10:55:46.577331Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "db66635f-f1d1-5f70-bcc0-fed1ae424e52",
+   "toTitle": "Ascorbinsäure nachweisen",
+   "to": {
+    "outside": true
+   },
+   "turn": 11,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "0798cf32-8cc4-5524-b514-312ae8c086ee",
+   "preparedStart": true,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 3,
+   "goalId": "868e13e6-b73f-5b26-9c8e-267334276562",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 7,
+   "goalId": "ddf1d43e-dbfe-5382-a32a-5261240016c4",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 11,
+   "goalId": "db66635f-f1d1-5f70-bcc0-fed1ae424e52",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true,
+   "askedByLearner": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T10:53:09.177Z",
+   "endedAt": "2026-12-25T10:54:22.246Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-25T10:54:23.655Z",
+   "endedAt": "2026-12-25T10:56:41.926Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "0798cf32-8cc4-5524-b514-312ae8c086ee": "Die elektrochemische Doppelschicht erklären",
+  "868e13e6-b73f-5b26-9c8e-267334276562": "Zelldiagramme aufstellen und lesen",
+  "ddf1d43e-dbfe-5382-a32a-5261240016c4": "Drei Becher ohne Etikett",
+  "db66635f-f1d1-5f70-bcc0-fed1ae424e52": "Ascorbinsäure nachweisen",
+  "0e3b80f6-8de9-5cc0-9667-f8b9e14a802f": "Kupferdach und Zinkrinne"
+ },
+ "cost": {
+  "coachUsd": 0.8897,
+  "learnerUsd": 0.2337,
+  "totalUsd": 1.1234
+ },
+ "startedAt": "2026-12-25T10:53:09.177Z",
+ "finishedAt": "2026-12-25T10:56:41.926Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Die elektrochemische Doppelschicht erklären\n\nIch habe das Ziel für dich aktiviert und das Bild dazu angezeigt. Jetzt geht es los.\n\n**Einstieg:** In der Vitrine steht eine selbst gebaute Batterie. Ein Kabel hängt lose. Auf dem Schild steht, dass sich das Zinkblech schon beim Eintauchen auflädt. Woher kommen die Elektronen, wenn kein Strom durch das Kabel fließt?\n\nStell dir nur das Zinkblech in einer Lösung mit Zink-Ionen vor:\n\nZn ⇌ Zn²⁺ + 2 e⁻\n\nNach rechts gelesen ist das Lösen, nach links das Abscheiden.\n\n**Deine erste Überlegung:** Am Zink überwiegt anfangs das Lösen. Was passiert dann mit dem Blech und mit der Lösung direkt an seiner Oberfläche? Schreib mir deine Idee, auch wenn du dir nicht sicher bist. Wenn das Thema neu für dich ist, sag es einfach. Dann erkläre ich es dir Schritt für Schritt mit einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "0798cf32-8cc4-5524-b514-312ae8c086ee"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "0798cf32-8cc4-5524-b514-312ae8c086ee",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 10
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0798cf32-8cc4-5524-b514-312ae8c086ee",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "868e13e6-b73f-5b26-9c8e-267334276562"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "0798cf32-8cc4-5524-b514-312ae8c086ee",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0798cf32-8cc4-5524-b514-312ae8c086ee",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.6
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich glaube, dass sich Zink-Atome vom Blech lösen und als Zn²⁺ in die Lösung gehen. Die zwei Elektronen pro Atom bleiben im Blech zurück, also lädt sich das Blech negativ auf, und die Lösung direkt an der Oberfläche wird positiv, weil dort mehr Zn²⁺ ist. Ganz sicher bin ich nicht, ob dann irgendwann Schluss ist.",
+   "coach": [
+    "Das stimmt so. Die Zn²⁺-Ionen gehen in die Lösung, die zwei Elektronen pro Atom bleiben im Blech zurück. Das Blech wird negativ, und die Lösung direkt an der Oberfläche wird positiv. Diese beiden entgegengesetzt geladenen Bereiche zusammen heißen **elektrochemische Doppelschicht**. Insgesamt bleibt das System neutral.\n\n**Warum irgendwann Schluss ist:** Schon ein winziger Elektronenüberschuss im Blech macht zwei Dinge:\n- Er erschwert es weiteren positiven Ionen, das Blech zu verlassen.\n- Er erleichtert es den positiven Ionen, zum Blech zu kommen und sich dort abzuscheiden.\n\nDas Lösen wird also langsamer und das Abscheiden schneller. Schließlich gehen im Mittel pro Sekunde genauso viele Atome als Ionen in Lösung, wie Ionen zu Metall werden. Dann wächst die Ladung nicht weiter.\n\n**Ein häufiger Fehler:** Man sagt dann oft, das Blech sei wieder neutral. Das stimmt nicht. Die beiden gleich schnellen Vorgänge lassen den bisherigen Überschuss bestehen. Beide Vorgänge laufen weiter, nur ändert sich die Gesamtladung nicht mehr.\n\n**Jetzt bist du dran.** In einem Teilchenmodell stehen zwei anfangs neutrale, gleich große Bleche in getrennten Lösungen ihrer eigenen Ionen. Die erfundenen Metalle heißen M (Ionen M⁺) und X (Ionen X²⁺). Es gibt keine Kabel und keine weiteren Reaktionen.\n\nBei M gehen zunächst mehr Atome als M⁺ in Lösung, als sich Ionen abscheiden. Bei X überwiegt zunächst die Abscheidung aus X²⁺.\n\n1. Stell für beide Bleche die Gleichgewichte auf, mit der richtigen Elektronenzahl. Beschreibe jeweils die Ladung auf der Metallseite und in der angrenzenden Lösung.\n2. Wie wirkt die entstandene Ladung am Blech X einer weiteren Aufladung entgegen? Vergleiche mit M.\n3. Im Gleichgewicht markierst du nur die gelösten X-Ionen blau. Die Farbe bleibt am jeweiligen Teilchen, auch wenn es Elektronen aufnimmt, und sie ändert sein Verhalten nicht. Wo erwartest du kurz darauf blaue Teilchen? Kann die Ladung des Blechs dabei gleich bleiben?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0798cf32-8cc4-5524-b514-312ae8c086ee",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.9,
+    "learner": 2.6
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Überlegungen:\n\n**1. Gleichgewichte und Ladungen**\n\n- Blech M: M ⇌ M⁺ + e⁻. Es lösen sich anfangs mehr Atome, als sich abscheiden. Die Elektronen bleiben im Blech, also ist das Blech negativ geladen. In der Lösung direkt an der Oberfläche sind zusätzliche M⁺-Ionen, also ist sie positiv.\n- Blech X: X ⇌ X²⁺ + 2 e⁻. Hier überwiegt das Abscheiden: X²⁺ + 2 e⁻ → X. Die Ionen holen sich pro Ion 2 Elektronen aus dem Blech. Dem Blech fehlen dadurch Elektronen, also ist es positiv geladen. An der Oberfläche fehlen X²⁺-Ionen in der Lösung, also ist die Lösung dort negativ, weil ihre negativen Gegenionen übrig bleiben.\n\n**2. Wirkung der Ladung**\n\nDas positive Blech X stößt die positiven X²⁺-Ionen ab. Das Abscheiden wird dadurch langsamer. Das Lösen wird leichter, weil die Elektronen im Blech zurückbleiben und die Ladung ausgleichen. So wird die Aufladung gebremst, bis beide Vorgänge gleich schnell sind. Bei M ist es genau umgekehrt: Das negative Blech erschwert das Lösen und erleichtert das Abscheiden. Die Wirkung ist gleich, nur das Vorzeichen der Ladung ist entgegengesetzt.\n\n**3. Blaue Teilchen**\n\nWenn ein blaues X²⁺ sich abscheidet, wird es zu einem blauen Atom im Blech, und zwar an der Oberfläche. Blaue Teilchen erwarte ich also im Blech X an der Oberfläche. Später können diese Atome sich wieder lösen, dann sind sie wieder blaue Ionen in der Lösung.\n\nDie Ladung des Blechs kann dabei gleich bleiben. Im Gleichgewicht scheiden sich pro Sekunde genauso viele Ionen ab, wie Atome in Lösung gehen. Die Gesamtladung ändert sich nicht, obwohl die Teilchen ständig wechseln. Das Blech ist also nicht neutral, sondern behält seinen Ladungsüberschuss.\n\nKurzer Check: Bei X nimmt ein Ion 2 Elektronen auf, also fehlen dem Blech 2 e⁻ pro abgeschiedenem Ion, und das passt zu positiv.",
+   "coach": [
+    "Das Lernziel „Die elektrochemische Doppelschicht erklären“ ist gemastert und gespeichert. Gut gemacht!\n\n**Was bei dir gestimmt hat:**\n- **Gleichgewichte:** Du hast beide richtig aufgestellt, M ⇌ M⁺ + e⁻ und X ⇌ X²⁺ + 2 e⁻. Auch die Elektronenzahlen stimmen.\n- **Entgegengesetzte Doppelschichten:** Bei M bleibt ein Elektronenüberschuss im Blech, daneben liegt eine positive Lösungsschicht. Bei X fehlen dem Blech Elektronen, und die angrenzende Lösung ist negativ. Dein Check mit den 2 e⁻ pro abgeschiedenem Ion passt dazu.\n- **Gegenwirkung:** Du hast erklärt, wie die Ladung der Aufladung entgegenwirkt, und beide Bleche verglichen. Das positive Blech X erschwert das Abscheiden, das negative Blech M erschwert das Lösen. Am Ende sind beide Vorgänge gleich schnell.\n- **Markierung:** Du hast die blauen Teilchen als Atome an der Blechoberfläche und als Ionen in der Lösung beschrieben. Außerdem hast du erkannt, dass die Ladung gleich bleibt, obwohl die Teilchen ständig wechseln. Das Blech ist also nicht neutral.\n\nAls Nächstes schlägt das System **„Zelldiagramme aufstellen und lesen“** vor. Dabei stellst du eine galvanische Zelle als Zelldiagramm dar und liest Elektroden, Pole und Teilreaktionen daraus ab.\n\nMöchtest du damit weitermachen, oder hast du vorher noch Fragen zur Doppelschicht?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "0798cf32-8cc4-5524-b514-312ae8c086ee",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "0798cf32-8cc4-5524-b514-312ae8c086ee",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "868e13e6-b73f-5b26-9c8e-267334276562"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.3,
+    "learner": 12.4
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Zelldiagramme aufstellen und lesen\n\n**Einstieg:** Für die Schülerzeitung hast du einen Aufbau fotografiert, und in die Bildunterschrift passt nur eine Zeile. Wie zeigst du darin, an welchem Pol ein Gas entsteht? Dafür gibt es das Zelldiagramm.\n\n**Der Aufbau:** Ein Zinkblech steht in einer Lösung mit Zn²⁺. Ein Platinstreifen taucht in eine saure Lösung mit H⁺, und Wasserstoffgas berührt dort Platin und Lösung. Eine Salzbrücke verbindet die beiden Becher. Die Lösungen sind Elektrolyte, weil bewegliche Ionen den Strom leiten.\n\n**Das Diagramm:**\n\nZn | Zn²⁺ || H⁺ | H₂ | Pt\n\nSo liest du die Zeile:\n- **Links** steht die Seite, die Elektronen abgibt. Das ist die Anode, der Minuspol: Zn → Zn²⁺ + 2 e⁻.\n- **Rechts** steht die Kathode, der Pluspol: 2 H⁺ + 2 e⁻ → H₂.\n- Ein **einzelner Strich** ist eine Phasengrenze, zum Beispiel zwischen festem Metall und Lösung.\n- Der **Doppelstrich** steht für die Salzbrücke, durch die Ionen zwischen den Halbzellen wandern.\n- **Gegenionen** lässt man weg, nur die an der Reaktion beteiligten Ionen stehen im Diagramm.\n- **Platin** steht in der Zeile, obwohl es in keiner Teilgleichung vorkommt. Es leitet die Elektronen und bietet dem Gas eine Oberfläche. Es muss auch die Lösung berühren.\n- Bei einem Metall, das sich rechts abscheidet, genügt ein Strich, etwa Cu²⁺ | Cu.\n\nEin häufiger Fehler ist, beide Halbzellen mit dem Metall zu beginnen. Geh in Gedanken von einem Kabelanschluss zum anderen. Dann stehen die beiden Leiter außen und die Lösungen an der Brücke.\n\n**Jetzt bist du dran.** Eine Baukarte zeigt diese galvanische Zelle mit der Donatorseite links:\n\nSn | Sn²⁺ || Cu²⁺ | Cu\n\nSn steht für Zinn.\n\n1. Welche Bleche und welche Elektrolyte brauchst du im Modell? Erkläre alle Striche und ordne jedem Pol seine Teilgleichung zu.\n2. Nun ersetzt du in Gedanken die Zinnhalbzelle durch Platin in Kontakt mit Wasserstoff und einer sauren Lösung. Das Kupferblech wächst im Betrieb weiter. Wie lautet das neue Zelldiagramm? Begründe die Reihenfolge mit beiden Teilgleichungen.\n3. In der neuen Zelle kommen netto 17 Kupferatome hinzu. Wie viele Wasserstoffmoleküle werden dabei umgesetzt, und in welche Richtung fließen die Elektronen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "868e13e6-b73f-5b26-9c8e-267334276562",
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 12
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "868e13e6-b73f-5b26-9c8e-267334276562",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "868e13e6-b73f-5b26-9c8e-267334276562",
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "868e13e6-b73f-5b26-9c8e-267334276562",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.3,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, bis zum nächsten Mal! Dein Fortschritt bei „Die elektrochemische Doppelschicht erklären“ ist gespeichert. Die Aufgabe zu den Zelldiagrammen bleibt offen, und du machst dort weiter, wenn du wieder da bist."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "868e13e6-b73f-5b26-9c8e-267334276562",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.4
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Zelldiagramme aufstellen und lesen\n\nDu hast für die Schülerzeitung einen Aufbau fotografiert. In die Bildunterschrift passt nur eine Zeile. Mit dieser Zeile willst du zeigen, welche Stoffe und Pole zu der Zelle gehören. Dafür gibt es das Zelldiagramm.\n\nEin Beispiel: Rechts steht ein Zinkblech in einer Lösung mit Zn²⁺. Links taucht Platin in eine saure Lösung mit H⁺, und Wasserstoffgas umspült es. Eine Salzbrücke verbindet die Becher. Zink löst sich auf, und am Platin entsteht H₂. Daraus ergibt sich:\n\n$$\\mathrm{Zn\\,|\\,Zn^{2+}\\,||\\,H^+\\,|\\,H_2\\,|\\,Pt}$$\n\nDie Seite, die Elektronen abgibt (Anode, Minuspol), steht links. Ein einzelner Strich bedeutet eine Phasengrenze. Der Doppelstrich steht für die Verbindung, durch die Ionen zwischen den Halbzellen wandern. Platin steht im Diagramm, weil es die Elektronen leitet und der Reaktion eine Oberfläche bietet.\n\n**Deine Aufgabe: Eine neue Hälfte für die Zelle**\n\nEine Baukarte zeigt diese galvanische Zelle mit der Donatorseite links:\n\n$$\\mathrm{Sn\\,|\\,Sn^{2+}\\,||\\,Cu^{2+}\\,|\\,Cu}$$\n\n(Sn steht für Zinn.)\n\n1. Welche Bleche und welche Elektrolyte brauchst du im Modell? Erkläre alle Striche und ordne jedem Pol seine Teilgleichung zu.\n2. Du ersetzt nun in Gedanken die Zinnhalbzelle durch Platin in Kontakt mit Wasserstoff und einer sauren Lösung. Das Kupferblech wächst im Betrieb weiter. Wie lautet das neue Zelldiagramm? Begründe die Reihenfolge mit beiden Teilgleichungen.\n3. In der neuen Zelle kommen netto 17 Kupferatome hinzu. Wie viele Wasserstoffmoleküle werden dabei umgesetzt? In welche Richtung fließen die Elektronen?\n\nVersuch es gern zuerst allein. Wenn du irgendwo unsicher bist, sag Bescheid, dann erkläre ich dir den Schritt."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "868e13e6-b73f-5b26-9c8e-267334276562",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "868e13e6-b73f-5b26-9c8e-267334276562",
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "868e13e6-b73f-5b26-9c8e-267334276562",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Aufbau der Baukarte**\nLinks: Zinnblech (Sn) in einer Lösung mit Sn²⁺. Rechts: Kupferblech (Cu) in einer Lösung mit Cu²⁺.\n- Einzelstrich | : Phasengrenze zwischen Metall und Lösung (links Sn | Sn²⁺, rechts Cu²⁺ | Cu).\n- Doppelstrich || : Salzbrücke bzw. Diaphragma, durch die Ionen zwischen den Halbzellen wandern. Der Stromkreis schließt sich.\n\nTeilgleichungen:\n- Anode (Minuspol, links, Oxidation): Sn → Sn²⁺ + 2 e⁻\n- Kathode (Pluspol, rechts, Reduktion): Cu²⁺ + 2 e⁻ → Cu\n\n**2. Neues Zelldiagramm**\nDas Kupferblech wächst, also läuft dort die Reduktion Cu²⁺ + 2 e⁻ → Cu. Es ist die Kathode und steht rechts. Links muss die Oxidation laufen: H₂ → 2 H⁺ + 2 e⁻ (am Platin).\n\n$$\\mathrm{Pt\\,|\\,H_2\\,|\\,H^+\\,||\\,Cu^{2+}\\,|\\,Cu}$$\n\nDie Reihenfolge links ist Pt | H₂ | H⁺, weil man vom Elektrodenmaterial über den reduzierten Stoff (H₂) zum oxidierten Stoff (H⁺) geht. Die Donatorseite steht links, weil dort Elektronen frei werden.\n\n**3. Umsatz und Elektronenfluss**\nPro Cu-Atom werden 2 e⁻ gebraucht. Pro H₂ werden 2 e⁻ frei. Das Verhältnis ist 1 : 1.\n17 Cu-Atome → 17 H₂-Moleküle.\nPrüfung: 17 · 2 = 34 e⁻ auf beiden Seiten. Passt.\n\nDie Elektronen fließen im äußeren Leiter vom Platin (Anode, links) zum Kupfer (Kathode, rechts).",
+   "coach": [
+    "Das war sauber gelöst. Nach meiner Einschätzung beherrschst du das Lernziel „Zelldiagramme aufstellen und lesen“, und es ist gespeichert.\n\n- **Baukarte lesen:** Du hast beide Elektroden mit ihren Lösungen erkannt. Du hast den Einzelstrich als Phasengrenze und den Doppelstrich als ionenleitende Verbindung erklärt. Dazu hast du Sn → Sn²⁺ + 2 e⁻ der Anode und Cu²⁺ + 2 e⁻ → Cu der Kathode zugeordnet.\n- **Neues Diagramm aufstellen:** Du bist vom wachsenden Kupferblech ausgegangen und hast daraus die Kathode rechts abgeleitet. So kamst du auf Pt | H₂ | H⁺ || Cu²⁺ | Cu. Die Reihenfolge auf der linken Seite hast du mit der Teilgleichung H₂ → 2 H⁺ + 2 e⁻ begründet.\n- **Elektronenbilanz:** Du hast 17 Cu-Atome mit 17 H₂-Molekülen verknüpft und das über 34 e⁻ auf beiden Seiten kontrolliert. Auch die Elektronenrichtung vom Platin zum Kupfer stimmt.\n\nAls Nächstes schlägt das System die Prüfung „Drei Becher ohne Etikett“ vor. Dort erklärst du die Ladung zweier Metalloberflächen, liest ein Zelldiagramm und rekonstruierst aus dem Elektronenfluss die Beschriftung dreier Halbzellen. Passt das für dich, oder möchtest du vorher noch bei Fragen zu Zelldiagrammen bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "868e13e6-b73f-5b26-9c8e-267334276562",
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "868e13e6-b73f-5b26-9c8e-267334276562",
+      "savedMastery": 1,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "ddf1d43e-dbfe-5382-a32a-5261240016c4"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.7,
+    "learner": 6
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Drei Becher ohne Etikett\n\nDas ist eine Prüfung wie eine Klausur. Du bearbeitest alles allein und gibst am Ende einmal ab. Vorher gibt es keine Hinweise und keine Rückmeldung zu einzelnen Teilen. Maximal erreichbar sind **12 Punkte**. Teile gern alles in einer Nachricht ab, schriftlich oder gesprochen.\n\n**Aufgabe**\n\nFür ein Schulmuseum entsteht ein Film über eine Batterie mit austauschbaren Halbzellen. Du prüfst die Szenen am Modell. Jedes Blech steht in einer Lösung seiner eigenen Ionen. Andere Reaktionen lässt du außer Acht. Die Zahlen sind erfundene Beispieldaten. Die Zeichen Pb und Ag stehen für Blei und Silber.\n\n**A. Die Szenenfolge**\n\nZu Beginn tauchen zwei ungeladene Bleche gleich tief in getrennte Becher. Die benetzten Flächen sind gleich groß. Es gibt noch keine Kabel. Das Modell zählt alle Übergänge an den Blechen. Jede Zähleinheit steht für gleich viele Vorgänge. In der Lösung liegen Eisen und Nickel als Fe²⁺ und Ni²⁺ vor.\n\n| Blech | Zeitraum | Atome, die als Ionen ins Wasser gehen | Ionen, die zu Metall werden |\n| --- | --- | --- | --- |\n| Eisen | Bis zum Gleichgewicht | 46 | 32 |\n| Nickel | Bis zum Gleichgewicht | 58 | 53 |\n| Eisen | Nächste Minute | 37 | 37 |\n| Nickel | Nächste Minute | 61 | 61 |\n\nWie würdest du die Ladungen auf beiden Seiten jeder Grenzfläche im letzten Bild darstellen? Begründe die Unterschiede zwischen den Metallen mit einer Elektronenbilanz und erkläre, warum die Aufladung von selbst zum Stillstand kommt. Welches Blech tauscht in der letzten Minute mehr Teilchen aus?\n\nFür eine zweite Szene liegt nur dieses Zelldiagramm vor:\n\n$$\\mathrm{Pb\\,|\\,Pb^{2+}\\,||\\,Ag^+\\,|\\,Ag}$$\n\nBeschreibe den Aufbau für das Filmteam. Nenne die Elektroden, die im Diagramm angegebenen Ionen der Lösungen, die Bedeutung aller Striche und die Pole. Gib für den Betrieb beide Teilgleichungen an. Das Filmteam zählt die Atome, die ein Blech netto verliert, und die Atome, die das andere netto gewinnt. Zusammen sind es 24 Atome. Wie viele entfallen auf jedes Blech? Begründe mit dem Elektronenfluss durch den Verbraucher.\n\nFür die letzte Szene stehen drei Becher in der Reihenfolge P, Q, R im Regal. Die Etiketten Eisen, Nickel und Blei sind abgefallen. Unter den Bedingungen des Films gibt Eisen am leichtesten Elektronen ab, Blei am schwersten. In zwei kurzen Aufnahmen sind jeweils zwei Halbzellen über eine Salzbrücke und außen über einen Motor verbunden. Im ersten Filmstück fließen außen Elektronen von R nach Q, im zweiten von P nach R.\n\nWie beschriftest du die Becher? Begründe jede Zuordnung. Jetzt soll der Motor zwischen P und Q laufen. Schreib das Zelldiagramm dazu und gib beide Teilgleichungen an. Welcher Pol war R in jeder der beiden Aufnahmen?\n\n**B. Die Zugabe**\n\nZwei neue Becher enthalten identische Silberhalbzellen mit gleich großen Blechen, gleicher Temperatur und gleicher Lösung. Im erfundenen Drehbuch steht: „Die Spannungsbeiträge der beiden Grenzflächen sind gleich groß. Verbinden wir die Lösungen mit der Salzbrücke, dann addieren sich die beiden Beiträge und der Motor läuft.\"\n\nPrüfe beide Sätze anhand der Doppelschichten. Was würde ein Spannungsmesser anstelle des Motors zwischen den Blechen anzeigen? Begründe deine Vorhersage und beschreibe, was sich an der Anzeige beim Vertauschen der Messkabel ändern würde.\n\nSag Bescheid, wenn du alles abgeben möchtest."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "ddf1d43e-dbfe-5382-a32a-5261240016c4",
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 14
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ddf1d43e-dbfe-5382-a32a-5261240016c4",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ddf1d43e-dbfe-5382-a32a-5261240016c4",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.9,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Abgabe: Drei Becher ohne Etikett**\n\n**A. Szenenfolge**\n\n**Ladungen im letzten Bild**\nBilanz bis zum Gleichgewicht (Ionen ins Wasser minus Ionen zu Metall):\n- Eisen: 46 − 32 = 14 Fe²⁺ gehen netto in Lösung. Pro Ion bleiben 2 e⁻ im Blech, das sind 14 · 2 = 28 e⁻ Überschuss.\n- Nickel: 58 − 53 = 5 Ni²⁺ gehen netto in Lösung, das sind 5 · 2 = 10 e⁻ Überschuss.\n\nAn jeder Grenzfläche ist das Blech negativ geladen und die Lösung direkt davor positiv (elektrische Doppelschicht). Beim Eisen ist die Ladung größer (28 e⁻ statt 10 e⁻), weil Eisen leichter Elektronen abgibt und mehr Ionen netto in Lösung schickt. Das Eisenblech ist also stärker negativ als das Nickelblech.\n\n**Warum es von selbst stillsteht**\nDie wachsende negative Ladung des Blechs zieht Metallionen zurück und hemmt den Austritt weiterer Ionen. Die Hinreaktion (Metall → Ion) wird langsamer, die Rückreaktion (Ion → Metall) schneller. Ab einem bestimmten Punkt sind beide gleich schnell. Das zeigt die nächste Minute: Eisen 37 = 37, Nickel 61 = 61. Netto ändert sich nichts mehr, die Ladung bleibt konstant (dynamisches Gleichgewicht).\n\n**Mehr Austausch in der letzten Minute**\nDas Nickelblech tauscht mehr aus: 61 Teilchen pro Richtung gegenüber 37 beim Eisen. Das ist nicht dasselbe wie mehr Aufladung. Eisen hat die größere Aufladung, Nickel den größeren Umsatz im Gleichgewicht.\n\n**Zweite Szene: Pb | Pb²⁺ || Ag⁺ | Ag**\n- Links: Bleiblech in einer Lösung mit Pb²⁺. Rechts: Silberblech in einer Lösung mit Ag⁺.\n- Der Einzelstrich | ist die Phasengrenze Metall/Lösung. Der Doppelstrich || ist die Salzbrücke, durch die Ionen zwischen den Bechern wandern und den Stromkreis schließen.\n- Pole: Blei ist die Anode (Minuspol, Donatorseite links), Silber die Kathode (Pluspol).\n- Anode: Pb → Pb²⁺ + 2 e⁻\n- Kathode: Ag⁺ + e⁻ → Ag\n\n**Atomzahlen**\nSei x die Zahl der Pb-Atome, die netto verloren gehen, und y die Zahl der Ag-Atome, die netto gewonnen werden.\n- Elektronen: x Pb liefern 2x e⁻, y Ag brauchen y e⁻. Also y = 2x.\n- Gesamtzahl: x + y = 24, also 3x = 24, x = 8 und y = 16.\n- Probe: 8 · 2 = 16 e⁻ und 16 · 1 = 16 e⁻. Passt.\n\nDas Bleiblech verliert netto 8 Atome, das Silberblech gewinnt netto 16 Atome. Dazu fließen 16 e⁻ durch den Verbraucher vom Blei zum Silber.\n\n**Letzte Szene: Becher P, Q, R**\n- Aufnahme 1: Elektronen fließen von R nach Q. R gibt also leichter Elektronen ab als Q.\n- Aufnahme 2: Elektronen fließen von P nach R. P gibt also leichter Elektronen ab als R.\n- Reihenfolge der Neigung zur Elektronenabgabe: P > R > Q. Eisen gibt am leichtesten ab, Blei am schwersten.\n\n**Beschriftung:**\n- P = Eisen\n- R = Nickel\n- Q = Blei\n\n**Motor zwischen P und Q:**\n$$\\mathrm{Fe\\,|\\,Fe^{2+}\\,||\\,Pb^{2+}\\,|\\,Pb}$$\n- Anode (Minuspol): Fe → Fe²⁺ + 2 e⁻\n- Kathode (Pluspol): Pb²⁺ + 2 e⁻ → Pb\n\n**Pol von R:**\n- In Aufnahme 1 gibt R Elektronen ab. R ist dort Anode und Minuspol.\n- In Aufnahme 2 nimmt R Elektronen auf. R ist dort Kathode und Pluspol.\n\n**B. Die Zugabe**\n\n**Satz 1** („Beiträge gleich groß\"): Das stimmt. Beide Halbzellen sind identisch, also bilden beide Bleche mit ihrer Lösung die gleiche Doppelschicht mit gleichem Potentialsprung.\n\n**Satz 2** („addieren sich\"): Das ist falsch. Die beiden Sprünge sind einander entgegengerichtet. Die Salzbrücke verbindet die Lösungen, sodass beide auf demselben Potential liegen. Dann haben auch beide Bleche das gleiche Potential, die Spannung ist 0. Es gibt keine Triebkraft für einen Elektronenfluss, der Motor läuft nicht.\n\n**Vorhersage für den Spannungsmesser:**\nEr zeigt 0 V an (abgesehen von winzigen Messabweichungen). Es gibt keine Spannung, weil sich die gleich großen Beiträge aufheben und kein Donator-Akzeptor-Unterschied besteht.\n\n**Kabel vertauschen:**\nDie Anzeige bleibt bei 0 V. Es gibt kein Vorzeichen, das sich umkehren könnte, denn beide Bleche sind gleichwertig.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung **bestanden: 12 von 12 Punkten** (Bestehensgrenze 10). Nach meiner Einschätzung ist das Lernziel „Drei Becher ohne Etikett“ damit gemeistert und gespeichert.\n\n**A1: Doppelschichten und Gleichgewicht (3/3)**\n- Deine Elektronenbilanz stimmt: 2·(46−32) = 28 Einheiten am Eisen und 2·(58−53) = 10 am Nickel. Dazu passt die positive Gegenladung in der Lösung.\n- Du hast gut erklärt, warum das Gleichgewicht von selbst eintritt: Das negative Blech zieht Ionen zurück, bis Lösen und Abscheiden gleich schnell sind.\n- Dass Nickel in der letzten Minute mehr austauscht (61 gegenüber 37), hast du richtig von der größeren Aufladung beim Eisen unterschieden.\n\n**A2: Pb | Pb²⁺ || Ag⁺ | Ag (3/3)**\n- Elektroden, Ionen, Striche und Pole stimmen.\n- Deine Teilgleichung Ag⁺ + e⁻ → Ag ist gleichwertig zur Musterlösung 2 Ag⁺ + 2 e⁻ → 2 Ag.\n- Mit y = 2x kommst du auf 8 Bleiatome und 16 Silberatome, und deine Probe über die 16 Elektronen passt.\n\n**A3: Becher P, Q, R (3/3)**\n- Du hast die Zuordnung P = Eisen, R = Nickel, Q = Blei richtig aus den Flussrichtungen abgeleitet.\n- Auch Fe | Fe²⁺ || Pb²⁺ | Pb mit beiden Teilgleichungen stimmt.\n- R ist in Aufnahme 1 der Minuspol und in Aufnahme 2 der Pluspol.\n\n**B: Die Zugabe (3/3)**\n- Satz 1 stimmt, denn gleiche Halbzellen bilden gleiche Doppelschichten.\n- Satz 2 ist falsch, weil die beiden Sprünge entgegengerichtet sind und sich aufheben.\n- Der Spannungsmesser zeigt 0 V, und das Vertauschen der Kabel ändert daran nichts.\n\nIm aktuellen Fokus ist jetzt kein Lernziel mehr offen. Als Nächstes wählst du hier im Chat einen neuen Lernbereich. Dafür würde ich dir die verfügbaren Bereiche zeigen, und du suchst einen aus. Möchtest du damit weitermachen, oder möchtest du vorher noch etwas zu der Prüfung besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "ddf1d43e-dbfe-5382-a32a-5261240016c4",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "ddf1d43e-dbfe-5382-a32a-5261240016c4",
+      "expectedStateVersion": 14,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "ddf1d43e-dbfe-5382-a32a-5261240016c4",
+      "savedMastery": 1,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 18.9,
+    "learner": 22.5
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung, ich habe dazu keine offene Frage. Ich habe heute noch Zeit und möchte gern gleich mit dem nächsten Thema weitermachen. Zeig mir bitte die verfügbaren Lernbereiche, dann suche ich einen aus.",
+   "coach": [
+    "Diese Lernbereiche stehen zur Auswahl:\n\n1. **Erweiterungen ohne festes Halbjahr**: ein geplanter Lernbereich aus deiner Curriculum-Ansicht.\n2. **Sekundarstufe II**: ein geplanter Lernbereich aus deiner Curriculum-Ansicht.\n3. **Chemie** (gemeinsame Wurzel): die Chemie-Basis für das Gymnasium in Deutschland.\n4. **Chemie** (Curriculum-Wurzel): der geplante Lernbereich für das ganze Chemie-Curriculum.\n\nWelchen davon möchtest du? Du kannst die Nummer oder den Namen nennen. Bei den beiden „Chemie“-Einträgen sag bitte dazu, ob du die gemeinsame Wurzel (3) oder die Curriculum-Wurzel (4) meinst."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 6,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich nehme Nummer 3, **Chemie** (gemeinsame Wurzel), also die Chemie-Basis für das Gymnasium in Deutschland. Der Coach hat keinen Bereich empfohlen, daher wähle ich den zuerst genannten Eintrag, der zum Fach passt. Bitte zeig mir dort die nächsten Lernziele.",
+   "coach": [
+    "Der Fokus liegt jetzt auf **Chemie**. Das System schlägt dir als Nächstes „Ascorbinsäure nachweisen“ vor. Es passt direkt zu deinem letzten Thema, denn dabei geht es darum, dass Ascorbinsäure Elektronen abgibt und so andere Stoffe reduziert.\n\n**Vorschlag des Systems**\n- **Ascorbinsäure nachweisen**: Du führst einen qualitativen Nachweis durch und erklärst die Farbänderung und die antioxidative Wirkung.\n\n**Weitere Ziele, die zur Elektrochemie passen**\n- **Spannungsreihen nutzen**: Du erklärst Standard-Reduktionspotenziale, sagst Redoxrichtungen voraus und berechnest Zellspannungen.\n- **Primärzellen und Batterietypen fachlich beurteilen**\n- **Brennstoffzellen verstehen**\n- **Kupferdach und Zinkrinne** (Prüfung)\n- **Strom für ein Herz** (Prüfung)\n\n**Weitere Auswahl**\n- Stoffe nach Struktur und Eigenschaften ordnen\n- Stoffkreisläufe mit Reaktionen und physikalischen Vorgängen beschreiben\n- Chemische Quellen und Darstellungen kritisch prüfen\n- Planare chromatografische Trennungen durchführen und auswerten\n- Traubenzucker in zwei Formen (Prüfung)\n- Chemische Sachverhalte fachlich diskutieren\n- Emission und Absorption zur Farbigkeit unterscheiden\n- Farbstoffe als Motor der chemischen Industrie beurteilen\n- Ein reversibles Austauschmodell zur Gleichgewichtseinstellung durchführen\n- Chemische Daten nachvollziehbar dokumentieren\n- Konstante Massenverhältnisse beschreiben\n- Gefahrstoffkennzeichnungen deuten\n- Stoffgemische mit Trennverfahren trennen\n- Chemische Informationen aus Quellen erschließen\n\nMit welchem Ziel möchtest du weitermachen? Wenn du einfach „weiter“ schreibst, starte ich mit „Ascorbinsäure nachweisen“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "442c31c5-c561-5c7a-90bb-2335d779175c"
+      ],
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 16
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "0e3b80f6-8de9-5cc0-9667-f8b9e14a802f"
+       ],
+       "offered": 20
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich nehme **Ascorbinsäure nachweisen**, das du als nächsten Schritt nennst. Das passt gut zu den Redoxreaktionen, die wir gerade gemacht haben. Los geht's.",
+   "coach": [
+    "Dein aktives Lernziel: Ascorbinsäure nachweisen\n\nAuf einer Flasche steht „mit Vitamin C“, auf einer zweiten nur „mit Zitronensäure“. Beide Getränke sind klar und sauer. Woran erkennst du das Vitamin C? Vitamin C ist Ascorbinsäure, und sie ist ein Reduktionsmittel.\n\n**Der Nachweis im Fachraum.** In drei Gläser kommt gleich viel gelbbraune Iodlösung. Ins erste Glas gibt die Lehrkraft Wasser, ins zweite eine Zitronensäurelösung und ins dritte eine Ascorbinsäurelösung. Die Zugaben sind gleich groß, und die beiden Säureproben haben denselben pH-Wert. Nur im dritten Glas verschwindet die Farbe.\n- Das Wasser ist die **Blindprobe**. Es zeigt, dass Verdünnen allein nicht genügt.\n- Die Ascorbinsäure ist die **Positivprobe**. An ihr siehst du, dass der Nachweis funktioniert.\n- Die Zitronensäure zeigt, dass es nicht am pH-Wert liegt.\n\n**Was chemisch passiert.** Ascorbinsäure hat keine Carboxygruppe. Dafür sitzt an beiden Kohlenstoffatomen einer C=C-Doppelbindung je eine Hydroxygruppe. Dort gibt das Molekül zwei Elektronen und zwei Protonen ab:\n\n$$\\mathrm{C_6H_8O_6\\rightarrow C_6H_6O_6+2\\,H^++2\\,e^-}$$\n\nEin Iodmolekül nimmt diese beiden Elektronen auf. Es entstehen zwei farblose Iodid-Ionen:\n\n$$\\mathrm{I_2+2\\,e^-\\rightarrow 2\\,I^-}$$\n\nDie Elektronen kürzen sich beim Addieren heraus. Die Ascorbinsäure wird dabei selbst oxidiert. Das ist ihre **antioxidative Wirkung**: Sie kann andere Stoffe vor Oxidation schützen.\n\nBei einem Getränk mit unbekannten Zutaten ist die Entfärbung nur ein Hinweis, weil auch andere Stoffe Iod reduzieren können. Sie sagt dir außerdem nicht, wie viel Vitamin C enthalten ist. Der Nachweis ist also **qualitativ**.\n\n**Deine Aufgabe: Wenn der Streifen dunkler wird**\n\nKannst du Ascorbinsäure auch in Zuckerwasser nachweisen? Probiere es selbst mit gelben Vitamin-C-Teststreifen für Lebensmittel. Nimm die Sorte, deren Testfeld bei der Aufnahme von Elektronen grün bis blau wird. Lies vor dem Versuch die Anleitung auf der Dose. Berühre die Felder nicht und koste nichts.\n\n*Vorbereitung:*\n- Verwende reine Ascorbinsäure in Lebensmittelqualität. Nimm eine vorab abgewogene Portion oder wiege sie mit einer Feinwaage ab.\n- Löse 1 g davon in 1 L stillem Wasser.\n- Bereite daneben Zuckerwasser aus einem Teelöffel Haushaltszucker und 100 mL desselben Wassers.\n- Beschrifte vier schmale Gläser. Nimm für Wasser, Zuckerwasser und Vitamin-C-Lösung je einen eigenen sauberen Esslöffel. Alle drei Löffel sollen gleich groß sein.\n\n| Glas | erster Esslöffel | zweiter Esslöffel |\n| --- | --- | --- |\n| W | Wasser | Wasser |\n| V | Wasser | Vitamin-C-Lösung |\n| Z | Zuckerwasser | Wasser |\n| M | Zuckerwasser | Vitamin-C-Lösung |\n\n*Durchführung:*\n- Schwenke jedes Glas vorsichtig.\n- Prüfe jede Probe mit einem frischen Streifen genau nach Anleitung.\n- Lies die Farbe nach der vorgeschriebenen Wartezeit ab und notiere sie sofort.\n- Gib die Streifen in den Restmüll und die Flüssigkeiten mit viel Wasser in den Ausguss. Spüle alles und wasche die Hände.\n\n*Abgabe:* Gib dein eigenes Rohprotokoll mit Mengen, Eintauchzeit, Wartezeit und Farben ab.\n\n*Fragen zur Auswertung:*\n1. Welche Gläser vergleichst du, um den Einfluss des Zuckers zu erkennen? Was folgt daraus für den Nachweis in M?\n2. Erkläre an V, warum eine kräftigere Farbe genauso gut eine Reduktion anzeigen kann wie eine Entfärbung.\n3. Gib die Teilgleichung für die Ascorbinsäure an.\n\nWenn du den Versuch gerade nicht durchführen kannst, sag Bescheid. Wir können die Auswertung dann besprechen, aber ohne eigenes Protokoll bleibt die Durchführung offen. Wenn du an einer Stelle unsicher bist, erkläre ich dir den Schritt gern."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "db66635f-f1d1-5f70-bcc0-fed1ae424e52",
+      "expectedStateVersion": 16,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 17
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "db66635f-f1d1-5f70-bcc0-fed1ae424e52",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "0e3b80f6-8de9-5cc0-9667-f8b9e14a802f"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "db66635f-f1d1-5f70-bcc0-fed1ae424e52",
+      "expectedStateVersion": 17,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "db66635f-f1d1-5f70-bcc0-fed1ae424e52",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 21.2,
+    "learner": 2.1
+   }
+  }
+ ]
+}

@@ -8,7 +8,7 @@
 > Source of truth: `curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_CHEMIE.de.json`
 > Source of truth: `curricula/DE/Gymnasium/quality/goal-visualization-review`
 
-Generated: 2026-12-24T14:43:58.766Z
+Generated: 2026-12-25T11:04:13.551Z
 
 Scope: canonical `DE Gymnasium Chemie`, atomic goal visualizations.
 
@@ -16,11 +16,11 @@ Scope: canonical `DE Gymnasium Chemie`, atomic goal visualizations.
 
 | Metric | Value |
 | --- | --- |
-| Alle Ziele in der Landschaft | 991 |
-| Atomare Ziele im Visualisierungs-Scope | 457 |
-| Ziele mit primaerem Visualisierungslink | 457 |
+| Alle Ziele in der Landschaft | 1030 |
+| Atomare Ziele im Visualisierungs-Scope | 480 |
+| Ziele mit primaerem Visualisierungslink | 480 |
 | Coverage | 100.0% |
-| Durch Asset oder dokumentierte Deferred-Entscheidung erfasste Ziele | 457 |
+| Durch Asset oder dokumentierte Deferred-Entscheidung erfasste Ziele | 480 |
 | Dokumentierte Coverage | 100.0% |
 | Coverage-Gate | bestanden |
 | Release-approved Visualisierungen | 0 |
@@ -30,7 +30,7 @@ Scope: canonical `DE Gymnasium Chemie`, atomic goal visualizations.
 | Offene Provider-Quota-Ziele | 0 |
 | Provider-Quota-blockierte Ledger | 0 |
 | Regulaere unvisualisierte Ziele ohne Deferred-Status | 0 |
-| Verlinkt ohne akzeptierende Review-Entscheidung | 127 |
+| Verlinkt ohne akzeptierende Review-Entscheidung | 150 |
 | Akzeptierende Review-Entscheidung ohne Link | 0 |
 
 ## Linked Review Status
@@ -45,7 +45,7 @@ Scope: canonical `DE Gymnasium Chemie`, atomic goal visualizations.
 | `draft` | 8 |
 | `needs_review` | 6 |
 | `pending-independent-actual-review` | 3 |
-| `pilot` | 392 |
+| `pilot` | 415 |
 
 ## Ledger Decisions
 
@@ -115,6 +115,7 @@ Keine Eintraege.
 | --- | --- | --- | --- |
 | `ca216bc6-5205-5b46-abbd-fd5628e4ca5b` | Acidität begründen | `pilot` | `deferred_provider_limitation` |
 | `c3077d95-f3fe-5579-8493-cb92992809c4` | Alkoholmonomere durch nukleophile Substitution erklären | `pilot` | - |
+| `a5f33ba5-7c19-5707-85ec-70ad0099bd69` | Aminosäuren an ihren Gruppen erkennen | `pilot` | - |
 | `d8eeed29-d1b7-5a48-94b5-343629f8e867` | Aminosäuren stereochemisch darstellen | `pilot` | - |
 | `e9d34f34-2a43-5cc7-bcca-1d08e057531d` | Aminosäuren über Säure-Base-Verhalten erklären | `pilot` | - |
 | `ee359c2e-e339-5b56-bceb-cc7517b36bf2` | Ammonium als Proteinabbauprodukt nachweisen | `pilot` | - |
@@ -129,6 +130,7 @@ Keine Eintraege.
 | `cc5a626a-dc85-57e2-b422-259f92901545` | Biologische Abbauwege von Tensiden beschreiben | `pilot` | - |
 | `223e33a4-5545-5332-ac4e-7d7a6cbc587c` | Biotreibstoffe nach Rohstoff und Herstellungsweg unterscheiden | `pilot` | - |
 | `27e4fe9b-4796-579b-8f7d-06c65fb600c0` | Blei-Akkumulator beschreiben | `pilot` | `deferred_provider_limitation` |
+| `2193bc07-a0e3-5ea8-a9cc-064e7353aa39` | Brennerflammen erklären und auswählen | `pilot` | - |
 | `0cf2ffe1-a988-5ffb-ab37-0ac7d58b23dd` | Brennstoffzellen und Verbrennungskraftwerke multiperspektivisch bewerten | `pilot` | `deferred_provider_limitation` |
 | `abfa609d-9764-5bd8-999c-1d10a7eeac78` | BTL-Kraftstoffe über Fischer–Tropsch erklären | `pilot` | - |
 | `75e2eff1-f871-5461-9e3f-26d0b333ce2f` | Chemische Alltagsfragen und prüfbare Hypothesen formulieren | `pilot` | - |
@@ -141,10 +143,8 @@ Keine Eintraege.
 | `503dedcb-0efc-5e6b-bbc9-20761a0951f5` | Chemische Fragestellungen und Hypothesen theoriegestützt formulieren | `pilot` | - |
 | `5b1bb5d9-07b1-5ba9-b320-cc97be917c60` | Chemische Informationen aus Quellen erschließen | `pilot` | - |
 | `31781d00-8f20-5041-bd7f-e261b27af162` | Chemische Informationen in geeignete Darstellungen überführen | `pilot` | - |
-| `6c7ce93c-7675-51da-bc0c-7d0257f7ff7d` | Chemische Modelle nutzen und kritisch vergleichen | `pilot` | - |
-| `86d34f1f-692d-5522-a9a4-a71c65b24de7` | Chemische Modelle theoriegestützt nutzen und kritisch vergleichen | `pilot` | - |
 
-Weitere 97 Eintraege stehen in der JSON-Begleitdatei.
+Weitere 120 Eintraege stehen in der JSON-Begleitdatei.
 
 ### Accepted Review Without Link
 
