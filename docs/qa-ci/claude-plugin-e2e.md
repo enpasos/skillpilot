@@ -379,6 +379,11 @@ Every evidence file states that layer and
   the learner can search and read the public web. The pages of this project,
   which carry the solutions, are blocked (`research.blockedDomains`). The
   evidence lists each look-up of a turn under `learnerResearch`.
+  A learner opens a PDF file its task links in the browser. The web tool of the
+  learner model cannot read one, so the course may name such files under
+  `linkedDocuments`. Their whole text lies in
+  `tmp/claude-block-walkthrough/documents/`, outside version control, and the
+  evidence lists each file as the look-up `Document`.
   The program rates the cards the coach opens in the same turn, including
   the last turn before a pause or the end of a conversation. A ready batch
   needs one stored rating per card (up to 20). An empty box needs none.

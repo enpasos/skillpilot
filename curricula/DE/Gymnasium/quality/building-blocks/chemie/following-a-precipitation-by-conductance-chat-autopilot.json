@@ -1,0 +1,515 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "65fd4644-e99d-540c-87ba-d36c40129346",
+ "label": "following-a-precipitation-by-conductance",
+ "title": "Eine Fällung am Leitwert verfolgen",
+ "taskId": "6bb6293a-7fd5-5e40-a63b-ed03b38a8110",
+ "contentSha256": "sha256:830aa3df2a9eb281800730e504efc44f08b777f0595d47ab491c5e6922e66f97",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "pause Eine Fällung am Leitwert verfolgen: it fell at the closing task, because the goal was stored before the pause could fall"
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "067567d6a46eaba7b83519728d6a0dc8e52a883e",
+  "backendBuild": "067567d6a46eaba7b83519728d6a0dc8e52a883e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:fb47a042d6fd921fd08a7a2ef1eff8e1bd97df0f8316bc37612615f7a585b92c"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:e3a3c1dbcc209d067a80d5d73aab82b8440055f3573b737c3303ffe7a975e01f",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b0faec72df4d30711c9a04c3055946d354f0804883618df5faafa269c5d52c1d",
+    "scripts/config/claude-plugin-e2e.json": "sha256:937686e10d215faf73c999fa1123ae91ec199215096e5e1294bb9381ab6fa2a9",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:c6dcaa0a2211634eef56adbf8dd06768937e910d5a0e5e148f5aac04f162dd4a"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-01838e22",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "following-a-precipitation-by-conductance"
+  ],
+  "leftOpen": [
+   "Prüfung: Konduktometrische Fällungstitrationen durchführen und auswerten"
+  ],
+  "status": "complete",
+  "turns": 5,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-w3-following-a-precipitation-by-conductance/autopilot/walk-autopilot-transcript-5.json",
+   "finalSha256": "sha256:bd0e4547470ae8d6bd07076b1fd831c87d75a6e18cfb273b10e81aa5656b55f6",
+   "sha256": "sha256:b29400cf0665f7079c1d0d5a2a7fd2b1c847e8d39c5b0893224ba7598dea61a0",
+   "bytes": 25537,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 32,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "7c0b944d-3f1f-5d26-84b0-2a359f689cf0",
+   "chosenBy": "backend",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "7c0b944d-3f1f-5d26-84b0-2a359f689cf0",
+     "completed": true,
+     "turn": 1,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 2,
+   "conversation": 1,
+   "stoppedAtGoalId": "6bb6293a-7fd5-5e40-a63b-ed03b38a8110",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 3,
+   "newLearningSession": true,
+   "resumedAtGoalId": "6bb6293a-7fd5-5e40-a63b-ed03b38a8110",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "6bb6293a-7fd5-5e40-a63b-ed03b38a8110",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:3532a577590eb7ceea73211c269a7c354357f6b8167bad2a8206c517e1060d6d",
+    "rubricRevision": "sha256:25928c742d39376c1fefd32c1f68e9f0fc1d67a454b30ce4560c6817deb837b0",
+    "fingerprint": "sha256:22af1c9916fabed3c8a330985ee501caf42e935432274f6bf72e43855e966400",
+    "passedAt": "2026-12-25T00:09:04.025995Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 3,
+   "taskCoverage": 0.979,
+   "handedInTurn": 4,
+   "evaluatedInTurn": 4,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 4,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 4,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:3532a577590eb7ceea73211c269a7c354357f6b8167bad2a8206c517e1060d6d",
+    "rubricRevision": "sha256:25928c742d39376c1fefd32c1f68e9f0fc1d67a454b30ce4560c6817deb837b0",
+    "fingerprint": "sha256:22af1c9916fabed3c8a330985ee501caf42e935432274f6bf72e43855e966400",
+    "passedAt": "2026-12-25T00:09:04.025995Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "f48bd326-3fd6-5e60-9721-50f79a403852",
+   "toTitle": "Prüfung: Konduktometrische Fällungstitrationen durchführen und auswerten",
+   "to": {
+    "outside": true
+   },
+   "turn": 4,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "7c0b944d-3f1f-5d26-84b0-2a359f689cf0",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 1,
+   "goalId": "6bb6293a-7fd5-5e40-a63b-ed03b38a8110",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 4,
+   "goalId": "f48bd326-3fd6-5e60-9721-50f79a403852",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T00:07:17.108Z",
+   "endedAt": "2026-12-25T00:08:01.990Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-25T00:08:03.555Z",
+   "endedAt": "2026-12-25T00:09:13.446Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "7c0b944d-3f1f-5d26-84b0-2a359f689cf0": "Konduktometrische Fällungstitrationen durchführen und auswerten",
+  "6bb6293a-7fd5-5e40-a63b-ed03b38a8110": "Zwei Kurven für dasselbe Spülwasser",
+  "f48bd326-3fd6-5e60-9721-50f79a403852": "Prüfung: Konduktometrische Fällungstitrationen durchführen und auswerten"
+ },
+ "cost": {
+  "coachUsd": 0.4072,
+  "learnerUsd": 0.0937,
+  "totalUsd": 0.5009
+ },
+ "startedAt": "2026-12-25T00:07:17.108Z",
+ "finishedAt": "2026-12-25T00:09:13.446Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Konduktometrische Fällungstitrationen durchführen und auswerten\n\n**Die Ausgangsfrage:** Feiner Sand trübt die Lösung eines Düngers. Das einzige Salz darin ist Kaliumchlorid. Wie misst du den Chloridgehalt ohne sichtbaren Farbumschlag?\n\n**Die Idee in Kürze:** Du gibst Silbernitrat-Lösung zu und misst dabei, wie gut die Lösung Strom leitet.\n\n- Es fällt weißes Silberchlorid aus: Ag⁺ + Cl⁻ → AgCl.\n- Vor dem Äquivalenzpunkt wird für jedes Chlorid-Ion ein Nitrat-Ion geliefert, das etwas schlechter leitet. Die korrigierte Leitfähigkeit sinkt deshalb leicht.\n- Nach dem Äquivalenzpunkt bleiben die zugegebenen Ag⁺- und NO₃⁻-Ionen gelöst. Die korrigierte Leitfähigkeit steigt steil.\n- Den Äquivalenzpunkt findest du am Schnittpunkt der beiden Geraden. Der Knick ersetzt den Farbumschlag.\n\n**Dein erster Auftrag** (Beispieldaten, kein eigener Versuch):\n60,0 mL Silbernitrat-Lösung werden mit Kaliumiodid-Lösung (0,0600 mol/L) titriert. Silberiodid fällt aus. Die Löslichkeit und Nebenreaktionen vernachlässigst du. Bei gleicher Konzentration tragen K⁺-Ionen etwas mehr zum Strom bei als Ag⁺-Ionen.\n\n| Zugabe in mL | 0 | 2 | 4 | 6 | 10 | 12 | 14 |\n|---|---|---|---|---|---|---|---|\n| korrigierte Leitfähigkeit in µS/cm | 1064 | 1088 | ? | 1136 | 1460 | 1760 | 2060 |\n\n1. **Planung:** Plane eine Wiederholung im Fachraum. Wie prüfst du die Messzelle, was hältst du gleich und wann notierst du welche Werte? Begründe.\n2. **Korrektur:** Bei 4 mL zeigt das Gerät 1042,5 µS/cm. Ergänze den korrigierten Wert in der Tabelle.\n3. **Erklärung:** Warum kann die Anzeige sinken, obwohl die korrigierte Kurve steigt? Erkläre beide Abschnitte mit den Ionen und gib die Fällungsgleichung an.\n4. **Berechnung:** Bestimme den Äquivalenzpunkt aus der Tabelle. Berechne dann die ursprüngliche Konzentration der Silber-Ionen.\n\nSicherheitshinweis: Silbernitrat kann verätzen. Arbeite damit nur im Fachraum unter Aufsicht, mit Schutzbrille, und sammle alle silberhaltigen Reste.\n\nWenn du magst, starte mit deiner eigenen Idee. Du kannst auch sagen, wo du Hilfe brauchst, dann erkläre ich es dir an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7c0b944d-3f1f-5d26-84b0-2a359f689cf0",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7c0b944d-3f1f-5d26-84b0-2a359f689cf0",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.9
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Planung (Wiederholung im Fachraum)**\n- Messzelle prüfen: Zuerst spüle ich sie mit destilliertem Wasser. Dann messe ich eine Kaliumchlorid-Standardlösung bekannter Leitfähigkeit und vergleiche den Wert mit dem Sollwert. Weicht er ab, kalibriere ich nach. So weiß ich, dass die Zelle richtig misst.\n- Gleich halten: Ich lege 60,0 mL Silbernitrat-Lösung mit der Vollpipette vor. Temperatur (Wasserbad oder Temperaturanzeige), Rührgeschwindigkeit und Elektrodenposition bleiben gleich, und die Elektrode taucht immer gleich tief ein. Die Leitfähigkeit hängt stark von der Temperatur ab, und Rühren sowie Position beeinflussen den Messwert.\n- Messen: Ich notiere zuerst den Wert bei 0 mL. Dann gebe ich die Kaliumiodid-Lösung mit der Bürette in 2-mL-Schritten zu, warte jeweils bis der Wert stabil ist und notiere Volumen, Anzeige und Temperatur. Um den vermuteten Äquivalenzpunkt messe ich enger (alle 1 mL). Ich messe mindestens 3 bis 4 Punkte hinter dem Knick, damit beide Geraden gut bestimmt sind.\n- Auswertung: Ich korrigiere jeden Wert mit dem Faktor (V₀+V)/V₀, weil das Volumen wächst und die Lösung verdünnt wird.\n- Sicherheit: Ich trage Schutzbrille, arbeite unter Aufsicht und sammle alle silberhaltigen Reste.\n\n**2. Korrektur**\nκ_korr = 1042,5 µS/cm · (60,0 mL + 4 mL) / 60,0 mL = 1042,5 · 64/60 = **1112 µS/cm**.\nDas passt zur Reihe 1064, 1088, 1112, 1136, also +24 pro 2 mL.\n\n**3. Erklärung**\n- Fällungsgleichung: Ag⁺ + I⁻ → AgI↓\n- Die Anzeige sinkt, weil die Lösung beim Zugeben verdünnt wird. Die Ionen verteilen sich auf ein größeres Volumen. Die Korrektur gleicht das aus.\n- Vor dem Äquivalenzpunkt fällt jedes zugegebene I⁻ mit einem Ag⁺ als AgI aus. Die NO₃⁻-Ionen bleiben, und für jedes verbrauchte Ag⁺ kommt ein K⁺ in die Lösung. K⁺ leitet etwas besser als Ag⁺, daher steigt die korrigierte Leitfähigkeit nur leicht an (12 µS/cm pro mL).\n- Nach dem Äquivalenzpunkt ist kein Ag⁺ mehr da. Jedes weitere K⁺ und I⁻ bleibt gelöst, die Ionenzahl wächst stark, und die korrigierte Leitfähigkeit steigt steil (150 µS/cm pro mL).\n\n**4. Berechnung**\n- Gerade vor dem Äquivalenzpunkt: κ = 1064 + 12·V\n- Gerade danach (Steigung (2060−1460)/4 = 150): κ = 1460 + 150·(V − 10) = 150·V − 40\n- Gleichsetzen: 1064 + 12V = 150V − 40, also 1104 = 138V, also V_ÄP = **8,0 mL**.\n- Probe: Bei 8 mL ergibt die erste Gerade 1160 und die zweite ebenfalls 1160.\n- n(I⁻) = 0,0600 mol/L · 0,0080 L = 4,80·10⁻⁴ mol\n- Am Äquivalenzpunkt gilt n(Ag⁺) = n(I⁻) = 4,80·10⁻⁴ mol.\n- c(Ag⁺) = 4,80·10⁻⁴ mol / 0,0600 L = **8,00·10⁻³ mol/L**",
+   "coach": [
+    "Das Lernziel „Konduktometrische Fällungstitrationen durchführen und auswerten“ ist gemeistert und gespeichert. Alle Teile deiner Lösung stimmen.\n\n- **Planung:** Du prüfst die Messzelle mit einer Standardlösung bekannter Leitfähigkeit. Temperatur, Rühren und Elektrodenposition hältst du konstant. Du notierst erst nach stabiler Anzeige, misst um den Knick enger und nimmst mehrere Punkte hinter dem Knick auf. Die Sicherheitsregeln hast du auch genannt.\n- **Korrektur:** Du hast 1042,5 · 64/60 = 1112 µS/cm berechnet. Dass der Wert zur Reihe 1064, 1088, 1112, 1136 passt, hast du selbst geprüft.\n- **Erklärung:** Du hast die Fällungsgleichung angegeben. Vor dem Äquivalenzpunkt ersetzt K⁺ das ausgefallene Ag⁺. K⁺ leitet etwas besser, deshalb steigt die korrigierte Kurve leicht. Danach bleiben K⁺ und I⁻ zusätzlich gelöst, deshalb steigt sie steil. Die Verdünnung erklärt, warum die Anzeige sinken kann.\n- **Berechnung:** Die beiden Geraden sind κ = 1064 + 12·V und κ = 150·V − 40. Ihr Schnitt liegt bei 8,0 mL, und die Probe stimmt. Daraus folgt c(Ag⁺) = 8,00·10⁻³ mol/L.\n\nAls Nächstes steht eine Prüfung an: „Zwei Kurven für dasselbe Spülwasser“. Sie ist wie eine schriftliche Klausur aufgebaut. Du bearbeitest alles allein und gibst einmal ab. Hinweise gibt es vorher keine.\n\nPasst es für dich, mit dieser Prüfung weiterzumachen? Oder möchtest du zuerst noch Fragen zur Fällungstitration klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "7c0b944d-3f1f-5d26-84b0-2a359f689cf0",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "7c0b944d-3f1f-5d26-84b0-2a359f689cf0",
+      "savedMastery": 1,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6bb6293a-7fd5-5e40-a63b-ed03b38a8110",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6bb6293a-7fd5-5e40-a63b-ed03b38a8110",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.2,
+    "learner": 17.5
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dein Fortschritt ist gespeichert. Das Ziel zur konduktometrischen Fällungstitration bleibt gemeistert. Mach's gut, und bis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6bb6293a-7fd5-5e40-a63b-ed03b38a8110",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.3
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Zwei Kurven für dasselbe Spülwasser\n\nDas ist eine Prüfung, die wie eine Klausur abläuft. Du bearbeitest alles allein und gibst am Ende einmal vollständig ab. Vorher kann ich keinen Teil prüfen, bestätigen oder kommentieren und gebe auch keine Hinweise. Erreichbar sind **12 Punkte**.\n\n---\n\n**Aufgabe**\n\nEine Färberei will wissen, wie viel Sulfat im Spülwasser steckt. Im Schulmodell enthält es nur Natriumsulfat. Für jede Messreihe verdünnt das Labor 25,0 mL Spülwasser mit reinem Wasser auf 80,0 mL, damit die Elektroden ganz eintauchen.\n\nEinmal dient Bariumacetat Ba(CH₃COO)₂ als Maßlösung, einmal Bariumbromid BaBr₂. Beide haben die Konzentration 0,0400 mol/L. Nur Bariumsulfat fällt aus. Die Rechnung behandelt die Fällung als vollständig. Lösliche Bariumsalze können zu Vergiftungen führen. Der Versuch gehört in den Fachraum, unter Aufsicht und mit Schutzbrille. Alle Reste werden dort gesammelt. Hier bleibt die eigene Durchführung offen.\n\n**A · Die beiden Messreihen**\n\nPlane die Messung so, dass sich auch kleine Unterschiede zwischen den Kurven vergleichen lassen. Wie gehst du vom Prüfen des Geräts bis zum letzten Messpunkt vor? Begründe, was du gleich hältst. Gib für jede Messreihe die Spalten deines Rohprotokolls mit Einheiten an.\n\nHier sind berechnete Beispieldaten für Reihe X. In Reihe Y fällt die Kurve anfangs nur ganz leicht. In beiden Reihen ist die Verdünnung durch die Zugabe schon herausgerechnet.\n\n| Zugegebenes Volumen in mL | 0 | 3 | 7 | 11 | 15 | 19 | 23 |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n| Leitfähigkeit in µS/cm | 1691,3 | 1574,0 | 1417,6 | 1261,2 | 1392 | 1810 | 2228 |\n\nDie zweite Tabelle vergleicht die Beiträge der Ionen bei gleicher Stoffmengenkonzentration. Die Einheit ist Siemens mal Quadratzentimeter pro Mol (S·cm²/mol). Im Modell addierst du die Beiträge. Bei doppelter Ionenkonzentration zählt der Tabellenwert doppelt. Die Werte gelten für sehr verdünnte Lösungen bei 25 °C.\n\n| Ion | SO₄²⁻ | CH₃COO⁻ | Br⁻ | Ba²⁺ |\n| --- | --- | --- | --- | --- |\n| Beitrag in S·cm²/mol | 160,0 | 40,9 | 78,1 | 127,2 |\n\n- Welche Maßlösung gehört zu X? Begründe die Zuordnung mit der Ionengleichung und einem Zahlenvergleich der Ionenbeiträge für beide Reihen.\n- Welche Ionen tragen am Knick von X im Modell noch Strom?\n- Sag voraus, welche Kurve nach dem Knick steiler steigt, und begründe das mit den Ionen.\n- Bestimme den Äquivalenzpunkt von X rechnerisch aus beiden geraden Abschnitten. Zeig, wie du die Geraden aus der Tabelle gewinnst.\n- Begründe, in welche Richtung der berechnete Sulfatgehalt abweichen würde, wenn du den tiefsten Tabellenwert nimmst.\n\n**B · Welches Volumen zählt?**\n\nIn einem erfundenen Laborheft steht: „Beim Auffüllen mit reinem Wasser bleibt die Stoffmenge an Sulfat gleich. Also kann ich sie durch 80,0 mL teilen und erhalte die Konzentration im ursprünglichen Spülwasser.\"\n\n- Was stimmt daran, was nicht?\n- Berechne aus deinem Äquivalenzpunkt die Sulfatkonzentration im ursprünglichen Spülwasser.\n- Begründe das Stoffmengenverhältnis und die Wahl des Volumens.\n- Welche Konzentration berechnet man im Heft und für welche Probe gilt sie?\n\n---\n\nSchick mir deine Lösung gesammelt, schriftlich oder gesprochen. Wenn du nur einen Teil schickst, bestätige ich nur den Eingang und frage, ob noch etwas folgt. Wenn du nicht weiterkommst, kannst du abgeben, was du hast, oder die Prüfung ohne Wertung verlassen."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6bb6293a-7fd5-5e40-a63b-ed03b38a8110",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "f48bd326-3fd6-5e60-9721-50f79a403852"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6bb6293a-7fd5-5e40-a63b-ed03b38a8110",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.8
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Abgabe: Zwei Kurven für dasselbe Spülwasser**\n\nDie eigene Durchführung bleibt offen. Ich plane und werte aus.\n\n## A · Die beiden Messreihen\n\n**Planung (vom Gerät bis zum letzten Punkt):**\n1. Das Leitfähigkeitsmessgerät mit einer Kalibrierlösung prüfen, z. B. 1413 µS/cm. Die Elektrode mit destilliertem Wasser spülen und die Temperatur kontrollieren (25 °C oder Temperaturkompensation).\n2. Mit der Vollpipette 25,0 mL Spülwasser ins Becherglas geben und mit destilliertem Wasser auf 80,0 mL auffüllen. Das Rührstäbchen einlegen und die Elektrode vollständig eintauchen.\n3. Den Startwert bei 0 mL messen. Dann die Maßlösung aus der Bürette in Schritten zugeben, nach jedem Schritt rühren und warten, bis der Wert stabil ist, und ablesen.\n4. In beiden Ästen mindestens 3 bis 4 Punkte messen und deutlich über den Äquivalenzpunkt hinaus bis etwa 23 mL fortfahren. Nahe dem erwarteten Knick (ca. 11 bis 15 mL) engere Schritte wählen.\n5. Danach Elektrode und Becherglas spülen und mit der zweiten Maßlösung dieselbe Reihe wiederholen. Reste im Fachraum sammeln, Schutzbrille tragen, Bariumsalze sind giftig.\n\n**Gleich halten:** Probevolumen (25,0 mL), Endvolumen vor der Titration (80,0 mL), Konzentration der Maßlösungen (0,0400 mol/L), Temperatur, dieselbe Elektrode und Position, Rührgeschwindigkeit, Zugabeschritte und Wartezeit. Nur so entsteht der Unterschied der Kurven durch die Ionen (Acetat gegen Bromid) und nicht durch die Messbedingungen.\n\n**Spalten des Rohprotokolls (für beide Reihen gleich):**\n| zugegebenes Volumen V in mL | gemessene Leitfähigkeit κ in µS/cm | Temperatur in °C | Gesamtvolumen 80,0 + V in mL |\nDie Auswertespalte κ_korr = κ·(80,0 + V)/80,0 in µS/cm kommt dazu. In den Beispieldaten ist sie schon eingerechnet.\n\n**Zuordnung:** Die Ionengleichung ist Ba²⁺ + SO₄²⁻ → BaSO₄↓. Pro mol zugegebenem Ba²⁺ verschwindet 1 mol SO₄²⁻ aus der Lösung. Dazu kommen 2 mol Gegenionen.\n- Acetat: −160,0 + 2·40,9 = **−78,2** S·cm²/mol\n- Bromid: −160,0 + 2·78,1 = **−3,8** S·cm²/mol\n\nMit Bromid fällt die Kurve vor dem Äquivalenzpunkt also kaum (−3,8). Das passt zu Y. Mit Acetat fällt sie deutlich (−78,2). Das passt zu X. Prüfung an den Daten: Die Steigung von X beträgt −39,1 µS/cm je mL. Das ist genau 0,5 · 78,2, passend zu 4,00·10⁻⁵ mol je mL in 80 mL. **X gehört zu Bariumacetat, Y zu Bariumbromid.**\n\n**Ionen am Knick von X:** Na⁺ und CH₃COO⁻. Ba²⁺ und SO₄²⁻ sind als BaSO₄ ausgefallen, bis auf vernachlässigbare Reste.\n\n**Steilerer Anstieg nach dem Knick:** Nach dem Knick bleibt jedes zugegebene Ba²⁺ in Lösung, zusammen mit 2 Gegenionen.\n- Acetat: 127,2 + 2·40,9 = 209,0\n- Bromid: 127,2 + 2·78,1 = 283,4\n\nBromid hat die größere Summe. **Y (BaBr₂) steigt steiler.** Bei X beträgt der Anstieg 0,5·209,0 = 104,5 µS/cm je mL.\n\n**Äquivalenzpunkt von X:**\n- Fallende Gerade: Die Steigung ist (1574,0 − 1691,3)/3 = −39,1. Auch (1417,6 − 1574,0)/4 = −39,1 und (1261,2 − 1417,6)/4 = −39,1. Also κ = 1691,3 − 39,1·V.\n- Steigende Gerade: Die Steigung ist (1810 − 1392)/4 = 104,5. Auch (2228 − 1810)/4 = 104,5. Also κ = 1392 + 104,5·(V − 15) = 104,5·V − 175,5.\n- Gleichsetzen: 1691,3 − 39,1·V = 104,5·V − 175,5 ⇒ 1866,8 = 143,6·V ⇒ **V_äq = 13,0 mL**, mit κ ≈ 1183 µS/cm.\n- Probe: 1691,3 − 39,1·13 = 1183,0 und 104,5·13 − 175,5 = 1183,0. Das stimmt.\n\n**Tiefster Tabellenwert:** Das ist der Punkt bei 11 mL mit 1261,2 µS/cm. Er liegt vor dem echten Knick bei 13,0 mL, denn dort ist die Kurve mit 1183 noch tiefer. Würde man 11 mL als Äquivalenzpunkt nehmen, wäre n(Ba²⁺) und damit n(SO₄²⁻) zu klein. Der berechnete Sulfatgehalt wäre **zu niedrig**: 0,0400·0,011/0,0250 = 0,0176 mol/L statt 0,0208 mol/L, also etwa 15 % zu wenig.\n\n## B · Welches Volumen zählt?\n\n**Was am Heft stimmt:** Beim Auffüllen mit reinem Wasser ändert sich die Stoffmenge an Sulfat nicht. Das ist richtig.\n\n**Was nicht stimmt:** Teilt man durch 80,0 mL, erhält man die Konzentration der verdünnten Probe. Die Konzentration des ursprünglichen Spülwassers ergibt sich nur mit dem Volumen, in dem die Stoffmenge ursprünglich steckte, also 25,0 mL.\n\n**Sulfatkonzentration im ursprünglichen Spülwasser:**\n- n(Ba²⁺) = 0,0400 mol/L · 0,0130 L = 5,20·10⁻⁴ mol\n- Das Verhältnis ist 1 : 1, denn Ba²⁺ + SO₄²⁻ → BaSO₄. Am Äquivalenzpunkt ist daher n(SO₄²⁻) = n(Ba²⁺) = 5,20·10⁻⁴ mol.\n- c(SO₄²⁻) = 5,20·10⁻⁴ mol / 0,0250 L = **0,0208 mol/L**\n\n**Heft-Rechnung:** 5,20·10⁻⁴ mol / 0,0800 L = **0,00650 mol/L**. Das gilt für die verdünnte Probe (25,0 mL Spülwasser auf 80,0 mL). Zur Kontrolle: 0,0208 · 25,0/80,0 = 0,00650 mol/L.\n\nDie Startleitfähigkeit passt dazu: 6,5·10⁻⁶ mol/cm³ · (160,0 + 2·50,1) = 1,691·10⁻³ S/cm, das sind 1691 µS/cm. Das stimmt mit dem Tabellenwert überein (Na⁺-Beitrag 50,1 S·cm²/mol aus meinem Schulwissen).\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Bestanden: **12 von 12 Punkten**. Ich habe die Prüfung „Zwei Kurven für dasselbe Spülwasser\" als gemeistert gespeichert.\n\n**Bewertung nach Kriterien**\n\n- **A1, Messplanung (3 von 3):** Du prüfst das Gerät mit einer Kalibrierlösung und kontrollierst die Temperatur. Schrittweise Zugabe unter Rühren, Warten auf stabile Anzeige und engere Schritte am Knick sind sinnvoll geplant. Du begründest klar, was du gleich hältst. Dein Rohprotokoll hat Volumen, Leitfähigkeit und Temperatur mit Einheiten.\n- **A2, Zuordnung und Vorhersage (3 von 3):**\n  - Die Ionengleichung stimmt, und der Zahlenvergleich (−78,2 gegen −3,8) ordnet X eindeutig dem Bariumacetat zu.\n  - Du nennst Na⁺ und CH₃COO⁻ als die Ionen, die am Knick noch leiten.\n  - Dass Y nach dem Knick steiler steigt, begründest du mit den Bromid-Ionen (283,4 gegen 209,0). Als Kontrolle rechnest du die Steigung von X nach, das war ein starker Zug.\n- **A3, Äquivalenzpunkt (3 von 3):** Beide Geraden hast du aus mehreren Intervallen belegt (−39,1 und 104,5). Der Schnitt bei 13,0 mL ist sauber hergeleitet und mit einer Probe gegengeprüft. Dass der tiefste Tabellenwert zu einem zu kleinen Volumen und damit zu wenig Sulfat führt, begründest du richtig und beziffert (etwa 15 % zu niedrig).\n- **B, Ansatzprüfung (3 von 3):** Du erkennst, dass die Stoffmenge beim Auffüllen gleich bleibt. Das Volumen, das zählt, ist aber 25,0 mL, also c = 0,0208 mol/L. Die Heft-Rechnung (0,00650 mol/L) ordnest du richtig der verdünnten Probe zu. Dein Gegencheck über die Startleitfähigkeit passt.\n\n**Vergleich mit der Musterlösung:** Dein Weg deckt sich mit dem Muster. Zwei Dinge sind nur Feinheiten und kosten keine Punkte:\n- Im Muster steht zusätzlich ein Wasserbad für beide Proben und Maßlösungen. Das ist ein weiterer Weg, die Temperatur konstant zu halten.\n- Das Muster legt die Geraden mit weiter auseinanderliegenden Punkten fest (3 bis 11 mL und 15 bis 23 mL). Deine Intervallsteigungen liefern dieselben Werte.\n\nAls Nächstes steht die Prüfung „Konduktometrische Fällungstitrationen durchführen und auswerten\" an. Sie verlangt auch eine echte, beaufsichtigte Durchführung im Labor, die Papierdaten nicht ersetzen. Möchtest du damit weitermachen, oder bleibst du noch bei Fragen zu dieser Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "6bb6293a-7fd5-5e40-a63b-ed03b38a8110",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "6bb6293a-7fd5-5e40-a63b-ed03b38a8110",
+      "expectedStateVersion": 9,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "6bb6293a-7fd5-5e40-a63b-ed03b38a8110",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f48bd326-3fd6-5e60-9721-50f79a403852",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f48bd326-3fd6-5e60-9721-50f79a403852",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 19.8,
+    "learner": 35.3
+   }
+  }
+ ]
+}

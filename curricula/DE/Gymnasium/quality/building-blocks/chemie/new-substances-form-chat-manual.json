@@ -1,0 +1,836 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "a6dd8ed0-3f6a-5f34-b846-01d94f2e30af",
+ "label": "new-substances-form",
+ "title": "Neue Stoffe entstehen",
+ "taskId": "6ea6c77a-3369-5a43-b002-9cc71d8712fd",
+ "contentSha256": "sha256:4569888b8d8f68bebedc0359c7c00dcc49a88452f1ddd1ca34f69ae7e0349ebf",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "assessment new-substances-form: 2 learner message(s) before the hand-in",
+  "pause Neue Stoffe entstehen: it fell at the closing task, because the goal was stored before the pause could fall",
+  "connector: turn 6: the coach mistyped the name of get_skillpilot_navigation_options; the host refused the call, and the coach repeated it correctly in the same turn"
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c2dd0a14d72997674502905de696d17c2f008a5b",
+  "backendBuild": "c2dd0a14d72997674502905de696d17c2f008a5b",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:6ed0052ae03444e5f87db6337042779708ebdbf2f2ddc4cf0fd6700df5137163"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:e3a3c1dbcc209d067a80d5d73aab82b8440055f3573b737c3303ffe7a975e01f",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b0faec72df4d30711c9a04c3055946d354f0804883618df5faafa269c5d52c1d",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:c6dcaa0a2211634eef56adbf8dd06768937e910d5a0e5e148f5aac04f162dd4a"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-7da99f91",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "new-substances-form"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 9,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-w3-new-substances-form/manual/walk-manual-transcript-9.json",
+   "finalSha256": "sha256:bd3038bc14c2f0f54565a826dc4b961a063162547b6ac7fbf958f3e83f7f48d0",
+   "sha256": "sha256:f18ff68023c73b7780fa586edb621ae4748a4dcf7a35f3779772cf584d7cf07e",
+   "bytes": 34206,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 5,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "8d4ef102-e6a6-4d2e-bb6b-e707d3f2e566",
+   "chosenBy": "learner by a plain request to continue",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "8d4ef102-e6a6-4d2e-bb6b-e707d3f2e566",
+     "completed": true,
+     "turn": 1,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 3,
+   "conversation": 1,
+   "stoppedAtGoalId": "6ea6c77a-3369-5a43-b002-9cc71d8712fd",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 4,
+   "newLearningSession": true,
+   "resumedAtGoalId": "6ea6c77a-3369-5a43-b002-9cc71d8712fd",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "6ea6c77a-3369-5a43-b002-9cc71d8712fd",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:5bafd53225bd0df1932784454603a46f8aadf22b610b5c7bcacf9178d953230e",
+    "rubricRevision": "sha256:9de113c4d296e91c0cf306843ac80f1e80958f0aae3cc85d42e3bd656af93d51",
+    "fingerprint": "sha256:64e4d221ca89835051dcacbda3405818dfbc502addbe0fe145c453f8bbb37e5b",
+    "passedAt": "2026-12-25T00:17:21.549444Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 2,
+   "taskCoverage": 0.989,
+   "handedInTurn": 5,
+   "evaluatedInTurn": 5,
+   "learnerMessagesBeforeHandIn": 2,
+   "savedInTurn": 5,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 5,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:5bafd53225bd0df1932784454603a46f8aadf22b610b5c7bcacf9178d953230e",
+    "rubricRevision": "sha256:9de113c4d296e91c0cf306843ac80f1e80958f0aae3cc85d42e3bd656af93d51",
+    "fingerprint": "sha256:64e4d221ca89835051dcacbda3405818dfbc502addbe0fe145c453f8bbb37e5b",
+    "passedAt": "2026-12-25T00:17:21.549444Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "e81a4aed-9695-533e-8eb7-7a0c714346ea",
+   "toTitle": "Angeleitete chemische Untersuchungen sicher durchführen",
+   "to": {
+    "outside": true
+   },
+   "turn": 8,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "8d4ef102-e6a6-4d2e-bb6b-e707d3f2e566",
+   "preparedStart": true,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 2,
+   "goalId": "6ea6c77a-3369-5a43-b002-9cc71d8712fd",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 8,
+   "goalId": "e81a4aed-9695-533e-8eb7-7a0c714346ea",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 11,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T00:15:59.805Z",
+   "endedAt": "2026-12-25T00:16:49.278Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-25T00:16:50.073Z",
+   "endedAt": "2026-12-25T00:18:09.593Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "8d4ef102-e6a6-4d2e-bb6b-e707d3f2e566": "Chemische Reaktionen von physikalischen Vorgängen unterscheiden",
+  "6ea6c77a-3369-5a43-b002-9cc71d8712fd": "Die fehlenden Etiketten im Kalkwerk",
+  "e81a4aed-9695-533e-8eb7-7a0c714346ea": "Angeleitete chemische Untersuchungen sicher durchführen",
+  "9e656697-fc05-5aa9-9aca-871af2e89eb7": "Gefahrstoffkennzeichnungen deuten"
+ },
+ "cost": {
+  "coachUsd": 0.6276,
+  "learnerUsd": 0.1109,
+  "totalUsd": 0.7385
+ },
+ "startedAt": "2026-12-25T00:15:59.805Z",
+ "finishedAt": "2026-12-25T00:18:09.593Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Render next.",
+    "Dein aktives Lernziel: Chemische Reaktionen von physikalischen Vorgängen unterscheiden\n\nStell dir vor, dein Popcorn hat eine braune Karamellschicht. Ist das einfach Zucker, der geschmolzen und wieder fest geworden ist? Oder ist etwas anderes passiert?\n\nEin Eiswürfel, der schmilzt, bleibt Wasser. Das ist ein physikalischer Vorgang, weil kein neuer Stoff entsteht. Beim Karamell ist das anders. Der Zucker wird braun und duftet, und das bleibt auch nach dem Abkühlen so. Ein Teil des Zuckers hat sich zersetzt und es sind neue Farb- und Duftstoffe entstanden. Das ist eine **chemische Reaktion**.\n\nAuch Magnesium kann reagieren:\n\nMagnesium + Sauerstoff → Magnesiumoxid\n\nLinks stehen die Ausgangsstoffe (Edukte), rechts das neu entstandene Produkt. Der Pfeil bedeutet „reagiert zu“.\n\nEine neue Farbe oder eine höhere Temperatur allein beweist noch nichts. Blaue Tinte färbt Wasser nur durch Verteilen, und warmes Wasser bleibt Wasser. Solche Beobachtungen sind nur Hinweise. Entscheidend ist, ob ein **neuer Stoff** entsteht.\n\n**Aufgabe: Blasen in drei Filmen**\n\n| Film | Beobachtung | Befund aus dem Labor |\n| --- | --- | --- |\n| A | Beim Aufschlagen von Milch entsteht Schaum. | In den Blasen steckt Luft aus der Umgebung. |\n| B | Wasser siedet und große Blasen steigen auf. | Die großen Blasen enthalten Wasserdampf. |\n| C | Backpulver schäumt in stillem Wasser. | Zwei Bestandteile des Pulvers bilden bei Kontakt mit Wasser einen neuen, gasförmigen Stoff. |\n\n1. Vergleiche A und B. Auf welchen verschiedenen Wegen kommt das Gas in die Blasen? Ordne das Entstehen der Blasen in beiden Fällen ein.\n2. Was unterscheidet C von den anderen Filmen? Welche Rolle spielt das Gas in C, Edukt oder Produkt? Begründe.\n3. Ein vierter Film zeigt ein Glas mit Schaum. Was müsstest du über den Inhalt der Blasen herausfinden, um zu entscheiden, ob er bei einer Reaktion entstanden ist? Würde dir die Zahl der Blasen helfen?\n\nSchreib mir gern deine Gedanken dazu. Wenn du bei einem Teil unsicher bist, sag es einfach, dann erkläre ich dir mehr."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "8d4ef102-e6a6-4d2e-bb6b-e707d3f2e566"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "8d4ef102-e6a6-4d2e-bb6b-e707d3f2e566",
+      "expectedStateVersion": 8
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 9
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8d4ef102-e6a6-4d2e-bb6b-e707d3f2e566",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "8d4ef102-e6a6-4d2e-bb6b-e707d3f2e566",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8d4ef102-e6a6-4d2e-bb6b-e707d3f2e566",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.6
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. In A kommt die Luft von außen: Beim Schlagen wird Luft aus der Umgebung in die Milch eingerührt. Es entsteht kein neuer Stoff, die Luft war schon vorher da. Das ist ein physikalischer Vorgang. In B entsteht das Gas aus dem Wasser selbst: Flüssiges Wasser wird zu Wasserdampf. Der Stoff bleibt Wasser, es ändert sich nur der Aggregatzustand. Das ist auch ein physikalischer Vorgang, also keine Reaktion.\n\n2. In C entsteht durch die Reaktion ein neuer Stoff, nämlich das Gas. Es war vorher nicht da, weder als Luft noch als Wasserdampf. Deshalb ist das Gas ein Produkt und kein Edukt. Die Edukte sind die zwei Bestandteile des Backpulvers (und das Wasser, wenn es beteiligt ist). Hier läuft eine chemische Reaktion ab.\n\n3. Ich müsste herausfinden, ob das Gas in den Blasen ein neuer Stoff ist oder nur Luft oder Wasserdampf. Zum Beispiel: Ist es einfach Luft, die eingeschlagen wurde? Oder hat es sich während des Vorgangs aus Stoffen im Glas gebildet? Die Zahl der Blasen hilft mir nicht, denn viele Blasen gibt es auch beim Aufschlagen von Milch (physikalisch). Entscheidend ist, was in den Blasen steckt und woher es kommt.\n\nBin ich da richtig, oder fehlt noch etwas?",
+   "coach": [
+    "Ja, das ist richtig, und es fehlt nichts. Ich habe das Lernziel „Chemische Reaktionen von physikalischen Vorgängen unterscheiden“ als gemeistert gespeichert.\n\n- **Film A und B:** Du hast beide richtig als physikalische Vorgänge eingeordnet. In A wird Luft aus der Umgebung eingerührt. In B wird flüssiges Wasser zu Wasserdampf, also ändert sich nur der Aggregatzustand. Dass in beiden Fällen kein neuer Stoff entsteht, hast du klar begründet.\n- **Film C:** Du hast die Reaktion damit begründet, dass das Gas vorher nicht da war und neu entsteht. Das Gas ist deshalb ein Produkt. Dass Backpulverbestandteile und Wasser die Edukte sind, passt ebenfalls.\n- **Film D:** Du hast die entscheidende Frage gestellt, woher das Gas kommt und ob es ein neuer Stoff ist. Außerdem hast du erkannt, dass die Zahl der Blasen nichts beweist.\n\nAls Nächstes steht eine Prüfung an: „Die fehlenden Etiketten im Kalkwerk“. Dabei geht es um Mahlen und chemische Umwandlung und darum, was Änderungen von Temperatur und Farbe belegen. Passt es dir, damit weiterzumachen? Oder möchtest du vorher noch etwas zu diesem Thema fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "8d4ef102-e6a6-4d2e-bb6b-e707d3f2e566",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "8d4ef102-e6a6-4d2e-bb6b-e707d3f2e566",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "6ea6c77a-3369-5a43-b002-9cc71d8712fd"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.4,
+    "learner": 5.4
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Die fehlenden Etiketten im Kalkwerk\n\nDas ist eine Prüfung wie eine schriftliche Arbeit. Du bearbeitest alles allein und gibst es einmal ab. Vor der Abgabe kann ich keinen Teil prüfen, bestätigen oder besprechen. Du kannst maximal **12 Punkte** erreichen.\n\n---\n\n**A · Zwei weiße Pulver**\n\nIn einem Film über ein Kalkwerk siehst du, wie eine Mühle weißen Kalkstein zu Pulver mahlt. Ein Teil des Pulvers wird direkt verpackt. Der Rest kommt in einen elektrisch beheizten Ofen. In diesem erfundenen Beispiel besteht der Kalkstein nur aus einem Stoff, dem Calciumcarbonat. Im Ofen kommt kein weiterer Stoff hinzu.\n\nIm Labor des Werks fehlen die Etiketten an zwei Proben. Eine kommt aus der Mühle, die andere aus dem Ofen. Alle Proben sind gleich fein gemahlen und auf Raumtemperatur abgekühlt. Das Labor nimmt jeweils gleich viel Pulver und die gleiche Menge derselben Prüfflüssigkeit. Die Tabelle enthält Beispieldaten. Du wertest nur den Film aus.\n\n| Probe | Farbe | Mit der Prüfflüssigkeit |\n| --- | --- | --- |\n| kleines Stück des ursprünglichen Kalksteins, für den Test zerrieben | weiß | schäumt kräftig |\n| Pulver X | weiß | schäumt nicht |\n| Pulver Y | weiß | schäumt kräftig |\n\nEine Untersuchung direkt am Ausgang der Mühle ergibt als einzigen Stoff Calciumcarbonat. Im Ofen entweicht aus dem Pulver ein Gas. Das Labor bestimmt es als Kohlenstoffdioxid. Der feste Stoff aus dem Ofen heißt Branntkalk.\n\n1. Ist das Mahlen ein physikalischer Vorgang oder eine chemische Reaktion? Begründe mit dem, was sich ändert und was erhalten bleibt. Erkläre auch, ob es für die Einordnung eine Rolle spielt, dass sich der Stein kaum wieder zusammensetzen lässt.\n2. Welches Pulver kam aus dem Ofen? Leite die Zuordnung beider Etiketten aus dem Vergleich mit dem ursprünglichen Kalkstein ab. Welche Beobachtung in der Tabelle hilft dir dabei nicht?\n3. Jemand vermutet, ein Teil des Kalksteins sei im Ofen einfach gasförmig geworden. Wie müsste sich dann der feste Rest im Test verhalten? Prüfe die Vermutung an den Daten. Ordne den Ofenvorgang ein. Falls eine Reaktion vorliegt, schreibe die Wortgleichung und kennzeichne darin die Eduktseite und die Produktseite.\n\n**B · Im Scheinwerferlicht**\n\nBei einer Theaterprobe wirkt ein weißes Bühnenbild im Licht eines roten Scheinwerfers rot. Es wird dabei auch wärmer. Eine erfundene Erklärung lautet: „Farbe und Temperatur können auf eine Reaktion hinweisen. Hier haben sich sogar beide geändert. Das beweist, dass ein neuer roter Stoff entstanden ist.“\n\n4. Prüfe beide Teile der Erklärung. Wie könnten beide Beobachtungen auch ohne einen neuen Stoff zustande kommen?\n5. Beschreibe einen Vergleich, der die Vermutung eines bleibenden roten Belags prüfen würde. Was erwartest du, wenn nur das Licht für die rote Farbe verantwortlich war?\n\n---\n\nSchick mir deine Antworten gern gesammelt in einer Nachricht. Wenn du nur einen Teil schickst, bestätige ich nur den Eingang und frage, ob noch mehr kommt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "6ea6c77a-3369-5a43-b002-9cc71d8712fd",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 11
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6ea6c77a-3369-5a43-b002-9cc71d8712fd",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6ea6c77a-3369-5a43-b002-9cc71d8712fd",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.1,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, kein Problem. Dein Fortschritt ist gespeichert: Das Lernziel „Chemische Reaktionen von physikalischen Vorgängen unterscheiden“ ist gemeistert. Die Prüfung „Die fehlenden Etiketten im Kalkwerk“ wartet auf dich, wenn du wieder da bist. Bis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6ea6c77a-3369-5a43-b002-9cc71d8712fd",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.4
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Die fehlenden Etiketten im Kalkwerk\n\nDas ist eine Prüfung. Sie läuft wie eine Klassenarbeit. Du bearbeitest alle Teile allein und gibst sie einmal gesamt ab. Vor der Abgabe kann ich nichts prüfen, bestätigen oder kommentieren und gebe auch keine Hinweise. Du kannst jederzeit abgeben, was du hast. Das wird dann so bewertet. Du kannst die Prüfung auch ohne Punktzahl verlassen. Maximal sind **12 Punkte** erreichbar.\n\n---\n\n**A · Zwei weiße Pulver.** In einem Film über ein Kalkwerk siehst du, wie eine Mühle weißen Kalkstein zu Pulver mahlt. Ein Teil des Pulvers wird direkt verpackt. Der Rest kommt in einen elektrisch beheizten Ofen. In diesem erfundenen Beispiel besteht der Kalkstein nur aus einem Stoff. Er heißt Calciumcarbonat. Im Ofen kommt kein weiterer Stoff hinzu.\n\nIm Labor des Werks fehlen die Etiketten an zwei Proben. Eine kommt aus der Mühle, die andere aus dem Ofen. Alle Proben sind gleich fein gemahlen und auf Raumtemperatur abgekühlt. Das Labor nimmt jeweils gleich viel Pulver und die gleiche Menge derselben Prüfflüssigkeit. Die Tabelle enthält Beispieldaten. Du wertest nur den Film aus.\n\n| Probe | Farbe | Mit der Prüfflüssigkeit |\n| --- | --- | --- |\n| kleines Stück des ursprünglichen Kalksteins, für den Test zerrieben | weiß | schäumt kräftig |\n| Pulver X | weiß | schäumt nicht |\n| Pulver Y | weiß | schäumt kräftig |\n\nEine Untersuchung direkt am Ausgang der Mühle ergibt als einzigen Stoff Calciumcarbonat. Im Ofen entweicht aus dem Pulver ein Gas. Das Labor bestimmt es als Kohlenstoffdioxid. Der feste Stoff aus dem Ofen heißt Branntkalk.\n\n1. Ist das Mahlen ein physikalischer Vorgang oder eine chemische Reaktion? Begründe mit dem, was sich ändert und was erhalten bleibt. Erkläre auch, ob es für die Einordnung eine Rolle spielt, dass sich der Stein kaum wieder zusammensetzen lässt.\n2. Welches Pulver kam aus dem Ofen? Leite die Zuordnung beider Etiketten aus dem Vergleich mit dem ursprünglichen Kalkstein ab. Welche Beobachtung in der Tabelle hilft dir dabei nicht?\n3. Jemand vermutet, ein Teil des Kalksteins sei im Ofen einfach gasförmig geworden. Wie müsste sich dann der feste Rest im Test verhalten? Prüfe die Vermutung an den Daten. Ordne den Ofenvorgang ein. Falls eine Reaktion vorliegt, schreibe die Wortgleichung und kennzeichne darin die Eduktseite und die Produktseite.\n\n**B · Im Scheinwerferlicht.** Bei einer Theaterprobe wirkt ein weißes Bühnenbild im Licht eines roten Scheinwerfers rot. Es wird dabei auch wärmer. Eine erfundene Erklärung lautet: „Farbe und Temperatur können auf eine Reaktion hinweisen. Hier haben sich sogar beide geändert. Das beweist, dass ein neuer roter Stoff entstanden ist.\"\n\nPrüfe beide Teile der Erklärung. Wie könnten beide Beobachtungen auch ohne einen neuen Stoff zustande kommen? Beschreibe einen Vergleich, der die Vermutung eines bleibenden roten Belags prüfen würde. Was erwartest du, wenn nur das Licht für die rote Farbe verantwortlich war?\n\n---\n\nSchick mir deine Antworten, wenn du fertig bist. Schreib am besten dazu, dass es deine vollständige Abgabe ist."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6ea6c77a-3369-5a43-b002-9cc71d8712fd",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6ea6c77a-3369-5a43-b002-9cc71d8712fd",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.3
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A1 Mahlen**\nDas Mahlen ist ein physikalischer Vorgang. Es ändert sich nur die Form und die Korngröße: aus dem Stein wird Pulver. Der Stoff bleibt erhalten, denn die Untersuchung am Mühlenausgang findet nur Calciumcarbonat. Es entsteht kein neuer Stoff. Dass sich der Stein kaum wieder zusammensetzen lässt, spielt für die Einordnung keine Rolle. Entscheidend ist, ob sich der Stoff ändert. Schwer rückgängig zu machen heißt nicht chemische Reaktion. Zerrissenes Papier lässt sich auch nicht gut zusammensetzen und bleibt trotzdem Papier.\n\n**A2 Zuordnung**\nDer ursprüngliche Kalkstein schäumt kräftig mit der Prüfflüssigkeit. Pulver Y verhält sich genauso, also ist es derselbe Stoff, Calciumcarbonat, und stammt aus der Mühle. Pulver X schäumt nicht, es ist ein anderer Stoff und kam aus dem Ofen (Branntkalk). Die Farbe hilft nicht, denn alle drei Proben sind weiß, also kann man damit nichts unterscheiden.\n\n**A3 Ofen**\nWäre nur ein Teil des Kalksteins gasförmig geworden, bliebe der feste Rest trotzdem Calciumcarbonat. Er müsste dann im Test genauso kräftig schäumen wie der Kalkstein. Die Daten zeigen aber: Pulver X schäumt nicht. Die Vermutung passt also nicht. Außerdem ist das entwichene Gas Kohlenstoffdioxid, also ein anderer Stoff als Calciumcarbonat, und auch der feste Rest ist ein neuer Stoff. Aus einem Stoff sind zwei neue Stoffe mit neuen Eigenschaften entstanden. Das ist eine chemische Reaktion.\n\nWortgleichung:\nCalciumcarbonat → Branntkalk + Kohlenstoffdioxid\n\nEduktseite (links): Calciumcarbonat\nProduktseite (rechts): Branntkalk und Kohlenstoffdioxid\n\n**B Scheinwerfer**\nTeil 1: Farbänderung und Temperaturänderung können auf eine Reaktion hinweisen, das stimmt. Sie sind aber nur Hinweise, kein Beweis. Teil 2 ist falsch: Dass sich beide geändert haben, beweist keinen neuen Stoff.\n\nOhne neuen Stoff: Das weiße Bühnenbild reflektiert das Licht. Beim roten Scheinwerfer kommt nur rotes Licht an, also wird auch nur rotes Licht zurückgeworfen und das Bild sieht rot aus. Der Stoff selbst ist unverändert. Die Wärme kommt vom Licht, das vom Bühnenbild teilweise aufgenommen wird (Absorption), dadurch wird es wärmer. Das ist eine Energieübertragung und keine Reaktion.\n\nVergleich: Ich schalte den roten Scheinwerfer aus und beleuchte das Bühnenbild mit normalem weißem Licht. Gleichzeitig lasse ich es abkühlen. Dann vergleiche ich mit einem Stück des Bühnenbilds, das nie im roten Licht war.\n\nErwartung, wenn nur das Licht für das Rot verantwortlich war: Im weißen Licht ist das Bühnenbild wieder weiß und sieht genauso aus wie das unbeleuchtete Vergleichsstück. Es bleibt kein roter Belag zurück. Nach dem Abkühlen ist auch die Temperatur wieder gleich. Wäre dagegen ein roter Stoff entstanden, bliebe das Bühnenbild auch im weißen Licht rot.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Glückwunsch, du hast **12 von 12 Punkten** erreicht. Aus meiner Sicht ist das Lernziel „Die fehlenden Etiketten im Kalkwerk“ damit gemeistert, und das Ergebnis ist gespeichert.\n\n**Bewertung der einzelnen Teile**\n\n- **A1 Mahlen (3/3):** Du ordnest das Mahlen als physikalisch ein, weil nur Form und Korngröße wechseln. Der Stoff bleibt Calciumcarbonat. Dass sich der Stein kaum wieder zusammensetzen lässt, ändert daran nichts. Dein Papier-Vergleich passt gut.\n- **A2 Zuordnung (3/3):** Y schäumt wie der ursprüngliche Kalkstein, also kommt Y aus der Mühle. X schäumt nicht, also kommt X aus dem Ofen. Du hast auch erkannt, dass die Farbe nichts hilft, weil alle Proben weiß sind.\n- **A3 Ofen (3/3):** Wäre nur ein Teil gasförmig geworden, müsste der feste Rest weiter kräftig schäumen. Er schäumt aber nicht. Außerdem sind Gas und fester Rest neue Stoffe, also liegt eine chemische Reaktion vor. Deine Wortgleichung ist richtig, und Edukt- und Produktseite sind korrekt gekennzeichnet.\n- **B Scheinwerfer (3/3):** Farbe und Temperatur sind nur Hinweise, kein Beweis. Das rote Licht erklärt beides: Das Bühnenbild wirft rotes Licht zurück und nimmt Energie auf. Dein Vergleich mit weißem Licht und einem unbeleuchteten Vergleichsstück ist sauber. Ein bleibender roter Belag müsste dabei sichtbar bleiben.\n\n**Zur Musterlösung:** Sie stimmt mit deinen Antworten inhaltlich überein. Dein Weg, X über das fehlende Schäumen dem Ofen zuzuordnen, entspricht ihrer Begründung. Bei B hast du zusätzlich die Absorption als Grund für die Erwärmung genannt. Das geht über die Musterlösung hinaus.\n\nIn diesem Fokus ist gerade kein weiteres Lernziel mehr offen. Wenn du weitermachen möchtest, schaue ich mit dir nach, welche Lernbereiche zur Auswahl stehen, und du wählst den nächsten. Oder hast du noch Fragen zur Aufgabe oder zur Lösung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "6ea6c77a-3369-5a43-b002-9cc71d8712fd",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "6ea6c77a-3369-5a43-b002-9cc71d8712fd",
+      "expectedStateVersion": 11,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "6ea6c77a-3369-5a43-b002-9cc71d8712fd",
+      "savedMastery": 1,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.1,
+    "learner": 10.4
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung, die ist für mich klar. Ich habe heute noch Zeit und möchte gern weiterlernen. Zeig mir bitte, welche Lernbereiche zur Auswahl stehen, dann wähle ich den nächsten.",
+   "coach": [
+    "Diese Lernbereiche stehen zur Auswahl:\n\n1. **Klasse 8**\n2. **Sekundarstufe I**\n3. **Chemie** (gemeinsame Wurzel für Chemie am Gymnasium in Deutschland)\n4. **Chemie** (geplanter Lernbereich aus der Curriculum-Ansicht)\n\nDie beiden Einträge „Chemie“ heißen gleich. Der erste ist die gemeinsame Wurzel, der zweite ein geplanter Lernbereich. Sie sind unterschiedlich aufgebaut.\n\nWelchen möchtest du als Nächstes? Nenn mir einfach die Nummer oder den Namen."
+   ],
+   "tools": [
+    {
+     "source": "foreign",
+     "name": "[opaque:453e9a13dea4dc94]",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 6.8,
+    "learner": 2.6
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich wähle den ersten Eintrag: **Klasse 8**. Der Coach hat keinen empfohlen, also nehme ich den, der zuerst genannt wird.",
+   "coach": [
+    "Der Fokus „Klasse 8“ ist gesetzt. Diese Lernziele stehen jetzt zur Auswahl:\n\n1. Angeleitete chemische Untersuchungen sicher durchführen\n2. Gefahrstoffkennzeichnungen deuten\n3. Chemische Daten nachvollziehbar dokumentieren\n4. Aggregatzustände mit dem Teilchenmodell beschreiben\n5. Reinstoffe und Gemische unterscheiden\n6. Löslichkeit und Sättigung aus Daten erklären\n7. Lösungen nach Arbeitsanweisung herstellen\n8. Chemische Alltagsfragen und prüfbare Hypothesen formulieren\n9. Exotherme und endotherme Reaktionen unterscheiden\n10. Luftzusammensetzung für Verbrennungen beschreiben\n11. Massenerhaltung bei Reaktionen erklären\n\nDer Coach empfiehlt keines davon. Welches möchtest du angehen? Nenn mir die Nummer oder den Titel, dann starte ich damit."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-seki-chemistry:structure:chemistry-j8"
+      ],
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 13
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e81a4aed-9695-533e-8eb7-7a0c714346ea"
+       ],
+       "offered": 11
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 8.9,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Der Coach empfiehlt keines, also nehme ich das zuerst genannte: **Angeleitete chemische Untersuchungen sicher durchführen**. Damit würde ich gern anfangen.",
+   "coach": [
+    "Dein aktives Lernziel: Angeleitete chemische Untersuchungen sicher durchführen\n\n**Worum es geht:** Du sollst einen angeleiteten Versuch selbst durchführen und dabei die vorgegebenen Bedingungen einhalten. Du protokollierst, was du siehst und misst. Und du erklärst, wie der Versuch eine Vermutung (Hypothese) prüft.\n\n**Beispiel Eiswürfel:** Zwei gleich große Eiswürfel liegen auf gleichen Tellern. Einer steht in der Sonne, einer im Schatten. Die Hypothese lautet: In der Sonne schmilzt das Eis schneller. Das Beispiel zeigt:\n- Nur eine Sache darf sich unterscheiden, hier der Platz. Alles andere bleibt gleich: Größe, Teller, Startzeit, Starttemperatur.\n- Eine Stoppuhr misst, wann das letzte Stück Eis verschwindet.\n- Ist nach 18 min das Eis in der Sonne weg und im Schatten noch ein Stück da, stützt das die Vermutung. Du weißt dann aber noch nicht, wann das zweite Stück ganz weg ist.\n- Ein schnelleres Ende allein reicht nicht als Beleg. Wäre der Würfel im Schatten größer, könnte er auch deshalb länger brauchen.\n\n**Deine Aufgabe: Wann ist das letzte Korn weg?**\n\nBeim Rühren kommt immer wieder anderes Wasser an den Zucker. Prüfe deshalb die Hypothese, dass fester Zucker beim Rühren schneller verschwindet.\n\nStell zu Hause zwei gleiche, durchsichtige Trinkgläser sicher in die Tischmitte. Fülle in jedes Glas 200 mL Wasser aus demselben Krug bei Zimmertemperatur. Nimm zwei gleich große Stücke Würfelzucker aus derselben Packung, je etwa 3 g.\n\nTeste die Gläser nacheinander:\n- Starte die Stoppuhr, sobald der Würfel im Wasser ist.\n- Lass das erste Glas ruhig stehen.\n- Rühre im zweiten gleichmäßig und vorsichtig mit einem Löffel, ohne den Würfel zu zerdrücken.\n- Stoppe, wenn kein fester Zucker mehr zu sehen ist.\n- Siehst du nach 10 min noch Körner, brich den Versuch für dieses Glas ab.\n- Koste nichts. Gieß das Zuckerwasser in den Ausguss und spüle alles nach.\n\n**Gib dein Rohprotokoll ab:**\n- Schreib für jedes Glas sofort auf, wann und wie du angefangen hast.\n- Halte fest, was in beiden Gläsern gleich war.\n- Notiere beim Stoppen die Zeit und was du siehst.\n- Warum prüft der Vergleich die Hypothese?\n- Was weißt du über die Zeiten, wenn beim Abbruch nur in einem Glas noch Körner liegen? Und wenn in beiden noch welche liegen?\n\nFalls der Versuch zu Hause nicht klappt, gibt es Beispieldaten. Ohne Rühren sind nach 10 min noch Körner am Boden. Mit Rühren ist nach 74 s kein Korn mehr zu sehen. Diese Daten ersetzen dein Protokoll aber nicht.\n\nLeg einfach los und schick mir dein Protokoll, wenn du fertig bist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "e81a4aed-9695-533e-8eb7-7a0c714346ea",
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 14
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e81a4aed-9695-533e-8eb7-7a0c714346ea",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "9e656697-fc05-5aa9-9aca-871af2e89eb7"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "e81a4aed-9695-533e-8eb7-7a0c714346ea",
+      "expectedStateVersion": 14,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "e81a4aed-9695-533e-8eb7-7a0c714346ea",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.8,
+    "learner": 2.1
+   }
+  }
+ ]
+}

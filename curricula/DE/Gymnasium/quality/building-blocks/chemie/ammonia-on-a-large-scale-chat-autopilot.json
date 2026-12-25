@@ -1,0 +1,798 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "41fdfd91-7581-58e6-b6ab-3158a2a1b5b6",
+ "label": "ammonia-on-a-large-scale",
+ "title": "Ammoniak im großen Maßstab",
+ "taskId": "1f400427-3e7b-5ab7-aeed-d58ba2b51836",
+ "contentSha256": "sha256:fd8a15a503a6036c059380a52e47f5c440219f8abb4ba1cca30866a71b1a2a2d",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "connector: turn 3: the coach mistyped the name of render_skillpilot_goal_visualization; the host refused the call, and the coach repeated it correctly in the same turn"
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c2dd0a14d72997674502905de696d17c2f008a5b",
+  "backendBuild": "c2dd0a14d72997674502905de696d17c2f008a5b",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:1f33c70dde4186cb52678996351cf9adc4c246f75f63dcd92eeab88bb16ca955"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:e3a3c1dbcc209d067a80d5d73aab82b8440055f3573b737c3303ffe7a975e01f",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b0faec72df4d30711c9a04c3055946d354f0804883618df5faafa269c5d52c1d",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:c6dcaa0a2211634eef56adbf8dd06768937e910d5a0e5e148f5aac04f162dd4a"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-327e539c",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "ammonia-on-a-large-scale"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 9,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-w4-ammonia-on-a-large-scale/autopilot/walk-autopilot-transcript-9.json",
+   "finalSha256": "sha256:4040d3af6fef5cce931bad34d7485c6022dd7f918d85028385eac39226d88a6a",
+   "sha256": "sha256:0f0fc660111c366194f2473da774c0db6580ffdbc7fbb800160ac2a4482161d4",
+   "bytes": 49828,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 35,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog; where its task asks for research of its own, it searched and read the public web without the pages of this project, and the turn lists each look-up",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "d9cce642-4f89-57f8-832a-abeb62586195",
+   "chosenBy": "backend",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "d9cce642-4f89-57f8-832a-abeb62586195",
+     "completed": true,
+     "turn": 1,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "545a2e56-e981-5725-b0e4-a0c77f7f291e",
+     "completed": true,
+     "turn": 4,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "882630ba-815c-5c6b-868c-2e6cd7eef459",
+     "completed": true,
+     "turn": 6,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 2,
+   "conversation": 1,
+   "stoppedAtGoalId": "545a2e56-e981-5725-b0e4-a0c77f7f291e",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 3,
+   "newLearningSession": true,
+   "resumedAtGoalId": "545a2e56-e981-5725-b0e4-a0c77f7f291e",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "1f400427-3e7b-5ab7-aeed-d58ba2b51836",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:9760eb54b79d3d95ae431e9f1b241234b8a1dc178497d30a2ea8270b056811fa",
+    "rubricRevision": "sha256:22496c3f9beaf47206e8ea4fcb206ef058d7225ce3e161f70bf35d7b19df4743",
+    "fingerprint": "sha256:df15b1fce3b16fc34040442dd6b5689fedf6e52f51f1b9251d31b95b3e61760b",
+    "passedAt": "2026-12-25T00:30:54.755632Z"
+   },
+   "earnedPoints": 20,
+   "maxPoints": 20,
+   "passingPoints": 17,
+   "presentedInTurn": 7,
+   "taskCoverage": 1,
+   "handedInTurn": 8,
+   "evaluatedInTurn": 8,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 8,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 20,
+   "savedInTurn": 8,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:9760eb54b79d3d95ae431e9f1b241234b8a1dc178497d30a2ea8270b056811fa",
+    "rubricRevision": "sha256:22496c3f9beaf47206e8ea4fcb206ef058d7225ce3e161f70bf35d7b19df4743",
+    "fingerprint": "sha256:df15b1fce3b16fc34040442dd6b5689fedf6e52f51f1b9251d31b95b3e61760b",
+    "passedAt": "2026-12-25T00:30:54.755632Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "35b76ced-abb8-558b-8e05-29aa3c587e75",
+   "toTitle": "Ammoniaksynthese im Containerlabor",
+   "to": {
+    "outside": true
+   },
+   "turn": 8,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "d9cce642-4f89-57f8-832a-abeb62586195",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 1,
+   "goalId": "545a2e56-e981-5725-b0e4-a0c77f7f291e",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 4,
+   "goalId": "882630ba-815c-5c6b-868c-2e6cd7eef459",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 6,
+   "goalId": "1f400427-3e7b-5ab7-aeed-d58ba2b51836",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 8,
+   "goalId": "35b76ced-abb8-558b-8e05-29aa3c587e75",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T00:27:03.725Z",
+   "endedAt": "2026-12-25T00:27:42.004Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-25T00:27:42.956Z",
+   "endedAt": "2026-12-25T00:31:02.331Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "d9cce642-4f89-57f8-832a-abeb62586195": "Einfluss von Katalysatoren auf das Gleichgewicht erklären",
+  "545a2e56-e981-5725-b0e4-a0c77f7f291e": "Gleichgewichtslagen quantitativ für Prozessoptimierungen begründen",
+  "882630ba-815c-5c6b-868c-2e6cd7eef459": "Gesellschaftliche Bedeutung chemischer Gleichgewichte quellenkritisch erläutern",
+  "1f400427-3e7b-5ab7-aeed-d58ba2b51836": "Sirup für die Limonade",
+  "35b76ced-abb8-558b-8e05-29aa3c587e75": "Ammoniaksynthese im Containerlabor"
+ },
+ "cost": {
+  "coachUsd": 0.6793,
+  "learnerUsd": 0.3589,
+  "totalUsd": 1.0382
+ },
+ "startedAt": "2026-12-25T00:27:03.725Z",
+ "finishedAt": "2026-12-25T00:31:02.331Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Einfluss von Katalysatoren auf das Gleichgewicht erklären\n\nKein Lernplan eingerichtet. Einen Lernplan richtest du auf skillpilot.com unter „Kurse planen“ ein.\n\nWeiter geht es bei den Katalysatoren. Du kennst schon das Le-Chatelier-Prinzip und die Aktivierungsenergie. Jetzt geht es darum, was ein Katalysator am Gleichgewicht ändert und was nicht.\n\n**Aufgabe: Chlor zurückgewinnen**\n\nBei der Herstellung mancher Kunststoffe fällt viel Chlorwasserstoff an. Daraus lässt sich das Chlor zurückgewinnen. Alle Stoffe sind Gase, und die Reaktion gibt Wärme ab:\n\n$$\\mathrm{4\\,HCl+O_2\\rightleftharpoons2\\,Cl_2+2\\,H_2O}$$\n\nEin Werk vergleicht zwei Katalysatoren in Form fester Körner bei gleichem Druck und gleichem Startgemisch. Die Tabelle zeigt gerundete Modellwerte für den Umsatz, also den Prozentsatz des umgesetzten Chlorwasserstoffs. Wo die letzten beiden Werte gleich sind, ist im Modell das Gleichgewicht erreicht.\n\n| Katalysator | nach 1 s | nach 10 s | nach 1 min | nach 10 min |\n| --- | --- | --- | --- | --- |\n| Kupferchlorid, 430 °C | 12 | 60 | 72 | 72 |\n| Rutheniumoxid, 430 °C | 68 | 72 | 72 | 72 |\n| Kupferchlorid, 300 °C | 0 | 1 | 6 | 43 |\n| Rutheniumoxid, 300 °C | 12 | 68 | 87 | 87 |\n\n1. Was ändert sich, wenn man den Katalysator wechselt, und was nicht? Welchen Wert erreicht die dritte Zeile (Kupferchlorid, 300 °C), wenn man sehr lange wartet? Begründe mit Hin- und Rückreaktion.\n2. Die Werksleiterin beschreibt zwei Durchgänge von je einer Minute: „Früher setzten wir 72 % um. Seit wir Rutheniumoxid nehmen, sind es 87 %. Der neue Katalysator verschiebt das Gleichgewicht.“ Woher kommt der Gewinn wirklich?\n3. Stell dir vor, es gäbe dafür auch einen gasförmigen Katalysator. Welche Art der Katalyse wäre das, und welche ist es bisher? Welcher zusätzliche Trennschritt wäre dann für reines Chlor nötig?\n\nSchreib einfach deine Gedanken dazu auf. Wenn du bei einem Teil unsicher bist, sag Bescheid, dann erkläre ich ihn dir."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d9cce642-4f89-57f8-832a-abeb62586195",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "545a2e56-e981-5725-b0e4-a0c77f7f291e"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d9cce642-4f89-57f8-832a-abeb62586195",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d9cce642-4f89-57f8-832a-abeb62586195",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.5
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1.** Beim Wechsel des Katalysators ändert sich die Geschwindigkeit, mit der das Gleichgewicht erreicht wird. Rutheniumoxid ist viel schneller. Bei 430 °C hat es nach 10 s schon 72 %, Kupferchlorid braucht dafür etwa 1 min. Die Lage des Gleichgewichts ändert sich nicht. Bei 430 °C enden beide bei 72 %, bei 300 °C endet Rutheniumoxid bei 87 %.\n\nKupferchlorid bei 300 °C steigt von 6 % nach 1 min auf 43 % nach 10 min und ist dann noch nicht im Gleichgewicht. Wenn man sehr lange wartet, erreicht es auch 87 %, denn Temperatur, Druck und Startgemisch sind dieselben wie bei Rutheniumoxid.\n\nBegründung: Ein Katalysator senkt die Aktivierungsenergie der Hinreaktion und der Rückreaktion. Er beschleunigt beide gleich stark. Im Gleichgewicht sind Hin- und Rückgeschwindigkeit gleich groß, nur wird dieser Zustand schneller erreicht. Das Verhältnis der Konzentrationen (K) bleibt gleich.\n\n**2.** Die Aussage der Werksleiterin stimmt so nicht. Ich nehme an, früher war es Kupferchlorid bei 430 °C (72 % nach 1 min) und jetzt Rutheniumoxid bei 300 °C (87 % nach 1 min). Der Gewinn kommt von der niedrigeren Temperatur. Die Reaktion gibt Wärme ab, also verschiebt eine tiefere Temperatur das Gleichgewicht nach Le Chatelier zu den Produkten (72 % → 87 %).\n\nDer Katalysator hat daran nur indirekt Anteil. Kupferchlorid ist bei 300 °C zu langsam (nach 1 min nur 6 %). Rutheniumoxid ist auch bei 300 °C schnell genug, deshalb kann man dort arbeiten. Der Katalysator verschiebt das Gleichgewicht nicht, er macht die günstigere Temperatur nutzbar.\n\n**3.** Ein gasförmiger Katalysator wäre homogene Katalyse, weil Katalysator und Reaktanden in derselben Phase vorliegen. Bisher ist es heterogene Katalyse: feste Körner, Reaktanden gasförmig.\n\nZusätzlich müsste man den gasförmigen Katalysator vom Chlor abtrennen, denn er würde im Gasgemisch mitströmen. Das ginge zum Beispiel über Kondensieren oder Absorbieren. Beim festen Katalysator entfällt dieser Schritt, weil die Körner im Reaktor bleiben.",
+   "coach": [
+    "Das Lernziel „Einfluss von Katalysatoren auf das Gleichgewicht erklären“ ist gemeistert und gespeichert. Deine Antworten zeigen, dass du alle drei Aspekte selbstständig beherrschst:\n\n- **Teil 1:** Du hast sauber getrennt, was sich ändert (die Geschwindigkeit) und was gleich bleibt (die Lage des Gleichgewichts, also K). Für Kupferchlorid bei 300 °C hast du die 87 % richtig vorhergesagt. Dass der Katalysator beide Richtungen gleich stark beschleunigt, hast du auch begründet.\n- **Teil 2:** Du hast erkannt, dass der Gewinn von 72 % auf 87 % von der tieferen Temperatur kommt. Der schnellere Katalysator macht diese Temperatur erst nutzbar.\n- **Teil 3:** Du hast die Katalyse an den Körnern als heterogen und einen gasförmigen Katalysator als homogen eingeordnet. Auch den zusätzlichen Trennschritt hast du genannt.\n\nAls Nächstes steht „Gleichgewichtslagen quantitativ für Prozessoptimierungen begründen“ an. Dabei rechnest du mit Gleichgewichtszusammensetzungen und Ausbeuten und begründest damit passende Prozessbedingungen.\n\nPasst es für dich, damit weiterzumachen, oder möchtest du zuerst noch etwas zu den Katalysatoren fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d9cce642-4f89-57f8-832a-abeb62586195",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d9cce642-4f89-57f8-832a-abeb62586195",
+      "savedMastery": 1,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "545a2e56-e981-5725-b0e4-a0c77f7f291e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "545a2e56-e981-5725-b0e4-a0c77f7f291e",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.2,
+    "learner": 13.5
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. Dein Fortschritt ist gespeichert. Das Ziel zu den Katalysatoren ist gemeistert. Wenn du weitermachen möchtest, startest du über „Lernen starten“ auf skillpilot.com eine neue Sitzung. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "545a2e56-e981-5725-b0e4-a0c77f7f291e",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.2
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Gleichgewichtslagen quantitativ für Prozessoptimierungen begründen\n\nDu machst mit der Ammoniaksynthese weiter. Bei etwa 300 bar enthält das Gleichgewichtsgemisch bei 300 °C 71 % Ammoniak und bei 450 °C nur 36 %. Die Fabrik arbeitet trotzdem bei rund 450 °C. Verschenkt sie damit die Hälfte?\n\nDer Gedanke dahinter: Der Anteil im Gemisch, der Umsatz und die Zeit, die der Reaktor braucht, sind drei verschiedene Größen. Bei 100 L Gas aus 1 Teil N₂ und 3 Teilen H₂ gilt für x Liter NH₃:\n\nx/(100 − x) = 0,36, also x ≈ 26,5 L\n\nBei vollständigem Umsatz wären es 50 L, also sind rund 53 % der Gase umgesetzt und nicht 36 %. Bei 300 °C dauert es im Modellreaktor etwa 100 Minuten bis nahe ans Gleichgewicht, bei 450 °C nur etwa 2 Minuten. Deshalb ist die Ausbeute pro Zeit bei 450 °C viel größer. Die Temperatur ist ein Kompromiss aus Ausbeute, Tempo, Katalysatoralterung und Kosten. Das nicht umgesetzte Gas wird nach dem Auskondensieren des Ammoniaks zurückgeführt.\n\n**Aufgabe: Der letzte Rest Kohlenstoffmonooxid**\n\nKohlenstoffmonooxid (CO) würde das Eisen in der Ammoniakfabrik unwirksam machen. Vorher muss es weg, und dabei gewinnt man noch Wasserstoff. Alle Stoffe sind Gase:\n\nCO + H₂O ⇌ CO₂ + H₂\n\nRechne mit idealen Gasen und gerundeten Werten für K_c. Sie betragen 210 bei 200 °C und 12 bei 400 °C. Rechne mit je 1 mol CO und H₂O.\n\n1. Wie viel Prozent des CO sind bei jeder der beiden Temperaturen im Gleichgewicht umgesetzt? Gibt die Reaktion Wärme ab, oder nimmt sie Wärme auf?\n2. Für 400 °C gibt es zwei Vorschläge: den Druck verdreifachen oder 3 mol Wasserdampf auf 1 mol CO geben. Was bringt jeder für das Gleichgewicht? Prüfe beim zweiten, ob ein Umsatz von 96,2 % zu K_c passt.\n3. In diesem Werk arbeitet der Eisenoxidkatalysator ab 350 °C schnell genug. Der Kupferkatalysator arbeitet schon bei 200 °C, nimmt aber über 300 °C Schaden. Das Gas kommt heiß an und enthält viel CO. Die Kühlung reicht erst nach dem Umsatz des größten Teils des CO für den sicheren Betrieb der Kupferstufe. Wie würdest du die beiden Stufen anordnen und temperieren, damit wenig CO übrig bleibt und es trotzdem schnell geht? Begründe.\n\nVersuch es gern allein. Schick mir deinen Rechenweg und deine Begründungen, auch wenn du bei einem Teil nicht weiterkommst."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "545a2e56-e981-5725-b0e4-a0c77f7f291e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "882630ba-815c-5c6b-868c-2e6cd7eef459"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "foreign",
+     "name": "[opaque:255054f0fedbd878]",
+     "input": {
+      "goalId": "545a2e56-e981-5725-b0e4-a0c77f7f291e",
+      "expectedStateVersion": "9"
+     },
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "545a2e56-e981-5725-b0e4-a0c77f7f291e",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "545a2e56-e981-5725-b0e4-a0c77f7f291e",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.5
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Rechenweg**\n\nDie Teilchenzahl bleibt gleich (2 mol → 2 mol), also kürzt sich das Volumen in K_c heraus. Mit x als umgesetzte Menge CO in mol gilt bei 1 mol CO und 1 mol H₂O:\n\nK_c = x² / (1−x)², also √K_c = x/(1−x) und x = √K_c / (1+√K_c).\n\n**1.**\n- 200 °C: √210 ≈ 14,5, also x = 14,5/15,5 ≈ 0,935. Das sind **etwa 93,5 %** Umsatz.\n- 400 °C: √12 ≈ 3,46, also x = 3,46/4,46 ≈ 0,776. Das sind **etwa 77,6 %** Umsatz.\n\nBei höherer Temperatur sinkt K_c und damit der Umsatz. Das Gleichgewicht verschiebt sich bei Erwärmung also zu den Edukten. Das heißt, die Hinreaktion ist **exotherm**, sie gibt Wärme ab.\n\n**2.**\n- **Druck verdreifachen:** Auf beiden Seiten stehen 2 mol Gas (Δn = 0). Der Druck ändert die Gleichgewichtslage nicht, der Umsatz bleibt bei 77,6 %. Das Gas wäre nur dichter, die Reaktion also vielleicht etwas schneller. Der höhere Druck kostet aber Energie und Apparate, er bringt für die Lage nichts.\n- **3 mol H₂O auf 1 mol CO:** Der Überschuss an einem Edukt verschiebt das Gleichgewicht nach rechts. Mit x als umgesetztem CO gilt:\n\n  x² / ((1−x)(3−x)) = 12\n  x² = 12·(3 − 4x + x²)\n  11x² − 48x + 36 = 0\n  x = (48 − √720)/22 = (48 − 26,83)/22 ≈ 0,962\n\n  Das ergibt **96,2 %** und passt zum angegebenen Wert. Probe mit x = 0,962: 0,925 / (0,038 · 2,038) ≈ 0,925 / 0,0774 ≈ 11,95, also ≈ 12. ✓\n\n  Der Wasserdampf-Überschuss ist also viel wirksamer als der Druck. Er kostet aber Dampf, und das nicht umgesetzte Wasser muss später wieder abgetrennt werden.\n\n**3.**\nIch würde zwei Stufen hintereinander schalten und dazwischen kühlen.\n\n- **Stufe 1: Eisenoxidkatalysator, heiß (ca. 350–450 °C).** Das Gas kommt heiß an und enthält viel CO. Hier ist die Reaktion schnell, und der Katalysator verträgt die Hitze. Das Gleichgewicht liegt zwar nicht optimal (bei 400 °C ca. 78 %, mit Dampfüberschuss mehr), aber der größte Teil des CO wird schnell umgesetzt. Die Reaktion ist exotherm, das Gas erwärmt sich dabei also weiter.\n- **Zwischenkühlung** auf etwa 200–250 °C, zum Beispiel mit einem Wärmetauscher. Das geht erst jetzt, weil der größte Teil des CO schon umgesetzt ist. Die frei werdende Wärme kann man zur Dampferzeugung nutzen.\n- **Stufe 2: Kupferkatalysator, kühl (ca. 200–250 °C, unter 300 °C).** Bei 200 °C liegt das Gleichgewicht günstiger (ca. 93,5 %, mit Dampfüberschuss noch mehr). Der Kupferkatalysator ist hier schon schnell genug, und das restliche CO sinkt auf einen kleinen Wert.\n\nBegründung: Die Reihenfolge heiß, dann kalt verbindet Tempo und Lage. Zuerst holt man bei hoher Temperatur schnell den Hauptteil heraus. Danach holt man bei niedriger Temperatur, wo das Gleichgewicht besser liegt, den Rest heraus. Kupfer zuerst ginge nicht, weil das heiße Gas den Katalysator zerstören würde. Nur Eisen allein bei 400 °C ließe zu viel CO übrig, das den Eisenkatalysator in der Ammoniaksynthese vergiften würde.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Das ist sauber gelöst. Nach meiner Einschätzung ist dieses Lernziel (Gleichgewichtslagen quantitativ für Prozessoptimierungen begründen) damit gemeistert und gespeichert.\n\n**Was du gezeigt hast:**\n- **Umsätze:** Mit x = √K_c/(1+√K_c) kommst du auf rund 93,5 % bei 200 °C und rund 77,6 % bei 400 °C. Aus dem sinkenden K_c schließt du richtig, dass die Reaktion exotherm ist.\n- **Druck und Wasserdampf:** Du hast erkannt, dass der Druck bei Δn = 0 die Lage nicht verschiebt. Den Wasserdampf-Überschuss hast du mit der quadratischen Gleichung durchgerechnet und die 96,2 % mit der Probe (≈ 12) bestätigt. Dass du Kosten und Aufwand beider Maßnahmen mitgedacht hast, passt gut zum Ziel.\n- **Zwei Stufen:** Du hast die Anlage mit heißer Eisenstufe, Zwischenkühlung und kühler Kupferstufe abgeleitet. Deine Begründung berücksichtigt Gleichgewichtslage, Tempo und Katalysatorgrenzen. Besonders gut finde ich, dass du die Reihenfolge begründet hast, auch warum Kupfer nicht zuerst kommen kann.\n\nAls Nächstes steht das Lernziel „Gesellschaftliche Bedeutung chemischer Gleichgewichte quellenkritisch erläutern“ an. Dabei prüfst du Quellen und rechnest nach, wie viel CO₂ die Ammoniakherstellung verursacht.\n\nPasst es dir, damit weiterzumachen, oder möchtest du vorher noch etwas zur Aufgabe besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "545a2e56-e981-5725-b0e4-a0c77f7f291e",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "545a2e56-e981-5725-b0e4-a0c77f7f291e",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "882630ba-815c-5c6b-868c-2e6cd7eef459",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "882630ba-815c-5c6b-868c-2e6cd7eef459",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11,
+    "learner": 16.7
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Gesellschaftliche Bedeutung chemischer Gleichgewichte quellenkritisch erläutern\n\nAuf einem Düngersack steht: „Aus Luft und Wasserstoff gemacht. Bei der Ammoniaksynthese entsteht kein Gramm CO₂!“ Im Netz liest du dagegen, dass 2020 weltweit je Tonne Ammoniak im Mittel rund 2,4 Tonnen CO₂ direkt bei der Herstellung anfielen (Internationale Energieagentur: Ammonia Technology Roadmap, Oktober 2021, iea.org). Der Sack und sein Händler sind erfunden, der Bericht ist echt. Wer hat recht?\n\n**Erst der Urheber.** Der Händler will verkaufen und nennt keinen Beleg. Die Agentur berät Staaten in Energiefragen und verkauft keinen Dünger. Ihr Bericht sagt, woher die Zahlen kommen, und andere können sie nachprüfen. Das spricht für die Agentur, ist aber noch kein Beweis.\n\n**Dann die Sache selbst.** In N₂ + 3 H₂ ⇌ 2 NH₃ kommt wirklich kein CO₂ vor. Aber woher stammt der Wasserstoff? Meist aus Erdgas und Wasserdampf:\n\nCH₄ + 2 H₂O → CO₂ + 4 H₂\n\nFür 2 mol Ammoniak (rund 34 g) brauchst du 3 mol Wasserstoff. Dabei entstehen 0,75 mol CO₂, also 33 g. Das ist fast so viel wie das Ammoniak selbst. Die Energie fürs Heizen und Verdichten ist darin noch nicht mitgerechnet. Der Satz auf dem Sack stimmt also nur für den letzten Reaktionsschritt.\n\n**Der Bezug zum Gleichgewicht:** Pro Durchgang reagiert nur ein Teil der Gase. Die Anlage führt den Rest unter hohem Druck zurück. Verdichter, dicke Stahlwände und Energie machen das Ammoniak teuer. Solange die Energie aus Erdgas oder Kohle stammt, belastet sie das Klima. Dafür wächst durch den Dünger weltweit viel mehr Getreide.\n\nDer typische Fehler ist, bei der Absicht aufzuhören: „Das ist Werbung, also ist es falsch.“ Die Absicht sagt dir nur, wo du genauer hinsehen musst. Ob etwas stimmt, entscheidet die Prüfung.\n\n**Aufgabe: Ein Gleichgewicht, das viele Menschen angeht**\n\nWähle eines dieser Gleichgewichte:\n- Kalkbrennen für Zement: CaCO₃ ⇌ CaO + CO₂\n- Kohlenstoffdioxid im Meer: CO₂ + 2 H₂O ⇌ HCO₃⁻ + H₃O⁺\n- Kalk in Heißwassergeräten: Ca²⁺ + 2 HCO₃⁻ ⇌ CaCO₃ + CO₂ + H₂O\n\n1. Such selbst zwei echte Quellen dazu, eine auf Papier (Schulbuch, Zeitung, Broschüre, Buch aus der Bibliothek) und eine digitale. Schreib zu jeder auf: Verfasser oder herausgebende Stelle, Titel, Datum, Seite oder Adresse. Fehlt das Datum, notiere den Tag, an dem du sie gelesen hast. Die Antwort eines Chatbots zählt nicht als Quelle.\n2. Prüfe beide Quellen. Wer schreibt, und mit welcher Absicht? Welche Aussage macht jede Quelle, welche Belege liefert sie und wie vertrauenswürdig ist sie für deine Frage?\n3. Nimm eine Zahl aus einer der Quellen heraus und prüfe sie, mit einer eigenen Rechnung oder mit einer weiteren unabhängigen Quelle.\n4. Erkläre mit deinen geprüften Angaben, was dieses Gleichgewicht für die Technik, für die Kosten und für die Umwelt bedeutet.\n\nDu kannst deine Antwort schreiben, sobald du die Quellen gefunden hast. Schick mir alles zusammen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "882630ba-815c-5c6b-868c-2e6cd7eef459",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "882630ba-815c-5c6b-868c-2e6cd7eef459",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.4,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich habe das Gleichgewicht **CO₂ im Meer** gewählt: CO₂ + 2 H₂O ⇌ HCO₃⁻ + H₃O⁺.\n\n**1. Quellen (beide selbst gelesen)**\n\n*Gedruckt (Heft, Fassung im Netz gelesen):*\n- World Ocean Review 1: „Mit den Meeren leben – ein Bericht über den Zustand der Weltmeere“, 2010. Ich habe das Kapitel „Ozeanversauerung“ (Kapitel 2, „Meer und Chemie“) gelesen.\n- Adresse: https://worldoceanreview.com/wor-1/meer-und-chemie/ozeanversauerung/\n- Ich habe die Fassung im Netz gelesen, nicht das gedruckte Heft. Auf der Seite steht kein Autorenname, nur ein Link auf „WOR 1 Autoren“. Ein genaues Datum fehlt. Es gibt nur das Jahr 2010. Gelesen habe ich die Seite am 25.12.2026.\n\n*Digital:*\n- Umweltbundesamt (Fachredaktion Wasser): „Meere unter Druck – Ozeanversauerung durch CO2“.\n- Adresse: https://www.umweltbundesamt.de/themen/wasser/meere/nutzung-belastungen/meere-unter-druck-ozeanversauerung-durch-co2\n- Einen einzelnen Verfasser nennt die Seite nicht. Als Datum steht „zuletzt aktualisiert am 18.12.2026“, ein Erstveröffentlichungsdatum fehlt. Gelesen habe ich sie am 25.12.2026.\n\n**2. Prüfung der Quellen**\n\n*World Ocean Review:*\n- Herausgegeben wird er von Stellen aus Wissenschaft und Stiftungen. Die Absicht ist, die Öffentlichkeit über den Zustand der Meere zu informieren.\n- Aussagen: Der pH-Wert ist im Mittel schon um 0,1 gesunken. Bis 2100 könnte er um weitere 0,3 bis 0,4 sinken, was 100 bis 150 % mehr Protonen bedeutet. Kalkbildner wie Muscheln, Korallen und Seeigel sind gefährdet. Als Belege nennt das Kapitel Beispiele: Bei Ischia gibt es an Stellen mit pH 7,4 keine Steinkorallen. Larven von Clownfischen riechen bei einem um 0,3 niedrigeren pH schlechter.\n- Einschränkungen: Die Seite nennt keine Reaktionsgleichungen und keine Gleichgewichtskonstanten. Sie stammt von 2010 und ist deshalb für aktuelle Werte (z. B. 390 ppm CO₂) veraltet. Ich halte sie für vertrauenswürdig, was den Mechanismus und die Größenordnung angeht.\n\n*Umweltbundesamt:*\n- Das UBA ist eine Bundesbehörde und hat keinen Verkaufsinteresse. Die Absicht ist, die Öffentlichkeit zu informieren und die Umweltpolitik zu begründen.\n- Aussagen: Die Ozeane nehmen etwa ein Drittel der menschengemachten CO₂-Emissionen auf. Das CO₂ bildet Kohlensäure, und die zerfällt in HCO₃⁻ und H⁺. Der pH-Wert ist von 8,2 auf 8,1 gesunken, was „knapp 30 %“ mehr Acidität sein soll. Die Nordsee ist wie der Mittelwert um 0,1 gesunken. In der Ostsee ist die Versauerung kaum nachweisbar, weil Flusswasser puffert. Wärmeres Wasser nimmt weniger CO₂ auf.\n- Einschränkungen: Die Seite führt Belege nur knapp an. Sie ist aber aktuell und nennt die Gleichgewichtsreaktion.\n\nBeide Quellen stimmen bei den Kernaussagen überein (0,1 Einheiten, 100–150 %). Das spricht für sie. Die Quellen sind jedoch nicht ganz unabhängig, weil beide auf Messreihen der Meeresforschung zurückgehen.\n\n**3. Eine Zahl nachgerechnet**\n\nDas UBA schreibt: „Rückgang um 0,1 entspricht knapp 30 % mehr Acidität.“ Ich rechne nach, denn pH = −lg c(H₃O⁺):\n- c(H₃O⁺) steigt um den Faktor 10^0,1 ≈ 1,26. Das sind etwa **26 %** mehr.\n- „Knapp 30 %“ ist also etwas aufgerundet. Der Wert 26 % ist genauer, aber die Größenordnung stimmt.\n- Zur Probe rechne ich die Prognose nach. 10^0,3 ≈ 2,0 sind +100 %. 10^0,4 ≈ 2,5 sind +150 %. Das passt genau zu den „100 bis 150 %“ in beiden Quellen. ✓\n\nAußerdem lagen die pH-Werte der Quellen zusammen: 8,2 → 8,1 (UBA und WOR). Das UBA nennt für die vorindustrielle Zeit zusätzlich 8,18 als Wert des WBGU.\n\n**4. Was das Gleichgewicht bedeutet**\n\n*Chemie und Technik:*\n- Nach Le Chatelier verschiebt mehr CO₂ im Wasser das Gleichgewicht nach rechts. Es entstehen mehr H₃O⁺ und HCO₃⁻, und der pH-Wert sinkt.\n- Die Protonen verbrauchen außerdem Carbonat (CO₃²⁻), das Kalkbildner für ihre Schalen brauchen.\n- Technisch folgt daraus: Man muss pH-Wert und CO₂ im Meer dauerhaft messen. Der wichtigste Hebel ist, weniger CO₂ freizusetzen, denn das Gleichgewicht stellt sich immer neu ein.\n\n*Kosten:*\n- Genaue Kosten habe ich in meinen beiden Quellen nicht gefunden. Deshalb nenne ich keine Zahlen.\n- Sicher ist nach den Quellen: Muscheln, Korallen und andere Kalkbildner sind betroffen. Das trifft Fischerei, Küstenschutz durch Riffe und Tourismus. Diese Kosten müsste ich in einer weiteren Quelle nachschlagen.\n\n*Umwelt:*\n- Die Ozeane nehmen etwa ein Drittel des menschengemachten CO₂ auf (UBA). Das bremst die Erwärmung der Luft, aber es versauert das Meer.\n- Wärmeres Wasser nimmt weniger CO₂ auf, und die Pufferwirkung sinkt (UBA). Kalte Meere wie die Polargebiete versauern schneller.\n- Regional gibt es Unterschiede. Die Nordsee verhält sich wie der Mittelwert, die Ostsee wird durch Verwitterungsprodukte aus Flüssen gepuffert.\n- Der Satz „Das Meer löst das CO₂-Problem“ stimmt also nur halb. Das Meer nimmt viel auf, aber das hat einen Preis.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Auch dieses Lernziel (Gesellschaftliche Bedeutung chemischer Gleichgewichte quellenkritisch erläutern) ist nach meiner Einschätzung gemeistert und gespeichert.\n\n**Was du gezeigt hast:**\n- **Quellen:** Du hast eine gedruckte und eine digitale Quelle sauber angegeben. Fehlende Autorennamen und Daten hast du offen benannt und stattdessen das Lesedatum notiert. Du hast auch angemerkt, dass du beim World Ocean Review nur die Fassung im Netz gelesen hast.\n- **Prüfung:** Du hast Absicht, Aussagen, Belege und Grenzen beider Quellen beurteilt. Dass die Quellen nicht ganz unabhängig sind, weil beide auf dieselben Messreihen zurückgehen, war ein starker Punkt. Dasselbe gilt für den Hinweis, dass der WOR von 2010 bei aktuellen Werten veraltet ist.\n- **Zahl nachgerechnet:** 10^0,1 ≈ 1,26 ergibt etwa 26 % mehr H₃O⁺. Damit hast du „knapp 30 %“ zu Recht als aufgerundet eingeordnet. Die Probe mit 10^0,3 ≈ 2,0 und 10^0,4 ≈ 2,5 passt zu den „100 bis 150 %“.\n- **Folgen:** Du hast Technik, Kosten und Umwelt mit Le Chatelier und den geprüften Angaben erklärt. Du hast ehrlich gesagt, dass du für Zahlen zu den Kosten eine weitere Quelle brauchst. Das ist genau die Haltung, um die es in diesem Ziel geht.\n\nAls Nächstes steht eine **Prüfungsaufgabe** an: „Sirup für die Limonade“. Sie fasst vieles zusammen, was du bisher gelernt hast. Du rechnest mit K_c und Gleichgewichtslage, begründest einen Kompromiss bei der Temperatur, unterscheidest homogene und heterogene Katalyse und prüfst Quellen. Du bearbeitest sie allein und gibst sie einmal ab. Währenddessen gibt es keine Hinweise.\n\nPasst es dir, damit weiterzumachen, oder möchtest du vorher noch etwas besprechen oder eine Pause machen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "882630ba-815c-5c6b-868c-2e6cd7eef459",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "882630ba-815c-5c6b-868c-2e6cd7eef459",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1f400427-3e7b-5ab7-aeed-d58ba2b51836",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "learnerResearch": [
+    {
+     "tool": "WebSearch",
+     "target": "World Ocean Review Versauerung der Meere Kohlendioxid Hydrogencarbonat Gleichgewicht",
+     "ok": true
+    },
+    {
+     "tool": "WebSearch",
+     "target": "Ozeanversauerung pH-Wert Oberflächenwasser seit Industrialisierung gesunken NOAA",
+     "ok": true
+    },
+    {
+     "tool": "WebFetch",
+     "target": "https://www.umweltbundesamt.de/themen/wasser/meere/nutzung-belastungen/meere-unter-druck-ozeanversauerung-durch-co2",
+     "ok": true
+    },
+    {
+     "tool": "WebFetch",
+     "target": "https://worldoceanreview.com/wor-1/klimawandel/",
+     "ok": true
+    },
+    {
+     "tool": "WebSearch",
+     "target": "worldoceanreview.com Ozeanversauerung Meere als Kohlenstoffspeicher pH-Wert Kohlensäure",
+     "ok": true
+    },
+    {
+     "tool": "WebFetch",
+     "target": "https://worldoceanreview.com/wor-1/meer-und-chemie/ozeanversauerung/",
+     "ok": true
+    }
+   ],
+   "state": {
+    "activeGoalId": "1f400427-3e7b-5ab7-aeed-d58ba2b51836",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.6,
+    "learner": 59.4
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Sirup für die Limonade\n\nDas ist eine Prüfung, wie eine Klausur. Du bearbeitest alles allein und gibst einmal komplett ab. Vorher kann ich keine Teile prüfen oder besprechen und gebe keine Hinweise. Wenn du nicht weiterkommst, kannst du abgeben, was du hast, oder die Prüfung ohne Punktzahl verlassen. Du kannst höchstens **20 Punkte** erreichen.\n\n---\n\nIn vielen Ländern süßt man Limonade mit Sirup aus Mais. Das Sirupwerk Nord zerlegt dafür Maisstärke zu Glucose (Traubenzucker) und wandelt die Glucose in die süßere Fructose (Fruchtzucker) um:\n\nGlucose ⇌ Fructose\n\nBeide Zucker sind im Sirup gelöst und haben dieselbe Formel C₆H₁₂O₆. Ihre Atome sind unterschiedlich verknüpft. Durch eine Säule mit einem Enzym fließt zunächst reine Glucoselösung. Dieses Enzym ist ein Eiweißstoff, der als Katalysator wirkt. Bei zu großer Hitze verliert er seine Form und wirkt nicht mehr. Die Prozentangaben beziehen sich auf die Gesamtzahl der Glucose- und Fructosemoleküle. Im Modell gibt es keine Nebenreaktionen. Firmen, Personen und Quellen sind erfunden. Die Tabelle enthält gerundete Modellwerte, die Preise sind Beispiele.\n\n| Temperatur | K_c | Zeit in der Säule bis 42 % Fructose | so lange hält das Enzym |\n| --- | --- | --- | --- |\n| 40 °C | 0,93 | 10 Stunden | 300 Tage |\n| 60 °C | 1,03 | 2 Stunden | 100 Tage |\n| 75 °C | 1,13 | 40 Minuten | 5 Tage |\n| 90 °C | 1,25 | 15 Minuten | 3 Stunden |\n\nDas Enzym für eine Säule kostet 24 000 Euro. Die Säule läuft ohne Pause. Ein Durchgang verarbeitet bei jeder Temperatur dieselbe Sirupmenge.\n\n**A · Das Werk und sein Sirup.** Ein Getränkehersteller verlangt 55 % Fructose. Berechne das zugehörige K_c im Gleichgewicht und schätze die nötige Temperatur anhand der Tabelle. Das Werk wählt trotzdem 60 °C. Berechne den dort erreichbaren Grenzwert für den Fructoseanteil. Begründe die Wahl als Kompromiss. Vergleiche dazu die Zeit und die Enzymkosten je Durchgang bis 42 % bei allen vier Temperaturen.\n\nFür die 55 % trennt das Werk aus einem Teil des Sirups die Fructose ab und mischt sie unter den Rest. Dabei bleibt verdünnte Glucoselösung übrig. Vor der Rückführung muss ein Teil des Wassers verdampfen. Rechne für einen Überschlag je Tonne zurückgewonnener Glucose mit 2 GJ Energie aus Erdgas. Ein Gigajoule kostet 15 Euro. Bei der Verbrennung entstehen je Gigajoule rund 56 kg CO₂. Eine Tonne neue Glucose kostet 500 Euro. Für den Anbau des Mais für eine Tonne neue Glucose veranschlagt das Werk überschlägig 1700 m² Acker für ein Jahr. Erkläre an der Rückführung, welche technischen, wirtschaftlichen und ökologischen Folgen die begrenzte Umwandlung hat. Wie viel bleibt je Tonne nach Abzug der Heizkosten vom gesparten Einkaufspreis für weitere Kosten der Rückführung übrig?\n\nIm Labor ist eine Form des Enzyms gelöst, die andere fest an Körner gebunden. Das Labor teilt jede Glucoselösung mit Enzym in zwei Proben und filtert jeweils eine davon. Der Filter hält alle Körner zurück und lässt gelöstes Enzym unverändert durch. Nach Zugabe frischer Glucose entsteht in beiden ungefilterten Proben neue Fructose, in der gefilterten Flüssigkeit nur bei Form 1. Ordne beide Formen anhand der Proben begründet der homogenen und der heterogenen Katalyse zu. Nenne zu jeder Art ein Beispiel aus einem anderen Verfahren.\n\n**B · Doppelt so viel Enzym.** Jule prüft im Labor einen Sirup mit anfangs 80 % Fructose bei 75 °C. Nach gleicher Zeit enthält er mit der üblichen Enzymmenge noch 62 % Fructose, mit der doppelten Menge 56 % (Beispieldaten). Jule meint, das Enzym beschleunige die Bildung von Glucose und verschiebe deshalb das Gleichgewicht zur Glucose. Mit der dreifachen Menge erwartet sie nur noch 50 % Fructose. Was stimmt an ihrem Gedankengang, was nicht? Prüfe ihre Vorhersage mit K_c und erkläre die beiden Werte mit Hin- und Rückreaktion.\n\n**C · Eine Säule mit Hochdruck.** Das Werk überlegt, eine neue Säule zu kaufen, und findet zwei Quellen. Die Umwandlung der gelösten Zucker ändert das Volumen hier kaum.\n\n**Quelle 1.** „Mehr Druck, mehr Süße! Unsere Säule drückt das Gleichgewicht nach rechts: 60 % Fructose bei 50 bar und nur 60 °C.“ (Pressag Anlagenbau, Verkauf: Die Hochdrucksäule, gedruckter Prospekt, April 2026)\n\n**Quelle 2.** „Wir haben dieselbe Glucoselösung bei 60 °C mit demselben Enzym behandelt, fünfmal bei 1 bar und fünfmal bei 50 bar. Nach drei Tagen war der Anteil der Fructose in allen zehn Ansätzen im Rahmen der Messgenauigkeit gleich. Alle Messwerte stehen im Anhang.“ (T. Okafor und Team, Hochschule Nordstadt: Zucker unter Druck, Messbericht auf der Internetseite der Hochschule, 8. Juni 2026)\n\nPrüfe beide Quellen. Wer schreibt, und mit welcher Absicht? Womit ist die Aussage belegt? Ist sie fachlich richtig? Begründe das mit dem, was du über Druck und Gleichgewicht weißt. Welcher Quelle traust du mehr, und welche Frage bleibt auch bei ihr offen? Erkläre zum Schluss mit dem, was deiner Prüfung standhält, was ein höherer Druck dem Werk technisch, für die Kosten und für die Umwelt brächte.\n\n---\n\nSchick mir deine Bearbeitung, wenn du fertig bist. Du kannst sie auch in mehreren Nachrichten schicken. Dann frage ich, ob noch etwas folgt, und bewerte erst, wenn du sagst, dass alles dabei ist."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1f400427-3e7b-5ab7-aeed-d58ba2b51836",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13,
+    "learner": 2
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Das Werk und sein Sirup**\n\n*Gewünschtes K_c:* Für 55 % Fructose sind 45 % Glucose im Gleichgewicht.\nK_c = 55/45 ≈ 1,22.\n\n*Nötige Temperatur:* In der Tabelle liegt 1,22 zwischen 75 °C (1,13) und 90 °C (1,25).\nLineare Schätzung: (1,22 − 1,13)/(1,25 − 1,13) ≈ 0,75, also 75 + 0,75·15 ≈ 86 bis 87 °C.\n\n*Grenzwert bei 60 °C:* K_c = 1,03, also Anteil = K/(1+K) = 1,03/2,03 ≈ 0,507, das sind **etwa 50,7 %**. Die geforderten 55 % sind bei 60 °C also nicht erreichbar.\n\n*Kompromiss (Zeit und Enzymkosten je Durchgang bis 42 %):*\nDie Enzymkosten je Durchgang sind 24 000 € geteilt durch die Haltbarkeit in Stunden, mal die Dauer des Durchgangs.\n\n| Temperatur | Dauer | Enzymkosten pro Stunde | Enzymkosten je Durchgang |\n|---|---|---|---|\n| 40 °C | 10 h | 24 000 € / 7200 h ≈ 3,33 € | ≈ 33 € |\n| 60 °C | 2 h | 24 000 € / 2400 h = 10 € | = 20 € |\n| 75 °C | 40 min | 24 000 € / 120 h = 200 € | ≈ 133 € |\n| 90 °C | 15 min | 24 000 € / 3 h = 8000 € | = 2000 € |\n\nBei 40 °C ist das Enzym haltbar, aber ein Durchgang dauert 10 Stunden. Bei 90 °C geht es schnell, aber das Enzym ist nach 3 Stunden hin und die Kosten sind riesig. Bei 60 °C sind die Enzymkosten je Durchgang am niedrigsten (20 €), und die Zeit ist mit 2 Stunden akzeptabel. Das Gleichgewicht liegt dort nur etwas ungünstiger (50,7 % statt über 52 % bei 75 °C). Die Lücke zu 55 % schließt das Werk durch Abtrennen von Fructose.\n\n*Rückführung je Tonne Glucose:*\n- Heizkosten: 2 GJ · 15 €/GJ = **30 €**\n- CO₂: 2 GJ · 56 kg/GJ = **112 kg**\n- Eingesparter Einkauf: 500 €\n- Übrig für weitere Kosten der Rückführung: 500 € − 30 € = **470 € je Tonne**\n- Gesparte Anbaufläche: **1700 m²** Acker für ein Jahr je Tonne\n\n*Folgen der begrenzten Umwandlung:*\n- **Technisch:** Das Gleichgewicht erlaubt nur etwa 50 % Fructose. Es bleibt immer Glucose übrig, die abgetrennt, eingedampft und zurückgeführt werden muss. Es braucht also einen Kreislauf mit Trennung, Verdampfer und Leitungen.\n- **Wirtschaftlich:** Die Rückführung spart 500 € Rohstoff und kostet 30 € Energie. Sie lohnt sich, solange Anlage, Personal und Wartung zusammen unter 470 € je Tonne bleiben.\n- **Ökologisch:** Die Rückführung verursacht 112 kg CO₂ je Tonne. Sie spart aber den Anbau von neuem Mais auf 1700 m². Ohne Rückführung wäre die Glucose Abfall und der Flächenverbrauch viel größer.\n\n*Homogen oder heterogen:*\n- **Form 1** (gelöst) ist **homogene Katalyse**. In der gefilterten Flüssigkeit entsteht weiter Fructose, also ist das Enzym gelöst und mit den Zuckern in einer Phase. Der Filter hält es nicht zurück. Beispiel aus einem anderen Verfahren: Schwefelsäure als gelöster Katalysator bei der Veresterung.\n- **Form 2** (an Körner gebunden) ist **heterogene Katalyse**. Der Filter hält die Körner zurück, und die Flüssigkeit allein macht keine Fructose mehr. Der Katalysator ist ein Feststoff in einer anderen Phase als die Lösung. Beispiel: Eisenkatalysator bei der Ammoniaksynthese, oder der Platin-Katalysator im Auto.\n\n**B · Doppelt so viel Enzym**\n\n*Was stimmt:* Das Enzym beschleunigt die Bildung von Glucose. Das ist die Rückreaktion Fructose → Glucose, und sie läuft hier netto ab. Bei 80 % Fructose ist Q = 80/20 = 4, also deutlich größer als K_c = 1,13.\n\n*Was nicht stimmt:* Ein Katalysator beschleunigt Hin- und Rückreaktion gleich stark. Er verschiebt das Gleichgewicht nicht, K_c bleibt 1,13. Das Gleichgewicht liegt bei 1,13/2,13 ≈ **53 % Fructose**, egal wie viel Enzym man nimmt.\n\n*Vorhersage:* 50 % Fructose liegen unter dem Gleichgewichtswert von 53 %. Das ist nicht möglich, denn die Reaktion geht nur bis zum Gleichgewicht und nicht darüber hinaus.\n\n*Erklärung der Werte:* Der Abstand zum Gleichgewicht ist anfangs 80 − 53 = 27 Prozentpunkte.\n- Übliche Menge: 62 % ergibt Abstand 9, also ein Drittel des Anfangsabstands.\n- Doppelte Menge: 56 % ergibt Abstand 3, also ein Neuntel.\n- Mehr Enzym macht beide Richtungen gleich viel schneller, also kommt man in gleicher Zeit näher ans Gleichgewicht.\n- Bei dreifacher Menge erwarte ich ein Siebenundzwanzigstel, also Abstand 1 und **etwa 54 % Fructose**. Das ist eine Schätzung nach diesem Muster.\n\n**C · Eine Säule mit Hochdruck**\n\n*Quelle 1 (Pressag Anlagenbau, Prospekt, April 2026):*\n- **Wer und warum:** Ein Hersteller will die Säule verkaufen.\n- **Beleg:** Es gibt keinen, weder Messwerte noch einen Versuchsaufbau.\n- **Fachlich falsch:** Die Umwandlung ändert das Volumen kaum (Δn ≈ 0, gelöste Stoffe). Druck verschiebt dann die Lage nicht. Bei 60 °C gilt K_c = 1,03, also höchstens 50,7 %. Für 60 % wäre K_c = 60/40 = 1,5 nötig, und das ist laut Tabelle erst weit über 90 °C denkbar.\n\n*Quelle 2 (Okafor und Team, Hochschule Nordstadt, 8. Juni 2026):*\n- **Wer und warum:** Eine Hochschule will Wissen prüfen und verkauft nichts.\n- **Beleg:** Zehn Ansätze, fünf mit 1 bar und fünf mit 50 bar, gleiche Lösung und gleiches Enzym. Alle Messwerte stehen im Anhang, man kann nachprüfen.\n- **Fachlich richtig:** Der Anteil war bei beiden Drücken gleich, und das passt zur Überlegung mit Δn ≈ 0.\n\n*Welcher Quelle ich mehr traue:* Quelle 2. Sie ist belegt, wiederholt, überprüfbar und passt zur Theorie.\n\n*Offene Frage bei Quelle 2:* Sie schaut nur nach drei Tagen. Bleibt unklar, ob Druck die Geschwindigkeit ändert. Ebenso offen ist, ob das Enzym unter 50 bar länger oder kürzer hält. Das wären die Dinge, die für das Werk wichtig sind.\n\n*Was ein höherer Druck bringt:*\n- **Technisch:** Die Lage bleibt gleich, es gibt also keinen Vorteil. Man braucht dickere Wände, Pumpen und Dichtungen.\n- **Kosten:** Mehr Investition und mehr Energie, aber keinen höheren Fructoseanteil. Der Druck lohnt sich nicht. Besser wirken Temperatur und Abtrennung der Fructose.\n- **Umwelt:** Mehr Energie für den Druck bedeutet mehr CO₂ ohne Nutzen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast **20 von 20 Punkten** erreicht und die Prüfung „Sirup für die Limonade“ bestanden. Nach meiner Einschätzung ist sie damit gemeistert und gespeichert.\n\n**Bewertung nach Teilen:**\n- **A, Temperatur und Kompromiss (4/4):** Du hast K_c ≈ 1,22 für 55 % richtig bestimmt und die nötige Temperatur mit etwa 86–87 °C geschätzt. Bei 60 °C kommst du auf höchstens rund 51 %. Deine Tabelle mit den Enzymkosten je Durchgang (≈ 33 €, 20 €, 133 € und 2000 €) deckt sich mit der Musterlösung. Damit hast du 60 °C als Kompromiss begründet.\n- **A, Rückführung (4/4):** Du hast die 30 € Heizkosten, die 112 kg CO₂ und den Spielraum von 470 € je Tonne richtig berechnet. Die technischen, wirtschaftlichen und ökologischen Folgen hast du sinnvoll verknüpft.\n- **A, Katalyse (4/4):** Form 1 ordnest du als homogen und Form 2 als heterogen ein, jeweils mit der Filterprobe begründet. Die Beispiele (Schwefelsäure bei der Veresterung, Eisen bei der Ammoniaksynthese) passen.\n- **B, Doppelt so viel Enzym (4/4):** Du hast erkannt, dass das Enzym beide Richtungen gleich stark beschleunigt und K_c unverändert lässt. Die Grenze von rund 53 % schließt 50 % aus. Außerdem erklärst du 62 % und 56 % als schnellere Annäherung an diese Grenze.\n- **C, Hochdruck und Quellen (4/4):** Du hast beide Quellen nach Urheber, Absicht, Beleg und fachlicher Richtigkeit geprüft. Die Begründung mit Δn ≈ 0 und dem nötigen K_c von 1,5 war stark. Quelle 2 traust du mit Recht mehr. Die offene Frage nach der Zeit bis zum Gleichgewicht und der Enzymhaltbarkeit unter Druck ist sinnvoll.\n\nEin kleiner Hinweis: Dass K_c = 1,5 „weit über 90 °C“ läge, ist eine Extrapolation aus der Tabelle. Sie ist plausibel, aber nicht direkt belegt.\n\nAls Nächstes steht die Prüfung **„Ammoniaksynthese im Containerlabor“** an. Sie ist eine materialgestützte Aufgabe zu Gleichgewicht, Massenwirkungsgesetz, Le-Chatelier-Prinzip und Katalyse. Du hast alles dazu in den letzten Aufgaben geübt.\n\nPasst es dir, damit weiterzumachen, oder möchtest du vorher noch etwas zur Prüfung besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "1f400427-3e7b-5ab7-aeed-d58ba2b51836",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "1f400427-3e7b-5ab7-aeed-d58ba2b51836",
+      "expectedStateVersion": 11,
+      "language": "de",
+      "earnedPoints": 20
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "1f400427-3e7b-5ab7-aeed-d58ba2b51836",
+      "savedMastery": 1,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "35b76ced-abb8-558b-8e05-29aa3c587e75",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "35b76ced-abb8-558b-8e05-29aa3c587e75",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 19.2,
+    "learner": 35.6
+   }
+  }
+ ]
+}

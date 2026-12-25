@@ -1,0 +1,1287 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "d5832185-4d2d-58a5-b453-e3cef2c2b84d",
+ "label": "from-haloalkane-to-alcohol",
+ "title": "Vom Halogenalkan zum Alkohol",
+ "taskId": "d4c36e4a-5961-5d8a-ad13-76491e529a08",
+ "contentSha256": "sha256:18ec3d1385955c2d2e3b265b4a6ea363a0129303c9fac04351d92d1e306801c5",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "connector: turn 1: the coach mistyped the name of set_skillpilot_mastery; the host refused the call, and the coach repeated it correctly in the same turn"
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c2dd0a14d72997674502905de696d17c2f008a5b",
+  "backendBuild": "c2dd0a14d72997674502905de696d17c2f008a5b",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:783fab360b82648a82e40ca108428622d1ed9f7bca2a66d556759bbc23933d86"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:e3a3c1dbcc209d067a80d5d73aab82b8440055f3573b737c3303ffe7a975e01f",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b0faec72df4d30711c9a04c3055946d354f0804883618df5faafa269c5d52c1d",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:c6dcaa0a2211634eef56adbf8dd06768937e910d5a0e5e148f5aac04f162dd4a"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-97270c5f",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "from-haloalkane-to-alcohol"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 17,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-w3-from-haloalkane-to-alcohol/manual/walk-manual-transcript-17.json",
+   "finalSha256": "sha256:d833d1b5a13a3e5412eaeec34cf1965ee6a281dd0d226b6e1d397446a60ce268",
+   "sha256": "sha256:5539533310225997aca04006aa20884964cfa231b5f61f3c3d38ad8a4d4e6a4c",
+   "bytes": 60243,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 30,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "3899edf4-a809-54b1-8ee7-4e67aa82dc7c",
+   "chosenBy": "learner by a plain request to continue",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "3899edf4-a809-54b1-8ee7-4e67aa82dc7c",
+     "completed": true,
+     "turn": 1,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "d4928773-3be8-5cf1-907c-ef07c96751e8",
+     "completed": true,
+     "turn": 7,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "41396457-d97b-55f3-9804-2af1bb188e79",
+     "completed": true,
+     "turn": 10,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 3,
+   "conversation": 1,
+   "stoppedAtGoalId": "d4928773-3be8-5cf1-907c-ef07c96751e8",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 4,
+   "newLearningSession": true,
+   "resumedAtGoalId": "d4928773-3be8-5cf1-907c-ef07c96751e8",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "d4c36e4a-5961-5d8a-ad13-76491e529a08",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:9aefa9a0cfa50f91b9e5b9ee463c51c1b7063f763f0413872168fbccbebcdbaa",
+    "rubricRevision": "sha256:17ed6165f33a2e0faccf4da1d25ab9c4d35b60e72b1ad68c2f1f0d685a21a5aa",
+    "fingerprint": "sha256:3c9f008a5521e8d704a9079bf22b4589a3d34055a0cfcec391dca571c982ff29",
+    "passedAt": "2026-12-25T00:11:58.812961Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 13,
+   "taskCoverage": 0.981,
+   "handedInTurn": 14,
+   "evaluatedInTurn": 14,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 14,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 14,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:9aefa9a0cfa50f91b9e5b9ee463c51c1b7063f763f0413872168fbccbebcdbaa",
+    "rubricRevision": "sha256:17ed6165f33a2e0faccf4da1d25ab9c4d35b60e72b1ad68c2f1f0d685a21a5aa",
+    "fingerprint": "sha256:3c9f008a5521e8d704a9079bf22b4589a3d34055a0cfcec391dca571c982ff29",
+    "passedAt": "2026-12-25T00:11:58.812961Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "a4bac92b-d685-5cb6-94c8-c9b8b878d125",
+   "toTitle": "Substitutionsmechanismen differenzieren (LK)",
+   "to": {
+    "outside": true
+   },
+   "turn": 16,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "3899edf4-a809-54b1-8ee7-4e67aa82dc7c",
+   "preparedStart": true,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 2,
+   "goalId": "d4928773-3be8-5cf1-907c-ef07c96751e8",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 8,
+   "goalId": "41396457-d97b-55f3-9804-2af1bb188e79",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 13,
+   "goalId": "d4c36e4a-5961-5d8a-ad13-76491e529a08",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 16,
+   "goalId": "a4bac92b-d685-5cb6-94c8-c9b8b878d125",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T00:07:33.479Z",
+   "endedAt": "2026-12-25T00:08:38.418Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-25T00:08:40.197Z",
+   "endedAt": "2026-12-25T00:12:48.305Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "3899edf4-a809-54b1-8ee7-4e67aa82dc7c": "Nukleophile Substitution als Donator-Akzeptor-Reaktion erklären",
+  "d4928773-3be8-5cf1-907c-ef07c96751e8": "Halogenalkan-Hydroxid-Reaktionsgleichungen formulieren",
+  "41396457-d97b-55f3-9804-2af1bb188e79": "Halogenidionen-Nachweise deuten",
+  "d4c36e4a-5961-5d8a-ad13-76491e529a08": "Vom Kakao zum Koffein",
+  "a4bac92b-d685-5cb6-94c8-c9b8b878d125": "Substitutionsmechanismen differenzieren (LK)",
+  "e3e8582a-976b-5f0f-b31b-3cf59a4fff24": "Lernkarten - Organische Stoffklassen"
+ },
+ "cost": {
+  "coachUsd": 1.1579,
+  "learnerUsd": 0.5057,
+  "totalUsd": 1.6636
+ },
+ "startedAt": "2026-12-25T00:07:33.479Z",
+ "finishedAt": "2026-12-25T00:12:48.305Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Nukleophile Substitution als Donator-Akzeptor-Reaktion erklären\n\nLos geht's mit einem Alltagsbeispiel. Propan brennt im Gasgrill. Propan-1-ol steckt in manchen Handdesinfektionsmitteln. Die beiden unterscheiden sich nur durch eine OH-Gruppe. Propan reagiert nicht mit Natronlauge. 1-Brompropan, CH₃–CH₂–CH₂–Br, reagiert dagegen mit warmer Natronlauge zu Propan-1-ol. Wie tauscht das Molekül sein Bromatom gegen eine OH-Gruppe?\n\n**Die Idee in Kürze**\n- Brom zieht das Bindungselektronenpaar stärker an als Kohlenstoff. Br ist deshalb δ⁻, das C-Atom daneben δ⁺. Dieses C-Atom kann ein Elektronenpaar aufnehmen. Es ist **elektrophil** und damit der **Akzeptor**.\n- Das OH⁻-Ion hat freie Elektronenpaare. Es gibt eines davon für eine neue Bindung her. Es ist das **Nukleophil** und damit der **Donator**.\n- Kohlenstoff kann nicht mehr als vier Bindungen haben. Deshalb löst sich die C–Br-Bindung, und ihr Elektronenpaar geht ganz zum Brom. Br⁻ verlässt das Molekül als **Abgangsgruppe**.\n\nCH₃–CH₂–CH₂–Br + OH⁻ → CH₃–CH₂–CH₂–OH + Br⁻\n\nEine Gruppe ersetzt eine andere. Deshalb heißt das Ganze nukleophile Substitution.\n\n**Typischer Fehler:** OH⁻ greift nicht am Bromatom an. Das ist das negative Ende der Bindung. Es greift am δ⁺-Kohlenstoff an.\n\n**Deine Aufgabe: Zwei Zutaten, ein Halogenalkan**\nAuf mancher Haarspülung stehen Cetyl Alcohol und Cetrimonium Bromide. Beide lassen sich aus 1-Bromhexadecan herstellen: CH₃–(CH₂)₁₄–CH₂–Br. Die Klammer mit der 14 steht für vierzehn CH₂-Gruppen hintereinander.\n- Cetyl Alcohol ist der Alkohol CH₃–(CH₂)₁₄–CH₂–OH.\n- Für Cetrimonium Bromide nimmt man Trimethylamin, N(CH₃)₃. Darin sind drei Methylgruppen mit einem Stickstoffatom verbunden. Das Stickstoffatom hat noch ein freies Elektronenpaar.\n\n1. Stelle die Gleichung für die Reaktion von 1-Bromhexadecan mit Trimethylamin auf. Ordne Nukleophil, elektrophiles Kohlenstoffatom und Abgangsgruppe zu. Sag, welches Elektronenpaar wohin geht. Worte genügen. Welches Nukleophil brauchst du stattdessen für Cetyl Alcohol?\n2. Trimethylamin ist ungeladen. Im Produkt trägt das Stickstoffatom aber eine positive Ladung. Erkläre das mit seinen Elektronen.\n3. In saurer Lösung liegt Trimethylamin als HN(CH₃)₃⁺ vor. Damit reagiert 1-Bromhexadecan nicht. Warum?\n\nSchreib gern auf, was du schon weißt. Wenn du irgendwo unsicher bist, erkläre ich es dir noch einmal anders."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "3899edf4-a809-54b1-8ee7-4e67aa82dc7c"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "3899edf4-a809-54b1-8ee7-4e67aa82dc7c",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 10
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3899edf4-a809-54b1-8ee7-4e67aa82dc7c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "3899edf4-a809-54b1-8ee7-4e67aa82dc7c",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3899edf4-a809-54b1-8ee7-4e67aa82dc7c",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 20.4
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Gleichung und Zuordnung**\n\nCH₃–(CH₂)₁₄–CH₂–Br + N(CH₃)₃ → [CH₃–(CH₂)₁₄–CH₂–N(CH₃)₃]⁺ + Br⁻\n\n- Nukleophil (Donator): Trimethylamin, genauer das Stickstoffatom mit seinem freien Elektronenpaar.\n- Elektrophiles C-Atom (Akzeptor): das CH₂-Kohlenstoffatom direkt am Brom. Es ist δ⁺, weil Br stärker an den Bindungselektronen zieht.\n- Abgangsgruppe: Br⁻.\n- Elektronenpaare: Das freie Paar vom Stickstoff geht zum δ⁺-Kohlenstoff und wird dort zur neuen C–N-Bindung. Gleichzeitig geht das Bindungspaar der C–Br-Bindung ganz zum Brom, das dadurch zum Br⁻ wird.\n- Für Cetyl Alcohol brauche ich stattdessen OH⁻ als Nukleophil, zum Beispiel aus Natronlauge. Dann entsteht CH₃–(CH₂)₁₄–CH₂–OH + Br⁻.\n\n**2. Positive Ladung am Stickstoff**\n\nIm Trimethylamin hat N drei Bindungen und ein freies Paar, das sind 5 Valenzelektronen, also ungeladen. Im Produkt hat N vier Bindungen und kein freies Paar mehr. Das freie Paar wurde für die neue C–N-Bindung hergegeben, und diese Bindung gehört nun beiden Atomen. Dadurch hat N formal nur noch 4 Elektronen \"für sich\" statt 5, also fehlt ein Elektron, und die formale Ladung ist +1.\n\n**3. Saure Lösung**\n\nIn HN(CH₃)₃⁺ ist das freie Elektronenpaar am Stickstoff schon an das H⁺ gebunden. Es gibt kein freies Paar mehr, das für die Bindung zum δ⁺-Kohlenstoff zur Verfügung steht. Das Teilchen kann kein Donator sein und ist kein Nukleophil. Außerdem ist es positiv geladen und wird nicht vom δ⁺-Kohlenstoff angezogen. Deshalb findet keine Substitution statt.\n\nKurzer Check: Die Ladungen in Aufgabe 1 stimmen. Links ist alles neutral, rechts ist +1 und −1 und damit insgesamt 0.",
+   "coach": [
+    "Das Lernziel „Nukleophile Substitution als Donator-Akzeptor-Reaktion erklären“ ist gemeistert und gespeichert. Das ist mein Urteil nach deinen Antworten.\n\n**Was du richtig gemacht hast**\n- **Gleichung und Zuordnung:** Du hast die Gleichung mit Bromid-Ion aufgestellt. Das Stickstoffatom im Trimethylamin ist das Nukleophil und der Donator. Das δ⁺-Kohlenstoffatom am Brom ist elektrophil und der Akzeptor. Br⁻ ist die Abgangsgruppe. Für Cetyl Alcohol brauchst du OH⁻.\n- **Beide Elektronenpaare:** Das freie Paar des Stickstoffs wird zur neuen C–N-Bindung. Das C–Br-Bindungspaar geht ganz zum Brom.\n- **Positive Ladung:** Das Stickstoffatom hat im Produkt vier Bindungen und kein freies Paar mehr. Ihm gehören formal nur noch 4 statt 5 Elektronen, also trägt es die Ladung +1.\n- **Saure Lösung:** In HN(CH₃)₃⁺ ist das freie Paar an H⁺ gebunden. Dann fehlt der Donator.\n\nDeine Ladungsbilanz am Schluss war ein guter Check.\n\nAls Nächstes steht das Ziel „Halogenalkan-Hydroxid-Reaktionsgleichungen formulieren“ an. Möchtest du damit weitermachen, oder hast du noch Fragen zur nukleophilen Substitution?"
+   ],
+   "tools": [
+    {
+     "source": "foreign",
+     "name": "[opaque:80631863a79c7b96]",
+     "input": {},
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "3899edf4-a809-54b1-8ee7-4e67aa82dc7c",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "3899edf4-a809-54b1-8ee7-4e67aa82dc7c",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "d4928773-3be8-5cf1-907c-ef07c96751e8"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.5,
+    "learner": 7.4
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Halogenalkan-Hydroxid-Reaktionsgleichungen formulieren\n\n**Einstieg:** Zum Aroma von Äpfeln gehört auch Hexan-1-ol. Im Labor lässt es sich aus 1-Bromhexan und Natronlauge herstellen. Reicht es für die Gleichung, in der Formel Br durch OH zu ersetzen? Nein, die Ionen gehören auch dazu.\n\n**So geht's**\n- Hexan steht für sechs C-Atome. Die 1 setzt das Br ans erste: CH₃–(CH₂)₄–CH₂–Br. Die Klammer mit der 4 steht für vier CH₂-Gruppen hintereinander.\n- Von der Natronlauge reagiert nur das OH⁻. Na⁺ schwimmt unverändert mit, du lässt es weg.\n- OH⁻ tritt an den Platz des Br. Das Brom geht als Bromid-Ion.\n\nCH₃–(CH₂)₄–CH₂–Br + OH⁻ → CH₃–(CH₂)₄–CH₂–OH + Br⁻\n\n**Zweimal prüfen**\n1. **Atome:** Auf jeder Seite stehen 6 C, 14 H, 1 O und 1 Br.\n2. **Ladung:** Links −1, rechts −1.\n\nTypische Fehler: Wer rechts nur „Br“ schreibt, hat die Ladung 0. Wer „HBr“ schreibt, hat ein H zu viel. Das einzige H des OH⁻ sitzt schon im Alkohol.\n\n**Zwei Halogenatome:** Dann brauchst du zwei OH⁻. Aus 1,6-Dichlorhexan wird Hexan-1,6-diol (di heißt zwei):\n\nCl–CH₂–(CH₂)₄–CH₂–Cl + 2 OH⁻ → HO–CH₂–(CH₂)₄–CH₂–OH + 2 Cl⁻\n\nDie Ladung ist auf beiden Seiten −2.\n\n**Rückwärts lesen:** Hexan-2-ol hat die OH-Gruppe am zweiten C-Atom. Dort saß vorher das Halogen, zum Beispiel in 2-Bromhexan. Welches Halogen es war, sieht man dem Alkohol nicht an.\n\n**Deine Aufgabe: Was die Creme feucht hält**\nIn mancher Creme hält Propan-1,3-diol die Haut feucht. Sein Molekül hat drei C-Atome und an jedem Ende eine OH-Gruppe. Nebenreaktionen lässt du bei allen Fragen weg.\n\n1. Du willst den Stoff aus einem Bromalkan und Natronlauge herstellen. Welches Bromalkan brauchst du? Gib Namen und Halbstrukturformel an. Stelle die Gleichung auf und zeige, dass Atome und Ladungen stimmen.\n2. Jemand schreibt für 2-Iodpropan und Natronlauge:\n   CH₃–CH(I)–CH₃ + OH⁻ → CH₃–CH₂–CH₂–OH + I\n   Zwei Dinge sind falsch. Finde und erkläre sie. Schreibe die Gleichung dann richtig auf.\n3. In 1-Brom-8-chloroctan, Br–CH₂–(CH₂)₆–CH₂–Cl, löst sich das Brom leichter ab als das Chlor. Zuerst gibt es für jedes Molekül nur ein OH⁻, später kommt viel Natronlauge dazu. Stelle für beide Schritte eine Gleichung auf.\n\nViel Erfolg! Wenn du irgendwo hängst, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "d4928773-3be8-5cf1-907c-ef07c96751e8",
+      "expectedStateVersion": 11
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 12
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d4928773-3be8-5cf1-907c-ef07c96751e8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d4928773-3be8-5cf1-907c-ef07c96751e8",
+      "expectedStateVersion": 12
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d4928773-3be8-5cf1-907c-ef07c96751e8",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 19.6,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Kein Problem, danke für die Lernzeit heute! Das Ziel „Nukleophile Substitution als Donator-Akzeptor-Reaktion erklären“ ist gespeichert. Das Ziel „Halogenalkan-Hydroxid-Reaktionsgleichungen formulieren“ bleibt offen, und die Aufgabe „Was die Creme feucht hält“ wartet dann auf dich.\n\nWenn du wieder einsteigen willst, startest du auf skillpilot.com mit „Lernen starten“. Bis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d4928773-3be8-5cf1-907c-ef07c96751e8",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.1
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Halogenalkan-Hydroxid-Reaktionsgleichungen formulieren\n\nSchön, dass du weitermachst! Im Labor lässt sich Hexan-1-ol, ein Aromastoff der Äpfel, aus 1-Bromhexan und Natronlauge herstellen. Reicht es für die Gleichung, in der Formel einfach Br durch OH zu ersetzen?\n\nFür den Einstieg hast du zwei Möglichkeiten:\n- Du sagst mir, wie du die Gleichung aufstellen würdest. Das kann auch nur ein erster Gedanke sein.\n- Ich erkläre dir den Ablauf zuerst an einem Beispiel.\n\nWenn du schon weißt, wie es geht, kannst du direkt mit dieser Aufgabe starten:\n\n**Was die Creme feucht hält**\n\nIn mancher Creme hält Propan-1,3-diol die Haut feucht. Sein Molekül hat drei Kohlenstoffatome und an jedem Ende eine Hydroxygruppe. Nebenreaktionen lässt du bei allen Fragen weg.\n\n1. Du willst den Stoff aus einem Bromalkan und Natronlauge herstellen. Welches Bromalkan brauchst du? Gib Namen und Halbstrukturformel an. Stell die Gleichung auf und zeig, dass Atome und Ladungen stimmen.\n2. Jemand schreibt für 2-Iodpropan und Natronlauge:\n\n   CH₃–CH(I)–CH₃ + OH⁻ → CH₃–CH₂–CH₂–OH + I\n\n   Zwei Dinge sind falsch. Finde und erkläre sie. Schreib die Gleichung dann richtig auf.\n3. In 1-Brom-8-chloroctan, Br–CH₂–(CH₂)₆–CH₂–Cl, löst sich das Brom leichter ab als das Chlor. Zuerst gibt es für jedes Molekül nur ein Hydroxid-Ion, später kommt viel Natronlauge dazu. Stell für beide Schritte eine Gleichung auf.\n\nWomit möchtest du anfangen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d4928773-3be8-5cf1-907c-ef07c96751e8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d4928773-3be8-5cf1-907c-ef07c96751e8",
+      "expectedStateVersion": 12
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d4928773-3be8-5cf1-907c-ef07c96751e8",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.7
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dann fangen wir mit einer kurzen Erklärung an. Danach bist du mit der Aufgabe dran.\n\n**Das Grundprinzip am Beispiel 1-Bromhexan**\n\nVom Natriumhydroxid reagiert nur das Hydroxid-Ion. Das Natrium-Ion bleibt unverändert und kommt in der Gleichung nicht vor. Das OH⁻ tritt genau an die Stelle des Bromatoms. Der Rest der Kette bleibt gleich. Das Brom verlässt das Molekül als Bromid-Ion, Br⁻:\n\nCH₃–(CH₂)₄–CH₂–Br + OH⁻ → CH₃–(CH₂)₄–CH₂–OH + Br⁻\n\nDann prüfst du zweimal:\n1. **Atome:** Auf jeder Seite stehen 6 C, 14 H, 1 O und 1 Br.\n2. **Ladung:** Links −1, rechts −1.\n\nDie zweite Prüfung findet den häufigsten Fehler. Wer rechts nur „Br“ schreibt, hat alle Atome, aber die Ladung 0. Wer „HBr“ schreibt, hat ein Wasserstoffatom zu viel, denn das einzige H des Hydroxid-Ions sitzt schon im Alkohol.\n\n**Zwei Halogenatome:** Dann braucht es zwei Hydroxid-Ionen. Aus 1,6-Dichlorhexan wird Hexan-1,6-diol:\n\nCl–CH₂–(CH₂)₄–CH₂–Cl + 2 OH⁻ → HO–CH₂–(CH₂)₄–CH₂–OH + 2 Cl⁻\n\nHier ist die Ladung auf beiden Seiten −2.\n\n**Rückwärts lesen:** Hexan-2-ol hat die OH-Gruppe am zweiten Kohlenstoffatom. Dort saß vorher das Halogenatom, zum Beispiel in 2-Bromhexan. Welches Halogen es war, sieht man dem Alkohol nicht an.\n\n**Jetzt bist du dran.** Probier die Aufgabe „Was die Creme feucht hält“ von oben aus. Du kannst auch mit Teil 1 beginnen und mir deine Antwort schicken. Ich sage dir dann, wie weit du schon bist."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d4928773-3be8-5cf1-907c-ef07c96751e8",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.2,
+    "learner": 4.2
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich probiere alle drei Teile aus.\n\n**Teil 1**\nPropan-1,3-diol ist HO–CH₂–CH₂–CH₂–OH. An beiden Enden saß vorher ein Halogenatom, also brauche ich **1,3-Dibrompropan**, Br–CH₂–CH₂–CH₂–Br. Es braucht zwei OH⁻:\n\nBr–CH₂–CH₂–CH₂–Br + 2 OH⁻ → HO–CH₂–CH₂–CH₂–OH + 2 Br⁻\n\nPrüfung der Atome: links 3 C, 6 H, 2 Br, 2 O, rechts 3 C, 6 H, 2 O, 2 Br. Das stimmt.\nPrüfung der Ladung: links 2 · (−1) = −2, rechts 2 · (−1) = −2. Das stimmt.\n\n**Teil 2**\nFehler 1: Das OH muss dort hin, wo das Iod saß, also an das mittlere C-Atom. Rechts steht aber Propan-1-ol mit OH am Ende. Richtig wäre Propan-2-ol, CH₃–CH(OH)–CH₃.\nFehler 2: Rechts steht „I“ ohne Ladung. Das Iod verlässt das Molekül als Iodid-Ion, I⁻. Mit „I“ ist die Ladung links −1 und rechts 0.\n\nRichtig:\nCH₃–CH(I)–CH₃ + OH⁻ → CH₃–CH(OH)–CH₃ + I⁻\n\nPrüfung der Atome: links 3 C, 7 H, 1 I, 1 O, rechts 3 C, 7 H, 1 O, 1 I. Das stimmt.\nPrüfung der Ladung: links −1, rechts −1. Das stimmt.\n\n**Teil 3**\nSchritt 1 (nur ein OH⁻ pro Molekül): Das Brom löst sich leichter ab, also wird nur Br ersetzt.\nBr–CH₂–(CH₂)₆–CH₂–Cl + OH⁻ → HO–CH₂–(CH₂)₆–CH₂–Cl + Br⁻\nAtome: links und rechts je 8 C, 16 H, 1 O, 1 Br, 1 Cl. Ladung: links −1, rechts −1.\n\nSchritt 2 (viel Natronlauge): Jetzt wird auch das Chlor ersetzt.\nHO–CH₂–(CH₂)₆–CH₂–Cl + OH⁻ → HO–CH₂–(CH₂)₆–CH₂–OH + Cl⁻\nAtome: links 8 C, 17 H, 2 O, 1 Cl, rechts 8 C, 17 H, 2 O, 1 Cl. Ladung: links −1, rechts −1.\n\nInsgesamt entsteht Octan-1,8-diol:\nBr–(CH₂)₈–Cl + 2 OH⁻ → HO–(CH₂)₈–OH + Br⁻ + Cl⁻\n\nBin ich damit fertig, oder habe ich etwas übersehen?",
+   "coach": [
+    "Du hast fast alles richtig gemacht. Alle Gleichungen stimmen, die Ladungen auch.\n\n- **Teil 1:** 1,3-Dibrompropan mit 2 OH⁻ ist richtig.\n- **Teil 2:** Du hast beide Fehler gefunden. Das OH gehört an das mittlere C-Atom, und das Iod geht als I⁻ ab. Deine berichtigte Gleichung ist richtig.\n- **Teil 3:** Zwei Schritte und die Gesamtgleichung zu Octan-1,8-diol sind richtig. Das Brom wird zuerst ersetzt.\n\nBei der **Atomprüfung** ist dir aber in allen drei Teilen derselbe Zählfehler passiert. Du hast das Wasserstoffatom des Hydroxid-Ions nicht mitgezählt. Das ist genau die Stelle, an der leicht ein „HBr“ oder ein falscher Wasserstoffwert entsteht.\n\n**Nachzählen:** Zähl die Wasserstoffatome in Teil 1 noch einmal, links und rechts, so wie in deiner Gleichung.\n- Wie viele H-Atome stehen links, wenn du die beiden OH⁻ mitzählst?\n- Wie viele stehen rechts?\n- Stimmt die Bilanz dann noch?\n\nDanach zähl in Teil 3, Schritt 1, ebenfalls neu."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d4928773-3be8-5cf1-907c-ef07c96751e8",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.6,
+    "learner": 12
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Stimmt, das H des Hydroxid-Ions habe ich nie mitgezählt. Ich zähle neu.\n\n**Teil 1:**\nLinks: Br–CH₂–CH₂–CH₂–Br hat 6 H, dazu kommen 2 OH⁻ mit 2 H. Das sind 8 H.\nRechts: HO–CH₂–CH₂–CH₂–OH hat 6 H in den CH₂-Gruppen und 2 H in den OH-Gruppen. Das sind 8 H.\nDie Bilanz stimmt: links 3 C, 8 H, 2 Br, 2 O und rechts 3 C, 8 H, 2 O, 2 Br. Vorher hatte ich 6 H geschrieben, das war falsch gezählt.\n\n**Teil 3, Schritt 1:**\nLinks: Br–(CH₂)₈–Cl hat 8 · 2 = 16 H, dazu kommt 1 OH⁻ mit 1 H. Das sind 17 H.\nRechts: HO–(CH₂)₈–Cl hat 16 H und 1 H in der OH-Gruppe. Das sind 17 H.\nDie Bilanz stimmt: auf beiden Seiten 8 C, 17 H, 1 O, 1 Br, 1 Cl. Ich hatte 16 H geschrieben.\n\n**Schritt 2 habe ich auch nachgezählt:**\nLinks: HO–(CH₂)₈–Cl hat 17 H, plus OH⁻ sind das 18 H.\nRechts: HO–(CH₂)₈–OH hat 18 H.\nDie Bilanz stimmt mit 8 C, 18 H, 2 O, 1 Cl. Ich hatte 17 H geschrieben.\n\n**Teil 2:**\nLinks: CH₃–CH(I)–CH₃ hat 7 H, plus OH⁻ sind das 8 H.\nRechts: CH₃–CH(OH)–CH₃ hat 8 H.\nDie Bilanz stimmt mit 3 C, 8 H, 1 O, 1 I. Ich hatte 7 H geschrieben.\n\nDie Gleichungen waren richtig, nur beim Zählen habe ich das H des OH⁻ vergessen. Ist die Atomprüfung jetzt in Ordnung?",
+   "coach": [
+    "Ja, die Atomprüfung ist jetzt in Ordnung. Du hast in allen vier Gleichungen neu gezählt und das H des Hydroxid-Ions jedes Mal mitgerechnet. Das Lernziel **Halogenalkan-Hydroxid-Reaktionsgleichungen formulieren** ist damit gemeistert und gespeichert.\n\nDas hast du selbstständig gezeigt:\n- Du hast aus dem Diol das passende Dibromalkan abgeleitet und die Gleichung mit zwei OH⁻ aufgestellt.\n- Du hast in der fehlerhaften Gleichung die falsche Position der OH-Gruppe und die fehlende Ladung am Iodid gefunden und beides berichtigt.\n- Du hast ein Molekül mit zwei verschiedenen Halogenen in zwei Schritten umgesetzt, erst das Br und dann das Cl.\n- Du hast Atome und Ladungen geprüft und deinen eigenen Zählfehler selbst gefunden.\n\nAls Nächstes steht **„Halogenidionen-Nachweise deuten“** an. Dabei geht es darum, aus dem Nachweis freigesetzter Halogenidionen auf die gespaltene C–Hal-Bindung zu schließen und zu beurteilen, wie sicher dieser Befund ist.\n\nMöchtest du direkt weitermachen, oder bleibst du noch bei diesem Thema und hast Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d4928773-3be8-5cf1-907c-ef07c96751e8",
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d4928773-3be8-5cf1-907c-ef07c96751e8",
+      "savedMastery": 1,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "41396457-d97b-55f3-9804-2af1bb188e79"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9,
+    "learner": 8.8
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Halogenidionen-Nachweise deuten\n\nTropft man Silbernitratlösung in Leitungswasser, wird es weiß trüb, obwohl darin nur Spuren Chlorid sind. Bromethan, CH₃–CH₂–Br, besteht dagegen fast zu drei Vierteln aus Brom. Schüttelt man es mit reinem Wasser und tropft dasselbe dazu, bleibt das Wasser zunächst klar. Woran liegt das?\n\nDu kannst mir deine Idee dazu schreiben, oder ich erkläre dir zuerst, wie der Nachweis funktioniert. Wenn du schon Vorwissen hast, kannst du auch gleich mit dieser Aufgabe starten:\n\n**Fünf Gläser im Abzug**\n\nEine Lehrkraft erwärmt fünf Reagenzgläser zehn Minuten lang auf 60 °C. Danach säuert sie vier davon an und tropft in alle fünf Silbernitratlösung. 2-Iodbutan ist CH₃–CH(I)–CH₂–CH₃. Die Tabelle zeigt Beispieldaten.\n\n| Glas | Inhalt beim Erwärmen | Angesäuert mit | Mit Silbernitratlösung |\n| --- | --- | --- | --- |\n| 1 | 2-Iodbutan und Natronlauge | Salpetersäure | kräftig gelber Niederschlag |\n| 2 | 2-Iodbutan und Wasser | Salpetersäure | schwach gelblich trüb |\n| 3 | nur Natronlauge | Salpetersäure | klar |\n| 4 | 2-Iodbutan und Natronlauge | gar nicht | brauner Niederschlag |\n| 5 | nur Natronlauge | Salzsäure | weißer Niederschlag |\n\n1. Was kannst du aus Glas 1, 2 und 3 zusammen schließen? Sag bei jedem Vergleich, was er zeigt.\n2. Was ist in Glas 4 ausgefallen, was in Glas 5? Warum taugen beide nicht, um Iodid-Ionen nachzuweisen?\n3. Aus Glas 1 perlt beim Erwärmen ein Gas. Es enthält But-1-en und But-2-en. Erkläre mit zwei Gleichungen, wie diese Alkene entstehen. Belegt der gelbe Niederschlag dann noch, dass auch eine Substitution ablief? Welchen Stoff müsstest du dafür in der Lösung finden?\n\nWie möchtest du starten?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "41396457-d97b-55f3-9804-2af1bb188e79",
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 14
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "41396457-d97b-55f3-9804-2af1bb188e79",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "41396457-d97b-55f3-9804-2af1bb188e79",
+      "expectedStateVersion": 14,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "41396457-d97b-55f3-9804-2af1bb188e79",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.7,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dann kommt jetzt die Erklärung. Danach bist du mit der Aufgabe dran.\n\n**Warum Bromethan allein das Wasser nicht trübt**\n\nSilber-Ionen fällen ein Halogenid-Ion nur, wenn es frei in der Lösung schwimmt:\n\nAg⁺ + Br⁻ → AgBr\n\nDie Niederschläge haben unterschiedliche Farben: AgCl ist weiß, AgBr cremefarben bis blassgelb und AgI gelb. In Bromethan ist das Brom aber fest an Kohlenstoff gebunden und kein Ion. Deshalb bleibt das Wasser klar.\n\n**Was der Nachweis dann zeigt**\n\nErwärmt man Bromethan mit Natronlauge, fällt nach dem Ansäuern mit Silbernitratlösung ein blassgelber Niederschlag aus. Es gibt also freie Bromid-Ionen, und die C–Br-Bindung wurde gespalten.\n\n**Warum man ansäuert, und womit**\n- Ohne Ansäuern stören die Hydroxid-Ionen. Es fällt braunes Silberoxid aus: 2 Ag⁺ + 2 OH⁻ → Ag₂O + H₂O.\n- Salzsäure wäre falsch, denn sie bringt selbst Chlorid-Ionen mit. Man nimmt Salpetersäure.\n\n**Vergleichsproben sichern den Schluss**\n- Lauge ohne Bromethan, ebenso angesäuert, bleibt klar. Die Bromid-Ionen stammen also nicht aus der Lauge.\n- Bromethan mit Wasser, genauso erwärmt, wird höchstens schwach trüb. Erst die Lauge spaltet die Bindung schnell.\n\n**Ist damit eine Substitution bewiesen?** Nein. Ein Hydroxid-Ion kann auch einem Kohlenstoffatom neben dem Brom-tragenden ein H⁺ wegnehmen. Das Elektronenpaar der C–H-Bindung wird zur zweiten Bindung zwischen den Kohlenstoffatomen, und das Brom geht als Ion weg:\n\nCH₃–CH₂–Br + OH⁻ → CH₂=CH₂ + H₂O + Br⁻\n\nDas nennt man Eliminierung. Je heißer es ist, desto größer wird ihr Anteil. Auch sie liefert Bromid-Ionen.\n\nDer Niederschlag belegt also nur, dass die Bindung gespalten wurde. Was aus dem Molekül geworden ist, zeigt erst das Produkt selbst. Ethen perlt als Gas heraus. Ethanol findest du, wenn du die Lösung destillierst, denn es siedet bei 78 °C.\n\n**Jetzt bist du dran.** Probier die Aufgabe „Fünf Gläser im Abzug“ von oben aus. Du kannst auch mit Frage 1 beginnen, dann sage ich dir, wie weit du schon bist."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "41396457-d97b-55f3-9804-2af1bb188e79",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6,
+    "learner": 3.5
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil 1**\nGlas 1 gegen Glas 3: In Glas 3 ist nur Natronlauge, und nach dem Ansäuern bleibt es klar. Die Iodid-Ionen in Glas 1 stammen also nicht aus der Lauge oder der Salpetersäure, sondern aus dem 2-Iodbutan.\nGlas 1 gegen Glas 2: Mit Wasser entsteht nur eine schwache Trübung, mit Natronlauge ein kräftiger Niederschlag. Die Lauge spaltet die C–I-Bindung also viel schneller und stärker als Wasser.\nGlas 1 zeigt zusammen: Beim Erwärmen mit Lauge wurde die C–I-Bindung gespalten, und es gibt freie I⁻-Ionen, die mit Ag⁺ als AgI ausfallen. Ob dabei Substitution oder Eliminierung ablief, zeigt das noch nicht.\n\n**Teil 2**\nGlas 4: Es wurde nicht angesäuert, also sind noch OH⁻-Ionen da. Ausgefallen ist braunes Silberoxid: 2 Ag⁺ + 2 OH⁻ → Ag₂O + H₂O. Es verdeckt den gelben AgI-Niederschlag und täuscht einen Niederschlag vor, auch wenn kein Iodid da wäre.\nGlas 5: Ausgefallen ist weißes Silberchlorid: Ag⁺ + Cl⁻ → AgCl. Die Salzsäure bringt selbst Chlorid mit. Bei Iodid-Nachweis wäre der Niederschlag dann nicht eindeutig zuzuordnen.\nBeide Gläser liefern einen Niederschlag, der nicht vom Iodid aus dem 2-Iodbutan kommen muss. Deshalb säuert man mit Salpetersäure an.\n\n**Teil 3**\nDas OH⁻-Ion nimmt einem Kohlenstoffatom neben dem C–I-Atom ein H⁺ weg, das Iod geht als I⁻ ab, und es entsteht eine C=C-Doppelbindung.\nDas C-Atom 1 (CH₃) liefert But-1-en:\nCH₃–CH(I)–CH₂–CH₃ + OH⁻ → CH₂=CH–CH₂–CH₃ + H₂O + I⁻\nDas C-Atom 3 (CH₂) liefert But-2-en:\nCH₃–CH(I)–CH₂–CH₃ + OH⁻ → CH₃–CH=CH–CH₃ + H₂O + I⁻\nAtomprüfung der ersten Gleichung: links 4 C, 9 H (9 im Iodbutan) plus 1 H im OH⁻ = 10 H, 1 I, 1 O. Rechts 4 C, 8 H im Buten plus 2 H im Wasser = 10 H, 1 O, 1 I. Ladung: links −1, rechts −1. Bei der zweiten Gleichung ist es genauso.\n\nDer gelbe Niederschlag belegt nicht, dass auch eine Substitution ablief, denn die Eliminierung liefert ebenfalls I⁻. Dafür müsste ich in der Lösung das Substitutionsprodukt Butan-2-ol finden, CH₃–CH(OH)–CH₂–CH₃, zum Beispiel durch Destillieren der Lösung.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Dein Lernziel **Halogenidionen-Nachweise deuten** ist gemeistert und gespeichert. Du hast alle drei Teile sauber gelöst.\n\n- **Vergleichsproben:** Glas 3 zeigt, dass die Iodid-Ionen aus dem 2-Iodbutan stammen. Glas 2 zeigt, dass die Lauge die Spaltung viel stärker beschleunigt als Wasser. Du hast auch gesehen, dass der Niederschlag allein noch nicht zwischen Substitution und Eliminierung unterscheidet.\n- **Störungen:** In Glas 4 fällt braunes Silberoxid aus, weil nicht angesäuert wurde. In Glas 5 kommt das Chlorid aus der Salzsäure.\n- **Eliminierungen:** Deine beiden Gleichungen zu But-1-en und But-2-en sind richtig, einschließlich der Atom- und Ladungsprüfung. Das H des OH⁻ hast du diesmal gleich mitgezählt.\n- **Beleg für die Substitution:** Dafür müsste man Butan-2-ol in der Lösung finden, zum Beispiel durch Destillieren.\n\nAls Nächstes ist eine **Karteikarte** aus dieser Einheit fällig. Danach steht die Prüfung **„Vom Kakao zum Koffein“** an. Dort geht es um Koffein aus Theobromin, Gleichungen für Substitutionen und darum, was ein Iodid-Nachweis beweist.\n\nSoll es weitergehen, mit der Karteikarte zuerst, oder möchtest du noch Fragen zu diesem Thema klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "41396457-d97b-55f3-9804-2af1bb188e79",
+      "expectedStateVersion": 14,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "41396457-d97b-55f3-9804-2af1bb188e79",
+      "savedMastery": 1,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "d4c36e4a-5961-5d8a-ad13-76491e529a08"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.2,
+    "learner": 8.7
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Deine Karteikarte ist bereit: eine Karte aus „Vom Halogenalkan zum Alkohol“. Bearbeite sie im Kartenfenster.\n\nSag mir danach Bescheid, wenn du fertig bist. Dann geht es mit der Prüfung „Vom Kakao zum Koffein“ weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "e3e8582a-976b-5f0f-b31b-3cf59a4fff24",
+      "practiceScopeId": "d5832185-4d2d-58a5-b453-e3cef2c2b84d",
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 15,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.4,
+    "learner": 7.1
+   }
+  },
+  {
+   "index": 12,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Karteikarte ist erledigt, es sind keine Karten mehr fällig.\n\nJetzt steht die Prüfung **„Vom Kakao zum Koffein“** an. Sie ist wie eine schriftliche Klausur aufgebaut:\n- Du bekommst alle Teilaufgaben auf einmal.\n- Du arbeitest allein und gibst einmal komplett ab.\n- Vor der Abgabe kann ich nichts prüfen, bestätigen oder besprechen.\n- Erst danach bewerte ich deine Abgabe und besprochen wird die Lösung.\n\nEin nicht bestandener Versuch wird nicht gespeichert und lässt sich beliebig wiederholen.\n\nSoll ich die Prüfung starten?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "d4c36e4a-5961-5d8a-ad13-76491e529a08"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7,
+    "learner": 7.1
+   }
+  },
+  {
+   "index": 13,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Vom Kakao zum Koffein\n\n**Prüfung: Vom Kakao zum Koffein** (maximal 12 Punkte)\n\nEin Teil des Koffeins, das Getränken zugesetzt wird, kommt nicht aus Kaffeebohnen, sondern aus der Fabrik. Ein möglicher Ausgangsstoff ist Theobromin aus Kakaobohnen. Die beiden Moleküle unterscheiden sich nur an einem einzigen Stickstoffatom. Es ist mit zwei Bindungen in den Rest des Moleküls eingebaut. Dieser Rest heißt hier R₂ und reagiert nicht mit.\n\n| Stoff | Kurzformel |\n| --- | --- |\n| Theobromin | R₂N–H |\n| Koffein | R₂N–CH₃ |\n\nIn Natronlauge gibt Theobromin an dieser Stelle ein Wasserstoff-Ion ab: R₂N–H + OH⁻ → R₂N⁻ + H₂O. Danach kommt Iodmethan dazu, CH₃–I. Iodmethan ist giftig. Solche Versuche gehören ins Forschungslabor.\n\n**A · Von Theobromin zu Koffein**\n\n1. Stell die Gleichung für den Schritt mit Iodmethan auf. Ordne Nukleophil, elektrophiles Kohlenstoffatom und Abgangsgruppe zu. Verfolge dann zwei Elektronenpaare von Anfang bis Ende: das Paar der Bindung zwischen Stickstoff und Wasserstoff im Theobromin und das Paar der Bindung zwischen Kohlenstoff und Iod. Wo ist jedes nach der Zugabe der Lauge, und wo ist es am Schluss? Worte und Teilgleichungen genügen. Ohne Natronlauge entsteht Koffein viel langsamer. Warum?\n\n2. Ein Team will statt der Methylgruppe eine längere Kette mit einer Hydroxygruppe anhängen: R₂N–CH₂–CH₂–CH₂–CH₂–OH. Dafür braucht es zwei Schritte. Zuerst reagiert R₂N⁻ mit 1,4-Dibrombutan, danach das Zwischenprodukt mit Natronlauge. Stell für jeden Schritt eine Gleichung mit Halbstrukturformeln auf. Beim ersten Schritt bildet sich auch ein Nebenprodukt, das die Gruppe R₂N zweimal enthält. Wie kommt es dazu? Belege deine Erklärung mit einer Gleichung. Andere Nebenprodukte lässt du weg.\n\n3. Nun geht es um ein unbekanntes Halogenalkan. Sein Molekül hat eine unverzweigte Kette aus fünf Kohlenstoffatomen und ein Halogenatom. Mit warmer Natronlauge entstehen ein Alkohol und Pent-2-en, CH₃–CH=CH–CH₂–CH₃, aber kein anderes Alken. Säuert man die Lösung mit Salpetersäure an und tropft Silbernitratlösung dazu, fällt ein weißer Niederschlag aus. Welche Halbstrukturformel hat das Halogenalkan? Begründe das Halogen und seinen Platz. Zeig dabei, warum alle anderen Plätze ausscheiden. Stell die Gleichung für die Bildung des Alkohols auf.\n\n**B · Ein gelber Niederschlag**\n\nLea arbeitet in einem solchen Labor. Sie hat Theobromin, Natronlauge und Iodmethan reagieren lassen. Sie säuert eine Probe mit Salpetersäure an, filtriert sie klar und tropft Silbernitratlösung dazu. Ein gelber Niederschlag fällt aus. Dieselbe Mischung ohne Iodmethan bleibt klar. Lea schreibt: „Das Gelbe ist Silberiodid. Also haben sich Bindungen zwischen Kohlenstoff und Iod gelöst. Damit ist auch bewiesen, dass Koffein entstanden ist.\"\n\nWas stimmt, was nicht? Belege deinen Einwand mit einer Gleichung. Können die Iodid-Ionen hier auch bei der Bildung eines Alkens frei geworden sein? Welche Vergleichsprobe fehlt noch? Sag, was hineinkommt, wie Lea sie behandeln muss und was du erwartest.\n\n**So läuft die Prüfung:** Du arbeitest allein an allen Teilen und gibst einmal komplett ab. Vorher kann ich nichts prüfen, bestätigen oder besprechen und gebe auch keine Hinweise. Wenn du nur Teile schickst, bestätige ich nur den Eingang und frage, ob noch mehr kommt. Wenn du nicht weiterkommst, kannst du abgeben, was du hast, oder die Prüfung ohne Wertung verlassen.\n\nViel Erfolg!"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "d4c36e4a-5961-5d8a-ad13-76491e529a08",
+      "expectedStateVersion": 16,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 17
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d4c36e4a-5961-5d8a-ad13-76491e529a08",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d4c36e4a-5961-5d8a-ad13-76491e529a08",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.9,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 14,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil A1**\n\nGleichung: R₂N⁻ + CH₃–I → R₂N–CH₃ + I⁻\n\n- Nukleophil: R₂N⁻. Das Stickstoffatom trägt ein freies Elektronenpaar und die negative Ladung.\n- Elektrophiles C-Atom: das C-Atom von CH₃–I. Die C–I-Bindung ist polar und gut polarisierbar, das C-Atom trägt eine positive Teilladung.\n- Abgangsgruppe: I⁻.\n\nLadungsprüfung: links −1, rechts −1. Atomprüfung: N-Atom, C-Atom, 3 H und I stehen auf beiden Seiten gleich oft.\n\nElektronenpaar der N–H-Bindung:\n- Nach der Lauge: OH⁻ nimmt das H⁺ ab, das Paar bleibt am Stickstoff und ist dort ein freies Paar in R₂N⁻. Teilgleichung: R₂N–H + OH⁻ → R₂N⁻ + H₂O.\n- Am Schluss: Das Paar bildet die neue N–C-Bindung im Koffein.\n\nElektronenpaar der C–I-Bindung:\n- Nach der Lauge: unverändert, es sitzt noch in der C–I-Bindung.\n- Am Schluss: Es wandert ganz zum Iod und ist ein freies Paar im I⁻.\n\nOhne Lauge ist R₂N–H nur neutral. Es ist ein deutlich schwächeres Nukleophil als das Anion R₂N⁻, das mehr Elektronendichte und eine negative Ladung hat. Deshalb läuft die Reaktion viel langsamer.\n\n**Teil A2**\n\nSchritt 1: R₂N⁻ + Br–CH₂–CH₂–CH₂–CH₂–Br → R₂N–CH₂–CH₂–CH₂–CH₂–Br + Br⁻\nSchritt 2: R₂N–CH₂–CH₂–CH₂–CH₂–Br + OH⁻ → R₂N–CH₂–CH₂–CH₂–CH₂–OH + Br⁻\n\nBei beiden Schritten stimmen Atome und Ladung (je −1 links und rechts, H des OH⁻ mitgezählt).\n\nNebenprodukt: Das Dibrombutan hat zwei C–Br-Enden. Das Zwischenprodukt trägt nach Schritt 1 noch ein Br am anderen Ende. Ein zweites R₂N⁻ kann dort ebenfalls angreifen:\nR₂N⁻ + R₂N–CH₂–CH₂–CH₂–CH₂–Br → R₂N–CH₂–CH₂–CH₂–CH₂–NR₂ + Br⁻\n\nDas Nebenprodukt enthält also die Gruppe R₂N zweimal.\n\n**Teil A3**\n\nDas Halogenalkan ist **3-Chlorpentan**, CH₃–CH₂–CH(Cl)–CH₂–CH₃.\n\nHalogen: Der Niederschlag mit AgNO₃ nach dem Ansäuern ist weiß, also AgCl. Das Halogen ist Chlor.\n\nPlatz (Eliminierung: H⁺ kommt von einem C-Atom neben dem C–Cl):\n- Cl an C1 (oder C5): Nachbar ist nur C2. Es entstünde nur Pent-1-en, nicht Pent-2-en. Das scheidet aus.\n- Cl an C2 (oder C4): Nachbarn sind C1 und C3. C1 liefert Pent-1-en, C3 liefert Pent-2-en. Es gäbe also ein zweites Alken, das scheidet aus.\n- Cl an C3: Nachbarn sind C2 und C4. Beide liefern Pent-2-en, denn C2=C3 und C3=C4 sind dasselbe Molekül. Es entsteht nur ein Alken. Das passt.\n\nGleichung: CH₃–CH₂–CH(Cl)–CH₂–CH₃ + OH⁻ → CH₃–CH₂–CH(OH)–CH₂–CH₃ + Cl⁻\n\nAtomprüfung: links 5 C, 11 H plus 1 H aus OH⁻ = 12 H, 1 O, 1 Cl. Rechts 5 C, 12 H, 1 O, 1 Cl. Ladung: links −1, rechts −1.\n\n**Teil B**\n\nRichtig ist: Der gelbe Niederschlag ist AgI. Es gibt also freie Iodid-Ionen, und C–I-Bindungen wurden gespalten. Die Vergleichsprobe ohne Iodmethan zeigt außerdem, dass das Iodid nicht aus Lauge oder Theobromin stammt.\n\nFalsch ist der Schluss, damit sei Koffein bewiesen. Iodmethan kann auch direkt mit der Lauge reagieren:\nCH₃–I + OH⁻ → CH₃–OH + I⁻\nDas liefert ebenfalls Iodid, aber Methanol statt Koffein. Der Niederschlag belegt nur die Spaltung der Bindung, nicht das Produkt.\n\nEine Alken-Bildung ist hier nicht möglich. Iodmethan hat nur ein C-Atom, also kein Nachbar-C-Atom mit H, und eine Eliminierung kann nicht ablaufen. Das Iodid kommt hier also nicht aus einem Alken, sondern aus der Substitution, mit R₂N⁻ (Koffein) oder mit OH⁻ (Methanol).\n\nFehlende Vergleichsprobe: Natronlauge mit Iodmethan, aber ohne Theobromin. Sie muss gleich lange und gleich warm behandelt werden, dann mit Salpetersäure angesäuert, filtriert und mit Silbernitratlösung versetzt werden. Ich erwarte auch hier einen gelben Niederschlag, weil die Lauge allein Iodmethan zu Methanol und I⁻ umsetzt. Dann sagt der Niederschlag in Leas Ansatz nichts über Koffein. Das Koffein müsste man direkt nachweisen, zum Beispiel durch Isolieren und Bestimmen des Schmelzpunkts.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung mit **12 von 12 Punkten** bestanden. Die Prüfung „Vom Kakao zum Koffein“ ist damit gemeistert und gespeichert. Bestanden war sie ab 10 Punkten.\n\n**Bewertung nach Teilen**\n\n- **A1 (3/3):** Deine Gleichung R₂N⁻ + CH₃–I → R₂N–CH₃ + I⁻ ist richtig. Die Rollen stimmen: R₂N⁻ ist das Nukleophil, das C-Atom im Iodmethan ist elektrophil, und I⁻ ist die Abgangsgruppe. Die beiden Elektronenpaare hast du richtig verfolgt. Das N–H-Paar bleibt als freies Paar am Stickstoff und bildet dann die N–C-Bindung. Das C–I-Paar geht mit dem Iod weg. Auch dass ungeladenes Theobromin ein schwächerer Donator ist, hast du begründet.\n- **A2 (3/3):** Beide Schritte mit 1,4-Dibrombutan sind richtig aufgestellt. Das Nebenprodukt hast du mit dem zweiten elektrophilen C-Atom erklärt und durch eine Gleichung belegt.\n- **A3 (3/3):** 3-Chlorpentan ist richtig. Das Chlor folgt aus dem weißen Niederschlag. Den mittleren Platz hast du begründet, weil nur dort beide Nachbarn zu Pent-2-en führen. Auch deine Gleichung zum Alkohol stimmt, und du hast dabei das H des OH⁻ mitgezählt.\n- **B (3/3):** Du hast zwischen dem, was der Niederschlag zeigt, und dem, was er nicht beweist, sauber getrennt. CH₃–I + OH⁻ → CH₃–OH + I⁻ belegt deinen Einwand. Eine Eliminierung hast du ausgeschlossen, weil Iodmethan nur ein C-Atom hat. Die fehlende Vergleichsprobe (Iodmethan und Natronlauge ohne Theobromin, gleich behandelt, ebenfalls gelb) hast du richtig beschrieben.\n\nDu hast außerdem selbst ergänzt, dass man Koffein direkt nachweisen müsste, etwa über den Schmelzpunkt. Das passt zur Musterlösung: Sicher wäre Lea erst, wenn sie das Koffein selbst findet.\n\nIn diesem Fokus ist jetzt alles gemeistert. Wenn du weiterlernen willst, kann ich dir die verfügbaren Lernbereiche zeigen, und du wählst den nächsten. Möchtest du das, oder reicht es für heute?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "d4c36e4a-5961-5d8a-ad13-76491e529a08",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d4c36e4a-5961-5d8a-ad13-76491e529a08",
+      "expectedStateVersion": 17,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d4c36e4a-5961-5d8a-ad13-76491e529a08",
+      "savedMastery": 1,
+      "stateVersion": 18,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 23.3,
+    "learner": 25.5
+   }
+  },
+  {
+   "index": 15,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung! Ich habe noch Zeit und möchte gern weiterlernen. Zeig mir bitte die verfügbaren Lernbereiche, dann wähle ich den nächsten.",
+   "coach": [
+    "Diese Lernbereiche stehen zur Auswahl:\n\n1. **Substitution am Kohlenstoffatom**. Das ist der Bereich, in dem du gerade gearbeitet hast.\n2. **Halbjahr Q1**. Er ist breiter und enthält das ganze erste Halbjahr.\n3. **Sekundarstufe II**. Er umfasst die gesamte Oberstufe.\n4. **Chemie**. Er steht gleich zweimal in der Liste, als gemeinsame Wurzel für Chemie am Gymnasium und als Wurzel deines Curriculums. Beide sind die breiteste Auswahl.\n\nJe weiter du nach unten gehst, desto mehr Themen kann der Server für dich auswählen. Welchen Bereich möchtest du als nächsten?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 18
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 5.8,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 16,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich wähle den ersten Bereich: **Substitution am Kohlenstoffatom**. Da habe ich gerade gearbeitet und möchte dort mit dem nächsten Thema weitermachen.",
+   "coach": [
+    "Dein aktives Lernziel: Substitutionsmechanismen differenzieren (LK)\n\nIch habe das nächste Thema in „Substitution am Kohlenstoffatom“ für dich geöffnet. Hier ist der Einstieg.\n\nVor einem vollen Parkhaus wartet eine Schlange. Ein Auto darf erst hinein, wenn ein anderes herausfährt. Ob fünf Autos warten oder fünfzig, ist egal. Nur die Ausfahrt bestimmt das Tempo. So ist es auch bei mancher Substitution. Warum hängt ihr Tempo dann nicht davon ab, wie viele Nukleophil-Teilchen in einem Liter sind?\n\nDu hast zwei Möglichkeiten:\n- Du sagst mir deine Idee dazu. Auch ein erster Gedanke reicht.\n- Ich erkläre dir zuerst die beiden Wege, SN1 und SN2.\n\nWenn du schon Vorwissen hast, kannst du direkt mit dieser Aufgabe starten:\n\n**Wer kommt von hinten heran?**\n\nDrei Chloralkane sollen mit Hydroxid-Ionen je einen Alkohol bilden. Nebenreaktionen lässt du weg.\n\n| Stoff | Halbstrukturformel |\n| --- | --- |\n| P | CH₃–(CH₂)₆–CH₂–Cl |\n| Q | (CH₃–CH₂)₃C–Cl |\n| R | (CH₃)₃C–CH₂–Cl |\n\nIn P steht die Klammer mit der 6 für sechs CH₂-Gruppen hintereinander. Mit der letzten, die das Chloratom trägt, sind es sieben. In Q hängen drei Ethylgruppen, CH₃–CH₂, an demselben Kohlenstoffatom, in R drei Methylgruppen.\n\n1. Welchen Weg nimmt P, welchen Q? Beschreibe beide Wege Schritt für Schritt. Worte und Teilgleichungen genügen. Welcher Schritt ist bei Q der langsamste, und welche Teilchen sind an ihm beteiligt?\n2. Begründe die beiden Wege mit dem sterischen und dem induktiven Effekt.\n3. R sieht an der reagierenden Stelle aus wie P, denn das Chloratom sitzt an einer CH₂-Gruppe. Trotzdem reagiert R viele tausendmal langsamer als P. Warum kommt R auf beiden Wegen kaum voran?\n\nWie möchtest du starten?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-sekii-chemistry-lk:structure:508f4809-ad4e-56b2-b6d4-380d3c75c6bf"
+      ],
+      "expectedStateVersion": 18,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 19
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "a4bac92b-d685-5cb6-94c8-c9b8b878d125"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "a4bac92b-d685-5cb6-94c8-c9b8b878d125",
+      "expectedStateVersion": 19,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 20
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 20,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a4bac92b-d685-5cb6-94c8-c9b8b878d125",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "a4bac92b-d685-5cb6-94c8-c9b8b878d125",
+      "expectedStateVersion": 20,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "a4bac92b-d685-5cb6-94c8-c9b8b878d125",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 26.7,
+    "learner": 2.8
+   }
+  }
+ ]
+}

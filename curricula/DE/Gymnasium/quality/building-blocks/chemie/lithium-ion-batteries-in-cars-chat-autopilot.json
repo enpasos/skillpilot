@@ -1,0 +1,669 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "18cbf2c5-df76-520b-8297-d1a958733200",
+ "label": "lithium-ion-batteries-in-cars",
+ "title": "Lithium-Ionen-Akkus im Auto",
+ "taskId": "26ac011d-b3a3-5d86-bf4d-42402969fa54",
+ "contentSha256": "sha256:b2884c5b3ded4b51def9fe78894291dfe17b4a025263f75d24b68825dc414c54",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "pause Lithium-Ionen-Akkus im Auto: it fell at the closing task, because the goal was stored before the pause could fall",
+  "connector: turn 6: the coach mistyped the name of set_skillpilot_focus; the host refused the call, and the coach repeated it correctly in the same turn"
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "067567d6a46eaba7b83519728d6a0dc8e52a883e",
+  "backendBuild": "067567d6a46eaba7b83519728d6a0dc8e52a883e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:9a2c2e46c9e7e16db3d551ea979fd08be0cf84d93c4c3a697d8e215063d33612"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:e3a3c1dbcc209d067a80d5d73aab82b8440055f3573b737c3303ffe7a975e01f",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b0faec72df4d30711c9a04c3055946d354f0804883618df5faafa269c5d52c1d",
+    "scripts/config/claude-plugin-e2e.json": "sha256:937686e10d215faf73c999fa1123ae91ec199215096e5e1294bb9381ab6fa2a9",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:c6dcaa0a2211634eef56adbf8dd06768937e910d5a0e5e148f5aac04f162dd4a"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-2c9def9b",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "lithium-ion-batteries-in-cars"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 7,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-w3-lithium-ion-batteries-in-cars/autopilot/walk-autopilot-transcript-7.json",
+   "finalSha256": "sha256:3e703e01129c6b3f604cea6b5a93ee1e70e190bea98a328f6991d074f8c305b5",
+   "sha256": "sha256:ab5c9671a9d0320cdeacffc73ec93296931ea9b07e3c6410b501a3e969a48df0",
+   "bytes": 32814,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 29,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "7a5a8e37-7078-5974-a4d8-edf7d4cbbfc3",
+   "chosenBy": "backend",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "7a5a8e37-7078-5974-a4d8-edf7d4cbbfc3",
+     "completed": true,
+     "turn": 1,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 2,
+   "conversation": 1,
+   "stoppedAtGoalId": "26ac011d-b3a3-5d86-bf4d-42402969fa54",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 3,
+   "newLearningSession": true,
+   "resumedAtGoalId": "26ac011d-b3a3-5d86-bf4d-42402969fa54",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "26ac011d-b3a3-5d86-bf4d-42402969fa54",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:a76f91434ae124a6d4e4810a02634444b7affec2fe74d59aa787eeaf93b9771e",
+    "rubricRevision": "sha256:a2002466e7b10d508e55f26e93c66e2c885d80e807cd7026c2fba997a85352f4",
+    "fingerprint": "sha256:322a5937332e969f747728b238d1d11319789fe59c27e52c4dc747bf2d1b193b",
+    "passedAt": "2026-12-25T00:11:11.145087Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 3,
+   "taskCoverage": 1,
+   "handedInTurn": 4,
+   "evaluatedInTurn": 4,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 4,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 4,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:a76f91434ae124a6d4e4810a02634444b7affec2fe74d59aa787eeaf93b9771e",
+    "rubricRevision": "sha256:a2002466e7b10d508e55f26e93c66e2c885d80e807cd7026c2fba997a85352f4",
+    "fingerprint": "sha256:322a5937332e969f747728b238d1d11319789fe59c27e52c4dc747bf2d1b193b",
+    "passedAt": "2026-12-25T00:11:11.145087Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "73547696-e225-5f14-839b-c77f54c32bae",
+   "toTitle": "Antreffwahrscheinlichkeit mit Unbestimmtheit begründen",
+   "to": {
+    "outside": true
+   },
+   "turn": 6,
+   "by": "coachFocus",
+   "chosenBy": "area by the learner in chat, goal by the backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "7a5a8e37-7078-5974-a4d8-edf7d4cbbfc3",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 1,
+   "goalId": "26ac011d-b3a3-5d86-bf4d-42402969fa54",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 6,
+   "goalId": "73547696-e225-5f14-839b-c77f54c32bae",
+   "preparedStart": false,
+   "by": "coachFocus"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T00:09:31.966Z",
+   "endedAt": "2026-12-25T00:10:16.248Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-25T00:10:17.954Z",
+   "endedAt": "2026-12-25T00:12:01.038Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "7a5a8e37-7078-5974-a4d8-edf7d4cbbfc3": "Elektrofahrzeuge analysieren (LK)",
+  "26ac011d-b3a3-5d86-bf4d-42402969fa54": "Zwischen Flugzeug und Gepäckhalle",
+  "73547696-e225-5f14-839b-c77f54c32bae": "Antreffwahrscheinlichkeit mit Unbestimmtheit begründen",
+  "707998c1-872d-582d-a2d6-14e7d967cbdb": "Organische Moleküle mit Molecular Modelling darstellen"
+ },
+ "cost": {
+  "coachUsd": 0.5533,
+  "learnerUsd": 0.1304,
+  "totalUsd": 0.6837
+ },
+ "startedAt": "2026-12-25T00:09:31.966Z",
+ "finishedAt": "2026-12-25T00:12:01.038Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Elektrofahrzeuge analysieren (LK)\n\nDu hast im Vorwissen schon „Lithium-Ionen-Akkumulator einordnen“ gesichert. Darauf bauen wir jetzt auf.\n\n**Worum es geht:** Ein Elektroauto soll weit fahren, aber jedes zusätzliche Kilogramm Akku fährt die ganze Strecke mit. Warum nimmt man dann keine Blei-Akkus? Mit einem Lithium-Ionen-Akku sollst du erklären und anhand von Daten beurteilen können, ob er für ein Elektrofahrzeug geeignet ist.\n\n**Kurz zur Idee:**\n- Beim Entladen gibt der Grafit am Minuspol pro Lithium-Ion ein Elektron ab: LiC₆ → C₆ + Li⁺ + e⁻.\n- Das Elektron fließt außen durch den Antrieb. Das Ion wandert innen durch den Separator zum Metalloxid am Pluspol. Beim Laden läuft der Weg umgekehrt.\n- Die Zelle liefert etwa 3,7 V, eine Bleizelle etwa 2 V. Außerdem ist Lithium leicht. Das ergibt viel Energie bei wenig Masse.\n- Beispiel: 60 kWh bei 250 Wh/kg ergeben 240 kg Zellen.\n- Das Altern kommt von der Ausdehnung und Kontraktion des Gitters, die Risse und Kontaktverlust verursachen.\n- Bei Kälte und beim Schnellladen kann sich Lithiummetall abscheiden. Die Dendriten können den Separator durchstoßen und einen Kurzschluss auslösen. Darum begrenzt das Auto dann den Ladestrom.\n\n**Deine Aufgabe: Der Bücherbus im Winter** (die Daten sind erfunden)\n\nDie neuen Zellen des Bücherbusses sind Lithiumeisenphosphat-Zellen. Sie liefern 170 Wh/kg bei etwa 3,2 V und kommen ohne Cobalt aus. Am Minuspol sitzt Grafit. Beim Laden wird am Pluspol aus LiFePO₄ im Modell FePO₄. Das Phosphat-Ion PO₄³⁻ bleibt unverändert.\n\n1. Schreibe beide Teilgleichungen fürs Laden auf. Welche Ladung hat das Eisen-Ion vorher und nachher? Erkläre damit, woher das Elektron kommt und wie es im Vergleich zum Lithium-Ion zum Grafit gelangt.\n2. Die Zellen wiegen 220 kg. Nach vielen Fahrten liefern sie noch 32,3 kWh. Welcher Anteil der anfangs nutzbaren Energie ist geblieben? Runde auf ganze Prozent. Der Bus startet voll geladen. Reicht das heute für acht Etappen, wenn jede einschließlich Heizung 4,2 kWh kostet? Berechne, wie viel Energie übrig bleibt oder fehlt.\n3. Nach der vierten Etappe kann der Bus einmal nachladen. Eine kurze Pause bringt bei kaltem Akku 0,8 kWh, eine lange 2,1 kWh. Beide Werte geben die zusätzlich nutzbare Energie an. Welche Pause würdest du einplanen? Begründe mit dem Energiebedarf und dem engen Fahrplan. Erkläre auch, weshalb der Bus den Ladestrom in der Kälte begrenzt.\n\nVersuch es zuerst allein. Wenn du irgendwo hängst, sag mir Bescheid, dann erkläre ich dir die Stelle."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7a5a8e37-7078-5974-a4d8-edf7d4cbbfc3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "7a5a8e37-7078-5974-a4d8-edf7d4cbbfc3",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7a5a8e37-7078-5974-a4d8-edf7d4cbbfc3",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.9
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Aufgabe 1: Laden**\n\nPluspol (Oxidation): LiFePO₄ → FePO₄ + Li⁺ + e⁻\nMinuspol (Reduktion): C₆ + Li⁺ + e⁻ → LiC₆\n\nDas Phosphat bleibt PO₄³⁻ (3−). Im LiFePO₄ ist Li⁺ (1+), also muss das Eisen Fe²⁺ sein: 1 + 2 − 3 = 0. Im FePO₄ fehlt das Li⁺, also ist das Eisen Fe³⁺: 3 − 3 = 0. Das Eisen gibt also ein Elektron ab (Fe²⁺ → Fe³⁺), und daher kommt das Elektron.\n\nDas Elektron läuft außen über das Ladegerät zum Grafit. Das Li⁺ wandert innen durch den Elektrolyten und den Separator zum Grafit und lagert sich dort ein. Beide treffen sich am Minuspol, nehmen aber verschiedene Wege.\n\n**Aufgabe 2: Restenergie**\n\nAnfangs nutzbar: 220 kg · 170 Wh/kg = 37 400 Wh = 37,4 kWh\nAnteil: 32,3 / 37,4 = 0,8636, also etwa **86 %**.\n\nBedarf für acht Etappen: 8 · 4,2 kWh = 33,6 kWh\nBilanz: 32,3 − 33,6 = −1,3 kWh\n\nEs reicht nicht, es **fehlen 1,3 kWh**.\n\n**Aufgabe 3: Pause**\n\n- Kurze Pause: 32,3 + 0,8 = 33,1 kWh. Das sind 33,1 − 33,6 = −0,5 kWh, es fehlen also noch 0,5 kWh. Das reicht nicht.\n- Lange Pause: 32,3 + 2,1 = 34,4 kWh. Das sind 34,4 − 33,6 = +0,8 kWh, es bleibt also ein kleiner Puffer.\n\nIch würde die **lange Pause** einplanen. Nur sie deckt den Bedarf von 33,6 kWh. Mit der kurzen Pause bliebe der Bus vor Etappe 8 stehen. Der Fahrplan ist zwar eng, aber eine zu kurze Pause bringt nichts, wenn der Bus die letzte Etappe nicht schafft. Der Puffer von 0,8 kWh ist allerdings klein. Das ist weniger als ein Fünftel einer Etappe (0,8 / 4,2 ≈ 19 %). Bei noch kälterem Wetter oder mehr Heizung könnte es knapp werden.\n\nWarum der Bus den Ladestrom in der Kälte begrenzt: Bei Kälte laufen die Einlagerung der Li⁺-Ionen in den Grafit und die Ionenbewegung langsamer. Bei hohem Strom kommen mehr Ionen an, als der Grafit aufnehmen kann. Dann scheidet sich Lithiummetall an der Oberfläche ab. Daraus können Dendriten wachsen, die den Separator durchstoßen und einen Kurzschluss auslösen. Das ist gefährlich, und außerdem geht dabei nutzbares Lithium verloren. Darum lädt der Bus bei kaltem Akku langsamer. Das erklärt auch, warum die Pause nur 0,8 bzw. 2,1 kWh bringt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Das war eine sehr saubere Abgabe. Nach meiner Einschätzung ist **dieses Lernziel** („Elektrofahrzeuge analysieren (LK)“) gemeistert, und ich habe es gespeichert.\n\n**Was du gezeigt hast:**\n- **Teilgleichungen und Wege:** Deine Gleichungen LiFePO₄ → FePO₄ + Li⁺ + e⁻ und C₆ + Li⁺ + e⁻ → LiC₆ sind richtig. Mit der Ladungsbilanz hast du den Wechsel Fe²⁺ → Fe³⁺ begründet. Du hast außerdem erklärt, dass Ion und Elektron getrennte Wege nehmen: das Ion innen durch den Separator, das Elektron außen über das Ladegerät.\n- **Rechnung:** 37,4 kWh am Anfang, etwa 86 % geblieben, 33,6 kWh Bedarf und 1,3 kWh Fehlbetrag. Alles stimmt.\n- **Entscheidung:** Die lange Pause ist die richtige Wahl, weil nur sie den Bedarf deckt. Dass der Puffer mit 0,8 kWh knapp ist, hast du selbst bemerkt.\n- **Strombegrenzung:** Du hast die Kette richtig erklärt: Kälte, langsamere Einlagerung, Lithiummetall, Dendriten, Kurzschluss.\n\nAls Nächstes steht eine Prüfung mit dem Titel „Zwischen Flugzeug und Gepäckhalle“ an. Sie läuft wie eine schriftliche Klausur: Du bekommst alle Teile auf einmal, bearbeitest sie allein und gibst einmal ab.\n\nPasst es für dich, damit weiterzumachen? Oder möchtest du vorher noch bei etwas bleiben und Fragen zum Akku-Thema stellen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "7a5a8e37-7078-5974-a4d8-edf7d4cbbfc3",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "7a5a8e37-7078-5974-a4d8-edf7d4cbbfc3",
+      "savedMastery": 1,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "26ac011d-b3a3-5d86-bf4d-42402969fa54",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "26ac011d-b3a3-5d86-bf4d-42402969fa54",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.6,
+    "learner": 13.4
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dein Fortschritt ist gespeichert. Das Ziel „Elektrofahrzeuge analysieren (LK)“ ist gemeistert. Bis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "26ac011d-b3a3-5d86-bf4d-42402969fa54",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.1
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Zwischen Flugzeug und Gepäckhalle\n\nDas ist eine Prüfung, also wie eine Klausur. Du bearbeitest alles allein und gibst einmal vollständig ab. Vorher kann ich nichts prüfen, bestätigen oder besprechen und gebe auch keine Hinweise. Du kannst höchstens **12 Punkte** erreichen.\n\n---\n\n**Aufgabe**\n\nAm Flughafen ziehen kleine Elektrofahrzeuge die Gepäckwagen. Für sie kommen zwei Arten von Lithium-Ionen-Zellen infrage. Die Datenblätter und die Fahrdaten sind erfunden. Die Ladezeiten gelten für denselben Abschnitt von 30 % bis 70 % an der Ladestation des Flughafens. Die Zyklen wurden unter gleichen Bedingungen bis zum selben prozentualen Verlust an nutzbarer Energie gezählt.\n\n| Typ | Elektroden | nutzbare Energie je Kilogramm neuer Zellen | Ladezeit | volle Zyklen |\n| --- | --- | --- | --- | --- |\n| T | Lithiumtitanat und Manganoxid | 90 Wh/kg | 9 min | 8000 |\n| S | Kohlenstoff und Manganoxid | 150 Wh/kg | 23 min | 1800 |\n\n**A · Der Dienst auf dem Vorfeld.**\n\nIm vereinfachten Modell einer geladenen Zelle T sitzt am Minuspol Li₇Ti₅O₁₂, am Pluspol Mn₂O₄. Nach dem Entladen sind es Li₄Ti₅O₁₂ und LiMn₂O₄. Erkläre an einer Zelle, wie der Motor beim Ziehen Strom bekommt. Gib beide Teilgleichungen passend zueinander an. Verfolge die Wege der Lithium-Ionen und der Elektronen und erkläre, was der mit Elektrolyt getränkte Separator durchlässt und was er verhindert. Welche Elektrode ist jetzt die Anode?\n\nBei einem gebrauchten Akku fehlt das Schild. Er wiegt 224 kg, davon entfallen 64 kg auf Gehäuse, Kühlung und Kabel. Er liefert noch 85 % seiner anfänglich nutzbaren Energie. Mit der gesamten nutzbaren Energie schafft er genau 17 Runden zu je 1,2 kWh. Welcher der beiden Typen steckt darin? Begründe deine Wahl rechnerisch mit dem Fahrbericht. Teile dann die anfangs nutzbare Energie durch die Gesamtmasse. Zeige, zu welcher Fehleinschätzung das führen kann.\n\nZwei neue Fahrzeuge sollen je 27 kWh nutzen können. Zu den Zellen kommen jeweils 55 kg hinzu. Beim Gepäckschlepper darf der Akku bis zu 380 kg wiegen. Zwischen den Fahrten bleiben 14 min für den Ladeabschnitt aus der Tabelle. Der Werkstattwagen hat für denselben Ladeabschnitt die ganze Nacht Zeit. Er muss schweres Werkzeug mitnehmen. Für seinen Akku bleiben höchstens 260 kg.\n\nBeim Schlepper wechseln sich Fahren und Laden besonders oft ab. Das Titanatgitter ändert dabei sein Volumen kaum, das Kohlenstoffgitter von S deutlich stärker. Wie trägt das zum Unterschied in der Zyklenzahl bei? Verfolge dazu die Lithium-Ionen beim Entladen und Laden und überlege, wie Risse in der Elektrode entstehen können. Begründe deine Empfehlung für beide Fahrzeuge mit den berechneten Gesamtmassen, den Ladezeiten und der so erklärten Alterung. Nenne beide Zyklenzahlen.\n\n**B · Ein Befund aus dem Labor.**\n\nIn einer anderen Versuchszelle entsteht aus Vanadiumoxid V₂O₅ beim Einlagern von Lithium LiV₂O₅. Im Ionenmodell bleiben alle Sauerstoff-Ionen O²⁻. Vorher liegen je Formeleinheit zwei V⁵⁺ vor, danach ein V⁵⁺ und ein V⁴⁺. In einem erfundenen Laborbericht steht: „Das Produkt ist nach außen neutral. Das hinzugekommene Lithium muss also als Metall vorliegen.“ Prüfe beide Sätze mit einer Ladungsbilanz für das Produkt. Welches Teilchen hat das zugeführte Elektron aufgenommen?\n\n---\n\nSchick mir deine vollständige Lösung, wenn du fertig bist. Wenn du nur einen Teil schickst, bestätige ich nur den Eingang und frage, ob noch mehr kommt. Wenn du nicht weiterkommst, kannst du abgeben, was du hast, und es wird so bewertet. Du kannst die Prüfung auch ohne Punktzahl verlassen."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "26ac011d-b3a3-5d86-bf4d-42402969fa54",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "26ac011d-b3a3-5d86-bf4d-42402969fa54",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.5
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Vollständige Abgabe**\n\n**A · Der Dienst auf dem Vorfeld**\n\n*Teilgleichungen beim Entladen (Zelle T):*\n- Minuspol (Oxidation): Li₇Ti₅O₁₂ → Li₄Ti₅O₁₂ + 3 Li⁺ + 3 e⁻\n- Pluspol (Reduktion): 3 Mn₂O₄ + 3 Li⁺ + 3 e⁻ → 3 LiMn₂O₄\n- Gesamt: Li₇Ti₅O₁₂ + 3 Mn₂O₄ → Li₄Ti₅O₁₂ + 3 LiMn₂O₄\n\nBeide Teilgleichungen sind auf 3 Elektronen abgestimmt. Pro Li₇Ti₅O₁₂ werden 3 Li abgegeben, und 3 Mn₂O₄ nehmen genau 3 Li auf.\n\n*Wege der Teilchen:* Am Minuspol geben die Elektroden Elektronen ab. Diese fließen außen durch den Motor zum Pluspol und liefern dem Motor den Strom. Die Li⁺-Ionen wandern gleichzeitig durch den Elektrolyten und den Separator vom Minuspol zum Pluspol. Dort werden sie ins Mn₂O₄-Gitter eingelagert, und das Mangan wird reduziert.\n\nDer Separator mit Elektrolyt lässt Li⁺-Ionen durch, sodass der Stromkreis innen geschlossen ist. Er leitet keine Elektronen und hält die Elektroden auseinander. So verhindert er einen inneren Kurzschluss, bei dem die Elektronen nicht über den Motor fließen würden.\n\nBeim Entladen ist der Minuspol die Anode, weil dort oxidiert wird.\n\n*Gebrauchter Akku:*\n- Zellmasse: 224 kg − 64 kg = 160 kg\n- Jetzt nutzbare Energie: 17 · 1,2 kWh = 20,4 kWh\n- Anfangs nutzbare Energie: 20,4 kWh / 0,85 = 24,0 kWh\n- Pro Kilogramm Zellen: 24 000 Wh / 160 kg = 150 Wh/kg\n\nDas passt zu **Typ S**. Bei Typ T wären es nur 160 kg · 90 Wh/kg = 14,4 kWh gewesen, und damit hätte der Akku keine 17 Runden geschafft.\n\nTeilt man dagegen durch die Gesamtmasse, gilt 24 000 Wh / 224 kg ≈ 107 Wh/kg. Dieser Wert liegt näher an 90 (T) als an 150 (S). Man würde den Akku daher fälschlich für Typ T halten. Der Fehler entsteht, weil Gehäuse, Kühlung und Kabel mitgewogen werden. Beim Vergleich der Typen muss man sich auf die Zellmasse beziehen.\n\n*Neue Fahrzeuge (je 27 kWh nutzbar, +55 kg):*\n- T: 27 000 / 90 = 300 kg Zellen, +55 kg ergibt **355 kg**\n- S: 27 000 / 150 = 180 kg Zellen, +55 kg ergibt **235 kg**\n\n*Gepäckschlepper* (Grenze 380 kg, 14 min Ladezeit):\n- T wiegt 355 kg und passt. Mit 9 min Ladezeit passt es in die 14 min.\n- S wiegt 235 kg und passt ebenfalls. Mit 23 min Ladezeit passt es nicht in die 14 min.\n- Empfehlung: **Typ T**, mit 8000 Zyklen gegenüber 1800 bei S.\n\n*Werkstattwagen* (Grenze 260 kg, ganze Nacht Ladezeit):\n- T wiegt 355 kg und ist zu schwer.\n- S wiegt 235 kg und passt. Die lange Ladezeit stört nicht.\n- Empfehlung: **Typ S**. Seine geringere Zyklenzahl von 1800 ist hier vertretbar, weil nur einmal pro Nacht geladen wird.\n\n*Alterung:* Beim Entladen wandern Li⁺-Ionen aus dem Gitter der Anode heraus, beim Laden wandern sie wieder hinein. Im Kohlenstoff ändert sich dabei das Volumen deutlich: Das Gitter weitet sich beim Einlagern und zieht sich beim Auslagern zusammen. Das erzeugt wiederholt mechanische Spannungen. Daraus können Risse entstehen, und Teile der Elektrode verlieren den Kontakt, sodass sie nicht mehr nutzbar sind. Außerdem liegen an Rissen frische Oberflächen frei. Das Titanatgitter ändert sein Volumen kaum und bleibt daher stabiler. Beim Schlepper wird sehr oft zyklisch beansprucht, deshalb zählt dort die Stabilität von T besonders (8000 gegenüber 1800 Zyklen).\n\n**B · Ein Befund aus dem Labor**\n\nLadungsbilanz für LiV₂O₅ mit Li⁺, V⁵⁺, V⁴⁺ und 5 O²⁻:\n+1 + 5 + 4 − 10 = 0\n\nDer erste Satz stimmt also: Das Produkt ist neutral. Der Schluss daraus ist aber falsch. Liegt Li als Metall (Ladung 0) vor, ergibt sich mit V⁵⁺ und V⁴⁺: 0 + 5 + 4 − 10 = −1. Das wäre nicht neutral. Die Bilanz geht nur auf, wenn Lithium als Li⁺ vorliegt. Neutralität allein beweist kein metallisches Lithium.\n\nDas zugeführte Elektron hat ein **V⁵⁺-Ion** aufgenommen, das dadurch zu V⁴⁺ reduziert wurde. Das Lithium wird als Li⁺ eingelagert.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Glückwunsch! Du hast **12 von 12 Punkten** erreicht. Die Prüfung ist bestanden, und das Lernziel „Zwischen Flugzeug und Gepäckhalle“ ist als gemeistert gespeichert.\n\n**Bewertung nach Kriterien**\n\n- **A1 – Stromerzeugung, Teilgleichungen, Separator, Anode (3/3):** Deine Teilgleichungen sind auf 3 Elektronen abgestimmt. Du hast die Wege der Li⁺-Ionen im Elektrolyten und der Elektronen außen durch den Motor richtig verfolgt. Der Separator lässt Li⁺ durch und verhindert den inneren Kurzschluss. Die Titanat-Elektrode ist beim Entladen die Anode.\n- **A2 – Gebrauchter Akku (3/3):** Du bist von 17 · 1,2 kWh = 20,4 kWh über 0,85 auf 24 kWh gekommen. Mit 160 kg Zellmasse ergeben sich 150 Wh/kg, also Typ S. Außerdem hast du gezeigt, dass die ca. 107 Wh/kg mit der Gesamtmasse näher an T liegen und deshalb in die Irre führen.\n- **A3 – Empfehlung für die Fahrzeuge (3/3):** Die Akkumassen sind mit 355 kg (T) und 235 kg (S) richtig. Dein Ergebnis ist T für den Schlepper und S für den Werkstattwagen. Du hast es mit den Gewichtsgrenzen, den Ladezeiten und der Rissbildung durch die Volumenänderung im Kohlenstoffgitter begründet. Beide Zyklenzahlen (8000 und 1800) hast du genannt.\n- **B – Ladungsbilanz (3/3):** Du hast gezeigt, dass das Produkt neutral ist. Metallisches Li würde aber −1 ergeben, also liegt Li⁺ vor. Das Elektron hat V⁵⁺ zu V⁴⁺ reduziert.\n\n**Vergleich mit der Musterlösung:** Dein Weg stimmt mit ihr überein. Besonders gut finde ich deine Probe bei Typ T (nur 14,4 kWh), die deine Zuordnung zu S zusätzlich stützt. Dazu kommt deine Überlegung, dass der Werkstattwagen nur einmal pro Nacht lädt. Kleiner Hinweis zur Formulierung: Nicht „die Elektroden“, sondern das Titanat im Minuspol gibt die Elektronen ab. Das hat dir aber keinen Punkt gekostet.\n\nIn diesem Lernbereich ist gerade kein weiteres Ziel offen. Wenn du weitermachen möchtest, schaue ich mir mit dir die verfügbaren Lernbereiche an, und du wählst den nächsten aus. Oder hast du vorher noch Fragen zur Aufgabe oder zur Lösung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "26ac011d-b3a3-5d86-bf4d-42402969fa54",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "26ac011d-b3a3-5d86-bf4d-42402969fa54",
+      "expectedStateVersion": 9,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "26ac011d-b3a3-5d86-bf4d-42402969fa54",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 20.8,
+    "learner": 25.9
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung und den Hinweis zur Formulierung, das merke ich mir: Das Titanat im Minuspol gibt die Elektronen ab, nicht „die Elektroden“ allgemein. Eine offene Frage habe ich noch: Warum ist bei B die Bilanz mit Li als Metall genau −1, und was würde das für die Ladungsverteilung im Gitter bedeuten? Danach möchte ich gern weiterlernen und mit dem nächsten Thema anfangen, ich habe heute noch Zeit.",
+   "coach": [
+    "**Zu deiner Frage (Aufgabe B)**\n\nDie Bilanz ist genau −1, weil alle anderen Ladungen festliegen:\n\n- 5 O²⁻ ergeben −10.\n- V⁵⁺ und V⁴⁺ ergeben +9.\n- Ein neutrales Li-Atom trägt 0.\n\nDamit ist die Summe +9 − 10 + 0 = −1. Das Lithium müsste also +1 beisteuern, damit die Formeleinheit neutral wird. Das tut nur Li⁺.\n\nFür die Ladungsverteilung im Gitter heißt das:\n\n- **Li⁺ im Gitter:** Das Lithium hat sein Valenzelektron abgegeben. Es sitzt als positives Ion in den Lücken des V₂O₅-Gitters und gleicht die Ladung aus.\n- **Das Elektron:** Es sitzt nicht beim Lithium, sondern beim Vanadium. Ein V⁵⁺ ist zu V⁴⁺ geworden. Die Ladung wird also über die Vanadium-Ionen im Gitter verteilt.\n- **Lithium als Metall:** Das Gitter wäre dann insgesamt negativ geladen. Ein Gitter mit −1 pro Formeleinheit ist nicht stabil und nicht neutral, und Li würde auch nicht als Metallatom im Gitter sitzen.\n\nDer Laborbericht schließt also falsch: Neutralität des Produkts beweist nicht, dass Li als Metall vorliegt. Sie fordert im Gegenteil Li⁺.\n\n**Wie geht es weiter?**\n\nDer aktuelle Fokus hat kein offenes Ziel mehr. Du kannst einen dieser Lernbereiche wählen:\n\n1. **Erweiterungen ohne festes Halbjahr**\n2. **Sekundarstufe II**\n3. **Chemie** (Gemeinsame Wurzel für Chemie am Gymnasium in Deutschland)\n4. **Chemie** (Lernbereich aus der Curriculum-Ansicht)\n\nWelchen möchtest du? Dann lege ich ihn als Fokus fest, und wir starten das nächste Thema."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 9.9,
+    "learner": 3.1
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die ausführliche Erklärung, jetzt verstehe ich, warum die −1 genau der fehlenden positiven Ladung des Lithiums entspricht und das Elektron beim Vanadium sitzt.\n\nDer Coach empfiehlt keinen der Lernbereiche, deshalb wähle ich den zuerst genannten: **Erweiterungen ohne festes Halbjahr**. Damit können wir gern mit dem nächsten Thema anfangen.",
+   "coach": [
+    "Neue Visualisierung vorhanden, also zuerst rendern.",
+    "Dein aktives Lernziel: Antreffwahrscheinlichkeit mit Unbestimmtheit begründen\n\nDu hast den Bereich „Erweiterungen ohne festes Halbjahr“ gewählt. Das System hat dazu dieses Ziel als nächstes ausgewählt.\n\n**Ausgangsfrage:** In einem Video eines Tischtennisspiels kannst du die Bahn des Balls Bild für Bild nachzeichnen. Warum geht das bei einem Elektron im Atom nicht?\n\n**Die Kernidee in Kürze**\n\n1. **Für eine Bahn** müssten Ort, Tempo und Richtung jederzeit genau feststehen. Der Impuls ist p = m·v.\n2. **Streuung:** Nimm viele gleich vorbereitete Elektronen. Bei einigen misst du den Ort x, bei anderen den Impuls p (nur in einer Richtung). Die Messwerte streuen um ihren Mittelwert. Diese Streuungen heißen Δx und Δp.\n3. **Heisenbergsche Unbestimmtheitsrelation:** Das Produkt der Streuungen hat eine Untergrenze.\n\n   Δx · Δp ≥ h / (4π), mit h ≈ 6,63·10⁻³⁴ J·s (1 J·s = 1 kg·m²/s)\n\n   Mit Δp = m·Δv folgt daraus: Δv ≥ h / (4π·m·Δx).\n4. **Elektron im Atom:** Mit m = 9,11·10⁻³¹ kg und Δx = 100 pm = 10⁻¹⁰ m ergibt sich Δv ≥ ca. 5,8·10⁵ m/s. Das ist keine Aussage über ein einzelnes Elektron. Es ist die Mindeststreuung. Halbierst du Δx, verdoppelt sich die Untergrenze. Ein besseres Mikroskop hebt sie nicht auf.\n5. **Tischtennisball:** Bei m = 0,0027 kg und Δx = 0,1 mm ergibt sich nur etwa 2·10⁻²⁸ m/s. Das ist verschwindend klein, daher ist die Bahn hier eine sehr gute Näherung.\n6. **Konsequenz:** Beim Elektron können Ort und Impuls nicht zugleich scharf festliegen. Deshalb fragt man nach der **Antreffwahrscheinlichkeit** in einem Raumbereich. Du schätzt sie aus dem Anteil der Ortsmessungen, die bei gleicher Vorbereitung in diesen Bereich fallen.\n\n**Deine Aufgabe: Wo im Metallstreifen ist das Elektron?**\n\nIn einem Modell für einen dünnen Metallstreifen untersucht man viele gleich vorbereitete Elektronen. Quer zum Metallstreifen beträgt die Streuung der Geschwindigkeit 4,0·10⁴ m/s. Für das Elektron gilt m = 9,11·10⁻³¹ kg, für die Naturkonstante h ≈ 6,63·10⁻³⁴ J·s.\n\na) Welche Untergrenze hat die Ortsstreuung quer zum Streifen nach der Unbestimmtheitsrelation? Prüfe den Vorschlag Δx = 1,0·10⁻⁹ m.\n\nb) Bei 900 von 3600 Ortsmessungen im Modell findet man das Elektron im mittleren Teil des Streifens. Schätze die Antreffwahrscheinlichkeit dort. Darf man daraus schließen, dass jedes vierte Elektron genau durch die Mitte fliegt? Begründe mit der Bedeutung der Messwerte und der Unbestimmtheitsrelation.\n\nWenn du magst, beginne mit deiner ersten Idee. Frag mich auch gern, wenn dir etwas in der Erklärung noch unklar ist."
+   ],
+   "tools": [
+    {
+     "source": "foreign",
+     "name": "[opaque:3e919aa61ad8b78d]",
+     "input": {},
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-sekii-chemistry-lk:structure:chemistry-extensions"
+      ],
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 11
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "73547696-e225-5f14-839b-c77f54c32bae",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "707998c1-872d-582d-a2d6-14e7d967cbdb"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "73547696-e225-5f14-839b-c77f54c32bae",
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "73547696-e225-5f14-839b-c77f54c32bae",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 24.1,
+    "learner": 2.7
+   }
+  }
+ ]
+}
