@@ -1998,13 +1998,13 @@ export const COMICS: readonly ComicIndexEntry[] = [
     "firstLanguage": "de",
     "pages": {
       "de": {
-        "title": "Warum heißt positives $f''(x_0) > 0$ Tiefpunkt? Die zweite Ableitung am Graphen verstehen",
+        "title": "Waagerechte Tangente und $f''(x_0) > 0$: Warum ist das ein Tiefpunkt? Die zweite Ableitung am Graphen verstehen",
         "path": "/comics/mathematik/e2-kurvenverlauf/zweite-ableitung-extrema",
         "pdfPath": "/comics/mathematik/e2-kurvenverlauf/e2-kurv-02-zweite-ableitung.de.oer.pdf",
         "thumbPath": "/comics/mathematik/e2-kurvenverlauf/e2-kurv-02-zweite-ableitung.de.thumb.webp"
       },
       "en": {
-        "title": "Why Does Positive $f''(x_0) > 0$ Mean a Minimum? Understanding the Second-Derivative Test",
+        "title": "Horizontal Tangent and $f''(x_0) > 0$: Why Is That a Minimum? Understanding the Second-Derivative Test",
         "path": "/comics/mathematik/e2-kurvenverlauf/zweite-ableitung-extrema/en",
         "pdfPath": "/comics/mathematik/e2-kurvenverlauf/e2-kurv-02-zweite-ableitung.en.oer.pdf",
         "thumbPath": "/comics/mathematik/e2-kurvenverlauf/e2-kurv-02-zweite-ableitung.en.thumb.webp"
@@ -2016,13 +2016,13 @@ export const COMICS: readonly ComicIndexEntry[] = [
     "firstLanguage": "de",
     "pages": {
       "de": {
-        "title": "Links- und Rechtskurve am Graphen: Warum ist der Wendepunkt die steilste Stelle?",
+        "title": "Links- und Rechtskurve am Graphen: Warum steigt das Wasser am Wendepunkt am schnellsten?",
         "path": "/comics/mathematik/e2-kurvenverlauf/kruemmung-und-wendepunkte",
         "pdfPath": "/comics/mathematik/e2-kurvenverlauf/e2-kurv-03-kruemmung-wendepunkt.de.oer.pdf",
         "thumbPath": "/comics/mathematik/e2-kurvenverlauf/e2-kurv-03-kruemmung-wendepunkt.de.thumb.webp"
       },
       "en": {
-        "title": "Concave Up vs. Concave Down: Why Is the Inflection Point the Steepest Spot?",
+        "title": "Concave Up vs. Concave Down: Why Does the Water Rise Fastest at the Inflection Point?",
         "path": "/comics/mathematik/e2-kurvenverlauf/kruemmung-und-wendepunkte/en",
         "pdfPath": "/comics/mathematik/e2-kurvenverlauf/e2-kurv-03-kruemmung-wendepunkt.en.oer.pdf",
         "thumbPath": "/comics/mathematik/e2-kurvenverlauf/e2-kurv-03-kruemmung-wendepunkt.en.thumb.webp"
