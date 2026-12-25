@@ -1,0 +1,1174 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "4ab786bc-323f-5e70-a9fa-18bf46d239e5",
+ "label": "the-derivatives-of-sine-and-cosine",
+ "title": "Die Ableitungen von Sinus und Kosinus",
+ "taskId": "8f62c193-8de2-5885-9a71-13f7ce638c39",
+ "contentSha256": "sha256:bb1c8afd8839b6ad667793d34799445e016e8ae2fad53f397b3e648a702d3725",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "8788f2130d0142121242e2abd9b52ceb67214014",
+  "backendBuild": "8788f2130d0142121242e2abd9b52ceb67214014",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:f441748c46909ecab1fc1ed6e4ab6eaa2ecacb7912dad80c532a79f9cf30a829"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:d37faeca48f5790e1a245dc01e79f40d74f77aed4028b397187362d706378068",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  },
+  {
+   "fromConversation": 35,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:1ef80958046cdd2a2dcf7458f1a54b5b6a1be7c03ca44ade261f459a37431818",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "e2",
+  "focus": "E2 · Einführungsphase",
+  "blocks": 17,
+  "sequence": [
+   "reading-gradients-from-the-graph-of-the-derivative",
+   "the-power-rule-and-differentiating-polynomials",
+   "monotonicity-and-extrema-using-the-first-derivative",
+   "finding-maxima-and-minima-using-the-second-derivative",
+   "concavity-and-points-of-inflection",
+   "necessary-and-sufficient-conditions-for-features-of-curves",
+   "investigating-the-shape-of-a-polynomial-graph",
+   "differentiating-reciprocals-and-roots",
+   "the-derivatives-of-sine-and-cosine",
+   "tangents-normals-and-angles-of-intersection",
+   "using-a-tangent-as-an-approximation",
+   "locating-and-counting-points-of-intersection",
+   "optimisation-on-an-interval",
+   "reconstructing-a-polynomial-from-two-conditions",
+   "adding-and-scaling-displacements-in-3d",
+   "distance-between-two-points-in-3d",
+   "lines-line-segments-and-travel-time-in-3d"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 225,
+  "conversations": 34,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-e2/autopilot/walk-autopilot-transcript-225.json",
+   "finalSha256": "sha256:2fdcdce6432f7690b701bd18d9040d988f7e139c3cd9749859bcd5355ed85c02",
+   "sha256": "sha256:b79e794435f64fa68e0ec244b5ee03df597830b82e5c278b5a8d6b4642e8df8a",
+   "bytes": 696837,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 128,
+  "restoredOpenings": [
+   "71cec9fb-3751-4d61-8b34-c5adbbf6e5f2"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 80,
+   "firstGoalId": "e28e906e-e4f4-5cb1-b4b1-9bdc67d2ef32",
+   "chosenBy": "backend",
+   "startedInTurn": 79
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "e28e906e-e4f4-5cb1-b4b1-9bdc67d2ef32",
+     "completed": true,
+     "turn": 82,
+     "conversation": 17,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "2411b2e9-75d7-5e8f-8eb4-f37c4ac555c2",
+     "completed": true,
+     "turn": 86,
+     "conversation": 17,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "f9fdb733-5838-4983-888a-05624eabbe17",
+     "completed": true,
+     "turn": 90,
+     "conversation": 18,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "3401d95d-2191-5929-ac78-4de51d71a6be",
+     "completed": true,
+     "turn": 95,
+     "conversation": 18,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 4,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 87,
+   "conversation": 17,
+   "stoppedAtGoalId": "f9fdb733-5838-4983-888a-05624eabbe17",
+   "masteredBlockGoals": 2,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 18,
+   "turn": 88,
+   "newLearningSession": true,
+   "resumedAtGoalId": "f9fdb733-5838-4983-888a-05624eabbe17",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "8f62c193-8de2-5885-9a71-13f7ce638c39",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:4060b9993a8a2288bcb601a77663876a0b11a12d14b9d13f918ec57ebccd8d59",
+    "rubricRevision": "sha256:3129a4df561214608f2a10ba24661dd3018db175520e5cae5c51f7e27cc8a9de",
+    "fingerprint": "sha256:baba9ec55205532bf5dc78fcff66fbca3c6dc23d95645c26e364e47f81642e03",
+    "passedAt": "2026-12-25T16:12:18.440077Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 96,
+   "taskCoverage": 1,
+   "handedInTurn": 97,
+   "evaluatedInTurn": 97,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 97,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 97,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:4060b9993a8a2288bcb601a77663876a0b11a12d14b9d13f918ec57ebccd8d59",
+    "rubricRevision": "sha256:3129a4df561214608f2a10ba24661dd3018db175520e5cae5c51f7e27cc8a9de",
+    "fingerprint": "sha256:baba9ec55205532bf5dc78fcff66fbca3c6dc23d95645c26e364e47f81642e03",
+    "passedAt": "2026-12-25T16:12:18.440077Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "7c0dee9b-a827-456d-9f88-b196fc4e9a13",
+   "toTitle": "Sekanten-, Tangenten- und Normalensteigungen bestimmen",
+   "to": {
+    "block": "tangents-normals-and-angles-of-intersection",
+    "unitId": "4d5e034c-513d-59f6-888f-4bd03227ab74"
+   },
+   "turn": 97,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 79,
+   "goalId": "e28e906e-e4f4-5cb1-b4b1-9bdc67d2ef32",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 82,
+   "goalId": "2411b2e9-75d7-5e8f-8eb4-f37c4ac555c2",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 86,
+   "goalId": "f9fdb733-5838-4983-888a-05624eabbe17",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 90,
+   "goalId": "3401d95d-2191-5929-ac78-4de51d71a6be",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 95,
+   "goalId": "8f62c193-8de2-5885-9a71-13f7ce638c39",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 97,
+   "goalId": "7c0dee9b-a827-456d-9f88-b196fc4e9a13",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 17,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T16:08:57.538Z",
+   "endedAt": "2026-12-25T16:10:23.493Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 18,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T16:10:24.347Z",
+   "endedAt": "2026-12-25T16:12:24.484Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "e28e906e-e4f4-5cb1-b4b1-9bdc67d2ef32": "Ableitungen von Sinus- und Kosinusfunktionen herleiten",
+  "2411b2e9-75d7-5e8f-8eb4-f37c4ac555c2": "Ableitungen von Sinus und Kosinus grafisch begründen",
+  "f9fdb733-5838-4983-888a-05624eabbe17": "Ableitungen von Sinus- und Kosinusfunktionen in einfachen Fällen nutzen",
+  "3401d95d-2191-5929-ac78-4de51d71a6be": "Ableitungen von Sinus- und Kosinusfunktionen anwenden",
+  "8f62c193-8de2-5885-9a71-13f7ce638c39": "Die Richtung am Fächerblatt",
+  "7c0dee9b-a827-456d-9f88-b196fc4e9a13": "Sekanten-, Tangenten- und Normalensteigungen bestimmen",
+  "5967fbc7-94e7-5c6d-a3b4-0e18119a6221": "Die fehlenden Angaben im Kurvenheft",
+  "ca708087-71f8-5fae-91c5-b80721a4208f": "Lernkarten - Analysis-Kernregeln"
+ },
+ "cost": {
+  "coachUsd": 0.7381,
+  "learnerUsd": 0.1633,
+  "totalUsd": 0.9014
+ },
+ "startedAt": "2026-12-25T16:08:57.538Z",
+ "finishedAt": "2026-12-25T16:12:24.484Z",
+ "transcript": [
+  {
+   "index": 79,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Exponent und Faktor**\n\n$r(x) = c\\,x^{-n}$, also $r'(x) = -n\\,c\\,x^{-n-1} = -\\dfrac{n}{x}\\cdot r(x)$.\n\nBei $x=5$: $r'(5) = -\\dfrac{n}{5}\\cdot 10 = -2n$. Aus $-2n = -6$ folgt $n = 3$.\n\nAus $r(5) = \\dfrac{c}{125} = 10$ folgt $c = 1250$.\n\nAlso ist $r(x) = \\dfrac{1250}{x^3}$.\n\nPrüfung: $r(5) = \\dfrac{1250}{125} = 10$ ✓ und $r'(5) = -\\dfrac{3750}{625} = -6$ ✓\n\n**B. Steilheit bei doppeltem Abstand**\n\n$p(x) = 18x^{-2}$, also $p'(x) = -\\dfrac{36}{x^3}$.\n\nDie erste Marke sei bei $a>0$, die zweite bei $2a$:\n\n$p'(a) = -\\dfrac{36}{a^3}$ und $p'(2a) = -\\dfrac{36}{8a^3} = \\dfrac18\\,p'(a)$\n\nDie zweite Tangente ist also nur **ein Achtel** so steil, nicht halb so steil. Beide Steigungen sind wegen $a>0$ negativ, die zweite Tangente **fällt** also nach rechts.\n\nDie Beschriftung ist falsch: $\\dfrac{18}{2x}$ ist nicht die Ableitung. Berichtigt heißt es: Steigung $-\\dfrac{36}{x^3}$.\n\n**C. Wie oft scheitert „tiefer als die Vorgängerin“?**\n\nEs scheitert **genau einmal**.\n\n- Beide rechts von null, $0<a<b$: $\\dfrac{27}{a} - \\dfrac{27}{b} = \\dfrac{27(b-a)}{ab} > 0$, weil $ab>0$. Die rechte Marke liegt tiefer.\n- Beide links von null, $a<b<0$: Derselbe Term ist auch positiv, weil wieder $ab>0$ ist. Die rechte Marke liegt tiefer.\n- Wechsel von links nach rechts: Links ist $s(x)<0$, rechts ist $s(x)>0$. Die nächste Marke liegt also **höher**.\n\nDa die Marken geordnet sind und es auf beiden Seiten mindestens eine gibt, kommt dieser Wechsel genau einmal vor, unabhängig von der Anzahl. Er liegt zwischen der letzten Marke links und der ersten Marke rechts von null. Ein Beispiel sind die benachbarten Markenstellen $x=-1$ und $x=1$ mit $s(-1)=-27$ und $s(1)=27$.\n\n$s'(x) = -\\dfrac{27}{x^2}<0$ heißt also nur, dass $s$ auf jedem Ast einzeln fällt, nicht über die Lücke bei $0$ hinweg.\n\n**D. Der erste Punkt**\n\nDer erste Punkt ist $(0 \\mid 19)$, denn $w(0) = 19$.\n\nSteigung der Verbindung zum Punkt bei $h>0$:\n$$\\frac{w(h)-w(0)}{h} = \\frac{7\\sqrt h}{h} = \\frac{7}{\\sqrt h}$$\n\n$\\dfrac{7}{\\sqrt h} > 14 \\iff \\sqrt h < \\dfrac12 \\iff h < \\dfrac14$\n\nDer Schritt muss also kürzer als $0{,}25$ sein.\n\nJede größere Steigung $M$ lässt sich auch übertreffen: Man wählt den Schritt kürzer als $\\dfrac{49}{M^2}$, dann ist $\\sqrt h < \\dfrac7M$ und damit $\\dfrac{7}{\\sqrt h} > M$. In Worten: Je kürzer der Schritt, desto steiler die Verbindung, und zwar ohne obere Grenze.\n\nBeurteilung: Richtig ist, dass es dort keine endliche Steigung gibt. Die Verbindungen werden immer steiler, der Graph hat eine senkrechte Tangente. Falsch ist, den Punkt zu streichen. $0$ gehört zum Definitionsbereich, also gehört $(0\\mid19)$ zum Graphen. Dass nicht jeder Kurvenpunkt eine Steigung als Zahl haben muss, zeigt gerade dieser Punkt: $w$ ist dort definiert, aber nicht differenzierbar.\n\n**E. Parallele Tangente**\n\n$w(9) = 19 + 7\\cdot 3 = 40$\n\nSteigung der Verbindung: $\\dfrac{40-19}{9-0} = \\dfrac{21}{9} = \\dfrac73$\n\nFür $x>0$ ist $w'(x) = \\dfrac{7}{2\\sqrt x}$ (die $19$ fällt weg, der Faktor $7$ bleibt).\n\n$\\dfrac{7}{2\\sqrt x} = \\dfrac73 \\iff \\sqrt x = \\dfrac32 \\iff x = \\dfrac94$\n\n$w\\!\\left(\\dfrac94\\right) = 19 + 7\\cdot\\dfrac32 = 29{,}5$\n\nDer Berührpunkt ist $B\\,(2{,}25 \\mid 29{,}5)$. Er liegt nicht auf der Verbindungsgeraden (diese hat dort die Höhe $24{,}25$), die Tangente ist also echt parallel.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**15 von 15 Punkten, bestanden** (ab 12,5 Punkten). „Die fehlenden Angaben im Kurvenheft“ ist als gemeistert gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Exponent und Faktor | 3/3 | Mit $r'(x) = -\\frac{n}{x}\\,r(x)$ folgt $n=3$ direkt. $c = 1250$ und die Probe stimmen. |\n| **B** Steilheit | 3/3 | Allgemein für $a$ und $2a$ gezeigt: ein Achtel so steil, und die Tangente fällt. |\n| **C** Vergleiche | 3/3 | Beide Äste und den Wechsel über die Lücke begründet: genau ein Fehlschlag, mit passendem Stellenpaar. |\n| **D** Erster Punkt | 3/3 | Unbeschränktheit, $0<h<\\frac14$ und die Höhe $19$ angegeben, und den Punkt zu Recht behalten. |\n| **E** Parallele Tangente | 3/3 | Steigungen gleichgesetzt und $B\\left(\\frac94 \\,\\middle|\\, \\frac{59}{2}\\right)$ bestimmt. |\n\n**Zum Vergleich mit der Musterlösung:**\n- **A:** Sie rechnet ebenfalls über $r'(5) = -\\frac{n}{5}\\,r(5)$.\n- **C:** Sie nennt als Beispiel $-3$ und $3$. Dein Paar $-1$ und $1$ ist genauso richtig.\n- **D und E:** Der Weg ist im Kern derselbe wie deiner. Dein zusätzlicher Nachweis in E, dass $B$ nicht auf der Verbindungsgeraden liegt, zeigt schön, dass die Tangente nicht mit ihr zusammenfällt.\n\nAls Nächstes käme **„Ableitungen von Sinus- und Kosinusfunktionen herleiten“**. Ist es okay, damit weiterzumachen, oder hast du vorher noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "5967fbc7-94e7-5c6d-a3b4-0e18119a6221",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "5967fbc7-94e7-5c6d-a3b4-0e18119a6221",
+      "expectedStateVersion": 39,
+      "language": "de",
+      "earnedPoints": 15
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "5967fbc7-94e7-5c6d-a3b4-0e18119a6221",
+      "savedMastery": 1,
+      "stateVersion": 40,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e28e906e-e4f4-5cb1-b4b1-9bdc67d2ef32",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e28e906e-e4f4-5cb1-b4b1-9bdc67d2ef32",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.2,
+    "learner": 17.2
+   }
+  },
+  {
+   "index": 80,
+   "conversation": 17,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Ableitungen von Sinus- und Kosinusfunktionen herleiten\n\nDie Leitfrage lautet: **Warum ist (sin x)′ = cos x, und warum steht bei (cos x)′ = −sin x ein Minus?** Die Regeln sollst du selbst begründen können, und dafür hilft ein Punkt, der auf einem Kreis läuft.\n\nStell dir den Einheitskreis vor (Mittelpunkt im Ursprung, Radius 1). Ein Punkt hat beim Winkel x, gemessen im Bogenmaß gegen den Uhrzeigersinn, die Koordinaten (cos x | sin x). Seine waagerechte Position ist also der Kosinus, seine Höhe der Sinus. Die Ableitungen sagen, wie schnell sich diese beiden Werte beim Drehen ändern.\n\n**Deine erste Überlegung:** Der Punkt steht irgendwo rechts oben im ersten Viertel und dreht sich ein kleines Stück weiter gegen den Uhrzeigersinn.\n\n- In welche Richtung bewegt er sich dabei?\n- Was passiert dadurch mit seiner waagerechten Position und was mit seiner Höhe?\n\nEine Vermutung in eigenen Worten reicht, gern mit Skizze. Falls du an diesem Ziel schon gearbeitet hast, schreib dazu, was du bereits gelöst hast. Wenn dir das Thema neu ist, sag einfach „erklär mir das“, dann gehen wir es an einem Beispiel gemeinsam durch."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 40,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e28e906e-e4f4-5cb1-b4b1-9bdc67d2ef32",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "f9fdb733-5838-4983-888a-05624eabbe17"
+       ],
+       "offered": 15
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "e28e906e-e4f4-5cb1-b4b1-9bdc67d2ef32",
+      "expectedStateVersion": 40,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e28e906e-e4f4-5cb1-b4b1-9bdc67d2ef32",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.3
+   }
+  },
+  {
+   "index": 81,
+   "conversation": 17,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, der Punkt bewegt sich nach links oben: Die waagerechte Position (cos x) wird also kleiner und die Höhe (sin x) größer. Das passt dazu, dass bei der Ableitung vom Kosinus ein Minus steht.",
+   "coach": [
+    "Deine Vermutung stimmt: Im ersten Viertel wandert der Punkt nach links oben. cos x nimmt ab, seine Änderungsrate ist also negativ, und sin x nimmt zu. Damit hast du das **Vorzeichen** im ersten Viertel begründet.\n\nOffen ist noch, warum die Änderungsrate des Kosinus **genau** −sin x ist. „Nach links oben“ sagt noch nicht, wie steil nach links und wie schnell. Dafür brauchen wir von diesem Bewegungspfeil die genaue Richtung und die Länge.\n\nDer Winkel wächst um ein kleines h, und der Punkt läuft auf dem Kreis ein Stück weiter.\n\n1. **Richtung:** Wie liegt dieser Pfeil bei sehr kleinem h zum Radius, also zur Verbindung vom Ursprung zum Punkt?\n2. **Länge:** Wie lang ist das Bogenstück, das der Punkt dabei zurücklegt? Was folgt daraus für die Länge des Pfeils geteilt durch h, wenn h gegen 0 geht?\n\nBegründe beides kurz. Wenn du bei einer Frage hängst, erkläre ich dir genau diesen Schritt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e28e906e-e4f4-5cb1-b4b1-9bdc67d2ef32",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 82,
+   "conversation": 17,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. **Richtung:** Der Pfeil geht vom alten Punkt zum neuen Punkt auf dem Kreis, ist also eine Sehne. Das Dreieck aus Ursprung und den beiden Punkten ist gleichschenklig (beide Seiten 1) mit Winkel h an der Spitze. Der Winkel zwischen Radius und Sehne am alten Punkt ist deshalb (π − h)/2. Für h → 0 geht das gegen π/2. Der Pfeil steht also fast senkrecht auf dem Radius, er zeigt in Richtung der Tangente.\n\n2. **Länge:** Im Bogenmaß am Einheitskreis ist der Bogen genau h lang. Bei kleinem h sind Sehne und Bogen fast gleich lang, also geht Pfeillänge durch h gegen 1. Zur Kontrolle: Die Sehne ist 2·sin(h/2). Für h = 0,1 ergibt das etwa 0,09996, geteilt durch 0,1 also 0,9996.\n\nDer Änderungspfeil hat also die Länge 1 und steht senkrecht zum Radius, gegen den Uhrzeigersinn. Der Radius ist (cos x | sin x). Um 90° gedreht gibt das (−sin x | cos x). Damit wäre (cos x)′ = −sin x und (sin x)′ = cos x.\n\nKurze Probe bei x = 0: Der Punkt liegt bei (1 | 0) und läuft senkrecht nach oben, (0 | 1). Das passt.",
+   "coach": [
+    "**Stark hergeleitet. Nach meiner Einschätzung beherrschst du dieses Lernziel, und es ist so gespeichert.**\n\n- **Richtung:** Über das gleichschenklige Dreieck hast du gezeigt, dass der Winkel zwischen Radius und Sehne (π − h)/2 gegen π/2 geht. Der Grenzpfeil steht also senkrecht auf dem Radius.\n- **Länge:** Du hast genutzt, dass der Bogen im Bogenmaß genau h lang ist und Sehne durch Bogen gegen 1 geht. Deine Kontrolle mit 2·sin(h/2) passt: 0,09996 / 0,1 ≈ 0,9996.\n- **Minuszeichen:** Die Drehung von (cos x | sin x) um 90° gegen den Uhrzeigersinn liefert (−sin x | cos x). Das gilt für jeden Winkel x, nicht nur im ersten Viertel.\n\nEine kleine Ergänzung: Du hast mit h > 0 gerechnet. Für h < 0 zeigt die Sehne rückwärts, durch das negative h geteilt dreht sie sich aber wieder um. Es kommt also derselbe Grenzpfeil heraus.\n\nAls Nächstes käme **„Ableitungen von Sinus und Kosinus grafisch begründen“**: dieselben Regeln, diesmal aus dem Verlauf der Graphen abgelesen.\n\nIst es okay, wenn wir damit weitermachen, oder möchtest du noch bei Fragen zur Herleitung bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e28e906e-e4f4-5cb1-b4b1-9bdc67d2ef32",
+      "expectedStateVersion": 40,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e28e906e-e4f4-5cb1-b4b1-9bdc67d2ef32",
+      "savedMastery": 1,
+      "stateVersion": 41,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2411b2e9-75d7-5e8f-8eb4-f37c4ac555c2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2411b2e9-75d7-5e8f-8eb4-f37c4ac555c2",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.9,
+    "learner": 4.4
+   }
+  },
+  {
+   "index": 83,
+   "conversation": 17,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Ableitungen von Sinus und Kosinus grafisch begründen\n\nJetzt gehst du den umgekehrten Weg: Statt am Kreis zu rechnen, liest du die Ableitung **am Graphen** ab. Beim grafischen Differenzieren schaust du an jeder Stelle, wie steil die Tangente nach rechts verläuft, und trägst diese Steigung als Höhe in einen zweiten Graphen darunter ein.\n\n**Aufgabe: Was gehört unter den Tiefpunkt?**\n\nEin Sinusgraph reicht vom Hochpunkt bei 5π/2 bis zum nächsten Hochpunkt bei 9π/2. Alle Winkel sind im Bogenmaß. Beschreibe **ohne Ableitungsregel**:\n\n1. Wo liegt der Steigungsgraph über und wo unter der Achse?\n2. Wo erreicht er seine höchsten und tiefsten Werte, und wo ist er null?\n\nBegründe deine Einträge an der Form des Sinus, also damit, wie er dort verläuft und wie seine Tangenten liegen. Eine Beschreibung in Worten oder eine Skizze ist beides möglich. Wenn du erst ein Beispiel zur Methode sehen möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "2411b2e9-75d7-5e8f-8eb4-f37c4ac555c2",
+      "expectedStateVersion": 41,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2411b2e9-75d7-5e8f-8eb4-f37c4ac555c2",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.8,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 84,
+   "conversation": 17,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Unter den Tiefpunkt gehört eine **Null**, denn dort ist die Tangente waagerecht.\n\n**1. Über oder unter der Achse**\n- Von 5π/2 bis 7π/2 fällt der Sinus vom Hochpunkt zum Tiefpunkt. Die Tangenten zeigen nach rechts unten, also liegt der Steigungsgraph **unter** der Achse.\n- Von 7π/2 bis 9π/2 steigt der Sinus wieder. Die Tangenten zeigen nach rechts oben, also liegt der Steigungsgraph **über** der Achse.\n\n**2. Nullstellen und Extremwerte**\n- **Null** ist er bei 5π/2, 7π/2 und 9π/2. Dort sind Hoch- bzw. Tiefpunkte mit waagerechter Tangente.\n- Am **tiefsten** ist er bei 3π. Dort geht der Sinus fallend durch die Achse und ist am steilsten, die Steigung ist −1.\n- Am **höchsten** ist er bei 4π. Dort geht der Sinus steigend durch die Achse, die Steigung ist +1.\n\nDass die Stellen in der Mitte am steilsten sind, sieht man an der Form: Zu den Hoch- und Tiefpunkten hin wird der Graph immer flacher. Den Wert 1 kann man am Graphen nur ungefähr ablesen. Er passt aber zum Ursprung, wo sin(h)/h gegen 1 geht (sin(0,1)/0,1 ≈ 0,998), und der Verlauf wiederholt sich alle 2π.\n\n**Skizze in Punkten:** (5π/2 | 0), (3π | −1), (7π/2 | 0), (4π | 1), (9π/2 | 0), glatt verbunden. Das sieht genau wie der Kosinusgraph aus. Kurze Probe: cos(3π) = −1 und cos(4π) = 1.",
+   "coach": [
+    "**Diese Aufgabe ist vollständig richtig gelöst.**\n\n- **Vorzeichen:** Fallen und Steigen des Sinus hast du richtig in „unter“ und „über der Achse“ übersetzt.\n- **Nullstellen und Extremwerte:** Die waagerechten Tangenten ergeben die Nullstellen. Die steilsten Stellen ergeben den Tiefst- und den Höchstwert, und du hast fallend bei 3π von steigend bei 4π unterschieden.\n- **Grenze der Methode:** Du hast richtig erkannt, dass man den Wert 1 aus der Zeichnung nur ungefähr ablesen kann.\n\nFür das ganze Lernziel fehlt noch die andere Funktion: am **Kosinusgraphen** grafisch zu begründen, wie seine Ableitung aussieht, und dabei besonders das Minuszeichen zu erklären.\n\nWollen wir mit dieser Aufgabe zum Kosinus weitermachen, oder hast du vorher noch eine Frage?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2411b2e9-75d7-5e8f-8eb4-f37c4ac555c2",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.2,
+    "learner": 7.8
+   }
+  },
+  {
+   "index": 85,
+   "conversation": 17,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Aufgabe zum Kosinus: Stimmt das Vorzeichen?**\n\nBetrachte den Kosinusgraphen vom Tiefpunkt bei π bis zum nächsten Tiefpunkt bei 3π, Winkel im Bogenmaß.\n\nJemand behauptet: „Die Ableitung von cos x ist sin x.“\n\n1. Entwickle den Steigungsgraphen **nur aus dem Verlauf des Kosinus**: Vorzeichen, Nullstellen sowie höchste und tiefste Werte. Begründe jeweils mit der Form der Kurve.\n2. Prüfe damit die Behauptung. Welche Funktion passt zu deinem Steigungsgraphen, und an welcher Stelle sieht man den Fehler besonders deutlich?\n3. Was passiert am Kosinusgraphen dort, wo dein Steigungsgraph seine höchsten und tiefsten Werte hat?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2411b2e9-75d7-5e8f-8eb4-f37c4ac555c2",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.5,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 86,
+   "conversation": 17,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Steigungsgraph aus dem Verlauf des Kosinus**\n- Von π bis 2π steigt der Kosinus vom Tiefpunkt (−1) zum Hochpunkt (1). Die Tangenten zeigen nach rechts oben, also liegt der Steigungsgraph **über** der Achse.\n- Von 2π bis 3π fällt er wieder zum Tiefpunkt. Die Tangenten zeigen nach rechts unten, also liegt der Steigungsgraph **unter** der Achse.\n- **Null** ist er bei π, 2π und 3π, weil die Tangenten an den Tief- und Hochpunkten waagerecht sind.\n- **Am höchsten** ist er bei 3π/2, wo der Kosinus steigend durch die Achse geht und am steilsten ist (Steigung etwa 1).\n- **Am tiefsten** ist er bei 5π/2, wo er fallend am steilsten ist (Steigung etwa −1).\n\n**2. Prüfung der Behauptung**\nMein Steigungsgraph geht durch (π | 0), (3π/2 | 1), (2π | 0), (5π/2 | −1) und (3π | 0). Es ist aber sin(3π/2) = −1 und sin(5π/2) = 1, also genau umgekehrt. sin x ist der an der x-Achse gespiegelte Graph. Passend ist **−sin x**, denn −sin(3π/2) = 1 und −sin(5π/2) = −1.\n\nAm deutlichsten sieht man den Fehler bei 3π/2: Der Kosinus steigt dort am stärksten, aber sin x würde die Steigung −1 behaupten, also steiles Fallen. An den Nullstellen merkt man den Fehler nicht, weil sin x und −sin x dort beide 0 sind.\n\n**3. Am Kosinusgraphen an diesen Stellen**\nBei 3π/2 und 5π/2 schneidet er die x-Achse und ist am steilsten. Dort sind Wendepunkte: Bei 3π/2 wechselt er von einer Linkskurve in eine Rechtskurve (die Steigung nimmt erst zu, dann ab), bei 5π/2 von einer Rechtskurve in eine Linkskurve.",
+   "coach": [
+    "**Auch dieses Lernziel beherrschst du nach meiner Einschätzung, und es ist gespeichert.**\n\n- **Beide Funktionen:** Du hast am Sinus- und am Kosinusgraphen die Ableitung aus Steigen, Fallen und Steilheit entwickelt.\n- **Minuszeichen:** Du hast die Behauptung „sin x“ an 3π/2 widerlegt: Der Kosinus steigt dort am stärksten, sin x würde aber steiles Fallen angeben. Gut war auch dein Hinweis, dass die Nullstellen den Fehler nicht verraten.\n- **Zusammenhänge:** Waagerechte Tangenten ergeben Nullstellen der Ableitung, und an den Wendepunkten liegen ihre Höchst- und Tiefstwerte, mit dem richtigen Krümmungswechsel.\n\nAls Nächstes käme **„Ableitungen von Sinus- und Kosinusfunktionen in einfachen Fällen nutzen“**. Dabei setzt du die Regeln in einfachen Termen ein und deutest die Ergebnisse am Graphen.\n\nWollen wir damit weitermachen, oder möchtest du noch bei Fragen zum grafischen Differenzieren bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "2411b2e9-75d7-5e8f-8eb4-f37c4ac555c2",
+      "expectedStateVersion": 41,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "2411b2e9-75d7-5e8f-8eb4-f37c4ac555c2",
+      "savedMastery": 1,
+      "stateVersion": 42,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f9fdb733-5838-4983-888a-05624eabbe17",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f9fdb733-5838-4983-888a-05624eabbe17",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.3,
+    "learner": 7.3
+   }
+  },
+  {
+   "index": 87,
+   "conversation": 17,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Schluss. Deine beiden heutigen Lernziele sind gespeichert.\n\nWenn du weitermachen möchtest, wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“, falls deine Sitzung dann abgelaufen ist (sie gilt 24 Stunden). Schöne Weihnachtstage!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f9fdb733-5838-4983-888a-05624eabbe17",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.8
+   }
+  },
+  {
+   "index": 88,
+   "conversation": 18,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Ableitungen von Sinus- und Kosinusfunktionen in einfachen Fällen nutzen\n\nDie Leitfrage dabei ist: **Wie schnell steigt oder fällt eine Sinus- oder Kosinuskurve an einer bestimmten Stelle?** Die Ableitung beantwortet genau das.\n\n**Gleiche Höhe, gleiche Richtung?**\n\nVergleiche die Tangenten an $y=\\sin x$ bei $x=\\pi/4$ und $x=3\\pi/4$ (Bogenmaß). Beide Punkte liegen auf der Höhe $\\sqrt2/2$.\n\n1. Bestimme die Steigungen beider Tangenten, indem du die Winkel in die Ableitung einsetzt.\n2. Beschreibe, was passiert, wenn du von jedem der beiden Punkte ein kleines Stück nach rechts gehst. Vergleiche dabei Richtung und Steilheit des Graphen.\n\nSchreib mir einfach deinen Ansatz, auch wenn du noch unsicher bist. Wenn das Thema neu für dich ist, erkläre ich es dir gern zuerst an einem Beispiel. Und falls du an einer Aufgabe zu diesem Ziel schon gearbeitet hast: Was hast du dabei bereits gelöst?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 42,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f9fdb733-5838-4983-888a-05624eabbe17",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "3401d95d-2191-5929-ac78-4de51d71a6be"
+       ],
+       "offered": 15
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "f9fdb733-5838-4983-888a-05624eabbe17",
+      "expectedStateVersion": 42,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f9fdb733-5838-4983-888a-05624eabbe17",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.1
+   }
+  },
+  {
+   "index": 89,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Mein Ansatz: Die Ableitung von $\\sin x$ ist $\\cos x$, also setze ich beide Stellen dort ein.\n\n**1. Steigungen**\n- Bei $x=\\pi/4$: $m_1=\\cos(\\pi/4)=\\sqrt2/2\\approx 0{,}71$\n- Bei $x=3\\pi/4$: $m_2=\\cos(3\\pi/4)=-\\sqrt2/2\\approx -0{,}71$\n\n**2. Ein kleines Stück nach rechts**\n- Von $x=\\pi/4$ aus steigt der Graph, weil die Steigung positiv ist.\n- Von $x=3\\pi/4$ aus fällt er, weil die Steigung negativ ist.\n- Beide sind gleich steil, denn die Beträge der Steigungen sind gleich. Nur die Richtung ist verschieden.\n\nKurze Probe: Die beiden Stellen liegen symmetrisch zu $x=\\pi/2$, wo die Sinuskurve ihren Hochpunkt hat. Links davon geht es hoch und rechts davon gleich steil runter, das passt also.",
+   "coach": [
+    "Das ist alles richtig. Du hast die Ableitung eingesetzt und am Vorzeichen die Richtung und am Betrag die Steilheit abgelesen. Auch deine Symmetrieprobe am Hochpunkt $x=\\pi/2$ ist eine gute Kontrolle.\n\nDie Zahl sagt übrigens noch etwas mehr: Gehst du um einen kleinen Schritt $h$ nach rechts, ändert sich die Höhe ungefähr um $+0{,}71\\cdot h$ beziehungsweise $-0{,}71\\cdot h$.\n\n**Jetzt ist der Kosinus dran**\n\nBetrachte $g(x)=2\\cos x$ für $0\\le x\\le 2\\pi$ (Bogenmaß).\n\n1. Gib $g'(x)$ an.\n2. Bestimme bei $x=\\pi/6$ die Höhe des Punktes und die Steigung der Tangente. Was bedeutet das für den Graphen an dieser Stelle?\n3. An welcher Stelle im Intervall fällt der Graph am steilsten? Begründe mit der Ableitung."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f9fdb733-5838-4983-888a-05624eabbe17",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.2,
+    "learner": 3.8
+   }
+  },
+  {
+   "index": 90,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Ableitung**\nDie Ableitung von $\\cos x$ ist $-\\sin x$, und der Faktor 2 bleibt stehen:\n$g'(x)=-2\\sin x$\n\n**2. Stelle $x=\\pi/6$**\n- Höhe: $g(\\pi/6)=2\\cos(\\pi/6)=2\\cdot\\frac{\\sqrt3}{2}=\\sqrt3\\approx 1{,}73$\n- Steigung: $g'(\\pi/6)=-2\\sin(\\pi/6)=-2\\cdot\\frac12=-1$\n\nDer Punkt liegt also oberhalb der x-Achse und der Graph fällt dort. Bei einem kleinen Schritt $h$ nach rechts sinkt die Höhe ungefähr um $h$. Die Tangente läuft unter 45° nach unten (bei gleicher Skalierung der Achsen).\n\n**3. Steilstes Fallen**\nAm steilsten fällt der Graph dort, wo $g'(x)=-2\\sin x$ am kleinsten (am stärksten negativ) ist. Dafür muss $\\sin x$ möglichst groß sein, also $\\sin x=1$. Im Intervall $[0,2\\pi]$ ist das nur bei $x=\\pi/2$ so.\n\nDort ist $g'(\\pi/2)=-2$ und $g(\\pi/2)=0$, der Graph geht also gerade durch die x-Achse.\n\nProbe: Bei $x=3\\pi/2$ ist $g'=+2$. Das ist genauso steil, aber steigend, deshalb zählt diese Stelle nicht.",
+   "coach": [
+    "Alles richtig, auch die Begründung zum steilsten Fallen. Du hast den Faktor 2 mitgenommen, Höhe und Steigung sauber getrennt und erkannt, dass nur $x=\\pi/2$ zählt, weil bei $3\\pi/2$ der Graph steigt.\n\n**Das Lernziel „Ableitungen von Sinus- und Kosinusfunktionen in einfachen Fällen nutzen“ ist damit aus meiner Sicht erreicht und gespeichert.** ✅\n\nAls Nächstes sind **2 Lernkarten** aus dieser Einheit fällig. Danach geht es mit „Ableitungen von Sinus- und Kosinusfunktionen anwenden“ weiter.\n\nWollen wir mit den Karten weitermachen, oder hast du noch Fragen zum bisherigen Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "f9fdb733-5838-4983-888a-05624eabbe17",
+      "expectedStateVersion": 42,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "f9fdb733-5838-4983-888a-05624eabbe17",
+      "savedMastery": 1,
+      "stateVersion": 43,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3401d95d-2191-5929-ac78-4de51d71a6be",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3401d95d-2191-5929-ac78-4de51d71a6be",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.2,
+    "learner": 4.9
+   }
+  },
+  {
+   "index": 91,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "In dieser Einheit sind **2 Lernkarten** fällig. Übe sie in der Kartenansicht und schreib mir danach „weiter“, dann machen wir mit dem nächsten Lernziel weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "ca708087-71f8-5fae-91c5-b80721a4208f",
+      "practiceScopeId": "math-e2",
+      "expectedStateVersion": 43,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 43,
+      "dueCards": 2
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 2,
+    "storedRatings": 2,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": "3401d95d-2191-5929-ac78-4de51d71a6be",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "3401d95d-2191-5929-ac78-4de51d71a6be",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.8,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 92,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Ableitungen von Sinus- und Kosinusfunktionen anwenden\n\nJetzt geht es um Wellen, die gestreckt und nach oben oder unten verschoben sind. Die spannende Frage dabei: **Was davon verändert die Steigung, und passt dein Ergebnis zum Graphen?**\n\n**Wie steil ist die versetzte Welle?**\n\nDie Höhe in Millimetern ist $H(x)=8\\sin(x)-13$, der Winkel $x$ steht im Bogenmaß.\n\n1. Bestimme die Ableitung $H'(x)$.\n2. Berechne die Steigung bei $x=2\\pi/3$. Du darfst $\\cos(2\\pi/3)=-1/2$ verwenden.\n3. Prüfe Richtung und Steilheit am Verlauf des Graphen: $x=2\\pi/3$ liegt zwischen dem Hochpunkt und der Stelle, an der die Kurve fallend durch ihre Mittellinie geht. Passt dein Wert dazu?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 45,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3401d95d-2191-5929-ac78-4de51d71a6be",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "7c0dee9b-a827-456d-9f88-b196fc4e9a13"
+       ],
+       "offered": 14
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "3401d95d-2191-5929-ac78-4de51d71a6be",
+      "expectedStateVersion": 45,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3401d95d-2191-5929-ac78-4de51d71a6be",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.8,
+    "learner": 1.4
+   }
+  },
+  {
+   "index": 93,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Ableitung**\n$H'(x)=8\\cos(x)$\n\nDie 8 bleibt als Faktor stehen. Die $-13$ fällt weg, weil eine Verschiebung nach oben oder unten die Steigung nicht ändert.\n\n**2. Steigung bei $x=2\\pi/3$**\n$H'(2\\pi/3)=8\\cdot\\left(-\\tfrac12\\right)=-4$\n\nDas sind $-4$ mm pro Bogenmaß-Einheit.\n\n**3. Prüfung am Graphen**\n- Der Hochpunkt liegt bei $x=\\pi/2$ (Höhe $-5$ mm), dort ist die Steigung 0.\n- Fallend durch die Mittellinie $y=-13$ geht die Kurve bei $x=\\pi$, dort ist die Steigung $-8$, also am steilsten.\n- $x=2\\pi/3$ liegt dazwischen, näher am Hochpunkt. Der Graph fällt dort schon, aber noch nicht maximal steil.\n\nDer Wert $-4$ passt also: Er ist negativ und vom Betrag her halb so groß wie die größte Steilheit 8.",
+   "coach": [
+    "Alles richtig. Besonders gut ist die Prüfung: Du hast Vorzeichen und Größe der Steigung mit den beiden markanten Punkten verglichen.\n\n**Jetzt eine Kosinuswelle mit negativem Faktor**\n\n$$K(x)=-6\\cos(x)+4,\\qquad 0\\le x\\le 2\\pi$$\n\n1. Bestimme $K'(x)$.\n2. Berechne die Steigung bei $x=5\\pi/6$.\n3. Prüfe dein Ergebnis am Graphen. Finde dazu selbst die markanten Punkte links und rechts von $5\\pi/6$ und vergleiche Richtung und Steilheit."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3401d95d-2191-5929-ac78-4de51d71a6be",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.3,
+    "learner": 4.8
+   }
+  },
+  {
+   "index": 94,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Ableitung**\nDie Ableitung von $\\cos x$ ist $-\\sin x$, und mit dem Faktor $-6$ wird daraus\n$K'(x)=-6\\cdot(-\\sin x)=6\\sin x$\n\nDie $+4$ fällt weg, weil sie nur verschiebt.\n\n**2. Steigung bei $x=5\\pi/6$**\n$K'(5\\pi/6)=6\\cdot\\sin(5\\pi/6)=6\\cdot\\frac12=3$\n\n**3. Prüfung am Graphen**\nWegen des negativen Faktors ist die Kosinuskurve an der Mittellinie $y=4$ gespiegelt. Sie startet also unten.\n- Links von $5\\pi/6$: Bei $x=\\pi/2$ geht sie steigend durch die Mittellinie ($K=4$). Dort ist $K'=6$, also am steilsten.\n- Rechts davon: Bei $x=\\pi$ liegt der Hochpunkt ($K=-6\\cdot(-1)+4=10$). Dort ist $K'=0$.\n- Dazwischen bei $x=5\\pi/6$ ist $K=3\\sqrt3+4\\approx 9{,}2$, also schon kurz unter dem Hochpunkt.\n\nDie Kurve steigt dort noch, aber flacher als an der Mittellinie. Die Steigung $+3$ passt: Sie ist positiv und halb so groß wie die größte Steilheit 6.",
+   "coach": [
+    "Alles richtig, auch mit dem negativen Faktor. Du hast die Spiegelung erkannt, beide markanten Punkte selbst gefunden und die Steigung $+3$ sauber eingeordnet.\n\n**Zum Schluss einmal rückwärts**\n\nVon einer Welle $f(x)=a\\sin(x)+d$ (Bogenmaß) kennst du nur zwei Dinge:\n\n- Die Tangente hat bei $x=\\pi/3$ die Steigung $3$.\n- Bei $x=\\pi/6$ hat der Graph die Höhe $1$.\n\nBestimme $a$ und $d$ und erkläre kurz, warum du für $d$ die Steigung allein nicht nutzen kannst."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3401d95d-2191-5929-ac78-4de51d71a6be",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.1,
+    "learner": 4.9
+   }
+  },
+  {
+   "index": 95,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Bestimmung von a**\nDie Ableitung ist $f'(x)=a\\cos(x)$, das $d$ fällt weg.\nAus $f'(\\pi/3)=3$ folgt $a\\cdot\\cos(\\pi/3)=a\\cdot\\frac12=3$, also $a=6$.\n\n**Bestimmung von d**\nJetzt nutze ich die Höhe, also die Funktion selbst und nicht die Ableitung:\n$f(\\pi/6)=6\\sin(\\pi/6)+d=6\\cdot\\frac12+d=3+d=1$, also $d=-2$.\n\nDamit ist $f(x)=6\\sin(x)-2$.\n\n**Warum die Steigung für d nicht reicht**\n$d$ verschiebt die Kurve nur nach oben oder unten. Dabei bleiben alle Tangentensteigungen gleich, und in $f'(x)$ kommt $d$ gar nicht mehr vor. Jedes $d$ würde zur Steigung 3 passen, deshalb braucht man einen Punkt des Graphen.\n\n**Probe:** $f'(\\pi/3)=6\\cdot\\frac12=3$ ✓ und $f(\\pi/6)=3-2=1$ ✓",
+   "coach": [
+    "Alles richtig. Du hast $a=6$ aus der Steigung und $d=-2$ aus der Höhe bestimmt und klar begründet, warum die Steigung nichts über $d$ verrät. Deine Probe bestätigt beides.\n\n**Das Lernziel „Ableitungen von Sinus- und Kosinusfunktionen anwenden“ ist damit aus meiner Sicht erreicht und gespeichert.** ✅\n\nAls Nächstes steht die Prüfungsaufgabe **„Die Richtung am Fächerblatt“** an (12 Punkte). Sie läuft wie eine schriftliche Arbeit: Du bearbeitest alle Teile allein und gibst einmal ab, die Rückmeldung bekommst du danach.\n\nWollen wir damit weitermachen, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "3401d95d-2191-5929-ac78-4de51d71a6be",
+      "expectedStateVersion": 45,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "3401d95d-2191-5929-ac78-4de51d71a6be",
+      "savedMastery": 1,
+      "stateVersion": 46,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8f62c193-8de2-5885-9a71-13f7ce638c39",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8f62c193-8de2-5885-9a71-13f7ce638c39",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.6,
+    "learner": 4.1
+   }
+  },
+  {
+   "index": 96,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Die Richtung am Fächerblatt\n\n**Prüfungsaufgabe, maximal 12 Punkte.** Bearbeite alle Teile allein und gib sie zusammen in einer Nachricht ab.\n\n---\n\nEin Fächerblatt dreht sich in der Zeichenebene um seinen Fußpunkt. Der Winkel $x$ wächst von der Richtung nach rechts gegen den Uhrzeigersinn. In den Kurvendiagrammen steht $x$ im Bogenmaß auf der waagerechten Achse. Die Koordinaten der Spitze werden nach rechts und nach oben positiv gezählt.\n\n**A.** Für ein Blatt der Länge $1$ sind auf dem Plan nur die Komponenten $(s\\mid t)$ des Pfeils für die momentane Änderung der Spitzenkoordinaten pro Radiant erhalten. Rekonstruiere aus diesem Pfeil die Position der Spitze relativ zum Fußpunkt. Begründe die Zuordnung für jede Lage durch die Bewegung am Kreis. Welchen Faktor bräuchte der Änderungspfeil für eine Angabe pro Grad?\n\n**B.** Ein Ausschnitt des Plans zeigt nur den Verlauf der waagerechten Koordinate der Spitze am Blatt der Länge $1$ von der untersten Spitzenlage bis zur nächsten obersten Spitzenlage. Diese Koordinate beginnt bei null, wächst erst steil, dann flacher bis zum Maximum und fällt danach immer steiler zurück auf null. Beschreibe dazu den fehlenden Steigungsgraphen anhand der drei Lagen unten, rechts und oben und des Verlaufs dazwischen. Woran erkennt man seine Nullstelle im ursprünglichen Diagramm?\n\n**C.** Zum Vergleich wird ein Blatt mit Länge $11\\,\\mathrm{cm}$ betrachtet. Im Winkelbereich $5\\pi/3\\le x\\le 11\\pi/6$ soll dort ein Strich gesetzt werden, wo die Höhe pro Radiant am schnellsten zunimmt. Bestimme seine Lage und begründe, warum keine andere Stelle im Ausschnitt ebenso gut ist. Wie groß ist die Änderungsrate am Strich? Du darfst $\\cos(5\\pi/3)=1/2$ und $\\cos(11\\pi/6)=\\sqrt3/2$ verwenden.\n\n**D.** Ein anderes Blatt hat die Höhenkurve $H(x)=a\\sin(x)+d$ in Millimetern. Bei $x=7\\pi/6$ beträgt die Höhe $17$ Millimeter und die Steigung $-6\\sqrt3$ Millimeter pro Radiant. Bestimme die beiden fehlenden Einstellungen. Eine Zeichnerin will die Kurve danach höher setzen und behauptet, am selben Winkel werde sie dadurch steiler. Prüfe das am Verlauf der versetzten Kurve und gib ihre Richtung an dieser Stelle an. Du darfst $\\sin(7\\pi/6)=-1/2$ und $\\cos(7\\pi/6)=-\\sqrt3/2$ verwenden."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8f62c193-8de2-5885-9a71-13f7ce638c39",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.5,
+    "learner": 2
+   }
+  },
+  {
+   "index": 97,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Position aus dem Änderungspfeil**\n\nDie Spitze liegt bei $(\\cos x\\mid\\sin x)$. Abgeleitet ergibt das den Änderungspfeil\n$(s\\mid t)=(-\\sin x\\mid\\cos x)$.\n\nAlso ist $\\cos x=t$ und $\\sin x=-s$. **Die Spitze liegt bei $(t\\mid -s)$ relativ zum Fußpunkt.**\n\nBegründung am Kreis: Die Spitze läuft gegen den Uhrzeigersinn auf dem Einheitskreis. Ihre Bewegungsrichtung ist tangential, also immer um 90° gegen den Uhrzeigersinn zum Blatt gedreht, und der Pfeil hat die Länge 1. Um das Blatt zu bekommen, dreht man den Pfeil um 90° im Uhrzeigersinn zurück.\n\n| Lage der Spitze | Bewegung | Vorzeichen $(s\\mid t)$ |\n|---|---|---|\n| rechts | nach oben | $(0\\mid 1)$ |\n| rechts oben | nach links oben | $s<0,\\ t>0$ |\n| oben | nach links | $(-1\\mid 0)$ |\n| links oben | nach links unten | $s<0,\\ t<0$ |\n| links | nach unten | $(0\\mid -1)$ |\n| links unten | nach rechts unten | $s>0,\\ t<0$ |\n| unten | nach rechts | $(1\\mid 0)$ |\n| rechts unten | nach rechts oben | $s>0,\\ t>0$ |\n\nJede Kombination kommt nur einmal vor, die Zuordnung ist also eindeutig.\n\n**Pro Grad:** Ein Grad sind $\\frac{\\pi}{180}$ Radiant, also braucht man den Faktor $\\frac{\\pi}{180}$.\n\n**B. Steigungsgraph**\n\nDie waagerechte Koordinate ist $\\cos x$, hier von unten ($x=-\\pi/2$) über rechts ($x=0$) bis oben ($x=\\pi/2$). Die Ableitung ist $-\\sin x$.\n\n- Unten: Steigung $+1$\n- Rechts: Steigung $0$\n- Oben: Steigung $-1$\n\nDer Steigungsgraph fällt durchgehend von $1$ auf $-1$. Er beginnt fast waagerecht, fällt in der Mitte bei $x=0$ am steilsten und läuft am Ende wieder waagerecht aus. Vor $x=0$ ist er positiv, danach negativ.\n\nSeine Nullstelle erkennt man im ursprünglichen Diagramm am Maximum: Dort ist die Tangente waagerecht, und die Kurve wechselt vom Steigen zum Fallen (Spitze ganz rechts).\n\n**C. Strich beim schnellsten Höhenzuwachs**\n\n$H(x)=11\\sin x$, also $H'(x)=11\\cos x$.\n\nDer Bereich von $5\\pi/3$ bis $11\\pi/6$ entspricht 300° bis 330°. Dort wächst der Kosinus streng, von $\\frac12$ auf $\\frac{\\sqrt3}{2}$. Deshalb ist $H'$ nur am **rechten Rand $x=11\\pi/6$** am größten. Jede andere Stelle im Ausschnitt hat einen kleineren Kosinuswert.\n\nÄnderungsrate dort: $H'(11\\pi/6)=\\frac{11\\sqrt3}{2}\\approx 9{,}53$ cm pro Radiant.\n\n**D. Höhenkurve**\n\n$H'(x)=a\\cos x$\n\n$a\\cdot\\left(-\\frac{\\sqrt3}{2}\\right)=-6\\sqrt3$, also $a=12$.\n\n$H(7\\pi/6)=12\\cdot\\left(-\\frac12\\right)+d=17$, also $d=23$.\n\nDamit ist $H(x)=12\\sin x+23$ (in mm).\n\n**Behauptung der Zeichnerin:** Sie ist falsch. Höher setzen heißt $H(x)+c$ mit $c>0$. Jeder Punkt wandert um gleich viel nach oben, die Form der Kurve bleibt gleich. Die Ableitung ist weiterhin $12\\cos x$, weil $c$ beim Ableiten wegfällt.\n\nAn der Stelle $7\\pi/6$ bleibt die Steigung $-6\\sqrt3\\approx -10{,}39$ mm pro Radiant, **die Kurve fällt** also. Das passt zum Verlauf: $7\\pi/6$ liegt kurz nach dem fallenden Durchgang durch die Mittellinie bei $\\pi$ (Steigung $-12$) und vor dem Tiefpunkt bei $3\\pi/2$ (Steigung $0$).\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# Prüfung bestanden: 12 von 12 Punkten 🎉\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** | 3 / 3 | Du hast die Position $(t\\mid -s)$ aus dem Pfeil zurückgewonnen und mit Tangentenrichtung, 90°-Drehung und Länge 1 begründet. Der Faktor $\\pi/180$ stimmt. |\n| **B** | 3 / 3 | Vorzeichen und Verlauf des Steigungsgraphen von $1$ über $0$ auf $-1$ sind richtig. Die Nullstelle hast du dem Maximum mit waagerechter Tangente zugeordnet. |\n| **C** | 3 / 3 | Der Strich gehört an den rechten Rand bei $11\\pi/6$. Mit dem streng wachsenden Kosinus hast du auch alle Stellen im Inneren ausgeschlossen. Die Rate $11\\sqrt3/2$ cm pro Radiant stimmt. |\n| **D** | 3 / 3 | $a=12$ und $d=23$ sind richtig. Die Behauptung hast du mit unveränderter Steigung widerlegt und „fällt“ als Richtung angegeben. |\n\n**Zum Vergleich mit der Musterlösung**\n- Die Lösungswege stimmen überein.\n- In A lässt sich die Pfeillänge 1 noch genauer begründen: Bei kleinen Winkelschritten nähert sich das Verhältnis von Sehne zu Bogen der 1, und am Einheitskreis ist der Bogen so lang wie der Winkelschritt.\n- In C würde die volle Steigung $11$ erst bei $2\\pi$ erreicht, also außerhalb des Ausschnitts.\n\n**Die Prüfung „Die Richtung am Fächerblatt“ ist damit aus meiner Sicht bestanden und gespeichert.** ✅\n\nAls Nächstes folgt das Lernziel „Sekanten-, Tangenten- und Normalensteigungen bestimmen“. Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "8f62c193-8de2-5885-9a71-13f7ce638c39",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "8f62c193-8de2-5885-9a71-13f7ce638c39",
+      "earnedPoints": 12,
+      "expectedStateVersion": 46,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "8f62c193-8de2-5885-9a71-13f7ce638c39",
+      "savedMastery": 1,
+      "stateVersion": 47,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7c0dee9b-a827-456d-9f88-b196fc4e9a13",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7c0dee9b-a827-456d-9f88-b196fc4e9a13",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.1,
+    "learner": 15.6
+   }
+  }
+ ]
+}

@@ -1,0 +1,931 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+ "unitId": "96362a0d-d357-5727-9b3b-15a76c3aa8b1",
+ "label": "conservation-of-momentum-in-recoil",
+ "title": "Impulserhaltung beim Rückstoß",
+ "taskId": "86d29cbb-4f4c-5b98-99dc-9e901052d82c",
+ "contentSha256": "sha256:43be854e8911dc76d6f23da57dbf47a6328a04d9915625c02804f41b7560d0d8",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "8788f2130d0142121242e2abd9b52ceb67214014",
+  "backendBuild": "8788f2130d0142121242e2abd9b52ceb67214014",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:8e3f0c87a453c7b1bae9c4637a0dc884def71c349e9f7911b51839547282926d"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:d37faeca48f5790e1a245dc01e79f40d74f77aed4028b397187362d706378068",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  },
+  {
+   "fromConversation": 29,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:1ef80958046cdd2a2dcf7458f1a54b5b6a1be7c03ca44ade261f459a37431818",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "e2",
+  "focus": "E2 · Einführungsphase",
+  "blocks": 14,
+  "sequence": [
+   "reaction-distance-and-braking-distance",
+   "work-and-kinetic-energy",
+   "energy-balance-on-a-roller-coaster",
+   "terminal-velocity-in-a-fall",
+   "momentum-and-impulse-during-braking",
+   "conservation-of-momentum-in-recoil",
+   "elastic-and-inelastic-collisions",
+   "gravitational-force-and-field-strength",
+   "gravity-in-a-circular-orbit",
+   "simulating-motion-with-friction",
+   "temperature-and-internal-energy-of-a-gas",
+   "irreversible-processes-and-the-loss-of-useful-energy",
+   "the-carbon-footprint-of-a-heating-system",
+   "work-heat-and-internal-energy"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 204,
+  "conversations": 28,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/physik-e2/manual/walk-manual-transcript-204.json",
+   "finalSha256": "sha256:c8da2980304045aa0fcee3fca17c6ce5164901c40dcfb581c6ad607358424c79",
+   "sha256": "sha256:b1a9876b43f73f82d7aa764345fe6282dc01f71a82e14f9eb1655b1d26aa11cf",
+   "bytes": 633648,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 115,
+  "restoredOpenings": [
+   "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 87,
+   "firstGoalId": "839ecc8f-3a60-418b-bc92-64bfeef33824",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 86
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "839ecc8f-3a60-418b-bc92-64bfeef33824",
+     "completed": true,
+     "turn": 92,
+     "conversation": 12,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 89,
+   "conversation": 11,
+   "stoppedAtGoalId": "839ecc8f-3a60-418b-bc92-64bfeef33824",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 12,
+   "turn": 90,
+   "newLearningSession": true,
+   "resumedAtGoalId": "839ecc8f-3a60-418b-bc92-64bfeef33824",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "86d29cbb-4f4c-5b98-99dc-9e901052d82c",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:f4766620ae850a98328fec088823e4fab4a70b7b25cf59c53278f353d7cb34d6",
+    "rubricRevision": "sha256:fb6778d0fc952d27bf0b32830355a9824cb80155a5a6d644eb32ea73a3d28cbe",
+    "fingerprint": "sha256:81dd28ee979b03269595fe306327127249f54f7a7a60f360597c8de272c9f5fc",
+    "passedAt": "2026-12-25T16:09:23.691578Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 94,
+   "taskCoverage": 0.983,
+   "handedInTurn": 95,
+   "evaluatedInTurn": 95,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 95,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 95,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:f4766620ae850a98328fec088823e4fab4a70b7b25cf59c53278f353d7cb34d6",
+    "rubricRevision": "sha256:fb6778d0fc952d27bf0b32830355a9824cb80155a5a6d644eb32ea73a3d28cbe",
+    "fingerprint": "sha256:81dd28ee979b03269595fe306327127249f54f7a7a60f360597c8de272c9f5fc",
+    "passedAt": "2026-12-25T16:09:23.691578Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "0da13365-02c2-44f1-8a81-d524ca0ac3ae",
+   "toTitle": "Inelastische Stöße",
+   "to": {
+    "block": "elastic-and-inelastic-collisions",
+    "unitId": "07139786-446c-5f8f-a848-cf274613eb77"
+   },
+   "turn": 96,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 86,
+   "goalId": "839ecc8f-3a60-418b-bc92-64bfeef33824",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 94,
+   "goalId": "86d29cbb-4f4c-5b98-99dc-9e901052d82c",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 10,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 96,
+   "goalId": "0da13365-02c2-44f1-8a81-d524ca0ac3ae",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 9,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 11,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T16:07:44.090Z",
+   "endedAt": "2026-12-25T16:08:07.228Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 12,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T16:08:07.997Z",
+   "endedAt": "2026-12-25T16:09:40.450Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "839ecc8f-3a60-418b-bc92-64bfeef33824": "Impulserhaltung",
+  "86d29cbb-4f4c-5b98-99dc-9e901052d82c": "Was geschah beim Trennen der Module?",
+  "0da13365-02c2-44f1-8a81-d524ca0ac3ae": "Inelastische Stöße",
+  "92d8f398-0c9f-523c-88d7-44165b6b4768": "Massenanziehung qualitativ beschreiben",
+  "9f2f5ab8-0ae4-5792-b831-82a05af5895c": "Lernkarten - E-Phase",
+  "d168ae5d-f36f-4ad4-b070-d5931f8d70d1": "Elastische Stöße"
+ },
+ "cost": {
+  "coachUsd": 0.576,
+  "learnerUsd": 0.0636,
+  "totalUsd": 0.6396
+ },
+ "startedAt": "2026-12-25T16:07:44.090Z",
+ "finishedAt": "2026-12-25T16:09:40.450Z",
+ "transcript": [
+  {
+   "index": 86,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Impulserhaltung**\n\nBisher hast du einen Körper betrachtet, auf den eine Kraft von außen wirkt. Jetzt kommen zwei Körper dazu, die sich **gegenseitig** abstoßen.\n\nProbier es zuerst mit deiner eigenen Idee:\n\n> Ein Wagen steht reibungsfrei auf ebener Strecke. Auf ihm ist eine gespannte Feder, die eine Kugel nach vorn ausstößt.\n>\n> **Was passiert mit dem Wagen, und warum? Überlege, was du über die Kräfte zwischen Feder bzw. Wagen und Kugel sagen kannst und was daraus für den Gesamtimpuls folgt.**\n\nEine Vermutung mit kurzer Begründung reicht. Oder sag „Erklär es mir“, dann erkläre ich es zuerst."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "839ecc8f-3a60-418b-bc92-64bfeef33824",
+      "expectedStateVersion": 62,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 63
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 63,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "839ecc8f-3a60-418b-bc92-64bfeef33824",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "92d8f398-0c9f-523c-88d7-44165b6b4768"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "839ecc8f-3a60-418b-bc92-64bfeef33824",
+      "expectedStateVersion": 63,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "839ecc8f-3a60-418b-bc92-64bfeef33824",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.9,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 87,
+   "conversation": 11,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Impulserhaltung\n\nEs geht darum, warum beim Rückstoß etwas nach hinten losgeht und wann der Gesamtimpuls gleich bleibt. Newtons 3. Axiom und den Gesamtimpuls auf einer Geraden hast du dafür schon nachgewiesen.\n\nStell dir vor: Ein Wagen steht auf dem Boden, die Reibung vernachlässigen wir. Auf ihm sitzt eine gespannte Feder, die eine Kugel waagerecht nach vorn ausstößt.\n\n**Was passiert dabei mit dem Wagen, und warum?** Sag einfach, was du vermutest, gern auch unfertig.\n\nWenn dir das Thema noch neu ist, erkläre ich es dir zuerst an diesem Beispiel. Und falls du schon daran gearbeitet hast, schreib mir kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 63,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "839ecc8f-3a60-418b-bc92-64bfeef33824",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "92d8f398-0c9f-523c-88d7-44165b6b4768"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "839ecc8f-3a60-418b-bc92-64bfeef33824",
+      "expectedStateVersion": 63,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "839ecc8f-3a60-418b-bc92-64bfeef33824",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.1
+   }
+  },
+  {
+   "index": 88,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, der Wagen rollt nach hinten, weil die Feder nicht nur die Kugel nach vorn drückt, sondern nach dem 3. Newtonschen Axiom auch den Wagen mit gleich großer Kraft nach hinten. Weil vorher alles ruht, müsste der Gesamtimpuls null bleiben, also bekommt der Wagen so viel Impuls nach hinten wie die Kugel nach vorn.",
+   "coach": [
+    "Deine Vermutung stimmt. Du hast das Kräftepaar richtig genutzt: Feder und Kugel drücken gleich stark in entgegengesetzte Richtungen. Vom Gesamtimpuls null aus folgt dann, dass Wagen und Kugel entgegengesetzt gleich große Impulse bekommen.\n\nOffen ist noch, **unter welcher Bedingung** der Gesamtimpuls überhaupt gleich bleiben muss. Dass vorher alles ruht, legt nur seinen Anfangswert fest. Probier das an einem neuen Fall:\n\nWagen samt Feder (3 kg) und Kugel (1 kg) rollen **gemeinsam** mit 2 m/s nach rechts. Rechts zählt positiv, die Reibung vernachlässigen wir. Dann stößt die Feder die Kugel nach rechts aus, die danach vom Boden aus gesehen 8 m/s hat.\n\n1. Was macht der Wagen danach? Begründe, auch, warum du hier den Gesamtimpuls vorher und nachher gleichsetzen darfst.\n2. Nun hält jemand während des Ausstoßes den Wagen fest. Darfst du für Wagen und Kugel immer noch so rechnen? Warum?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "839ecc8f-3a60-418b-bc92-64bfeef33824",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 89,
+   "conversation": 11,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir hören hier auf. Zum Weitermachen wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“, falls diese Sitzung dann abgelaufen ist (sie gilt 24 Stunden).\n\nBis bald und schöne Feiertage!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "839ecc8f-3a60-418b-bc92-64bfeef33824",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.8
+   }
+  },
+  {
+   "index": 90,
+   "conversation": 12,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Impulserhaltung\n\nDabei geht es um den Rückstoß: Warum rollt ein Wagen zurück, wenn er eine Kugel nach vorn ausstößt?\n\nStell dir vor, ein Wagen mit einer gespannten Feder und einer Kugel steht ruhig auf glattem Boden, die Reibung vernachlässigen wir. Dann löst sich die Feder und schießt die Kugel nach vorn.\n\n**Was passiert mit dem Wagen, und wie würdest du das begründen?**\n\nEine erste Vermutung in eigenen Worten reicht. Wenn dir das Thema noch neu ist, sag einfach „Erklär es mir“, dann gehen wir es zuerst gemeinsam durch."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 63,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "839ecc8f-3a60-418b-bc92-64bfeef33824",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "92d8f398-0c9f-523c-88d7-44165b6b4768"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "839ecc8f-3a60-418b-bc92-64bfeef33824",
+      "expectedStateVersion": 63,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "839ecc8f-3a60-418b-bc92-64bfeef33824",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.7
+   }
+  },
+  {
+   "index": 91,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, der Wagen rollt nach hinten, weil die Feder die Kugel nach vorn drückt und dabei genauso stark nach hinten auf den Wagen drückt. Vorher war der Gesamtimpuls null, also muss er auch danach null sein, und der Wagen bekommt den gleich großen Impuls in die Gegenrichtung.",
+   "coach": [
+    "Deine Vermutung stimmt. Du hast das Kräftepaar erkannt und daraus zusammen mit dem Gesamtimpuls null richtig auf den Rückstoß nach hinten geschlossen.\n\nJetzt kannst du das auf eine neue Situation übertragen:\n\n**Abstoß auf dem Eis**\n\nEine Läuferin und ein doppelt so schwerer Läufer stehen ruhig auf glattem Eis. Sie stoßen sich voneinander ab. Die Läuferin gleitet nach rechts, und diese Richtung zählt positiv.\n\n1. Erkläre, in welche Richtung der Läufer gleitet und wie groß sein Tempo im Vergleich zu ihrem ist. Begründe auch, warum du hier den Gesamtimpuls vorher und nachher gleichsetzen darfst und welche Körper du dabei zusammen betrachtest.\n2. Wäre dieselbe Vorhersage auch begründet, wenn er sich beim Abstoß zusätzlich an der Bande abdrückt? Warum oder warum nicht?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "839ecc8f-3a60-418b-bc92-64bfeef33824",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 92,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1.** Ich betrachte Läuferin und Läufer zusammen als ein System. Die Kräfte, mit denen sie sich abstoßen, wirken dann nur innerhalb des Systems. Sie sind gleich groß, entgegengesetzt und wirken gleich lang, ändern also den Gesamtimpuls nicht. Von außen wirken nur Gewichtskraft und die Kraft vom Eis nach oben, die sich aufheben, und die Reibung vernachlässige ich bei glattem Eis. Deshalb darf ich den Gesamtimpuls vorher und nachher gleichsetzen.\n\nVorher stehen beide, also ist p = 0. Nachher gilt:\n0 = m · v₁ + 2m · v₂\nv₂ = −v₁ / 2\n\nDer Läufer gleitet also nach links (Minuszeichen) und halb so schnell wie sie.\nProbe: m · v₁ + 2m · (−v₁/2) = 0, passt.\n\n**2.** Nein, so ist die Vorhersage nicht mehr begründet. Die Bande gehört nicht zu meinem System und übt beim Abdrücken eine äußere waagerechte Kraft auf den Läufer aus. Dadurch bleibt der Gesamtimpuls der beiden nicht unbedingt null, und v₂ = −v₁/2 muss nicht mehr stimmen. Wie es dann genau ausgeht, hängt davon ab, in welche Richtung und wie stark die Bande auf ihn drückt. Man könnte die Bande (mit der Halle und der Erde) ins System nehmen, dann wäre der Impuls wieder erhalten, aber man müsste auch deren Impuls mitzählen.",
+   "coach": [
+    "Das war sehr gut gelöst, **„Impulserhaltung“ ist damit gemeistert und gespeichert.**\n\n- **System und Bedingung:** Du hast die inneren Kräfte von den äußeren getrennt und begründet, warum du p vorher und p nachher gleichsetzen darfst.\n- **Rechnung:** v₂ = −v₁/2 stimmt. Bei gleichem Impulsbetrag hat der doppelt so schwere Läufer das halbe Tempo und gleitet nach links.\n- **Bande:** Du hast richtig erkannt, dass sie eine äußere Kraft ausübt und die Vorhersage dann nicht mehr begründet ist. Auch dein Hinweis, dass man das System stattdessen um Halle und Erde erweitern könnte, trifft zu.\n\nAls Nächstes ist **1 Lernkarte** aus dieser Einheit fällig. Danach käme die Prüfungsaufgabe **„Was geschah beim Trennen der Module?“**.\n\n**Möchtest du mit der Karte weitermachen, oder hast du vorher noch eine Frage zum Impuls?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "839ecc8f-3a60-418b-bc92-64bfeef33824",
+      "expectedStateVersion": 63,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "839ecc8f-3a60-418b-bc92-64bfeef33824",
+      "savedMastery": 1,
+      "stateVersion": 64,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "86d29cbb-4f4c-5b98-99dc-9e901052d82c"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.7,
+    "learner": 6.3
+   }
+  },
+  {
+   "index": 93,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Lernkartenübung ist gestartet, **1 Karte** ist fällig. Beantworte und bewerte sie direkt im Kartenfenster.\n\nWenn du fertig bist, schreib einfach „weiter“, dann geht es mit dem nächsten Schritt weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "9f2f5ab8-0ae4-5792-b831-82a05af5895c",
+      "practiceScopeId": "physics-e2",
+      "expectedStateVersion": 64,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 64,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.2,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 94,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Was geschah beim Trennen der Module?\n\nDas ist eine **Prüfungsaufgabe** mit maximal **12 Punkten**. Bearbeite alle Teile selbstständig und gib sie **gemeinsam in einer Antwort** in Textform ab. Hinweise oder eine Rückmeldung gibt es erst nach der Abgabe.\n\n---\n\nZwei Module erproben in einer langen Vakuumkammer die Trennung durch eine Feder. Die Feder gehört zum schweren Modul. Alle Geschwindigkeiten beziehen sich auf das ruhende Labor. **Osten ist positiv.** Das schwere Modul hat \\(36\\,\\mathrm{kg}\\) Masse, das leichte \\(12\\,\\mathrm{kg}\\). Beide bewegen sich auf derselben Geraden. In den ersten beiden Versuchen wirkt entlang der Bahn nur die Federwechselwirkung zwischen den Modulen. Der äußere Kraftstoß auf das Paar ist null.\n\n**A.** Bis zur Trennung waren die Module verbunden. Danach bewegt sich das schwere mit \\(+0{,}24\\,\\mathrm{m/s}\\) und das leichte mit \\(-0{,}12\\,\\mathrm{m/s}\\). Rekonstruiere ihre gemeinsame Geschwindigkeit vor der Trennung. Woran erkennst du ihre damalige Richtung?\n\n**B.** „Ohne Luft hätte das leichte Modul seine Richtung gar nicht umkehren können.“ Erkläre die Umkehr anhand der Wechselwirkung während der Trennung. Was ändert sich am Impuls des Partners, und warum?\n\n**C.** Die Feder wird im nächsten Versuch genauso gespannt. Beide Module ruhen diesmal anfangs. Laut Versuchsplan erhält das leichte denselben gerichteten Kraftstoß wie im ersten Versuch. Rekonstruiere beide Endgeschwindigkeiten und vergleiche die Tempi. Begründe, warum der Plan trotz derselben Federwirkung andere Endbewegungen ergibt.\n\n**D.** Bei einem weiteren Start aus der Ruhe drückt ein an der Kammer befestigter Stift während der Trennung kurz nach Osten auf das schwere Modul. Andere äußere Kraftstöße entlang der Bahn sind null. Der Bericht meldet wieder gleich große, entgegengesetzte Endimpulse. Beurteile diese Meldung. Welche Richtung hat der Gesamtimpuls nach dem Ablösen tatsächlich? Begründe mit den Impulsänderungen beider Module."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 65,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "86d29cbb-4f4c-5b98-99dc-9e901052d82c"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "86d29cbb-4f4c-5b98-99dc-9e901052d82c",
+      "expectedStateVersion": 65,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 66
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 66,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "86d29cbb-4f4c-5b98-99dc-9e901052d82c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "0da13365-02c2-44f1-8a81-d524ca0ac3ae"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "86d29cbb-4f4c-5b98-99dc-9e901052d82c",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.1,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 95,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Vollständige Abgabe**\n\n**A.** System: beide Module zusammen. Der äußere Kraftstoß ist null, also ist der Gesamtimpuls vor und nach der Trennung gleich.\n\np_nach = 36 kg · 0,24 m/s + 12 kg · (−0,12 m/s) = 8,64 − 1,44 = +7,20 kg·m/s\n\nVorher waren sie verbunden (48 kg):\nv = 7,20 kg·m/s / 48 kg = **+0,15 m/s**\n\nDas positive Vorzeichen bedeutet, dass sie sich **nach Osten** bewegt haben. Man erkennt das daran, dass der ostwärts gerichtete Impuls des schweren Moduls größer ist als der westwärts gerichtete des leichten.\n\n**B.** Das leichte Modul hat vorher p = 12 · 0,15 = +1,80 kg·m/s und nachher 12 · (−0,12) = −1,44 kg·m/s, also Δp = −3,24 N·s.\n\nDie Feder drückt es während der Trennung nach Westen. Dieser Kraftstoß ist größer als sein anfänglicher Impuls nach Osten. Deshalb wird es erst bis zum Stillstand gebremst und dann nach Westen beschleunigt. Luft braucht es dafür nicht, denn die Kraft kommt vom Partner über die Feder.\n\nNach dem 3. Newtonschen Gesetz wirkt auf das schwere Modul gleichzeitig und gleich lange eine gleich große Kraft nach Osten. Sein Impuls ändert sich also um +3,24 N·s.\nProbe: 36 · (0,24 − 0,15) = +3,24, passt.\n\n**C.** Kraftstoß auf das leichte Modul wie in Versuch 1: −3,24 N·s, auf das schwere daher +3,24 N·s. Beide starten aus der Ruhe.\n\nv_leicht = −3,24 / 12 = **−0,27 m/s** (nach Westen)\nv_schwer = +3,24 / 36 = **+0,09 m/s** (nach Osten)\n\nDas leichte Modul ist **dreimal so schnell** wie das schwere, weil es bei gleichem Impulsbetrag nur ein Drittel der Masse hat.\n\nDie Endbewegungen sind anders, weil die Feder nur die *Änderung* des Impulses festlegt. Die Endgeschwindigkeit ist Anfangsgeschwindigkeit plus Änderung. In Versuch 1 kamen zu den Änderungen noch +0,15 m/s dazu (0,09 + 0,15 = 0,24 und −0,27 + 0,15 = −0,12), jetzt ist die Anfangsgeschwindigkeit null. Die Relativgeschwindigkeit ist in beiden Fällen gleich, nämlich 0,36 m/s.\n\n**D.** Die Meldung kann nicht stimmen. Der Stift ist an der Kammer befestigt, gehört also nicht zum System der beiden Module, und übt einen äußeren Kraftstoß J > 0 nach Osten aus.\n\nΔp_schwer = +J_Feder + J\nΔp_leicht = −J_Feder\nΔp_gesamt = J > 0\n\nDie Kräfte der Feder heben sich in der Summe auf, der Kraftstoß des Stifts nicht. Weil beide aus der Ruhe starten, ist der Gesamtimpuls nach dem Ablösen gleich J und damit **nach Osten** gerichtet. Gleich große, entgegengesetzte Endimpulse hätten die Summe null, was hier ein Widerspruch ist. Der ostwärtige Impuls des schweren Moduls ist um J größer als der Betrag des westwärtigen Impulses des leichten. Die Zahlenwerte kann man nicht angeben, weil J nicht bekannt ist.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**12 von 12 Punkten, bestanden.** Die Prüfung **„Was geschah beim Trennen der Module?“** ist damit gemeistert und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** | 3 / 3 | Du hast aus P = +7,20 kg·m/s und dem äußeren Nullkraftstoß v = +0,15 m/s bestimmt und das Vorzeichen als Richtung Osten gedeutet. |\n| **B** | 3 / 3 | Der westliche Kraftstoß auf das leichte Modul überwindet seinen Anfangsimpuls nach Osten. Der Partner erhält die entgegengesetzte Änderung von +3,24 N·s. Luft ist dafür nicht nötig. |\n| **C** | 3 / 3 | Du hast −0,27 m/s und +0,09 m/s bestimmt, das Tempoverhältnis 3 : 1 begründet und die andere Anfangsgeschwindigkeit als Ursache genannt. |\n| **D** | 3 / 3 | Die Federbeiträge heben sich auf, der äußere Kraftstoß des Stifts bleibt übrig. Der Gesamtimpuls zeigt also nach Osten. |\n\n**Vergleich mit der Musterlösung:** Dein Weg und deine Ergebnisse stimmen mit ihr überein. In C hast du zusätzlich gezeigt, dass die Relativgeschwindigkeit in beiden Versuchen 0,36 m/s beträgt. Das war nicht verlangt, ist aber eine gute Kontrolle: Die gleiche Federwirkung führt zur gleichen Trenngeschwindigkeit, nur vor einer anderen Anfangsbewegung.\n\nAls Nächstes wäre **„Inelastische Stöße“** dran, gewissermaßen die Umkehrung der Trennung.\n\n**Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "86d29cbb-4f4c-5b98-99dc-9e901052d82c",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "86d29cbb-4f4c-5b98-99dc-9e901052d82c",
+      "expectedStateVersion": 66,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "86d29cbb-4f4c-5b98-99dc-9e901052d82c",
+      "savedMastery": 1,
+      "stateVersion": 67,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "0da13365-02c2-44f1-8a81-d524ca0ac3ae"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.9,
+    "learner": 12.8
+   }
+  },
+  {
+   "index": 96,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Inelastische Stöße\n\nBisher hast du Trennungen untersucht, jetzt geht es um das Gegenstück: Körper stoßen **zusammen**. Dabei verfolgst du neben dem Impuls auch, was mit der Bewegungsenergie passiert.\n\nStell dir vor, zwei Güterwagen kuppeln beim Rangieren. Der erste rollt nach Osten auf den zweiten zu, der ruht. Der äußere Kraftstoß in Fahrtrichtung ist beim Stoß vernachlässigbar, und danach rollen beide gemeinsam weiter.\n\n**Was vermutest du: Ist danach noch genauso viel Impuls und genauso viel Bewegungsenergie in der Bewegung der Wagen wie vorher? Warum?**\n\nEine erste Idee genügt. Du kannst auch „Erklär es mir“ schreiben, dann gehen wir das Beispiel zuerst gemeinsam durch."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "0da13365-02c2-44f1-8a81-d524ca0ac3ae",
+      "expectedStateVersion": 67,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 68
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 68,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0da13365-02c2-44f1-8a81-d524ca0ac3ae",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "d168ae5d-f36f-4ad4-b070-d5931f8d70d1"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "0da13365-02c2-44f1-8a81-d524ca0ac3ae",
+      "expectedStateVersion": 68,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0da13365-02c2-44f1-8a81-d524ca0ac3ae",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 9.5,
+    "learner": 1.6
+   }
+  }
+ ]
+}

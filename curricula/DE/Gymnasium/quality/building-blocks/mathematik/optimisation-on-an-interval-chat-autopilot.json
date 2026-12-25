@@ -1,0 +1,1250 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "becdd912-cca0-5df1-97b5-c2af29ee9bee",
+ "label": "optimisation-on-an-interval",
+ "title": "Optimieren auf einem Intervall",
+ "taskId": "5249ad57-2de4-56ed-b43c-779f7c1e33cd",
+ "contentSha256": "sha256:4b6681a5fffc7a086250f27ae861ab92e64d3b7c87513935bd660ba8dd442208",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "8788f2130d0142121242e2abd9b52ceb67214014",
+  "backendBuild": "8788f2130d0142121242e2abd9b52ceb67214014",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:f441748c46909ecab1fc1ed6e4ab6eaa2ecacb7912dad80c532a79f9cf30a829"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:d37faeca48f5790e1a245dc01e79f40d74f77aed4028b397187362d706378068",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  },
+  {
+   "fromConversation": 35,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:1ef80958046cdd2a2dcf7458f1a54b5b6a1be7c03ca44ade261f459a37431818",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "e2",
+  "focus": "E2 · Einführungsphase",
+  "blocks": 17,
+  "sequence": [
+   "reading-gradients-from-the-graph-of-the-derivative",
+   "the-power-rule-and-differentiating-polynomials",
+   "monotonicity-and-extrema-using-the-first-derivative",
+   "finding-maxima-and-minima-using-the-second-derivative",
+   "concavity-and-points-of-inflection",
+   "necessary-and-sufficient-conditions-for-features-of-curves",
+   "investigating-the-shape-of-a-polynomial-graph",
+   "differentiating-reciprocals-and-roots",
+   "the-derivatives-of-sine-and-cosine",
+   "tangents-normals-and-angles-of-intersection",
+   "using-a-tangent-as-an-approximation",
+   "locating-and-counting-points-of-intersection",
+   "optimisation-on-an-interval",
+   "reconstructing-a-polynomial-from-two-conditions",
+   "adding-and-scaling-displacements-in-3d",
+   "distance-between-two-points-in-3d",
+   "lines-line-segments-and-travel-time-in-3d"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 225,
+  "conversations": 34,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-e2/autopilot/walk-autopilot-transcript-225.json",
+   "finalSha256": "sha256:2fdcdce6432f7690b701bd18d9040d988f7e139c3cd9749859bcd5355ed85c02",
+   "sha256": "sha256:b79e794435f64fa68e0ec244b5ee03df597830b82e5c278b5a8d6b4642e8df8a",
+   "bytes": 696837,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 128,
+  "restoredOpenings": [
+   "71cec9fb-3751-4d61-8b34-c5adbbf6e5f2"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 140,
+   "firstGoalId": "c0e34fa8-fde5-5a4e-9b84-c5d5db719b58",
+   "chosenBy": "backend",
+   "startedInTurn": 139
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "c0e34fa8-fde5-5a4e-9b84-c5d5db719b58",
+     "completed": true,
+     "turn": 142,
+     "conversation": 25,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "87372f49-c832-50f6-921f-ec9a6804d58a",
+     "completed": true,
+     "turn": 145,
+     "conversation": 25,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "1511b39a-4094-5450-a755-4a3ad3339733",
+     "completed": true,
+     "turn": 150,
+     "conversation": 26,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "df5eeadd-414e-50ae-84ec-7e5dbf7449d6",
+     "completed": true,
+     "turn": 155,
+     "conversation": 26,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "18b43bc8-ee2a-5505-99ad-3a261a62f64a",
+     "completed": true,
+     "turn": 158,
+     "conversation": 26,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 5,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 146,
+   "conversation": 25,
+   "stoppedAtGoalId": "1511b39a-4094-5450-a755-4a3ad3339733",
+   "masteredBlockGoals": 2,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 26,
+   "turn": 147,
+   "newLearningSession": true,
+   "resumedAtGoalId": "1511b39a-4094-5450-a755-4a3ad3339733",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "5249ad57-2de4-56ed-b43c-779f7c1e33cd",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:84c06a1566a26058642fd7f36d2d117676f2dbe09dc274953227f6ddbb2e8836",
+    "rubricRevision": "sha256:a5097b36c696356394f097b0bb7e094de847be65a2ad009c8d8e6cb57b011c69",
+    "fingerprint": "sha256:7c8131042ba7a9f50d882de0ffbf0a11d7093126eaa9ffacb6cc5b8ae3e2fdfe",
+    "passedAt": "2026-12-25T16:25:20.666069Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 159,
+   "taskCoverage": 0.99,
+   "handedInTurn": 160,
+   "evaluatedInTurn": 160,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 160,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 160,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:84c06a1566a26058642fd7f36d2d117676f2dbe09dc274953227f6ddbb2e8836",
+    "rubricRevision": "sha256:a5097b36c696356394f097b0bb7e094de847be65a2ad009c8d8e6cb57b011c69",
+    "fingerprint": "sha256:7c8131042ba7a9f50d882de0ffbf0a11d7093126eaa9ffacb6cc5b8ae3e2fdfe",
+    "passedAt": "2026-12-25T16:25:20.666069Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "250daae6-58fd-59e4-8a11-f994e789ee47",
+   "toTitle": "Einfache Parametertransformationen in Funktionsuntersuchungen nutzen",
+   "to": {
+    "block": "reconstructing-a-polynomial-from-two-conditions",
+    "unitId": "de29fd8d-887a-5f71-976a-8d01380fc3cd"
+   },
+   "turn": 160,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 139,
+   "goalId": "c0e34fa8-fde5-5a4e-9b84-c5d5db719b58",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 142,
+   "goalId": "87372f49-c832-50f6-921f-ec9a6804d58a",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 145,
+   "goalId": "1511b39a-4094-5450-a755-4a3ad3339733",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 150,
+   "goalId": "df5eeadd-414e-50ae-84ec-7e5dbf7449d6",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 155,
+   "goalId": "18b43bc8-ee2a-5505-99ad-3a261a62f64a",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 158,
+   "goalId": "5249ad57-2de4-56ed-b43c-779f7c1e33cd",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 160,
+   "goalId": "250daae6-58fd-59e4-8a11-f994e789ee47",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 25,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T16:20:51.819Z",
+   "endedAt": "2026-12-25T16:22:12.328Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 26,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T16:22:13.109Z",
+   "endedAt": "2026-12-25T16:25:25.944Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "c0e34fa8-fde5-5a4e-9b84-c5d5db719b58": "Mathematische Probleme erkennen und formulieren",
+  "87372f49-c832-50f6-921f-ec9a6804d58a": "Eine heuristische Strategie anwenden",
+  "1511b39a-4094-5450-a755-4a3ad3339733": "Einfache Extremwertprobleme lösen",
+  "df5eeadd-414e-50ae-84ec-7e5dbf7449d6": "Digitale Werkzeuge für numerische Analysen einsetzen",
+  "18b43bc8-ee2a-5505-99ad-3a261a62f64a": "Lösungsweg auf eine verwandte Situation übertragen",
+  "5249ad57-2de4-56ed-b43c-779f7c1e33cd": "Ein Tuch und zwei Fotos für die Buchmesse",
+  "250daae6-58fd-59e4-8a11-f994e789ee47": "Einfache Parametertransformationen in Funktionsuntersuchungen nutzen",
+  "15316db0-8c6a-5703-bc4e-e5379963e1a3": "Wann stimmt die Temperatur im Färbebad?"
+ },
+ "cost": {
+  "coachUsd": 0.8259,
+  "learnerUsd": 0.2381,
+  "totalUsd": 1.064
+ },
+ "startedAt": "2026-12-25T16:20:51.819Z",
+ "finishedAt": "2026-12-25T16:25:25.944Z",
+ "transcript": [
+  {
+   "index": 139,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A.**\nIch betrachte d(t) = Badtemperatur − Solltemperatur. d ist stetig. Negativ heißt, das Bad ist zu kalt. Gemeinsame Punkte sind die Nullstellen von d.\n\n- **Minute 4 bis 8:** d(4) < 0, und der Rückstand wird immer kleiner, d steigt also bis d(8) = 0. Vor Minute 8 ist d < 0, es gibt dort keinen Treffer.\n- **Minute 8:** Hier ist ein gemeinsamer Punkt. Wegen der gleichen Steigung ist es eine Berührung, und d wechselt das Vorzeichen nicht.\n- **Nach 8 bis 11:** Der Rückstand wächst ununterbrochen, d fällt also und bleibt negativ. Kein Treffer.\n- **11 bis 16:** Das Bad steigt schneller als der Sollwert, d wächst also streng. Es ist d(11) < 0 und d(16) > 0. Nach der Zwischenwertidee gibt es **genau einen** Treffer zwischen 11 und 16.\n\nEs gibt also **zwei gemeinsame Punkte**: bei Minute 8 und bei einer Zeit zwischen Minute 11 und 16, die man nicht genauer kennt. Die Protokollaussage ist falsch. Die Tangente beschreibt nur das Verhalten am Berührpunkt und sagt nichts darüber, ob sich die Kurve später noch einmal mit der Geraden trifft.\n\n**B.**\nd = Bad − Soll zu den Zeiten 20, 23, 26, 29, 32: **−7, −4, −1, 2, 8**.\nDas Bad steigt streng und der Sollwert fällt streng, also wächst d streng. d ist außerdem stetig.\n\n- **d = 0:** d(26) = −1 < 0 < 2 = d(29), also **genau einmal**, zwischen Minute 26 und 29.\n- **d = 4:** d(29) = 2 < 4 < 8 = d(32), also **genau einmal** vier Grad wärmer, zwischen Minute 29 und 32.\n\n**Anzeige:** Sie zeigt nur −7, −4, −1, 2 und 8 und springt dazwischen. Weder 0 noch 4 erscheint je. Keine der beiden Zusicherungen „genau einmal“ bleibt für die Anzeige bestehen, weil sie nicht stetig ist und Werte überspringt. Für das Bad selbst gelten sie weiterhin.\n\n**C.**\nStart ist [20; 32] mit d(20) = −7 < 0 und d(32) = 8 > 0.\n\n1. Abfrage bei 26: d = 64 − 65 = −1 < 0. Der Vorzeichenwechsel liegt in **[26; 32]**.\n2. Abfrage bei 29: d = 66 − 64 = 2 > 0. Der Vorzeichenwechsel liegt in **[26; 29]**.\n\nDas Treffen liegt also zwischen Minute 26 und 29.\n\n**Temperatur T beim Treffen:**\n- Das Bad steigt, also 64 < T < 66.\n- Der Sollwert fällt, also 64 < T < 65.\n- Beides muss gelten: **64 °C < T < 65 °C**.\n\n**Protokoll:** Einen genauen Zeitpunkt darf man nicht eintragen, weil keine Abfrage d = 0 ergeben hat. Gerechtfertigt ist **t ≈ 27,5 min mit einem Fehler von höchstens 1,5 min**.\n\n**D.**\nw ist die Startbreite. Nach 6 Halbierungen ist das Intervall w/64 breit. Ich melde seine **Mitte**, dann ist der Fehler höchstens w/128.\nw/128 ≤ 0,03, also **w ≤ 3,84 Minuten**.\nProbe: 3,84 / 64 = 0,06, die Hälfte davon ist 0,03.\n\n**Größere Breite:** Für w > 3,84 ist das Restintervall breiter als 0,06. Egal welchen Zeitpunkt ich melde, mindestens ein Ende ist weiter als 0,03 entfernt, und das Treffen kann beliebig nahe an diesem Ende liegen. Ein einzelner Versuch kann genauer sein, etwa wenn das Treffen zufällig nahe an der Mitte liegt, aber garantiert ist das nicht. Auch andere Abfragestellen als die Mitte helfen nicht: Sie teilen in ungleiche Stücke, und im ungünstigsten Fall bleibt jedes Mal das größere übrig.\n\n**Warum nur die Mitte:** Bei w = 3,84 ist das Restintervall genau 0,06 breit. Jeder andere gemeldete Zeitpunkt liegt von einem der beiden Enden mehr als 0,03 entfernt. Die Garantie wäre dann nur mit einer kleineren Startbreite zu halten.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten** (Bestehensgrenze 10). 🎉\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** | 3/3 | Zwei Treffer aus dem Verlauf hergeleitet: die Berührung bei Minute 8 ohne Vorzeichenwechsel und genau ein weiterer zwischen 11 und 16. Die Tangentenaussage hast du richtig widerlegt. |\n| **B** | 3/3 | Existenz aus der Stetigkeit und Eindeutigkeit aus der strengen Monotonie, für 0 und für 4. An den fünf Werten hast du gezeigt, dass die Anzeige beide überspringt. |\n| **C** | 3/3 | Beide Einschließungen begründet, \\(64<T<65\\) und als Eintrag 27,5 min mit höchstens 1,5 min Fehler, ohne einen exakten Treffer zu behaupten. |\n| **D** | 3/3 | \\(w\\le 3{,}84\\) rückwärts bestimmt und begründet, warum nur die Mitte diese Breite erlaubt. |\n\n**Vergleich mit der Musterlösung:** Deine Wege und Ergebnisse stimmen mit ihr überein. In D hast du zusätzlich erklärt, warum auch andere Abfragestellen als die Mitte nichts verbessern. Eine kleine Ergänzung: Trifft eine Abfrage zufällig genau \\(d=0\\), ist man sofort fertig. An der Garantie für den ungünstigsten Fall ändert das nichts.\n\nDie Prüfung **„Wann stimmt die Temperatur im Färbebad?“** ist damit aus meiner Sicht gemeistert und gespeichert.\n\nAls Nächstes käme **„Mathematische Probleme erkennen und formulieren“**. Dabei übersetzt du Alltagsfragen in präzise mathematische Probleme. Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "15316db0-8c6a-5703-bc4e-e5379963e1a3",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "15316db0-8c6a-5703-bc4e-e5379963e1a3",
+      "expectedStateVersion": 59,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "15316db0-8c6a-5703-bc4e-e5379963e1a3",
+      "savedMastery": 1,
+      "stateVersion": 60,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c0e34fa8-fde5-5a4e-9b84-c5d5db719b58",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c0e34fa8-fde5-5a4e-9b84-c5d5db719b58",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.1,
+    "learner": 18.9
+   }
+  },
+  {
+   "index": 140,
+   "conversation": 25,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Mathematische Probleme erkennen und formulieren\n\nHier geht es darum, aus einer offenen Alltagsfrage ein klares mathematisches Problem zu machen: Was ist gesucht, was setzt du voraus und was ist zulässig? Die Antwort kann sich ändern, sobald du etwas anderes annimmst.\n\n**Wann kann das Schulradio aufnehmen?**\n\nFür ein Interview müssen zuerst die Mikrofone eingerichtet und die Fragen geordnet werden. Das dauert zwölf beziehungsweise neunzehn Minuten. Die Aufnahmeleitung fragt: „Wann können wir frühestens anfangen?“\n\n1. Formuliere ein Modell für **eine Person** und eines für **zwei Personen**.\n2. Was setzt du über die Arbeiten voraus?\n3. Gib für beide Modelle die zulässigen Startzeiten und den frühestmöglichen Aufnahmebeginn an.\n\nSchreib einfach deine erste Idee auf, sie muss noch nicht perfekt sein. Wenn du lieber erst eine Erklärung mit einem anderen Beispiel möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 60,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c0e34fa8-fde5-5a4e-9b84-c5d5db719b58",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "1511b39a-4094-5450-a755-4a3ad3339733"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "c0e34fa8-fde5-5a4e-9b84-c5d5db719b58",
+      "expectedStateVersion": 60,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c0e34fa8-fde5-5a4e-9b84-c5d5db719b58",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.6
+   }
+  },
+  {
+   "index": 141,
+   "conversation": 25,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee: Ich nenne t die Minuten vom Beginn der Vorbereitung bis zum Aufnahmestart. Eine Uhrzeit kann ich nicht angeben, weil keine Startzeit bekannt ist.\n\n**1. Modelle**\n- Eine Person macht beides nacheinander: t ≥ 12 + 19 = 31\n- Zwei Personen arbeiten gleichzeitig: t ≥ max(12, 19) = 19\n\n**2. Voraussetzungen**\n- Die Zeiten 12 und 19 Minuten sind fest, und man braucht keine Pausen oder Wechselzeiten.\n- Beides muss fertig sein, bevor die Aufnahme beginnt.\n- Bei zwei Personen sind die Arbeiten unabhängig: Man kann die Fragen ordnen, ohne dass die Mikrofone schon stehen, und jede Person kann ihre Aufgabe allein erledigen. Sie beginnen beide bei Minute 0.\n- Zwei Personen halbieren nicht einfach die Zeit, weil ich die einzelnen Arbeiten nicht aufteile.\n\n**3. Zulässige Startzeiten**\n- Eine Person: alle t ≥ 31, frühestens nach 31 Minuten.\n- Zwei Personen: alle t ≥ 19, frühestens nach 19 Minuten.\n\nKurze Probe: Bei zwei Personen sind nach 19 Minuten die Mikrofone (seit Minute 12) und die Fragen fertig. Bei t = 18 wären die Fragen noch nicht geordnet.",
+   "coach": [
+    "Das ist sehr gut gelöst, beide Modelle und Ergebnisse stimmen. Besonders stark ist, dass du den Nullpunkt von t festlegst, statt eine Uhrzeit zu erfinden. Du sagst auch klar, warum bei zwei Personen das Maximum zählt und nicht die halbe Summe: Das hängt an deiner Annahme, dass die Arbeiten unabhängig sind.\n\nZum Lernziel gehört außerdem, eine Zielgröße erst aus einer Figur aufzubauen. Stelle dafür bei den nächsten zwei Fragen **nur das mathematische Problem auf, ohne das Maximum zu berechnen**.\n\n**A) Das Beet an der Hauswand**\nAn einer geraden Hauswand soll ein rechteckiges Beet eingezäunt werden. An der Wand braucht man keinen Zaun. Ein zusätzliches Zaunstück, senkrecht zur Wand, teilt das Beet in zwei Teile. Insgesamt stehen 30 m Zaun zur Verfügung. Wie groß kann das Beet werden?\n\n**B) Das Dreieck unter der Kurve**\nEin rechtwinkliges Dreieck hat die Ecken (0 | 0), (u | 0) und P(u | v) mit u > 0 und v > 0. Der Punkt P liegt auf der Parabel y = 12 − x². Wie groß kann die Dreiecksfläche werden?\n\nGib jeweils an:\n- deine Variable und die Zielgröße,\n- die Zielgröße in Abhängigkeit von nur einer Variablen,\n- den zulässigen Bereich,\n- die Annahmen, die du triffst."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c0e34fa8-fde5-5a4e-9b84-c5d5db719b58",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.9,
+    "learner": 5.4
+   }
+  },
+  {
+   "index": 142,
+   "conversation": 25,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A) Beet an der Hauswand**\n- **Variablen:** x ist die Länge jedes Zaunstücks senkrecht zur Wand (in m), y die Länge parallel zur Wand. Gesucht ist die größte Fläche A = x · y.\n- **Nebenbedingung:** Es gibt drei Stücke senkrecht zur Wand (zwei Seiten und die Trennung) und eins parallel: 3x + y = 30, also y = 30 − 3x.\n- **Zielfunktion:** A(x) = x · (30 − 3x) = 30x − 3x²\n- **Zulässiger Bereich:** x > 0 und y = 30 − 3x > 0, also 0 < x < 10.\n- **Annahmen:** Die Wand ist lang genug, es wird der ganze Zaun verbraucht (mehr Zaun gibt mehr Fläche), und Tore, Verschnitt und Zaundicke spielen keine Rolle. Die beiden Teile müssen nicht gleich groß sein.\n- **Probe:** Bei x = 2 ist y = 24, und der Zaun ist 3 · 2 + 24 = 30 m lang.\n\n**B) Dreieck unter der Kurve**\n- **Variable:** u ist die x-Koordinate von P. Gesucht ist die größte Dreiecksfläche.\n- **Nebenbedingung:** P liegt auf der Parabel, also v = 12 − u².\n- **Zielfunktion:** Der rechte Winkel liegt bei (u | 0), die Katheten sind u und v. Also ist A(u) = ½ · u · (12 − u²) = 6u − ½u³.\n- **Zulässiger Bereich:** u > 0 und 12 − u² > 0, also 0 < u < √12 (ungefähr 3,46).\n- **Annahmen:** Die Koordinaten haben in beiden Richtungen die gleiche Längeneinheit, die Fläche ist dann in Flächeneinheiten angegeben.\n- **Probe:** Bei u = 2 ist v = 8 und A = 8. Die Formel liefert 12 − 4 = 8.",
+   "coach": [
+    "Beide Aufstellungen sind richtig. **Das Lernziel „Mathematische Probleme erkennen und formulieren“ ist damit gemeistert und gespeichert.**\n\n- **Beet:** Du hast erkannt, dass der Trennzaun als drittes Stück senkrecht zur Wand zählt, und daraus A(x) = x · (30 − 3x) mit 0 < x < 10 aufgebaut.\n- **Dreieck:** Die Höhe kommt bei dir aus der Parabel, der Faktor ½ stimmt, und der Bereich 0 < u < √12 passt.\n- **Annahmen:** Du hast sie ausdrücklich genannt, etwa dass die Wand lang genug ist und die beiden Beetteile nicht gleich groß sein müssen.\n\nAls Nächstes käme **„Eine heuristische Strategie anwenden“**: wie man einen vielversprechenden Ansatz findet, wenn man noch keinen Lösungsweg sieht. Ist es für dich okay, damit weiterzumachen, oder hast du noch Fragen zum bisherigen Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "c0e34fa8-fde5-5a4e-9b84-c5d5db719b58",
+      "expectedStateVersion": 60,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "c0e34fa8-fde5-5a4e-9b84-c5d5db719b58",
+      "savedMastery": 1,
+      "stateVersion": 61,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "87372f49-c832-50f6-921f-ec9a6804d58a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "87372f49-c832-50f6-921f-ec9a6804d58a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.2,
+    "learner": 6.5
+   }
+  },
+  {
+   "index": 143,
+   "conversation": 25,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Eine heuristische Strategie anwenden\n\nEine heuristische Strategie ist ein begründeter Weg, sich an ein Problem heranzutasten, zum Beispiel systematisches Probieren, einen Sonderfall betrachten oder vom Ziel rückwärts denken. Wichtig ist dabei auch, ehrlich zu sagen, was ein Versuch schon zeigt und was noch nicht.\n\n**Eine Einstellung für den Chor**\n\nAn einem Mischpult lässt sich ein Regler stufenlos von 0 bis 9 einstellen. Im Modell beschreibt K(x) = 60 − (x − 6)² die Klangbewertung bei der Einstellung x.\n\nFinde mit einer selbst gewählten Strategie eine aussichtsreiche Einstellung. Begründe deine Wahl und sage, wie weit dein Beleg reicht.\n\nProbier es mit deiner ersten Idee. Wenn du vorher lieber ein erklärtes Beispiel sehen möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "87372f49-c832-50f6-921f-ec9a6804d58a",
+      "expectedStateVersion": 61,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "87372f49-c832-50f6-921f-ec9a6804d58a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.3,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 144,
+   "conversation": 25,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Strategie ist **systematisches Probieren**: erst grob über den ganzen Bereich, dann feiner um den besten Wert.\n\n**1. Grob (in Dreierschritten)**\n- K(0) = 60 − 36 = 24\n- K(3) = 60 − 9 = 51\n- K(6) = 60 − 0 = 60\n- K(9) = 60 − 9 = 51\n\n**2. Feiner um x = 6**\n- K(5) = 59 und K(7) = 59\n- K(5,9) = 59,99 und K(6,1) = 59,99\n\n**Meine Wahl:** x = 6 mit K(6) = 60.\n\n**Wie weit der Beleg reicht:** Das Probieren zeigt nur, dass 6 besser ist als die anderen *getesteten* Werte. Der Regler ist stufenlos, ich kann also nicht alle Werte ausprobieren.\n\n**Begründung für alle Werte:** Ein Quadrat ist nie negativ, also ist (x − 6)² ≥ 0 und damit K(x) = 60 − (x − 6)² ≤ 60. Gleich 60 ist es nur, wenn x = 6 ist, und 6 liegt zwischen 0 und 9. Deshalb ist x = 6 im Modell wirklich die beste Einstellung.\n\nOb der Chor dort auch wirklich am besten klingt, ist damit nicht gezeigt. Das hängt davon ab, wie gut das Modell K passt.",
+   "coach": [
+    "Das ist stark. Du hast erst den ganzen Bereich grob abgesucht und dann gezielt verfeinert. Vor allem trennst du sauber zwischen den getesteten Werten, dem Beweis für alle x (ein Quadrat ist nie negativ) und der Frage, ob das Modell zum echten Klang passt.\n\nZu diesem Lernziel gehört auch, je nach Problem eine passende Strategie zu wählen und **die Wahl zu begründen**. Probier deshalb zwei Situationen, in denen du anders als mit systematischem Probieren vorgehst.\n\n**A) Die drei Tore**\nJemand trägt Äpfel durch drei Tore. An jedem Tor gibt er die Hälfte seiner Äpfel ab und danach noch einen weiteren. Nach dem dritten Tor hat er genau einen Apfel übrig. Mit wie vielen Äpfeln ist er losgegangen?\n\n**B) Der Punkt im Rechteck**\nEin Rechteck ist 10 cm lang und 6 cm breit. Irgendwo in seinem Inneren liegt ein Punkt P. Von P aus misst du den senkrechten Abstand zu jeder der vier Seiten und addierst die vier Abstände. Wie hängt diese Summe von der Lage von P ab?\n\nSchreib zu jeder Aufgabe:\n- welche Strategie du wählst,\n- **warum** sie gerade zu dieser Frage passt,\n- deine Durchführung,\n- wie weit dein Beleg reicht."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "87372f49-c832-50f6-921f-ec9a6804d58a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.4,
+    "learner": 5.5
+   }
+  },
+  {
+   "index": 145,
+   "conversation": 25,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A) Die drei Tore**\n\n**Strategie:** Rückwärtsarbeiten.\n\n**Warum:** Der Endstand (1 Apfel) ist bekannt, der Anfang ist gesucht, und jeder Schritt lässt sich eindeutig umkehren. Probieren ginge auch, wäre aber Raterei.\n\n**Durchführung:** An jedem Tor wird aus n Äpfeln n/2 − 1. Rückwärts heißt das: erst 1 addieren, dann verdoppeln.\n- vor Tor 3: (1 + 1) · 2 = 4\n- vor Tor 2: (4 + 1) · 2 = 10\n- vor Tor 1: (10 + 1) · 2 = **22**\n\n**Probe vorwärts:** 22 → 11 − 1 = 10 → 5 − 1 = 4 → 2 − 1 = 1. Passt.\n\n**Reichweite:** Das ist vollständig begründet. Jeder Rückwärtsschritt liefert genau einen Wert, also ist 22 die einzige Lösung.\n\n**B) Der Punkt im Rechteck**\n\n**Strategie:** Zuerst Sonderfälle betrachten, um eine Vermutung zu bekommen, dann allgemein mit Variablen rechnen.\n\n**Warum:** Ich weiß noch nicht, was herauskommt, und P kann überall liegen. An einfachen Punkten sieht man schnell, ob sich die Summe ändert.\n\n**Durchführung:**\n- P in der Mitte: 5 + 5 + 3 + 3 = 16\n- P nahe einer Ecke, 1 cm von links und 1 cm von unten: 1 + 9 + 1 + 5 = 16\n\nVermutung: Die Summe ist immer 16 cm.\n\nAllgemein: x ist der Abstand zur linken Seite, y der Abstand zur unteren Seite, mit 0 < x < 10 und 0 < y < 6. Dann gilt:\n\nS = x + (10 − x) + y + (6 − y) = **16**\n\n**Reichweite:** Die zwei Sonderfälle waren nur ein Hinweis. Die Rechnung mit x und y gilt aber für jeden Punkt im Inneren. Die Summe hängt also gar nicht von der Lage von P ab, sie ist immer 16 cm (Länge plus Breite).",
+   "coach": [
+    "Alles richtig. **„Eine heuristische Strategie anwenden“ ist damit gemeistert und gespeichert.**\n\n- **Drei Tore:** Rückwärtsarbeiten passt, weil der Endstand bekannt ist und sich jeder Schritt umkehren lässt. Deine Vorwärtsprobe bestätigt die 22.\n- **Rechteck:** Du hast aus Sonderfällen eine Vermutung gewonnen und sie dann für jeden Punkt bewiesen. Die Summe 16 cm ist Länge plus Breite, also der halbe Umfang.\n- **Belege:** Du hast jeweils klar getrennt, was nur ein Hinweis ist und was wirklich bewiesen ist.\n\nAls Nächstes käme **„Einfache Extremwertprobleme lösen“**. Dort löst du Aufgaben wie dein Beet an der Hauswand mithilfe der Ableitung bis zum Ergebnis. Wollen wir damit weitermachen, oder möchtest du noch Fragen klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "87372f49-c832-50f6-921f-ec9a6804d58a",
+      "expectedStateVersion": 61,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "87372f49-c832-50f6-921f-ec9a6804d58a",
+      "savedMastery": 1,
+      "stateVersion": 62,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1511b39a-4094-5450-a755-4a3ad3339733",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1511b39a-4094-5450-a755-4a3ad3339733",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6,
+    "learner": 7.4
+   }
+  },
+  {
+   "index": 146,
+   "conversation": 25,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Schluss. Deine Fortschritte von heute sind gespeichert.\n\nWenn du weitermachen möchtest und diese Sitzung dann abgelaufen ist (sie gilt 24 Stunden), wähle auf [skillpilot.com](https://skillpilot.com/) einfach wieder „Lernen starten“.\n\nFrohe Weihnachten und bis bald! 🎄"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1511b39a-4094-5450-a755-4a3ad3339733",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.8
+   }
+  },
+  {
+   "index": 147,
+   "conversation": 26,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Einfache Extremwertprobleme lösen\n\nEine Gärtnerei überlegt, welchen Preis sie an einem Verkaufstag für einen Blumenstrauß verlangen soll. Beim Preis $p$ (in Euro) rechnet sie mit $48-3p$ verkauften Sträußen. Das Modell gilt für $6 \\le p \\le 12$, Preis und Absatz dürfen auch Zwischenwerte annehmen.\n\n**Bei welchem Preis sind die Einnahmen am größten?**\n\nEin hoher Preis bringt pro Strauß mehr ein, dafür werden weniger Sträuße verkauft. Gesucht ist der beste Kompromiss, und dabei hilft dir die Ableitung.\n\nWie würdest du anfangen? Schreib mir deine erste Idee, auch wenn sie noch unfertig ist, zum Beispiel welche Funktion du untersuchen würdest. Wenn dir das Thema neu ist, erkläre ich es dir erst an diesem Beispiel. Falls du an diesem Lernziel schon gearbeitet hast, sag mir, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 62,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1511b39a-4094-5450-a755-4a3ad3339733",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "df5eeadd-414e-50ae-84ec-7e5dbf7449d6"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "1511b39a-4094-5450-a755-4a3ad3339733",
+      "expectedStateVersion": 62,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1511b39a-4094-5450-a755-4a3ad3339733",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.2
+   }
+  },
+  {
+   "index": 148,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee: Die Einnahmen sind Preis mal verkaufte Sträuße, also E(p) = p · (48 − 3p) = 48p − 3p². Davon würde ich die Ableitung bilden, sie gleich null setzen und schauen, ob das zwischen 6 und 12 liegt und wirklich ein Maximum ist.",
+   "coach": [
+    "Das ist genau der richtige Ansatz. Deine Funktion $E(p)=48p-3p^2$ stimmt, und du denkst schon daran, den zulässigen Bereich und die Art der Stelle zu prüfen. Das wird oft vergessen.\n\nEin Punkt zur Ergänzung: $E'(p)=0$ liefert nur Kandidaten im Inneren des Bereichs. Der größte Wert kann auch an einem Rand liegen, selbst wenn dort die Ableitung nicht null ist.\n\n**Jetzt führe deinen Plan durch:**\n\n1. Berechne die Stelle mit $E'(p)=0$.\n2. Begründe, warum die Einnahmen dort im gesamten Bereich $6 \\le p \\le 12$ am größten sind.\n3. Beantworte die Frage der Gärtnerei in einem Satz: Welcher Preis, wie viele Sträuße, wie viel Einnahmen?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1511b39a-4094-5450-a755-4a3ad3339733",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.3,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 149,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Stelle berechnen**\n\nE(p) = 48p − 3p², also E′(p) = 48 − 6p.\n48 − 6p = 0 ergibt p = 8. Das liegt zwischen 6 und 12.\n\n**2. Begründung, dass dort das Maximum ist**\n\nE′(p) ist für p < 8 positiv (z. B. E′(7) = 6) und für p > 8 negativ (z. B. E′(9) = −6). Die Einnahmen steigen also von 6 bis 8 und fallen von 8 bis 12. Deshalb ist p = 8 die größte Stelle im ganzen Bereich.\n\nZur Kontrolle mit den Rändern:\n- E(6) = 6 · 30 = 180\n- E(8) = 8 · 24 = 192\n- E(12) = 12 · 12 = 144\n\n**3. Antwort**\n\nBei einem Preis von 8 € pro Strauß werden 24 Sträuße verkauft, und die Einnahmen sind mit 192 € am größten.",
+   "coach": [
+    "Alles richtig, und die Begründung ist vollständig. Aus dem Vorzeichenwechsel von $E'$ folgt, dass die Einnahmen erst steigen und dann fallen. Die Randwerte bestätigen das, und deine Antwort passt zur Frage der Gärtnerei.\n\nZwei Feinheiten:\n- Statt „$p=8$ ist die größte Stelle“ sagt man „$p=8$ ist die **Maximalstelle**“. Der größte Wert ist $E(8)=192$.\n- Ein einzelner Testwert links und rechts reicht hier, weil $E'$ linear ist und nur bei $p=8$ eine Nullstelle hat.\n\nJetzt noch eine zweite Situation, die du ganz allein löst:\n\n**Wann lohnt sich die Ernte?**\n\nAuf einem Versuchsfeld beträgt der erwartete Erlös nach $t$ Wochen Wartezeit $72+20t$ Euro. Die bis dahin anfallenden Kosten betragen $12+2t^2$ Euro. Das Modell gilt für jeden Zeitpunkt von jetzt bis in sieben Wochen.\n\nBestimme den günstigsten Erntezeitpunkt und den dann erwarteten Gewinn. Begründe deine Entscheidung mit dem Verlauf des Gewinns im gesamten Zeitraum."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1511b39a-4094-5450-a755-4a3ad3339733",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.3,
+    "learner": 3.5
+   }
+  },
+  {
+   "index": 150,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Gewinnfunktion** (Erlös minus Kosten), mit t in Wochen und 0 ≤ t ≤ 7:\n\nG(t) = 72 + 20t − (12 + 2t²) = −2t² + 20t + 60\n\n**Ableitung und Kandidat:**\nG′(t) = 20 − 4t\n20 − 4t = 0 ergibt t = 5. Das liegt im Zeitraum.\n\n**Verlauf im ganzen Zeitraum:**\nG′ ist linear und hat nur bei t = 5 eine Nullstelle.\n- Für 0 ≤ t < 5 ist G′ positiv (z. B. G′(4) = 4), der Gewinn steigt also.\n- Für 5 < t ≤ 7 ist G′ negativ (z. B. G′(6) = −4), der Gewinn fällt also.\n\nDamit ist t = 5 die Maximalstelle im gesamten Bereich.\n\n**Werte:**\n- G(0) = 72 − 12 = 60\n- G(5) = −50 + 100 + 60 = 110\n- G(7) = −98 + 140 + 60 = 102\n\nProbe für t = 5: Der Erlös ist 172 €, die Kosten sind 62 €, der Gewinn also 110 €.\n\n**Antwort:** Am günstigsten ist die Ernte nach 5 Wochen. Dann ist ein Gewinn von 110 € zu erwarten.",
+   "coach": [
+    "Nach meiner Einschätzung beherrschst du das Lernziel **„Einfache Extremwertprobleme lösen“**, und das ist jetzt gespeichert.\n\nDie Ernteaufgabe hast du ganz allein vollständig gelöst:\n- Du hast die Gewinnfunktion aus Erlös und Kosten selbst aufgestellt.\n- Du hast den Kandidaten $t=5$ über die Ableitung bestimmt.\n- Du hast das Maximum mit dem Vorzeichen von $G'$ für den ganzen Zeitraum begründet.\n- Du hast das Ergebnis im Kontext gedeutet: Ernte nach 5 Wochen mit 110 € erwartetem Gewinn.\n\nAls Nächstes käme **„Digitale Werkzeuge für numerische Analysen einsetzen“**. Ist es okay, damit weiterzumachen, oder möchtest du noch bei den Extremwertproblemen bleiben und etwas fragen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "1511b39a-4094-5450-a755-4a3ad3339733",
+      "expectedStateVersion": 62,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "1511b39a-4094-5450-a755-4a3ad3339733",
+      "savedMastery": 1,
+      "stateVersion": 63,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "df5eeadd-414e-50ae-84ec-7e5dbf7449d6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "df5eeadd-414e-50ae-84ec-7e5dbf7449d6",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.3,
+    "learner": 4.7
+   }
+  },
+  {
+   "index": 151,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Digitale Werkzeuge für numerische Analysen einsetzen\n\nEin Rechner liefert schnell eine Zahl. Die Frage ist, ob sie auch das beantwortet, was du wissen willst.\n\n**Beispiel:** Die von Schatten bedeckte Fläche eines Hofs (in m²) wird durch\n$$A(t)=30+3t-t^3,\\qquad -2{,}2\\le t\\le 1{,}5$$\nmodelliert. Dabei ist $t$ die Zeit in Stunden seit dem Start, negative Werte liegen also davor.\n\nJemand gibt den Term in ein digitales Werkzeug ein, stellt das **Suchfenster von 0 bis 1,5** ein und sucht nach einem Hochpunkt. Die Ausgabe lautet:\n\n> Zeit 1,00, Fläche 32,00\n\n**Ist 32 m² wirklich die größte Fläche im Modell? Wie würdest du das prüfen?**\n\nDu kannst mit dieser Ausgabe arbeiten oder sie mit deinem eigenen Gerät nachstellen. Schreib mir deine erste Idee. Wenn dir der Umgang mit solchen Werkzeugen neu ist, erkläre ich ihn dir zuerst."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "df5eeadd-414e-50ae-84ec-7e5dbf7449d6",
+      "expectedStateVersion": 63,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "df5eeadd-414e-50ae-84ec-7e5dbf7449d6",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 152,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee: Nein, denn das Suchfenster von 0 bis 1,5 lässt den Teil von −2,2 bis 0 weg, und schon am linken Rand ist A(−2,2) = 30 − 6,6 + 10,648 ≈ 34,05 > 32. Ich würde deshalb im ganzen Bereich von −2,2 bis 1,5 plotten und die Ränder mit dem Hochpunkt vergleichen.",
+   "coach": [
+    "Sehr gut. Du hast das Problem genau erkannt: Das Werkzeug sucht nur in dem Fenster, das man ihm vorgibt. Dein Gegenbeispiel $A(-2{,}2)\\approx 34{,}05>32$ zeigt, dass 32 nicht die größte Fläche ist.\n\nEin Plot im ganzen Bereich ist ein guter nächster Schritt. Er gibt dir aber nur einen Überblick und abgelesene Näherungswerte. Vergleiche ihn deshalb mit der Rechnung.\n\n**Prüfe jetzt analytisch:**\n\n1. Bestimme mit $A'(t)$ alle Stellen im Bereich, an denen ein Extremum liegen kann, und gib ihre Art an.\n2. Entscheide, wann die Fläche im ganzen Modell am größten und wann sie am kleinsten ist.\n3. Was zeigt die Anzeige „Zeit 1,00, Fläche 32,00“ also richtig, und was nicht?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "df5eeadd-414e-50ae-84ec-7e5dbf7449d6",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.6,
+    "learner": 3.9
+   }
+  },
+  {
+   "index": 153,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Kandidaten**\n\nA′(t) = 3 − 3t², und 3 − 3t² = 0 ergibt t² = 1, also t = −1 oder t = 1. Beide liegen im Bereich.\n\nVorzeichen von A′:\n- A′(−2) = −9, also fällt A von −2,2 bis −1.\n- A′(0) = 3, also steigt A von −1 bis 1.\n- A′(1,2) = −1,32, also fällt A von 1 bis 1,5.\n\nDamit ist bei t = −1 ein lokales Minimum und bei t = 1 ein lokales Maximum.\n\n**2. Größte und kleinste Fläche**\n\nIch vergleiche die Kandidaten mit den Rändern:\n- A(−2,2) = 30 − 6,6 + 10,648 = 34,048\n- A(−1) = 30 − 3 + 1 = 28\n- A(1) = 30 + 3 − 1 = 32\n- A(1,5) = 30 + 4,5 − 3,375 = 31,125\n\nAm größten ist die Fläche bei t = −2,2 (2 Stunden 12 Minuten vor dem Start) mit ca. 34,05 m². Am kleinsten ist sie bei t = −1 (1 Stunde vor dem Start) mit 28 m².\n\n**3. Die Anzeige**\n\nRichtig ist, dass es bei t = 1 einen Hochpunkt mit 32 m² gibt. Das ist auch der größte Wert im Suchfenster von 0 bis 1,5. Es ist aber nicht die größte Fläche im ganzen Modell, denn die liegt am linken Rand, den das Werkzeug gar nicht durchsucht hat. Über die kleinste Fläche sagt die Anzeige auch nichts.",
+   "coach": [
+    "Alles stimmt. Du hast alle Kandidaten gefunden, ihre Art bestimmt und mit den Rändern verglichen. Du trennst auch klar zwischen „richtig im Suchfenster“ und „richtig im ganzen Modell“.\n\nBisher ging es um Extremstellen. Jetzt kommen **Nullstellen und Integrale** dran.\n\n**Aufgabe:** Gegeben ist $f(x)=x^2-2x-2$ auf dem Intervall $[0;4]$. Ein Werkzeug liefert:\n\n> Nullstelle im Fenster von 0 bis 4: $x = 2{,}73$\n> Integral von 0 bis 4: $-2{,}67$\n\n1. Beschreibe, wie du beides auf deinem Gerät oder in deiner Software bestimmen würdest: Was gibst du ein, welche Grenzen wählst du und welche Funktion nutzt du?\n2. Ist $2{,}73$ die exakte Nullstelle? Prüfe das und vergleiche mit der rechnerischen Lösung.\n3. Prüfe den Integralwert mit einer Stammfunktion.\n4. Jemand sagt: „Zwischen Graph und x-Achse liegt auf $[0;4]$ eine Fläche von 2,67.“ Stimmt das? Begründe, und gib an, wie du den Flächeninhalt mit dem Werkzeug bestimmen würdest.\n\nFalls dir Integrale oder Stammfunktionen noch neu sind, sag es mir. Dann erkläre ich sie dir, bevor du die Teile 3 und 4 bearbeitest."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "df5eeadd-414e-50ae-84ec-7e5dbf7449d6",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.7,
+    "learner": 5.7
+   }
+  },
+  {
+   "index": 154,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich habe das in **GeoGebra** (Rechner im Browser) gemacht, mit 2 Nachkommastellen.\n\n**1. Eingaben**\n- `f(x) = x^2 - 2x - 2`\n- `A = Nullstelle(f, 0, 4)`, die Ausgabe ist A = (2.73, 0).\n- `Integral(f, 0, 4)`, die Ausgabe ist −2.67.\n\nDie Grenzen 0 und 4 sind die Intervallgrenzen aus der Aufgabe.\n\n**2. Nullstelle**\n\n2,73 ist nicht exakt, denn f(2,73) = 7,4529 − 5,46 − 2 = −0,0071, also nicht 0.\n\nRechnerisch: x² − 2x − 2 = 0 ergibt x = 1 ± √3. In [0; 4] liegt nur x = 1 + √3 ≈ 2,732. Die Anzeige ist also eine gerundete Näherung.\n\n**3. Integral**\n\nEine Stammfunktion ist F(x) = x³/3 − x² − 2x (Probe: F′(x) = x² − 2x − 2).\n\nF(4) − F(0) = 64/3 − 16 − 8 − 0 = −8/3 ≈ −2,67. Der Wert stimmt.\n\n**4. Fläche**\n\nDie Aussage stimmt nicht. Das Integral ist eine Bilanz: Flächen unter der x-Achse zählen negativ, Flächen darüber positiv. Von 0 bis 1 + √3 ist f negativ (f(0) = −2), danach positiv (f(4) = 6). Beide Teile heben sich also teilweise auf. Außerdem kann ein Flächeninhalt nicht negativ sein.\n\nFür den Flächeninhalt teile ich an der Nullstelle:\n- `Integral(f, 0, x(A))` ergibt −6.13.\n- `Integral(f, x(A), 4)` ergibt 3.46.\n\nDie Fläche ist also |−6,13| + 3,46 = 9,59.\n\nZur Kontrolle habe ich `Integral(abs(f), 0, 4)` eingegeben, das ergibt auch 9.59.\n\nExakt: F(1 + √3) = −8/3 − 2√3. Damit ist die Fläche F(4) − 2 · F(1 + √3) = 8/3 + 4√3 ≈ 9,59 Flächeneinheiten.",
+   "coach": [
+    "Das ist vollständig und sauber. Du hast die gerundete Nullstelle durch Einsetzen als Näherung erkannt und mit $1+\\sqrt3$ verglichen. Du unterscheidest auch richtig zwischen dem Integral als Bilanz und dem Flächeninhalt. Deine Kontrolle mit `abs(f)` und der exakte Wert $\\tfrac83+4\\sqrt3\\approx 9{,}59$ passen zusammen.\n\nEines fehlt noch: Extremstellen hast du bisher von Hand bestimmt oder eine fertige Ausgabe beurteilt. Jetzt suchst du sie selbst mit dem Werkzeug, und zwar **über die Ableitung**.\n\n**Aufgabe:** Gegeben ist $g(x)=x^3-4x^2+2x+3$ auf $[0;4]$.\n\n1. Gib die Ableitung als eigenen Term in GeoGebra ein und lass ihre Nullstellen numerisch bestimmen. Schreib deine Eingaben und die Ausgaben auf.\n2. Was sagen diese Stellen über $g$ aus? Begründe jeweils die Art.\n3. Prüfe, wie genau die Anzeige ist, und vergleiche mit der rechnerischen Lösung.\n4. Wo nimmt $g$ auf $[0;4]$ den größten und den kleinsten Wert an?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "df5eeadd-414e-50ae-84ec-7e5dbf7449d6",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.9,
+    "learner": 10.1
+   }
+  },
+  {
+   "index": 155,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich habe wieder **GeoGebra** benutzt, mit 2 Nachkommastellen.\n\n**1. Eingaben und Ausgaben**\n- `g(x) = x^3 - 4x^2 + 2x + 3`\n- `h(x) = 3x^2 - 8x + 2` (die Ableitung, selbst gebildet)\n- `A = Nullstelle(h, 0, 1)` ergibt (0.28, 0).\n- `B = Nullstelle(h, 1, 4)` ergibt (2.39, 0).\n\nIch habe in zwei Intervalle geteilt, weil h(0) = 2 und h(4) = 18 beide positiv sind, obwohl dazwischen der Graph unter die x-Achse geht. In jedem Teilintervall gibt es dagegen einen Vorzeichenwechsel (h(1) = −3).\n\n**2. Art der Stellen**\n\nh = g′ ist eine nach oben geöffnete Parabel mit genau diesen zwei Nullstellen.\n- h(0) = 2 > 0, also steigt g bis ca. 0,28.\n- h(1) = −3 < 0, also fällt g von ca. 0,28 bis ca. 2,39.\n- h(3) = 5 > 0, also steigt g danach.\n\nDamit ist bei x ≈ 0,28 ein lokales Maximum und bei x ≈ 2,39 ein lokales Minimum.\n\n**3. Genauigkeit**\n\nDie Anzeigen sind nur gerundet: h(0,28) = −0,0048 und h(2,39) = 0,0163, beides nicht genau 0.\n\nRechnerisch: 3x² − 8x + 2 = 0 ergibt x = (8 ± √40)/6 = (4 ± √10)/3, also x₁ ≈ 0,2792 und x₂ ≈ 2,3874. Auf 2 Nachkommastellen passt das zur Anzeige.\n\n**4. Größter und kleinster Wert**\n\nIch vergleiche die Ränder mit den beiden Stellen:\n- g(0) = 3\n- g(x₁) ≈ 3,27\n- g(x₂) ≈ −1,42\n- g(4) = 64 − 64 + 8 + 3 = 11\n\nDer größte Wert ist 11 bei x = 4, also am Rand. Der kleinste Wert ist ca. −1,42 bei x ≈ 2,39. Das lokale Maximum bei 0,28 ist also nicht der größte Wert auf dem Intervall.",
+   "coach": [
+    "Nach meiner Einschätzung beherrschst du das Lernziel **„Digitale Werkzeuge für numerische Analysen einsetzen“**, und das ist gespeichert.\n\nDas hast du gezeigt:\n- **Nullstellen:** Du hast sie numerisch bestimmt und die Intervalle selbst sinnvoll geteilt.\n- **Extremstellen:** Du hast sie über die Ableitung gefunden, ihre Art begründet und die Ränder mitgeprüft.\n- **Integrale:** Du hast die Integralbilanz vom Flächeninhalt unterschieden.\n- **Kritisches Prüfen:** Du hast gerundete Anzeigen durch Einsetzen getestet und mit den exakten Werten verglichen.\n\nAls Nächstes käme **„Lösungsweg auf eine verwandte Situation übertragen“**. Sollen wir damit weitermachen, oder hast du noch Fragen zu den digitalen Werkzeugen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "df5eeadd-414e-50ae-84ec-7e5dbf7449d6",
+      "expectedStateVersion": 63,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "df5eeadd-414e-50ae-84ec-7e5dbf7449d6",
+      "savedMastery": 1,
+      "stateVersion": 64,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "18b43bc8-ee2a-5505-99ad-3a261a62f64a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "18b43bc8-ee2a-5505-99ad-3a261a62f64a",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.7,
+    "learner": 9.8
+   }
+  },
+  {
+   "index": 156,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Lösungsweg auf eine verwandte Situation übertragen\n\nWenn sich eine Aufgabe nur ein wenig ändert, musst du oft nicht von vorn rechnen. Du musst aber prüfen, welcher Teil deines alten Arguments noch gilt.\n\n**Der bekannte Lösungsweg:** Ein Kiosk verkauft Saft. Bei $x$ Litern ($0\\le x\\le 30$) beträgt der Gewinn im Modell\n\n$$G(x)=36x-x^2-80=244-(x-18)^2 \\quad\\text{(in Euro)}.$$\n\nDas Quadrat wird abgezogen und ist nie negativ. Also ist der Gewinn bei $x=18$ Litern am größten und beträgt 244 €.\n\n**Zwei Änderungen, jeweils getrennt betrachtet:**\n\n- **A:** Die Standgebühr steigt pauschal um 9 €.\n- **B:** Die Kosten steigen um 2 € je Liter.\n\n**Bei welcher Änderung bleibt die beste Menge gleich, bei welcher nicht, und warum?**\n\nSchreib mir deine erste Idee und begründe, was du vom alten Weg übernehmen kannst. Wenn du lieber erst eine Erklärung möchtest, sag es mir."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "18b43bc8-ee2a-5505-99ad-3a261a62f64a",
+      "expectedStateVersion": 64,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "18b43bc8-ee2a-5505-99ad-3a261a62f64a",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.1,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 157,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Bei **A** bleibt die beste Menge gleich, bei **B** nicht.\n\n**A (9 € mehr Standgebühr):**\nG_A(x) = G(x) − 9 = 235 − (x − 18)²\n\nDer Abzug ist für jede Menge gleich groß, der Graph rutscht also nur um 9 nach unten. Das alte Argument gilt weiter: Die beste Menge bleibt **18 Liter**, der Gewinn sinkt auf **235 €**.\n\n**B (2 € mehr je Liter):**\nHier hängt der Abzug 2x von der Menge ab. Mehr Liter werden stärker belastet, deshalb kann ich die 18 nicht einfach übernehmen. Übernehmen kann ich aber die Methode mit dem Quadrat:\n\nG_B(x) = 36x − x² − 80 − 2x = −x² + 34x − 80 = 209 − (x − 17)²\n\nDie beste Menge ist jetzt **17 Liter** (liegt in [0; 30]) mit **209 €** Gewinn.\n\n**Probe:** G_B(17) = 578 − 289 − 80 = 209. Bei der alten Menge wäre G_B(18) = 612 − 324 − 80 = 208, also etwas weniger.",
+   "coach": [
+    "Beides stimmt, und die Begründung trifft den Kern. Ein Abzug, der für alle Mengen gleich ist, lässt die Reihenfolge der Werte unverändert. Ein Abzug, der von $x$ abhängt, verschiebt die beste Menge. Deine Probe mit 208 € gegen 209 € zeigt das schön.\n\nJetzt überträgst du allein, auch in eine andere Richtung.\n\n**Aufgabe: Die Weberei**\n\nEin Regler lässt sich stufenlos zwischen $0$ und $10$ einstellen. Der bekannte Lösungsweg lautet: „Die Zahl verwertbarer Meter ist im Modell $L(x)=80-(x-7)^2$. Bei $x=7$ ist das Quadrat null, also bekommen wir höchstens 80 Meter.“\n\nBetrachte jede Änderung **einzeln**, ausgehend vom ursprünglichen Modell. Begründe jeweils, was gültig bleibt und was du anpassen musst.\n\n1. Mit einem neuen Garn sind nur Einstellungen bis $5$ zulässig. Außerdem gehen am Anfang stets 3 Meter verloren. Welche Einstellung empfiehlst du, und wie viele Meter ergibt sie?\n2. Am Anfang geht immer dieselbe, unbekannte Länge verloren. Der höchste nutzbare Ertrag beträgt jetzt 72 Meter. Wie groß ist der Verlust, und was passiert mit der besten Einstellung?\n3. Nun gehen je Reglereinheit $k$ Meter verloren, insgesamt also $k\\cdot x$ Meter. Für welches $k$ ist die Einstellung $5$ optimal? Weise auch nach, dass dort wirklich ein Maximum liegt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "18b43bc8-ee2a-5505-99ad-3a261a62f64a",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.2,
+    "learner": 5
+   }
+  },
+  {
+   "index": 158,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Nur Einstellungen bis 5, außerdem 3 m Verlust**\n\nL₁(x) = 80 − (x − 7)² − 3 = 77 − (x − 7)², mit 0 ≤ x ≤ 5.\n\n- **Was bleibt:** Der Verlust ist für jede Einstellung gleich und verschiebt die beste Stelle nicht.\n- **Was ich anpassen muss:** x = 7 ist nicht mehr zulässig. Auf [0; 5] wird der Abstand zu 7 mit wachsendem x kleiner, also wird weniger abgezogen und L₁ steigt. Das Maximum liegt deshalb am Rand.\n\nIch empfehle **Einstellung 5** mit L₁(5) = 77 − 4 = **73 m**.\n\n**2. Unbekannter fester Verlust v, Höchstertrag 72 m**\n\nL₂(x) = 80 − v − (x − 7)², wieder mit 0 ≤ x ≤ 10.\n\n- **Was bleibt:** Das Quadratargument gilt unverändert, die beste Einstellung ist weiterhin **x = 7**.\n- **Was ich anpassen muss:** Der Höchstwert ist jetzt 80 − v. Aus 80 − v = 72 folgt **v = 8 m**.\n\n**3. Verlust k · x**\n\nL₃(x) = 80 − (x − 7)² − kx, mit 0 ≤ x ≤ 10.\n\n- **Was bleibt nicht:** Der Verlust hängt von x ab, deshalb kann ich die 7 nicht übernehmen.\n- **Bedingung:** L₃′(x) = −2(x − 7) − k. Soll 5 optimal sein (innere Stelle), muss L₃′(5) = 4 − k = 0 gelten, also **k = 4**.\n- **Nachweis des Maximums:** Für k = 4 ist L₃(x) = −x² + 10x + 31 = **56 − (x − 5)²**. Das Quadrat ist nie negativ und nur bei x = 5 null. Also liegt dort wirklich das Maximum im ganzen Bereich, mit **56 m**.\n\nProbe: L₃(0) = 31 und L₃(10) = 31, beide sind kleiner als 56.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Nach meiner Einschätzung beherrschst du das Lernziel **„Lösungsweg auf eine verwandte Situation übertragen“**, und das ist gespeichert.\n\nIn der Weberei-Aufgabe hast du das Gelernte sauber übertragen:\n- **Neue Grenze:** Du hast erkannt, dass $x=7$ wegfällt, und das Randmaximum bei 5 begründet.\n- **Rückwärtsfrage zum festen Verlust:** Du hast $v=8$ aus dem neuen Höchstwert bestimmt.\n- **Verlust, der von $x$ abhängt:** Du hast $k=4$ hergeleitet und das Maximum mit $56-(x-5)^2$ nachgewiesen.\n\nAls Nächstes käme eine **Prüfungsaufgabe: „Ein Tuch und zwei Fotos für die Buchmesse“**. Sie läuft wie eine schriftliche Arbeit: Du bekommst alle Teile auf einmal, bearbeitest sie ohne Hilfen und gibst einmal ab. Insgesamt sind 12 Punkte erreichbar.\n\nMöchtest du jetzt damit starten, oder hast du vorher noch Fragen zum letzten Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "18b43bc8-ee2a-5505-99ad-3a261a62f64a",
+      "expectedStateVersion": 64,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "18b43bc8-ee2a-5505-99ad-3a261a62f64a",
+      "savedMastery": 1,
+      "stateVersion": 65,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5249ad57-2de4-56ed-b43c-779f7c1e33cd",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5249ad57-2de4-56ed-b43c-779f7c1e33cd",
+    "masteredBlockGoals": 5,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.9,
+    "learner": 7.8
+   }
+  },
+  {
+   "index": 159,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Ein Tuch und zwei Fotos für die Buchmesse\n\nDas ist eine Prüfungsaufgabe. Bearbeite alle Teile allein und gib sie zusammen in einer Abgabe ab.\n\n---\n\n**A.** Vor dem Eingang der Buchmesse steht ein Bogen. Rechts von seiner Mitte folgt sein Rand der Kurve $h(x)=12-x^2$. Dabei ist $x\\ge0$ der waagerechte Abstand von der Mitte und $h(x)$ die Höhe über dem Boden, beides in Metern. Unter dem Bogen soll ein dreieckiges Tuch hängen. Eine Ecke liegt am Boden in der Mitte, die zweite am Boden weiter rechts und die dritte senkrecht über der zweiten auf dem Rand des Bogens. Das Tuch soll möglichst groß sein. Formuliere daraus ein mathematisches Problem und löse es. Was ändert sich, wenn die zweite Ecke höchstens $1{,}5$ Meter von der Mitte entfernt sein darf?\n\nIn den Teilen B bis D geht es um eine Halle, die fünf Stunden lang umgebaut wird. Nach $t$ Stunden sind im Modell $F(t)=t^3-7t^2+15t+20$ Quadratmeter frei, für $0\\le t\\le5$. Fotografiert werden kann zu jedem Zeitpunkt.\n\n**B.** Eine Zeitung möchte zwei Fotos, deren freie Flächen sich möglichst stark unterscheiden. Zwischen den Aufnahmen sollen mindestens zwei Stunden liegen. Entwickle einen ersten Vorschlag. Wähle dazu selbst eine Suchstrategie, begründe deine Wahl und zeige, was sie hier ergibt. Wie weit reicht dein Beleg?\n\n**C.** Ein einzelnes Foto soll die größte freie Fläche zeigen. Ein Rechner meldet: „Suchfenster von $0$ bis $2$ Stunden. Hochpunkt bei $(1{,}67\\mid30{,}19)$. Anzeige auf Hundertstel gerundet.“ Die Redaktion empfiehlt diese Zeit. Prüfe die Empfehlung mit der Änderungsrate und den Flächenwerten. Wann ist die freie Fläche in den fünf Stunden am größten und wie groß ist sie dann? Von einer zweiten Suche ist nur diese Zeile erhalten: „Nullstelle im Fenster von zwei bis vier Stunden bei drei Stunden.“ Welcher Term wurde dafür vermutlich eingegeben, und was bedeutet der Fund für die Fläche?\n\n**D.** Bei einem zweiten Umbau gilt dasselbe Flächenmodell. Diesmal muss das Foto in den ersten beiden Stunden entstehen, Beginn und Ende eingeschlossen. Außerdem wird ein Teil der freien Fläche abgesperrt. Für eine andere Halle gibt es schon einen Lösungsweg: „Ohne Absperrung sind höchstens $38$ Quadratmeter frei. Abgesperrt sind immer $7$ Quadratmeter. Alle Werte sinken um sieben. Die beste Zeit bleibt gleich, das Maximum beträgt $31$ Quadratmeter.“ Hier ist dagegen zu Beginn noch nichts abgesperrt, und die abgesperrte Fläche wächst gleichmäßig. Wie viele Quadratmeter müssen je Stunde dazukommen, damit die restliche freie Fläche genau eine Stunde nach Beginn am größten ist? Sage, was du vom alten Weg übernimmst und was du ändern musst. Prüfe dein Ergebnis auf dem zulässigen Zeitraum.\n\n---\n\nJeder Teil zählt 3 Punkte, insgesamt sind es 12. Du kannst alles als Text abgeben."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5249ad57-2de4-56ed-b43c-779f7c1e33cd",
+    "masteredBlockGoals": 5,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 160,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Tuch unter dem Bogen**\n\n**Mathematisches Problem:** Die Ecken sind (0 | 0), (a | 0) und (a | 12 − a²). Das Dreieck ist rechtwinklig mit Grundseite a und Höhe h(a). Gesucht ist das Maximum von\n\nT(a) = ½ · a · (12 − a²) = 6a − ½a³, mit 0 ≤ a ≤ √12.\n\n**Lösung:** T′(a) = 6 − 1,5a² = 0 ergibt a = 2 (a = −2 ist nicht zulässig).\nT′ ist für 0 ≤ a < 2 positiv und für a > 2 negativ, also liegt bei a = 2 das Maximum. An den Rändern ist T = 0.\n\nDie zweite Ecke liegt 2 m von der Mitte, die dritte 8 m darüber. Das Tuch ist dann **8 m²** groß.\n\n**Mit a ≤ 1,5:** a = 2 ist nicht mehr erlaubt. T steigt auf [0; 1,5] durchgehend, also liegt das Maximum am Rand a = 1,5. Die Höhe ist dort 9,75 m und die Fläche T(1,5) = **7,3125 m²**.\n\n**B. Zwei Fotos**\n\n**Strategie:** Ich suche zuerst den kleinsten und den größten Wert von F auf [0; 5] und prüfe dann, ob die beiden Zeiten mindestens 2 h auseinanderliegen. Größer als „Maximum minus Minimum“ kann kein Unterschied sein.\n\nF′(t) = 3t² − 14t + 15 = 0 ergibt t = 5/3 und t = 3.\n\n| t | 0 | 5/3 | 3 | 5 |\n|---|---|---|---|---|\n| F(t) | 20 | ≈ 30,19 | 29 | 45 |\n\n**Vorschlag:** Fotos bei **t = 0 und t = 5**. Der Abstand ist 5 h (mindestens 2 h), der Unterschied **25 m²**.\n\n**Reichweite des Belegs:** Das ist nicht nur ein erster Vorschlag, sondern im Modell nachweislich optimal. Zwischen Rändern und kritischen Stellen ist F monoton, also sind 20 und 45 der kleinste und der größte Wert. Über die echte Halle sagt das nur so viel, wie das Modell stimmt.\n\n**C. Ein Foto mit größter freier Fläche**\n\nF′ wechselt bei t = 5/3 von plus nach minus (F′(1) = 4, F′(2) = −1). Dort liegt also ein Hochpunkt mit F(5/3) = 815/27 ≈ 30,19. Die Anzeige stimmt gerundet, ist aber nur ein **lokales** Maximum, weil nur von 0 bis 2 gesucht wurde.\n\nDie Empfehlung ist falsch: Am größten ist die freie Fläche **nach 5 Stunden mit 45 m²** (Randmaximum, Vergleich siehe Tabelle).\n\n**Zweite Suche:** Vermutlich wurde die Ableitung F′(t) = 3t² − 14t + 15 eingegeben, denn F′(3) = 27 − 42 + 15 = 0. F selbst kann es nicht sein, weil F immer mindestens 20 ist.\nF′ wechselt bei 3 von minus nach plus (F′(2) = −1, F′(4) = 7). Die Fläche hat dort also ein **lokales Minimum** von 29 m². Es ist nicht der kleinste Wert insgesamt, das sind 20 m² zu Beginn.\n\n**D. Wachsende Absperrung**\n\n**Übernehmen** kann ich: Die abgesperrte Fläche wird von der freien abgezogen. **Ändern** muss ich: Der Abzug ist nicht konstant, sondern k · t. Deshalb bleibt die beste Zeit nicht gleich, und ich muss neu ableiten.\n\nG(t) = F(t) − kt, mit 0 ≤ t ≤ 2.\nDamit t = 1 (im Inneren) optimal ist, muss G′(1) = F′(1) − k = 4 − k = 0 gelten, also **k = 4 m² je Stunde**.\n\n**Prüfung:** G(t) = t³ − 7t² + 11t + 20 und G′(t) = 3t² − 14t + 11 = (t − 1)(3t − 11).\nDie zweite Nullstelle 11/3 liegt außerhalb von [0; 2]. G′ ist für t < 1 positiv und für 1 < t ≤ 2 negativ.\nG(0) = 20, G(1) = 25, G(2) = 22.\n\nAlso ist die restliche freie Fläche genau nach 1 Stunde am größten, mit **25 m²**. Ohne Absperrung läge das Beste in diesem Zeitraum bei t = 5/3.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Prüfung bestanden: 12 von 12 Punkten** (zum Bestehen waren 10 nötig). Nach meiner Einschätzung beherrschst du **„Ein Tuch und zwei Fotos für die Buchmesse“**, und das ist gespeichert.\n\n**A: Tuch unter dem Bogen (3/3)**\nDu hast die Flächenfunktion mit zulässigem Bereich aufgestellt, $a=2$ mit dem Vorzeichenwechsel begründet (8 m²) und mit der Grenze 1,5 m richtig das Randmaximum von 7,3125 m² gefunden.\n\n**B: Zwei Fotos (3/3)**\nDeine Strategie, erst den kleinsten und größten Wert zu suchen, liefert $t=0$ und $t=5$ mit 25 m² Unterschied. Du hast auch richtig begründet, dass kein Paar besser sein kann. Die Musterlösung beginnt mit einer Wertetabelle, die allein nur eine Vermutung liefert. Dein Weg beweist das Ergebnis direkt.\n\n**C: Größte freie Fläche (3/3)**\nDu hast die Empfehlung zu Recht abgelehnt, weil nur ein lokales Maximum im kleinen Suchfenster gefunden wurde. Richtig sind 45 m² nach 5 Stunden. Auch die zweite Suche hast du als Nullstelle von $F'$ mit einem lokalen Minimum (29 m²) gedeutet.\n\n**D: Wachsende Absperrung (3/3)**\nDu hast den festen Abzug durch $kt$ ersetzt, $k=4$ aus $G'(1)=0$ bestimmt und das Maximum mit dem Vorzeichen von $G'$ im Zeitraum bestätigt (25 m²).\n\nAls Nächstes käme **„Einfache Parametertransformationen in Funktionsuntersuchungen nutzen“**. Sollen wir damit weitermachen, oder möchtest du noch etwas zur Prüfung besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "5249ad57-2de4-56ed-b43c-779f7c1e33cd",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "5249ad57-2de4-56ed-b43c-779f7c1e33cd",
+      "expectedStateVersion": 65,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "5249ad57-2de4-56ed-b43c-779f7c1e33cd",
+      "savedMastery": 1,
+      "stateVersion": 66,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "250daae6-58fd-59e4-8a11-f994e789ee47",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "250daae6-58fd-59e4-8a11-f994e789ee47",
+    "masteredBlockGoals": 5,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11.8,
+    "learner": 18.8
+   }
+  }
+ ]
+}

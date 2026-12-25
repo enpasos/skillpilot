@@ -1,0 +1,1059 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+ "unitId": "4da6f523-f394-52cf-b890-0029402be3c8",
+ "label": "reaction-distance-and-braking-distance",
+ "title": "Reaktionsweg und Bremsweg",
+ "taskId": "fa4591cd-0e19-5ae3-a2eb-b5b3315477fb",
+ "contentSha256": "sha256:f862a727b11cc8086a03174e4594bdef018d4d2da078e816f3b982dc32e35ebf",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "8788f2130d0142121242e2abd9b52ceb67214014",
+  "backendBuild": "8788f2130d0142121242e2abd9b52ceb67214014",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:8e3f0c87a453c7b1bae9c4637a0dc884def71c349e9f7911b51839547282926d"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:d37faeca48f5790e1a245dc01e79f40d74f77aed4028b397187362d706378068",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  },
+  {
+   "fromConversation": 29,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:1ef80958046cdd2a2dcf7458f1a54b5b6a1be7c03ca44ade261f459a37431818",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "e2",
+  "focus": "E2 · Einführungsphase",
+  "blocks": 14,
+  "sequence": [
+   "reaction-distance-and-braking-distance",
+   "work-and-kinetic-energy",
+   "energy-balance-on-a-roller-coaster",
+   "terminal-velocity-in-a-fall",
+   "momentum-and-impulse-during-braking",
+   "conservation-of-momentum-in-recoil",
+   "elastic-and-inelastic-collisions",
+   "gravitational-force-and-field-strength",
+   "gravity-in-a-circular-orbit",
+   "simulating-motion-with-friction",
+   "temperature-and-internal-energy-of-a-gas",
+   "irreversible-processes-and-the-loss-of-useful-energy",
+   "the-carbon-footprint-of-a-heating-system",
+   "work-heat-and-internal-energy"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 179,
+  "conversations": 28,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/physik-e2/autopilot/walk-autopilot-transcript-179.json",
+   "finalSha256": "sha256:8cf16531a806a5ea284dc49368f5cd9090b7420fd240d93e3ab2f744b3e5608a",
+   "sha256": "sha256:605bb978ae9c3d087bbc02b488c400487f6b0a91d85d5e84ac61dd7f194fb4e5",
+   "bytes": 558787,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 115,
+  "restoredOpenings": [
+   "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "30ddb2d7-b991-55fe-9e74-37ffe1048f9f",
+   "chosenBy": "backend",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "30ddb2d7-b991-55fe-9e74-37ffe1048f9f",
+     "completed": true,
+     "turn": 2,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "4a2bf015-052b-4af0-aed7-324259fa1a8a",
+     "completed": true,
+     "turn": 9,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 3,
+   "conversation": 1,
+   "stoppedAtGoalId": "4a2bf015-052b-4af0-aed7-324259fa1a8a",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 4,
+   "newLearningSession": true,
+   "resumedAtGoalId": "4a2bf015-052b-4af0-aed7-324259fa1a8a",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "fa4591cd-0e19-5ae3-a2eb-b5b3315477fb",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:77a6799b0af77a117b2475ac7e639a7cc7f7d95ee53e1d1baacee64462939c65",
+    "rubricRevision": "sha256:329f0e66146ad0c380e6759453fe3b4686c9b3cc1a492552bc0dacdd9101ac5b",
+    "fingerprint": "sha256:fdbc996557b317a81b5954aea35e5fc69ea02da4cb84e5941d5003b585cea7c5",
+    "passedAt": "2026-12-25T15:53:26.671542Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 11,
+   "taskCoverage": 1,
+   "handedInTurn": 12,
+   "evaluatedInTurn": 12,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 12,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 12,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:77a6799b0af77a117b2475ac7e639a7cc7f7d95ee53e1d1baacee64462939c65",
+    "rubricRevision": "sha256:329f0e66146ad0c380e6759453fe3b4686c9b3cc1a492552bc0dacdd9101ac5b",
+    "fingerprint": "sha256:fdbc996557b317a81b5954aea35e5fc69ea02da4cb84e5941d5003b585cea7c5",
+    "passedAt": "2026-12-25T15:53:26.671542Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "c1c71daa-042b-4f4c-8c31-0ac366f5149e",
+   "toTitle": "Mechanische Arbeit als Energieänderung",
+   "to": {
+    "block": "work-and-kinetic-energy",
+    "unitId": "4b47ab0f-f4cc-5f54-9175-aa8165e12982"
+   },
+   "turn": 12,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "30ddb2d7-b991-55fe-9e74-37ffe1048f9f",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 2,
+   "goalId": "4a2bf015-052b-4af0-aed7-324259fa1a8a",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 11,
+   "goalId": "fa4591cd-0e19-5ae3-a2eb-b5b3315477fb",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": true,
+   "offered": 10
+  },
+  {
+   "turn": 12,
+   "goalId": "c1c71daa-042b-4f4c-8c31-0ac366f5149e",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T15:50:40.276Z",
+   "endedAt": "2026-12-25T15:51:20.445Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T15:51:21.493Z",
+   "endedAt": "2026-12-25T15:53:31.176Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "30ddb2d7-b991-55fe-9e74-37ffe1048f9f": "Geradlinige Bewegung mit Reibung modellieren",
+  "4a2bf015-052b-4af0-aed7-324259fa1a8a": "Physik im Straßenverkehr: Sicherheitsabstände bewerten",
+  "fa4591cd-0e19-5ae3-a2eb-b5b3315477fb": "Wo muss der Hallenwagen halten?",
+  "c1c71daa-042b-4f4c-8c31-0ac366f5149e": "Mechanische Arbeit als Energieänderung",
+  "9f2f5ab8-0ae4-5792-b831-82a05af5895c": "Lernkarten - E-Phase"
+ },
+ "cost": {
+  "coachUsd": 0.6888,
+  "learnerUsd": 0.0986,
+  "totalUsd": 0.7874
+ },
+ "startedAt": "2026-12-25T15:50:40.276Z",
+ "finishedAt": "2026-12-25T15:53:31.176Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "In dieser Einheit ist **1 Lernkarte** fällig. Übe sie in der Kartenansicht und schreib mir danach „weiter“, dann machen wir mit deinem Lernziel weiter."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "30ddb2d7-b991-55fe-9e74-37ffe1048f9f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "4a2bf015-052b-4af0-aed7-324259fa1a8a"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "9f2f5ab8-0ae4-5792-b831-82a05af5895c",
+      "practiceScopeId": "physics-e2",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 9,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": "30ddb2d7-b991-55fe-9e74-37ffe1048f9f",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "30ddb2d7-b991-55fe-9e74-37ffe1048f9f",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.7
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Geradlinige Bewegung mit Reibung modellieren\n\nEs gehört zur Einheit „Reaktionsweg und Bremsweg“. Heute geht es darum, aus den Kräften vorherzusagen, wann und wo ein gleitender Körper stehen bleibt.\n\n**Zwei Kräfte auf dem Gleitschuh**\n\nEin Gleitschuh mit $2{,}4\\,\\mathrm{kg}$ gleitet mit $2{,}8\\,\\mathrm{m/s}$ nach Osten. Eine Schnur zieht weiter mit $1{,}8\\,\\mathrm N$ nach Osten, während die ebene Bahn mit $4{,}2\\,\\mathrm N$ nach Westen bremst. Beide Beträge bleiben beim Gleiten gleich. Beim Stillstand wird die Schnur locker. Osten zählt positiv.\n\nBestimme, wann und wie weit vom Start der Schuh hält. Was geschieht danach?\n\nProbier es ruhig mit deinem ersten Ansatz und schreib dazu, wie du darauf kommst. Wenn das Thema noch neu für dich ist, erkläre ich es dir vorher an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "30ddb2d7-b991-55fe-9e74-37ffe1048f9f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "4a2bf015-052b-4af0-aed7-324259fa1a8a"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "30ddb2d7-b991-55fe-9e74-37ffe1048f9f",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "30ddb2d7-b991-55fe-9e74-37ffe1048f9f",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.9,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Mein Ansatz: Ich addiere die Kräfte mit Vorzeichen und rechne dann mit F = m·a.\n\n- Resultierende Kraft: F = +1,8 N − 4,2 N = −2,4 N, also nach Westen.\n- Beschleunigung: a = F/m = −2,4 N / 2,4 kg = −1,0 m/s². Sie ist konstant, weil beide Kräfte beim Gleiten gleich bleiben.\n- Haltezeit: 0 = 2,8 m/s − 1,0 m/s² · t, also t = 2,8 s.\n- Weg: x = 2,8 · 2,8 − 0,5 · 1,0 · 2,8² = 7,84 − 3,92 = 3,92 m östlich vom Start.\n\nProbe: v²/(2·|a|) = 7,84 / 2 = 3,92 m, das passt.\n\nDanach bleibt der Schuh liegen. Die Schnur ist locker und zieht nicht mehr, und die Reibung wirkt nur gegen eine Bewegung oder gegen eine Kraft, die ihn bewegen will. Sie schiebt ihn also nicht nach Westen zurück. Die Formel für v darf man deshalb nach 2,8 s nicht weiter benutzen, sonst käme eine negative Geschwindigkeit heraus.",
+   "coach": [
+    "Alles richtig, und sauber begründet:\n\n- **Kräfte und Beschleunigung:** Du hast mit Vorzeichen bilanziert ($F=-2{,}4\\,\\mathrm N$, $a=-1{,}0\\,\\mathrm{m/s^2}$) und begründet, warum $a$ konstant ist.\n- **Halt:** $2{,}8\\,\\mathrm s$ und $3{,}92\\,\\mathrm m$ östlich vom Start stimmen. Deine Probe über $v^2/(2|a|)$ bestätigt den Weg.\n- **Grenze des Modells:** Du hast erkannt, dass der Schuh liegen bleibt und die Geschwindigkeitsgleichung nach dem Halt nicht mehr gilt.\n\nAus meiner Sicht beherrschst du dieses Lernziel, und es ist als gemeistert gespeichert.\n\nIn dieser Einheit ist wieder **1 Lernkarte** fällig. Danach kommt „Physik im Straßenverkehr: Sicherheitsabstände bewerten“.\n\nIst es für dich okay, mit der Karte weiterzumachen, oder hast du noch Fragen zum Gleitschuh?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "30ddb2d7-b991-55fe-9e74-37ffe1048f9f",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "30ddb2d7-b991-55fe-9e74-37ffe1048f9f",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4a2bf015-052b-4af0-aed7-324259fa1a8a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4a2bf015-052b-4af0-aed7-324259fa1a8a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.4,
+    "learner": 4.9
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Schluss. Dein Lernziel zur Bewegung mit Reibung ist gespeichert. Wenn du weitermachen möchtest, wähle auf [skillpilot.com](https://skillpilot.com/) „Lernen starten“.\n\nSchöne Weihnachtstage!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4a2bf015-052b-4af0-aed7-324259fa1a8a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.6
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "In dieser Einheit ist **1 Lernkarte** fällig. Übe sie in der Kartenansicht und schreib mir danach „weiter“, dann machen wir mit deinem Lernziel weiter."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4a2bf015-052b-4af0-aed7-324259fa1a8a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "c1c71daa-042b-4f4c-8c31-0ac366f5149e"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "9f2f5ab8-0ae4-5792-b831-82a05af5895c",
+      "practiceScopeId": "physics-e2",
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 11,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": "4a2bf015-052b-4af0-aed7-324259fa1a8a",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "4a2bf015-052b-4af0-aed7-324259fa1a8a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.5
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Physik im Straßenverkehr: Sicherheitsabstände bewerten\n\nDie Frage dahinter: **Reicht der Platz noch, um rechtzeitig anzuhalten?**\n\nStell dir vor, du fährst Rad und siehst vor dir plötzlich ein geschlossenes Tor. Du stehst nicht sofort, sondern erst nach einem gewissen Anhalteweg.\n\nSag mir erst einmal deine Vermutung, ohne Rechnung:\n\n1. In welche Abschnitte lässt sich der Weg vom Erkennen des Tors bis zum Stillstand zerlegen?\n2. Was passiert mit jedem dieser Abschnitte, wenn du doppelt so schnell fährst? Und warum?\n\nDu darfst gern raten. Wenn dir das Thema neu ist, sag „erklär mal“, dann zeige ich es dir zuerst an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4a2bf015-052b-4af0-aed7-324259fa1a8a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "c1c71daa-042b-4f4c-8c31-0ac366f5149e"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "4a2bf015-052b-4af0-aed7-324259fa1a8a",
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4a2bf015-052b-4af0-aed7-324259fa1a8a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.8,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, es gibt zwei Abschnitte: den Reaktionsweg, bis ich überhaupt bremse, und den Bremsweg bis zum Stillstand. Bei doppelter Geschwindigkeit verdoppelt sich wohl der Reaktionsweg, weil ich in der gleichen Schrecksekunde doppelt so weit rolle, und der Bremsweg wird mehr als doppelt so lang, ich glaube viermal, weil ich schneller bin und auch länger zum Bremsen brauche.",
+   "coach": [
+    "Deine Vermutung stimmt, auch die Vervierfachung. Deine Begründung lässt sich noch genauer fassen: Bei gleich starker Bremse brauchst du mit doppeltem Tempo **doppelt so lange** zum Anhalten und bist währenddessen **im Mittel doppelt so schnell**. Zusammen ergibt das 2 · 2 = 4.\n\nJetzt prüfst du das an einem neuen Fall:\n\n**Hält der Wagen noch vor der Linie? (Teil 1)**\n\nEin Modellwagen fährt auf gerader Bahn. Als seine Spitze die Startmarke passiert, bekommt er ein Stoppsignal. Bis die Bremse greift, fährt er 0,40 s mit gleichbleibender Geschwindigkeit weiter. Erst dann beginnt der Bremsweg. Das Team hat ihn auf demselben Belag gemessen.\n\n| Geschwindigkeit | Bremsweg |\n|---|---|\n| 1,5 m/s | 0,60 m |\n| 3,0 m/s | 2,40 m |\n\nMia sagt, bei doppelter Geschwindigkeit brauche der Wagen vom Signal bis zum Stillstand genau den doppelten Platz.\n\n1. Wie weit fährt er in den beiden Versuchen?\n2. Prüfe Mias Aussage.\n3. Vergleiche die Änderung des Bremswegs mit der Änderung des Quadrats der Geschwindigkeit.\n4. Was kannst du aus zwei Messungen schließen?\n\nSchreib deinen Rechenweg und deine Begründungen kurz mit auf."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4a2bf015-052b-4af0-aed7-324259fa1a8a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.6,
+    "learner": 2.9
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Anhalteweg = Reaktionsweg + Bremsweg**\n\n- Versuch 1: 1,5 m/s · 0,40 s = 0,60 m, dazu 0,60 m Bremsweg, zusammen **1,20 m**.\n- Versuch 2: 3,0 m/s · 0,40 s = 1,20 m, dazu 2,40 m Bremsweg, zusammen **3,60 m**.\n\n**2. Mias Aussage**\n\nSie stimmt nicht. Bei doppeltem Platz wären es 2 · 1,20 m = 2,40 m, tatsächlich sind es 3,60 m, also das Dreifache. Nur der Reaktionsweg verdoppelt sich, der Bremsweg vervierfacht sich. Zusammen liegt der Faktor deshalb zwischen 2 und 4.\n\n**3. Bremsweg und v²**\n\n- v²: (1,5 m/s)² = 2,25 m²/s² und (3,0 m/s)² = 9,0 m²/s², also Faktor 4.\n- Bremsweg: 2,40 m / 0,60 m = Faktor 4.\n- Probe: 0,60 / 2,25 ≈ 0,267 und 2,40 / 9,0 ≈ 0,267 (in s²/m). Der Quotient ist gleich.\n\n**4. Schluss aus zwei Messungen**\n\nDie Werte passen dazu, dass der Bremsweg proportional zu v² ist. Bewiesen ist das damit aber nicht, weil es nur zwei Punkte sind und ich keine Messunsicherheiten kenne. Man müsste noch bei weiteren Geschwindigkeiten messen, zum Beispiel bei 2,0 m/s. Dort würde ich etwa 0,267 · 4 ≈ 1,07 m Bremsweg erwarten. Außerdem gilt das höchstens für denselben Belag, dieselbe Bremse und den gemessenen Bereich.",
+   "coach": [
+    "Alles richtig. Besonders gut ist, dass du „passt zum Modell“ sauber von „bewiesen“ trennst und eine Messung vorschlägst, mit der man es prüfen kann.\n\n**Teil 2: derselbe Wagen auf einem anderen Belag**\n\nDie Ziellinie liegt 3,90 m hinter der Startmarke. **Direkt auf der Linie steht ein Hindernis.** Auf dem anderen Belag ist der Bremsweg bei 3,0 m/s um 25 % länger.\n\n1. Kommt die Spitze noch vor der Linie zum Stehen?\n2. Welche Reaktionszeit würde sie auf diesem Belag genau auf der Linie zum Stehen bringen?\n3. Wie viel Abstand zum Hindernis braucht der Wagen auf diesem Belag beim Signal, wenn er bei der ursprünglichen Reaktionszeit mindestens 0,20 m davor halten soll?\n\nBegründe auch kurz, ob du den Abstand in Frage 1 für ausreichend hältst."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4a2bf015-052b-4af0-aed7-324259fa1a8a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.8,
+    "learner": 5.9
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Gegeben:** v = 3,0 m/s, Reaktionszeit 0,40 s, Ziellinie mit Hindernis bei 3,90 m. Der neue Bremsweg ist 1,25 · 2,40 m = 3,00 m.\n\n**1. Hält er vor der Linie?**\n\n- Reaktionsweg: 3,0 m/s · 0,40 s = 1,20 m\n- Anhalteweg: 1,20 m + 3,00 m = **4,20 m**\n- 4,20 m > 3,90 m, also **nein**. Er käme erst 0,30 m hinter der Linie zum Stehen und stößt deshalb gegen das Hindernis.\n\nDer Abstand von 3,90 m reicht also nicht. Wenn die Bremsverzögerung gleichmäßig ist, ist er beim Aufprall noch ungefähr 0,95 m/s schnell. Von den 3,00 m Bremsweg fehlen dann noch 0,30 m, also ein Zehntel. Damit ist v² = 0,1 · 9,0 m²/s² = 0,9 m²/s².\n\n**2. Reaktionszeit, um genau auf der Linie zu stehen**\n\n- Für den Reaktionsweg bleiben 3,90 m − 3,00 m = 0,90 m.\n- t = 0,90 m / (3,0 m/s) = **0,30 s**\n- Probe: 0,90 m + 3,00 m = 3,90 m\n\nDas wäre aber kein sicheres Anhalten, weil die Spitze dann genau am Hindernis steht und keine Reserve bleibt.\n\n**3. Nötiger Abstand bei 0,40 s und 0,20 m Reserve**\n\n4,20 m + 0,20 m = **mindestens 4,40 m** beim Signal.\n\n**Bewertung:** 3,90 m halte ich nicht für ausreichend, es fehlen 0,50 m bis zum geforderten Abstand. Auch die 4,40 m gelten nur, wenn die 25 % stimmen und Tempo, Reaktionszeit und Belag gleich bleiben. Bei Messstreuung oder nasser Bahn bräuchte man mehr Reserve.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Auch Teil 2 ist vollständig richtig. Du hast die 25 % nur auf den Bremsweg angewendet, den Halt genau auf der Linie vom sicheren Halt unterschieden und die Grenzen deiner Rechnung genannt. Sogar das Aufpralltempo von rund 0,95 m/s passt.\n\nZwei Situationen fehlen noch: das höchstmögliche Tempo und das Hinterherfahren.\n\n**A. Wie schnell darfst du höchstens sein?**\n\nVor einem geschlossenen Tor hast du 18 m freien Platz. Deine Reaktionszeit ist 0,80 s, danach bremst du gleichmäßig mit 2,5 m/s².\n\n1. Grenze das Tempo, bei dem du genau am Tor stehst, durch Proberechnungen auf 0,1 m/s genau ein. Wenn du die Lösungsformel für quadratische Gleichungen kennst, kontrolliere dein Ergebnis damit.\n2. Welches Tempo würdest du wirklich wählen, und warum?\n\n**B. Hinter einem anderen Rad**\n\nDu und das Rad vor dir fahrt beide 6,0 m/s. Zwischen euch sind 6,0 m. Das Rad vorn bremst plötzlich bis zum Stillstand, und du reagierst 0,80 s später.\n\nReicht der Abstand,\n\n1. wenn ihr beide mit 2,5 m/s² bremst?\n2. wenn das Rad vorn mit 4,0 m/s² bremst und du nur mit 2,5 m/s²?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4a2bf015-052b-4af0-aed7-324259fa1a8a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.6,
+    "learner": 6.9
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Höchstes Tempo vor dem Tor**\n\n**1.** Anhalteweg: s = v · 0,80 s + v² / (2 · 2,5 m/s²). Er soll 18 m sein.\n\n| v in m/s | Reaktionsweg + Bremsweg | Vergleich mit 18 m |\n|---|---|---|\n| 7,0 | 5,60 m + 9,80 m = 15,40 m | zu kurz |\n| 8,0 | 6,40 m + 12,80 m = 19,20 m | zu lang |\n| 7,6 | 6,08 m + 11,55 m = 17,63 m | passt noch |\n| 7,7 | 6,16 m + 11,86 m = 18,02 m | knapp zu lang |\n\nDie Grenze liegt also zwischen 7,6 und 7,7 m/s.\n\nKontrolle mit der Formel (v in m/s): v²/5 + 0,8v − 18 = 0, also v² + 4v − 90 = 0. Daraus folgt v = −2 + √94 ≈ **7,70 m/s** (die negative Lösung passt nicht). Auf eine Stelle gerundet sind das 7,7 m/s, aber damit wäre ich schon etwa 2 cm zu weit. Als Höchstwert gebe ich deshalb abgerundet **7,6 m/s** an.\n\n**2.** Ich würde eher **6,0 m/s** wählen. Dann brauche ich 4,80 m + 7,20 m = 12,0 m und habe 6 m Reserve, falls ich später reagiere oder die Straße nass ist. Bei 7,6 m/s wären es nur knapp 0,4 m Reserve.\n\n**B. Hinter einem anderen Rad**\n\nMein Anhalteweg: 6,0 m/s · 0,80 s + (6,0 m/s)² / (2 · 2,5 m/s²) = 4,80 m + 7,20 m = 12,0 m.\n\n**1. Beide 2,5 m/s²**\n- Das Rad vorn rollt noch 7,20 m. Mir stehen also 6,0 m + 7,20 m = 13,2 m zur Verfügung.\n- 12,0 m < 13,2 m, also **reicht** es, mit 1,2 m Rest.\n- Der Vergleich der Endlagen genügt hier, weil ich nie langsamer als das Rad vorn bin. Der Abstand wird also nur kleiner und ist am Ende am kleinsten.\n\n**2. Vorn 4,0 m/s², ich 2,5 m/s²**\n- Das Rad vorn braucht (6,0 m/s)² / (2 · 4,0 m/s²) = 4,50 m. Mir stehen 10,5 m zur Verfügung.\n- 12,0 m > 10,5 m, also **reicht es nicht**, es fehlen 1,5 m. Ich fahre auf.\n- Das Rad vorn steht nach 1,5 s. Da habe ich noch etwa 2,1 m Abstand, der Zusammenstoß passiert also erst danach.\n- Aufpralltempo: v² = 2 · 2,5 m/s² · 1,5 m = 7,5 m²/s², also v ≈ 2,7 m/s.\n\nDer Abstand müsste hier mindestens 12,0 m − 4,50 m = 7,5 m sein, und mit Reserve mehr. 6 m reichen also nur, wenn der Vordere nicht stärker bremst als ich (oder nur wenig stärker), und darauf kann ich mich nicht verlassen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Stark gelöst. **„Sicherheitsabstände bewerten“ ist nach meiner Einschätzung gemeistert und gespeichert.**\n\n- **Höchstes Tempo:** Du hast das Tempo richtig eingegrenzt und mit der Formel kontrolliert. Du hast auch bemerkt, dass das gerundete Ergebnis 7,7 m/s schon knapp zu schnell ist, und deshalb auf 7,6 m/s abgerundet.\n- **Hinterherfahren:** Beide Fälle stimmen. Du hast begründet, wann der Vergleich der Endlagen genügt. Bei stärkerer Bremse vorn hast du geprüft, dass der Zusammenstoß erst nach dessen Stillstand passiert.\n\nAls Nächstes ist in dieser Einheit **1 Lernkarte** fällig. Danach kannst du mit einem neuen Ziel weitermachen. Passt es dir, mit der Karte weiterzumachen, oder möchtest du vorher noch etwas zu den Sicherheitsabständen fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "4a2bf015-052b-4af0-aed7-324259fa1a8a",
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "4a2bf015-052b-4af0-aed7-324259fa1a8a",
+      "savedMastery": 1,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "fa4591cd-0e19-5ae3-a2eb-b5b3315477fb"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.1,
+    "learner": 12
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Jetzt ist **1 Lernkarte** fällig. Übe sie in der Kartenansicht und schreib mir danach „weiter“, dann suchen wir dein nächstes Lernziel aus."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "9f2f5ab8-0ae4-5792-b831-82a05af5895c",
+      "practiceScopeId": "physics-e2",
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 13,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.9,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Ich habe dein nächstes Ziel gestartet. Es ist eine Prüfung, hier kommt sie.\n\nDein aktives Lernziel: Wo muss der Hallenwagen halten?\n\nDu arbeitest allein und gibst **einmal alles zusammen** ab. Bis dahin gebe ich keine Hinweise und keine Rückmeldung. Maximal gibt es **12 Punkte**.\n\n---\n\nEin Hallenwagen fährt auf ebener gerader Spur auf ein geschlossenes Rolltor zu. Zum Tor hin zählt positiv. Die Wagenmasse beträgt $360\\,\\mathrm{kg}$. Vom Signal bis zum Bremsbeginn bleibt das Tempo gleich. Danach wirkt bis zum Stillstand eine konstante resultierende Bremskraft, anschließend bleibt der Wagen stehen. Alle Angaben sind Modellwerte. Begründe deine Entscheidungen.\n\n**A.** Vom Bremsbeginn an sinkt die Geschwindigkeit in $0{,}90\\,\\mathrm s$ von $5{,}4\\,\\mathrm{m/s}$ auf $2{,}7\\,\\mathrm{m/s}$. Welche Kraft muss für die Bremsphase im Prüfprotokoll stehen? Ein Display verlängert die Geschwindigkeitsgerade bis $2{,}70\\,\\mathrm s$ nach Bremsbeginn. Wann endet die Bremsphase, und welchen Eintrag muss das Display bei $2{,}70\\,\\mathrm s$ zeigen?\n\n**B.** Beim Signal sind vom vorderen Wagenrand bis zum Tor $12{,}25\\,\\mathrm m$ frei. Vor dem Tor muss ein Streifen von $0{,}70\\,\\mathrm m$ frei bleiben. Die Reaktionszeit beträgt $0{,}65\\,\\mathrm s$, danach bremst der Wagen mit der Kraft aus A. Bei welchem größten Starttempo bleibt der Streifen gerade noch frei? Bestimme es auf $0{,}1\\,\\mathrm{m/s}$ und begründe die Grenze für höhere und niedrigere Tempi.\n\n**C.** Für eine längere Spur will man den nutzbaren Weg ab Signal, also ohne den Streifen, und das Starttempo verdoppeln. „Wenn der alte Weg genau gereicht hat, reicht der neue auch.“ Prüfe das für dieselbe Reaktionszeit und Bremskraft. Drücke den fehlenden oder übrigen Platz durch einen Weganteil der alten Fahrt aus.\n\n**D.** Beim Grenztempo aus B verkürzt ein Umbau den Bremsweg um $0{,}80\\,\\mathrm m$, verlängert aber die Reaktion um $0{,}15\\,\\mathrm s$. Bleibt der ganze Streifen frei? Bestimme seine tatsächlich freie Breite."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "fa4591cd-0e19-5ae3-a2eb-b5b3315477fb",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "fa4591cd-0e19-5ae3-a2eb-b5b3315477fb"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "fa4591cd-0e19-5ae3-a2eb-b5b3315477fb",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "fa4591cd-0e19-5ae3-a2eb-b5b3315477fb"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "fa4591cd-0e19-5ae3-a2eb-b5b3315477fb",
+      "expectedStateVersion": 14,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 15
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "fa4591cd-0e19-5ae3-a2eb-b5b3315477fb",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "c1c71daa-042b-4f4c-8c31-0ac366f5149e"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fa4591cd-0e19-5ae3-a2eb-b5b3315477fb",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.9,
+    "learner": 2
+   }
+  },
+  {
+   "index": 12,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Kraft und Display**\n\nZum Tor hin ist positiv.\n\n- a = Δv/Δt = (2,7 − 5,4) m/s / 0,90 s = −3,0 m/s²\n- F = m · a = 360 kg · (−3,0 m/s²) = **−1080 N**\n\nIns Protokoll gehört also eine resultierende Kraft von 1080 N **gegen die Fahrtrichtung**.\n\n- Ende der Bremsphase: 0 = 5,4 m/s − 3,0 m/s² · t, also **t = 1,8 s** nach Bremsbeginn.\n- Bei 2,70 s muss das Display **v = 0 m/s** zeigen. Auch a und die resultierende Kraft sind dann null.\n- Die verlängerte Gerade ergäbe 5,4 − 3,0 · 2,7 = −2,7 m/s. Das hieße, der Wagen fährt rückwärts. Er bleibt aber laut Modell stehen, die Gerade gilt nur bis 1,8 s.\n\n**B. Größtes Starttempo**\n\n- Nutzbarer Weg: 12,25 m − 0,70 m = 11,55 m\n- Anhalteweg: s = v · 0,65 s + v² / (2 · 3,0 m/s²)\n- Gleichsetzen (v in m/s): v²/6 + 0,65v = 11,55, also v² + 3,9v − 69,3 = 0\n- v = −1,95 + √(1,95² + 69,3) = −1,95 + 8,55 = **6,6 m/s** (die negative Lösung passt nicht)\n- Probe: 4,29 m + 7,26 m = 11,55 m\n\nReaktionsweg und Bremsweg werden beide mit steigendem v größer. Unter 6,6 m/s bleibt deshalb mehr als 0,70 m frei, darüber ragt der Wagen in den Streifen. Zum Vergleich: Bei 6,5 m/s sind es etwa 11,27 m, bei 6,7 m/s etwa 11,84 m.\n\n**C. Doppelter Weg und doppeltes Tempo**\n\n- Alt: d = v · t_R + v²/(2b), mit b = 3,0 m/s²\n- Verfügbar neu: 2d = 2v · t_R + 2 · v²/(2b)\n- Benötigt neu: 2v · t_R + 4 · v²/(2b)\n- Differenz: **es fehlen 2 · v²/(2b), also zwei alte Bremswege.**\n\nDie Aussage ist damit **falsch** für jedes v > 0. Der Reaktionsweg verdoppelt sich nur, der Bremsweg vervierfacht sich, weil er zu v² proportional ist.\n\nMit den Werten aus B: verfügbar sind 23,10 m, benötigt werden 8,58 m + 29,04 m = 37,62 m. Es fehlen 14,52 m = 2 · 7,26 m.\n\n**D. Umbau**\n\n- Bremsweg: 7,26 m − 0,80 m = 6,46 m\n- Reaktionsweg: 6,6 m/s · (0,65 s + 0,15 s) = 5,28 m\n- Anhalteweg: 11,74 m\n- Freie Breite: 12,25 m − 11,74 m = **0,51 m**\n\n**Nein**, der Streifen bleibt nicht ganz frei, es fehlen 0,19 m. Der Wagen stößt aber noch nicht ans Tor. Die längere Reaktion bringt 6,6 m/s · 0,15 s = 0,99 m zusätzlichen Weg, das ist mehr als die 0,80 m, die beim Bremsen gespart werden.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Prüfung bestanden mit 12 von 12 Punkten.** „Wo muss der Hallenwagen halten?“ ist nach meiner Einschätzung gemeistert und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** Bremskraft und Display | 3/3 | 1080 N gegen die Fahrtrichtung, Stillstand nach 1,8 s, Anzeige null bei 2,70 s. Du hast erklärt, warum die verlängerte Gerade dort nicht mehr gilt. |\n| **B** Tempogrenze | 3/3 | 6,6 m/s aus der Platzbedingung mit Probe, und beide Seiten der Grenze begründet. |\n| **C** Doppelter Weg und doppeltes Tempo | 3/3 | Die Aussage widerlegt und das Defizit allgemein als zwei alte Bremswege ausgedrückt. |\n| **D** Umbau | 3/3 | Beide gegenläufigen Änderungen verrechnet, 0,51 m bleiben frei. |\n\n**Zur Musterlösung:** Sie geht im Wesentlichen denselben Weg wie du. In B nähert sie sich der Grenze durch Proberechnungen, du hast die quadratische Gleichung direkt gelöst. Beides ist gleichwertig.\n\nAls Nächstes käme **Mechanische Arbeit als Energieänderung**. Ist es okay, damit weiterzumachen, oder möchtest du noch bei der Prüfung bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "fa4591cd-0e19-5ae3-a2eb-b5b3315477fb",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "fa4591cd-0e19-5ae3-a2eb-b5b3315477fb",
+      "expectedStateVersion": 15,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "fa4591cd-0e19-5ae3-a2eb-b5b3315477fb",
+      "savedMastery": 1,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c1c71daa-042b-4f4c-8c31-0ac366f5149e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c1c71daa-042b-4f4c-8c31-0ac366f5149e",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11.5,
+    "learner": 12
+   }
+  }
+ ]
+}

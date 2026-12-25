@@ -1,0 +1,933 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "de29fd8d-887a-5f71-976a-8d01380fc3cd",
+ "label": "reconstructing-a-polynomial-from-two-conditions",
+ "title": "Ein Polynom aus zwei Bedingungen rekonstruieren",
+ "taskId": "bd10739c-1b64-531c-8a04-ffcacf45f2bd",
+ "contentSha256": "sha256:0f9dc2343adf6779fdab27fcc7eb050fa22eb9d1cc971c760302436b85ef4113",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "8788f2130d0142121242e2abd9b52ceb67214014",
+  "backendBuild": "8788f2130d0142121242e2abd9b52ceb67214014",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:f441748c46909ecab1fc1ed6e4ab6eaa2ecacb7912dad80c532a79f9cf30a829"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:d37faeca48f5790e1a245dc01e79f40d74f77aed4028b397187362d706378068",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  },
+  {
+   "fromConversation": 35,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:1ef80958046cdd2a2dcf7458f1a54b5b6a1be7c03ca44ade261f459a37431818",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "e2",
+  "focus": "E2 · Einführungsphase",
+  "blocks": 17,
+  "sequence": [
+   "reading-gradients-from-the-graph-of-the-derivative",
+   "the-power-rule-and-differentiating-polynomials",
+   "monotonicity-and-extrema-using-the-first-derivative",
+   "finding-maxima-and-minima-using-the-second-derivative",
+   "concavity-and-points-of-inflection",
+   "necessary-and-sufficient-conditions-for-features-of-curves",
+   "investigating-the-shape-of-a-polynomial-graph",
+   "differentiating-reciprocals-and-roots",
+   "the-derivatives-of-sine-and-cosine",
+   "tangents-normals-and-angles-of-intersection",
+   "using-a-tangent-as-an-approximation",
+   "locating-and-counting-points-of-intersection",
+   "optimisation-on-an-interval",
+   "reconstructing-a-polynomial-from-two-conditions",
+   "adding-and-scaling-displacements-in-3d",
+   "distance-between-two-points-in-3d",
+   "lines-line-segments-and-travel-time-in-3d"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 225,
+  "conversations": 34,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-e2/autopilot/walk-autopilot-transcript-225.json",
+   "finalSha256": "sha256:2fdcdce6432f7690b701bd18d9040d988f7e139c3cd9749859bcd5355ed85c02",
+   "sha256": "sha256:b79e794435f64fa68e0ec244b5ee03df597830b82e5c278b5a8d6b4642e8df8a",
+   "bytes": 696837,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 128,
+  "restoredOpenings": [
+   "71cec9fb-3751-4d61-8b34-c5adbbf6e5f2"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 161,
+   "firstGoalId": "250daae6-58fd-59e4-8a11-f994e789ee47",
+   "chosenBy": "backend",
+   "startedInTurn": 160
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "250daae6-58fd-59e4-8a11-f994e789ee47",
+     "completed": true,
+     "turn": 164,
+     "conversation": 27,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "6947245e-6bd7-52d7-9bc2-0c60cfa447c5",
+     "completed": true,
+     "turn": 168,
+     "conversation": 28,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "8e1b0d9c-fa32-5ccd-9c11-77e788ae0941",
+     "completed": true,
+     "turn": 171,
+     "conversation": 28,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 165,
+   "conversation": 27,
+   "stoppedAtGoalId": "6947245e-6bd7-52d7-9bc2-0c60cfa447c5",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 28,
+   "turn": 166,
+   "newLearningSession": true,
+   "resumedAtGoalId": "6947245e-6bd7-52d7-9bc2-0c60cfa447c5",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "bd10739c-1b64-531c-8a04-ffcacf45f2bd",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:fd2f8b22b6e8ea60044bc4d535d0f317a1e25328e1400b1a7ecb8fcc2d460e43",
+    "rubricRevision": "sha256:6f51bccbb87023719e3b8ddfd509e567d37f1d20164ca7a8bd3ead70099cdde6",
+    "fingerprint": "sha256:be8c4a0d91b2fe08c0b2143ea4e8e587a6f16f41e5a786c7a7821abe293fccdf",
+    "passedAt": "2026-12-25T16:28:03.034953Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 172,
+   "taskCoverage": 1,
+   "handedInTurn": 173,
+   "evaluatedInTurn": 173,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 173,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 173,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:fd2f8b22b6e8ea60044bc4d535d0f317a1e25328e1400b1a7ecb8fcc2d460e43",
+    "rubricRevision": "sha256:6f51bccbb87023719e3b8ddfd509e567d37f1d20164ca7a8bd3ead70099cdde6",
+    "fingerprint": "sha256:be8c4a0d91b2fe08c0b2143ea4e8e587a6f16f41e5a786c7a7821abe293fccdf",
+    "passedAt": "2026-12-25T16:28:03.034953Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "be0e8715-3c3a-5ffb-937a-0b6bce4f01d8",
+   "toTitle": "Vektoren als Orts-, Richtungs- und Verschiebungsvektoren im Raum beschreiben",
+   "to": {
+    "block": "adding-and-scaling-displacements-in-3d",
+    "unitId": "92551433-9e0d-5d6a-be4f-207a3f8d3e7f"
+   },
+   "turn": 173,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 160,
+   "goalId": "250daae6-58fd-59e4-8a11-f994e789ee47",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 164,
+   "goalId": "6947245e-6bd7-52d7-9bc2-0c60cfa447c5",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 168,
+   "goalId": "8e1b0d9c-fa32-5ccd-9c11-77e788ae0941",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 171,
+   "goalId": "bd10739c-1b64-531c-8a04-ffcacf45f2bd",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 173,
+   "goalId": "be0e8715-3c3a-5ffb-937a-0b6bce4f01d8",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 27,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T16:25:26.725Z",
+   "endedAt": "2026-12-25T16:26:14.120Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 28,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T16:26:14.866Z",
+   "endedAt": "2026-12-25T16:28:08.398Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "250daae6-58fd-59e4-8a11-f994e789ee47": "Einfache Parametertransformationen in Funktionsuntersuchungen nutzen",
+  "6947245e-6bd7-52d7-9bc2-0c60cfa447c5": "Parameterwerte aus vorgegebenen Funktionseigenschaften bestimmen",
+  "8e1b0d9c-fa32-5ccd-9c11-77e788ae0941": "Ganzrationale Funktionen aus Eigenschaften rekonstruieren",
+  "bd10739c-1b64-531c-8a04-ffcacf45f2bd": "Brunnen, Deckel und Griff",
+  "be0e8715-3c3a-5ffb-937a-0b6bce4f01d8": "Vektoren als Orts-, Richtungs- und Verschiebungsvektoren im Raum beschreiben",
+  "5249ad57-2de4-56ed-b43c-779f7c1e33cd": "Ein Tuch und zwei Fotos für die Buchmesse"
+ },
+ "cost": {
+  "coachUsd": 0.569,
+  "learnerUsd": 0.1477,
+  "totalUsd": 0.7167
+ },
+ "startedAt": "2026-12-25T16:25:26.725Z",
+ "finishedAt": "2026-12-25T16:28:08.398Z",
+ "transcript": [
+  {
+   "index": 160,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Tuch unter dem Bogen**\n\n**Mathematisches Problem:** Die Ecken sind (0 | 0), (a | 0) und (a | 12 − a²). Das Dreieck ist rechtwinklig mit Grundseite a und Höhe h(a). Gesucht ist das Maximum von\n\nT(a) = ½ · a · (12 − a²) = 6a − ½a³, mit 0 ≤ a ≤ √12.\n\n**Lösung:** T′(a) = 6 − 1,5a² = 0 ergibt a = 2 (a = −2 ist nicht zulässig).\nT′ ist für 0 ≤ a < 2 positiv und für a > 2 negativ, also liegt bei a = 2 das Maximum. An den Rändern ist T = 0.\n\nDie zweite Ecke liegt 2 m von der Mitte, die dritte 8 m darüber. Das Tuch ist dann **8 m²** groß.\n\n**Mit a ≤ 1,5:** a = 2 ist nicht mehr erlaubt. T steigt auf [0; 1,5] durchgehend, also liegt das Maximum am Rand a = 1,5. Die Höhe ist dort 9,75 m und die Fläche T(1,5) = **7,3125 m²**.\n\n**B. Zwei Fotos**\n\n**Strategie:** Ich suche zuerst den kleinsten und den größten Wert von F auf [0; 5] und prüfe dann, ob die beiden Zeiten mindestens 2 h auseinanderliegen. Größer als „Maximum minus Minimum“ kann kein Unterschied sein.\n\nF′(t) = 3t² − 14t + 15 = 0 ergibt t = 5/3 und t = 3.\n\n| t | 0 | 5/3 | 3 | 5 |\n|---|---|---|---|---|\n| F(t) | 20 | ≈ 30,19 | 29 | 45 |\n\n**Vorschlag:** Fotos bei **t = 0 und t = 5**. Der Abstand ist 5 h (mindestens 2 h), der Unterschied **25 m²**.\n\n**Reichweite des Belegs:** Das ist nicht nur ein erster Vorschlag, sondern im Modell nachweislich optimal. Zwischen Rändern und kritischen Stellen ist F monoton, also sind 20 und 45 der kleinste und der größte Wert. Über die echte Halle sagt das nur so viel, wie das Modell stimmt.\n\n**C. Ein Foto mit größter freier Fläche**\n\nF′ wechselt bei t = 5/3 von plus nach minus (F′(1) = 4, F′(2) = −1). Dort liegt also ein Hochpunkt mit F(5/3) = 815/27 ≈ 30,19. Die Anzeige stimmt gerundet, ist aber nur ein **lokales** Maximum, weil nur von 0 bis 2 gesucht wurde.\n\nDie Empfehlung ist falsch: Am größten ist die freie Fläche **nach 5 Stunden mit 45 m²** (Randmaximum, Vergleich siehe Tabelle).\n\n**Zweite Suche:** Vermutlich wurde die Ableitung F′(t) = 3t² − 14t + 15 eingegeben, denn F′(3) = 27 − 42 + 15 = 0. F selbst kann es nicht sein, weil F immer mindestens 20 ist.\nF′ wechselt bei 3 von minus nach plus (F′(2) = −1, F′(4) = 7). Die Fläche hat dort also ein **lokales Minimum** von 29 m². Es ist nicht der kleinste Wert insgesamt, das sind 20 m² zu Beginn.\n\n**D. Wachsende Absperrung**\n\n**Übernehmen** kann ich: Die abgesperrte Fläche wird von der freien abgezogen. **Ändern** muss ich: Der Abzug ist nicht konstant, sondern k · t. Deshalb bleibt die beste Zeit nicht gleich, und ich muss neu ableiten.\n\nG(t) = F(t) − kt, mit 0 ≤ t ≤ 2.\nDamit t = 1 (im Inneren) optimal ist, muss G′(1) = F′(1) − k = 4 − k = 0 gelten, also **k = 4 m² je Stunde**.\n\n**Prüfung:** G(t) = t³ − 7t² + 11t + 20 und G′(t) = 3t² − 14t + 11 = (t − 1)(3t − 11).\nDie zweite Nullstelle 11/3 liegt außerhalb von [0; 2]. G′ ist für t < 1 positiv und für 1 < t ≤ 2 negativ.\nG(0) = 20, G(1) = 25, G(2) = 22.\n\nAlso ist die restliche freie Fläche genau nach 1 Stunde am größten, mit **25 m²**. Ohne Absperrung läge das Beste in diesem Zeitraum bei t = 5/3.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Prüfung bestanden: 12 von 12 Punkten** (zum Bestehen waren 10 nötig). Nach meiner Einschätzung beherrschst du **„Ein Tuch und zwei Fotos für die Buchmesse“**, und das ist gespeichert.\n\n**A: Tuch unter dem Bogen (3/3)**\nDu hast die Flächenfunktion mit zulässigem Bereich aufgestellt, $a=2$ mit dem Vorzeichenwechsel begründet (8 m²) und mit der Grenze 1,5 m richtig das Randmaximum von 7,3125 m² gefunden.\n\n**B: Zwei Fotos (3/3)**\nDeine Strategie, erst den kleinsten und größten Wert zu suchen, liefert $t=0$ und $t=5$ mit 25 m² Unterschied. Du hast auch richtig begründet, dass kein Paar besser sein kann. Die Musterlösung beginnt mit einer Wertetabelle, die allein nur eine Vermutung liefert. Dein Weg beweist das Ergebnis direkt.\n\n**C: Größte freie Fläche (3/3)**\nDu hast die Empfehlung zu Recht abgelehnt, weil nur ein lokales Maximum im kleinen Suchfenster gefunden wurde. Richtig sind 45 m² nach 5 Stunden. Auch die zweite Suche hast du als Nullstelle von $F'$ mit einem lokalen Minimum (29 m²) gedeutet.\n\n**D: Wachsende Absperrung (3/3)**\nDu hast den festen Abzug durch $kt$ ersetzt, $k=4$ aus $G'(1)=0$ bestimmt und das Maximum mit dem Vorzeichen von $G'$ im Zeitraum bestätigt (25 m²).\n\nAls Nächstes käme **„Einfache Parametertransformationen in Funktionsuntersuchungen nutzen“**. Sollen wir damit weitermachen, oder möchtest du noch etwas zur Prüfung besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "5249ad57-2de4-56ed-b43c-779f7c1e33cd",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "5249ad57-2de4-56ed-b43c-779f7c1e33cd",
+      "expectedStateVersion": 65,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "5249ad57-2de4-56ed-b43c-779f7c1e33cd",
+      "savedMastery": 1,
+      "stateVersion": 66,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "250daae6-58fd-59e4-8a11-f994e789ee47",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "250daae6-58fd-59e4-8a11-f994e789ee47",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.8,
+    "learner": 18.8
+   }
+  },
+  {
+   "index": 161,
+   "conversation": 27,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Einfache Parametertransformationen in Funktionsuntersuchungen nutzen\n\nDie Leitfrage: Was passiert mit einer Kurve, wenn du jede Höhe $f(x)$ mit derselben Zahl $a$ multiplizierst und dann $b$ addierst?\n\n$$g(x)=a\\cdot f(x)+b$$\n\nSo kannst du viel über $g$ herausfinden, ohne alles neu zu berechnen.\n\n**Probier eine erste Idee:** Der Graph von $f$ hat einen Tiefpunkt bei $(1\\mid 2)$. Er fällt links davon und steigt rechts davon. Nun sei\n\n$$g(x)=-2\\cdot f(x)+5.$$\n\nWo liegt der entsprechende Punkt von $g$, ist er ein Hoch- oder ein Tiefpunkt, und warum?\n\nEine Vermutung reicht völlig. Wenn dir das Thema noch neu ist, sag einfach „erklär mal“, dann gehen wir es zuerst an einem Beispiel durch."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 66,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "250daae6-58fd-59e4-8a11-f994e789ee47",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "6947245e-6bd7-52d7-9bc2-0c60cfa447c5"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "250daae6-58fd-59e4-8a11-f994e789ee47",
+      "expectedStateVersion": 66,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "250daae6-58fd-59e4-8a11-f994e789ee47",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.4
+   }
+  },
+  {
+   "index": 162,
+   "conversation": 27,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: Der Punkt liegt bei $(1\\mid 1)$, denn $-2\\cdot 2+5=1$, die $x$-Stelle bleibt gleich. Es ist ein Hochpunkt, weil die Multiplikation mit $-2$ das Steigen und Fallen umdreht: $g$ steigt links von $1$ und fällt rechts davon (das $+5$ verschiebt nur nach oben).",
+   "coach": [
+    "**Richtig, und gut begründet.** Die $x$-Stelle bleibt, die Höhe wird zu $1$, und der negative Faktor macht aus dem Tiefpunkt einen Hochpunkt. Auch den Grund, warum $+5$ an der Monotonie nichts ändert, hast du richtig: Alle Höhen verschieben sich gleich.\n\nJetzt andersherum, du kennst die Wirkung und suchst die Parameter:\n\n**Eine verdrehte Skala**\n\nDer Graph von $f$ steigt bis zu seinem Hochpunkt $(2\\mid5)$ und fällt danach. Bei $x=4$ wechselt er in $(4\\mid3)$ von Rechts- zu Linkskrümmung. Eine Anzeige verwendet stattdessen $g(x)=a f(x)+b$. Beim Hochpunkt von $f$ zeigt sie $-4$, beim Wendepunkt $0$.\n\nBestimme die Skala. Was geschieht mit den Punkten, der Monotonie und der Krümmung?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "250daae6-58fd-59e4-8a11-f994e789ee47",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 163,
+   "conversation": 27,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Skala:** Die $x$-Stellen bleiben gleich, also gilt:\n\n- Hochpunkt: $5a+b=-4$\n- Wendepunkt: $3a+b=0$\n\nDie zweite Gleichung von der ersten abziehen ergibt $2a=-4$, also $a=-2$. Dann ist $-6+b=0$, also $b=6$.\n\n$$g(x)=-2f(x)+6$$\n\nProbe: $-2\\cdot5+6=-4$ und $-2\\cdot3+6=0$. Passt.\n\n**Punkte:** Aus dem Hochpunkt $(2\\mid5)$ wird der Tiefpunkt $(2\\mid-4)$. Aus dem Wendepunkt $(4\\mid3)$ wird der Wendepunkt $(4\\mid0)$.\n\n**Monotonie:** Es gilt $g'(x)=-2f'(x)$, das Vorzeichen dreht sich also um. $g$ fällt bis $x=2$ und steigt danach.\n\n**Krümmung:** Es gilt $g''(x)=-2f''(x)$, auch hier dreht sich das Vorzeichen um. $g$ ist vor $x=4$ linksgekrümmt und danach rechtsgekrümmt. Bei $x=4$ wechselt die Krümmung weiterhin, deshalb bleibt es eine Wendestelle.\n\nDas $+6$ fällt beim Ableiten weg. Es ändert nur die Höhen, nicht die Monotonie und nicht die Krümmung.",
+   "coach": [
+    "**Alles richtig.** Du hast die Skala sauber bestimmt, die Probe gemacht und erklärt, warum Monotonie und Krümmung sich umkehren, während die Wendestelle bleibt.\n\nOffen sind noch die Nullstellen, die Streckung und ein Sonderfall. Nimm dafür $f(x)=x^2-4$.\n\n1. Vergleiche die Nullstellen von $f$, $g(x)=3f(x)$ und $h(x)=3f(x)-15$. Welche bleiben erhalten, welche ändern sich, und warum?\n2. Wie groß ist der Höhenunterschied zwischen den Stellen $x=0$ und $x=2$ bei $f$ und bei $h$? Was sagt dir das über die Wirkung der $3$ und der $-15$?\n3. Was wird aus $a\\cdot f(x)+b$ für $a=0$? Was passiert dann mit Extrempunkt, Monotonie und Nullstellen?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "250daae6-58fd-59e4-8a11-f994e789ee47",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.9,
+    "learner": 5.7
+   }
+  },
+  {
+   "index": 164,
+   "conversation": 27,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Nullstellen**\n\n- $f$: $x^2-4=0$, also $x=\\pm2$.\n- $g$: $3(x^2-4)=0$, also ebenfalls $x=\\pm2$.\n- $h$: $3x^2-12-15=3x^2-27=0$, also $x^2=9$ und $x=\\pm3$.\n\nBei $g$ bleiben die Nullstellen, weil $3\\cdot0=0$ ist. Bei $h$ ändern sie sich, weil danach noch $15$ abgezogen wird. $h(x)=0$ bedeutet $f(x)=5$, gesucht sind also die Stellen, an denen $f$ die Höhe $5$ hat.\n\n**2. Höhenunterschied**\n\n- $f$: $f(2)-f(0)=0-(-4)=4$\n- $h$: $h(2)-h(0)=-15-(-27)=12$\n\nDer Unterschied ist bei $h$ dreimal so groß. Die $3$ streckt also alle Höhenunterschiede. Die $-15$ fällt beim Subtrahieren weg und verschiebt nur alles um $15$ nach unten.\n\n**3. Sonderfall $a=0$**\n\nDann ist $g(x)=b$, also eine waagerechte Gerade.\n\n- **Extrempunkt:** Es gibt keinen echten Hoch- oder Tiefpunkt mehr, weil alle Punkte gleich hoch sind.\n- **Monotonie:** $g$ steigt nicht und fällt nicht, sondern ist konstant ($g'(x)=0$).\n- **Nullstellen:** Für $b\\neq0$ gibt es keine. Für $b=0$ ist jede Stelle $x$ eine Nullstelle.",
+   "coach": [
+    "**Stark, das Lernziel „Einfache Parametertransformationen in Funktionsuntersuchungen nutzen“ ist geschafft und gespeichert.**\n\n- **Nullstellen:** Du hast richtig erkannt, dass sie beim reinen Strecken bleiben und dass für $h$ nun $f(x)=5$ gelten muss.\n- **Streckung:** Aus dem Höhenunterschied $4$ wird $12$. Die $3$ streckt, die $-15$ verschiebt nur.\n- **Sonderfall $a=0$:** Du hast die waagerechte Gerade und beide Fälle bei den Nullstellen sauber unterschieden.\n\nZusammen mit deinen früheren Antworten zu Lage, Monotonie, Krümmung und der Bestimmung von $a$ und $b$ ist das Thema vollständig abgedeckt.\n\nAls Nächstes käme **„Parameterwerte aus vorgegebenen Funktionseigenschaften bestimmen“**. Wollen wir damit weitermachen, oder hast du noch Fragen zum bisherigen Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "250daae6-58fd-59e4-8a11-f994e789ee47",
+      "expectedStateVersion": 66,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "250daae6-58fd-59e4-8a11-f994e789ee47",
+      "savedMastery": 1,
+      "stateVersion": 67,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6947245e-6bd7-52d7-9bc2-0c60cfa447c5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6947245e-6bd7-52d7-9bc2-0c60cfa447c5",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.4,
+    "learner": 5.7
+   }
+  },
+  {
+   "index": 165,
+   "conversation": 27,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. Dein Erfolg bei den Parametertransformationen ist gespeichert.\n\nWenn du weitermachen möchtest, starte am besten auf [skillpilot.com](https://skillpilot.com/) mit „Lernen starten“ neu, denn eine Lernsitzung gilt nur 24 Stunden. Schöne Feiertage und bis bald! 🎄"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6947245e-6bd7-52d7-9bc2-0c60cfa447c5",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.9
+   }
+  },
+  {
+   "index": 166,
+   "conversation": 28,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Parameterwerte aus vorgegebenen Funktionseigenschaften bestimmen\n\nDie Grundidee: Ein Parameter ist eine feste Zahl im Funktionsterm. Du übersetzt die verlangte Eigenschaft in eine Gleichung für diese Zahl und prüfst danach, ob der Graph die Eigenschaft wirklich hat.\n\n**Wo liegt die Spitze?**\n\nGegeben ist $p(x) = -x^3 + ax$. Der Graph soll an der Stelle $x = 2$ einen Hochpunkt haben.\n\n1. Bestimme $a$ und begründe deine Bedingung.\n2. Warum genügt es noch nicht, nur eine waagerechte Tangente nachzuweisen?\n3. Zeige **ohne die zweite Ableitung**, dass dein Wert wirklich passt.\n\nSchreib deine Rechnung oder auch nur deine erste Idee. Wenn du lieber zuerst ein erklärtes Beispiel sehen möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 67,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6947245e-6bd7-52d7-9bc2-0c60cfa447c5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "be0e8715-3c3a-5ffb-937a-0b6bce4f01d8"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "6947245e-6bd7-52d7-9bc2-0c60cfa447c5",
+      "expectedStateVersion": 67,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6947245e-6bd7-52d7-9bc2-0c60cfa447c5",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.2
+   }
+  },
+  {
+   "index": 167,
+   "conversation": 28,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Bestimmung von a**\n\nBei einem Hochpunkt an der Stelle x = 2 muss die Tangente dort waagerecht sein, also p'(2) = 0.\n\np'(x) = -3x² + a\np'(2) = -12 + a = 0, also **a = 12**\n\n**2. Warum das noch nicht reicht**\n\np'(2) = 0 ist nur eine notwendige Bedingung. An so einer Stelle könnte auch ein Tiefpunkt oder ein Sattelpunkt liegen, wie bei x³ an der Stelle 0.\n\n**3. Nachweis ohne zweite Ableitung (Vorzeichenwechsel)**\n\np'(x) = -3x² + 12 = -3(x - 2)(x + 2)\n\nDie Nullstellen von p' sind nur -2 und 2, deshalb reicht je ein Testwert links und rechts von 2 (zwischen den Nullstellen):\n\n- p'(1) = -3 + 12 = 9 > 0, der Graph steigt\n- p'(3) = -27 + 12 = -15 < 0, der Graph fällt\n\np' wechselt bei x = 2 von plus nach minus, also liegt dort wirklich ein Hochpunkt.\n\n**Probe:** p(2) = -8 + 24 = 16, der Hochpunkt ist H(2 | 16). Die Nachbarwerte p(1) = 11 und p(3) = 9 sind beide kleiner, das passt.",
+   "coach": [
+    "Das ist vollständig richtig und gut begründet. Du hast die notwendige Bedingung sauber vom Nachweis getrennt, und die Faktorisierung zeigt, warum deine Testwerte 1 und 3 ausreichen. Die Nachbarwerte von p sind eine gute Plausibilitätsprobe. Den eigentlichen Beweis liefert aber dein Vorzeichenwechsel.\n\nZum Lernziel gehören auch Nullstellen und Wendestellen, deshalb kommt dazu noch eine Aufgabe.\n\n**a)** Gegeben ist $f(x) = x^3 + bx^2 + c$. Der Graph soll bei $x = 1$ eine Wendestelle und bei $x = 2$ eine Nullstelle haben. Bestimme $b$ und $c$ und begründe jede Bedingung. Prüfe auch, ob wirklich eine Wendestelle vorliegt.\n\n**b)** Gegeben ist $g(x) = x^4 - 4x^3 + kx^2$. Lässt sich $k$ so wählen, dass der Graph bei $x = 1$ eine Wendestelle hat? Begründe deine Antwort."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6947245e-6bd7-52d7-9bc2-0c60cfa447c5",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.3,
+    "learner": 4.6
+   }
+  },
+  {
+   "index": 168,
+   "conversation": 28,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)**\n\nf'(x) = 3x² + 2bx, f''(x) = 6x + 2b\n\n- **Wendestelle bei x = 1:** Dort ändert sich die Krümmung, also muss f''(1) = 0 sein: 6 + 2b = 0, also **b = -3**.\n- **Nullstelle bei x = 2:** Das heißt f(2) = 0: 8 + 4·(-3) + c = 0, also **c = 4**.\n\n**Prüfung:** f''(x) = 6x - 6. Es ist f''(0) = -6 < 0 und f''(2) = 6 > 0. f'' wechselt bei x = 1 das Vorzeichen, also liegt dort wirklich eine Wendestelle.\n\nProbe: f(2) = 8 - 12 + 4 = 0 ✓\n\n**b)**\n\ng'(x) = 4x³ - 12x² + 2kx, g''(x) = 12x² - 24x + 2k\n\nNotwendig ist g''(1) = 0: 12 - 24 + 2k = 0, also k = 6. Nur dieser Wert kommt in Frage.\n\nMit k = 6 ist aber g''(x) = 12x² - 24x + 12 = 12(x - 1)².\n\nDas ist links und rechts von 1 positiv, z. B. g''(0) = 12 und g''(2) = 12. Es gibt also **keinen Vorzeichenwechsel**. Der Graph bleibt linksgekrümmt, bei x = 1 ist keine Wendestelle.\n\n**Antwort:** Nein, es gibt kein passendes k. Für k ≠ 6 ist g''(1) ≠ 0, und für k = 6 fehlt der Vorzeichenwechsel.",
+   "coach": [
+    "Beides ist richtig, und du hast alles selbstständig begründet:\n\n- **a)** Du hast Wendestelle und Nullstelle korrekt in Gleichungen übersetzt und den Vorzeichenwechsel von $f''$ geprüft. Da $f''$ linear ist, reichen deine zwei Testwerte.\n- **b)** Du hast erkannt, dass $g''(1) = 0$ nur den einzigen Kandidaten $k = 6$ liefert. Du hast auch gesehen, dass er wegen $g''(x) = 12(x-1)^2$ trotzdem scheitert.\n\nDamit ist das Lernziel **„Parameterwerte aus vorgegebenen Funktionseigenschaften bestimmen“** erreicht und gespeichert.\n\nAls Nächstes käme **„Ganzrationale Funktionen aus Eigenschaften rekonstruieren“**: Dort stellst du aus mehreren Eigenschaften ein Gleichungssystem auf und bestimmst so den ganzen Funktionsterm.\n\nWollen wir damit weitermachen, oder hast du noch Fragen zum bisherigen Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "6947245e-6bd7-52d7-9bc2-0c60cfa447c5",
+      "expectedStateVersion": 67,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "6947245e-6bd7-52d7-9bc2-0c60cfa447c5",
+      "savedMastery": 1,
+      "stateVersion": 68,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8e1b0d9c-fa32-5ccd-9c11-77e788ae0941",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8e1b0d9c-fa32-5ccd-9c11-77e788ae0941",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.6,
+    "learner": 5.6
+   }
+  },
+  {
+   "index": 169,
+   "conversation": 28,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Ganzrationale Funktionen aus Eigenschaften rekonstruieren\n\nBisher war der Term fast vollständig vorgegeben. Jetzt bestimmst du alle Koeffizienten selbst: Jede Eigenschaft des Graphen oder der Sachsituation liefert eine Gleichung, und zusammen bilden sie ein lineares Gleichungssystem.\n\n**Der fehlende Entwurf einer Rampe**\n\nEine Rampe steigt über eine waagerechte Strecke von sechs Metern von null auf einen Meter Höhe. Am Anfang und am Ende verläuft sie waagerecht.\n\n1. Finde einen ganzrationalen Funktionsterm dritten Grades für die Höhe $h(x)$ in Metern mit $0 \\le x \\le 6$.\n2. Prüfe, ob alle Bedingungen erfüllt sind.\n3. Untersuche, ob die Rampe durchgehend ansteigt.\n\nSchreib auf, wie du von den Angaben zu den Gleichungen kommst. Wenn du zuerst Hilfe beim Ansatz möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "8e1b0d9c-fa32-5ccd-9c11-77e788ae0941",
+      "expectedStateVersion": 68,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8e1b0d9c-fa32-5ccd-9c11-77e788ae0941",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.6,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 170,
+   "conversation": 28,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Ansatz**\n\nh(x) = ax³ + bx² + cx + d, also h'(x) = 3ax² + 2bx + c\n\nVier Unbekannte, also brauche ich vier Bedingungen:\n\n- Start auf Höhe null: h(0) = 0\n- Ende auf 1 m Höhe: h(6) = 1\n- Am Anfang waagerecht: h'(0) = 0\n- Am Ende waagerecht: h'(6) = 0\n\n**1. Gleichungssystem**\n\nAus h(0) = 0 folgt d = 0, aus h'(0) = 0 folgt c = 0. Es bleiben:\n\n- I: 216a + 36b = 1\n- II: 108a + 12b = 0\n\nAus II folgt b = -9a. In I eingesetzt: 216a - 324a = 1, also -108a = 1.\n\nDamit ist a = -1/108 und b = 1/12.\n\n**h(x) = -1/108 x³ + 1/12 x²**\n\n**2. Probe**\n\n- h(0) = 0 ✓\n- h(6) = -216/108 + 36/12 = -2 + 3 = 1 ✓\n- h'(x) = -1/36 x² + 1/6 x\n- h'(0) = 0 ✓\n- h'(6) = -1 + 1 = 0 ✓\n\n**3. Steigt die Rampe durchgehend?**\n\nh'(x) = 1/36 · x · (6 - x)\n\nFür 0 < x < 6 sind x und (6 - x) beide positiv, also ist h'(x) > 0. Nur an den beiden Enden ist die Steigung null. Die Rampe steigt also auf dem ganzen Abschnitt von 0 bis 6 streng an und geht nirgends wieder bergab.",
+   "coach": [
+    "Das ist vollständig richtig: Die vier Bedingungen sind sauber übersetzt, das System ist korrekt gelöst und geprüft. Mit $h'(x) = \\tfrac{1}{36}\\,x\\,(6-x)$ hast du den Anstieg auf der ganzen Strecke nachgewiesen, nicht nur an den Enden.\n\nFür das Lernziel fehlen noch Symmetrie und die Frage, wann die Bedingungen ausreichen.\n\n**Der Torbogen**\n\nEin zur Mitte symmetrischer Torbogen hat die Form einer Parabel. Seine beiden Füße stehen auf derselben Grundlinie, 10 m voneinander entfernt. Die $x$-Achse liegt auf der Grundlinie, die $y$-Achse in der Mitte des Bogens.\n\n**a)** Stelle einen möglichst einfachen Ansatz für die Höhe $h(x)$ auf und begründe, wie du dabei die Symmetrie nutzt.\n\n**b)** Reichen die Angaben zu den beiden Füßen, um den Bogen eindeutig festzulegen? Begründe. Falls nicht: Gib an, welche Bögen möglich sind.\n\n**c)** Nun ist zusätzlich bekannt, dass der Bogen in 3,2 m Höhe 6 m breit ist. Bestimme $h(x)$ und prüfe dein Ergebnis, auch den höchsten Punkt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8e1b0d9c-fa32-5ccd-9c11-77e788ae0941",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.1,
+    "learner": 5.6
+   }
+  },
+  {
+   "index": 171,
+   "conversation": 28,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Ansatz**\n\nDie y-Achse liegt in der Mitte des Bogens, also ist der Graph achsensymmetrisch zur y-Achse: h(-x) = h(x). Bei einer Parabel fällt deshalb der Term mit x weg:\n\n**h(x) = ax² + c**\n\nSo habe ich nur zwei Unbekannte statt drei.\n\n**b) Reichen die Füße?**\n\nDie Füße sind 10 m auseinander und liegen symmetrisch, also bei x = -5 und x = 5.\n\nh(5) = 0: 25a + c = 0, also c = -25a.\n\nh(-5) = 0 liefert wegen der Symmetrie dieselbe Gleichung, also keine neue Information. Damit habe ich eine Gleichung für zwei Unbekannte, und **der Bogen ist nicht eindeutig**.\n\nMöglich sind alle Parabeln **h(x) = a(x² - 25) mit a < 0** (für -5 ≤ x ≤ 5). a muss negativ sein, damit der Bogen nach oben geht. Die Höhe in der Mitte ist h(0) = -25a, sie kann also jeden positiven Wert haben.\n\n**c) Zusätzliche Angabe**\n\nIn 3,2 m Höhe ist der Bogen 6 m breit, wegen der Symmetrie also h(3) = 3,2:\n\na(9 - 25) = 3,2, also -16a = 3,2 und damit a = -0,2.\n\n**h(x) = -0,2x² + 5**\n\n**Probe:**\n- h(5) = -5 + 5 = 0 und h(-5) = 0 ✓\n- h(3) = h(-3) = -1,8 + 5 = 3,2 ✓, der Abstand ist 6 m\n\n**Höchster Punkt:** h'(x) = -0,4x ist nur bei x = 0 null. h'(-1) = 0,4 > 0 und h'(1) = -0,4 < 0, also wechselt das Vorzeichen von plus nach minus. Der Hochpunkt ist H(0 | 5), der Bogen ist also **5 m hoch**. Das liegt über den 3,2 m, passt also.",
+   "coach": [
+    "Alles richtig. Du hast erkannt, dass die beiden Füße wegen der Symmetrie nur eine einzige Gleichung liefern, und die ganze Schar $h(x) = a(x^2 - 25)$ mit $a < 0$ angegeben. Die zusätzliche Breite legt dann genau einen Bogen fest, und deine Proben samt Hochpunkt bestätigen ihn.\n\nDamit ist das Lernziel **„Ganzrationale Funktionen aus Eigenschaften rekonstruieren“** erreicht und gespeichert.\n\nAls Nächstes steht eine Prüfungsaufgabe an: **„Brunnen, Deckel und Griff“** mit maximal 12 Punkten. Sie läuft wie eine Klassenarbeit: Du bearbeitest alle Teile allein und gibst einmal vollständig ab, ohne Hinweise zwischendurch. Die Bewertung bekommst du danach.\n\nMöchtest du die Prüfung jetzt beginnen, oder hast du vorher noch Fragen zum bisherigen Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "8e1b0d9c-fa32-5ccd-9c11-77e788ae0941",
+      "expectedStateVersion": 68,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "8e1b0d9c-fa32-5ccd-9c11-77e788ae0941",
+      "savedMastery": 1,
+      "stateVersion": 69,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "bd10739c-1b64-531c-8a04-ffcacf45f2bd",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bd10739c-1b64-531c-8a04-ffcacf45f2bd",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.4,
+    "learner": 6.7
+   }
+  },
+  {
+   "index": 172,
+   "conversation": 28,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Brunnen, Deckel und Griff\n\n**Prüfung, maximal 12 Punkte** (jeder Teil zählt 3 Punkte). Du kannst alles als Text abgeben.\n\n**A.** Der senkrechte Querschnitt eines Trinkbrunnens ist eine symmetrische, nach oben offene Parabel. Auf einem waagerechten Lineal der Werkstatt liegen die beiden Ränder bei den Marken $11$ und $23$ Zentimeter. Sie sind $14$ Zentimeter über dem Tisch. Am rechten Rand steigt die Wand nach rechts mit der Steigung $3$ an. Mehr ist nicht bekannt. Rekonstruiere den Funktionsterm für den Querschnitt. Wähle eine passende waagerechte Koordinate und erkläre, wo ihr Nullpunkt auf dem Lineal liegt. Leite die Gleichungen für die unbekannten Koeffizienten her. Prüfe den Term an allen Angaben und am geforderten Verlauf. An welcher Linealmarke und in welcher Höhe über dem Tisch liegt der tiefste Punkt?\n\n**B.** Für einen Deckel bleiben die waagerechten Positionen erhalten. Aus jeder Brunnenhöhe $h$ wird die Deckelhöhe $42-2h$, ebenfalls in Zentimetern über dem Tisch. Erkläre, wie sich Höhenunterschiede und Verlauf auf beiden Seiten ändern. Was wird aus der tiefsten Stelle und welche Höhe hat sie nun? Eine waagerechte Leiste soll den Deckel auf Höhe $30$ genau von einer Seite zur anderen überspannen. Bestimme ihre Länge und begründe sie anhand der Höhenänderung.\n\n**C.** Am Griff des Deckels soll eine Kuppe entstehen. Für einen Abschnitt von $0$ bis $6$ Zentimetern steht im Entwurf die Griffhöhe $q(u)=33+\\frac{u^3}{3}-3u^2+ku$ in Zentimetern. Hier zählt $u$ vom linken Ende des Griffs nach rechts. Die Werkstatt schlägt vor: „Wir stellen $k$ so ein, dass die Tangente bei $u=3$ waagerecht ist. Dann hat der Griff dort den gewünschten Hochpunkt.“ Welche Einstellung ergibt der Vorschlag? Entscheide begründet, ob irgendeine Einstellung an der geforderten Stelle eine Kuppe erzeugt.\n\n**D.** Für einen kleineren Brunnen ist nur Folgendes überliefert: Der Querschnitt ist eine symmetrische, nach oben offene Parabel. Die Ränder liegen zehn Zentimeter auseinander, beide $13$ Zentimeter über dem Tisch. Die Werkstatt meint, schon diese beiden Randmarkierungen legten die Tiefe der Mulde eindeutig fest. Prüfe das. Zeige an möglichen Profilen oder an einer Rechnung, welche Werte für die Tiefe vom Rand bis zum Boden möglich sind. Begründe den ganzen Bereich. Der Boden muss auf oder über dem Tisch liegen. Welche zusätzliche Höhenmessung würde die Tiefe eindeutig festlegen?\n\nBearbeite alle vier Teile allein und schick mir deine Lösung dann vollständig in einer Abgabe."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bd10739c-1b64-531c-8a04-ffcacf45f2bd",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.1,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 173,
+   "conversation": 28,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "# Prüfung „Brunnen, Deckel und Griff“\n\n## A. Brunnenquerschnitt\n\n**Koordinate:** Die Ränder liegen bei den Marken 11 und 23 und sind gleich hoch. Die Symmetrieachse liegt also in der Mitte, bei Marke 17. Ich setze **x = Marke − 17** (in cm). Die Ränder sind dann bei x = −6 und x = 6.\n\n**Ansatz:** Wegen der Achsensymmetrie ist h(x) = ax² + c, also h'(x) = 2ax.\n\n**Gleichungen:**\n- Randhöhe: h(6) = 14, also 36a + c = 14\n- Steigung am rechten Rand: h'(6) = 3, also 12a = 3\n\nDaraus folgt a = 1/4 und c = 14 − 9 = 5.\n\n**h(x) = ¼x² + 5** für −6 ≤ x ≤ 6\n\n**Probe:** h(6) = h(−6) = 9 + 5 = 14 ✓, h'(6) = 3 ✓, h'(−6) = −3 (spiegelbildlich) ✓, a > 0, also nach oben offen ✓\n\n**Tiefster Punkt:** h'(x) = ½x wechselt bei x = 0 von minus nach plus. Der tiefste Punkt liegt an der **Marke 17, 5 cm über dem Tisch**.\n\n## B. Deckel\n\nd(x) = 42 − 2·h(x) = **32 − ½x²**\n\n**Höhenunterschiede:** d(x₁) − d(x₂) = −2·(h(x₁) − h(x₂)). Jeder Höhenunterschied wird also doppelt so groß und dreht sein Vorzeichen um. Die 42 fällt dabei weg.\n\n**Verlauf:** Links von der Mitte (x < 0) fällt der Brunnen, also steigt der Deckel. Rechts (x > 0) steigt der Brunnen, also fällt der Deckel.\n\n**Tiefste Stelle:** Sie wird zur höchsten Stelle, an Marke 17 mit der Höhe 42 − 2·5 = **32 cm**.\n\n**Leiste auf 30 cm:** Sie liegt 2 cm unter dem höchsten Punkt. Wegen des Faktors 2 entspricht das im Brunnen 1 cm über dem Boden:\n¼x² = 1, also x = ±2.\n\nDie Leiste reicht von Marke 15 bis Marke 19 und ist **4 cm lang**.\n\nProbe: d(±2) = 32 − 2 = 30 ✓\n\n## C. Griff\n\nq'(u) = u² − 6u + k\n\n**Vorschlag der Werkstatt:** q'(3) = 9 − 18 + k = 0, also **k = 9**.\n\n**Prüfung:** Dann ist q'(u) = u² − 6u + 9 = (u − 3)². Das ist links und rechts von 3 positiv, es gibt also keinen Vorzeichenwechsel. Der Griff steigt vor u = 3 und auch danach. Bei u = 3 liegt ein Sattelpunkt und kein Hochpunkt.\n\n**Irgendeine andere Einstellung?** Nein. Für einen Hochpunkt bei u = 3 (im Inneren des Abschnitts) ist q'(3) = 0 notwendig, und das geht nur mit k = 9. Gerade dieser Wert scheitert. Also erzeugt **kein k an der Stelle u = 3 eine Kuppe**.\n\nKontrolle: q(2) ≈ 41,67, q(3) = 42, q(4) ≈ 42,33. Die Höhe nimmt weiter zu ✓\n\n## D. Kleiner Brunnen\n\nIch lege x = 0 in die Mitte. Die Ränder sind dann bei x = ±5. Der Ansatz ist h(x) = ax² + c mit a > 0.\n\n**Ränder:** 25a + c = 13. Das ist nur eine Gleichung für zwei Unbekannte, denn der zweite Rand liefert dieselbe.\n\n**Tiefe:** T = h(5) − h(0) = 25a. Damit ist a = T/25 und c = 13 − T:\n\n**h(x) = (T/25)·x² + 13 − T**\n\n**Bereich:**\n- Nach oben offen: a > 0, also T > 0.\n- Boden nicht unter dem Tisch: c = 13 − T ≥ 0, also T ≤ 13.\n\nAlso **0 cm < T ≤ 13 cm**. Jeder dieser Werte ist möglich, denn für jedes solche T erfüllt der Term h(±5) = 13 und beide Bedingungen. T = 0 wäre eine gerade Linie und keine Parabel. Bei T = 13 berührt der Boden gerade den Tisch.\n\n**Beispiele:**\n- h(x) = 0,2x² + 8 (Tiefe 5 cm)\n- h(x) = 0,52x² (Tiefe 13 cm)\n\nDie Behauptung der Werkstatt ist also **falsch**.\n\n**Zusätzliche Messung:** Die Höhe H des Bodens in der Mitte legt die Tiefe fest, denn T = 13 − H (mit 0 ≤ H < 13). Auch die Höhe an jeder anderen bekannten Stelle zwischen den Rändern würde reichen, weil sich daraus zusammen mit 25a + c = 13 beide Koeffizienten eindeutig ergeben.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 12 von 12 Punkten, bestanden.** Die Prüfung **„Brunnen, Deckel und Griff“** ist damit gespeichert.\n\n| Teil | Punkte | Bewertung |\n|---|---|---|\n| **A** Brunnen | 3 / 3 | Die Koordinate ist geschickt gewählt, mit dem Nullpunkt bei Marke 17. Beide Gleichungen sind richtig hergeleitet, $h(x)=\\frac14x^2+5$ ist geprüft, und der tiefste Punkt ist mit Marke und Höhe angegeben. |\n| **B** Deckel | 3 / 3 | Du hast Verdopplung und Umkehrung der Höhenunterschiede, den Verlauf auf beiden Seiten und den neuen Hochpunkt (32 cm) beschrieben. Die Leistenlänge von 4 cm hast du über die Höhenänderung begründet und am Term geprüft. |\n| **C** Griff | 3 / 3 | Du hast $k=9$ als einzigen Kandidaten bestimmt, ihn wegen des fehlenden Vorzeichenwechsels ausgeschlossen und damit jede Einstellung erledigt. |\n| **D** Kleiner Brunnen | 3 / 3 | Du hast die Behauptung widerlegt und den ganzen Bereich $0<T\\le13$ cm begründet, einschließlich beider Grenzen. Auch die zusätzliche Messung stimmt. |\n\n**Zum Vergleich mit der Musterlösung:** Sie geht im Wesentlichen denselben Weg wie du. In B zeigt sie neben dem Zurückrechnen auch die direkte Gleichung $32-\\frac{x^2}{2}=30$, die du als Probe genutzt hast.\n\nAls Nächstes kommt ein neues Gebiet: **Vektoren als Orts-, Richtungs- und Verschiebungsvektoren im Raum**.\n\nIst es für dich in Ordnung, damit weiterzumachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "bd10739c-1b64-531c-8a04-ffcacf45f2bd",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "bd10739c-1b64-531c-8a04-ffcacf45f2bd",
+      "expectedStateVersion": 69,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "bd10739c-1b64-531c-8a04-ffcacf45f2bd",
+      "savedMastery": 1,
+      "stateVersion": 70,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "be0e8715-3c3a-5ffb-937a-0b6bce4f01d8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "be0e8715-3c3a-5ffb-937a-0b6bce4f01d8",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.3,
+    "learner": 17.4
+   }
+  }
+ ]
+}

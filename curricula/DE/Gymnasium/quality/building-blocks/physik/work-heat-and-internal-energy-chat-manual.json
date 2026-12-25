@@ -1,0 +1,1127 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+ "unitId": "39265fd0-8ecb-5141-9a55-d05bb6b23cae",
+ "label": "work-heat-and-internal-energy",
+ "title": "Arbeit, Wärme und innere Energie",
+ "taskId": "6290e143-6d6d-5be4-a28a-f321b4438ffc",
+ "contentSha256": "sha256:0eccf21b1dfcf60ba364b84aa7efde4515b42304d0403392197dab6f149d9f8a",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "8788f2130d0142121242e2abd9b52ceb67214014",
+  "backendBuild": "8788f2130d0142121242e2abd9b52ceb67214014",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:8e3f0c87a453c7b1bae9c4637a0dc884def71c349e9f7911b51839547282926d"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:d37faeca48f5790e1a245dc01e79f40d74f77aed4028b397187362d706378068",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  },
+  {
+   "fromConversation": 29,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:1ef80958046cdd2a2dcf7458f1a54b5b6a1be7c03ca44ade261f459a37431818",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "e2",
+  "focus": "E2 · Einführungsphase",
+  "blocks": 14,
+  "sequence": [
+   "reaction-distance-and-braking-distance",
+   "work-and-kinetic-energy",
+   "energy-balance-on-a-roller-coaster",
+   "terminal-velocity-in-a-fall",
+   "momentum-and-impulse-during-braking",
+   "conservation-of-momentum-in-recoil",
+   "elastic-and-inelastic-collisions",
+   "gravitational-force-and-field-strength",
+   "gravity-in-a-circular-orbit",
+   "simulating-motion-with-friction",
+   "temperature-and-internal-energy-of-a-gas",
+   "irreversible-processes-and-the-loss-of-useful-energy",
+   "the-carbon-footprint-of-a-heating-system",
+   "work-heat-and-internal-energy"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 204,
+  "conversations": 28,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/physik-e2/manual/walk-manual-transcript-204.json",
+   "finalSha256": "sha256:c8da2980304045aa0fcee3fca17c6ce5164901c40dcfb581c6ad607358424c79",
+   "sha256": "sha256:b1a9876b43f73f82d7aa764345fe6282dc01f71a82e14f9eb1655b1d26aa11cf",
+   "bytes": 633648,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 115,
+  "restoredOpenings": [
+   "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 190,
+   "firstGoalId": "5f17e992-fd07-56ee-80a0-567f45bbd10c",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 189
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "5f17e992-fd07-56ee-80a0-567f45bbd10c",
+     "completed": true,
+     "turn": 197,
+     "conversation": 28,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 193,
+   "conversation": 27,
+   "stoppedAtGoalId": "5f17e992-fd07-56ee-80a0-567f45bbd10c",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 28,
+   "turn": 194,
+   "newLearningSession": true,
+   "resumedAtGoalId": "5f17e992-fd07-56ee-80a0-567f45bbd10c",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "6290e143-6d6d-5be4-a28a-f321b4438ffc",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:3948b05f829f64b8e77cc71856eca2b862effaa1a692dffde35d4e6379cd5965",
+    "rubricRevision": "sha256:0f32fdabc49e0b3446c29b25aa20c207156f618514a67e7230492c4f2b5dcf5c",
+    "fingerprint": "sha256:b751a73d0cdb8b5f364fffc6302ff66649c41721c4d710482ffe76499c5edd25",
+    "passedAt": "2026-12-25T16:32:32.450742Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 199,
+   "taskCoverage": 1,
+   "handedInTurn": 200,
+   "evaluatedInTurn": 200,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 200,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 200,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:3948b05f829f64b8e77cc71856eca2b862effaa1a692dffde35d4e6379cd5965",
+    "rubricRevision": "sha256:0f32fdabc49e0b3446c29b25aa20c207156f618514a67e7230492c4f2b5dcf5c",
+    "fingerprint": "sha256:b751a73d0cdb8b5f364fffc6302ff66649c41721c4d710482ffe76499c5edd25",
+    "passedAt": "2026-12-25T16:32:32.450742Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "d848a3f7-b4a8-51f4-8488-709ed645a82e",
+   "toTitle": "Eine Bewegung vorhersagen: der rollende Wagen",
+   "to": {
+    "outside": true
+   },
+   "turn": 203,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 189,
+   "goalId": "5f17e992-fd07-56ee-80a0-567f45bbd10c",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 199,
+   "goalId": "6290e143-6d6d-5be4-a28a-f321b4438ffc",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 203,
+   "goalId": "d848a3f7-b4a8-51f4-8488-709ed645a82e",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 2
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 27,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T16:30:23.621Z",
+   "endedAt": "2026-12-25T16:30:58.613Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 28,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-25T16:30:59.216Z",
+   "endedAt": "2026-12-25T16:33:17.536Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "5f17e992-fd07-56ee-80a0-567f45bbd10c": "Ersten Hauptsatz verstehen und mit Formel angeben",
+  "6290e143-6d6d-5be4-a28a-f321b4438ffc": "Was verraten die Messungen an der Gaszelle?",
+  "d848a3f7-b4a8-51f4-8488-709ed645a82e": "Eine Bewegung vorhersagen: der rollende Wagen",
+  "9f2f5ab8-0ae4-5792-b831-82a05af5895c": "Lernkarten - E-Phase",
+  "677a192d-8bbe-57fc-bb7a-1c1ed5fba32b": "Einen angeleiteten Versuch zur mittleren Beschleunigung planen und auswerten"
+ },
+ "cost": {
+  "coachUsd": 0.7252,
+  "learnerUsd": 0.0991,
+  "totalUsd": 0.8243
+ },
+ "startedAt": "2026-12-25T16:30:23.621Z",
+ "finishedAt": "2026-12-25T16:33:17.536Z",
+ "transcript": [
+  {
+   "index": 189,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Ersten Hauptsatz verstehen und mit Formel angeben\n\nDamit beginnt die Einheit **„Arbeit, Wärme und innere Energie“**. Es geht um eine Energiebuchhaltung: Was kommt in ein System hinein, was geht hinaus, und was ändert sich dadurch drinnen?\n\n**Ein Beispiel:** Du drückst den Kolben einer verschlossenen Luftpumpe hinein. Unser System ist die eingeschlossene Luft. Es ist *geschlossen*, weil kein Stoff hinein- oder hinausgelangt, Energie aber schon.\n\n\\[\n\\Delta U = Q + W\n\\]\n\n- \\(\\Delta U\\): Änderung der inneren Energie (Endwert minus Anfangswert)\n- \\(Q\\): als Wärme übertragene Energie\n- \\(W\\): als Arbeit übertragene Energie\n\n**Vorzeichen:** Was ins System hineingeht, zählt positiv, was hinausgeht, negativ.\n\nAngenommen, du verrichtest \\(38\\,\\mathrm J\\) Arbeit an der Luft, und sie gibt gleichzeitig \\(11\\,\\mathrm J\\) als Wärme an die kühlere Wand ab:\n\n\\[\n\\Delta U = -11\\,\\mathrm J + 38\\,\\mathrm J = +27\\,\\mathrm J\n\\]\n\nDie innere Energie steigt also trotz der Wärmeabgabe.\n\n**Deine erste Idee:** Stell dir vor, die Luft bekommt zwischen *denselben* Anfangs- und Endzuständen diesmal \\(9\\,\\mathrm J\\) als Wärme *zugeführt*. Wie viel Arbeit muss dann übertragen werden, und warum? Was sagt dir das über den Unterschied zwischen \\(\\Delta U\\) auf der einen und \\(Q\\) und \\(W\\) auf der anderen Seite?\n\nWenn du vorher etwas genauer erklärt haben möchtest, frag einfach."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "5f17e992-fd07-56ee-80a0-567f45bbd10c",
+      "expectedStateVersion": 123,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 124
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 124,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5f17e992-fd07-56ee-80a0-567f45bbd10c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "5f17e992-fd07-56ee-80a0-567f45bbd10c",
+      "expectedStateVersion": 124,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5f17e992-fd07-56ee-80a0-567f45bbd10c",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.5,
+    "learner": 1.4
+   }
+  },
+  {
+   "index": 190,
+   "conversation": 27,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Ersten Hauptsatz verstehen und mit Formel angeben\n\nStell dir vor, du hältst die Öffnung einer Luftpumpe zu und drückst den Kolben hinein. Unser **System** ist die eingeschlossene Luft. Es ist *geschlossen*: Kein Stoff kommt hinein oder heraus, Energie kann die Grenze aber überqueren.\n\n**Deine erste Idee:** Auf welchen Wegen kann Energie in diese Luft hinein- oder aus ihr herausgelangen? Und was passiert dabei mit der Energie, die in der Luft steckt?\n\nEine Vermutung in eigenen Worten reicht. Wenn dir das Thema noch neu ist, sag „Erklär es mir“, dann gehen wir es zusammen an dem Beispiel durch."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 124,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5f17e992-fd07-56ee-80a0-567f45bbd10c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "5f17e992-fd07-56ee-80a0-567f45bbd10c",
+      "expectedStateVersion": 124,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5f17e992-fd07-56ee-80a0-567f45bbd10c",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11
+   }
+  },
+  {
+   "index": 191,
+   "conversation": 27,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, Energie kommt in die Luft, wenn ich den Kolben reindrücke (also durch Arbeit), und außerdem als Wärme durch die Wand der Pumpe rein oder raus. Die Energie in der Luft wird dabei größer oder kleiner, beim schnellen Zusammendrücken wird die Luft ja warm.",
+   "coach": [
+    "Deine Vermutung trifft den Kern: Es gibt **zwei Wege** über die Grenze, Arbeit und Wärme. Die Energie, die in der Luft steckt, heißt **innere Energie** $U$. Der erste Hauptsatz bilanziert ihre Änderung:\n\n$$\\Delta U = Q + W$$\n\n- $\\Delta U$: Änderung der inneren Energie (Endwert minus Anfangswert)\n- $Q$: als **Wärme** übertragene Energie\n- $W$: als **Arbeit** übertragene Energie\n\nFür die Vorzeichen zählt die Sicht des Systems: **hinein ist positiv, heraus negativ**.\n\nZu deiner warmen Luft: Wir behandeln sie als **ideales Gas**. Dann hängt die innere Energie einer festen Gasmenge nur von der Temperatur ab und steigt mit ihr.\n\n**Ein Beispiel:** Du verrichtest beim Drücken $38\\,\\mathrm J$ Arbeit an der Luft, und gleichzeitig gibt sie $11\\,\\mathrm J$ Wärme an die Wand ab. Dann ist $\\Delta U = -11\\,\\mathrm J + 38\\,\\mathrm J = +27\\,\\mathrm J$. Die Luft wird trotz der Wärmeabgabe wärmer.\n\n**Jetzt du: Ein Blasebalg hebt ein Buch**\n\nEin dichter Blasebalg enthält eine feste Menge ideales Gas. Das Gas nimmt $56\\,\\mathrm J$ als Wärme auf. Beim Ausdehnen verrichtet es insgesamt $72\\,\\mathrm J$ Arbeit an seiner Umgebung und hebt dabei ein Buch.\n\nGib für das Gas die Bilanz an und erkläre, wie sich seine Temperatur zwischen den beiden Ruhezuständen ändert. Sag dabei auch kurz, warum du die Vorzeichen so wählst."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5f17e992-fd07-56ee-80a0-567f45bbd10c",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.3,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 192,
+   "conversation": 27,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vorzeichen wähle ich aus Sicht des Gases: hinein ist positiv, heraus negativ.\n\n- Q = +56 J, weil das Gas die Wärme aufnimmt, die Energie also hineingeht.\n- W = −72 J, weil das Gas selbst Arbeit an der Umgebung verrichtet (es hebt das Buch), die Energie also herausgeht.\n\nBilanz: ΔU = Q + W = 56 J + (−72 J) = −16 J\n\nDie innere Energie nimmt also um 16 J ab. Beim idealen Gas mit fester Menge hängt U nur von der Temperatur ab, deshalb ist das Gas im Endzustand kälter als am Anfang. Es wird also kälter, obwohl es Wärme aufnimmt, weil es mehr Energie als Arbeit abgibt, als es als Wärme bekommt.\n\nKurze Probe: 56 J kommen rein, 72 J gehen raus, macht netto 16 J Verlust.",
+   "coach": [
+    "Alles richtig: Beide Vorzeichen stimmen und sind begründet, $\\Delta U = -16\\,\\mathrm J$ passt, und du hast sauber auf die Temperatur geschlossen. Trotz Wärmezufuhr kühlt das Gas ab, weil es mehr Energie als Arbeit abgibt.\n\nZwei Dinge fehlen mir noch, nämlich was „geschlossenes System“ bedeutet und was passiert, wenn man einen anderen Weg nimmt.\n\n**Gleiches Gas, anderer Weg:** Das Gas im Blasebalg startet im selben Anfangszustand und endet im selben Endzustand wie eben. Diesmal **gibt es aber $9\\,\\mathrm J$ Wärme ab**.\n\n1. Wie groß ist jetzt $W$, und wer verrichtet an wem Arbeit? Begründe auch, was du über $\\Delta U$ annimmst.\n2. Erkläre in eigenen Worten, warum der Blasebalg ein **geschlossenes** System ist. Könntest du die Bilanz $\\Delta U = Q + W$ auch noch so verwenden, wenn er ein Loch hätte und Gas entweicht?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5f17e992-fd07-56ee-80a0-567f45bbd10c",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.1,
+    "learner": 3.3
+   }
+  },
+  {
+   "index": 193,
+   "conversation": 27,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Pause. Bis zum nächsten Mal und schöne Weihnachtstage!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5f17e992-fd07-56ee-80a0-567f45bbd10c",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.3
+   }
+  },
+  {
+   "index": 194,
+   "conversation": 28,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Ersten Hauptsatz verstehen und mit Formel angeben**\n\nStell dir vor, du hältst die Öffnung einer Luftpumpe zu und drückst den Kolben kräftig hinein. Die eingeschlossene Luft ist unser **System**: Kein Gas entweicht, aber Energie kann die Grenze überqueren.\n\nWas meinst du: **Auf welchen Wegen kann sich die innere Energie dieser Luft ändern, und was geschieht durch dein Hineindrücken mit ihr?**\n\nEine erste Vermutung in eigenen Worten reicht. Wenn das Thema neu für dich ist, sag einfach „erklär mal“, dann erkläre ich es dir an einem Beispiel. Falls du schon daran gearbeitet hast, schreib mir kurz, was du bereits gelöst hast, denn frühere Gespräche kann ich nicht sehen."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 124,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5f17e992-fd07-56ee-80a0-567f45bbd10c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "5f17e992-fd07-56ee-80a0-567f45bbd10c",
+      "expectedStateVersion": 124,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5f17e992-fd07-56ee-80a0-567f45bbd10c",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.4
+   }
+  },
+  {
+   "index": 195,
+   "conversation": 28,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: Die innere Energie der Luft kann sich durch Arbeit und durch Wärme ändern. Beim Hineindrücken verrichte ich Arbeit an der Luft, deshalb nimmt ihre innere Energie zu und sie wird wärmer.",
+   "coach": [
+    "Deine Vermutung stimmt: **Arbeit und Wärme** sind die beiden Wege, und beim Hineindrücken verrichtest du Arbeit *an* der Luft.\n\nEine Ergänzung: Dass die Luft wärmer wird, folgt noch nicht allein aus der Arbeit, denn sie kann gleichzeitig Wärme an die kühlere Pumpenwand abgeben. Entscheidend ist die **Bilanz**, und genau die beschreibt der erste Hauptsatz:\n\n$$\\Delta U = Q + W$$\n\n- $\\Delta U$: Änderung der inneren Energie (Endwert minus Anfangswert)\n- $Q$: als Wärme übertragene Energie\n- $W$: als Arbeit übertragene Energie\n- Was ins System hineingeht, zählt positiv, was hinausgeht, negativ.\n\nBei einem idealen Gas steigt die Temperatur genau dann, wenn die innere Energie zunimmt.\n\n**Jetzt du, mit einem neuen Fall:**\n\nEin dichter Blasebalg enthält eine feste Menge ideales Gas. Das Gas nimmt $56\\,\\mathrm J$ als Wärme auf. Beim Ausdehnen verrichtet es insgesamt $72\\,\\mathrm J$ Arbeit an seiner Umgebung und hebt dabei ein Buch.\n\nGib für das Gas die Bilanz an und erkläre, wie sich seine Temperatur zwischen den beiden Ruhezuständen ändert. Begründe auch kurz die Vorzeichen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5f17e992-fd07-56ee-80a0-567f45bbd10c",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.2,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 196,
+   "conversation": 28,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "**Vorzeichen:**\n- Q = +56 J, weil das Gas Wärme aufnimmt, die Energie also ins System hineingeht.\n- W = −72 J, weil das Gas beim Ausdehnen selbst Arbeit an der Umgebung verrichtet (Buch heben), die Energie also hinausgeht.\n\n**Bilanz:**\nΔU = Q + W = 56 J + (−72 J) = −16 J\n\n**Temperatur:**\nDie innere Energie nimmt um 16 J ab. Weil es ein ideales Gas ist, ist die Temperatur im Endzustand niedriger als am Anfang, obwohl das Gas Wärme aufgenommen hat. Es gibt nämlich mehr Energie als Arbeit ab, als es als Wärme bekommt. Die fehlenden 16 J kommen aus seiner inneren Energie.\n\nKurze Probe: 56 J rein, 72 J raus, macht netto 16 J raus. Das passt.\n\nUm wie viel Grad es kälter wird, kann man aus diesen Angaben aber nicht ausrechnen, oder?",
+   "coach": [
+    "**Alles richtig:** Vorzeichen, Bilanz und Schluss auf die Temperatur sitzen. Gut erkannt ist auch, dass ein Gas trotz Wärmeaufnahme kälter werden kann.\n\n**Zu deiner Frage:** Ja, die Gradzahl lässt sich daraus nicht berechnen. Du brauchst zusätzlich, wie viel Gas es ist und wie viel Energie pro Kelvin seine innere Energie ändert, also seine Wärmekapazität bei konstantem Volumen:\n\n$$\\Delta U = n \\cdot C_V \\cdot \\Delta T$$\n\nDieselben $-16\\,\\mathrm J$ kühlen eine kleine Gasmenge stärker ab als eine große.\n\n**Noch eine Aufgabe, dann sehen wir, ob das Ziel sitzt:**\n\nIn einem dichten Zylinder wird ein Gas zusammengedrückt. Dabei werden $90\\,\\mathrm J$ Arbeit an ihm verrichtet, und seine innere Energie steigt um $65\\,\\mathrm J$.\n\n1. Bestimme $Q$ und erkläre, was das Vorzeichen hier bedeutet.\n2. Jemand öffnet während des Zusammendrückens ein Ventil, sodass Gas entweicht. Kannst du die Bilanz $\\Delta U = Q + W$ dann noch genauso auf das Gas im Zylinder anwenden? Begründe, welche Voraussetzung an das System dahintersteckt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "5f17e992-fd07-56ee-80a0-567f45bbd10c",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.9,
+    "learner": 3.8
+   }
+  },
+  {
+   "index": 197,
+   "conversation": 28,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "**1. Q bestimmen**\n\nGegeben: W = +90 J (Arbeit wird *am* Gas verrichtet), ΔU = +65 J.\n\nΔU = Q + W, also Q = ΔU − W = 65 J − 90 J = **−25 J**\n\nDas Minus bedeutet, dass das Gas 25 J als Wärme an die Umgebung abgibt, zum Beispiel an die Zylinderwand. Von den 90 J, die als Arbeit hineingehen, bleiben deshalb nur 65 J als innere Energie im Gas.\n\nProbe: −25 J + 90 J = 65 J. Passt.\n\n**2. Offenes Ventil**\n\nNein, so einfach geht das dann nicht mehr. ΔU = Q + W setzt ein **geschlossenes System** voraus: Energie darf als Wärme oder Arbeit über die Grenze, Teilchen aber nicht.\n\nWenn Gas entweicht, nehmen die Teilchen ihre innere Energie mit. Dann ändert sich U im Zylinder auch ohne dass diese Energie in Q oder W auftaucht. Außerdem vergleicht man am Anfang und am Ende nicht mehr dieselbe Gasmenge.\n\nIch glaube, man könnte die Formel noch benutzen, wenn man als System die ganze ursprüngliche Gasmenge nimmt, also auch das entwichene Gas. Dann wären Q und W aber schwer zu bestimmen, weil das ausströmende Gas auch Arbeit an der Luft draußen verrichtet. Stimmt das so?",
+   "coach": [
+    "**Richtig gelöst.** Du hast $Q = -25\\,\\mathrm J$ bestimmt, das Vorzeichen gedeutet und begründet, warum das System geschlossen sein muss. **Ich habe „Ersten Hauptsatz verstehen und mit Formel angeben“ als beherrscht gespeichert.**\n\n**Zu deiner Frage:** Ja, das stimmt. Zählst du das entwichene Gas mit, ist das System wieder geschlossen und $\\Delta U = Q + W$ gilt:\n\n- Die Systemgrenze umschließt dann auch die ausgeströmte Portion und wandert mit ihr.\n- $W$ enthält neben der Arbeit am Kolben auch die Arbeit, mit der das ausströmende Gas die Außenluft verdrängt. Letztere zählt negativ.\n- In dieser einfachen Form sollte das Gas am Anfang und am Ende ruhen. Solange es strömt, steckt auch Bewegungsenergie darin.\n\nPraktisch wird es schwierig, weil sich das Gas mit der Außenluft vermischt und die Grenze kaum noch zu verfolgen ist.\n\n**Wie es weitergeht:** In dieser Einheit ist **1 Lernkarte fällig**, die würde ich zuerst machen. Danach käme die Prüfungsaufgabe **„Was verraten die Messungen an der Gaszelle?“**.\n\nMöchtest du mit der Lernkarte weitermachen, oder hast du noch Fragen zum ersten Hauptsatz?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "5f17e992-fd07-56ee-80a0-567f45bbd10c",
+      "expectedStateVersion": 124,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "5f17e992-fd07-56ee-80a0-567f45bbd10c",
+      "savedMastery": 1,
+      "stateVersion": 125,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "6290e143-6d6d-5be4-a28a-f321b4438ffc"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.1,
+    "learner": 5.4
+   }
+  },
+  {
+   "index": 198,
+   "conversation": 28,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die fällige Lernkarte ist jetzt für dich gestartet. Bearbeite und bewerte sie direkt in der Kartenansicht, nicht hier im Chat.\n\nWenn du fertig bist, schreib **„weiter“**. Dann geht es zur Prüfungsaufgabe **„Was verraten die Messungen an der Gaszelle?“**."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "9f2f5ab8-0ae4-5792-b831-82a05af5895c",
+      "practiceScopeId": "physics-e2",
+      "expectedStateVersion": 125,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 125,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.9,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 199,
+   "conversation": 28,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Was verraten die Messungen an der Gaszelle?**\n\nDas ist eine Prüfungsaufgabe mit **maximal 12 Punkten**. Bearbeite alle Teile selbstständig und gib sie zusammen in einer Antwort ab. Vorher gebe ich keine Hinweise und prüfe auch keine Teilergebnisse.\n\n---\n\nEine Messzelle enthält eine feste Menge eines idealen Gases. Eine dichte, bewegliche Wand und ein Rührer können Arbeit übertragen. Durch eine andere Wand kann Wärme zwischen Gas und einem Wassermantel übertragen werden. An den ausgewerteten Zeitpunkten ruht alles, auch das Gas als Ganzes. Höhenänderungen spielen keine Rolle. Wände und Rührer speichern keine Energie. Nenne in jeder Bilanz dein System. Die Versuche sind voneinander unabhängig.\n\n**A. Zwei Arbeitszähler.** Bei festgestelltem Rührer gibt das Gas durch die bewegliche Wand zunächst $46\\,\\mathrm J$ als Arbeit ab. Danach wird die Wand arretiert und der Rührer überträgt $81\\,\\mathrm J$ auf das Gas. Während des gesamten Versuchs gehen insgesamt $22\\,\\mathrm J$ vom Gas als Wärme an das Wasser. Ein Protokoll addiert die beiden Zählerbeträge und zieht die Wärmeabgabe ab. Welche Größe soll so bestimmt werden? Prüfe den Ansatz, formuliere das zugrunde liegende Gesetz mit Vorzeichen und entscheide, was das Gasthermometer am Ende im Vergleich zum Anfang zeigt.\n\n**B. Eine Aufzeichnung fehlt.** Auf dem Hinweg von Zustand Blau nach Zustand Gold nimmt das Gas $64\\,\\mathrm J$ als Wärme auf und gibt $17\\,\\mathrm J$ als Arbeit ab. Auf dem Rückweg von Gold nach Blau werden $29\\,\\mathrm J$ Arbeit am Gas verrichtet. Wie viel Energie geht auf dem Rückweg als Wärme durch die Wand und wohin? Begründe, was dich berechtigt, die Messungen beider Wege zu verbinden.\n\n**C. Nur die Zustände sind bekannt.** Ein weiterer Lauf endet mit genau demselben Gaszustand, mit dem er begann. Sonst ist nichts aufgezeichnet. „Dann war die Wärme im Gas am Schluss wieder null. Über die Wand ist insgesamt keine Wärme gegangen.“ Prüfe, was die Zustände tatsächlich festlegen. Entwirf eine mögliche Aufzeichnung von Rührer und Wassermantel, mit der du die Behauptung prüfen kannst. Beschreibe auch die Richtungen.\n\n**D. Zwei Bilanzen für denselben Lauf.** Die Arbeitszähler melden zusammen $93\\,\\mathrm J$ netto vom äußeren Antrieb ins Gas. Der Mantel ist diesmal nach außen wärmedicht. Das Wasser nimmt vom Gas $58\\,\\mathrm J$ als Wärme auf. Andere Übertragungen gibt es nicht. Eine Person meldet $35\\,\\mathrm J$, die andere $93\\,\\mathrm J$ als Zunahme der inneren Energie. Können beide Meldungen richtig sein? Ordne jeder ein System zu und begründe, warum dieselbe Wandübertragung in den Bilanzen unterschiedlich erscheint. Kontrolliere über die Änderung beim Wasser.\n\n---\n\nDu kannst deine Lösung tippen oder gut lesbar fotografiert schicken."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 126,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "6290e143-6d6d-5be4-a28a-f321b4438ffc"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "6290e143-6d6d-5be4-a28a-f321b4438ffc",
+      "expectedStateVersion": 126,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 127
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 127,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6290e143-6d6d-5be4-a28a-f321b4438ffc",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6290e143-6d6d-5be4-a28a-f321b4438ffc",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.8,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 200,
+   "conversation": 28,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Zwei Arbeitszähler** (System: nur das Gas, geschlossen)\n\nBestimmt werden soll die Änderung der inneren Energie ΔU. Das Gesetz ist der erste Hauptsatz: ΔU = Q + W. Zufuhr ins Gas zählt positiv, Abgabe negativ, und W ist die gesamte Arbeit.\n\n- Wand: W₁ = −46 J (das Gas gibt Arbeit ab)\n- Rührer: W₂ = +81 J (Arbeit am Gas)\n- W = −46 J + 81 J = +35 J\n- Q = −22 J\n- ΔU = −22 J + 35 J = **+13 J**\n\nDer Protokollansatz ist falsch. Er rechnet 46 J + 81 J − 22 J = 105 J und addiert also Beträge, obwohl die beiden Arbeiten entgegengesetzte Richtungen haben.\n\nDa U zunimmt und das Gas ideal ist, zeigt das Thermometer am Ende eine **höhere** Temperatur als am Anfang.\n\n**B. Fehlende Aufzeichnung** (System: nur das Gas)\n\n- Hinweg: ΔU = +64 J − 17 J = +47 J\n- Rückweg: ΔU = −47 J\n- Q = ΔU − W = −47 J − 29 J = **−76 J**\n\nAuf dem Rückweg gehen 76 J als Wärme **vom Gas durch die Wärmewand an das Wasser**.\n\nIch darf die Wege verbinden, weil U eine Zustandsgröße ist und es dieselbe Gasmenge ist. U hängt nur vom Zustand ab, nicht vom Weg. Von Blau über Gold zurück nach Blau ist deshalb ΔU_hin + ΔU_rück = 0. Für Q und W einzeln gilt das nicht.\n\n**C. Nur die Zustände** (System: nur das Gas)\n\nGleicher Anfangs- und Endzustand legt nur ΔU = 0 fest, also Q = −W. Q selbst muss nicht null sein. Außerdem gibt es keine „Wärme im Gas“: Wärme ist Energie, die gerade übertragen wird, im Gas steckt innere Energie.\n\nMögliche Aufzeichnung zur Prüfung:\n- Die bewegliche Wand ist arretiert (oder ihre Arbeit wird mitgemessen).\n- Der Rührer überträgt z. B. 40 J **in das Gas**. Das zeigt sein Arbeitszähler.\n- Der Wassermantel ist nach außen gedämmt. Aus seiner Temperaturerhöhung (Q = m·c·ΔT) ergibt sich, dass er 40 J **vom Gas** aufnimmt.\n- Das Gas ist am Ende wieder im Anfangszustand.\n\nDann ist ΔU = Q + W = −40 J + 40 J = 0, aber Q = −40 J. Die Behauptung wäre damit widerlegt. Zeigen beide Messungen null (bei arretierter Wand), hätte die Person in diesem Lauf zufällig recht. Aus den Zuständen allein folgt es aber nicht.\n\n**D. Zwei Bilanzen**\n\nBeide Meldungen können richtig sein, sie gehören zu verschiedenen Systemen.\n\n- **System Gas:** W = +93 J, Q = −58 J, also ΔU = **35 J**\n- **System Gas + Wasser:** W = +93 J, Q = 0 (Mantel nach außen dicht), also ΔU = **93 J**\n\nBeim System Gas überquert die Wärme durch die Wand die Systemgrenze und zählt als Abgabe. Beim Gesamtsystem liegt die Wand im Inneren. Die 58 J werden nur vom Gas zum Wasser umverteilt und tauchen in der Bilanz nicht auf.\n\nKontrolle: Beim Wasser ist ΔU = +58 J (nur Wärme, Arbeit durch Ausdehnung gibt es laut Aufgabe nicht als weitere Übertragung). 35 J + 58 J = 93 J. Passt, denn die Wände speichern nichts.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**12 von 12 Punkten, bestanden.** Die Prüfungsaufgabe ist als beherrscht gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Arbeitszähler | 3 / 3 | Die beiden Arbeiten mit entgegengesetzten Vorzeichen, $\\Delta U = +13\\,\\mathrm J$, den Fehler im Protokoll benannt und auf höhere Temperatur geschlossen. |\n| **B** Fehlende Aufzeichnung | 3 / 3 | $Q = -76\\,\\mathrm J$ vom Gas ans Wasser, begründet damit, dass $U$ eine Zustandsgröße ist. |\n| **C** Nur die Zustände | 3 / 3 | Aus den Zuständen folgt nur $\\Delta U = 0$. Dein Gegenbeispiel mit $\\pm 40\\,\\mathrm J$ nennt beide Richtungen und ist messbar. |\n| **D** Zwei Bilanzen | 3 / 3 | Beide Meldungen dem richtigen System zugeordnet, den inneren Austausch erklärt und über das Wasser kontrolliert. |\n\n**Vergleich mit der Musterlösung:** Dein Weg stimmt damit überein. In C nimmt sie $54\\,\\mathrm J$ statt deiner $40\\,\\mathrm J$, der Gedanke ist derselbe. Du gehst sogar etwas weiter, weil du beschreibst, wie man Arbeit und Wärme tatsächlich messen würde. In B erwähnt sie zusätzlich eine Kontrolle: Über den ganzen Umlauf ist $(64 - 76) + (-17 + 29) = -12 + 12 = 0$.\n\nDamit hast du in deinem aktuellen Lernbereich **alle 63 Ziele geschafft**. Glückwunsch!\n\nMöchtest du jetzt den nächsten Lernbereich aussuchen, oder hast du noch Fragen zur Aufgabe?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "6290e143-6d6d-5be4-a28a-f321b4438ffc",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "6290e143-6d6d-5be4-a28a-f321b4438ffc",
+      "expectedStateVersion": 127,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "6290e143-6d6d-5be4-a28a-f321b4438ffc",
+      "savedMastery": 1,
+      "stateVersion": 128,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13.7,
+    "learner": 13.7
+   }
+  },
+  {
+   "index": 201,
+   "conversation": 28,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung, das freut mich! Ich habe noch Zeit und möchte gern weiterlernen. Such bitte den nächsten Lernbereich aus, den du empfiehlst. Wenn du keinen bestimmten empfiehlst, nehme ich den ersten in der Liste.",
+   "coach": [
+    "Ich habe **„Sekundarstufe II“** als Lernbereich eingestellt. SkillPilot hat keinen der Bereiche als Empfehlung markiert, deshalb habe ich wie gewünscht den ersten in der Liste genommen. Er umfasst deinen ganzen Physikkurs.\n\nIn diesem Bereich sind **22 Lernkarten fällig**, die kannst du als Erstes durchgehen. Danach ist als nächstes Thema **„Eine Bewegung vorhersagen: der rollende Wagen“** vorgeschlagen, ein lockerer Einstieg ohne Vorwissen und ohne richtig oder falsch.\n\nMöchtest du mit den Lernkarten anfangen oder direkt zum rollenden Wagen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 128
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-sekii-physics-gk:structure:physics-sekii-gk"
+      ],
+      "expectedStateVersion": 128,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 129
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 129,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 22,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "d848a3f7-b4a8-51f4-8488-709ed645a82e"
+       ],
+       "offered": 20
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 10.4,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 202,
+   "conversation": 28,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich fange mit den Lernkarten an, so wie du es vorschlägst. Danach möchte ich mit **„Eine Bewegung vorhersagen: der rollende Wagen“** weitermachen.",
+   "coach": [
+    "Die Lernkarten sind gestartet, aktuell sind **21 Karten fällig**. Bearbeite und bewerte sie direkt in der Kartenansicht.\n\nWenn du fertig bist oder aufhören möchtest, schreib **„weiter“**. Dann geht es mit **„Eine Bewegung vorhersagen: der rollende Wagen“** los."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "9f2f5ab8-0ae4-5792-b831-82a05af5895c",
+      "practiceScopeId": "physics-sekii-gk",
+      "expectedStateVersion": 129,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 129,
+      "dueCards": 21
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 20,
+    "storedRatings": 20,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": false
+   },
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 3.5,
+    "learner": 2.7
+   }
+  },
+  {
+   "index": 203,
+   "conversation": 28,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Eine Bewegung vorhersagen: der rollende Wagen**\n\nEin Wagen rollt neben einem Maßband. Du schaust kurz weg. Danach steht er wieder an derselben Marke.\n\n**Kann der Wagen in dieser Zeit drei Meter gefahren sein?**\n\nIn dieser Einheit lernst du, aus gemessenen Orten und Zeiten die Geschwindigkeit zu bestimmen und zu prüfen, ob der Wagen gleichförmig fährt. Am Geschwindigkeitsdiagramm erklärst du dann, wo er nach einer Umkehr ankommt und wie weit er gefahren ist. Das hilft dir später auch beim freien Fall.\n\nWas vermutest du? Ein Richtig oder Falsch gibt es bei diesem Einstieg nicht. Du kannst auch eine Frage stellen oder einfach sagen, dass du weitermachen möchtest."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 149,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "d848a3f7-b4a8-51f4-8488-709ed645a82e"
+       ],
+       "offered": 20
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "d848a3f7-b4a8-51f4-8488-709ed645a82e",
+      "expectedStateVersion": 149,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 150
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 150,
+      "offer": {
+       "requiredAction": "orientActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d848a3f7-b4a8-51f4-8488-709ed645a82e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "677a192d-8bbe-57fc-bb7a-1c1ed5fba32b"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d848a3f7-b4a8-51f4-8488-709ed645a82e",
+      "expectedStateVersion": 150,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "d848a3f7-b4a8-51f4-8488-709ed645a82e",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 10.7,
+    "learner": 1.5
+   }
+  }
+ ]
+}

@@ -1,0 +1,777 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+ "unitId": "7227cdae-5783-5b0f-91d2-df9195689e27",
+ "label": "the-carbon-footprint-of-a-heating-system",
+ "title": "Die Klimabilanz einer Heizung",
+ "taskId": "97e8dd86-f012-5801-9629-b3778743eb42",
+ "contentSha256": "sha256:cf707428385b0fa0bb373ff793f6cbf4b54d53a2837f714165d6e670d9d090aa",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "8788f2130d0142121242e2abd9b52ceb67214014",
+  "backendBuild": "8788f2130d0142121242e2abd9b52ceb67214014",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:8e3f0c87a453c7b1bae9c4637a0dc884def71c349e9f7911b51839547282926d"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:d37faeca48f5790e1a245dc01e79f40d74f77aed4028b397187362d706378068",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  },
+  {
+   "fromConversation": 29,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:1ef80958046cdd2a2dcf7458f1a54b5b6a1be7c03ca44ade261f459a37431818",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "e2",
+  "focus": "E2 · Einführungsphase",
+  "blocks": 14,
+  "sequence": [
+   "reaction-distance-and-braking-distance",
+   "work-and-kinetic-energy",
+   "energy-balance-on-a-roller-coaster",
+   "terminal-velocity-in-a-fall",
+   "momentum-and-impulse-during-braking",
+   "conservation-of-momentum-in-recoil",
+   "elastic-and-inelastic-collisions",
+   "gravitational-force-and-field-strength",
+   "gravity-in-a-circular-orbit",
+   "simulating-motion-with-friction",
+   "temperature-and-internal-energy-of-a-gas",
+   "irreversible-processes-and-the-loss-of-useful-energy",
+   "the-carbon-footprint-of-a-heating-system",
+   "work-heat-and-internal-energy"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 179,
+  "conversations": 28,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/physik-e2/autopilot/walk-autopilot-transcript-179.json",
+   "finalSha256": "sha256:8cf16531a806a5ea284dc49368f5cd9090b7420fd240d93e3ab2f744b3e5608a",
+   "sha256": "sha256:605bb978ae9c3d087bbc02b488c400487f6b0a91d85d5e84ac61dd7f194fb4e5",
+   "bytes": 558787,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 115,
+  "restoredOpenings": [
+   "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 160,
+   "firstGoalId": "f322c268-dc16-5d50-82dd-209834f20208",
+   "chosenBy": "backend",
+   "startedInTurn": 159
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "f322c268-dc16-5d50-82dd-209834f20208",
+     "completed": true,
+     "turn": 162,
+     "conversation": 25,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "2973da95-2cfc-5817-9c99-3c0c82777369",
+     "completed": true,
+     "turn": 166,
+     "conversation": 26,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 163,
+   "conversation": 25,
+   "stoppedAtGoalId": "2973da95-2cfc-5817-9c99-3c0c82777369",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 26,
+   "turn": 164,
+   "newLearningSession": true,
+   "resumedAtGoalId": "2973da95-2cfc-5817-9c99-3c0c82777369",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "97e8dd86-f012-5801-9629-b3778743eb42",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:2a3966852f730776fd43b077d5d1b5b0c7b4d88ba47e4d794f6ab682c54c4a51",
+    "rubricRevision": "sha256:e030d7ff88b7efccc60c98ffc7a9000525a4aaeb58b7a74e89949837c46edcbe",
+    "fingerprint": "sha256:c3820e5bb0d2cf810ef8e3253b08f808ca7228028752ea31bbf078ae669922e4",
+    "passedAt": "2026-12-25T16:26:25.382739Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 167,
+   "taskCoverage": 1,
+   "handedInTurn": 168,
+   "evaluatedInTurn": 168,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 168,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 168,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:2a3966852f730776fd43b077d5d1b5b0c7b4d88ba47e4d794f6ab682c54c4a51",
+    "rubricRevision": "sha256:e030d7ff88b7efccc60c98ffc7a9000525a4aaeb58b7a74e89949837c46edcbe",
+    "fingerprint": "sha256:c3820e5bb0d2cf810ef8e3253b08f808ca7228028752ea31bbf078ae669922e4",
+    "passedAt": "2026-12-25T16:26:25.382739Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "5f17e992-fd07-56ee-80a0-567f45bbd10c",
+   "toTitle": "Ersten Hauptsatz verstehen und mit Formel angeben",
+   "to": {
+    "block": "work-heat-and-internal-energy",
+    "unitId": "39265fd0-8ecb-5141-9a55-d05bb6b23cae"
+   },
+   "turn": 168,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 159,
+   "goalId": "f322c268-dc16-5d50-82dd-209834f20208",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 162,
+   "goalId": "2973da95-2cfc-5817-9c99-3c0c82777369",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 166,
+   "goalId": "97e8dd86-f012-5801-9629-b3778743eb42",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 168,
+   "goalId": "5f17e992-fd07-56ee-80a0-567f45bbd10c",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 25,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T16:24:22.982Z",
+   "endedAt": "2026-12-25T16:25:14.035Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 26,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T16:25:14.755Z",
+   "endedAt": "2026-12-25T16:26:31.008Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "f322c268-dc16-5d50-82dd-209834f20208": "Klimawirkungen von Energieentscheidungen fachlich diskutieren",
+  "2973da95-2cfc-5817-9c99-3c0c82777369": "Physikalische Erkenntnisse in gesellschaftlich-politischen Kontexten einordnen",
+  "97e8dd86-f012-5801-9629-b3778743eb42": "Soll das Theater seine Heizung umbauen?",
+  "5f17e992-fd07-56ee-80a0-567f45bbd10c": "Ersten Hauptsatz verstehen und mit Formel angeben",
+  "d55ed158-c5ef-520f-a60f-1ef8df03c16c": "Kann sich das Uhrwerk selbst wieder aufziehen?"
+ },
+ "cost": {
+  "coachUsd": 0.4905,
+  "learnerUsd": 0.1039,
+  "totalUsd": 0.5944
+ },
+ "startedAt": "2026-12-25T16:24:22.982Z",
+ "finishedAt": "2026-12-25T16:26:31.008Z",
+ "transcript": [
+  {
+   "index": 159,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Zwei Haltepunkte**\n\n*Modell 1: reversibel.* Am Ende sind Federverdrehung und Ruhe des Rades genau wie am Start. Ohne Reibung und Luftwiderstand, und weil nur Rad und Feder Energie tauschen, ist auch außerhalb nichts verändert.\n\nEnergieaustausch:\n- Am Start ist alles Spannenergie der Feder.\n- Beim Entspannen wird daraus Bewegungsenergie des Rades. Bei entspannter Feder ist alles Bewegungsenergie.\n- Dann verdreht das Rad die Feder in die Gegenrichtung, bis es ruht und wieder alles Spannenergie ist.\n- Auf dem Rückweg läuft dasselbe ab, bis der Startzustand erreicht ist (eine volle Schwingung).\n\nDie Summe aus Spann- und Bewegungsenergie bleibt dabei konstant.\n\n*Modell 2: nicht reversibel.* Die Feder steht zwar wieder an der Markierung, aber dafür musste die Hand von außen Energie zuführen. Außerdem ist die durch Reibung entstandene innere Energie in Belag, Rad und Umgebung immer noch da. Es zählt also nicht nur die Stellung der Feder, sondern auch, was sich beim Menschen und in der Umgebung geändert hat.\n\n**B. Die Feder ist verdeckt**\n\nDas Gehäuse ist abgeschlossen, also ist die Gesamtenergie konstant.\n\nVon der Zwischenablesung bis zum Stillstand gehen die Spannenergie E_F und die 0,18 J Bewegungsenergie vollständig in thermische Energie über:\n\nE_F + 0,18 J = 0,31 J, also **E_F = 0,13 J**\n\nStartwert (das Rad ruht, alles steckt in der Feder, bezogen auf den Startwert der thermischen Energie):\n\nE_Start = 0,13 J + 0,18 J + 0,07 J = **0,38 J**\n\nKontrolle: Insgesamt stieg die thermische Energie um 0,07 J + 0,31 J = 0,38 J. Das passt.\n\n**C. Der Selbstaufzug**\n\n*Behauptung 1: „Der Energiesatz verlangt den Selbstaufzug.“* Falsch. Der Energiesatz verlangt nur, dass die Gesamtenergie gleich bleibt. Das ist auch erfüllt, wenn die 0,38 J als thermische Energie im Gehäuse bleiben. Er schreibt keine Umwandlung vor.\n\n*Behauptung 2: „Sonst wäre Energie verbraucht.“* Falsch im Sinn von vernichtet. Die 0,38 J sind vollständig vorhanden.\n\n*Entropie:* Beim Auslaufen wurde durch Reibung Entropie erzeugt, die Entropie im abgeschlossenen Gehäuse ist also größer als am Start. Ein vollständiger Selbstaufzug ohne sonstige Änderung müsste den Startzustand wiederherstellen (Feder gespannt, alles wieder etwas kälter) und damit auch die Entropie wieder auf den Startwert senken. In einem abgeschlossenen System kann die Entropie nach dem 2. Hauptsatz aber nicht abnehmen. **Der Selbstaufzug ist nicht möglich.**\n\n„Verbraucht“ kann im Alltag heißen: Die Energie ist entwertet, man kann damit das Uhrwerk nicht mehr antreiben.\n\n**D. Zwei Uhrwerke, dieselbe Anzeige**\n\n**Die Anzeige reicht nicht.** Sie zeigt nur, welcher Anteil der zugeführten Energie beim Zeiger ankommt, also eine Art Wirkungsgrad für diesen Zweck. Sie sagt nichts darüber, in welcher Form der Rest vorliegt.\n\n- **Werk 1:** Der Rest ist Spannenergie in der zweiten Feder. Das Getriebe ist ideal und reibungsfrei. Diese Feder kann sich entspannen und ohne andere Energiequelle ein zweites Rad antreiben. Der Rest ist also nicht entwertet.\n- **Werk 2:** Der Rest ist als thermische Energie verteilt, und alles hat Umgebungstemperatur. Ohne Temperaturunterschied und ohne andere Quelle kann man damit kein Rad antreiben. Der Rest ist entwertet, und dabei wurde Entropie erzeugt.\n\nDie Entwertung ist also **nicht gleich groß**. Nur Werk 1 kann mit seinem Rest ein zweites Rad antreiben. Was mit der Energie am Zeiger selbst später passiert, lässt sich aus den Angaben nicht beurteilen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Prüfung bestanden: 12 von 12 Punkten.** Meiner Einschätzung nach hast du das Lernziel **Kann sich das Uhrwerk selbst wieder aufziehen?** erreicht, und das ist gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A. Zwei Haltepunkte** | 3 / 3 | Du hast die beiden Versuche danach unterschieden, ob irgendwo eine Änderung zurückbleibt, und den Energieaustausch in beide Richtungen beschrieben. |\n| **B. Verdeckte Feder** | 3 / 3 | E_F = 0,31 J − 0,18 J = 0,13 J, der Startwert ist 0,38 J, und deine Kontrolle passt. |\n| **C. Selbstaufzug** | 3 / 3 | Die Energiebilanz allein würde ihn erlauben, die erzeugte Entropie müsste aber wieder verschwinden. „Verbraucht“ hast du als für das Uhrwerk nicht mehr nutzbar gedeutet. |\n| **D. Zwei Uhrwerke** | 3 / 3 | Du hast mit dem Verbleib des Rests argumentiert und den Zeigervergleich als Vergleich der Wirkungsgrade erkannt. |\n\n**Zur Musterlösung:** Sie argumentiert in allen vier Teilen im Kern wie du. Der Merksatz aus D lohnt sich: **Gleicher Wirkungsgrad heißt nicht gleiche Energieentwertung.** Entscheidend ist, was mit dem Rest geschieht.\n\nAls Nächstes käme **Klimawirkungen von Energieentscheidungen fachlich diskutieren**. Ist es okay, damit weiterzumachen, oder möchtest du noch Fragen zur Prüfung klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "d55ed158-c5ef-520f-a60f-1ef8df03c16c",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d55ed158-c5ef-520f-a60f-1ef8df03c16c",
+      "expectedStateVersion": 87,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d55ed158-c5ef-520f-a60f-1ef8df03c16c",
+      "savedMastery": 1,
+      "stateVersion": 88,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f322c268-dc16-5d50-82dd-209834f20208",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f322c268-dc16-5d50-82dd-209834f20208",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.8,
+    "learner": 16.9
+   }
+  },
+  {
+   "index": 160,
+   "conversation": 25,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Klimawirkungen von Energieentscheidungen fachlich diskutieren\n\n**Die Frage dahinter:** Eine Bücherei will ihren Lesesaal genauso warm halten wie bisher. Senkt eine Wärmepumpe statt des Brennstoffkessels die Emissionen? Alle Zahlen sind erfunden.\n\n**1. Gleichen Nutzen vergleichen.** Beide Heizungen sollen 135 kWh Heizwärme liefern. Das ist die Bezugsgröße.\n\n**2. Bilanzgrenze nennen.** Gezählt werden die Bereitstellung von Strom und Brennstoff sowie die Verbrennung. Die Herstellung der Geräte zählt nicht mit.\n\n**3. Rechnen.** Die Einheit CO₂-Äquivalente fasst die Klimawirkung verschiedener Gase zusammen.\n\n- **Kessel** (90 % Wirkungsgrad, 210 g je kWh Brennstoff): 135 kWh / 0,9 = 150 kWh, also 150 · 210 g = **31,5 kg**\n- **Wärmepumpe** (525 g je kWh Strom) mit Arbeitszahl 2,5, also 2,5 kWh Wärme je kWh Strom: 135 kWh / 2,5 = 54 kWh, also 54 · 525 g ≈ **28,4 kg**\n\n**4. Annahmen prüfen.** Bei großer Kälte sinkt die Arbeitszahl vielleicht auf 2. Dann braucht die Pumpe 67,5 kWh Strom und verursacht etwa **35,4 kg**. Das Urteil kippt also. „Die Wärmepumpe ist besser“ gilt hier nur unter bestimmten Bedingungen.\n\n**Jetzt du: Welcher Brennofen schneidet besser ab?**\n\nEine Töpferei brennt gleichartige Fliesen. Ofen X verursacht je Durchgang mit 50 Fliesen 12 kg CO₂-Äquivalente. Ofen Y schafft 80 Fliesen und verursacht dabei je nach Brennstoff 16 bis 24 kg. Die erfundenen Daten erfassen die Bereitstellung und Verbrennung des Brennstoffs.\n\n**Vergleiche den Betrieb bei vollen Öfen. Ist ein Ofen sicher im Vorteil?**\n\nSchreib deine Rechnung und dein Urteil mit Begründung auf. Wenn oben etwas unklar ist, frag einfach zuerst. Falls du an diesem Lernziel schon gearbeitet hast, sag mir auch, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 88,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f322c268-dc16-5d50-82dd-209834f20208",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "2973da95-2cfc-5817-9c99-3c0c82777369"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "f322c268-dc16-5d50-82dd-209834f20208",
+      "expectedStateVersion": 88,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f322c268-dc16-5d50-82dd-209834f20208",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.2
+   }
+  },
+  {
+   "index": 161,
+   "conversation": 25,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich habe an diesem Lernziel noch nichts gelöst. Ich vergleiche pro Fliese, weil die Öfen unterschiedlich viele schaffen. Der gleiche Nutzen ist also eine gebrannte Fliese.\n\n- Ofen X: 12 kg / 50 = 0,24 kg CO₂-Äquivalente pro Fliese\n- Ofen Y, günstiger Fall: 16 kg / 80 = 0,20 kg pro Fliese\n- Ofen Y, ungünstiger Fall: 24 kg / 80 = 0,30 kg pro Fliese\n\nDie Grenze liegt bei 0,24 kg · 80 = 19,2 kg pro Durchgang von Y.\n\nProbe mit 400 Fliesen: X braucht 8 Durchgänge und verursacht 96 kg. Y braucht 5 Durchgänge und verursacht 80 bis 120 kg. Das passt.\n\n**Urteil:** Kein Ofen ist sicher im Vorteil. Verursacht Y weniger als 19,2 kg je Durchgang, ist Y besser, darüber ist X besser. Das hängt also vom Brennstoff bei Y ab.\n\nDas gilt nur für volle Öfen und für die Bereitstellung und Verbrennung des Brennstoffs. Der Bau der Öfen ist nicht mitgezählt. Wenn Y oft halb leer läuft und dabei nicht viel weniger ausstößt, würde Y schlechter abschneiden.",
+   "coach": [
+    "**Das ist richtig und gut begründet.** Du vergleichst denselben Nutzen und rechnest beide Fälle von Y durch. Die Grenze von 19,2 kg zeigt genau, wann das Urteil kippt, und du sagst, was deine Bilanz erfasst. Auch dein Hinweis zum halb leeren Ofen trifft zu: Bei nur 40 Fliesen und gleichem Ausstoß läge Y bei 0,40 bis 0,60 kg pro Fliese.\n\nEin Punkt fehlt noch, nämlich **was passiert, wenn man den Bau mitzählt.** Alle Zahlen sind wieder erfunden:\n\n- Die Töpferei brennt **400 Fliesen im Monat**, mit vollen Öfen.\n- Der Bau von Ofen Y verursacht **480 kg CO₂-Äquivalente mehr** als der Bau von Ofen X.\n- Für den Betrieb gelten die Werte von oben.\n\n**Ist Y mit eingerechnetem Bau besser als X, wenn die Öfen 2 Jahre genutzt werden? Und wenn sie 4 Jahre genutzt werden?** Betrachte jeweils den günstigen und den ungünstigen Brennstofffall und begründe dein Urteil."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f322c268-dc16-5d50-82dd-209834f20208",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.7,
+    "learner": 5.2
+   }
+  },
+  {
+   "index": 162,
+   "conversation": 25,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich rechne pro Monat mit 400 Fliesen. Vom Bau zähle ich nur die 480 kg Mehraufwand bei Y, weil es für den Vergleich nur auf den Unterschied ankommt.\n\n**Betrieb pro Monat**\n- X: 8 Durchgänge · 12 kg = 96 kg\n- Y günstig: 5 · 16 kg = 80 kg, also 16 kg weniger als X\n- Y ungünstig: 5 · 24 kg = 120 kg, also 24 kg mehr als X\n\n**2 Jahre (24 Monate)**\n- X: 24 · 96 = 2304 kg\n- Y günstig: 24 · 80 + 480 = 2400 kg, also 96 kg mehr als X\n- Y ungünstig: 24 · 120 + 480 = 3360 kg, also 1056 kg mehr als X\n\n**4 Jahre (48 Monate)**\n- X: 48 · 96 = 4608 kg\n- Y günstig: 48 · 80 + 480 = 4320 kg, also 288 kg weniger als X\n- Y ungünstig: 48 · 120 + 480 = 6240 kg, also 1632 kg mehr als X\n\nProbe für den günstigen Fall: 480 kg / 16 kg pro Monat = 30 Monate. Erst dann ist der Mehraufwand beim Bau ausgeglichen, und das passt zu beiden Ergebnissen.\n\n**Urteil:** Bei 2 Jahren ist X in beiden Fällen besser. Bei 4 Jahren kommt es auf den Brennstoff an: Y ist nur im günstigen Fall besser, im ungünstigen holt Y den Bau nie auf. Das gilt nur, wenn jeden Monat 400 Fliesen mit vollen Öfen gebrannt werden. Bei weniger Fliesen würde es im günstigen Fall länger als 30 Monate dauern, bis Y vorne liegt.",
+   "coach": [
+    "**Stark gelöst, alle Werte stimmen.** Du hast nur den Mehraufwand beim Bau angesetzt und gezeigt, dass das Urteil von der Nutzungszeit und vom Brennstoff abhängt. Die 30 Monate erklären, warum Y im günstigen Fall nach 2 Jahren noch hinten liegt und nach 4 Jahren vorne. Du hast auch die Annahme zur Auslastung genannt.\n\nAus meiner Sicht beherrschst du das Lernziel **„Klimawirkungen von Energieentscheidungen fachlich diskutieren“**, und es ist gespeichert. 🎉\n\nAls Nächstes kommt **„Physikalische Erkenntnisse in gesellschaftlich-politischen Kontexten einordnen“**. Dabei geht es darum, warum eine physikalische Erkenntnis in der Gesellschaft Aufmerksamkeit bekommt, akzeptiert und genutzt wird. **Wollen wir damit weitermachen, oder hast du noch Fragen zur Klimabilanz?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "f322c268-dc16-5d50-82dd-209834f20208",
+      "expectedStateVersion": 88,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "f322c268-dc16-5d50-82dd-209834f20208",
+      "savedMastery": 1,
+      "stateVersion": 89,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2973da95-2cfc-5817-9c99-3c0c82777369",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2973da95-2cfc-5817-9c99-3c0c82777369",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.3,
+    "learner": 6.7
+   }
+  },
+  {
+   "index": 163,
+   "conversation": 25,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. Dein Fortschritt ist gespeichert. Wenn du weitermachen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) über „Lernen starten“.\n\nSchöne Feiertage und bis bald! 🎄"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2973da95-2cfc-5817-9c99-3c0c82777369",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.8
+   }
+  },
+  {
+   "index": 164,
+   "conversation": 26,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Physikalische Erkenntnisse in gesellschaftlich-politischen Kontexten einordnen\n\nWarum wird eine längst bekannte physikalische Erkenntnis plötzlich für viele Menschen interessant?\n\n**Ein Beispiel:** Eine Solarzelle wandelt Licht in elektrische Energie um. Einen besonderen Wert bekam das in der frühen Raumfahrt, denn im All kann niemand eine leere Batterie wechseln. Beim US-Satelliten Vanguard 1 (1958) verstummte der Sender mit Batterie nach wenigen Wochen, der Sender mit Solarzellen funkte noch jahrelang.\n\nDabei kannst du drei Dinge auseinanderhalten:\n\n- **Wahrnehmung:** Ein Bedarf lenkt die Aufmerksamkeit auf eine Erkenntnis, hier die lange Stromversorgung im öffentlich finanzierten Raumfahrtprogramm.\n- **Akzeptanz:** Ein nachgewiesener Vorteil überzeugt Menschen von der Anwendung.\n- **Nutzung:** Sie braucht passende Mittel wie Geld, Technik und Infrastruktur.\n\nOb die Erkenntnis **stimmt**, entscheidet dagegen der Versuch, nicht ihre Beliebtheit.\n\n**Jetzt du, einfach als erste Idee:** Elektromotoren gab es schon lange, trotzdem trugen viele amerikanische Bauernfamilien ihr Wasser noch in Eimern, statt eine elektrische Pumpe zu nutzen. Woran könnte das gelegen haben, und was hätte die Politik daran ändern können?\n\nWenn du lieber erst eine Erklärung dazu hören möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 89,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2973da95-2cfc-5817-9c99-3c0c82777369",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "5f17e992-fd07-56ee-80a0-567f45bbd10c"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "2973da95-2cfc-5817-9c99-3c0c82777369",
+      "expectedStateVersion": 89,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2973da95-2cfc-5817-9c99-3c0c82777369",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.6
+   }
+  },
+  {
+   "index": 165,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich glaube, es lag daran, dass viele Höfe noch gar keinen Stromanschluss hatten, weil es sich für die Stromfirmen nicht lohnte, lange Leitungen zu wenigen Familien auf dem Land zu legen, und Pumpe und Leitung für die Bauern zu teuer waren. Die Politik hätte den Leitungsbau fördern können, zum Beispiel mit günstigen Krediten oder indem sich die Bauern zu Genossenschaften zusammentun.",
+   "coach": [
+    "Ja, das trifft es gut. Du hast erklärt, warum eine bekannte Technik trotzdem ungenutzt bleiben kann (keine Leitungen, hohe Kosten), und hast passende politische Maßnahmen genannt. So ähnlich lief es auch: In den USA wurden ab 1935 günstige Kredite für den Leitungsbau vergeben, die vor allem ländliche Genossenschaften nutzten.\n\nBisher ging es vor allem um die **Nutzung**. Schau dir jetzt an einem neuen Fall auch **Wahrnehmung** und **Akzeptanz** an:\n\n> Dass bestimmte Materialien Wärme schlecht leiten und ein Haus deshalb dämmen können, war lange bekannt. Nach der Ölkrise 1973 stieg der Ölpreis stark, und über Wärmedämmung wurde plötzlich viel mehr gesprochen. Trotzdem ließen viele Hausbesitzer ihr Haus zunächst nicht dämmen.\n>\n> Ein Nachbar behauptet: „Dass Dämmung wirklich etwas bringt, stimmt erst, seit die Politik dafür wirbt.“\n\n1. Warum rückte diese alte Erkenntnis gerade dann in den Blick?\n2. Was könnte Hausbesitzer trotzdem an der Dämmung zweifeln oder sie ablehnen lassen, und was könnte sie überzeugen?\n3. Was hältst du von der Behauptung des Nachbarn?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2973da95-2cfc-5817-9c99-3c0c82777369",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.5,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 166,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Weil Heizen nach der Ölkrise plötzlich viel teurer war. Da gab es einen Bedarf: Wer weniger Wärme durch Wände und Dach verliert, braucht weniger Öl und spart Geld. Dadurch wurde eine alte Erkenntnis wieder interessant.\n\n2. Zweifeln oder ablehnen könnten Hausbesitzer, weil die Dämmung erst mal viel kostet und man nicht weiß, ob sich das lohnt. Außerdem sieht man die Wärme ja nicht entweichen, und manche haben vielleicht Sorge vor Schimmel oder dem Aufwand beim Umbau. Überzeugen könnten Messungen, zum Beispiel der Ölverbrauch vor und nach der Dämmung bei einem ähnlichen Haus (bei ähnlich kaltem Winter), oder die Erfahrung von Nachbarn. Für die Nutzung helfen dann noch Zuschüsse oder günstige Kredite.\n\n3. Der Nachbar hat nicht recht. Dass bestimmte Materialien Wärme schlecht leiten, ist eine physikalische Eigenschaft, die man im Versuch prüfen kann, und die galt auch schon vor der Werbung. Die Politik kann nur beeinflussen, wie viele davon wissen, daran glauben und es nutzen, aber nicht, ob es stimmt.",
+   "coach": [
+    "Sehr gut. **Du hast das Lernziel „Physikalische Erkenntnisse in gesellschaftlich-politischen Kontexten einordnen“ geschafft, und das ist gespeichert.**\n\n- **Wahrnehmung:** Du hast erklärt, wie der gestiegene Ölpreis einen Bedarf schuf, der die alte Erkenntnis wieder interessant machte.\n- **Akzeptanz und Nutzung:** Du hast Gründe für Zweifel genannt (Kosten, unsichtbarer Nutzen, Sorge vor Schimmel) und passende Antworten darauf: Messungen, Erfahrungen von Nachbarn und Förderung. Besonders gut war, dass du beim Verbrauchsvergleich an ähnlich kalte Winter gedacht hast.\n- **Geltung:** Du hast klar getrennt, dass Politik beeinflussen kann, wer etwas weiß, glaubt und nutzt, aber nicht, ob es physikalisch stimmt.\n\nAls Nächstes käme die Prüfungsaufgabe **„Soll das Theater seine Heizung umbauen?“** (12 Punkte). Du bearbeitest sie allein und gibst alles auf einmal ab, die Bewertung folgt danach.\n\nMöchtest du damit weitermachen, oder hast du vorher noch Fragen zum bisherigen Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "2973da95-2cfc-5817-9c99-3c0c82777369",
+      "expectedStateVersion": 89,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "2973da95-2cfc-5817-9c99-3c0c82777369",
+      "savedMastery": 1,
+      "stateVersion": 90,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "97e8dd86-f012-5801-9629-b3778743eb42",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "97e8dd86-f012-5801-9629-b3778743eb42",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.2,
+    "learner": 4.9
+   }
+  },
+  {
+   "index": 167,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Soll das Theater seine Heizung umbauen?\n\nDas ist eine Prüfungsaufgabe mit maximal **12 Punkten**. Bearbeite alle Teile selbstständig und gib sie zusammen in einer Abgabe ab.\n\n---\n\nDas Stadttheater überlegt, ob eine elektrische Wärmepumpe seinen alten Heizkessel ersetzen soll. Alle Daten sind erfunden. Die Emissionen sind in $\\mathrm{CO}_2$-Äquivalenten angegeben. Begründe deine Antworten und gib bei Rechnungen Einheiten an.\n\n**A. Ein Winter im Betrieb.** Das Haus braucht in einem Winter $48\\,\\mathrm{MWh}$ Heizwärme. Der Kessel macht $80$ Prozent der Brennstoffenergie zu Heizwärme. Je $\\mathrm{MWh}$ Brennstoff entstehen bei Bereitstellung und Verbrennung $240\\,\\mathrm{kg}$ Emissionen. Je $\\mathrm{MWh}$ Strom entstehen bei Erzeugung und Verteilung $720\\,\\mathrm{kg}$. Die Arbeitszahl der Wärmepumpe sagt, wie viel Heizwärme sie je $\\mathrm{MWh}$ Strom liefert. In einem sehr kalten Winter ist sie $2{,}0$, in einem milden $3{,}0$. Lege zuerst offen, auf welche gelieferte Menge du beide Heizungen beziehst und welche Emissionen du mitzählst. Ab welcher Arbeitszahl senkt der Wechsel die Emissionen des Betriebs? Was folgt daraus für die beiden Winter?\n\n**B. Die Rechnung im Rat.** Die Stadt kauft inzwischen anderen Strom. Im Betrieb spart die Wärmepumpe damit je nach Winter zwischen $3{,}6\\,\\mathrm t$ und $7{,}2\\,\\mathrm t$. Der kleinere Wert gehört zu einem sehr kalten, der größere zu einem milden Winter. Bohrungen, neue Heizflächen und die Anlage selbst verursachen dafür einmalig $36\\,\\mathrm t$ mehr als ein neuer Kessel. Ein Ratsmitglied rechnet: „In der Mitte liegen $5{,}4\\,\\mathrm t$ im Jahr. Nach acht Wintern sind das $8\\cdot5{,}4=43{,}2$ Tonnen, also mehr als $36$. Nach acht Wintern ist die Wärmepumpe auf jeden Fall im Vorteil.“ Prüfe Rechnung und Schluss. Ab wann ist der Vorteil sicher?\n\n**C. Die Nachbarschaft.** Ein Probebetrieb zeigt, dass die Wärmepumpe den Saal auch bei starkem Frost warm hält. Die Nachbarschaft zweifelt daran nicht. Sie lehnt den Umbau trotzdem ab, weil die Anlage nachts zu hören wäre. Der Rat beschließt daraufhin, einen Wärmespeicher zu bauen, damit die Anlage nachts stillstehen kann. Das Geld dafür fehlt nun für die neue Probebühne der Jugendgruppe. Jetzt unterstützt die Nachbarschaft den Umbau. In der Zeitung steht: „Das Ergebnis des Probebetriebs ist jetzt besser belegt, denn mehr Menschen stimmen dem Umbau zu.“ Prüfe den Satz. Erkläre dazu, was der Beschluss verändert hat und was gleich geblieben ist.\n\n**D. Deine Empfehlung.** Empfiehl dem Rat, ob das Theater umbauen soll. Wäge mindestens einen Nutzen gegen eine Belastung aus diesem Fall ab und sage, wen beides trifft.\n\n---\n\nDu kannst deine Lösung als Text schreiben oder als gut lesbares Foto schicken."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "97e8dd86-f012-5801-9629-b3778743eb42",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 168,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Ein Winter im Betrieb**\n\n**Bezug:** Beide Heizungen sollen dieselbe Heizwärme liefern, nämlich 48 MWh pro Winter. Ich zähle nur die Betriebsemissionen: beim Kessel Bereitstellung und Verbrennung des Brennstoffs, bei der Wärmepumpe Erzeugung und Verteilung des Stroms. Die Herstellung der Anlagen ist hier nicht dabei.\n\n**Kessel:** Er braucht 48 MWh / 0,8 = 60 MWh Brennstoff. Das gibt 60 MWh · 240 kg/MWh = 14 400 kg = 14,4 t.\n\n**Grenz-Arbeitszahl z:** Die Wärmepumpe braucht 48 MWh / z Strom. Gleichstand ist bei (48 / z) · 0,72 t = 14,4 t, also z = 34,56 / 14,4 = 2,4. Erst **über 2,4** sinken die Emissionen.\n\n- Sehr kalter Winter (z = 2,0): 24 MWh · 0,72 t/MWh = 17,28 t. Das sind 2,88 t **mehr** als beim Kessel.\n- Milder Winter (z = 3,0): 16 MWh · 0,72 t/MWh = 11,52 t. Das sind 2,88 t **weniger**.\n\nMit diesem Strom hängt es also vom Winter ab, ob der Wechsel im Betrieb etwas bringt.\n\n**B. Die Rechnung im Rat**\n\nDie Rechnung 8 · 5,4 t = 43,2 t stimmt. Der Schluss „auf jeden Fall“ stimmt aber nicht, weil 5,4 t nur ein mittlerer Wert ist. Sind die Winter sehr kalt, spart man nach acht Wintern nur 8 · 3,6 t = 28,8 t. Das ist weniger als 36 t, es fehlen noch 7,2 t.\n\nFür „sicher“ muss man mit dem kleinsten Wert rechnen: 36 t / 3,6 t = 10. Nach 10 Wintern ist im schlechtesten Fall Gleichstand, **ab dem 11. Winter** ist der Vorteil sicher (39,6 t > 36 t). Im besten Fall wäre schon nach 5 Wintern Gleichstand (36 / 7,2 = 5).\n\nDas gilt nur, wenn die Ersparnis jedes Jahr in diesem Bereich bleibt und die Anlage so lange läuft.\n\n**C. Die Nachbarschaft**\n\nDer Satz ist falsch. Ob die Wärmepumpe den Saal bei Frost warm hält, zeigt die Messung im Probebetrieb. Mehr Zustimmung liefert keine neuen Messdaten.\n\n**Verändert** hat der Beschluss die Anlage (mit Speicher, nachts Stillstand), den Lärm, die Verteilung des Geldes (keine neue Probebühne) und dadurch die Akzeptanz bei der Nachbarschaft. **Gleich geblieben** sind das Ergebnis des Probebetriebs und wie gut es belegt ist. Ob der Saal auch *mit* Nachtpause und Speicher bei starkem Frost warm bleibt, müsste man aber noch prüfen, falls der Probebetrieb ohne diese Pause lief.\n\n**D. Empfehlung**\n\nIch empfehle den Umbau, wenn die Anlage deutlich länger als 11 Winter laufen kann. Bei angenommenen 20 Wintern (das ist meine Annahme) wären es mit dem neuen Strom mindestens 20 · 3,6 t − 36 t = 36 t weniger Emissionen.\n\n**Nutzen:** Die geringeren Emissionen kommen dem Klima und damit der Allgemeinheit zugute, auch späteren Generationen.\n\n**Belastung:** Die Jugendgruppe verliert ihre neue Probebühne. Sie trägt also den Preis dafür, dass die Nachbarschaft nachts Ruhe hat.\n\nIch finde den Nutzen wichtiger, weil er lange wirkt. Der Rat sollte der Jugendgruppe aber einen Ersatzraum oder einen festen späteren Termin für die Probebühne zusagen. Vorher sollte er auch klären, ob der Speicher zusätzliche Verluste oder Herstellungsemissionen bringt, denn dann würde sich der Vorteil verschieben.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Prüfung bestanden: 12 von 12 Punkten.** Damit ist „Soll das Theater seine Heizung umbauen?“ aus meiner Sicht geschafft, und das ist gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** Betrieb | 3/3 | Gleiche Heizwärme als Bezug, klare Bilanzgrenze, Grenz-Arbeitszahl 2,4 und die richtige Folge für beide Winter |\n| **B** Ratsrechnung | 3/3 | „Auf jeden Fall“ mit acht sehr kalten Wintern widerlegt (28,8 t < 36 t), Mittelwert als Schwachstelle erkannt, sicherer Vorteil ab dem 11. Winter |\n| **C** Nachbarschaft | 3/3 | Zeitungssatz zurückgewiesen und Zustimmung klar vom Messbeleg getrennt |\n| **D** Empfehlung | 3/3 | Nutzen gegen Belastung abgewogen und gesagt, wen beides trifft |\n\n**Zum Vergleich mit der Musterlösung**\n\nSie kommt in allen Teilen zu denselben Ergebnissen. In D empfiehlt sie ebenfalls den Umbau, wenn zugleich ein Termin für die Probebühne festgelegt wird. Ein begründeter Aufschub wäre genauso möglich gewesen.\n\nZwei Punkte hast du über die Musterlösung hinaus bedacht:\n- Der Probebetrieb müsste gegebenenfalls auch **mit Nachtpause** geprüft werden.\n- Der Speicher könnte **zusätzliche Verluste und Herstellungsemissionen** bringen und so die Bilanz verschieben.\n\nAls Nächstes kommt **„Ersten Hauptsatz verstehen und mit Formel angeben“**. Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "97e8dd86-f012-5801-9629-b3778743eb42",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "97e8dd86-f012-5801-9629-b3778743eb42",
+      "expectedStateVersion": 90,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "97e8dd86-f012-5801-9629-b3778743eb42",
+      "savedMastery": 1,
+      "stateVersion": 91,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5f17e992-fd07-56ee-80a0-567f45bbd10c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5f17e992-fd07-56ee-80a0-567f45bbd10c",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.8,
+    "learner": 15.7
+   }
+  }
+ ]
+}

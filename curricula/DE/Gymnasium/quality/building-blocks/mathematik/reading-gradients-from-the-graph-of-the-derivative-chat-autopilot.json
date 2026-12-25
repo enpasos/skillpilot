@@ -1,0 +1,735 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "fd83b3b9-77eb-565e-9fe7-bb88995e72a4",
+ "label": "reading-gradients-from-the-graph-of-the-derivative",
+ "title": "Steigungen im Ableitungsgraphen lesen",
+ "taskId": "0f708970-00dc-5706-9415-140ae3c7cc22",
+ "contentSha256": "sha256:68c119ec4e41964d278145eaff013fd174e3b64c655114fd8df415bb5d1684b7",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "8788f2130d0142121242e2abd9b52ceb67214014",
+  "backendBuild": "8788f2130d0142121242e2abd9b52ceb67214014",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:f441748c46909ecab1fc1ed6e4ab6eaa2ecacb7912dad80c532a79f9cf30a829"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:d37faeca48f5790e1a245dc01e79f40d74f77aed4028b397187362d706378068",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  },
+  {
+   "fromConversation": 35,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:1ef80958046cdd2a2dcf7458f1a54b5b6a1be7c03ca44ade261f459a37431818",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "e2",
+  "focus": "E2 · Einführungsphase",
+  "blocks": 17,
+  "sequence": [
+   "reading-gradients-from-the-graph-of-the-derivative",
+   "the-power-rule-and-differentiating-polynomials",
+   "monotonicity-and-extrema-using-the-first-derivative",
+   "finding-maxima-and-minima-using-the-second-derivative",
+   "concavity-and-points-of-inflection",
+   "necessary-and-sufficient-conditions-for-features-of-curves",
+   "investigating-the-shape-of-a-polynomial-graph",
+   "differentiating-reciprocals-and-roots",
+   "the-derivatives-of-sine-and-cosine",
+   "tangents-normals-and-angles-of-intersection",
+   "using-a-tangent-as-an-approximation",
+   "locating-and-counting-points-of-intersection",
+   "optimisation-on-an-interval",
+   "reconstructing-a-polynomial-from-two-conditions",
+   "adding-and-scaling-displacements-in-3d",
+   "distance-between-two-points-in-3d",
+   "lines-line-segments-and-travel-time-in-3d"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 225,
+  "conversations": 34,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-e2/autopilot/walk-autopilot-transcript-225.json",
+   "finalSha256": "sha256:2fdcdce6432f7690b701bd18d9040d988f7e139c3cd9749859bcd5355ed85c02",
+   "sha256": "sha256:b79e794435f64fa68e0ec244b5ee03df597830b82e5c278b5a8d6b4642e8df8a",
+   "bytes": 696837,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 128,
+  "restoredOpenings": [
+   "71cec9fb-3751-4d61-8b34-c5adbbf6e5f2"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "5518ceb3-f668-5b52-a9b1-57653b16ca98",
+   "chosenBy": "backend",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "5518ceb3-f668-5b52-a9b1-57653b16ca98",
+     "completed": true,
+     "turn": 2,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "845440ce-f63f-5835-903f-739145ca27bd",
+     "completed": true,
+     "turn": 7,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 3,
+   "conversation": 1,
+   "stoppedAtGoalId": "845440ce-f63f-5835-903f-739145ca27bd",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 4,
+   "newLearningSession": true,
+   "resumedAtGoalId": "845440ce-f63f-5835-903f-739145ca27bd",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "0f708970-00dc-5706-9415-140ae3c7cc22",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:b4009c4b5b815797968b57fc09d3c5083469a148102cbbde33afbf958325b77a",
+    "rubricRevision": "sha256:9e21d8e812d9fd8bced1fb55cec01a8e11c0eb8fef71d8e0022c7024b0be5ce1",
+    "fingerprint": "sha256:60e3ef1a6edc3fe21ea7796cbc278546e46a5b936ad9148368834c98da2c0a68",
+    "passedAt": "2026-12-25T15:53:05.214633Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 8,
+   "taskCoverage": 1,
+   "handedInTurn": 9,
+   "evaluatedInTurn": 9,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 9,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 9,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:b4009c4b5b815797968b57fc09d3c5083469a148102cbbde33afbf958325b77a",
+    "rubricRevision": "sha256:9e21d8e812d9fd8bced1fb55cec01a8e11c0eb8fef71d8e0022c7024b0be5ce1",
+    "fingerprint": "sha256:60e3ef1a6edc3fe21ea7796cbc278546e46a5b936ad9148368834c98da2c0a68",
+    "passedAt": "2026-12-25T15:53:05.214633Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "e9445479-c188-5c09-842d-faa5e8678099",
+   "toTitle": "Potenzregel für ganzzahlige Exponenten exemplarisch begründen",
+   "to": {
+    "block": "the-power-rule-and-differentiating-polynomials",
+    "unitId": "57ab3363-b1d4-58f8-a672-cd3283f698ef"
+   },
+   "turn": 9,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "5518ceb3-f668-5b52-a9b1-57653b16ca98",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 2,
+   "goalId": "845440ce-f63f-5835-903f-739145ca27bd",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 7,
+   "goalId": "0f708970-00dc-5706-9415-140ae3c7cc22",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 9,
+   "goalId": "e9445479-c188-5c09-842d-faa5e8678099",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T15:50:49.755Z",
+   "endedAt": "2026-12-25T15:51:40.136Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T15:51:41.014Z",
+   "endedAt": "2026-12-25T15:53:10.511Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "5518ceb3-f668-5b52-a9b1-57653b16ca98": "Funktions- und Ableitungsgraphen in Beziehung setzen",
+  "845440ce-f63f-5835-903f-739145ca27bd": "Zusammenhang von f und f′ am Graphen beschreiben",
+  "0f708970-00dc-5706-9415-140ae3c7cc22": "Zwei Profile durch die Düne",
+  "e9445479-c188-5c09-842d-faa5e8678099": "Potenzregel für ganzzahlige Exponenten exemplarisch begründen"
+ },
+ "cost": {
+  "coachUsd": 0.4147,
+  "learnerUsd": 0.0929,
+  "totalUsd": 0.5076
+ },
+ "startedAt": "2026-12-25T15:50:49.755Z",
+ "finishedAt": "2026-12-25T15:53:10.511Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Funktions- und Ableitungsgraphen in Beziehung setzen\n\nEs geht darum, aus dem Verlauf eines Graphen abzulesen, wie seine Ableitung aussieht, und umgekehrt. Die Höhe des Ableitungsgraphen an einer Stelle ist die Steigung des Funktionsgraphen an derselben Stelle.\n\n**Wo dreht die Seilwinde um?**\n\nAuf der waagerechten Achse stehen Sekunden, auf der senkrechten die Höhe eines Korbs in Metern. Die Kurve ist ein glatter U-förmiger Parabelbogen. Sie fällt anfangs steil, flacht bis zur Sekunde 3 ab und steigt danach bis Sekunde 6 immer steiler an.\n\n1. **Skizziere die Geschwindigkeit mit Vorzeichen**, aufwärts zählt positiv. Begründe Vorzeichen und Verlauf mit der Steigung.\n2. **Wann kehrt der Korb um?** Zeige, woran du das erkennst.\n3. **Rückwärts:** Ein anderer Geschwindigkeitsgraph ist eine waagerechte Linie bei $+2$ m/s. Skizziere dazu zwei mögliche Höhenverläufe und erkläre, was dabei frei wählbar ist.\n\nDeine Skizzen kannst du als Foto schicken, die Begründungen schreibst du einfach dazu. Du darfst auch erst einmal eine Idee zu Teil 1 äußern. Wenn dir das Thema noch neu ist, erkläre ich es dir zuerst an einem Beispiel. Und falls du zu diesem Ziel schon etwas bearbeitet hast: Was war das?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5518ceb3-f668-5b52-a9b1-57653b16ca98",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "845440ce-f63f-5835-903f-739145ca27bd"
+       ],
+       "offered": 13
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "5518ceb3-f668-5b52-a9b1-57653b16ca98",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5518ceb3-f668-5b52-a9b1-57653b16ca98",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.5
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich probiere es direkt. Ein Foto habe ich nicht, deshalb beschreibe ich meine Skizzen.\n\n**1. Geschwindigkeit**\nDie Geschwindigkeit ist die Ableitung der Höhe, also an jeder Stelle die Steigung der Kurve.\n- 0 bis 3 s: Die Höhe fällt, die Steigung ist negativ, also v < 0. Weil die Kurve immer flacher wird, geht v von einem stark negativen Wert gegen 0.\n- Bei 3 s: Die Tangente ist waagerecht, also v = 0.\n- 3 bis 6 s: Die Höhe steigt, also v > 0. Weil es immer steiler wird, wird v immer größer.\n\nSkizze: eine steigende Gerade, die unter der t-Achse beginnt, sie bei t = 3 schneidet und bis t = 6 nach oben geht. Gerade deshalb, weil die Ableitung einer Parabel (Grad 2) eine lineare Funktion ist. Zahlen an der v-Achse kann ich nicht angeben, weil ich keine Höhenwerte habe.\n\n**2. Umkehrpunkt**\nDer Korb kehrt bei t = 3 s um. Dort ist v = 0 und das Vorzeichen wechselt von minus nach plus, also erst abwärts, dann aufwärts. Nur v = 0 würde nicht reichen, weil der Korb auch kurz anhalten und dann weiter nach unten fahren könnte.\n\n**3. Rückwärts**\nv = +2 m/s heißt, dass die Höhe überall die Steigung 2 hat. Also ist h(t) = 2t + c.\nMeine zwei Skizzen sind zwei parallele Geraden: h₁(t) = 2t + 1 (Start bei 1 m) und h₂(t) = 2t + 4 (Start bei 4 m).\nFrei wählbar ist nur die Starthöhe c, die Steigung nicht.\nProbe: Beide abgeleitet ergeben 2.",
+   "coach": [
+    "Das stimmt alles.\n\n- **Geschwindigkeit:** Vorzeichen und Verlauf hast du sauber mit der Steigung begründet. Die Gerade ist richtig, weil ausdrücklich ein Parabelbogen vorgegeben war. „Wird steiler“ allein würde noch keine Gerade ergeben. Zahlen an der v-Achse waren nicht nötig.\n- **Umkehrpunkt:** Besonders gut ist, dass du $v = 0$ allein nicht gelten lässt, sondern den Vorzeichenwechsel verlangst.\n- **Rückwärts:** $h(t) = 2t + c$ mit frei wählbarer Starthöhe passt.\n\nRückwärts hattest du bisher nur den Fall einer konstanten Geschwindigkeit. Deshalb noch eine Aufgabe, bei der sie sich ändert:\n\n**Der Aufzugkorb**\n\nWaagerecht steht die Zeit $t$ von 0 bis 6 Sekunden, senkrecht die Geschwindigkeit $v$ eines Korbs in m/s, aufwärts positiv. Der Graph von $v$ ist eine glatte Kurve:\n\n- Er beginnt bei $(0\\,|\\,3)$ und fällt.\n- Bei $(2\\,|\\,0)$ schneidet er die t-Achse.\n- Er fällt weiter bis zum Tiefpunkt $(3{,}5\\,|\\,{-2})$.\n- Dann steigt er bis $(5\\,|\\,0)$, berührt dort die t-Achse nur und geht nicht darüber.\n- Danach fällt er wieder bis $(6\\,|\\,{-2})$.\n\nBeschreibe einen möglichen Höhenverlauf $h(t)$ und begründe ihn:\n\n1. Wann steigt und wann fällt der Korb?\n2. Wo wird der Höhengraph steiler, wo flacher?\n3. Was passiert bei $t = 2$ und bei $t = 5$?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5518ceb3-f668-5b52-a9b1-57653b16ca98",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.7,
+    "learner": 6.5
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Vorab:** Die Starthöhe h(0) ist wieder frei wählbar, denn v legt nur die Steigung von h fest. Ich starte zum Beispiel bei einer Höhe c und beschreibe von dort aus.\n\n**1. Steigen und Fallen** (Vorzeichen von v)\n- 0 bis 2 s: v > 0, der Korb steigt.\n- 2 bis 5 s: v < 0, er fällt.\n- 5 bis 6 s: v < 0, er fällt weiter.\n\n**2. Steiler und flacher** (Betrag von v, also Abstand zur t-Achse)\n- 0 bis 2 s: v geht von 3 auf 0, der Graph steigt immer flacher. Bei t = 0 ist er am steilsten (Steigung 3).\n- 2 bis 3,5 s: v geht von 0 auf −2, er fällt immer steiler.\n- 3,5 bis 5 s: v geht von −2 auf 0, er fällt immer flacher.\n- 5 bis 6 s: v geht von 0 auf −2, er fällt wieder immer steiler.\n\nDaraus folgt auch die Krümmung: Wo v fällt (0 bis 3,5 s und 5 bis 6 s), ist h rechtsgekrümmt. Wo v steigt (3,5 bis 5 s), ist h linksgekrümmt. Bei t = 3,5 und t = 5 hat h also Wendestellen.\n\n**3. Die Stellen t = 2 und t = 5**\n- t = 2: v = 0 mit Vorzeichenwechsel von plus nach minus. h hat dort einen Hochpunkt, der Korb kehrt um.\n- t = 5: v = 0, aber ohne Vorzeichenwechsel, vorher und nachher ist v negativ. h hat eine waagerechte Tangente, aber kein Extremum, sondern einen Sattelpunkt. Der Korb hält nur einen Augenblick an und fährt dann weiter nach unten.\n\n**Skizze in Worten:** Von (0 | c) steil nach oben, immer flacher bis zum Hochpunkt bei t = 2. Dann abwärts, bei t = 3,5 am steilsten (Steigung −2), flacht bis zur waagerechten Stelle bei t = 5 ab und fällt danach wieder steiler.",
+   "coach": [
+    "Auch hier ist alles richtig. Du hast aus dem Vorzeichen auf Steigen und Fallen geschlossen und aus dem Betrag auf die Steilheit. Vor allem hast du die beiden Nullstellen sauber unterschieden: bei $t = 2$ ein Hochpunkt, bei $t = 5$ nur eine waagerechte Tangente mit Sattelpunkt. Die Wendestellen bei 3,5 und 5 s hast du zusätzlich erkannt.\n\n**„Funktions- und Ableitungsgraphen in Beziehung setzen“ ist damit gemeistert und gespeichert.**\n\nAls Nächstes kommt „Zusammenhang von f und f′ am Graphen beschreiben“. Ist es für dich in Ordnung weiterzumachen, oder möchtest du noch bei Fragen zu diesem Thema bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "5518ceb3-f668-5b52-a9b1-57653b16ca98",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "5518ceb3-f668-5b52-a9b1-57653b16ca98",
+      "savedMastery": 1,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "845440ce-f63f-5835-903f-739145ca27bd",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "845440ce-f63f-5835-903f-739145ca27bd",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6,
+    "learner": 8
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar. Dein Erfolg zu „Funktions- und Ableitungsgraphen in Beziehung setzen“ ist gespeichert. Wenn du weitermachen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) wieder über „Lernen starten“. Bis bald und schöne Feiertage!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "845440ce-f63f-5835-903f-739145ca27bd",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.3
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Zusammenhang von f und f′ am Graphen beschreiben\n\nDie Grundidee: **f′ gibt an jeder Stelle an, wie steil der Graph von f dort ist.** Deshalb kann man aus dem einen Graphen viel über den anderen ablesen, in beide Richtungen.\n\nProbier es zum Einstieg mit diesem Beispiel aus:\n\nDer Graph von **f′** ist eine Gerade. Sie steigt von links nach rechts und schneidet die x-Achse bei x = 2. Links davon liegt sie unter der Achse, rechts davon darüber.\n\n**Was kannst du daraus über den Graphen von f sagen?** Wo steigt oder fällt er, was passiert bei x = 2, und woran erkennst du das?\n\nSchreib einfach deine erste Idee, sie muss noch nicht perfekt sein. Wenn du lieber erst eine Erklärung mit Beispiel möchtest, sag Bescheid. Und falls du an diesem Lernziel schon gearbeitet hast: Was hast du dabei bereits gelöst?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "845440ce-f63f-5835-903f-739145ca27bd",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e9445479-c188-5c09-842d-faa5e8678099"
+       ],
+       "offered": 12
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "845440ce-f63f-5835-903f-739145ca27bd",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "845440ce-f63f-5835-903f-739145ca27bd",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.2
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee: f′ ist links von x = 2 negativ, also fällt f dort, und rechts davon ist f′ positiv, also steigt f. Bei x = 2 ist f′ = 0 und wechselt von Minus nach Plus, deshalb hat der Graph von f dort eine waagerechte Tangente und einen Tiefpunkt.",
+   "coach": [
+    "Deine erste Idee stimmt vollständig. Du hast aus dem Vorzeichen von f′ auf Fallen und Steigen geschlossen und den Tiefpunkt mit dem **Vorzeichenwechsel** von Minus nach Plus begründet, nicht nur mit f′ = 0.\n\nJetzt geht es in die andere Richtung, vom Verlauf von f zu f′:\n\n**Die Temperatur eines Ofens fällt zunächst immer steiler, ab Minute 3 immer flacher. Bei Minute 6 wird die Tangente waagerecht. Danach steigt die Temperatur immer steiler.**\n\n1. Skizziere den Verlauf der Änderungsrate und markiere den Zeitpunkt der stärksten Abkühlung.\n2. Erkläre kurz: Wo ist die Rate negativ, null oder positiv, und wo nimmt sie ab oder zu?\n\nDu kannst ein Foto deiner Skizze schicken oder den Verlauf der Rate in Worten beschreiben."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "845440ce-f63f-5835-903f-739145ca27bd",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.3,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich beschreibe die Skizze in Worten (waagerecht die Zeit t in Minuten, senkrecht die Änderungsrate f′):\n\n**1. Verlauf der Rate:**\n- Sie beginnt unterhalb der t-Achse und fällt von t = 0 bis t = 3.\n- Bei t = 3 hat sie ihren **Tiefpunkt**. Das ist der Zeitpunkt der **stärksten Abkühlung**, den ich in der Skizze markiere.\n- Danach steigt sie und schneidet bei t = 6 die t-Achse.\n- Nach t = 6 steigt sie weiter und liegt über der Achse.\n\nDas sieht ungefähr aus wie ein \"U\", dessen Tiefpunkt bei t = 3 unter der Achse liegt.\n\n**2. Erklärung:**\n- **Negativ** ist die Rate für t < 6, weil die Temperatur dort fällt.\n- **Null** ist sie bei t = 6, weil die Tangente dort waagerecht ist.\n- **Positiv** ist sie für t > 6, weil die Temperatur dort steigt.\n- **Sie nimmt ab** für t < 3: Die Temperatur fällt immer steiler, die Rate wird also immer stärker negativ.\n- **Sie nimmt zu** für t > 3: Zuerst wird das Fallen flacher, die Rate geht also von unten gegen 0. Ab t = 6 steigt die Temperatur immer steiler, die Rate wird also immer größer.\n\nKurze Probe: Bei t = 6 wechselt die Rate von Minus nach Plus, also hat die Temperatur dort ein Minimum. Das passt dazu, dass sie erst fällt und dann steigt. Bei t = 3 hat der Temperaturgraph einen Wendepunkt.",
+   "coach": [
+    "Das ist richtig und gut begründet. Vorzeichen und Zu- oder Abnahme der Rate hast du sauber auseinandergehalten, und auch die stärkste Abkühlung bei t = 3 mit dem Wendepunkt passt.\n\nEine Aufgabe noch, diesmal wieder von der Rate zurück zur Funktion, mit einer Stelle zum genauen Hinschauen:\n\n**In einem Wassertank wird die Änderungsrate der Wassermenge gemessen** (waagerecht die Zeit in Minuten, senkrecht Liter pro Minute). Der Graph der Rate verbindet diese Punkte der Reihe nach geradlinig:\n\n(0 | 3), (4 | −3), (6 | 0), (8 | −2)\n\n1. Beschreibe, wie sich die Wassermenge von Minute 0 bis 8 entwickelt: Wann steigt sie, wann fällt sie?\n2. Wann ist am meisten Wasser im Tank? Begründe.\n3. Was passiert mit dem Graphen der Wassermenge bei Minute 6? Liegt dort ein Hochpunkt, ein Tiefpunkt oder keines von beiden, und warum?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "845440ce-f63f-5835-903f-739145ca27bd",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.6,
+    "learner": 6
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Verlauf der Wassermenge**\n\nZuerst brauche ich die Nullstellen der Rate. Von (0|3) bis (4|−3) ist die Steigung −1,5, also ist 3 − 1,5t = 0 bei t = 2. Die zweite Nullstelle ist t = 6.\n\n- 0 bis 2 min: Die Rate ist positiv, die Wassermenge **steigt**.\n- 2 bis 6 min: Die Rate ist negativ, sie **fällt**.\n- Bei t = 6: Die Rate ist kurz null.\n- 6 bis 8 min: Die Rate ist wieder negativ, sie **fällt** weiter.\n\n**2. Am meisten Wasser**\n\nBei **t = 2** ist am meisten Wasser im Tank. Dort wechselt die Rate von Plus nach Minus, und danach wird sie nie mehr positiv, also kommt nichts mehr dazu.\n\nAls Probe über die Flächen: Von 0 bis 2 kommen ½ · 2 · 3 = 3 Liter dazu. Danach fließen nur noch Liter ab (von 2 bis 4 sind es 3, von 4 bis 6 nochmal 3, von 6 bis 8 sind es 2).\n\n**3. Minute 6**\n\nDort liegt **weder ein Hochpunkt noch ein Tiefpunkt**. Die Rate ist zwar null, also ist die Tangente waagerecht, aber es gibt **keinen Vorzeichenwechsel**: Die Rate ist davor und danach negativ. Die Wassermenge fällt, bleibt für einen Augenblick \"stehen\" und fällt dann weiter.\n\nEs ist ein **Sattelpunkt**: Die Rate nimmt bis t = 6 zu und danach ab, also wechselt der Graph der Wassermenge dort von einer Linkskurve in eine Rechtskurve. Damit ist es ein Wendepunkt mit waagerechter Tangente.",
+   "coach": [
+    "Alle drei Antworten stimmen:\n\n- **Verlauf:** Du hast die Nullstelle bei t = 2 berechnet und Steigen und Fallen richtig aus dem Vorzeichen der Rate abgelesen.\n- **Maximum:** Der Wechsel von Plus nach Minus, ohne dass die Rate später wieder positiv wird, begründet das größte Wasservolumen bei t = 2 sauber. Deine Flächenprobe passt auch.\n- **Minute 6:** Die Rate ist null, wechselt aber das Vorzeichen nicht, also liegt dort kein Extremum. Dass es ein Wendepunkt mit waagerechter Tangente ist (Sattelpunkt), hast du ebenfalls richtig erkannt.\n\n**Das Lernziel „Zusammenhang von f und f′ am Graphen beschreiben“ hast du damit gemeistert, und es ist gespeichert.** 🎉\n\nAls Nächstes wäre **„Zwei Profile durch die Düne“** dran. Das ist eine Prüfungsaufgabe mit 12 Punkten: Du bearbeitest sie allein und ohne Hilfen und gibst alle Teile zusammen ab.\n\nMöchtest du damit weitermachen, oder hast du vorher noch Fragen zum bisherigen Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "845440ce-f63f-5835-903f-739145ca27bd",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "845440ce-f63f-5835-903f-739145ca27bd",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0f708970-00dc-5706-9415-140ae3c7cc22",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0f708970-00dc-5706-9415-140ae3c7cc22",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.1,
+    "learner": 7.8
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Zwei Profile durch die Düne\n\nDas ist eine Prüfungsaufgabe mit maximal **12 Punkten**. Bearbeite alle Teile allein und gib sie **zusammen in einer Abgabe** ab. Bis dahin gebe ich keine Hinweise und prüfe auch keine Zwischenergebnisse.\n\n---\n\n**A · Die erste Messlinie.** Entlang einer geraden Messlinie ist $x$ der waagerechte Abstand vom Start in Metern. Die Höhe über einer festen Marke zählt in Dezimetern. Das Profil ist glatt. Von $x=0$ bis $x=2$ verläuft es geradlinig, mit einer Höhe von $7$ bei $x=1$ und $5$ bei $x=2$. Danach fällt das Profil immer flacher bis zu einer waagerechten Tangente bei $x=3$. Unmittelbar danach fällt es weiter, bis $x=4$ immer steiler. Dort verliert es einen Dezimeter Höhe je waagerechtem Meter. Mit dieser Steigung geht es geradlinig bis $x=6$ weiter.\n\nDie Startmarke ist verschüttet. Auf welcher Höhe lag sie? Beschreibe den Graphen der Steigung entlang der ganzen Messlinie. Gib dabei für die beiden geraden Stücke die Steigung mit ihrer Einheit an. Begründe Vorzeichen, Verlauf und die Bedeutung der Stelle bei $x=3$. Du musst nichts zeichnen. Eine Beschreibung in Worten genügt.\n\n**B · Die zweite Messlinie.** Hier ist nur der Steigungsgraph erhalten. Seine Achsen zeigen den Abstand in Metern und die Steigung in Dezimetern pro Meter. Der Graph verbindet die Punkte $(0\\mid1)$, $(2\\mid3)$, $(6\\mid-3)$ und $(8\\mid-1)$ in dieser Reihenfolge geradlinig.\n\nBeschreibe ein dazu passendes Geländeprofil. Wo liegt seine höchste Stelle? Begründe das mit dem Steigungsgraphen. Worin können sich zwei passende Höhenprofile unterscheiden? Auf welcher zusammenhängenden Strecke verliert das Gelände mindestens $1{,}5$ Dezimeter Höhe pro waagerechtem Meter, und wie lang ist sie? Zeige, wie du Anfang und Ende dieser Strecke findest.\n\n**C · Der Karteneintrag.** Auf einer dritten Messlinie steht im Steigungsgraphen bei $x=5$ ein Tiefpunkt mit dem Wert $2$. Eine Kartografin markiert bei $x=5$ eine Senke im Gelände. Die Achsen haben dieselben Einheiten wie in B. Deute die beiden Koordinaten mit ihren Einheiten und prüfe die Markierung der Kartografin. Der Steigungsgraph ist in der Umgebung des Punktes durchgehend positiv."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0f708970-00dc-5706-9415-140ae3c7cc22",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.7,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Erste Messlinie**\n\n**Startmarke:** Von x = 0 bis 2 ist das Profil gerade. Die Steigung ist\n(5 dm − 7 dm) / (2 m − 1 m) = **−2 dm/m**.\nEinen Meter vor x = 1 liegt das Gelände also 2 dm höher: 7 + 2 = **9 dm** über der festen Marke.\nProbe: 9 − 2 · 2 = 5 ✓\n\n**Steigungsgraph:**\n- **0 bis 2:** waagerechte Strecke bei **−2 dm/m** (gerades Stück, konstante Steigung).\n- **2 bis 3:** Er steigt von −2 auf 0, weil das Profil immer flacher fällt.\n- **x = 3:** Er berührt die x-Achse (Wert 0).\n- **3 bis 4:** Er sinkt von 0 auf −1, weil das Profil wieder immer steiler fällt.\n- **4 bis 6:** waagerechte Strecke bei **−1 dm/m**.\n\nDa das Profil glatt ist, hat der Steigungsgraph keine Sprünge. Wie die Stücke zwischen 2 und 4 genau gekrümmt sind, ist nicht festgelegt.\n\n**Vorzeichen:** Die Steigung ist überall negativ, außer bei x = 3, wo sie null ist. Das Profil steigt also nirgends.\n\n**Bedeutung von x = 3:** Die Tangente ist waagerecht, aber die Steigung wechselt das Vorzeichen nicht (davor und danach negativ). Dort liegt also weder eine Senke noch eine Kuppe, sondern ein **Sattelpunkt**. Der Steigungsgraph hat dort ein Maximum, das Profil einen Wendepunkt (von Links- zu Rechtskurve).\n\n**B · Zweite Messlinie**\n\n**Nullstelle der Steigung:** Von (2|3) bis (6|−3) gilt m(x) = 3 − 1,5 · (x − 2) = 6 − 1,5x. Aus m(x) = 0 folgt x = 4.\n\n**Profil:**\n- 0 bis 2: steigt immer steiler (von 1 auf 3 dm/m)\n- x = 2: steilster Anstieg, Wendepunkt\n- 2 bis 4: steigt immer flacher\n- x = 4: waagerechte Tangente, Kuppe\n- 4 bis 6: fällt immer steiler\n- x = 6: steilstes Gefälle (−3 dm/m), Wendepunkt\n- 6 bis 8: fällt immer flacher (bis −1 dm/m)\n\n**Höchste Stelle: x = 4 m.** Die Steigung ist auf dem ganzen Stück davor positiv und auf dem ganzen Stück danach negativ. Bis 4 geht es also nur bergauf, danach nur bergab.\n\n**Unterschied passender Profile:** Der Steigungsgraph legt die Ausgangshöhe nicht fest. Zwei passende Profile können nur um eine **konstante Höhe** senkrecht gegeneinander verschoben sein.\n\n**Mindestens 1,5 dm/m Höhenverlust** heißt m(x) ≤ −1,5.\n- Anfang (Stück von 2 bis 6): 6 − 1,5x = −1,5, also x = 5.\n- Ende (Stück von 6 bis 8): Die Steigung der Geraden ist (−1 − (−3)) / 2 = 1, also m(x) = −3 + (x − 6) = x − 9. Aus x − 9 = −1,5 folgt x = 7,5.\n- Von 0 bis 2 ist m positiv, dort gibt es nichts.\n\nDie Strecke geht von **x = 5 m bis x = 7,5 m** und ist **2,5 m** lang.\n\n**C · Karteneintrag**\n\n**Koordinaten:** 5 bedeutet 5 m waagerechter Abstand vom Start. 2 bedeutet, dass die Steigung dort 2 dm/m beträgt, also 2 dm Höhengewinn je waagerechtem Meter (als momentane Rate). Es ist **nicht** die Höhe.\n\n**Prüfung:** Die Markierung ist **falsch**. Für eine Senke müsste die Steigung null sein und von Minus nach Plus wechseln. Hier ist sie in der ganzen Umgebung positiv, das Gelände steigt also durch x = 5 hindurch.\n\nDer Tiefpunkt gehört zum Steigungsgraphen: Bei x = 5 ist der Anstieg in der Umgebung **am flachsten**. Davor wird er flacher, danach wieder steiler. Das Gelände hat dort also einen Wendepunkt (von Rechts- zu Linkskurve), aber keine Senke.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# Bestanden: 12 von 12 Punkten 🎉\n\nZum Bestehen waren 10 Punkte nötig. **„Zwei Profile durch die Düne“ ist damit gemeistert und gespeichert.**\n\n| Kriterium | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** · Erste Messlinie | 3 / 3 | Startmarke 9 dm, Steigungsverlauf mit Werten und Einheiten, und bei x = 3 berührt der Graph die Achse nur, also keine Senke. |\n| **B** · Geländeprofil | 3 / 3 | Anstieg und Abstieg mit wechselnder Steilheit, Höchststelle bei x = 4 über den Vorzeichenwechsel und das ganze Intervall begründet, freie Höhenverschiebung erklärt. |\n| **B** · Gefälle-Strecke | 3 / 3 | Die Bedingung m(x) ≤ −1,5 richtig angesetzt, die Grenzen 5 und 7,5 hergeleitet, Länge 2,5 m. |\n| **C** · Karteneintrag | 3 / 3 | Beide Koordinaten mit Einheiten gedeutet und die flachste Stelle im Anstieg klar von einer Senke unterschieden. |\n\n**Zum Vergleich mit der Musterlösung:** Dein Weg stimmt inhaltlich damit überein. In B hast du für die beiden Teilstücke Geradengleichungen aufgestellt. Die Musterlösung argumentiert stattdessen direkt mit dem Gefälle: Ab dem Nulldurchgang bei x = 4 sinkt die Steigung um 1,5 pro Meter und erreicht die Grenze also einen Meter später. Beides ist gleichwertig.\n\nAls Nächstes käme **„Potenzregel für ganzzahlige Exponenten exemplarisch begründen“**. Dort geht es darum, warum die Ableitungsregel für Potenzen so aussieht, wie sie aussieht.\n\nIst es okay, damit weiterzumachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "0f708970-00dc-5706-9415-140ae3c7cc22",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "0f708970-00dc-5706-9415-140ae3c7cc22",
+      "expectedStateVersion": 10,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "0f708970-00dc-5706-9415-140ae3c7cc22",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e9445479-c188-5c09-842d-faa5e8678099",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e9445479-c188-5c09-842d-faa5e8678099",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13.9,
+    "learner": 16.8
+   }
+  }
+ ]
+}
