@@ -31,9 +31,9 @@ Dieser Report ist eine menschenlesbare Audit-Sicht auf die Memory-Review-Ledger.
 | cards removed from active decks | 0 |
 | memory goals traced | 68/68 |
 | composition visibility scopes | 41 |
-| memory-required goals checked in views | 1624 |
-| memory-required goals without visible memory node | 0 |
-| blocking issues | 0 |
+| memory-required goals checked in views | 1644 |
+| memory-required goals without visible memory node | 206 |
+| blocking issues | 206 |
 
 ## Composition Visibility
 
@@ -42,44 +42,44 @@ Dieser Report ist eine menschenlesbare Audit-Sicht auf die Memory-Review-Ledger.
 | Chemie Gymnasium GK (DE) | `curricula/DE/Gymnasium/composition-views/chemie/de-de-gym-chemistry-gk.view.json` | 430 | 10 | 40 | 0 |
 | Chemie Gymnasium LK (DE) | `curricula/DE/Gymnasium/composition-views/chemie/de-de-gym-chemistry-lk.view.json` | 864 | 11 | 63 | 0 |
 | Chemie Gymnasium Sek I (DE) | `curricula/DE/Gymnasium/composition-views/chemie/de-de-gym-seki-chemistry.view.json` | 197 | 3 | 18 | 0 |
-| de-bb-gym-chemistry-gk | `curricula/DE/Gymnasium/composition-views/chemie/de-bb-gk.view.json` | 256 | 25 | 42 | 0 |
-| de-bb-gym-chemistry-lk | `curricula/DE/Gymnasium/composition-views/chemie/de-bb-lk.view.json` | 299 | 26 | 48 | 0 |
-| de-be-gym-chemistry-gk | `curricula/DE/Gymnasium/composition-views/chemie/de-be-gk.view.json` | 256 | 25 | 42 | 0 |
-| de-be-gym-chemistry-lk | `curricula/DE/Gymnasium/composition-views/chemie/de-be-lk.view.json` | 299 | 26 | 48 | 0 |
-| de-bw-gym-chemistry-gk | `curricula/DE/Gymnasium/composition-views/chemie/de-bw-gk.view.json` | 226 | 28 | 41 | 0 |
-| de-bw-gym-chemistry-lk | `curricula/DE/Gymnasium/composition-views/chemie/de-bw-lk.view.json` | 243 | 9 | 44 | 0 |
-| de-by-gym-seki-chemistry | `curricula/DE/Gymnasium/composition-views/chemie/de-by-seki.view.json` | 123 | 2 | 20 | 0 |
-| de-by-gym-chemistry-lk-explicit-source-union-author | `curricula/DE/Gymnasium/composition-views/chemie/de-by-lk.current-pilot.view.json` | 383 | 31 | 46 | 0 |
+| de-bb-gym-chemistry-gk | `curricula/DE/Gymnasium/composition-views/chemie/de-bb-gk.view.json` | 344 | 25 | 42 | 3 |
+| de-bb-gym-chemistry-lk | `curricula/DE/Gymnasium/composition-views/chemie/de-bb-lk.view.json` | 384 | 26 | 45 | 1 |
+| de-be-gym-chemistry-gk | `curricula/DE/Gymnasium/composition-views/chemie/de-be-gk.view.json` | 344 | 25 | 42 | 3 |
+| de-be-gym-chemistry-lk | `curricula/DE/Gymnasium/composition-views/chemie/de-be-lk.view.json` | 384 | 26 | 45 | 1 |
+| de-bw-gym-chemistry-gk | `curricula/DE/Gymnasium/composition-views/chemie/de-bw-gk.view.json` | 326 | 28 | 43 | 3 |
+| de-bw-gym-chemistry-lk | `curricula/DE/Gymnasium/composition-views/chemie/de-bw-lk.view.json` | 347 | 9 | 46 | 4 |
+| de-by-gym-seki-chemistry | `curricula/DE/Gymnasium/composition-views/chemie/de-by-seki.view.json` | 204 | 2 | 23 | 5 |
+| de-by-gym-chemistry-lk-explicit-source-union-author | `curricula/DE/Gymnasium/composition-views/chemie/de-by-lk.current-pilot.view.json` | 518 | 31 | 44 | 0 |
 | de-de-gym-sekii-chemistry-gk | `curricula/DE/Gymnasium/composition-views/chemie/de-de-gym-sekii-chemistry-gk.view.json` | 236 | 9 | 22 | 0 |
 | de-de-gym-sekii-chemistry-lk | `curricula/DE/Gymnasium/composition-views/chemie/de-de-gym-sekii-chemistry-lk.view.json` | 670 | 10 | 45 | 0 |
-| de-hb-gym-chemistry-gk | `curricula/DE/Gymnasium/composition-views/chemie/de-hb-gk.view.json` | 298 | 29 | 42 | 0 |
-| de-hb-gym-chemistry-lk | `curricula/DE/Gymnasium/composition-views/chemie/de-hb-lk.view.json` | 370 | 36 | 51 | 0 |
-| de-hb-gym-sekii-chemistry-gk | `curricula/DE/Gymnasium/composition-views/chemie/de-hb-sekii-gk.view.json` | 255 | 29 | 38 | 0 |
-| de-hb-gym-sekii-chemistry-lk | `curricula/DE/Gymnasium/composition-views/chemie/de-hb-sekii-lk.view.json` | 327 | 36 | 47 | 0 |
-| de-he-gym-chemistry-gk | `curricula/DE/Gymnasium/composition-views/chemie/de-he-gk.view.json` | 348 | 15 | 43 | 0 |
-| de-he-gym-chemistry-lk | `curricula/DE/Gymnasium/composition-views/chemie/de-he-lk.view.json` | 437 | 17 | 57 | 0 |
-| de-he-gym-sekii-chemistry-gk | `curricula/DE/Gymnasium/composition-views/chemie/de-he-sekii-gk.view.json` | 241 | 15 | 24 | 0 |
-| de-he-gym-sekii-chemistry-lk | `curricula/DE/Gymnasium/composition-views/chemie/de-he-sekii-lk.view.json` | 331 | 18 | 38 | 0 |
-| de-hh-gym-chemistry-gk | `curricula/DE/Gymnasium/composition-views/chemie/de-hh-gk.view.json` | 195 | 23 | 33 | 0 |
-| de-hh-gym-chemistry-lk | `curricula/DE/Gymnasium/composition-views/chemie/de-hh-lk.view.json` | 229 | 26 | 41 | 0 |
-| de-mv-gym-chemistry-gk | `curricula/DE/Gymnasium/composition-views/chemie/de-mv-gk.view.json` | 220 | 24 | 34 | 0 |
-| de-mv-gym-chemistry-lk | `curricula/DE/Gymnasium/composition-views/chemie/de-mv-lk.view.json` | 262 | 27 | 42 | 0 |
-| de-ni-gym-chemistry-gk | `curricula/DE/Gymnasium/composition-views/chemie/de-ni-gk.view.json` | 276 | 23 | 40 | 0 |
-| de-ni-gym-chemistry-lk | `curricula/DE/Gymnasium/composition-views/chemie/de-ni-lk.view.json` | 322 | 27 | 47 | 0 |
-| de-nw-gym-chemistry-gk | `curricula/DE/Gymnasium/composition-views/chemie/de-nw-gk.view.json` | 171 | 20 | 28 | 0 |
-| de-nw-gym-chemistry-lk | `curricula/DE/Gymnasium/composition-views/chemie/de-nw-lk.view.json` | 186 | 19 | 30 | 0 |
-| de-rp-gym-chemistry-gk | `curricula/DE/Gymnasium/composition-views/chemie/de-rp-gk.view.json` | 234 | 24 | 35 | 0 |
-| de-rp-gym-chemistry-lk | `curricula/DE/Gymnasium/composition-views/chemie/de-rp-lk.view.json` | 288 | 27 | 44 | 0 |
-| de-sh-gym-chemistry-gk | `curricula/DE/Gymnasium/composition-views/chemie/de-sh-gk.view.json` | 237 | 23 | 36 | 0 |
-| de-sh-gym-chemistry-lk | `curricula/DE/Gymnasium/composition-views/chemie/de-sh-lk.view.json` | 281 | 25 | 43 | 0 |
-| de-sl-gym-chemistry-gk | `curricula/DE/Gymnasium/composition-views/chemie/de-sl-gk.view.json` | 241 | 24 | 35 | 0 |
-| de-sl-gym-chemistry-lk | `curricula/DE/Gymnasium/composition-views/chemie/de-sl-lk.view.json` | 276 | 26 | 42 | 0 |
-| de-sn-gym-chemistry-gk | `curricula/DE/Gymnasium/composition-views/chemie/de-sn-gk.view.json` | 249 | 20 | 36 | 0 |
-| de-sn-gym-chemistry-lk | `curricula/DE/Gymnasium/composition-views/chemie/de-sn-lk.view.json` | 298 | 22 | 44 | 0 |
-| de-st-gym-chemistry-gk | `curricula/DE/Gymnasium/composition-views/chemie/de-st-gk.view.json` | 213 | 23 | 34 | 0 |
-| de-st-gym-chemistry-lk | `curricula/DE/Gymnasium/composition-views/chemie/de-st-lk.view.json` | 253 | 25 | 41 | 0 |
-| de-th-gym-chemistry-gk | `curricula/DE/Gymnasium/composition-views/chemie/de-th-gk.view.json` | 230 | 25 | 37 | 0 |
-| de-th-gym-chemistry-lk | `curricula/DE/Gymnasium/composition-views/chemie/de-th-lk.view.json` | 263 | 26 | 43 | 0 |
+| de-hb-gym-chemistry-gk | `curricula/DE/Gymnasium/composition-views/chemie/de-hb-gk.view.json` | 339 | 29 | 38 | 1 |
+| de-hb-gym-chemistry-lk | `curricula/DE/Gymnasium/composition-views/chemie/de-hb-lk.view.json` | 395 | 36 | 42 | 0 |
+| de-hb-gym-sekii-chemistry-gk | `curricula/DE/Gymnasium/composition-views/chemie/de-hb-sekii-gk.view.json` | 311 | 29 | 35 | 1 |
+| de-hb-gym-sekii-chemistry-lk | `curricula/DE/Gymnasium/composition-views/chemie/de-hb-sekii-lk.view.json` | 367 | 36 | 39 | 0 |
+| de-he-gym-chemistry-gk | `curricula/DE/Gymnasium/composition-views/chemie/de-he-gk.view.json` | 454 | 15 | 46 | 4 |
+| de-he-gym-chemistry-lk | `curricula/DE/Gymnasium/composition-views/chemie/de-he-lk.view.json` | 516 | 17 | 54 | 0 |
+| de-he-gym-sekii-chemistry-gk | `curricula/DE/Gymnasium/composition-views/chemie/de-he-sekii-gk.view.json` | 336 | 15 | 34 | 9 |
+| de-he-gym-sekii-chemistry-lk | `curricula/DE/Gymnasium/composition-views/chemie/de-he-sekii-lk.view.json` | 399 | 18 | 42 | 6 |
+| de-hh-gym-chemistry-gk | `curricula/DE/Gymnasium/composition-views/chemie/de-hh-gk.view.json` | 253 | 23 | 32 | 7 |
+| de-hh-gym-chemistry-lk | `curricula/DE/Gymnasium/composition-views/chemie/de-hh-lk.view.json` | 282 | 26 | 37 | 7 |
+| de-mv-gym-chemistry-gk | `curricula/DE/Gymnasium/composition-views/chemie/de-mv-gk.view.json` | 348 | 24 | 40 | 10 |
+| de-mv-gym-chemistry-lk | `curricula/DE/Gymnasium/composition-views/chemie/de-mv-lk.view.json` | 391 | 27 | 44 | 12 |
+| de-ni-gym-chemistry-gk | `curricula/DE/Gymnasium/composition-views/chemie/de-ni-gk.view.json` | 360 | 23 | 39 | 2 |
+| de-ni-gym-chemistry-lk | `curricula/DE/Gymnasium/composition-views/chemie/de-ni-lk.view.json` | 394 | 27 | 44 | 3 |
+| de-nw-gym-chemistry-gk | `curricula/DE/Gymnasium/composition-views/chemie/de-nw-gk.view.json` | 287 | 20 | 31 | 6 |
+| de-nw-gym-chemistry-lk | `curricula/DE/Gymnasium/composition-views/chemie/de-nw-lk.view.json` | 314 | 19 | 36 | 10 |
+| de-rp-gym-chemistry-gk | `curricula/DE/Gymnasium/composition-views/chemie/de-rp-gk.view.json` | 354 | 24 | 41 | 9 |
+| de-rp-gym-chemistry-lk | `curricula/DE/Gymnasium/composition-views/chemie/de-rp-lk.view.json` | 448 | 27 | 49 | 11 |
+| de-sh-gym-chemistry-gk | `curricula/DE/Gymnasium/composition-views/chemie/de-sh-gk.view.json` | 297 | 23 | 31 | 4 |
+| de-sh-gym-chemistry-lk | `curricula/DE/Gymnasium/composition-views/chemie/de-sh-lk.view.json` | 336 | 25 | 35 | 4 |
+| de-sl-gym-chemistry-gk | `curricula/DE/Gymnasium/composition-views/chemie/de-sl-gk.view.json` | 372 | 24 | 41 | 9 |
+| de-sl-gym-chemistry-lk | `curricula/DE/Gymnasium/composition-views/chemie/de-sl-lk.view.json` | 416 | 26 | 46 | 11 |
+| de-sn-gym-chemistry-gk | `curricula/DE/Gymnasium/composition-views/chemie/de-sn-gk.view.json` | 409 | 20 | 42 | 11 |
+| de-sn-gym-chemistry-lk | `curricula/DE/Gymnasium/composition-views/chemie/de-sn-lk.view.json` | 472 | 22 | 47 | 12 |
+| de-st-gym-chemistry-gk | `curricula/DE/Gymnasium/composition-views/chemie/de-st-gk.view.json` | 331 | 23 | 36 | 9 |
+| de-st-gym-chemistry-lk | `curricula/DE/Gymnasium/composition-views/chemie/de-st-lk.view.json` | 361 | 25 | 39 | 10 |
+| de-th-gym-chemistry-gk | `curricula/DE/Gymnasium/composition-views/chemie/de-th-gk.view.json` | 341 | 25 | 41 | 8 |
+| de-th-gym-chemistry-lk | `curricula/DE/Gymnasium/composition-views/chemie/de-th-lk.view.json` | 386 | 26 | 45 | 10 |
 
 ## Memory-Required Goals
 
@@ -1198,5 +1198,210 @@ Keine.
 
 ## Blocking Issues
 
-Keine.
+- de-bb-gym-chemistry-gk: Mesomere Grenzstrukturen aufstellen und deuten [9ec85782-e8b4-5fd2-8352-588064ecd0ed] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-bb-gk.view.json
+- de-bb-gym-chemistry-gk: Sauerstoff, Kohlenstoffdioxid und Wasserstoff nachweisen [580b3616-f121-5d82-ac6b-fc24f145fbdc] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-bb-gk.view.json
+- de-bb-gym-chemistry-gk: Stereozentren erkennen [b92bfa45-b500-5647-8fd2-a14b708aaf59] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-bb-gk.view.json
+- de-bb-gym-chemistry-lk: Sauerstoff, Kohlenstoffdioxid und Wasserstoff nachweisen [580b3616-f121-5d82-ac6b-fc24f145fbdc] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-bb-lk.view.json
+- de-be-gym-chemistry-gk: Mesomere Grenzstrukturen aufstellen und deuten [9ec85782-e8b4-5fd2-8352-588064ecd0ed] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-be-gk.view.json
+- de-be-gym-chemistry-gk: Sauerstoff, Kohlenstoffdioxid und Wasserstoff nachweisen [580b3616-f121-5d82-ac6b-fc24f145fbdc] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-be-gk.view.json
+- de-be-gym-chemistry-gk: Stereozentren erkennen [b92bfa45-b500-5647-8fd2-a14b708aaf59] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-be-gk.view.json
+- de-be-gym-chemistry-lk: Sauerstoff, Kohlenstoffdioxid und Wasserstoff nachweisen [580b3616-f121-5d82-ac6b-fc24f145fbdc] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-be-lk.view.json
+- de-bw-gym-chemistry-gk: Faraday-Gesetze qualitativ erklären [0e3f849b-133d-57da-882c-0d67c3eb05b8] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-bw-gk.view.json
+- de-bw-gym-chemistry-gk: Massenanteile berechnen und deuten [4aeced1e-15cd-58df-83f7-68e2531c2d32] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-bw-gk.view.json
+- de-bw-gym-chemistry-gk: Quantenzahlen und Besetzungsregeln zur PSE-Anordnung nutzen [3bc48951-025c-5144-99b1-924db611a5f9] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-bw-gk.view.json
+- de-bw-gym-chemistry-lk: Faraday-Gesetze qualitativ erklären [0e3f849b-133d-57da-882c-0d67c3eb05b8] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-bw-lk.view.json
+- de-bw-gym-chemistry-lk: Massenanteile berechnen und deuten [4aeced1e-15cd-58df-83f7-68e2531c2d32] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-bw-lk.view.json
+- de-bw-gym-chemistry-lk: Quantenzahlen und Besetzungsregeln zur PSE-Anordnung nutzen [3bc48951-025c-5144-99b1-924db611a5f9] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-bw-lk.view.json
+- de-bw-gym-chemistry-lk: Säuren und Basen nach Arrhenius erklären [28bb9d15-f865-5843-a035-6066580fea64] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-bw-lk.view.json
+- de-by-gym-seki-chemistry: Aldehyd- und Keton-Nachweise durchführen und deuten [973c12d9-d863-5292-8c68-9c80cdacf9e2] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-by-seki.view.json
+- de-by-gym-seki-chemistry: Alkane, Alkene und Alkine beschreiben [dd58c029-176f-5d99-923e-1c1fda6cf58e] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-by-seki.view.json
+- de-by-gym-seki-chemistry: pH-Wert einer Lösung aus ihrer Herstellung vorhersagen [f1ed86f0-534d-57d7-8952-a004a331cc54] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-by-seki.view.json
+- de-by-gym-seki-chemistry: Sauerstoffhaltige organische Stoffklassen einteilen [7990387d-f254-5d3b-a589-a3e7ed9502a3] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-by-seki.view.json
+- de-by-gym-seki-chemistry: Sauerstoffhaltige organische Verbindungen nach IUPAC benennen [e14abd24-a0e5-5ab5-ade3-a8ae4f49e935] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-by-seki.view.json
+- de-hb-gym-chemistry-gk: Löslichkeitsgleichgewichte interpretieren [ac1bcf34-169c-5339-92ba-efe8c3022560] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-hb-gk.view.json
+- de-hb-gym-sekii-chemistry-gk: Löslichkeitsgleichgewichte interpretieren [ac1bcf34-169c-5339-92ba-efe8c3022560] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-hb-sekii-gk.view.json
+- de-he-gym-chemistry-gk: Biodiesel anhand seiner Herstellung beurteilen [4d9defde-d3bc-5c43-83ff-9cf6f2930643] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-he-gk.view.json
+- de-he-gym-chemistry-gk: Faraday-Gesetze qualitativ erklären [0e3f849b-133d-57da-882c-0d67c3eb05b8] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-he-gk.view.json
+- de-he-gym-chemistry-gk: Hybridisierung zur Vorhersage organischer Bindungsverhältnisse nutzen [37b4081a-244a-58d8-b448-88ed83344210] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-he-gk.view.json
+- de-he-gym-chemistry-gk: Löslichkeitsgleichgewichte interpretieren [ac1bcf34-169c-5339-92ba-efe8c3022560] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-he-gk.view.json
+- de-he-gym-sekii-chemistry-gk: Biodiesel anhand seiner Herstellung beurteilen [4d9defde-d3bc-5c43-83ff-9cf6f2930643] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-he-sekii-gk.view.json
+- de-he-gym-sekii-chemistry-gk: Faraday-Gesetze qualitativ erklären [0e3f849b-133d-57da-882c-0d67c3eb05b8] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-he-sekii-gk.view.json
+- de-he-gym-sekii-chemistry-gk: Hybridisierung zur Vorhersage organischer Bindungsverhältnisse nutzen [37b4081a-244a-58d8-b448-88ed83344210] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-he-sekii-gk.view.json
+- de-he-gym-sekii-chemistry-gk: Ionenbildung mit der Edelgasregel deuten [a1632ea9-ca04-4f6a-bed2-06b3aa8d38ca] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-he-sekii-gk.view.json
+- de-he-gym-sekii-chemistry-gk: Löslichkeitsgleichgewichte interpretieren [ac1bcf34-169c-5339-92ba-efe8c3022560] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-he-sekii-gk.view.json
+- de-he-gym-sekii-chemistry-gk: Molare Masse bestimmen und verwenden [8a2ad724-df5e-5986-8de9-560ba43caac2] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-he-sekii-gk.view.json
+- de-he-gym-sekii-chemistry-gk: Sauerstoff, Kohlenstoffdioxid und Wasserstoff nachweisen [580b3616-f121-5d82-ac6b-fc24f145fbdc] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-he-sekii-gk.view.json
+- de-he-gym-sekii-chemistry-gk: Saure und basische Lösungen auf Teilchenebene deuten [fd309753-4d48-5570-a4ec-09dfeb20ff9c] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-he-sekii-gk.view.json
+- de-he-gym-sekii-chemistry-gk: Saure, alkalische und neutrale Lösungen unterscheiden [d2ccd1d5-56f7-583f-9724-e97441367f91] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-he-sekii-gk.view.json
+- de-he-gym-sekii-chemistry-lk: Bindungs- und Molekülpolarität ableiten [747c5777-07d7-51a9-9be3-7d0d6f51d4e2] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-he-sekii-lk.view.json
+- de-he-gym-sekii-chemistry-lk: Molare Masse bestimmen und verwenden [8a2ad724-df5e-5986-8de9-560ba43caac2] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-he-sekii-lk.view.json
+- de-he-gym-sekii-chemistry-lk: Molekülgeometrien mit dem EPA-Modell erklären [67cd332f-9db7-50e1-87f6-172ef3714300] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-he-sekii-lk.view.json
+- de-he-gym-sekii-chemistry-lk: Sauerstoff, Kohlenstoffdioxid und Wasserstoff nachweisen [580b3616-f121-5d82-ac6b-fc24f145fbdc] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-he-sekii-lk.view.json
+- de-he-gym-sekii-chemistry-lk: Saure und basische Lösungen auf Teilchenebene deuten [fd309753-4d48-5570-a4ec-09dfeb20ff9c] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-he-sekii-lk.view.json
+- de-he-gym-sekii-chemistry-lk: Saure, alkalische und neutrale Lösungen unterscheiden [d2ccd1d5-56f7-583f-9724-e97441367f91] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-he-sekii-lk.view.json
+- de-hh-gym-chemistry-gk: Aminocarbonsäuren und Peptide nachweisen [5c8f0bbb-103a-579f-87fc-c997afe4fd18] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-hh-gk.view.json
+- de-hh-gym-chemistry-gk: Faraday-Gesetze quantitativ nutzen [b8c8f70f-64cb-50b1-970c-e0c4295da3fb] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-hh-gk.view.json
+- de-hh-gym-chemistry-gk: Löslichkeitsgleichgewichte interpretieren [ac1bcf34-169c-5339-92ba-efe8c3022560] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-hh-gk.view.json
+- de-hh-gym-chemistry-gk: Mesomere Grenzstrukturen aufstellen und deuten [9ec85782-e8b4-5fd2-8352-588064ecd0ed] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-hh-gk.view.json
+- de-hh-gym-chemistry-gk: Orbitalmodell und Valenzstrichschreibweise anwenden [e74f5301-70d3-5869-bd3d-79a5763a1718] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-hh-gk.view.json
+- de-hh-gym-chemistry-gk: Spannungsreihen nutzen [8be14f15-2258-58e6-ae4e-38953f5d0570] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-hh-gk.view.json
+- de-hh-gym-chemistry-gk: Stereozentren erkennen [b92bfa45-b500-5647-8fd2-a14b708aaf59] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-hh-gk.view.json
+- de-hh-gym-chemistry-lk: Aminocarbonsäuren und Peptide nachweisen [5c8f0bbb-103a-579f-87fc-c997afe4fd18] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-hh-lk.view.json
+- de-hh-gym-chemistry-lk: Faraday-Gesetze quantitativ nutzen [b8c8f70f-64cb-50b1-970c-e0c4295da3fb] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-hh-lk.view.json
+- de-hh-gym-chemistry-lk: Löslichkeitsgleichgewichte interpretieren [ac1bcf34-169c-5339-92ba-efe8c3022560] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-hh-lk.view.json
+- de-hh-gym-chemistry-lk: Nernst-Gleichung auf galvanische Zellen anwenden (LK) [b7521ac7-4ad1-5e63-96ca-4c6c9b2b1e0b] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-hh-lk.view.json
+- de-hh-gym-chemistry-lk: Orbitalmodell und Valenzstrichschreibweise anwenden [e74f5301-70d3-5869-bd3d-79a5763a1718] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-hh-lk.view.json
+- de-hh-gym-chemistry-lk: Puffer-pH mit der Henderson-Hasselbalch-Gleichung berechnen [a449e874-6fec-502b-9667-6f078adc4d64] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-hh-lk.view.json
+- de-hh-gym-chemistry-lk: Spannungsreihen nutzen [8be14f15-2258-58e6-ae4e-38953f5d0570] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-hh-lk.view.json
+- de-mv-gym-chemistry-gk: Aldehyd- und Keton-Nachweise durchführen und deuten [973c12d9-d863-5292-8c68-9c80cdacf9e2] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-mv-gk.view.json
+- de-mv-gym-chemistry-gk: Avogadro-Konstante als Teilchenzahlbezug nutzen [e45c0022-ac0d-5c83-b433-5f68655e382f] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-mv-gk.view.json
+- de-mv-gym-chemistry-gk: Faraday-Gesetze qualitativ erklären [0e3f849b-133d-57da-882c-0d67c3eb05b8] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-mv-gk.view.json
+- de-mv-gym-chemistry-gk: Faraday-Gesetze quantitativ nutzen [b8c8f70f-64cb-50b1-970c-e0c4295da3fb] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-mv-gk.view.json
+- de-mv-gym-chemistry-gk: Löslichkeitsgleichgewichte interpretieren [ac1bcf34-169c-5339-92ba-efe8c3022560] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-mv-gk.view.json
+- de-mv-gym-chemistry-gk: Massenanteile berechnen und deuten [4aeced1e-15cd-58df-83f7-68e2531c2d32] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-mv-gk.view.json
+- de-mv-gym-chemistry-gk: Molare Masse bestimmen und verwenden [8a2ad724-df5e-5986-8de9-560ba43caac2] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-mv-gk.view.json
+- de-mv-gym-chemistry-gk: Molares Volumen von Gasen nutzen [2924f784-5261-54e8-93ee-49ac3b3cd300] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-mv-gk.view.json
+- de-mv-gym-chemistry-gk: Quantenzahlen und Besetzungsregeln zur PSE-Anordnung nutzen [3bc48951-025c-5144-99b1-924db611a5f9] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-mv-gk.view.json
+- de-mv-gym-chemistry-gk: Spannungsreihen nutzen [8be14f15-2258-58e6-ae4e-38953f5d0570] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-mv-gk.view.json
+- de-mv-gym-chemistry-lk: Aldehyd- und Keton-Nachweise durchführen und deuten [973c12d9-d863-5292-8c68-9c80cdacf9e2] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-mv-lk.view.json
+- de-mv-gym-chemistry-lk: Avogadro-Konstante als Teilchenzahlbezug nutzen [e45c0022-ac0d-5c83-b433-5f68655e382f] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-mv-lk.view.json
+- de-mv-gym-chemistry-lk: Faraday-Gesetze qualitativ erklären [0e3f849b-133d-57da-882c-0d67c3eb05b8] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-mv-lk.view.json
+- de-mv-gym-chemistry-lk: Faraday-Gesetze quantitativ nutzen [b8c8f70f-64cb-50b1-970c-e0c4295da3fb] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-mv-lk.view.json
+- de-mv-gym-chemistry-lk: Löslichkeitsgleichgewichte interpretieren [ac1bcf34-169c-5339-92ba-efe8c3022560] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-mv-lk.view.json
+- de-mv-gym-chemistry-lk: Massenanteile berechnen und deuten [4aeced1e-15cd-58df-83f7-68e2531c2d32] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-mv-lk.view.json
+- de-mv-gym-chemistry-lk: Molare Masse bestimmen und verwenden [8a2ad724-df5e-5986-8de9-560ba43caac2] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-mv-lk.view.json
+- de-mv-gym-chemistry-lk: Molares Volumen von Gasen nutzen [2924f784-5261-54e8-93ee-49ac3b3cd300] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-mv-lk.view.json
+- de-mv-gym-chemistry-lk: Nernst-Gleichung auf galvanische Zellen anwenden (LK) [b7521ac7-4ad1-5e63-96ca-4c6c9b2b1e0b] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-mv-lk.view.json
+- de-mv-gym-chemistry-lk: Puffer-pH mit der Henderson-Hasselbalch-Gleichung berechnen [a449e874-6fec-502b-9667-6f078adc4d64] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-mv-lk.view.json
+- de-mv-gym-chemistry-lk: Quantenzahlen und Besetzungsregeln zur PSE-Anordnung nutzen [3bc48951-025c-5144-99b1-924db611a5f9] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-mv-lk.view.json
+- de-mv-gym-chemistry-lk: Spannungsreihen nutzen [8be14f15-2258-58e6-ae4e-38953f5d0570] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-mv-lk.view.json
+- de-ni-gym-chemistry-gk: Massenanteile berechnen und deuten [4aeced1e-15cd-58df-83f7-68e2531c2d32] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-ni-gk.view.json
+- de-ni-gym-chemistry-gk: Stereozentren erkennen [b92bfa45-b500-5647-8fd2-a14b708aaf59] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-ni-gk.view.json
+- de-ni-gym-chemistry-lk: Konfiguration und Konformation unterscheiden [85342c52-9722-54b0-8fbb-513d9d648363] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-ni-lk.view.json
+- de-ni-gym-chemistry-lk: Massenanteile berechnen und deuten [4aeced1e-15cd-58df-83f7-68e2531c2d32] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-ni-lk.view.json
+- de-ni-gym-chemistry-lk: Wirkungsgrade vergleichen [3ec31fe1-e01b-5edd-bd9a-936191d67639] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-ni-lk.view.json
+- de-nw-gym-chemistry-gk: Enthalpien berechnen [4a08f31f-204c-5339-9d9f-5d2af28d5d5c] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-nw-gk.view.json
+- de-nw-gym-chemistry-gk: Faraday-Gesetze qualitativ erklären [0e3f849b-133d-57da-882c-0d67c3eb05b8] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-nw-gk.view.json
+- de-nw-gym-chemistry-gk: Faraday-Gesetze quantitativ nutzen [b8c8f70f-64cb-50b1-970c-e0c4295da3fb] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-nw-gk.view.json
+- de-nw-gym-chemistry-gk: Halogenidionen-Nachweise deuten [41396457-d97b-55f3-9804-2af1bb188e79] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-nw-gk.view.json
+- de-nw-gym-chemistry-gk: Löslichkeitsgleichgewichte interpretieren [ac1bcf34-169c-5339-92ba-efe8c3022560] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-nw-gk.view.json
+- de-nw-gym-chemistry-gk: Stereozentren erkennen [b92bfa45-b500-5647-8fd2-a14b708aaf59] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-nw-gk.view.json
+- de-nw-gym-chemistry-lk: Enthalpien berechnen [4a08f31f-204c-5339-9d9f-5d2af28d5d5c] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-nw-lk.view.json
+- de-nw-gym-chemistry-lk: Faraday-Gesetze qualitativ erklären [0e3f849b-133d-57da-882c-0d67c3eb05b8] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-nw-lk.view.json
+- de-nw-gym-chemistry-lk: Faraday-Gesetze quantitativ nutzen [b8c8f70f-64cb-50b1-970c-e0c4295da3fb] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-nw-lk.view.json
+- de-nw-gym-chemistry-lk: Gibbs-Helmholtz-Gleichung quantitativ anwenden (LK) [dcbad4e4-e954-51d7-97ca-3bacb6f0d8d5] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-nw-lk.view.json
+- de-nw-gym-chemistry-lk: Halogenidionen-Nachweise deuten [41396457-d97b-55f3-9804-2af1bb188e79] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-nw-lk.view.json
+- de-nw-gym-chemistry-lk: Konfiguration und Konformation unterscheiden [85342c52-9722-54b0-8fbb-513d9d648363] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-nw-lk.view.json
+- de-nw-gym-chemistry-lk: Löslichkeitsgleichgewichte interpretieren [ac1bcf34-169c-5339-92ba-efe8c3022560] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-nw-lk.view.json
+- de-nw-gym-chemistry-lk: Puffer-pH mit der Henderson-Hasselbalch-Gleichung berechnen [a449e874-6fec-502b-9667-6f078adc4d64] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-nw-lk.view.json
+- de-nw-gym-chemistry-lk: Stereozentren erkennen [b92bfa45-b500-5647-8fd2-a14b708aaf59] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-nw-lk.view.json
+- de-nw-gym-chemistry-lk: Wirkungsgrade vergleichen [3ec31fe1-e01b-5edd-bd9a-936191d67639] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-nw-lk.view.json
+- de-rp-gym-chemistry-gk: Aldehyd- und Keton-Nachweise durchführen und deuten [973c12d9-d863-5292-8c68-9c80cdacf9e2] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-rp-gk.view.json
+- de-rp-gym-chemistry-gk: Aminocarbonsäuren und Peptide nachweisen [5c8f0bbb-103a-579f-87fc-c997afe4fd18] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-rp-gk.view.json
+- de-rp-gym-chemistry-gk: Faraday-Gesetze quantitativ nutzen [b8c8f70f-64cb-50b1-970c-e0c4295da3fb] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-rp-gk.view.json
+- de-rp-gym-chemistry-gk: Löslichkeitsgleichgewichte interpretieren [ac1bcf34-169c-5339-92ba-efe8c3022560] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-rp-gk.view.json
+- de-rp-gym-chemistry-gk: Molare Masse bestimmen und verwenden [8a2ad724-df5e-5986-8de9-560ba43caac2] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-rp-gk.view.json
+- de-rp-gym-chemistry-gk: Molares Volumen von Gasen nutzen [2924f784-5261-54e8-93ee-49ac3b3cd300] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-rp-gk.view.json
+- de-rp-gym-chemistry-gk: Quantenzahlen und Besetzungsregeln zur PSE-Anordnung nutzen [3bc48951-025c-5144-99b1-924db611a5f9] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-rp-gk.view.json
+- de-rp-gym-chemistry-gk: Spannungsreihen nutzen [8be14f15-2258-58e6-ae4e-38953f5d0570] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-rp-gk.view.json
+- de-rp-gym-chemistry-gk: Stereozentren erkennen [b92bfa45-b500-5647-8fd2-a14b708aaf59] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-rp-gk.view.json
+- de-rp-gym-chemistry-lk: Aldehyd- und Keton-Nachweise durchführen und deuten [973c12d9-d863-5292-8c68-9c80cdacf9e2] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-rp-lk.view.json
+- de-rp-gym-chemistry-lk: Aminocarbonsäuren und Peptide nachweisen [5c8f0bbb-103a-579f-87fc-c997afe4fd18] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-rp-lk.view.json
+- de-rp-gym-chemistry-lk: Arrhenius-Beziehung anwenden [e62c6c58-b688-59c3-8ac5-2cfc26ac22d7] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-rp-lk.view.json
+- de-rp-gym-chemistry-lk: Faraday-Gesetze quantitativ nutzen [b8c8f70f-64cb-50b1-970c-e0c4295da3fb] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-rp-lk.view.json
+- de-rp-gym-chemistry-lk: Löslichkeitsgleichgewichte interpretieren [ac1bcf34-169c-5339-92ba-efe8c3022560] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-rp-lk.view.json
+- de-rp-gym-chemistry-lk: Molare Masse bestimmen und verwenden [8a2ad724-df5e-5986-8de9-560ba43caac2] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-rp-lk.view.json
+- de-rp-gym-chemistry-lk: Molares Volumen von Gasen nutzen [2924f784-5261-54e8-93ee-49ac3b3cd300] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-rp-lk.view.json
+- de-rp-gym-chemistry-lk: Nernst-Gleichung auf galvanische Zellen anwenden (LK) [b7521ac7-4ad1-5e63-96ca-4c6c9b2b1e0b] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-rp-lk.view.json
+- de-rp-gym-chemistry-lk: Puffer-pH mit der Henderson-Hasselbalch-Gleichung berechnen [a449e874-6fec-502b-9667-6f078adc4d64] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-rp-lk.view.json
+- de-rp-gym-chemistry-lk: Quantenzahlen und Besetzungsregeln zur PSE-Anordnung nutzen [3bc48951-025c-5144-99b1-924db611a5f9] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-rp-lk.view.json
+- de-rp-gym-chemistry-lk: Spannungsreihen nutzen [8be14f15-2258-58e6-ae4e-38953f5d0570] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-rp-lk.view.json
+- de-sh-gym-chemistry-gk: Faraday-Gesetze qualitativ erklären [0e3f849b-133d-57da-882c-0d67c3eb05b8] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-sh-gk.view.json
+- de-sh-gym-chemistry-gk: Löslichkeitsgleichgewichte interpretieren [ac1bcf34-169c-5339-92ba-efe8c3022560] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-sh-gk.view.json
+- de-sh-gym-chemistry-gk: Spannungsreihen nutzen [8be14f15-2258-58e6-ae4e-38953f5d0570] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-sh-gk.view.json
+- de-sh-gym-chemistry-gk: Stereozentren erkennen [b92bfa45-b500-5647-8fd2-a14b708aaf59] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-sh-gk.view.json
+- de-sh-gym-chemistry-lk: Faraday-Gesetze qualitativ erklären [0e3f849b-133d-57da-882c-0d67c3eb05b8] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-sh-lk.view.json
+- de-sh-gym-chemistry-lk: Löslichkeitsgleichgewichte interpretieren [ac1bcf34-169c-5339-92ba-efe8c3022560] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-sh-lk.view.json
+- de-sh-gym-chemistry-lk: Nernst-Gleichung auf galvanische Zellen anwenden (LK) [b7521ac7-4ad1-5e63-96ca-4c6c9b2b1e0b] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-sh-lk.view.json
+- de-sh-gym-chemistry-lk: Spannungsreihen nutzen [8be14f15-2258-58e6-ae4e-38953f5d0570] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-sh-lk.view.json
+- de-sl-gym-chemistry-gk: Aldehyd- und Keton-Nachweise durchführen und deuten [973c12d9-d863-5292-8c68-9c80cdacf9e2] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-sl-gk.view.json
+- de-sl-gym-chemistry-gk: Faraday-Gesetze qualitativ erklären [0e3f849b-133d-57da-882c-0d67c3eb05b8] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-sl-gk.view.json
+- de-sl-gym-chemistry-gk: Faraday-Gesetze quantitativ nutzen [b8c8f70f-64cb-50b1-970c-e0c4295da3fb] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-sl-gk.view.json
+- de-sl-gym-chemistry-gk: Hybridisierung zur Vorhersage organischer Bindungsverhältnisse nutzen [37b4081a-244a-58d8-b448-88ed83344210] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-sl-gk.view.json
+- de-sl-gym-chemistry-gk: Löslichkeitsgleichgewichte interpretieren [ac1bcf34-169c-5339-92ba-efe8c3022560] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-sl-gk.view.json
+- de-sl-gym-chemistry-gk: Molare Masse bestimmen und verwenden [8a2ad724-df5e-5986-8de9-560ba43caac2] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-sl-gk.view.json
+- de-sl-gym-chemistry-gk: Molares Volumen von Gasen nutzen [2924f784-5261-54e8-93ee-49ac3b3cd300] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-sl-gk.view.json
+- de-sl-gym-chemistry-gk: Quantenzahlen und Besetzungsregeln zur PSE-Anordnung nutzen [3bc48951-025c-5144-99b1-924db611a5f9] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-sl-gk.view.json
+- de-sl-gym-chemistry-gk: Spannungsreihen nutzen [8be14f15-2258-58e6-ae4e-38953f5d0570] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-sl-gk.view.json
+- de-sl-gym-chemistry-lk: Aldehyd- und Keton-Nachweise durchführen und deuten [973c12d9-d863-5292-8c68-9c80cdacf9e2] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-sl-lk.view.json
+- de-sl-gym-chemistry-lk: Faraday-Gesetze qualitativ erklären [0e3f849b-133d-57da-882c-0d67c3eb05b8] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-sl-lk.view.json
+- de-sl-gym-chemistry-lk: Faraday-Gesetze quantitativ nutzen [b8c8f70f-64cb-50b1-970c-e0c4295da3fb] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-sl-lk.view.json
+- de-sl-gym-chemistry-lk: Hybridisierung zur Vorhersage organischer Bindungsverhältnisse nutzen [37b4081a-244a-58d8-b448-88ed83344210] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-sl-lk.view.json
+- de-sl-gym-chemistry-lk: Löslichkeitsgleichgewichte interpretieren [ac1bcf34-169c-5339-92ba-efe8c3022560] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-sl-lk.view.json
+- de-sl-gym-chemistry-lk: Molare Masse bestimmen und verwenden [8a2ad724-df5e-5986-8de9-560ba43caac2] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-sl-lk.view.json
+- de-sl-gym-chemistry-lk: Molares Volumen von Gasen nutzen [2924f784-5261-54e8-93ee-49ac3b3cd300] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-sl-lk.view.json
+- de-sl-gym-chemistry-lk: Nernst-Gleichung auf galvanische Zellen anwenden (LK) [b7521ac7-4ad1-5e63-96ca-4c6c9b2b1e0b] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-sl-lk.view.json
+- de-sl-gym-chemistry-lk: Puffer-pH mit der Henderson-Hasselbalch-Gleichung berechnen [a449e874-6fec-502b-9667-6f078adc4d64] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-sl-lk.view.json
+- de-sl-gym-chemistry-lk: Quantenzahlen und Besetzungsregeln zur PSE-Anordnung nutzen [3bc48951-025c-5144-99b1-924db611a5f9] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-sl-lk.view.json
+- de-sl-gym-chemistry-lk: Spannungsreihen nutzen [8be14f15-2258-58e6-ae4e-38953f5d0570] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-sl-lk.view.json
+- de-sn-gym-chemistry-gk: Aldehyd- und Keton-Nachweise durchführen und deuten [973c12d9-d863-5292-8c68-9c80cdacf9e2] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-sn-gk.view.json
+- de-sn-gym-chemistry-gk: Faraday-Gesetze quantitativ nutzen [b8c8f70f-64cb-50b1-970c-e0c4295da3fb] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-sn-gk.view.json
+- de-sn-gym-chemistry-gk: Hybridisierung zur Vorhersage organischer Bindungsverhältnisse nutzen [37b4081a-244a-58d8-b448-88ed83344210] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-sn-gk.view.json
+- de-sn-gym-chemistry-gk: Löslichkeitsgleichgewichte interpretieren [ac1bcf34-169c-5339-92ba-efe8c3022560] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-sn-gk.view.json
+- de-sn-gym-chemistry-gk: Massenanteile berechnen und deuten [4aeced1e-15cd-58df-83f7-68e2531c2d32] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-sn-gk.view.json
+- de-sn-gym-chemistry-gk: Molare Masse bestimmen und verwenden [8a2ad724-df5e-5986-8de9-560ba43caac2] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-sn-gk.view.json
+- de-sn-gym-chemistry-gk: Molares Volumen von Gasen nutzen [2924f784-5261-54e8-93ee-49ac3b3cd300] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-sn-gk.view.json
+- de-sn-gym-chemistry-gk: Quantenzahlen und Besetzungsregeln zur PSE-Anordnung nutzen [3bc48951-025c-5144-99b1-924db611a5f9] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-sn-gk.view.json
+- de-sn-gym-chemistry-gk: Spannungsreihen nutzen [8be14f15-2258-58e6-ae4e-38953f5d0570] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-sn-gk.view.json
+- de-sn-gym-chemistry-gk: Stereozentren erkennen [b92bfa45-b500-5647-8fd2-a14b708aaf59] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-sn-gk.view.json
+- de-sn-gym-chemistry-gk: Volumenanteile berechnen und deuten [49d42c38-419c-5048-b7e9-860645dd122d] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-sn-gk.view.json
+- de-sn-gym-chemistry-lk: Aldehyd- und Keton-Nachweise durchführen und deuten [973c12d9-d863-5292-8c68-9c80cdacf9e2] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-sn-lk.view.json
+- de-sn-gym-chemistry-lk: Faraday-Gesetze quantitativ nutzen [b8c8f70f-64cb-50b1-970c-e0c4295da3fb] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-sn-lk.view.json
+- de-sn-gym-chemistry-lk: Hybridisierung zur Vorhersage organischer Bindungsverhältnisse nutzen [37b4081a-244a-58d8-b448-88ed83344210] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-sn-lk.view.json
+- de-sn-gym-chemistry-lk: Löslichkeitsgleichgewichte interpretieren [ac1bcf34-169c-5339-92ba-efe8c3022560] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-sn-lk.view.json
+- de-sn-gym-chemistry-lk: Massenanteile berechnen und deuten [4aeced1e-15cd-58df-83f7-68e2531c2d32] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-sn-lk.view.json
+- de-sn-gym-chemistry-lk: Molare Masse bestimmen und verwenden [8a2ad724-df5e-5986-8de9-560ba43caac2] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-sn-lk.view.json
+- de-sn-gym-chemistry-lk: Molares Volumen von Gasen nutzen [2924f784-5261-54e8-93ee-49ac3b3cd300] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-sn-lk.view.json
+- de-sn-gym-chemistry-lk: Nernst-Gleichung auf galvanische Zellen anwenden (LK) [b7521ac7-4ad1-5e63-96ca-4c6c9b2b1e0b] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-sn-lk.view.json
+- de-sn-gym-chemistry-lk: Puffer-pH mit der Henderson-Hasselbalch-Gleichung berechnen [a449e874-6fec-502b-9667-6f078adc4d64] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-sn-lk.view.json
+- de-sn-gym-chemistry-lk: Quantenzahlen und Besetzungsregeln zur PSE-Anordnung nutzen [3bc48951-025c-5144-99b1-924db611a5f9] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-sn-lk.view.json
+- de-sn-gym-chemistry-lk: Spannungsreihen nutzen [8be14f15-2258-58e6-ae4e-38953f5d0570] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-sn-lk.view.json
+- de-sn-gym-chemistry-lk: Volumenanteile berechnen und deuten [49d42c38-419c-5048-b7e9-860645dd122d] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-sn-lk.view.json
+- de-st-gym-chemistry-gk: Aldehyd- und Keton-Nachweise durchführen und deuten [973c12d9-d863-5292-8c68-9c80cdacf9e2] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-st-gk.view.json
+- de-st-gym-chemistry-gk: Avogadro-Konstante als Teilchenzahlbezug nutzen [e45c0022-ac0d-5c83-b433-5f68655e382f] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-st-gk.view.json
+- de-st-gym-chemistry-gk: Faraday-Gesetze quantitativ nutzen [b8c8f70f-64cb-50b1-970c-e0c4295da3fb] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-st-gk.view.json
+- de-st-gym-chemistry-gk: Löslichkeitsgleichgewichte interpretieren [ac1bcf34-169c-5339-92ba-efe8c3022560] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-st-gk.view.json
+- de-st-gym-chemistry-gk: Molare Masse bestimmen und verwenden [8a2ad724-df5e-5986-8de9-560ba43caac2] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-st-gk.view.json
+- de-st-gym-chemistry-gk: Molares Volumen von Gasen nutzen [2924f784-5261-54e8-93ee-49ac3b3cd300] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-st-gk.view.json
+- de-st-gym-chemistry-gk: Quantenzahlen und Besetzungsregeln zur PSE-Anordnung nutzen [3bc48951-025c-5144-99b1-924db611a5f9] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-st-gk.view.json
+- de-st-gym-chemistry-gk: Spannungsreihen nutzen [8be14f15-2258-58e6-ae4e-38953f5d0570] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-st-gk.view.json
+- de-st-gym-chemistry-gk: Stereozentren erkennen [b92bfa45-b500-5647-8fd2-a14b708aaf59] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-st-gk.view.json
+- de-st-gym-chemistry-lk: Aldehyd- und Keton-Nachweise durchführen und deuten [973c12d9-d863-5292-8c68-9c80cdacf9e2] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-st-lk.view.json
+- de-st-gym-chemistry-lk: Avogadro-Konstante als Teilchenzahlbezug nutzen [e45c0022-ac0d-5c83-b433-5f68655e382f] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-st-lk.view.json
+- de-st-gym-chemistry-lk: Faraday-Gesetze quantitativ nutzen [b8c8f70f-64cb-50b1-970c-e0c4295da3fb] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-st-lk.view.json
+- de-st-gym-chemistry-lk: Löslichkeitsgleichgewichte interpretieren [ac1bcf34-169c-5339-92ba-efe8c3022560] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-st-lk.view.json
+- de-st-gym-chemistry-lk: Molare Masse bestimmen und verwenden [8a2ad724-df5e-5986-8de9-560ba43caac2] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-st-lk.view.json
+- de-st-gym-chemistry-lk: Molares Volumen von Gasen nutzen [2924f784-5261-54e8-93ee-49ac3b3cd300] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-st-lk.view.json
+- de-st-gym-chemistry-lk: Nernst-Gleichung auf galvanische Zellen anwenden (LK) [b7521ac7-4ad1-5e63-96ca-4c6c9b2b1e0b] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-st-lk.view.json
+- de-st-gym-chemistry-lk: Puffer-pH mit der Henderson-Hasselbalch-Gleichung berechnen [a449e874-6fec-502b-9667-6f078adc4d64] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-st-lk.view.json
+- de-st-gym-chemistry-lk: Quantenzahlen und Besetzungsregeln zur PSE-Anordnung nutzen [3bc48951-025c-5144-99b1-924db611a5f9] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-st-lk.view.json
+- de-st-gym-chemistry-lk: Spannungsreihen nutzen [8be14f15-2258-58e6-ae4e-38953f5d0570] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-st-lk.view.json
+- de-th-gym-chemistry-gk: Aminocarbonsäuren und Peptide nachweisen [5c8f0bbb-103a-579f-87fc-c997afe4fd18] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-th-gk.view.json
+- de-th-gym-chemistry-gk: Faraday-Gesetze quantitativ nutzen [b8c8f70f-64cb-50b1-970c-e0c4295da3fb] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-th-gk.view.json
+- de-th-gym-chemistry-gk: Löslichkeitsgleichgewichte interpretieren [ac1bcf34-169c-5339-92ba-efe8c3022560] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-th-gk.view.json
+- de-th-gym-chemistry-gk: Massenanteile berechnen und deuten [4aeced1e-15cd-58df-83f7-68e2531c2d32] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-th-gk.view.json
+- de-th-gym-chemistry-gk: Molare Masse bestimmen und verwenden [8a2ad724-df5e-5986-8de9-560ba43caac2] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-th-gk.view.json
+- de-th-gym-chemistry-gk: Molares Volumen von Gasen nutzen [2924f784-5261-54e8-93ee-49ac3b3cd300] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-th-gk.view.json
+- de-th-gym-chemistry-gk: Quantenzahlen und Besetzungsregeln zur PSE-Anordnung nutzen [3bc48951-025c-5144-99b1-924db611a5f9] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-th-gk.view.json
+- de-th-gym-chemistry-gk: Spannungsreihen nutzen [8be14f15-2258-58e6-ae4e-38953f5d0570] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-th-gk.view.json
+- de-th-gym-chemistry-lk: Aminocarbonsäuren und Peptide nachweisen [5c8f0bbb-103a-579f-87fc-c997afe4fd18] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-th-lk.view.json
+- de-th-gym-chemistry-lk: Faraday-Gesetze quantitativ nutzen [b8c8f70f-64cb-50b1-970c-e0c4295da3fb] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-th-lk.view.json
+- de-th-gym-chemistry-lk: Löslichkeitsgleichgewichte interpretieren [ac1bcf34-169c-5339-92ba-efe8c3022560] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-th-lk.view.json
+- de-th-gym-chemistry-lk: Massenanteile berechnen und deuten [4aeced1e-15cd-58df-83f7-68e2531c2d32] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-th-lk.view.json
+- de-th-gym-chemistry-lk: Molare Masse bestimmen und verwenden [8a2ad724-df5e-5986-8de9-560ba43caac2] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-th-lk.view.json
+- de-th-gym-chemistry-lk: Molares Volumen von Gasen nutzen [2924f784-5261-54e8-93ee-49ac3b3cd300] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-th-lk.view.json
+- de-th-gym-chemistry-lk: Nernst-Gleichung auf galvanische Zellen anwenden (LK) [b7521ac7-4ad1-5e63-96ca-4c6c9b2b1e0b] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-th-lk.view.json
+- de-th-gym-chemistry-lk: Puffer-pH mit der Henderson-Hasselbalch-Gleichung berechnen [a449e874-6fec-502b-9667-6f078adc4d64] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-th-lk.view.json
+- de-th-gym-chemistry-lk: Quantenzahlen und Besetzungsregeln zur PSE-Anordnung nutzen [3bc48951-025c-5144-99b1-924db611a5f9] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-th-lk.view.json
+- de-th-gym-chemistry-lk: Spannungsreihen nutzen [8be14f15-2258-58e6-ae4e-38953f5d0570] is visible, but none of its referenced memoryGoalIds is visible in curricula/DE/Gymnasium/composition-views/chemie/de-th-lk.view.json
 
