@@ -1,0 +1,544 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "b9e1cec8-ccb7-5133-94ef-ab00bd42fa61",
+ "label": "titrating-water-hardness",
+ "title": "Wasserhärte titrieren",
+ "taskId": "0d08c6f2-48a5-51a1-96ec-a53921470949",
+ "contentSha256": "sha256:8507453d78d085b0c8ef3e76cb999eadfbd7ea6a0169426685bcf89201405a61",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "pause Wasserhärte titrieren: it fell at the closing task, because the goal was stored before the pause could fall",
+  "connector: turn 0: the coach mistyped the name of render_skillpilot_goal_visualization; the host refused the call, and the coach repeated it correctly in the same turn"
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c2dd0a14d72997674502905de696d17c2f008a5b",
+  "backendBuild": "c2dd0a14d72997674502905de696d17c2f008a5b",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:e00fc78dc9c8bcd26f4f9122ca6d20ca30f45d0e5065511d038dedb80198e90c"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:e3a3c1dbcc209d067a80d5d73aab82b8440055f3573b737c3303ffe7a975e01f",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b0faec72df4d30711c9a04c3055946d354f0804883618df5faafa269c5d52c1d",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:c6dcaa0a2211634eef56adbf8dd06768937e910d5a0e5e148f5aac04f162dd4a"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-27e23b29",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "titrating-water-hardness"
+  ],
+  "leftOpen": [
+   "Prüfung: Komplexometrische EDTA-Titrationen durchführen"
+  ],
+  "status": "complete",
+  "turns": 5,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-w3-titrating-water-hardness/autopilot/walk-autopilot-transcript-5.json",
+   "finalSha256": "sha256:e7fc9977a56272a04108a2dd10635f093960bae09083f85d203d022c568be798",
+   "sha256": "sha256:6b7424a0c0a04bcadf8e7caabadf786365684d1751a8c56a643572d9714b2fe3",
+   "bytes": 23978,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 42,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "e22a34d4-ac1e-5afe-8f77-0dfa4fd9f44f",
+   "chosenBy": "backend",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "e22a34d4-ac1e-5afe-8f77-0dfa4fd9f44f",
+     "completed": true,
+     "turn": 1,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 2,
+   "conversation": 1,
+   "stoppedAtGoalId": "0d08c6f2-48a5-51a1-96ec-a53921470949",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 3,
+   "newLearningSession": true,
+   "resumedAtGoalId": "0d08c6f2-48a5-51a1-96ec-a53921470949",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "0d08c6f2-48a5-51a1-96ec-a53921470949",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:c87de72e2fdfdf5e758cd69cee80bd25fc2eb2f40a93d022b2d55cb1bf4e3d45",
+    "rubricRevision": "sha256:c0346b3514184f4cf85677ec5f5416fedbf59199910c94327006182cb9b8c781",
+    "fingerprint": "sha256:14c5476207672a6575fa9afc73c412230356673b72751170b5408ce216a2feb8",
+    "passedAt": "2026-12-25T00:20:36.572589Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 3,
+   "taskCoverage": 1,
+   "handedInTurn": 4,
+   "evaluatedInTurn": 4,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 4,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 4,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:c87de72e2fdfdf5e758cd69cee80bd25fc2eb2f40a93d022b2d55cb1bf4e3d45",
+    "rubricRevision": "sha256:c0346b3514184f4cf85677ec5f5416fedbf59199910c94327006182cb9b8c781",
+    "fingerprint": "sha256:14c5476207672a6575fa9afc73c412230356673b72751170b5408ce216a2feb8",
+    "passedAt": "2026-12-25T00:20:36.572589Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "d2530d82-30cb-59d3-af4e-64aee17f7db6",
+   "toTitle": "Prüfung: Komplexometrische EDTA-Titrationen durchführen",
+   "to": {
+    "outside": true
+   },
+   "turn": 4,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "e22a34d4-ac1e-5afe-8f77-0dfa4fd9f44f",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 1,
+   "goalId": "0d08c6f2-48a5-51a1-96ec-a53921470949",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 4,
+   "goalId": "d2530d82-30cb-59d3-af4e-64aee17f7db6",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T00:18:59.796Z",
+   "endedAt": "2026-12-25T00:19:44.410Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-25T00:19:46.497Z",
+   "endedAt": "2026-12-25T00:20:43.614Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "e22a34d4-ac1e-5afe-8f77-0dfa4fd9f44f": "Komplexometrische EDTA-Titrationen durchführen",
+  "0d08c6f2-48a5-51a1-96ec-a53921470949": "Gießwasser für das Gewächshaus",
+  "d2530d82-30cb-59d3-af4e-64aee17f7db6": "Prüfung: Komplexometrische EDTA-Titrationen durchführen"
+ },
+ "cost": {
+  "coachUsd": 0.4179,
+  "learnerUsd": 0.074,
+  "totalUsd": 0.4919
+ },
+ "startedAt": "2026-12-25T00:18:59.796Z",
+ "finishedAt": "2026-12-25T00:20:43.614Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Komplexometrische EDTA-Titrationen durchführen\n\nAm Wasserhahn sitzt eine weiße Kruste. Wie viele Calcium-Ionen stecken in einem Liter Leitungswasser? Im Labor zählst du sie mit EDTA, einem Liganden, der ein Metall-Ion mit sechs Bindungsstellen greift. Ein EDTA-Teilchen bindet genau ein Metall-Ion, auch bei Ca²⁺. Die Ladung spielt dafür keine Rolle.\n\n**Kurz die Idee:**\n- **Gesamthärte (Ca²⁺ + Mg²⁺):** pH 10 mit Ammoniak-Puffer, Indikator Eriochromschwarz T. Der Umschlag geht von weinrot nach blau. Das Blau entsteht, wenn EDTA dem Indikator die Ionen wegnimmt.\n- **Calcium allein:** pH ≈ 12 mit Lauge. Mg(OH)₂ fällt dabei aus, und Murexid schlägt von rosa nach violett um.\n- **Rechenbeispiel:** 16,5 mL EDTA (0,0100 mol/L) für 100 mL Probe ergeben n = 0,165 mmol Ca²⁺, also 1,65 mmol/L.\n\nDer Versuch läuft im Fachraum unter Aufsicht und mit Schutzbrille.\n\n**Deine Aufgabe: „Ein Zusatz für die Kontrollprobe“**\n\nEine Klasse plant im Fachraum die Prüfung einer Magnesiumsalzlösung. Sie enthält als einziges Metall-Ion Mg²⁺. Hier sind nur Planung und Auswertung möglich.\n\n1. Wie würdest du mit Eriochromschwarz T titrieren? Begründe den Einsatz des Puffers und deine Vorhersage für den Farbumschlag.\n2. Beispieldaten: 24,00 mL Probe, EDTA-Lösung mit 5,00 mmol/L. Jede Portion wird vor der Pufferzugabe mit destilliertem Wasser auf 200 mL verdünnt. Die Stoffmenge an Mg²⁺ bleibt dabei gleich. Die Bürette zeigt erst 1,20 mL und am Ende 13,28 mL. Eine Messung mit destilliertem Wasser statt Probe (Blindwert) braucht 0,08 mL. Welche Konzentration an Mg²⁺ hatte die unverdünnte Probe?\n3. Zur Kontrolle kommt vor dem Verdünnen zu einer frischen, gleich großen Portion eine Lösung mit weiteren 0,0250 mmol Mg²⁺. Der Blindwert bleibt gleich. Was sollte die Bürette bei gleichem Anfangsstand am Ende anzeigen?\n4. Was würde es für das Ergebnis bedeuten, wenn man nach dem Umschlag noch mehrere Tropfen zugäbe?\n\nVersuch es gern zuerst allein. Wenn du an einer Stelle unsicher bist, sag Bescheid, dann erkläre ich sie dir."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e22a34d4-ac1e-5afe-8f77-0dfa4fd9f44f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "foreign",
+     "name": "[opaque:255054f0fedbd878]",
+     "input": {
+      "goalId": "e22a34d4-ac1e-5afe-8f77-0dfa4fd9f44f",
+      "expectedStateVersion": "8",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "e22a34d4-ac1e-5afe-8f77-0dfa4fd9f44f",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e22a34d4-ac1e-5afe-8f77-0dfa4fd9f44f",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.7
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Zu 1: Planung**\nIch pipettiere 24,00 mL Probe in einen Erlenmeyerkolben und verdünne mit destilliertem Wasser auf 200 mL. Dann gebe ich Ammoniak-Ammoniumchlorid-Puffer (pH 10) und eine Spatelspitze Eriochromschwarz T dazu. Mit der EDTA-Lösung (5,00 mmol/L) titriere ich langsam und unter Rühren, bis die Farbe von weinrot nach blau umschlägt. Das wiederhole ich mehrfach, dazu kommt ein Blindwert mit destilliertem Wasser.\n\nBegründung für den Puffer:\n- Bei der Komplexbildung (H₂Y²⁻ + Mg²⁺ → MgY²⁻ + 2 H⁺) werden H⁺-Ionen frei. Ohne Puffer würde der pH sinken, der Mg-EDTA-Komplex würde weniger stabil, und der Indikator würde seine Farbe schon durch den pH ändern.\n- Bei pH 10 liegt EDTA ausreichend deprotoniert vor, und der Indikator hat seine blaue freie Form.\n- Bei diesem pH fällt Mg(OH)₂ noch nicht aus.\n\nVorhersage: Zu Beginn bildet Mg²⁺ mit dem Indikator einen weinroten Komplex. EDTA bindet Mg²⁺ stärker und nimmt es dem Indikator weg. Am Äquivalenzpunkt ist kein Mg²⁺ mehr am Indikator gebunden, und die Lösung wird blau.\n\n**Zu 2: Auswertung**\n- Verbrauch: 13,28 mL − 1,20 mL = 12,08 mL\n- Korrektur um den Blindwert: 12,08 mL − 0,08 mL = 12,00 mL\n- n(EDTA) = 12,00 mL · 5,00 mmol/L = 0,0600 mmol\n- EDTA und Mg²⁺ reagieren 1:1, also n(Mg²⁺) = 0,0600 mmol.\n- Die Verdünnung ändert n nicht. Die unverdünnte Probe hatte 24,00 mL.\n- c(Mg²⁺) = 0,0600 mmol / 24,00 mL = 2,50 mmol/L\n\nKontrolle: 2,50 mmol/L · 0,02400 L = 0,0600 mmol. Das passt.\n\n**Zu 3: Kontrollprobe**\n- Das zusätzliche Mg²⁺ braucht n = 0,0250 mmol EDTA, also V = 0,0250 mmol / 5,00 mmol/L = 5,00 mL zusätzlich.\n- Korrigierter Verbrauch: 12,00 mL + 5,00 mL = 17,00 mL\n- Dazu kommt der Blindwert: 17,00 mL + 0,08 mL = 17,08 mL\n- Endstand: 1,20 mL + 17,08 mL = **18,28 mL**\n\n**Zu 4: Tropfen nach dem Umschlag**\nDas wäre eine Übertitration. Die zusätzlichen Tropfen werden abgelesen, obwohl kein Mg²⁺ mehr da ist. Der Verbrauch fällt zu groß aus, und die berechnete Mg²⁺-Konzentration wird zu hoch. Ein Tropfen sind etwa 0,05 mL, das entspricht 0,00025 mmol EDTA. Bei 5 Tropfen wären es 0,25 mL, also 0,00125 mmol. Das ist ein Fehler von etwa 2 % bei 0,0600 mmol.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Das Ziel „Komplexometrische EDTA-Titrationen durchführen“ ist nach meiner Einschätzung gemeistert und gespeichert. Alle drei Teile deiner Abgabe sind richtig.\n\n- **Planung und Begründung:** Du hast den Puffer richtig begründet. Bei der Komplexbildung werden H⁺-Ionen frei, und der Puffer hält den pH bei 10. Mg(OH)₂ fällt dort noch nicht aus, und der Indikator liegt in seiner blauen Form vor. Den Umschlag von weinrot nach blau hast du richtig erklärt. EDTA bindet das Mg²⁺ stärker als der Indikator und nimmt es ihm weg.\n- **Auswertung:** 13,28 − 1,20 − 0,08 ergibt 12,00 mL. Das sind 0,0600 mmol EDTA und wegen 1:1 ebenso viel Mg²⁺. Bezogen auf die unverdünnten 24,00 mL ergibt das 2,50 mmol/L. Dass die Verdünnung die Stoffmenge nicht ändert, hast du sauber berücksichtigt.\n- **Kontrollprobe und Fehlerrichtung:** Die 0,0250 mmol zusätzliches Mg²⁺ brauchen 5,00 mL EDTA. Das ergibt einen Endstand von 18,28 mL. Übertitrieren macht den Verbrauch zu groß und die berechnete Konzentration zu hoch. Dein Tropfenbeispiel zeigt die Größenordnung gut.\n\nAls Nächstes folgt das Ziel **„Gießwasser für das Gewächshaus“**. Es ist eine Prüfung (12 Punkte) zu genau diesem Thema. Du bearbeitest sie allein und gibst sie einmal komplett ab.\n\nMöchtest du direkt damit weitermachen, oder hast du vorher noch Fragen zur Titration?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e22a34d4-ac1e-5afe-8f77-0dfa4fd9f44f",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e22a34d4-ac1e-5afe-8f77-0dfa4fd9f44f",
+      "savedMastery": 1,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0d08c6f2-48a5-51a1-96ec-a53921470949",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0d08c6f2-48a5-51a1-96ec-a53921470949",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.9,
+    "learner": 15
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, danke für die gute Arbeit heute! Dein Fortschritt ist gespeichert. Wenn du weitermachen möchtest, startest du auf skillpilot.com einfach wieder mit „Lernen starten“. Bis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0d08c6f2-48a5-51a1-96ec-a53921470949",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.4
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Gießwasser für das Gewächshaus\n\nDas ist eine Prüfung, die wie eine Klausur abläuft. Du bearbeitest alle Teile allein und gibst am Ende einmal alles ab. Vorher kann ich nichts prüfen, bestätigen oder kommentieren, auch keine Zwischenschritte. Du kannst höchstens **12 Punkte** erreichen.\n\n---\n\n**Aufgabe**\n\nEine Gärtnerei will Brunnenwasser mit Wasser aus einer zweiten Leitung mischen. Im Modell reagieren nur Calcium- und Magnesium-Ionen mit EDTA. Beim Mischen bleibt alles gelöst. Vor jeder Bestimmung der Gesamthärte verdünnt das Labor die abgemessene Portion mit destilliertem Wasser auf das Dreifache ihres Volumens, damit kein Magnesiumhydroxid ausfällt. Die Maßlösung enthält 8,00 mmol/L EDTA.\n\nDu planst für den Fachraum und wertest erfundene Beispieldaten aus. Die eigene Durchführung unter Aufsicht bleibt offen.\n\n**A · Vom Brunnen zum Gießwasser**\n\nPlane die Bestimmung der Gesamthärte im Brunnenwasser. Zur Wahl stehen ein Puffer für pH 10 mit Eriochromschwarz T und eine Lauge für pH 12 mit Murexid.\n\n- Begründe deine Wahl mit dem Verhalten der Ionen.\n- Beschreibe den Weg vom Abmessen der Probe bis zum sicheren Endpunkt mit der Bürette.\n- Welchen Farbumschlag erwartest du und welche Ablesungen hältst du fest?\n- Nenne eine Kontrolle für die Richtigkeit des Ergebnisses.\n\nHier sind die Ergebnisse zweier Messreihen an frischen Portionen desselben Brunnenwassers. Die Blindwerte sind schon abgezogen. Vernachlässige Störungen und nimm an, dass bei der Messung nur einer Ionensorte die andere vollständig abgetrennt ist.\n\n| pH | Wasser je Portion | Verbrauch je Durchgang |\n| --- | --- | --- |\n| 10 | 40,00 mL | 15,95 und 16,05 mL |\n| 12 | 60,00 mL | 17,95 und 18,05 mL |\n\n- Welche Konzentration an Magnesium-Ionen steckt im Brunnenwasser? Leite sie aus beiden Mittelwerten her.\n- Begründe dabei das Verhältnis von EDTA zu Metall-Ionen am Bau des Liganden.\n- Erkläre auch, warum der größere Verbrauch bei der zweiten Messreihe kein Widerspruch ist.\n\nFür eine Probe der Mischung nimmt das Labor 30,00 mL Brunnenwasser und 20,00 mL aus der zweiten Leitung. Deren Gesamthärte beträgt 1,36 mmol/L.\n\n- Welchen Verbrauch sagst du für die Gesamthärte der ganzen Mischung vor Abzug eines Blindwerts von 0,15 mL voraus? Begründe den Rechenweg.\n- Reicht der Rest in der Bürette, wenn sie noch 14,90 mL abgeben kann? Gib den Unterschied an.\n\nRechne ohne Zwischenrundung und gib die Volumina auf zwei Nachkommastellen in Millilitern an.\n\n**B · Geht es auch ohne Indikator?**\n\nBei pH 10 titriert das Labor eine farblose Magnesiumsalzlösung mit EDTA. Puffer und Maßlösung sind farblos. Als Indikator dient Eriochromschwarz T. In einem erfundenen Protokoll steht:\n\n> „Am Ende hat EDTA dem Indikator die Metall-Ionen abgenommen. Die Farbe am Ende stammt deshalb vom gelösten Magnesium-EDTA-Komplex. Ich könnte sie auch ohne Indikator sehen.\"\n\n- Prüfe diese Erklärung der Endfarbe und die Vorhersage für den Versuch ohne Indikator.\n- Zur Kontrolle kommt nur der Indikator in den passenden Puffer. Calcium-Ionen, Magnesium-Ionen und EDTA fehlen. Welche Farbe erwartest du?\n\n---\n\nSchick mir deine Lösung gesammelt als eine Abgabe, in Schrift oder gesprochen. Wenn du nur Teile schickst, bestätige ich nur den Eingang und frage, ob noch mehr kommt. Wenn du nicht weiterkommst, kannst du abgeben, was du hast. Das wird dann so bewertet. Du kannst die Prüfung auch ohne Wertung verlassen."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0d08c6f2-48a5-51a1-96ec-a53921470949",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "d2530d82-30cb-59d3-af4e-64aee17f7db6"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0d08c6f2-48a5-51a1-96ec-a53921470949",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.8
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Abgabe: Gießwasser für das Gewächshaus**\n\nIch plane und rechne nur. Die eigene Durchführung im Fachraum lasse ich offen.\n\n**A · Vom Brunnen zum Gießwasser**\n\n**Wahl:** Für die Gesamthärte nehme ich den Puffer pH 10 mit Eriochromschwarz T (EBT).\n- Bei pH 10 bleiben Ca²⁺ und Mg²⁺ gelöst, und EDTA bindet beide.\n- Bei pH 12 fällt Mg²⁺ als Mg(OH)₂ aus. Dort würde Murexid nur Ca²⁺ erfassen, also nicht die Gesamthärte.\n\n**Ablauf:**\n1. 40,00 mL Brunnenwasser mit der Vollpipette in einen Erlenmeyerkolben geben.\n2. Mit destilliertem Wasser auf 120 mL verdünnen.\n3. Etwa 2 mL Puffer pH 10 zugeben und EBT dazugeben. Die Lösung wird weinrot.\n4. Die Bürette mit der EDTA-Lösung (8,00 mmol/L) füllen, die Spitze blasenfrei machen und den Anfangsstand ablesen.\n5. Unter Rühren zügig titrieren. Kurz vor dem Ende tropfenweise zugeben, weil der Umschlag träge ist.\n6. Der Endpunkt ist erreicht, wenn die Farbe bleibend rein blau ist, ohne Rotstich. Dann den Endstand ablesen.\n\n**Farbumschlag:** weinrot (Metall-Indikator-Komplex) → violett → blau (freier Indikator).\n\n**Ablesungen:** Anfangsstand, Endstand, Verbrauch als Differenz, die Wiederholung und der Blindwert.\n\n**Kontrolle:**\n- Mindestens zwei Durchgänge, die sich um höchstens etwa 0,1 mL unterscheiden.\n- Blindwert abziehen.\n- Zusätzlich eine Standardlösung mit bekannter Härte titrieren.\n\n**Auswertung der Messreihen**\n\n*pH 10 (Gesamthärte):*\n- Mittelwert: (15,95 + 16,05)/2 = 16,00 mL\n- n(EDTA) = 16,00 mL · 8,00 mmol/L = 0,1280 mmol\n- n(Ca²⁺ + Mg²⁺) = 0,1280 mmol (Verhältnis 1:1)\n- c = 0,1280 mmol / 40,00 mL = 3,200 mmol/L\n\nDie Verdünnung auf das Dreifache ändert die Stoffmenge nicht.\n\n*pH 12 (nur Ca²⁺):*\n- Mittelwert: (17,95 + 18,05)/2 = 18,00 mL\n- n(EDTA) = 18,00 mL · 8,00 mmol/L = 0,1440 mmol\n- c(Ca²⁺) = 0,1440 mmol / 60,00 mL = 2,400 mmol/L\n\n*Magnesium:*\n- c(Mg²⁺) = 3,200 − 2,400 = **0,800 mmol/L**\n\n**Verhältnis 1:1:** EDTA ist ein sechszähniger Ligand mit vier Carboxylat-Gruppen und zwei Aminstickstoffen. Er umschließt ein Metall-Ion vollständig und bildet mit ihm einen Chelatkomplex. Dafür reicht ein Molekül EDTA pro Ion, bei Ca²⁺ und Mg²⁺ gleichermaßen.\n\n**Kein Widerspruch beim größeren Verbrauch:** Die zweite Reihe nutzt eine größere Portion (60 mL statt 40 mL). Pro mL Wasser wird bei pH 12 weniger EDTA verbraucht (18,00/60,00 = 0,300 mL/mL gegenüber 16,00/40,00 = 0,400 mL/mL), weil dort nur Ca²⁺ titriert wird.\n\n**Mischung:**\n- n(Brunnen) = 30,00 mL · 3,200 mmol/L = 0,0960 mmol\n- n(zweite Leitung) = 20,00 mL · 1,36 mmol/L = 0,0272 mmol\n- Summe: 0,1232 mmol in 50,00 mL, also c = 2,464 mmol/L.\n\nDie Stoffmengen addieren sich, weil beim Mischen alles gelöst bleibt. Die Mischung wird als 50,00-mL-Probe titriert.\n\n- V(EDTA) = 0,1232 mmol / 8,00 mmol/L = 15,40 mL\n- Mit dem Blindwert von 0,15 mL: **15,55 mL** Verbrauch vor Abzug.\n\n**Reicht die Bürette?** Nein. 14,90 mL < 15,55 mL, es fehlen **0,65 mL**. (Netto, ohne Blindwert, wären es 0,50 mL zu wenig.)\n\n**B · Geht es auch ohne Indikator?**\n\nDie Erklärung ist teilweise richtig, die Folgerung ist falsch.\n- Richtig ist, dass EDTA dem Indikator die Metall-Ionen abnimmt. EDTA bildet den stabileren Komplex.\n- Die Endfarbe stammt aber vom **freien Indikator**, der bei pH 10 blau ist. Sie stammt nicht vom Mg-EDTA-Komplex, denn der ist farblos.\n- Ohne Indikator bleibt die Lösung vor, während und nach dem Endpunkt farblos. Man sähe keinen Umschlag und könnte den Endpunkt nicht erkennen.\n\n**Kontrolle:** Nur EBT im Puffer pH 10, ohne Ca²⁺, Mg²⁺ und EDTA. Ich erwarte **blau**, weil der Indikator frei vorliegt. Das bestätigt, dass die Endfarbe vom freien Indikator kommt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Bestanden: **12 von 12 Punkten**. Deine Prüfung „Gießwasser für das Gewächshaus“ ist nach meiner Bewertung gemeistert und gespeichert. Die Bestehensgrenze lag bei 10 Punkten.\n\n**Bewertung nach Kriterien**\n- **A · Planung (3/3):** Du hast zu Recht pH 10 mit Eriochromschwarz T gewählt, weil dort Ca²⁺ und Mg²⁺ gelöst bleiben und beide erfasst werden. Dein Ablauf reicht vom Abmessen und Verdünnen bis zum bleibenden Blau. Die Kontrolle mit einer Standardlösung ist passend.\n- **A · Rückwärtsfrage (3/3):** Du kommst auf 3,20 − 2,40 = 0,80 mmol/L Mg²⁺. Das Verhältnis 1:1 begründest du richtig mit dem sechszähnigen Liganden. Auch der höhere Verbrauch in der zweiten Reihe ist mit der größeren Portion erklärt.\n- **A · Mischung (3/3):** Du sagst 15,55 mL voraus, einschließlich Blindwert. Der Fehlbetrag von 0,65 mL stimmt.\n- **B · Indikator (3/3):** Du erkennst richtig, dass die Endfarbe vom freien Indikator kommt und der Mg-EDTA-Komplex farblos ist. Ohne Indikator gäbe es keinen sichtbaren Umschlag. Für die Kontrolle erwartest du Blau, und das stimmt.\n\nDein zusätzlicher Hinweis, dass es netto 0,50 mL wären, ist rechnerisch korrekt. Er hat die Bewertung nicht beeinflusst, weil dein Endergebnis eindeutig war.\n\n**Wie es weitergeht**\nAls Nächstes steht die Prüfung „Komplexometrische EDTA-Titrationen durchführen“ an. Sie enthält auch praktische Teile, die eine echte Durchführung unter Aufsicht verlangen. Möchtest du damit weitermachen, oder hast du erst noch Fragen zur Prüfung, die du gerade bestanden hast?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "0d08c6f2-48a5-51a1-96ec-a53921470949",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "0d08c6f2-48a5-51a1-96ec-a53921470949",
+      "expectedStateVersion": 9,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "0d08c6f2-48a5-51a1-96ec-a53921470949",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d2530d82-30cb-59d3-af4e-64aee17f7db6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d2530d82-30cb-59d3-af4e-64aee17f7db6",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 18,
+    "learner": 24.4
+   }
+  }
+ ]
+}

@@ -1,0 +1,1279 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "5974c84c-129f-5500-9b97-fdee956e0993",
+ "label": "the-active-ingredient-in-a-painkiller",
+ "title": "Der Wirkstoff in der Schmerztablette",
+ "taskId": "258a1f4f-56f6-5cd3-a94c-169dd8e53d77",
+ "contentSha256": "sha256:c918635f285b82b661881886fdec0cf77eada8305b6095805d57d639655bbfef",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "order the-active-ingredient-in-a-painkiller: goals outside the block became active before its closing task: 3d5bd844-eae5-5b03-a0d2-8fb554f2f4cf"
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "46970aeaadd9e5cfaf5b0683ca7e778f4ba13d2a",
+  "backendBuild": "46970aeaadd9e5cfaf5b0683ca7e778f4ba13d2a",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:ccbe2c1c710f8efda7856871aaefed10a746a81591be929146aa0739983b41d7"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:23f4cacfbeffced30142cd5d479aacdf98d766cd5ddac09927f90e6f4cca4844",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:377c6042354cfc1b7c0095a76a75ed0c8e7f4784500bb14d9546b257493fc14b",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:27f8957756fd6a0b0a1993e65a905120451201a8657abc33dbac7c464539ea65",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-17ba12f9",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "the-active-ingredient-in-a-painkiller"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 16,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-w5-the-active-ingredient-in-a-painkiller/manual/walk-manual-transcript-16.json",
+   "finalSha256": "sha256:d9b520368f2b4fd6ae7c5b32c6f273a44802e23e238e1f53866901c9e5acf90d",
+   "sha256": "sha256:866bea0c68ee8cf29baf8379b8180bd32efa9373dc9ee03c8fa01b60518020de",
+   "bytes": 85976,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 43,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog; where its task asks for research of its own, it searched and read the public web without the pages of this project, it got the whole text of the PDF files the task links (tool Document), because its web tool cannot read them, and the turn lists each look-up",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "f71a2c0a-3a6a-5b23-9fb4-1b57cfb68528",
+   "chosenBy": "learner by a plain request to continue",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "f71a2c0a-3a6a-5b23-9fb4-1b57cfb68528",
+     "completed": true,
+     "turn": 2,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "539476ee-f9cd-5b66-9b2e-ab42c4ea7cf4",
+     "completed": true,
+     "turn": 6,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "96d3f50b-62f7-5db4-8426-43b4a0c26543",
+     "completed": true,
+     "turn": 10,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": [
+    "3d5bd844-eae5-5b03-a0d2-8fb554f2f4cf"
+   ]
+  },
+  "pause": {
+   "observed": true,
+   "turn": 4,
+   "conversation": 1,
+   "stoppedAtGoalId": "539476ee-f9cd-5b66-9b2e-ab42c4ea7cf4",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 5,
+   "newLearningSession": true,
+   "resumedAtGoalId": "539476ee-f9cd-5b66-9b2e-ab42c4ea7cf4",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "258a1f4f-56f6-5cd3-a94c-169dd8e53d77",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:0014409e19c7432646a01f6078aa74399d95bd2bd094c775ae06a4939014ae87",
+    "rubricRevision": "sha256:6d4071c43af35acee4cefb3d30090d2c0c517931a9c4697f2068d31308b0cfda",
+    "fingerprint": "sha256:6c453608f0c46c2b9c75d6b25c17c91df0de11dbbec9e99f3365dbd0e7728fb2",
+    "passedAt": "2026-12-25T00:49:24.927745Z"
+   },
+   "earnedPoints": 20,
+   "maxPoints": 20,
+   "passingPoints": 17,
+   "presentedInTurn": 11,
+   "taskCoverage": 0.95,
+   "handedInTurn": 12,
+   "evaluatedInTurn": 12,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 12,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 20,
+   "savedInTurn": 12,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:0014409e19c7432646a01f6078aa74399d95bd2bd094c775ae06a4939014ae87",
+    "rubricRevision": "sha256:6d4071c43af35acee4cefb3d30090d2c0c517931a9c4697f2068d31308b0cfda",
+    "fingerprint": "sha256:6c453608f0c46c2b9c75d6b25c17c91df0de11dbbec9e99f3365dbd0e7728fb2",
+    "passedAt": "2026-12-25T00:49:24.927745Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "2fac2f0e-bccc-5511-b9fb-cc1bc3aeed00",
+   "toTitle": "Magensäurebildung und Protonenpumpen-Hemmer erklären",
+   "to": {
+    "outside": true
+   },
+   "turn": 15,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "f71a2c0a-3a6a-5b23-9fb4-1b57cfb68528",
+   "preparedStart": true,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 3,
+   "goalId": "539476ee-f9cd-5b66-9b2e-ab42c4ea7cf4",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 7,
+   "goalId": "3d5bd844-eae5-5b03-a0d2-8fb554f2f4cf",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 9,
+   "goalId": "96d3f50b-62f7-5db4-8426-43b4a0c26543",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 11,
+   "goalId": "258a1f4f-56f6-5cd3-a94c-169dd8e53d77",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 15,
+   "goalId": "2fac2f0e-bccc-5511-b9fb-cc1bc3aeed00",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 10,
+   "offeredWithoutBackendChoice": true,
+   "askedByLearner": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T00:43:37.915Z",
+   "endedAt": "2026-12-25T00:45:39.514Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-25T00:45:40.812Z",
+   "endedAt": "2026-12-25T00:50:22.215Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "f71a2c0a-3a6a-5b23-9fb4-1b57cfb68528": "Schmerzmittelwirkstoffe chemisch einordnen",
+  "539476ee-f9cd-5b66-9b2e-ab42c4ea7cf4": "Wirkstoff-Moleküle retrosynthetisch erschließen",
+  "96d3f50b-62f7-5db4-8426-43b4a0c26543": "Acetylsalicylsäure aus Schmerztabletten extrahieren und vergleichen",
+  "258a1f4f-56f6-5cd3-a94c-169dd8e53d77": "Was zeigen die Proben in der Vitrine?",
+  "3d5bd844-eae5-5b03-a0d2-8fb554f2f4cf": "ASS und Amidwirkstoffe retrosynthetisch erschließen",
+  "2fac2f0e-bccc-5511-b9fb-cc1bc3aeed00": "Magensäurebildung und Protonenpumpen-Hemmer erklären",
+  "5f151e8c-a62e-5e8c-979d-dcf4eb025873": "Verdauungshilfsmittel chemisch beurteilen"
+ },
+ "cost": {
+  "coachUsd": 1.3381,
+  "learnerUsd": 0.9906,
+  "totalUsd": 2.3287
+ },
+ "startedAt": "2026-12-25T00:43:37.915Z",
+ "finishedAt": "2026-12-25T00:50:22.215Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Schmerzmittelwirkstoffe chemisch einordnen\n\n**Einstieg:** Auf zwei Packungen steht „gegen Kopfschmerzen“. In der einen steckt Ibuprofen, in der anderen Paracetamol. Hemmen beide auch Entzündungen? Gleich dazu: Welche Gruppen an den Molekülen helfen dir bei der Einordnung, und was verraten sie nicht?\n\n**Kurz zur Chemie:**\n- **Ibuprofen** hat am Benzolring eine **Carboxygruppe** (–COOH). Es ist also eine Carbonsäure. Das Anion –COO⁻ ist stabilisiert, weil sich die Ladung auf beide Sauerstoffatome verteilt.\n- **Paracetamol** (HO–C₆H₄–NH–C(=O)–CH₃) hat eine **Amidgruppe**, weil am Carbonylkohlenstoff direkt ein Stickstoffatom hängt. Die OH-Gruppe sitzt direkt am Ring und ist **phenolisch**. Sie gibt ein Proton viel schwerer ab als eine Carboxygruppe.\n- **Acetylsalicylsäure (ASS)** (CH₃–C(=O)–O–C₆H₄–COOH) hat eine **Estergruppe** und eine freie **Carboxygruppe**.\n- Ob ein Stoff Entzündungen hemmt, siehst du an keiner dieser Gruppen sicher. Dafür brauchst du verlässliche Quellen.\n\n**Deine Aufgabe „Zwei Wirkstoffe unter einem Namen“:** Es geht um eine Schülerzeitung, die rezeptfreie Schmerzmittel vorstellt.\n\n1. **Recherche:** Nutze die [Packungsbeilage von Synofen](https://www.ratiopharm.de/produkte/details/synofen-pzn-18218509/) und den [forsa-Bericht für die hkk](https://assets.hkk.de/fileadmin/dateien/allgemeines_uebergeordnet/reports/gesundheitsreports/2025/20250602_forsa-hkk-studie_schmerzmittel.pdf).\n   - Nenne beide Wirkstoffe, einen Hilfsstoff und die vorgesehene Anwendung.\n   - Welcher Anteil der Befragten mit körperlichen Schmerzen hat im erfragten Zeitraum mindestens einmal ein rezeptfreies Schmerzmittel genommen? Nenne auch den Zeitraum.\n   - Gib jeweils Quelle und Fundstelle an.\n\n2. **Strukturen prüfen:** Zwei Entwürfe haben die richtige Summenformel. Stimmen auch die Bindungen?\n   - Karte K (Paracetamol): Am Ring stehen sich –NH₂ und –O–C(=O)–CH₃ gegenüber.\n   - Karte L (Ibuprofen): Die sauerstoffhaltige Seitenkette ist –CH₂–C(=O)–O–CH₃.\n   - Vergleiche die Gruppen am Carbonylkohlenstoff und berichtige beide Entwürfe. Zeige durch Abzählen, warum die Summenformeln den Fehler nicht verraten.\n\n3. **Aussage prüfen:** Der erfundene Satz lautet: „Beide Wirkstoffe lindern Schmerzen, also ist die Kombination für alle Erwachsenen die bessere Wahl.“\n   - Nutze dazu den [Artikel über rezeptfreie Schmerzmittel](https://www.gesundheitsinformation.de/rezeptfreie-schmerzmittel-sicher-anwenden.html).\n   - Erkläre, wie die Wirkung von Ibuprofen mit Magenbeschwerden zusammenhängen kann.\n   - Was trägt die Befragung zur Abwägung von Nutzen und Risiken bei?\n   - Formuliere den Text neu, ohne zur Einnahme zu raten.\n\nDu kannst Schritt für Schritt antworten. Wenn du bei einem Teil unsicher bist, sag mir Bescheid, dann erkläre ich dir die Stelle genauer."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "f71a2c0a-3a6a-5b23-9fb4-1b57cfb68528"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "f71a2c0a-3a6a-5b23-9fb4-1b57cfb68528",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 10
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f71a2c0a-3a6a-5b23-9fb4-1b57cfb68528",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "f71a2c0a-3a6a-5b23-9fb4-1b57cfb68528",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f71a2c0a-3a6a-5b23-9fb4-1b57cfb68528",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 21
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Hallo, hier sind meine Antworten. Eine Einschränkung vorab: Den forsa-Bericht als PDF konnte ich nicht lesen, weil der Text beim Abrufen nur als unlesbare Rohdaten ankam. Die Zahl dazu habe ich deshalb aus Zeitungsberichten über die Studie. Die Fundstelle im Original kenne ich nicht.\n\n**1. Recherche**\n\n*Synofen-Packungsbeilage* (ratiopharm, Stand Februar 2025, Version Z08). Gelesen habe ich die Seite https://www.ratiopharm.de/produkte/details/synofen-pzn-18218509/. Den Autor der Seite gibt sie nicht an.\n- Wirkstoffe (Abschnitt 2 und 6): Paracetamol 500 mg und Ibuprofen 200 mg pro Filmtablette.\n- Ein Hilfsstoff (Abschnitt 6): Maisstärke. Genannt sind auch Talkum und Titandioxid.\n- Anwendung (Abschnitt 1): kurzzeitige symptomatische Behandlung von leichten bis mäßig starken Schmerzen. Das Mittel ist für Fälle gedacht, in denen Ibuprofen oder Paracetamol allein nicht reichen.\n\n*Anteil der Befragten:*\n- Laut hkk/forsa (Mai 2025, 1.018 Befragte) haben 62 % der Befragten mit körperlichen Schmerzen in den letzten **sechs Monaten** mindestens einmal ein frei verkäufliches Schmerzmittel genommen.\n- Gelesen habe ich die Zusammenfassung einer Websuche, die sich auf zm-online und das Deutsche Ärzteblatt (Juni 2025) stützt. Die Artikel selbst habe ich nicht geöffnet.\n- Die Adressen sind https://www.zm-online.de/news/detail/wissensluecken-bei-einnahmedauer-und-nebenwirkungen und https://www.aerzteblatt.de/news/[opaque:23b65119402f13bd].\n- Autor und genaues Datum der Artikel fehlen mir.\n- Die Studie wurde von einer Krankenkasse in Auftrag gegeben. Sie ist also nicht unabhängig.\n\n**2. Strukturen prüfen**\n\nBeide Entwürfe haben die richtige Summenformel, aber die Gruppen am Carbonylkohlenstoff sind falsch verteilt.\n\n*Karte K (Paracetamol):*\n- Der Entwurf hat –NH₂ und –O–C(=O)–CH₃ am Ring. Am Carbonylkohlenstoff hängt also ein Sauerstoffatom, und das ist ein **Ester**.\n- Richtig ist eine **Amidgruppe**: –NH–C(=O)–CH₃. Am Carbonyl-C hängt der Stickstoff.\n- Außerdem steht am Ring –OH (phenolisch), gegenüber der Amidgruppe.\n- Richtig ist HO–C₆H₄–NH–C(=O)–CH₃.\n\n*Karte L (Ibuprofen):*\n- Der Entwurf hat –CH₂–C(=O)–O–CH₃. Das ist ein **Methylester**.\n- Richtig ist eine **Carbonsäure**: –CH(CH₃)–COOH. Am Carbonyl-C hängt –OH.\n\n*Abzählen (Paracetamol):*\n- Der Entwurf hat C₆H₄ am Ring, dazu NH₂ (N, 2 H) und O–C(=O)–CH₃ (2 C, 2 O, 3 H).\n- Zusammen sind das C 6+2 = 8, H 4+2+3 = 9, N 1 und O 2, also C₈H₉NO₂.\n- Das richtige Molekül hat C₆H₄, OH, NH und C(=O)CH₃. Das ergibt C 8, H 4+1+1+3 = 9, N 1 und O 2, ebenfalls C₈H₉NO₂.\n- Die Summenformel sagt nur, wie viele Atome es sind. Sie sagt nicht, wie sie verbunden sind. Das sind Konstitutionsisomere.\n\n*Abzählen (Ibuprofen):*\n- Beim Ibuprofen unterscheiden sich die beiden Seitenketten nur in der Anordnung der gleichen Atome. Eine Carbonsäure mit einem C mehr in der Kette und ein Methylester mit einem C weniger in der Kette können dieselbe Summenformel ergeben.\n- Meine Zahlen für den Entwurf habe ich nicht vollständig durchgerechnet. Ich bin hier nicht sicher, ob die Kette genau so gemeint ist. Ich würde das gern mit dir nachrechnen.\n\n**3. Aussage prüfen**\n\nQuelle: IQWiG, „Rezeptfreie Schmerzmittel sicher anwenden“, gesundheitsinformation.de, aktualisiert am 3. September 2025, https://www.gesundheitsinformation.de/rezeptfreie-schmerzmittel-sicher-anwenden.html.\n\n*Ibuprofen und Magen:*\n- Ibuprofen hemmt die Enzyme COX-1 und COX-2. Das lindert Schmerz und Entzündung.\n- COX-1 hilft aber auch, die Magenschleimhaut zu erhalten. Wird es gehemmt, entstehen Magenbeschwerden, selten auch Geschwüre oder Blutungen.\n- Das Risiko steigt bei hohen Dosen, langer Einnahme und Risikofaktoren, zum Beispiel Alter über 65 oder früheren Magengeschwüren.\n\n*Beitrag der Befragung:*\n- Sie zeigt, wie verbreitet rezeptfreie Schmerzmittel sind. Sie sagt aber nichts darüber, ob ein Mittel besser wirkt.\n- Zum Nutzen und zu den Risiken einer Kombination trägt sie nichts bei. Sie zeigt nur, dass viele solche Mittel nehmen, und das ist keine Wirkungsstudie.\n- Laut IQWiG ist unklar, ob Kombinationen Vorteile gegenüber Einzelwirkstoffen haben, weil Vergleichsstudien fehlen.\n\n*Neuer Text:*\n„Ibuprofen und Paracetamol lindern beide Schmerzen. Ob eine Kombination besser ist als ein einzelner Wirkstoff, ist laut IQWiG unklar. Ibuprofen kann den Magen reizen, und wie stark das Risiko ist, hängt von Dosis, Dauer und persönlichen Risikofaktoren ab. Bei Fragen hilft die Apotheke oder die Arztpraxis.“\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Danke für die ausführliche und ehrliche Abgabe. Dass du die Grenzen deiner Quellen benennst, ist genau richtig.\n\n**Das ist dir gelungen**\n- **Synofen:** Wirkstoffe, Hilfsstoff und Anwendung stimmen und sind mit Abschnitt und Quelle belegt.\n- **Karte K:** Du hast den Ester erkannt, Amid und phenolisches OH richtig berichtigt und C₈H₉NO₂ für beide Varianten sauber abgezählt. Dass die Summenformel nur die Atomzahlen zeigt und nicht die Verknüpfung, hast du als Konstitutionsisomerie richtig eingeordnet.\n- **Karte L:** Methylester statt Carbonsäure erkannt und berichtigt.\n- **Teil 3:** Das ist überzeugend. Du erklärst COX-1 und Magenschleimhaut richtig. Du ordnest die Befragung als Verbreitungsdaten ein, die nichts über die Wirkung aussagen. Dein Ersatztext rät nicht zur Einnahme.\n\n**Noch offen (deshalb speichere ich das Ziel noch nicht)**\n1. **Abzählen bei Karte L:** Das fehlt noch, und deine Aussage dazu stimmt so nicht. Bei beiden Seitenketten steht kein Kohlenstoffatom mehr oder weniger in der Kette. Zähle selbst C, H und O für die Seitenkette des Entwurfs –CH₂–C(=O)–O–CH₃ und für die richtige Kette –CH(CH₃)–COOH. Vergleiche dann beide Ergebnisse. Der Rest des Moleküls ist in beiden Fällen gleich und fällt beim Vergleich weg.\n2. **Fundstelle für den Befragungsanteil:** Mit den Zeitungsberichten hast du nur eine Zweitquelle. Die Aufgabe verlangt Anteil, Bezugsgruppe, Zeitraum und Fundstelle aus dem Bericht selbst. Versuche, das Original zu öffnen, zum Beispiel über die hkk-Seite zur Studie oder ein anderes Lesetool für PDFs. Wenn das nicht klappt, nenne die Zahl ausdrücklich als Angabe aus zweiter Hand und sag mir, was du nicht prüfen konntest. Ich gebe dir die Zahl nicht vor.\n\nSchick mir einfach beide Punkte, dann prüfe ich sie. Mehr brauche ich nicht."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "learnerResearch": [
+    {
+     "tool": "WebFetch",
+     "target": "https://www.ratiopharm.de/produkte/details/synofen-pzn-18218509/",
+     "ok": true
+    },
+    {
+     "tool": "WebFetch",
+     "target": "https://assets.hkk.de/fileadmin/dateien/allgemeines_uebergeordnet/reports/gesundheitsreports/2025/20250602_forsa-hkk-studie_schmerzmittel.pdf",
+     "ok": true
+    },
+    {
+     "tool": "WebFetch",
+     "target": "https://www.gesundheitsinformation.de/rezeptfreie-schmerzmittel-sicher-anwenden.html",
+     "ok": true
+    },
+    {
+     "tool": "WebSearch",
+     "target": "forsa hkk Studie Schmerzmittel 2025 Anteil Befragte körperliche Schmerzen rezeptfreie Schmerzmittel genommen",
+     "ok": true
+    }
+   ],
+   "state": {
+    "activeGoalId": "f71a2c0a-3a6a-5b23-9fb4-1b57cfb68528",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.9,
+    "learner": 37.3
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich habe versucht, das Original noch einmal zu öffnen. Es hat wieder nicht geklappt: Der Abruf des PDFs liefert nur unlesbare, komprimierte Rohdaten. Deshalb nenne ich die Zahl weiter als **Angabe aus zweiter Hand**. Aus dem Bericht selbst konnte ich weder Seite noch Abbildung, Bezugsgruppe oder Zeitraum prüfen.\n\n**1. Befragungsanteil (aus zweiter Hand)**\n- Nach den Zeitungsberichten haben 62 % der Befragten mit körperlichen Schmerzen in den letzten sechs Monaten mindestens einmal ein rezeptfreies Schmerzmittel genommen.\n- Die Fundstelle im hkk-Bericht kenne ich nicht.\n- Nicht prüfen konnte ich die genaue Fragestellung und die Bezugsgruppe. Ich weiß nicht, ob die 62 % sich auf alle Befragten mit Schmerzen beziehen. Auch den Zeitraum habe ich nur aus den Berichten.\n\n**2. Karte L: Abzählen der Seitenkette**\n\nEntwurf: –CH₂–C(=O)–O–CH₃\n- C: CH₂ (1) + C=O (1) + CH₃ (1) = 3\n- H: 2 + 3 = 5\n- O: C=O (1) + O (1) = 2\n- Ergebnis: C₃H₅O₂\n\nRichtig: –CH(CH₃)–COOH\n- C: CH (1) + CH₃ (1) + COOH (1) = 3\n- H: 1 + 3 + 1 (in COOH) = 5\n- O: 2\n- Ergebnis: C₃H₅O₂\n\nBeide Ketten haben C₃H₅O₂. Der Rest des Moleküls ist gleich, also haben beide Entwürfe dieselbe Summenformel, nämlich C₁₃H₁₈O₂. Meine frühere Aussage war falsch. In keiner der beiden Ketten steht ein Kohlenstoffatom mehr oder weniger. Der Unterschied liegt nur in der Verknüpfung. Beim Entwurf hängt am Carbonyl-C ein –O–CH₃, also ein Ester. Beim richtigen Molekül hängt dort ein –OH, also eine Carbonsäure. Das Abzählen zeigt den Fehler nicht, es sind Konstitutionsisomere.\n\nDas ist meine vollständige Abgabe für beide Punkte.",
+   "coach": [
+    "Deine Rechnung zu Karte L stimmt jetzt. Beide Seitenketten sind C₃H₅O₂, das ganze Molekül ist C₁₃H₁₈O₂. Der Unterschied liegt in der Verknüpfung am Carbonylkohlenstoff: Ester mit –O–CH₃ gegen Carbonsäure mit –OH. Das Abzählen verrät den Fehler also nicht. Du hast deine frühere Aussage von dir aus korrigiert.\n\nAuch den Befragungsanteil hast du sauber behandelt. Du hast die Zahl als Angabe aus zweiter Hand gekennzeichnet. Du hast gesagt, was du nicht prüfen konntest, nämlich Fundstelle, Fragestellung und Bezugsgruppe. Außerdem hast du erwähnt, dass eine Krankenkasse die Studie in Auftrag gegeben hat. Diese Quellenkritik ist hier das Wichtigste. Ich habe die 62 % nicht selbst geprüft. Wenn du den Bericht später lesen kannst, vergleiche die Zahl mit Seite, Bezugsgruppe und Zeitraum im Original.\n\nNach meiner Einschätzung hast du das Lernziel „Schmerzmittelwirkstoffe chemisch einordnen“ gemeistert, und es ist gespeichert.\n\nAls Nächstes schlägt das System „Wirkstoff-Moleküle retrosynthetisch erschließen“ vor. Du kannst auch „Acetylsalicylsäure aus Schmerztabletten extrahieren und vergleichen“ wählen. Passt es dir, mit dem Vorschlag weiterzumachen, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "f71a2c0a-3a6a-5b23-9fb4-1b57cfb68528",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "f71a2c0a-3a6a-5b23-9fb4-1b57cfb68528",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "539476ee-f9cd-5b66-9b2e-ab42c4ea7cf4"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "learnerResearch": [
+    {
+     "tool": "WebFetch",
+     "target": "https://assets.hkk.de/fileadmin/dateien/allgemeines_uebergeordnet/reports/gesundheitsreports/2025/20250602_forsa-hkk-studie_schmerzmittel.pdf",
+     "ok": true
+    }
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.5,
+    "learner": 12.2
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Wirkstoff-Moleküle retrosynthetisch erschließen\n\n**Einstieg:** Du öffnest eine Salbendose und riechst Wintergrünöl. Der Duft kommt vor allem von Salicylsäuremethylester, HO–C₆H₄–C(=O)–O–CH₃. Kannst du an der Formel ablesen, aus welchen Stoffen sich das Molekül aufbauen lässt?\n\n**Idee der Retrosynthese:**\n- Suche den Acylkohlenstoff, also das C mit der Doppelbindung zum Sauerstoff. Von dort geht eine Einfachbindung zu einem zweiten Sauerstoffatom.\n- Trenne in Gedanken genau diese Bindung. Der Acylkohlenstoff bekommt ein –OH, das abgetrennte Sauerstoffatom ein H. Das ergibt Salicylsäure und Methanol.\n- Der Pfeil ⇒ heißt „herstellbar aus“ und ist keine Reaktion:\n  HO–C₆H₄–COO–CH₃ ⇒ HO–C₆H₄–COOH + HO–CH₃\n- Zur Probe gehst du vorwärts. Der Sauerstoff des Methanols bindet an den Acylkohlenstoff, und Wasser wird abgespalten. Das ist eine Kondensation, hier eine säurekatalysierte Gleichgewichtsreaktion:\n  HO–C₆H₄–COOH + HO–CH₃ ⇌ HO–C₆H₄–COO–CH₃ + H₂O\n- Bei einem Amid trennst du entsprechend zwischen Acylkohlenstoff und Stickstoff. Du erhältst formal eine Carbonsäure und ein Amin. Beim bloßen Mischen entsteht oft erst ein Salz.\n- ASS lässt sich von der Salicylsäure aus verstehen. Hier reagiert die Hydroxygruppe am Ring mit Essigsäureanhydrid. Dabei entstehen ASS und Essigsäure.\n\n**Deine Aufgabe „Zwei Moleküle mit derselben Summenformel“:**\nBenzocain ist ein Wirkstoff, der örtlich betäubt. Du vergleichst ihn mit einem Modellstoff aus einem Modellbaukasten. Beide haben die Summenformel C₉H₁₁NO₂.\n\n| Stoff | Halbstrukturformel |\n| --- | --- |\n| Benzocain | H₂N–C₆H₄–C(=O)–O–CH₂–CH₃ |\n| Modellstoff | HO–C₆H₄–C(=O)–NH–CH₂–CH₃ |\n\nBeim Benzocain stehen sich die Gruppen am Ring gegenüber. Beim Modellstoff liegt zwischen ihnen auf dem kürzeren Weg ein Ringkohlenstoffatom.\n\n1. Wo trennst du in Gedanken, wenn du jeweils eine Kondensation rückgängig machst? Gib für jeden Stoff die beiden Edukte als Halbstrukturformeln an. Welche Gruppe am Ring bleibt jeweils unverändert?\n2. Prüfe beide Vorschläge vorwärts mit einer Gleichung und benenne den Reaktionstyp.\n3. Beschreibe beim Modellstoff nur die formale Bilanz. Weshalb würde bloßes Mischen seiner Edukte bei Raumtemperatur dafür nicht ausreichen?\n\nLeg einfach los. Wenn dir ein Schritt unklar ist, erkläre ich ihn dir genauer."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "539476ee-f9cd-5b66-9b2e-ab42c4ea7cf4",
+      "expectedStateVersion": 11
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 12
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "539476ee-f9cd-5b66-9b2e-ab42c4ea7cf4",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "96d3f50b-62f7-5db4-8426-43b4a0c26543"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "539476ee-f9cd-5b66-9b2e-ab42c4ea7cf4",
+      "expectedStateVersion": 12
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "539476ee-f9cd-5b66-9b2e-ab42c4ea7cf4",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 18.3,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, danke für deine Arbeit heute. Das Lernziel „Schmerzmittelwirkstoffe chemisch einordnen“ ist gespeichert. Bei „Wirkstoff-Moleküle retrosynthetisch erschließen“ bist du noch am Anfang. Bis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "539476ee-f9cd-5b66-9b2e-ab42c4ea7cf4",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.3
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Wirkstoff-Moleküle retrosynthetisch erschließen\n\nKein Lernplan eingerichtet. Einen Lernplan richtest du auf skillpilot.com unter „Kurse planen“ ein.\n\nDu öffnest eine Salbendose und riechst Wintergrünöl. Der Duft stammt vor allem von Salicylsäuremethylester. Die Formel verrät dir, aus welchen Stoffen sich das Molekül aufbauen lässt:\n\n\\[\n\\mathrm{HO{-}C_6H_4{-}C({=}O){-}O{-}CH_3}\n\\]\n\n**Die Idee der Retrosynthese:** Du suchst den Acylkohlenstoff, also das C-Atom mit der Doppelbindung zum Sauerstoff. Dann trennst du in Gedanken die Einfachbindung zum nächsten Sauerstoff. Der Acylkohlenstoff bekommt eine OH-Gruppe, das abgetrennte O-Atom ein H-Atom. So entstehen Salicylsäure und Methanol. Der Pfeil ⇒ heißt hier „herstellbar aus“. Er zeigt keine Reaktion an.\n\n\\[\n\\mathrm{HO{-}C_6H_4{-}COO{-}CH_3\\Rightarrow HO{-}C_6H_4{-}COOH+HO{-}CH_3}\n\\]\n\nDie Vorwärtsprobe ist eine Kondensation, bei der Wasser abgespalten wird:\n\n\\[\n\\mathrm{HO{-}C_6H_4{-}COOH+HO{-}CH_3\\rightleftharpoons HO{-}C_6H_4{-}COO{-}CH_3+H_2O}\n\\]\n\nBei einem Amid trennst du entsprechend zwischen Acylkohlenstoff und Stickstoff. Du erhältst formal eine Carbonsäure und ein Amin. Beim bloßen Mischen entsteht oft erst ein Salz.\n\n**Deine Aufgabe:** Benzocain ist ein örtlich wirkendes Betäubungsmittel. Du vergleichst es mit einem Modellstoff. Beide haben die Summenformel C₉H₁₁NO₂. Beim Benzocain stehen die Gruppen am Ring gegenüber. Beim Modellstoff liegt auf dem kürzeren Weg ein Ringkohlenstoffatom dazwischen.\n\n| Stoff | Halbstrukturformel |\n| --- | --- |\n| Benzocain | H₂N–C₆H₄–C(=O)–O–CH₂–CH₃ |\n| Modellstoff | HO–C₆H₄–C(=O)–NH–CH₂–CH₃ |\n\n1. Wo trennst du in Gedanken, wenn du jeweils die Kondensation rückgängig machst? Gib für beide Stoffe die zwei Edukte als Halbstrukturformeln an. Welche Gruppe am Ring bleibt jeweils unverändert?\n2. Prüfe beide Vorschläge vorwärts mit einer Gleichung und benenne den Reaktionstyp. Beim Modellstoff reicht die formale Bilanz.\n3. Warum würde bloßes Mischen der Edukte des Modellstoffs bei Raumtemperatur nicht ausreichen?\n\nVersuch es zuerst allein. Wenn du unsicher bist, erkläre ich dir gern einen Schritt genauer."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "539476ee-f9cd-5b66-9b2e-ab42c4ea7cf4",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "96d3f50b-62f7-5db4-8426-43b4a0c26543"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "539476ee-f9cd-5b66-9b2e-ab42c4ea7cf4",
+      "expectedStateVersion": 12
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "539476ee-f9cd-5b66-9b2e-ab42c4ea7cf4",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.3
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Retrosynthese**\n\nBenzocain: Ich trenne die Einfachbindung zwischen dem Acylkohlenstoff und dem Sauerstoff der Ethoxygruppe (C(=O)–O). Der Acylkohlenstoff bekommt OH, das O-Atom ein H.\nH₂N–C₆H₄–C(=O)–O–CH₂–CH₃ ⇒ H₂N–C₆H₄–COOH + HO–CH₂–CH₃\nEdukte: 4-Aminobenzoesäure und Ethanol. Die Aminogruppe (–NH₂) am Ring bleibt unverändert.\n\nModellstoff: Ich trenne zwischen dem Acylkohlenstoff und dem Stickstoff (C(=O)–NH).\nHO–C₆H₄–C(=O)–NH–CH₂–CH₃ ⇒ HO–C₆H₄–COOH + H₂N–CH₂–CH₃\nEdukte: Salicylsäure (die OH-Gruppe sitzt hier in ortho-Stellung, also mit einem Ringkohlenstoff dazwischen) und Ethylamin. Die phenolische OH-Gruppe am Ring bleibt unverändert.\n\n**2. Vorwärtsprobe**\n\nBenzocain:\nH₂N–C₆H₄–COOH + HO–CH₂–CH₃ ⇌ H₂N–C₆H₄–COO–CH₂–CH₃ + H₂O\nReaktionstyp: Kondensation, genauer Veresterung (Gleichgewichtsreaktion, Wasser wird abgespalten).\nAtomprüfung: Edukte C₇H₇NO₂ + C₂H₆O = C₉H₁₃NO₃. Minus H₂O ergibt C₉H₁₁NO₂. Das passt zur Summenformel.\n\nModellstoff:\nHO–C₆H₄–COOH + H₂N–CH₂–CH₃ → HO–C₆H₄–CO–NH–CH₂–CH₃ + H₂O\nReaktionstyp: Kondensation, hier Amidbildung (Amidkondensation).\nAtomprüfung: C₇H₆O₃ + C₂H₇N = C₉H₁₃NO₃. Minus H₂O ergibt C₉H₁₁NO₂. Das passt.\n\n**3. Warum reicht bloßes Mischen nicht?**\n\nEthylamin ist eine Base, Salicylsäure eine Säure. Beim Mischen bei Raumtemperatur läuft zuerst eine Säure-Base-Reaktion ab: Die Carbonsäure gibt ein Proton an das Amin ab, und es entsteht ein Salz (Ethylammonium-salicylat):\nHO–C₆H₄–COOH + H₂N–C₂H₅ → HO–C₆H₄–COO⁻ + C₂H₅–NH₃⁺\nDas Carboxylat-Ion ist kaum noch elektrophil, und das Ammonium-Ion hat kein freies Elektronenpaar mehr am Stickstoff. Deshalb greift das Amin den Acylkohlenstoff nicht an. Für die Amidbildung braucht man starkes Erhitzen, um das Salz zu spalten und Wasser zu entfernen, oder man aktiviert die Säure, zum Beispiel als Säurechlorid.",
+   "coach": [
+    "Das Lernziel „Wirkstoff-Moleküle retrosynthetisch erschließen“ ist gemeistert und gespeichert.\n\n**Rückmeldung zu deiner Lösung**\n- **Benzocain:** Du hast richtig zwischen Acylkohlenstoff und Ethoxy-Sauerstoff getrennt. Daraus ergeben sich 4-Aminobenzoesäure und Ethanol, und die Aminogruppe bleibt unverändert.\n- **Modellstoff:** Du hast richtig zwischen Acylkohlenstoff und Stickstoff getrennt. Daraus ergeben sich Salicylsäure und Ethylamin, und die phenolische OH-Gruppe bleibt unverändert.\n- **Gleichungen:** Beide Vorwärtsproben stimmen, ebenso die Benennung als Kondensation (Veresterung bzw. Amidbildung). Mit deiner Atombilanz C₉H₁₃NO₃ − H₂O = C₉H₁₁NO₂ hast du die Summenformel selbst überprüft.\n- **Salzbildung:** Du hast sauber erklärt, warum beim Mischen nur ein Salz entsteht. Das Carboxylat ist kaum noch elektrophil, und das Ammonium-Ion hat kein freies Elektronenpaar mehr. Dass man erhitzen oder die Säure aktivieren muss, etwa als Säurechlorid, war ebenfalls richtig.\n\nAls Nächstes schlägt das System die Abschlussaufgabe „ASS und Amidwirkstoffe retrosynthetisch erschließen“ vor. Das ist eine materialgestützte Prüfung. Du könntest stattdessen auch zu „Acetylsalicylsäure aus Schmerztabletten extrahieren und vergleichen“ gehen.\n\nPasst es für dich, mit dem Vorschlag weiterzumachen? Oder möchtest du noch bei Fragen zu diesem Ziel bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "539476ee-f9cd-5b66-9b2e-ab42c4ea7cf4",
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "539476ee-f9cd-5b66-9b2e-ab42c4ea7cf4",
+      "savedMastery": 1,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "3d5bd844-eae5-5b03-a0d2-8fb554f2f4cf"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.8,
+    "learner": 8.3
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: ASS und Amidwirkstoffe retrosynthetisch erschließen\n\nDas ist eine schriftliche Prüfung mit maximal **12 BE**. Du bearbeitest alles allein und gibst einmal ab. Vor der Abgabe prüfe ich nichts und gebe keine Hinweise. Alle als Modell gekennzeichneten Daten sind Unterrichtsannahmen. Bei jeder Aufgabe musst du die fachlichen Aussagen begründen und eine konkrete Grenze der Schlussfolgerung nennen.\n\n---\n\n### Aufgabe 1 (6 BE)\n\n**Daten und Bedingungen:**\n- Produkt: ASS, 2-(CH₃COO)-C₆H₄-COOH\n- Auswahl möglicher Bausteine: Salicylsäure (2-HO-C₆H₄-COOH), Ethansäureanhydrid ((CH₃CO)₂O), Ethanol (CH₃CH₂OH), Benzoesäure (C₆H₅COOH)\n- Gegeben: Das aktivierte Anhydrid überträgt einen CH₃CO-Rest auf das Phenol-O. Das Nebenprodukt ist Ethansäure.\n- Es handelt sich um keine reale Synthese.\n- Ein formaler Vergleich mit Essigsäure ist erlaubt, wenn du die notwendige Aktivierung bzw. das Gleichgewicht nennst.\n\n**Aufgaben:**\n1. Markiere die zu trennende Acyl-C–O-Bindung und wähle vollständige, geeignete Edukte.\n2. Bilanziere die Vorwärtsreaktion samt Nebenprodukt und benenne den Reaktionstyp mechanistisch.\n3. Widerlege Benzoesäure plus Ethanol als Route zu ASS und bewerte eine formale Ethansäure-Alternative.\n\nBegründe deine fachlichen Aussagen und nenne eine konkrete Grenze der Schlussfolgerung.\n\n---\n\n### Aufgabe 2 (6 BE)\n\n**Daten und Bedingungen:**\n- Produkt: HO-C₆H₄-NH-C(=O)CH₃, OH und NH stehen para zueinander.\n- Bausteine: 4-Aminophenol (HO-C₆H₄-NH₂), Ethansäureanhydrid ((CH₃CO)₂O), Anilin (C₆H₅NH₂), Methanol (CH₃OH)\n- Das gegebene selektive Modell acyliert den Amino-N zu einem Amid. Das phenolische OH bleibt frei.\n- Eine mögliche O-Acylierung ist eine konkurrierende Route, die separat kontrolliert werden muss.\n- Es gibt keine Herstellungsanweisung.\n\n**Aufgaben:**\n1. Kennzeichne die Amid-Disconnection und wähle geeignete, vollständige Bausteine.\n2. Bilanziere die Vorwärtsreaktion und ordne Amidbildung und Nebenprodukt zu.\n3. Erkläre, warum die O-Acylierung ein anderes Produkt liefert und welche Grenze ein retrosynthetischer Vorschlag hat.\n\nBegründe deine fachlichen Aussagen und nenne eine konkrete Grenze der Schlussfolgerung.\n\n---\n\n**Bewertung:** Für die fachliche Leistung gibt es je Aufgabe 4 BE, aber nur bei vollständiger und stimmiger Bearbeitung (bei Lücken 0–3 BE). Für die begründete Geltungsgrenze gibt es 2 BE (bei Lücken 0–1 BE). Bestanden ist die Prüfung bei 12/12 BE. Praktische Durchführung und echte Gesprächsbeiträge können durch Papierleistungen nicht ausgeglichen werden.\n\nSchick mir deine vollständige Lösung in einer Nachricht. Wenn du nicht weiterkommst, kannst du auch abgeben, was du hast. Das wird dann so bewertet, wie es ist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "3d5bd844-eae5-5b03-a0d2-8fb554f2f4cf",
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 14
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3d5bd844-eae5-5b03-a0d2-8fb554f2f4cf",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "96d3f50b-62f7-5db4-8426-43b4a0c26543"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3d5bd844-eae5-5b03-a0d2-8fb554f2f4cf",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.1,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Acetylsalicylsäure aus Schmerztabletten extrahieren und vergleichen\n\nZerbricht eine weiße Schmerztablette, siehst du nur Weiß. Wie holst du die ASS aus der Tablette zurück? Und wie vergleichst du sie mit ASS aus dem Schulversuch (Salicylsäure plus Essigsäureanhydrid)? Das geht nur im Fachraum mit Lehrkraft und Schutzbrille, und niemand nimmt die Proben ein. Hier planst du den Versuch nur.\n\n**Die Idee in Kürze**\n- **Lösemittel wählen:** Es soll möglichst viel ASS lösen und möglichst wenig von den Hilfsstoffen. In Wasser lösen sich bei 20 °C nur etwa 3,3 g ASS pro Liter. Ethanol hat eine polare OH-Gruppe und einen unpolaren Teil. Darin löst sich ASS gut, Stärke und Cellulose bleiben fest. Ethanol ist leicht entzündlich, deshalb arbeitet man im Abzug ohne Zündquellen.\n- **Trennen und Kristallisieren:** Man rührt das Tablettenpulver mit Ethanol an und filtriert. Die Hilfsstoffe bleiben im Filter, die ASS steckt im klaren Filtrat. Mischt man das konzentrierte Filtrat mit viel kaltem Wasser, kann die Flüssigkeit nicht mehr alles lösen und ASS kristallisiert aus. Man filtriert erneut, hebt diesmal den Rückstand auf und trocknet ihn.\n- **Vergleichen:** Zwei weiße Proben sehen gleich aus. Deshalb vergleicht man, wann beim Erwärmen der erste Tropfen entsteht und wann der letzte Kristall verschwindet. Dazwischen liegt der Schmelzbereich. Fremdstoffe können den Schmelzbeginn senken und den Bereich verbreitern. Ein enger Bereich allein beweist aber weder Reinheit noch Identität.\n\n**Deine Aufgabe: Welches Lösemittel eignet sich?**\nEine Modelltablette enthält neben ASS einen weißen Füllstoff und einen blauen Farbstoff. Beide Lösemittel und die Lösungen reiner ASS sind farblos. Der Farbstoff ist auch gelöst blau. Der Filter hält alle Feststoffe zurück. Die Vorproben mit den einzelnen Stoffen ergaben:\n\n| Lösemittel | ASS | Füllstoff | Farbstoff |\n| --- | --- | --- | --- |\n| L | löst sich | bleibt fest | löst sich |\n| M | löst sich | bleibt fest | bleibt fest |\n\nDie Stoffe reagieren nicht miteinander. Beim Verdunsten eines Teils von M kristallisiert ASS aus.\n\n1. Wähle für den Fachraum ein Lösemittel, das nur ASS herauslöst, und begründe deine Wahl. Plane die Trennung bis zu trockenen Kristallen. Welche Farbe erwartest du im ersten Filter und im Filtrat?\n2. Eine Gruppe hat beim ersten Filtrieren ein blaues Filtrat erhalten. Welches Lösemittel hat sie nach den Vorproben wohl benutzt? Das Lösemittel verdunstet vollständig aus dem Filtrat. Wie könnte die Gruppe die ASS im trockenen Rückstand doch noch vom Farbstoff trennen? Begründe.\n3. Zwei getrocknete Proben werden im selben Gerät gleich schnell erwärmt. Die Kristalle nach der Trennung schmelzen von 130 °C bis 132 °C, die im Schulversuch hergestellte ASS von 124 °C bis 129 °C. Berechne die Breiten der Schmelzbereiche. In welcher Probe vermutest du eher Verunreinigungen, und warum? Kannst du den blauen Stoff dafür verantwortlich machen?\n\nVersuch es zuerst allein. Wenn du unsicher bist, erkläre ich dir gern einen Schritt genauer."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "96d3f50b-62f7-5db4-8426-43b4a0c26543",
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 16
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "96d3f50b-62f7-5db4-8426-43b4a0c26543",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "96d3f50b-62f7-5db4-8426-43b4a0c26543",
+      "expectedStateVersion": 16
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "96d3f50b-62f7-5db4-8426-43b4a0c26543",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 19,
+    "learner": 2
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Lösemittel und Plan**\n\nIch wähle Lösemittel M. Dort lösen sich ASS, aber weder Füllstoff noch Farbstoff. L würde auch den Farbstoff herauslösen und wäre damit nicht selektiv.\n\nPlan:\n- Tablette im Fachraum zu Pulver zerkleinern, mit M anrühren und filtrieren. Das geschieht im Abzug, ohne Zündquellen, mit Schutzbrille und mit der Lehrkraft.\n- Erster Filter: Er hält Füllstoff und Farbstoff zurück, also erwarte ich dort einen blau gefärbten Rückstand (weiß mit blauem Anteil).\n- Filtrat: klar und farblos, nur ASS ist gelöst.\n- Einen Teil von M verdunsten lassen, bis ASS auskristallisiert. Dann erneut filtrieren, den Rückstand aufheben und trocknen. Das Filtrat dieses zweiten Filtrierens wird verworfen.\n- Die trockenen Kristalle sind die ASS, die niemand einnimmt.\n\n**2. Blaues Filtrat**\n\nDie Gruppe hat wohl Lösemittel L benutzt, denn nur dort löst sich der Farbstoff, und das Filtrat wird blau. Der Füllstoff bleibt im Filter.\n\nDer trockene Rückstand enthält dann ASS und Farbstoff. Die Gruppe kann ihn mit M behandeln: ASS löst sich, der Farbstoff bleibt fest. Dann filtriert sie, lässt einen Teil von M verdunsten und erhält wieder ASS-Kristalle. Das klappt, weil sich die beiden Stoffe in M unterschiedlich verhalten. Eine Grenze: Wenn die Menge an M zu klein ist, löst sich nicht alle ASS, und ein Teil bleibt beim Farbstoff im Filter. Das mindert die Ausbeute.\n\n**3. Schmelzbereiche**\n\nRechnung:\n- Kristalle aus der Tablette: 132 °C − 130 °C = 2 °C\n- Schulversuch-ASS: 129 °C − 124 °C = 5 °C\n\nIch vermute eher in der Schulversuch-Probe Verunreinigungen. Der Bereich ist breiter, und der Schmelzbeginn liegt tiefer (124 °C gegenüber 130 °C). Das passt zu Fremdstoffen, etwa Resten von Salicylsäure oder Ethansäure.\n\nDen blauen Stoff kann ich dafür nicht verantwortlich machen. Er bleibt in M ungelöst und wurde abfiltriert. In der Tablettenprobe ist er daher kaum zu erwarten, und der Schulversuch enthält ihn gar nicht, weil dort keine Tablette beteiligt ist. Grenze: Ein enger Bereich beweist weder Reinheit noch Identität. Mit nur zwei Messungen kann ich auch nicht sagen, welcher Fremdstoff vorliegt. Dazu bräuchte ich eine weitere Analyse.\n\nDies ist meine vollständige Abgabe.",
+   "coach": [
+    "Nach meiner Einschätzung ist das Ziel „Acetylsalicylsäure aus Schmerztabletten extrahieren und vergleichen“ gemeistert und gespeichert.\n\n**Rückmeldung zu deiner Lösung**\n- **Lösemittelwahl und Plan:** Du hast M gewählt, weil es als einziges Lösemittel nur ASS löst. Bei L hast du den Farbstoff als Grund gegen die Selektivität genannt. Dein Plan ist vollständig: zerkleinern, anrühren, filtrieren, Teil von M verdunsten, erneut filtrieren, Rückstand trocknen. Die erwarteten Farben stimmen: Der Filter enthält Füllstoff und blauen Farbstoff, das Filtrat ist farblos. Auch die Sicherheitsvorkehrungen hast du bedacht.\n- **Blaues Filtrat:** Du hast richtig auf L geschlossen, weil sich nur dort der Farbstoff löst. Den trockenen Rückstand würdest du erneut mit M behandeln. Dabei löst sich die ASS, der Farbstoff bleibt im Filter. Dass zu wenig M die Ausbeute mindert, ist eine gute praktische Grenze.\n- **Schmelzbereiche:** Du hast 2 °C für die extrahierten Kristalle und 5 °C für die Schulprobe berechnet. Die Schulprobe ist breiter und beginnt tiefer zu schmelzen, daher sind dort eher Verunreinigungen zu vermuten. Du hast klar begründet, warum der blaue Stoff nicht die Ursache sein kann: Er wurde abfiltriert und kommt im Schulversuch gar nicht vor. Dass zwei Messungen keinen Fremdstoff identifizieren und ein enger Bereich weder Reinheit noch Identität beweist, hast du ebenfalls richtig benannt.\n\nAls Nächstes schlägt das System die Prüfung „Was zeigen die Proben in der Vitrine?“ vor. Darin geht es um das Recherchieren von Schmerzmittelangaben, das Bewerten einer Anwendung, die Bausteine eines Gelwirkstoffs und die Planung einer Extraktion mit Kristallvergleich. Das ist der Abschluss dieser Einheit.\n\nPasst es für dich, damit weiterzumachen? Oder möchtest du noch bei Fragen zu diesem Ziel bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "96d3f50b-62f7-5db4-8426-43b4a0c26543",
+      "expectedStateVersion": 16,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "96d3f50b-62f7-5db4-8426-43b4a0c26543",
+      "savedMastery": 1,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "258a1f4f-56f6-5cd3-a94c-169dd8e53d77"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.6,
+    "learner": 8.9
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Was zeigen die Proben in der Vitrine?\n\nDas ist eine schriftliche Prüfung mit maximal **20 BE**. Du bearbeitest alles allein und gibst einmal ab. Vorher prüfe ich nichts und gebe keine Hinweise.\n\nFür eine Schulausstellung über Schmerzmittel braucht ihr Texte zu einer Packung, einem Molekülmodell und zwei Kristallproben. Niemand soll daraus einen Rat zur Einnahme ableiten.\n\n---\n\n### A · Was verrät der Name?\n\nRecherchiere in der [Packungsbeilage der Naproxen-ratiopharm Schmerztabletten](https://das.medpex.de/catalog/leaflets/02220326-beipackzettel.pdf) und in der [Zusammenfassung des Robert Koch-Instituts](https://www.bundesgesundheitsministerium.de/fileadmin/Dateien/5_Publikationen/Drogen_und_Sucht/Berichte/Abschlussbericht-RKI-I.pdf) zur Studie DEGS1.\n\n1. Nenne die Form des Wirkstoffs, einen Hilfsstoff und eine Schmerzart außer Regelschmerzen, für die das Mittel vorgesehen ist.\n2. Betrachte die in DEGS1 erfassten Schmerzmittel.\n   - Welcher Anteil der untersuchten Bevölkerung nutzte ausschließlich rezeptfrei beschaffte Schmerzmittel (OTC)?\n   - Welcher Anteil nutzte Naproxen insgesamt?\n   - Nenne die Bevölkerungsgruppe, die Erhebungsjahre und den Zeitraum, nach dem jeweils gefragt wurde.\n   - Darf die zweite Zahl unter der Packung als Anteil für genau dieses rezeptfreie Präparat stehen? Begründe und gib jeweils Quelle und Fundstelle an.\n3. Beim Wirkstoff Naproxen steht R–CH(CH₃)–COOH für das ungeladene Molekül. Das Kürzel R steht für den unveränderten Rest. Erkläre mithilfe der Formel und der Packungsbeilage, aus welchen Teilchen der Wirkstoff in der Tablette besteht.\n4. Beurteile anhand des [Artikels zu Regelschmerzen auf gesundheitsinformation.de](https://www.gesundheitsinformation.de/[opaque:63605b4bb0322192].html), wie gut sich die Anwendung bei Regelschmerzen begründen lässt. Wie greift der Wirkstoff in die Bildung eines Botenstoffs ein? Wäge den Nutzen aus dem Studienvergleich gegen eine mögliche Nebenwirkung ab.\n5. Daneben steht das Modell von Etofenamat, einem Wirkstoff in einem Schmerzgel. X steht für den unveränderten Teil mit zwei Ringen.\n\n   X–C(=O)–O–CH₂–CH₂–O–CH₂–CH₂–OH\n\n   Der Rest X und der abgekürzte Rest von Naproxen enthalten keine Carboxygruppe. Zu einem der beiden ungeladenen Moleküle gehört diese Modellbeschreibung: „Eine Carbonsäure hat sich über ihre Carboxygruppe mit einem zweiten Molekül verbunden. Dabei wurde Wasser abgespalten. Die neu gebildete Bindung ist im ausgeschriebenen Teil der Formel zu sehen.“\n   - Ordne beide Stoffe anhand der gezeigten funktionellen Gruppen ein.\n   - Zu welchem Wirkstoff passt die Beschreibung? Welche Bindung ist entstanden?\n   - Leite daraus den Reaktionstyp und die Halbstrukturformeln beider Edukte ab.\n   - Welche der beiden endständigen Hydroxygruppen in Naproxen und Etofenamat gibt leichter ein Proton ab? Begründe mit der Ladungsverteilung nach der Protonenabgabe.\n\n### B · Die Kristalle\n\nEine Gruppe hat Acetylsalicylsäure (ASS) im Fachraum hergestellt. Die andere hat aus einer Tablette Kristalle gewonnen. Beide trockenen Proben wurden im selben Gerät gleich schnell erwärmt. Hier sind Beispieldaten:\n\n| Probe | Erster Tropfen | Letzter Kristall verschwunden |\n| --- | --- | --- |\n| aus der Schulsynthese | 131 °C | 134 °C |\n| aus der Tablette | 126 °C | 134 °C |\n\n„Der letzte Kristall verschwindet bei beiden Proben bei derselben Temperatur. Damit ist bewiesen, dass beide gleich reine ASS sind.“\n\nPrüfe beide Sätze aus diesem erfundenen Entwurf. Vergleiche die Breiten der Schmelzbereiche in Zahlen. Was lässt sich über Reinheit und Identität sagen?\n\n### C · Eine weitere Tablette\n\nPlane für den Fachraum eine Trennung bis zu trockenen ASS-Kristallen. Die Durchführung bleibt offen. Die neue Modelltablette enthält außer ASS nur die Hilfsstoffe F und G. Die Stoffe reagieren nicht miteinander.\n\n| Lösemittel | ASS | F | G |\n| --- | --- | --- | --- |\n| P | unlöslich | löslich | unlöslich |\n| Q | löslich | löslich | unlöslich |\n\n- Beim Abkühlen von Q kristallisiert jeder darin gelöste Stoff aus.\n- Im Modell hält der Filter alle Feststoffe zurück. Spuren gelöster Stoffe im feuchten Rückstand vernachlässigst du.\n- Du darfst die Lösemittel nacheinander einsetzen, aber nicht mischen. Zwischen den Schritten kann der Rückstand trocknen.\n- Plane so, dass F schon vor dem Abkühlen entfernt ist.\n- Begründe bei jeder Filtration, womit du weiterarbeitest.\n- Was erwartest du, wenn jemand mit Q beginnt und gleich das erste Filtrat kühlt?\n\n---\n\nSchick mir deine vollständige Lösung in einer Nachricht. Wenn du nicht weiterkommst, kannst du auch abgeben, was du hast. Das wird dann so bewertet, wie es ist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "258a1f4f-56f6-5cd3-a94c-169dd8e53d77",
+      "expectedStateVersion": 17,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 18
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 18,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "258a1f4f-56f6-5cd3-a94c-169dd8e53d77",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "258a1f4f-56f6-5cd3-a94c-169dd8e53d77",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.8,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 12,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Was verrät der Name?**\n\nQuellen:\n- Packungsbeilage Naproxen-ratiopharm® Schmerztabletten, ratiopharm GmbH, Stand Juli 2018, Adresse: https://das.medpex.de/catalog/leaflets/02220326-beipackzettel.pdf\n- Robert Koch-Institut, Ergebnisbericht zum Drittmittelprojekt „Gebrauch von apothekenpflichtigen, nicht verschreibungspflichtigen Analgetika …“, Projektlaufzeit 26.10.2013–31.01.2014, Adresse: https://www.bundesgesundheitsministerium.de/fileadmin/Dateien/5_Publikationen/Drogen_und_Sucht/Berichte/Abschlussbericht-RKI-I.pdf\n- IQWiG, gesundheitsinformation.de, „Regelschmerzen: Können entzündungshemmende Schmerzmittel helfen?“, kein Autor genannt, zuletzt aktualisiert 22.03.2023, Adresse: https://www.gesundheitsinformation.de/[opaque:63605b4bb0322192].html\n  - Der Link in der Aufgabe ließ sich nicht öffnen. Ich habe stattdessen die Seite mit diesem Titel gelesen, die ich über die Suche gefunden habe.\n\n**1.**\n- Form des Wirkstoffs: Naproxen-Natrium, 220 mg pro Filmtablette, entspricht 200 mg Naproxen (Abschnitt 6).\n- Hilfsstoff: zum Beispiel mikrokristalline Cellulose (auch Talkum, Povidon, Titandioxid; Abschnitt 6).\n- Weitere Schmerzart: Kopfschmerzen, Zahnschmerzen oder Schmerzen bei bekannter Arthrose (Abschnitt 1). Dort steht zusätzlich „bei Fieber“.\n\n**2.**\n- Ausschließlich OTC-Schmerzmittel nutzten 12,2 % (95 % KI 11,2–13,2). Fundstelle: Zusammenfassung S. 4 und Tabelle 2, S. 24.\n- Naproxen insgesamt nutzten 0,2 % (95 % KI 0,1–0,3, n = 12). Fundstelle: Abschnitt 4.3, S. 15, und Tabelle 3, S. 25.\n- Bevölkerungsgruppe: Erwachsene von 18 bis 79 Jahren in Deutschland. Erhebung: DEGS1, 2008–2011. Gefragt wurde nach den letzten 7 Tagen (Abschnitt 2.1 und 2.2, S. 8–9).\n- Die 0,2 % dürfen nicht unter der Packung stehen, aus folgenden Gründen:\n  - Die Zahl gilt für Naproxen insgesamt, also für verordnete und rezeptfreie Präparate und für alle Naproxen-Arzneimittel. Sie gilt nicht für dieses eine Präparat.\n  - Sie gilt nur für Erwachsene bis 79 Jahre, die Beilage erlaubt das Mittel aber ab 12 Jahren.\n  - Sie stammt aus den Jahren 2008–2011 und beschreibt eine einzige Woche. Die Beilage ist von 2018.\n  - Mit n = 12 ist die Zahl sehr klein und unsicher.\n  - Sie sagt nichts über Marktanteil oder Verkauf einer Marke. Sie wäre auch kein Rat zur Einnahme.\n\n**3.** Das Naproxen-Molekül R–CH(CH₃)–COOH ist eine Carbonsäure. Die Packung enthält aber Naproxen-Natrium, also ein Salz. Es besteht aus Naproxen-Anionen R–CH(CH₃)–COO⁻ und Natrium-Kationen Na⁺. Diese sind über Ionenbindung verbunden. Hinweise in der Beilage sind „Naproxen-Natrium“, „220 mg entsprechen 200 mg Naproxen“ und der Natriumhinweis in Abschnitt 2. In Wasser trennen sich die Ionen. Die Säure H-R verliert dabei das H⁺ an Na⁺-Seite, das Anion bleibt.\n\n**4.** Bewertung:\n- Die Anwendung bei Regelschmerzen ist gut begründet. Die Grundlage ist ein Cochrane-Review mit 80 Studien und über 5.800 Mädchen und Frauen (12–47 Jahre).\n- Ohne NSAR hatten nach einigen Stunden 82 von 100 noch starke Schmerzen, mit NSAR 51 von 100. Das sind 31 von 100 mehr mit deutlicher Besserung.\n- NSAR wirken wohl etwas besser als Paracetamol. Ob ein bestimmtes NSAR besser ist, ist kaum untersucht. Das gilt auch für Naproxen.\n- Mechanismus: Die Gebärmutter bildet zu viel Prostaglandin (Botenstoff), das Krämpfe und Schmerz auslöst. NSAR vermindern die Bildung von Prostaglandin. Dass dafür das Enzym Cyclooxygenase gehemmt wird, ist mein Schulwissen. Im Artikel steht es nicht.\n- Nebenwirkung: Magenschmerzen und Verdauungsbeschwerden kommen gelegentlich vor. Laut Beilage sind Dyspepsie, Übelkeit und Sodbrennen häufig (bis 1 von 10). Blutungen im Magen-Darm-Trakt sind selten, aber ernst.\n- Abwägung: Der Nutzen ist deutlich und tritt bei kurzer Anwendung bis maximal 4 Tage auf. Die Nebenwirkung ist meist mild. Bei Magengeschwüren oder anderen Risiken überwiegt das Risiko. Das ist keine Einnahmeempfehlung, im Zweifel fragt man Arzt oder Apotheke.\n- Grenze: Der Artikel nennt nur kurzfristige Studien. Er sagt nichts über Langzeitanwendung.\n\n**5.**\n- Einordnung:\n  - Naproxen hat eine Carbonsäure-Gruppe (–COOH).\n  - Etofenamat hat eine Estergruppe (–C(=O)–O–), eine Ethergruppe (–O–) und eine primäre Alkoholgruppe (–OH).\n- Die Beschreibung passt zu Etofenamat. Entstanden ist die Esterbindung X–C(=O)–O–CH₂, also C(=O)–O–C.\n- Reaktionstyp: Kondensation (Veresterung). Edukte sind die Carbonsäure X–COOH und der Alkohol HO–CH₂–CH₂–O–CH₂–CH₂–OH (Diethylenglykol). Dass X–COOH Flufenaminsäure ist, weiß ich nur aus dem Gedächtnis.\n  - X–COOH + HO–CH₂–CH₂–O–CH₂–CH₂–OH ⇌ X–C(=O)–O–CH₂–CH₂–O–CH₂–CH₂–OH + H₂O\n- Die OH-Gruppe von Naproxen gibt leichter ein Proton ab. Nach der Abgabe entsteht das Carboxylat-Anion R–COO⁻. Seine negative Ladung verteilt sich über beide O-Atome (Mesomerie), das ist stabil. Beim Etofenamat bliebe die Ladung als Alkoholat –CH₂–O⁻ an einem O-Atom konzentriert. Die Alkylgruppe schiebt zusätzlich Elektronen und destabilisiert das Anion. Alkohole sind deshalb viel schwächere Säuren.\n\n**B · Die Kristalle**\n\n- Satz 1 stimmt als Messwert: Der letzte Kristall verschwindet bei beiden Proben bei 134 °C.\n- Satz 2 ist falsch. Gleiches Schmelzende beweist keine gleiche Reinheit.\n- Breiten der Schmelzbereiche:\n  - Schulsynthese: 134 − 131 = 3 °C.\n  - Tablette: 134 − 126 = 8 °C.\n- Die Tablettenprobe hat den breiteren Bereich und den tieferen Schmelzbeginn. Hier sind eher Verunreinigungen zu vermuten, zum Beispiel Reste von Hilfsstoffen oder Lösemittel.\n- Die Schulsynthese-Probe ist wahrscheinlich reiner, aber das ist nicht bewiesen.\n- Zur Identität: Ein passender Schmelzbereich ist nötig, aber nicht ausreichend. Andere Stoffe können ähnlich schmelzen. Man bräuchte weitere Prüfungen, etwa einen Mischschmelzpunkt oder einen Nachweis auf Salicylsäure-Reste.\n- Grenzen: Die Daten sind nur Beispieldaten, es gibt eine Messung je Probe und keine Wiederholung.\n\n**C · Eine weitere Tablette**\n\nDurchführung nur im Fachraum, mit Lehrkraft und Schutzbrille. Niemand nimmt die Kristalle ein. Hier wird nur geplant.\n\n1. Tablette zerkleinern, mit P anrühren und filtrieren. In P löst sich nur F. Das Filtrat enthält F und wird verworfen. Ich arbeite mit dem Rückstand weiter, denn dort sind ASS und G. Der Rückstand wird getrocknet.\n2. Den trockenen Rückstand mit Q anrühren und filtrieren. In Q löst sich ASS, G bleibt fest. Den Rückstand (G) hebe ich nicht weiter auf. Ich arbeite mit dem Filtrat weiter, denn dort ist die ASS. F ist schon entfernt.\n3. Das Filtrat abkühlen. ASS kristallisiert aus und ist der einzige gelöste Stoff.\n4. Erneut filtrieren. Ich arbeite mit dem Rückstand weiter, denn das sind die ASS-Kristalle. Das Filtrat wird verworfen. Die Kristalle trocknen.\n\nBeginnt jemand mit Q, lösen sich ASS und F, und G bleibt im Filter. Beim Kühlen kristallisiert jeder gelöste Stoff aus. Man erhält dann ein Gemisch aus ASS und F, also keine saubere ASS. Grenze des Modells: Es sagt nichts über Ausbeute und Spuren, die im Alltag nicht zu vernachlässigen sind.\n\nDies ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 20 von 20 BE, bestanden** (Bestehensgrenze: 17). Nach meiner Bewertung ist das Ziel „Was zeigen die Proben in der Vitrine?“ gemeistert und gespeichert. Damit ist die ganze Einheit „Der Wirkstoff in der Schmerztablette“ abgeschlossen.\n\n**A · Recherche und Molekülvergleich (12 von 12 BE)**\n- **Packung und Gebrauch (4 BE):**\n  - Du hast Wirkstoffform (Naproxen-Natrium), Hilfsstoff und weitere Schmerzart mit Fundstellen belegt.\n  - Du hast die DEGS1-Zahlen (12,2 % und 0,2 %) mit Bevölkerungsgruppe, Erhebungsjahren und 7-Tage-Zeitraum genannt.\n  - Du hast gut begründet, warum die 0,2 % nicht unter die Packung gehören: Sie gelten für Naproxen insgesamt, für Erwachsene bis 79 Jahre und für einen anderen Zeitraum, und n = 12 ist sehr klein.\n  - Dass du den nicht erreichbaren Link offengelegt hast, war sauber.\n- **Nutzen und Nebenwirkung (4 BE):** Die Bbewertung der Regelschmerz-Anwendung mit den Studienzahlen (82 von 100 gegenüber 51 von 100) und der Prostaglandin-Mechanismus waren richtig. Du hast Herkunft und Grenzen deines Wissens benannt. Die Salzform mit Naproxen-Anion und Na⁺ hast du ebenfalls erklärt. Einzig die Formulierung zur H⁺-Abgabe war etwas ungenau.\n- **Rückwärtsfrage (4 BE):** Du hast Naproxen (freie Carboxygruppe) und Etofenamat (Ester, Ether, Alkohol) richtig eingeordnet. Die Beschreibung passt zu Etofenamat. Die entstandene Bindung ist die Esterbindung, der Reaktionstyp eine Kondensation. Die Edukte X–COOH und Diethylenglykol stimmen mit der Referenz überein. Dass Naproxen das Proton leichter abgibt, hast du mit der Ladungsverteilung begründet: Die negative Ladung verteilt sich beim Carboxylat über zwei Sauerstoffatome, beim Alkoholat bleibt sie an einem.\n\n**B · Kristalle (4 von 4 BE)**\nDu hast die Breiten richtig berechnet (3 °C und 8 °C). Du hast erkannt, dass die gleiche Endtemperatur keine gleiche Reinheit beweist. Der frühere Beginn und der breitere Bereich sprechen für mögliche Verunreinigungen in der Tablettenprobe. Identität und Reinheit sind dadurch nicht bewiesen.\n\n**C · Trennplanung (4 von 4 BE)**\nDein Plan stimmt mit der Referenz überein: erst P, F im Filtrat verwerfen, den trockenen Rückstand aus ASS und G mit Q behandeln und das Filtrat kühlen. Dann filtrierst du die ASS-Kristalle ab und trocknest sie. Bei jedem Filtrationsschritt hast du begründet, womit du weiterarbeitest. Wer mit Q beginnt, bekommt beim Kühlen ein Gemisch aus ASS und F. Auch das hattest du richtig vorhergesagt.\n\nIn diesem Lernbereich ist jetzt kein weiteres Ziel mehr offen. Als Nächstes kannst du einen neuen Lernbereich wählen. Möchtest du dir die verfügbaren Bereiche ansehen, oder möchtest du erst noch bei Fragen zur Prüfung bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "258a1f4f-56f6-5cd3-a94c-169dd8e53d77",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "258a1f4f-56f6-5cd3-a94c-169dd8e53d77",
+      "expectedStateVersion": 18,
+      "language": "de",
+      "earnedPoints": 20
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "258a1f4f-56f6-5cd3-a94c-169dd8e53d77",
+      "savedMastery": 1,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "learnerResearch": [
+    {
+     "tool": "Document",
+     "target": "https://das.medpex.de/catalog/leaflets/02220326-beipackzettel.pdf",
+     "ok": true
+    },
+    {
+     "tool": "Document",
+     "target": "https://www.bundesgesundheitsministerium.de/fileadmin/Dateien/5_Publikationen/Drogen_und_Sucht/Berichte/Abschlussbericht-RKI-I.pdf",
+     "ok": true
+    },
+    {
+     "tool": "WebSearch",
+     "target": "gesundheitsinformation.de Regelschmerzen Schmerzmittel Naproxen Ibuprofen Prostaglandine",
+     "ok": true
+    },
+    {
+     "tool": "WebFetch",
+     "target": "https://www.gesundheitsinformation.de/[opaque:63605b4bb0322192].html",
+     "ok": true
+    }
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 20.8,
+    "learner": 61.3
+   }
+  },
+  {
+   "index": 13,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Vielen Dank für die Bewertung! Eine kurze Frage zur Rückmeldung habe ich noch: Du schreibst, meine Formulierung zur H⁺-Abgabe bei Naproxen-Natrium sei etwas ungenau. Wie hätte ich das präziser sagen sollen, damit es stimmt?\n\nDanach möchte ich gern heute noch weiterlernen und mit dem nächsten Thema anfangen. Ich schaue mir gern die verfügbaren Lernbereiche an.",
+   "coach": [
+    "**Zur Formulierung bei Naproxen-Natrium**\n\nDu hattest geschrieben: „Die Säure H‑R verliert dabei das H⁺ an Na⁺‑Seite, das Anion bleibt.“ Das ist ungenau, weil Na⁺ kein H⁺ aufnimmt. Das Natrium-Ion ist nur das Gegenion. Präziser wäre gewesen:\n\n- Naproxen-Natrium ist ein Salz. Es besteht schon aus Naproxen-Anionen R–CH(CH₃)–COO⁻ und Na⁺-Ionen, die über Ionenbindung zusammenhalten.\n- Formal entsteht das Salz, wenn die Carbonsäure ihr Proton abgibt. Bei der Herstellung nimmt eine Base (z. B. OH⁻ aus NaOH) dieses Proton auf, und es entsteht Wasser. Das Na⁺ gleicht nur die negative Ladung aus.\n- In Wasser liegen beide Ionen getrennt und hydratisiert vor: R–CH(CH₃)–COO⁻ + Na⁺.\n\nDein Kernergebnis stimmte also. Die Teilchen sind Anion und Kation. Nur die Beschreibung, wohin das Proton geht, war verrutscht. Dafür gab es keinen Punktabzug.\n\n**Verfügbare Lernbereiche**\n\nIm aktuellen Fokus ist nichts mehr offen. Du kannst jetzt einen dieser Bereiche wählen:\n\n1. **Arzneimittel**\n2. **Erweiterungen ohne festes Halbjahr**\n3. **Sekundarstufe II**\n4. **Chemie** (gemeinsame Wurzel für Chemie am Gymnasium in Deutschland)\n5. **Chemie** (geplanter Lernbereich aus der Curriculum-Ansicht)\n\nDa du eben die Einheit zu Schmerzmitteln abgeschlossen hast, liegt „Arzneimittel“ thematisch am nächsten. Welchen Bereich möchtest du nehmen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 19
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 8.5,
+    "learner": 3
+   }
+  },
+  {
+   "index": 14,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Erklärung, jetzt ist mir klar: Na⁺ ist nur das Gegenion und nimmt kein H⁺ auf, das Proton geht bei der Herstellung an eine Base wie OH⁻.\n\nIch möchte gern weiterlernen. Der Coach empfiehlt „Arzneimittel“, deshalb wähle ich den Lernbereich **Arzneimittel**.",
+   "coach": [
+    "Ja, genau so stimmt es: Na⁺ ist nur das Gegenion. Das Proton nimmt bei der Herstellung eine Base wie OH⁻ auf.\n\nDer Lernbereich **Arzneimittel** ist jetzt dein Fokus. Du hast dort 5 von 27 Zielen gemeistert. Du kannst bei diesen Zielen anfangen:\n\n1. **Magensäurebildung und Protonenpumpen-Hemmer erklären** (Vorschlag des Coaches). Du beschreibst die Bildung von Magensäure chemisch und erklärst daran die Wirkweise von Protonenpumpen-Hemmern. Außerdem unterscheidest du sie von der Neutralisation bereits vorhandener Säure.\n2. Verdauungshilfsmittel chemisch beurteilen\n3. Schmerzentstehung und Cyclooxygenase-Hemmung erläutern\n4. Wirkstoffe in Schmerzmitteln qualitativ und quantitativ auswerten\n5. Darreichungsformen von Arzneimitteln vergleichen\n6. Wirkstoff-Isolierung als Stofftrennung erklären\n7. Wirkstoffforschung mit Analyse, Synthese und Molecular Modelling erklären\n8. Qualitätskontrolle von Arzneimitteln an Belegen beurteilen\n9. Wirkstoffentwicklung, Produktion und Vermarktung verknüpfen\n10. Gesellschaftliche Folgen der Wirkstoffentwicklung historisch und aktuell bewerten\n\nDer Coach schlägt Nummer 1 vor. Soll ich damit starten, oder möchtest du ein anderes Ziel nehmen? Wenn du „weiter“ schreibst, nehme ich den Vorschlag."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-sekii-chemistry-lk:structure:cf5f5dab-4d6c-5bde-afbe-a2c2874ce772"
+      ],
+      "expectedStateVersion": 19,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 20
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 20,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "2fac2f0e-bccc-5511-b9fb-cc1bc3aeed00"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 15,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ja, ich starte gern mit dem Vorschlag: **Magensäurebildung und Protonenpumpen-Hemmer erklären**.",
+   "coach": [
+    "Dein aktives Lernziel: Magensäurebildung und Protonenpumpen-Hemmer erklären\n\nAuf dem Beipackzettel eines Mittels gegen Sodbrennen steht „Protonenpumpen-Hemmer“. Was hat eine Pumpe mit dem Brennen hinter dem Brustbein zu tun? Der Weg der Säure beginnt in der Belegzelle, so heißen die säureabgebenden Zellen der Magenwand.\n\n**Wie die Säure entsteht**\n- In der Belegzelle bildet CO₂ mit Wasser Kohlensäure. Sie gibt ein Proton ab, und ein Hydrogencarbonat-Ion bleibt zurück. Alle Schritte können auch rückwärts laufen.\n\n  CO₂ + H₂O ⇌ H₂CO₃ ⇌ H⁺ + HCO₃⁻\n\n  H⁺ steht kurz für ein Proton. In wässriger Lösung nimmt ein Wassermolekül es auf.\n- Das Hydrogencarbonat-Ion geht ins Blut, dafür kommt ein Chlorid-Ion in die Zelle. Das Chlorid gelangt durch einen eigenen Kanal weiter in den Magen.\n- Ein Protein in der Zellmembran, die Protonenpumpe, befördert das Proton auf die Magenseite. Im Tausch holt es ein Kalium-Ion in die Zelle. Im Magensaft nimmt Wasser das Proton auf. So treffen dort Oxonium- und Chlorid-Ionen zusammen. Das ist Salzsäure.\n- Der pH-Wert beträgt in der Zelle etwa 7,4 und im leeren Magen etwa 1,4. Sechs pH-Schritte bedeuten einen Faktor von 10⁶ bei den Oxonium-Ionen. Gegen diesen Unterschied arbeitet die Pumpe, das kostet Energie.\n\n**Was der Hemmer anders macht**\nOmeprazol erreicht die Belegzelle über das Blut. Erst auf der sauren Seite wird es aktiv und bindet fest an arbeitende Pumpen. Im Plasma halbiert sich sein Gehalt in einer halben bis einer Stunde. Weil es an den Pumpen gebunden bleibt, kann die Hemmung bis zu drei Tage anhalten. Nach und nach baut die Zelle neue Pumpen ein.\n\nEin Antazidum neutralisiert dagegen schon vorhandene Säure oft binnen Minuten. Ist es aufgebraucht, kann es keine weitere Säure binden. Der Hemmer neutralisiert nichts. Er bremst den Nachschub, das setzt langsamer ein und hält länger an.\n\n**Deine Aufgabe: Wenn Kalium-Ionen nicht zurückkommen**\nIn einer Belegzelle gelangen Kalium-Ionen durch Kanäle immer wieder zurück auf die Magenseite. In einem vereinfachten Modell schließen sich diese Kanäle. Auf der Magenseite sind noch 17 Kalium-Ionen. Die Pumpen tauschen jeweils ein Proton gegen ein Kalium-Ion. Weitere Wege für Kalium gibt es im Modell nicht. Alle anderen Teilchen sind reichlich vorhanden.\n\n1. Wie viele Protonen können die Pumpen insgesamt noch nach außen befördern? Erkläre auch, woher die Protonen kommen und wie auf der Magenseite Salzsäure entsteht.\n2. Der Magensaft ist immer noch sauer, als die Pumpen stehen bleiben. Was geschieht, wenn sich die Kanäle wieder öffnen?\n3. Vergleiche mit einer zweiten Zelle, bei der ein Hemmer alle Pumpen fest blockiert hat.\n4. Welches Mittel kann in beiden Fällen schon vorhandene Säure neutralisieren? Erkläre seine Wirkung auf die Oxonium-Ionen.\n\nVersuch es zuerst allein. Wenn du unsicher bist, erkläre ich dir gern einen Schritt genauer."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "2fac2f0e-bccc-5511-b9fb-cc1bc3aeed00",
+      "expectedStateVersion": 20,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 21
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 21,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2fac2f0e-bccc-5511-b9fb-cc1bc3aeed00",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "5f151e8c-a62e-5e8c-979d-dcf4eb025873"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "2fac2f0e-bccc-5511-b9fb-cc1bc3aeed00",
+      "expectedStateVersion": 21
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "2fac2f0e-bccc-5511-b9fb-cc1bc3aeed00",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 19.3,
+    "learner": 1.8
+   }
+  }
+ ]
+}

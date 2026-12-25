@@ -1,0 +1,787 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "3067b94a-0e73-5302-b417-712be0c55627",
+ "label": "making-food-and-care-products-yourself",
+ "title": "Lebensmittel und Pflegemittel selbst herstellen",
+ "taskId": "1e4b8f6d-ff0c-500e-992d-76c3980b4820",
+ "contentSha256": "sha256:8121ffde6db2838fd84517bbc9d6a2ef8ce57f82c296b707cb383ac3a03c4d9f",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c50a80e6a9f35ca29e5e25667070f50f9c06ff02",
+  "backendBuild": "c50a80e6a9f35ca29e5e25667070f50f9c06ff02",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:4ab0f4e11fc6d106cbc03c5832ca643e5914f62930cbd83e5c99bef58c7d4d11"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:e3a3c1dbcc209d067a80d5d73aab82b8440055f3573b737c3303ffe7a975e01f",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b0faec72df4d30711c9a04c3055946d354f0804883618df5faafa269c5d52c1d",
+    "scripts/config/claude-plugin-e2e.json": "sha256:b35c2bc41c76ef8b8c8cf26c8c97e66fea5d03286e0a82a679e49019e2e06284",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:c6dcaa0a2211634eef56adbf8dd06768937e910d5a0e5e148f5aac04f162dd4a"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-0e54302c",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "making-food-and-care-products-yourself"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 10,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-w3-making-food-and-care-products-yourself/autopilot/walk-autopilot-transcript-10.json",
+   "finalSha256": "sha256:8590ca6d0d9eb4ca931287b9f1a7f78becf84e2decfaf93f108ddcef22d91a44",
+   "sha256": "sha256:b03552b78de685c28d7dbf413e7d98b4b04090308e9cd80456400b002fcdbc24",
+   "bytes": 45966,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 48,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "e6dcd3a0-264d-503b-aaac-a3e86eeb7059",
+   "chosenBy": "backend",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "e6dcd3a0-264d-503b-aaac-a3e86eeb7059",
+     "completed": true,
+     "turn": 2,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "7b443158-8ca9-5b8e-8328-a8fa56f6e26f",
+     "completed": true,
+     "turn": 5,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 3,
+   "conversation": 1,
+   "stoppedAtGoalId": "7b443158-8ca9-5b8e-8328-a8fa56f6e26f",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 4,
+   "newLearningSession": true,
+   "resumedAtGoalId": "7b443158-8ca9-5b8e-8328-a8fa56f6e26f",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "1e4b8f6d-ff0c-500e-992d-76c3980b4820",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:5af5fbd357951ff9121585167b09468a6224102190254179c546a10f2360ec0a",
+    "rubricRevision": "sha256:10528c8a9655e637d6eae847d1638e6f9275a0463cc288c18ae1f14bf78a5027",
+    "fingerprint": "sha256:bb1c7bd5537f7508bb25c9ecd4bfda3b981fb13651fb36641b835cd8856e5725",
+    "passedAt": "2026-12-25T00:15:11.704407Z"
+   },
+   "earnedPoints": 20,
+   "maxPoints": 20,
+   "passingPoints": 17,
+   "presentedInTurn": 6,
+   "taskCoverage": 1,
+   "handedInTurn": 7,
+   "evaluatedInTurn": 7,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 7,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 20,
+   "savedInTurn": 7,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:5af5fbd357951ff9121585167b09468a6224102190254179c546a10f2360ec0a",
+    "rubricRevision": "sha256:10528c8a9655e637d6eae847d1638e6f9275a0463cc288c18ae1f14bf78a5027",
+    "fingerprint": "sha256:bb1c7bd5537f7508bb25c9ecd4bfda3b981fb13651fb36641b835cd8856e5725",
+    "passedAt": "2026-12-25T00:15:11.704407Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "b4777001-f4ed-5fe9-9d98-02319abdea09",
+   "toTitle": "Säure-Base-Paare vergleichen",
+   "to": {
+    "outside": true
+   },
+   "turn": 9,
+   "by": "coachFocus",
+   "chosenBy": "area by the learner in chat, goal by the backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "e6dcd3a0-264d-503b-aaac-a3e86eeb7059",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 2,
+   "goalId": "7b443158-8ca9-5b8e-8328-a8fa56f6e26f",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 5,
+   "goalId": "1e4b8f6d-ff0c-500e-992d-76c3980b4820",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 9,
+   "goalId": "b4777001-f4ed-5fe9-9d98-02319abdea09",
+   "preparedStart": false,
+   "by": "coachFocus"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T00:12:17.960Z",
+   "endedAt": "2026-12-25T00:13:02.250Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-25T00:13:03.960Z",
+   "endedAt": "2026-12-25T00:16:17.029Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "e6dcd3a0-264d-503b-aaac-a3e86eeb7059": "Lebensmitteltechniken biologisch und chemisch erklären",
+  "7b443158-8ca9-5b8e-8328-a8fa56f6e26f": "Arznei- und Körperpflegemittel herstellen und chemisch erklären",
+  "1e4b8f6d-ff0c-500e-992d-76c3980b4820": "Zwei Proben für den Tag der offenen Tür",
+  "b4777001-f4ed-5fe9-9d98-02319abdea09": "Säure-Base-Paare vergleichen",
+  "49235cbe-6658-5e7e-8bd4-398416bcebdc": "Unterenergiestufen aus Spektren und Ionisierungsenergien ableiten",
+  "1e372b97-6f1c-596c-8a8b-fc03193d784a": "Lernkarten - Chemische Grundlagen"
+ },
+ "cost": {
+  "coachUsd": 0.668,
+  "learnerUsd": 0.2749,
+  "totalUsd": 0.9429
+ },
+ "startedAt": "2026-12-25T00:12:17.960Z",
+ "finishedAt": "2026-12-25T00:16:17.029Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Lebensmitteltechniken biologisch und chemisch erklären\n\nWillkommen zurück! Hier ist die Ausgangsfrage: Zwei Schälchen Apfelsaft enthalten gleich viel Gelatine-Protein. Das erste ist am Abend ein wackelndes Gelee. Das zweite lässt sich noch gießen. Die Gelatine darin wurde bei der Herstellung mit einem Enzym behandelt, das Proteine spaltet.\n\n**Was ist mit der Gelatine im zweiten Schälchen passiert? Warum bleibt der Saft dort flüssig?**\n\nSchreib einfach, was du dazu schon weißt, auch unsicher oder nur in Stichworten. Wenn dir das Thema neu ist, erkläre ich es dir gern an einem Beispiel.\n\nFalls du an diesem Ziel schon einmal gearbeitet hast, sag mir kurz, was du davon schon gelöst hast. Dann knüpfe ich daran an und wiederhole nichts."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e6dcd3a0-264d-503b-aaac-a3e86eeb7059",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "7b443158-8ca9-5b8e-8328-a8fa56f6e26f"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "e6dcd3a0-264d-503b-aaac-a3e86eeb7059",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e6dcd3a0-264d-503b-aaac-a3e86eeb7059",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.5
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich glaube, die Gelatine besteht aus langen Proteinketten, die im Gelee ein Netz bilden und das Wasser einschließen. Das Enzym hat die Ketten wahrscheinlich in kurze Stücke gespalten, deshalb kann sich kein festes Netz mehr bilden und der Saft bleibt flüssig. Ganz sicher bin ich mir aber nicht, ob das auch die Peptidbindungen betrifft.",
+   "coach": [
+    "Das stimmt, und deine Unsicherheit ist berechtigt. Ich beantworte sie zuerst.\n\n**Zu deiner Frage:** Ja, das Enzym spaltet Peptidbindungen. Peptidbindungen verknüpfen die Aminosäuren innerhalb einer Proteinkette. Ein Stück der Kette passt in die Tasche des Enzyms. Dort wird mit Hilfe von Wasser eine Peptidbindung gespalten (Hydrolyse). Danach ist das Enzym wieder frei und spaltet die nächste Kette. Du hast also recht: Kürzere Stücke reichen kaum noch von einer Kontaktstelle zur nächsten, deshalb entsteht kein Netz.\n\n**Was noch fehlt:** Das Netz im ersten Schälchen halten Wasserstoffbrücken zwischen den Ketten zusammen, nicht Peptidbindungen. Diese Unterscheidung brauchst du gleich.\n\n**Aufgabe 1 (Transfer):** Du erwärmst das Gelee aus dem ersten Schälchen vorsichtig. Es wird flüssig, und beim Abkühlen geliert es wieder. Das Gelee aus dem zweiten Schälchen wird auch durch noch so langes Kühlen nicht fest.\n\n1. Welche Bindungen lösen sich beim Erwärmen, und welche bleiben erhalten?\n2. Warum geliert die Probe nach dem Abkühlen wieder, die enzymbehandelte aber nicht?\n3. Du willst prüfen, dass wirklich die Kettenlänge den Unterschied macht. Wie planst du den Vergleich? Nenne, was du gleich hältst und was du misst. Nenne außerdem, warum das Fließverhalten allein nicht beweist, dass Peptidbindungen gespalten wurden.\n\nAntworte in deinen eigenen Worten."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e6dcd3a0-264d-503b-aaac-a3e86eeb7059",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.1,
+    "learner": 2.7
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Aufgabe 1**\n\n**1. Beim Erwärmen:** Es lösen sich die Wasserstoffbrücken zwischen den Ketten (und die Ketten bewegen sich stärker). Das Netz fällt auseinander, das Gelee wird flüssig. Die Peptidbindungen in den Ketten bleiben erhalten, weil sie kovalent und viel stabiler sind. Dafür reicht vorsichtiges Erwärmen nicht aus.\n\n**2. Beim Abkühlen:** Die langen Ketten sind noch intakt. Wenn die Bewegung abnimmt, bilden sich die Wasserstoffbrücken zwischen den Ketten neu, es entsteht wieder ein Netz, und das Wasser wird eingeschlossen. Die enzymbehandelte Probe hat nur kurze Bruchstücke. Davon bildet jedes höchstens wenige Kontakte, sodass kein durchgehendes Netz entsteht. Auch durch Kühlen wird es nicht fest, weil die gespaltenen Peptidbindungen nicht von selbst wieder zusammenfinden.\n\n**3. Planung des Vergleichs:**\n- **Gleich halten:** Gelatinemenge (z. B. 3 g auf 100 mL Saft), Saftsorte und pH-Wert, Volumen, gleiche Gefäße, Temperatur und Dauer der Behandlung, Kühlzeit und Kühltemperatur (z. B. 12 h im Kühlschrank bei 5 °C).\n- **Variieren:** Probe A ohne Enzym (Kontrolle), Probe B mit Enzym. Als Zusatzkontrolle Probe C mit Enzym, das vorher durch Kochen denaturiert wurde.\n- **Messen:** Nach dem Kühlen die Festigkeit, zum Beispiel wie lange die Probe zum Auslaufen beim Kippen braucht, oder wie tief ein Gewicht (z. B. eine Münze) einsinkt. Das jeweils dreimal wiederholen und den Mittelwert bilden. Um die Kettenlänge direkt zu zeigen, wäre eine Analyse der Bruchstücke nötig, zum Beispiel eine Gelelektrophorese. Das geht nur im Labor.\n\n**Warum das Fließverhalten allein nichts beweist:** Dass die Probe flüssig bleibt, zeigt nur, dass kein Netz entsteht. Das könnte auch andere Gründe haben, zum Beispiel einen veränderten pH-Wert durch den Saft oder das Enzym, zu viel Wasser, oder andere Stoffe im Enzympräparat, die die Wasserstoffbrücken stören. Dass Peptidbindungen gespalten wurden, zeigt erst ein Nachweis der kürzeren Bruchstücke oder der freien Aminogruppen, zum Beispiel mit Ninhydrin.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Das Lernziel „Lebensmitteltechniken biologisch und chemisch erklären“ ist gemeistert und gespeichert.\n\nDu hast alles ohne meine Hilfe gezeigt:\n- Beim Erwärmen lösen sich die Wasserstoffbrücken zwischen den Ketten. Die kovalenten Peptidbindungen bleiben erhalten.\n- Beim Abkühlen entsteht das Netz nur dort neu, wo noch lange Ketten vorhanden sind. Gespaltene Peptidbindungen finden nicht von selbst wieder zusammen.\n- Dein Vergleich ist sauber geplant: Du hältst Menge, Temperatur und Zeit gleich, hast eine Kontrolle und eine Zusatzkontrolle mit denaturiertem Enzym, und du misst die Festigkeit.\n- Du hast erkannt, dass Fließen allein keine Spaltung beweist. Dafür braucht es einen Nachweis der Bruchstücke, etwa durch Gelelektrophorese oder Ninhydrin.\n\nAls nächstes steht das Ziel „Arznei- und Körperpflegemittel herstellen und chemisch erklären“ an. Dort geht es zum Beispiel darum, warum sich Öl und Wasser in einer Handcreme nicht trennen.\n\nMöchtest du direkt dort weitermachen, oder hast du zuerst noch Fragen zur Gelatine?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e6dcd3a0-264d-503b-aaac-a3e86eeb7059",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e6dcd3a0-264d-503b-aaac-a3e86eeb7059",
+      "savedMastery": 1,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7b443158-8ca9-5b8e-8328-a8fa56f6e26f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7b443158-8ca9-5b8e-8328-a8fa56f6e26f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.9,
+    "learner": 8
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, bis zum nächsten Mal! Dein Fortschritt ist gespeichert. Das Ziel zur Gelatine hast du gemeistert. Wenn du wieder einsteigst, geht es mit dem Ziel zu Arznei- und Körperpflegemitteln weiter."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7b443158-8ca9-5b8e-8328-a8fa56f6e26f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.6
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Arznei- und Körperpflegemittel herstellen und chemisch erklären\n\nDu lernst heute, warum sich Öl und Wasser in einer Handcreme nicht schon in der Tube trennen. Außerdem machst du dazu einen kleinen Versuch.\n\n**Zum Einstieg:** Auf der Handcreme stehen Wasser, Sonnenblumenöl und Lecithin. Was passiert deiner Meinung nach, wenn man nur Öl und Wasser schüttelt, und was ändert das Lecithin? Schreib mir gern deine erste Idee. Wenn dir etwas unklar ist, erkläre ich es dir mit einem Beispiel.\n\n**Praxisaufgabe: Eine Bademilch aus der Küche**\n\nDu stellst für einen Versuch eine Bademilch her, in der sich das Öl möglichst fein verteilen soll. Bei Sojaallergie bleibt der Versuch offen. Nimm einen ungesüßten Sojadrink nur aus Wasser und Sojabohnen. Sojaproteine haben an derselben Kette wasserfreundliche und fettfreundliche Stellen. Können sie helfen, Rapsöl fein verteilt zu halten?\n\n1. Nimm zwei gleiche, gerade Schraubgläser mit etwa 4 cm Innendurchmesser und genug Platz zum Schütteln.\n2. Fülle 40 mL Sojadrink in Glas S und 40 mL Wasser in Glas W. Notiere für beide Gläser, wie die Flüssigkeit aussieht.\n3. Gib in jedes Glas 8 mL Rapsöl und verschließe die Gläser dicht.\n4. Schüttle jedes Glas bei Raumtemperatur gleich kräftig für 20 s. Stell sie dann auf eine feste Unterlage.\n5. Betrachte jedes Glas sofort und noch einmal 12 min nach dem Schütteln von der Seite. Wo siehst du oben eine klare, zusammenhängende Ölschicht? Miss ihre Höhe mit einem Lineal. Notiere auch, wenn keine durchgehende Schicht zu sehen ist. Das Ergebnis kann je nach Sojadrink unterschiedlich ausfallen.\n6. Halte Zutaten, Mengen, Zeiten, Schritte, Schutz, Beobachtungen, Abweichungen und Entsorgung gleich im Rohprotokoll fest.\n\nWisch verschüttetes Öl sofort auf. Nichts probieren, auftragen oder aufbewahren. Sauge beide Mischungen mit Küchenpapier auf und gib es in den Restmüll.\n\n**Beispieldaten** (getrennt von deinen eigenen Beobachtungen): Schon vor der Ölzugabe ist der Sojadrink trüb. Gleich nach dem Schütteln sind beide Proben trüb. Bei der zweiten Beobachtung nach dem Schütteln misst du in W oben 6 mm klares Öl. In S siehst du nur einzelne Ölflecken.\n\n**Deine Fragen dazu:**\n- Erkläre, was das Schütteln leistet und wie die Anordnung der Proteine an den Tröpfchen den Unterschied erklären könnte.\n- Warum ist die Höhe der Ölschicht für diesen Vergleich nützlicher als die weiße Farbe?\n- Kannst du den Unterschied sicher allein den Proteinen zuschreiben?\n\nDu kannst den Versuch selbst durchführen und dein Rohprotokoll mit deinen Beobachtungen schicken. Du kannst auch mit den Beispieldaten arbeiten. Wie möchtest du starten?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7b443158-8ca9-5b8e-8328-a8fa56f6e26f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "7b443158-8ca9-5b8e-8328-a8fa56f6e26f",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7b443158-8ca9-5b8e-8328-a8fa56f6e26f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.5
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich habe den Versuch zu Hause gemacht, hier mein Rohprotokoll.\n\n**Erste Idee zum Einstieg:** Beim Schütteln von Öl und Wasser entstehen nur kurz kleine Tröpfchen, danach fließen sie wieder zusammen. Lecithin sitzt vermutlich an den Tröpfchen und verhindert das.\n\n**Rohprotokoll**\n- **Material:** 2 gleiche Schraubgläser (Innendurchmesser ca. 4 cm), ungesüßter Sojadrink (nur Wasser und Sojabohnen), Leitungswasser, Rapsöl, Messbecher mit mL-Skala, Lineal, Stoppuhr am Handy, Küchenpapier.\n- **Schutz:** Eine Erwachsene war dabei. Ich habe nichts probiert und Öl sofort aufgewischt.\n- **Vorher:** Der Sojadrink (40 mL in Glas S) war trüb und gelblich-weiß. Das Wasser (40 mL in Glas W) war klar.\n- **Durchführung:** Ich habe 8 mL Rapsöl in jedes Glas gegeben, beide dicht verschlossen und je 20 s kräftig geschüttelt. Danach habe ich sie auf den Tisch gestellt.\n- **Beobachtung sofort:** Beide Proben waren trüb. S war etwas cremiger und hatte oben eine Schaumschicht von ca. 5 mm.\n- **Beobachtung nach 12 min:**\n  - W: oben eine klare, zusammenhängende Ölschicht von 5 mm. Darunter war das Wasser noch leicht trüb.\n  - S: keine durchgehende Ölschicht, nur ein paar einzelne Ölflecken im Schaum.\n- **Abweichungen:** Der Deckel von S war am Anfang nicht ganz dicht, und beim ersten Schütteln kamen ein paar Tropfen heraus. Ich habe abgewischt und mit frischen 40 mL Sojadrink und 8 mL Öl neu angefangen. Ich habe das Schütteln nur nach Gefühl gleich lang und gleich kräftig gemacht. Beim Lineal habe ich etwa ±1 mm Ablesefehler.\n- **Entsorgung:** Ich habe beides mit Küchenpapier aufgesaugt und in den Restmüll gegeben.\n- **Plausibilitätscheck:** 8 mL = 8 cm³ und die Fläche ist π·(2 cm)² ≈ 12,6 cm². Wenn alles Öl oben wäre, wären das ca. 6,4 mm. Meine 5 mm in W passen dazu, weil noch etwas Öl als Tröpfchen im Wasser hängt.\n\n**Zu den Fragen:**\n1. **Schütteln und Proteine:** Das Schütteln steckt mechanische Energie hinein und zerteilt das Öl in viele kleine Tröpfchen. Dadurch wird die Grenzfläche zwischen Öl und Wasser viel größer. Ohne Hilfsstoff stoßen die Tröpfchen zusammen und vereinigen sich wieder, sodass oben Öl schwimmt. Die Proteine lagern sich mit ihren fettfreundlichen Stellen im Öl an und strecken die wasserfreundlichen Stellen ins Wasser. So bilden sie eine Hülle um jedes Tröpfchen. Die Hüllen stoßen sich ab oder halten die Tröpfchen auf Abstand, sodass sie nicht so leicht zusammenfließen. Deshalb sehe ich in S keine durchgehende Ölschicht.\n2. **Höhe statt Farbe:** Die weiße Farbe kommt vom Streulicht an Tröpfchen und Partikeln. S war schon vor dem Öl trüb, und W war direkt nach dem Schütteln auch trüb. Die Farbe unterscheidet die Proben also kaum. Die Höhe der klaren Ölschicht zeigt, wie viel Öl sich schon wieder zusammengelagert hat, und lässt sich in mm messen und vergleichen.\n3. **Nur wegen der Proteine?** Nicht sicher. Sojadrink enthält außer Protein auch etwas Fett, Zucker, Stärke und Salze, und er ist zähflüssiger als Wasser. Das bremst das Aufsteigen der Tröpfchen auch ohne Emulgierwirkung. Außerdem hat S geschäumt, und das Schütteln war nicht exakt gleich. Ich habe nur einen Durchlauf pro Glas. Besser wären mehrere Wiederholungen und eine Kontrolle, zum Beispiel Wasser mit Zucker oder Stärke ohne Protein, oder erhitzter Sojadrink.\n\nDas ist meine vollständige Abgabe zu dieser Aufgabe.",
+   "coach": [
+    "Das war eine sehr gute Abgabe. Nach meiner Einschätzung hast du dieses Lernziel gemeistert, und es ist gespeichert.\n\n**Was du gezeigt hast:**\n- **Herstellung und Protokoll:** Du hast beide Gläser selbst angesetzt und das Aussehen vor der Ölzugabe festgehalten. Dazu kommen die Beobachtungen sofort und nach 12 min, Schutz, Abweichungen und Entsorgung. Dass du den Ansatz mit dem undichten Deckel neu gestartet hast, war genau richtig.\n- **Plausibilitätscheck:** Mit 8 cm³ Öl auf etwa 12,6 cm² Fläche kommst du auf etwa 6,4 mm. Das passt zu deinen 5 mm in Glas W.\n- **Erklärung:** Das Schütteln vergrößert die Grenzfläche. Die Proteine ordnen sich mit ihren fettfreundlichen Stellen im Öl und den wasserfreundlichen im Wasser an. So bilden sie eine Hülle, die das Zusammenfließen der Tröpfchen erschwert.\n- **Höhe statt Farbe:** Die Farbe unterscheidet die Proben kaum, weil beide trüb sind. Die Ölschicht lässt sich messen und vergleichen.\n- **Vorsichtiger Schluss:** Du hast gesehen, dass Zähigkeit, andere Inhaltsstoffe, Schaum, die Genauigkeit beim Schütteln und der einzelne Durchlauf den Schluss auf die Proteine einschränken. Deine Kontrollvorschläge dazu waren gut.\n\nAls Nächstes steht die Prüfung „Zwei Proben für den Tag der offenen Tür“ an. Sie fasst Enzyme im Brei, den Aufbau einer Creme und deine beiden Rohprotokolle zusammen. Ist es für dich okay, damit weiterzumachen, oder möchtest du vorher noch etwas zum Versuch besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "7b443158-8ca9-5b8e-8328-a8fa56f6e26f",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "7b443158-8ca9-5b8e-8328-a8fa56f6e26f",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1e4b8f6d-ff0c-500e-992d-76c3980b4820",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1e4b8f6d-ff0c-500e-992d-76c3980b4820",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.5,
+    "learner": 23.5
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Hier ist die Prüfung „Zwei Proben für den Tag der offenen Tür“. Du arbeitest allein und gibst alles auf einmal ab. Bis zur Abgabe kann ich keinen Teil prüfen, bestätigen oder kommentieren und gebe auch keine Hinweise. Du kannst maximal 20 Punkte erreichen.\n\nWenn du nur einen Teil schaffst, kannst du ihn abgeben und er wird so bewertet, wie er ist. Du kannst die Prüfung auch ohne Punktzahl verlassen.\n\n---\n\nFür den Tag der offenen Tür bereitet der Kurs zwei Stationen vor. An der ersten soll ein Reisbrei langsam vom Löffel fließen. An der zweiten soll man herausfinden, wie eine Pflegecreme aufgebaut ist. Die Angaben zu den Versuchen sind Beispieldaten.\n\n**A · Zwei Stationen**\n\nGekochter Reisbrei enthält Stärke. Ihre langen Ketten aus Zuckerbausteinen machen den Brei dick. In gekeimtem Getreide bilden sich Enzyme, darunter Amylasen. Sie spalten Stärkeketten in kürzere Stücke. Der Kurs verwendet einen Auszug, also eine Flüssigkeit, die Stoffe aus dem Getreide aufgenommen hat. Die Amylasen darin arbeiten im lauwarmen Brei. Beim Aufkochen verlieren sie ihre Wirkung.\n\nIn zwei gleichen Schalen stehen gleich große Portionen desselben lauwarmen Breis. Beide bekommen dasselbe Volumen Auszug. Für X wird der Auszug vorher aufgekocht und wieder auf die Temperatur des frischen Auszugs abgekühlt. Für Y bleibt er frisch. Nach 15 min werden beide Breie kurz aufgekocht und auf dieselbe Temperatur abgekühlt. Aus beiden Schalen lässt man für 16 s bei gleicher Neigung Brei auslaufen. Aus X laufen 7 g, aus Y 46 g.\n\nFür die Vorführung sollen im selben Test etwa 25 g auslaufen.\n- Wie würdest du dazu bei Y den Zeitpunkt des Aufkochens ändern?\n- Begründe deinen Vorschlag mit beiden Messwerten und damit, wie die Amylasen die Stärkeketten verändern.\n- Was geschieht beim Aufkochen mit den Enzymen und den bereits gespaltenen Ketten?\n- Wie hilft der Vergleich, eine bloße Verdünnung als Erklärung zu prüfen?\n\nZeig daneben dein eigenes Rohprotokoll der Lebensmittelübung.\n- Belege die sichere Zubereitung vom Abmessen bis zum Abtropfen mit den tatsächlichen Mengen, Zeiten, Arbeitsschritten und Beobachtungen an beiden Portionen.\n- Halte auch Schutz, Abweichungen und Entsorgung fest.\n- Woran könntest du in der Schüssel unter dem Tuch erkennen, dass das Gewebe zu grob war? Begründe.\n\nAn der zweiten Station liegt eine dünne Schicht einer Pflegecreme unter dem Mikroskop. Ein vorher zugesetzter blauer Farbstoff löst sich ausschließlich im wässrigen Anteil. Man sieht viele einzelne blaue Kugeln in einer zusammenhängenden farblosen Flüssigkeit. Die Creme enthält außer dem wässrigen Anteil nur Mandelöl und einen Emulgator mit polarem Kopf und unpolaren Ketten.\n- Schließe aus dieser Beobachtung auf die Lage des Emulgators an einer Kugel.\n- Begründe die Lage beider Teile mit den Anziehungen zu ihren Nachbarn.\n- Was wäre bei einer zweiten Probe mit einem ausschließlich fettlöslichen roten Farbstoff anstelle des blauen gefärbt?\n\n**B · Die Schicht oben**\n\nIn einer anderen Pflegemilch sind Fetttröpfchen gleichmäßig verteilt. Bei gleichem Volumen wiegt das Fett weniger als die umgebende Flüssigkeit. Nach einer Nacht liegt oben eine dicke weiße Schicht. Unter dem Mikroskop sieht man in gleich großen und gleich dicken Proben von oben viel mehr Tröpfchen als in denen von unten. Die Tröpfchen sind noch etwa so groß wie am Anfang. Beim vorsichtigen Kippen verteilt sich die Schicht wieder.\n\nEin erfundener Kommentar lautet: „Oben hat sich Fett gesammelt. Also haben sich die Tröpfchen zu einer einzigen Fettschicht vereinigt. Vorher hatte der Emulgator das Fett vollständig gelöst.“\n- Prüfe jede Aussage an den Beobachtungen.\n- Warum sammelt sich Fett oben und wie kann der Emulgator trotzdem gewirkt haben?\n- Erkläre auch, warum vorsichtiges Kippen genügt.\n\n**C · Deine eigene Bademilch**\n\nLeg dein eigenes Rohprotokoll der Pflegemittelübung vor.\n- Belege die sichere Herstellung und den Vergleich mit den tatsächlichen Zutaten, Mengen, Schritten, Zeiten und Beobachtungen an beiden Gläsern vor der Ölzugabe und zu beiden Zeitpunkten nach dem Schütteln.\n- Notiere auch Schutz, Abweichungen und Entsorgung.\n- Woran würdest du bei einer Wiederholung erkennen, dass du versehentlich Schaum als freie Ölschicht gezählt hast?\n\nOhne eigene Durchführung bleiben die jeweiligen praktischen Teile offen.\n\n---\n\nSchick mir deine vollständige Abgabe, wenn du fertig bist. Zeichnungen sind nicht verlangt. Alle Teile kannst du schriftlich beantworten."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1e4b8f6d-ff0c-500e-992d-76c3980b4820",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.4,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Prüfung „Zwei Proben für den Tag der offenen Tür“: meine Abgabe**\n\n## A · Zwei Stationen\n\n**Station 1: Enzyme im Reisbrei**\n\nRechenweg: Zwischen X (7 g, Amylasen inaktiv) und Y (46 g, 15 min aktiv) liegen 39 g. Das Ziel von 25 g liegt 18 g über X. 18/39 ≈ 0,46, und 0,46 · 15 min ≈ 7 min.\n\n- **Vorschlag:** Ich würde Y nach etwa 6 bis 7 min aufkochen statt nach 15 min.\n- **Begründung mit den Messwerten:**\n  - X zeigt den Ausgangszustand ohne Enzymwirkung, 7 g laufen aus. Y zeigt die Wirkung der Amylasen nach 15 min, 46 g laufen aus. Je mehr Ketten gespalten sind, desto dünnflüssiger ist der Brei und desto mehr läuft aus.\n  - Die Amylasen spalten die langen Stärkeketten in kürzere Stücke. Kürzere Ketten verhaken sich weniger, die Viskosität sinkt.\n  - Die Spaltung verläuft vermutlich nicht linear. Am Anfang gibt es viele lange Ketten und die Spaltung ist schnell, später wird sie langsamer. Dann wäre 25 g schon etwas vor 7 min erreicht. Ich würde deshalb 5, 6 und 7 min testen und den Wert nehmen, der am nächsten an 25 g liegt.\n- **Beim Aufkochen:** Die Enzyme sind Proteine. Sie entfalten sich (Denaturierung), das aktive Zentrum verliert seine Form, und sie spalten nicht mehr. Die bereits gespaltenen Ketten bleiben kurz, sie setzen sich nicht wieder zusammen. Das Aufkochen friert also den Zustand ein. Deshalb legt der Zeitpunkt des Aufkochens fest, wie dünn der Brei wird.\n- **Verdünnung prüfen:** Beide Schalen bekommen dieselbe Menge Brei und dasselbe Volumen Auszug, der Brei wird also gleich stark verdünnt. Trotzdem fließt aus X nur 7 g und aus Y 46 g. Eine bloße Verdünnung kann den Unterschied daher nicht erklären. Er kommt von den aktiven Enzymen. Einschränkung: Ich habe nur einen Durchlauf pro Schale.\n\n**Mein Rohprotokoll der Lebensmittelübung (zu Hause)**\n\n- **Material:** Reis, Leitungswasser, Weizen (3 Tage gekeimt), Topf, zwei Schalen, Küchenwaage, Messbecher, Küchenthermometer, Sieb, dünnes Baumwolltuch, Schüssel, Stoppuhr, Küchenpapier.\n- **Schutz:** Eine Erwachsene war am Herd dabei. Ich habe Topflappen benutzt, nichts probiert und alles heiß Gewordene erst abgekühlt.\n- **Abmessen und Zubereitung:**\n  - 60 g Reis mit 300 mL Wasser 25 min gekocht, bis ein Brei entstand. Ich habe ihn auf 40 °C abkühlen lassen und zweimal 120 g in die Schalen X und Y gewogen.\n  - Auszug: 30 g gekeimten Weizen zerkleinert, mit 60 mL Wasser 20 min stehen lassen und durch das Tuch abgegossen. Ich bekam etwa 45 mL.\n  - Für X habe ich 20 mL Auszug 1 min aufgekocht und auf 40 °C abgekühlt. Für Y habe ich 20 mL frischen Auszug genommen.\n  - Je 20 mL in die Schalen gegeben und gleich lang umgerührt.\n- **Beobachtung:**\n  - Nach 5 min war Y sichtbar weicher. X war weiterhin dick und blieb am Löffel stehen.\n  - Nach 15 min habe ich beide 1 min aufgekocht und auf 40 °C abgekühlt.\n  - Zum Abtropfen habe ich je einen Brei auf das Tuch im Sieb über der Schüssel gegeben und 2 min gewartet. Aus X kamen etwa 18 g, aus Y etwa 64 g in die Schüssel.\n- **Abweichungen:** Beim ersten Versuch mit Y hatte ich das Tuch nur einlagig. Es waren feine Reiskörner in der Schüssel. Ich habe das Tuch doppelt gelegt und neu abgetropft. Die Temperatur schwankte um etwa ±2 °C. Die Zeiten habe ich mit der Handy-Stoppuhr gemessen. Ich habe nur einen Durchlauf.\n- **Entsorgung:** Die Breireste habe ich mit Küchenpapier in den Restmüll gegeben. Die Gefäße habe ich mit heißem Wasser gespült.\n\n**Gewebe zu grob:** Man sieht dann in der Schüssel unter dem Tuch feine Reiskörner, Breiklümpchen oder einen weißen Bodensatz. Ein Gewebe hält nur Teilchen zurück, die größer sind als seine Maschen. Wenn Festes durchkommt, waren die Maschen zu groß.\n\n**Station 2: Pflegecreme unter dem Mikroskop**\n\n- **Lage des Emulgators:** Der blaue Farbstoff ist nur im Wasser löslich. Die blauen Kugeln sind also Wassertröpfchen, und die zusammenhängende farblose Flüssigkeit ist das Öl (Wasser in Öl). Der Emulgator sitzt an der Oberfläche jeder Kugel. Der polare Kopf zeigt nach innen ins Wasser, die unpolaren Ketten zeigen nach außen ins Öl.\n- **Begründung:** Der polare Kopf wird vom Wasser angezogen (Wasserstoffbrücken, Dipol-Wechselwirkungen). Die unpolaren Ketten wechselwirken mit den Ölmolekülen über London-Kräfte. Zwischen Ketten und Wasser gibt es kaum günstige Anziehung. Deshalb liegt jeder Teil bei seinem Nachbarn.\n- **Roter fettlöslicher Farbstoff:** Gefärbt wäre die zusammenhängende Flüssigkeit um die Kugeln, also das Öl. Die Kugeln blieben ungefärbt.\n\n## B · Die Schicht oben\n\n- **Aussage 1 („Oben hat sich Fett gesammelt“):** Stimmt. Oben liegen viel mehr Tröpfchen als unten.\n- **Aussage 2 („zu einer einzigen Fettschicht vereinigt“):** Falsch. Man sieht weiterhin einzelne Tröpfchen in der Schicht, und sie sind noch so groß wie am Anfang. Zusammengeflossene Tröpfchen wären größer. Außerdem verteilt sich die Schicht beim Kippen wieder.\n- **Aussage 3 („Emulgator hat das Fett vollständig gelöst“):** Falsch. Fett ist nicht gelöst, sondern liegt als Tröpfchen vor, die man sieht. Der Emulgator verteilt sie nur und hält sie getrennt.\n- **Warum oben:** Fett hat bei gleichem Volumen die kleinere Masse, also die geringere Dichte. Die Tröpfchen steigen durch den Auftrieb nach oben. Dieses Aufrahmen ist etwas anderes als Zusammenfließen.\n- **Emulgator hat trotzdem gewirkt:** Seine Hülle um jedes Tröpfchen verhindert das Zusammenfließen. Die Tröpfchen liegen oben dicht beieinander, bleiben aber einzeln und gleich groß.\n- **Vorsichtiges Kippen:** Die Tröpfchen sind nur dicht gepackt und nicht verschmolzen. Eine kleine Strömung beim Kippen verteilt sie wieder. Bei verschmolzenem Fett bräuchte man viel mehr Energie, zum Beispiel kräftiges Schütteln.\n\n## C · Meine eigene Bademilch\n\n**Rohprotokoll**\n\n- **Material:** 2 gleiche Schraubgläser (Innendurchmesser ca. 4 cm), ungesüßter Sojadrink (nur Wasser und Sojabohnen), Leitungswasser, Rapsöl, Messbecher mit mL-Skala, Lineal, Stoppuhr am Handy, Küchenpapier.\n- **Schutz:** Eine Erwachsene war dabei. Ich habe nichts probiert oder aufgetragen und Öl sofort aufgewischt.\n- **Vor der Ölzugabe:** Der Sojadrink (40 mL in Glas S) war trüb und gelblich-weiß. Das Wasser (40 mL in Glas W) war klar.\n- **Durchführung:** 8 mL Rapsöl in jedes Glas, dicht verschlossen, je 20 s kräftig geschüttelt und auf den Tisch gestellt.\n- **Sofort nach dem Schütteln:** Beide Proben waren trüb. S war etwas cremiger und hatte oben eine Schaumschicht von ca. 5 mm.\n- **Nach 12 min:**\n  - W: oben eine klare, zusammenhängende Ölschicht von 5 mm. Das Wasser darunter war noch leicht trüb.\n  - S: keine durchgehende Ölschicht, nur einzelne Ölflecken im Schaum.\n- **Abweichungen:** Der Deckel von S war anfangs nicht dicht, und ein paar Tropfen kamen heraus. Ich habe abgewischt und mit frischen 40 mL Sojadrink und 8 mL Öl neu angefangen. Das Schütteln war nur nach Gefühl gleich. Der Ablesefehler am Lineal beträgt etwa ±1 mm. Ich habe nur einen Durchlauf pro Glas.\n- **Entsorgung:** Beides mit Küchenpapier aufgesaugt und in den Restmüll gegeben.\n- **Plausibilität:** 8 cm³ auf π·(2 cm)² ≈ 12,6 cm² ergeben maximal etwa 6,4 mm Öl. Meine 5 mm in W passen dazu.\n\n**Schaum statt freies Öl gezählt:** Das würde ich an Folgendem erkennen:\n\n- Schaum ist weiß und besteht aus vielen kleinen Luftblasen. Eine Ölschicht ist klar, gelblich und glatt.\n- Schaum fällt mit der Zeit zusammen oder lässt sich durch leichtes Schwenken verkleinern. Eine Ölschicht bleibt bestehen.\n- Wenn die gemessene Höhe größer wäre als die maximal mögliche von etwa 6,4 mm, müsste ich Schaum mitgemessen haben.\n\nBei der Wiederholung würde ich deshalb nur die klare Schicht ohne Blasen messen und die Messung nach dem Abklingen des Schaums wiederholen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung bestanden. Du erreichst **20 von 20 Punkten**, und das Ergebnis ist gespeichert. Dieses Lernziel ist damit nach meiner Einschätzung gemeistert.\n\n**Bewertung der einzelnen Teile**\n- **A1, Enzyme im Reisbrei (4/4):** Du hast beide Messwerte genutzt: 7 g in X zeigen den Zustand ohne Enzymwirkung, 46 g in Y die Wirkung nach 15 min. Das Aufkochen denaturiert die Amylasen und stoppt die Spaltung. Die kurzen Ketten setzen sich nicht wieder zusammen. Die gleiche Verdünnung in beiden Schalen erklärt den Unterschied nicht. Dein Zeitvorschlag war eine Schätzung, und du hast dazu geraten, 5, 6 und 7 min zu testen. Das passt zur Musterlösung, nach der sich die genaue Zeit aus den beiden Werten nicht ablesen lässt.\n- **A2, Rohprotokoll der Lebensmittelübung (4/4):** Du hast Mengen, Temperaturen, Zeiten, Schritte und Beobachtungen für beide Portionen festgehalten. Dazu kommen Schutz, Abweichungen (das einlagige Tuch) und Entsorgung. Die Reiskörner in der Schüssel sind ein guter Hinweis auf zu grobes Gewebe.\n- **A3, Pflegecreme unter dem Mikroskop (4/4):** Aus dem blauen Farbstoff hast du richtig auf Wassertröpfchen in Öl geschlossen. Die polaren Köpfe zeigen nach innen und die unpolaren Ketten nach außen. Die Anziehungen hast du richtig begründet. Beim roten Farbstoff wäre der zusammenhängende Hintergrund gefärbt und die Kugeln blieben farblos.\n- **B, Die Schicht oben (4/4):** Du hast alle drei Aussagen an den Beobachtungen geprüft. Die erste stimmt, die zweite und dritte sind falsch. Das Fett ist aufgerahmt und nicht verschmolzen. Dass vorsichtiges Kippen genügt, weil die Tröpfchen schon vorhanden sind, hast du richtig erklärt.\n- **C, eigene Bademilch (4/4):** Dein Protokoll ist vollständig und enthält den Plausibilitätscheck. Schaum und freies Öl unterscheidest du an klaren, messbaren Merkmalen.\n\nEin Hinweis zur Vorführung: Die Musterlösung rät, Y vor 15 min aufzukochen und das Ergebnis mit demselben Test zu prüfen. Deine Idee, mehrere Zeiten zu testen, ist genau dieses Vorgehen.\n\nDamit sind alle Ziele im aktuellen Lernbereich gemeistert. Möchtest du als Nächstes einen neuen Lernbereich auswählen? Ich zeige dir dann die verfügbaren Bereiche. Du kannst auch eine Pause machen oder zu dieser Prüfung noch Fragen stellen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "1e4b8f6d-ff0c-500e-992d-76c3980b4820"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "1e4b8f6d-ff0c-500e-992d-76c3980b4820",
+      "expectedStateVersion": 10,
+      "earnedPoints": 20
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "1e4b8f6d-ff0c-500e-992d-76c3980b4820",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 22.5,
+    "learner": 45.1
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Vielen Dank für die Bewertung! Eine offene Frage habe ich noch zu Teil A1: Meine Schätzung von 6 bis 7 min beruhte auf einer linearen Rechnung, obwohl ich selbst vermutet habe, dass die Spaltung anfangs schneller läuft. Wäre es also sinnvoller gewesen, gleich mit einem kürzeren Zeitpunkt wie 5 min zu starten?\n\nDanach möchte ich heute gern weiterlernen und mit dem nächsten Lernbereich anfangen.",
+   "coach": [
+    "Zu deiner Frage: Ja, mit einem kürzeren Zeitpunkt zu starten wäre klüger gewesen. Es ändert nichts an deiner Bewertung, weil du ohnehin 5, 6 und 7 min testen wolltest.\n\n- **Lineare Rechnung:** Sie setzt voraus, dass die Spaltung gleichmäßig verläuft. Das ist nur eine grobe Näherung. Deine Überlegung, dass sie anfangs schneller läuft, ist plausibel. Am Anfang gibt es viele lange Ketten, an denen die Enzyme ansetzen können. Dann wäre der Zielwert von 25 g schon früher erreicht, als die lineare Rechnung zeigt.\n- **Messwerte:** Mit nur zwei Messwerten (7 g bei 0 min, 46 g bei 15 min) lässt sich der Verlauf dazwischen nicht ablesen. Die Rechnung liefert deshalb nur einen Startwert. Die genaue Zeit findest du durch Testen.\n- **Testreihe:** Eine Reihe mit 3, 5, 7 und 9 min ist sinnvoll. Dann sieht man, ob der Verlauf eher gerade oder gebogen ist, und die Zielzeit lässt sich eingrenzen.\n\nBei den Lernbereichen gibt es aktuell vier Auswahlmöglichkeiten:\n1. Erweiterungen ohne festes Halbjahr\n2. Sekundarstufe II\n3. Chemie (gemeinsame Wurzel für Chemie am Gymnasium)\n4. Chemie (Lernbereich aus der Curriculum-Ansicht)\n\nWelchen Bereich möchtest du heute angehen? Wenn du keine Präferenz hast, ist „Sekundarstufe II“ naheliegend, weil er deinen Leistungskurs abdeckt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 8.9,
+    "learner": 3
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke, das hilft mir! Dann starte ich beim nächsten Mal mit einer Reihe wie 3, 5, 7 und 9 min, statt mich auf die lineare Rechnung zu verlassen.\n\nIch möchte gern weiterlernen und wähle „Sekundarstufe II“, weil du das als naheliegend empfiehlst.",
+   "coach": [
+    "Im Bereich „Sekundarstufe II“ sind 31 Lernkarten fällig. Die Karten öffnen sich im Kartenfenster, dort kannst du sie üben. Wenn du damit fertig bist, schreib mir kurz. Danach geht es mit dem Lernziel „Säure-Base-Paare vergleichen“ weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-sekii-chemistry-lk:structure:chemistry-sekii-lk"
+      ],
+      "expectedStateVersion": 11
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 12
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b4777001-f4ed-5fe9-9d98-02319abdea09",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 31,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "49235cbe-6658-5e7e-8bd4-398416bcebdc"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "1e372b97-6f1c-596c-8a8b-fc03193d784a",
+      "practiceScopeId": "chemistry-sekii-lk",
+      "expectedStateVersion": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 12,
+      "dueCards": 18
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 18,
+    "storedRatings": 18,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": "b4777001-f4ed-5fe9-9d98-02319abdea09",
+    "completed": true
+   },
+   "escalated": true,
+   "state": {
+    "activeGoalId": "b4777001-f4ed-5fe9-9d98-02319abdea09",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14.5,
+    "learner": 2.6
+   }
+  }
+ ]
+}

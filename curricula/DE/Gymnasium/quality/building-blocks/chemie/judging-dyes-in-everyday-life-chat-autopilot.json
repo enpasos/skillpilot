@@ -1,0 +1,932 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "4bd927e2-09c5-53cf-bde3-79b8fb32c410",
+ "label": "judging-dyes-in-everyday-life",
+ "title": "Farbstoffe im Alltag beurteilen",
+ "taskId": "e6080a48-b7d7-52f4-a419-5b204bd68a17",
+ "contentSha256": "sha256:f858cf8da57f9a16b4896f601a25264ff6e9a55b99da6d2d618c280c26899293",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "order judging-dyes-in-everyday-life: goals outside the block became active before its closing task: 522fa82a-1703-581c-a704-617a00cf6ea6",
+  "connector: turn 3: the coach mistyped the name of render_skillpilot_goal_visualization; the host refused the call, and the coach repeated it correctly in the same turn"
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c50a80e6a9f35ca29e5e25667070f50f9c06ff02",
+  "backendBuild": "c50a80e6a9f35ca29e5e25667070f50f9c06ff02",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:622c770e20b71fd5a927b7c4d0e1598bde6c8a751ce79cd554f17a227c1648c8"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:e3a3c1dbcc209d067a80d5d73aab82b8440055f3573b737c3303ffe7a975e01f",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b0faec72df4d30711c9a04c3055946d354f0804883618df5faafa269c5d52c1d",
+    "scripts/config/claude-plugin-e2e.json": "sha256:b35c2bc41c76ef8b8c8cf26c8c97e66fea5d03286e0a82a679e49019e2e06284",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:c6dcaa0a2211634eef56adbf8dd06768937e910d5a0e5e148f5aac04f162dd4a"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-3f7f67e0",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "judging-dyes-in-everyday-life"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 11,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-w3-judging-dyes-in-everyday-life/autopilot/walk-autopilot-transcript-11.json",
+   "finalSha256": "sha256:2ffd6712689f999fea3e0d0f13f3ff421638b6bc9161a9e5ea9bc41576f39596",
+   "sha256": "sha256:e188cf3a7691d27545eba3108439510eaaed860c3dd1f4262f1a8313aa651449",
+   "bytes": 62264,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 5,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog; where its task asks for research of its own, it searched and read the public web without the pages of this project, and the turn lists each look-up",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "61da9d34-cb35-5c2c-ac8e-83f48b6a4fd3",
+   "chosenBy": "backend",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "61da9d34-cb35-5c2c-ac8e-83f48b6a4fd3",
+     "completed": true,
+     "turn": 4,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": [
+    "522fa82a-1703-581c-a704-617a00cf6ea6"
+   ]
+  },
+  "pause": {
+   "observed": true,
+   "turn": 2,
+   "conversation": 1,
+   "stoppedAtGoalId": "61da9d34-cb35-5c2c-ac8e-83f48b6a4fd3",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 3,
+   "newLearningSession": true,
+   "resumedAtGoalId": "61da9d34-cb35-5c2c-ac8e-83f48b6a4fd3",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "e6080a48-b7d7-52f4-a419-5b204bd68a17",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:eddc7a073dd14ad3fe40e7229eea21b76fa5242a7e75ed617b2cbdbac9b5a29b",
+    "rubricRevision": "sha256:890ac7665d642e41abfeac01248708ef1ce9ff8804de2dfa58395ebaffe0f332",
+    "fingerprint": "sha256:49551dae4048b3fb98c0d416f797e5ffa3e64ebfee1f6d882b91895e941b574c",
+    "passedAt": "2026-12-25T00:14:12.131981Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 7,
+   "taskCoverage": 1,
+   "handedInTurn": 8,
+   "evaluatedInTurn": 8,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 8,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 8,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:eddc7a073dd14ad3fe40e7229eea21b76fa5242a7e75ed617b2cbdbac9b5a29b",
+    "rubricRevision": "sha256:890ac7665d642e41abfeac01248708ef1ce9ff8804de2dfa58395ebaffe0f332",
+    "fingerprint": "sha256:49551dae4048b3fb98c0d416f797e5ffa3e64ebfee1f6d882b91895e941b574c",
+    "passedAt": "2026-12-25T00:14:12.131981Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "d72cbb62-0b65-5b9a-aece-70c23d4e618a",
+   "toTitle": "Organische Farbmittel nach Kriterien einteilen",
+   "to": {
+    "outside": true
+   },
+   "turn": 10,
+   "by": "coachFocus",
+   "chosenBy": "area by the learner in chat, goal by the backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "61da9d34-cb35-5c2c-ac8e-83f48b6a4fd3",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 4,
+   "goalId": "522fa82a-1703-581c-a704-617a00cf6ea6",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 6,
+   "goalId": "e6080a48-b7d7-52f4-a419-5b204bd68a17",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 10,
+   "goalId": "d72cbb62-0b65-5b9a-aece-70c23d4e618a",
+   "preparedStart": false,
+   "by": "coachFocus"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T00:08:37.093Z",
+   "endedAt": "2026-12-25T00:09:13.009Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-25T00:09:15.057Z",
+   "endedAt": "2026-12-25T00:14:58.475Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "61da9d34-cb35-5c2c-ac8e-83f48b6a4fd3": "Farbstoffe im Alltag und Gesundheit bewerten",
+  "e6080a48-b7d7-52f4-a419-5b204bd68a17": "Wie rot soll der Beerendrink sein?",
+  "522fa82a-1703-581c-a704-617a00cf6ea6": "Übung: Farbstoffe im Alltag und Gesundheit bewerten",
+  "d72cbb62-0b65-5b9a-aece-70c23d4e618a": "Organische Farbmittel nach Kriterien einteilen",
+  "981242bb-a729-5701-b02d-c2f7f489e5af": "Azofarbstoff-Synthese mechanistisch darstellen"
+ },
+ "cost": {
+  "coachUsd": 0.7861,
+  "learnerUsd": 0.77,
+  "totalUsd": 1.5561
+ },
+ "startedAt": "2026-12-25T00:08:37.093Z",
+ "finishedAt": "2026-12-25T00:14:58.475Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Farbstoffe im Alltag und Gesundheit bewerten\n\nWillkommen zurück! Hier geht es um eine Frage, die du im Alltag selbst klären kannst: Wie unbedenklich ist ein Farbstoff in einem Lebensmittel? Als Beispiel nehmen wir orangefarbene Gummibärchen mit „Farbstoff E 110“.\n\n**Der Kerngedanke**\n- Eine E-Nummer nennt einen Zusatzstoff. E 110 ist laut EFSA Gelborange S. Sie sagt nichts darüber, wie verträglich er ist, und auch nichts über die Menge.\n- Die **ADI** (annehmbare tägliche Aufnahmemenge) ist die Menge, die man nach heutigem Wissen ein Leben lang täglich ohne erkennbares Risiko aufnehmen kann. Für Gelborange S sind das 4 mg je kg Körpergewicht. Für ein Kind mit 30 kg sind das 120 mg pro Tag.\n- Im erfundenen Beispiel enthält 1 kg Gummibärchen 25 mg Gelborange S. Eine Portion von 60 g enthält also 0,060 kg · 25 mg/kg = 1,5 mg. Dazu kommen 2,7 mg aus anderen Lebensmitteln, zusammen 4,2 mg. Das sind 4,2/120 = 3,5 % der ADI. Die Menge gibt wenig Anlass zur Sorge.\n- Trotzdem muss auf der Tüte stehen, dass der Stoff Aktivität und Aufmerksamkeit bei Kindern beeinträchtigen **kann**. Eine Rechnung sagt nicht, wie ein einzelnes Kind reagiert.\n- Die ADI ist keine Vergiftungsgrenze. Eine einmalige Überschreitung bedeutet noch keine Vergiftung. Sie ist auch keine empfohlene Portion.\n\n**Deine Aufgabe: „Woher kommt das Gelb?“**\n1. Lies selbst drei Zutatenlisten auf Packungen oder im Netz.\n   - Such zwei Produkte mit verschiedenen gelben oder orangefarbenen Farbstoffen. Wähle aus Kurkumin, Riboflavin, Beta-Carotin und Paprikaextrakt.\n   - Such als Drittes ein Produkt mit einem färbenden Lebensmittel.\n   - Notiere jeweils Produkt, Fundort und den genauen Eintrag. Ergänze bei den Farbstoffen Namen und E-Nummer.\n2. Such zu einem deiner Farbstoffe zwei Fachquellen. Gib jeweils Herausgeber, Titel, Datum, Adresse, Abschnitt und den genauen Befund in eigenen Worten an. Fehlt das Datum, nenne deinen Abruftag.\n   - Belege mit denselben Angaben auch die gesundheitliche Wirkung des zweiten Farbstoffs.\n   - Vergleiche die gesundheitlichen Wirkungen. Gibt dir die Verwendung in den beiden Produkten Anlass zur Sorge? Welche Angabe fehlt dir für ein genaueres Urteil?\n3. Rechne mit Kurkumin, das als Gewürz Kurkuma im Essen steckt und auch als Farbstoff E 100 zugesetzt wird. In einem erfundenen Tagesprotokoll stammen 5 mg Kurkumin aus 0,050 L gelber Soße mit E 100. Weitere 10 mg stammen aus Kurkuma in anderen Speisen.\n   - Welchen Gehalt je Liter hatte die Soße?\n   - Vergleiche die tägliche Gesamtaufnahme vor und nach einem Rezeptwechsel. Nur in der Soße ändert sich etwas: Dieselbe Menge Kurkumin stammt jetzt aus dem Gewürz.\n   - Beurteile die Behauptung, damit sei das gesundheitliche Risiko durch Kurkumin gesunken.\n\nWenn du magst, fang mit Teil 3 an. Du kannst auch zuerst sagen, was du von früher schon gelöst hast, oder mich um eine weitere Erklärung bitten."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "61da9d34-cb35-5c2c-ac8e-83f48b6a4fd3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "61da9d34-cb35-5c2c-ac8e-83f48b6a4fd3",
+      "expectedStateVersion": 8
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "61da9d34-cb35-5c2c-ac8e-83f48b6a4fd3",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.7
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich fange mit Teil 3 an. Teil 1 und 2 mache ich danach.\n\n**a) Gehalt der Soße**\nGehalt = Masse / Volumen = 5 mg / 0,050 L = 100 mg/L.\nProbe: 100 mg/L · 0,050 L = 5 mg. Das stimmt.\n\n**b) Gesamtaufnahme vorher und nachher**\n- Vorher: 5 mg (Soße mit E 100) + 10 mg (Kurkuma in anderen Speisen) = 15 mg pro Tag.\n- Nachher: Dieselben 5 mg stammen jetzt aus dem Gewürz. Es gilt also 5 mg + 10 mg = 15 mg pro Tag.\n- Die Gesamtaufnahme bleibt gleich. Nur die Herkunft der 5 mg hat sich geändert.\n\n**c) Beurteilung der Behauptung**\nDie Behauptung, das Risiko sei gesunken, ist nach den Angaben nicht begründet. Der Stoff Kurkumin und die Menge bleiben gleich, und die Menge pro Tag ist für eine Risikobewertung entscheidend. Dass auf der Packung „E 100“ steht oder „Gewürz“, ändert daran nichts. Ein Unterschied wäre nur denkbar, wenn der Körper das Kurkumin aus dem Gewürz anders aufnimmt als das zugesetzte. Das steht aber nicht in der Aufgabe, und ich könnte es nur mit einer Quelle belegen. Für ein genaueres Urteil fehlen mir außerdem das Körpergewicht der Person und die ADI für Kurkumin, damit ich die 15 mg dazu ins Verhältnis setzen kann.\n\nSoll ich als Nächstes Teil 1 und 2 angehen? Dafür würde ich die Zutatenlisten und die Quellen im Netz suchen.",
+   "coach": [
+    "Teil 3 ist richtig und gut begründet.\n\n- **a)** 100 mg/L stimmt, und deine Probe zeigt, dass du die Einheiten sauber führst.\n- **b)** Beide Male 15 mg pro Tag. Genau das ist der Punkt: Die Herkunft der 5 mg ändert sich, die Gesamtaufnahme nicht.\n- **c)** Du hast die Behauptung nicht einfach abgelehnt. Du hast gesagt, was sie nur dann stützen könnte, nämlich eine andere Aufnahme im Körper. Das müsste eine Quelle belegen. Außerdem hast du die fehlenden Angaben benannt: Körpergewicht und ADI. Das ist die Denkweise, die bei diesem Ziel zählt.\n\nGespeichert wird das Ziel erst, wenn auch Teil 1 und 2 geschafft sind. Beide gehören zum Ziel und sind noch offen.\n\nJa, geh als Nächstes Teil 1 und 2 an. Die Recherche musst du selbst machen, denn nur eigene Funde zählen als Nachweis. Ich kann dir aber helfen, wenn du nicht weiterkommst:\n\n- **Teil 1:** Such drei Zutatenlisten. Zwei Produkte brauchen verschiedene gelbe oder orangefarbene Farbstoffe (Kurkumin, Riboflavin, Beta-Carotin oder Paprikaextrakt). Das dritte braucht ein färbendes Lebensmittel. Notiere Produkt, Fundort und den genauen Eintrag, bei den Farbstoffen auch Name und E-Nummer. Achte darauf, den Zusatzstoff vom färbenden Lebensmittel zu unterscheiden.\n- **Teil 2:** Such zu einem Farbstoff zwei Fachquellen. Gib jeweils Herausgeber, Titel, Datum, Adresse, Abschnitt und den genauen Befund in eigenen Worten an. Belege dann die gesundheitliche Wirkung des zweiten Farbstoffs genauso. Vergleiche die Wirkungen, beurteile den Einsatz in deinen beiden Produkten und nenne eine Angabe, die dir noch fehlt.\n\nSchick mir deine Ergebnisse, sobald du sie hast. Du kannst auch nur Teil 1 schicken, wenn du erst dazu Rückmeldung möchtest."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "61da9d34-cb35-5c2c-ac8e-83f48b6a4fd3",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.7,
+    "learner": 8.2
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, danke für deine Arbeit heute! Teil 3 hast du schon sauber gelöst. Wenn du weitermachst, sind noch Teil 1 und 2 offen, also die eigene Recherche zu Zutatenlisten und Fachquellen. Bis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "61da9d34-cb35-5c2c-ac8e-83f48b6a4fd3",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.7
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Farbstoffe im Alltag und Gesundheit bewerten\n\nAuf der Tüte mit orangefarbenen Gummibärchen steht „Farbstoff E 110“. Wie unbedenklich ist die Farbe?\n\n**Die wichtigsten Punkte**\n- **E-Nummer:** Bei der EFSA findest du unter E 110 den Farbstoff Gelborange S. Die Nummer sagt nichts über die Herkunft oder die Verträglichkeit aus. Auch Pflanzenfarbstoffe können eine E-Nummer tragen. Ein „färbendes Lebensmittel“ wie Paprikasaft ist dagegen eine Zutat und kein Zusatzstoff mit E-Nummer.\n- **ADI:** Das ist die annehmbare tägliche Aufnahmemenge, also die Menge, die man nach heutigem Wissen ein Leben lang täglich ohne erkennbares Gesundheitsrisiko aufnehmen kann. Für Gelborange S sind es 4 mg je kg Körpergewicht. Für ein Kind mit 30 kg sind das 120 mg am Tag.\n- **Beispielrechnung (erfunden):**\n  - Ein kg Gummibärchen enthält 25 mg Gelborange S. Eine Portion von 60 g enthält 0,060 kg · 25 mg/kg = 1,5 mg.\n  - Aus anderen Lebensmitteln kommen 2,7 mg dazu. Das sind zusammen 4,2 mg, also 4,2/120 = 3,5 % der ADI.\n  - Bei dieser Aufnahme besteht wenig Anlass zur Sorge. Auf der Packung muss in der EU trotzdem der Hinweis stehen, dass der Stoff Aktivität und Aufmerksamkeit bei Kindern beeinträchtigen kann. Das Wort „kann“ ist wichtig, denn die Rechnung sagt nichts über ein bestimmtes Kind.\n- **Häufiger Fehler:** Die ADI ist keine Vergiftungsgrenze. Eine einmalige Überschreitung bedeutet keine Vergiftung. Die umgekehrte Rechnung, wie viel Süßigkeit die ADI gerade ausschöpft, ergibt keine empfohlene Portion.\n\n**Deine Aufgabe: „Woher kommt das Gelb?“**\n1. Lies selbst drei Zutatenlisten, auf Packungen oder im Netz.\n   - Zwei Produkte sollen verschiedene gelbe oder orangefarbene Farbstoffe enthalten. Wähle aus Kurkumin, Riboflavin, Beta-Carotin und Paprikaextrakt.\n   - Das dritte Produkt soll ein färbendes Lebensmittel enthalten.\n   - Notiere jeweils Produkt, Fundort und den genauen Eintrag. Ergänze bei den Farbstoffen Name und E-Nummer.\n2. Such zu einem deiner Farbstoffe zwei Fachquellen. Gib jeweils Herausgeber, Titel, Datum, Adresse, Abschnitt und den genauen Befund in eigenen Worten an. Fehlt das Datum, nenne deinen Abruftag.\n3. Belege die gesundheitliche Wirkung des zweiten Farbstoffs mit denselben Quellenangaben. Du darfst eine der beiden Quellen erneut nutzen.\n4. Vergleiche die gesundheitlichen Wirkungen. Gibt dir die Verwendung in den beiden Produkten Anlass zur Sorge? Welche Angabe fehlt dir für ein genaueres Urteil?\n5. Rechne mit Kurkumin (erfundenes Tagesprotokoll):\n   - 5 mg Kurkumin stammen aus 0,050 L gelber Soße mit E 100. Welchen Gehalt je Liter hatte die Soße?\n   - Weitere 10 mg stammen aus Kurkuma in anderen Speisen.\n   - Vergleiche die tägliche Gesamtaufnahme vor und nach einem Rezeptwechsel. Nur in der Soße ändert sich etwas: Dieselbe Menge Kurkumin stammt jetzt aus dem Gewürz.\n   - Beurteile die Behauptung, damit sei das gesundheitliche Risiko durch Kurkumin gesunken.\n\nDu kannst Schritt für Schritt antworten. Wenn du bei einem Teil unsicher bist, sag es mir, dann erkläre ich dir das konkret. Womit möchtest du anfangen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "61da9d34-cb35-5c2c-ac8e-83f48b6a4fd3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "foreign",
+     "name": "[opaque:255054f0fedbd878]",
+     "input": {
+      "goalId": "61da9d34-cb35-5c2c-ac8e-83f48b6a4fd3",
+      "expectedStateVersion": "8",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "61da9d34-cb35-5c2c-ac8e-83f48b6a4fd3",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "61da9d34-cb35-5c2c-ac8e-83f48b6a4fd3",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 18.9
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich habe nach Kurkumin und Beta-Carotin gesucht und die Seiten gelesen, die ich unten nenne. Die EFSA-Seiten zu Beta-Carotin (Wiley, 403) und die BfR-PDFs ließen sich nicht lesen. Deshalb nutze ich dafür zwei Verbraucherzentralen. Das sind Sekundärquellen. Abruftag ist der 25.12.2026.\n\n**1. Drei Zutatenlisten (alle online, keine Packung in der Hand)**\n- **Produkt A, Kurkumin:** Ashoka Fertigsauce für Korma. Fundort: codecheck.info, https://www.codecheck.info/p/lebensmittel/fertigsaucen-fix-produkte/asiatische-saucen/ashoka-fertigsauce-fuer-korma-2778219025.html. Eintrag: „Farbstoff: Kurkumin (E100)“. Kurkumapulver steht zusätzlich als eigene Zutat in der Liste. Codecheck weist selbst darauf hin, dass die Daten vom Etikett abweichen können.\n- **Produkt B, Beta-Carotin:** Edeka GUT&GÜNSTIG „Die Leichte Halbfettmargarine“ 500 g. Fundort: Open Food Facts, https://world.openfoodfacts.org/product/4311501737361/die-leichte-halbfettmargarine-edeka. Eintrag am Ende der Liste: „Aroma, Vitamin D, Farbstoff: Carotin.“ Die E-Nummer E 160a steht nicht auf dem Etikett. Die Datenbank ordnet sie dem Eintrag „Carotin“ zu.\n- **Produkt C, färbendes Lebensmittel:** Les Gourmandises de Sophie „Cocktail Sophie“ 250 g. Fundort: codecheck.info, https://www.codecheck.info/p/lebensmittel/suesswaren/bonbons-lutscher/les-gourmandises-de-sophie-cocktail-sophie-250g-glas.html. Auf der Seite stand, dass die Erdbeer-Marshmallows mit Distel- und Spirulinakonzentrat gefärbt sind. Den Wortlaut „färbende Zutaten: Distelkonzentrat, Distelextrakt, Spirulinakonzentrat“ kenne ich nur aus einer Suchergebnis-Zusammenfassung, nicht aus dem Seitentext. Die Süßigkeit enthält daneben echte Farbstoffe wie E120 und E100. Als Gegenbeispiel habe ich Zwergenwiese Bio-Senf (Open Food Facts, Produkt 4019736006428) gelesen: „Wasser, Apfelessig, Senfkörner, Steinsalz, Ingwer, Nelke, Kurkuma“. Dort ist Kurkuma eine normale Zutat ohne E-Nummer.\n\n**2. Zwei Fachquellen zu Kurkumin (E 100)**\n- **Quelle 1:**\n  - Herausgeber: Committee on Toxicity (COT), veröffentlicht auf GOV.UK.\n  - Titel: „Statement on the potential risk to human health of turmeric and curcumin supplements“ (COT/2024/07).\n  - Datum: 9.12.2024.\n  - Adresse: https://www.gov.uk/government/publications/turmeric-and-curcumin-supplements/[opaque:d05ea807386133fd]\n  - Abschnitte und Befund:\n    - Abs. 37 und 39: JECFA setzte 2004 einen ADI von 0–3 mg/kg Körpergewicht fest, gestützt auf einen Reproduktionsversuch an Ratten. Die EFSA bestätigte ihn 2010.\n    - Abs. 114: E 100 ist in EU und UK als Farbstoff zugelassen.\n    - Abs. 75–77 und 103: Die Aufnahme über Lebensmittel liegt meist im ADI. Kleine Kinder können am oberen Rand etwas darüber liegen.\n    - Abs. 118 und 120: Bei Kurkuma-Präparaten gibt es Hinweise auf Leberschäden. Deutliche Überschreitungen des ADI sind ein mögliches Gesundheitsrisiko.\n  - Ich habe nur die ersten 100.000 von rund 166.000 Zeichen der Seite gelesen.\n- **Quelle 2:**\n  - Herausgeber: EFSA FEEDAP Panel, Bampidis et al., EFSA Journal 2020;18(6):e06146.\n  - Titel: „Safety and efficacy of turmeric extract, turmeric oil, turmeric oleoresin and turmeric tincture … in feed for all animal species“.\n  - Datum: 12.6.2020.\n  - Adresse: https://pmc.ncbi.nlm.nih.gov/articles/PMC7448085\n  - Abschnitt: der Teil zu Curcumin (E 100) als Lebensmittelfarbstoff.\n  - Befund: Der ADI von 3 mg/kg Körpergewicht beruht auf einer NOAEL von 250–320 mg/kg aus einer Rattenstudie, geteilt durch den Unsicherheitsfaktor 100. Der ANS-Ausschuss (2010) konnte Bedenken zur Gentoxizität nicht ganz ausschließen. Das FEEDAP-Gremium sah bei der Verwendung im Futter keine solchen Bedenken.\n  - Die Quelle behandelt Futtermittel. Die Angaben zum Lebensmittelfarbstoff sind dort nur zusammengefasst, und ich habe nur die ersten 100.000 von rund 306.000 Zeichen gelesen.\n\n**3. Gesundheitliche Wirkung des zweiten Farbstoffs (Beta-Carotin, E 160a)**\n- **Quelle 3:**\n  - Herausgeber: Verbraucherzentrale NRW.\n  - Titel: „Betacarotin-Kapseln: Allenfalls geringfügiger Sonnenschutz“.\n  - Datum: Stand 14.12.2026.\n  - Adresse: https://www.verbraucherzentrale.nrw/wissen/lebensmittel/nahrungsergaenzungsmittel/[opaque:c8409230161675ff]\n  - Abschnitte: „Raucher und Lungenkrebs“ und „Lebensmittelfarbstoff“.\n  - Befund: Bei Rauchern stieg in Studien mit Beta-Carotin-Einnahme die Lungenkrebsrate. Laut EFSA gelten bis zu 15 mg pro Tag aus allen Quellen auch für starke Raucher als sicher. Über den Farbstoff nimmt man laut EFSA nur etwa 1–2 mg pro Tag auf.\n- **Quelle 4:**\n  - Herausgeber: Verbraucherzentrale Hamburg.\n  - Titel: „Farbstoffe in Lebensmitteln – das wird uns zu bunt!“.\n  - Datum: Stand 13.11.2024.\n  - Adresse: https://www.vzhh.de/themen/lebensmittel-ernaehrung/zusatzstoffe/farbstoffe-lebensmitteln-das-wird-uns-zu-bunt\n  - Abschnitt: „Beta-Carotin (E 160a)“.\n  - Befund: Große Mengen können bei Rauchern das Lungenkrebsrisiko erhöhen. Für die Färbung werden meist kleinere Mengen verwendet.\n  - Dort steht auch eine zulässige Tagesmenge von 5 mg/kg. In einer Suchergebnis-Zusammenfassung stand, dass dieser ADI schon 2000 widerrufen wurde. Das habe ich nicht in einer Primärquelle gelesen. Hier bin ich also unsicher.\n\n**4. Vergleich und Urteil**\n- **Kurkumin:** Es gibt einen ADI (3 mg/kg). Die Aufnahme über Lebensmittel liegt meist darunter. Das Risiko entsteht vor allem bei Präparaten mit hohen Mengen.\n- **Beta-Carotin:** Hier zählt nicht eine tägliche Obergrenze für alle, sondern eine Risikogruppe. Die Sorge gilt vor allem Rauchern und hohen Dosen aus Präparaten.\n- **Beide Produkte:** Bei Soße und Margarine in üblichen Mengen sehe ich wenig Anlass zur Sorge. Beide Stoffe sind zugelassen. Die Farbstoffmengen sind klein im Vergleich zu den genannten Werten (1–2 mg Beta-Carotin pro Tag gegen 15 mg).\n- **Was mir fehlt:**\n  - der Gehalt an Farbstoff je kg oder je Portion (mg/kg), der nicht auf der Packung steht\n  - meine Portionsgröße\n  - meine gesamte Aufnahme aus anderen Quellen, z. B. Saft, Nahrungsergänzung oder Gewürz\n  - mein Körpergewicht\n  - ob die Person raucht\n  - bei Margarine, welches „Carotin“ genau verwendet wird\n\n**5. Rechnung mit Kurkumin**\n- **Gehalt der Soße:** 5 mg / 0,050 L = 100 mg/L.\n- **Vorher:** 5 mg (Soße) + 10 mg (andere Speisen) = 15 mg pro Tag.\n- **Nachher:** Die Soße enthält dieselben 5 mg, jetzt aus dem Gewürz. Es bleiben 5 + 10 = 15 mg pro Tag, also keine Änderung.\n- **Einordnung am ADI:** Bei 60 kg sind es 3 · 60 = 180 mg, und 15/180 = 8,3 %. Bei einem Kind mit 30 kg sind es 90 mg, und 15/90 = 16,7 %. Das gilt für vorher und nachher gleich.\n- **Zur Behauptung:** „Das Risiko ist gesunken“ ist nicht belegt. Die Menge Kurkumin ist gleich geblieben, nur die rechtliche Einordnung hat gewechselt, vom Zusatzstoff mit E-Nummer zur Zutat. Ob Kurkumin aus dem Gewürz anders aufgenommen wird, weiß ich nicht. Dafür bräuchte ich Daten, die ich nicht habe.\n\nDas ist meine vollständige Abgabe.\n\nSources:\n- [COT-Statement, GOV.UK](https://www.gov.uk/government/publications/turmeric-and-curcumin-supplements/[opaque:d05ea807386133fd])\n- [EFSA FEEDAP 2020, PMC](https://pmc.ncbi.nlm.nih.gov/articles/PMC7448085)\n- [Verbraucherzentrale NRW](https://www.verbraucherzentrale.nrw/wissen/lebensmittel/nahrungsergaenzungsmittel/[opaque:c8409230161675ff])\n- [Verbraucherzentrale Hamburg](https://www.vzhh.de/themen/lebensmittel-ernaehrung/zusatzstoffe/farbstoffe-lebensmitteln-das-wird-uns-zu-bunt)\n- [Codecheck: Ashoka Korma](https://www.codecheck.info/p/lebensmittel/fertigsaucen-fix-produkte/asiatische-saucen/ashoka-fertigsauce-fuer-korma-2778219025.html)\n- [Open Food Facts: Edeka Halbfettmargarine](https://world.openfoodfacts.org/product/4311501737361/die-leichte-halbfettmargarine-edeka)\n- [Codecheck: Cocktail Sophie](https://www.codecheck.info/p/lebensmittel/suesswaren/bonbons-lutscher/les-gourmandises-de-sophie-cocktail-sophie-250g-glas.html)\n- [Open Food Facts: Zwergenwiese Senf](https://world.openfoodfacts.org/product/4019736006428)",
+   "coach": [
+    "Dieses Lernziel ist nach meiner Einschätzung gemeistert und gespeichert. Das ist Lernziel „Farbstoffe im Alltag und Gesundheit bewerten“.\n\n**Was du gezeigt hast**\n- **Einträge:** Du hast drei Einträge mit Fundort belegt. Dabei hast du Kurkumin (E 100) und Carotin (E 160a) sauber vom färbenden Lebensmittel getrennt. Der Senf mit Kurkuma als normaler Zutat war ein gutes Gegenbeispiel.\n- **Quellen:** Du hast Sekundärquellen als solche benannt und offen gesagt, was du nur teilweise gelesen oder nur aus einer Zusammenfassung kennst. Das gilt auch für den möglicherweise widerrufenen Beta-Carotin-ADI. So ist dein Urteil nachprüfbar.\n- **Urteil:** Du hast Kurkumin (ADI-Bezug, Risiko vor allem bei Präparaten) und Beta-Carotin (Risikogruppe Raucher, hohe Dosen) richtig gegenübergestellt. Außerdem hast du konkret benannt, was dir für ein genaueres Urteil fehlt.\n- **Rechnung:** 100 mg/L stimmt. Die Gesamtaufnahme bleibt bei 15 mg pro Tag, und die Behauptung „Risiko gesunken“ ist nicht belegt. Der Bezug auf den ADI (8,3 % bzw. 16,7 %) passt ebenfalls.\n\nWie es weitergehen könnte: Als Nächstes ist die Übung „Farbstoffe im Alltag und Gesundheit bewerten“ dran. Das ist eine Prüfung mit zwei Fällen und 8 Punkten, die du einmal komplett und allein abgibst. Passt es für dich, damit weiterzumachen, oder möchtest du vorher noch etwas zu diesem Lernziel besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "61da9d34-cb35-5c2c-ac8e-83f48b6a4fd3",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "61da9d34-cb35-5c2c-ac8e-83f48b6a4fd3",
+      "savedMastery": 1,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "522fa82a-1703-581c-a704-617a00cf6ea6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "learnerResearch": [
+    {
+     "tool": "WebSearch",
+     "target": "EFSA Kurkumin E 100 Neubewertung ADI Lebensmittelfarbstoff",
+     "ok": true
+    },
+    {
+     "tool": "WebSearch",
+     "target": "Beta-Carotin E 160a Lebensmittelzusatzstoff ADI Raucher Risiko Bewertung",
+     "ok": true
+    },
+    {
+     "tool": "WebSearch",
+     "target": "Open Food Facts Zutaten Kurkumin E100 Riboflavin E101 Beta-Carotin Karotte Saft färbendes Lebensmittel",
+     "ok": true
+    },
+    {
+     "tool": "WebFetch",
+     "target": "https://efsa.europa.eu/en/efsajournal/pub/2953",
+     "ok": true
+    },
+    {
+     "tool": "WebFetch",
+     "target": "https://www.bfr.bund.de/cm/343/[opaque:49c6adbb419e8e61].pdf",
+     "ok": true
+    },
+    {
+     "tool": "WebSearch",
+     "target": "Zutaten Senf Kurkumin E100 Produkt Zutatenliste online Supermarkt",
+     "ok": true
+    },
+    {
+     "tool": "WebFetch",
+     "target": "https://efsa.onlinelibrary.wiley.com/doi/10.2903/j.efsa.2012.2953",
+     "ok": true
+    },
+    {
+     "tool": "WebFetch",
+     "target": "https://www.codecheck.info/p/lebensmittel/fertigsaucen-fix-produkte/asiatische-saucen/ashoka-fertigsauce-fuer-korma-2778219025.html",
+     "ok": true
+    },
+    {
+     "tool": "WebFetch",
+     "target": "https://world.openfoodfacts.org/product/4019736006428",
+     "ok": true
+    },
+    {
+     "tool": "WebSearch",
+     "target": "Margarine Zutaten Farbstoff Beta-Carotin E160a Open Food Facts",
+     "ok": true
+    },
+    {
+     "tool": "WebFetch",
+     "target": "https://www.bfr.bund.de/cm/349/[opaque:0027ce60dfd4902f].pdf",
+     "ok": true
+    },
+    {
+     "tool": "WebFetch",
+     "target": "https://www.gov.uk/government/publications/turmeric-and-curcumin-supplements/[opaque:d05ea807386133fd]",
+     "ok": true
+    },
+    {
+     "tool": "WebFetch",
+     "target": "https://efsa.europa.eu/en/efsajournal/pub/2593",
+     "ok": true
+    },
+    {
+     "tool": "WebFetch",
+     "target": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7448085",
+     "ok": true
+    },
+    {
+     "tool": "WebFetch",
+     "target": "https://world.openfoodfacts.org/product/4311501737361/die-leichte-halbfettmargarine-edeka",
+     "ok": true
+    },
+    {
+     "tool": "WebFetch",
+     "target": "https://efsa.onlinelibrary.wiley.com/doi/10.2903/j.efsa.2012.2593",
+     "ok": true
+    },
+    {
+     "tool": "WebSearch",
+     "target": "\"färbende Lebensmittel\" Zutatenliste \"Karottenkonzentrat\" OR \"Färbendes Lebensmittel\" Spirulina Süßigkeit Produkt Zutaten",
+     "ok": true
+    },
+    {
+     "tool": "WebFetch",
+     "target": "https://www.verbraucherzentrale.nrw/wissen/lebensmittel/nahrungsergaenzungsmittel/[opaque:c8409230161675ff]",
+     "ok": true
+    },
+    {
+     "tool": "WebFetch",
+     "target": "https://www.vzhh.de/themen/lebensmittel-ernaehrung/zusatzstoffe/farbstoffe-lebensmitteln-das-wird-uns-zu-bunt",
+     "ok": true
+    },
+    {
+     "tool": "WebFetch",
+     "target": "https://www.codecheck.info/p/lebensmittel/suesswaren/bonbons-lutscher/les-gourmandises-de-sophie-cocktail-sophie-250g-glas.html",
+     "ok": true
+    }
+   ],
+   "state": {
+    "activeGoalId": "522fa82a-1703-581c-a704-617a00cf6ea6",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.2,
+    "learner": 123.1
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Abgabe Übung: Farbstoffe im Alltag und Gesundheit bewerten**\n\nAbruftag beider Seiten: 25.12.2026. Ich habe beide Seiten als Webseiten gelesen. Ein Autor und ein Seitendatum standen bei der Abfrage nicht dabei, das fehlt mir also. Auf der Seite „Food colours“ steht außerdem keine Zahl zu ADI oder Dosierung. Ich nenne deshalb keine.\n\n## Fall 1\n\n**1. Recherche**\n- **Quelle:** EFSA, „Food colours“, https://www.efsa.europa.eu/en/topics/topic/food-colours, Abruf 25.12.2026.\n- **Nutzen:**\n  - Abschnitt: Einleitungstext unter „Food colours“. Einen eigenen Abschnitt dafür gibt es nicht.\n  - Befund: Farbstoffe gleichen Farbverluste aus, verstärken natürliche Farben und färben farblose Lebensmittel. Genannte Beispiele sind Margarine, Desserts und Getränke.\n- **Sicherheitsprüfung:**\n  - Abschnitt: „EFSA's role“.\n  - Befund: Jeder in der EU zugelassene Farbstoff wird von der EFSA streng auf Sicherheit bewertet. Die Seite führt eine Tabelle je Farbstoff mit E-Nummer und Status, zum Beispiel „Re-evaluation completed“. Die Bewertung läuft also pro Stoff.\n  - Zusätzlich: Alle Farbstoffe, die vor 2009 zugelassen waren, wurden zwischen 2009 und 2016 neu bewertet. 2021 stufte die EFSA E 171 (Titandioxid) als nicht mehr sicher ein.\n- **Abgrenzung zur Werbung „jede natürliche Farbe ist gesund“:**\n  - Der Befund der Seite lautet: Die Prüfung gilt dem einzelnen Stoff. Für die Seite ist die Herkunft kein Kriterium.\n  - Die Aussage „natürlich = gesund“ ist deshalb eine Behauptung, die die Seite nicht stützt.\n  - Das EFSA-Beispiel E 171 passt dazu. Es ist ein Mineral und wurde trotzdem nicht mehr als sicher eingestuft. Das Beispiel ist meine eigene Schlussfolgerung, denn die Seite sagt das nicht ausdrücklich so.\n\n**2. Vergleich F und T (Getränk)**\n- **Stoffidentität:**\n  - F hat eine exakte Identität. Man weiß, welcher Stoff im Getränk ist.\n  - T ist ein technischer Textilfarbstoff. Für den Einsatz im Getränk kenne ich keine geprüfte Identität und keine Reinheitsangaben.\n- **Expositionsweg:**\n  - Bei beiden wäre es orale Aufnahme, und zwar täglich und regelmäßig.\n  - Für F wurde dieser Weg bewertet.\n  - Für T ist er nicht vorgesehen.\n- **Gesundheitsprüfung:**\n  - F hat ein dokumentiertes Dossier.\n  - T hat kein Lebensmitteldossier, also keine Aussage zur oralen Aufnahme.\n  - „Kein Dossier“ heißt nicht „nachweislich gefährlich“. Es heißt „unbekannt“.\n- **Bedingtes Urteil:** Wenn die Bewertung von F zur geplanten Verwendung und Menge im Getränk passt, ist F klar besser belegt. T ist für ein Getränk nicht beurteilbar und sollte nicht verwendet werden, solange keine Lebensmittelprüfung vorliegt.\n- **Fehlende Information:** Ich vermisse die Bewertung von F für genau diese Verwendung, nämlich Menge im Getränk und Aufnahme je Portion im Vergleich zum ADI. Auch die Zulassung von F fehlt mir. Zu T fehlt mir vor allem eine toxikologische Prüfung bei oraler Aufnahme.\n\n## Fall 2\n\n**1. Recherche**\n- **Herkunft:**\n  - Quelle: EFSA, „Food additives“, https://www.efsa.europa.eu/en/topics/topic/food-additives, Abruf 25.12.2026.\n  - Abschnitt: Einleitungstext unter „Food additives“.\n  - Befund: Zusatzstoffe können natürlich vorkommen, zum Beispiel Vitamin C. Sie können tierisch sein, zum Beispiel E 120 aus Cochenille. Sie können mineralisch sein, zum Beispiel E 170. Sie können auch chemisch hergestellt werden, zum Beispiel synthetisches Lycopin. Die Herkunft ist also vielfältig und sagt nichts über die Sicherheit.\n- **Stoffbezogene Prüfung:**\n  - Quelle: EFSA, „Food colours“, https://www.efsa.europa.eu/en/topics/topic/food-colours, Abruf 25.12.2026.\n  - Abschnitt: „EFSA's role“ mit der Tabelle je E-Nummer.\n  - Befund: Jeder Farbstoff wird einzeln bewertet. Dabei geht es um Daten zu Eigenschaften, Toxizität und Aufnahme. Das steht auf der Seite „Food additives“ im Abschnitt „EFSA's role“.\n- **Grenze der Übertragung auf Textilien:**\n  - Die EFSA-Bewertung gilt für Zusatzstoffe in Lebensmitteln, also für orale Aufnahme.\n  - Textil bedeutet Hautkontakt. Dort zählen andere Wege und Wirkungen, zum Beispiel Hautreizung, Allergie, Hautaufnahme, Schweiß und Reibung. Ein Lebensmitteldossier prüft das nicht.\n  - Ein „sicher als Lebensmittel“ lässt sich darum nicht einfach auf Textilien übertragen. Das gilt auch umgekehrt.\n\n**2. Vergleich N und S (Hautkontakt)**\n- **N („pflanzlich“):** Es gibt keine genaue Stoffidentität. Ohne Identität lässt sich keine Studie zuordnen. Es gibt auch keinen Beleg für Hautkontakt. „Pflanzlich“ ist nur eine Herkunftsangabe.\n- **S (synthetisch):** Die Identität ist genau. Das Dossier betrifft aber orale Aufnahme und nicht Hautkontakt. Für Haut ist es also nur ein Hinweis auf Toxizität und kein Beleg.\n- **Rangfolge:**\n  - Die Rangfolge „natürlich ist gesünder“ trägt das Material nicht. Das spricht dagegen:\n    - Die EFSA-Seite zeigt, dass Herkunft kein Maß für Sicherheit ist.\n    - Für N gibt es keinen Gesundheitsbeleg.\n    - Für S gibt es keinen Beleg für Haut.\n  - Man kann auch nicht sagen „synthetisch ist besser“. Das Ergebnis ist: keine Rangfolge möglich. Beide sind für Hautkontakt nicht belegt. S ist nur bei der Identität besser dokumentiert.\n- **Fehlende Information:**\n  - Für N brauche ich die genaue Stoffidentität, zum Beispiel den Namen, die Zusammensetzung und die Verunreinigungen, plus eine Prüfung auf Hautverträglichkeit und Allergie.\n  - Für S brauche ich Daten zur Hautverträglichkeit und Hautaufnahme, zum Beispiel einen Reizungs- und Sensibilisierungstest, also eine Prüfung für den Hautweg.\n\nDas ist meine vollständige Abgabe.\n\nSources:\n- [EFSA: Food colours](https://www.efsa.europa.eu/en/topics/topic/food-colours)\n- [EFSA: Food additives](https://www.efsa.europa.eu/en/topics/topic/food-additives)",
+   "coach": [
+    "Du hast **8 von 8 Punkten** erreicht und die Übung bestanden. Nach meiner Einschätzung ist sie gemeistert und gespeichert.\n\n**Bewertung nach Kriterien**\n- **Fall 1.1, EFSA „Food colours“ (2/2):** Du hast URL, Abschnitt und Abrufdatum angegeben, dazu einen Nutzen (Farbverlust ausgleichen) und einen Sicherheitsbefund (Bewertung je Stoff, Tabelle mit Status). Die Werbeaussage „natürlich = gesund“ hast du klar vom Befund getrennt. Dass du Autor und Datum der Seite als fehlend gekennzeichnet hast, ist genau die Quellenhygiene, die verlangt war.\n- **Fall 1.2, F und T im Getränk (2/2):** Du hast beide im selben Kontext verglichen, nämlich bei oraler Aufnahme. F hat ein Dossier, T hat keins, und „kein Dossier“ heißt „unbekannt“, nicht „giftig“. Dein Urteil war an eine Bedingung geknüpft, und du hast fehlende Angaben benannt (Verwendung, Menge, Aufnahme je Portion, toxikologische Daten).\n- **Fall 2.1, beide EFSA-Seiten (2/2):** Du hast beide Seiten mit Abschnitt und Datum belegt. Herkunft und Prüfung hast du getrennt. Du hast erklärt, warum sich Lebensmitteldaten (oral) nicht einfach auf Hautkontakt übertragen lassen.\n- **Fall 2.2, N und S (2/2):** Du hast keine Rangfolge nach „natürlich“ oder „synthetisch“ abgeleitet. N braucht Identität und Verunreinigungsprofil, S braucht Daten zum Hautkontakt. Ein Hinweis fehlte dir: Die Musterlösung betont, dass die gleiche Farbechtheit keine toxikologische Evidenz ersetzt. Das hast du nicht ausdrücklich gesagt, dein Schluss trägt es aber inhaltlich mit.\n\nInsgesamt waren Recherche, Rechnung und Urteil sauber getrennt, und du hast die Grenzen deines Materials offen benannt.\n\nAls Nächstes steht eine weitere Prüfung an: „Wie rot soll der Beerendrink sein?“ mit 12 Punkten. Sie behandelt Karmin und Allurarot AC, eine Mengenrechnung und die Abwägung von Kennzeichnung gegen gesundheitliche Folgen. Passt es für dich, damit weiterzumachen, oder möchtest du vorher noch etwas zur eben bewerteten Übung besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "522fa82a-1703-581c-a704-617a00cf6ea6",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "522fa82a-1703-581c-a704-617a00cf6ea6",
+      "expectedStateVersion": 9,
+      "language": "de",
+      "earnedPoints": 8
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "522fa82a-1703-581c-a704-617a00cf6ea6",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e6080a48-b7d7-52f4-a419-5b204bd68a17",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "learnerResearch": [
+    {
+     "tool": "WebFetch",
+     "target": "https://www.efsa.europa.eu/en/topics/topic/food-colours",
+     "ok": true
+    },
+    {
+     "tool": "WebFetch",
+     "target": "https://www.efsa.europa.eu/en/topics/topic/food-additives",
+     "ok": true
+    }
+   ],
+   "state": {
+    "activeGoalId": "e6080a48-b7d7-52f4-a419-5b204bd68a17",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 24.6,
+    "learner": 36.2
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Wie rot soll der Beerendrink sein?\n\nDas ist wieder wie eine schriftliche Prüfung. Du bearbeitest alles allein und gibst einmal komplett ab. Vorher kann ich nichts prüfen, bestätigen oder besprechen. Du kannst schreiben oder sprechen. Erreichbar sind maximal 12 Punkte.\n\n**Aufgabe**\n\nIn einer Grundschule sehen zwei Getränke fast gleich aus. Oft greifen Kinder zur falschen Flasche. Die Mensa könnte den Beerendrink, ein Erfrischungsgetränk mit Beerenaroma, rot färben lassen. Zur Wahl stehen echtes Karmin (E 120) und Allurarot AC (E 129). Die Mensa könnte stattdessen große Fruchtbilder auf die Flaschen kleben. Dann kämen die Getränke ohne zugesetzte Farbe aus. Die Geschichte und die Mengen sind erfunden.\n\n**A · Die Flaschen der Mensa**\n\nWird Karmin tatsächlich für Getränke verwendet? Such selbst im Netz ein Getränk, dessen Zutatenliste Karmin ausdrücklich nennt. Gib Herausgeber, Titel, Datum, Adresse und die genaue Stelle mit einem kurzen Auszug an. Fehlt das Datum, nenne deinen Abruftag. Welche Frage zum Farbstoff in diesem Getränk lässt der Beleg offen?\n\nFür Allurarot AC nennt die Europäische Behörde für Lebensmittelsicherheit (EFSA) eine annehmbare tägliche Aufnahmemenge (ADI) von 7 mg/kg Körpergewicht. Im Rechenbeispiel kommt ein Kind von 24 kg mit einer Flasche von 0,30 L und allen anderen Lebensmitteln zusammen auf ein Achtel dieses Tageswerts. Davon stammen 9 mg Allurarot AC aus den anderen Lebensmitteln. Welcher Gehalt in mg/L muss für den Drink angesetzt worden sein? Rechne zur Probe vom Gehalt zurück zum Anteil am Tageswert.\n\nKarmin gewinnt man aus Schildläusen. Nach dem Verzehr von Lebensmitteln mit Karmin sind allergische Reaktionen bekannt. Ein Kind an der Schule hat eine bestätigte Karminallergie. Bei Allurarot AC muss in der EU auf diesem Getränk ein Hinweis stehen, dass der Stoff Aktivität und Aufmerksamkeit bei Kindern beeinträchtigen kann. Im Schultest erkannten die Kinder die Sorte mit beiden Rottönen auch aus der Ferne. Die Fruchtbilder halfen erst direkt am Regal.\n\nWie sollte die Mensa die Sorten unterscheiden? Vergleiche die möglichen gesundheitlichen Folgen beider Farben für die Kinder. Wäge sie mit Hilfe der Rechnung gegen den Nutzen ab. Sag auch, wie die Mensa einen Nachteil deiner Wahl ausgleichen könnte.\n\n**B · Der grüne Zuckerguss**\n\nFür grünen Zuckerguss mischt eine Bäckerei im erfundenen Beispiel Tartrazin (E 102, gelb) und Brillantblau FCF (E 133, blau). Nach den Werten der EFSA beträgt die ADI für Gelb 7,5 mg/kg Körpergewicht und für Blau 6 mg/kg Körpergewicht. In einem Tagesprotokoll stehen für eine Person von 48 kg aus allen Lebensmitteln je 36 mg beider Farben.\n\nIm Entwurf für die Schülerzeitung steht: „Bei gleicher Menge kommt Blau seinem Tageswert näher. Schon an der höheren E-Nummer erkennt man, dass Blau für diese Person gefährlicher ist.“ Prüfe den ersten Satz mit beiden Anteilen in Prozent. Was sagen die Anteile und die E-Nummern über das gesundheitliche Risiko für diese Person aus? Ersetze den zweiten Satz durch eine begründete Aussage.\n\nSchick mir deine Abgabe, wenn du fertig bist. Wenn du nur einen Teil schickst, bestätige ich nur den Eingang und frage, ob noch etwas folgt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e6080a48-b7d7-52f4-a419-5b204bd68a17",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.2,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Abgabe: Wie rot soll der Beerendrink sein?**\n\nAbruftag: 25.12.2026. Ich habe die Seite als Webseite gelesen.\n\n## A · Die Flaschen der Mensa\n\n**Beleg, dass Karmin in Getränken vorkommt**\n- Herausgeber: Producto Check GmbH (Codecheck). Das steht im Copyright-Vermerk der Seite. Eine einzelne Autorin oder einen einzelnen Autor nennt die Seite nicht.\n- Titel: „bizzl cherrykuss“. Das ist eine Limonade von hassia Mineralquellen, 1 Liter.\n- Datum: Die Seite nennt kein Datum, mein Abruftag ist der 25.12.2026.\n- Adresse: https://www.codecheck.info/p/lebensmittel/getraenke/frucht-und-gemuesesaefte/bizzl-cherrykuss.html\n- Stelle: die Zutatenliste.\n- Auszug: „… Säuerungsmittel Citronensäure, Farbstoffe Ammonsulfit-Zuckerkulör und Echtes Karmin, natürliches Aroma …“\n- Einschränkung: Codecheck schreibt selbst, dass die Daten teils von Nutzern erfasst sind und vom Etikett abweichen können. Maßgeblich ist das Etikett.\n- Offene Frage: Die Liste nennt keinen Gehalt. Ich weiß nicht, wie viel Karmin in einem Glas oder einer Flasche steckt. Das müsste ich für die Allergie wissen. Außerdem fehlt mir, ob Karmin allein das Rot liefert, denn die Kulör färbt mit.\n\n**Rechnung für Allurarot AC**\n- ADI: 7 mg/kg · 24 kg = 168 mg pro Tag.\n- Ein Achtel davon: 168 / 8 = 21 mg.\n- Davon kommen 9 mg aus anderen Lebensmitteln. Für den Drink bleiben 21 − 9 = 12 mg in 0,30 L.\n- Gehalt: 12 mg / 0,30 L = **40 mg/L**.\n- Probe: 40 mg/L · 0,30 L = 12 mg. 12 + 9 = 21 mg, und 21 / 168 = 0,125 = 12,5 %. Das stimmt.\n\n**Entscheidung der Mensa**\nIch würde keine Farbe zusetzen und die Sorten über die Fruchtbilder unterscheiden.\n- **Karmin:**\n  - Für das Kind mit bestätigter Allergie ist das ein konkretes Risiko. Allergische Reaktionen können ernst sein.\n  - Die Rechnung hilft hier nicht. Der ADI gilt nicht für Allergien, die schon bei kleinen Mengen auftreten können.\n  - Andere Kinder können unbekannte Allergien haben.\n  - Außerdem ist Karmin tierischen Ursprungs, was für manche Familien wichtig ist.\n- **Allurarot AC:**\n  - Die Aufnahme liegt in der Rechnung bei 12,5 % des ADI, also deutlich darunter.\n  - Der Pflichthinweis „kann Aktivität und Aufmerksamkeit bei Kindern beeinträchtigen“ gilt aber ausgerechnet für Grundschulkinder. Er sagt nicht, dass es bei jedem Kind passiert. Er sagt aber, dass es möglich ist.\n  - Für das Kind mit der Karminallergie wäre es das bessere Rot.\n- **Nutzen:**\n  - Der Schultest zeigte, dass beide Rottöne die Sorte schon aus der Ferne erkennbar machen. Das ist ein echter Vorteil.\n  - Eine Verwechslung ist aber nur dann ein größeres Problem, wenn eine Flasche mit Karmin einem allergischen Kind gegeben wird.\n  - Wenn man keinen Farbstoff zusetzt, entfällt dieses Risiko ganz. Dafür sind die Kinder erst am Regal sicher.\n- **Ausgleich des Nachteils:**\n  - Die Bilder größer drucken und gut sichtbar anbringen.\n  - Farbige Deckel oder Etiketten verwenden. Die Farbe steckt dann nicht im Getränk.\n  - Die Sorten an getrennten Plätzen ausgeben.\n  - Eine Namensliste für Allergien führen.\n- Wenn die Erkennung aus der Ferne unbedingt nötig wäre, wäre Allurarot AC für diese Schule besser als Karmin. Die Mensa sollte es dann mit dem Hinweis kennzeichnen und die Eltern informieren.\n\n## B · Der grüne Zuckerguss\n\n**Prüfung des ersten Satzes**\n- Tartrazin (E 102): ADI = 7,5 · 48 = 360 mg. Anteil = 36 / 360 = 0,10 = **10 %**.\n- Brillantblau FCF (E 133): ADI = 6 · 48 = 288 mg. Anteil = 36 / 288 = 0,125 = **12,5 %**.\n- Der erste Satz stimmt also. Bei gleicher Menge liegt Blau mit 12,5 % näher an seinem Tageswert als Gelb mit 10 %.\n\n**Was die Anteile und E-Nummern aussagen**\n- Beide Anteile liegen weit unter 100 %. Nach dem Tagesprotokoll liegt die Person bei beiden Farben im sicheren Bereich. Der Unterschied von 2,5 Prozentpunkten sagt nicht, dass Blau gefährlicher ist.\n- Die ADI ist keine Vergiftungsgrenze. Der Anteil zeigt nur den Abstand zur ADI.\n- Die E-Nummer ist nur eine Ordnungsnummer, keine Risikostufe. Sie sagt nichts über die Giftigkeit.\n- Der zweite Satz ist daher falsch begründet. Eine „höhere E-Nummer“ ist kein Beleg.\n\n**Ersatz für den zweiten Satz**\n„Bei dieser Person liegt Blau mit 12,5 % etwas näher an seinem Tageswert als Gelb mit 10 %. Beide Werte liegen deutlich unter 100 %. Die E-Nummer sagt nichts über das Risiko. Das Risiko hängt von Menge und Stoff ab und lässt sich nur mit dem Bezug zur ADI beurteilen. Ein Urteil „gefährlicher“ geben diese Zahlen nicht her.“\n\nDas ist meine vollständige Abgabe.\n\nSources:\n- [Codecheck: bizzl cherrykuss](https://www.codecheck.info/p/lebensmittel/getraenke/frucht-und-gemuesesaefte/bizzl-cherrykuss.html)",
+   "coach": [
+    "Du hast **12 von 12 Punkten** erreicht (Bestehensgrenze: 10) und die Prüfung bestanden. Nach meiner Einschätzung ist sie gemeistert und gespeichert.\n\n**Bewertung nach Kriterien**\n- **A1, Karmin-Beleg (3/3):** Du hast ein konkretes Getränk (bizzl cherrykuss) mit Adresse, Stelle in der Zutatenliste und Wortlaut belegt. Fehlende Angaben wie das Datum hast du offen benannt. Die offene Frage war genau die richtige: Der Gehalt fehlt, und die Kulör färbt mit. Der Hinweis, dass Codecheck-Daten vom Etikett abweichen können, war ein guter Quellenvorbehalt.\n- **A2, Rückwärtsrechnung (3/3):** 168 mg als Tageswert, 21 mg als Achtel, abzüglich 9 mg sind 12 mg. 12 mg / 0,30 L ergeben 40 mg/L. Die Probe auf 12,5 % hast du selbst gemacht.\n- **A3, Entscheidung (3/3):** Du hast das konkrete Allergierisiko bei Karmin gegen die mögliche Wirkung von Allurarot abgewogen. Dass die ADI für Allergien nichts aussagt, war ein wichtiger Punkt. Mit Fruchtbildern, farbigen Deckeln und einer Allergieliste hast du auch den Nachteil deiner Wahl ausgeglichen. Die Musterlösung kommt zum selben Ergebnis.\n- **B, Zuckerguss (3/3):** 10 % bzw. 12,5 % stimmen. Du hast klar erklärt, dass die größere Nähe zum Tageswert stimmt, E-Nummer und Anteil aber kein höheres Risiko belegen. Dein Ersatzsatz passt sachlich.\n\nEine kleine Ergänzung zur Musterlösung: Sie ergänzt, dass der Anteil nicht verrät, wie die Person auf einen Stoff reagiert. Das steckt bei dir in „Ein Urteil ‚gefährlicher‘ geben diese Zahlen nicht her“.\n\nDamit sind alle drei Ziele in diesem Fokus gemeistert. Im aktuellen Fokus ist kein weiteres Ziel mehr offen. Als Nächstes kannst du einen neuen Lernbereich wählen, zum Beispiel aus dem Chemie-Curriculum. Soll ich dir die verfügbaren Lernbereiche zeigen, oder möchtest du an dieser Stelle pausieren?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "e6080a48-b7d7-52f4-a419-5b204bd68a17",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e6080a48-b7d7-52f4-a419-5b204bd68a17",
+      "expectedStateVersion": 10,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e6080a48-b7d7-52f4-a419-5b204bd68a17",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "learnerResearch": [
+    {
+     "tool": "WebSearch",
+     "target": "Getränk Zutaten Farbstoff Echtes Karmin E120 Limonade Zutatenliste",
+     "ok": true
+    },
+    {
+     "tool": "WebFetch",
+     "target": "https://www.codecheck.info/p/lebensmittel/getraenke/frucht-und-gemuesesaefte/bizzl-cherrykuss.html",
+     "ok": true
+    }
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 21,
+    "learner": 40.9
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung! Ich habe heute noch Zeit und möchte gern weiterlernen. Bitte zeig mir die verfügbaren Lernbereiche, dann wähle ich den, den du als nächsten Schritt empfiehlst.",
+   "coach": [
+    "Das sind die Lernbereiche, die gerade zur Wahl stehen:\n\n1. **Farbstoffe**: der Bereich, in dem du gerade gearbeitet hast.\n2. **Erweiterungen ohne festes Halbjahr**: Zusatzthemen ohne feste Einordnung.\n3. **Sekundarstufe II**: der gesamte Oberstufenbereich im Leistungskurs.\n4. **Chemie** (zwei Einträge): das gesamte Chemie-Curriculum.\n\n**Meine Empfehlung: Farbstoffe.** Du bist dort schon im Thema und hast mit dem Alltagsbezug und den zwei Prüfungen einen guten Einstieg. Der Bereich ist überschaubar (21 Ziele, davon 13 Prüfungen). Die übrigen Farbstoff-Übungen bauen auf dem auf, was du gerade gezeigt hast. Dazu gehören zum Beispiel die Einteilung organischer Farbmittel, die Synthese von Azofarbstoffen, Küpenfärbung und Direktfarbstoff sowie Farbstoff-Faser-Wechselwirkungen.\n\nDie anderen drei Bereiche sind breiter angelegt und eher etwas für später, wenn du dir das ganze Curriculum anschauen möchtest.\n\nSoll ich den Fokus auf „Farbstoffe“ setzen und dort weitermachen? Dann sage ich dir danach, welches Ziel als Nächstes dran ist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 10.4,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ja, bitte setz den Fokus auf „Farbstoffe“ und lass uns dort weitermachen. Das ist der Bereich, den du empfiehlst, und er baut auf dem auf, was ich gerade gemacht habe.",
+   "coach": [
+    "Der Fokus steht jetzt auf „Farbstoffe“.\n\nDein aktives Lernziel: Organische Farbmittel nach Kriterien einteilen\n\nEin Tütchen mit blauem Pulver trägt die Aufschrift „Indigo, Naturfarbstoff“. Im Malkasten liegt Indigo bei den Pigmenten. Die Färberin nennt ihn Küpenfarbstoff. Wer hat recht? Alle drei können recht haben. Man muss nur fragen, **wonach jemand ordnet**. Dieses Merkmal heißt **Kriterium**.\n\n**Die Kriterien am Beispiel Indigo**\n- **Herkunft:** Aus Pflanzen gewonnener Indigo ist ein Naturfarbstoff. Heute stellt man ihn meist synthetisch her. Am Bau des Moleküls erkennst du die Herkunft nicht.\n- **Löslichkeit:** „Farbmittel“ ist der Oberbegriff. Löst sich ein Farbmittel in der verwendeten Flüssigkeit, ist es dort ein Farbstoff. Bleibt es ungelöst als Feststoff verteilt, ist es dort ein Pigment. Indigo ist in Wasser ein Pigment.\n- **Färbemethode:**\n  - Küpenfärbung: Die Färberin wandelt Indigo im Bad (der Küpe) in einen löslichen Stoff um. Das Garn nimmt ihn auf, und an der Luft bildet sich wieder blauer Indigo.\n  - Beizenfärbung: Ein Metallsalz, die Beize, hilft, den Farbstoff festzuhalten.\n  - Direktfärbung: Die Faser nimmt den gelösten Farbstoff unverändert und ohne Beize auf.\n- **Molekülstruktur:** Hier ordnet man nach dem Bau des farbgebenden Molekülteils. Zu einer Strukturklasse können Farbstoffe und Pigmente gehören.\n\n| Klasse | Woran erkennst du sie hier? |\n| --- | --- |\n| Carbonylfarbstoffe wie Indigo | Carbonylgruppen C=O gehören zum Ringsystem. |\n| Azofarbstoffe und Azopigmente | Mindestens eine Azogruppe –N=N– verbindet zwei Ringe. |\n| Triarylmethanfarbstoffe | An demselben Kohlenstoffatom hängen drei Ringe vom Typ des Benzolrings. |\n\n**Wichtige Hinweise**\n- Bei der Azogruppe kommt es auf die Doppelbindung zwischen den Stickstoffatomen an. Eine Aminogruppe –NH₂ ist keine Azogruppe.\n- Die Sulfonatgruppe –SO₃⁻ kann zusätzlich am Ring sitzen und erleichtert das Lösen in Wasser. Aus der Azogruppe allein kannst du also keine Wasserlöslichkeit ableiten.\n- „Lebensmittelfarbe“ ist eine Klasse nach der **Verwendung**. Derselbe Stoff kann zugleich Azofarbstoff (Bau) und Lebensmittelfarbe (Verwendung) sein. Wer nur eine Klasse gelten lässt, verwechselt Bau und Verwendung.\n\n**Deine Aufgabe: „Was verrät der rote Faden?“**\n\nIn einem erfundenen Schullabor stehen zwei Gläser mit klaren, farbigen Lösungen. Daneben liegt ein roter Baumwollfaden.\n\nEin Metallsalz half, das Alizarin beim Färben am Faden zu halten. Bei Alizarin gehören zwei Carbonylgruppen im mittleren Ring zum farbgebenden Teil. Der Stoff lässt sich aus Krappwurzeln gewinnen und auch synthetisch herstellen. Der Lieferschein fehlt.\n\nIn beiden Gläsern ist je ein synthetisch hergestellter Stoff in Wasser gelöst. Beide wechseln die Farbe, wenn eine Flüssigkeit sauer genug wird. Beide dienen deshalb als Indikatoren, geben also durch ihre Farbe einen Hinweis darauf, wie sauer die Flüssigkeit ist.\n- **Gelb:** –N=N– verbindet zwei Benzolringe. Einer trägt –SO₃⁻.\n- **Violett:** Drei Benzolringe hängen an demselben Kohlenstoffatom.\n\nJede Probe zeigt genau eines der drei Merkmale aus der Tabelle.\n1. Stell die drei Strukturklassen mit ihrem Merkmal vor und ordne die Proben zu. Welche Gruppe bei Gelb begünstigt das Lösen in Wasser?\n2. Welche Proben gehören nach Herkunft, Löslichkeit und Verwendung sicher zusammen? Welche Färbemethode erkennst du beim Faden? Welche Angaben zu Herkunft und Löslichkeit fehlen dort?\n3. Auf den Etiketten der beiden Gläser steht nur noch „Indikator“. Kannst du die Stoffe daran unterscheiden? Welche Frage zum Bau würde dir helfen, wenn du die Farbe nicht sehen könntest?\n\nWenn dir etwas unklar ist, sag Bescheid, dann erkläre ich es dir konkret. Womit möchtest du anfangen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-sekii-chemistry-lk:structure:f1849a73-554e-5033-8200-63c494df0e32"
+      ],
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 12
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d72cbb62-0b65-5b9a-aece-70c23d4e618a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "981242bb-a729-5701-b02d-c2f7f489e5af"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d72cbb62-0b65-5b9a-aece-70c23d4e618a",
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "d72cbb62-0b65-5b9a-aece-70c23d4e618a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 22.3,
+    "learner": 2.2
+   }
+  }
+ ]
+}

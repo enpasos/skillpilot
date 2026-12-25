@@ -1,0 +1,803 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "365bb63e-7b2d-5b7c-8d8b-b3a1a6035ecb",
+ "label": "investigating-habitats-outdoors",
+ "title": "Lebensräume im Freiland untersuchen",
+ "taskId": "647c07d3-1521-5eea-8bf7-81c4907c3000",
+ "contentSha256": "sha256:18c21a23d56fcddcd5b636dbfe1771cc4ca1ec7133418c502811d763147e8868",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "connector: turn 0: the coach mistyped the name of render_skillpilot_goal_visualization; the host refused the call, and the coach repeated it correctly in the same turn"
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c2dd0a14d72997674502905de696d17c2f008a5b",
+  "backendBuild": "c2dd0a14d72997674502905de696d17c2f008a5b",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:9fbe72b5d182a5a82f55b0ca735cf6e4391ccde5e04f5730274ac5a3342be651"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:e3a3c1dbcc209d067a80d5d73aab82b8440055f3573b737c3303ffe7a975e01f",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b0faec72df4d30711c9a04c3055946d354f0804883618df5faafa269c5d52c1d",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:c6dcaa0a2211634eef56adbf8dd06768937e910d5a0e5e148f5aac04f162dd4a"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-c1fc6103",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "investigating-habitats-outdoors"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 11,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-w3-investigating-habitats-outdoors/autopilot/walk-autopilot-transcript-11.json",
+   "finalSha256": "sha256:7d5b99b7b0c451a1839351addcfae10b2df62d66117077fcae190fc8f351b970",
+   "sha256": "sha256:515066a91fc6c67eda5ee3a2447dda3a77293388ab39b85b6acec648419f87ce",
+   "bytes": 65711,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 9,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "9d6e1966-b10c-5a70-b215-df7007c95b07",
+   "chosenBy": "backend",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "9d6e1966-b10c-5a70-b215-df7007c95b07",
+     "completed": true,
+     "turn": 1,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "0f632595-5875-5a95-83d8-7de3180bdaa6",
+     "completed": true,
+     "turn": 5,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "843484b9-1acf-54e0-a030-bc214b3b0656",
+     "completed": true,
+     "turn": 8,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 2,
+   "conversation": 1,
+   "stoppedAtGoalId": "0f632595-5875-5a95-83d8-7de3180bdaa6",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 3,
+   "newLearningSession": true,
+   "resumedAtGoalId": "0f632595-5875-5a95-83d8-7de3180bdaa6",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "647c07d3-1521-5eea-8bf7-81c4907c3000",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:e6e97d294532d1289d76704cc5f3f88ad9db51bd50db276132da28429f1fdc21",
+    "rubricRevision": "sha256:de8164d65c279fdba6dad36b2f4c37a5d21957ca7d13461f5edb5ea8b9bb7fad",
+    "fingerprint": "sha256:8b84d22c7ba30f8ea38479a1219d113df5221c9c21963247c62d575ce68dc0a9",
+    "passedAt": "2026-12-25T00:13:46.236112Z"
+   },
+   "earnedPoints": 20,
+   "maxPoints": 20,
+   "passingPoints": 17,
+   "presentedInTurn": 9,
+   "taskCoverage": 1,
+   "handedInTurn": 10,
+   "evaluatedInTurn": 10,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 10,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 20,
+   "savedInTurn": 10,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:e6e97d294532d1289d76704cc5f3f88ad9db51bd50db276132da28429f1fdc21",
+    "rubricRevision": "sha256:de8164d65c279fdba6dad36b2f4c37a5d21957ca7d13461f5edb5ea8b9bb7fad",
+    "fingerprint": "sha256:8b84d22c7ba30f8ea38479a1219d113df5221c9c21963247c62d575ce68dc0a9",
+    "passedAt": "2026-12-25T00:13:46.236112Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "57537252-0dc6-507a-be9f-8553f567785e",
+   "toTitle": "Prüfung: Freiland und Lebensraumeignung",
+   "to": {
+    "outside": true
+   },
+   "turn": 10,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "9d6e1966-b10c-5a70-b215-df7007c95b07",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 1,
+   "goalId": "0f632595-5875-5a95-83d8-7de3180bdaa6",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 5,
+   "goalId": "843484b9-1acf-54e0-a030-bc214b3b0656",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 8,
+   "goalId": "647c07d3-1521-5eea-8bf7-81c4907c3000",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 10,
+   "goalId": "57537252-0dc6-507a-be9f-8553f567785e",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T00:08:09.180Z",
+   "endedAt": "2026-12-25T00:09:03.364Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-25T00:09:05.237Z",
+   "endedAt": "2026-12-25T00:13:56.737Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "9d6e1966-b10c-5a70-b215-df7007c95b07": "Lebewesen mit Bestimmungsliteratur bestimmen",
+  "0f632595-5875-5a95-83d8-7de3180bdaa6": "Lebensgemeinschaften und Standortfaktoren im Freiland charakterisieren",
+  "843484b9-1acf-54e0-a030-bc214b3b0656": "Standortbezogene Lebensraumeignung mit Feld- und Wirkungsdaten beurteilen",
+  "647c07d3-1521-5eea-8bf7-81c4907c3000": "Das Hochbeet im Pflasterhof",
+  "57537252-0dc6-507a-be9f-8553f567785e": "Prüfung: Freiland und Lebensraumeignung"
+ },
+ "cost": {
+  "coachUsd": 0.8489,
+  "learnerUsd": 0.5136,
+  "totalUsd": 1.3625
+ },
+ "startedAt": "2026-12-25T00:08:09.180Z",
+ "finishedAt": "2026-12-25T00:13:56.737Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Lebewesen mit Bestimmungsliteratur bestimmen\n\nKein Lernplan eingerichtet. Einen Lernplan richtest du auf skillpilot.com unter „Kurse planen“ ein.\n\n**Ausgangsfall:** Auf einer Aufnahme vom Bach siehst du ein Tier mit sechs Beinen und zwei langen Fäden am Hinterende. Eine App schlägt eine bestimmte Steinfliegenart vor. Reicht das für den Eintrag ins Heft?\n\nEin paar Hinweise dazu:\n- **Das passende Buch:** Schau zuerst, für welche Tiere und welche Gegend dein Buch gilt. Das Tier ist eine Larve und sieht anders aus als das erwachsene Insekt. Du brauchst also einen Schlüssel für Bachlarven in deiner Gegend.\n- **Der Schlüssel:** Bei jedem Schritt stehen zwei Aussagen zur Wahl, und du folgst der, die zu deinem Fund passt. Ein Merkmal, das du auf dem Foto nicht erkennst, ist etwas anderes als ein Merkmal, das fehlt.\n- **Beispielschlüssel**, schon auf Eintagsfliegen und Steinfliegen eingegrenzt:\n\n| Schritt | eine Möglichkeit | andere Möglichkeit |\n| --- | --- | --- |\n| a | Drei Schwanzfäden. Eintagsfliegenlarve. | Zwei Schwanzfäden. Weiter bei b. |\n| b | Jeder Fuß hat eine Kralle. Eintagsfliegenlarve. | Jeder Fuß hat zwei Krallen. Steinfliegenlarve. |\n\nMit zwei Fäden kommst du zu b. Auf dem ersten Bild sind die Füße unscharf, also bleiben beide Gruppen stehen. Ein zweites Foto zeigt dann genau eine Kralle je Fuß. Der Heft-Eintrag lautet: „Bach an der Mühle, beide Aufnahmen desselben Tiers, Kurzschlüssel für die beiden Larvengruppen. Bei a zwei Fäden, bei b eine Kralle je Fuß. Eintagsfliegenlarve, Art offen.“\n\nDer Schlüssel trennt die Arten innerhalb der Gruppe nicht. Deshalb bleibst du bei der Gruppe, auch wenn die App eine Art vorschlägt.\n\n**Deine Aufgabe, „Fünf Bäume am Weg“:** Such an einem sicheren Weg außerhalb von Schutzgebieten fünf Laubbäume mit gut sichtbaren Zweigen. Bleib auf dem Weg, klettere nicht und lass alles am Baum. Wasch dir danach die Hände. Nutze diesen Kurzschlüssel:\n\n| Schritt | eine Möglichkeit | andere Möglichkeit |\n| --- | --- | --- |\n| a | Die seitlichen Knospen stehen sich am Zweig paarweise gegenüber. Weiter bei b. | Sie sitzen einzeln in unterschiedlicher Höhe am Zweig. Bleib bei der Gruppe mit versetzten Knospen. |\n| b | Die Knospen sind tiefschwarz und sehen samtig aus. Prüfe auf Gewöhnliche Esche. | Die Knospen sehen anders aus. Weiter bei c. |\n| c | Die Spitzenknospe ist auffallend groß, braun und glänzt wie lackiert. Prüfe auf Gewöhnliche Rosskastanie. | Bleib bei der Gruppe mit paarigen Knospen. |\n\nWenn Laub da ist, prüfe das ganze Blatt und verfolge den Stiel bis zur Knospe. Bei der Esche sitzen die Blättchen links und rechts an einer Mittelachse, wie bei einer Feder. Bei der Rosskastanie gehen sie wie die Finger einer Hand von einem Punkt aus. Andere Arten können ähnlich aussehen.\n\n1. Notiere für jeden der fünf Bäume Tag, Ort und Schlüssel. Schreib auch deinen Weg durch den Schlüssel mit den beobachteten Merkmalen und deine Zuordnung auf. Prüfe mehrere Stellen am Zweig und halte an, wenn du nicht entscheiden kannst.\n2. Prüfe diesen App-Vorschlag: Die App meldet „Esche“. In den Beispieldaten siehst du zwei Knospenpaare am selben Zweig. Die Spitzenknospe ist abgebrochen und Blätter fehlen. Im Gegenlicht erkennst du keine Farbe. Was legst du fest, und was würdest du als Nächstes prüfen, um die Zuordnung abzusichern?\n\nWenn du lieber erst etwas erklärt haben möchtest oder unsicher bist, sag es gern. Ansonsten leg einfach los und erzähl mir, was du gefunden hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9d6e1966-b10c-5a70-b215-df7007c95b07",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "843484b9-1acf-54e0-a030-bc214b3b0656"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "foreign",
+     "name": "[opaque:255054f0fedbd878]",
+     "input": {},
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "9d6e1966-b10c-5a70-b215-df7007c95b07",
+      "expectedStateVersion": 8
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9d6e1966-b10c-5a70-b215-df7007c95b07",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 18.9
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Protokoll „Fünf Bäume am Weg“**\n\nIch war am 25.12.2026 mittags auf dem Radweg am Stadtrand, nicht in einem Schutzgebiet. Ich bin auf dem Weg geblieben, nicht geklettert und habe nichts abgebrochen. Danach habe ich mir die Hände gewaschen. Laub war keins mehr da, ich konnte also nur nach den Knospen gehen. Ich habe pro Baum mindestens drei Stellen am Zweig angeschaut.\n\n**1. Aufgabe**\n\n| Baum | Tag / Ort | Weg durch den Schlüssel | Zuordnung |\n| --- | --- | --- | --- |\n| 1 | 25.12., Radweg an der Brücke | a: Knospen stehen paarweise gegenüber. b: Knospen tiefschwarz und samtig, an drei Stellen gleich. | Prüfe auf Gewöhnliche Esche. Das ist nur vorläufig, weil kein Laub da ist. |\n| 2 | 25.12., Radweg, Parkplatzrand | a: gegenständig. b: Knospen braun, nicht schwarz, also „anders“. c: Spitzenknospe groß, braun, glänzt wie lackiert. | Prüfe auf Gewöhnliche Rosskastanie. Auch das ist vorläufig. |\n| 3 | 25.12., Radweg, Wiese | a: Knospen sitzen einzeln in unterschiedlicher Höhe. | Gruppe mit versetzten Knospen, Art offen. Der Kurzschlüssel hat dafür keine weiteren Schritte. |\n| 4 | 25.12., Radweg, Bank | a: versetzt, an vier Stellen geprüft. | Gruppe mit versetzten Knospen, Art offen. |\n| 5 | 25.12., Radweg, Ende | a: Die Zweige sind sehr hoch. Ich komme nur an einen herabhängenden Zweig. Dort sehe ich ein Paar, bei einer zweiten Stelle bin ich nicht sicher. | Keine Zuordnung. Ich habe angehalten, weil ich a nicht sicher entscheiden kann. |\n\nSchiefgegangen ist bei Baum 5 das Gegenlicht. Mein Foto davon war unbrauchbar, deshalb habe ich es nicht verwendet. Bei Baum 1 und 2 habe ich nicht „Esche“ oder „Rosskastanie“ eingetragen, sondern „prüfe auf“. Der Schlüssel hat nur wenige Schritte, und andere Arten können ähnlich aussehen. Bei Baum 3 und 4 ist die Art offen, weil der Schlüssel dort nicht weiterführt.\n\n**2. App-Vorschlag „Esche“**\n\nIch lege fest:\n- Gesichert ist nur Schritt a. Zwei Knospenpaare am selben Zweig bedeuten gegenständige Knospen, also die Gruppe mit paarigen Knospen.\n- Schritt b kann ich nicht entscheiden. Im Gegenlicht ist keine Farbe erkennbar, also weiß ich nicht, ob die Knospen tiefschwarz und samtig sind. „Nicht erkennbar“ heißt nicht „nicht schwarz“.\n- Schritt c kann ich nicht prüfen. Die Spitzenknospe ist abgebrochen. Das ist ein nicht erkennbares Merkmal und kein fehlendes Merkmal. Ich darf daraus nicht schließen, dass es keine Rosskastanie ist.\n- Der Eintrag lautet daher: „Gruppe mit gegenüberstehenden Knospen, Art offen. Die App schlägt Esche vor, nicht bestätigt.“\n\nAls Nächstes würde ich Folgendes prüfen:\n1. Den Zweig bei Seitenlicht oder mit Licht von vorn neu fotografieren und Farbe und Oberfläche der Knospen ansehen (schwarz, samtig?).\n2. Andere Zweige desselben Baumes nach einer unbeschädigten Spitzenknospe absuchen.\n3. Im Frühjahr zurückkommen und das Laub prüfen. Sitzen die Blättchen links und rechts an einer Mittelachse wie bei einer Feder (Esche) oder gehen sie fingerförmig von einem Punkt aus (Rosskastanie)? Erst dann würde ich die Art eintragen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Das Lernziel „Lebewesen mit Bestimmungsliteratur bestimmen“ ist nach meiner Einschätzung gemeistert und gespeichert. Dein Protokoll hat alles gezeigt, was das Ziel verlangt:\n\n- **Sauber dokumentiert:** Du hast Tag, Ort und Schlüssel angegeben und für jeden Baum den Weg mit den beobachteten Merkmalen aufgeschrieben. Du hast mehrere Stellen am Zweig geprüft und alle Sicherheitsregeln eingehalten.\n- **Vorsichtig zugeordnet:** Bei Baum 1 und 2 hast du „Prüfe auf …“ eingetragen und das als vorläufig gekennzeichnet, weil kein Laub da war. Bei Baum 3 und 4 hast du die Gruppe mit versetzten Knospen genannt und die Art offen gelassen. Bei Baum 5 hast du angehalten, weil du Schritt a nicht sicher entscheiden konntest. Das unbrauchbare Gegenlicht-Foto hast du nicht verwendet.\n- **App-Vorschlag „Esche“ geprüft:** Du hast sauber getrennt, was gesichert ist (gegenständige Knospen) und was nicht erkennbar ist. Das gilt für die Knospenfarbe im Gegenlicht und für die abgebrochene Spitzenknospe. Du hast richtig gesehen, dass „nicht erkennbar“ nicht „nicht vorhanden“ heißt. Dein Eintrag „Gruppe mit gegenüberstehenden Knospen, Art offen, App-Vorschlag nicht bestätigt“ ist genau richtig.\n- **Sinnvolle nächste Beobachtungen:** Neues Foto bei besserem Licht, andere Zweige mit unbeschädigter Spitzenknospe suchen und im Frühjahr das Laub prüfen.\n\nDas nächste Thema im Curriculum ist „Lebensgemeinschaften und Standortfaktoren im Freiland charakterisieren“. Dort planst du eine kleine Freilanduntersuchung mit Stichprobe und Messungen und trennst beobachtete Zusammenhänge von Ursachen.\n\nMöchtest du direkt dazu weitermachen, oder bleibst du lieber noch beim Bestimmen und stellst Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "9d6e1966-b10c-5a70-b215-df7007c95b07",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "9d6e1966-b10c-5a70-b215-df7007c95b07",
+      "savedMastery": 1,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0f632595-5875-5a95-83d8-7de3180bdaa6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0f632595-5875-5a95-83d8-7de3180bdaa6",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.6,
+    "learner": 20.2
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, danke für dein gründliches Protokoll. Dein Fortschritt ist gespeichert. Bis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0f632595-5875-5a95-83d8-7de3180bdaa6",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.1
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Lebensgemeinschaften und Standortfaktoren im Freiland charakterisieren\n\nDu hast bereits ein Ziel in diesem Bereich gemeistert. Jetzt geht es darum, eine Freilanduntersuchung zu planen, sie sauber zu dokumentieren und Beobachtung und Ursache auseinanderzuhalten.\n\n**Der Einstieg: ein Bach**\n\nEine Gruppe vermutet, dass sie im schnell fließenden Kiesabschnitt eines Bachs mehr Steinfliegenlarven findet als im ruhigen Schlammabschnitt. Steinfliegenlarven brauchen sauerstoffreiches Wasser. Wasserasseln vertragen auch belastetes Wasser. Die Gruppe wertet gleich große Flächen in Unterwasserfilmen aus. Die Daten sind erfunden.\n\n| Grund | Filmdauer | Steinfliegenlarven | Wasserasseln |\n| --- | --- | --- | --- |\n| Kies | 10 min | 11 | 1 |\n| Schlamm | 5 min | 1 | 5 |\n\n- **Umrechnung:** Auf 5 min gerechnet sind es auf Kies 11·5/10 = 5,5 Sichtungen und auf Schlamm 1. Das passt zur Vermutung.\n- **Einschränkung:** Tiere sind auf beiden Böden vielleicht unterschiedlich gut zu sehen. Dasselbe Tier kann auch mehrfach im Bild auftauchen.\n- **Sauerstoffsättigung:** Mittags wurden im Schlamm bei 20 °C 7,3 mg/L Sauerstoff gemessen. Gesättigtes Wasser enthält hier etwa 9,1 mg/L. Das sind rund 80 % Sättigung.\n- **Kein Beleg für Mangel:** Dieser Wert gilt nur für einen Augenblick. Außerdem unterscheiden sich Grund und Strömung. Ein Zusammenhang ist deshalb noch kein Beweis für eine Ursache.\n\n**Deine Aufgabe: Was wächst unter der Baumkrone?**\n\nDu untersuchst selbst zwei Streifen in einem Garten. Dafür brauchst du Erlaubnis, ruhiges Wetter und ein schonendes Vorgehen: Alles bleibt stehen und die Flächen werden nicht betreten. Meide Schutzgebiete, Gewässer und geschützte Pflanzen. Ein Streifen liegt unter einer Baumkrone, der andere direkt daneben.\n\n1. **Planen:**\n   - Wo erwartest du mehr verschiedene Pflanzen auf gleich großer Fläche, und warum?\n   - Wie loste ich in jedem Streifen drei getrennte Quadrate von 50 cm × 50 cm aus?\n   - Wann zähle ich eine Pflanze mit?\n   - Wie messe ich die Temperatur vergleichbar?\n2. **Durchführen:**\n   - Halte im Rohprotokoll Ort, Tag, Zeit und Auswahl fest.\n   - Beschreibe pro Quadrat das Licht und miss die Bodentemperatur. Das geht nur an freien Stellen ohne Gewalt. Wenn keine sichere Messung möglich ist, notiere den Grund.\n   - Bestimme die Pflanzen mit einem regionalen Führer. Unbekannte Formen bekommen feste Namen nach sichtbaren Merkmalen.\n   - Zähle die Formen und schätze die gemeinsame Deckung. Das ist der Anteil des Bodens, den Pflanzen von oben gesehen verdecken.\n3. **Auswerten:**\n   - Berechne pro Streifen die Mittelwerte für Formenzahl, Deckung und Bodentemperatur.\n   - Passt das Ergebnis zu deiner Vermutung?\n   - Könnte die Temperatur allein einen Unterschied erklären? Begründe.\n\nWenn du die Aufnahme nicht selbst machen kannst, übe die Auswertung mit diesen Beispieldaten. Die Zahlen gelten jeweils für die drei Quadrate.\n\n| Lage | Formen je Quadrat | Temperatur | Deckung |\n| --- | --- | --- | --- |\n| unter der Krone | F R, F, F N | 17, 17, 17 °C | 40, 20, 30 % |\n| daneben | F R H, R H N, R H | 21, 22, 23 °C | 60, 80, 70 % |\n\nF steht für gefiederte, R für runde, N für nadelförmige und H für herzförmige Blätter. Die Sonne scheint nur auf den Streifen daneben. Unter der Krone liegen alle Quadrate im Schatten.\n\nDu kannst mit der Vermutung und deinem Auslosungsplan anfangen. Wenn du an einer Stelle unsicher bist, erkläre ich dir gern etwas dazu."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0f632595-5875-5a95-83d8-7de3180bdaa6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "843484b9-1acf-54e0-a030-bc214b3b0656"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "0f632595-5875-5a95-83d8-7de3180bdaa6",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0f632595-5875-5a95-83d8-7de3180bdaa6",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 18.7
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich fange mit dem Plan an. Weil heute der 25. Dezember ist, wachsen im Garten kaum Pflanzen. Die Aufnahme kann ich deshalb nicht selbst machen und werte die Beispieldaten aus.\n\n**1. Planen**\n- **Vermutung:** Ich erwarte daneben mehr verschiedene Pflanzen, weil dort Sonne hinkommt. Unter der Krone ist es schattig, vermutlich auch trockener, und die Baumwurzeln konkurrieren um Wasser. Weniger Licht heißt weniger Photosynthese, also können dort weniger Pflanzenformen wachsen.\n- **Auslosen:** Ich teile jeden Streifen in 50-cm-Felder ein und nummeriere sie. Dann ziehe ich Zettel oder würfle drei Nummern ohne Zurücklegen. Sind zwei gezogene Felder Nachbarn, ziehe ich neu, damit die Quadrate getrennt sind. Für beide Streifen mache ich das gleich.\n- **Zählregel:** Eine Pflanze zählt, wenn ihr Spross im Quadrat aus dem Boden kommt. Ich zähle die Formen, nicht die Einzelpflanzen. Unbekannte Pflanzen bekommen feste Namen nach ihren Merkmalen.\n- **Temperatur:** Ich messe immer in 5 cm Tiefe, mit demselben Thermometer, beide Streifen abwechselnd innerhalb von etwa 30 min. Ich warte jeweils 2 min, bis der Wert stabil ist, und halte direkte Sonne vom Fühler fern.\n\n**3. Auswerten (Beispieldaten)**\n- Formen unter der Krone: 2, 1, 2 → (2+1+2)/3 = 5/3 ≈ 1,7\n- Formen daneben: 3, 3, 2 → 8/3 ≈ 2,7\n- Deckung unter der Krone: (40+20+30)/3 = 30 %\n- Deckung daneben: (60+80+70)/3 = 70 %\n- Temperatur unter der Krone: 17 °C\n- Temperatur daneben: (21+22+23)/3 = 22 °C\n\nKurzer Check: 90/3 = 30, 210/3 = 70, 66/3 = 22. Das passt.\n\n**Passt es zur Vermutung?** Ja, daneben gibt es etwa eine Form mehr und mehr als doppelt so viel Deckung. Mit nur drei Quadraten je Streifen ist der Beleg aber schwach.\n\n**Könnte die Temperatur allein den Unterschied erklären?** Das glaube ich nicht. Der Streifen daneben ist wärmer, aber dort scheint auch die Sonne, und unter der Krone ist es schattig. Licht, Temperatur, Bodenfeuchte und Wurzelkonkurrenz hängen also zusammen. Aus den Daten kann ich nicht trennen, welcher Faktor wirkt. Außerdem ist die Temperatur nur eine Momentaufnahme. Der Zusammenhang ist deshalb noch kein Beweis, dass die Temperatur die Ursache ist.\n\nStimmt das so, oder fehlt bei der Begründung noch etwas?",
+   "coach": [
+    "Deine Begründung stimmt, und die Auswertung ist richtig. Die Mittelwerte stimmen: 5/3, 8/3, 30 %, 70 %, 17 °C und 22 °C. Dass dein Plan getrennte Quadrate und eine feste Zählregel hat, ist gut. Du unterscheidest auch sauber zwischen einem Zusammenhang und einer Ursache: Licht, Temperatur, Feuchte und Wurzeln hängen zusammen, und drei Quadrate sind wenig.\n\n**Noch nicht gezeigt:** die eigene Aufnahme mit Rohprotokoll, so wie das Ziel sie verlangt. Ich speichere das Lernziel deshalb noch nicht. Fehlen noch diese Punkte:\n\n- Im Plan fehlt, wie du die Streifen schonst. Wie kommst du an die Quadrate, ohne etwas zu betreten oder zu beschädigen?\n- Im Plan fehlt auch, wie du das Licht pro Quadrat beschreibst. Das gehört ins Protokoll, weil Licht ein möglicher zweiter Faktor ist.\n- Mit den Beispieldaten hast du nur ausgewertet, nicht aufgenommen.\n\n**Nächste Aufgabe:** Auch im Winter lässt sich etwas aufnehmen, zum Beispiel Gräser, Moose, Flechten, Immergrüne und Rosetten. Dafür brauchst du keinen Garten, ein Park-, Hof- oder Wegrand mit Erlaubnis reicht. Such dir zwei Streifen mit einem klaren Unterschied, etwa Schatten und Sonne oder Mauerfuß und offene Fläche. Gehe so vor:\n\n1. Lose pro Streifen drei Quadrate aus, ohne die Fläche zu betreten.\n2. Schreibe ein Rohprotokoll mit Ort, Tag, Uhrzeit und Auswahl. Beschreibe pro Quadrat das Licht. Notiere, wenn du die Bodentemperatur nicht messen kannst (zum Beispiel wegen gefrorenem Boden), und begründe den Grund.\n3. Nenne pro Quadrat die Formen mit festen Namen und schätze die Deckung.\n4. Berechne die Mittelwerte und beziehe sie auf deine Vermutung. Nenne außerdem eine zweite mögliche Erklärung neben der Temperatur.\n\nWenn du das draußen nicht machen kannst, schreibe das vollständige Rohprotokoll für die Beispieldaten. Erfinde dabei eine plausible Messlücke, etwa einen gefrorenen Boden oder eine Wurzel im Weg, und begründe sie. Danach lösen wir den Rest."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0f632595-5875-5a95-83d8-7de3180bdaa6",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.5,
+    "learner": 16.9
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich habe die Aufnahme heute draußen gemacht und lege mein Protokoll vor.\n\n**1. Rohprotokoll**\n- **Ort:** Hofrand mit Wegstreifen, Erlaubnis habe ich eingeholt. Kein Schutzgebiet, kein Gewässer.\n- **Tag und Zeit:** 25.12.2026, 11:00 bis 12:15 Uhr. Es war klar, etwa 3 °C Lufttemperatur und windstill.\n- **Streifen A:** Mauerfuß an der Nordseite, 3 m lang, also 6 Felder à 50 cm.\n- **Streifen B:** offener Streifen an der Südseite, ebenfalls 3 m, 6 Felder.\n- **Auslosung:** Ich habe die Felder 1 bis 6 nummeriert und mit einem Würfel gezogen, ohne Zurücklegen. Bei Nachbarfeldern habe ich neu gewürfelt.\n  - A: Felder 1, 4, 6.\n  - B: Felder 2, 4, 6.\n- **Schonung:** Ich habe nichts betreten und nichts abgerissen. Die Streifen sind schmal und ich konnte sie vom Weg aus erreichen. Ich habe einen Zollstock-Rahmen von 50 × 50 cm aufgelegt. Unbekannte Pflanzen habe ich fotografiert, nicht gepflückt.\n- **Licht:**\n  - A1, A4, A6: durchgehend Schatten, die Sonne erreicht den Mauerfuß im Dezember nicht.\n  - B2, B4, B6: direkte Sonne, B6 hat kurz Schatten von einem Zaunpfosten.\n\n**2. Formen und Deckung**\n\n| Quadrat | Formen | Anzahl | Deckung | Bodentemp. 5 cm |\n| --- | --- | --- | --- | --- |\n| A1 | Moos M, Gras G | 2 | 50 % | kein Wert |\n| A4 | Moos M | 1 | 70 % | kein Wert |\n| A6 | Moos M, Efeu E (gelappt, immergrün), Rosette R1 | 3 | 30 % | kein Wert |\n| B2 | Gras G, Rosette R2 (gezähnt), Moos M | 3 | 35 % | 4,5 °C |\n| B4 | G, R2 | 2 | 25 % | 5,0 °C |\n| B6 | G, R2, Klee K (dreiteilig), M | 4 | 45 % | 5,5 °C |\n\n**Messlücke:** In Streifen A war der Boden oberflächlich gefroren. Der Fühler ging nicht 5 cm tief hinein, und ich habe ihn nicht mit Gewalt eingeschlagen. Deshalb gibt es für A keinen Bodentemperaturwert. Die Lufttemperatur am Boden habe ich nicht als Ersatz genommen, weil sie nicht vergleichbar ist. Bei den Rosetten bin ich mir bei der Art nicht sicher, deshalb haben sie nur feste Namen.\n\n**3. Auswertung**\n- **Formen:**\n  - A: (2+1+3)/3 = 2,0.\n  - B: (3+2+4)/3 = 3,0.\n- **Deckung:**\n  - A: (50+70+30)/3 = 150/3 = 50 %.\n  - B: (35+25+45)/3 = 105/3 = 35 %.\n- **Temperatur:**\n  - B: (4,5+5,0+5,5)/3 = 15/3 = 5,0 °C.\n  - A: keine Daten, ein Vergleich ist nicht möglich.\n\n**Bezug zur Vermutung:** Meine Vermutung war: Im Sonnenstreifen gibt es mehr Formen. Das passt mit 3,0 zu 2,0. Bei der Deckung ist es umgekehrt, A hat mehr (50 % zu 35 %). Das liegt hauptsächlich am Moos, das im Schatten dicht wächst. Die Formenzahl und die Deckung zeigen also nicht in dieselbe Richtung. Mit nur drei Quadraten je Streifen und einem Tag ist der Beleg schwach.\n\n**Zweite Erklärung neben der Temperatur:** Die Bodenfeuchte. Am Mauerfuß ist es vermutlich feuchter, weil dort weniger verdunstet. Das könnte das Moos begünstigen, auch ohne Temperatureinfluss. Möglich wären auch Betritt oder Streusalz am Weg. Die Temperatur allein kann den Unterschied nicht erklären, denn für A fehlt der Wert, und Licht, Feuchte und Temperatur hängen zusammen. Ein Zusammenhang ist noch kein Beweis für eine Ursache.\n\nFehlt in diesem Protokoll noch etwas?",
+   "coach": [
+    "Dein Protokoll ist vollständig, und ich habe das Lernziel als gemeistert gespeichert.\n\n**Was überzeugt hat:**\n- **Planung:** Du hast eine begründete Vermutung aufgestellt, ausgelost, eine Zählregel festgelegt und die Messung vergleichbar geplant.\n- **Aufnahme:** Das Rohprotokoll ist sauber. Es nennt Ort, Zeit, Auswahl, Schonung und das Licht je Quadrat. Die Formen sind mit festen Namen und Deckung festgehalten.\n- **Messlücke:** Der Boden in Streifen A war gefroren, und du hast ihn nicht mit Gewalt aufgeschlagen. Du hast auch keine Lufttemperatur als Ersatz genommen, weil sie nicht vergleichbar ist.\n- **Auswertung:** Alle Mittelwerte stimmen: Formen 2,0 gegen 3,0, Deckung 50 % gegen 35 %, Temperatur in B 5,0 °C.\n- **Deutung:** Du hast gesehen, dass Formenzahl und Deckung in verschiedene Richtungen zeigen, und das Moos als Grund genannt. Als zweite Erklärung hast du die Bodenfeuchte genannt und den Zusammenhang nicht mit einer Ursache gleichgesetzt.\n\nAls nächstes Thema wartet: **Standortbezogene Lebensraumeignung mit Feld- und Wirkungsdaten beurteilen**. Dort ermittelst du in einem eigenen Versuch, wie ein Umweltfaktor auf eine Art wirkt. Danach vergleichst du ihn mit den Werten an einem Standort.\n\nPasst es dir, damit weiterzumachen, oder möchtest du vorher noch etwas zum Freilandprotokoll klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "0f632595-5875-5a95-83d8-7de3180bdaa6",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "0f632595-5875-5a95-83d8-7de3180bdaa6",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "843484b9-1acf-54e0-a030-bc214b3b0656",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "843484b9-1acf-54e0-a030-bc214b3b0656",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.4,
+    "learner": 26.5
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Standortbezogene Lebensraumeignung mit Feld- und Wirkungsdaten beurteilen\n\nHier geht es um die Frage, ob ein Standort für eine Art passt. Du ermittelst dafür selbst, wie ein Umweltfaktor wirkt, und vergleichst das mit den Werten am Standort.\n\n**Der Einstieg: Salat im Gewächshaus**\n\nIm Frühjahr keimte der Salat gut, im Sommer kaum noch. Ist es den Samen zu warm? Im Sommer kann es im Gewächshaus auch trockener sein. Deshalb prüfst du die Temperatur zuerst allein. Die Beispieldaten sind erfunden: Dieselbe Sorte, 25 Samen je Schale, zufällig verteilt, gleiche Feuchte, gleiches Licht. Nur die Temperatur unterscheidet sich. Gezählt werden nur Samen mit sichtbarer Wurzel nach fünf Tagen.\n\n| Temperatur | Schale a | Schale b |\n| --- | --- | --- |\n| 19 °C | 23 | 22 |\n| 32 °C | 5 | 5 |\n\n- **Versuch:** Bei 19 °C keimten 45 von 50 Samen (90 %), bei 32 °C nur 10 von 50 (20 %). Das spricht dafür, dass die Wärme die Keimung in diesen fünf Tagen gebremst hat.\n- **Standort:** Das Thermometer an der Tür zeigt mittags 32 °C. Unten in der Saatkiste, wo die Samen liegen, waren es aber über fünf Tage etwa 19 °C.\n- **Urteil:** Für die Keimung passt die Temperatur in der Kiste also gut. Dass die Wärme den Ausfall erklärt, ist damit unwahrscheinlich.\n- **Offen:** Vielleicht war das Papier im Versuch viel feuchter als die Erde in der Kiste. Und der Keimversuch sagt nichts darüber, ob die Pflanzen später kräftige Köpfe bilden.\n\n**Deine Aufgabe: Kresse nach dem Winter**\n\nDu bleibst zu Hause. Nach dem Streuen gelangt Kochsalz mit dem Schmelzwasser in den Boden. In einem erfundenen Beispiel enthält das Bodenwasser am Straßenrand vier Tage lang etwa 10 g/L Kochsalz, weiter weg 2 g/L. Das wenige Salz im Leitungswasser vernachlässigst du.\n\n1. **Vermutung und Rechnung:**\n   - Wie wirkt sich das Salz auf Gartenkresse aus? Notiere deine Vermutung.\n   - Löse 10 g Kochsalz in Leitungswasser und fülle auf 1 L auf.\n   - Miss davon 20, 50 und 100 mL ab und fülle jede Portion auf 100 mL auf. Die Kontrolle ist Leitungswasser ohne Zusatz.\n   - Beim Verdünnen bleibt die Salzmenge in jeder Portion gleich. Wie viel Gramm Salz pro Liter hast du jeweils? Zeige deinen Rechenweg.\n2. **Versuch (selbst durchführen):**\n   - Nimm acht gleiche Schalen mit gleich viel Küchenpapier, also zwei je Salzgehalt.\n   - Gib gleich viel der passenden Flüssigkeit hinein, gerade so viel, dass das Papier nass ist und kein Wasser steht.\n   - Lege auf jede Schale 20 unbehandelte Kressesamen derselben Packung mit Abstand und zufällig verteilt.\n   - Stelle die beschrifteten Schalen in zufälliger Reihenfolge ans selbe helle Fenster ohne direkte Sonne und decke sie locker ab.\n   - Wiege jede fertige Schale mit Deckel. Wiege täglich nach und ersetze fehlendes Wasser mit Leitungswasser, bis die Schale wieder so viel wiegt wie am Anfang.\n3. **Protokoll und Messung:**\n   - Halte im Rohprotokoll Zeit, Mengen, Temperatur und Abweichungen fest.\n   - Zähle nach vier Tagen je Schale alle Samen mit sichtbarer Wurzel.\n   - Miss bei jedem davon die Hauptwurzel in Millimetern. Bei einer Krümmung folgst du ihr mit einem Faden und misst den Faden. Ziehe keine Wurzel aus dem Papier.\n   - Notiere Keimzahl und Einzellängen je Schale. Vermerke fehlende Längen, bilde den Mittelwert nur aus messbaren Wurzeln und ohne Messwerte keinen.\n4. **Auswertung:**\n   - Wie gut eignen sich die beiden Stellen für die ersten vier Tage? Vergleiche Keimzahlen und mittlere Längen bei jedem Zusatz mit der Kontrolle.\n   - Wie sicher ist dein Urteil, und warum?\n   - Welche Frage bleibt offen?\n   - Warum gibst du beim Nachfüllen kein Salz zu?\n\nSicherheit und Entsorgung: Iss nichts davon. Spüle das salzige Papier mit den gesunden Keimlingen vorsichtig mit Leitungswasser, lege es auf feuchte Erde und pflege die Kresse weiter. Übrige Samen säst du in Töpfe. Loses Papier kommt in den Restmüll, Flüssigkeiten in den Ausguss. Spüle die Schalen und wasche die Hände. Bei Schimmel brichst du ab und überlässt Entsorgung und Reinigung einem Erwachsenen.\n\nWenn dein Versuch nicht auswertbar ist, nutze diese erfundenen Beispieldaten getrennt von deinen eigenen Rohwerten:\n\n| Zusatz | gekeimt je Schale | mittlere Wurzellänge je Schale |\n| --- | --- | --- |\n| 0 g/L | 20 und 19 | 31 und 33 mm |\n| 2 g/L | 19 und 20 | 30 und 32 mm |\n| 5 g/L | 18 und 17 | 21 und 23 mm |\n| 10 g/L | 11 und 10 | 5 und 7 mm |\n\nFang gern mit Vermutung und Rechnung an. Bei Fragen erkläre ich dir etwas."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "843484b9-1acf-54e0-a030-bc214b3b0656",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "843484b9-1acf-54e0-a030-bc214b3b0656",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.4,
+    "learner": 2
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Vermutung und Rechnung**\n- **Vermutung:** Je mehr Salz im Wasser ist, desto weniger Samen keimen und desto kürzer bleiben die Wurzeln. Salzwasser erschwert die Wasseraufnahme, weil das Wasser eher in der Lösung bleibt. 2 g/L wirken vermutlich kaum, 10 g/L stark.\n- **Rechnung:** Ich habe 10 g Salz auf 1 L aufgefüllt, das sind 10 g/L. Die Salzmenge bleibt beim Verdünnen gleich, deshalb gilt: Salzmenge = 10 g/L · Volumen, Gehalt = Salzmenge / 0,1 L.\n  - 20 mL: 10 g/L · 0,020 L = 0,2 g, und 0,2 g / 0,1 L = **2 g/L**.\n  - 50 mL: 10 g/L · 0,050 L = 0,5 g, und 0,5 g / 0,1 L = **5 g/L**.\n  - 100 mL: 10 g/L · 0,100 L = 1 g, und 1 g / 0,1 L = **10 g/L**. Hier wird nicht verdünnt.\n  - Kontrolle: 0 g/L, nur Leitungswasser.\n  - Check: Die 5 g/L liegen genau zwischen 2 und 10 g/L, und 2·2,5 = 5 passt zu 20·2,5 = 50 mL.\n\n**2. Durchführung und Rohprotokoll (eigener Versuch)**\n- **Aufbau:** Ich habe acht Schalen mit je 3 Lagen Küchenpapier und je 10 mL Flüssigkeit verwendet, zwei Schalen je Salzgehalt. Auf jede Schale kamen 20 Kressesamen derselben Packung. Die Schalen habe ich mit Zettelnummern beschriftet, per Los angeordnet und locker abgedeckt ans Nordfenster gestellt, ohne direkte Sonne. Die Raumtemperatur lag bei 20 bis 21 °C.\n- **Zeit:** Start 21.12. um 18:00 Uhr, Zählung am 25.12. um 18:00 Uhr (vier Tage). Täglich habe ich gewogen und mit Leitungswasser auf das Startgewicht aufgefüllt, meist 0,5 bis 1 g.\n- **Abweichungen:**\n  - Der Deckel von Schale 5 g/L (b) saß schief. Sie hatte am zweiten Tag etwa 2 g Verlust, ich habe nur Wasser aufgefüllt.\n  - In Schale 10 g/L (b) waren bei 2 gekeimten Samen die Wurzeln unter das Papier gewachsen. Ich habe sie nicht herausgezogen und als \"nicht messbar\" vermerkt. Der Mittelwert dieser Schale stammt also aus 9 Wurzeln.\n  - Die Krümmungen habe ich mit Faden gemessen.\n  - Gegen Ende hatte keine Schale Schimmel.\n\n| Zusatz | gekeimt (a / b) | mittlere Wurzellänge (a / b) |\n| --- | --- | --- |\n| 0 g/L | 19 / 20 | 28 / 31 mm |\n| 2 g/L | 19 / 18 | 27 / 29 mm |\n| 5 g/L | 17 / 16 | 19 / 20 mm |\n| 10 g/L | 9 / 11 | 4 / 6 mm (b aus 9 Wurzeln) |\n\n**3. Auswertung**\n- **Mittelwerte Keimzahl** (von je 20 Samen):\n  - 0 g/L: (19+20)/2 = 19,5.\n  - 2 g/L: (19+18)/2 = 18,5, also 18,5/19,5 ≈ 95 % der Kontrolle.\n  - 5 g/L: (17+16)/2 = 16,5, also ≈ 85 %.\n  - 10 g/L: (9+11)/2 = 10,0, also ≈ 51 %.\n- **Mittelwerte Wurzellänge:**\n  - 0 g/L: (28+31)/2 = 29,5 mm.\n  - 2 g/L: (27+29)/2 = 28,0 mm, also ≈ 95 %.\n  - 5 g/L: (19+20)/2 = 19,5 mm, also ≈ 66 %.\n  - 10 g/L: (4+6)/2 = 5,0 mm, also ≈ 17 %.\n- **Eignung:**\n  - Weiter weg (2 g/L) ist der Standort für die ersten vier Tage gut geeignet. Keimung und Länge liegen nur etwa 5 % unter der Kontrolle.\n  - Am Straßenrand (10 g/L) ist er schlecht geeignet. Nur etwa die Hälfte keimt, und die Wurzeln sind nur etwa ein Sechstel so lang wie in der Kontrolle.\n  - Die Vermutung passt.\n- **Sicherheit:**\n  - Bei 10 g/L ist das Urteil ziemlich sicher. Der Unterschied ist viel größer als die Streuung innerhalb der Paare (Keimung 9 und 11, Länge 4 und 6 mm).\n  - Bei 2 g/L ist es unsicher. Der Unterschied zur Kontrolle (1 Samen, 1,5 mm) liegt im Bereich der Streuung zwischen den Schalen, ich kann ihn nicht sicher von Zufall trennen.\n  - Es sind nur zwei Schalen je Stufe, ein einziger Versuch und 20 Samen. Außerdem gibt es die Messlücke bei 10 g/L (b), und die Schale mit dem schiefen Deckel kann etwas verzerrt sein.\n  - Papier ist nicht dasselbe wie Boden. Im Boden kann Salz teils gebunden werden oder ausgewaschen sein, außerdem schwankt der Salzgehalt dort.\n- **Offene Frage:** Wie entwickeln sich die Keimlinge nach den vier Tagen weiter, zum Beispiel nach dem Ausspülen, und wirkt das Salz auf Wildpflanzen genauso wie auf Kresse? Auch ungeklärt ist, ob der Salzgehalt im Boden wirklich vier Tage lang konstant bei 10 g/L liegt.\n- **Warum kein Salz beim Nachfüllen?** Beim Verdunsten geht nur Wasser verloren, das Salz bleibt im Papier. Gäbe ich Salzlösung dazu, stiege der Salzgehalt über die Tage an. Das wäre ein zweiter, unbeabsichtigter Faktor. Mit reinem Wasser bleibt die Salzmenge gleich, und die Konzentration bleibt etwa so wie geplant.\n\nDas ist meine vollständige Abgabe. Passt die Begründung bei der Sicherheit so?",
+   "coach": [
+    "Deine Abgabe ist fast vollständig. Die Salzgehalte 2, 5 und 10 g/L hast du richtig berechnet. Auch die Prozentwerte stimmen: 95 %, 85 % und 51 % bei der Keimung und 95 %, 66 % und 17 % bei den Wurzeln. Dass beim Nachfüllen nur Wasser verdunstet und kein Salz, hast du richtig begründet. Dein Sicherheitsurteil ist gut: Bei 10 g/L ist der Unterschied viel größer als die Streuung innerhalb der Paare, bei 2 g/L liegt er im Bereich der Streuung. Auch die Grenzen deines Versuchs hast du richtig benannt: nur zwei Schalen, Papier statt Boden, die Messlücke und der schiefe Deckel.\n\nIch speichere das Lernziel noch nicht, weil im Rohprotokoll ein Teil fehlt. Die Aufgabe verlangt Keimzahl und **Einzellängen** je Schale. In deiner Tabelle stehen nur Mittelwerte. Aus ihnen sehe ich nicht, ob die Mittelwerte wirklich aus den messbaren Wurzeln gebildet sind. Die Schale 10 g/L (b), bei der 2 von 11 Wurzeln nicht messbar waren, ist dafür der wichtigste Fall.\n\n**Nächster Schritt:** Gib mir die einzelnen Wurzellängen in mm für diese beiden Schalen aus deinen Aufzeichnungen:\n- **10 g/L (b):** Gib die 9 messbaren Längen an und vermerke die 2 nicht messbaren.\n- **5 g/L (b):** Gib alle Längen an.\n\nRechne daraus den Mittelwert nach. Er sollte zu 6 mm und 20 mm passen. Wenn er abweicht, korrigiere die Tabelle und sag mir, was sich dadurch an deinem Urteil ändert. Dann ist dein Protokoll vollständig."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "843484b9-1acf-54e0-a030-bc214b3b0656",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10,
+    "learner": 28.7
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Hier sind die Einzelwerte aus meinen Aufzeichnungen, alle in mm.\n\n**10 g/L (b):** 11 Samen gekeimt, 9 Wurzeln messbar, 2 nicht messbar (unter das Papier gewachsen, nicht herausgezogen).\n- Längen: 3, 4, 5, 5, 6, 6, 7, 8, 10\n- Summe: 3+4+5+5+6+6+7+8+10 = 54\n- Mittelwert: 54/9 = 6,0 mm. Das passt zur Tabelle.\n\n**5 g/L (b):** 16 Samen gekeimt, alle 16 Wurzeln messbar.\n- Längen: 12, 14, 15, 16, 17, 18, 19, 20, 20, 21, 22, 23, 24, 25, 26, 28\n- Summe: 12+14+15+16+17+18+19+20 = 151 und 20+21+22+23+24+25+26+28 = 189, zusammen 340. Das passt nicht zu 320, also rechne ich neu: 12+14 = 26, +15 = 41, +16 = 57, +17 = 74, +18 = 92, +19 = 111, +20 = 131, +20 = 151, +21 = 172, +22 = 194, +23 = 217, +24 = 241, +25 = 266, +26 = 292, +28 = 320.\n- Mittelwert: 320/16 = 20,0 mm. Das passt zur Tabelle. Mein erster Block war falsch, weil ich die zweite 20 doppelt gezählt habe. Die Fortlaufende Summe zeigt 320.\n\n**Tabelle:** Sie bleibt unverändert, ich musste nichts korrigieren.\n\n**Folgen für das Urteil:**\n- Der Mittelwert bei 10 g/L (b) stammt nur aus den 9 messbaren Wurzeln. Die 2 Wurzeln unter dem Papier fehlen, und ich weiß nicht, ob sie länger oder kürzer waren.\n- Wären sie beide z. B. 20 mm lang gewesen, läge der Mittelwert bei (54+40)/11 ≈ 8,5 mm. Das ist immer noch weniger als ein Drittel der Kontrolle von 29,5 mm.\n- Das Urteil \"bei 10 g/L schlecht geeignet\" ändert sich daher nicht. Der genaue Wert dieser Schale ist aber etwas unsicherer, als die Tabelle vermuten lässt.\n- Die 5 g/L (b) sind vollständig belegt. Der schiefe Deckel hat keine Auffälligkeit in den Längen gezeigt, die Werte liegen zwischen 12 und 28 mm, also nicht ungewöhnlich weit von denen der anderen Schale entfernt.\n\nDas ist meine vollständige Abgabe für diesen Schritt. Ist das Protokoll damit vollständig?",
+   "coach": [
+    "Dein Protokoll ist jetzt vollständig. Ich habe das Lernziel als gemeistert gespeichert.\n\n**Was überzeugt hat:**\n- **Einzelwerte:** Die Mittelwerte stimmen mit den Einzellängen überein. Bei 10 g/L (b) ergeben 54 mm aus 9 Wurzeln 6,0 mm, bei 5 g/L (b) ergeben 320 mm aus 16 Wurzeln 20,0 mm. Deinen Rechenfehler beim ersten Versuch hast du selbst gefunden und korrigiert.\n- **Messlücke:** Die 2 nicht messbaren Wurzeln hast du nicht mitgezählt und das offen angegeben. Mit dem Gedankenspiel (beide 20 mm lang) hast du gezeigt, dass das Urteil bei 10 g/L bleibt.\n- **Versuch und Rechnung:** Kontrolle, Wiederholungen, Salzgehalte beim Verdünnen und das Nachfüllen nur mit Wasser sind richtig und klar erklärt.\n- **Urteil:** Du hast die beiden Standorte getrennt beurteilt. Den Straßenrand (10 g/L) hast du als schlecht geeignet eingestuft, die Stelle weiter weg (2 g/L) als gut geeignet. Du hast begründet, wie sicher das jeweils ist, und eine offene Frage genannt.\n\nAls nächstes steht **Das Hochbeet im Pflasterhof** an. Das ist eine Prüfung mit 20 Punkten. Du arbeitest sie allein ab und gibst sie einmal komplett ab. Vorher gibt es keine Hinweise oder Rückmeldungen. Der Teil C braucht elf Tage Vorlauf, weil du Erbsen aussäst. Du kannst die Prüfung also erst nach dieser Wartezeit vollständig abgeben.\n\nPasst es dir, damit weiterzumachen, oder möchtest du vorher noch etwas zum Salzversuch klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "843484b9-1acf-54e0-a030-bc214b3b0656",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "843484b9-1acf-54e0-a030-bc214b3b0656",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "647c07d3-1521-5eea-8bf7-81c4907c3000",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "647c07d3-1521-5eea-8bf7-81c4907c3000",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.6,
+    "learner": 12.4
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Das Hochbeet im Pflasterhof\n\nDas ist eine Prüfung. Du bearbeitest alles allein und gibst es **einmal vollständig** ab. Vorher prüfe, bestätige oder bespreche ich keinen Teil und gebe auch keine Hinweise. Wenn du nur einzelne Teile schickst, bestätige ich nur den Eingang und frage, ob noch mehr kommt. Wenn du nicht weiterkommst, kannst du abgeben, was du hast. Es wird so bewertet, wie es ist. Du kannst die Prüfung auch ohne Punktzahl verlassen. Die Höchstpunktzahl beträgt **20 Punkte**.\n\n---\n\n**Aufgabe**\n\nIn einem Hof wachsen Pflanzen zwischen den Platten. Daneben steht ein Hochbeet. Beginne mit C, elf Tage vor der Auswertung. Plane mit fertigen Rohprotokollen etwa eine Dreiviertelstunde für die Auswertung ein. Alle Angaben zum Beispielhof sind erfunden. Halte die Beispieldaten von deinen Rohprotokollen getrennt. Fehlen dir eigene Beobachtungen, werte die Beispieldaten aus. Auch ein fehlender Unterschied ist ein Ergebnis. Ohne eigene Durchführung bleibt der jeweilige praktische Teil offen.\n\n**A · Vom Pflaster zum Beet.** Suche mit Erlaubnis einen ebenen, verkehrsfreien Platz mit bewachsenen Fugen außerhalb von Schutzgebieten. Bleib auf den Platten. Betrachte die Pflanzen mit einer Lupe, ohne etwas zu berühren. Wasche danach die Hände.\n\nWähle eine Pflanze in einer Fuge aus. Bestimme sie mit dem Hofschlüssel. Ein Trieb ist hier ein Stängel mit seinen Blättern. Eine Kapsel sieht aus wie ein winziger Behälter. Dokumentiere Fundstelle, Quelle und Weg mit den sichtbaren Merkmalen. Wie weit kommst du sicher? Welches weitere Merkmal könntest du mit einem ausführlicheren Schlüssel prüfen? Der Schlüssel erfasst nur einige Gruppen. Bei Unsicherheit hältst du an.\n\n| Hofschlüssel | trifft zu | trifft nicht zu |\n| --- | --- | --- |\n| a. Am untersuchten Trieb sitzt eine Blüte. | Blütenpflanze, weiter bei b | weiter bei c |\n| b. Die Blüte hat vier deutlich erkennbare, kreuzweise angeordnete Blütenblätter. | Blütenpflanze mit Kreuzform | andere Blütenform |\n| c. Viele winzige Stämmchen mit dicht stehenden Blättchen bilden ein Polster. | weiter bei d | offen |\n| d. Aus den Stämmchen ragen feine Stiele mit je einer Kapsel an der Spitze. | vermutlich Laubmoos | moosartiges Polster |\n\nPlane einen Vergleich zwischen Rand und Mitte des Platzes. Formuliere vorher eine Vermutung zur Häufigkeit einer Gruppe. Lege vorab für alle Gruppen eine Zählregel fest. Wähle die Fugenstücke unabhängig von deinem ersten Fund und vom Bewuchs aus. Beschreibe dein Verfahren. Untersuche selbst je zwei Stücke von 35 cm Länge. Notiere Ort und Tag im Rohprotokoll. Beschreibe für jedes Stück das Material in der Fuge und miss die Fugenbreite in der Mitte des Stücks. Trage für jedes Stück die gefundenen Gruppen und ihre Häufigkeiten nach deiner Regel ein. Beschreibe unbekannte Pflanzen nach sichtbaren Merkmalen. Notiere auch Stücke ohne Bewuchs. Vergleiche die Häufigkeiten. Was ergibt sich für deine Vermutung? Nenne eine Grenze der Stichprobe.\n\n*Beispieldaten für das Pflaster.* Am Rand tragen beide Stücke dunkle Erde und Polster aus winzigen, dicht beblätterten Stämmchen ohne Blüten. In beiden Stücken sitzt auf manchen Stämmchen eine Kapsel an der Spitze eines feinen Stiels. Die Breiten sind 13 und 16 mm. In der Mitte siehst du hellen Sand in 6 und 8 mm breiten Fugen. Nur im letzten Stück blüht eine Pflanze mit vier Blütenblättern im Kreuz. Sonst ist kein Bewuchs sichtbar.\n\nIm Hochbeet des Beispielhofs hat jemand Erbsen derselben Sorte wie in C gesät. Über den Samen liegen entweder 3,5 cm oder 9 cm lockere Anzuchterde. Die Notiz zur Tiefe fehlt. Wie im Versuch C blieb die Erde feucht und etwa zimmerwarm. Am siebten Tag zeigten erst zwei von acht Erbsen einen Trieb über der Erde, am elften Tag sieben. Welche Tiefe passt nach deinem Versuch am ehesten zu diesem Verlauf? Begründe auch, wenn du dich nicht entscheiden kannst. Beziehe beide Zählungen ein. Was verriete die späte Zählung allein? Für die nächste Aussaat ist eine Saatrille gezogen. Nach der Messung werden die Erbsen darin 3,5 cm tief liegen. Bis Tag sieben soll bei mindestens sechs von acht Erbsen ein Trieb zu sehen sein. Vergleiche die gemessene Tiefe mit den Tiefen und Zählungen deines Versuchs und beurteile, wie gut sich diese Aussaat dafür eignet. Welche offene Frage schränkt dein Urteil ein?\n\n**B · Besuch an den Blüten.** Auf einer anderen Seite des Hofes stehen blaue Blumen in der Sonne und gelbe im Schatten. Eine Kamera erfasst bei gleich vielen offenen Blüten in der Sonne 36 Landungen von Hummeln in 42 min und im Schatten 26 in 28 min. Im Hofheft steht „In der Sonne gab es insgesamt mehr Landungen. Also lockt Sonne die Hummeln an.\" Prüfe beide Sätze. Rechne dazu auf gleiche Zeiten um. Was unterscheidet die beiden Gruppen von Blumen außer der Beleuchtung? Wie könntest du den Einfluss der Sonne besser prüfen, ohne die Hummeln zu stören?\n\n**C · Deine Erbsen.** Prüfe selbst, wie sich die Saattiefe darauf auswirkt, wann Erbsentriebe die Oberfläche erreichen. Verwende unbehandelte Gartenerbsen zur Aussaat aus einer Packung und vier gleiche, mindestens 15 cm hohe Blumentöpfe mit Abzugslöchern und Untersetzern. Arbeite mit leicht feuchter Erde und Gartenhandschuhen, ohne Staub aufzuwirbeln. Beschrifte jeden Topf mit der Saattiefe und einem Buchstaben. Fülle zuerst unterschiedlich viel Erde ein, damit die Oberfläche am Ende in allen Töpfen gleich hoch liegt. Verteile die Erbsen nach dem Zufall auf die Töpfe. Lege je vier mit Abstand auf die Erde. Bedecke die Erbsen in zwei Töpfen mit 3,5 cm, in den übrigen mit 9 cm derselben lockeren, leicht feuchten Anzuchterde. Stelle die Töpfe in zufälliger Reihenfolge an einen hellen Platz bei Zimmertemperatur. Halte die Erde gleichmäßig feucht, ohne dass Wasser im Untersetzer steht.\n\nNotiere im eigenen Rohprotokoll Starttag, Saattiefe und Samenzahl je Topf, die tatsächlichen Bedingungen und Abweichungen. Zähle sieben und elf Tage nach der Aussaat je Topf die Erbsen, deren Trieb schon aus der Erde schaut. Zähle jede Erbse pro Termin nur einmal. Trage beide Zählungen ein. Vergleiche die Tiefen an beiden Terminen, am frühen Termin auch für die einzelnen Töpfe. Welche Wirkung erkennst du? Iss nichts davon. Wasche nach der Arbeit die Hände. Bei Schimmel brich ab und lass den Topfinhalt von einem Erwachsenen verpackt im Restmüll entsorgen. Sonst lass die Pflanzen weiterwachsen.\n\n*Beispieldaten für C.* In den beiden Töpfen mit flacher Saat zeigen zuerst vier und drei Erbsen einen Trieb, später vier und vier. Bei tiefer Saat sind es zuerst null und eine, später drei und vier.\n\n---\n\nGib alle Teile gemeinsam ab, wenn du fertig bist."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "647c07d3-1521-5eea-8bf7-81c4907c3000",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.6,
+    "learner": 7
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Prüfung: Das Hochbeet im Pflasterhof (meine vollständige Abgabe)**\n\nMeine Rohprotokolle und die erfundenen Beispieldaten halte ich getrennt.\n\n---\n\n## C · Meine Erbsen (eigener Versuch, begonnen vor elf Tagen)\n\n**Rohprotokoll**\n- **Start:** 14.12.2026, abends. Zählungen am 21.12. (Tag 7) und am 25.12. (Tag 11), jeweils abends.\n- **Material:** 4 gleiche Töpfe (16 cm hoch) mit Abzugslöchern und Untersetzern, unbehandelte Gartenerbsen aus einer Packung, lockere, leicht feuchte Anzuchterde, Gartenhandschuhe.\n- **Aufbau:** Die Erdoberfläche liegt in allen Töpfen 2 cm unter dem Rand. Bei flacher Saat habe ich unten 10,5 cm Erde eingefüllt, dann die Erbsen, dann 3,5 cm Erde. Bei tiefer Saat waren es unten 5 cm Erde, dann die Erbsen, dann 9 cm Erde. Die Schichten habe ich mit dem Lineal gemessen.\n- **Zufall:** Mit einer Münze habe ich ausgelost, welche Töpfe flach (A, D) und welche tief (B, C) bekommen. Die 16 Erbsen habe ich nummeriert gezogen, 4 je Topf mit Abstand. Die Reihenfolge am hellen Fenster habe ich gelost.\n- **Bedingungen:** 20 bis 21 °C, helles Fenster ohne direkte Sonne, Erde gleichmäßig feucht, kein Wasser im Untersetzer.\n- **Abweichungen:** Topf C war am Tag 3 zu nass und Wasser stand im Untersetzer. Ich habe es ausgegossen und danach sparsamer gegossen. Bei Topf D lag am Tag 7 eine Erbse gerade unter der Oberfläche. Ich habe sie nicht mitgezählt. Schimmel gab es nicht.\n\n| Topf | Tiefe | Erbsen | Tag 7 mit Trieb | Tag 11 mit Trieb |\n| --- | --- | --- | --- | --- |\n| A | 3,5 cm | 4 | 3 | 4 |\n| D | 3,5 cm | 4 | 2 | 4 |\n| B | 9 cm | 4 | 0 | 3 |\n| C | 9 cm | 4 | 1 | 3 |\n\n**Vergleich**\n- **Tag 7:** Flach sind es 3 + 2 = 5 von 8 (62,5 %), tief 0 + 1 = 1 von 8 (12,5 %). Auch die einzelnen Töpfe überlappen nicht: flach 3 und 2, tief 0 und 1.\n- **Tag 11:** Flach sind es 8 von 8 (100 %), tief 3 + 3 = 6 von 8 (75 %).\n- **Wirkung:** Tiefere Saat bringt die Triebe später an die Oberfläche. Der Unterschied ist früh groß (5 gegen 1) und später kleiner (8 gegen 6). Die tiefen Erbsen holen auf, aber nicht ganz.\n- **Grenze:** Es sind nur 4 Töpfe, 16 Erbsen und ein Versuch. Nicht jede Erbse muss keimfähig sein, und der Standort am Fenster kann kleine Unterschiede machen.\n\n**Hochbeet-Frage** (2 von 8 an Tag 7, 7 von 8 an Tag 11)\n- **Tag 7:** 2 liegt näher an tief (1 von 8) als an flach (5 von 8). Der Abstand beträgt 1 gegen 3.\n- **Tag 11:** 7 liegt genau zwischen tief (6) und flach (8). Beide haben den Abstand 1.\n- **Entscheidung:** Beide Zählungen zusammen passen am ehesten zu **9 cm**, vor allem wegen der frühen Zählung. Sicher ist das nicht, weil der Versuch klein ist und 7 von 8 auch zu 3,5 cm passen kann.\n- **Späte Zählung allein:** Sie verriete fast nichts, denn 7 von 8 liegt zwischen den beiden Tiefen. Der Unterschied zeigt sich vor allem früh.\n\n**Nächste Aussaat (Rille, 3,5 cm; Ziel: mindestens 6 von 8 bis Tag 7)**\n- In meinem Versuch zeigten bei 3,5 cm bis Tag 7 nur 5 von 8 einen Trieb, also knapp unter dem Ziel von 6. Tiefere Saat wäre schlechter (1 von 8).\n- **Urteil:** Die Aussaat ist **mäßig bis knapp geeignet**. Sie liegt nahe am Ziel, erreicht es in meinem Versuch aber nicht. Mit den Beispieldaten (4 + 3 = 7 von 8) würde sie das Ziel erreichen. Meine zwei Datensätze zeigen also, dass 6 von 8 in der Nähe der Streuung liegt.\n- **Offene Frage:** Gilt das auch im Hochbeet im Hof? Dort sind Temperatur (kälter als im Zimmer), Bodenfeuchte und Erdstruktur anders. Ich weiß nicht, wie stark die Keimung davon abhängt.\n\n*Beispieldaten für C (getrennt):* Flach sind es an Tag 7 vier und drei Triebe, also 7 von 8, an Tag 11 vier und vier, also 8 von 8. Tief sind es null und eine, später drei und vier (1 von 8, dann 7 von 8). Der Effekt ist derselbe: Tiefe Saat läuft später auf, der Abstand schrumpft nach elf Tagen.\n\n---\n\n## A · Vom Pflaster zum Beet\n\n**Rohprotokoll (eigene Aufnahme)**\n- **Ort und Zeit:** Hof meines Hauses, Erlaubnis liegt vor, kein Schutzgebiet. Tag 25.12.2026, 14:00 bis 14:45 Uhr, etwa 4 °C, trocken. Ich blieb auf den Platten und habe nichts berührt. Die Lupe habe ich nur darübergehalten. Danach habe ich die Hände gewaschen.\n- **Bestimmung einer Fugenpflanze (Quelle: Hofschlüssel):**\n  - Das gewählte Polster ist in Stück R4 (Fundstelle: Rand). Es hat keine Blüte, also a: nein, weiter bei c.\n  - Viele winzige Stämmchen mit dicht stehenden Blättchen bilden ein Polster, also c: ja, weiter bei d.\n  - Aus den Stämmchen ragen feine Stiele mit je einer Kapsel, also d: ja. Ergebnis: **vermutlich Laubmoos**.\n  - **Wie weit sicher?** Nur bis „vermutlich Laubmoos\". Die Art kenne ich nicht.\n  - **Weiteres Merkmal:** Mit einem ausführlicheren Schlüssel könnte ich Blattform und Mittelrippe sowie Form und Mündung der Kapsel prüfen. Dafür bräuchte ich ein Mikroskop.\n\n**Plan**\n- **Vermutung:** Moospolster sind am Rand häufiger als in der Mitte. Der Rand ist feuchter und weniger betreten, und in den Fugen sammelt sich Erde.\n- **Zählregel (vorab für alle Gruppen):**\n  - Ein Moospolster zählt, wenn es zusammenhängend mindestens etwa 1 cm² in der Fuge bedeckt. Jedes Polster zählt einmal.\n  - Eine Blütenpflanze nach Hofschlüssel zählt nur mit Blüte. Eine Pflanze mit vier Blütenblättern im Kreuz zählt als „Kreuzform\".\n  - Pflanzen ohne Blüte, die keine Moose sind, zählen als „unbestimmt\", je Spross einmal.\n  - Stücke ohne Bewuchs werden mit 0 notiert.\n- **Auswahl unabhängig von Fund und Bewuchs:** Rand und Mitte habe ich jeweils in 20 Stücke von 35 cm eingeteilt und nummeriert. Die Nummern habe ich mit einer Zufallszahl am Handy gezogen, bevor ich hinsah. Gewählt wurden Rand 4 und 13 sowie Mitte 6 und 17. Ein erstes Los (Rand 5) lag neben Stück 4 und wurde neu gezogen.\n\n| Stück | Material | Fugenbreite (Mitte des Stücks) | Moospolster | Kreuzform | unbestimmt |\n| --- | --- | --- | --- | --- | --- |\n| Rand 4 | dunkle Erde | 15 mm | 3 (2 mit Kapseln) | 0 | 1 |\n| Rand 13 | dunkle Erde, etwas Laub | 12 mm | 2 | 0 | 0 |\n| Mitte 6 | heller Sand | 7 mm | 0 | 0 | 0 (kein Bewuchs) |\n| Mitte 17 | heller Sand | 6 mm | 1 (klein, ohne Kapsel) | 0 | 1 |\n\n**Vergleich**\n- Am Rand zählte ich 5 Polster in 2 Stücken, das sind 2,5 je Stück. In der Mitte war es 1 Polster, also 0,5 je Stück. Unbestimmte Pflanzen gab es je eine. Kreuzform fand ich nirgends (im Dezember blüht auch kaum etwas).\n- **Vermutung:** Sie passt, denn Moos ist am Rand deutlich häufiger.\n- **Grenze der Stichprobe:** Es sind nur 2 Stücke je Lage an einem Wintertag. Rand und Mitte unterscheiden sich außerdem in Material (Erde oder Sand) und Fugenbreite. Ich kann daher nicht sagen, ob die Lage oder das Material wirkt.\n\n**Beispieldaten für das Pflaster (getrennt)**\n- Am Rand haben beide Stücke Polster mit Kapseln. Das ist nach Schlüssel vermutlich Laubmoos, und die Fugen sind breit (13 und 16 mm) mit dunkler Erde. In der Mitte sind die Fugen schmal (6 und 8 mm) mit Sand. Dort gibt es kein Moos, nur im letzten Stück eine Pflanze mit Kreuzform.\n- Bei der Vermutung „Moos ist am Rand häufiger\" ergeben sich 2 von 2 Stücken mit Moos am Rand und 0 von 2 in der Mitte. Das passt. Die Kreuzform kommt nur in der Mitte vor.\n- Es bleiben dieselben Grenzen: nur 2 Stücke je Lage, und Lage, Material und Breite sind gekoppelt.\n\n---\n\n## B · Besuch an den Blüten\n\n**Umrechnung**\n- **Sonne:** 36 Landungen in 42 min sind 36/42 ≈ 0,86 pro min, also 36 · 28/42 = 24 Landungen in 28 min (oder etwa 51 pro Stunde).\n- **Schatten:** 26 Landungen in 28 min sind 26/28 ≈ 0,93 pro min (etwa 56 pro Stunde).\n\n**Satz 1 („In der Sonne gab es insgesamt mehr Landungen\")**\n- Das stimmt als Zahl (36 gegen 26). Es wurde aber in der Sonne länger gefilmt (42 min gegen 28 min). Auf gleiche Zeit gerechnet gab es in der Sonne sogar etwas weniger Landungen (24 gegen 26 in 28 min). Der Satz stimmt also nur für die Rohzahlen und ist als Vergleich irreführend.\n\n**Satz 2 („Also lockt Sonne die Hummeln an\")**\n- Das folgt nicht. Der Unterschied ist gering (24 gegen 26) und kann Zufall sein.\n- Außerdem unterscheiden sich die Gruppen nicht nur in der Beleuchtung: Die eine hat blaue, die andere gelbe Blüten, vermutlich auch andere Arten mit anderem Nektar oder Duft, und sie stehen an verschiedenen Stellen im Hof.\n- Ein Zusammenhang wäre selbst bei einem größeren Unterschied noch kein Beweis für die Ursache.\n\n**Bessere Prüfung**\n- Dieselbe Art und Farbe nehmen (zum Beispiel Töpfe mit gleichen Blumen).\n- Sonne und Schatten wechseln, indem man die Töpfe umstellt oder in beiden Lagen jeweils beide Gruppen hat.\n- Gleich lange Beobachtungszeiten und gleich viele offene Blüten wählen.\n- An mehreren Tagen wiederholen und die Kamera aus Abstand laufen lassen, damit die Hummeln nicht gestört werden.\n\n---\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung mit **20 von 20 Punkten** bestanden (Bestehensgrenze: 17). Ich habe das Ergebnis gespeichert, das Ziel ist gemeistert.\n\n| Teil | Punkte | Bewertung |\n| --- | --- | --- |\n| A1 Bestimmung | 4 von 4 | Du bist im Hofschlüssel Schritt für Schritt bis „vermutlich Laubmoos\" gekommen und hast die Art offen gelassen. Fundort und Quelle sind angegeben. Als weitere Merkmale nennst du Blattform, Mittelrippe und Kapselform. |\n| A2 Stichprobe | 4 von 4 | Dein Rohprotokoll nennt Ort, Tag, Zufallsauswahl in beiden Zonen und die Zählregel. Fugenfüllung und Breite stehen je Stück darin. Du hast ein unpassendes Los neu gezogen und eine Grenze der Stichprobe genannt: Material und Fugenbreite sind mit der Lage verknüpft. |\n| A3 Saattiefe | 4 von 4 | Zur Hochbeet-Frage hast du beide Zählungen herangezogen und richtig gefolgert, dass die späte Zählung allein kaum etwas verrät. Dein Urteil zur nächsten Aussaat stützt sich auf deine eigenen Daten (5 von 8 bis Tag 7, das Ziel waren 6). Die offene Frage nach Hochbeet und Kälte schränkt es sinnvoll ein. |\n| B Hummeln | 4 von 4 | Du hast richtig auf gleiche Zeiten umgerechnet: 24 gegen 26 Landungen in 28 min. Du hast gesehen, dass „mehr Landungen insgesamt\" nur an der längeren Filmdauer liegt. Außerdem hast du Farbe und Art als Störfaktoren genannt und einen schonenden Vergleich mit denselben Blumen vorgeschlagen. |\n| C Erbsen | 4 von 4 | Dein Rohprotokoll ist vollständig: Starttag, Schichtaufbau, Zufall, Bedingungen und Abweichungen. Es hat beide Zählungen je Topf. Du hast den Effekt nach Terminen unterschieden (5 gegen 1 an Tag 7, 8 gegen 6 an Tag 11) und die Töpfe am frühen Termin einzeln verglichen. |\n\n**Zur Musterlösung:** Dein Weg stimmt mit ihr überein. Auch sie rechnet die Hummeldaten auf gleiche Zeiten um und trennt Beobachtung von Ursache. Auch sie sagt, die späte Zählung allein helfe kaum. Deine eigenen Daten weichen von den Beispieldaten ab, denn bei dir erreichte die flache Saat das Ziel von sechs Erbsen nicht ganz. Das ist kein Fehler, weil du dein Urteil an deinen eigenen Zahlen festgemacht hast.\n\nAls nächstes steht **Prüfung: Freiland und Lebensraumeignung** an (16 Punkte). Sie greift die Teile dieses Bereichs noch einmal auf. Dort führst du vier Untersuchungen unter fachkundiger Aufsicht selbst aus: Rasenflächen, Gewässerränder, einen Kressevergleich und einen Lichtvergleich mit Wasserlinsen. Sie dauert deutlich länger, und du brauchst Material und Freigabe.\n\nPasst es dir, damit weiterzumachen, oder möchtest du vorher noch etwas zu dieser Prüfung besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "647c07d3-1521-5eea-8bf7-81c4907c3000",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "647c07d3-1521-5eea-8bf7-81c4907c3000",
+      "expectedStateVersion": 11,
+      "earnedPoints": 20
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "647c07d3-1521-5eea-8bf7-81c4907c3000",
+      "savedMastery": 1,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "57537252-0dc6-507a-be9f-8553f567785e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "57537252-0dc6-507a-be9f-8553f567785e",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 30.3,
+    "learner": 63.9
+   }
+  }
+ ]
+}
