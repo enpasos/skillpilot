@@ -7128,11 +7128,16 @@ assert(landsNamingGraphicalWeight?.length === 5)
 const widenedExclusions = 3 * activeDurationPolicy.decisions
   .filter(row => row.jurisdiction && !landsNamingGraphicalWeight.includes(row.jurisdiction)).length
 assert.equal(widenedExclusions, 36)
-// The older tasks of the introductory phase left the national GK and LK, and the Länder keep them. A lower stage
+// The older tasks from E1 to Q3 left the national GK and LK, and the Länder keep them. A lower stage
 // that holds one now takes it from the full exposure. The others no longer have to leave it out.
+// Nine of them carry both course tags but stood in the national LK only. Eight examine a goal of an LK block, and the
+// collection "Photonenmodell und Fotoeffekt" belonged to the exercises of the LK.
+const photonCollection = '22bdd29e-00d3-5d43-97d6-8b442b8bfc8c'
+const advancedCourseGoals = new Set(physicsCourse.blocks.filter(({ level }) => level === 'L').flatMap(({ goalIds }) => goalIds))
 const withdrawnInCourses = [['GK', 'LK'], ['LK', 'GK']].flatMap(([course, other]) => [...withdrawnNationalTasks].filter(id => {
   const task = goalById.get(id)
-  return task && (task.tags?.includes(course) || !task.tags?.includes(other))
+  if (!task || (task.tags?.includes(other) && !task.tags.includes(course))) return false
+  return course === 'LK' || (id !== photonCollection && !task.requires?.some(goalId => advancedCourseGoals.has(goalId)))
 }))
 const withdrawnOccurrences = { held: 0, leftOut: 0 }
 for (const path of lowerAuthorities) {
@@ -7143,7 +7148,7 @@ for (const path of lowerAuthorities) {
     if (lands?.includes(view.scope.jurisdiction!)) withdrawnOccurrences[targetGoalIds.has(id) ? 'held' : 'leftOut'] += 1
   }
 }
-assert.deepEqual(withdrawnOccurrences, { held: 92, leftOut: 760 })
+assert.deepEqual(withdrawnOccurrences, { held: 112, leftOut: 1521 })
 // Sek I has no upper-course choice. The three national views now expose
 // the whole lower stage of each Land. Bind the measured changes separately
 // from the earlier editions and keep every other metric exactly as before.
@@ -7315,7 +7320,8 @@ const currentPhysics = rawLandscape as unknown as SkillLandscape
     const view = normalizeCompositionView(readJson(file))
     const { targetGoalIds } = collectCompositionProjectionRoleGoalIds(view.rootNodes, physicsAndMathGoalById)
     assert(targetGoalIds.has(RESISTANCE_ATLAS_TARGET) && targetGoalIds.has(RESISTANCE_TERMINAL), file)
-    assert.deepEqual(upperCircuitLk.filter(id => targetGoalIds.has(id)), expected, file)
+    assert.deepEqual(upperCircuitLk.filter(id => targetGoalIds.has(id)),
+      expected.filter(id => !withdrawnNationalTasks.has(id)), file)
   }
   const ids = bellMvRoute.goalIds
   function measure(landscape: SkillLandscape, id: 'CQR-104' | 'CQR-203',
