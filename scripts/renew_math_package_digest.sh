@@ -54,7 +54,6 @@ images = json.loads((out / "metadata/build-inputs.json").read_text(encoding="utf
 suffixes = [Path(row["artifactPath"]).suffix.lower() for row in images]
 model = json.loads((out / "metadata/release-model-conformance.json").read_text(encoding="utf8"))["counts"]
 closure = json.loads((out / "data/runtime/dependency-closure.json").read_text(encoding="utf8"))
-cards = sum(len(json.loads(path.read_text(encoding="utf8")).get("cards", ())) for path in (out / "data/cards").glob("*.json"))
 resources = json.loads((out / "data/resources/resource-index.json").read_text(encoding="utf8"))["resources"]
 # Besides the model and the images the package holds 44 contracts, licenses and reports, the ZIP also manifest and checksums.
 files = sum(path.is_file() for path in out.rglob("*")) + len(images) + 44
@@ -64,8 +63,8 @@ for path, pattern, value in (
         (conformance, r"--expect-binary-asset-count (\d+)", len(images)),
         (java_test, r"artifactsByKey\(\)\)\.hasSize\((\d+)\)", files),
         (java_test, r"landscapeIdByGoalId\(\)\)\.hasSize\((\d+)\)", model["goals"]),
+        (java_test, r"assertThat\(cardCount\)\.isEqualTo\((\d+)\)", model["cards"]),
         (java_test, r"definitionCount\(\)\)\.isEqualTo\((\d+)\)", len(closure["definitions"])),
-        (java_test, r"cardCount\)\.isEqualTo\((\d+)\)", cards),
         (java_test, r"resourcesById\(\)\)\.hasSize\((\d+)\)", len(resources)),
         (java_test, r"resourceHrefs\(\)\)\.hasSize\((\d+)\)", len(resources)),
         (java_test, r"resourcesByPublicUrl\(\)\)\.hasSize\((\d+)\)", len({row["publicUrl"] for row in resources if row.get("publicUrl")})),

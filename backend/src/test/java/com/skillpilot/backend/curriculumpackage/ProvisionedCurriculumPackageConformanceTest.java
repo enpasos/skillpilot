@@ -63,7 +63,7 @@ class ProvisionedCurriculumPackageConformanceTest {
                 throw new AssertionError("real package deck is not readable JSON", error);
             }
         }).sum();
-        // Every deck counts in both languages; scripts/renew_math_package_digest.sh writes this number.
+        // The renewal script counts the cards of both languages.
         assertThat(cardCount).isEqualTo(156);
         assertThat(snapshot.resourcesById().values())
                 .filteredOn(resource -> resource.delivery().equals("embedded"))
