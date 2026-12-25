@@ -914,7 +914,9 @@ export function motionReviews(root: string, unit: UnitInput, inputs: Verificatio
   const reading = motionCourse(root, inputs, 'physik', '684d0133d800d24a8435b09d652160d0ba3f9d41cdee6078e74f8d8d6cddac51', 'wagenfahrt-karte')
   // Corrected pictures of goals around the unit, one exercise text and the punctuation of one goal.
   const pictures = motionCourse(root, inputs, 'physik', 'bab2e6538a972fde59f985ba1b1121e402144051fce228bb9ff59c8439dd5faf', 'wagenfahrt-bilder')
-  if (!math || !reading || !pictures) return []
+  // The model solution of the arrival prediction names one more plausible reading.
+  const prediction = motionCourse(root, inputs, 'physik', '0b6827c9c93e2e95e92ab7bd6efeddcd61477fbd620481fcd79c655563e6e1f3', 'wagenfahrt-prognose')
+  if (!math || !reading || !pictures || !prediction) return []
   return individualReviews(root, unit, inputs).flatMap(observed => {
     // The earlier edition is replayed with the neighbours it was signed with.
     const path = previousCoursePath(observed, math)
@@ -950,7 +952,7 @@ export function motionReviews(root: string, unit: UnitInput, inputs: Verificatio
     const signed = { reference, revision: binding.revisions[criterion], row }
     // Each later edition has its own independent receipt.
     let review: Review | undefined = signed
-    for (const course of [math, reading, pictures]) review = review && courseReview(review, observed, course)
+    for (const course of [math, reading, pictures, prediction]) review = review && courseReview(review, observed, course)
     return review ? [review] : []
   })
 }
