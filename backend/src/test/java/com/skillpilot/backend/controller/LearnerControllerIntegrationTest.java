@@ -2212,6 +2212,24 @@ public class LearnerControllerIntegrationTest {
         attachReviewedPreparations(scopes, "/course-order-reviewed-preparations.json", 20, 56, 131);
         attachReviewedPreparations(scopes, "/path-b-reviewed-preparations.json", 8, 6, 20);
         attachReviewedPreparations(scopes, "/q2-q3-reviewed-preparations.json", 9, 4, 18);
+        // Lower-stage Chemistry and Biology: the file lists the targets that each Land's view and the catalog give there,
+        // derived without the backend. It replaces the earlier rows of the two subjects as a whole.
+        try (var stream = getClass().getResourceAsStream("/science-seki-reviewed-seeds.json")) {
+            assertThat(stream).isNotNull();
+            JsonNode subjects = objectMapper.readTree(stream);
+            for (String subject : List.of(CANONICAL_CHEMISTRY_ID, CANONICAL_BIOLOGY_ID)) {
+                assertThat(subjects.path(subject).size()).as(subject).isEqualTo(16);
+                for (var land : subjects.path(subject).properties()) {
+                    for (String duration : List.of("G8", "G9")) {
+                        String key = String.join("|", subject, land.getKey(), "SekI", duration, "GK");
+                        var row = scopes.path(key) instanceof com.fasterxml.jackson.databind.node.ObjectNode known
+                                ? known : objectMapper.createObjectNode();
+                        row.set("currentSeedAtomicGoalIds", land.getValue());
+                        scopes.set(key, row);
+                    }
+                }
+            }
+        }
         return scopes;
     }
 
@@ -2408,18 +2426,6 @@ public class LearnerControllerIntegrationTest {
         assertThat(assignments).as(resource).isEqualTo(assignmentCount);
     }
 
-    /**
-     * Lower-stage Chemistry goals that the Land's curriculum does not name. They are no targets there but
-     * preparations, learned where a target needs them (23 December 2026).
-     */
-    private static final Map<String, Set<String>> CHEMISTRY_SEK_I_PREPARATIONS = Map.of(
-            "DE-HB", Set.of("965ca297-5dbf-5e58-b5f0-6559a4433646"),
-            "DE-NI", Set.of("965ca297-5dbf-5e58-b5f0-6559a4433646"),
-            "DE-SL", Set.of("79db6d68-b402-5563-a348-f2784fed8867"),
-            "DE-SN", Set.of("79db6d68-b402-5563-a348-f2784fed8867"),
-            "DE-ST", Set.of("5a709938-e0f5-42b7-94f0-cfded08963a2"),
-            "DE-TH", Set.of("79db6d68-b402-5563-a348-f2784fed8867"));
-
     private void assertReviewedSeedFixture(SoftAssertions softly, JsonNode fixtures, String landscapeId,
             String jurisdiction, String stage, String duration, String course, RequiredLearningProjection projection)
             throws NoSuchAlgorithmException {
@@ -2444,60 +2450,6 @@ public class LearnerControllerIntegrationTest {
             additions.add(CourseTaskScopeTestData.HYPOTHESIS_TASK);
             additions.add(CourseTaskScopeTestData.DATA_TASK);
         }
-        // The curricula name neither lattice energy (BW, HB) nor a metal model (NI) in the lower stage; a wrong
-        // prerequisite of the salt classes brought them in. No target needs the others (23 December 2026).
-        if (CANONICAL_CHEMISTRY_ID.equals(landscapeId) && "SekI".equals(stage)) {
-            switch (jurisdiction) {
-                case "DE-BW" -> removals.add("c441d9e8-d9d9-5e55-a189-a37345541321");
-                case "DE-HB" -> removals.addAll(Set.of("c441d9e8-d9d9-5e55-a189-a37345541321",
-                        "17fe22c4-1248-5f37-9d0c-52ee4571d09f")); // Discuss the significance of redox reactions
-                case "DE-NI" -> removals.addAll(Set.of("fcaf8c9b-bd81-552e-9d91-43649895471e",
-                        "e313c1ee-a617-54ed-adea-c183da1e03d8", // purity of a substance
-                        "8576b82b-811a-5e13-b5dc-ec5d42030565")); // Chemically justify fire conditions and fire protection
-                case "DE-NW" -> removals.add("5e2eb826-6e60-5273-91d6-c23f6dfa33b1"); // particle size and surface
-                default -> { }
-            }
-            // The curricula name the resonance model (BY) and tests for ions (MV, SL, SN, ST) in the lower stage.
-            // Both goals became targets there with the Q1 blocks (24 December 2026).
-            switch (jurisdiction) {
-                case "DE-BY" -> additions.add("9ec85782-e8b4-5fd2-8352-588064ecd0ed");
-                case "DE-MV", "DE-SL", "DE-SN", "DE-ST" -> additions.add("a44af1fa-5988-5b7d-b206-691c6bbf7dd4");
-                default -> { }
-            }
-            // Telling pure substances from mixtures is a goal of its own now, and seven more curricula name the states
-            // of matter in the particle model (24 December 2026).
-            additions.add("2ab953f1-797d-5565-b3ba-640ea040effd");
-            if (Set.of("DE-HH", "DE-MV", "DE-NW", "DE-SH", "DE-SL", "DE-SN", "DE-ST").contains(jurisdiction)) {
-                additions.add("988888bb-1f88-55f9-9a44-f3f60469a297");
-            }
-            // These curricula name neither the two kinds of formula nor the two kinds of compound, and no target needs
-            // them any more.
-            if (Set.of("DE-BB", "DE-BE", "DE-HB", "DE-NI").contains(jurisdiction)) {
-                removals.add("7964cb36-e9b1-5176-9426-a82041a5b72f");
-            }
-            if (Set.of("DE-BB", "DE-BE").contains(jurisdiction)) {
-                removals.add("79db6d68-b402-5563-a348-f2784fed8867");
-            }
-        }
-        if (CANONICAL_BIOLOGY_ID.equals(landscapeId) && "SekI".equals(stage)) {
-            // The basic level of the KMK standards decides the Grundkurs since 25 December 2026. The curricula of these
-            // Länder name four of its goals for the lower stage already.
-            if (Set.of("DE-MV", "DE-SN", "DE-ST", "DE-TH").contains(jurisdiction)) {
-                additions.addAll(Set.of(
-                        "5f01403c-6560-5515-aa76-03860aa52315", // proteins and gene action chains for traits
-                        "8fb0e4eb-9822-564a-9c2d-f3a16f86a7f6", // genome mutations from karyograms
-                        "80a61704-a372-5ba3-adb8-340fbde05433", // abiotic factors and climate
-                        "ca6d4912-f4d2-5c57-86d9-70aa090cc32f")); // consequences of climate change for biodiversity
-            }
-            // The vertebrate cards apply where their goal does.
-            if (Set.of("DE-BY", "DE-HB", "DE-HE", "DE-HH", "DE-NW", "DE-SH", "DE-SL").contains(jurisdiction)) {
-                additions.add("b00dd3d9-8589-584c-a8cf-12efb4856dfe");
-            }
-            // The curricula name neither the ethogram (NI) nor the shape and gills of fish (HB), and no target needs
-            // them any more.
-            if ("DE-NI".equals(jurisdiction)) removals.add("9263ee6c-bf62-531c-bb09-78a4a51b8ed7");
-            if ("DE-HB".equals(jurisdiction)) removals.add("8a56672b-b662-5bcd-9f43-8ffc4abc4f01");
-        }
         // The basic level of the KMK standards names the product rule, simple compositions of functions and parameters
         // in context. The three goals are regular in the Grundkurs since 24 December 2026.
         String parameterGoal = "91e2f564-3bc8-4924-af85-2a3fa84c1471";
@@ -2507,8 +2459,6 @@ public class LearnerControllerIntegrationTest {
             additions.addAll(Set.of(parameterGoal, "cf48c918-f6c1-5429-8da6-14df43f2f550",
                     "d8f1fd06-785e-5d15-a8e5-7d8b36f91287"));
         }
-        Set<String> preparationsNow = CANONICAL_CHEMISTRY_ID.equals(landscapeId) && "SekI".equals(stage)
-                ? CHEMISTRY_SEK_I_PREPARATIONS.getOrDefault(jurisdiction, Set.of()) : Set.of();
         if (CANONICAL_PHYSICS_ID.equals(landscapeId) && "SekI".equals(stage)) {
             // The quotient comparison is already in all twenty reviewed learning sets.
             assertThat(jsonTextValues(fixture.required("currentLearningAtomicGoalIds"))).as(key)
@@ -2519,11 +2469,7 @@ public class LearnerControllerIntegrationTest {
         }
         List<String> seeds = new ArrayList<>(jsonTextValues(fixture.path("currentSeedAtomicGoalIds")));
         if (!removals.isEmpty()) assertThat(seeds).as(key).containsAll(removals);
-        assertThat(seeds).as(key).containsAll(preparationsNow);
-        softly.assertThat(projection.requiredByPaths().keySet()).as(key + " preparations without an official source")
-                .containsAll(preparationsNow);
         seeds.removeAll(removals);
-        seeds.removeAll(preparationsNow);
         seeds.addAll(additions);
         softly.assertThat(projection.seedAtomicGoalIds()).as(key + " exact reviewed seed identities")
                 .containsExactlyInAnyOrderElementsOf(seeds);
@@ -2815,39 +2761,39 @@ public class LearnerControllerIntegrationTest {
         // and its full canonical learning closure through the retained fixture;
         // acquisition placements never become source seeds by being earlier.
         String[][] scopes = {
-                { "Biologie", CANONICAL_BIOLOGY_ID, "DE-BW", "83", "83" },
-                { "Biologie", CANONICAL_BIOLOGY_ID, "DE-BY", "132", "132" },
+                { "Biologie", CANONICAL_BIOLOGY_ID, "DE-BW", "102", "102" },
+                { "Biologie", CANONICAL_BIOLOGY_ID, "DE-BY", "173", "173" },
                 // Reviewed HB reflection target adds one atom in both duration models.
-                { "Biologie", CANONICAL_BIOLOGY_ID, "DE-HB", "99", "99" },
-                { "Biologie", CANONICAL_BIOLOGY_ID, "DE-HE", "131", "131" },
-                { "Biologie", CANONICAL_BIOLOGY_ID, "DE-NI", "108", "108" },
-                { "Biologie", CANONICAL_BIOLOGY_ID, "DE-RP", "80", "80" },
-                { "Biologie", CANONICAL_BIOLOGY_ID, "DE-SL", "62", "62" },
-                { "Biologie", CANONICAL_BIOLOGY_ID, "DE-BB", "82", "82" },
-                { "Biologie", CANONICAL_BIOLOGY_ID, "DE-BE", "82", "82" },
-                { "Biologie", CANONICAL_BIOLOGY_ID, "DE-HH", "79", "79" },
-                { "Biologie", CANONICAL_BIOLOGY_ID, "DE-MV", "159", "159" },
-                { "Biologie", CANONICAL_BIOLOGY_ID, "DE-NW", "103", "103" },
-                { "Biologie", CANONICAL_BIOLOGY_ID, "DE-SH", "97", "97" },
-                { "Biologie", CANONICAL_BIOLOGY_ID, "DE-SN", "173", "173" },
-                { "Biologie", CANONICAL_BIOLOGY_ID, "DE-ST", "170", "170" },
-                { "Biologie", CANONICAL_BIOLOGY_ID, "DE-TH", "175", "175" },
-                { "Chemie", CANONICAL_CHEMISTRY_ID, "DE-BB", "94", "94" },
-                { "Chemie", CANONICAL_CHEMISTRY_ID, "DE-BE", "94", "94" },
+                { "Biologie", CANONICAL_BIOLOGY_ID, "DE-HB", "127", "127" },
+                { "Biologie", CANONICAL_BIOLOGY_ID, "DE-HE", "172", "172" },
+                { "Biologie", CANONICAL_BIOLOGY_ID, "DE-NI", "139", "139" },
+                { "Biologie", CANONICAL_BIOLOGY_ID, "DE-RP", "98", "98" },
+                { "Biologie", CANONICAL_BIOLOGY_ID, "DE-SL", "77", "77" },
+                { "Biologie", CANONICAL_BIOLOGY_ID, "DE-BB", "100", "100" },
+                { "Biologie", CANONICAL_BIOLOGY_ID, "DE-BE", "100", "100" },
+                { "Biologie", CANONICAL_BIOLOGY_ID, "DE-HH", "98", "98" },
+                { "Biologie", CANONICAL_BIOLOGY_ID, "DE-MV", "195", "195" },
+                { "Biologie", CANONICAL_BIOLOGY_ID, "DE-NW", "132", "132" },
+                { "Biologie", CANONICAL_BIOLOGY_ID, "DE-SH", "122", "122" },
+                { "Biologie", CANONICAL_BIOLOGY_ID, "DE-SN", "213", "213" },
+                { "Biologie", CANONICAL_BIOLOGY_ID, "DE-ST", "210", "210" },
+                { "Biologie", CANONICAL_BIOLOGY_ID, "DE-TH", "215", "215" },
+                { "Chemie", CANONICAL_CHEMISTRY_ID, "DE-BB", "95", "95" },
+                { "Chemie", CANONICAL_CHEMISTRY_ID, "DE-BE", "95", "95" },
                 { "Chemie", CANONICAL_CHEMISTRY_ID, "DE-BW", "85", "85" },
                 { "Chemie", CANONICAL_CHEMISTRY_ID, "DE-BY", "106", "106" },
-                { "Chemie", CANONICAL_CHEMISTRY_ID, "DE-HB", "85", "85" },
+                { "Chemie", CANONICAL_CHEMISTRY_ID, "DE-HB", "87", "87" },
                 { "Chemie", CANONICAL_CHEMISTRY_ID, "DE-HE", "106", "106" },
                 { "Chemie", CANONICAL_CHEMISTRY_ID, "DE-HH", "63", "63" },
-                { "Chemie", CANONICAL_CHEMISTRY_ID, "DE-MV", "66", "66" },
+                { "Chemie", CANONICAL_CHEMISTRY_ID, "DE-MV", "76", "76" },
                 { "Chemie", CANONICAL_CHEMISTRY_ID, "DE-NI", "86", "86" },
-                { "Chemie", CANONICAL_CHEMISTRY_ID, "DE-NW", "64", "64" },
+                { "Chemie", CANONICAL_CHEMISTRY_ID, "DE-NW", "65", "65" },
                 { "Chemie", CANONICAL_CHEMISTRY_ID, "DE-RP", "63", "63" },
-                { "Chemie", CANONICAL_CHEMISTRY_ID, "DE-SH", "65", "65" },
-                { "Chemie", CANONICAL_CHEMISTRY_ID, "DE-SL", "67", "67" },
-                { "Chemie", CANONICAL_CHEMISTRY_ID, "DE-SN", "67", "67" },
-                { "Chemie", CANONICAL_CHEMISTRY_ID, "DE-ST", "65", "65" },
-                { "Chemie", CANONICAL_CHEMISTRY_ID, "DE-TH", "67", "67" },
+                { "Chemie", CANONICAL_CHEMISTRY_ID, "DE-SH", "66", "66" },
+                { "Chemie", CANONICAL_CHEMISTRY_ID, "DE-SL", "78", "78" },
+                { "Chemie", CANONICAL_CHEMISTRY_ID, "DE-SN", "77", "77" },
+                { "Chemie", CANONICAL_CHEMISTRY_ID, "DE-ST", "73", "73" },
+                { "Chemie", CANONICAL_CHEMISTRY_ID, "DE-TH", "78", "78" },
                 { "Physik", CANONICAL_PHYSICS_ID, "DE-BW", "172", "172" },
                 { "Physik", CANONICAL_PHYSICS_ID, "DE-BY", "175", "175" },
                 { "Physik", CANONICAL_PHYSICS_ID, "DE-HB", "131", "131" },
