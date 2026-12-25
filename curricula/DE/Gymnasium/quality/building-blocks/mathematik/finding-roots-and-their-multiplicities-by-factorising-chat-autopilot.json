@@ -1,0 +1,1261 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "3d865c99-3f0c-53a2-a4d6-66e2778152b0",
+ "label": "finding-roots-and-their-multiplicities-by-factorising",
+ "title": "Nullstellen und Vielfachheiten durch Zerlegen finden",
+ "taskId": "6f9236ee-4a91-53f5-9a2e-ae543d8143e4",
+ "contentSha256": "sha256:b448187fcc0b2d428a3f8a7afa3966300b9a75023703bd0fbdc5578dd02d0815",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "a075c9f309fadd099dd01de58a909753a86a5260",
+  "backendBuild": "a075c9f309fadd099dd01de58a909753a86a5260",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:557c69d1ef9bee0a4a0862eacacd4e06a99fa4e1971198dcbcdc33ef6400c24c"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:408d95fae903ba5900d90b177e741061f01f4400673c46b017c660b82d78ac24",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:62d010346880b413d2189fe993fc516b81c171cbc2d53c75dfaa0e31d936b667",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:27f8957756fd6a0b0a1993e65a905120451201a8657abc33dbac7c464539ea65",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "e1",
+  "focus": "E1 · Einführungsphase",
+  "blocks": 18,
+  "sequence": [
+   "average-and-instantaneous-rates-of-change",
+   "from-average-rate-of-change-to-the-derivative-function",
+   "net-change-in-water-volume-from-an-inflow-and-outflow-graph",
+   "domain-and-range-of-the-square-root-function",
+   "integer-powers-and-reciprocals",
+   "translating-stretching-and-reflecting-graphs-of-functions",
+   "the-degree-of-a-polynomial-and-the-shape-of-its-graph",
+   "proving-or-disproving-symmetry-in-a-polynomial-graph",
+   "checking-graphs-of-functions-using-graphing-software",
+   "finding-roots-and-their-multiplicities-by-factorising",
+   "modelling-circular-motion-with-sine-and-cosine",
+   "logarithms-and-doubling-times",
+   "predicting-where-a-projectile-launched-at-an-angle-will-land",
+   "working-with-sets-of-measurements-in-a-spreadsheet"
+  ],
+  "leftOpen": [],
+  "status": "interrupted",
+  "turns": 254,
+  "conversations": 30,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-e1/autopilot/walk-autopilot-transcript-254.json",
+   "finalSha256": "sha256:c8ef3e7cb7b4fb0a2c03152c5e61294f70f598031321076582f5d0ef55d16af8",
+   "sha256": "sha256:c71a947525b12db62d3ac053445da1a092ec41a6c646bbb0b35dfba462715149",
+   "bytes": 731052,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 150,
+  "restoredOpenings": [
+   "71cec9fb-3751-4d61-8b34-c5adbbf6e5f2"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 142,
+   "firstGoalId": "46166788-4a8f-53d5-9fe9-77b0a018d7ee",
+   "chosenBy": "backend",
+   "startedInTurn": 141
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "46166788-4a8f-53d5-9fe9-77b0a018d7ee",
+     "completed": true,
+     "turn": 143,
+     "conversation": 19,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "51e80e7b-df31-5d97-97f9-4c6e26eb7416",
+     "completed": true,
+     "turn": 146,
+     "conversation": 19,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "71f62cfa-7cc2-5f60-9691-bcdc2ee910df",
+     "completed": true,
+     "turn": 149,
+     "conversation": 19,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "07be4b71-b7e0-5dd1-be0c-9f590f3db3f3",
+     "completed": true,
+     "turn": 154,
+     "conversation": 20,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "93fc4fbb-72f6-549b-b97a-a48aecb1534d",
+     "completed": true,
+     "turn": 156,
+     "conversation": 20,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "c97a33d9-d5e4-56c5-ae4c-822bc4f54898",
+     "completed": true,
+     "turn": 159,
+     "conversation": 20,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 6,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 150,
+   "conversation": 19,
+   "stoppedAtGoalId": "07be4b71-b7e0-5dd1-be0c-9f590f3db3f3",
+   "masteredBlockGoals": 3,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 20,
+   "turn": 151,
+   "newLearningSession": true,
+   "resumedAtGoalId": "07be4b71-b7e0-5dd1-be0c-9f590f3db3f3",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "6f9236ee-4a91-53f5-9a2e-ae543d8143e4",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:ae87b71a87ecd3f05eecd2e981e9d811ce8d60dd2bd465edc87d5280cba69cb9",
+    "rubricRevision": "sha256:8fb178016f4edada71ef281d727a7e062999ad79564b005c0118a3bb03e80e0a",
+    "fingerprint": "sha256:6ddaf45c6e65abac3f389d83b1daa8f011d041ae85b338475e32361bf6b61d3d",
+    "passedAt": "2026-12-25T05:34:51.689545Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 160,
+   "taskCoverage": 0.962,
+   "handedInTurn": 161,
+   "evaluatedInTurn": 161,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 161,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 161,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:ae87b71a87ecd3f05eecd2e981e9d811ce8d60dd2bd465edc87d5280cba69cb9",
+    "rubricRevision": "sha256:8fb178016f4edada71ef281d727a7e062999ad79564b005c0118a3bb03e80e0a",
+    "fingerprint": "sha256:6ddaf45c6e65abac3f389d83b1daa8f011d041ae85b338475e32361bf6b61d3d",
+    "passedAt": "2026-12-25T05:34:51.689545Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "cdf49335-cebf-54b4-9f52-50d5badabe2f",
+   "toTitle": "Bogenmaß in periodischen Prozessen nutzen",
+   "to": {
+    "block": "modelling-circular-motion-with-sine-and-cosine",
+    "unitId": "f6241e00-f579-51e5-ae0f-2e807d0b84ab"
+   },
+   "turn": 161,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 141,
+   "goalId": "46166788-4a8f-53d5-9fe9-77b0a018d7ee",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 143,
+   "goalId": "51e80e7b-df31-5d97-97f9-4c6e26eb7416",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 146,
+   "goalId": "71f62cfa-7cc2-5f60-9691-bcdc2ee910df",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 149,
+   "goalId": "07be4b71-b7e0-5dd1-be0c-9f590f3db3f3",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 154,
+   "goalId": "93fc4fbb-72f6-549b-b97a-a48aecb1534d",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 156,
+   "goalId": "c97a33d9-d5e4-56c5-ae4c-822bc4f54898",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 159,
+   "goalId": "6f9236ee-4a91-53f5-9a2e-ae543d8143e4",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 161,
+   "goalId": "cdf49335-cebf-54b4-9f52-50d5badabe2f",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 19,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T05:30:24.826Z",
+   "endedAt": "2026-12-25T05:32:00.849Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 20,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T05:32:01.369Z",
+   "endedAt": "2026-12-25T05:34:56.977Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "46166788-4a8f-53d5-9fe9-77b0a018d7ee": "Polynomdivision zur Nullstellensuche anwenden",
+  "51e80e7b-df31-5d97-97f9-4c6e26eb7416": "Ganzrationale Funktionen faktorisieren und Nullstellen bestimmen",
+  "71f62cfa-7cc2-5f60-9691-bcdc2ee910df": "Vielfachheiten und Graphverhalten aus Linearfaktoren deuten",
+  "07be4b71-b7e0-5dd1-be0c-9f590f3db3f3": "Verfahren auf neue Beispiele übertragen",
+  "93fc4fbb-72f6-549b-b97a-a48aecb1534d": "Hand- und Tool-Verfahren kombinieren",
+  "c97a33d9-d5e4-56c5-ae4c-822bc4f54898": "Grenzen der Werkzeugnutzung benennen",
+  "6f9236ee-4a91-53f5-9a2e-ae543d8143e4": "Die fehlende Marke im Kontaktprotokoll",
+  "cdf49335-cebf-54b4-9f52-50d5badabe2f": "Bogenmaß in periodischen Prozessen nutzen",
+  "8dbb25ed-1d13-5751-a78c-0ced07778ba7": "Wann ist der Ton eingeschaltet?"
+ },
+ "cost": {
+  "coachUsd": 1.1376,
+  "learnerUsd": 0.5891,
+  "totalUsd": 1.7267
+ },
+ "startedAt": "2026-12-25T05:30:24.826Z",
+ "finishedAt": "2026-12-25T05:34:56.977Z",
+ "transcript": [
+  {
+   "index": 141,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Die Einstellung**\n\n**Erzeugen und vergleichen:** Ich gebe `y = 0.1^2 − (x − 6)^2` und `y = 0.2^2 − (x − 6)^2` ins selbe Koordinatensystem ein (x ist die Zeit t). Das Fenster ist 5,7 ≤ x ≤ 6,3 und −0,05 ≤ y ≤ 0,05, mit Teilstrichen auf x alle 0,1 und auf y alle 0,01.\n\n| | s = 0,1 | s = 0,2 |\n|---|---|---|\n| H(5,9) | 0 | 0,03 |\n| H(6) | 0,01 | 0,04 |\n| Nullstellen | 5,9 und 6,1 | 5,8 und 6,2 |\n| Tondauer | 0,2 s | 0,4 s |\n\n- **Es ändert sich:** Die Parabel liegt bei s = 0,2 überall um 0,04 − 0,01 = 0,03 höher. Dadurch rücken die Nullstellen auseinander und der Ton läuft länger.\n- **Es bleibt:** Der Scheitel liegt an derselben Stelle t = 6, die Form und die Öffnung nach unten sind gleich.\n\n**Einstellung für 0,06 s:** H(t) > 0 heißt (t − 6)² < s², also 6 − s < t < 6 + s (da s > 0). Die Dauer ist 2s. Aus 2s = 0,06 folgt **s = 0,03**. Der Ton läuft dann von 5,97 s bis 6,03 s.\n\n**B · Das Archiv**\n\n**Schaltzeiten:** 0,02² − (t − 6)² = 0 ergibt t − 6 = ±0,02. Der Ton **beginnt bei 5,98 s und endet bei 6,02 s**. Genau an diesen beiden Zeitpunkten ist er **nicht** zu hören, denn dort ist H = 0 und damit nicht positiv. Er läuft für 5,98 < t < 6,02.\n\n**Höchster Wert:** (t − 6)² ist nie negativ und nur bei t = 6 null. Also ist H(t) ≤ 0,0004, und der höchste Steuerwert ist **0,0004 bei t = 6 s**.\n\n**Protokoll**\n- Eingabe: `y = 0.02^2 − (x − 6)^2`\n- Fenster: 5,95 ≤ x ≤ 6,05 (Teilstriche alle 0,01), −0,001 ≤ y ≤ 0,0006 (Teilstriche alle 0,0002)\n- Einschaltzeit: Nullstellensuche im Bereich 5,95 ≤ x ≤ 6,00, Ergebnis 5,98\n- Ausschaltzeit: Nullstellensuche im Bereich 6,00 ≤ x ≤ 6,05, Ergebnis 6,02\n- Höchster Punkt: Maximumsuche im Bereich 5,95 ≤ x ≤ 6,05, Ergebnis (6 | 0,0004)\n- Anzeige: x mit zwei, y mit vier Nachkommastellen\n- Kontrollwert: H(5,99) = 0,0004 − 0,0001 = 0,0003\n\n**Eine Marke, zwei gleiche Zeiten:** Auf Zehntel gerundet werden sowohl 5,98 als auch 6,02 zu 6,0. Deshalb steht zweimal 6,0 in der Liste. Im Bild reicht die Spalte bei 6,0 von etwa 5,95 bis 6,05. Beide Schaltzeiten liegen darin, weil sie nur 0,04 s auseinander sind, und erscheinen als eine einzige Marke.\n\n**C · Die Tonprobe**\n\n**Eigene Rechnung:** 1 + 5t = 4 − 2t, also 7t = 3 und **t = 3/7 ≈ 0,4286 s**.\nProbe: U = 1 + 15/7 = 22/7 und V = 4 − 6/7 = 22/7.\n\n**Digitale Gegenprobe:** `y = 1 + 5x` und `y = 4 − 2x` eingeben und die Schnittpunktsuche im Bereich 0 ≤ x ≤ 1 verwenden. Erwartet wird etwa (0,4286 | 3,1429).\n\n**Vergleich mit dem Auszug:**\n- Bei t = 0,4 ist U − V = 3,0 − 3,2 = −0,2.\n- Bei t = 0,5 ist U − V = 3,5 − 3,0 = 0,5.\n\nDas Vorzeichen wechselt, also liegt die Gleichheit zwischen 0,4 und 0,5. Bei 0,4 sind die Pegel noch nicht gleich.\n\n**Ursache:** Die Tabelle rechnet nur in Schritten von 0,1, und 3/7 kommt darin nicht vor. Sie zeigt nur die Zeile, die am nächsten dran ist, nicht den exakten Zeitpunkt.\n\n**Abweichung:** 3/7 − 0,4 = 1/35 ≈ **0,029 s**. Der Eintrag 0,4 liegt **zu früh**.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten** (nötig waren 10). Die Prüfung **„Wann ist der Ton eingeschaltet?“** ist damit gemeistert und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A · Einstellung** | 3 / 3 | Gemeinsames Fenster genannt, Verschiebung um 0,03 nach oben beziffert, Scheitel bleibt bei t = 6, s = 0,03 aus der Dauer 2s hergeleitet |\n| **B · Zeiten und Höchstwert** | 3 / 3 | 5,98 s und 6,02 s bestimmt, Ton an den Grenzen aus, Höchstwert 0,0004 bei t = 6 am Term begründet |\n| **B · Protokoll und Bild** | 3 / 3 | Eingabe mit Klammern, trennende Suchbereiche, Anzeigegenauigkeit, Kontrollwert, eine Bildspalte und zweimal 6,0 erklärt |\n| **C · Tonprobe** | 3 / 3 | t = 3/7 hergeleitet und geprüft, Tabellenschritt als Ursache erkannt, 1/35 s ≈ 0,029 s zu früh |\n\n**Zum Vergleich mit der Musterlösung:** Du kommst auf dieselben Ergebnisse. Die Musterlösung wählt teils engere Suchbereiche, etwa 5,97 bis 5,99 für die Einschaltzeit und 0,4 bis 0,5 für den Schnitt in C. Deine Bereiche trennen die gesuchten Stellen aber genauso eindeutig. Sie nennt außerdem eine Tabelle mit Schrittweite 0,01 als gleichwertigen Weg in B.\n\nAls Nächstes folgt **„Polynomdivision zur Nullstellensuche anwenden“**: Aus einer bekannten Nullstelle findest du die übrigen.\n\nWollen wir damit weitermachen, oder möchtest du vorher noch etwas zur Prüfung besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "8dbb25ed-1d13-5751-a78c-0ced07778ba7",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "8dbb25ed-1d13-5751-a78c-0ced07778ba7",
+      "expectedStateVersion": 61,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "8dbb25ed-1d13-5751-a78c-0ced07778ba7",
+      "savedMastery": 1,
+      "stateVersion": 62,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "46166788-4a8f-53d5-9fe9-77b0a018d7ee",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "46166788-4a8f-53d5-9fe9-77b0a018d7ee",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.3,
+    "learner": 16.7
+   }
+  },
+  {
+   "index": 142,
+   "conversation": 19,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Polynomdivision zur Nullstellensuche anwenden\n\n**Die Idee:** Kennst du eine Nullstelle $a$ eines Polynoms, dann steckt der Faktor $(x-a)$ darin. Teilst du durch diesen Faktor, bleibt ein Polynom mit kleinerem Grad übrig, in dem du die weiteren Nullstellen leichter findest.\n\n**Deine Aufgabe:** Gegeben ist\n\n$$p(x)=x^3-3x^2-9x+27$$\n\nEine Nullstelle ist $x=-3$.\n\n1. Führe die Polynomdivision durch und gib **Quotient und Rest** an.\n2. Schreibe $p(x)$ in Faktoren und bestimme **alle reellen Nullstellen**. Begründe, warum deine Liste vollständig ist.\n3. **Prüfe** die Nullstellen durch Einsetzen in den ursprünglichen Term.\n\nSchick mir deinen Rechenweg, gern auch als Foto. Wenn du unsicher bist, erkläre ich dir die Polynomdivision zuerst Schritt für Schritt an einem anderen Beispiel.\n\nFalls du an diesem Ziel schon gearbeitet hast: Was hast du bereits gelöst? Frühere Gespräche kann ich hier nicht sehen."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 62,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "46166788-4a8f-53d5-9fe9-77b0a018d7ee",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "07be4b71-b7e0-5dd1-be0c-9f590f3db3f3"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "46166788-4a8f-53d5-9fe9-77b0a018d7ee",
+      "expectedStateVersion": 62,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "46166788-4a8f-53d5-9fe9-77b0a018d7ee",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14
+   }
+  },
+  {
+   "index": 143,
+   "conversation": 19,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich habe es direkt selbst versucht.\n\n**1. Polynomdivision** durch $(x+3)$, weil $x=-3$ eine Nullstelle ist:\n\n- $x^3 : x = x^2$. Ich ziehe $x^3+3x^2$ ab, es bleibt $-6x^2-9x+27$.\n- $-6x^2 : x = -6x$. Ich ziehe $-6x^2-18x$ ab, es bleibt $9x+27$.\n- $9x : x = 9$. Ich ziehe $9x+27$ ab, es bleibt $0$.\n\n**Quotient:** $x^2-6x+9$, **Rest:** $0$\n\n**2. Faktoren und Nullstellen**\n\n$x^2-6x+9=(x-3)^2$ (binomische Formel), also\n\n$$p(x)=(x+3)(x-3)^2$$\n\nDie Nullstellen sind $x=-3$ (einfach) und $x=3$ (doppelt).\n\nDie Liste ist vollständig, weil ein Produkt nur dann null ist, wenn einer der Faktoren null ist. Es muss also $x+3=0$ oder $x-3=0$ gelten, andere Möglichkeiten gibt es nicht.\n\n**3. Probe im ursprünglichen Term**\n\n- $p(-3)=-27-3\\cdot 9+27+27=-27-27+27+27=0$ ✓\n- $p(3)=27-3\\cdot 9-27+27=27-27-27+27=0$ ✓",
+   "coach": [
+    "Alles richtig. **„Polynomdivision zur Nullstellensuche anwenden“ ist gemeistert und gespeichert.**\n\n- **Division:** Alle drei Schritte stimmen, mit Quotient $x^2-6x+9$ und Rest $0$.\n- **Zerlegung:** Du hast die binomische Formel erkannt und $p(x)=(x+3)(x-3)^2$ erhalten, inklusive der doppelten Nullstelle $x=3$.\n- **Vollständigkeit und Probe:** Deine Begründung über das Nullprodukt trägt, und beide Proben im ursprünglichen Term stimmen.\n\nAls Nächstes käme **„Ganzrationale Funktionen faktorisieren und Nullstellen bestimmen“**. Dort geht es darum, wie du eine Nullstelle selbst findest, wenn keine vorgegeben ist.\n\nWollen wir damit weitermachen, oder hast du noch Fragen zur Polynomdivision?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "46166788-4a8f-53d5-9fe9-77b0a018d7ee",
+      "expectedStateVersion": 62,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "46166788-4a8f-53d5-9fe9-77b0a018d7ee",
+      "savedMastery": 1,
+      "stateVersion": 63,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "51e80e7b-df31-5d97-97f9-4c6e26eb7416",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "51e80e7b-df31-5d97-97f9-4c6e26eb7416",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.1,
+    "learner": 5.1
+   }
+  },
+  {
+   "index": 144,
+   "conversation": 19,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Ganzrationale Funktionen faktorisieren und Nullstellen bestimmen\n\n**Die neue Frage:** Wo fängst du an, wenn dir niemand eine Nullstelle nennt?\n\n**Die Idee:** Sind alle Koeffizienten ganzzahlig und ist das konstante Glied nicht null, dann kann eine ganzzahlige Nullstelle nur ein (positiver oder negativer) **Teiler des konstanten Glieds** sein. Diese Kandidaten testest du durch Einsetzen.\n\n**Deine Aufgabe:**\n\n$$u(x)=x^3+3x^2+5x+15$$\n\n1. Welche **ganzzahligen Kandidaten** gibt es, und warum kommen nur diese infrage?\n2. Zerlege $u(x)$ über den reellen Zahlen **so weit wie möglich**.\n3. Gib alle **reellen Nullstellen** an und begründe, warum es keine weiteren gibt.\n\nProbier es gern wieder direkt selbst. Wenn du zuerst ein Beispiel sehen oder etwas nachfragen möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "51e80e7b-df31-5d97-97f9-4c6e26eb7416",
+      "expectedStateVersion": 63,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "51e80e7b-df31-5d97-97f9-4c6e26eb7416",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.9,
+    "learner": 1.4
+   }
+  },
+  {
+   "index": 145,
+   "conversation": 19,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Kandidaten**\n\nDie Teiler von 15 sind $\\pm1, \\pm3, \\pm5, \\pm15$.\n\nWarum nur diese: Ist $a$ eine ganzzahlige Nullstelle, dann gilt $a^3+3a^2+5a=-15$, also $a\\cdot(a^2+3a+5)=-15$. Die Klammer ist ganzzahlig, deshalb muss $a$ ein Teiler von 15 sein.\n\nFür positive $x$ sind alle Summanden positiv, also reicht es, die negativen zu testen:\n\n- $u(-1)=-1+3-5+15=12\\neq0$\n- $u(-3)=-27+27-15+15=0$ ✓\n\n**2. Zerlegung**\n\nPolynomdivision durch $(x+3)$:\n\n- $x^3:x=x^2$, abziehen von $x^3+3x^2$, es bleibt $5x+15$.\n- $5x:x=5$, abziehen von $5x+15$, es bleibt $0$.\n\n$$u(x)=(x+3)(x^2+5)$$\n\n$x^2+5$ lässt sich über den reellen Zahlen nicht weiter zerlegen, weil $x^2=-5$ keine reelle Lösung hat.\n\nProbe durch Ausmultiplizieren: $(x+3)(x^2+5)=x^3+5x+3x^2+15$ ✓\n\n**3. Nullstellen**\n\nDie einzige reelle Nullstelle ist $x=-3$.\n\nWeitere gibt es nicht: Nach dem Nullprodukt muss $x+3=0$ oder $x^2+5=0$ sein. Wegen $x^2\\ge0$ ist $x^2+5\\ge5>0$, der zweite Faktor wird also nie null.",
+   "coach": [
+    "Das ist vollständig richtig. Stark ist, dass du die Teilbarkeit selbst begründet und die positiven Kandidaten mit einem Argument ausgeschlossen hast, statt sie alle durchzurechnen. Auch das Ende der Suche hast du sauber am Faktor $x^2+5$ begründet.\n\nFür dieses Lernziel fehlen mir noch zwei Fälle, die in deiner Aufgabe nicht vorkamen. Deshalb noch eine Aufgabe:\n\n$$v(x)=x^4-3x^3-2x^2+6x$$\n\nZerlege $v(x)$ über den reellen Zahlen so weit wie möglich und gib alle reellen Nullstellen an. Erkläre dabei, wie du suchst und woher du weißt, dass du **alle** gefunden hast."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "51e80e7b-df31-5d97-97f9-4c6e26eb7416",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.8,
+    "learner": 5.7
+   }
+  },
+  {
+   "index": 146,
+   "conversation": 19,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Suche**\n\nDas konstante Glied ist 0, deshalb funktioniert der Teilertest nicht direkt. Alle Summanden enthalten aber $x$, also klammere ich zuerst aus:\n\n$$v(x)=x\\cdot(x^3-3x^2-2x+6)$$\n\nDamit ist $x=0$ eine Nullstelle. Für die Klammer $w(x)=x^3-3x^2-2x+6$ kommen als ganzzahlige Nullstellen nur die Teiler von 6 infrage: $\\pm1,\\pm2,\\pm3,\\pm6$.\n\n- $w(1)=1-3-2+6=2$\n- $w(-1)=-1-3+2+6=4$\n- $w(2)=8-12-4+6=-2$\n- $w(-2)=-8-12+4+6=-10$\n- $w(3)=27-27-6+6=0$ ✓\n\n**Polynomdivision** durch $(x-3)$:\n\n- $x^3:x=x^2$, abziehen von $x^3-3x^2$, es bleibt $-2x+6$.\n- Ein $x^2$-Glied gibt es nicht mehr, im Quotienten steht dort $0x$.\n- $-2x:x=-2$, abziehen von $-2x+6$, es bleibt $0$.\n\nDer Quotient ist $x^2-2$. Aus $x^2=2$ folgt $x=\\pm\\sqrt2$. Diese Nullstellen sind nicht ganzzahlig, deshalb konnte ich sie mit dem Teilertest nicht finden.\n\n**Zerlegung**\n\n$$v(x)=x\\,(x-3)\\,(x-\\sqrt2)\\,(x+\\sqrt2)$$\n\n**Nullstellen:** $-\\sqrt2,\\ 0,\\ \\sqrt2,\\ 3$\n\n**Warum das alle sind:** Ein Produkt ist nur null, wenn ein Faktor null ist, und jeder der vier linearen Faktoren liefert genau eine dieser Zahlen. Außerdem hat ein Polynom vom Grad 4 höchstens vier Nullstellen, und ich habe vier verschiedene.\n\n**Probe:**\n- $v(3)=81-81-18+18=0$ ✓\n- $v(\\sqrt2)=4-6\\sqrt2-4+6\\sqrt2=0$ ✓\n- $v(-\\sqrt2)=4+6\\sqrt2-4-6\\sqrt2=0$ ✓",
+   "coach": [
+    "Alles richtig. **„Ganzrationale Funktionen faktorisieren und Nullstellen bestimmen“ ist damit gemeistert und gespeichert.**\n\n- **Konstantes Glied null:** Du hast erkannt, dass der Teilertest nicht direkt funktioniert, und zuerst $x$ ausgeklammert.\n- **Suche und Division:** Die Kandidaten sind systematisch getestet, und die Division durch $(x-3)$ stimmt, auch mit dem fehlenden $x$-Glied im Quotienten.\n- **Irrationale Nullstellen:** Du hast $\\pm\\sqrt2$ gefunden und richtig erklärt, warum der Teilertest sie nicht liefern konnte.\n- **Vollständigkeit:** Die vier Linearfaktoren und das Gradargument begründen beide, dass es keine weiteren Nullstellen gibt.\n\nAls Nächstes käme **„Vielfachheiten und Graphverhalten aus Linearfaktoren deuten“**. Dabei liest du aus der Zerlegung ab, wie sich der Graph an den Nullstellen verhält.\n\nWollen wir damit weitermachen, oder hast du noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "51e80e7b-df31-5d97-97f9-4c6e26eb7416",
+      "expectedStateVersion": 63,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "51e80e7b-df31-5d97-97f9-4c6e26eb7416",
+      "savedMastery": 1,
+      "stateVersion": 64,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "71f62cfa-7cc2-5f60-9691-bcdc2ee910df",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "71f62cfa-7cc2-5f60-9691-bcdc2ee910df",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.6,
+    "learner": 6.2
+   }
+  },
+  {
+   "index": 147,
+   "conversation": 19,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Vielfachheiten und Graphverhalten aus Linearfaktoren deuten\n\n**Die Idee:** Die **Vielfachheit** einer Nullstelle $a$ zählt, wie oft der Faktor $(x-a)$ in der Zerlegung vorkommt. Um zu verstehen, was der Graph dort macht, schaust du dir an, welches Vorzeichen das **ganze Produkt** knapp links und knapp rechts von $a$ hat.\n\n**Deine Aufgabe:**\n\n$$q(x)=-(x-6)^4(x+2)$$\n\n1. Nenne alle **Nullstellen** und ihre **Vielfachheiten**.\n2. Beschreibe für jede Nullstelle, wie der Graph unmittelbar links und rechts davon verläuft: **durchquert** oder **berührt** er die $x$-Achse, und kommt er von oben oder von unten? Begründe das mit den Vorzeichen.\n3. An welcher Nullstelle verläuft der Graph **flach**? Begründe auch das.\n\nWenn du zuerst ein Beispiel sehen möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "71f62cfa-7cc2-5f60-9691-bcdc2ee910df",
+      "expectedStateVersion": 64,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "71f62cfa-7cc2-5f60-9691-bcdc2ee910df",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.5,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 148,
+   "conversation": 19,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Nullstellen und Vielfachheiten**\n\n- $x=6$ mit Vielfachheit 4, wegen $(x-6)^4$\n- $x=-2$ mit Vielfachheit 1, wegen $(x+2)^1$\n\n**2. Verlauf an den Nullstellen**\n\nEs ist $(x-6)^4\\ge0$, und davor steht ein Minus. Das Vorzeichen ändert sich also nur durch $(x+2)$.\n\n| Bereich | $(x-6)^4$ | $(x+2)$ | $q(x)$ mit dem Minus |\n|---|---|---|---|\n| $x<-2$ | $+$ | $-$ | $+$ |\n| $-2<x<6$ | $+$ | $+$ | $-$ |\n| $x>6$ | $+$ | $+$ | $-$ |\n\n- **Bei $x=-2$** durchquert der Graph die $x$-Achse. Er kommt von oben und geht nach unten, weil das Vorzeichen von $+$ nach $-$ wechselt.\n- **Bei $x=6$** berührt er die $x$-Achse nur. Er kommt von unten und geht wieder nach unten, weil $q$ links und rechts negativ ist. Die Stelle ist also ein lokales Maximum.\n\nProbe: $q(-3)=6561>0$, $q(0)=-2592<0$, $q(7)=-9<0$ ✓\n\n**3. Flacher Verlauf**\n\nFlach ist der Graph bei $x=6$. Nahe 6 ist $(x+2)\\approx8$, also $q(x)\\approx-8(x-6)^4$. Ein kleiner Abstand zur 4. Potenz wird winzig, zum Beispiel ist $q(6{,}1)=-0{,}0001\\cdot8{,}1=-0{,}00081$. Der Graph schmiegt sich also an die $x$-Achse an, mit waagerechter Tangente.\n\nBei $x=-2$ ist er dagegen steil: Dort gilt $q(x)\\approx-4096\\,(x+2)$, die Funktion ändert sich also fast linear mit großer Steigung.",
+   "coach": [
+    "Alles richtig: Vielfachheiten, Vorzeichen auf beiden Seiten und die Begründung für flach bei $x=6$ und steil bei $x=-2$. Deine Näherung mit $-8(x-6)^4$ zeigt sehr schön, *warum* sich der Graph dort anschmiegt.\n\nEin Fall kam in dieser Aufgabe noch nicht vor, deshalb eine kurze weitere:\n\n$$r(x)=(2x-4)^3\\,(x+1)^2$$\n\nBestimme die Nullstellen mit ihren Vielfachheiten. Begründe für jede, ob der Graph die $x$-Achse durchquert oder berührt, in welche Richtung bzw. von welcher Seite, und ob er dort flach verläuft."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "71f62cfa-7cc2-5f60-9691-bcdc2ee910df",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.7,
+    "learner": 7.7
+   }
+  },
+  {
+   "index": 149,
+   "conversation": 19,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Nullstellen und Vielfachheiten**\n\nIn $(2x-4)$ steckt noch ein Faktor 2: $(2x-4)^3=\\big(2(x-2)\\big)^3=8(x-2)^3$. Also ist\n\n$$r(x)=8\\,(x-2)^3(x+1)^2$$\n\n- $x=2$ mit Vielfachheit 3\n- $x=-1$ mit Vielfachheit 2\n\n**Vorzeichen**\n\nDie 8 ist positiv und $(x+1)^2\\ge0$, das Vorzeichen wechselt also nur durch $(x-2)^3$.\n\n| Bereich | $(x-2)^3$ | $(x+1)^2$ | $r(x)$ |\n|---|---|---|---|\n| $x<-1$ | $-$ | $+$ | $-$ |\n| $-1<x<2$ | $-$ | $+$ | $-$ |\n| $x>2$ | $+$ | $+$ | $+$ |\n\nProbe: $r(-2)=-512$, $r(0)=-64$, $r(3)=128$ ✓\n\n**Verlauf**\n\n- **Bei $x=-1$** berührt der Graph die $x$-Achse von unten, weil $r$ links und rechts negativ ist. Dort liegt ein lokales Maximum. Er verläuft **flach**: Nahe $-1$ ist $r(x)\\approx8\\cdot(-27)\\,(x+1)^2=-216\\,(x+1)^2$, also wie eine nach unten geöffnete Parabel mit waagerechter Tangente.\n- **Bei $x=2$** durchquert er die $x$-Achse von unten nach oben (von $-$ nach $+$). Auch hier verläuft er **flach**: Nahe 2 ist $r(x)\\approx8\\cdot9\\,(x-2)^3=72\\,(x-2)^3$, also wie bei $x^3$ mit waagerechter Tangente. Das ist ein Sattelpunkt.\n\nFlach ist der Graph also an beiden Nullstellen, weil beide Vielfachheiten mindestens 2 sind. Ob er durchquert oder berührt, hängt davon ab, ob die Vielfachheit ungerade oder gerade ist.",
+   "coach": [
+    "Alles richtig. **„Vielfachheiten und Graphverhalten aus Linearfaktoren deuten“ ist gemeistert und gespeichert.**\n\n- **Versteckter Faktor:** $(2x-4)^3=8(x-2)^3$ hast du richtig umgeformt und die Vielfachheit 3 erkannt.\n- **Berühren oder durchqueren:** Deine Vorzeichentabelle begründet beide Fälle samt Richtung.\n- **Flacher Verlauf:** Der Sattelpunkt bei $x=2$ zeigt, dass ein Graph die Achse durchqueren und dort trotzdem flach sein kann. Deine Zusammenfassung trennt das sauber: Die Vielfachheit ab 2 bedeutet flach, und gerade oder ungerade entscheidet über Berühren oder Durchqueren.\n\nAls Nächstes käme **„Verfahren auf neue Beispiele übertragen“**. Dabei passt du Bekanntes an eine veränderte Fragestellung an, etwa indem du aus vorgegebenem Graphverhalten den Term aufstellst.\n\nWollen wir damit weitermachen, oder hast du noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "71f62cfa-7cc2-5f60-9691-bcdc2ee910df",
+      "expectedStateVersion": 64,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "71f62cfa-7cc2-5f60-9691-bcdc2ee910df",
+      "savedMastery": 1,
+      "stateVersion": 65,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "07be4b71-b7e0-5dd1-be0c-9f590f3db3f3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "07be4b71-b7e0-5dd1-be0c-9f590f3db3f3",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.7,
+    "learner": 7.1
+   }
+  },
+  {
+   "index": 150,
+   "conversation": 19,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. Beim nächsten Mal startest du auf [skillpilot.com](https://skillpilot.com/) einfach wieder mit „Lernen starten“.\n\nSchöne Feiertage und bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "07be4b71-b7e0-5dd1-be0c-9f590f3db3f3",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.5
+   }
+  },
+  {
+   "index": 151,
+   "conversation": 20,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Verfahren auf neue Beispiele übertragen\n\nEs geht darum, ein bekanntes Verfahren nicht nur nachzumachen, sondern es an eine neue Lage anzupassen und zu begründen, warum das geht. Hier nutzt du das Zerlegen in Faktoren **rückwärts**: Aus dem Verhalten eines Graphen baust du seinen Term.\n\n**Eine andere Bezugslinie**\n\nEine Kurve dritten Grades berührt die Gerade der Höhe $8$ bei $x=-2$ und kreuzt sie bei $x=3$. Bei null hat die Kurve die Höhe $-16$.\n\nBestimme ihre Gleichung und erkläre, wie du das Verfahren anpassen musst. Begründe dabei auch:\n- welche Faktoren du ansetzt und warum es keine weiteren geben kann,\n- wie du den Vorfaktor bestimmst und wieder zur ursprünglichen Höhe der Kurve kommst.\n\nProbier es erst einmal, auch eine erste Idee reicht. Wenn dir der Weg noch neu ist, erkläre ich ihn dir gern zuerst an einem anderen Beispiel.\n\nFalls du an diesem Ziel schon früher gearbeitet hast: Deine damaligen Lösungen sehe ich hier nicht. Was hattest du dabei schon selbst gelöst?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 65,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "07be4b71-b7e0-5dd1-be0c-9f590f3db3f3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "93fc4fbb-72f6-549b-b97a-a48aecb1534d"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "07be4b71-b7e0-5dd1-be0c-9f590f3db3f3",
+      "expectedStateVersion": 65,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "07be4b71-b7e0-5dd1-be0c-9f590f3db3f3",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.7
+   }
+  },
+  {
+   "index": 152,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich weiß nicht mehr genau, was ich früher dazu gelöst habe, deshalb probiere ich es einfach.\n\n**Idee:** Die Bezugslinie ist nicht die x-Achse, sondern y = 8. Also betrachte ich die Differenz g(x) = f(x) − 8. Wo die Kurve die Höhe 8 hat, hat g eine Nullstelle.\n\n**Faktoren:**\n- Bei x = −2 berührt die Kurve die Gerade, also ist das eine doppelte Nullstelle von g: (x+2)².\n- Bei x = 3 kreuzt sie die Gerade, also kommt der Faktor (x−3) dazu.\n\nZusammen ist das schon Grad 2 + 1 = 3. Ein weiterer Faktor mit x würde den Grad auf mindestens 4 erhöhen. Es bleibt also nur eine Zahl a ≠ 0:\n\ng(x) = a(x+2)²(x−3)\n\n**Vorfaktor:** f(0) = −16, also ist g(0) = −16 − 8 = −24.\n\ng(0) = a · 2² · (−3) = −12a\n\nAus −12a = −24 folgt a = 2.\n\n**Zurück zur ursprünglichen Höhe:** Ich addiere die 8 wieder:\n\nf(x) = 2(x+2)²(x−3) + 8\n\nAusmultipliziert:\n(x² + 4x + 4)(x − 3) = x³ + x² − 8x − 12\nf(x) = 2x³ + 2x² − 16x − 16\n\n**Probe:**\n- f(0) = −16 ✓\n- f(3) = 54 + 18 − 48 − 16 = 8 ✓\n- f(−2) = −16 + 8 + 32 − 16 = 8 ✓\n- f′(x) = 6x² + 4x − 16, also f′(−2) = 24 − 8 − 16 = 0 ✓ (waagerechte Tangente, sie berührt wirklich)\n\n**Anpassung des Verfahrens:** Die Linearfaktoren gehören hier nicht zu den Nullstellen von f, sondern zu den Schnitt- und Berührstellen mit y = 8. Deshalb ziehe ich erst 8 ab, stelle den Term in Faktoren auf und addiere die 8 am Ende wieder. Auch beim Punkt bei x = 0 muss ich die verschobene Höhe −24 einsetzen und nicht −16.",
+   "coach": [
+    "**Das ist vollständig richtig, und du hast es selbstständig gelöst.**\n\n- Du hast das Verfahren an die richtige Stelle angepasst: Zerlegt wird die Abweichung $f(x)-8$, nicht $f(x)$.\n- Berühren und Kreuzen hast du passend in $(x+2)^2$ und $(x-3)$ übersetzt und mit dem Grad begründet, dass nur noch ein Zahlfaktor bleibt.\n- Auch bei $x=0$ hast du mit $-24$ statt $-16$ gerechnet. Genau dort passiert leicht ein Fehler.\n\nEin Fall fehlt noch: Was passiert, wenn sich nicht die Bezugslinie ändert, sondern **die Abweichung selbst**?\n\n**Neue Aufgabe**\n\nEin Gerät zieht an jeder Stelle $x$ von der Höhe deiner Kurve $12(x+2)$ ab. Es entsteht also\n$$h(x)=f(x)-12(x+2).$$\n\n1. Wo trifft die neue Kurve die Gerade $y=8$? Entscheide für jede Stelle, ob sie dort kreuzt oder berührt, und begründe das.\n2. Was ist aus den alten Treffpunkten bei $x=-2$ und $x=3$ geworden? Erkläre, was du von deiner bisherigen Zerlegung weiterverwenden kannst und was du neu machen musst."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "07be4b71-b7e0-5dd1-be0c-9f590f3db3f3",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.4,
+    "learner": 7.8
+   }
+  },
+  {
+   "index": 153,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Treffpunkte von h mit y = 8**\n\nWie vorher betrachte ich die Abweichung von 8:\n\nh(x) − 8 = f(x) − 8 − 12(x+2) = 2(x+2)²(x−3) − 12(x+2)\n\nIn beiden Teilen steckt 2(x+2), das klammere ich aus:\n\nh(x) − 8 = 2(x+2) · [(x+2)(x−3) − 6]\n= 2(x+2) · (x² − x − 12)\n= 2(x+2)(x−4)(x+3)\n\nDie Treffpunkte liegen also bei **x = −3, x = −2 und x = 4**.\n\nAn allen drei Stellen **kreuzt** die Kurve die Gerade. Jeder Faktor kommt nur einfach vor, deshalb wechselt h(x) − 8 dort jeweils das Vorzeichen. Mehr Treffpunkte kann es bei Grad 3 nicht geben.\n\n**Probe:**\n- h(−3) = f(−3) + 12 = −4 + 12 = 8 ✓\n- h(−2) = f(−2) − 0 = 8 ✓\n- h(4) = f(4) − 72 = 80 − 72 = 8 ✓\n\n**2. Was wurde aus den alten Treffpunkten?**\n\n- **x = −2** bleibt ein Treffpunkt, weil der abgezogene Term 12(x+2) dort null ist. Aus dem Berühren wird aber ein Kreuzen: Aus der doppelten Nullstelle wird eine einfache. Dazu passt h′(−2) = f′(−2) − 12 = −12 ≠ 0.\n- **x = 3** ist kein Treffpunkt mehr, denn h(3) = 8 − 12 · 5 = −52.\n\n**Weiterverwenden** kann ich die Bezugslinie 8, den Vorfaktor 2 (abgezogen wird nur ein linearer Term, der x³ nicht ändert) und den gemeinsamen Faktor (x+2).\n\n**Neu machen** muss ich die Zerlegung des Rests. Den alten Faktor (x−3) darf ich nicht einfach übernehmen: Nach dem Ausklammern steht in der Klammer (x+2)(x−3) − 6, und das muss ich neu in Faktoren zerlegen.",
+   "coach": [
+    "**Auch das stimmt vollständig.** Du hast richtig getrennt, was bleibt und was neu zerlegt werden muss. Dass $x=-2$ vom Berühr- zum Kreuzungspunkt wird, hast du sauber über die Vielfachheit begründet.\n\nZwei Dinge aus diesem Lernziel habe ich noch nicht von dir gesehen. Die folgende kurze Aufgabe deckt beide ab.\n\n**Letzte Aufgabe**\n\nGegeben ist\n$$k(x)=(x-2)(x+1)^2-9(x-2)+5.$$\n\n1. Bestimme, wo der Graph von $k$ die Gerade $y=5$ trifft und ob er dort jeweils kreuzt oder berührt. Versuche, **ohne alles auszumultiplizieren** auszukommen, und begründe deinen Weg.\n2. Jemand kennt von einer Polynomkurve nur Folgendes: Sie trifft die Gerade $y=5$ genau an den Stellen aus Teil 1, mit demselben Kreuzen oder Berühren, und hat bei null dieselbe Höhe wie $k$. **Der Grad ist nicht angegeben.** Ist die Kurve damit eindeutig festgelegt? Begründe deine Antwort."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "07be4b71-b7e0-5dd1-be0c-9f590f3db3f3",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.1,
+    "learner": 8.3
+   }
+  },
+  {
+   "index": 154,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Treffpunkte von k mit y = 5**\n\nIch betrachte wieder die Abweichung von der Bezugslinie:\n\nk(x) − 5 = (x−2)(x+1)² − 9(x−2)\n\n(x−2) steckt in beiden Teilen, also klammere ich es aus:\n\nk(x) − 5 = (x−2) · [(x+1)² − 9]\n\nIn der Klammer steht eine dritte binomische Formel:\n\n(x+1)² − 3² = (x+1−3)(x+1+3) = (x−2)(x+4)\n\nAlso gilt **k(x) − 5 = (x−2)²(x+4)**.\n\n- Bei **x = 2** **berührt** der Graph die Gerade: doppelte Nullstelle, die Abweichung wechselt das Vorzeichen nicht.\n- Bei **x = −4** **kreuzt** er sie: einfache Nullstelle mit Vorzeichenwechsel.\n\nProbe: k(0) = (−2)·1 + 18 + 5 = 21, und aus der Faktorform folgt 4·4 + 5 = 21 ✓\n\n**2. Ist die Kurve eindeutig festgelegt?**\n\n**Nein**, weil der Grad nicht angegeben ist. Ein Gegenbeispiel ist\n\np(x) = (x−2)²(x+4)(x²+1) + 5\n\n- x²+1 ist immer positiv. Es entstehen also keine neuen Treffpunkte, und das Vorzeichen der Abweichung ändert sich nirgends. Bei x = 2 wird weiterhin berührt, bei x = −4 gekreuzt.\n- p(0) = 4·4·1 + 5 = 21, also dieselbe Höhe wie k.\n- Trotzdem ist es eine andere Kurve (Grad 5): p(1) = 1·5·2 + 5 = 15, aber k(1) = 1·5 + 5 = 10.\n\nMan könnte auch die Vielfachheiten erhöhen, z. B. ¼·(x−2)⁴(x+4) + 5. Gerade Vielfachheit heißt weiterhin Berühren, ungerade heißt Kreuzen, und bei null ist ¼·16·4 + 5 = 21.\n\n**Mit der Angabe „Grad 3“** wäre die Kurve dagegen eindeutig: Dann bleibt nur a(x−2)²(x+4) + 5, und aus 16a + 5 = 21 folgt a = 1, also genau k.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Alles richtig, das Lernziel „Verfahren auf neue Beispiele übertragen“ ist damit aus meiner Sicht gemeistert und gespeichert.**\n\n**Zu deiner letzten Lösung:**\n- **Zerlegung:** Du hast erst den gemeinsamen Faktor ausgeklammert und dann die dritte binomische Formel erkannt, ganz ohne Ausmultiplizieren.\n- **Kreuzen und Berühren:** Beides hast du richtig aus den Vielfachheiten abgelesen.\n- **Eindeutigkeit:** Dein Faktor $x^2+1$ ist ein sehr gutes Gegenbeispiel, weil er weder neue Treffpunkte erzeugt noch Vorzeichen ändert. Du hast auch geprüft, dass wirklich eine andere Kurve entsteht, und gezeigt, dass erst der Grad 3 sie festlegt.\n\n**Eine kleine Feinheit:** Bei der Variante mit den höheren Vielfachheiten ist der Vorfaktor $\\tfrac14$ genau richtig gewählt. Ohne ihn hätte die Kurve bei null nicht mehr die Höhe $21$.\n\nAls Nächstes käme **„Hand- und Tool-Verfahren kombinieren“**: Wie nutzt du einen Hinweis vom Rechner und sicherst das Ergebnis trotzdem exakt von Hand ab?\n\nWollen wir damit weitermachen, oder hast du noch Fragen zum bisherigen Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "07be4b71-b7e0-5dd1-be0c-9f590f3db3f3",
+      "expectedStateVersion": 65,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "07be4b71-b7e0-5dd1-be0c-9f590f3db3f3",
+      "savedMastery": 1,
+      "stateVersion": 66,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "93fc4fbb-72f6-549b-b97a-a48aecb1534d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "93fc4fbb-72f6-549b-b97a-a48aecb1534d",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7,
+    "learner": 9.4
+   }
+  },
+  {
+   "index": 155,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Hand- und Tool-Verfahren kombinieren\n\nEin digitales Werkzeug findet schnell Kandidaten, zeigt aber nur Näherungen und übersieht womöglich etwas. Hier geht es darum, was du ihm überlässt, was du selbst sichern musst und warum.\n\n**Ausgabe als Spur**\n\nZu\n$$w(x)=x^3+4x^2-3x-18$$\nmeldet eine Suche: „Treffer nahe $2$“.\n\n1. Kombiniere diese Ausgabe mit einer Handrechnung zu einer **vollständigen** Liste der Nullstellen. Gib an, ob der Graph dort jeweils kreuzt oder berührt.\n2. Prüfe dein Produkt.\n3. Erkläre die Arbeitsteilung: Was hat das Werkzeug beigetragen, was musste die Handrechnung leisten und warum?\n\nDu brauchst dafür kein eigenes Gerät, die gemeldete Ausgabe genügt. Wenn du lieber erst ein Beispiel sehen möchtest, erkläre ich dir eines."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "93fc4fbb-72f6-549b-b97a-a48aecb1534d",
+      "expectedStateVersion": 66,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "93fc4fbb-72f6-549b-b97a-a48aecb1534d",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.8,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 156,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Nullstellen**\n\n„Treffer nahe 2“ ist erst nur ein Kandidat, also setze ich x = 2 exakt ein:\n\nw(2) = 8 + 16 − 6 − 18 = 0 ✓\n\nDamit ist (x−2) ein Faktor. Mit dem Ansatz w(x) = (x−2)(x² + bx + c) und Koeffizientenvergleich:\n\n- x²: b − 2 = 4, also b = 6\n- Konstante: −2c = −18, also c = 9\n- Kontrolle bei x: c − 2b = 9 − 12 = −3 ✓\n\nx² + 6x + 9 = (x+3)², also **w(x) = (x−2)(x+3)²**.\n\n- **x = 2:** einfache Nullstelle, der Graph **kreuzt** die x-Achse.\n- **x = −3:** doppelte Nullstelle, der Graph **berührt** die x-Achse.\n\nMehr Nullstellen gibt es nicht: Ein Produkt ist nur null, wenn ein Faktor null ist, und alle drei Linearfaktoren eines Polynoms vom Grad 3 sind vergeben.\n\n**2. Probe**\n\n(x−2)(x² + 6x + 9) = x³ + 6x² + 9x − 2x² − 12x − 18 = x³ + 4x² − 3x − 18 ✓\n\n**3. Arbeitsteilung**\n\nDas **Werkzeug** hat nur einen Hinweis geliefert, wo ich suchen kann. So musste ich nicht verschiedene Werte durchprobieren.\n\nDie **Handrechnung** musste zwei Dinge leisten:\n- **Exaktheit:** „Nahe 2“ könnte auch 1,998 sein. Erst w(2) = 0 zeigt, dass es genau 2 ist.\n- **Vollständigkeit:** Die Suche hat x = −3 nicht gemeldet. Erst die Zerlegung zeigt diese Stelle und auch, dass es keine weiteren gibt.\n\nDass das Werkzeug −3 übersehen hat, könnte daran liegen, dass der Graph dort die Achse nur berührt und das Vorzeichen nicht wechselt. Sucht das Werkzeug nach Vorzeichenwechseln, findet es so eine Stelle nicht. Wie es tatsächlich sucht, weiß ich aber nicht.",
+   "coach": [
+    "**Vollständig richtig. „Hand- und Tool-Verfahren kombinieren“ ist aus meiner Sicht gemeistert und gespeichert.**\n\n- **Kandidat abgesichert:** Du hast $x=2$ erst exakt eingesetzt und dann darauf aufgebaut.\n- **Zerlegung:** Der Koeffizientenvergleich mit Kontrolle am $x$-Glied ist sauber, und dein Ausmultiplizieren bestätigt das Produkt.\n- **Arbeitsteilung:** Du hast klar getrennt: Das Werkzeug gibt den Hinweis, die Handrechnung sichert Exaktheit und Vollständigkeit.\n\nDeine Vermutung, warum $x=-3$ fehlt, ist gut und richtig vorsichtig formuliert: Eine Suche nach Vorzeichenwechseln kann eine Berührstelle übersehen.\n\nGenau daran knüpft das nächste Thema an, **„Grenzen der Werkzeugnutzung benennen“**: Wann führt eine Werkzeugausgabe in die Irre, und wie sicherst du dich ab?\n\nWollen wir damit weitermachen, oder hast du noch Fragen zum bisherigen Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "93fc4fbb-72f6-549b-b97a-a48aecb1534d",
+      "expectedStateVersion": 66,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "93fc4fbb-72f6-549b-b97a-a48aecb1534d",
+      "savedMastery": 1,
+      "stateVersion": 67,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c97a33d9-d5e4-56c5-ae4c-822bc4f54898",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c97a33d9-d5e4-56c5-ae4c-822bc4f54898",
+    "masteredBlockGoals": 5,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.9,
+    "learner": 6.3
+   }
+  },
+  {
+   "index": 157,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Grenzen der Werkzeugnutzung benennen\n\nBei $w$ war die Ausgabe eine brauchbare Spur. Jetzt geht es um Fälle, in denen man aus einer Meldung leicht den falschen Schluss zieht, und darum, wie man sich absichert.\n\n**Zwei unzuverlässige Meldungen**\n\nEin Werkzeug prüft bei\n$$s(x)=(3x-7)^2$$\nnur die ganzen Zahlen von $0$ bis $4$ und meldet: „Kein Vorzeichenwechsel.“\n\nFür\n$$t(x)=s(x)+\\tfrac{1}{500}$$\nzeigt eine zweite Anzeige beim exakten Minimum, auf Hundertstel gerundet, den Wert $0{,}00$.\n\n1. Beurteile beide Ausgaben: Was belegen sie über reelle Nullstellen von $s$ und $t$, und was nicht? Begründe jeweils exakt.\n2. Welche Grenze des Werkzeugs steckt jeweils dahinter?\n3. Wie würdest du dich in jedem der beiden Fälle absichern, und welche Angaben zur Werkzeugnutzung würdest du dazu notieren?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "c97a33d9-d5e4-56c5-ae4c-822bc4f54898",
+      "expectedStateVersion": 67,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c97a33d9-d5e4-56c5-ae4c-822bc4f54898",
+    "masteredBlockGoals": 5,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.1,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 158,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Beurteilung der Ausgaben**\n\n**s(x) = (3x−7)²:** An den geprüften Stellen 0 bis 4 ergeben sich die Werte 49, 16, 1, 4, 25. Alle sind positiv, die Meldung „Kein Vorzeichenwechsel“ stimmt also. Sie belegt aber **nicht**, dass s keine Nullstelle hat. Exakt gilt:\n\ns(x) = 0 ⇔ 3x − 7 = 0 ⇔ x = 7/3\n\ns hat also eine doppelte Nullstelle bei 7/3, zwischen den Prüfstellen 2 und 3. Weil ein Quadrat nie negativ ist, gibt es dort nur ein Berühren und nirgends einen Vorzeichenwechsel.\n\n**t(x) = (3x−7)² + 1/500:** Die Anzeige „0,00“ belegt nur, dass das Minimum gerundet so klein ist, **nicht**, dass es null ist. Es gilt (3x−7)² ≥ 0, also t(x) ≥ 1/500 = 0,002 > 0. Damit hat t **keine** reelle Nullstelle.\n\nProbe über die Diskriminante: t(x) = 9x² − 42x + 49,002 und D = 42² − 4·9·49,002 = 1764 − 1764,072 = −0,072 < 0 ✓\n\n**2. Grenzen des Werkzeugs**\n\n- **Bei s:** Es prüft nur einzelne Stellen und sucht nur Vorzeichenwechsel. Eine feinere Schrittweite allein würde nicht helfen, weil es bei einer Berührstelle keinen Wechsel gibt.\n- **Bei t:** Die Anzeige rundet. 0,002 wird zu 0,00, und so sieht ein kleiner positiver Wert wie null aus.\n\n**3. Absicherung und Notizen**\n\n- **Bei s:** Ich löse (3x−7)² = 0 exakt von Hand.\n- **Bei t:** Ich begründe über das Quadrat, dass t(x) ≥ 0,002 ist. Mehr Nachkommastellen wären als Kontrolle nützlich, die Begründung liefert aber erst die Rechnung.\n\nNotieren würde ich:\n- welches Werkzeug ich benutzt und welchen Term ich genau eingegeben habe,\n- bei s den geprüften Bereich 0 bis 4, nur ganze Zahlen (Schrittweite 1), und das Kriterium Vorzeichenwechsel,\n- bei t die Rundung auf Hundertstel,\n- die Ausgabe im Wortlaut,\n- was ich daraus **nicht** schließen kann und wie ich das Ergebnis exakt nachgeprüft habe.",
+   "coach": [
+    "**Alles richtig.** Du trennst sauber zwischen dem, was eine Meldung belegt, und dem, was man nur hineinliest. Besonders gut: Bei $s$ hilft eine feinere Schrittweite allein nicht, solange nur nach Vorzeichenwechseln gesucht wird.\n\nZwei Grenzen aus diesem Lernziel kamen noch nicht vor. Dazu eine letzte kurze Aufgabe.\n\n**Noch zwei Meldungen**\n\n**A:** Ein Computer-Algebra-System vereinfacht\n$$r(x)=\\frac{x^2-4}{x-2}$$\nzu $x+2$. Jemand liest daraus ab: „$r(2)=4$, und die Gleichung $r(x)=4$ hat die Lösung $x=2$.“\n\n**B:** Jemand löst $(x-1)^2=5$ mit dem Taschenrechner. Er tippt $\\sqrt{5}$ ein, erhält $2{,}236\\ldots$, addiert $1$ und notiert: „Die Lösung ist $x=3{,}24$.“\n\nErkläre für jeden Fall:\n1. Was ist am Schluss falsch oder unvollständig, und welche Grenze der Werkzeugnutzung steckt dahinter?\n2. Wie lautet das korrekte, exakte Ergebnis?\n3. Mit welcher Sicherung vermeidest du den Fehler?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c97a33d9-d5e4-56c5-ae4c-822bc4f54898",
+    "masteredBlockGoals": 5,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.5,
+    "learner": 9
+   }
+  },
+  {
+   "index": 159,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Fall A: r(x) = (x² − 4)/(x − 2)**\n\n**Fehler:** Der ursprüngliche Term ist bei x = 2 nicht definiert, weil der Nenner dort null wird. Es gilt\n\nr(x) = (x−2)(x+2)/(x−2) = x + 2, **aber nur für x ≠ 2**.\n\nAlso gibt es r(2) nicht. Die Gleichung r(x) = 4 würde x + 2 = 4 verlangen, also x = 2, und das ist ausgeschlossen.\n\n**Exaktes Ergebnis:** r(2) ist nicht definiert, und r(x) = 4 hat **keine Lösung**. Der Graph ist die Gerade y = x + 2 mit einer Lücke bei (2 | 4).\n\n**Grenze des Werkzeugs:** Das vereinfachte Ergebnis zeigt nicht mehr an, welche Stelle im Ausgangsterm verboten war.\n\n**Sicherung:** Ich bestimme vor dem Vereinfachen den Definitionsbereich (x ≠ 2), schreibe ihn dazu und prüfe eine Lösung im ursprünglichen Term.\n\n**Fall B: (x−1)² = 5**\n\n**Fehler:**\n- Es fehlt die zweite Lösung. Der Taschenrechner gibt mit √5 nur die nichtnegative Wurzel aus, die Gleichung u² = 5 hat aber u = √5 und u = −√5.\n- 3,24 ist nur ein gerundeter Wert und nicht exakt: (3,24 − 1)² = 2,24² = 5,0176 ≠ 5.\n\n**Exaktes Ergebnis:**\nx − 1 = ±√5, also **x = 1 + √5** oder **x = 1 − √5**\n(x ≈ 3,24 oder x ≈ −1,24)\n\n**Probe:** (1 ± √5 − 1)² = (±√5)² = 5 ✓\n\n**Grenze des Werkzeugs:** Es rechnet nur den eingetippten Ausdruck aus und zeigt eine Näherung. Es löst damit nicht die Gleichung.\n\n**Sicherung:** Ich schreibe beim Wurzelziehen selbst ±, rechne mit der exakten Form weiter, runde erst am Schluss mit „≈“ und mache die Probe für beide Lösungen. Mit zwei Lösungen ist die Liste vollständig, weil eine quadratische Gleichung höchstens zwei hat.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Beides ist vollständig richtig. „Grenzen der Werkzeugnutzung benennen“ ist aus meiner Sicht gemeistert und gespeichert.**\n\n- **Fall A:** Du hast erkannt, dass das Vereinfachen die verbotene Stelle unsichtbar macht. Deshalb hat $r(x)=4$ keine Lösung.\n- **Fall B:** Du hast die fehlende zweite Lösung ergänzt, exakten Wert und Näherung getrennt und beide Lösungen geprüft.\n\nAls Nächstes käme eine **Prüfungsaufgabe: „Die fehlende Marke im Kontaktprotokoll“**. Sie hat vier Teile und maximal 12 Punkte. Du bearbeitest sie allein und gibst einmal alles zusammen ab. Hinweise oder Zwischenkontrollen gibt es dabei nicht, die Bewertung kommt nach der Abgabe.\n\nMöchtest du mit der Prüfung weitermachen, oder hast du vorher noch Fragen zu den bisherigen Themen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "c97a33d9-d5e4-56c5-ae4c-822bc4f54898",
+      "expectedStateVersion": 67,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "c97a33d9-d5e4-56c5-ae4c-822bc4f54898",
+      "savedMastery": 1,
+      "stateVersion": 68,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6f9236ee-4a91-53f5-9a2e-ae543d8143e4",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6f9236ee-4a91-53f5-9a2e-ae543d8143e4",
+    "masteredBlockGoals": 6,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.2,
+    "learner": 8.2
+   }
+  },
+  {
+   "index": 160,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Die fehlende Marke im Kontaktprotokoll\n\nDas ist eine Prüfung mit **maximal 12 Punkten**, jeder Teil zählt 3 Punkte. Begründe deine Antworten. Du kannst alles als Text abgeben, bitte alle Teile zusammen in einer Abgabe.\n\n**A.** Bei einem Kalibrierlauf soll eine Schreibspur die Bezugslinie der Höhe $40$ treffen. Die Stifthöhe ist\n$$H(x)=4x^3+8x^2-115x+215.$$\nDas Protokoll nennt einen exakten Kontakt bei $-7$. Leite aus dem bestätigten Kontakt sämtliche Kontaktstellen her. Zeige deinen Rechenweg und prüfe, ob deine Darstellung der Höhenabweichung für jede Eingabe stimmt. Erkläre, was das bloße Einsetzen der gefundenen Stellen offenließe.\n\n**B.** Die Gerätesuche untersucht in diesem Lauf nur gerade ganzzahlige Eingaben von $-10$ bis $10$. Sie markiert ein Intervall genau dann, wenn die Abweichungen an seinen Enden verschiedene Vorzeichen haben. Ihre einzige Meldung lautet „zwischen $-8$ und $-6$“. Entscheide mit einer Handrechnung, ob die Meldung zur Suchregel passt und ob sie alle Kontakte erfasst. Beschreibe an jeder Kontaktstelle die Vielfachheit. Erkläre für wachsendes $x$, ob die Spur unmittelbar vor und nach der Stelle über oder unter der Bezugslinie liegt. Begründe auch, ob sie an der Stelle flach verläuft. Gib einen exakten Einzeltest außerhalb des Rasters an, mit dem sich dein Urteil überprüfen lässt.\n\n**C.** Der Stift wird neu eingestellt. Von seiner bisherigen Höhe wird jetzt $hx+7h$ abgezogen, wobei $h$ eine feste Zahl ist. Die Bezugslinie bleibt auf Höhe $40$. Ein neuer Kontakt liegt bei $9/2$. Rekonstruiere die Einstellung und finde alle Kontakte des neuen Laufs. Erkläre am ursprünglichen und am neuen Term, was aus der früheren Berührstelle geworden ist. Welche Kontaktstelle bleibt bei jeder Einstellung erhalten?\n\n**D.** Ein Ersatzgerät sucht bei einem anderen Lauf alle Kontakte und rundet erst die gefundenen Positionen auf Hundertstel. Die interne Höhenabweichung lautet\n$$V(x)=(x-13)^2-\\tfrac{1}{250000}.$$\nIm Ausdruck stehen zweimal dieselben Ziffern: $13{,}00$ und $13{,}00$. Jemand deutet das als Nachweis einer doppelten Nullstelle. Prüfe den Eintrag anhand des exakten Verlaufs zwischen den gemeldeten Kontakten. Erkläre, wie die beiden Zeilen zustande kommen und wie viele Nachkommastellen hier zur Unterscheidung ausreichen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6f9236ee-4a91-53f5-9a2e-ae543d8143e4",
+    "masteredBlockGoals": 6,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.7,
+    "learner": 2
+   }
+  },
+  {
+   "index": 161,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "## Teil A\n\nGesucht sind die Stellen mit H(x) = 40, also die Nullstellen der Abweichung\n\nD(x) = H(x) − 40 = 4x³ + 8x² − 115x + 175\n\n**Kontakt bestätigen:** D(−7) = −1372 + 392 + 805 + 175 = 0 ✓. Also ist (x+7) ein Faktor.\n\n**Zerlegen:** D(x) = (x+7)(4x² + bx + c)\n- x²: b + 28 = 8, also b = −20\n- x: c + 7b = −115, also c = 25\n- Kontrolle der Konstanten: 7 · 25 = 175 ✓\n\n4x² − 20x + 25 = (2x−5)², also **D(x) = (x+7)(2x−5)²**.\n\nDie **Kontaktstellen sind x = −7 und x = 5/2**. Weitere gibt es nicht, weil ein Produkt nur null ist, wenn ein Faktor null ist.\n\n**Gilt das für jede Eingabe?**\n(x+7)(4x² − 20x + 25) = 4x³ − 20x² + 25x + 28x² − 140x + 175 = 4x³ + 8x² − 115x + 175 ✓\nAlle Koeffizienten stimmen überein, also sind die Terme für jedes x gleich.\n\n**Was bloßes Einsetzen offenließe:** D(−7) = 0 und D(5/2) = 0 zeigen nur, dass dort Kontakte liegen. Offen bliebe, ob es noch weitere gibt, welche Vielfachheit sie haben und wie sich die Spur dazwischen verhält.\n\n## Teil B\n\n**Passt die Meldung zur Suchregel?**\nD(−8) = (−1)·(−21)² = −441 und D(−6) = 1·(−17)² = 289. Die Vorzeichen sind verschieden, die Markierung ist also richtig.\n\n**Erfasst sie alle Kontakte?** Nein, x = 5/2 fehlt. Die Stelle liegt zwischen den Rasterpunkten 2 und 4 mit D(2) = 9 > 0 und D(4) = 99 > 0, also ohne Vorzeichenwechsel.\n\n**Die Kontaktstellen** ((2x−5)² ist nie negativ):\n\n| Stelle | Vielfachheit | davor | danach | Verlauf an der Stelle |\n|---|---|---|---|---|\n| x = −7 | 1 | unter der Linie | über der Linie | nicht flach, kreuzt |\n| x = 5/2 | 2 | über der Linie | über der Linie | flach, berührt |\n\n**Flachheit:** H′(x) = 12x² + 16x − 115\n- H′(−7) = 588 − 112 − 115 = 361 ≠ 0, also nicht flach.\n- H′(5/2) = 75 + 40 − 115 = 0, also waagerechte Tangente.\n\n**Einzeltest außerhalb des Rasters:** x = 5/2.\nH(5/2) = 62,5 + 50 − 287,5 + 215 = 40 ✓\nDas ist ein exakter Kontakt, den die Meldung nicht enthält.\n\n## Teil C\n\nNeuer Lauf: G(x) = H(x) − hx − 7h = H(x) − h(x+7). Damit ist\n\nG(x) − 40 = (x+7)(2x−5)² − h(x+7) = (x+7)·[(2x−5)² − h]\n\n**Einstellung:** Bei x = 9/2 ist x+7 ≠ 0, also muss (9−5)² − h = 0 gelten. Daraus folgt **h = 16**.\n\n**Alle Kontakte:**\nG(x) − 40 = (x+7)·[(2x−5)² − 4²] = (x+7)(2x−9)(2x−1)\n\nDie Kontakte liegen bei **x = −7, x = 1/2 und x = 9/2**, alle einfach, also wird jeweils gekreuzt.\n\n**Probe am neuen Term** G(x) = 4x³ + 8x² − 131x + 103:\nG(1/2) = 0,5 + 2 − 65,5 + 103 = 40 ✓\nG(9/2) = 364,5 + 162 − 589,5 + 103 = 40 ✓\n\n**Die frühere Berührstelle:**\n- Ursprünglicher Term: H(5/2) = 40 mit dem doppelten Faktor (2x−5)².\n- Neuer Term: G(5/2) = 40 − 16 · 9,5 = −112. Dort ist also kein Kontakt mehr.\n\nAus (2x−5)² wird (2x−5)² − 16. Die eine Berührstelle spaltet sich in zwei Kreuzungsstellen 1/2 und 9/2 auf, die symmetrisch zu 5/2 liegen.\n\n**Bei jeder Einstellung bleibt x = −7**, weil der abgezogene Term h(x+7) dort null ist. Es bleibt die Stelle, aber nicht unbedingt die Art: Für h = 361 wird auch die eckige Klammer bei −7 null, und aus dem Kreuzen wird ein Berühren.\n\n## Teil D\n\nV(x) = 0 ⇔ (x−13)² = 1/250000 ⇔ x − 13 = ±1/500\n\nDie exakten Kontakte sind **x = 12,998 und x = 13,002**.\n\n**Verlauf dazwischen:** V(13) = −1/250000 < 0. Die Spur liegt zwischen den Kontakten **unter** der Linie und außerhalb darüber. Es sind also zwei einfache Nullstellen mit Vorzeichenwechsel und keine doppelte. Bei einer doppelten Nullstelle bei 13 müsste V(13) = 0 sein.\n\n**Wie die zwei Zeilen zustande kommen:** Das Gerät findet zwei verschiedene Stellen und rundet erst danach. Beide, 12,998 und 13,002, werden auf Hundertstel zu 13,00.\n\n**Nötige Stellen:** **Drei Nachkommastellen** reichen: 12,998 und 13,002. Sie geben die Werte hier sogar exakt wieder. Zwei reichen nicht.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**12 von 12 Punkten, die Prüfung ist bestanden.** „Die fehlende Marke im Kontaktprotokoll“ ist damit aus meiner Sicht gemeistert und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** | 3/3 | Faktor $(x+7)$ abgetrennt, $(x+7)(2x-5)^2$ vollständig begründet, Identität geprüft und erklärt, was Einsetzproben offenlassen |\n| **B** | 3/3 | Meldung geprüft, fehlenden Kontakt bei $5/2$ gefunden, Vielfachheiten, Vorzeichen und Flachheit richtig beschrieben, exakter Test angegeben |\n| **C** | 3/3 | $h=16$ rekonstruiert, alle drei Kontakte gefunden, Aufspalten der Berührstelle erklärt, feste Stelle $-7$ begründet |\n| **D** | 3/3 | Zwei einfache Nullstellen exakt bestimmt, Lage dazwischen geklärt, Rundung erklärt, drei Nachkommastellen genannt |\n\n**Zum Vergleich mit der Musterlösung:**\n- **Flachheit in B:** Du hast mit der Ableitung argumentiert, die Musterlösung nur mit der Vielfachheit: Bei $5/2$ bleibt nach dem Abspalten eines Faktors $(2x-5)$ noch einer übrig. Beides ist gültig, der zweite Weg kommt ohne Ableitung aus.\n- **Zusatz in C:** Deine Bemerkung zu $h=361$ geht über die Aufgabe hinaus und stimmt. Dann ist die Abweichung $4(x+7)^2(x-12)$, und bei $-7$ berührt die Spur nur noch.\n\nAls Nächstes käme **„Bogenmaß in periodischen Prozessen nutzen“**, ein neues Thema rund um Drehbewegungen.\n\nWollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "6f9236ee-4a91-53f5-9a2e-ae543d8143e4",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "6f9236ee-4a91-53f5-9a2e-ae543d8143e4",
+      "expectedStateVersion": 68,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "6f9236ee-4a91-53f5-9a2e-ae543d8143e4",
+      "savedMastery": 1,
+      "stateVersion": 69,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "cdf49335-cebf-54b4-9f52-50d5badabe2f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "cdf49335-cebf-54b4-9f52-50d5badabe2f",
+    "masteredBlockGoals": 6,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.6,
+    "learner": 21.6
+   }
+  }
+ ]
+}

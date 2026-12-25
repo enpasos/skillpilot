@@ -1,0 +1,1015 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "2e9e79e6-a2fb-5c2e-924b-b57fffd373b9",
+ "label": "integer-powers-and-reciprocals",
+ "title": "Ganzzahlige Potenzen und Kehrwerte",
+ "taskId": "95f88974-598e-5f34-a041-ad76b956462c",
+ "contentSha256": "sha256:17542fce77710516850ec825cb54c5cc225ac8e5e5cfe93aed49340e76fd0f8e",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "feedback integer-powers-and-reciprocals: 11.5 of 12 points"
+ ],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "a075c9f309fadd099dd01de58a909753a86a5260",
+  "backendBuild": "a075c9f309fadd099dd01de58a909753a86a5260",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:557c69d1ef9bee0a4a0862eacacd4e06a99fa4e1971198dcbcdc33ef6400c24c"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:408d95fae903ba5900d90b177e741061f01f4400673c46b017c660b82d78ac24",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:62d010346880b413d2189fe993fc516b81c171cbc2d53c75dfaa0e31d936b667",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:27f8957756fd6a0b0a1993e65a905120451201a8657abc33dbac7c464539ea65",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "e1",
+  "focus": "E1 · Einführungsphase",
+  "blocks": 18,
+  "sequence": [
+   "average-and-instantaneous-rates-of-change",
+   "from-average-rate-of-change-to-the-derivative-function",
+   "net-change-in-water-volume-from-an-inflow-and-outflow-graph",
+   "domain-and-range-of-the-square-root-function",
+   "integer-powers-and-reciprocals",
+   "translating-stretching-and-reflecting-graphs-of-functions",
+   "the-degree-of-a-polynomial-and-the-shape-of-its-graph",
+   "proving-or-disproving-symmetry-in-a-polynomial-graph",
+   "predicting-where-a-projectile-launched-at-an-angle-will-land",
+   "logarithms-and-doubling-times"
+  ],
+  "leftOpen": [],
+  "status": "interrupted",
+  "turns": 245,
+  "conversations": 24,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-e1/manual/walk-manual-transcript-245.json",
+   "finalSha256": "sha256:e10c2cd9748ac24b80d9b2de5da9e690c5af35f0b1e00e7dd655061cfaa1081d",
+   "sha256": "sha256:b9307a4b74b8b920dfcb1a30b9595a62c5258d449c22056002071fdd699867fd",
+   "bytes": 865846,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 150,
+  "restoredOpenings": [
+   "71cec9fb-3751-4d61-8b34-c5adbbf6e5f2"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 55,
+   "firstGoalId": "30c013ac-5164-4c3c-8bc1-9a10b2f49533",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 54
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "30c013ac-5164-4c3c-8bc1-9a10b2f49533",
+     "completed": true,
+     "turn": 58,
+     "conversation": 9,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "61686d85-0301-550e-bab9-bd9411c3e7ce",
+     "completed": true,
+     "turn": 63,
+     "conversation": 10,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 60,
+   "conversation": 9,
+   "stoppedAtGoalId": "61686d85-0301-550e-bab9-bd9411c3e7ce",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 10,
+   "turn": 61,
+   "newLearningSession": true,
+   "resumedAtGoalId": "61686d85-0301-550e-bab9-bd9411c3e7ce",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "95f88974-598e-5f34-a041-ad76b956462c",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 11.5,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:22aaad207401b3d095e275c12544eb3a8f19435f8fda34342f9195cb6cad5de7",
+    "rubricRevision": "sha256:387586bbd197be5b061080c367c87f3151def9b5ef3b91e258c48ab7290a8f3d",
+    "fingerprint": "sha256:22f73ccb1dea67df7a6416abb0a68f5a03d1685f78883c4f45391fac167d9d5c",
+    "passedAt": "2026-12-25T05:16:02.073597Z"
+   },
+   "earnedPoints": 11.5,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 64,
+   "taskCoverage": 1,
+   "handedInTurn": 65,
+   "evaluatedInTurn": 65,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 65,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 11.5,
+   "savedInTurn": 65,
+   "receipt": {
+    "earnedPoints": 11.5,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:22aaad207401b3d095e275c12544eb3a8f19435f8fda34342f9195cb6cad5de7",
+    "rubricRevision": "sha256:387586bbd197be5b061080c367c87f3151def9b5ef3b91e258c48ab7290a8f3d",
+    "fingerprint": "sha256:22f73ccb1dea67df7a6416abb0a68f5a03d1685f78883c4f45391fac167d9d5c",
+    "passedAt": "2026-12-25T05:16:02.073597Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "dd6c5e08-0cc6-53c0-b317-ebaba277c776",
+   "toTitle": "Verschiebungen von Funktionsgraphen beschreiben",
+   "to": {
+    "block": "translating-stretching-and-reflecting-graphs-of-functions",
+    "unitId": "ff177394-6a5b-5281-b79d-5ea198c317a7"
+   },
+   "turn": 66,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 54,
+   "goalId": "30c013ac-5164-4c3c-8bc1-9a10b2f49533",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 59,
+   "goalId": "61686d85-0301-550e-bab9-bd9411c3e7ce",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 64,
+   "goalId": "95f88974-598e-5f34-a041-ad76b956462c",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 66,
+   "goalId": "dd6c5e08-0cc6-53c0-b317-ebaba277c776",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 9,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T05:14:00.119Z",
+   "endedAt": "2026-12-25T05:14:57.940Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 10,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T05:14:58.504Z",
+   "endedAt": "2026-12-25T05:16:18.646Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "30c013ac-5164-4c3c-8bc1-9a10b2f49533": "Potenzfunktionen mit ganzzahligen Exponenten beschreiben",
+  "61686d85-0301-550e-bab9-bd9411c3e7ce": "Einfache gebrochen rationale Funktionen untersuchen",
+  "95f88974-598e-5f34-a041-ad76b956462c": "Die verlorenen Kurvenetiketten",
+  "dd6c5e08-0cc6-53c0-b317-ebaba277c776": "Verschiebungen von Funktionsgraphen beschreiben",
+  "772b11c9-1348-5ab9-bc3f-458c46b312b6": "Streckungen und Stauchungen von Funktionsgraphen beschreiben"
+ },
+ "cost": {
+  "coachUsd": 0.9269,
+  "learnerUsd": 0.1869,
+  "totalUsd": 1.1138
+ },
+ "startedAt": "2026-12-25T05:14:00.119Z",
+ "finishedAt": "2026-12-25T05:16:18.646Z",
+ "transcript": [
+  {
+   "index": 54,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Potenzfunktionen mit ganzzahligen Exponenten beschreiben\n\nBei $f(x)=x^n$ ist $x$ die Eingabe und der Exponent $n$ fest. Die Leitfrage lautet: **Wie verrät dir der Exponent, wie der Graph aussieht?** Wir beginnen mit positiven Exponenten. Negative Exponenten und die Null kommen danach.\n\nVergleiche $g(x)=x^3$ und $h(x)=x^4$:\n\n1. **Gegenzahlen:** Berechne beide Funktionen bei $x=2$ und $x=-2$. Was bedeutet das Ergebnis jeweils für die Symmetrie des Graphen, und warum passiert das bei jedem $x$?\n2. **Wer liegt höher?** Vergleiche beide bei $x=\\frac12$ und bei $x=2$. Erkläre, warum die Reihenfolge wechselt.\n3. **Verlauf:** Wo steigen und wo fallen die beiden Graphen? In welchen Punkten treffen sie sich?\n\nAntworte mit deinen eigenen Ideen, gern auch nur teilweise. Wenn du lieber zuerst ein Beispiel erklärt haben möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "30c013ac-5164-4c3c-8bc1-9a10b2f49533",
+      "expectedStateVersion": 45,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 46
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 46,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "30c013ac-5164-4c3c-8bc1-9a10b2f49533",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "61686d85-0301-550e-bab9-bd9411c3e7ce"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "30c013ac-5164-4c3c-8bc1-9a10b2f49533",
+      "expectedStateVersion": 46,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "30c013ac-5164-4c3c-8bc1-9a10b2f49533",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.5,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 55,
+   "conversation": 9,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Potenzfunktionen mit ganzzahligen Exponenten beschreiben\n\nBei einer Potenzfunktion $f(x)=x^n$ steht die Eingabe $x$ unten als Basis, und der Exponent $n$ bleibt fest. Je nachdem, welches $n$ man wählt, sehen die Graphen sehr verschieden aus. Wir wollen herausfinden, woran man das schon am Term erkennt.\n\n**Zum Einstieg:** Vergleiche $f(x)=x^3$ und $g(x)=x^4$.\n\n1. Berechne beide Funktionen bei $x=2$ und bei $x=-2$.\n2. Was passiert jeweils mit dem Funktionswert, wenn du $x$ durch die Gegenzahl ersetzt? Warum ist das so?\n3. Hast du eine Vermutung, was das für die Form der beiden Graphen bedeutet?\n\nSchreib einfach, wie du darüber denkst, eine Vermutung reicht. Wenn dir das Thema noch neu ist, erkläre ich es dir auch gern zuerst an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 46,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "30c013ac-5164-4c3c-8bc1-9a10b2f49533",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "61686d85-0301-550e-bab9-bd9411c3e7ce"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "30c013ac-5164-4c3c-8bc1-9a10b2f49533",
+      "expectedStateVersion": 46,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "30c013ac-5164-4c3c-8bc1-9a10b2f49533",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.1
+   }
+  },
+  {
+   "index": 56,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. f(2) = 2³ = 8 und f(−2) = (−2)³ = −8. g(2) = 2⁴ = 16 und g(−2) = (−2)⁴ = 16.\n2. Bei x³ ändert sich nur das Vorzeichen, bei x⁴ bleibt der Wert gleich. Das liegt daran, dass sich eine gerade Anzahl von Minuszeichen aufhebt, bei einer ungeraden aber eins übrig bleibt.\n3. Ich vermute, der Graph von x⁴ ist achsensymmetrisch zur y-Achse und der von x³ punktsymmetrisch zum Ursprung.",
+   "coach": [
+    "Alles richtig, und gut begründet. Deine Vermutung stimmt: Aus $g(-x)=g(x)$ folgt die Achsensymmetrie zur y-Achse, aus $f(-x)=-f(x)$ die Punktsymmetrie zum Ursprung. Das gilt allgemein für gerade und ungerade Exponenten.\n\nJetzt vergleichen wir, **welcher Graph wo höher verläuft**. Nimm $p(x)=x^2$ und $q(x)=x^5$.\n\n1. Welche Kurve liegt bei $x=\\tfrac12$ höher, welche bei $x=3$? Erkläre mithilfe der Faktoren, warum sich die Reihenfolge ändert oder nicht.\n2. Wie kannst du aus diesen Werten die Punkte bei $x=-\\tfrac12$ und $x=-3$ gewinnen, ohne neu zu potenzieren? Welche Kurve liegt dort jeweils höher?\n3. In welchen Punkten treffen sich die beiden Kurven? Begründe auch das."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "30c013ac-5164-4c3c-8bc1-9a10b2f49533",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.9,
+    "learner": 2.7
+   }
+  },
+  {
+   "index": 57,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1.**\n- x = ½: p(½) = ¼ und q(½) = 1/32, also liegt p (x²) höher.\n- x = 3: p(3) = 9 und q(3) = 243, also liegt q (x⁵) höher.\n\nDie Reihenfolge ändert sich, weil x⁵ drei Faktoren x mehr hat: x⁵ = x² · x³. Zwischen 0 und 1 ist x³ kleiner als 1, das Produkt wird also kleiner als x². Für x > 1 ist x³ größer als 1, dann wird es größer.\n\n**2.**\np hat einen geraden Exponenten, also bleibt der Wert gleich. q hat einen ungeraden Exponenten, also wechselt nur das Vorzeichen.\n- x = −½: p = ¼ und q = −1/32, p liegt höher.\n- x = −3: p = 9 und q = −243, p liegt auch höher.\n\nFür negative x liegt x² immer oben, weil x² dort positiv und x⁵ negativ ist.\n\n**3.**\nx⁵ = x²\nx⁵ − x² = 0\nx² · (x³ − 1) = 0\n\nEin Produkt ist null, wenn ein Faktor null ist: x² = 0 gibt x = 0, und x³ = 1 gibt x = 1. Die Schnittpunkte sind also (0|0) und (1|1). Probe: 0² = 0⁵ = 0 und 1² = 1⁵ = 1. Bei x = −1 treffen sie sich nicht, weil p(−1) = 1 und q(−1) = −1 ist.",
+   "coach": [
+    "Alles richtig. Besonders sauber ist die Zerlegung $x^2\\cdot(x^3-1)=0$: Damit ist auch gezeigt, dass es keine weiteren Schnittpunkte gibt.\n\nPositive Exponenten hast du damit gut im Griff. Zu den ganzzahligen Exponenten gehören aber auch die **negativen** und die **Null**. Vergleiche $h(x)=x^{-2}$ und $k(x)=x^{-3}$:\n\n1. Welche Eingaben sind erlaubt? Welche Funktionswerte können $h$ und $k$ jeweils annehmen?\n2. Was passiert mit den Werten, wenn $x$ sehr groß wird, und was, wenn $x$ von rechts oder von links nahe an null herankommt?\n3. Beschreibe für beide Graphen die Symmetrie und auf welchen Abschnitten sie steigen oder fallen.\n4. Wie sieht dagegen der Graph von $m(x)=x^0$ aus, und was ist bei $x=0$?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "30c013ac-5164-4c3c-8bc1-9a10b2f49533",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.7,
+    "learner": 5.2
+   }
+  },
+  {
+   "index": 58,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Definitionsbereich und Werte**\n\nh(x) = 1/x² und k(x) = 1/x³. Bei beiden ist x = 0 verboten, weil man nicht durch null teilen darf. Alle anderen x sind erlaubt.\n- h nimmt nur positive Werte an, weil x² für x ≠ 0 immer positiv ist. Jede positive Zahl kommt vor.\n- k nimmt alle Werte außer 0 an, positive für x > 0 und negative für x < 0.\n\n**2. Verhalten**\n\n- Für sehr große x wird der Nenner riesig, also gehen h und k gegen 0. Das gilt auch für sehr stark negative x, bei k kommen die Werte dort von unten an die 0.\n- Nahe null, z. B. x = 0,1: h = 100 und k = 1000. Bei x = −0,1: h = 100 und k = −1000.\n- h geht also von beiden Seiten gegen +∞. k geht von rechts gegen +∞ und von links gegen −∞.\n\n**3. Symmetrie und Steigen/Fallen**\n\n- h(−x) = h(x), also achsensymmetrisch zur y-Achse. h steigt für x < 0 und fällt für x > 0.\n- k(−x) = −k(x), also punktsymmetrisch zum Ursprung. k fällt für x < 0 und auch für x > 0.\n\nKurze Prüfung für k: k(−2) = −⅛ und k(−1) = −1, von links nach rechts fällt es also. Trotzdem fällt k nicht über den ganzen Definitionsbereich, denn k(−1) = −1 ist kleiner als k(1) = 1.\n\n**4. m(x) = x⁰**\n\nFür x ≠ 0 ist m(x) = 1, der Graph ist also eine waagerechte Gerade auf der Höhe 1. Bei x = 0 hätte man 0⁰. Ich würde sagen, da hat der Graph ein Loch bei (0|1), bin mir aber nicht sicher, weil mein Taschenrechner bzw. manche Regeln 0⁰ = 1 setzen. Was gilt hier?",
+   "coach": [
+    "**Alles richtig.** Meiner Einschätzung nach beherrschst du das Lernziel „Potenzfunktionen mit ganzzahligen Exponenten beschreiben“, und es ist jetzt gespeichert.\n\nDu hast Symmetrien begründet, Verläufe verglichen, die Schnittpunkte vollständig bestimmt und auch die negativen Exponenten sicher beschrieben. Stark ist vor allem deine Beobachtung, dass $k(x)=x^{-3}$ auf beiden Ästen fällt, aber **nicht über den ganzen Definitionsbereich hinweg**. Das wird oft übersehen.\n\n**Zu deiner Frage nach $0^0$:** Dein Zweifel ist berechtigt, denn es kommt auf die Vereinbarung an.\n- Für jedes $x\\neq0$ gilt $x^0=1$.\n- Für $0^0$ setzt man oft den Wert $1$ fest, zum Beispiel damit man in $a_2x^2+a_1x+a_0x^0$ das konstante Glied problemlos so schreiben kann. In anderen Zusammenhängen lässt man $0^0$ undefiniert.\n- Bei $m(x)=x^0$ muss deshalb die Aufgabe festlegen, ob $x=0$ dazugehört. Ist $0$ ausgeschlossen, hat der Graph wie von dir beschrieben ein Loch bei $(0\\mid1)$. Gilt $0^0=1$, ist es die durchgehende Gerade $y=1$.\n\nAls Nächstes passt **„Einfache gebrochen rationale Funktionen untersuchen“**, also Funktionen der Form $\\frac{1}{x^n}$. Damit hast du gerade schon gut angefangen. Wollen wir damit weitermachen, oder hast du noch Fragen zu den Potenzfunktionen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "30c013ac-5164-4c3c-8bc1-9a10b2f49533",
+      "expectedStateVersion": 46,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "30c013ac-5164-4c3c-8bc1-9a10b2f49533",
+      "savedMastery": 1,
+      "stateVersion": 47,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "61686d85-0301-550e-bab9-bd9411c3e7ce"
+       ],
+       "offered": 20
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.5,
+    "learner": 6.9
+   }
+  },
+  {
+   "index": 59,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Einfache gebrochen rationale Funktionen untersuchen\n\nVieles davon hast du an $x^{-2}$ und $x^{-3}$ schon selbst gezeigt. Jetzt geht es darum, das **für jedes** positive ganze $n$ zu verallgemeinern und zu deuten, was nahe null und weit draußen passiert.\n\nBetrachte $f_n(x)=\\dfrac{1}{x^n}$ mit $n=1,2,3,\\dots$\n\n1. **Steckbrief für alle $n$:** Gib Definitionsmenge, Wertemenge und Symmetrie an. Wo musst du Fälle unterscheiden?\n2. **Nahe null:** Nimm $f_4(x)=\\dfrac{1}{x^4}$. Für welche $x$ ist $f_4(x)>10\\,000$? Was sagt dir das darüber, was passiert, wenn man statt $10\\,000$ eine noch viel größere Schranke wählt? Wie nennt man die Stelle $x=0$ und die zugehörige Gerade?\n3. **Weit draußen:** Für welche $x$ weicht $f_3(x)=\\dfrac{1}{x^3}$ um weniger als $0{,}001$ von null ab? Erreicht der Graph die Null irgendwann? Begründe und benenne die Gerade, der er sich nähert.\n4. **Alle Graphen gemeinsam:** Gibt es einen Punkt, durch den jeder Graph von $f_n$ verläuft, egal welches $n$?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "61686d85-0301-550e-bab9-bd9411c3e7ce",
+      "expectedStateVersion": 47,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 48
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 48,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "61686d85-0301-550e-bab9-bd9411c3e7ce",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "dd6c5e08-0cc6-53c0-b317-ebaba277c776"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "61686d85-0301-550e-bab9-bd9411c3e7ce",
+      "expectedStateVersion": 48,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "61686d85-0301-550e-bab9-bd9411c3e7ce",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.6,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 60,
+   "conversation": 9,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. Wenn du weitermachen möchtest, wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“, falls die Sitzung bis dahin abgelaufen ist (sie gilt 24 Stunden).\n\nSchöne Feiertage und bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "61686d85-0301-550e-bab9-bd9411c3e7ce",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.5
+   }
+  },
+  {
+   "index": 61,
+   "conversation": 10,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Einfache gebrochen rationale Funktionen untersuchen\n\nWir sind bei den Potenzgraphen und schauen uns jetzt die Kehrwerte $f(x)=\\frac{1}{x^n}$ an, mit $n = 1, 2, 3, \\dots$. Die Leitfrage lautet: **Warum schießt der Graph von $\\frac{1}{x^2}$ auf beiden Seiten der Null nach oben, der von $\\frac{1}{x}$ aber nur rechts?**\n\nProbier es zuerst selbst aus:\n\n1. Berechne $\\frac{1}{x}$ und $\\frac{1}{x^2}$ für $x=-\\frac{1}{10}$ und $x=\\frac{1}{10}$.\n2. Was passiert mit den Werten, wenn $x$ noch näher an die Null rückt, etwa $x=\\pm\\frac{1}{100}$?\n3. Woher kommt deiner Meinung nach der Unterschied zwischen den beiden Funktionen?\n\nEine Vermutung reicht völlig. Wenn dir das Thema neu ist oder du lieber erst eine Erklärung mit Beispiel möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 48,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "61686d85-0301-550e-bab9-bd9411c3e7ce",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "dd6c5e08-0cc6-53c0-b317-ebaba277c776"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "61686d85-0301-550e-bab9-bd9411c3e7ce",
+      "expectedStateVersion": 48,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "61686d85-0301-550e-bab9-bd9411c3e7ce",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.5
+   }
+  },
+  {
+   "index": 62,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Für x = 1/10: 1/x = 10 und 1/x² = 1/(1/100) = 100. Für x = −1/10: 1/x = −10 und 1/x² = 1/(+1/100) = 100.\n\n2. Für x = ±1/100 wird 1/x = ±100 und 1/x² = 10000. Die Beträge werden also immer größer, je näher x an die Null rückt.\n\n3. Ich vermute, es liegt am Vorzeichen: Beim Quadrieren wird aus einem negativen x etwas Positives, deshalb ist 1/x² auf beiden Seiten positiv und geht nach oben. Bei 1/x bleibt das Minus erhalten, deshalb geht der Graph links nach unten. Probe: (−1/10)² = +1/100, das passt.",
+   "coach": [
+    "Alles richtig, und deine Erklärung trifft den Kern: Das Vorzeichen bleibt beim Kehrwert erhalten und verschwindet beim Quadrieren. Weil die Beträge nahe $x=0$ über jede Grenze wachsen, heißt diese Stelle **Polstelle**.\n\nJetzt überträgst du das auf einen neuen Fall und schaust auch weit nach außen.\n\n**Was fehlt im Steckbrief?**\nEin Steckbrief nennt für $r(x)=\\frac{1}{x^3}$ nur „zwei Äste“.\n\n1. Ergänze Definitionsmenge, Wertemenge und Symmetrie, jeweils mit kurzer Begründung.\n2. Beschreibe, wohin die Äste auf beiden Seiten der Polstelle und weit draußen (links und rechts) laufen.\n3. Belege die Richtung links von der Polstelle mit zwei Werten.\n4. Was wäre bei $\\frac{1}{x^4}$ anders, und was bliebe gleich?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "61686d85-0301-550e-bab9-bd9411c3e7ce",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.6,
+    "learner": 2.9
+   }
+  },
+  {
+   "index": 63,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. **Definitionsmenge, Wertemenge, Symmetrie**\n- D = ℝ \\ {0}, weil man nicht durch 0 teilen darf.\n- W = ℝ \\ {0}: 1/x³ wird nie 0, weil der Zähler 1 ist. Jede andere Zahl y kommt vor, nämlich für x = 1/∛y (z. B. y = −8 bei x = −1/2).\n- Punktsymmetrisch zum Ursprung, denn r(−x) = 1/(−x)³ = −1/x³ = −r(x).\n\n2. **Verlauf**\n- Polstelle x = 0: Von rechts (x → 0, x > 0) geht r(x) → +∞, von links (x < 0) geht r(x) → −∞.\n- Weit draußen: Für x → +∞ geht r(x) → 0 von oben, für x → −∞ geht r(x) → 0 von unten. Die x-Achse ist also waagerechte Asymptote.\n\n3. **Zwei Werte links**\n- r(−1/10) = 1/(−1/1000) = −1000\n- r(−1/100) = 1/(−1/1000000) = −1000000\n\nJe näher x von links an die 0 rückt, desto weiter geht der Graph nach unten.\n\n4. **Bei 1/x⁴**\n- Anders: Der Exponent ist gerade, also sind alle Werte positiv. Damit ist W = ℝ⁺ (alle y > 0), der Graph ist achsensymmetrisch zur y-Achse, links geht er an der Polstelle auch nach +∞ und nähert sich weit links der 0 von oben.\n- Gleich: D = ℝ \\ {0}, Polstelle bei 0, zwei Äste, die x-Achse als Asymptote und der rechte Verlauf.\n\nKurze Probe: r(−2) = −1/8 und r(2) = 1/8, das passt zur Punktsymmetrie.",
+   "coach": [
+    "**Stark gelöst: Das Lernziel ist aus meiner Sicht erreicht und als gemeistert gespeichert.**\n\n- Du hast Definitions- und Wertemenge richtig bestimmt und auch gezeigt, warum jede Zahl außer 0 vorkommt.\n- Die Symmetrie hast du sauber rechnerisch mit $r(-x)=-r(x)$ nachgewiesen.\n- Das Verhalten an der Polstelle und weit draußen stimmt, mit passenden Werten als Beleg.\n- Den Unterschied zwischen geraden und ungeraden Exponenten hast du auf $\\frac{1}{x^4}$ übertragen.\n\nEine kleine Ergänzung zur Sprechweise: So wie die x-Achse waagerechte Asymptote ist, ist die Gerade $x=0$ die **senkrechte Asymptote**.\n\nAls Nächstes schlage ich die Prüfungsaufgabe **„Die verlorenen Kurvenetiketten“** vor, den Abschluss dieser Einheit. Darin rekonstruierst du zwei Potenzkurven und beurteilst einen Zeichenvorschlag. Du bearbeitest sie ohne Hilfen.\n\nWollen wir damit weitermachen, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "61686d85-0301-550e-bab9-bd9411c3e7ce",
+      "expectedStateVersion": 48,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "61686d85-0301-550e-bab9-bd9411c3e7ce",
+      "savedMastery": 1,
+      "stateVersion": 49,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "95f88974-598e-5f34-a041-ad76b956462c"
+       ],
+       "offered": 20
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.7,
+    "learner": 5
+   }
+  },
+  {
+   "index": 64,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Die verlorenen Kurvenetiketten\n\nDas ist eine Prüfungsaufgabe mit **maximal 12 Punkten**. Bearbeite alle Teile selbstständig und gib sie **einmal vollständig** ab. Bis dahin gebe ich keine Hinweise und keine Rückmeldung zu einzelnen Teilen.\n\n---\n\n**A · Zwei Spuren.** Eine Ausstellung zeigt zwei Graphen der Form $y=x^n$ mit verschiedenen ganzzahligen Exponenten $n$. An der Stelle $x=1/2$ hat die Spur P die Höhe $16$. Die Spur Q hat überall, wo P definiert ist, als Höhe den Kehrwert der Höhe von P. Rekonstruiere beide Etiketten mit den Exponenten. Begründe, warum sie eindeutig sind. Welche Spur darf im Ursprung einen Punkt haben?\n\n**B · Die Überlagerung.** Beide Spuren werden auf dieselben Achsen gedruckt. Wo liegt P über Q, wo liegt Q über P und wo treffen sich die beiden? Begründe deine Einteilung auch für die gesamte negative Seite. Nenne die Koordinaten der gemeinsamen Punkte.\n\n**C · Eine getrennte Zeichnung.** Hier lautet das Etikett $y=1/x^5$. Eine Zeichnerin verbindet die Punkte links und rechts von null durch den Ursprung. Sie begründet das so: „Die Höhen haben verschiedene Vorzeichen, also muss die Kurve dazwischen die Achse schneiden.“ Prüfe die Verbindung. Beschreibe und begründe, was auf beiden Seiten beim Annähern an null geschieht. Belege die Richtungen auch mit einem Paar entgegengesetzter Eingaben deiner Wahl. Welche Eingaben und Höhen kommen insgesamt vor? Eine zweite Ansicht zeigt nur Höhen von $-1/32$ bis $1/32$ einschließlich der Grenzen. Für welche Eingaben bleibt die Kurve darin sichtbar? Erkläre, was weit links und weit rechts mit der Höhe geschieht und ob die waagerechte Achse irgendwo erreicht wird.\n\n---\n\nDu kannst deine Lösung tippen oder als gut lesbares Foto schicken."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "95f88974-598e-5f34-a041-ad76b956462c",
+      "expectedStateVersion": 49,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 50
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 50,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "95f88974-598e-5f34-a041-ad76b956462c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "dd6c5e08-0cc6-53c0-b317-ebaba277c776"
+       ],
+       "offered": 19
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "95f88974-598e-5f34-a041-ad76b956462c",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.8,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 65,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Zwei Spuren**\n\n- **P:** (1/2)ⁿ = 16, also 2⁻ⁿ = 2⁴ und damit n = −4. Also **P: y = x⁻⁴ = 1/x⁴**, definiert für x ≠ 0.\n- **Q:** Q ist der Kehrwert von P, also 1/(1/x⁴) = x⁴. Also **Q: y = x⁴** mit m = 4.\n- **Eindeutig:** 2⁻ⁿ wird mit wachsendem n immer kleiner, deshalb liefert nur n = −4 den Wert 16. Bei Q muss z. B. an der Stelle x = 2 gelten 2ᵐ = 16, also geht nur m = 4.\n- **Ursprung:** Nur **Q** darf dort einen Punkt haben, denn 0⁴ = 0. P ist bei 0 nicht definiert (Division durch 0).\n\n**B · Die Überlagerung**\n\nFür x ≠ 0 vergleiche ich 1/x⁴ > x⁴. Ich multipliziere mit x⁴ > 0 (das Zeichen bleibt) und erhalte 1 > x⁸, also |x| < 1.\n\n- **P über Q:** −1 < x < 0 und 0 < x < 1\n- **Q über P:** x < −1 und x > 1\n- **Treffpunkte:** (−1 | 1) und (1 | 1)\n- **Bei x = 0** gibt es nur Q, also keinen Vergleich.\n\nNegative Seite: Beide Exponenten sind gerade, also P(−x) = P(x) und Q(−x) = Q(x). Die Einteilung ist deshalb links das Spiegelbild von rechts.\nProbe: Bei x = −1/2 ist P = 16 und Q = 1/16. Bei x = −2 ist P = 1/16 und Q = 16.\n\n**C · y = 1/x⁵**\n\n- **Verbindung:** Sie ist falsch. Bei x = 0 ist die Funktion nicht definiert, also gibt es dort keinen Punkt. Außerdem ist 1/x⁵ nie 0, weil der Zähler 1 ist. Der Vorzeichenwechsel erzwingt keine Nullstelle, weil der Graph bei 0 unterbrochen ist (Polstelle).\n- **Annähern an 0:** Der Betrag von x⁵ wird beliebig klein, also der Betrag des Kehrwerts beliebig groß. x⁵ hat dasselbe Vorzeichen wie x. Von rechts geht y → +∞, von links y → −∞.\n- **Beleg:** x = 1/10 gibt y = 100 000, x = −1/10 gibt y = −100 000.\n- **Eingaben:** D = ℝ \\ {0}\n- **Höhen:** W = ℝ \\ {0}. 0 kommt nicht vor, jede Höhe c ≠ 0 erreicht man mit x = 1/⁵√c.\n- **Fenster** −1/32 ≤ y ≤ 1/32: Es muss |1/x⁵| ≤ 1/32 gelten, also |x|⁵ ≥ 32 und damit |x| ≥ 2. Sichtbar ist die Kurve für **x ≤ −2 oder x ≥ 2**. Probe: x = 2 gibt 1/32, x = −2 gibt −1/32.\n- **Weit außen:** Für x → +∞ geht y → 0 von oben, für x → −∞ geht y → 0 von unten. Die waagerechte Achse wird nirgends erreicht, denn 1/x⁵ = 0 hat keine Lösung. Sie ist nur Asymptote.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "## Bestanden: 11,5 von 12 Punkten\n\nIn meiner Bewertung ist die Prüfung **„Die verlorenen Kurvenetiketten“** damit gemeistert und gespeichert.\n\n| Teil | Punkte | Bewertung |\n|---|---|---|\n| **A** · Zwei Spuren | 3 / 3 | Beide Exponenten sind hergeleitet, die Eindeutigkeit ist begründet und die Frage zum Ursprung richtig beantwortet. |\n| **B** · Überlagerung | 3 / 3 | Die Ungleichung $1>x^8$ ist ein eleganter Weg. Beide Schnittpunkte sind genannt und die negative Seite ist über die Geradheit begründet. |\n| **C1** · Verbindung durch den Ursprung | 3 / 3 | Du hast den Fehler klar widerlegt, die Richtungen aus dem Vorzeichen begründet und mit einem Wertepaar belegt. |\n| **C2** · Höhen, Fenster, Verlauf außen | 2,5 / 3 | Wertemenge und Fenster $\\lvert x\\rvert\\ge 2$ stimmen. Für weit außen fehlt die Begründung. |\n\n**Der halbe Punkt:** Du hast richtig geschrieben, dass $y$ weit rechts von oben und weit links von unten gegen 0 geht, aber nicht erklärt, warum. So hätte es gereicht:\n\n> Für große $\\lvert x\\rvert$ wird der Betrag des Nenners $x^5$ beliebig groß, also kommt $\\frac{1}{x^5}$ der 0 beliebig nahe. $x^5$ hat dasselbe Vorzeichen wie $x$, deshalb nähert sich der Graph rechts von oben und links von unten.\n\n**Zur Musterlösung:** In A findet sie den Exponenten durch schrittweises Halbieren ab $(1/2)^0=1$. Du hast die Gleichung $2^{-n}=2^4$ genutzt, was genauso gültig ist. In B vergleicht sie $x^4$ und seinen Kehrwert mit 1, statt die Ungleichung umzuformen.\n\nAls Nächstes folgt **„Verschiebungen von Funktionsgraphen beschreiben“**. Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "95f88974-598e-5f34-a041-ad76b956462c",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "95f88974-598e-5f34-a041-ad76b956462c",
+      "expectedStateVersion": 50,
+      "earnedPoints": 11.5,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "95f88974-598e-5f34-a041-ad76b956462c",
+      "savedMastery": 1,
+      "stateVersion": 51,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "dd6c5e08-0cc6-53c0-b317-ebaba277c776"
+       ],
+       "offered": 20
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 17.2,
+    "learner": 11.4
+   }
+  },
+  {
+   "index": 66,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Verschiebungen von Funktionsgraphen beschreiben\n\nStell dir den Graphen von $f(x)=x^2$ auf durchsichtigem Papier vor. Beim Verschieben wandern alle Punkte gleich weit in dieselbe Richtung, und die Form bleibt erhalten. Die Frage ist: **Was muss dann im Funktionsterm stehen?**\n\nProbier es zuerst selbst: Schiebe die Parabel **3 Einheiten nach links und 1 nach oben**.\n\n1. Wo landen der Scheitel $(0\\mid0)$ und der Punkt $(2\\mid4)$?\n2. Welchen Term $g(x)$ vermutest du für die verschobene Parabel?\n3. Prüfe deinen Term an einem der neuen Punkte. Wie erklärst du das Vorzeichen in der Klammer?\n\nEine Vermutung reicht. Wenn du lieber erst eine Erklärung möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "dd6c5e08-0cc6-53c0-b317-ebaba277c776",
+      "expectedStateVersion": 51,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 52
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 52,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "dd6c5e08-0cc6-53c0-b317-ebaba277c776",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "772b11c9-1348-5ab9-bc3f-458c46b312b6"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "dd6c5e08-0cc6-53c0-b317-ebaba277c776",
+      "expectedStateVersion": 52,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "dd6c5e08-0cc6-53c0-b317-ebaba277c776",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 9.2,
+    "learner": 1.5
+   }
+  }
+ ]
+}

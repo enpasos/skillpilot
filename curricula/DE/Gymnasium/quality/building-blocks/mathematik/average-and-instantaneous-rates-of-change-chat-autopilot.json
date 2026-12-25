@@ -1,0 +1,761 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "3a8d96bd-a42c-52a0-88ce-65778c0754f4",
+ "label": "average-and-instantaneous-rates-of-change",
+ "title": "Mittlere und momentane Änderungsrate",
+ "taskId": "a91ccbba-c106-540f-a403-68fcbebacdef",
+ "contentSha256": "sha256:4022fa631c82cc2bdae47d0d20944c9a653963ba8202fe7c56dc2b70f2c4d4dd",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "a075c9f309fadd099dd01de58a909753a86a5260",
+  "backendBuild": "a075c9f309fadd099dd01de58a909753a86a5260",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:557c69d1ef9bee0a4a0862eacacd4e06a99fa4e1971198dcbcdc33ef6400c24c"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:408d95fae903ba5900d90b177e741061f01f4400673c46b017c660b82d78ac24",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:62d010346880b413d2189fe993fc516b81c171cbc2d53c75dfaa0e31d936b667",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:27f8957756fd6a0b0a1993e65a905120451201a8657abc33dbac7c464539ea65",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "e1",
+  "focus": "E1 · Einführungsphase",
+  "blocks": 18,
+  "sequence": [
+   "average-and-instantaneous-rates-of-change",
+   "from-average-rate-of-change-to-the-derivative-function",
+   "net-change-in-water-volume-from-an-inflow-and-outflow-graph",
+   "domain-and-range-of-the-square-root-function",
+   "integer-powers-and-reciprocals",
+   "translating-stretching-and-reflecting-graphs-of-functions",
+   "the-degree-of-a-polynomial-and-the-shape-of-its-graph",
+   "proving-or-disproving-symmetry-in-a-polynomial-graph",
+   "checking-graphs-of-functions-using-graphing-software",
+   "finding-roots-and-their-multiplicities-by-factorising",
+   "modelling-circular-motion-with-sine-and-cosine",
+   "logarithms-and-doubling-times",
+   "predicting-where-a-projectile-launched-at-an-angle-will-land",
+   "working-with-sets-of-measurements-in-a-spreadsheet"
+  ],
+  "leftOpen": [],
+  "status": "interrupted",
+  "turns": 254,
+  "conversations": 30,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-e1/autopilot/walk-autopilot-transcript-254.json",
+   "finalSha256": "sha256:c8ef3e7cb7b4fb0a2c03152c5e61294f70f598031321076582f5d0ef55d16af8",
+   "sha256": "sha256:c71a947525b12db62d3ac053445da1a092ec41a6c646bbb0b35dfba462715149",
+   "bytes": 731052,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 150,
+  "restoredOpenings": [
+   "71cec9fb-3751-4d61-8b34-c5adbbf6e5f2"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "ae20183e-92b5-5521-b8e0-9a8662cf51f5",
+   "chosenBy": "backend",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "ae20183e-92b5-5521-b8e0-9a8662cf51f5",
+     "completed": true,
+     "turn": 2,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "2143e9e8-b176-545b-b2fa-91bbb6c8cf5c",
+     "completed": true,
+     "turn": 6,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 3,
+   "conversation": 1,
+   "stoppedAtGoalId": "2143e9e8-b176-545b-b2fa-91bbb6c8cf5c",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 4,
+   "newLearningSession": true,
+   "resumedAtGoalId": "2143e9e8-b176-545b-b2fa-91bbb6c8cf5c",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "a91ccbba-c106-540f-a403-68fcbebacdef",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:d12a217e30ad288ead41477825508f24bc0fd725128101c32c03889131a6ec5b",
+    "rubricRevision": "sha256:379bb5a184f41f180f9417f59b24335a1c1a8632a445363e78b5bead6b131036",
+    "fingerprint": "sha256:023f38f6af60b090677d8f3df358e3026c992a686ff37224a313c7bc4547887f",
+    "passedAt": "2026-12-25T05:03:58.116096Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 7,
+   "taskCoverage": 1,
+   "handedInTurn": 8,
+   "evaluatedInTurn": 8,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 8,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 8,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:d12a217e30ad288ead41477825508f24bc0fd725128101c32c03889131a6ec5b",
+    "rubricRevision": "sha256:379bb5a184f41f180f9417f59b24335a1c1a8632a445363e78b5bead6b131036",
+    "fingerprint": "sha256:023f38f6af60b090677d8f3df358e3026c992a686ff37224a313c7bc4547887f",
+    "passedAt": "2026-12-25T05:03:58.116096Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "7156558c-57f1-4372-9ba7-0640c3f7cb3a",
+   "toTitle": "Ableitungsbegriff aus mittleren und momentanen Änderungsraten entwickeln",
+   "to": {
+    "block": "from-average-rate-of-change-to-the-derivative-function",
+    "unitId": "ead4ee87-f5dc-5707-a0ae-2b2385b48d74"
+   },
+   "turn": 8,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "ae20183e-92b5-5521-b8e0-9a8662cf51f5",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 2,
+   "goalId": "2143e9e8-b176-545b-b2fa-91bbb6c8cf5c",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 6,
+   "goalId": "a91ccbba-c106-540f-a403-68fcbebacdef",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 8,
+   "goalId": "7156558c-57f1-4372-9ba7-0640c3f7cb3a",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T05:02:11.631Z",
+   "endedAt": "2026-12-25T05:02:52.836Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T05:02:53.470Z",
+   "endedAt": "2026-12-25T05:04:03.038Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "ae20183e-92b5-5521-b8e0-9a8662cf51f5": "Mittlere Änderungsrate berechnen und deuten",
+  "2143e9e8-b176-545b-b2fa-91bbb6c8cf5c": "Momentane Änderungsrate qualitativ verstehen",
+  "a91ccbba-c106-540f-a403-68fcbebacdef": "Nähern sich die Boote gerade?",
+  "7156558c-57f1-4372-9ba7-0640c3f7cb3a": "Ableitungsbegriff aus mittleren und momentanen Änderungsraten entwickeln",
+  "77259806-add7-5fcb-b89c-376e1b0c88d6": "Lernkarten - Funktionen und Gleichungen"
+ },
+ "cost": {
+  "coachUsd": 0.6081,
+  "learnerUsd": 0.0866,
+  "totalUsd": 0.6947
+ },
+ "startedAt": "2026-12-25T05:02:11.631Z",
+ "finishedAt": "2026-12-25T05:04:03.038Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "In dieser Einheit sind **4 Lernkarten** fällig. Übe sie in der Kartenansicht und schreib mir danach „weiter“, dann geht es mit deinem Lernziel weiter."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ae20183e-92b5-5521-b8e0-9a8662cf51f5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 4,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "7156558c-57f1-4372-9ba7-0640c3f7cb3a"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "77259806-add7-5fcb-b89c-376e1b0c88d6",
+      "practiceScopeId": "math-e1",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 9,
+      "dueCards": 4
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 4,
+    "storedRatings": 4,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": "ae20183e-92b5-5521-b8e0-9a8662cf51f5",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "ae20183e-92b5-5521-b8e0-9a8662cf51f5",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.6
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Mittlere Änderungsrate berechnen und deuten\n\nEin einzelner Messwert sagt dir noch nicht, wie schnell sich etwas verändert. Dafür brauchst du zwei Messungen und die Zeit dazwischen.\n\n**Was hat sich im Mittel geändert?**\n\nIn einer Pause werden Getränke verkauft und nachgefüllt:\n\n| Zeit | Flaschen im Kühlschrank |\n|---|---|\n| nach 2 Minuten | 48 |\n| nach 5 Minuten | 30 |\n| nach 11 Minuten | 48 |\n\n1. Mit welcher Rate ändert sich der Vorrat im Mittel in den beiden Abschnitten?\n2. Was sagt die mittlere Rate über den gesamten beobachteten Zeitraum aus?\n3. Kannst du die Zahl der verkauften Flaschen sicher angeben? Zeige es an zwei möglichen Verläufen.\n\nSchreib deine Rechnungen und Gedanken auf, auch wenn du noch unsicher bist. Wenn dir die mittlere Änderungsrate neu ist, sag Bescheid. Dann erkläre ich sie dir zuerst an einem anderen Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ae20183e-92b5-5521-b8e0-9a8662cf51f5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "7156558c-57f1-4372-9ba7-0640c3f7cb3a"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "ae20183e-92b5-5521-b8e0-9a8662cf51f5",
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ae20183e-92b5-5521-b8e0-9a8662cf51f5",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.9,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Mittlere Änderungsraten** (Änderung der Flaschenzahl geteilt durch die vergangene Zeit)\n\n- Von Minute 2 bis 5: (30 − 48) / (5 − 2) = −18 / 3 = **−6 Flaschen pro Minute**. Der Vorrat nimmt im Mittel ab.\n- Von Minute 5 bis 11: (48 − 30) / (11 − 5) = 18 / 6 = **+3 Flaschen pro Minute**. Der Vorrat nimmt im Mittel zu.\n\n**2. Gesamter Zeitraum**\n\n(48 − 48) / (11 − 2) = 0 / 9 = **0 Flaschen pro Minute**\n\nAm Ende sind also genauso viele Flaschen da wie am Anfang. Das heißt aber nicht, dass zwischendurch nichts passiert ist.\n\n**3. Verkaufte Flaschen**\n\nDie kann ich nicht sicher angeben, weil man nur den Vorrat sieht, also Nachfüllen minus Verkauf.\n\n- Verlauf A: Von Minute 2 bis 5 werden 18 verkauft und nichts nachgefüllt. Von 5 bis 11 wird nichts verkauft und 18 werden nachgefüllt. Verkauft: **18**.\n- Verlauf B: Von Minute 2 bis 5 werden 28 verkauft und 10 nachgefüllt (48 − 28 + 10 = 30). Von 5 bis 11 werden 12 verkauft und 30 nachgefüllt (30 − 12 + 30 = 48). Verkauft: **40**.\n\nBeide Verläufe passen zur Tabelle, haben aber verschiedene Verkaufszahlen. Sicher weiß man nur, dass zwischen Minute 2 und 5 mindestens 18 Flaschen aus dem Kühlschrank verschwunden sind (wenn man davon ausgeht, dass sie nur durch Verkauf rausgehen, also mindestens 18 verkauft).",
+   "coach": [
+    "Sehr gut gelöst, alle drei Teile stimmen. **Aus meiner Sicht beherrschst du „Mittlere Änderungsrate berechnen und deuten“, und das ist jetzt gespeichert.**\n\n- **Rechnung:** −6 und +3 Flaschen pro Minute sind richtig, mit passender Dauer, Vorzeichen und Einheit.\n- **Gesamtzeitraum:** Du hast erkannt, dass die mittlere Rate 0 nicht „es ist nichts passiert“ bedeutet.\n- **Verkaufszahlen:** Deine beiden Verläufe (18 und 40 verkaufte Flaschen) passen zur Tabelle und zeigen, was die Bestandszahlen offenlassen. Auch die Mindestzahl 18 stimmt, unter der Annahme, die du genannt hast.\n\nNoch ein Tipp: Die Gesamtrate ist **nicht** der einfache Mittelwert der beiden Abschnittsraten, denn (−6 + 3) / 2 = −1,5 und nicht 0. Die Abschnitte dauern unterschiedlich lang (3 und 6 Minuten). Gewichtet passt es: (−6 · 3 + 3 · 6) / 9 = 0.\n\nAls Nächstes käme **„Momentane Änderungsrate qualitativ verstehen“**: Wie schnell ändert sich etwas in genau einem Augenblick? Wollen wir damit weitermachen, oder hast du noch Fragen zur mittleren Änderungsrate?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "ae20183e-92b5-5521-b8e0-9a8662cf51f5",
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "ae20183e-92b5-5521-b8e0-9a8662cf51f5",
+      "savedMastery": 1,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2143e9e8-b176-545b-b2fa-91bbb6c8cf5c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2143e9e8-b176-545b-b2fa-91bbb6c8cf5c",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.1,
+    "learner": 6.4
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Schluss. Dein Erfolg bei der mittleren Änderungsrate ist gespeichert.\n\nWenn du weitermachen möchtest, wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“, falls diese Lernsitzung dann abgelaufen ist (sie gilt 24 Stunden). Bis bald und schöne Feiertage!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2143e9e8-b176-545b-b2fa-91bbb6c8cf5c",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.8
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Momentane Änderungsrate qualitativ verstehen\n\nStell dir vor, eine Probe kühlt in einem Ofen ab. Ihre Temperaturkurve ist glatt, ohne Sprünge und Knicke. Du willst wissen, **wie schnell sie genau in Minute 5 abkühlt**.\n\nDu kennst diese Werte:\n\n| Zeit in min | 5 | 6 |\n|---|---|---|\n| Temperatur in °C | 40 | 38 |\n\nDie mittlere Änderungsrate kennst du schon: Von Minute 5 bis 6 ist sie die Steigung der **Sekante** durch diese beiden Punkte.\n\n**Deine erste Idee:** Wie groß ist diese mittlere Rate? Und wie würdest du vorgehen, um näher an die Abkühlgeschwindigkeit *genau in Minute 5* heranzukommen?\n\nEine Vermutung reicht völlig. Wenn dir das noch neu ist, sag einfach „erklär's mir“, dann zeige ich es dir an diesem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2143e9e8-b176-545b-b2fa-91bbb6c8cf5c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "7156558c-57f1-4372-9ba7-0640c3f7cb3a"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "2143e9e8-b176-545b-b2fa-91bbb6c8cf5c",
+      "expectedStateVersion": 14,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2143e9e8-b176-545b-b2fa-91bbb6c8cf5c",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.2
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Die mittlere Änderungsrate von Minute 5 bis 6 ist (38 − 40) / (6 − 5) = **−2 °C pro Minute**, die Probe kühlt in dieser Minute also im Schnitt um 2 °C ab.\n\nUm näher an Minute 5 heranzukommen, würde ich das Intervall kleiner machen, z. B. von 5 bis 5,1 und dann von 5 bis 5,01, und schauen, welchem Wert sich die Steigungen der Sekanten nähern. Dafür bräuchte ich aber die Temperaturen zu diesen Zeiten.",
+   "coach": [
+    "Genau richtig: −2 °C pro Minute im Mittel. Und dein Plan, das Intervall immer kleiner zu machen, ist der entscheidende Gedanke.\n\nHier sind die fehlenden Werte, auch für Zeiten kurz **vor** Minute 5:\n\n| Zeit in min | 4,9 | 4,99 | **5** | 5,01 | 5,1 |\n|---|---|---|---|---|---|\n| Temperatur in °C | 40,31 | 40,0301 | **40** | 39,9701 | 39,71 |\n\nJetzt bist du dran:\n\n1. Berechne die Sekantensteigungen, jeweils zwischen Minute 5 und einem der vier anderen Zeitpunkte.\n2. Beschreibe, was mit der **Geraden** passiert, wenn der zweite Punkt immer näher an den Punkt bei Minute 5 heranrückt.\n3. Welchen Wert schätzt du für genau Minute 5, und was bedeutet diese Zahl für die Probe?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2143e9e8-b176-545b-b2fa-91bbb6c8cf5c",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5,
+    "learner": 2.8
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Sekantensteigungen** (jeweils Temperaturunterschied durch Zeitunterschied, gerechnet ab Minute 5):\n\n- bis 4,9: (40,31 − 40) / (4,9 − 5) = 0,31 / (−0,1) = **−3,1**\n- bis 4,99: (40,0301 − 40) / (4,99 − 5) = 0,0301 / (−0,01) = **−3,01**\n- bis 5,01: (39,9701 − 40) / (5,01 − 5) = −0,0299 / 0,01 = **−2,99**\n- bis 5,1: (39,71 − 40) / (5,1 − 5) = −0,29 / 0,1 = **−2,9**\n\n(alles in °C pro Minute)\n\n**2. Die Gerade:** Wenn der zweite Punkt immer näher an den Punkt bei Minute 5 rückt, dreht sich die Sekante um diesen Punkt. Sie nähert sich einer Geraden, die die Kurve dort nur berührt und in dieselbe Richtung läuft wie die Kurve, also der **Tangente**.\n\n**3. Schätzwert:** Von links (−3,1; −3,01) und von rechts (−2,9; −2,99) nähern sich die Werte **−3 °C pro Minute**. Das heißt: Genau in Minute 5 kühlt die Probe mit einer Geschwindigkeit von 3 °C pro Minute ab. Das ist nicht so gemeint, dass sie in der nächsten ganzen Minute wirklich 3 °C verliert. Von 5 bis 6 waren es ja nur 2 °C, weil die Abkühlung offenbar langsamer wird.\n\nKurze Kontrolle: −3 liegt genau zwischen −3,01 und −2,99, das passt.",
+   "coach": [
+    "Sehr gut gelöst. Meiner Einschätzung nach beherrschst du dieses Lernziel, und es ist als erreicht gespeichert.\n\nDas hast du gezeigt:\n- Du hattest selbst die Idee, das Intervall zu verkleinern.\n- Alle vier Sekantensteigungen stimmen.\n- Du hast erklärt, wie sich die Sekante um den festen Punkt dreht und der Tangente nähert.\n- Du hast −3 °C pro Minute als momentane Rate gedeutet und sauber vom tatsächlichen Verlust bis Minute 6 unterschieden.\n\nZwei Feinheiten für später:\n- **Tangente:** „Berührt nur“ gilt in der Nähe des Punktes. Weiter weg kann eine Tangente die Kurve durchaus noch einmal schneiden.\n- **Schätzwert:** Aus einzelnen Messwerten lässt sich −3 gut schätzen, aber nicht beweisen.\n\nAls Nächstes steht die Prüfungsaufgabe **„Nähern sich die Boote gerade?“** an, die du allein bearbeitest und einmal vollständig abgibst. Möchtest du damit weitermachen, oder hast du noch Fragen zur momentanen Änderungsrate?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "2143e9e8-b176-545b-b2fa-91bbb6c8cf5c",
+      "expectedStateVersion": 14,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "2143e9e8-b176-545b-b2fa-91bbb6c8cf5c",
+      "savedMastery": 1,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a91ccbba-c106-540f-a403-68fcbebacdef",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a91ccbba-c106-540f-a403-68fcbebacdef",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.4,
+    "learner": 5.5
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Nähern sich die Boote gerade?\n\nDas ist eine Prüfungsaufgabe mit **maximal 12 Punkten**. Bearbeite beide Teile allein und gib alles zusammen in einer Nachricht ab. Rückmeldung bekommst du nach der Abgabe.\n\n---\n\n**A · Die Messfahrt.** Ein Gerät misst den Abstand zweier Boote. Der Abstand verändert sich glatt. Nach $7$ Sekunden beträgt er $39$ Meter. Von Sekunde $1$ bis Sekunde $7$ nimmt er im Mittel um $2$ Meter pro Sekunde zu. Der erste Messwert ist verloren. Wie weit waren die Boote nach einer Sekunde voneinander entfernt?\n\nEin Auszug aus dem Protokoll enthält weitere Messungen.\n\n| Zeit in Sekunden | $3{,}5$ | $3{,}9$ | $4$ | $4{,}2$ | $4{,}4$ |\n|---|---:|---:|---:|---:|---:|\n| Abstand in Metern | $32{,}25$ | $31{,}29$ | $31$ | $30{,}36$ | $29{,}64$ |\n\nDer Bootsführer möchte zweierlei wissen. Wie rasch ändert sich der Abstand im Mittel von Sekunde $4$ bis Sekunde $7$? Und wie rasch und in welche Richtung ändert er sich nach genau vier Sekunden? Vergleiche dafür die Messung bei Sekunde $4$ mit einer möglichst nahen Messung davor und mit einer möglichst nahen danach. Begründe, wie genau du antworten kannst. Beschreibe, was den beiden Antworten im Zeit-Abstands-Graphen entspricht.\n\n**B · Die Kühlplatte.** Bei einem anderen Versuch zeigt ein Ausdruck nur die Tangente an die Temperaturkurve nach zwei Minuten. Auf dieser Geraden liegen bei Minute $1$ der Wert $20$ und bei Minute $3$ der Wert $16$, jeweils in Grad Celsius. Im Protokoll steht: „Auf der Platte ist es zwischen diesen Zeitpunkten um vier Grad kälter geworden.“ Was lässt sich aus dem Ausdruck über die Änderung der Temperatur begründen? Prüfe den Eintrag."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a91ccbba-c106-540f-a403-68fcbebacdef",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.5,
+    "learner": 1.4
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Die Messfahrt**\n\n**Abstand nach 1 Sekunde**\nVon Sekunde 1 bis 7 sind es 6 s mit im Mittel +2 m/s, also 6 · 2 = 12 m Zunahme.\nd(1) = 39 − 12 = **27 m**\nKontrolle: (39 − 27) / (7 − 1) = 2 ✓\n\n**Mittlere Änderung von Sekunde 4 bis 7**\n(39 − 31) / (7 − 4) = 8/3 ≈ **2,67 m/s**\nIm Mittel wird der Abstand in diesem Zeitraum also größer.\n\n**Änderung nach genau 4 Sekunden**\nDie nächsten Messungen sind bei 3,9 s und 4,2 s.\n- davor: (31 − 31,29) / (4 − 3,9) = −0,29 / 0,1 = −2,9 m/s\n- danach: (30,36 − 31) / (4,2 − 4) = −0,64 / 0,2 = −3,2 m/s\n\nDer Abstand nimmt bei Sekunde 4 mit **etwa 3 m/s** ab, die Boote nähern sich also.\n\n**Genauigkeit:** Das ist nur ein Schätzwert. Wir haben nur einzelne Messungen und kennen die Werte dazwischen nicht, also kann man das Intervall nicht beliebig klein machen. Beide Sekanten sind negativ, und auch die weiteren Werte passen dazu: von 3,5 bis 4 sind es −2,5 m/s, von 4 bis 4,4 sind es −3,4 m/s. Die Abnahme wird offenbar gleichmäßig stärker, deshalb erwarte ich den Wert zwischen −2,9 und −3,2, und näher an −2,9 oder −3 als an −3,2, weil 3,9 näher an 4 liegt. Bewiesen ist das aber nicht.\n\n**Im Graphen**\n- Die mittlere Änderung 8/3 m/s ist die Steigung der Sekante durch (4 | 31) und (7 | 39). Sie steigt.\n- Die momentane Änderung von etwa −3 m/s ist die Steigung der Tangente im Punkt (4 | 31). Sie fällt.\n\nDas ist kein Widerspruch: Bei Sekunde 4 nähern sich die Boote noch, später müssen sie sich wieder voneinander entfernen, sonst wären es bei Sekunde 7 nicht 39 m.\n\n**B · Die Kühlplatte**\n\nSteigung der Tangente: (16 − 20) / (3 − 1) = **−2 °C pro Minute**\n\n**Was man begründen kann:** Nach genau 2 Minuten sinkt die Temperatur momentan mit 2 °C pro Minute. Außerdem berührt die Tangente die Kurve dort, also ist die Temperatur bei Minute 2 gleich dem Wert der Geraden, nämlich 18 °C.\n\n**Der Protokolleintrag** ist so nicht begründet. Die Werte 20 °C und 16 °C liegen auf der Tangente und nicht unbedingt auf der Temperaturkurve. Die Tangente stimmt nur in der Nähe von Minute 2 ungefähr mit der Kurve überein.\n\nEin Gegenbeispiel: T(t) = 18 − 2(t − 2) + (t − 2)³\nBei t = 2 ist der Wert 18, und die momentane Änderungsrate ist dort −2, denn für kleine h ist (T(2 + h) − T(2)) / h = −2 + h², das geht gegen −2. Die Kurve hat also genau diese Tangente. Aber T(1) = 19 und T(3) = 17, die Temperatur sinkt hier nur um 2 °C und nicht um 4 °C.\n\nDie 4 °C *könnten* also zufällig stimmen, aus dem Ausdruck folgt das aber nicht.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Meiner Einschätzung nach ist diese Prüfungsaufgabe damit gemeistert und gespeichert.\n\n| Kriterium | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A1** Verlorener Messwert | 3 / 3 | Vom Endwert zurückgerechnet: 27 m, mit Probe. |\n| **A2** Mittlere Änderung von 4 s bis 7 s | 3 / 3 | 8/3 m/s berechnet und der Sekante zugeordnet. |\n| **A3** Änderung bei 4 s | 3 / 3 | Die nächsten Messungen auf beiden Seiten genutzt (−2,9 und −3,2 m/s), auf etwa −3 m/s und Annäherung geschlossen, Grenzen der Genauigkeit benannt. |\n| **B** Protokolleintrag | 3 / 3 | Lokale Rate −2 °C pro Minute bestimmt und begründet, warum die tatsächliche Änderung offenbleibt. |\n\n**Vergleich mit der Musterlösung:** Deine Ergebnisse und Begründungen stimmen mit ihr überein. Mit dem Gegenbeispiel in B bist du darüber hinausgegangen. Es zeigt konkret, dass eine Kurve genau diese Tangente haben kann und sich trotzdem nur um 2 °C abkühlt. Auch dein Hinweis in A, dass sich die Boote später wieder voneinander entfernen müssen, ist richtig.\n\nAls nächstes Thema folgt **„Ableitungsbegriff aus mittleren und momentanen Änderungsraten entwickeln“**. Dort wird aus dem Schätzen ein rechnerisch begründeter Wert. Möchtest du damit weitermachen, oder hast du noch Fragen zur Prüfungsaufgabe?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "a91ccbba-c106-540f-a403-68fcbebacdef",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "a91ccbba-c106-540f-a403-68fcbebacdef",
+      "expectedStateVersion": 15,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "a91ccbba-c106-540f-a403-68fcbebacdef",
+      "savedMastery": 1,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7156558c-57f1-4372-9ba7-0640c3f7cb3a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7156558c-57f1-4372-9ba7-0640c3f7cb3a",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.4,
+    "learner": 13.5
+   }
+  }
+ ]
+}

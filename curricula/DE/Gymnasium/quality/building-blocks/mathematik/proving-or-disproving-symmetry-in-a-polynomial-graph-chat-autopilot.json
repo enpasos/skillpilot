@@ -1,0 +1,1249 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "3eba91d0-3e90-5dc9-9673-f0b6f0aa3de9",
+ "label": "proving-or-disproving-symmetry-in-a-polynomial-graph",
+ "title": "Symmetrie eines Polynoms beweisen oder widerlegen",
+ "taskId": "3707ec9b-2ad7-5c6a-95d6-3e4253284614",
+ "contentSha256": "sha256:daaeb31f1b5a4d26a6424f2a903831e2037b64acd61b1426cd50dca8e2559d2d",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "a075c9f309fadd099dd01de58a909753a86a5260",
+  "backendBuild": "a075c9f309fadd099dd01de58a909753a86a5260",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:557c69d1ef9bee0a4a0862eacacd4e06a99fa4e1971198dcbcdc33ef6400c24c"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:408d95fae903ba5900d90b177e741061f01f4400673c46b017c660b82d78ac24",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:62d010346880b413d2189fe993fc516b81c171cbc2d53c75dfaa0e31d936b667",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:27f8957756fd6a0b0a1993e65a905120451201a8657abc33dbac7c464539ea65",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "e1",
+  "focus": "E1 · Einführungsphase",
+  "blocks": 18,
+  "sequence": [
+   "average-and-instantaneous-rates-of-change",
+   "from-average-rate-of-change-to-the-derivative-function",
+   "net-change-in-water-volume-from-an-inflow-and-outflow-graph",
+   "domain-and-range-of-the-square-root-function",
+   "integer-powers-and-reciprocals",
+   "translating-stretching-and-reflecting-graphs-of-functions",
+   "the-degree-of-a-polynomial-and-the-shape-of-its-graph",
+   "proving-or-disproving-symmetry-in-a-polynomial-graph",
+   "checking-graphs-of-functions-using-graphing-software",
+   "finding-roots-and-their-multiplicities-by-factorising",
+   "modelling-circular-motion-with-sine-and-cosine",
+   "logarithms-and-doubling-times",
+   "predicting-where-a-projectile-launched-at-an-angle-will-land",
+   "working-with-sets-of-measurements-in-a-spreadsheet"
+  ],
+  "leftOpen": [],
+  "status": "interrupted",
+  "turns": 254,
+  "conversations": 30,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-e1/autopilot/walk-autopilot-transcript-254.json",
+   "finalSha256": "sha256:c8ef3e7cb7b4fb0a2c03152c5e61294f70f598031321076582f5d0ef55d16af8",
+   "sha256": "sha256:c71a947525b12db62d3ac053445da1a092ec41a6c646bbb0b35dfba462715149",
+   "bytes": 731052,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 150,
+  "restoredOpenings": [
+   "71cec9fb-3751-4d61-8b34-c5adbbf6e5f2"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 100,
+   "firstGoalId": "d8c9eb57-1614-4c1d-829a-618134def352",
+   "chosenBy": "backend",
+   "startedInTurn": 99
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "d8c9eb57-1614-4c1d-829a-618134def352",
+     "completed": true,
+     "turn": 102,
+     "conversation": 15,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "0190e463-51a7-4860-9b35-d875530a85ba",
+     "completed": true,
+     "turn": 105,
+     "conversation": 15,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "a8d4eb81-b77a-53e3-813a-dbfeed09f1bf",
+     "completed": true,
+     "turn": 108,
+     "conversation": 15,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "740ab443-776a-5c7a-8f1d-2b0b59a5ed32",
+     "completed": true,
+     "turn": 111,
+     "conversation": 16,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "e2bf726a-126c-5c66-9fbb-6e04c129bb0f",
+     "completed": true,
+     "turn": 113,
+     "conversation": 16,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "2b497114-66ce-5f38-9b4d-dd17a2f4088f",
+     "completed": true,
+     "turn": 116,
+     "conversation": 16,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 6,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 109,
+   "conversation": 15,
+   "stoppedAtGoalId": "740ab443-776a-5c7a-8f1d-2b0b59a5ed32",
+   "masteredBlockGoals": 3,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 16,
+   "turn": 110,
+   "newLearningSession": true,
+   "resumedAtGoalId": "740ab443-776a-5c7a-8f1d-2b0b59a5ed32",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "3707ec9b-2ad7-5c6a-95d6-3e4253284614",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:0326c6098ce8b7d9a7096c99506ea750b1b7757a2c763ad2e93a4768d48aa7ae",
+    "rubricRevision": "sha256:d7f4a321ac727ba517d7e0d3cb077fca44a8f206a80396f382d86fd7b785eed4",
+    "fingerprint": "sha256:b43be9433919a72c6e64284f2c0fa4a51fc7c1f5e0406baaebff212d0bc0add5",
+    "passedAt": "2026-12-25T05:25:39.460174Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 117,
+   "taskCoverage": 1,
+   "handedInTurn": 118,
+   "evaluatedInTurn": 118,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 118,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 118,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:0326c6098ce8b7d9a7096c99506ea750b1b7757a2c763ad2e93a4768d48aa7ae",
+    "rubricRevision": "sha256:d7f4a321ac727ba517d7e0d3cb077fca44a8f206a80396f382d86fd7b785eed4",
+    "fingerprint": "sha256:b43be9433919a72c6e64284f2c0fa4a51fc7c1f5e0406baaebff212d0bc0add5",
+    "passedAt": "2026-12-25T05:25:39.460174Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "89ca5089-7122-5a82-b21f-17d0bd46a3bd",
+   "toTitle": "Funktionen digital darstellen und untersuchen",
+   "to": {
+    "block": "checking-graphs-of-functions-using-graphing-software",
+    "unitId": "0f32634e-71d3-5aa7-b3ac-8374747495c4"
+   },
+   "turn": 118,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 99,
+   "goalId": "d8c9eb57-1614-4c1d-829a-618134def352",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 102,
+   "goalId": "0190e463-51a7-4860-9b35-d875530a85ba",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 105,
+   "goalId": "a8d4eb81-b77a-53e3-813a-dbfeed09f1bf",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 108,
+   "goalId": "740ab443-776a-5c7a-8f1d-2b0b59a5ed32",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 111,
+   "goalId": "e2bf726a-126c-5c66-9fbb-6e04c129bb0f",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 113,
+   "goalId": "2b497114-66ce-5f38-9b4d-dd17a2f4088f",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 116,
+   "goalId": "3707ec9b-2ad7-5c6a-95d6-3e4253284614",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 118,
+   "goalId": "89ca5089-7122-5a82-b21f-17d0bd46a3bd",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 15,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T05:22:00.812Z",
+   "endedAt": "2026-12-25T05:23:37.817Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 16,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T05:23:38.347Z",
+   "endedAt": "2026-12-25T05:25:45.938Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "d8c9eb57-1614-4c1d-829a-618134def352": "Symmetrie von Funktionsgraphen nachweisen",
+  "0190e463-51a7-4860-9b35-d875530a85ba": "Symmetrie ganzrationaler Funktionsgraphen am Term prüfen",
+  "a8d4eb81-b77a-53e3-813a-dbfeed09f1bf": "Quantoren richtig interpretieren",
+  "740ab443-776a-5c7a-8f1d-2b0b59a5ed32": "Umkehrung und Kontraposition bilden",
+  "e2bf726a-126c-5c66-9fbb-6e04c129bb0f": "Äquivalenz durch Begründung oder Gegenbeispiel prüfen",
+  "2b497114-66ce-5f38-9b4d-dd17a2f4088f": "Fehlschlüsse erkennen und korrigieren",
+  "3707ec9b-2ad7-5c6a-95d6-3e4253284614": "Die Freigabe für eine Spiegelschablone",
+  "89ca5089-7122-5a82-b21f-17d0bd46a3bd": "Funktionen digital darstellen und untersuchen",
+  "d5332cb8-5273-5a85-b0ae-e3ba3cf9a639": "Vier Blätter aus dem Plotterarchiv"
+ },
+ "cost": {
+  "coachUsd": 1.0748,
+  "learnerUsd": 0.4578,
+  "totalUsd": 1.5326
+ },
+ "startedAt": "2026-12-25T05:22:00.812Z",
+ "finishedAt": "2026-12-25T05:25:45.938Z",
+ "transcript": [
+  {
+   "index": 99,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A.**\nSumme von Potenzen: p_k(x) = (k − 13)x⁸ + 4x⁵ − 11x³ + 17\n\nLinks unbegrenzt tief und rechts unbegrenzt hoch heißt: Der führende Term hat einen ungeraden Grad und einen positiven Koeffizienten.\n\n- k > 13: Führend ist (k − 13)x⁸ mit geradem Grad und positivem Faktor. Beide Enden gehen nach oben, das passt nicht.\n- k < 13: Führend ist (k − 13)x⁸ mit negativem Faktor. Beide Enden gehen nach unten, das passt nicht.\n- k = 13: Der x⁸-Term fällt weg. Führend ist 4x⁵ (Grad ungerade, 4 > 0), also links → −∞ und rechts → ∞. Das passt.\n\n**Nur k = 13.** Die senkrechte Achse wird auf der Höhe p₁₃(0) = **17** getroffen.\n\n**B.**\nq(x) = 22x² − x⁶/11. **Das passt zu Blatt Nord.**\n\n- Ursprung: q(0) = 0.\n- Weitere Nullstellen: x² · (22 − x⁴/11) = 0, also x⁴ = 242 und x = ±⁴√242 ≈ ±3,94. Die Achse wird also auch außerhalb des Ursprungs getroffen.\n- Enden: Führend ist −x⁶/11 (Grad gerade, Faktor negativ).\n\nGrößenvergleich: Für |x| ≥ √22 ist x⁴ ≥ 484. Dann gilt 22x² ≤ x⁴ · x²/22 = x⁶/22. Also ist q(x) ≤ x⁶/22 − x⁶/11 = −x⁶/22. Die rechte Seite fällt unbegrenzt, und das gilt für alle noch größeren |x|.\n\nlim(x→−∞) q(x) = −∞ und lim(x→∞) q(x) = −∞\n\n**C.**\n*Enden allein:* Beide steigen unbegrenzt, also ist der Grad gerade und der führende Koeffizient positiv. Daraus folgt nur Grad mindestens 2, denn eine Konstante wächst nicht unbegrenzt.\n\n*Weitere Schranken:*\n- Vier verschiedene Nullstellen verlangen Grad ≥ 4.\n- Drei Richtungswechsel sind drei Vorzeichenwechsel der Ableitung. Diese hat also mindestens Grad 3 und die Funktion mindestens Grad 4.\n\n**Der kleinste Grad ist 4.**\n\n*Term mit Grad 4:* f(x) = a(x + 6)(x + 2)(x − 3)(x − 7). Bei 0 ist f(0) = a · 6 · 2 · (−3) · (−7) = 252a = 126, also a = ½.\n\nf(x) = ½(x + 6)(x + 2)(x − 3)(x − 7)\n\n*Term mit Grad 6:* g(x) = (x² + 1) · f(x). Der Faktor x² + 1 ist immer positiv. Er ändert also weder Nullstellen noch Vorzeichen, und bei 0 ist er 1.\n\n*Prüfung:*\n- Nullstellen: Beide haben genau −6, −2, 3 und 7, jeweils einfach, also mit Kreuzung.\n- Höhe: f(0) = 126 und g(0) = 1 · 126 = 126.\n- Enden: Führend sind ½x⁴ bzw. ½x⁶, beide gehen auf beiden Seiten nach oben.\n- Richtungswechsel:\n\n| x | −7 | −4 | 0 | 5 | 8 |\n|---|---|---|---|---|---|\n| f(x) | 350 | −154 | 126 | −154 | 350 |\n| g(x) | 17500 | −2618 | 126 | −4004 | 22750 |\n\nBeide fallen, steigen, fallen und steigen also zwischen diesen Stellen. Das sind mindestens drei Wechsel. Bei f sind es wegen Grad 4 genau drei.\n\n**D.**\n*Messbehauptung:* Sie ist richtig. s(−8) = 64, s(0) = 0 und s(8) = 64. Bei t ist der Zusatz x(x² − 64)/10000 an allen drei Stellen null, also hat t dieselben Höhen.\n\n*Folgerung:* Sie ist falsch. Es ist t(x) = x³/10000 + x² − 64x/10000. Führend ist x³/10000, auch wenn der Faktor klein ist. Daher gilt t(x) → −∞ für x → −∞ und t(x) → ∞ für x → ∞. Bei s gehen dagegen beide Enden nach oben. Drei Messwerte sagen nichts über die Enden.\n\nZum Beispiel ist s(−20000) = 400 000 000, aber t(−20000) = −399 999 872.\n\n*Korrigierter Vermerk:* „s und t stimmen bei −8, 0 und 8 überein, sind aber verschiedene Funktionen. Der Zusatz darf nicht entfallen, denn er ändert den Grad von 2 auf 3 und das linke Ende.“\n\n*Weitere unterscheidende Eingabe:* x = 10 mit s(10) = 100 und t(10) = 100 + 10 · 36/10000 = 100,036.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# 12 von 12 Punkten: bestanden!\n\nDie Prüfung **„Vier Blätter aus dem Plotterarchiv“** ist damit geschafft und **gespeichert**.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** | 3 / 3 | Du hast alle drei Fälle ($k>13$, $k<13$, $k=13$) sauber getrennt, sodass nur $k=13$ bleibt. Die Höhe 17 stimmt. |\n| **B** | 3 / 3 | Blatt Nord ist mit beiden Merkmalen belegt. Deine Abschätzung $q(x)\\le -\\tfrac{x^6}{22}$ für $\\lvert x\\rvert\\ge\\sqrt{22}$ zeigt, dass das Endverhalten dauerhaft gilt. Beide Limes-Aussagen stehen da. |\n| **C** | 3 / 3 | Mindestgrad 4 ist richtig begründet, mit Termen vom Grad 4 und 6. Deine Wertetabelle belegt Höhe und Richtungswechsel für beide. |\n| **D** | 3 / 3 | Du hast Messbehauptung und Folgerung getrennt geprüft, den Vermerk korrigiert und mit $x=10$ eine unterscheidende Eingabe genannt. |\n\n**Vergleich mit der Musterlösung:**\n- **B:** Sie klammert den führenden Term aus: $q(x)=-\\tfrac{x^6}{11}\\left(1-\\tfrac{242}{x^4}\\right)$. Die Klammer nähert sich dabei 1. Dein Größenvergleich ist ein gleichwertiger Weg.\n- **C:** Sie begründet die Richtungswechsel allgemein: Zwischen zwei Kreuzungen verlässt der Graph die Achse und muss zu ihr zurückkehren, also mindestens einmal umkehren. Damit braucht man keine Wertetabelle.\n\nAls Nächstes geht es um **„Symmetrie von Funktionsgraphen nachweisen“**.\n\nWollen wir damit weitermachen, oder möchtest du noch über die Prüfung sprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "d5332cb8-5273-5a85-b0ae-e3ba3cf9a639",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d5332cb8-5273-5a85-b0ae-e3ba3cf9a639",
+      "expectedStateVersion": 45,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d5332cb8-5273-5a85-b0ae-e3ba3cf9a639",
+      "savedMastery": 1,
+      "stateVersion": 46,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d8c9eb57-1614-4c1d-829a-618134def352",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d8c9eb57-1614-4c1d-829a-618134def352",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.8,
+    "learner": 22.1
+   }
+  },
+  {
+   "index": 100,
+   "conversation": 15,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Symmetrie von Funktionsgraphen nachweisen\n\nDie Frage dahinter: Wie kannst du allein durch Rechnen sicher sagen, ob ein ganzer Graph spiegelbildlich ist, ohne jeden Punkt zu zeichnen?\n\n**Die Idee**\n\n1. **Zuerst die Definitionsmenge:** Gehört zu jedem erlaubten $x$ auch $-x$? Wenn nicht, ist der Graph weder achsensymmetrisch zur $y$-Achse noch punktsymmetrisch zum Ursprung.\n2. **Dann $f(-x)$ berechnen und vergleichen:**\n   - $f(-x)=f(x)$ für alle erlaubten $x$: **achsensymmetrisch zur $y$-Achse**. Gleiche Höhe links und rechts.\n   - $f(-x)=-f(x)$ für alle erlaubten $x$: **punktsymmetrisch zum Ursprung**. Entgegengesetzte Höhe links und rechts.\n\n**Kurzes Beispiel:** Für $f(x)=x^3+x$ auf allen reellen Zahlen ist $f(-x)=-x^3-x=-f(x)$. Der Graph ist also punktsymmetrisch zum Ursprung.\n\n**Jetzt du: Ein abgeschnittener Bogen**\n\nPrüfe $h(x)=9-x^2$ auf Symmetrie zur $y$-Achse **und** zum Ursprung, und zwar getrennt für diese beiden Definitionsmengen:\n\n- **a)** $-3\\le x\\le 3$\n- **b)** $-2\\le x\\le 3$\n\nBegründe jede Entscheidung, entweder mit den Partnerwerten bei $x$ und $-x$ oder mit einem fehlenden Partner.\n\nDu kannst auch erst nur einen Ansatz schicken oder nachfragen, wenn etwas an der Idee unklar ist."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 46,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d8c9eb57-1614-4c1d-829a-618134def352",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "0190e463-51a7-4860-9b35-d875530a85ba"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d8c9eb57-1614-4c1d-829a-618134def352",
+      "expectedStateVersion": 46,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d8c9eb57-1614-4c1d-829a-618134def352",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.5
+   }
+  },
+  {
+   "index": 101,
+   "conversation": 15,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Hier ist mein Lösungsversuch. h(x) = 9 − x², also h(−x) = 9 − (−x)² = 9 − x² = h(x).\n\n**a) −3 ≤ x ≤ 3**\nDie Definitionsmenge ist symmetrisch: Zu jedem x gehört auch −x.\n- y-Achse: h(−x) = h(x) für alle x, also **achsensymmetrisch zur y-Achse**.\n- Ursprung: Dafür müsste h(−x) = −h(x) gelten, also 9 − x² = −(9 − x²). Das geht nur, wenn 9 − x² = 0 ist, also bei x = ±3, aber nicht für alle x. Gegenbeispiel: h(0) = 9, aber −h(0) = −9. Also **nicht punktsymmetrisch**.\n\n**b) −2 ≤ x ≤ 3**\nx = 3 gehört dazu, −3 aber nicht. Der Partner fehlt, also ist der Graph **weder achsensymmetrisch zur y-Achse noch punktsymmetrisch zum Ursprung**, obwohl die Rechnung h(−x) = h(x) für die x stimmt, bei denen beide Werte existieren.\n\nKurze Probe bei a): h(2) = 5 und h(−2) = 5, das passt.",
+   "coach": [
+    "Das ist alles richtig und gut begründet.\n\n- **a)** Du hast die Achsensymmetrie allgemein für alle $x$ nachgewiesen und die Punktsymmetrie mit $h(0)$ sauber widerlegt. Die Probe bei $x=2$ ist eine gute Kontrolle, der eigentliche Beweis ist aber deine Rechnung mit $-x$.\n- **b)** Du hast den entscheidenden Punkt erkannt: Zu $x=3$ fehlt der Partner $-3$. Dann hilft auch die passende Termrechnung nicht.\n\nEinen Nachweis, dass ein Graph **punktsymmetrisch ist**, habe ich von dir noch nicht gesehen. Darum geht es jetzt.\n\n**Nächste Aufgabe**\n\nGegeben ist $k(x)=\\dfrac{x}{x^2-4}$ für alle reellen $x$ außer $x=2$ und $x=-2$.\n\n- **a)** Untersuche den Graphen auf Symmetrie zum Ursprung und weise dein Ergebnis rechnerisch nach.\n- **b)** Der Punkt $P\\left(1 \\mid -\\tfrac13\\right)$ liegt auf dem Graphen. Welcher weitere Punkt muss dann ohne neues Einsetzen in den Term ebenfalls darauf liegen? Erkläre kurz, was das für den Verlauf des Graphen links und rechts der $y$-Achse bedeutet."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d8c9eb57-1614-4c1d-829a-618134def352",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.2,
+    "learner": 3.8
+   }
+  },
+  {
+   "index": 102,
+   "conversation": 15,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Symmetrie zum Ursprung**\n\nZuerst die Definitionsmenge: Ausgeschlossen sind x = 2 und x = −2, also ein Paar aus x und −x. Zu jedem erlaubten x ist deshalb auch −x erlaubt.\n\nDann rechne ich:\nk(−x) = (−x) / ((−x)² − 4) = −x / (x² − 4) = −(x / (x² − 4)) = −k(x)\n\nDas gilt für alle erlaubten x, also ist der Graph **punktsymmetrisch zum Ursprung**.\n\n**b) Partnerpunkt**\n\nAus k(−1) = −k(1) = −(−⅓) = ⅓ folgt, dass auch **Q(−1 | ⅓)** auf dem Graphen liegt.\n\nFür den Verlauf heißt das: Wenn ich den Teil rechts der y-Achse um 180° um den Ursprung drehe, bekomme ich den Teil links. Wo der Graph rechts unterhalb der x-Achse liegt (wie bei x = 1), liegt er an der gespiegelten Stelle links oberhalb, und zwar mit demselben Abstand zur x-Achse. Umgekehrt gilt das genauso: Bei x = 3 ist k(3) = ⅗, also ist k(−3) = −⅗.",
+   "coach": [
+    "Richtig, beide Teile stimmen. Die Definitionsmenge hast du zuerst geprüft, $k(-x)=-k(x)$ allgemein nachgewiesen und mit $Q\\left(-1 \\mid \\tfrac13\\right)$ den richtigen Partnerpunkt bestimmt. Auch deine Drehung um 180° und das Zusatzbeispiel mit $x=\\pm3$ passen.\n\nDamit ist **„Symmetrie von Funktionsgraphen nachweisen“** aus meiner Sicht geschafft und als gemeistert gespeichert.\n\nAls Nächstes käme **„Symmetrie ganzrationaler Funktionsgraphen am Term prüfen“**. Dort geht es darum, die Symmetrie eines Polynoms schon an den Exponenten zu erkennen und zu begründen, warum das gilt.\n\nWollen wir damit weitermachen, oder hast du noch Fragen zum bisherigen Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d8c9eb57-1614-4c1d-829a-618134def352",
+      "expectedStateVersion": 46,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d8c9eb57-1614-4c1d-829a-618134def352",
+      "savedMastery": 1,
+      "stateVersion": 47,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0190e463-51a7-4860-9b35-d875530a85ba",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0190e463-51a7-4860-9b35-d875530a85ba",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.2,
+    "learner": 4.6
+   }
+  },
+  {
+   "index": 103,
+   "conversation": 15,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Symmetrie ganzrationaler Funktionsgraphen am Term prüfen\n\nBisher hast du $f(-x)$ ausgerechnet. Bei Polynomen kannst du das Ergebnis oft schon **an den Exponenten ablesen**.\n\n**Die Idee**\n\nBeim Einsetzen von $-x$ behalten gerade Potenzen ihr Vorzeichen, ungerade wechseln es:\n\n$$(-x)^4=x^4,\\qquad (-x)^3=-x^3$$\n\n- **Nur gerade Exponenten:** achsensymmetrisch zur $y$-Achse, zum Beispiel $x^4-3x^2+1$. Die Konstante $1=1\\cdot x^0$ zählt als gerade.\n- **Nur ungerade Exponenten:** punktsymmetrisch zum Ursprung, zum Beispiel $x^3-2x$.\n- **Gemischt**, wie bei $x^3+x^2$: keine der beiden Symmetrien.\n\nFasse vorher zusammen, denn Terme können sich aufheben. Entscheidend sind die Potenzen, die wirklich übrig bleiben, nicht allein der Grad.\n\n**Warum gilt auch die Umkehrung?** Dass zum Beispiel Achsensymmetrie *nur* ohne ungerade Potenzen möglich ist, zeigt ein Blick auf $p(x)-p(-x)$. Diese Differenz müsste dann für jedes $x$ null sein. Du darfst dabei benutzen: Ein Polynom, das überall null ist, hat lauter Koeffizienten null.\n\n**Jetzt du: Ein fehlender Koeffizient**\n\n$$s(x)=x^6+b\\,(x^3-x)+8 \\quad \\text{für alle reellen } x$$\n\n- **a)** Für welche reellen Zahlen $b$ ist der Graph zur $y$-Achse symmetrisch? Begründe, dass diese Werte funktionieren **und** dass keine anderen möglich sind.\n- **b)** Kann der Graph für irgendein $b$ punktsymmetrisch zum Ursprung sein? Begründe."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "0190e463-51a7-4860-9b35-d875530a85ba",
+      "expectedStateVersion": 47,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0190e463-51a7-4860-9b35-d875530a85ba",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.3,
+    "learner": 1.3
+   }
+  },
+  {
+   "index": 104,
+   "conversation": 15,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Achsensymmetrie zur y-Achse**\n\nAusmultipliziert ist s(x) = x⁶ + bx³ − bx + 8. Die Definitionsmenge sind alle reellen Zahlen, also symmetrisch.\n\ns(−x) = x⁶ − bx³ + bx + 8\n\ns(x) − s(−x) = 2bx³ − 2bx = 2b(x³ − x)\n\nFür Achsensymmetrie muss diese Differenz für **alle** x null sein.\n\n- **b = 0 funktioniert:** Dann ist s(x) = x⁶ + 8. Es gibt nur gerade Exponenten, und es gilt s(−x) = s(x).\n- **Kein anderes b geht:** Bei x = 2 ist die Differenz 2b · (8 − 2) = 12b. Das ist nur für b = 0 gleich null.\n\nAlso ist der Graph **genau für b = 0** achsensymmetrisch zur y-Achse.\n\nMir ist aufgefallen, dass man beim Testwert aufpassen muss: Bei x = 0, 1 und −1 ist x³ − x = 0, dort sieht es für jedes b symmetrisch aus.\n\n**b) Punktsymmetrie zum Ursprung**\n\nDafür müsste s(−x) = −s(x) für alle x gelten. Bei x = 0 heißt das s(0) = −s(0), also s(0) = 0. Es ist aber s(0) = 8, und zwar unabhängig von b.\n\nAlso ist der Graph **für kein b** punktsymmetrisch zum Ursprung.",
+   "coach": [
+    "Beides ist richtig und vollständig begründet.\n\n- **a)** Du hast gezeigt, dass $b=0$ funktioniert und dass mit $x=2$ kein anderes $b$ möglich ist. Ein einziger gut gewählter Wert reicht dafür. Deine Beobachtung zu $x=0,\\pm1$ ist genau richtig: Passende Einzelwerte beweisen keine Symmetrie.\n- **b)** $s(0)=8\\neq0$ schließt die Ursprungssymmetrie für jedes $b$ auf einen Schlag aus.\n\nEines fehlt mir noch: ein Polynom, bei dem du die **Punktsymmetrie allein an der Struktur** des Terms erkennst.\n\n**Nächste Aufgabe**\n\n$$t(x)=x\\,(x^4-4)+(a-2)(x^2+1) \\quad \\text{für alle reellen } x$$\n\nArgumentiere diesmal **nur mit den Exponenten**, ohne $t(-x)$ auszurechnen:\n\n- **a)** Für welches $a$ ist der Graph punktsymmetrisch zum Ursprung? Warum geht es für kein anderes $a$?\n- **b)** Kann er für irgendein $a$ achsensymmetrisch zur $y$-Achse sein?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0190e463-51a7-4860-9b35-d875530a85ba",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.4,
+    "learner": 5.7
+   }
+  },
+  {
+   "index": 105,
+   "conversation": 15,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Zuerst ausmultiplizieren und zusammenfassen:**\n\nt(x) = x⁵ − 4x + (a−2)x² + (a−2)\n\nDie Definitionsmenge sind alle reellen Zahlen, also symmetrisch.\n\n- Ungerade Exponenten: x⁵ (Koeffizient 1) und x (Koeffizient −4)\n- Gerade Exponenten: x² und x⁰ (beide mit Koeffizient a−2)\n\n**a) Punktsymmetrie zum Ursprung**\n\nEin Polynom ist genau dann punktsymmetrisch zum Ursprung, wenn nur ungerade Exponenten übrig bleiben. Die geraden Potenzen müssen also wegfallen: a − 2 = 0, also **a = 2**.\n\nDann ist t(x) = x⁵ − 4x, mit nur ungeraden Exponenten.\n\nFür jedes andere a ist a − 2 ≠ 0. Dann bleiben x² und die Konstante stehen, also gerade Exponenten neben ungeraden. Der Graph ist dann nicht punktsymmetrisch.\n\n**b) Achsensymmetrie zur y-Achse**\n\nDafür dürften nur gerade Exponenten übrig bleiben. x⁵ und −4x haben aber Koeffizienten, die nicht von a abhängen, sie fallen also nie weg. Deshalb ist der Graph **für kein a** achsensymmetrisch zur y-Achse.\n\nKurze Probe: Für a = 2 ist t(1) = −3 und t(−1) = 3. Das passt zur Punktsymmetrie, und die beiden Werte sind verschieden, also liegt keine Achsensymmetrie vor.",
+   "coach": [
+    "Richtig, und sauber nur über die Struktur argumentiert.\n\n- **Zusammenfassen:** $t(x)=x^5-4x+(a-2)x^2+(a-2)$ stimmt.\n- **a)** Genau für $a=2$ fallen beide geraden Potenzen weg, auch das konstante Glied, das man leicht übersieht.\n- **b)** $x^5$ und $-4x$ hängen nicht von $a$ ab. Deshalb kann es für kein $a$ Achsensymmetrie geben.\n\nDamit ist **„Symmetrie ganzrationaler Funktionsgraphen am Term prüfen“** aus meiner Sicht geschafft und als gemeistert gespeichert.\n\nAls Nächstes käme **„Quantoren richtig interpretieren“**. Dort geht es um „für alle“ und „es gibt“: wie man solche Aussagen liest, verneint und mit Beispielen oder Gegenbeispielen prüft. Das hast du gerade schon nebenbei benutzt.\n\nSoll es damit weitergehen, oder hast du noch Fragen zur Symmetrie?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "0190e463-51a7-4860-9b35-d875530a85ba",
+      "expectedStateVersion": 47,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "0190e463-51a7-4860-9b35-d875530a85ba",
+      "savedMastery": 1,
+      "stateVersion": 48,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a8d4eb81-b77a-53e3-813a-dbfeed09f1bf",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a8d4eb81-b77a-53e3-813a-dbfeed09f1bf",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.1,
+    "learner": 5.2
+   }
+  },
+  {
+   "index": 106,
+   "conversation": 15,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Quantoren richtig interpretieren\n\n**Die zwei Quantoren**\n\n- $\\forall$ heißt „für alle“.\n- $\\exists$ heißt „es gibt mindestens ein“.\n- $\\in\\mathbb R$ heißt „ist eine reelle Zahl“.\n\n**Verneinen:** Der Quantor wechselt, und die Bedingung wird verneint.\n\n| Aussage | Verneinung |\n|---|---|\n| Für alle gilt die Bedingung. | Es gibt mindestens eines, für das sie nicht gilt. |\n| Es gibt eines, für das sie gilt. | Für alle gilt sie nicht. |\n\n**Beispiel:** „$\\forall x\\in\\mathbb R:\\ x^2>0$“ verneinst du zu „$\\exists x\\in\\mathbb R:\\ x^2\\le 0$“. Die Verneinung ist wahr, denn für $x=0$ ist $x^2=0$. Ein einziges **Gegenbeispiel** widerlegt also die Allaussage. Umgekehrt belegt ein einziges **Beispiel** eine Es-gibt-Aussage, aber nie eine Für-alle-Aussage.\n\n**Jetzt du: Wie viel beweist eine Zeile?**\n\nEine Wertetabelle zu $t(x)=x^2-4x$ enthält die Zeile $t(0)=0$. Betrachte die Aussage „Alle Partnerhöhen sind gleich“, also: An den Stellen $x$ und $-x$ hat $t$ immer denselben Wert.\n\n- **a)** Schreibe die Aussage und ihre Verneinung in Zeichen über den reellen Zahlen.\n- **b)** Entscheide für beide, ob sie wahr oder falsch sind, und belege das.\n- **c)** Was beweist die Zeile $t(0)=0$ allein?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "a8d4eb81-b77a-53e3-813a-dbfeed09f1bf",
+      "expectedStateVersion": 48,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a8d4eb81-b77a-53e3-813a-dbfeed09f1bf",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.2,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 107,
+   "conversation": 15,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) In Zeichen**\n\n- Aussage: ∀x ∈ ℝ: t(−x) = t(x)\n- Verneinung: ∃x ∈ ℝ: t(−x) ≠ t(x)\n\n**b) Wahr oder falsch**\n\nt(x) = x² − 4x und t(−x) = x² + 4x.\n\n- Die **Aussage ist falsch**. Gegenbeispiel x = 1: t(1) = 1 − 4 = −3, aber t(−1) = 1 + 4 = 5.\n- Die **Verneinung ist wahr**, und x = 1 ist genau das Beispiel, das sie belegt.\n\nKontrolle: t(−x) − t(x) = 8x. Das ist nur bei x = 0 null, also sind die Partnerhöhen für jedes x ≠ 0 verschieden.\n\n**c) Was beweist t(0) = 0 allein?**\n\nBei x = 0 ist −x auch 0. Man vergleicht also t(0) mit sich selbst, und das stimmt immer, wenn t(0) definiert ist.\n\nDie Zeile belegt damit nur die Es-gibt-Aussage „∃x ∈ ℝ: t(−x) = t(x)“ (und dass t(0) = 0 ist). Sie beweist nicht die Für-alle-Aussage und widerlegt sie auch nicht.",
+   "coach": [
+    "Alles richtig, und bei c) sehr genau unterschieden: Bei $x=0$ vergleichst du $t(0)$ mit sich selbst. Das belegt eine Es-gibt-Aussage, sagt aber nichts über alle $x$. Auch dein Gegenbeispiel bei $x=1$ und die Kontrolle mit $8x$ stimmen.\n\nBisher hast du eine **Für-alle-Aussage** verneint. Jetzt kommt die andere Richtung, und du übersetzt von Zeichen in Worte.\n\n**Nächste Aufgabe**\n\nGegeben ist die Aussage\n\n$$\\exists x\\in\\mathbb R:\\ x^2-4x=-5$$\n\n- **a)** Was behauptet sie? Formuliere sie in Worten.\n- **b)** Verneine sie, in Zeichen und in Worten.\n- **c)** Welche der beiden ist wahr? Begründe."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a8d4eb81-b77a-53e3-813a-dbfeed09f1bf",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4,
+    "learner": 5.2
+   }
+  },
+  {
+   "index": 108,
+   "conversation": 15,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) In Worten**\n\n„Es gibt mindestens eine reelle Zahl x, für die x² − 4x den Wert −5 hat.“\n\n**b) Verneinung**\n\n- In Zeichen: ∀x ∈ ℝ: x² − 4x ≠ −5\n- In Worten: „Für alle reellen Zahlen x ist x² − 4x ungleich −5.“\n\n**c) Welche ist wahr?**\n\nDie **Verneinung ist wahr**, die ursprüngliche Aussage ist falsch.\n\nIch forme mit der quadratischen Ergänzung um:\n\nx² − 4x = (x − 2)² − 4\n\nWeil (x − 2)² ≥ 0 für alle reellen x gilt, ist x² − 4x ≥ −4. Der kleinste Wert ist also −4 (bei x = 2), und −5 liegt darunter. Deshalb wird −5 nie erreicht.\n\nKontrolle mit der Gleichung: x² − 4x + 5 = 0 hat die Diskriminante 16 − 20 = −4 < 0, also gibt es keine reelle Lösung.\n\nEin paar ausprobierte x-Werte hätten hier nicht gereicht, weil die Verneinung eine Für-alle-Aussage ist.",
+   "coach": [
+    "Alles richtig. Du hast die Es-gibt-Aussage korrekt in Worte gefasst und zu einer Für-alle-Aussage verneint. Mit $(x-2)^2-4\\ge -4$ hast du die Verneinung dann für **alle** $x$ bewiesen, nicht nur an Beispielen. Die Diskriminante bestätigt das auf einem zweiten Weg.\n\nDamit ist **„Quantoren richtig interpretieren“** aus meiner Sicht geschafft und als gemeistert gespeichert.\n\nAls Nächstes käme **„Umkehrung und Kontraposition bilden“**. Dort geht es darum, was aus einer Wenn-dann-Aussage wird, wenn man sie umdreht oder umdreht und verneint, und welche der beiden dann noch sicher gilt.\n\nWeiter damit, oder hast du noch Fragen zu den Quantoren?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "a8d4eb81-b77a-53e3-813a-dbfeed09f1bf",
+      "expectedStateVersion": 48,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "a8d4eb81-b77a-53e3-813a-dbfeed09f1bf",
+      "savedMastery": 1,
+      "stateVersion": 49,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "740ab443-776a-5c7a-8f1d-2b0b59a5ed32",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "740ab443-776a-5c7a-8f1d-2b0b59a5ed32",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.6,
+    "learner": 4.2
+   }
+  },
+  {
+   "index": 109,
+   "conversation": 15,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, hier machen wir Schluss. Schön, dass du da warst!\n\nWenn du weitermachen möchtest, starte am besten auf [skillpilot.com](https://skillpilot.com/) wieder mit **„Lernen starten“**, denn die jetzige Lernsitzung gilt nur 24 Stunden. Bis dann und schöne Feiertage! 🎄"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "740ab443-776a-5c7a-8f1d-2b0b59a5ed32",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.9
+   }
+  },
+  {
+   "index": 110,
+   "conversation": 16,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Umkehrung und Kontraposition bilden\n\nEs gehört zum Thema Symmetrie von Polynomen. Die Frage dahinter: Wenn ein Satz „wenn …, dann …“ stimmt, was darfst du daraus noch schließen?\n\n**Die drei Formen**\n\n| Name | Form | Was passiert? |\n|---|---|---|\n| Ausgangsaussage | $P \\Rightarrow Q$ | wenn $P$, dann $Q$ |\n| Umkehrung | $Q \\Rightarrow P$ | vertauschen |\n| Kontraposition | $\\neg Q \\Rightarrow \\neg P$ | vertauschen **und** beide verneinen |\n\n**Beispiel** (Polynome auf ganz $\\mathbb{R}$)\n\n- **Aussage:** Wenn der Graph von $p$ punktsymmetrisch zum Ursprung ist, dann geht er durch den Ursprung. Das ist **wahr**, denn aus $p(0)=-p(0)$ folgt $p(0)=0$.\n- **Umkehrung:** Wenn der Graph durch den Ursprung geht, dann ist er punktsymmetrisch zum Ursprung. Das ist **falsch**: $p(x)=x^2$ geht durch den Ursprung, aber $p(1)=p(-1)=1$.\n- **Kontraposition:** Wenn der Graph nicht durch den Ursprung geht, dann ist er nicht punktsymmetrisch zum Ursprung. Das ist **wahr**.\n\nDie Kontraposition hat immer denselben Wahrheitswert wie die Ausgangsaussage. Die Umkehrung kann wahr oder falsch sein und muss deshalb extra geprüft werden.\n\n**Jetzt du**\n\n> „Ist $p$ zur $y$-Achse symmetrisch, dann gilt $p(4)=p(-4)$.“\n\nFormuliere die Umkehrung und die Kontraposition vollständig. Entscheide für beide, ob sie für Polynome auf allen reellen Zahlen gelten, und begründe jede Entscheidung.\n\nWenn dir vorher etwas unklar ist, frag einfach. Falls du an diesem Ziel schon gearbeitet hast, sag mir kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 49,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "740ab443-776a-5c7a-8f1d-2b0b59a5ed32",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "e2bf726a-126c-5c66-9fbb-6e04c129bb0f"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "740ab443-776a-5c7a-8f1d-2b0b59a5ed32",
+      "expectedStateVersion": 49,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "740ab443-776a-5c7a-8f1d-2b0b59a5ed32",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.1
+   }
+  },
+  {
+   "index": 111,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Umkehrung:** Wenn $p(4)=p(-4)$ gilt, dann ist $p$ zur $y$-Achse symmetrisch.\n**Das ist falsch.** Gegenbeispiel: $p(x)=x^3-16x$\n- $p(4)=64-64=0$ und $p(-4)=-64+64=0$, also ist $p(4)=p(-4)$.\n- Aber $p(1)=-15$ und $p(-1)=15$. Damit ist $p(1)\\neq p(-1)$, und der Graph ist nicht symmetrisch zur $y$-Achse.\n\nEin einziges gleiches Wertepaar reicht also nicht, denn die Symmetrie verlangt $p(x)=p(-x)$ für **alle** $x$.\n\n**Kontraposition:** Wenn $p(4)\\neq p(-4)$ ist, dann ist $p$ nicht zur $y$-Achse symmetrisch.\n**Das ist wahr.** Bei Symmetrie zur $y$-Achse gilt $p(x)=p(-x)$ für alle $x$, also auch für $x=4$. Ist das bei $x=4$ verletzt, kann $p$ nicht symmetrisch sein. Das passt auch dazu, dass die Ausgangsaussage wahr ist.",
+   "coach": [
+    "Alles richtig. **Du hast dieses Lernziel aus meiner Sicht erreicht, und es ist als gemeistert gespeichert.**\n\n- **Formulieren:** Umkehrung und Kontraposition sind vollständig und korrekt.\n- **Widerlegen:** Dein Gegenbeispiel $p(x)=x^3-16x$ ist gut gewählt. Es erfüllt die Voraussetzung $p(4)=p(-4)=0$ und verletzt trotzdem die Symmetrie.\n- **Begründen:** Bei der Kontraposition hast du allgemein argumentiert, nämlich dass Symmetrie für alle $x$ gilt, also auch für $x=4$. Ein Beispiel allein hätte hier nicht gereicht.\n\nAls Nächstes käme **„Äquivalenz durch Begründung oder Gegenbeispiel prüfen“**. Dort geht es darum, wann eine Aussage *und* ihre Umkehrung gelten.\n\nWollen wir damit weitermachen, oder hast du noch Fragen zum bisherigen Thema?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "740ab443-776a-5c7a-8f1d-2b0b59a5ed32",
+      "expectedStateVersion": 49,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "740ab443-776a-5c7a-8f1d-2b0b59a5ed32",
+      "savedMastery": 1,
+      "stateVersion": 50,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e2bf726a-126c-5c66-9fbb-6e04c129bb0f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e2bf726a-126c-5c66-9fbb-6e04c129bb0f",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.2,
+    "learner": 4.8
+   }
+  },
+  {
+   "index": 112,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Äquivalenz durch Begründung oder Gegenbeispiel prüfen\n\n**„Genau dann, wenn“** ($P \\Leftrightarrow Q$) behauptet zwei Dinge auf einmal: $P \\Rightarrow Q$ **und** die Umkehrung $Q \\Rightarrow P$.\n\n- Um die Äquivalenz zu **bestätigen**, musst du beide Richtungen begründen.\n- Um sie zu **widerlegen**, genügt ein Gegenbeispiel zu einer der beiden Richtungen.\n\n**Neu ist:** Ob eine Richtung stimmt, kann davon abhängen, welche Funktionen erlaubt sind. Du hast gesehen, dass aus $p(4)=p(-4)$ für beliebige Polynome keine Achsensymmetrie folgt. Bei $u(x)=ax^2+bx+c$ ist das anders: Aus $u(1)=u(-1)$ folgt $a+b+c=a-b+c$, also $b=0$. Damit ist $u$ symmetrisch zur $y$-Achse. In dieser Familie gilt also die Äquivalenz.\n\n**Jetzt du**\n\nBetrachte die Funktionen $q(x)=cx^5+d$ auf allen reellen Zahlen, mit festen reellen Zahlen $c$ und $d$.\n\n> **Behauptung:** Der Graph von $q$ ist genau dann punktsymmetrisch zum Ursprung, wenn $q(2)=-q(-2)$ ist.\n\n1. Prüfe beide Richtungen innerhalb dieser Familie und begründe sie bzw. widerlege sie.\n2. Gilt diese Äquivalenz auch für **alle** Polynome? Begründe deine Antwort."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "e2bf726a-126c-5c66-9fbb-6e04c129bb0f",
+      "expectedStateVersion": 50,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e2bf726a-126c-5c66-9fbb-6e04c129bb0f",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.4,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 113,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Beide Richtungen für $q(x)=cx^5+d$**\n\n**Hinrichtung (punktsymmetrisch $\\Rightarrow q(2)=-q(-2)$): wahr.**\nPunktsymmetrie zum Ursprung bedeutet $q(-x)=-q(x)$ für **alle** $x$. Das gilt also auch für $x=2$: $q(-2)=-q(2)$, und damit $q(2)=-q(-2)$.\n\n**Rückrichtung ($q(2)=-q(-2) \\Rightarrow$ punktsymmetrisch): wahr.**\n- $q(2)=32c+d$\n- $q(-2)=-32c+d$, also $-q(-2)=32c-d$\n- Gleichsetzen: $32c+d=32c-d$, also $2d=0$ und damit $d=0$.\n\nDann ist $q(x)=cx^5$, und für alle $x$ gilt $q(-x)=c(-x)^5=-cx^5=-q(x)$. Also ist der Graph punktsymmetrisch zum Ursprung.\n\nDamit gilt in dieser Familie die Äquivalenz.\n\n**2. Für alle Polynome: Nein.**\nDie Hinrichtung gilt weiterhin, denn die Begründung oben benutzt die Form $cx^5+d$ nicht. Die Rückrichtung ist aber falsch.\n\nGegenbeispiel: $p(x)=x^2-4$\n- $p(2)=0$ und $p(-2)=0$, also ist $p(2)=-p(-2)$ erfüllt.\n- Aber $p(0)=-4\\neq 0$. Der Graph geht nicht durch den Ursprung und kann deshalb nicht punktsymmetrisch zum Ursprung sein (Kontraposition von vorhin).\n\nDamit gilt die Äquivalenz nicht für alle Polynome.",
+   "coach": [
+    "Stark gelöst. **Auch dieses Lernziel hast du aus meiner Sicht erreicht, und es ist als gemeistert gespeichert.**\n\n- **Beide Richtungen:** Du hast die Hinrichtung aus der Definition begründet. Bei der Rückrichtung hast du erst $d=0$ hergeleitet und dann die Symmetrie für **alle** $x$ gezeigt.\n- **Reichweite:** $p(x)=x^2-4$ erfüllt $p(2)=-p(-2)$, ist aber nicht punktsymmetrisch. Damit ist die Äquivalenz für alle Polynome widerlegt.\n- **Gut beobachtet:** Die Hinrichtung braucht die Form $cx^5+d$ gar nicht. Nur die Rückrichtung hängt von der Familie ab.\n\nAls Nächstes käme **„Fehlschlüsse erkennen und korrigieren“**. Dort suchst du in Argumentationen nach Denkfehlern und reparierst sie.\n\nWollen wir damit weitermachen, oder hast du noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e2bf726a-126c-5c66-9fbb-6e04c129bb0f",
+      "expectedStateVersion": 50,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e2bf726a-126c-5c66-9fbb-6e04c129bb0f",
+      "savedMastery": 1,
+      "stateVersion": 51,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2b497114-66ce-5f38-9b4d-dd17a2f4088f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2b497114-66ce-5f38-9b4d-dd17a2f4088f",
+    "masteredBlockGoals": 5,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.4,
+    "learner": 6.1
+   }
+  },
+  {
+   "index": 114,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Fehlschlüsse erkennen und korrigieren\n\nZwei Denkfehler sind besonders häufig:\n\n1. **Durch etwas teilen, das null sein kann.** Aus $2bx=0$ folgt nicht einfach $b=0$, denn auch $x=0$ ist möglich. Wer durch $x$ teilt, verliert diesen Fall. Nach dem Satz vom Nullprodukt gilt: $b=0$ **oder** $x=0$.\n2. **Von einem Treffer auf alle Fälle schließen.** Eine Gleichheit an einer einzelnen Stelle beweist noch keine Eigenschaft des ganzen Graphen.\n\n**Jetzt du**\n\nGegeben ist $p(x)=x^4+kx^3$ mit einer festen reellen Zahl $k$. Gesucht ist, wann die Partnerhöhen gleich sind, also $p(x)=p(-x)$. Das führt zu $2kx^3=0$.\n\nJemand argumentiert so:\n\n> **Schritt 1:** „Ich teile $2kx^3=0$ durch $k$ und erhalte $2x^3=0$, also $x=0$.“\n>\n> **Schritt 2:** „Bei $x=0$ sind die Partnerhöhen gleich. Also ist der Graph achsensymmetrisch zur $y$-Achse.“\n\nErkläre bei **beiden** Schritten, was falsch ist, und gib jeweils eine korrekte Begründung an."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "2b497114-66ce-5f38-9b4d-dd17a2f4088f",
+      "expectedStateVersion": 51,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2b497114-66ce-5f38-9b4d-dd17a2f4088f",
+    "masteredBlockGoals": 5,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 115,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Schritt 1: Teilen durch $k$**\n\nDer Fehler ist, dass $k$ null sein könnte, und durch null darf man nicht teilen. Dabei geht der Fall $k=0$ verloren.\n\nRichtig ist nach dem Satz vom Nullprodukt: $2kx^3=0$ gilt genau dann, wenn $k=0$ **oder** $x=0$ ist.\n- Für $k=0$ ist die Gleichung für **alle** $x$ erfüllt.\n- Für $k\\neq 0$ ist sie nur für $x=0$ erfüllt (hier darf man durch $2k$ teilen).\n\n**Schritt 2: Von einer Stelle auf den ganzen Graphen schließen**\n\nDer Fehler ist, dass Achsensymmetrie $p(x)=p(-x)$ für **alle** $x$ verlangt. Bei $x=0$ steht nur $p(0)=p(0)$, das stimmt bei jeder Funktion und sagt nichts über die Symmetrie aus.\n\nRichtig ist: $p(x)-p(-x)=(x^4+kx^3)-(x^4-kx^3)=2kx^3$.\n- Ist $k=0$, dann ist $p(x)=x^4$ und $p(-x)=p(x)$ für alle $x$. Der Graph ist achsensymmetrisch zur $y$-Achse.\n- Ist $k\\neq 0$, dann ist $p(1)=1+k$ und $p(-1)=1-k$. Diese Werte sind verschieden, also ist der Graph nicht achsensymmetrisch.\n\n**Ergebnis:** Der Graph ist genau dann achsensymmetrisch zur $y$-Achse, wenn $k=0$ ist.",
+   "coach": [
+    "Diese Aufgabe hast du vollständig und richtig gelöst.\n\n- **Schritt 1:** Du hast den verlorenen Fall $k=0$ gefunden und mit dem Nullproduktsatz sauber getrennt. Die Division durch $2k$ machst du nur dort, wo sie erlaubt ist.\n- **Schritt 2:** Du hast erkannt, dass $p(0)=p(0)$ nichts aussagt. Beide Fälle hast du dann allgemein bzw. mit einem Gegenbeispiel entschieden.\n\nFür das Lernziel fehlt mir noch ein Punkt, nämlich ein Schluss von der einen Symmetrie auf die andere.\n\n**Noch ein Argument zum Prüfen**\n\nWieder ist $p(x)=x^4+kx^3$, jetzt mit $k\\neq 0$. Jemand schreibt:\n\n> „Der Graph ist nicht achsensymmetrisch zur $y$-Achse. Also muss er punktsymmetrisch zum Ursprung sein.“\n\nStimmt das? Benenne den Denkfehler und begründe deine Entscheidung für **alle** $k\\neq 0$."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2b497114-66ce-5f38-9b4d-dd17a2f4088f",
+    "masteredBlockGoals": 5,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.5,
+    "learner": 5.9
+   }
+  },
+  {
+   "index": 116,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Nein, das stimmt nicht.**\n\n**Denkfehler:** Hier wird so getan, als gäbe es nur zwei Möglichkeiten: achsensymmetrisch oder punktsymmetrisch. Ein Graph kann aber auch **keins von beiden** sein. Aus \"nicht achsensymmetrisch\" folgt also nichts über die Punktsymmetrie.\n\n**Begründung für alle $k\\neq 0$:** Punktsymmetrie zum Ursprung verlangt $p(-x)=-p(x)$ für alle $x$, also $p(x)+p(-x)=0$. Hier ist\n$$p(x)+p(-x)=(x^4+kx^3)+(x^4-kx^3)=2x^4.$$\nSchon bei $x=1$ ergibt das $2\\neq 0$, und zwar unabhängig von $k$. Also ist der Graph nicht punktsymmetrisch zum Ursprung.\n\n**Kontrolle:** $p(1)=1+k$ und $p(-1)=1-k$, aber $-p(1)=-1-k$. Wegen $1\\neq -1$ ist $p(-1)\\neq -p(1)$.\n\nFür $k\\neq 0$ ist der Graph also weder achsensymmetrisch zur $y$-Achse noch punktsymmetrisch zum Ursprung. Er geht zwar durch den Ursprung ($p(0)=0$), aber das reicht für die Punktsymmetrie nicht aus, denn die Umkehrung gilt nicht.",
+   "coach": [
+    "Richtig, und gut begründet. **Du hast das Lernziel „Fehlschlüsse erkennen und korrigieren“ aus meiner Sicht erreicht, und es ist als gemeistert gespeichert.**\n\n- **Denkfehler benannt:** „Nicht achsensymmetrisch“ heißt nicht „punktsymmetrisch“, denn ein Graph kann auch keins von beiden sein.\n- **Für alle $k\\neq 0$ bewiesen:** Aus $p(x)+p(-x)=2x^4$ sieht man sofort, dass die Bedingung schon bei $x=1$ scheitert.\n- **Zusatz:** Du hast auch erkannt, dass $p(0)=0$ allein noch keine Punktsymmetrie liefert.\n\nAls Nächstes käme die Prüfungsaufgabe **„Die Freigabe für eine Spiegelschablone“**. Sie läuft wie eine schriftliche Klausur: Du bearbeitest alle Teile allein und gibst einmal ab. Bis dahin gibt es keine Hinweise, die Rückmeldung kommt nach der Abgabe.\n\nMöchtest du sie jetzt starten, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "2b497114-66ce-5f38-9b4d-dd17a2f4088f",
+      "expectedStateVersion": 51,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "2b497114-66ce-5f38-9b4d-dd17a2f4088f",
+      "savedMastery": 1,
+      "stateVersion": 52,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3707ec9b-2ad7-5c6a-95d6-3e4253284614",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3707ec9b-2ad7-5c6a-95d6-3e4253284614",
+    "masteredBlockGoals": 6,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.2,
+    "learner": 5.3
+   }
+  },
+  {
+   "index": 117,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Die Freigabe für eine Spiegelschablone\n\n**A.** Eine Schablone enthält genau die Punkte mit Höhe $f(x)=x^3(x^2-25)$ für $-9\\le x\\le7$. Die Werkstatt kann an beiden Enden Material abschneiden. Ermittle das größte zusammenhängende Eingabeintervall, auf dem die Schablone bei einer halben Drehung um den Ursprung auf sich selbst fällt. Prüfe für Original und Zuschnitt sowohl diese Drehung als auch die Spiegelung an der $y$-Achse. Nenne ein Paar zur Kontrolle.\n\n**B.** Eine zweite Schablone ist für alle reellen Eingaben vorgesehen. Ihre Höhe ist $p_k(x)=2x^6+(k-11)(x^3-49x)+17$. Bei $7$ und $-7$ sind die Höhen gleich. Welche Einstellungen $k$ erlauben eine Spiegelung der ganzen Schablone an der $y$-Achse? Begründe Notwendigkeit und Hinreichen. Schreibe die allgemeine Spiegelbedingung und ihre Verneinung in Quantorenschreibweise auf. Erkläre, was das getestete Paar entscheidet.\n\n**C.** Das Register enthält nur von null verschiedene Polynome auf allen reellen Zahlen. Die Werkstatt behauptet: „Ein Graph ist genau dann zur $y$-Achse symmetrisch, wenn sein Polynom geraden Grad hat.“ Beginne mit der Richtung von der Symmetrie zum Grad. Formuliere ihre Umkehrung und ihre Kontraposition in Worten. Entscheide alle drei Aussagen und die behauptete Äquivalenz. Ordne dabei auch die von null verschiedenen konstanten Polynome ein. Begründe die gültige Richtung am Term und die ungültige an einem selbst gewählten Beispiel.\n\n**D.** Auf einer dritten Schablone steht $h_b(x)=x^5+(b+6)(x^2-36)$ für alle reellen $x$. Eine Notiz prüft Drehpaare mit entgegengesetzten Höhen: „Die Bedingung ergibt $2(b+6)(x^2-36)=0$. Nach Division durch $x^2-36$ bleibt $b=-6$. Für andere Einstellungen gibt es kein einziges Drehpaar.“ Prüfe die Ausgangsgleichung, finde alle verlorenen Fälle und entscheide, wann wirklich die ganze Schablone bei einer halben Drehung um den Ursprung auf sich selbst fällt. Erkläre, warum bei den anderen Einstellungen auch die Spiegelung an der $y$-Achse scheitert, und nenne dafür eine konkrete Eingabe.\n\nJeder Teil zählt $3$ Punkte. Zum Bestehen brauchst du $10$ von $12$ Punkten. Begründe deine Antworten. Du kannst alles als Text abgeben."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3707ec9b-2ad7-5c6a-95d6-3e4253284614",
+    "masteredBlockGoals": 6,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.9,
+    "learner": 2
+   }
+  },
+  {
+   "index": 118,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil A**\n\n$f(x)=x^3(x^2-25)=x^5-25x^3$. Es gilt $f(-x)=-x^5+25x^3=-f(x)$. Die Formel passt also zur Drehung, aber auch der Definitionsbereich muss passen.\n\n- **Original $[-9;7]$, Drehung:** nein. Der Punkt bei $x=-9$, nämlich $(-9\\mid -40824)$, hätte den Drehpartner $(9\\mid 40824)$, und $9$ liegt nicht im Bereich.\n- **Größter Zuschnitt:** Für jedes $x$ im Intervall muss auch $-x$ darin liegen. Beide müssen in $[-9;7]$ sein, also ist $-7\\le x\\le 7$. Das größte Intervall ist $[-7;7]$. Dort gilt $f(-x)=-f(x)$ für alle $x$, also klappt die **Drehung**.\n- **Spiegelung an der $y$-Achse:** beim Original und beim Zuschnitt nein. $f(1)=-24$, aber $f(-1)=24$. Der Spiegelpunkt $(-1\\mid -24)$ von $(1\\mid -24)$ liegt nicht auf der Schablone, und $-1$ gehört zu beiden Bereichen.\n- **Kontrollpaar für die Drehung:** $(7\\mid 8232)$ und $(-7\\mid -8232)$.\n\n**Teil B**\n\n$p_k(x)-p_k(-x)=2(k-11)(x^3-49x)$, denn $2x^6$ und $17$ heben sich weg.\n\n- **Spiegelbedingung:** $\\forall x\\in\\mathbb{R}:\\ p_k(-x)=p_k(x)$\n- **Verneinung:** $\\exists x\\in\\mathbb{R}:\\ p_k(-x)\\neq p_k(x)$\n- **Notwendig:** Bei Symmetrie muss die Differenz auch bei $x=1$ null sein: $2(k-11)\\cdot(-48)=0$, also $k=11$.\n- **Hinreichend:** Für $k=11$ ist $p_{11}(x)=2x^6+17$, und $p_{11}(-x)=p_{11}(x)$ gilt für alle $x$.\n\nAlso ist die Spiegelung genau für $k=11$ möglich.\n\n**Das Paar $\\pm7$** entscheidet nichts. Wegen $7^3-49\\cdot 7=0$ sind die Höhen dort bei **jedem** $k$ gleich. Es belegt die Symmetrie nicht und widerlegt sie auch nicht.\n\n**Teil C**\n\n- **Aussage:** Wenn der Graph symmetrisch zur $y$-Achse ist, dann hat das Polynom geraden Grad.\n- **Umkehrung:** Wenn das Polynom geraden Grad hat, dann ist der Graph symmetrisch zur $y$-Achse.\n- **Kontraposition:** Wenn das Polynom keinen geraden (also einen ungeraden) Grad hat, dann ist der Graph nicht symmetrisch zur $y$-Achse.\n\n**Aussage: wahr.** Sei $p(x)=a_nx^n+\\dots+a_1x+a_0$ mit $a_n\\ne0$. In $p(x)-p(-x)$ fallen die geraden Potenzen weg, und es bleibt $2(a_1x+a_3x^3+\\dots)$. Bei Symmetrie ist das für alle $x$ null. Ein Polynom, das nicht das Nullpolynom ist, hat aber nur endlich viele Nullstellen. Also sind alle ungeraden Koeffizienten null. Wegen $a_n\\neq0$ ist $n$ gerade.\n\n**Kontraposition: wahr**, weil sie denselben Wahrheitswert wie die Aussage hat.\n\n**Umkehrung: falsch.** $p(x)=x^2+x$ hat Grad 2, aber $p(1)=2$ und $p(-1)=0$.\n\n**Äquivalenz: falsch**, weil die Umkehrung falsch ist.\n\n**Konstanten** $p(x)=c\\neq0$ haben Grad 0, also geraden Grad, und sind wegen $p(-x)=c=p(x)$ symmetrisch. Für sie stimmen beide Seiten.\n\n**Teil D**\n\nDrehpaar bedeutet $h_b(-x)=-h_b(x)$, also $h_b(x)+h_b(-x)=0$. Das ergibt $2(b+6)(x^2-36)=0$. Die Ausgangsgleichung der Notiz stimmt.\n\n**Fehler:** Durch $x^2-36$ darf man nur teilen, wenn $x\\neq\\pm6$ ist. Nach dem Nullproduktsatz gilt $b=-6$ **oder** $x=6$ **oder** $x=-6$. Verloren gingen also die Drehpaare bei $x=\\pm6$, die es für **jedes** $b$ gibt: $(6\\mid 7776)$ und $(-6\\mid -7776)$. Die Behauptung „kein einziges Drehpaar“ ist damit falsch.\n\n**Ganze Schablone:**\n- Notwendig: Die Bedingung muss für alle $x$ gelten, also auch für $x=0$: $2(b+6)(-36)=0$, somit $b=-6$.\n- Hinreichend: Für $b=-6$ ist $h_{-6}(x)=x^5$, und $(-x)^5=-x^5$ für alle $x$.\n\nDie Drehung klappt also genau für $b=-6$.\n\n**Spiegelung:** $h_b(x)-h_b(-x)=2x^5$. Bei $x=1$ ist $h_b(1)-h_b(-1)=2\\neq0$. Die Spiegelung scheitert also bei allen anderen Einstellungen (und auch bei $b=-6$).\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Aus meiner Sicht ist die Prüfung damit gemeistert, und das ist gespeichert. Zum Bestehen waren 10 Punkte nötig.\n\n| Teil | Punkte | Was gezählt hat |\n|---|---|---|\n| **A** | 3 / 3 | Zuschnitt $[-7;7]$ über die Gegenzahlen begründet, Drehung allgemein nachgewiesen, Spiegelung für Original und Zuschnitt widerlegt, Kontrollpaar angegeben |\n| **B** | 3 / 3 | $k=11$ als notwendig und hinreichend belegt, Bedingung und Verneinung korrekt, erklärt, warum $\\pm7$ für jedes $k$ passt |\n| **C** | 3 / 3 | Aussage und Kontraposition begründet, Umkehrung mit $x^2+x$ widerlegt, Konstanten eingeordnet |\n| **D** | 3 / 3 | Verlorene Fälle $x=\\pm6$ gefunden, einzelne Drehpaare von der ganzen Drehung getrennt, Spiegelung bei $x=1$ widerlegt |\n\n**Vergleich mit der Musterlösung**\n- **A:** Dort folgt schon aus dem fehlenden Partner von $-9$, dass beim Original **beide** Symmetrien scheitern. Du hast die Spiegelung stattdessen mit $f(\\pm1)$ widerlegt, was genauso gilt.\n- **C:** Die Musterlösung argumentiert, dass die höchste ungerade Potenz für große $x$ nicht von den kleineren aufgehoben werden kann. Dein Argument über die endlich vielen Nullstellen ist ebenso gültig.\n\nAls Nächstes käme **„Funktionen digital darstellen und untersuchen“**. Dort veränderst du Parameter in Funktionstermen und hältst fest, was mit den Graphen passiert.\n\nWollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "3707ec9b-2ad7-5c6a-95d6-3e4253284614",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "3707ec9b-2ad7-5c6a-95d6-3e4253284614",
+      "expectedStateVersion": 52,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "3707ec9b-2ad7-5c6a-95d6-3e4253284614",
+      "savedMastery": 1,
+      "stateVersion": 53,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "89ca5089-7122-5a82-b21f-17d0bd46a3bd",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "89ca5089-7122-5a82-b21f-17d0bd46a3bd",
+    "masteredBlockGoals": 6,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14.3,
+    "learner": 20
+   }
+  }
+ ]
+}

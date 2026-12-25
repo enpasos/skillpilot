@@ -1,0 +1,1221 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "ef8fd5d8-0998-5332-bf4b-2f8e1575e95d",
+ "label": "logarithms-and-doubling-times",
+ "title": "Logarithmen und Verdoppelungszeiten",
+ "taskId": "839a0d75-ff37-5fa8-bbb9-5d24ea3c142a",
+ "contentSha256": "sha256:5f2418c58e7dbaf7cd56c584520d4e83b335ab14a42a19cb261946822d80cf57",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "a075c9f309fadd099dd01de58a909753a86a5260",
+  "backendBuild": "a075c9f309fadd099dd01de58a909753a86a5260",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:557c69d1ef9bee0a4a0862eacacd4e06a99fa4e1971198dcbcdc33ef6400c24c"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:408d95fae903ba5900d90b177e741061f01f4400673c46b017c660b82d78ac24",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:62d010346880b413d2189fe993fc516b81c171cbc2d53c75dfaa0e31d936b667",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:27f8957756fd6a0b0a1993e65a905120451201a8657abc33dbac7c464539ea65",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "e1",
+  "focus": "E1 · Einführungsphase",
+  "blocks": 18,
+  "sequence": [
+   "average-and-instantaneous-rates-of-change",
+   "from-average-rate-of-change-to-the-derivative-function",
+   "net-change-in-water-volume-from-an-inflow-and-outflow-graph",
+   "domain-and-range-of-the-square-root-function",
+   "integer-powers-and-reciprocals",
+   "translating-stretching-and-reflecting-graphs-of-functions",
+   "the-degree-of-a-polynomial-and-the-shape-of-its-graph",
+   "proving-or-disproving-symmetry-in-a-polynomial-graph",
+   "checking-graphs-of-functions-using-graphing-software",
+   "finding-roots-and-their-multiplicities-by-factorising",
+   "modelling-circular-motion-with-sine-and-cosine",
+   "logarithms-and-doubling-times",
+   "predicting-where-a-projectile-launched-at-an-angle-will-land",
+   "working-with-sets-of-measurements-in-a-spreadsheet"
+  ],
+  "leftOpen": [],
+  "status": "interrupted",
+  "turns": 254,
+  "conversations": 30,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-e1/autopilot/walk-autopilot-transcript-254.json",
+   "finalSha256": "sha256:c8ef3e7cb7b4fb0a2c03152c5e61294f70f598031321076582f5d0ef55d16af8",
+   "sha256": "sha256:c71a947525b12db62d3ac053445da1a092ec41a6c646bbb0b35dfba462715149",
+   "bytes": 731052,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 150,
+  "restoredOpenings": [
+   "71cec9fb-3751-4d61-8b34-c5adbbf6e5f2"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 189,
+   "firstGoalId": "3c1d6ce7-099e-4267-9ff2-3d1526209a89",
+   "chosenBy": "backend",
+   "startedInTurn": 192
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "3c1d6ce7-099e-4267-9ff2-3d1526209a89",
+     "completed": true,
+     "turn": 194,
+     "conversation": 23,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "aed3ca99-815b-40b8-ae91-e11bf92f51da",
+     "completed": true,
+     "turn": 197,
+     "conversation": 23,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "d900e0a4-0c45-50dd-a37b-01f9f91a134c",
+     "completed": true,
+     "turn": 201,
+     "conversation": 24,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "c088fd81-fe4f-4282-99af-ebc0d1a7d202",
+     "completed": true,
+     "turn": 203,
+     "conversation": 24,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "c19d1f8f-b297-5a58-b1d4-26d811e4aff4",
+     "completed": true,
+     "turn": 207,
+     "conversation": 24,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 5,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 198,
+   "conversation": 23,
+   "stoppedAtGoalId": "d900e0a4-0c45-50dd-a37b-01f9f91a134c",
+   "masteredBlockGoals": 2,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 24,
+   "turn": 199,
+   "newLearningSession": true,
+   "resumedAtGoalId": "d900e0a4-0c45-50dd-a37b-01f9f91a134c",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "839a0d75-ff37-5fa8-bbb9-5d24ea3c142a",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:757748082592426f33929ecf2e2aaa00c986eaf690e3771d79ae9896cd1aca66",
+    "rubricRevision": "sha256:ad6535cdb686172d727b68eed8d1a1ea1dc589ac2bfe259f01ba23e79dcc5e49",
+    "fingerprint": "sha256:7c54e18d27067651ff3336cd39427be4f8bef7ea3c1bf881de9f47a20cf03fec",
+    "passedAt": "2026-12-25T05:45:20.805050Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 208,
+   "taskCoverage": 1,
+   "handedInTurn": 209,
+   "evaluatedInTurn": 209,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 209,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 209,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:757748082592426f33929ecf2e2aaa00c986eaf690e3771d79ae9896cd1aca66",
+    "rubricRevision": "sha256:ad6535cdb686172d727b68eed8d1a1ea1dc589ac2bfe259f01ba23e79dcc5e49",
+    "fingerprint": "sha256:7c54e18d27067651ff3336cd39427be4f8bef7ea3c1bf881de9f47a20cf03fec",
+    "passedAt": "2026-12-25T05:45:20.805050Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "0b23413e-a334-5dd3-98e5-de067208819e",
+   "toTitle": "Achsenschnittpunkte und Schnittpunkte von Graphen bestimmen",
+   "to": {
+    "block": "predicting-where-a-projectile-launched-at-an-angle-will-land",
+    "unitId": "d63a6c95-c719-555c-9c62-4929bbe7bafb"
+   },
+   "turn": 209,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 192,
+   "goalId": "3c1d6ce7-099e-4267-9ff2-3d1526209a89",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 194,
+   "goalId": "aed3ca99-815b-40b8-ae91-e11bf92f51da",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 197,
+   "goalId": "d900e0a4-0c45-50dd-a37b-01f9f91a134c",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 201,
+   "goalId": "c088fd81-fe4f-4282-99af-ebc0d1a7d202",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 203,
+   "goalId": "c19d1f8f-b297-5a58-b1d4-26d811e4aff4",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 207,
+   "goalId": "839a0d75-ff37-5fa8-bbb9-5d24ea3c142a",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 209,
+   "goalId": "0b23413e-a334-5dd3-98e5-de067208819e",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 23,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T05:41:18.287Z",
+   "endedAt": "2026-12-25T05:42:54.576Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 24,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T05:42:55.115Z",
+   "endedAt": "2026-12-25T05:45:25.890Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "3c1d6ce7-099e-4267-9ff2-3d1526209a89": "Logarithmus definieren und einfache Werte bestimmen",
+  "aed3ca99-815b-40b8-ae91-e11bf92f51da": "Logarithmen als Umkehrung exponentieller Zusammenhänge nutzen",
+  "d900e0a4-0c45-50dd-a37b-01f9f91a134c": "Exponentialgleichungen lösen",
+  "c088fd81-fe4f-4282-99af-ebc0d1a7d202": "Exponentialgleichungen mit Logarithmen lösen",
+  "c19d1f8f-b297-5a58-b1d4-26d811e4aff4": "Verdoppelungs- und Halbwertszeiten bestimmen und deuten",
+  "839a0d75-ff37-5fa8-bbb9-5d24ea3c142a": "Die Zeitmarken im Festivalarchiv",
+  "0b23413e-a334-5dd3-98e5-de067208819e": "Achsenschnittpunkte und Schnittpunkte von Graphen bestimmen",
+  "596345cd-679e-5c7b-955f-e8cb1ec81e96": "Einfache proportionale Sachaufgaben mit Dreisatz lösen",
+  "71d43fcc-d787-4874-ae4a-2336364e9c0a": "Grundaufgaben der Prozentrechnung lösen",
+  "77259806-add7-5fcb-b89c-376e1b0c88d6": "Lernkarten - Funktionen und Gleichungen"
+ },
+ "cost": {
+  "coachUsd": 1.0418,
+  "learnerUsd": 0.4008,
+  "totalUsd": 1.4426
+ },
+ "startedAt": "2026-12-25T05:41:18.287Z",
+ "finishedAt": "2026-12-25T05:45:25.890Z",
+ "transcript": [
+  {
+   "index": 189,
+   "conversation": 23,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Einfache proportionale Sachaufgaben mit Dreisatz lösen\n\nEs bereitet dich auf die Laplace-Wahrscheinlichkeiten im Binomialmodell vor. Probier es direkt an einer Situation aus:\n\n**An einem Marktstand kosten Äpfel nach Gewicht, ohne Mengenrabatt. 3 kg kosten 7,50 €.**\n\n1. Ist die Zuordnung *Gewicht → Preis* proportional? Woran erkennst du das?\n2. Was kosten 7 kg? Rechne über 1 kg.\n3. Erkläre kurz, warum du in jedem Schritt dividieren bzw. multiplizieren darfst.\n\nSchreib einfach auf, wie du denkst, auch wenn du noch unsicher bist. Wenn du lieber erst eine Erklärung mit Beispiel möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 78,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "596345cd-679e-5c7b-955f-e8cb1ec81e96",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "3c1d6ce7-099e-4267-9ff2-3d1526209a89"
+       ],
+       "offered": 20
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "596345cd-679e-5c7b-955f-e8cb1ec81e96",
+      "expectedStateVersion": 78,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "596345cd-679e-5c7b-955f-e8cb1ec81e96",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.4
+   }
+  },
+  {
+   "index": 192,
+   "conversation": 23,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. **Rabatt (Jacke)**\n- G = 80 € (alter Preis, 100 %), p % = 15 %, W = gesparter Betrag\n- W = G · p % = 80 € · 0,15 = 12 €\n- Ich zahle 80 € − 12 € = 68 €.\n- Probe: 80 € · 0,85 = 68 €, passt.\n\n2. **Schuhe (rückwärts)**\nNach 20 % Rabatt bleiben 100 % − 20 % = 80 % vom alten Preis, also entsprechen die 68 € genau 80 %.\n- 80 % → 68 €\n- 1 % → 68 € : 80 = 0,85 €\n- 100 % → 0,85 € · 100 = 85 €\n\nProbe: 20 % von 85 € sind 17 €, und 85 € − 17 € = 68 €, passt.\n\n3. **Zins**\nG = 1200 €, W = 30 €, gesucht ist p %.\np % = W : G = 30 € : 1200 € = 0,025 = 2,5 %\nProbe: 1200 € · 0,025 = 30 €, passt.",
+   "coach": [
+    "Alle drei sind richtig. **Meiner Einschätzung nach beherrschst du dieses Lernziel, und es ist so gespeichert.**\n\n- **Rabatt:** Du hast G, p % und W richtig zugeordnet und mit W = G · p % gerechnet: 12 € gespart, 68 € zu zahlen. Die Probe mit dem Faktor 0,85 ist ein schöner zweiter Weg.\n- **Rückwärts:** Du hast erkannt, dass die 68 € **80 %** entsprechen und die 20 % nicht einfach wieder auf 68 € aufgeschlagen werden dürfen. 85 € stimmt.\n- **Zins:** 30 € : 1 200 € = 2,5 % ist korrekt.\n\nAls Nächstes käme **„Logarithmus definieren und einfache Werte bestimmen“**. Wollen wir damit weitermachen, oder hast du noch Fragen zur Prozentrechnung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "71d43fcc-d787-4874-ae4a-2336364e9c0a",
+      "expectedStateVersion": 79,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "71d43fcc-d787-4874-ae4a-2336364e9c0a",
+      "savedMastery": 1,
+      "stateVersion": 80,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3c1d6ce7-099e-4267-9ff2-3d1526209a89",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3c1d6ce7-099e-4267-9ff2-3d1526209a89",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.7,
+    "learner": 3.6
+   }
+  },
+  {
+   "index": 193,
+   "conversation": 23,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Logarithmus definieren und einfache Werte bestimmen\n\n**Die Idee:** Beim Potenzieren kennst du Basis und Exponent und suchst den Wert. Der Logarithmus dreht die Frage um: **Welcher Exponent führt von der Basis zu diesem Wert?**\n\n$$\\log_a(b)=x \\quad\\Longleftrightarrow\\quad a^x=b \\qquad (a>0,\\ a\\neq 1,\\ b>0)$$\n\nBeispiel: $\\log_2(8)=3$, denn $2^3=8$.\n\n**Jetzt du:**\n\n1. Erkläre in eigenen Worten, warum der Logarithmus eine Umkehrung des Potenzierens ist. Nutze dafür $\\log_3(81)$.\n2. Bestimme $\\log_5\\!\\left(\\tfrac{1}{25}\\right)$ und $\\log_{1/9}(27)$ ohne Taschenrechner und prüfe jeweils mit einer Potenz.\n3. Sind $\\log_1(1)$ und $\\log_9(0)$ definiert? Begründe jeweils mit einer Potenz.\n4. Bestimme $\\log_2(10)$ mit einem digitalen Werkzeug, auf drei Nachkommastellen. Woran erkennst du ohne Werkzeug, dass dein Ergebnis plausibel ist?\n\nHat dein Rechner nur „log“ und „ln“, gilt $\\log_2(10)=\\dfrac{\\log(10)}{\\log(2)}$. Wenn du bei einer Teilaufgabe hängst, frag einfach."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "3c1d6ce7-099e-4267-9ff2-3d1526209a89",
+      "expectedStateVersion": 80,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3c1d6ce7-099e-4267-9ff2-3d1526209a89",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.5,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 194,
+   "conversation": 23,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Warum Umkehrung?**\nBeim Potenzieren rechne ich 3⁴ = 81: Basis und Exponent sind bekannt, der Wert ist gesucht. Beim Logarithmus sind Basis und Wert bekannt und der Exponent ist gesucht: log₃(81) fragt „3 hoch was ist 81?“. Also log₃(81) = 4. Der Logarithmus macht das Potenzieren mit der Basis 3 rückgängig: log₃(3⁴) = 4.\n\n**2. Werte bestimmen**\n- log₅(1/25): 25 = 5², also 1/25 = 5⁻². Damit ist log₅(1/25) = **−2**.\n  Probe: 5⁻² = 1/25 ✓\n- log₁/₉(27): Ich suche x mit (1/9)ˣ = 27. Beides als Potenz von 3: (3⁻²)ˣ = 3³, also −2x = 3 und x = **−3/2**.\n  Probe: (1/9)^(−3/2) = 9^(3/2) = (√9)³ = 27 ✓\n\n**3. Definiert?**\n- log₁(1): **nicht definiert.** 1ˣ = 1 gilt für jedes x, es gibt also keinen eindeutigen Exponenten. Deshalb ist die Basis 1 ausgeschlossen.\n- log₉(0): **nicht definiert.** 9ˣ ist immer positiv, auch bei negativen Exponenten. Es wird nie 0.\n\n**4. log₂(10)**\nlog(10) : log(2) ≈ 1 : 0,30103 ≈ **3,322**\nPlausibel ist das, weil 2³ = 8 und 2⁴ = 16 sind. 10 liegt dazwischen und näher an 8, also muss der Wert zwischen 3 und 4 liegen, eher nahe bei 3.",
+   "coach": [
+    "Alles richtig und sauber begründet. **Meiner Einschätzung nach beherrschst du dieses Lernziel, und es ist so gespeichert.**\n\n- **Umkehrung:** „3 hoch was ist 81?“ und log₃(3⁴) = 4 erklären die Idee treffend.\n- **Werte:** −2 und −3/2 stimmen, beide hast du mit einer Potenz geprüft.\n- **Definiertheit:** Du hast die zwei Fälle klar unterschieden. Bei log₁(1) gibt es **unendlich viele** passende Exponenten, bei log₉(0) **gar keinen**.\n- **Werkzeug:** 3,322 ist richtig, und die Einschätzung zwischen 3 und 4 passt.\n\nVor dem nächsten Thema ist **1 Lernkarte** aus dieser Einheit fällig. Danach käme **„Logarithmen als Umkehrung exponentieller Zusammenhänge nutzen“**.\n\nWollen wir so weitermachen, oder hast du noch Fragen zum Logarithmus?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "3c1d6ce7-099e-4267-9ff2-3d1526209a89",
+      "expectedStateVersion": 80,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "3c1d6ce7-099e-4267-9ff2-3d1526209a89",
+      "savedMastery": 1,
+      "stateVersion": 81,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "aed3ca99-815b-40b8-ae91-e11bf92f51da",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "aed3ca99-815b-40b8-ae91-e11bf92f51da",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.2,
+    "learner": 6.1
+   }
+  },
+  {
+   "index": 195,
+   "conversation": 23,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Vor dem neuen Thema ist **1 Lernkarte** aus dieser Einheit fällig. Bitte übe sie direkt in der Kartenansicht.\n\nWenn du fertig bist, schreib **„weiter“**. Dann geht es mit den Logarithmen als Umkehrung exponentieller Zusammenhänge los."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "77259806-add7-5fcb-b89c-376e1b0c88d6",
+      "practiceScopeId": "math-e1",
+      "expectedStateVersion": 81,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 81,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": "aed3ca99-815b-40b8-ae91-e11bf92f51da",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "aed3ca99-815b-40b8-ae91-e11bf92f51da",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.2,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 196,
+   "conversation": 23,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Logarithmen als Umkehrung exponentieller Zusammenhänge nutzen\n\nJetzt setzt du den Logarithmus in Sachsituationen ein: Steht die gesuchte Größe **im Exponenten**, holst du sie mit ihm herunter.\n\n**1. Bild vergrößern**\nJeder Schritt macht ein Bild dreimal so breit, auch Teilschritte sind möglich. Wie viele Schritte $x$ braucht es für die 20-fache Breite?\n- Stelle die Exponentialgleichung auf und schreibe sie logarithmisch.\n- Schätze, zwischen welchen ganzen Zahlen $x$ liegt.\n- Berechne $x$ mit dem Zehnerlogarithmus $\\lg$ auf zwei Dezimalstellen und deute das Ergebnis.\n- Begründe mit den Potenzgesetzen, warum $\\log_3(20)=\\dfrac{\\lg 20}{\\lg 3}$ gilt.\n\n**2. Verkleinern**\nEine Skala wandelt einen Längenfaktor $R>0$ in eine Einstellung $s$ um, mit $R=4^s$. Eine verkleinerte Zeichnung hat den Faktor $\\tfrac15$. Gib $s$ logarithmisch an, berechne den Wert auf Hundertstel und deute das Vorzeichen. Zur Kontrolle: $\\dfrac{\\lg 5}{\\lg 4}\\approx 1{,}1610$.\n\n**3. Rückrichtung**\nAuf derselben Skala ist $\\log_4(R)=1{,}5$. Schreibe das als Potenz, berechne $R$ und erkläre, was es für die Zeichnung bedeutet."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 82,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "aed3ca99-815b-40b8-ae91-e11bf92f51da",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "d900e0a4-0c45-50dd-a37b-01f9f91a134c"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "aed3ca99-815b-40b8-ae91-e11bf92f51da",
+      "expectedStateVersion": 82,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "aed3ca99-815b-40b8-ae91-e11bf92f51da",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.5,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 197,
+   "conversation": 23,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Bild vergrößern**\n- Gleichung: Nach x Schritten ist das Bild 3ˣ-mal so breit, also **3ˣ = 20**, logarithmisch **x = log₃(20)**.\n- Schätzung: 3² = 9 und 3³ = 27, also liegt x zwischen 2 und 3, näher an 3.\n- Rechnung: x = lg 20 : lg 3 ≈ 1,3010 : 0,4771 ≈ **2,73**\n- Deutung: Es braucht etwa 2,73 Schritte, also zwei ganze Schritte und noch einen Teilschritt. Wären nur ganze Schritte möglich, bräuchte man 3 (dann wäre das Bild 27-mal so breit).\n- Begründung der Formel: Ich schreibe beide Zahlen als Zehnerpotenzen: 3 = 10^(lg 3) und 20 = 10^(lg 20). Aus 3ˣ = 20 wird (10^(lg 3))ˣ = 10^(lg 20). Nach dem Potenzgesetz „Potenz einer Potenz“ ist das 10^(x · lg 3) = 10^(lg 20). Gleiche Basis, also sind die Exponenten gleich: x · lg 3 = lg 20. Weil lg 3 ≠ 0 ist, darf ich teilen: x = lg 20 : lg 3.\n\n**2. Verkleinern**\n- 4ˢ = 1/5, also **s = log₄(1/5)**\n- s = lg(1/5) : lg 4 = −lg 5 : lg 4 ≈ **−1,16**\n- Vorzeichen: s ist negativ, weil der Faktor kleiner als 1 ist, es wird also verkleinert. s = 0 hieße Faktor 1 (unverändert).\n- Probe: 4⁻¹ = 0,25 und 4⁻² = 0,0625. 0,2 liegt dazwischen, nahe bei 0,25, das passt.\n\n**3. Rückrichtung**\n- log₄(R) = 1,5 heißt **R = 4^1,5**\n- R = 4 · √4 = **8**\n- Bedeutung: Alle Längen der Zeichnung werden 8-mal so groß, es ist also eine Vergrößerung (passt zum positiven s).",
+   "coach": [
+    "Alle drei Teile sind richtig. **Meiner Einschätzung nach beherrschst du dieses Lernziel, und es ist so gespeichert.**\n\n- **Vergrößern:** Du hast 3ˣ = 20 aufgestellt, x = log₃(20) geschrieben, erst geschätzt und dann x ≈ 2,73 berechnet. Deine Herleitung von lg 20 : lg 3 ist lückenlos, auch mit der Bedingung lg 3 ≠ 0.\n- **Verkleinern:** s ≈ −1,16 stimmt, und das negative Vorzeichen hast du über den Faktor kleiner als 1 gedeutet.\n- **Rückrichtung:** R = 4^1,5 = 8 ist richtig, also eine 8-fache Vergrößerung der Längen.\n\nAls Nächstes käme **„Exponentialgleichungen lösen“**, mit Gleichungen der Form b · aˣ = c. Wollen wir damit weitermachen, oder hast du noch Fragen zu den Logarithmen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "aed3ca99-815b-40b8-ae91-e11bf92f51da",
+      "expectedStateVersion": 82,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "aed3ca99-815b-40b8-ae91-e11bf92f51da",
+      "savedMastery": 1,
+      "stateVersion": 83,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d900e0a4-0c45-50dd-a37b-01f9f91a134c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d900e0a4-0c45-50dd-a37b-01f9f91a134c",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6,
+    "learner": 6.9
+   }
+  },
+  {
+   "index": 198,
+   "conversation": 23,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. Deine abgeschlossenen Lernziele von heute sind gespeichert.\n\nWenn du weitermachen willst, geht es mit **„Exponentialgleichungen lösen“** los. Sind bis dahin mehr als 24 Stunden seit dem Start vergangen, wähle auf [skillpilot.com](https://skillpilot.com/) noch einmal „Lernen starten“.\n\nBis zum nächsten Mal und schöne Feiertage!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d900e0a4-0c45-50dd-a37b-01f9f91a134c",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.2
+   }
+  },
+  {
+   "index": 199,
+   "conversation": 24,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Exponentialgleichungen lösen**\n\nHier geht es um Fragen wie „Wann wird ein bestimmter Wert erreicht?“, wenn etwas immer wieder mit demselben Faktor wächst oder schrumpft. Probier es direkt an diesem Beispiel:\n\n**Zielwert für eine Animation**\n\nDie Breite eines Bildes in Millimetern ist nach $x$ Sekunden\n\n$$16\\cdot\\left(\\tfrac{9}{4}\\right)^x$$\n\n1. Wann ist das Bild $54\\,\\mathrm{mm}$ breit?\n2. Prüfe deinen Wert.\n3. Entscheide, ob dieselbe Vorschrift jemals die Breite null ergibt, und begründe das.\n\nSchreib deinen Rechenweg auf, so weit du kommst. Eine erste Idee reicht auch. Wenn dir das Thema noch neu ist, erkläre ich es dir zuerst an einem anderen Beispiel.\n\nFalls du zu diesem Lernziel früher schon etwas gerechnet hast: Was hast du da bereits gelöst?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 83,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d900e0a4-0c45-50dd-a37b-01f9f91a134c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "c088fd81-fe4f-4282-99af-ebc0d1a7d202"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d900e0a4-0c45-50dd-a37b-01f9f91a134c",
+      "expectedStateVersion": 83,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d900e0a4-0c45-50dd-a37b-01f9f91a134c",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.5
+   }
+  },
+  {
+   "index": 200,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Wann 54 mm?**\n\n$16\\cdot\\left(\\tfrac94\\right)^x = 54 \\quad |:16$\n\n$\\left(\\tfrac94\\right)^x = \\tfrac{54}{16} = \\tfrac{27}{8}$\n\nBeides kann man mit der Basis $\\tfrac32$ schreiben: $\\tfrac94=\\left(\\tfrac32\\right)^2$ und $\\tfrac{27}{8}=\\left(\\tfrac32\\right)^3$.\n\n$\\left(\\tfrac32\\right)^{2x}=\\left(\\tfrac32\\right)^3$\n\nGleiche Basis, also Exponenten vergleichen: $2x=3$, also $x=1{,}5$.\n\nNach **1,5 Sekunden** ist das Bild 54 mm breit.\n\n**2. Probe**\n\n$\\left(\\tfrac94\\right)^{1{,}5}=\\left(\\sqrt{\\tfrac94}\\right)^3=\\left(\\tfrac32\\right)^3=\\tfrac{27}{8}$ und $16\\cdot\\tfrac{27}{8}=54$. Das passt.\n\n**3. Wird die Breite jemals null?**\n\nNein. Eine Potenz mit positiver Basis wie $\\tfrac94$ ist für jedes $x$ positiv, und mal 16 bleibt das positiv. Für sehr kleine (negative) $x$ kommt der Term zwar beliebig nah an null, erreicht sie aber nie. In der Animation ist außerdem $x\\ge 0$, da ist das Bild sogar immer mindestens 16 mm breit, weil es wächst.",
+   "coach": [
+    "**Alles richtig, und sauber gelöst.** Du hast die Potenz zuerst isoliert, die gemeinsame Basis $\\tfrac32$ erkannt, den Wert durch Einsetzen geprüft und die Frage zur Null begründet. Gut ist auch, dass du zwischen dem Term für beliebige $x$ und der Animation mit $x\\ge 0$ unterschieden hast.\n\nDein Weg klappt, weil sich beide Seiten als Potenzen derselben Basis schreiben lassen. Oft geht das nicht, und dann brauchst du den **Logarithmus**. Das gehört zu diesem Lernziel noch dazu:\n\n**Lampe beim Ausblenden**\n\nDie Helligkeit einer Lampe in Lumen ist nach $t$ Sekunden\n\n$$900\\cdot 0{,}8^{\\,t}$$\n\n1. Wann beträgt die Helligkeit genau $200$ Lumen? Löse mit Logarithmen und runde auf zwei Nachkommastellen.\n2. Prüfe dein Ergebnis.\n3. Eine Steuerung misst nur zu jeder vollen Sekunde. Bei welcher Messung liegt die Helligkeit zum ersten Mal unter $200$ Lumen? Begründe deine Antwort."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d900e0a4-0c45-50dd-a37b-01f9f91a134c",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.8,
+    "learner": 5.8
+   }
+  },
+  {
+   "index": 201,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Wann 200 Lumen?**\n\n$900\\cdot 0{,}8^t=200 \\quad |:900$\n\n$0{,}8^t=\\tfrac29$\n\nAuf beiden Seiten logarithmieren:\n\n$t\\cdot\\ln(0{,}8)=\\ln\\left(\\tfrac29\\right)$\n\n$t=\\dfrac{\\ln(2/9)}{\\ln(0{,}8)}\\approx\\dfrac{-1{,}5041}{-0{,}2231}\\approx 6{,}74$\n\nNach etwa **6,74 Sekunden** sind es 200 Lumen.\n\n**2. Probe**\n\n$900\\cdot 0{,}8^{6{,}74}\\approx 200{,}02$. Das passt, die kleine Abweichung kommt vom Runden.\n\n**3. Erste Messung unter 200 Lumen**\n\nWeil der Faktor 0,8 kleiner als 1 ist, nimmt die Helligkeit ständig ab. Sie liegt also erst nach $t\\approx 6{,}74$ unter 200, und die erste volle Sekunde danach ist $t=7$.\n\nKontrolle:\n- $t=6$: $900\\cdot 0{,}8^6\\approx 235{,}9$ Lumen, noch über 200\n- $t=7$: $900\\cdot 0{,}8^7\\approx 188{,}7$ Lumen, unter 200\n\nBei der Messung nach **7 Sekunden** liegt die Helligkeit zum ersten Mal unter 200 Lumen.",
+   "coach": [
+    "**Alles richtig. Dieses Lernziel hast du nach meiner Einschätzung sicher erreicht, und es ist gespeichert.**\n\nDu hast gezeigt, dass du:\n- **die Potenz isolierst** und dann je nach Zahlen den passenden Weg wählst: Exponentenvergleich bei gemeinsamer Basis, sonst Logarithmieren,\n- **deine Ergebnisse durch Einsetzen prüfst** und Rundungsabweichungen richtig einordnest,\n- **im Sachzusammenhang deutest**: Die Lampe liegt erst nach etwa 6,74 s unter 200 Lumen, gemessen wird das also zum ersten Mal bei $t=7$. Das hast du mit der Monotonie begründet und mit $t=6$ und $t=7$ kontrolliert.\n\nAls Nächstes ist **„Exponentialgleichungen mit Logarithmen lösen“** dran. Ist es für dich okay, damit weiterzumachen, oder möchtest du noch bei Fragen zum bisherigen Thema bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d900e0a4-0c45-50dd-a37b-01f9f91a134c",
+      "expectedStateVersion": 83,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d900e0a4-0c45-50dd-a37b-01f9f91a134c",
+      "savedMastery": 1,
+      "stateVersion": 84,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c088fd81-fe4f-4282-99af-ebc0d1a7d202",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c088fd81-fe4f-4282-99af-ebc0d1a7d202",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.9,
+    "learner": 5.1
+   }
+  },
+  {
+   "index": 202,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Exponentialgleichungen mit Logarithmen lösen**\n\nDen Kern kennst du schon von der Lampe. Neu ist, dass jetzt **zwei** Größen verglichen werden, die sich beide exponentiell ändern.\n\n**Zwei Spuren verblassen**\n\nDie Kontraste zweier Spuren sind nach $t$ Tagen\n\n$$\\text{Spur A: } 45\\cdot\\left(\\tfrac45\\right)^t \\qquad \\text{Spur B: } 60\\cdot\\left(\\tfrac35\\right)^t$$\n\n1. Wann sind beide Kontraste gleich? Löse mit einer logarithmischen Umformung.\n2. Prüfe deinen Wert für beide Spuren.\n3. Welche Spur ist unmittelbar danach kräftiger? Bleibt das auch später so? Begründe.\n4. Angenommen, beide Spuren hätten **denselben** Faktor $\\tfrac45$, aber weiterhin die Anfangswerte 45 und 60. Könnten sie dann jemals gleich kräftig sein? Begründe."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "c088fd81-fe4f-4282-99af-ebc0d1a7d202",
+      "expectedStateVersion": 84,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c088fd81-fe4f-4282-99af-ebc0d1a7d202",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.8,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 203,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Wann sind beide gleich?**\n\n$45\\cdot\\left(\\tfrac45\\right)^t=60\\cdot\\left(\\tfrac35\\right)^t \\quad |:45,\\ :\\left(\\tfrac35\\right)^t$\n\n$\\left(\\dfrac{4/5}{3/5}\\right)^t=\\dfrac{60}{45}$, also $\\left(\\tfrac43\\right)^t=\\tfrac43$\n\nLogarithmieren: $t\\cdot\\ln\\left(\\tfrac43\\right)=\\ln\\left(\\tfrac43\\right)$, also $t=1$.\n\nNach **1 Tag** sind beide gleich kräftig.\n\n**2. Probe**\n\nA: $45\\cdot\\tfrac45=36$\nB: $60\\cdot\\tfrac35=36$\nPasst.\n\n**3. Welche ist danach kräftiger?**\n\nIch bilde das Verhältnis:\n\n$\\dfrac{A}{B}=\\dfrac{45}{60}\\cdot\\left(\\tfrac43\\right)^t=\\tfrac34\\cdot\\left(\\tfrac43\\right)^t$\n\nBei $t=1$ ist es genau 1. Weil $\\tfrac43>1$ ist, wird das Verhältnis immer größer. Für alle $t>1$ ist also $A>B$: **Spur A** ist direkt danach kräftiger und bleibt es auch. Kontrolle bei $t=2$: A $=28{,}8$ und B $=21{,}6$.\n\n**4. Gleicher Faktor $\\tfrac45$**\n\n$45\\cdot\\left(\\tfrac45\\right)^t=60\\cdot\\left(\\tfrac45\\right)^t$\n\n$\\left(\\tfrac45\\right)^t$ ist immer positiv, also darf ich dadurch teilen. Dann steht da $45=60$, und das ist falsch. Die beiden sind also **nie** gleich kräftig. B ist immer stärker, und A ist immer $\\tfrac34$ von B. Beide kommen zwar beliebig nah an null und auch einander beliebig nah, werden aber nie gleich.",
+   "coach": [
+    "**Alle vier Teile stimmen. Auch dieses Lernziel hast du nach meiner Einschätzung erreicht, und es ist gespeichert.**\n\n- **Gleichstand:** Du hast beide Potenzen zu einer zusammengefasst und daraus $t=1$ bestimmt. Die Probe mit 36 für beide Spuren passt.\n- **Reihenfolge danach:** Mit dem Verhältnis $\\tfrac34\\cdot\\left(\\tfrac43\\right)^t$ hast du für **alle** $t>1$ begründet, dass Spur A kräftiger bleibt. Der Wert bei $t=2$ allein hätte das nicht gezeigt.\n- **Gleicher Faktor:** Du hast sauber begründet, warum du teilen darfst, und den Widerspruch $45=60$ richtig gedeutet. Stark ist auch die Unterscheidung: Beide Kontraste nähern sich einander an, werden aber nie gleich.\n\nAls Nächstes ist **„Verdoppelungs- und Halbwertszeiten bestimmen und deuten“** dran. Ist es für dich okay, damit weiterzumachen, oder möchtest du noch Fragen zum bisherigen Thema klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "c088fd81-fe4f-4282-99af-ebc0d1a7d202",
+      "expectedStateVersion": 84,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "c088fd81-fe4f-4282-99af-ebc0d1a7d202",
+      "savedMastery": 1,
+      "stateVersion": 85,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c19d1f8f-b297-5a58-b1d4-26d811e4aff4",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c19d1f8f-b297-5a58-b1d4-26d811e4aff4",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.2,
+    "learner": 6.2
+   }
+  },
+  {
+   "index": 204,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Verdoppelungs- und Halbwertszeiten bestimmen und deuten**\n\nHier fragst du, wie lange es dauert, bis sich eine Größe verdoppelt oder halbiert hat. Probier es zuerst mit diesem Zerfall:\n\n**Eine halbe Spur**\n\nEin Leuchtstreifen verliert unter gleichen Bedingungen in **fünf Minuten die Hälfte** seiner Helligkeit.\n\n1. Bestimme den Faktor, mit dem sich die Helligkeit **pro Minute** ändert.\n2. Wie lange dauert es, bis die Helligkeit von einem beliebigen positiven Wert auf **ein Achtel** davon gesunken ist?\n3. Begründe deine Antwort, **ohne einen Startwert** einzusetzen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "c19d1f8f-b297-5a58-b1d4-26d811e4aff4",
+      "expectedStateVersion": 85,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c19d1f8f-b297-5a58-b1d4-26d811e4aff4",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.8,
+    "learner": 1.4
+   }
+  },
+  {
+   "index": 205,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Faktor pro Minute**\n\nNach 5 Minuten ist der Faktor $\\tfrac12$. Ist $q$ der Faktor pro Minute, dann gilt\n\n$q^5=\\tfrac12 \\quad\\Rightarrow\\quad q=\\left(\\tfrac12\\right)^{1/5}\\approx 0{,}8706$\n\nDie Helligkeit sinkt also pro Minute um etwa 12,9 %.\n\n**2. und 3. Wann ist nur noch ein Achtel übrig?**\n\nDer Startwert sei $H_0>0$, ich setze dafür keine Zahl ein. Dann ist\n\n$H(t)=H_0\\cdot q^t=H_0\\cdot\\left(\\tfrac12\\right)^{t/5}$\n\nGesucht ist $H(t)=\\tfrac18 H_0$:\n\n$H_0\\cdot\\left(\\tfrac12\\right)^{t/5}=\\tfrac18 H_0 \\quad |:H_0$ (geht, weil $H_0>0$)\n\n$\\left(\\tfrac12\\right)^{t/5}=\\left(\\tfrac12\\right)^3$\n\n$\\tfrac t5=3$, also $t=15$\n\nEs dauert **15 Minuten**. Der Startwert kürzt sich heraus, deshalb ist die Zeit für jeden positiven Wert gleich. Anschaulich sind es drei Halbierungen zu je 5 Minuten: $1\\to\\tfrac12\\to\\tfrac14\\to\\tfrac18$.\n\nProbe: $0{,}8706^{15}\\approx 0{,}125=\\tfrac18$. Passt.",
+   "coach": [
+    "**Richtig und gut begründet.** Aus der Halbwertszeit hast du den Minutenfaktor gewonnen, und du hast gezeigt, dass sich $H_0$ herauskürzt. Die 15 Minuten gelten also für jede Ausgangshelligkeit.\n\nBisher war die Halbwertszeit gegeben. Jetzt bestimmst du selbst eine solche Zeit, und zwar beim Wachstum:\n\n**Algen im Teich**\n\nEin Algenteppich bedeckt anfangs $3\\,\\mathrm{m}^2$. Seine Fläche wächst pro Tag um $15\\,\\%$.\n\n1. Bestimme die Verdoppelungszeit.\n2. Erkläre, was dieser Wert im Sachzusammenhang bedeutet. Gilt er auch, wenn man erst nach zehn Tagen zu messen beginnt? Begründe.\n3. Tom sagt: „15 % pro Tag, also sind 100 % nach $100:15\\approx 6{,}7$ Tagen erreicht.“ Beurteile das.\n4. Der Teich ist $200\\,\\mathrm{m}^2$ groß. Kann die Verdoppelungszeit beliebig lange gelten? Begründe."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c19d1f8f-b297-5a58-b1d4-26d811e4aff4",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.5,
+    "learner": 5.1
+   }
+  },
+  {
+   "index": 206,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Verdoppelungszeit**\n\nPro Tag ist der Faktor $1{,}15$, also $A(t)=3\\cdot 1{,}15^t$. Gesucht ist die Zeit $T$, nach der es $6\\,\\mathrm{m}^2$ sind:\n\n$3\\cdot 1{,}15^T=6 \\quad\\Rightarrow\\quad 1{,}15^T=2 \\quad\\Rightarrow\\quad T=\\dfrac{\\ln 2}{\\ln 1{,}15}\\approx 4{,}96$\n\nDie Verdoppelungszeit ist etwa **4,96 Tage**. Probe: $3\\cdot 1{,}15^{4{,}96}\\approx 6{,}00$.\n\n**2. Bedeutung**\n\nNach jeweils rund 5 Tagen ist die bedeckte Fläche doppelt so groß wie vorher. Das gilt auch, wenn man erst nach zehn Tagen anfängt, solange das Wachstum mit 15 % pro Tag weitergeht:\n\n$A(10+T)=3\\cdot 1{,}15^{10}\\cdot 1{,}15^{T}=A(10)\\cdot 2$\n\nEs sind dann etwa $12{,}14\\,\\mathrm{m}^2$, und $T$ Tage später etwa $24{,}27\\,\\mathrm{m}^2$. Der Zeitpunkt, an dem man beginnt, spielt also keine Rolle.\n\n**3. Toms Aussage**\n\nSie ist falsch. Tom rechnet linear, als kämen jeden Tag 15 % vom **Anfangswert** dazu. Die 15 % beziehen sich aber auf die jeweils aktuelle Fläche, und die wird immer größer. Deshalb sind 100 % Zuwachs schon nach etwa 4,96 Tagen erreicht. Nach 6,7 Tagen wäre der Faktor $1{,}15^{6{,}7}\\approx 2{,}55$, also schon etwa 155 % Zuwachs.\n\n**4. Gilt das beliebig lange?**\n\nNein, denn die Algen können höchstens die $200\\,\\mathrm{m}^2$ des Teichs bedecken. Nach dem Modell wäre der Teich voll, wenn\n\n$3\\cdot 1{,}15^t=200 \\quad\\Rightarrow\\quad t=\\dfrac{\\ln(200/3)}{\\ln 1{,}15}\\approx 30{,}05$\n\nSpätestens nach etwa 30 Tagen passt das Modell also nicht mehr. Wahrscheinlich wird das Wachstum schon vorher langsamer, weil Platz, Licht und Nährstoffe knapp werden.",
+   "coach": [
+    "**Alle vier Teile stimmen.** Du hast die Verdoppelungszeit mit dem Logarithmus bestimmt, allgemein gezeigt, dass sie nicht vom Startzeitpunkt abhängt, Toms lineares Denken entlarvt und eine Grenze des Modells berechnet.\n\nEins fehlt mir noch: Eine **Halbwertszeit** hattest du bisher gegeben, aber noch nicht selbst aus einem Zerfallsmodell bestimmt.\n\n**Wirkstoff im Blut**\n\nIn einem vereinfachten Modell sind anfangs $80\\,\\mathrm{mg}$ eines Wirkstoffs im Blut. Pro Stunde werden $20\\,\\%$ der jeweils noch vorhandenen Menge abgebaut.\n\n1. Bestimme die Halbwertszeit.\n2. Erkläre, was sie hier bedeutet. Wie viel Wirkstoff ist nach **zwei** Halbwertszeiten noch vorhanden?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c19d1f8f-b297-5a58-b1d4-26d811e4aff4",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.6,
+    "learner": 8.7
+   }
+  },
+  {
+   "index": 207,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Halbwertszeit**\n\nPro Stunde werden 20 % abgebaut, es bleiben also 80 %. Der Faktor ist 0,8:\n\n$m(t)=80\\cdot 0{,}8^t$ (in mg, $t$ in Stunden)\n\nGesucht ist die Zeit $T$, nach der nur noch die Hälfte da ist, also 40 mg:\n\n$80\\cdot 0{,}8^T=40 \\quad |:80$\n\n$0{,}8^T=0{,}5$\n\n$T=\\dfrac{\\ln 0{,}5}{\\ln 0{,}8}\\approx\\dfrac{-0{,}6931}{-0{,}2231}\\approx 3{,}11$\n\nDie Halbwertszeit ist etwa **3,11 Stunden**, also ungefähr 3 Stunden und 6 Minuten.\n\nProbe: $80\\cdot 0{,}8^{3{,}11}\\approx 39{,}97\\approx 40$. Passt.\n\n**2. Bedeutung**\n\nNach jeweils etwa 3,11 Stunden ist nur noch halb so viel Wirkstoff im Blut wie zu Beginn dieses Zeitraums, egal wann man anfängt zu messen.\n\nNach zwei Halbwertszeiten (etwa 6,21 Stunden) wurde zweimal halbiert:\n\n$80\\cdot\\tfrac12\\cdot\\tfrac12=20$\n\nEs sind noch **20 mg** vorhanden, also ein Viertel. Es ist nicht so, dass nach zwei Halbwertszeiten alles weg ist, weil sich die zweite Halbierung nur auf die restlichen 40 mg bezieht.",
+   "coach": [
+    "**Richtig, und damit ist auch dieses Lernziel nach meiner Einschätzung erreicht und gespeichert.**\n\n- **Halbwertszeit:** $T=\\dfrac{\\ln 0{,}5}{\\ln 0{,}8}\\approx 3{,}11$ Stunden, mit Probe. Du hast richtig erkannt, dass nach Abbau von 20 % der Faktor 0,8 gilt.\n- **Deutung:** Nach zwei Halbwertszeiten sind noch 20 mg da. Jede Halbierung bezieht sich nur auf den jeweiligen Rest.\n\nZusammen mit den Algen und dem Leuchtstreifen hast du beide Zeiten sicher im Griff.\n\nAls Nächstes steht eine **Prüfungsaufgabe** an: **„Die Zeitmarken im Festivalarchiv“**. Sie funktioniert wie eine kleine Klausur: Du bearbeitest alles allein und gibst es einmal vollständig ab, die Bewertung mit Rückmeldung bekommst du danach. Möchtest du damit jetzt weitermachen, oder erst noch Fragen klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "c19d1f8f-b297-5a58-b1d4-26d811e4aff4",
+      "expectedStateVersion": 85,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "c19d1f8f-b297-5a58-b1d4-26d811e4aff4",
+      "savedMastery": 1,
+      "stateVersion": 86,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "839a0d75-ff37-5fa8-bbb9-5d24ea3c142a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "839a0d75-ff37-5fa8-bbb9-5d24ea3c142a",
+    "masteredBlockGoals": 5,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.2,
+    "learner": 5.1
+   }
+  },
+  {
+   "index": 208,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Die Zeitmarken im Festivalarchiv**\n\nDas ist jetzt die Prüfung mit maximal **12 Punkten**. Gib alle Teile zusammen in einer Abgabe ab.\n\n---\n\nEin Festival plant den Speicherplatz für Mitschnitte. Während jedes beschriebenen Betriebsabschnitts gelten die jeweiligen Faktoren im stetigen Exponentialmodell. Die Zeit wird in Tagen gemessen. Exakte Ausdrücke sind zulässig. Für Dezimalwerte stehen diese Rechnerausgaben bereit: $\\lg 2\\approx0{,}301030$, $\\lg(1{,}08)\\approx0{,}033424$, $\\lg(1{,}6)\\approx0{,}204120$.\n\n**A.** Das belegte Volumen wächst täglich um acht Prozent. In der Planung steht: „Wir bestellen die nächste Speichererweiterung, sobald der Speicher halb voll ist. Bis zur Lieferung nach zehn Tagen reicht der Platz, denn acht Prozent täglich lassen uns zwölfeinhalb Tage.“ Beurteile diese Bestellregel für jede positive Speichergröße. Wie viele Tage bleiben bis zur Vollbelegung? Runde auf zwei Nachkommastellen.\n\n**B.** Die Uhr eines zweiten Archivs zeigt jetzt null. Das Volumen beträgt jetzt $84$ Terabyte, der Tagesfaktor war und ist $1{,}25$. Ein älteres Blatt meldet $48$ Terabyte. Rekonstruiere seine Zeitmarke relativ zu jetzt in Potenz- und Logarithmenschreibweise. Erkläre das Vorzeichen und prüfe die rekonstruierte Marke.\n\n**C.** Die Aufnahmen zweier Bühnen belegen nach $t$ Tagen $175(1{,}43)^t$ und $350(1{,}10)^t$ Gigabyte. Für den Umzug ist der Zeitpunkt gesucht, an dem die erste Bühne drei Fünftel des gemeinsamen Volumens belegt. Bestimme ihn und prüfe, ob die erste Bühne diesen Anteil schon am Ende des vierten Tages erreicht.\n\n**D.** Für einen Probelauf werden entbehrliche Kopien automatisch gelöscht. Im stetigen Modell ist der tägliche Restfaktor konstant. Am Tag $11$ sind noch $80$ Terabyte belegt, am Tag $18$ genau $50$. Ein zweiter Durchlauf beginnt wieder mit $80$ Terabyte und dauert ebenfalls sieben Tage. An einem dieser Tage ruht die Löschung, das Volumen bleibt dann gleich. Welcher konstante Restfaktor je aktivem Tag ergibt trotzdem denselben Endstand? Begründe deine Einstellung. Bestimme zum Vergleich die Halbwertszeit im ursprünglichen Dauerbetrieb.\n\n---\n\nJeder Teil zählt 3 Punkte. Zum Bestehen brauchst du 10 von 12 Punkten. Begründe deine Antworten. Du kannst alles als Text abgeben."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "839a0d75-ff37-5fa8-bbb9-5d24ea3c142a",
+    "masteredBlockGoals": 5,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.7,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 209,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Bestellregel**\n\nDer Speicher habe die Größe $S>0$. Bei der Bestellung sind $\\tfrac S2$ belegt, voll ist er, wenn\n\n$\\tfrac S2\\cdot 1{,}08^t=S \\quad\\Rightarrow\\quad 1{,}08^t=2 \\quad\\Rightarrow\\quad t=\\dfrac{\\lg 2}{\\lg 1{,}08}\\approx\\dfrac{0{,}301030}{0{,}033424}\\approx 9{,}01$\n\nEs bleiben nur etwa **9,01 Tage**. $S$ kürzt sich heraus, deshalb **reicht die Regel bei keiner Speichergröße**, wenn die Lieferung 10 Tage dauert.\n\nDie 12,5 Tage kommen aus der linearen Rechnung $100:8$. Dabei kämen jeden Tag nur 8 % des Anfangsvolumens dazu, tatsächlich sind es aber 8 % des jeweils aktuellen Volumens.\n\nKontrolle: $1{,}08^{10}\\approx 2{,}16$, nach 10 Tagen bräuchte man also etwa 108 % des Speichers.\n\n**B. Zeitmarke des alten Blatts**\n\n$84\\cdot 1{,}25^t=48 \\quad\\Rightarrow\\quad 1{,}25^t=\\tfrac47$\n\n$t=\\log_{1{,}25}\\left(\\tfrac47\\right)=\\dfrac{\\lg(4/7)}{\\lg 1{,}25}\\approx -2{,}51$\n\nDas Blatt stammt von **etwa 2,51 Tagen vor jetzt**. Das Vorzeichen ist negativ, weil das Volumen wächst (Faktor größer als 1) und 48 TB kleiner als 84 TB ist. Der Wert liegt also in der Vergangenheit.\n\nProbe: $84\\cdot 1{,}25^{\\log_{1{,}25}(4/7)}=84\\cdot\\tfrac47=48$. Passt.\n\n**C. Drei Fünftel**\n\nHat Bühne 1 den Anteil $\\tfrac35$, dann hat Bühne 2 den Anteil $\\tfrac25$, also ist das Verhältnis $\\tfrac32$:\n\n$\\dfrac{175\\cdot 1{,}43^t}{350\\cdot 1{,}10^t}=\\tfrac32 \\quad\\Rightarrow\\quad \\tfrac12\\cdot 1{,}3^t=\\tfrac32 \\quad\\Rightarrow\\quad 1{,}3^t=3$\n\n$t=\\dfrac{\\lg 3}{\\lg 1{,}3}\\approx 4{,}19$\n\nDer Anteil ist nach **etwa 4,19 Tagen** erreicht.\n\nAm Ende des vierten Tages wird er **noch nicht** erreicht: $1{,}3^4=2{,}8561<3$. Die Werte sind etwa 731,8 GB und 512,4 GB, der Anteil ist $\\tfrac{731{,}8}{1244{,}2}\\approx 58{,}8\\,\\%<60\\,\\%$. Weil $1{,}3^t$ ständig wächst, war er auch vorher nie erreicht.\n\n**D. Probelauf mit einem Ruhetag**\n\nUrsprünglich gilt für 7 Tage: $80\\cdot q^7=50$, also $q^7=\\tfrac58$.\n\nIm zweiten Durchlauf gibt es nur 6 aktive Tage, am Ruhetag ist der Faktor 1:\n\n$80\\cdot r^6=50 \\quad\\Rightarrow\\quad r=\\left(\\tfrac58\\right)^{1/6}\\approx 0{,}9247$\n\nEinstellen muss man den Restfaktor **0,9247**, also etwa 7,53 % Löschung je aktivem Tag. Ursprünglich waren es $q=\\left(\\tfrac58\\right)^{1/7}\\approx 0{,}9351$, also etwa 6,49 %. Es muss stärker gelöscht werden, weil ein Tag weniger zur Verfügung steht. Welcher Tag ruht, ist egal, weil man bei den Faktoren die Reihenfolge vertauschen kann.\n\nProbe: $80\\cdot r^6=80\\cdot\\tfrac58=50$.\n\nHalbwertszeit im Dauerbetrieb:\n\n$q^T=\\tfrac12 \\quad\\Rightarrow\\quad \\left(\\tfrac58\\right)^{T/7}=\\tfrac12 \\quad\\Rightarrow\\quad T=\\dfrac{7\\cdot\\lg 2}{\\lg 1{,}6}\\approx\\dfrac{7\\cdot 0{,}301030}{0{,}204120}\\approx 10{,}32$\n\nDie Halbwertszeit beträgt **etwa 10,32 Tage**.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# Bestanden: 12 von 12 Punkten\n\nDie Prüfung **„Die Zeitmarken im Festivalarchiv“** ist nach meiner Bewertung bestanden und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A · Bestellregel** | 3 / 3 | Du hast die Verdoppelungsdauer allgemein mit $S$ hergeleitet (≈ 9,01 Tage), die Regel für jede Speichergröße verworfen und den linearen Denkfehler hinter den 12,5 Tagen erklärt. |\n| **B · Zeitmarke** | 3 / 3 | $t=\\log_{1{,}25}\\left(\\tfrac47\\right)\\approx-2{,}51$ stimmt, das Vorzeichen ist gedeutet und die Marke exakt geprüft. |\n| **C · Drei Fünftel** | 3 / 3 | Du hast den Anteil korrekt in das Verhältnis $3:2$ übersetzt, $t\\approx4{,}19$ bestimmt und gezeigt, dass er an Tag 4 noch nicht erreicht ist. |\n| **D · Probelauf** | 3 / 3 | Der Restfaktor $\\left(\\tfrac58\\right)^{1/6}$ bei 6 aktiven Tagen und die Halbwertszeit von ≈ 10,32 Tagen sind richtig. |\n\n**Zum Lösungsweg:** Er entspricht in allen vier Teilen der Musterlösung. Zwei Dinge gehen sogar darüber hinaus:\n- In C hast du mit dem Wachstum von $1{,}3^t$ begründet, dass der Anteil auch **vor** Tag 4 nie erreicht war.\n- In D hast du erklärt, warum es egal ist, **welcher** Tag ruht.\n\nAls Nächstes ist **„Achsenschnittpunkte und Schnittpunkte von Graphen bestimmen“** dran. Ist es für dich okay, damit weiterzumachen, oder möchtest du noch Fragen zur Prüfung klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "839a0d75-ff37-5fa8-bbb9-5d24ea3c142a",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "839a0d75-ff37-5fa8-bbb9-5d24ea3c142a",
+      "expectedStateVersion": 86,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "839a0d75-ff37-5fa8-bbb9-5d24ea3c142a",
+      "savedMastery": 1,
+      "stateVersion": 87,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0b23413e-a334-5dd3-98e5-de067208819e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0b23413e-a334-5dd3-98e5-de067208819e",
+    "masteredBlockGoals": 5,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.4,
+    "learner": 17.3
+   }
+  }
+ ]
+}

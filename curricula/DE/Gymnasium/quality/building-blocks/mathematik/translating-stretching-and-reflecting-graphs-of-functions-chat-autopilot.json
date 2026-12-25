@@ -1,0 +1,1284 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "ff177394-6a5b-5281-b79d-5ea198c317a7",
+ "label": "translating-stretching-and-reflecting-graphs-of-functions",
+ "title": "Funktionsgraphen verschieben, strecken und spiegeln",
+ "taskId": "bcd7746f-01b5-568a-8dc5-cf36db5d83a5",
+ "contentSha256": "sha256:15019887e904093e83f8e16b0633a6524ac60238b9088adec7b46f5832a9a24a",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "a075c9f309fadd099dd01de58a909753a86a5260",
+  "backendBuild": "a075c9f309fadd099dd01de58a909753a86a5260",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:557c69d1ef9bee0a4a0862eacacd4e06a99fa4e1971198dcbcdc33ef6400c24c"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:408d95fae903ba5900d90b177e741061f01f4400673c46b017c660b82d78ac24",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:62d010346880b413d2189fe993fc516b81c171cbc2d53c75dfaa0e31d936b667",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:27f8957756fd6a0b0a1993e65a905120451201a8657abc33dbac7c464539ea65",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "e1",
+  "focus": "E1 · Einführungsphase",
+  "blocks": 18,
+  "sequence": [
+   "average-and-instantaneous-rates-of-change",
+   "from-average-rate-of-change-to-the-derivative-function",
+   "net-change-in-water-volume-from-an-inflow-and-outflow-graph",
+   "domain-and-range-of-the-square-root-function",
+   "integer-powers-and-reciprocals",
+   "translating-stretching-and-reflecting-graphs-of-functions",
+   "the-degree-of-a-polynomial-and-the-shape-of-its-graph",
+   "proving-or-disproving-symmetry-in-a-polynomial-graph",
+   "checking-graphs-of-functions-using-graphing-software",
+   "finding-roots-and-their-multiplicities-by-factorising",
+   "modelling-circular-motion-with-sine-and-cosine",
+   "logarithms-and-doubling-times",
+   "predicting-where-a-projectile-launched-at-an-angle-will-land",
+   "working-with-sets-of-measurements-in-a-spreadsheet"
+  ],
+  "leftOpen": [],
+  "status": "interrupted",
+  "turns": 254,
+  "conversations": 30,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-e1/autopilot/walk-autopilot-transcript-254.json",
+   "finalSha256": "sha256:c8ef3e7cb7b4fb0a2c03152c5e61294f70f598031321076582f5d0ef55d16af8",
+   "sha256": "sha256:c71a947525b12db62d3ac053445da1a092ec41a6c646bbb0b35dfba462715149",
+   "bytes": 731052,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 150,
+  "restoredOpenings": [
+   "71cec9fb-3751-4d61-8b34-c5adbbf6e5f2"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 59,
+   "firstGoalId": "dd6c5e08-0cc6-53c0-b317-ebaba277c776",
+   "chosenBy": "backend",
+   "startedInTurn": 58
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "dd6c5e08-0cc6-53c0-b317-ebaba277c776",
+     "completed": true,
+     "turn": 61,
+     "conversation": 11,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "772b11c9-1348-5ab9-bc3f-458c46b312b6",
+     "completed": true,
+     "turn": 64,
+     "conversation": 11,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "4c6369b0-4b58-5ac0-915c-82c348ae1c14",
+     "completed": true,
+     "turn": 67,
+     "conversation": 11,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "7ba19509-8ee6-50e0-a411-a371f05b1801",
+     "completed": true,
+     "turn": 71,
+     "conversation": 12,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "eb28b403-f9fc-57ea-a793-b4555596fdd7",
+     "completed": true,
+     "turn": 74,
+     "conversation": 12,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "a12bef54-7595-5f48-a7a8-9cfe1d8e9729",
+     "completed": true,
+     "turn": 77,
+     "conversation": 12,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 6,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 68,
+   "conversation": 11,
+   "stoppedAtGoalId": "7ba19509-8ee6-50e0-a411-a371f05b1801",
+   "masteredBlockGoals": 3,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 12,
+   "turn": 69,
+   "newLearningSession": true,
+   "resumedAtGoalId": "7ba19509-8ee6-50e0-a411-a371f05b1801",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "bcd7746f-01b5-568a-8dc5-cf36db5d83a5",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:a1eefa724d8af6bd56ea8deff1003937a83fef13d93938536436a35328ee9b5a",
+    "rubricRevision": "sha256:c9802b99d0b7db803d522e628aa0ffc8df64378703602d6b7b985c86707a8592",
+    "fingerprint": "sha256:a690fe6f0e29d16ff529bea6ee7789853ea66ab38b0586bd935580321a1a6de3",
+    "passedAt": "2026-12-25T05:17:53.296042Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 78,
+   "taskCoverage": 1,
+   "handedInTurn": 79,
+   "evaluatedInTurn": 79,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 79,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 79,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:a1eefa724d8af6bd56ea8deff1003937a83fef13d93938536436a35328ee9b5a",
+    "rubricRevision": "sha256:c9802b99d0b7db803d522e628aa0ffc8df64378703602d6b7b985c86707a8592",
+    "fingerprint": "sha256:a690fe6f0e29d16ff529bea6ee7789853ea66ab38b0586bd935580321a1a6de3",
+    "passedAt": "2026-12-25T05:17:53.296042Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "15ce2a7e-a5dc-44f7-8a5e-6d04dd81db12",
+   "toTitle": "Ganzrationale Funktionen als Summen von Potenzfunktionen beschreiben",
+   "to": {
+    "block": "the-degree-of-a-polynomial-and-the-shape-of-its-graph",
+    "unitId": "16f5fea9-1753-5b63-88be-d45dff16df65"
+   },
+   "turn": 79,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 58,
+   "goalId": "dd6c5e08-0cc6-53c0-b317-ebaba277c776",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 61,
+   "goalId": "772b11c9-1348-5ab9-bc3f-458c46b312b6",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 64,
+   "goalId": "4c6369b0-4b58-5ac0-915c-82c348ae1c14",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 67,
+   "goalId": "7ba19509-8ee6-50e0-a411-a371f05b1801",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 71,
+   "goalId": "eb28b403-f9fc-57ea-a793-b4555596fdd7",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 74,
+   "goalId": "a12bef54-7595-5f48-a7a8-9cfe1d8e9729",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 77,
+   "goalId": "bcd7746f-01b5-568a-8dc5-cf36db5d83a5",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 79,
+   "goalId": "15ce2a7e-a5dc-44f7-8a5e-6d04dd81db12",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 11,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T05:14:01.272Z",
+   "endedAt": "2026-12-25T05:15:40.881Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 12,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T05:15:41.424Z",
+   "endedAt": "2026-12-25T05:17:58.205Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "dd6c5e08-0cc6-53c0-b317-ebaba277c776": "Verschiebungen von Funktionsgraphen beschreiben",
+  "772b11c9-1348-5ab9-bc3f-458c46b312b6": "Streckungen und Stauchungen von Funktionsgraphen beschreiben",
+  "4c6369b0-4b58-5ac0-915c-82c348ae1c14": "Spiegelungen von Funktionsgraphen beschreiben",
+  "7ba19509-8ee6-50e0-a411-a371f05b1801": "Verschiebungen und Streckungen von Funktionsgraphen erkennen",
+  "eb28b403-f9fc-57ea-a793-b4555596fdd7": "Transformationen von Potenz- und Wurzelfunktionsgraphen beschreiben",
+  "a12bef54-7595-5f48-a7a8-9cfe1d8e9729": "Allgemeinen Transformationsterm interpretieren",
+  "bcd7746f-01b5-568a-8dc5-cf36db5d83a5": "Die rückwärts laufende Aufzeichnung",
+  "15ce2a7e-a5dc-44f7-8a5e-6d04dd81db12": "Ganzrationale Funktionen als Summen von Potenzfunktionen beschreiben",
+  "95f88974-598e-5f34-a041-ad76b956462c": "Die verlorenen Kurvenetiketten"
+ },
+ "cost": {
+  "coachUsd": 1.059,
+  "learnerUsd": 0.4602,
+  "totalUsd": 1.5192
+ },
+ "startedAt": "2026-12-25T05:14:01.272Z",
+ "finishedAt": "2026-12-25T05:17:58.205Z",
+ "transcript": [
+  {
+   "index": 58,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Zwei Spuren**\n\nFür P gilt (1/2)ⁿ = 16. Wegen (1/2)ⁿ = 2⁻ⁿ und 16 = 2⁴ folgt −n = 4, also n = −4.\n**P: y = x⁻⁴ = 1/x⁴** (für x ≠ 0)\n\nQ hat die Kehrwerte: 1/(1/x⁴) = x⁴.\n**Q: y = x⁴**, Exponent 4.\n\n*Eindeutigkeit:* 2⁻ⁿ wird mit wachsendem n immer kleiner, der Wert 16 kommt also nur bei n = −4 vor. Bei x = 1/2 muss Q die Höhe 1/16 = (1/2)⁴ haben, und auch das geht nur mit n = 4.\n\n*Ursprung:* Nur **Q** darf dort einen Punkt haben, denn 0⁴ = 0. P ist bei x = 0 nicht definiert, weil man durch 0 teilen müsste.\n\n**B · Die Überlagerung**\n\nVerglichen wird für x ≠ 0. P liegt über Q, wenn 1/x⁴ > x⁴ ist. Ich multipliziere mit x⁴ > 0 (das Zeichen bleibt): 1 > x⁸, also |x| < 1.\n\n- **P über Q:** −1 < x < 0 und 0 < x < 1\n- **Q über P:** x < −1 und x > 1\n- **Treffpunkte:** x⁸ = 1 gibt x = ±1, also **(−1 | 1) und (1 | 1)**\n- Bei x = 0 gibt es nur Q, also keinen Vergleich.\n\n*Negative Seite:* Beide Exponenten sind gerade, daher gilt (−x)⁴ = x⁴. Beide Graphen sind achsensymmetrisch zur y-Achse, links ist also alles spiegelbildlich zu rechts.\n\nProbe: Bei x = −1/2 ist P = 16 > Q = 1/16. Bei x = −2 ist Q = 16 > P = 1/16.\n\n**C · Eine getrennte Zeichnung, y = 1/x⁵**\n\n*Verbindung:* Sie ist **falsch**. Bei x = 0 ist die Funktion nicht definiert, also gibt es dort keinen Punkt und (0 | 0) gehört nicht zum Graphen. Aus verschiedenen Vorzeichen folgt nur dann eine Nullstelle, wenn die Kurve dazwischen ohne Unterbrechung durchläuft. Hier ist sie bei 0 unterbrochen. Außerdem kann 1/x⁵ nie 0 sein, weil der Zähler 1 ist.\n\n*Annähern an null:* Der Betrag von x⁵ wird beliebig klein, der Betrag des Bruchs also beliebig groß. x⁵ hat dasselbe Vorzeichen wie x.\n- von rechts: y → +∞\n- von links: y → −∞\n\nBeleg: x = 1/10 gibt y = 100 000, x = −1/10 gibt y = −100 000.\n\n*Eingaben und Höhen:* D = ℝ \\ {0} und W = ℝ \\ {0}. Jede Höhe y ≠ 0 wird erreicht, nämlich bei x = 1/⁵√y (mit demselben Vorzeichen wie y).\n\n*Fenster:* Verlangt ist −1/32 ≤ 1/x⁵ ≤ 1/32, also 1/|x|⁵ ≤ 1/32. Daraus folgt |x|⁵ ≥ 32, also |x| ≥ 2.\nSichtbar ist die Kurve für **x ≤ −2 oder x ≥ 2**.\nProbe: x = 2 gibt 1/32, x = −2 gibt −1/32.\n\n*Weit draußen:* Der Betrag von x⁵ wird riesig, die Höhe geht gegen 0.\n- x → +∞: y → 0 von oben\n- x → −∞: y → 0 von unten\n\nDie waagerechte Achse wird **nirgends erreicht**, weil 1/x⁵ = 0 keine Lösung hat. Sie wird nur beliebig nah angenähert.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "## Ergebnis: 12 von 12 Punkten, bestanden\n\nNach meiner Bewertung ist **„Die verlorenen Kurvenetiketten“ geschafft und gespeichert.** Zum Bestehen waren 10 Punkte nötig.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A · Zwei Spuren** | 3/3 | Du hast $n=-4$ hergeleitet, die Eindeutigkeit begründet, Q als $x^4$ aus dem Kehrwert gewonnen und den Ursprung richtig zugeordnet. |\n| **B · Überlagerung** | 3/3 | Die Bereiche und Schnittpunkte stimmen, und die negative Seite hast du über die Achsensymmetrie begründet. |\n| **C · Verbindung und Polstelle** | 3/3 | Du hast die Verbindung durch den Ursprung widerlegt, beide Richtungen aus dem ungeraden Exponenten erklärt und mit einem Wertepaar belegt. |\n| **C · Höhen, Fenster, Verhalten weit draußen** | 3/3 | Definitions- und Wertemenge, das Fenster $\\lvert x\\rvert\\ge 2$ und die Annäherung an null von oben und unten sind richtig. |\n\n**Vergleich mit der Musterlösung**\n- In **A** kann man auch ohne Potenzgesetz argumentieren: Bei der Basis $\\frac12$ halbiert jeder Schritt im Exponenten den Wert. Von $\\left(\\frac12\\right)^0=1$ kommt man daher genau vier Schritte abwärts zu $16$.\n- In **B** vergleicht die Musterlösung $x^4$ und seinen Kehrwert mit $1$. Dein Weg über $1>x^8$ ist genauso gültig, weil du mit der positiven Zahl $x^4$ multipliziert hast.\n\nAls Nächstes käme **„Verschiebungen von Funktionsgraphen beschreiben“**. Ist es okay, damit weiterzumachen, oder möchtest du noch bei Fragen zur Prüfung bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "95f88974-598e-5f34-a041-ad76b956462c",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "95f88974-598e-5f34-a041-ad76b956462c",
+      "expectedStateVersion": 31,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "95f88974-598e-5f34-a041-ad76b956462c",
+      "savedMastery": 1,
+      "stateVersion": 32,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "dd6c5e08-0cc6-53c0-b317-ebaba277c776",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "dd6c5e08-0cc6-53c0-b317-ebaba277c776",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.8,
+    "learner": 13.4
+   }
+  },
+  {
+   "index": 59,
+   "conversation": 11,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Verschiebungen von Funktionsgraphen beschreiben\n\nStell dir den Graphen einer Funktion auf durchsichtigem Papier vor. Wenn du das Papier verschiebst, bleibt die Form gleich, und alle Punkte wandern gleich weit in dieselbe Richtung. Die Frage ist, **was dann mit dem Funktionsterm passiert.**\n\nProbier es mit f(x) = x². Die Parabel soll um **3 nach links** und **1 nach oben** verschoben werden.\n\n1. Wo landet der Punkt (2 | 4)?\n2. Wie könnte der Term der neuen Funktion g lauten? Und warum?\n\nEine Vermutung reicht völlig, du musst noch nicht sicher sein. Wenn dir das Thema neu ist, sag einfach „Erklär es mir“, dann gehen wir es gemeinsam an einem Beispiel durch."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 32,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "dd6c5e08-0cc6-53c0-b317-ebaba277c776",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "772b11c9-1348-5ab9-bc3f-458c46b312b6"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "dd6c5e08-0cc6-53c0-b317-ebaba277c776",
+      "expectedStateVersion": 32,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "dd6c5e08-0cc6-53c0-b317-ebaba277c776",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.5
+   }
+  },
+  {
+   "index": 60,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung:\n\n1. Der Punkt (2 | 4) geht 3 nach links und 1 nach oben, also 2 − 3 = −1 und 4 + 1 = 5. Er landet bei **(−1 | 5)**.\n2. Ich glaube, **g(x) = (x + 3)² + 1**. Das „+1“ hinten hebt alle y-Werte um 1. Beim „+3“ in der Klammer wirkt es andersherum als erwartet: g muss schon bei x = −1 das rechnen, was f bei x = 2 gerechnet hat, und −1 + 3 = 2.\n\nProbe: g(−1) = (−1 + 3)² + 1 = 4 + 1 = 5. Das passt.",
+   "coach": [
+    "Alles richtig, und gut begründet. Du hast den entscheidenden Punkt selbst erkannt: Die Klammer sagt, **bei welcher früheren Eingabe** g den Wert von f abholt. Deshalb wirkt das Vorzeichen dort andersherum. Die Zahl außerhalb verändert dagegen direkt die Höhe.\n\nJetzt andersherum: Du bekommst den Term und sollst die Verschiebung ablesen und zeichnen.\n\nDer Graph von f besteht aus zwei geraden Strecken: von **A(−2 | 1)** nach **B(0 | 3)** und von B nach **C(3 | 0)**. Eine Formel für f brauchst du nicht.\n\nGegeben ist **g(x) = f(x − 4) − 2**.\n\n1. Beschreibe, wie der Graph von g aus dem Graphen von f entsteht.\n2. Zeichne beide Graphen in ein gemeinsames Koordinatensystem und beschrifte die neuen Punkte. Schick mir dann am besten ein Foto deiner Zeichnung."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "dd6c5e08-0cc6-53c0-b317-ebaba277c776",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.1,
+    "learner": 2.8
+   }
+  },
+  {
+   "index": 61,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Der Graph von g entsteht, indem man den Graphen von f um **4 nach rechts** und **2 nach unten** verschiebt. Das „x − 4“ in der Klammer wirkt wieder andersherum, also nach rechts, und das „− 2“ außen senkt die y-Werte direkt.\n\n2. Ich rechne also bei jedem Punkt x + 4 und y − 2:\n- A(−2 | 1) → **A′(2 | −1)**\n- B(0 | 3) → **B′(4 | 1)**\n- C(3 | 0) → **C′(7 | −2)**\n\nEin Foto kann ich gerade nicht schicken, deshalb hier meine Zeichnung als Skizze (A, B, C gehören zu f, die Punkte a, b, c sind A′, B′, C′):\n\n```\n y\n 3 |       B\n 2 |     /  |\\\n 1 |   A    |  \\         b\n 0 |--------+-----C----/---\\------\n-1 |        |        a       \\\n-2 |        |                    c\n     -2 -1  0  1  2  3  4  5  6  7   x\n```\n\nDie Skizze ist nur grob. Im Heft verbinde ich A′ mit B′ und B′ mit C′ jeweils durch eine gerade Strecke.\n\nProbe: g(4) = f(4 − 4) − 2 = f(0) − 2 = 3 − 2 = 1. Das passt zu B′. Die Steigungen bleiben auch gleich: erst 1, dann −1.",
+   "coach": [
+    "Stark gelöst: **Das Lernziel „Verschiebungen von Funktionsgraphen beschreiben“ ist aus meiner Sicht erreicht und gespeichert.**\n\n- **Vom Verschieben zum Term:** Du hast g(x) = (x + 3)² + 1 selbst aufgestellt, das Vorzeichen in der Klammer begründet und die Probe gemacht.\n- **Vom Term zur Zeichnung:** 4 nach rechts und 2 nach unten stimmt, ebenso A′(2 | −1), B′(4 | 1) und C′(7 | −2).\n- **Kontrolle:** Die Steigungen zu vergleichen war eine gute Idee. Beim Verschieben dürfen sie sich nicht ändern.\n\nFür deine Heftzeichnung: In der Textskizze sind die neuen Punkte etwas verrutscht. Richte dich dort nach deinen berechneten Koordinaten.\n\nAls Nächstes käme **Streckungen und Stauchungen von Funktionsgraphen**, also was Faktoren wie in 2·f(x) oder f(2x) bewirken. Wollen wir damit weitermachen, oder hast du noch Fragen zum Verschieben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "dd6c5e08-0cc6-53c0-b317-ebaba277c776",
+      "expectedStateVersion": 32,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "dd6c5e08-0cc6-53c0-b317-ebaba277c776",
+      "savedMastery": 1,
+      "stateVersion": 33,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "772b11c9-1348-5ab9-bc3f-458c46b312b6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "772b11c9-1348-5ab9-bc3f-458c46b312b6",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.9,
+    "learner": 5.4
+   }
+  },
+  {
+   "index": 62,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Streckungen und Stauchungen von Funktionsgraphen beschreiben\n\nBeim Verschieben blieb die Form gleich. Jetzt ändert sie sich: Faktoren im Term ziehen den Graphen auseinander oder drücken ihn zusammen. Dabei macht es einen großen Unterschied, ob der Faktor **außen** oder **innen** in der Klammer steht.\n\n**Welche Kopie passt?**\nAuf dem Graphen von f ist der Punkt **(8 | −6)** markiert. Daraus entstehen zwei Kopien:\n\n- **Kopie P:** p(x) = f(x/2)\n- **Kopie Q:** q(x) = ⅓ · f(x)\n\n1. Wo liegt der markierte Punkt in P und wo in Q?\n2. In welche Richtung wird der Graph jeweils gestreckt oder gestaucht, und mit welchem Faktor? Begründe kurz.\n\nDein Gedanke von vorhin, welche Eingabe die neue Funktion bei f „abholt“, hilft dir auch hier. Wenn du lieber erst eine Erklärung möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "772b11c9-1348-5ab9-bc3f-458c46b312b6",
+      "expectedStateVersion": 33,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "772b11c9-1348-5ab9-bc3f-458c46b312b6",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.7,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 63,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Wo landet der markierte Punkt (8 | −6)?**\n\n- **P:** p(x) = f(x/2). p muss bei f die Eingabe 8 abholen, also x/2 = 8 und damit x = 16. Der Punkt liegt bei **(16 | −6)**.\n- **Q:** q(x) = ⅓ · f(x). Die Eingabe bleibt 8, nur der Funktionswert wird gedrittelt: ⅓ · (−6) = −2. Der Punkt liegt bei **(8 | −2)**.\n\n**2. Richtung und Faktor**\n\n- **P** ist **waagerecht** (in x-Richtung) mit dem **Faktor 2 gestreckt**, weg von der y-Achse. Jeder y-Wert wird erst bei der doppelten Eingabe erreicht. Innen wirkt der Faktor also wieder \"andersherum\": Geteilt durch 2 heißt mal 2 im Graphen.\n- **Q** ist **senkrecht** (in y-Richtung) mit dem **Faktor ⅓ gestaucht**, zur x-Achse hin. Der Faktor außen wirkt direkt auf die y-Werte.\n\nProbe: p(16) = f(16/2) = f(8) = −6 und q(8) = ⅓ · f(8) = −2. Das passt.",
+   "coach": [
+    "Alles richtig. Beide Punkte stimmen, Richtung und Faktor auch, und mit der Probe hast du es abgesichert. Besonders gut: f(x/2) streckt mit Faktor 2, obwohl in der Klammer geteilt wird.\n\nJetzt fehlen noch die beiden anderen Fälle und das Bild des ganzen Graphen.\n\nDer Graph von f besteht aus zwei geraden Strecken: von **A(−6 | 1)** nach **B(0 | 2)** und von B nach **C(3 | −1)**.\n\nDaraus entstehen:\n\n- **g(x) = 2 · f(x)**\n- **h(x) = f(3x)**\n\n1. Beschreibe für g und h jeweils Richtung, Art (Streckung oder Stauchung) und Faktor.\n2. Zeichne f, g und h und beschrifte die neuen Punkte. Ein Foto oder wieder eine Textskizze mit Koordinaten ist beides in Ordnung.\n3. Welche Punkte bleiben bei g und bei h an derselben Stelle, falls es solche gibt? Warum?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "772b11c9-1348-5ab9-bc3f-458c46b312b6",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.4,
+    "learner": 4.3
+   }
+  },
+  {
+   "index": 64,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Beschreibung**\n\n- **g(x) = 2 · f(x):** **senkrecht** (in y-Richtung) mit dem **Faktor 2 gestreckt**, weg von der x-Achse. Jeder y-Wert wird verdoppelt.\n- **h(x) = f(3x):** **waagerecht** (in x-Richtung) mit dem **Faktor ⅓ gestaucht**, zur y-Achse hin. h holt bei x den Wert von f bei 3x ab, deshalb wird jeder x-Wert gedrittelt.\n\n**2. Neue Punkte**\n\n| f | g (y mal 2) | h (x durch 3) |\n|---|---|---|\n| A(−6 \\| 1) | A′(−6 \\| 2) | A″(−2 \\| 1) |\n| B(0 \\| 2) | B′(0 \\| 4) | B″(0 \\| 2) |\n| C(3 \\| −1) | C′(3 \\| −2) | C″(1 \\| −1) |\n\nSkizze der Punkte (A, B, C: f; a, b, c: g; u, B, w: h; S: Nullstelle). Jeweils von links über die Mitte nach rechts gerade verbinden: A-B-C, a-b-c und u-B-w.\n\n```\n y\n 4 |                  b\n 3 |                  |\n 2 |a                 B\n 1 |A           u     |\n 0 |------------------+-----S------\n-1 |                  |  w     C\n-2 |                  |        c\n    -6    -4    -2    0     2  3   x\n```\n\n**3. Feste Punkte**\n\n- **Bei g** bleiben Punkte mit y = 0 liegen, weil 2 · 0 = 0 ist. Die Strecke von B nach C hat die Gleichung y = 2 − x, also liegt die Nullstelle bei **S(2 | 0)**. Die linke Strecke y = 2 + x/6 wäre erst bei x = −12 null, das gehört nicht mehr zum Graphen.\n- **Bei h** bleibt der Punkt auf der y-Achse liegen, also **B(0 | 2)**, weil 3 · 0 = 0 ist. h(0) = f(0).\n\nProbe: g(2) = 2 · f(2) = 2 · 0 = 0 und h(1) = f(3) = −1. Das passt.",
+   "coach": [
+    "Sehr gut: **Das Lernziel „Streckungen und Stauchungen von Funktionsgraphen beschreiben“ ist aus meiner Sicht erreicht und gespeichert.**\n\n- **Alle vier Fälle:** Du hast waagerecht und senkrecht jeweils Streckung und Stauchung richtig zugeordnet, mit dem passenden Faktor.\n- **Punkte und Zeichnung:** Alle neuen Koordinaten in deiner Tabelle stimmen.\n- **Feste Punkte:** Bei g bleibt S(2 | 0) liegen und bei h bleibt B(0 | 2). Du hast auch geprüft, dass die linke Strecke keine zweite Nullstelle liefert.\n\nKurz gemerkt: Ein Faktor **außen** multipliziert die y-Werte, ein positiver Faktor **innen** teilt die x-Werte.\n\nAls Nächstes kämen **Spiegelungen von Funktionsgraphen**, also was ein Minuszeichen vor f oder vor dem x bewirkt. Wollen wir damit weitermachen, oder hast du noch Fragen zum Strecken und Stauchen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "772b11c9-1348-5ab9-bc3f-458c46b312b6",
+      "expectedStateVersion": 33,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "772b11c9-1348-5ab9-bc3f-458c46b312b6",
+      "savedMastery": 1,
+      "stateVersion": 34,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4c6369b0-4b58-5ac0-915c-82c348ae1c14",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4c6369b0-4b58-5ac0-915c-82c348ae1c14",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.6,
+    "learner": 11.2
+   }
+  },
+  {
+   "index": 65,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Spiegelungen von Funktionsgraphen beschreiben\n\nBeim Strecken ging es um Faktoren. Jetzt geht es nur um ein **Minuszeichen**, und je nachdem, wo es steht, klappt der Graph anders um.\n\n**Gleiche Höhe auf der anderen Seite?**\nEine Marke auf dem Graphen von f liegt bei **(−4 | 2)**. Auf drei Folien ist der Graph jeweils einmal gespiegelt, und die Marke liegt dann hier:\n\n- **Folie 1:** (4 | 2)\n- **Folie 2:** (−4 | −2)\n- **Folie 3:** (4 | −2)\n\nJede Folie zeigt genau eine Spiegelung: an der x-Achse, an der y-Achse oder am Ursprung.\n\nOrdne jeder Folie die passende Spiegelung und den Funktionsterm zu und begründe deine Wahl. Wenn du erst eine Erklärung möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "4c6369b0-4b58-5ac0-915c-82c348ae1c14",
+      "expectedStateVersion": 34,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4c6369b0-4b58-5ac0-915c-82c348ae1c14",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.8,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 66,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Folie 1: Marke bei (4 | 2), Spiegelung an der y-Achse, g(x) = f(−x)**\nDie Höhe bleibt gleich, nur der x-Wert wechselt das Vorzeichen. g muss bei x = 4 den Wert abholen, den f bei −4 hat, und −4 ist gerade −x.\nProbe: g(4) = f(−4) = 2 ✓\n\n**Folie 2: Marke bei (−4 | −2), Spiegelung an der x-Achse, g(x) = −f(x)**\nDie Eingabe bleibt gleich, nur der y-Wert wechselt das Vorzeichen. Deshalb steht das Minus außen.\nProbe: g(−4) = −f(−4) = −2 ✓\n\n**Folie 3: Marke bei (4 | −2), Spiegelung am Ursprung, g(x) = −f(−x)**\nHier wechseln x und y beide das Vorzeichen. Man braucht also das Minus innen und außen. Das ist dasselbe, wie erst an der y-Achse und dann an der x-Achse zu spiegeln.\nProbe: g(4) = −f(−4) = −2 ✓",
+   "coach": [
+    "Alles richtig zugeordnet und sauber begründet, auch der Zusammenhang, dass die Spiegelung am Ursprung beide Achsenspiegelungen nacheinander ist.\n\nWas noch fehlt: das Spiegeln eines **ganzen Graphen** in der Zeichnung.\n\nDer Graph von f besteht aus zwei geraden Strecken: von **A(−2 | −1)** nach **B(1 | 2)** und von B nach **C(4 | 0)**.\n\nZeichne f und dazu die drei Graphen\n\n- **g(x) = −f(x)**\n- **h(x) = f(−x)**\n- **k(x) = −f(−x)**\n\nBeschrifte die gespiegelten Punkte und gib an, welche Strecken du jeweils verbindest. Ein Foto oder eine Textskizze mit Koordinaten geht beides."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4c6369b0-4b58-5ac0-915c-82c348ae1c14",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.1,
+    "learner": 4
+   }
+  },
+  {
+   "index": 67,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Gespiegelte Punkte**\n\n- **g(x) = −f(x)** (an der x-Achse): x bleibt, y wechselt das Vorzeichen.\n- **h(x) = f(−x)** (an der y-Achse): x wechselt das Vorzeichen, y bleibt.\n- **k(x) = −f(−x)** (am Ursprung): beide wechseln das Vorzeichen.\n\n| f | g | h | k |\n|---|---|---|---|\n| A(−2 \\| −1) | A₁(−2 \\| 1) | A₂(2 \\| −1) | A₃(2 \\| 1) |\n| B(1 \\| 2) | B₁(1 \\| −2) | B₂(−1 \\| 2) | B₃(−1 \\| −2) |\n| C(4 \\| 0) | C₁(4 \\| 0) | C₂(−4 \\| 0) | C₃(−4 \\| 0) |\n\n**Verbindungen (jeweils gerade Strecken)**\n\n- f: A–B und B–C\n- g: A₁–B₁ und B₁–C₁, von x = −2 bis 4\n- h: C₂–B₂ und B₂–A₂, von x = −4 bis 2\n- k: C₃–B₃ und B₃–A₃, von x = −4 bis 2\n\n**Skizze** (nur die Punkte; a, b, c = gespiegelte Punkte mit Index 1, 2 oder 3 laut Tabelle)\n\n```\n y\n 2 |              b2          B\n 1 |           a1             |  a3\n 0 c2/c3 ------------+------------- C/c1\n-1 |           A              |  a2\n-2 |              b3          b1\n     -4       -2  -1    0     1  2       4   x\n```\n\n**Probe:** C bleibt bei g liegen, weil −0 = 0 ist. Außerdem ist h(−1) = f(1) = 2, das passt zu B₂. Und k(−1) = −f(1) = −2, das passt zu B₃.",
+   "coach": [
+    "Stark: **Das Lernziel „Spiegelungen von Funktionsgraphen beschreiben“ ist aus meiner Sicht erreicht und gespeichert.**\n\n- **Zuordnung:** Alle drei Folien hattest du richtig, jeweils mit Term und Begründung.\n- **Zeichnen:** Alle neun gespiegelten Punkte stimmen, und du hast passend angegeben, welche Strecken verbunden werden und in welchem x-Bereich die Graphen liegen.\n\nDas Muster dahinter: Ein Minus **außen** ändert die y-Werte (Spiegelung an der x-Achse), ein Minus **innen** die x-Werte (Spiegelung an der y-Achse), und **beides** ergibt die Spiegelung am Ursprung.\n\nAls Nächstes käme **Verschiebungen und Streckungen von Funktionsgraphen erkennen**. Dort liest du aus Term oder Graph ab, welche Veränderungen dahinterstecken, auch mehrere auf einmal. Wollen wir damit weitermachen, oder hast du noch Fragen zum Spiegeln?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "4c6369b0-4b58-5ac0-915c-82c348ae1c14",
+      "expectedStateVersion": 34,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "4c6369b0-4b58-5ac0-915c-82c348ae1c14",
+      "savedMastery": 1,
+      "stateVersion": 35,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7ba19509-8ee6-50e0-a411-a371f05b1801",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7ba19509-8ee6-50e0-a411-a371f05b1801",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.5,
+    "learner": 6.8
+   }
+  },
+  {
+   "index": 68,
+   "conversation": 11,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Schluss. Du hast heute drei Lernziele geschafft: **Verschiebungen**, **Streckungen und Stauchungen** und **Spiegelungen**. Alle drei sind gespeichert.\n\nWenn du weitermachen möchtest, wähle auf [skillpilot.com](https://skillpilot.com/) einfach wieder „Lernen starten“. Bis dahin, und schöne Weihnachten! 🎄"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7ba19509-8ee6-50e0-a411-a371f05b1801",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.6
+   }
+  },
+  {
+   "index": 69,
+   "conversation": 12,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Verschiebungen und Streckungen von Funktionsgraphen erkennen**\n\nDie Kernfrage dabei ist: Wurde ein Graph nur verschoben, oder wurde er auch gestreckt oder gestaucht? Zwei markierte Punkte verraten das. Beim reinen Verschieben bleibt ihr waagerechter und senkrechter Abstand gleich, beim Strecken oder Stauchen ändert er sich in der betreffenden Richtung.\n\n**Probier es an diesem Beispiel: Was steht hinter den Markierungen?**\n\nZwei eindeutig zugeordnete Marken wandern so:\n\n- $(0\\mid1)$ wird zu $(3\\mid0)$\n- $(6\\mid4)$ wird zu $(5\\mid6)$\n\nIn jeder Richtung sind nur eine positive Skalierung (Streckung oder Stauchung) und eine anschließende Verschiebung erlaubt.\n\n1. Beschreibe die Änderung in x-Richtung und in y-Richtung. Leite beide Faktoren aus den Abständen her.\n2. Bestimme die Verschiebungen und prüfe die vollständige Abbildung am zweiten Punkt.\n\nSchreib mir deinen Ansatz, auch wenn er noch unfertig ist. Wenn du lieber erst eine Erklärung mit einem anderen Beispiel möchtest, sag einfach Bescheid. Falls du an diesem Lernziel schon gearbeitet hast: Was hast du dabei bereits gelöst?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 35,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7ba19509-8ee6-50e0-a411-a371f05b1801",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "eb28b403-f9fc-57ea-a793-b4555596fdd7"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "7ba19509-8ee6-50e0-a411-a371f05b1801",
+      "expectedStateVersion": 35,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7ba19509-8ee6-50e0-a411-a371f05b1801",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.4
+   }
+  },
+  {
+   "index": 70,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Mein Ansatz ist, erst die Abstände zwischen den beiden Marken zu vergleichen und daraus die Faktoren zu bestimmen.\n\n**1. Änderungen und Faktoren**\n- x-Richtung: vorher 6 − 0 = 6, nachher 5 − 3 = 2. Der Faktor ist 2/6 = 1/3, also wird in x-Richtung gestaucht.\n- y-Richtung: vorher 4 − 1 = 3, nachher 6 − 0 = 6. Der Faktor ist 6/3 = 2, also wird in y-Richtung gestreckt.\n\n**2. Verschiebungen** (erst skalieren, dann verschieben)\n- x_neu = (1/3)·x + c. Mit 0 → 3 folgt c = 3, also 3 nach rechts.\n- y_neu = 2·y + d. Mit 1 → 0 folgt 2 + d = 0, also d = −2, also 2 nach unten.\n\n**Probe am zweiten Punkt (6 | 4):**\nx_neu = 6/3 + 3 = 5 und y_neu = 2·4 − 2 = 6. Das ergibt (5 | 6) und passt.",
+   "coach": [
+    "**Alles richtig.** Du hast beide Faktoren sauber aus den Abständen hergeleitet, danach die Verschiebungen bestimmt und mit dem zweiten Punkt geprüft. Beachte, dass dabei die erste Marke c und d festlegt. Deshalb ist erst die zweite eine echte Probe, und genau die hast du gemacht.\n\nBisher bist du von Punkten ausgegangen. Jetzt fehlt noch die Richtung vom **Term** zur Abbildung.\n\n**Neue Aufgabe:** Gegeben ist\n\n$$g(x)=0{,}5\\cdot f\\big(2\\,(x+1)\\big)+3$$\n\n1. Beschreibe, wie der Graph von g aus dem Graphen von f entsteht, getrennt für x- und y-Richtung. Nenne jeweils Streckung oder Stauchung mit Faktor und die Verschiebung.\n2. Der Punkt $(4\\mid 6)$ liegt auf dem Graphen von f. Wo liegt der zugehörige Punkt auf dem Graphen von g? Begründe kurz, vor allem für die x-Richtung."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7ba19509-8ee6-50e0-a411-a371f05b1801",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.1,
+    "learner": 4.4
+   }
+  },
+  {
+   "index": 71,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Abbildung von f zu g**\n\n- **x-Richtung:** Stauchung mit Faktor 1/2, danach Verschiebung um 1 nach links. Die 2 in der Klammer wirkt also umgekehrt, und bei +1 geht es nach links.\n- **y-Richtung:** Stauchung mit Faktor 0,5, danach Verschiebung um 3 nach oben. Hier wirken die Zahlen so, wie sie dastehen.\n\n**2. Bildpunkt zu (4 | 6)**\n\nBekannt ist f(4) = 6. Damit ich diesen Wert benutzen kann, muss in f wieder 4 stehen:\n\n2·(x + 1) = 4, also x + 1 = 2 und damit x = 1.\n\ny = 0,5·6 + 3 = 6\n\nDer Punkt auf dem Graphen von g ist **(1 | 6)**.\n\n**Probe:** g(1) = 0,5·f(2·2) + 3 = 0,5·f(4) + 3 = 6 ✓\nDas passt auch zur Beschreibung aus 1: 4 · 1/2 = 2, dann 1 nach links ergibt 1.",
+   "coach": [
+    "**Beides ist richtig, und deine Begründung trifft den entscheidenden Punkt.** In x-Richtung hast du gefragt, wann in f wieder die 4 steht, und damit gezeigt, *warum* die Zahlen in der Klammer umgekehrt wirken. Die Probe passt ebenfalls. Dass du erst mit 1/2 gestaucht und dann um 1 nach links verschoben hast, stimmt genau zur Form 2·(x + 1).\n\n**Das Lernziel „Verschiebungen und Streckungen von Funktionsgraphen erkennen“ ist damit gemeistert und gespeichert.** Du hast die Faktoren und Verschiebungen sowohl aus Punkten als auch aus einem Term bestimmt.\n\nAls Nächstes kommt **„Transformationen von Potenz- und Wurzelfunktionsgraphen beschreiben“**. Dort wendest du das auf diese beiden Funktionstypen an, auch mit Spiegelungen.\n\nWollen wir damit weitermachen, oder hast du vorher noch Fragen zum bisherigen Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "7ba19509-8ee6-50e0-a411-a371f05b1801",
+      "expectedStateVersion": 35,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "7ba19509-8ee6-50e0-a411-a371f05b1801",
+      "savedMastery": 1,
+      "stateVersion": 36,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "eb28b403-f9fc-57ea-a793-b4555596fdd7",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "eb28b403-f9fc-57ea-a793-b4555596fdd7",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.4,
+    "learner": 4.7
+   }
+  },
+  {
+   "index": 72,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Transformationen von Potenz- und Wurzelfunktionsgraphen beschreiben**\n\nDie Regeln von eben gelten auch hier. Neu ist, dass du darauf achtest, wie der Grundgraph aussieht: Die Parabel $y=x^2$ läuft vom Scheitel aus nach beiden Seiten, die Wurzelkurve $y=\\sqrt{x}$ beginnt im Ursprung und läuft nur nach rechts.\n\n**Ein gemeinsamer Punkt, zwei Formen**\n\nVergleiche\n\n$$p(x)=2(x+2)^2-3 \\qquad\\text{und}\\qquad r(x)=2\\sqrt{x+2}-3$$\n\n1. Beschreibe, durch welche Transformationen beide Graphen aus ihren Grundgraphen entstehen. Verbinde jede Änderung im Term mit ihrer Wirkung.\n2. Welche Rolle spielt der Punkt bei $x=-2$ für den Graphen von p, und welche für den Graphen von r?\n3. Belege den Unterschied mit einer weiteren Eingabe.\n\nVersuch es einfach. Wenn du lieber zuerst ein erklärtes Beispiel sehen möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "eb28b403-f9fc-57ea-a793-b4555596fdd7",
+      "expectedStateVersion": 36,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "eb28b403-f9fc-57ea-a793-b4555596fdd7",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.6,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 73,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Transformationen**\n\nBei beiden passiert dasselbe, nur mit verschiedenen Grundgraphen (p aus y = x², r aus y = √x):\n\n- **+2 beim x** (in der Klammer bzw. unter der Wurzel): Verschiebung um 2 nach **links**, weil erst bei x = −2 innen wieder 0 steht.\n- **Faktor 2 davor:** Streckung in y-Richtung mit Faktor 2.\n- **−3 am Ende:** Verschiebung um 3 nach **unten**.\n\nGespiegelt wird nichts, weil nirgends ein Minus als Faktor vorkommt.\n\n**2. Der Punkt bei x = −2**\n\np(−2) = 2·0² − 3 = −3 und r(−2) = 2·√0 − 3 = −3. Beide Graphen gehen also durch (−2 | −3).\n\n- Bei **p** ist das der **Scheitelpunkt**, also der tiefste Punkt. Der Graph läuft von dort nach links und rechts nach oben.\n- Bei **r** ist das der **Anfangspunkt**. Der Graph läuft nur nach rechts und steigt, weil r erst für x ≥ −2 definiert ist.\n\n**3. Beleg mit einer weiteren Eingabe**\n\nx = −3, also links von −2:\n\n- p(−3) = 2·(−1)² − 3 = −1. Der Graph von p geht dort weiter.\n- r(−3) = 2·√(−1) − 3 ist im Reellen nicht definiert. Dort gibt es keinen Punkt von r.\n\nKurze Kontrolle rechts davon: p(−1) = −1 und r(−1) = 2·1 − 3 = −1. Dort gibt es beide Graphen, und p hat bei −3 und −1 denselben Wert, also liegt die Symmetrieachse bei x = −2.",
+   "coach": [
+    "**Alles richtig und gut begründet.** Du hast jede Termänderung mit ihrer Wirkung verbunden und den Unterschied zwischen Scheitelpunkt und Anfangspunkt mit x = −3 sauber belegt. Auch dein Schluss zur Symmetrieachse stimmt: Er folgt aus der Form (x + 2)², die beiden gleichen Werte zeigen ihn an einem Beispiel.\n\nEines kam noch nicht vor: **Spiegelungen**. Dazu eine Aufgabe in beide Richtungen.\n\n**a) Vom Graphen zum Term**\n\nDer Graph einer verschobenen und veränderten Wurzelfunktion h\n\n- beginnt im Punkt $(3\\mid 2)$,\n- läuft von dort **nur nach links** und dabei **nach unten**,\n- geht durch den Punkt $(-1\\mid -4)$.\n\nBestimme einen Term für h und erkläre, welche Spiegelungen, Streckungen und Verschiebungen aus $y=\\sqrt{x}$ darin stecken.\n\n**b) Vom Term zum Graphen**\n\nBeschreibe, wie der Graph von\n\n$$s(x)=-\\tfrac12\\,(x-1)^4+3$$\n\naus $y=x^4$ entsteht. Was ist $(1\\mid 3)$ für ein Punkt, und in welche Richtung laufen die Äste?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "eb28b403-f9fc-57ea-a793-b4555596fdd7",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.2,
+    "learner": 6.2
+   }
+  },
+  {
+   "index": 74,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Term für h**\n\nDer Graph läuft vom Startpunkt nur nach links, also muss unter der Wurzel −x stehen: √(3 − x). Das ist nur für x ≤ 3 definiert. Er läuft nach unten, also steht vor der Wurzel ein negativer Faktor:\n\nh(x) = −a·√(3 − x) + 2 mit a > 0\n\nMit (−1 | −4):\n−a·√4 + 2 = −4, also −2a = −6 und a = 3.\n\n**h(x) = −3·√(3 − x) + 2**\n\nAus y = √x entsteht das so:\n1. Spiegelung an der y-Achse: √(−x)\n2. Verschiebung um 3 nach rechts: √(−(x − 3)) = √(3 − x)\n3. Streckung in y-Richtung mit Faktor 3 und Spiegelung an der x-Achse: −3·√(3 − x)\n4. Verschiebung um 2 nach oben: +2\n\nProbe: h(3) = 2 ✓ und h(−1) = −3·2 + 2 = −4 ✓\n\n**b) Graph von s**\n\nAus y = x⁴ entsteht s so:\n- Verschiebung um 1 nach rechts\n- Stauchung in y-Richtung mit Faktor 1/2\n- Spiegelung an der x-Achse (wegen des Minus)\n- danach Verschiebung um 3 nach oben\n\n(1 | 3) ist der **Scheitelpunkt** und hier der **höchste Punkt**, weil (x − 1)⁴ nie negativ ist und davon etwas abgezogen wird. Beide Äste laufen **nach unten**, symmetrisch zur Geraden x = 1.\n\nProbe: s(0) = −0,5 + 3 = 2,5 und s(2) = −0,5 + 3 = 2,5. Beide Werte sind gleich und kleiner als 3 ✓",
+   "coach": [
+    "**Beide Teile sind vollständig richtig.** In a) hast du aus „läuft nur nach links und nach unten“ die beiden Spiegelungen abgeleitet und den Faktor 3 mit dem zweiten Punkt berechnet. Auch die Reihenfolge stimmt: erst an der y-Achse spiegeln, dann um 3 nach rechts schieben. In b) hast du den höchsten Punkt richtig damit begründet, dass (x − 1)⁴ nie negativ ist.\n\n**Das Lernziel „Transformationen von Potenz- und Wurzelfunktionsgraphen beschreiben“ ist damit gemeistert und gespeichert.**\n\nAls Nächstes kommt **„Allgemeinen Transformationsterm interpretieren“**. Dort deutest du g(x) = a·f(b·(x − c)) + d, ohne f selbst zu kennen.\n\nWollen wir damit weitermachen, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "eb28b403-f9fc-57ea-a793-b4555596fdd7",
+      "expectedStateVersion": 36,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "eb28b403-f9fc-57ea-a793-b4555596fdd7",
+      "savedMastery": 1,
+      "stateVersion": 37,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a12bef54-7595-5f48-a7a8-9cfe1d8e9729",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a12bef54-7595-5f48-a7a8-9cfe1d8e9729",
+    "masteredBlockGoals": 5,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.3,
+    "learner": 6.7
+   }
+  },
+  {
+   "index": 75,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Allgemeinen Transformationsterm interpretieren**\n\nJetzt ist f unbekannt. Du kannst den Graphen trotzdem Punkt für Punkt verfolgen: Was in f eingesetzt wird und welche Höhe dabei herauskommt, verbindet jeden alten Punkt mit genau einem neuen.\n\n**Eine Marke kehrt zurück**\n\nFür einen unbekannten Graphen gilt\n\n$$g(x)=-2\\,f\\big(3\\,(x+1)\\big)+4$$\n\nAuf dem Graphen von g liegt der Punkt $(1\\mid -6)$.\n\n1. Welcher Punkt auf dem Graphen von f gehört dazu? Bestimme beide Koordinaten.\n2. Erkläre, wie ein **beliebiger** Punkt $(u\\mid v)$ von f auf den Graphen von g gelangt. Gib an, was in x- und y-Richtung passiert und in welcher Reihenfolge.\n\nSchreib deinen Ansatz, oder sag Bescheid, wenn du zuerst eine Erklärung möchtest."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "a12bef54-7595-5f48-a7a8-9cfe1d8e9729",
+      "expectedStateVersion": 37,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a12bef54-7595-5f48-a7a8-9cfe1d8e9729",
+    "masteredBlockGoals": 5,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.4,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 76,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Zugehöriger Punkt auf f**\n\nIch setze x = 1 ein, um zu sehen, was in f landet:\n3·(1 + 1) = 6, also gehört der x-Wert 6 dazu.\n\nFür die Höhe gilt:\n−6 = −2·f(6) + 4\n−10 = −2·f(6)\nf(6) = 5\n\nAuf dem Graphen von f liegt also **(6 | 5)**.\n\n**2. Ein beliebiger Punkt (u | v) von f**\n\nEs gilt f(u) = v. Damit ich das benutzen kann, muss in f wieder u stehen:\n3·(x + 1) = u, also x = u/3 − 1.\n\nDie Höhe ist dann y = −2·v + 4.\n\n**(u | v) wird zu (u/3 − 1 | −2v + 4)**\n\n- **x-Richtung:** zuerst Stauchung mit Faktor 1/3, dann Verschiebung um 1 nach links.\n- **y-Richtung:** zuerst Streckung mit Faktor 2 und Spiegelung an der x-Achse, dann Verschiebung um 4 nach oben.\n\nDie x- und die y-Richtung sind voneinander unabhängig. Innerhalb einer Richtung kommt es aber auf die Reihenfolge an: Würde ich erst um 1 nach links schieben und dann mit 1/3 stauchen, käme (u − 1)/3 heraus, und das ist etwas anderes.\n\n**Probe:** (6 | 5) wird zu (6/3 − 1 | −2·5 + 4) = (1 | −6) ✓",
+   "coach": [
+    "**Alles richtig.** Du hast beide Koordinaten zurückgewonnen, die allgemeine Abbildung eines Punkts aufgestellt und begründet, warum die Reihenfolge innerhalb einer Richtung zählt.\n\nBisher war der Faktor in der Klammer positiv und größer als 1. Die anderen Fälle fehlen noch.\n\n**Noch eine Aufgabe**\n\n$$g(x)=\\tfrac13\\,f\\big(-\\tfrac12\\,(x-5)\\big)-2$$\n\n1. Wohin wandert ein beliebiger Punkt $(u\\mid v)$ von f? Beschreibe alle Spiegelungen, Streckungen bzw. Stauchungen und Verschiebungen.\n2. Allgemein für $g(x)=a\\cdot f\\big(b\\cdot(x-c)\\big)+d$: Woran erkennst du am Vorzeichen und am Betrag von b, was in x-Richtung passiert? Nenne den Streckfaktor in Abhängigkeit von b."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a12bef54-7595-5f48-a7a8-9cfe1d8e9729",
+    "masteredBlockGoals": 5,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.5,
+    "learner": 5
+   }
+  },
+  {
+   "index": 77,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Wohin wandert (u | v)?**\n\nEs gilt f(u) = v. In f muss also wieder u stehen:\n−½·(x − 5) = u, also x − 5 = −2u und damit x = −2u + 5.\n\nDie Höhe ist y = v/3 − 2.\n\n**(u | v) wird zu (−2u + 5 | v/3 − 2)**\n\n- **x-Richtung:** Spiegelung an der y-Achse und Streckung mit Faktor 2, danach Verschiebung um 5 nach rechts.\n- **y-Richtung:** Stauchung mit Faktor 1/3, danach Verschiebung um 2 nach unten. Hier wird nicht gespiegelt, weil 1/3 positiv ist.\n\n**Probe** mit u = 4: x = −8 + 5 = −3. Dann ist g(−3) = ⅓·f(−½·(−8)) − 2 = ⅓·f(4) − 2 ✓\n\n**2. Allgemein für b in x-Richtung** (b ≠ 0)\n\nAus b·(x − c) = u folgt x = u/b + c.\n\n- **Vorzeichen:** Bei b < 0 wird an der y-Achse gespiegelt, bei b > 0 nicht.\n- **Betrag:** Der Streckfaktor ist **1/|b|**.\n  - |b| > 1: Stauchung\n  - 0 < |b| < 1: Streckung\n  - |b| = 1: weder Streckung noch Stauchung\n- Danach wird um c verschoben, bei c > 0 nach rechts und bei c < 0 nach links.",
+   "coach": [
+    "**Auch das ist vollständig richtig.** Du hast den Streckfaktor 1/|b| allgemein angegeben, die Spiegelung am Vorzeichen von b festgemacht und im Beispiel Spiegelung, Streckung und Verschiebung korrekt kombiniert. Eine kleine Ergänzung: Bei c = 0 gibt es keine Verschiebung in x-Richtung.\n\n**Das Lernziel „Allgemeinen Transformationsterm interpretieren“ ist damit gemeistert und gespeichert.**\n\nAls Nächstes steht eine **Prüfung** an: **„Die rückwärts laufende Aufzeichnung“** mit maximal 12 Punkten. Sie läuft wie eine Klassenarbeit: Du siehst alle Teile auf einmal, bearbeitest sie allein und gibst einmal vollständig ab. Hinweise und Rückmeldung gibt es erst nach der Bewertung.\n\nMöchtest du sie jetzt starten, oder hast du vorher noch Fragen zum bisherigen Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "a12bef54-7595-5f48-a7a8-9cfe1d8e9729",
+      "expectedStateVersion": 37,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "a12bef54-7595-5f48-a7a8-9cfe1d8e9729",
+      "savedMastery": 1,
+      "stateVersion": 38,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "bcd7746f-01b5-568a-8dc5-cf36db5d83a5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bcd7746f-01b5-568a-8dc5-cf36db5d83a5",
+    "masteredBlockGoals": 6,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.3,
+    "learner": 5.5
+   }
+  },
+  {
+   "index": 78,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Die rückwärts laufende Aufzeichnung**\n\nPrüfung, maximal 12 Punkte. Bearbeite alle Teile allein und gib sie zusammen in einer Abgabe ab.\n\n---\n\n**A · Die Wiedergabe**\n\nEine Aufzeichnung hat den unbekannten Graphen $v=f(u)$. Dabei ist $u$ die alte Stelle und $v$ die alte Höhe. Für eine Kopie werden beide Achsen unabhängig gleichmäßig umskaliert und verschoben. Die Kopie läuft rückwärts. Ihre waagerechte Achse zeigt $x$, ihre Höhe heißt $g(x)$. Der alte Abschnitt von $u=-2$ bis $u=10$ füllt den neuen Abschnitt von $x=1$ bis $x=7$ genau aus. Welche alte Stelle muss das Gerät bei einem beliebigen $x$ lesen? Leite die Vorschrift her und prüfe sie an beiden Enden.\n\nDie alte Höhenmarke $-1$ liegt in der Kopie auf Höhe $5$, die alte Höhenmarke $2$ auf Höhe $-1$. Stelle den vollständigen Term für $g$ auf. Erkläre, wie aus dem Originalgraphen die Kopie wird, mit Richtung, Faktoren und Verschiebungen. Wo erscheint zum Beispiel eine alte Höhe von null?\n\n**B · Zwei Vorlagen**\n\nEine andere Kopie hat bei $(4\\mid 2)$ ihren rechten Rand und läuft von dort nach links unten. Eine Einheit links vom Rand, bei $x=3$, liegt sie auf Höhe $-1$. Zur Wahl stehen die Grundvorlagen $y=x^2$ und $y=\\sqrt{x}$, jeweils mit ihrem ganzen natürlichen Definitionsbereich. Erlaubt sind waagerecht eine Spiegelung an der senkrechten Achse und eine Verschiebung, senkrecht eine beliebige Streckung, eine Spiegelung an der waagerechten Achse und eine Verschiebung. Ein Abschneiden ist ausgeschlossen. Welche Vorlage ist möglich? Gib einen passenden Term an, begründe den Ausschluss der anderen Vorlage und sage die Höhe vier Einheiten links vom Rand voraus.\n\n**C · Eine weitere Kopie**\n\nDer Graph von $h(x)=f(x-3)+2$ soll als Ganzes am Ursprung gespiegelt werden. Im Protokoll steht als neuer Term $-f(-x-3)+2$. Prüfe den Vorschlag für beliebiges $f$. Begründe deinen Term. Verfolge für einen Beispielfall die Marke $(0\\mid 0)$ von $f$ über $h$ bis zur gespiegelten Kopie und vergleiche mit dem Vorschlag."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bcd7746f-01b5-568a-8dc5-cf36db5d83a5",
+    "masteredBlockGoals": 6,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.9,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 79,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Die Wiedergabe**\n\n**Waagerecht:** Die Kopie läuft rückwärts, also gehört x = 1 zu u = 10 und x = 7 zu u = −2. Weil gleichmäßig skaliert und verschoben wird, ist u = m·x + n.\n\n- m = (−2 − 10)/(7 − 1) = −2\n- Aus −2·1 + n = 10 folgt n = 12.\n\nDas Gerät liest also an der Stelle **u = 12 − 2x**.\nProbe: x = 1 ergibt u = 10 ✓, x = 7 ergibt u = −2 ✓\n\n**Senkrecht:** Neue Höhe = a·v + d, mit −1 → 5 und 2 → −1.\n\n- a = (−1 − 5)/(2 − (−1)) = −2\n- Aus (−2)·(−1) + d = 5 folgt d = 3.\n\n**g(x) = −2·f(12 − 2x) + 3**, für 1 ≤ x ≤ 7\n\nProbe: f = −1 ergibt 5 ✓, f = 2 ergibt −1 ✓\n\n**Vom Original zur Kopie:** Aus 12 − 2x = u folgt x = 6 − u/2. Also wird (u | v) zu (6 − u/2 | 3 − 2v).\n\n- x-Richtung: Spiegelung an der senkrechten Achse und Stauchung mit Faktor 1/2, dann 6 nach rechts\n- y-Richtung: Streckung mit Faktor 2 und Spiegelung an der waagerechten Achse, dann 3 nach oben\n\nEine alte Höhe von 0 erscheint auf **Höhe 3**.\n\n**B · Zwei Vorlagen**\n\n**x² ist nicht möglich:** y = x² ist für alle reellen Zahlen definiert. Spiegeln und Verschieben in x-Richtung ändert daran nichts, und die senkrechten Änderungen wirken nicht auf den Definitionsbereich. Der Graph hätte also keinen Rand, und abschneiden darf man nicht.\n\n**√x ist möglich:** Der Graph läuft nach links, also steht unter der Wurzel 4 − x. Der Rand hat die Höhe 2:\n\ny = a·√(4 − x) + 2\n\nAus x = 3 folgt a + 2 = −1, also a = −3.\n\n**y = −3·√(4 − x) + 2**\n\nProbe: x = 4 ergibt 2 ✓, x = 3 ergibt −1 ✓. Wegen a < 0 läuft der Graph nach links unten ✓\n\nVier Einheiten links vom Rand, also bei x = 0: y = −3·√4 + 2 = **−4**.\n\n**C · Eine weitere Kopie**\n\nBei der Spiegelung am Ursprung wird (x | y) zu (−x | −y). Der neue Term ist also k(x) = −h(−x). Das Minus vor h gilt für den **ganzen** Term:\n\nk(x) = −(f(−x − 3) + 2) = **−f(−x − 3) − 2**\n\nDer Vorschlag −f(−x − 3) + 2 ist **falsch**, weil auch die +2 das Vorzeichen wechseln muss. Er liegt für jedes f überall um 4 zu hoch.\n\n**Beispielfall:** f hat die Marke (0 | 0), also f(0) = 0.\n\n- Auf h: um 3 nach rechts und 2 nach oben, also (3 | 2)\n- Am Ursprung gespiegelt: (−3 | −2)\n- Mein Term: k(−3) = −f(0) − 2 = −2 ✓\n- Vorschlag: −f(0) + 2 = 2. Das ergäbe (−3 | 2), also nur eine richtige x-Koordinate, aber die falsche Höhe.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Prüfung bestanden: 12 von 12 Punkten.** Sie ist damit nach meiner Bewertung gemeistert und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A1** Leseregel | 3 / 3 | Enden rückwärts zugeordnet, u = 12 − 2x hergeleitet und an beiden Enden geprüft |\n| **A2** Term und Deutung | 3 / 3 | g(x) = −2·f(12 − 2x) + 3 mit Richtung, Faktoren, Verschiebungen und der neuen Höhe 3 für die alte Höhe 0 |\n| **B** Vorlagen | 3 / 3 | x² über den Definitionsbereich ausgeschlossen, Wurzelterm bestimmt, Höhe −4 vorhergesagt |\n| **C** Spiegelung | 3 / 3 | −f(−x − 3) − 2 begründet und den Fehler des Vorschlags an der Marke nachgewiesen |\n\n**Zum Vergleich mit der Musterlösung:** Du bist im Wesentlichen denselben Weg gegangen. In A schreibt sie den inneren Term zusätzlich als −2(x − 6). Daran sieht man die Verschiebung um 6 direkt, die du über x = 6 − u/2 gefunden hast.\n\nBesonders gut ist in C, dass du den Fehler nicht nur am Beispiel gezeigt, sondern auch allgemein benannt hast: Der Vorschlag liegt für jedes f um 4 zu hoch.\n\nAls Nächstes käme **„Ganzrationale Funktionen als Summen von Potenzfunktionen beschreiben“**. Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "bcd7746f-01b5-568a-8dc5-cf36db5d83a5",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "bcd7746f-01b5-568a-8dc5-cf36db5d83a5",
+      "expectedStateVersion": 38,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "bcd7746f-01b5-568a-8dc5-cf36db5d83a5",
+      "savedMastery": 1,
+      "stateVersion": 39,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "15ce2a7e-a5dc-44f7-8a5e-6d04dd81db12",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "15ce2a7e-a5dc-44f7-8a5e-6d04dd81db12",
+    "masteredBlockGoals": 6,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11.5,
+    "learner": 13.5
+   }
+  }
+ ]
+}

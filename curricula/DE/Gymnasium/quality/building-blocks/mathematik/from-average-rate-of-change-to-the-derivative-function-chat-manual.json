@@ -1,0 +1,1509 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "ead4ee87-f5dc-5707-a0ae-2b2385b48d74",
+ "label": "from-average-rate-of-change-to-the-derivative-function",
+ "title": "Von der mittleren Rate zur Ableitungsfunktion",
+ "taskId": "47a31060-4002-5c30-9fa5-9f5a45d97598",
+ "contentSha256": "sha256:0108fdf30d5cdb761d079e91c3dfec60eb24ab38166fa360f36eba240a165db9",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "a075c9f309fadd099dd01de58a909753a86a5260",
+  "backendBuild": "a075c9f309fadd099dd01de58a909753a86a5260",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:557c69d1ef9bee0a4a0862eacacd4e06a99fa4e1971198dcbcdc33ef6400c24c"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:408d95fae903ba5900d90b177e741061f01f4400673c46b017c660b82d78ac24",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:62d010346880b413d2189fe993fc516b81c171cbc2d53c75dfaa0e31d936b667",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:27f8957756fd6a0b0a1993e65a905120451201a8657abc33dbac7c464539ea65",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "e1",
+  "focus": "E1 · Einführungsphase",
+  "blocks": 18,
+  "sequence": [
+   "average-and-instantaneous-rates-of-change",
+   "from-average-rate-of-change-to-the-derivative-function",
+   "net-change-in-water-volume-from-an-inflow-and-outflow-graph",
+   "domain-and-range-of-the-square-root-function",
+   "integer-powers-and-reciprocals",
+   "translating-stretching-and-reflecting-graphs-of-functions",
+   "the-degree-of-a-polynomial-and-the-shape-of-its-graph",
+   "proving-or-disproving-symmetry-in-a-polynomial-graph",
+   "predicting-where-a-projectile-launched-at-an-angle-will-land",
+   "logarithms-and-doubling-times"
+  ],
+  "leftOpen": [],
+  "status": "interrupted",
+  "turns": 245,
+  "conversations": 24,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-e1/manual/walk-manual-transcript-245.json",
+   "finalSha256": "sha256:e10c2cd9748ac24b80d9b2de5da9e690c5af35f0b1e00e7dd655061cfaa1081d",
+   "sha256": "sha256:b9307a4b74b8b920dfcb1a30b9595a62c5258d449c22056002071fdd699867fd",
+   "bytes": 865846,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 150,
+  "restoredOpenings": [
+   "71cec9fb-3751-4d61-8b34-c5adbbf6e5f2"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 12,
+   "firstGoalId": "7156558c-57f1-4372-9ba7-0640c3f7cb3a",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 11
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "7156558c-57f1-4372-9ba7-0640c3f7cb3a",
+     "completed": true,
+     "turn": 15,
+     "conversation": 3,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "b1dcc191-d046-50de-984a-ee5c17157628",
+     "completed": true,
+     "turn": 17,
+     "conversation": 3,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "b42bdfcc-3db7-5697-8b3e-69e50962ca86",
+     "completed": true,
+     "turn": 22,
+     "conversation": 4,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "7e613c02-b0e9-4eb3-8bc0-93c37c30bf44",
+     "completed": true,
+     "turn": 25,
+     "conversation": 4,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "01acfcc8-7204-5c22-8774-13f6383f4fd4",
+     "completed": true,
+     "turn": 27,
+     "conversation": 4,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 5,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 19,
+   "conversation": 3,
+   "stoppedAtGoalId": "b42bdfcc-3db7-5697-8b3e-69e50962ca86",
+   "masteredBlockGoals": 2,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 4,
+   "turn": 20,
+   "newLearningSession": true,
+   "resumedAtGoalId": "b42bdfcc-3db7-5697-8b3e-69e50962ca86",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "47a31060-4002-5c30-9fa5-9f5a45d97598",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:96dd1b42aee5d2d038ef5b0dcb1683f27b033bc30dc168d5b30238be7b4102ba",
+    "rubricRevision": "sha256:6835d71f0e1fc3ca3b563757a135ae25b4d3a8b57d53d65cfe9c53daf6d9568b",
+    "fingerprint": "sha256:90143fbfd585b4c0c48784e07f457edc4f24d6648d091b8ec88a47b56d7f6996",
+    "passedAt": "2026-12-25T05:08:47.054750Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 28,
+   "taskCoverage": 1,
+   "handedInTurn": 29,
+   "evaluatedInTurn": 29,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 29,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 29,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:96dd1b42aee5d2d038ef5b0dcb1683f27b033bc30dc168d5b30238be7b4102ba",
+    "rubricRevision": "sha256:6835d71f0e1fc3ca3b563757a135ae25b4d3a8b57d53d65cfe9c53daf6d9568b",
+    "fingerprint": "sha256:90143fbfd585b4c0c48784e07f457edc4f24d6648d091b8ec88a47b56d7f6996",
+    "passedAt": "2026-12-25T05:08:47.054750Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "269675a9-13cd-4a3a-ab75-63794f5c9710",
+   "toTitle": "Produktsummen und orientierte Flächen im Sachkontext deuten",
+   "to": {
+    "block": "net-change-in-water-volume-from-an-inflow-and-outflow-graph",
+    "unitId": "0ced35c1-16b1-5b88-a15d-f3d4beca8c44"
+   },
+   "turn": 30,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 11,
+   "goalId": "7156558c-57f1-4372-9ba7-0640c3f7cb3a",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 16,
+   "goalId": "b1dcc191-d046-50de-984a-ee5c17157628",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 18,
+   "goalId": "b42bdfcc-3db7-5697-8b3e-69e50962ca86",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 23,
+   "goalId": "7e613c02-b0e9-4eb3-8bc0-93c37c30bf44",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 26,
+   "goalId": "01acfcc8-7204-5c22-8774-13f6383f4fd4",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 28,
+   "goalId": "47a31060-4002-5c30-9fa5-9f5a45d97598",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 30,
+   "goalId": "269675a9-13cd-4a3a-ab75-63794f5c9710",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 3,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T05:04:27.459Z",
+   "endedAt": "2026-12-25T05:05:56.860Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 4,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T05:05:57.400Z",
+   "endedAt": "2026-12-25T05:09:04.251Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "7156558c-57f1-4372-9ba7-0640c3f7cb3a": "Ableitungsbegriff aus mittleren und momentanen Änderungsraten entwickeln",
+  "b1dcc191-d046-50de-984a-ee5c17157628": "Ableitung als Steigung im Punkt deuten",
+  "b42bdfcc-3db7-5697-8b3e-69e50962ca86": "Grenzwerte des Differenzenquotienten bestimmen",
+  "7e613c02-b0e9-4eb3-8bc0-93c37c30bf44": "Lokale Differenzierbarkeit am Graphen beurteilen",
+  "01acfcc8-7204-5c22-8774-13f6383f4fd4": "Von der Ableitung an einer Stelle zur Ableitungsfunktion übergehen",
+  "47a31060-4002-5c30-9fa5-9f5a45d97598": "Der Schriftzug im Trickfilm",
+  "269675a9-13cd-4a3a-ab75-63794f5c9710": "Produktsummen und orientierte Flächen im Sachkontext deuten",
+  "502ecaa7-cca6-5c51-a1cc-da09a7b2382c": "Definitionsmenge einer Funktion bestimmen"
+ },
+ "cost": {
+  "coachUsd": 1.6189,
+  "learnerUsd": 0.5006,
+  "totalUsd": 2.1195
+ },
+ "startedAt": "2026-12-25T05:04:27.459Z",
+ "finishedAt": "2026-12-25T05:09:04.251Z",
+ "transcript": [
+  {
+   "index": 11,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Ableitungsbegriff aus mittleren und momentanen Änderungsraten entwickeln**\n\nBisher hast du die momentane Änderungsrate aus Messwerten **geschätzt**. Wenn eine Funktionsgleichung bekannt ist, kannst du sie **exakt bestimmen**: Statt einzelne nahe Zeitpunkte einzusetzen, nimmst du einen allgemeinen Zeitabstand $h$ und untersuchst, was mit der mittleren Rate passiert, wenn $h$ immer kleiner wird.\n\n**Wie schnell steigt der Ballon jetzt?**\n\nDie Höhe eines Ballons in Metern ist für die ersten vier Sekunden durch $H(t)=3+8t-t^2$ gegeben, $t$ zählt in Sekunden.\n\n1. Wie schnell steigt der Ballon **im Mittel** zwischen 3 s und 4 s?\n2. Wie schnell steigt er **nach genau 3 Sekunden**? Gewinne diesen Wert aus den mittleren Raten zwischen $3$ und $3+h$ und begründe ihn für beliebig kleine positive und negative $h$.\n3. Ergänze deine Begründung durch eine vollständige Gleichung mit $\\lim$.\n4. Skizziere den Graphen oder beschreibe an ihm, warum sich die beiden Ergebnisse unterscheiden.\n\nVersuch es gern direkt, auch mit Zwischenschritten. Wenn du den Weg mit $h$ lieber erst an einem anderen Beispiel sehen möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "7156558c-57f1-4372-9ba7-0640c3f7cb3a",
+      "expectedStateVersion": 19,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 20
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 20,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7156558c-57f1-4372-9ba7-0640c3f7cb3a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "b1dcc191-d046-50de-984a-ee5c17157628"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "7156558c-57f1-4372-9ba7-0640c3f7cb3a",
+      "expectedStateVersion": 20,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7156558c-57f1-4372-9ba7-0640c3f7cb3a",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.1,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 12,
+   "conversation": 3,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Ableitungsbegriff aus mittleren und momentanen Änderungsraten entwickeln\n\nDie Leitfrage für heute: **Wie steil ist eine Kurve an genau einer Stelle?**\n\nStell dir einen Torbogen vor. Seine Höhe in Metern ist $H(x)=12-x^2$, wobei $x$ der waagerechte Abstand von der Mitte in Metern ist. Uns interessiert, wie steil der Bogen bei $x=1$ ist.\n\nFür die Steigung einer Geraden brauchst du zwei Punkte, hier hast du aber nur eine Stelle.\n\n**Was ist deine erste Idee: Wie könntest du der Steilheit bei $x=1$ trotzdem auf die Spur kommen?** Eine Vermutung oder ein halber Gedanke reicht völlig. Du kannst auch schon etwas ausrechnen.\n\nWenn dir das Thema noch neu ist, sag einfach „erklär mal“, dann gehen wir es zusammen an diesem Beispiel durch."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 20,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7156558c-57f1-4372-9ba7-0640c3f7cb3a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "b1dcc191-d046-50de-984a-ee5c17157628"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "7156558c-57f1-4372-9ba7-0640c3f7cb3a",
+      "expectedStateVersion": 20,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7156558c-57f1-4372-9ba7-0640c3f7cb3a",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.3
+   }
+  },
+  {
+   "index": 13,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee: Ich nehme neben x = 1 noch eine zweite Stelle ganz in der Nähe, zum Beispiel x = 1,1, und berechne die Steigung der Geraden durch die beiden Punkte.\n\nH(1) = 12 − 1 = 11 und H(1,1) = 12 − 1,21 = 10,79, also (10,79 − 11) / 0,1 = −2,1. Ich vermute, wenn der zweite Punkt noch näher an 1 rückt, wird es ungefähr −2.",
+   "coach": [
+    "Das ist genau die richtige Idee, und deine Rechnung stimmt.\n\nDie Gerade durch deine beiden Punkte heißt **Sekante**. Ihre Steigung $-2{,}1$ ist die **mittlere Änderungsrate**: Zwischen $x=1$ und $x=1{,}1$ verliert der Bogen im Schnitt $2{,}1$ Meter Höhe pro waagerechtem Meter.\n\nDeine Vermutung $-2$ ist gut, aber ein einzelner Wert belegt sie noch nicht. Statt immer neue Zahlen einzusetzen, kannst du alle nahen Punkte auf einmal untersuchen:\n\n**Nimm als zweite Stelle $x=1+h$.** Bei dir war $h=0{,}1$.\n\n1. Stelle den Quotienten für die Sekantensteigung mit $h$ auf und vereinfache ihn so weit wie möglich.\n2. Was passiert mit dem Ergebnis, wenn $h$ immer näher an $0$ rückt, auch von links, also mit negativem $h$?\n3. Warum darfst du nicht einfach von Anfang an $h=0$ einsetzen?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7156558c-57f1-4372-9ba7-0640c3f7cb3a",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.2,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 14,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. H(1+h) = 12 − (1+h)² = 12 − (1 + 2h + h²) = 11 − 2h − h²\n\n Sekantensteigung: (H(1+h) − H(1)) / h = (11 − 2h − h² − 11) / h = (−2h − h²) / h = **−2 − h** (für h ≠ 0)\n\n Probe mit h = 0,1: −2 − 0,1 = −2,1. Das passt zu meiner Rechnung von vorhin.\n\n2. Wenn h gegen 0 geht, geht −2 − h gegen **−2**. Von rechts, z. B. h = 0,01, bekomme ich −2,01. Von links, z. B. h = −0,01, bekomme ich −1,99. Beide Seiten nähern sich also demselben Wert. Bei x = 1 hat der Bogen dann die Steigung −2, er geht dort also 2 m pro waagerechtem Meter nach unten.\n\n3. Bei h = 0 steht im ursprünglichen Quotienten 0/0, und durch 0 darf man nicht teilen. Anschaulich hätte ich dann nur einen Punkt, und durch einen Punkt ist keine Gerade festgelegt. Das Kürzen durch h geht auch nur, wenn h ≠ 0 ist. Deshalb schaue ich, welchem Wert sich der Quotient nähert, wenn h immer kleiner wird.",
+   "coach": [
+    "Alles richtig. Du hast sauber vereinfacht, beide Seiten geprüft und klar begründet, warum $h\\neq 0$ sein muss.\n\nDein „der Quotient nähert sich $-2$“ schreibt man kurz so:\n\n$$\\lim_{h\\to 0}\\frac{H(1+h)-H(1)}{h}=\\lim_{h\\to 0}(-2-h)=-2$$\n\nJetzt probier das Ganze ohne Zwischenschritte von mir an einer neuen Situation:\n\n**Wie schnell steigt der Ballon jetzt?**\n\nDie Höhe eines Ballons in Metern ist für die ersten vier Sekunden durch $H(t)=3+8t-t^2$ gegeben. Die Zeit $t$ zählt in Sekunden.\n\n- Wie schnell steigt der Ballon **im Mittel** zwischen 3 s und 4 s?\n- Wie schnell steigt er **nach genau 3 Sekunden**? Gewinne diesen Wert aus den mittleren Raten zwischen $3$ und $3+h$. Begründe ihn für beliebig kleine positive und negative Zeitabstände und ergänze eine vollständige Gleichung mit $\\lim$.\n- Skizziere den Graphen oder beschreibe an ihm, weshalb sich die beiden Ergebnisse unterscheiden.\n\nGib bei deinen Ergebnissen die Einheit an. Ein Foto deiner Rechnung oder Skizze geht auch."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7156558c-57f1-4372-9ba7-0640c3f7cb3a",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.4,
+    "learner": 4.8
+   }
+  },
+  {
+   "index": 15,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Mittlere Rate zwischen 3 s und 4 s**\n\nH(3) = 3 + 24 − 9 = 18 und H(4) = 3 + 32 − 16 = 19\n\n(19 − 18) / (4 − 3) = **1 m/s**\n\n**Momentane Rate bei t = 3 s**\n\nH(3+h) = 3 + 8(3+h) − (3+h)² = 3 + 24 + 8h − 9 − 6h − h² = 18 + 2h − h²\n\n(H(3+h) − H(3)) / h = (2h − h²) / h = **2 − h** (für h ≠ 0)\n\nFür positive h ist der Wert etwas kleiner als 2 (h = 0,01 gibt 1,99), für negative h etwas größer (h = −0,01 gibt 2,01). Der Abstand zu 2 ist genau |h| und wird also beliebig klein, egal von welcher Seite ich komme.\n\nlim (h→0) (H(3+h) − H(3)) / h = lim (h→0) (2 − h) = **2 m/s**\n\nNach genau 3 Sekunden steigt der Ballon also mit 2 m/s.\n\nProbe: Bei h = 1 gibt 2 − h = 1, das passt zur mittleren Rate von oben.\n\n**Graph**\n\nDer Graph ist eine nach unten geöffnete Parabel durch (0 | 3), (3 | 18) und (4 | 19). Ihr Scheitel liegt bei t = 4, denn H(t) = 19 − (t − 4)².\n\nDie Sekante durch (3 | 18) und (4 | 19) hat die Steigung 1. Die Tangente bei t = 3 ist mit der Steigung 2 steiler. Das liegt daran, dass die Kurve zwischen 3 s und 4 s immer flacher wird: Am Anfang steigt der Ballon noch mit 2 m/s, bei 4 s gar nicht mehr. Im Mittel ergibt das 1 m/s.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Sehr stark gelöst, alles stimmt. **Dieses Lernziel ist nach meiner Einschätzung erreicht und gespeichert.** ✅\n\n- **Mittlere und momentane Rate:** Du hast $1\\,\\text{m/s}$ über die ganze Sekunde von $2\\,\\text{m/s}$ bei genau $3\\,\\text{s}$ klar getrennt.\n- **Grenzwert:** Mit „der Abstand zu 2 ist genau $|h|$“ hast du beide Seiten auf einmal begründet. Das ist überzeugender als nur Zahlen auszuprobieren.\n- **Graph:** Du hast Sekante und Tangente richtig verglichen und erklärt, warum die Sekante flacher ist: Die Kurve flacht zwischen 3 s und 4 s ab.\n- **Probe:** Dass $h=1$ wieder die mittlere Rate ergibt, war eine gute eigene Kontrolle.\n\nAls Nächstes passt **„Ableitung als Steigung im Punkt deuten“**: Was sagt ein Ableitungswert über eine Kurve und über eine Sachsituation aus?\n\n**Wollen wir damit weitermachen, oder hast du noch Fragen zum bisherigen Thema?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "7156558c-57f1-4372-9ba7-0640c3f7cb3a",
+      "expectedStateVersion": 20,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "7156558c-57f1-4372-9ba7-0640c3f7cb3a",
+      "savedMastery": 1,
+      "stateVersion": 21,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "b1dcc191-d046-50de-984a-ee5c17157628"
+       ],
+       "offered": 20
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.7,
+    "learner": 6.6
+   }
+  },
+  {
+   "index": 16,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Ableitung als Steigung im Punkt deuten\n\nGerade hast du Ableitungswerte berechnet. Jetzt geht es darum, was so ein Wert **bedeutet**, auch wenn gar kein Funktionsterm gegeben ist.\n\n**Warum zeigt die Waage weniger an?**\n\nJohanna füllt Vogelfutter in Beutel. Eine Waage misst, wie viel Futter noch im Vorratsbehälter ist. Im Graphen steht waagerecht die Zeit $t$ in Minuten, senkrecht die Masse $m$ in Gramm.\n\nNach 3 Minuten sind noch 780 g im Behälter. Die Tangente an dieser Stelle geht durch die Punkte $(1\\mid 900)$ und $(5\\mid 660)$.\n\n1. Was bedeuten $m(3)$ und $m'(3)$?\n2. Weißt du damit, wie viel Futter nach 5 Minuten tatsächlich übrig ist? Begründe.\n\nVersuch es einfach mit deinen eigenen Worten. Wenn du lieber erst eine Erklärung möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "b1dcc191-d046-50de-984a-ee5c17157628",
+      "expectedStateVersion": 21,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 22
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 22,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b1dcc191-d046-50de-984a-ee5c17157628",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "b42bdfcc-3db7-5697-8b3e-69e50962ca86"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "b1dcc191-d046-50de-984a-ee5c17157628",
+      "expectedStateVersion": 22,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b1dcc191-d046-50de-984a-ee5c17157628",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.4,
+    "learner": 6.4
+   }
+  },
+  {
+   "index": 17,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Bedeutung**\n\n- m(3) = 780: Nach 3 Minuten sind noch **780 g** Futter im Behälter.\n- m'(3) ist die Steigung der Tangente bei t = 3:\n\n  m'(3) = (660 − 900) / (5 − 1) = −240 / 4 = **−60 g/min**\n\n  Genau zum Zeitpunkt 3 Minuten nimmt die Masse im Behälter also mit 60 g pro Minute ab. Das Minus bedeutet, dass es weniger wird, weil Johanna Futter abfüllt.\n\nProbe: Von (1 | 900) aus 2 Minuten mit je −60 g ergibt 900 − 120 = 780. Der Punkt (3 | 780) liegt also wirklich auf der Tangente.\n\n**2. Masse nach 5 Minuten**\n\nNein, das weiß ich damit nicht. Der Punkt (5 | 660) liegt auf der **Tangente**, aber nicht unbedingt auf dem Graphen von m. Die 660 g wären nur richtig, wenn Johanna von Minute 3 bis 5 ständig genau 60 g pro Minute abfüllen würde. Macht sie z. B. eine Pause, ist mehr übrig, und arbeitet sie schneller, ist weniger übrig. 660 g ist also höchstens eine Schätzung, die umso unsicherer wird, je weiter man sich von t = 3 entfernt.",
+   "coach": [
+    "Alles richtig. **Auch dieses Lernziel ist nach meiner Einschätzung erreicht und gespeichert.** ✅\n\n- **Werte unterschieden:** $m(3)=780\\,\\text{g}$ ist der Vorrat, $m'(3)=-60\\,\\tfrac{\\text{g}}{\\text{min}}$ die momentane Änderungsrate, also die Steigung der Tangente. Einheit und Vorzeichen hast du richtig gedeutet.\n- **Grenze der Tangente:** Du hast klar begründet, dass $(5\\mid 660)$ auf der Tangente liegt und nicht unbedingt auf dem Graphen von $m$. Deine Beispiele mit Pause und schnellerem Abfüllen zeigen das sehr anschaulich.\n\nAls Nächstes schlage ich **„Grenzwerte des Differenzenquotienten bestimmen“** vor. Dabei näherst du dich dem Grenzwert mit der $h$-Methode auch tabellarisch oder numerisch und begründest den Übergang von der Sekante zur Tangente.\n\n**Wollen wir damit weitermachen, oder hast du noch Fragen?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "b1dcc191-d046-50de-984a-ee5c17157628",
+      "expectedStateVersion": 22,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "b1dcc191-d046-50de-984a-ee5c17157628",
+      "savedMastery": 1,
+      "stateVersion": 23,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "b42bdfcc-3db7-5697-8b3e-69e50962ca86"
+       ],
+       "offered": 20
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.9,
+    "learner": 4.4
+   }
+  },
+  {
+   "index": 18,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Grenzwerte des Differenzenquotienten bestimmen\n\nDie $h$-Methode kennst du schon gut. Neu ist jetzt, dich dem Grenzwert auch **numerisch** zu nähern und die $\\lim$-Schreibweise genau zu lesen.\n\n**Was passiert, wenn der zweite Messpunkt näher rückt?**\n\nEin Wagen fährt auf einer geraden Schiene. Sein Ort in Metern ist für die ersten zwei Sekunden durch $s(t)=1+3t^2$ gegeben. Die Zeit $t$ zählt in Sekunden. Ein Messpunkt bleibt bei $t=1$, der zweite liegt bei $t=1+h$.\n\n1. Bestimme für $h=-0{,}1;\\ -0{,}01;\\ 0{,}01;\\ 0{,}1$ die jeweilige Sekantensteigung. Was legt der Vergleich für die Geschwindigkeit nach genau einer Sekunde nahe? Wie passt das zur Tangente im festen Punkt?\n2. Schreibe deine Vermutung als vollständige Gleichung mit $\\lim$. Lies sie in eigenen Worten vor: Was nähert sich welchem Wert? Erkläre, weshalb du im ursprünglichen Quotienten nicht einfach $h=0$ einsetzen kannst.\n3. Vier Messwerte reichen nur für eine Vermutung. Begründe aus dem Ortsmodell, warum die Steigung von beiden Seiten gegen denselben Wert geht. Für welche $h$ darfst du kürzen, und warum?\n4. In einem anderen Versuch steht $\\lim_{u\\to4}p(u)=9$. Was bedeutet das? Muss der Graph von $p$ den Punkt $(4\\mid 9)$ enthalten? Begründe.\n\nDu kannst alles auf einmal oder schrittweise schicken. Wenn etwas unklar ist, frag einfach."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "b42bdfcc-3db7-5697-8b3e-69e50962ca86",
+      "expectedStateVersion": 23,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 24
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 24,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b42bdfcc-3db7-5697-8b3e-69e50962ca86",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "7e613c02-b0e9-4eb3-8bc0-93c37c30bf44"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "b42bdfcc-3db7-5697-8b3e-69e50962ca86",
+      "expectedStateVersion": 24,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b42bdfcc-3db7-5697-8b3e-69e50962ca86",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 19,
+   "conversation": 3,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Schluss. Wenn du weitermachen möchtest, wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“.\n\nSchöne Weihnachtstage! 🎄"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b42bdfcc-3db7-5697-8b3e-69e50962ca86",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.9
+   }
+  },
+  {
+   "index": 20,
+   "conversation": 4,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Grenzwerte des Differenzenquotienten bestimmen\n\nEs geht um die Frage, wie schnell etwas **in genau einem Augenblick** ist. Mit zwei Messpunkten bekommst du nur eine mittlere Änderungsrate (die Sekantensteigung). Was passiert aber, wenn der zweite Punkt immer näher an den ersten rückt?\n\n**Deine Aufgabe, erster Schritt**\n\nEin Wagen fährt auf einer geraden Schiene. Sein Ort in Metern ist für die ersten zwei Sekunden durch $s(t)=1+3t^2$ gegeben, die Zeit $t$ zählt in Sekunden. Ein Messpunkt bleibt bei $t=1$, der zweite liegt bei $t=1+h$.\n\n1. Bestimme für $h=-0{,}1$, $-0{,}01$, $0{,}01$ und $0{,}1$ jeweils die Sekantensteigung, mit Einheit.\n2. Was legt der Vergleich für die Geschwindigkeit nach genau einer Sekunde nahe?\n\nRechne ruhig erst einmal nur einen der vier Werte, wenn du dir beim Ansatz unsicher bist. Ich kann dir die Idee auch vorher an einem anderen Beispiel erklären. Und falls du an diesem Lernziel schon gearbeitet hast: Was hast du dabei bereits selbst gelöst?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 24,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b42bdfcc-3db7-5697-8b3e-69e50962ca86",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "7e613c02-b0e9-4eb3-8bc0-93c37c30bf44"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "b42bdfcc-3db7-5697-8b3e-69e50962ca86",
+      "expectedStateVersion": 24,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b42bdfcc-3db7-5697-8b3e-69e50962ca86",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.5
+   }
+  },
+  {
+   "index": 21,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich rechne zuerst den Ort am festen Punkt: $s(1)=1+3\\cdot 1^2=4$ m.\n\n**1. Sekantensteigungen** $\\dfrac{s(1+h)-s(1)}{h}$\n\n| $h$ | $1+h$ | $s(1+h)$ in m | Rechnung | Steigung |\n|---|---|---|---|---|\n| $-0{,}1$ | $0{,}9$ | $3{,}43$ | $(3{,}43-4)/(-0{,}1)$ | $5{,}7$ m/s |\n| $-0{,}01$ | $0{,}99$ | $3{,}9403$ | $(3{,}9403-4)/(-0{,}01)$ | $5{,}97$ m/s |\n| $0{,}01$ | $1{,}01$ | $4{,}0603$ | $(4{,}0603-4)/0{,}01$ | $6{,}03$ m/s |\n| $0{,}1$ | $1{,}1$ | $4{,}63$ | $(4{,}63-4)/0{,}1$ | $6{,}3$ m/s |\n\n**2. Vergleich**\nJe näher $h$ an 0 rückt, desto näher kommen die Werte an 6, von links (kleiner als 6) und von rechts (größer als 6). Ich vermute deshalb, dass der Wagen nach genau einer Sekunde $6$ m/s schnell ist.\n\nZur Kontrolle habe ich es allgemein ausgerechnet:\n$$\\frac{1+3(1+h)^2-4}{h}=\\frac{6h+3h^2}{h}=6+3h \\quad (h\\neq 0)$$\nDas passt zu allen vier Werten, z. B. $6+3\\cdot(-0{,}1)=5{,}7$.\n\nEine Frage habe ich: $h=0$ darf ich ja nicht einsetzen, weil man sonst durch 0 teilt. Darf ich bei $6+3h$ dann trotzdem einfach sagen, dass 6 herauskommt?",
+   "coach": [
+    "Deine Tabelle stimmt vollständig, mit Einheiten und dem Vergleich von beiden Seiten. Auch die allgemeine Rechnung zu $6+3h$ mit dem Zusatz $h\\neq0$ ist richtig. Damit hast du mehr als vier Beispielwerte: einen Term für jeden kleinen Schritt.\n\n**Zu deiner Frage:** Ja, du darfst sagen, dass der *Grenzwert* 6 ist. Du behauptest damit aber nicht, dass der Quotient bei $h=0$ den Wert 6 hat.\n\n- Der ursprüngliche Bruch ist bei $h=0$ nicht definiert und bleibt das auch.\n- Für alle $h\\neq0$ ist er genau gleich $6+3h$.\n- Der Grenzwert fragt nur, wohin die Werte *in der Nähe* von 0 streben. Der Abstand zu 6 ist $|3h|$, und der wird beliebig klein, wenn $h$ nah genug an 0 liegt.\n\nDass du bei $6+3h$ gedanklich $h=0$ einsetzen kannst, liegt daran, dass dieser einfache Term dort keinen Sprung und keine Lücke hat.\n\n**Jetzt du**\n\n1. Schreibe dein Ergebnis für den Wagen als vollständige Gleichung mit $\\lim$, mit dem ursprünglichen Quotienten. Lies sie in eigenen Worten: Was nähert sich welchem Wert?\n2. Was passiert dabei im Weg-Zeit-Diagramm mit den Sekanten, und was bedeutet die 6 dort?\n3. In einem anderen Versuch steht $\\lim_{u\\to4}p(u)=9$. Was bedeutet das? Muss der Graph von $p$ den Punkt $(4\\mid 9)$ enthalten? Begründe."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b42bdfcc-3db7-5697-8b3e-69e50962ca86",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.7,
+    "learner": 5.5
+   }
+  },
+  {
+   "index": 22,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Grenzwert als Gleichung**\n\n$$\\lim_{h\\to 0}\\frac{s(1+h)-s(1)}{h}=\\lim_{h\\to 0}\\frac{1+3(1+h)^2-4}{h}=\\lim_{h\\to 0}(6+3h)=6\\ \\text{m/s}$$\n\nIn Worten: Wenn sich die Schrittweite $h$ der 0 nähert (von beiden Seiten, ohne 0 zu sein), dann nähert sich die mittlere Geschwindigkeit zwischen $t=1$ und $t=1+h$ dem Wert $6$ m/s. Das ist die Momentangeschwindigkeit bei $t=1$.\n\n**2. Im Weg-Zeit-Diagramm**\n\nJede Sekante geht durch den festen Punkt $P(1\\mid 4)$ und einen zweiten Punkt $Q(1+h\\mid s(1+h))$. Wird $h$ kleiner, wandert $Q$ auf dem Graphen zu $P$, und die Sekante dreht sich um $P$. Sie nähert sich dabei der Tangente in $P$ an. Die 6 ist die Steigung dieser Tangente.\n\nKontrolle: Die Tangente wäre $y=4+6(t-1)=6t-2$. Dann ist $s(t)-y=3t^2-6t+3=3(t-1)^2$. Der Graph berührt die Gerade also nur bei $t=1$.\n\n**3. $\\lim_{u\\to4}p(u)=9$**\n\nDas heißt: Die Werte $p(u)$ kommen beliebig nah an 9, wenn $u$ nah genug an 4 liegt (von beiden Seiten, $u\\neq4$).\n\nDer Punkt $(4\\mid 9)$ muss **nicht** zum Graphen gehören, weil der Grenzwert nichts darüber sagt, was bei $u=4$ selbst passiert. Ein Beispiel:\n$$p(u)=\\frac{(u-4)(u+5)}{u-4}$$\nFür $u\\neq4$ ist $p(u)=u+5$, das geht gegen 9. Bei $u=4$ ist $p$ aber nicht definiert, der Graph hat dort ein Loch. Es könnte auch $p(4)=2$ festgelegt sein, und der Grenzwert wäre trotzdem 9.",
+   "coach": [
+    "Das ist alles richtig. Meiner Einschätzung nach beherrschst du das Lernziel **„Grenzwerte des Differenzenquotienten bestimmen“**, und so ist es jetzt auch gespeichert.\n\n- **Rechnen:** Du hast die Sekantensteigungen von beiden Seiten bestimmt und mit $6+3h$ für $h\\neq0$ allgemein abgesichert.\n- **Schreiben und Deuten:** Deine $\\lim$-Gleichung ist vollständig, und du hast den Übergang von der Sekante zur Tangente klar erklärt.\n- **Verstehen:** Mit dem Loch und dem abweichenden Wert $p(4)=2$ hast du gezeigt, dass Grenzwert und Funktionswert zwei verschiedene Dinge sind.\n\nEin kleiner Hinweis zu deiner Tangentenkontrolle: Sie passt hier gut. Allgemein kann eine Tangente den Graphen aber an anderen Stellen noch treffen oder ihn sogar im Berührpunkt durchqueren. Entscheidend ist, dass ihre Steigung der Grenzwert der Sekantensteigungen ist.\n\nAls Nächstes schlage ich **„Lokale Differenzierbarkeit am Graphen beurteilen“** vor. Dort geht es darum, an welchen Stellen es diesen Grenzwert nicht gibt, zum Beispiel an einem Knick.\n\nWollen wir damit weitermachen, oder hast du noch Fragen zum bisherigen Thema?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "b42bdfcc-3db7-5697-8b3e-69e50962ca86",
+      "expectedStateVersion": 24,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "b42bdfcc-3db7-5697-8b3e-69e50962ca86",
+      "savedMastery": 1,
+      "stateVersion": 25,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "7e613c02-b0e9-4eb3-8bc0-93c37c30bf44"
+       ],
+       "offered": 20
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.1,
+    "learner": 7.2
+   }
+  },
+  {
+   "index": 23,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Lokale Differenzierbarkeit am Graphen beurteilen\n\nDu weißt jetzt, was die Tangentensteigung ist: der Grenzwert der Sekantensteigungen. Nun geht es darum, ob es diesen Grenzwert an einer Stelle überhaupt gibt. Eine Funktion heißt an einer inneren Stelle **differenzierbar**, wenn sich die Sekantensteigungen von beiden Seiten **demselben endlichen Wert** nähern.\n\n**Steht die Kabine am tiefsten Punkt still?**\n\nEine Aufzugskabine fährt nur senkrecht. Ein Modell beschreibt ihre Höhe über dem Boden in Metern, die Zeit in Sekunden steht auf der waagerechten Achse. Der Graph entsteht, indem man die Punkte $(0\\mid8)$, $(2\\mid4)$ und $(4\\mid8)$ durch gerade Strecken verbindet.\n\nTimo sagt: „Die Kabine steht nach 2 Sekunden still, weil sie nach 4 Sekunden wieder so hoch ist wie am Anfang.“\n\n1. Prüfe Timos Behauptung am Modell. Ist die Funktion bei $t=2$ differenzierbar? Begründe mit den Steigungen.\n2. Wie könntest du den Graphen nahe dem tiefsten Punkt ändern, damit die Geschwindigkeit dort genau null ist? Skizziere oder beschreibe den Unterschied.\n\nEine Skizze kannst du als Foto schicken. Wenn du vorher eine Erklärung an einem anderen Beispiel möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "7e613c02-b0e9-4eb3-8bc0-93c37c30bf44",
+      "expectedStateVersion": 25,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 26
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 26,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7e613c02-b0e9-4eb3-8bc0-93c37c30bf44",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "01acfcc8-7204-5c22-8774-13f6383f4fd4"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "7e613c02-b0e9-4eb3-8bc0-93c37c30bf44",
+      "expectedStateVersion": 26,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7e613c02-b0e9-4eb3-8bc0-93c37c30bf44",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.9,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 24,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Timos Behauptung**\n\nDie beiden Strecken haben diese Steigungen:\n\n- links von $t=2$: $\\dfrac{4-8}{2-0}=-2$ m/s\n- rechts von $t=2$: $\\dfrac{8-4}{4-2}=+2$ m/s\n\nMit dem Differenzenquotienten bei $t=2$ (Höhe $H$):\n\n$$\\frac{H(2+k)-H(2)}{k}=\\begin{cases}-2 & \\text{für } k<0\\\\ +2 & \\text{für } k>0\\end{cases}$$\n\n(Ich nehme $k$ als Schrittweite, mit $-2\\le k\\le 2$ und $k\\neq0$.)\n\nVon links kommt $-2$ heraus, von rechts $+2$. Die Werte sind verschieden, also gibt es keinen Grenzwert. **$H$ ist bei $t=2$ nicht differenzierbar**, der Graph hat dort einen Knick.\n\nTimo hat also nicht recht. Im Modell ist die Geschwindigkeit bei $t=2$ nicht null, sondern gar nicht definiert: Sie springt von $-2$ m/s auf $+2$ m/s. Dass die Kabine bei $t=4$ wieder auf 8 m ist, sagt nur etwas über zwei Höhen aus und nichts über den Augenblick $t=2$.\n\n**2. Graph ändern**\n\nIch runde die Ecke ab, sodass der Graph unten eine waagerechte Tangente hat. Zum Beispiel mit der Parabel $H(t)=4+(t-2)^2$. Sie geht durch alle drei Punkte, und bei $t=2$ gilt:\n\n$$\\frac{H(2+k)-H(2)}{k}=\\frac{k^2}{k}=k\\to 0$$\n\nDer Unterschied: Beim Knick wechselt die Steigung plötzlich von $-2$ auf $+2$. Bei der Parabel wird sie allmählich flacher, ist bei $t=2$ null und wird dann positiv.\n\nWenn ich wirklich nur **nahe** dem tiefsten Punkt ändern will, lasse ich die Strecken bis $t=1$ und ab $t=3$ stehen und setze dazwischen $H(t)=5+(t-2)^2$ ein. Kontrolle: Bei $t=1$ und $t=3$ ist die Höhe 6 m wie bei den Strecken, und die Steigungen dort sind $-2$ und $+2$, also gibt es auch da keinen Knick. Der tiefste Punkt liegt dann allerdings bei 5 m statt bei 4 m.",
+   "coach": [
+    "Beide Teile sind richtig. Du hast den Knick mit den einseitigen Sekantensteigungen begründet und sauber zwischen „Geschwindigkeit null“ und „nicht definiert“ unterschieden.\n\nAuch deine Zusatzvariante stimmt: Höhen und Steigungen passen an den Nahtstellen $t=1$ und $t=3$ zusammen. Und du hast richtig bemerkt, dass der tiefste Punkt dann bei 5 m liegt.\n\nEin Knick ist aber nicht die einzige Art, wie Differenzierbarkeit scheitern kann. Deshalb ein neuer Graph:\n\n$$f(x)=\\begin{cases}\\sqrt[3]{x} & \\text{für } -3\\le x<1\\\\[2pt] \\dfrac{x}{3}+2 & \\text{für } 1\\le x\\le 4\\end{cases}$$\n\n**So sieht er aus:** Die $x$-Achse reicht von $-3$ bis $4$, die $y$-Achse etwa von $-2$ bis $4$.\n- Das linke Stück steigt als Kurve durch $(-1\\mid-1)$ und $(0\\mid0)$ und läuft auf $(1\\mid1)$ zu. Dieser Punkt gehört nicht dazu.\n- Das rechte Stück ist eine Strecke von $(1\\mid\\tfrac73)$ bis $(4\\mid\\tfrac{10}{3})$.\n- Der einzige Achsenschnittpunkt ist der Ursprung.\n\n**Deine Aufgabe**\n\n1. Skizziere den Graphen, als Foto oder in Worten.\n2. An welchen inneren Stellen ist $f$ nicht differenzierbar? Begründe jede Stelle mit dem Verhalten der Sekantensteigungen.\n3. Jemand sagt: „Bei $x=1$ ist $f$ differenzierbar, denn links und rechts davon hat der Graph die Steigung $\\tfrac13$.“ Was meinst du dazu?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7e613c02-b0e9-4eb3-8bc0-93c37c30bf44",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.9,
+    "learner": 10
+   }
+  },
+  {
+   "index": 25,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Skizze (in Worten)**\n\n- **Linkes Stück:** Die Kurve $\\sqrt[3]{x}$ beginnt bei etwa $(-3\\mid-1{,}44)$, das gehört dazu (voller Punkt). Sie geht durch $(-1\\mid-1)$ und $(0\\mid0)$, ist im Ursprung senkrecht steil und wird danach wieder flacher. Bei $(1\\mid1)$ endet sie mit einem **offenen** Kreis.\n- **Rechtes Stück:** Eine Gerade von $(1\\mid\\tfrac73)$ (voller Punkt) bis $(4\\mid\\tfrac{10}{3})$ (voller Punkt).\n\nBei $x=1$ springt der Graph also um $\\tfrac43$ nach oben.\n\n**2. Nicht differenzierbare innere Stellen: $x=0$ und $x=1$**\n\n**Bei $x=0$** ($h\\neq0$):\n$$\\frac{f(h)-f(0)}{h}=\\frac{\\sqrt[3]{h}}{h}=\\frac{1}{(\\sqrt[3]{h})^2}$$\nKontrolle: Für $h=\\pm0{,}001$ ergibt das $100$, für $h=\\pm0{,}000001$ ergibt es $10000$.\nVon beiden Seiten werden die Sekantensteigungen beliebig groß. Es gibt keinen **endlichen** Grenzwert. Der Graph hat dort keinen Knick und keinen Sprung, aber eine senkrechte Tangente.\n\n**Bei $x=1$** ist $f(1)=\\tfrac13+2=\\tfrac73$.\n\n- Von rechts ($h>0$): $\\dfrac{\\frac{1+h}{3}+2-\\frac73}{h}=\\dfrac13$\n- Von links ($h<0$): $\\dfrac{\\sqrt[3]{1+h}-\\frac73}{h}$. Der Zähler geht gegen $1-\\tfrac73=-\\tfrac43$, der Nenner ist negativ und geht gegen 0. Der Bruch wächst also über alle Grenzen. Zum Beispiel ergibt $h=-0{,}1$ etwa $13{,}7$ und $h=-0{,}01$ etwa $134$.\n\nLinks gibt es keinen endlichen Grenzwert, also ist $f$ dort nicht differenzierbar.\n\nAn allen anderen inneren Stellen ist der Graph glatt und hat eine endliche Steigung (Kurve ohne $x=0$ bzw. Gerade).\n\n**3. Zur Behauptung**\n\nSie ist falsch. Es stimmt zwar, dass die Steigung der Kurve kurz vor 1 ungefähr $\\tfrac13$ ist und die der Geraden genau $\\tfrac13$. Das sind aber Steigungen **neben** der Stelle. Für die Differenzierbarkeit bei $x=1$ müssen die Sekanten durch den Punkt $(1\\mid\\tfrac73)$ gehen. Die Sekanten von links verbinden ihn mit Punkten, die etwa $\\tfrac43$ tiefer liegen, und werden deshalb immer steiler. Wegen des Sprungs ist $f$ bei 1 nicht einmal stetig und kann dort also nicht differenzierbar sein.",
+   "coach": [
+    "Alles stimmt, auch deine Zahlenwerte. Meiner Einschätzung nach beherrschst du das Lernziel **„Lokale Differenzierbarkeit am Graphen beurteilen“**, und so ist es jetzt gespeichert.\n\nDu hast alle drei typischen Fälle sicher begründet:\n\n| Stelle | Was am Graphen passiert | Sekantensteigungen |\n|---|---|---|\n| Knick (Aufzug, $t=2$) | Richtung wechselt schlagartig | zwei verschiedene Grenzwerte, $-2$ und $+2$ |\n| Senkrechte Tangente ($x=0$) | Graph ist senkrecht steil | wachsen auf beiden Seiten über alle Grenzen |\n| Sprung ($x=1$) | Graph reißt ab | wachsen auf der Sprungseite über alle Grenzen |\n\nBesonders gut war deine Antwort zur Behauptung in Teil 3: Gleiche Steigungen *neben* der Stelle reichen nicht, die Sekanten müssen durch den Punkt $(1\\mid\\tfrac73)$ selbst gehen.\n\nAls Nächstes schlage ich **„Von der Ableitung an einer Stelle zur Ableitungsfunktion übergehen“** vor. Dort berechnest du die Steigung nicht mehr nur an einer einzelnen Stelle, sondern fasst alle diese Steigungen zu einer neuen Funktion $f'$ zusammen.\n\nWollen wir damit weitermachen, oder hast du noch Fragen zur Differenzierbarkeit?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "7e613c02-b0e9-4eb3-8bc0-93c37c30bf44",
+      "expectedStateVersion": 26,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "7e613c02-b0e9-4eb3-8bc0-93c37c30bf44",
+      "savedMastery": 1,
+      "stateVersion": 27,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "01acfcc8-7204-5c22-8774-13f6383f4fd4"
+       ],
+       "offered": 20
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.6,
+    "learner": 10.3
+   }
+  },
+  {
+   "index": 26,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Von der Ableitung an einer Stelle zur Ableitungsfunktion übergehen\n\nBisher hast du die Steigung an einer bestimmten Stelle untersucht. Die **Ableitungsfunktion** $f'$ ordnet jeder Stelle, an der $f$ differenzierbar ist, die dortige Tangentensteigung zu. So entsteht neben dem Graphen von $f$ ein zweiter Graph, der zeigt, wie steil $f$ jeweils ist.\n\n**Ein zweiter Graph**\n\n**Station 1:** Eine Messstation zeichnet den Wasserstand $K$ in Zentimetern über der Zeit $t$ in Minuten auf. Am Graphen von $K$ misst du diese Tangentensteigungen:\n\n| Zeitpunkt | Tangentensteigung |\n|---|---|\n| nach 2 Minuten | $-3$ cm/min |\n| nach 5 Minuten | $0$ cm/min |\n| nach 8 Minuten | etwa $1{,}5$ cm/min |\n\n1. Gib die drei zugehörigen Punkte im Koordinatensystem von $K'$ an (oder zeichne sie). Beschrifte die Achsen mit Größen und Einheiten.\n2. Was bedeutet der Punkt bei Minute 5 im Sachzusammenhang?\n3. Wie bekommst du für einen beliebigen weiteren Zeitpunkt den zugehörigen Punkt, und wann ist das möglich?\n4. Kannst du aus den drei Punkten allein den ganzen Graphen von $K'$ eindeutig zeichnen? Begründe.\n\n**Station 2:** In den ersten sechs Minuten gilt für den Wasserstand in Zentimetern $M(t)=t^2-4t+7$.\n\n5. Gewinne aus den Wasserständen zu den Zeitpunkten $t$ und $t+h$ einen Term für $M'(t)$, der für jeden Zeitpunkt dazwischen gilt.\n6. Wann ändert sich der Wasserstand dort gerade nicht?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "01acfcc8-7204-5c22-8774-13f6383f4fd4",
+      "expectedStateVersion": 27,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 28
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 28,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "01acfcc8-7204-5c22-8774-13f6383f4fd4",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "269675a9-13cd-4a3a-ab75-63794f5c9710"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "01acfcc8-7204-5c22-8774-13f6383f4fd4",
+      "expectedStateVersion": 28,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "01acfcc8-7204-5c22-8774-13f6383f4fd4",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.5,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 27,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Station 1**\n\n**1. Punkte im Koordinatensystem von $K'$**\n\n- waagerechte Achse: Zeit $t$ in min\n- senkrechte Achse: momentane Änderungsrate des Wasserstands $K'(t)$ in cm/min\n\nDie Punkte sind $(2\\mid -3)$, $(5\\mid 0)$ und $(8\\mid 1{,}5)$. Der erste liegt unter der $t$-Achse, der zweite auf ihr und der dritte darüber.\n\n**2. Bedeutung von $(5\\mid 0)$**\n\nNach 5 Minuten ändert sich der Wasserstand in diesem Augenblick nicht, er steigt und fällt gerade nicht. Es heißt **nicht**, dass der Wasserstand 0 cm ist. Ob dort wirklich der tiefste Stand ist, weiß ich aus diesem einen Punkt nicht.\n\n**3. Weitere Punkte**\n\nIch lege am Graphen von $K$ beim Zeitpunkt $t$ die Tangente an und bestimme ihre Steigung. Das ergibt den Punkt $(t\\mid K'(t))$. Das geht nur, wenn $K$ dort differenzierbar ist, also die Sekantensteigungen von beiden Seiten gegen denselben endlichen Wert gehen. Bei einem Knick, Sprung oder einer senkrechten Tangente gibt es keinen Punkt. Durch Ablesen bekommt man außerdem nur Näherungswerte.\n\n**4. Ganzer Graph aus drei Punkten?**\n\nNein. Durch drei Punkte kann man beliebig viele verschiedene Kurven legen. Zwischen den Zeitpunkten könnte die Änderungsrate zum Beispiel schwanken. Eindeutig wäre der Graph erst, wenn ich die Steigung von $K$ an jeder Stelle kenne.\n\n**Station 2**\n\n**5. Term für $M'(t)$** (für $0<t<6$ und $h\\neq0$, mit $t+h$ im Intervall)\n\n$$\\frac{M(t+h)-M(t)}{h}=\\frac{(t+h)^2-4(t+h)+7-(t^2-4t+7)}{h}=\\frac{2th+h^2-4h}{h}=2t-4+h$$\n\n$$M'(t)=\\lim_{h\\to0}(2t-4+h)=2t-4 \\quad\\text{(in cm/min)}$$\n\nAn den Rändern $t=0$ und $t=6$ kann man sich nur von einer Seite nähern, deshalb gilt der Term hier für die Zeitpunkte dazwischen.\n\n**6. Wann ändert sich der Wasserstand nicht?**\n\n$2t-4=0$ ergibt $t=2$, also nach 2 Minuten. Der Wasserstand ist dann $M(2)=3$ cm.\n\nKontrolle: $M(t)=(t-2)^2+3$. Bei $t=2$ liegt der Scheitel, davor fällt der Wasserstand ($M'<0$) und danach steigt er ($M'>0$).\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Alle sechs Antworten sind richtig. Meiner Einschätzung nach beherrschst du das Lernziel **„Von der Ableitung an einer Stelle zur Ableitungsfunktion übergehen“**, und so ist es jetzt gespeichert.\n\n- **Graph:** Du hast die Steigungen als Punkte von $K'$ mit richtigen Achsen eingetragen und $K'(5)=0$ klar vom Wasserstand selbst unterschieden.\n- **Grenzen:** Du hast erkannt, wann es $K'(t)$ gibt und dass drei Punkte nicht den ganzen Graphen festlegen.\n- **Term:** $M'(t)=2t-4$ hast du sauber aus dem Differenzenquotienten gewonnen und mit der Scheitelform geprüft.\n\nAls Nächstes ist die **Prüfungsaufgabe „Der Schriftzug im Trickfilm“** vorgeschlagen. Darin bestimmst du aus dem Ort eines Schriftzugs seine Geschwindigkeit, beurteilst einen Übergang und bestimmst einen passenden Endpunkt.\n\nSie läuft wie eine kleine Klassenarbeit: Du bekommst alle Teile auf einmal, arbeitest ohne Hilfen und gibst einmal vollständig ab. Danach bewerte ich sie. Falls es nicht reicht, kannst du sie wiederholen.\n\nMöchtest du die Prüfung jetzt beginnen, oder hast du vorher noch Fragen zum bisherigen Stoff?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "01acfcc8-7204-5c22-8774-13f6383f4fd4",
+      "expectedStateVersion": 28,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "01acfcc8-7204-5c22-8774-13f6383f4fd4",
+      "savedMastery": 1,
+      "stateVersion": 29,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "47a31060-4002-5c30-9fa5-9f5a45d97598"
+       ],
+       "offered": 20
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 5,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.5,
+    "learner": 9
+   }
+  },
+  {
+   "index": 28,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Der Schriftzug im Trickfilm\n\nAb jetzt ist Prüfung: maximal **12 Punkte**. Bearbeite alle Teile selbstständig und gib sie **einmal vollständig** ab. Bis dahin gibt es keine Hinweise oder Zwischenkontrollen.\n\n---\n\n### A · Die Vorschau\n\nIm Trickfilm wandert ein Schriftzug auf und ab. Seine Höhe $y(t)$ über der unteren Bildkante zählt in Millimetern, die Zeit $t$ in Sekunden. Bis einschließlich Sekunde $3$ gilt $y(t)=6+2t^2$. Danach verläuft der Höhengraph geradlinig bis zum Punkt mit der Zeit $5$ und der Höhe $20$.\n\nDie Zeichnerin braucht die mittlere Geschwindigkeit von Sekunde $1$ bis Sekunde $2$ und die Geschwindigkeit genau bei Sekunde $1$, aufwärts positiv. Begründe den Augenblickswert für beliebig kleine Zeitabstände auf beiden Seiten. Zeige an je einem Zahlenwert, wie die Annäherung aussieht, und schreibe den Grenzübergang als Gleichung.\n\nBeschreibe für alle Zeiten zwischen Beginn und Ende den Geschwindigkeitsgraphen so genau, dass die Zeichnerin ihn anlegen kann. Begründe Verlauf und mögliche Lücken. Welche Höhe hat der Schriftzug am Übergang?\n\n### B · Die Änderung\n\nDie ersten drei Sekunden bleiben wie in der Vorschau. Auch danach soll der Höhengraph bis Sekunde $5$ gerade verlaufen. Bei welcher Endhöhe hat der Schriftzug auch am Übergang eine eindeutige momentane Geschwindigkeit? Begründe, ob es weitere passende Endhöhen gibt.\n\n### C · Eine Tonspur\n\nIn einem getrennten Protokoll steht $L'(4)=-5$. Dabei ist $L$ der Schallpegel in Dezibel, die Zeit zählt in Sekunden. Jemand liest daraus ab, bei Sekunde $4$ liege der Pegel fünf Dezibel unter dem Anfangspegel. Deute den Eintrag am Graphen und in Worten. Prüfe diese Lesart.\n\n---\n\nDu kannst schreiben oder Fotos deiner Lösung schicken."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "47a31060-4002-5c30-9fa5-9f5a45d97598",
+      "expectedStateVersion": 29,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 30
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 30,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "47a31060-4002-5c30-9fa5-9f5a45d97598",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "269675a9-13cd-4a3a-ab75-63794f5c9710"
+       ],
+       "offered": 19
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "47a31060-4002-5c30-9fa5-9f5a45d97598",
+    "masteredBlockGoals": 5,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.3,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 29,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "## A · Die Vorschau\n\n**Mittlere Geschwindigkeit von Sekunde 1 bis 2**\n\n$y(1)=8$ mm und $y(2)=14$ mm, also\n\n$$\\frac{y(2)-y(1)}{2-1}=\\frac{14-8}{1}=6\\ \\text{mm/s}$$\n\n**Geschwindigkeit bei Sekunde 1** (mit $h\\neq0$, $h$ klein)\n\n$$\\frac{y(1+h)-y(1)}{h}=\\frac{6+2(1+h)^2-8}{h}=\\frac{4h+2h^2}{h}=4+2h$$\n\n- Von rechts, $h=0{,}1$: $4{,}2$ mm/s\n- Von links, $h=-0{,}1$: $3{,}8$ mm/s\n\nDer Abstand zu 4 ist $|2h|$ und wird auf beiden Seiten beliebig klein:\n\n$$y'(1)=\\lim_{h\\to0}\\frac{y(1+h)-y(1)}{h}=\\lim_{h\\to0}(4+2h)=4\\ \\text{mm/s}$$\n\nDer Schriftzug bewegt sich dort mit 4 mm/s aufwärts.\n\n**Höhe am Übergang:** $y(3)=6+2\\cdot 9=24$ mm. Die Strecke danach beginnt dort und führt nach $(5\\mid20)$.\n\n**Geschwindigkeitsgraph für $0<t<5$**\n\n*Für $0<t<3$:*\n$$\\frac{y(t+h)-y(t)}{h}=\\frac{4th+2h^2}{h}=4t+2h\\ \\to\\ 4t$$\n\n*Für $3<t<5$:* Der Höhengraph ist eine Gerade, jede Sekante hat ihre Steigung:\n$$y'(t)=\\frac{20-24}{5-3}=-2\\ \\text{mm/s}$$\n\n*Bei $t=3$:*\n- von links ($h<0$): $\\dfrac{6+2(3+h)^2-24}{h}=12+2h\\to 12$\n- von rechts ($h>0$): $\\dfrac{(24-2h)-24}{h}=-2$\n\nDie Werte sind verschieden. $y$ ist bei 3 nicht differenzierbar (Knick), es gibt dort keine momentane Geschwindigkeit.\n\n**So legt man den Graphen an** (waagerecht $t$ in s, senkrecht $y'(t)$ in mm/s):\n- Gerade Strecke von $(0\\mid0)$ bis $(3\\mid12)$, beide Enden als **offene** Kreise\n- Waagerechte Strecke auf Höhe $-2$ von $(3\\mid-2)$ bis $(5\\mid-2)$, beide Enden **offen**\n- Bei $t=3$ gibt es keinen Punkt. Die beiden Stücke werden **nicht** verbunden.\n\nDie Enden bei 0 und 5 sind offen, weil nur die Zeiten dazwischen gefragt sind und man sich dort nur von einer Seite nähern kann. Bis Sekunde 3 geht es immer schneller aufwärts, danach gleichmäßig abwärts.\n\n## B · Die Änderung\n\nDie Endhöhe sei $E$. Die Strecke geht von $(3\\mid24)$ nach $(5\\mid E)$, ihre Steigung ist $\\dfrac{E-24}{2}$. Die linksseitige Steigung bleibt 12. Für eine eindeutige Geschwindigkeit bei $t=3$ müssen beide gleich sein:\n\n$$\\frac{E-24}{2}=12\\quad\\Rightarrow\\quad E=48\\ \\text{mm}$$\n\n**Weitere Endhöhen gibt es nicht:** Die Gleichung ist linear und hat genau eine Lösung. Für $E\\neq48$ sind die beiden Steigungen verschieden, und es bleibt ein Knick.\n\nKontrolle: Die Strecke ist dann $y=24+12(t-3)$. Bei $t=3$ sind Höhe (24 mm) und Steigung (12 mm/s) auf beiden Seiten gleich.\n\n## C · Eine Tonspur\n\n**Deutung am Graphen:** Die Tangente an den Graphen von $L$ im Punkt $(4\\mid L(4))$ hat die Steigung $-5$.\n\n**In Worten:** Genau bei Sekunde 4 nimmt der Schallpegel mit einer momentanen Rate von 5 Dezibel pro Sekunde ab.\n\n**Zur Lesart:** Sie ist falsch. $L'(4)$ ist eine Änderungsrate (dB/s) an einer Stelle und kein Unterschied zweier Pegel (dB). Über $L(0)$ und $L(4)$ sagt der Eintrag nichts.\n\nGegenbeispiel: $L(t)=-2t^2+11t+40$. Die Ableitung ist $L'(t)=-4t+11$, also $L'(4)=-5$. Aber $L(0)=40$ und $L(4)=52$. Der Pegel liegt bei Sekunde 4 also 12 dB **über** dem Anfangspegel, obwohl er gerade fällt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden: 12 von 12 Punkten.** Die Prüfung „Der Schriftzug im Trickfilm“ ist meiner Bewertung nach gemeistert und gespeichert.\n\n| Kriterium | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A1:** Geschwindigkeit bei Sekunde 1 | 3 / 3 | Quotient $4+2h$, Zahlenwerte $3{,}8$ und $4{,}2$, beidseitiger Grenzwert 4 mm/s, Mittelwert 6 mm/s |\n| **A2:** Geschwindigkeitsgraph | 3 / 3 | $4t$ und $-2$ in den richtigen Bereichen, Lücke bei $t=3$ aus den Steigungen 12 und $-2$ begründet, Achsen mit Einheiten |\n| **B:** Passende Endhöhe | 3 / 3 | gleiche einseitige Steigungen gefordert, $E=48$ mm, Eindeutigkeit begründet |\n| **C:** Tonspur | 3 / 3 | momentane Abnahme mit 5 dB/s gedeutet und die Lesart widerlegt |\n\n**Vergleich mit der Musterlösung:** Dein Weg entspricht ihr in allen Teilen. In B rechnet sie etwas anders: Bei der Steigung 12 muss die Höhe in zwei Sekunden um 24 mm wachsen, also $24+24=48$. Das ist gleichwertig zu deiner Gleichung.\n\nDein Gegenbeispiel in C geht über die Musterlösung hinaus. Es zeigt, dass der Pegel sogar **höher** als am Anfang liegen kann, obwohl er gerade fällt.\n\nAls Nächstes schlage ich **„Produktsummen und orientierte Flächen im Sachkontext deuten“** vor. Bisher hast du aus dem Bestand die Änderungsrate gewonnen. Dort beginnt die umgekehrte Richtung: aus Raten auf die Gesamtänderung schließen.\n\nWollen wir damit weitermachen, oder möchtest du noch etwas zur Prüfung besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "47a31060-4002-5c30-9fa5-9f5a45d97598",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "47a31060-4002-5c30-9fa5-9f5a45d97598",
+      "expectedStateVersion": 30,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "47a31060-4002-5c30-9fa5-9f5a45d97598",
+      "savedMastery": 1,
+      "stateVersion": 31,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "269675a9-13cd-4a3a-ab75-63794f5c9710"
+       ],
+       "offered": 20
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 5,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.3,
+    "learner": 16.8
+   }
+  },
+  {
+   "index": 30,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Produktsummen und orientierte Flächen im Sachkontext deuten\n\nJetzt geht es andersherum: Du kennst die **Änderungsrate** und willst wissen, was sich insgesamt verändert hat. Bei konstanter Rate ist ein Beitrag das Produkt **Dauer mal Rate**, im Diagramm eine Rechteckfläche. Das **Vorzeichen** zeigt, in welche Richtung der Beitrag wirkt. Eine Summe solcher Produkte heißt **Produktsumme**.\n\n**Wo endet das Band?**\n\nEine Markierung auf einem Förderband ist anfangs 4 Meter rechts vom Nullpunkt. Das Band fährt 3 Sekunden mit 2 Metern pro Sekunde nach rechts. Danach fährt es nach links. Schon zu Beginn der Rückfahrt bewegt es sich mit 4 Metern pro Sekunde, dann fällt das Tempo in 2 Sekunden geradlinig auf null. Die Zeit für den Richtungswechsel vernachlässigen wir.\n\n1. Beschreibe die beiden Teilflächen im Geschwindigkeits-Zeit-Diagramm (nach rechts positiv). Welches Produkt aus welchen Größen steckt jeweils dahinter, und was bedeuten Vorzeichen, Betrag und Einheit?\n2. Wo hält die Markierung?\n3. Wie weit ist sie insgesamt gefahren? Erkläre den Unterschied zu Frage 2 an den beiden Flächen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "269675a9-13cd-4a3a-ab75-63794f5c9710",
+      "expectedStateVersion": 31,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 32
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 32,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "269675a9-13cd-4a3a-ab75-63794f5c9710",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "502ecaa7-cca6-5c51-a1cc-da09a7b2382c"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "269675a9-13cd-4a3a-ab75-63794f5c9710",
+      "expectedStateVersion": 32,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "269675a9-13cd-4a3a-ab75-63794f5c9710",
+    "masteredBlockGoals": 5,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 9.9,
+    "learner": 1.4
+   }
+  }
+ ]
+}

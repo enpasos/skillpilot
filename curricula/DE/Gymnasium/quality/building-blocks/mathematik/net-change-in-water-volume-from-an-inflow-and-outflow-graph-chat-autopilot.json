@@ -1,0 +1,694 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "0ced35c1-16b1-5b88-a15d-f3d4beca8c44",
+ "label": "net-change-in-water-volume-from-an-inflow-and-outflow-graph",
+ "title": "Die Wasserbilanz aus einem Zu- und Abflussgraphen",
+ "taskId": "eba9f2b4-bd4e-5646-b4b5-f9b22d14b079",
+ "contentSha256": "sha256:e192f8715236d3789f785217b82e9a33c582fe1342d30eb63d8fc75de25c77fa",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "a075c9f309fadd099dd01de58a909753a86a5260",
+  "backendBuild": "a075c9f309fadd099dd01de58a909753a86a5260",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:557c69d1ef9bee0a4a0862eacacd4e06a99fa4e1971198dcbcdc33ef6400c24c"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:408d95fae903ba5900d90b177e741061f01f4400673c46b017c660b82d78ac24",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:62d010346880b413d2189fe993fc516b81c171cbc2d53c75dfaa0e31d936b667",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:27f8957756fd6a0b0a1993e65a905120451201a8657abc33dbac7c464539ea65",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "e1",
+  "focus": "E1 · Einführungsphase",
+  "blocks": 18,
+  "sequence": [
+   "average-and-instantaneous-rates-of-change",
+   "from-average-rate-of-change-to-the-derivative-function",
+   "net-change-in-water-volume-from-an-inflow-and-outflow-graph",
+   "domain-and-range-of-the-square-root-function",
+   "integer-powers-and-reciprocals",
+   "translating-stretching-and-reflecting-graphs-of-functions",
+   "the-degree-of-a-polynomial-and-the-shape-of-its-graph",
+   "proving-or-disproving-symmetry-in-a-polynomial-graph",
+   "checking-graphs-of-functions-using-graphing-software",
+   "finding-roots-and-their-multiplicities-by-factorising",
+   "modelling-circular-motion-with-sine-and-cosine",
+   "logarithms-and-doubling-times",
+   "predicting-where-a-projectile-launched-at-an-angle-will-land",
+   "working-with-sets-of-measurements-in-a-spreadsheet"
+  ],
+  "leftOpen": [],
+  "status": "interrupted",
+  "turns": 254,
+  "conversations": 30,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-e1/autopilot/walk-autopilot-transcript-254.json",
+   "finalSha256": "sha256:c8ef3e7cb7b4fb0a2c03152c5e61294f70f598031321076582f5d0ef55d16af8",
+   "sha256": "sha256:c71a947525b12db62d3ac053445da1a092ec41a6c646bbb0b35dfba462715149",
+   "bytes": 731052,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 150,
+  "restoredOpenings": [
+   "71cec9fb-3751-4d61-8b34-c5adbbf6e5f2"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 26,
+   "firstGoalId": "269675a9-13cd-4a3a-ab75-63794f5c9710",
+   "chosenBy": "backend",
+   "startedInTurn": 25
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "269675a9-13cd-4a3a-ab75-63794f5c9710",
+     "completed": true,
+     "turn": 31,
+     "conversation": 6,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 28,
+   "conversation": 5,
+   "stoppedAtGoalId": "269675a9-13cd-4a3a-ab75-63794f5c9710",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 6,
+   "turn": 29,
+   "newLearningSession": true,
+   "resumedAtGoalId": "269675a9-13cd-4a3a-ab75-63794f5c9710",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "eba9f2b4-bd4e-5646-b4b5-f9b22d14b079",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 16,
+    "maxPoints": 16,
+    "passingPoints": 13,
+    "taskRevision": "sha256:071d652f0b8828862016d6b2e54967964d630d29fc887fdb1c01927c590ff625",
+    "rubricRevision": "sha256:e7decbae53988de8bbd45cec3e784d6f70547100cbd49dcdfb816c494285a7df",
+    "fingerprint": "sha256:8b7b0ae7b1d4904cdcb60e79c6353f4cca05df5ccb8f3280ad5587b90bfa9323",
+    "passedAt": "2026-12-25T05:09:13.289277Z"
+   },
+   "earnedPoints": 16,
+   "maxPoints": 16,
+   "passingPoints": 13,
+   "presentedInTurn": 32,
+   "taskCoverage": 0.958,
+   "handedInTurn": 33,
+   "evaluatedInTurn": 33,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 33,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 16,
+   "savedInTurn": 33,
+   "receipt": {
+    "earnedPoints": 16,
+    "maxPoints": 16,
+    "passingPoints": 13,
+    "taskRevision": "sha256:071d652f0b8828862016d6b2e54967964d630d29fc887fdb1c01927c590ff625",
+    "rubricRevision": "sha256:e7decbae53988de8bbd45cec3e784d6f70547100cbd49dcdfb816c494285a7df",
+    "fingerprint": "sha256:8b7b0ae7b1d4904cdcb60e79c6353f4cca05df5ccb8f3280ad5587b90bfa9323",
+    "passedAt": "2026-12-25T05:09:13.289277Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "502ecaa7-cca6-5c51-a1cc-da09a7b2382c",
+   "toTitle": "Definitionsmenge einer Funktion bestimmen",
+   "to": {
+    "block": "domain-and-range-of-the-square-root-function",
+    "unitId": "8c461268-4e9c-5470-b1ac-7f9df606bd88"
+   },
+   "turn": 33,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 25,
+   "goalId": "269675a9-13cd-4a3a-ab75-63794f5c9710",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 31,
+   "goalId": "eba9f2b4-bd4e-5646-b4b5-f9b22d14b079",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 33,
+   "goalId": "502ecaa7-cca6-5c51-a1cc-da09a7b2382c",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 5,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T05:07:38.187Z",
+   "endedAt": "2026-12-25T05:08:11.507Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 6,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T05:08:12.039Z",
+   "endedAt": "2026-12-25T05:09:19.156Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "269675a9-13cd-4a3a-ab75-63794f5c9710": "Produktsummen und orientierte Flächen im Sachkontext deuten",
+  "eba9f2b4-bd4e-5646-b4b5-f9b22d14b079": "Wie viel Wasser war vor der Probe im Speicher?",
+  "502ecaa7-cca6-5c51-a1cc-da09a7b2382c": "Definitionsmenge einer Funktion bestimmen",
+  "47a31060-4002-5c30-9fa5-9f5a45d97598": "Der Schriftzug im Trickfilm"
+ },
+ "cost": {
+  "coachUsd": 0.5804,
+  "learnerUsd": 0.1413,
+  "totalUsd": 0.7217
+ },
+ "startedAt": "2026-12-25T05:07:38.187Z",
+ "finishedAt": "2026-12-25T05:09:19.156Z",
+ "transcript": [
+  {
+   "index": 25,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Die Vorschau**\n\nIch nehme an, dass der Film bei t = 0 beginnt und bei t = 5 endet.\n\n**Mittlere Geschwindigkeit von Sekunde 1 bis 2:**\ny(1) = 8, y(2) = 14, also (14 − 8) / (2 − 1) = **6 mm/s**\n\n**Geschwindigkeit bei Sekunde 1:**\n(y(1+h) − y(1)) / h = (6 + 2(1+h)² − 8) / h = (4h + 2h²) / h = 4 + 2h, für h ≠ 0 und kleines h\n\n- Von rechts, h = 0,1: 4,2\n- Von links, h = −0,1: 3,8\n\nDer Abstand zu 4 ist 2 · |h|. Er wird auf beiden Seiten beliebig klein.\n\n**y′(1) = lim (h→0) (4 + 2h) = 4 mm/s** (aufwärts)\n\n**Geschwindigkeitsgraph** (waagerecht t in s, senkrecht y′(t) in mm/s):\n\n- **0 < t < 3:** (y(t+h) − y(t)) / h = (4th + 2h²) / h = 4t + 2h, also y′(t) = 4t. Das ist eine gerade Strecke von (0 | 0) nach (3 | 12), an beiden Enden offen.\n- **3 < t < 5:** Die Höhe verläuft gerade von (3 | 24) nach (5 | 20). Die Steigung ist (20 − 24) / 2 = −2, also y′(t) = −2. Das ist eine waagerechte Strecke von (3 | −2) nach (5 | −2), an beiden Enden offen.\n- **t = 3:** Von links ist der Quotient (h < 0) 12 + 2h und geht gegen 12. Von rechts (h > 0) ist er −2h / h = −2. Die Werte sind verschieden, also gibt es y′(3) nicht. Der Höhengraph hat dort einen Knick, und im Geschwindigkeitsgraphen ist eine Lücke mit offenen Kreisen bei (3 | 12) und (3 | −2). Beide werden nicht durch eine senkrechte Linie verbunden.\n- **t = 0 und t = 5** gehören nicht zum Inneren. Dort könnte man nur von einer Seite annähern.\n\n**Höhe am Übergang:** y(3) = 6 + 2 · 9 = **24 mm**\n\n**B · Die Änderung**\n\nE ist die Höhe bei Sekunde 5. Der Graph läuft gerade und ohne Sprung von (3 | 24) nach (5 | E).\n\n- Von links bleibt die Steigung am Übergang 12.\n- Von rechts ist sie (E − 24) / 2.\n\nFür eine eindeutige Geschwindigkeit müssen beide gleich sein: (E − 24) / 2 = 12, also **E = 48 mm**.\n\nProbe: Rechts ist dann y(t) = 24 + 12(t − 3). Der Quotient bei 3 ist von rechts 12 und von links 12 + 2h → 12. Also ist y′(3) = 12 mm/s.\n\n**Weitere Endhöhen gibt es nicht:** Die Gleichung (E − 24) / 2 = 12 ist linear und hat genau eine Lösung. Bei jedem anderen E sind die Steigungen links und rechts verschieden, und es entsteht ein Knick.\n\n**C · Die Tonspur**\n\n**Am Graphen:** Die Tangente an den Graphen von L im Punkt (4 | L(4)) hat die Steigung −5. Der Graph fällt dort.\n\n**In Worten:** Genau bei Sekunde 4 nimmt der Schallpegel momentan mit einer Rate von 5 Dezibel pro Sekunde ab.\n\n**Die Lesart ist falsch.** L′(4) ist eine Änderungsrate (dB/s) in einem Augenblick und kein Unterschied zwischen zwei Pegeln (dB). Über den Anfangspegel L(0) und auch über L(4) sagt der Eintrag nichts.\n\nGegenbeispiel: L(t) = 80 − 5t hat L′(4) = −5. Der Pegel bei Sekunde 4 ist aber 60 dB und liegt damit 20 dB unter dem Anfangspegel von 80 dB, nicht 5 dB.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung mit **12 von 12 Punkten bestanden** (nötig waren 10). Nach meiner Einschätzung ist **„Der Schriftzug im Trickfilm“** damit erreicht, und das ist gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A1:** Geschwindigkeit bei Sekunde 1 | 3 / 3 | Mittlere Geschwindigkeit 6 mm/s, Quotient $4+2h$, je ein Wert von beiden Seiten und eine vollständige Grenzwertgleichung mit 4 mm/s |\n| **A2:** Geschwindigkeitsgraph | 3 / 3 | $4t$ und $-2$ mit richtigen Bereichen, Lücke bei $t=3$ aus den einseitigen Werten 12 und $-2$ begründet, Achsen mit Einheiten |\n| **B:** Endhöhe | 3 / 3 | Gleiche einseitige Steigungen gefordert, 48 mm hergeleitet und die Eindeutigkeit begründet |\n| **C:** Tonspur | 3 / 3 | Tangentensteigung und momentane Abnahme in dB/s gedeutet, Änderungsrate von Pegelunterschied getrennt |\n\n**Vergleich mit der Musterlösung:** Deine Ergebnisse und Wege stimmen mit ihr überein. Eine Feinheit zu C, ohne Abzug: Falsch ist, die 5 Dezibel aus $L'(4)=-5$ *abzulesen*. Ob der Pegel zufällig trotzdem 5 Dezibel unter dem Anfangswert liegt, bleibt offen. Dein Gegenbeispiel zeigt richtig, dass es nicht so sein muss.\n\nAls Nächstes käme **„Produktsummen und orientierte Flächen im Sachkontext deuten“**. Dort gehst du den umgekehrten Weg: Aus einer Änderungsrate bestimmst du, wie viel sich insgesamt verändert.\n\nWollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "47a31060-4002-5c30-9fa5-9f5a45d97598",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "47a31060-4002-5c30-9fa5-9f5a45d97598",
+      "expectedStateVersion": 21,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "47a31060-4002-5c30-9fa5-9f5a45d97598",
+      "savedMastery": 1,
+      "stateVersion": 22,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "269675a9-13cd-4a3a-ab75-63794f5c9710",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "269675a9-13cd-4a3a-ab75-63794f5c9710",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.8,
+    "learner": 14.6
+   }
+  },
+  {
+   "index": 26,
+   "conversation": 5,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Produktsummen und orientierte Flächen im Sachkontext deuten\n\nEs gehört zur Einheit „Die Wasserbilanz aus einem Zu- und Abflussgraphen“. Die Kernfrage: Du weißt, **wie schnell** sich etwas in jedem Moment ändert. Wie viel hat sich dann **insgesamt** geändert?\n\nProbier es an dieser Aufgabe:\n\n**Wo endet das Band?**\n\nEine Markierung auf einem Förderband ist anfangs $4$ Meter rechts vom Nullpunkt. Das Band fährt drei Sekunden mit $2$ Metern pro Sekunde nach rechts. Danach fährt es nach links. Schon zu Beginn der Rückfahrt bewegt es sich mit $4$ Metern pro Sekunde, dann fällt das Tempo in zwei Sekunden geradlinig auf null. Die Zeit für den Richtungswechsel vernachlässigen wir.\n\n1. Wo hält die Markierung?\n2. Wie weit ist sie insgesamt gefahren?\n3. Erkläre das an den beiden Teilflächen im Geschwindigkeitsdiagramm.\n\nDu kannst das Diagramm skizzieren oder die Flächen in Worten beschreiben. Auch eine erste Idee reicht. Wenn dir das Thema noch neu ist, erkläre ich es dir zuerst an einem anderen Beispiel. Und falls du an diesem Ziel schon gearbeitet hast, sag mir kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 22,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "269675a9-13cd-4a3a-ab75-63794f5c9710",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "502ecaa7-cca6-5c51-a1cc-da09a7b2382c"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "269675a9-13cd-4a3a-ab75-63794f5c9710",
+      "expectedStateVersion": 22,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "269675a9-13cd-4a3a-ab75-63794f5c9710",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.8
+   }
+  },
+  {
+   "index": 27,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Wo hält die Markierung?**\nNach rechts zähle ich positiv.\n- Hinfahrt: konstant $2\\,\\text{m/s}$ für $3\\,\\text{s}$, also $2 \\cdot 3 = 6$ m.\n- Rückfahrt: Die Geschwindigkeit geht von $-4\\,\\text{m/s}$ geradlinig auf $0$, in $2\\,\\text{s}$. Das ist ein Dreieck: $\\frac12 \\cdot 2 \\cdot 4 = 4$ m nach links.\n\nEndposition: $4 + 6 - 4 = 6$. Die Markierung hält **6 m rechts vom Nullpunkt**.\n\n**2. Gesamtweg**\n$6 + 4 = 10$ m.\n\n**3. Die Teilflächen im Diagramm**\n- Von $t=0$ bis $t=3$ liegt ein Rechteck **über** der t-Achse (Höhe $2$). Es zählt positiv: $+6$ m.\n- Von $t=3$ bis $t=5$ liegt ein Dreieck **unter** der t-Achse (von $-4$ hoch bis $0$). Es zählt negativ: $-4$ m.\n\nFür die Änderung der Position rechnet man die Flächen mit Vorzeichen zusammen: $6-4=+2$ m. Dazu kommt noch der Startwert $4$ m, denn die Fläche sagt nur, wie viel sich ändert, nicht wo man ist. Für den gefahrenen Weg nimmt man beide Flächen positiv, weil auch Zurückfahren Strecke ist.\n\nProbe: Von $4$ geht es auf $10$ und dann zurück auf $6$. Das passt.",
+   "coach": [
+    "Alles richtig: Endort, Gesamtweg und die Vorzeichen. Besonders gut ist, dass du zwischen der **Änderung** ($+2$ m), dem **Endort** ($6$ m) und der **Strecke** ($10$ m) unterscheidest und deine Probe dazu passt.\n\nEine Sache möchte ich noch sehen: wie du eine Summe aus **mehreren Produkten** im Sachzusammenhang liest.\n\n**Der Wassertank**\n\nIn einem Tank ändert sich die Wassermenge durch Zu- und Abfluss. Die Zeit wird in Minuten gemessen, die Änderungsrate in Litern pro Minute (Zufluss positiv). Die Rate ist jeweils abschnittsweise konstant, und für die gesamte Änderung gilt:\n\n$$3\\cdot 5 \\;+\\; 2\\cdot(-4) \\;+\\; 4\\cdot(-1)$$\n\n1. Was bedeutet jedes der drei Produkte im Tank, und welche Fläche im Raten-Diagramm gehört jeweils dazu?\n2. Was ergibt die Summe, und was sagt sie über den Tank aus?\n3. Jemand behauptet: „Der Wert der Summe ist die Wassermenge, die am Ende im Tank ist.“ Stimmt das?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "269675a9-13cd-4a3a-ab75-63794f5c9710",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.2,
+    "learner": 5.7
+   }
+  },
+  {
+   "index": 28,
+   "conversation": 5,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Pause. Das Lernziel ist noch nicht als gemeistert gespeichert. Wenn du weitermachst, starte am besten auf [skillpilot.com](https://skillpilot.com/) mit „Lernen starten“, denn eine Lernsitzung gilt nur 24 Stunden.\n\nBis bald und noch schöne Weihnachtstage! 🎄"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "269675a9-13cd-4a3a-ab75-63794f5c9710",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.1
+   }
+  },
+  {
+   "index": 29,
+   "conversation": 6,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Produktsummen und orientierte Flächen im Sachkontext deuten\n\nEs geht darum, wie man aus einem Graphen, der anzeigt, **wie schnell** sich etwas ändert, herausliest, **um wie viel** es sich insgesamt geändert hat.\n\n**Unser Beispiel:** Ein Messgerät zeigt, wie schnell sich der Akku eines E-Rollers gerade füllt oder leert, in Prozentpunkten pro Stunde. Laden zählt positiv, Entladen negativ. Im Diagramm steht die Zeit (in Stunden) nach rechts und diese Rate nach oben.\n\n- **Stunde 0 bis 3:** Die Rate fällt geradlinig von +4 auf −2. Bei Stunde 2 ist sie null.\n- **Stunde 3 bis 5:** Die Rate bleibt konstant bei −3.\n\n**Fang mit dem letzten Abschnitt an (Stunde 3 bis 5):**\n1. Was passiert dort mit dem Akku, und um wie viele Prozentpunkte ändert er sich?\n2. Welche Figur entsteht im Diagramm zwischen Graph und Zeitachse, und was bedeutet es, dass sie dort liegt, wo sie liegt?\n\nSchreib einfach deine erste Idee auf, sie muss noch nicht perfekt sein. Wenn dir das Thema neu ist, sag „Erklär mal“, dann gehen wir es zusammen durch."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 22,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "269675a9-13cd-4a3a-ab75-63794f5c9710",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "502ecaa7-cca6-5c51-a1cc-da09a7b2382c"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "269675a9-13cd-4a3a-ab75-63794f5c9710",
+      "expectedStateVersion": 22,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "269675a9-13cd-4a3a-ab75-63794f5c9710",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.1
+   }
+  },
+  {
+   "index": 30,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Von Stunde 3 bis 5 entlädt sich der Akku, weil die Rate negativ ist.\n\n1. Änderung = Rate · Zeit = (−3 Prozentpunkte pro Stunde) · 2 h = **−6 Prozentpunkte**. Der Akkustand sinkt also um 6 Prozentpunkte.\n2. Zwischen Graph und Zeitachse entsteht ein **Rechteck** (2 breit, 3 hoch, Fläche 6). Es liegt **unterhalb** der Zeitachse, deshalb zählt die Fläche negativ: Der Akku wird in dieser Zeit leerer.\n\nKurze Probe: Pro Stunde gehen 3 Prozentpunkte verloren, in 2 Stunden also 6. Das passt.",
+   "coach": [
+    "Alles richtig. Du hast Rechnung (Rate · Dauer), Figur und Vorzeichen sauber verbunden, und deine Probe passt.\n\n**Jetzt das schräge Stück (Stunde 0 bis 3):** Die Rate fällt geradlinig von +4 auf −2 und ist bei Stunde 2 null.\n\n1. Hier ändert sich die Rate ständig, „Rate · Zeit“ mit *einer* Zahl geht also nicht direkt. Wie könntest du dir mit Produkten aus Rate und Zeit trotzdem behelfen, und warum darfst du dann die Fläche unter dem Graphen nehmen?\n2. Welche Beiträge liefern die Stunden 0 bis 2 und 2 bis 3, und was bedeuten sie für den Akku?\n3. Wie ändert sich der Akkustand über alle 5 Stunden insgesamt? Am Ende zeigt er 23 %. Wie voll war er am Anfang?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "269675a9-13cd-4a3a-ab75-63794f5c9710",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5,
+    "learner": 4.4
+   }
+  },
+  {
+   "index": 31,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Ich zerlege die Zeit in viele kurze Stücke Δt. In jedem Stück ist die Rate fast konstant, also ist die Änderung ungefähr Rate · Δt. Diese Produkte addiere ich. Jedes Produkt ist im Diagramm ein schmaler Rechteckstreifen, über der Achse positiv und darunter negativ. Je schmaler die Streifen sind, desto besser füllen sie die Fläche zwischen Graph und Zeitachse aus. Deshalb darf ich die Fläche mit Vorzeichen nehmen.\n\n2. Weil der Graph eine Gerade ist, entstehen Dreiecke:\n- **Stunde 0 bis 2:** Das Dreieck liegt über der Achse: ½ · 2 h · 4 = **+4 Prozentpunkte**. Der Akku lädt.\n- **Stunde 2 bis 3:** Das Dreieck liegt unter der Achse: ½ · 1 h · 2 = 1, also **−1 Prozentpunkt**. Der Akku entlädt sich.\n\n3. Insgesamt: +4 − 1 − 6 = **−3 Prozentpunkte**.\nAnfangsstand: Anfang + (−3) = 23 %, also war der Akku am Anfang bei **26 %**.\n\nProbe: 26 % → 30 % (Stunde 2) → 29 % (Stunde 3) → 23 % (Stunde 5). Das passt.",
+   "coach": [
+    "Sehr gut gelöst. **Das Lernziel „Produktsummen und orientierte Flächen im Sachkontext deuten“ ist damit gemeistert und gespeichert.**\n\n- **Schmale Streifen:** Du hast selbst begründet, warum man Produkte Rate · Δt addiert und warum sie sich der orientierten Fläche annähern.\n- **Vorzeichen:** Du hast die Beiträge +4, −1 und −6 richtig gedeutet und zur Gesamtänderung von −3 Prozentpunkten addiert.\n- **Rückwärts rechnen:** Der Anfangsstand von 26 % stimmt, und deine Probe über die Zwischenstände auch.\n\nAls Nächstes kommt eine **Prüfungsaufgabe**: „Wie viel Wasser war vor der Probe im Speicher?“. Du bearbeitest sie ohne Hilfen und gibst alles auf einmal ab, die Rückmeldung gibt es danach.\n\nWollen wir damit weitermachen, oder hast du vorher noch Fragen zum Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "269675a9-13cd-4a3a-ab75-63794f5c9710",
+      "expectedStateVersion": 22,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "269675a9-13cd-4a3a-ab75-63794f5c9710",
+      "savedMastery": 1,
+      "stateVersion": 23,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "eba9f2b4-bd4e-5646-b4b5-f9b22d14b079",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "eba9f2b4-bd4e-5646-b4b5-f9b22d14b079",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.4,
+    "learner": 5.4
+   }
+  },
+  {
+   "index": 32,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Wie viel Wasser war vor der Probe im Speicher?\n\nDas ist eine Prüfungsaufgabe mit maximal **16 BE**. Bearbeite alle Teile selbstständig, zeig deinen Lösungsweg und gib alles **in einer Abgabe** ab.\n\n---\n\n**A · Wasserspiel** (12 BE)\n\nNach einer achtminütigen Probe sind noch 27 Liter Wasser im Speicher. Die Pumpe ist die einzige Verbindung des Speichers nach außen. Der Speicher läuft weder leer noch über.\n\n- In den ersten zwei Minuten pumpt sie gleichmäßig 3 Liter pro Minute aus dem Speicher.\n- Dann schaltet sie auf Zulauf. Die Zuflussrate beginnt bei 6 Litern pro Minute und sinkt in den nächsten vier Minuten geradlinig auf null.\n- In den letzten zwei Minuten pumpt sie gleichmäßig 1,5 Liter pro Minute aus dem Speicher.\n\nWie viel Wasser war zu Beginn im Speicher? Wann war am wenigsten Wasser darin und wie viel? Begründe deine Antwort für den gesamten Zeitraum. Wie viel Wasser hat die Pumpe insgesamt befördert? Erkläre den Unterschied zur Änderung der Wassermenge im Speicher.\n\n**B · Farbbehälter** (4 BE)\n\nEine zweite Anlage misst, wie schnell die Farbmenge gerade zu- oder abnimmt. Sie zeigt die Rate q(t) in Kilogramm pro Minute an. Positive Werte stehen für Zunahme. Die Zeit t wird in Minuten gemessen.\n\nIm Protokoll steht q(3) − q(1) = −4. Eine Kollegin schließt daraus, nach drei Minuten sei weniger Farbe im Behälter als nach einer Minute. Deute die Rechnung mit Einheit und Zeitbezug. Prüfe den Schluss an einem möglichen Verlauf der Rate."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "eba9f2b4-bd4e-5646-b4b5-f9b22d14b079",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.1,
+    "learner": 1.3
+   }
+  },
+  {
+   "index": 33,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Wasserspiel**\n\n**Anfangsmenge**\n\nZulauf in den Speicher zähle ich positiv, Abpumpen negativ. t ist die Zeit in Minuten.\n\n- 0 bis 2 min: Rechteck unter der Achse: −3 l/min · 2 min = −6 l\n- 2 bis 6 min: Dreieck über der Achse: ½ · 4 min · 6 l/min = +12 l\n- 6 bis 8 min: Rechteck unter der Achse: −1,5 l/min · 2 min = −3 l\n\nGesamtänderung: −6 + 12 − 3 = +3 l\n\nAnfang + 3 l = 27 l, also waren **zu Beginn 24 l** im Speicher.\n\n**Kleinste Wassermenge**\n\nZwischenstände: t = 0: 24 l; t = 2: 18 l; t = 6: 30 l; t = 8: 27 l.\n\nAm wenigsten Wasser war **nach 2 Minuten** darin, nämlich **18 l**.\n\nBegründung für den ganzen Zeitraum:\n- Von 0 bis 2 min ist die Rate negativ, die Menge fällt also durchgehend von 24 l auf 18 l.\n- Von 2 bis 6 min ist die Rate positiv (erst bei t = 6 null), die Menge steigt also durchgehend von 18 l auf 30 l.\n- Von 6 bis 8 min ist die Rate wieder negativ, die Menge fällt von 30 l auf 27 l. Sie bleibt dabei über 18 l.\n\n**Beförderte Wassermenge**\n\nHier zählen alle Beträge: 6 l + 12 l + 3 l = **21 l**.\n\nDie Änderung im Speicher ist dagegen nur +3 l. Dort zählt die Richtung mit, sodass sich die 9 l, die hinausgepumpt wurden, und 9 l des Zulaufs gegenseitig aufheben. Die Pumpe hat dieses Wasser trotzdem bewegt.\n\nProbe: 24 − 6 + 12 − 3 = 27. Das passt.\n\n**B · Farbbehälter**\n\n**Deutung:** q ist eine Rate. q(3) − q(1) = −4 kg/min bedeutet: Die Änderungsrate der Farbmenge ist zum Zeitpunkt t = 3 min um 4 kg pro Minute kleiner als zum Zeitpunkt t = 1 min. Über die Farbmenge selbst sagt das noch nichts.\n\n**Prüfung an einem Verlauf:** Ich nehme an, q fällt geradlinig von q(1) = 5 kg/min auf q(3) = 1 kg/min. Dann ist q(3) − q(1) = 1 − 5 = −4 kg/min, wie im Protokoll.\n\nDie Rate ist im ganzen Zeitraum positiv, die Farbmenge nimmt also zu. Die Fläche unter dem Graphen (Trapez) ist ½ · (5 + 1) kg/min · 2 min = +6 kg.\n\nNach 3 Minuten sind also 6 kg **mehr** im Behälter als nach 1 Minute. Der Schluss der Kollegin ist damit **nicht zulässig**. Die Rate wird zwar kleiner, die Menge kann aber trotzdem wachsen. Für die Mengenänderung braucht man den ganzen Verlauf von q zwischen 1 und 3 Minuten und daraus die orientierte Fläche.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 16 von 16 BE.** Die Prüfung ist damit als gemeistert gespeichert. Starke Arbeit!\n\n| Kriterium | BE | Was du gezeigt hast |\n|---|---|---|\n| **A: Anfangsmenge** | 4/4 | Drei Beiträge (−6, +12, −3 l) mit richtigem Vorzeichen, dann rückwärts auf 24 l |\n| **A: Tiefster Stand** | 4/4 | 18 l nach 2 Minuten, mit den Flussrichtungen und Zwischenständen für den ganzen Zeitraum begründet |\n| **A: Fördermenge** | 4/4 | 21 l befördert und den Unterschied zur Änderung von +3 l erklärt |\n| **B: Farbbehälter** | 4/4 | Ratendifferenz mit Einheit und Zeitbezug gedeutet und den Schluss mit einem Gegenbeispiel widerlegt |\n\n**Vergleich mit der Musterlösung:** Dein Weg stimmt mit ihr überein, sie nutzt für B sogar denselben Verlauf von 5 auf 1 kg/min.\n\nEin Gedanke zu B: Der Schluss der Kollegin ist **nicht gesichert**, das heißt nicht, dass immer das Gegenteil gilt. Fiele die Rate zum Beispiel von −1 auf −5 kg/min, wäre ebenfalls q(3) − q(1) = −4, und dann wäre tatsächlich weniger Farbe im Behälter. Die Differenz der Raten allein entscheidet das also nicht.\n\nAls Nächstes käme das Lernziel **„Definitionsmenge einer Funktion bestimmen“**. Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "eba9f2b4-bd4e-5646-b4b5-f9b22d14b079",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "eba9f2b4-bd4e-5646-b4b5-f9b22d14b079",
+      "expectedStateVersion": 23,
+      "earnedPoints": 16,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "eba9f2b4-bd4e-5646-b4b5-f9b22d14b079",
+      "savedMastery": 1,
+      "stateVersion": 24,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "502ecaa7-cca6-5c51-a1cc-da09a7b2382c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "502ecaa7-cca6-5c51-a1cc-da09a7b2382c",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13.1,
+    "learner": 10.6
+   }
+  }
+ ]
+}
