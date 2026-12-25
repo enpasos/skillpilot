@@ -4,6 +4,7 @@ import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { normalizeCanonicalLandscape, validateCanonicalLandscape } from '../src/utils/authoring/canonicalAuthoring'
 import { collectCompositionProjectionRoleGoalIds, compileCompositionView, normalizeCompositionView } from '../src/utils/authoring/compositionViewAuthoring'
+import { withdrawnNationalTasks } from './lib/nationalCourseEndpoints'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..')
 const read = (path: string) => JSON.parse(readFileSync(resolve(root, path), 'utf8'))
@@ -36,6 +37,7 @@ const dir = 'curricula/DE/Gymnasium/composition-views/mathematik'
 let views = 0
 const actualScopes = new Map<string, string[]>()
 // The full LK includes both sets of reflections. Each Land still needs its own source route.
+// The two older tasks stay in their Land and left the full LK, where the closing tasks of the blocks examine these goals.
 const fullLkViews = new Set(['de-de-gym-math-lk', 'de-de-gym-sekii-math-lk'])
 for (const file of readdirSync(resolve(root, dir)).filter(file => file.endsWith('.view.json'))) {
   const view = normalizeCompositionView(read(`${dir}/${file}`))
@@ -51,7 +53,7 @@ for (const file of readdirSync(resolve(root, dir)).filter(file => file.endsWith(
   for (const id of [...trio, heExam, bwLine, bwExam]) {
     if (!fullLk && targetGoalIds.has(id)) (actualScopes.get(id) ?? actualScopes.set(id, []).get(id)!).push(file)
     const landTarget = [bwLine, bwExam].includes(id) ? bwLk : heLk
-    assert.equal(targetGoalIds.has(id), fullLk || landTarget, `${file}: incorrect authored scope for ${id}`)
+    assert.equal(targetGoalIds.has(id), (fullLk && !withdrawnNationalTasks.has(id)) || landTarget, `${file}: incorrect authored scope for ${id}`)
   }
   if (heLk) for (const id of [pointLine, pointPlane, lineLine, parallelObjects]) assert.ok(targetGoalIds.has(id), `${file} lost a former c2 distance skill`)
   if (['DE-BB', 'DE-BE'].includes(view.scope.jurisdiction ?? '') && view.scope.stage !== 'SekI') {
@@ -64,6 +66,7 @@ for (const file of readdirSync(resolve(root, dir)).filter(file => file.endsWith(
 }
 for (const id of [...trio, heExam, bwLine, bwExam]) assert.ok(actualScopes.get(id)?.length, `No target route for ${id}`)
 assert.equal(fullLkViews.size, 0, 'both full LK views must be checked')
+assert.deepEqual([heExam, bwExam].map(id => withdrawnNationalTasks.has(id)), [true, true])
 for (const state of ['BB', 'BE']) {
   const mapping = read(`curricula/DE/Gymnasium/mapping/DE-${state}/upper-secondary/${state.toLowerCase()}_math_upper_secondary_source_extraction_to_canonical_math.review.json`)
   assert.ok(mapping.mappings.every((edge: MappingEdge) => edge.canonicalGoalId !== legacy))
