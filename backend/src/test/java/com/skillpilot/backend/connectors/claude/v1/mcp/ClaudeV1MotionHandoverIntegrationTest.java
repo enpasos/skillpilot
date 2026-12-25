@@ -11,6 +11,7 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.stream.Collectors;
 import java.util.stream.Stream;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
@@ -24,6 +25,10 @@ class ClaudeV1MotionHandoverIntegrationTest extends ClaudeV1SectionWalkSupport {
     private static final Set<String> CARDS = Set.of(DIAGRAM_CARD, TANGENT_CARD, "physics_e_cov_008",
             "physics_e1_drop_log", "physics_motion_signed_area", "physics_motion_velocity_triangle",
             "physics_motion_mean_acceleration_sign", "physics_e_cov_007", LAW_CARD);
+    // The Hessian course spans both stages: the lower-stage deck brings this card on changes per time interval,
+    // whose goal the learner has already passed when the walk starts.
+    private static final Set<String> CROSS_STAGE_CARDS =
+            Stream.concat(CARDS.stream(), Stream.of("physics_seki_c07")).collect(Collectors.toUnmodifiableSet());
 
     static Stream<Arguments> courses() {
         return Stream.concat(motionWalks("HE", "CrossStage"), motionWalks("DE", "SekII"))
@@ -39,6 +44,7 @@ class ClaudeV1MotionHandoverIntegrationTest extends ClaudeV1SectionWalkSupport {
     @MethodSource("courses")
     void resumeTheTwoClocksThenTestTheHandoverAndContinue(Walk walk, boolean autoPilot) throws Exception {
         boolean hessen = "DE-HE".equals(walk.jurisdiction());
+        Set<String> cards = hessen ? CROSS_STAGE_CARDS : CARDS;
         Walk motion = section(walk, hessen ? "physics-e1-motion" : "e731801c-04dd-58b8-b8fc-834a821ab26f");
         Walk fall = section(walk, "physics-e1-accelerated-and-free-fall");
         Walk lesson = hessen ? fall : motion;
@@ -77,7 +83,7 @@ class ClaudeV1MotionHandoverIntegrationTest extends ClaudeV1SectionWalkSupport {
 
         assertThat(descend(chain(lesson))).isTrue();
         var reviewed = new LinkedHashSet<String>();
-        JsonNode offer = practiseDueCards(context(), reviewed, CARDS);
+        JsonNode offer = practiseDueCards(context(), reviewed, cards);
         assertThat(reviewed).doesNotContain(LAW_CARD);
         if (autoPilot) assertThat(chooseGoal(offer, true)).as("offered %s", frontierIds(offer)).isEqualTo(LAWS);
         JsonNode active = activate(offer, LAWS);
@@ -93,10 +99,10 @@ class ClaudeV1MotionHandoverIntegrationTest extends ClaudeV1SectionWalkSupport {
         assertThat(learnerService.getMastery(learnerId)).containsEntry(LAWS, 1.0);
         assertThat(learnerService.getMastery(learnerId).getOrDefault(HANDOVER, 0.0)).isZero();
 
-        practiseDueCards(context(), reviewed, CARDS);
+        practiseDueCards(context(), reviewed, cards);
         assertThat(descend(chain(exam))).isTrue();
         // An explicit learner request may select this offered task even when AutoPilot started another one.
-        JsonNode ready = practiseDueCards(context(), reviewed, CARDS);
+        JsonNode ready = practiseDueCards(context(), reviewed, cards);
         if (!HANDOVER.equals(activeId(ready))) {
             assertThat(frontierIds(ready)).contains(HANDOVER);
             JsonNode started = write(ClaudeV1Contract.TOOL_SET_ACTIVE_GOAL, ready,
@@ -135,7 +141,7 @@ class ClaudeV1MotionHandoverIntegrationTest extends ClaudeV1SectionWalkSupport {
             assertThat(path).endsWith("physics-e1", exam.node());
             assertThat(descend(path.subList(0, path.size() - 1))).isTrue();
         }
-        JsonNode follow = practiseDueCards(context(), reviewed, CARDS);
+        JsonNode follow = practiseDueCards(context(), reviewed, cards);
         String next = chooseGoal(follow, autoPilot);
         assertThat(next).isNotBlank().isNotIn(LAWS, HANDOVER);
         assertThat(activeId(activate(follow, next))).isEqualTo(next);

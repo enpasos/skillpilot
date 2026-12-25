@@ -237,7 +237,7 @@ class ClaudeV1FirstMeasurementIntegrationTest extends ClaudeV1SectionWalkSupport
             var active = activate(needed, next);
             JsonNode exercise = active.at("/activeGoalContext/practiceExercise");
             assertThat(exercise.required("prompt").asText()).contains(RATE.equals(next)
-                    ? new String[] { "30 cm", "12 cm", "zwei Fahrten" }
+                    ? new String[] { "$30\\,\\mathrm{cm}$", "$12\\,\\mathrm{cm}$", "zwei Fahrten" }
                     : new String[] { "26 cm", "10 cm", "Ursprung" });
             assertThat(exercise.required("evidenceCriteria").isEmpty()).isFalse();
             complete(active);

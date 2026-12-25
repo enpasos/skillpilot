@@ -16,7 +16,7 @@ import { achievableReviewRoot, coachScoringReviewRoot, verifiedCoachScoringRevie
 import { beforeReleasedMarkingHeadings, releasedHeadingsRoot } from './lib/e1ReleasedMarkingHeadings'
 import { assertFinalPhysicsAtlasPublishedTargets, assertFinalPhysicsAtlasDraftTargets } from './lib/physicsFinalGoalBookAtlasTargets'
 import { assessmentReviewRevisions } from './lib/learningUnitContracts'
-import { acceptedExerciseSha256 } from './lib/correctedExercise'
+import { acceptedExerciseSha256, accelerationCorrections } from './lib/correctedExercise'
 import { createHash } from 'node:crypto'
 import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
@@ -2750,7 +2750,9 @@ const materialRegistrySuccessor = readJson<RegistryAppend>(
   assert.equal(sha256(JSON.stringify(registry, null, 2) + '\n'), accelerationReview.previousMaterialRegistrySha256)
   for (const [i, file] of accelerationReview.goalExercises.entries()) {
     const [, skillGoalId, count] = exerciseSpecs[i]
-    const practice = JSON.parse(readAccelerationEvidence(file))
+    const readText = (path: string) => readFileSync(resolve(repoRoot, path), 'utf8')
+    assert.equal(sha256(readText(file.path)), acceptedExerciseSha256(file, readText, accelerationCorrections), file.path)
+    const practice = JSON.parse(readText(file.path))
     assert.equal(practice.landscapeId, LANDSCAPE_ID)
     assert.deepEqual(practice.exercises.map((entry: { goalId: string }) => entry.goalId), [skillGoalId])
     for (const lang of ['de', 'en']) {
@@ -3710,20 +3712,22 @@ assert.deepEqual((spectrumTransferAssessment.examData as { coveredGoalIds: strin
 // The canary is a task whose frozen V9 review binds a reviewed value that differs from the current raw goal only
 // in `requires`. Until 7 December 2026 it was the Hessian Abitur task LK C1 (`000b2764`); since its prerequisites
 // name what it examines, that task left the frozen proof, and the grade 5 task 1 served instead. Its own
-// prerequisites changed with the lower secondary course of 25 December 2026; since then a construction goal serves.
-const mathFixtureGoal = rawMathLandscape.goals.find(({ id }) => id === 'd051857c-0707-544f-ae7a-f20690d182b2')
+// prerequisites changed with the lower secondary course of 25 December 2026; since then an older task outside the
+// course without a Land serves, because the work on the blocks of that course does not touch it.
+const mathFixtureGoal = rawMathLandscape.goals.find(({ id }) => id === 'c34c6132-f85d-59be-8b95-032ddfc0d0de')
 assert(mathFixtureGoal, 'known mathematics source-fingerprint fixture is missing')
 const mathFixtureKey = `${String(rawMathLandscape.landscapeId)}:${String(mathFixtureGoal.id)}`
 const reviewedMathFixtureGoal = reviewBindingGoal(prerequisiteReductionContext, mathFixtureKey, mathFixtureGoal)
 assert.equal(
   sourceFingerprint(reviewedMathFixtureGoal, fingerprintContract),
-  'sha256:934504b30c97038befbbfef02645f5ac5134c5a4aa4e07fc4a9c24a2034c6a20',
+  'sha256:a1db9729d2dfc35d0259f2ad3bd3ec0e82638627aac45579133fa2525e3a7a41',
   'semantic-kind source-fingerprint implementation drifted from the reviewed mathematics fixture',
 )
 assert.deepEqual(reviewedMathFixtureGoal.requires, [
-  'b37851f1-d64a-47ec-a54a-1e70fa5586a9', '65365dce-f33f-49d8-9516-42f75883aa86', 'c31d3a7a-778b-5ae3-9aa4-7b5674047f83',
+  'f52e9d72-4995-5c80-91d2-7761ea0cbec0', '6bb52f96-6320-5a34-afb0-db9b471dd4ac',
+  'bce2c2cb-5594-5c19-8ae7-bd8c5e1ada82', '11c88ea2-8502-5008-bec2-3e491c75ace4',
 ])
-assert.deepEqual(mathFixtureGoal.requires, ['b37851f1-d64a-47ec-a54a-1e70fa5586a9'])
+assert.deepEqual(mathFixtureGoal.requires, ['bce2c2cb-5594-5c19-8ae7-bd8c5e1ada82', '11c88ea2-8502-5008-bec2-3e491c75ace4'])
 assert.deepEqual({ ...reviewedMathFixtureGoal, requires: mathFixtureGoal.requires }, mathFixtureGoal,
   'the reviewed Math canary differs only by the certified raw prerequisite materialization')
 assert.notEqual(

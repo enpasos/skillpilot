@@ -73,7 +73,8 @@ needs a supervised experiment stands behind the closing task of its block
 (`supervisedPracticeIds` in the course file), because AutoPilot would otherwise stop at it. When a learning area has no
 goal left to start, the Claude context tells the coach to offer the next area in chat. Since 25 December 2026 sixteen
 further blocks teach topics that several Länder require (ten in grades 8 to 10, six extensions), and all 263 have M9. A Land requires such a goal
-only where its official row names it. The other official rows of the Länder are matched more exactly next.
+only where its official row names it. The other official rows of the Länder are matched more exactly next,
+and the closing tasks enter the Land views with that step.
 
 ## Work order of 25 December 2026 · Biology up to M9
 
@@ -81,7 +82,9 @@ Biology takes the same way as Chemistry and is led by its own [working plan](doc
 course is cut in `scripts/config/canonical-course-biologie.json` (167 blocks, 410 goals). The KMK standards decide the
 GK and the LK core as in Chemistry; PCR, gel electrophoresis and genetic engineering belong to the elevated level only.
 Everything else is an extension. The five views without a Land follow this cut since 25 December 2026, and stored plans
-stay valid. Each Land keeps its own Biology views; a goal its curriculum does not name is a preparation there. All 167
+stay valid. Each Land keeps its own Biology views; a goal its curriculum does not name is a preparation there. The closing
+tasks stand in the Land views wherever a view requires every goal the task examines; after a change of a view's targets run
+`python3 scripts/place_course_tasks_in_land_views.py biologie --write`. All 167
 blocks are built: lessons, exercises, closing tasks and the readings of path, level and approval, with the prerequisites
 of every goal read and completed and new goal images where the old ones were wrong. The walk in chat has confirmed
 every block with and without AutoPilot, so all 167 have M9 since 25 December 2026. Adaptations are explained by variation, inheritance and selection, never by an

@@ -102,6 +102,12 @@ public class LearnerServiceTest {
             "3f4d1340-1fbb-5109-b9c2-08fc61303133";
     private static final String CANONICAL_READ_REPRESENTATION_ID =
             "cf4fe700-dec2-502f-888b-90acefa307bb";
+    private static final String CANONICAL_STATEMENT_CLUSTER_ID =
+            "1c974e5c-c4a2-5790-85e3-6d1d34b87390";
+    private static final String CANONICAL_CLARIFY_STATEMENT_ID =
+            "50b9426f-ebec-526d-8b9d-e61d9707a46e";
+    private static final String CANONICAL_TEST_STATEMENT_ID =
+            "1e164a09-0a2b-55ab-b927-08a4a278f72b";
     private static final String CANONICAL_MATH_SEK_ONE_ORIENTATION_ID =
             "65365dce-f33f-49d8-9516-42f75883aa86";
     private static final String COMPOSITION_SEK_ONE_G9_SCOPE_ID =
@@ -1339,31 +1345,34 @@ public class LearnerServiceTest {
         assertThat(storedMathPlanBlocks()).isEqualTo(held);
         var backup = learnerService.exportLearner(learnerId);
 
-        // An edit that adds a goal the server can order is repaired as before, the old conflict kept.
+        // An edit that adds goals the server can order is repaired as before, the old conflict kept.
         var repairable = List.of(
                 new LearnerLearningPlanApi.Block("first", "learning", CANONICAL_REPRESENTATION_CLUSTER_ID,
-                        "Erster Tag", day.minusDays(1), day, null,
-                        List.of(CANONICAL_READ_REPRESENTATION_ID, CANONICAL_CREATE_REPRESENTATION_ID),
-                        List.of(CANONICAL_REPRESENTATION_CLUSTER_ID), true),
+                        "Erster Tag", day.minusDays(2), day, null,
+                        List.of(CANONICAL_TEST_STATEMENT_ID, CANONICAL_CLARIFY_STATEMENT_ID,
+                                CANONICAL_CREATE_REPRESENTATION_ID),
+                        List.of(CANONICAL_REPRESENTATION_CLUSTER_ID, CANONICAL_STATEMENT_CLUSTER_ID), true),
                 held.get(1));
         assertThat(learnerLearningPlanService.upsert(learnerId, CANONICAL_MATH_LANDSCAPE_ID,
                 new LearnerLearningPlanApi.UpsertRequest(storedMathPlan().getRevision(), "Darstellungen", repairable),
                 day).stale()).isFalse();
         assertThat(storedMathPlanBlocks()).extracting(LearnerLearningPlanApi.Block::atomicGoalIds).containsExactly(
-                List.of(CANONICAL_CREATE_REPRESENTATION_ID, CANONICAL_READ_REPRESENTATION_ID),
+                List.of(CANONICAL_CLARIFY_STATEMENT_ID, CANONICAL_TEST_STATEMENT_ID,
+                        CANONICAL_CREATE_REPRESENTATION_ID),
                 List.of(CANONICAL_CHOOSE_REPRESENTATION_ID));
 
         // An edit with a new conflict that no order inside the blocks repairs is refused, and nothing is written.
         long revisionBeforeRefusal = storedMathPlan().getRevision();
         String blocksBeforeRefusal = storedMathPlan().getBlocksJson();
         var newConflict = List.of(
-                new LearnerLearningPlanApi.Block("first", "learning", CANONICAL_REPRESENTATION_CLUSTER_ID,
-                        "Erster Tag", day, day, null, List.of(CANONICAL_READ_REPRESENTATION_ID),
-                        List.of(CANONICAL_REPRESENTATION_CLUSTER_ID), true),
+                new LearnerLearningPlanApi.Block("first", "learning", CANONICAL_STATEMENT_CLUSTER_ID,
+                        "Erster Tag", day, day, null, List.of(CANONICAL_TEST_STATEMENT_ID),
+                        List.of(CANONICAL_STATEMENT_CLUSTER_ID), true),
                 new LearnerLearningPlanApi.Block("second", "learning", CANONICAL_REPRESENTATION_CLUSTER_ID,
                         "Zweiter Tag", day.plusDays(1), day.plusDays(1), null,
-                        List.of(CANONICAL_CHOOSE_REPRESENTATION_ID, CANONICAL_CREATE_REPRESENTATION_ID),
-                        List.of(CANONICAL_REPRESENTATION_CLUSTER_ID), true));
+                        List.of(CANONICAL_CHOOSE_REPRESENTATION_ID, CANONICAL_CREATE_REPRESENTATION_ID,
+                                CANONICAL_CLARIFY_STATEMENT_ID),
+                        List.of(CANONICAL_REPRESENTATION_CLUSTER_ID, CANONICAL_STATEMENT_CLUSTER_ID), true));
         assertThatThrownBy(() -> learnerLearningPlanService.upsert(learnerId, CANONICAL_MATH_LANDSCAPE_ID,
                 new LearnerLearningPlanApi.UpsertRequest(revisionBeforeRefusal, "Darstellungen", newConflict), day))
                 .isInstanceOfSatisfying(LearningPlanPrerequisiteScheduleConflictException.class, exception ->
@@ -3027,7 +3036,7 @@ public class LearnerServiceTest {
             compositionViewService.formerSectionGoals("composition:" + viewId + ":structure:j8", CANONICAL_MATH_LANDSCAPE_ID)
                     .forEach(id -> collectAtomicGoalIds(id, canonicalGoals, former));
             assertThat(former).as(viewId).containsExactlyInAnyOrderElementsOf(previousJ8);
-            assertThat(sourceJ8AtomicGoalIds).as(viewId).hasSize(85)
+            assertThat(sourceJ8AtomicGoalIds).as(viewId).hasSize(108)
                     .containsAll(allExamTaskIds).contains("e2174adb-545f-5119-8f23-45f67e358d70");
             if (currentJ8.isEmpty()) currentJ8.addAll(sourceJ8AtomicGoalIds);
             assertThat(sourceJ8AtomicGoalIds).as(viewId).containsExactlyInAnyOrderElementsOf(currentJ8);
@@ -3095,7 +3104,7 @@ public class LearnerServiceTest {
 
         var resumedCoachState = learnerService.getCoachLearnerState(learnerId);
 
-        assertThat(resumedCoachState.goals().scope().total_atomic()).isEqualTo(85);
+        assertThat(resumedCoachState.goals().scope().total_atomic()).isEqualTo(j8AtomicGoalIds.size());
         assertThat(resumedCoachState.goals().scope().mastered_atomic())
                 .isEqualTo(formerlyCompletedAtomicGoalIds.size());
         assertThat(resumedCoachState.stateMachine().requiredAction()).isEqualTo("setActiveGoal");
@@ -3124,12 +3133,11 @@ public class LearnerServiceTest {
         assertThat(learningScope.learningAtomicGoalIds()).contains(circleCircumferenceId);
         assertThat(assertMathFocusAtomicTargets(learner, List.of(COMPOSITION_MERGED_DE_J8_SCOPE_ID)))
                 .containsExactlyInAnyOrderElementsOf(j8AtomicGoalIds)
-                .hasSize(85)
                 .contains(circleCircumferenceId);
 
         var coachState = learnerService.getCoachLearnerState(learnerId);
 
-        assertThat(coachState.goals().scope().total_atomic()).isEqualTo(85);
+        assertThat(coachState.goals().scope().total_atomic()).isEqualTo(j8AtomicGoalIds.size());
         assertThat(coachState.goals().scope().mastered_atomic())
                 .isEqualTo(coachState.goals().scope().total_atomic() - remainingExamTaskIds.size());
         assertThat(coachState.goals().scope().total_atomic()
@@ -5070,15 +5078,10 @@ public class LearnerServiceTest {
         // The handoff after a passed goal runs only with AutoPilot on (Product Owner, 1 December 2026).
         learnerService.setPreferences(learnerId, "SEQUENTIAL", true, null, null, true);
 
-        var prompt = learnerService.startVerifiedRecallBatch(
-                learnerId,
-                "de",
-                SEK1_CORE_FORMULAS_FLASHCARDS_ID,
-                20);
+        var prompt = lastSekOneCoreFormulaBatch();
         List<String> cardIds = prompt.cards().stream()
                 .map(VerifiedRecallPromptCard::cardId)
                 .toList();
-        assertThat(cardIds).hasSize(prompt.totalCards());
         long beforeRevision = learnerRepository.findById(learnerId).orElseThrow().getCoachStateRevision();
 
         var response = learnerService.recordVerifiedRecallResultsBatch(
@@ -5165,10 +5168,8 @@ public class LearnerServiceTest {
                                         "Darstellungen", today, today, null,
                                         List.of(CANONICAL_CHOOSE_REPRESENTATION_ID)))),
                 today);
-        var prompt = learnerService.startVerifiedRecallBatch(
-                learnerId, "de", SEK1_CORE_FORMULAS_FLASHCARDS_ID, 20);
+        var prompt = lastSekOneCoreFormulaBatch();
         List<String> cardIds = prompt.cards().stream().map(VerifiedRecallPromptCard::cardId).toList();
-        assertThat(cardIds).hasSize(prompt.totalCards());
 
         var completion = learnerService.recordVerifiedRecallResultsBatch(
                 learnerId,
@@ -5252,15 +5253,19 @@ public class LearnerServiceTest {
                 "verifiedRecallClock",
                 Clock.fixed(issuedAt, ZoneOffset.UTC));
 
-        var completeDeck = learnerService.startVerifiedRecallBatch(
+        var firstBatch = learnerService.startVerifiedRecallBatch(
                 learnerId,
                 "de",
                 SEK1_CORE_FORMULAS_FLASHCARDS_ID,
                 20);
-        assertThat(completeDeck.cards()).hasSizeGreaterThan(2);
-        List<String> blockedCardIds = completeDeck.cards().stream()
+        assertThat(firstBatch.cards()).hasSizeGreaterThan(2);
+        List<String> openCardIds = firstBatch.cards().stream()
                 .map(VerifiedRecallPromptCard::cardId)
-                .limit(completeDeck.cards().size() - 2L)
+                .limit(2)
+                .toList();
+        List<String> blockedCardIds = com.skillpilot.backend.service.srs.CardReleaseFixtures
+                .deckCardIds(landscapeService, deckResourceService, SEK1_CORE_FORMULAS_FLASHCARDS_ID).stream()
+                .filter(cardId -> !openCardIds.contains(cardId))
                 .toList();
         Map<String, Object> state = new LinkedHashMap<>();
         blockedCardIds.forEach(cardId -> state.put(
@@ -5875,6 +5880,22 @@ public class LearnerServiceTest {
         Learner learner = learnerRepository.findById(learnerId).orElseThrow();
         return com.skillpilot.backend.service.srs.CardReleaseFixtures.passUnderstandingGoals(
                 masteryRepository, learner, landscapeService, deckResourceService, deckGoalId);
+    }
+
+    /** The deck holds more cards than one batch: passes every batch before the last, which then completes the deck. */
+    private com.skillpilot.backend.api.VerifiedRecallPromptResponse lastSekOneCoreFormulaBatch() {
+        var prompt = learnerService.startVerifiedRecallBatch(learnerId, "de", SEK1_CORE_FORMULAS_FLASHCARDS_ID, 20);
+        while (prompt.pendingCards() > prompt.cards().size()) {
+            List<String> cardIds = prompt.cards().stream().map(VerifiedRecallPromptCard::cardId).toList();
+            var recorded = learnerService.recordVerifiedRecallResultsBatch(learnerId, "de",
+                    new VerifiedRecallBatchResultRequest(SEK1_CORE_FORMULAS_FLASHCARDS_ID, prompt.configuredBatchSize(),
+                            cardIds, prompt.issuedAt(), cardIds.stream()
+                                    .map(cardId -> new VerifiedRecallBatchCardResult(cardId, true)).toList()));
+            assertThat(recorded.masterySaved()).isFalse();
+            prompt = learnerService.startVerifiedRecallBatch(learnerId, "de", SEK1_CORE_FORMULAS_FLASHCARDS_ID, 20);
+        }
+        assertThat(prompt.cards()).isNotEmpty().hasSize(prompt.pendingCards());
+        return prompt;
     }
 
     private void prepareMemoryThenRepresentationLearningPlan() {
