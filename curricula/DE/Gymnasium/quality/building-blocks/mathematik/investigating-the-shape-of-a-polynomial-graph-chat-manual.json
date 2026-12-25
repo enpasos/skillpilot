@@ -1,0 +1,1010 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "6f0b93e9-4872-5e56-844e-8d6fe48e217f",
+ "label": "investigating-the-shape-of-a-polynomial-graph",
+ "title": "Den Verlauf eines Polynoms untersuchen",
+ "taskId": "c8d21ed5-775d-5456-baaf-80ea9a39f598",
+ "contentSha256": "sha256:901dcf8c8c67cc8cc6b4d2fac7980507c09ee796782a4b443df244ea7a891c58",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "8788f2130d0142121242e2abd9b52ceb67214014",
+  "backendBuild": "8788f2130d0142121242e2abd9b52ceb67214014",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:f441748c46909ecab1fc1ed6e4ab6eaa2ecacb7912dad80c532a79f9cf30a829"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:d37faeca48f5790e1a245dc01e79f40d74f77aed4028b397187362d706378068",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  },
+  {
+   "fromConversation": 35,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:1ef80958046cdd2a2dcf7458f1a54b5b6a1be7c03ca44ade261f459a37431818",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "e2",
+  "focus": "E2 · Einführungsphase",
+  "blocks": 17,
+  "sequence": [
+   "reading-gradients-from-the-graph-of-the-derivative",
+   "the-power-rule-and-differentiating-polynomials",
+   "monotonicity-and-extrema-using-the-first-derivative",
+   "finding-maxima-and-minima-using-the-second-derivative",
+   "concavity-and-points-of-inflection",
+   "necessary-and-sufficient-conditions-for-features-of-curves",
+   "investigating-the-shape-of-a-polynomial-graph",
+   "differentiating-reciprocals-and-roots",
+   "the-derivatives-of-sine-and-cosine",
+   "tangents-normals-and-angles-of-intersection",
+   "using-a-tangent-as-an-approximation",
+   "locating-and-counting-points-of-intersection",
+   "optimisation-on-an-interval",
+   "reconstructing-a-polynomial-from-two-conditions",
+   "adding-and-scaling-displacements-in-3d",
+   "distance-between-two-points-in-3d",
+   "lines-line-segments-and-travel-time-in-3d"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 253,
+  "conversations": 34,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-e2/manual/walk-manual-transcript-253.json",
+   "finalSha256": "sha256:72b4477453d7bba99546762dd8083ad9e75d5063e1842c7e29d8f7cc5f67d812",
+   "sha256": "sha256:d17e62b41b604cc29ec10f27b9b02dd469966f4945fa1bf25724ce63d0754538",
+   "bytes": 863493,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 128,
+  "restoredOpenings": [
+   "71cec9fb-3751-4d61-8b34-c5adbbf6e5f2"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 73,
+   "firstGoalId": "e9c401b1-144d-525f-a148-a1113b2e82a8",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 72
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "e9c401b1-144d-525f-a148-a1113b2e82a8",
+     "completed": true,
+     "turn": 75,
+     "conversation": 13,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "d78946f9-1f5f-462c-a99c-fe01054042dd",
+     "completed": true,
+     "turn": 80,
+     "conversation": 14,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 77,
+   "conversation": 13,
+   "stoppedAtGoalId": "d78946f9-1f5f-462c-a99c-fe01054042dd",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 14,
+   "turn": 78,
+   "newLearningSession": true,
+   "resumedAtGoalId": "d78946f9-1f5f-462c-a99c-fe01054042dd",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "c8d21ed5-775d-5456-baaf-80ea9a39f598",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 15,
+    "maxPoints": 15,
+    "passingPoints": 12.5,
+    "taskRevision": "sha256:b59aeb9abb8d7a189f8b30663d5b60ffe3dbfe93cf553f248c06f28a6cd6f760",
+    "rubricRevision": "sha256:35f6bce1246fca72327113e9af8a6fc03cbabc2521ebf41e8da35c61011fe991",
+    "fingerprint": "sha256:580e4acfaa95ed742640cb8b32e63a1a2f961afea05d1c16808df2da37e6fe10",
+    "passedAt": "2026-12-25T16:09:24.628268Z"
+   },
+   "earnedPoints": 15,
+   "maxPoints": 15,
+   "passingPoints": 12.5,
+   "presentedInTurn": 81,
+   "taskCoverage": 1,
+   "handedInTurn": 82,
+   "evaluatedInTurn": 82,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 82,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 15,
+   "savedInTurn": 82,
+   "receipt": {
+    "earnedPoints": 15,
+    "maxPoints": 15,
+    "passingPoints": 12.5,
+    "taskRevision": "sha256:b59aeb9abb8d7a189f8b30663d5b60ffe3dbfe93cf553f248c06f28a6cd6f760",
+    "rubricRevision": "sha256:35f6bce1246fca72327113e9af8a6fc03cbabc2521ebf41e8da35c61011fe991",
+    "fingerprint": "sha256:580e4acfaa95ed742640cb8b32e63a1a2f961afea05d1c16808df2da37e6fe10",
+    "passedAt": "2026-12-25T16:09:24.628268Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "6517427b-cf4e-5ebf-9a76-e1035617687c",
+   "toTitle": "Einfache gebrochen rationale und Wurzelfunktionen ableiten",
+   "to": {
+    "block": "differentiating-reciprocals-and-roots",
+    "unitId": "4415f0a1-353e-52e6-987d-c6f0254b729c"
+   },
+   "turn": 83,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 72,
+   "goalId": "e9c401b1-144d-525f-a148-a1113b2e82a8",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 18,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 76,
+   "goalId": "d78946f9-1f5f-462c-a99c-fe01054042dd",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 18,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 81,
+   "goalId": "c8d21ed5-775d-5456-baaf-80ea9a39f598",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 18,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 83,
+   "goalId": "6517427b-cf4e-5ebf-9a76-e1035617687c",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 17,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 13,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T16:06:58.754Z",
+   "endedAt": "2026-12-25T16:07:59.079Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 14,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T16:07:59.770Z",
+   "endedAt": "2026-12-25T16:09:42.923Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "e9c401b1-144d-525f-a148-a1113b2e82a8": "Polynomgleichungen in Funktionsuntersuchungen lösen",
+  "d78946f9-1f5f-462c-a99c-fe01054042dd": "Ganzrationale Funktionen mit Differentialrechnung analysieren",
+  "c8d21ed5-775d-5456-baaf-80ea9a39f598": "Der Bildausschnitt für ein Ornament",
+  "6517427b-cf4e-5ebf-9a76-e1035617687c": "Einfache gebrochen rationale und Wurzelfunktionen ableiten",
+  "e28e906e-e4f4-5cb1-b4b1-9bdc67d2ef32": "Ableitungen von Sinus- und Kosinusfunktionen herleiten"
+ },
+ "cost": {
+  "coachUsd": 0.7119,
+  "learnerUsd": 0.1174,
+  "totalUsd": 0.8293
+ },
+ "startedAt": "2026-12-25T16:06:58.754Z",
+ "finishedAt": "2026-12-25T16:09:42.923Z",
+ "transcript": [
+  {
+   "index": 72,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Polynomgleichungen in Funktionsuntersuchungen lösen\n\nZuerst klärst du, **welche Gleichung zu deiner Frage passt**:\n\n| Frage an die Kurve | Gleichung |\n|---|---|\n| Wo trifft sie die \\(x\\)-Achse? | \\(f(x)=0\\) |\n| Wo kann eine Extremstelle liegen? | \\(f'(x)=0\\) |\n| Wo kann eine Wendestelle liegen? | \\(f''(x)=0\\) |\n\nDanach wählst du das Lösungsverfahren nach der Form des Terms, etwa Ausklammern, Lösungsformel, Wurzelziehen oder Substitution. Beim Ausklammern statt Teilen geht keine Lösung verloren.\n\n**Aufgabe: Wie groß muss die Reserve sein?**\n\nEine Station entnimmt einem Tank Wasser und füllt ihn wieder auf. Nach \\(t\\) Minuten hat sich sein Inhalt um\n\n\\[D(t)=t^3-3t^2-9t\\]\n\nLiter gegenüber dem Start geändert. Wie viel Wasser braucht der Tank zu Beginn, damit in den ersten vier Minuten immer mindestens acht Liter übrig sind? Begründe deine Wahl auch für die Zeit zwischen den vollen Minuten.\n\nDu kannst auch erst deine Idee skizzieren. Wenn du vorher ein Beispiel zu einem der Verfahren möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "e9c401b1-144d-525f-a148-a1113b2e82a8",
+      "expectedStateVersion": 54,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 55
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 55,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e9c401b1-144d-525f-a148-a1113b2e82a8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "d78946f9-1f5f-462c-a99c-fe01054042dd"
+       ],
+       "offered": 17
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "e9c401b1-144d-525f-a148-a1113b2e82a8",
+      "expectedStateVersion": 55,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e9c401b1-144d-525f-a148-a1113b2e82a8",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.5,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 73,
+   "conversation": 13,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Polynomgleichungen in Funktionsuntersuchungen lösen\n\nDie Kernfrage ist, **welche Gleichung zu deiner Frage an die Funktion passt und wie du sie am geschicktesten löst.** Hier eine Aufgabe zum Einstieg:\n\n**Wie groß muss die Reserve sein?**\n\nEine Station entnimmt einem Tank Wasser und füllt ihn wieder auf. Nach $t$ Minuten hat sich sein Inhalt um $D(t)=t^3-3t^2-9t$ Liter gegenüber dem Start geändert. Wie viel Wasser braucht der Tank zu Beginn, damit in den ersten vier Minuten immer mindestens acht Liter übrig sind? Begründe deine Wahl auch für die Zeit zwischen den vollen Minuten.\n\nSchreib mir deinen Lösungsweg oder auch nur deine erste Idee. Wenn du lieber erst eine Erklärung mit Beispiel möchtest, sag einfach Bescheid.\n\nFalls du an diesem Ziel schon gearbeitet hast: Was hast du bereits gelöst? Frühere Chats kann ich nicht sehen."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 55,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e9c401b1-144d-525f-a148-a1113b2e82a8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "d78946f9-1f5f-462c-a99c-fe01054042dd"
+       ],
+       "offered": 17
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "e9c401b1-144d-525f-a148-a1113b2e82a8",
+      "expectedStateVersion": 55,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e9c401b1-144d-525f-a148-a1113b2e82a8",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.6
+   }
+  },
+  {
+   "index": 74,
+   "conversation": 13,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich habe daran noch nichts gelöst, ich probiere es direkt.\n\n**Idee:** Ich brauche den kleinsten Wert von D(t) auf [0; 4]. Mit Startinhalt V muss immer V + D(t) ≥ 8 gelten.\n\n**Tiefpunkt suchen:**\nD′(t) = 3t² − 6t − 9 = 0\nt² − 2t − 3 = 0\n(t − 3)(t + 1) = 0, also t = 3 oder t = −1. Nur t = 3 liegt im Intervall.\n\n**Werte mit den Rändern vergleichen:**\nD(0) = 0\nD(3) = 27 − 27 − 27 = −27\nD(4) = 64 − 48 − 36 = −20\n\nDer kleinste Wert ist −27, also V − 27 ≥ 8 und damit **V ≥ 35 Liter**.\n\n**Begründung für alle Zeiten dazwischen:**\nIch prüfe, ob D(t) + 27 nie negativ wird. t = 3 ist eine Nullstelle von t³ − 3t² − 9t + 27. Durch Ausklammern in Gruppen:\nt²(t − 3) − 9(t − 3) = (t − 3)(t² − 9) = (t − 3)²(t + 3)\n\nFür 0 ≤ t ≤ 4 ist (t − 3)² ≥ 0 und t + 3 > 0. Also ist immer D(t) ≥ −27.\n\n**Probe:** Mit 35 Litern sind bei t = 3 genau 8 Liter im Tank. Mit weniger als 35 Litern wären es dann unter 8 Liter. Der Tank braucht also zu Beginn mindestens 35 Liter.",
+   "coach": [
+    "Das ist vollständig richtig und sauber begründet. Du hast den negativen Zeitpunkt ausgeschlossen und die Ränder mitverglichen. Stark ist vor allem die Zerlegung $D(t)+27=(t-3)^2(t+3)$: Damit gilt deine Begründung wirklich für jeden Zeitpunkt, nicht nur für die vollen Minuten.\n\nZum Lernziel gehören noch weitere Fragen an eine Funktion und andere Termstrukturen. Deshalb eine zweite Aufgabe:\n\n**Untersuche den Graphen von $f(x)=x^4-8x^2-9$:**\n\n1. Wo trifft der Graph die x-Achse?\n2. Wo hat er waagerechte Tangenten, und was liegt dort jeweils vor (Hoch-, Tief- oder Sattelpunkt)?\n3. Wo hat er Wendestellen?\n\nStelle jeweils selbst die passende Gleichung auf, löse sie ohne digitales Werkzeug und begründe kurz, warum dein Lösungsweg zum Term passt und keine Lösung fehlt oder zu viel ist."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e9c401b1-144d-525f-a148-a1113b2e82a8",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7,
+    "learner": 6
+   }
+  },
+  {
+   "index": 75,
+   "conversation": 13,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Schnittpunkte mit der x-Achse: f(x) = 0**\n\nx⁴ − 8x² − 9 = 0\n\nEs kommen nur gerade Potenzen vor, deshalb substituiere ich z = x² (mit z ≥ 0):\n\nz² − 8z − 9 = 0, also (z − 9)(z + 1) = 0, also z = 9 oder z = −1.\n\nz = −1 fällt weg, weil ein Quadrat nicht negativ ist. Aus x² = 9 folgt **x = 3 oder x = −3**. Mehr gibt es nicht, denn f(x) = (x − 3)(x + 3)(x² + 1) und x² + 1 ist nie null.\n\n**2. Waagerechte Tangenten: f′(x) = 0**\n\nf′(x) = 4x³ − 16x = 4x(x − 2)(x + 2) = 0\n\nHier fehlt das absolute Glied, deshalb klammere ich x aus. Durch x teilen darf ich nicht, sonst geht x = 0 verloren. Nach dem Satz vom Nullprodukt ist **x = 0, x = 2 oder x = −2**. Mehr als drei Lösungen kann eine Gleichung 3. Grades nicht haben.\n\nMit f″(x) = 12x² − 16:\n- f″(0) = −16 < 0, also **Hochpunkt (0 | −9)**\n- f″(2) = 32 > 0, also **Tiefpunkt (2 | −25)**\n- f″(−2) = 32 > 0, also **Tiefpunkt (−2 | −25)**\n\nEinen Sattelpunkt gibt es nicht.\n\n**3. Wendestellen: f″(x) = 0**\n\n12x² − 16 = 0, also x² = 4/3, also **x = 2/√3 ≈ 1,15 oder x = −2/√3 ≈ −1,15**\n\nHier steht kein lineares Glied, deshalb kann ich direkt nach x² umstellen und muss beide Wurzeln nehmen. f″ ist eine nach oben geöffnete Parabel mit zwei einfachen Nullstellen. Sie wechselt dort also jeweils das Vorzeichen, und es sind wirklich beides Wendestellen. Die Punkte sind (±2/√3 | −161/9), also etwa (±1,15 | −17,9).\n\n**Kurze Probe:** f ist achsensymmetrisch zur y-Achse, und dazu passt, dass die Lösungen jeweils paarweise ± auftreten. Außerdem ist f(3) = 81 − 72 − 9 = 0.",
+   "coach": [
+    "Alle drei Teile stimmen, auch die y-Werte und die Art der Punkte. Du hast jeweils das passende Verfahren gewählt und begründet:\n\n- **Substitution** bei nur geraden Potenzen, wobei du $z=-1$ zu Recht verworfen hast\n- **Ausklammern** ohne durch $x$ zu teilen, sodass $x=0$ erhalten bleibt\n- **Wurzelziehen** mit beiden Vorzeichen und Nachweis des Vorzeichenwechsels von $f''$\n\n**Das Lernziel „Polynomgleichungen in Funktionsuntersuchungen lösen“ ist damit aus meiner Sicht erreicht und gespeichert.**\n\nAls Nächstes ist **„Ganzrationale Funktionen mit Differentialrechnung analysieren“** vorgeschlagen. Dort untersuchst du solche Funktionen flexibel, prüfst deine Ergebnisse auf Plausibilität und nutzt digitale Werkzeuge zur Kontrolle.\n\nWollen wir damit weitermachen, oder hast du noch Fragen zu den Gleichungen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e9c401b1-144d-525f-a148-a1113b2e82a8",
+      "expectedStateVersion": 55,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e9c401b1-144d-525f-a148-a1113b2e82a8",
+      "savedMastery": 1,
+      "stateVersion": 56,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "d78946f9-1f5f-462c-a99c-fe01054042dd"
+       ],
+       "offered": 18
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.5,
+    "learner": 7.5
+   }
+  },
+  {
+   "index": 76,
+   "conversation": 13,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Ganzrationale Funktionen mit Differentialrechnung analysieren\n\nJetzt setzt du alles zu einem Gesamtbild zusammen und prüfst, ob man einer Darstellung am Bildschirm trauen kann.\n\n**Was übersehen die Messpunkte?**\n\nEine Software verbindet für $f(x)=x^3-12x$ auf $[-4,4]$ nur die Stützpunkte an den Stellen $-4$, $0$ und $4$. Die Vorschau zeigt eine steigende Gerade.\n\n1. Untersuche den wahren Verlauf mit Monotonie, Extrempunkten, Randwerten und Wendepunkt.\n2. Welche zusätzlichen Punkte würdest du zur Kontrolle in der Vorschau anzeigen?\n3. Erkläre, was diese Kontrolle leisten kann.\n\nSchreib deine Lösung mit kurzen Begründungen auf. Wenn du irgendwo hängst oder erst eine Erklärung möchtest, frag einfach."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "d78946f9-1f5f-462c-a99c-fe01054042dd",
+      "expectedStateVersion": 56,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 57
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 57,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d78946f9-1f5f-462c-a99c-fe01054042dd",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "6517427b-cf4e-5ebf-9a76-e1035617687c"
+       ],
+       "offered": 17
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d78946f9-1f5f-462c-a99c-fe01054042dd",
+      "expectedStateVersion": 57,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d78946f9-1f5f-462c-a99c-fe01054042dd",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.4,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 77,
+   "conversation": 13,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Pause. Wenn du weitermachen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) mit „Lernen starten“. Schöne Weihnachtstage!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d78946f9-1f5f-462c-a99c-fe01054042dd",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.7
+   }
+  },
+  {
+   "index": 78,
+   "conversation": 14,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Ganzrationale Funktionen mit Differentialrechnung analysieren\n\nDie Leitfrage dabei: **Woher weißt du, dass deine Skizze nichts Wichtiges verschweigt?** Ein Rechner zeigt nur einzelne Punkte oder einen Ausschnitt. Die Ableitungen verraten dir, was dazwischen passiert.\n\n**Aufgabe: Was übersehen die Messpunkte?**\n\nEine Software verbindet für $f(x)=x^3-12x$ auf $[-4,4]$ nur die Stützpunkte an den Stellen $-4$, $0$ und $4$. Die Vorschau zeigt eine steigende Gerade.\n\n1. Untersuche den wahren Verlauf mit Monotonie, Extrempunkten, Randwerten und Wendepunkt.\n2. Welche zusätzlichen Punkte würdest du zur Kontrolle in der Vorschau anzeigen?\n3. Erkläre, was diese Kontrolle leisten kann.\n\nSchreib deinen Rechenweg mit kurzen Begründungen auf, gern auch erst nur eine erste Idee. Wenn du unsicher bist, erkläre ich dir das Vorgehen vorher an einem anderen Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 57,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d78946f9-1f5f-462c-a99c-fe01054042dd",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "6517427b-cf4e-5ebf-9a76-e1035617687c"
+       ],
+       "offered": 17
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d78946f9-1f5f-462c-a99c-fe01054042dd",
+      "expectedStateVersion": 57,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d78946f9-1f5f-462c-a99c-fe01054042dd",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.4
+   }
+  },
+  {
+   "index": 79,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Verlauf**\n\nAbleitungen: f′(x) = 3x² − 12, f″(x) = 6x, f‴(x) = 6\n\n**Extrempunkte:** f′(x) = 0 ⇒ x² = 4 ⇒ x = ±2\n- f″(−2) = −12 < 0, also Hochpunkt H(−2 | 16)\n- f″(2) = 12 > 0, also Tiefpunkt T(2 | −16)\n\n**Monotonie:** f′ ist eine nach oben geöffnete Parabel mit den Nullstellen ±2. Ich habe zur Probe f′(−3) = 15, f′(0) = −12 und f′(3) = 15 berechnet.\n- [−4, −2]: f steigt\n- [−2, 2]: f fällt\n- [2, 4]: f steigt\n\n**Randwerte:** f(−4) = −16, f(4) = 16. Damit ist der größte Wert 16 (bei x = −2 und x = 4) und der kleinste −16 (bei x = −4 und x = 2).\n\n**Wendepunkt:** f″(x) = 0 ⇒ x = 0, und f‴(0) = 6 ≠ 0, also W(0 | 0). Links davon ist der Graph rechtsgekrümmt, rechts linksgekrümmt.\n\nDie Vorschau ist also falsch: Zwischen −2 und 2 fällt die Funktion, obwohl die Gerade durchgehend steigt.\n\n**2. Zusätzliche Punkte**\n\nAuf jeden Fall (−2 | 16) und (2 | −16), weil der Graph dort die Richtung wechselt. Zusätzlich würde ich die Nullstellen anzeigen: x(x² − 12) = 0, also x = 0 und x = ±√12 ≈ ±3,46.\n\n**3. Was die Kontrolle leistet**\n\nMit den Extrempunkten sieht man in der Vorschau das Auf und Ab, und weitere Punkte kann man nutzen, um die Lage der Kurve zu prüfen. Die Punkte allein beweisen aber nichts, weil zwischen ihnen trotzdem noch etwas passieren könnte. Außerdem sind die Verbindungsstrecken nicht die echte Kurve, die ist gekrümmt. Sicher bin ich nur durch die Ableitung: f′ hat bloß die zwei Nullstellen ±2, deshalb kann es zwischen den Stützpunkten keine weiteren Richtungswechsel geben.",
+   "coach": [
+    "Das ist vollständig richtig, mit sauberen Begründungen. Besonders gut ist dein letzter Punkt: Einzelne Punkte beweisen nichts. Erst weil $f'$ genau die zwei Nullstellen $\\pm2$ hat, weißt du, dass dir kein Richtungswechsel entgeht.\n\nEin paar Aspekte dieses Lernziels kamen in der Aufgabe noch nicht vor, deshalb noch eine zweite.\n\n**Aufgabe: Was liegt außerhalb des Fensters?**\n\nGegeben ist $g(x)=x^4-8x^2+3$ für alle reellen $x$. Ein Rechner zeigt nur das Fenster $0\\le x\\le 1{,}5$.\n\n1. **Symmetrie:** Welche Symmetrie hat der Graph von $g$? Begründe am Term. Welche hat im Vergleich dazu $f(x)=x^3-12x$ von eben, und warum?\n2. **Enden:** Wie verhält sich $g$ weit links und weit rechts? Begründe mit dem Term.\n3. **Verlauf:** Bestimme alle Extrem- und Wendepunkte.\n4. **Fenster:** Was verschweigt der Ausschnitt? Und woher weißt du, dass auch außerhalb eines größeren Fensters, das alle deine Punkte zeigt, nichts Neues mehr passiert?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d78946f9-1f5f-462c-a99c-fe01054042dd",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.2,
+    "learner": 8.3
+   }
+  },
+  {
+   "index": 80,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Symmetrie**\n\ng(−x) = (−x)⁴ − 8(−x)² + 3 = x⁴ − 8x² + 3 = g(x). Der Graph ist also **achsensymmetrisch zur y-Achse**, weil nur gerade Exponenten vorkommen (die 3 zählt als 3x⁰).\n\nBei f gilt f(−x) = −x³ + 12x = −f(x). Der Graph ist **punktsymmetrisch zum Ursprung**, weil nur ungerade Exponenten vorkommen.\n\n**2. Enden**\n\ng(x) = x⁴ · (1 − 8/x² + 3/x⁴). Für x → ±∞ geht die Klammer gegen 1 und x⁴ gegen +∞. Also gilt g(x) → +∞ auf beiden Seiten.\n\n**3. Verlauf**\n\ng′(x) = 4x³ − 16x = 4x(x² − 4), g″(x) = 12x² − 16, g‴(x) = 24x\n\nExtrempunkte: g′(x) = 0 ⇒ x = 0 oder x = ±2\n- g″(0) = −16 < 0: Hochpunkt (0 | 3)\n- g″(±2) = 32 > 0: Tiefpunkte (−2 | −13) und (2 | −13)\n\nWendepunkte: g″(x) = 0 ⇒ x² = 4/3 ⇒ x = ±2/√3 ≈ ±1,15. Dort ist g‴ ≠ 0.\ng(±2/√3) = 16/9 − 32/3 + 3 = −53/9 ≈ −5,89, also W₁(−1,15 | −5,89) und W₂(1,15 | −5,89).\n\n**4. Fenster**\n\nIm Ausschnitt sieht man den Graphen nur von (0 | 3) bis (1,5 | −9,94) fallen, mit einem Wendepunkt. Es fehlen die ganze linke Hälfte, die beiden Tiefpunkte, der Wiederanstieg und damit die W-Form. Man könnte sogar denken, die Funktion fällt immer weiter.\n\nEin Fenster wie −3 ≤ x ≤ 3 mit −15 ≤ y ≤ 15 zeigt alle Punkte (Probe: g(±3) = 12). Außerhalb passiert nichts Neues, weil g′ und g″ keine weiteren Nullstellen haben:\n- Für x > 2 ist g′(x) > 0 (Probe: g′(3) = 60), der Graph steigt nur noch.\n- Für x < −2 ist g′(x) < 0, der Graph fällt dort von links kommend nur.\n- Für |x| > 2/√3 ist g″(x) > 0, der Graph bleibt linksgekrümmt.\n\nZusammen mit g(x) → +∞ ist damit der ganze Verlauf geklärt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Auch die zweite Aufgabe ist komplett richtig. **Damit ist „Ganzrationale Funktionen mit Differentialrechnung analysieren“ nach meiner Einschätzung gemeistert und gespeichert.** 🎉\n\nDas hast du gezeigt:\n- **Verlauf:** Extrem- und Wendepunkte, Monotonie und Randwerte hast du sicher bestimmt und mit den Ableitungen begründet.\n- **Symmetrie und Enden:** Beides hast du direkt am Term nachgewiesen, die Symmetrie auch im Vergleich von $f$ und $g$.\n- **Rechnerbilder:** Du hast erkannt, was die Vorschau und das Fenster verschweigen, und warum erst die Ableitungen Sicherheit geben.\n\nEin kleiner Feinschliff: Bei $g$ solltest du für die Wendepunkte den **Vorzeichenwechsel von $g''$** oder $g'''\\neq0$ kurz mit Werten belegen. Du hast $g'''\\neq0$ genannt, und mit $g'''\\!\\left(\\pm\\tfrac{2}{\\sqrt3}\\right)=\\pm\\tfrac{48}{\\sqrt3}$ wäre es ganz ausdrücklich.\n\nAls Nächstes schlage ich die Prüfungsaufgabe **„Der Bildausschnitt für ein Ornament“** vor, die diese Einheit abschließt. Dort arbeitest du allein und gibst einmal ab. Wollen wir damit weitermachen, oder hast du noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d78946f9-1f5f-462c-a99c-fe01054042dd",
+      "expectedStateVersion": 57,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d78946f9-1f5f-462c-a99c-fe01054042dd",
+      "savedMastery": 1,
+      "stateVersion": 58,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "c8d21ed5-775d-5456-baaf-80ea9a39f598"
+       ],
+       "offered": 18
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.6,
+    "learner": 8.7
+   }
+  },
+  {
+   "index": 81,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Der Bildausschnitt für ein Ornament\n\nDas ist eine Prüfungsaufgabe mit **maximal 15 Punkten**. Bearbeite alle Teile allein und gib sie **zusammen in einer Abgabe** ab. Bis dahin prüfe oder bespreche ich nichts. Du kannst tippen oder gut lesbare Fotos deines Rechenwegs schicken.\n\n---\n\n**A.** Die Linie eines Ornaments ist der Graph von $p(x)=x^4/4+ax^3+9$ für alle reellen $x$. Für den Entwurf sind zwei Wendepunkte vorgeschrieben. Ihr waagerechter Abstand beträgt vier Einheiten, keiner liegt links der senkrechten Achse. Rekonstruiere den Koeffizienten $a$. Zeige, dass die beiden Punkte bei deiner Wahl wirklich Wendepunkte sind. In welche Richtung wechselt die Krümmung am rechten Punkt?\n\n**B.** Jemand sucht die waagerechten Tangenten. Im Entwurfsblatt steht: „Ich teile die Gleichung für die Steigung null durch $x^2$. Was dann übrig bleibt, liefert alle Stellen.“ Prüfe die Vollständigkeit dieses Weges. Repariere die Rechnung, ordne jeder waagerechten Tangente die richtige Punktart zu und gib die zugehörigen Höhen an.\n\n**C.** Die Vorschau zeigt nur $1\\le x\\le5$ und Höhen von $-60$ bis $10$. In der Legende steht: „Ein Wendepunkt, keine Hoch- oder Tiefpunkte.“ Schreibe eine vollständige Legende für die ganze Linie. Nenne die Koordinaten aller Hoch-, Tief- und Wendepunkte, kennzeichne die im Fenster sichtbaren und begründe, warum außerhalb deiner Liste nichts mehr fehlt.\n\n**D.** Für die Rückseite der Karte schlägt jemand vor, die rechte Hälfte an der senkrechten Achse zu spiegeln: „Beide Enden zeigen nach oben, also entsteht dabei wieder dieselbe Linie.“ Prüfe diese Begründung am Entwurf. Zeige auch, warum beide Enden nach oben laufen.\n\n**E.** Die Zierlinie verläuft als waagerechte Gerade $y=9$ über die ganze Karte. Im Begleitheft steht: „Eine Linie vierten Grades trifft die Zierlinie viermal und hat drei Extremstellen.“ Beurteile den Satz und bestimme dazu alle gemeinsamen Punkte mit der Zierlinie. Was sagt der Grad wirklich über die Zahl der Extremstellen und der Wendestellen aus?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "c8d21ed5-775d-5456-baaf-80ea9a39f598",
+      "expectedStateVersion": 58,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 59
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 59,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c8d21ed5-775d-5456-baaf-80ea9a39f598",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "6517427b-cf4e-5ebf-9a76-e1035617687c"
+       ],
+       "offered": 17
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c8d21ed5-775d-5456-baaf-80ea9a39f598",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.3,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 82,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Koeffizient a**\n\np′(x) = x³ + 3ax², p″(x) = 3x² + 6ax = 3x(x + 2a), p‴(x) = 6x + 6a\n\np″(x) = 0 ⇒ x = 0 oder x = −2a. Der Abstand soll 4 sein und keine Stelle links der y-Achse liegen, also −2a = 4 und damit **a = −2**.\n\np(x) = x⁴/4 − 2x³ + 9, p″(x) = 3x(x − 4), p‴(x) = 6x − 12\n\nNachweis: p″(0) = 0 und p‴(0) = −12 ≠ 0, außerdem p″(4) = 0 und p‴(4) = 12 ≠ 0. Also sind beides Wendestellen. Die Punkte sind (0 | 9) und (4 | −55).\n\nAm rechten Punkt wechselt p″ von negativ nach positiv (p″(3) = −9, p″(5) = 15), also **von rechtsgekrümmt zu linksgekrümmt**.\n\n**B. Waagerechte Tangenten**\n\np′(x) = x³ − 6x² = x²(x − 6)\n\nDer Weg ist unvollständig: Durch x² darf man nur für x ≠ 0 teilen, so geht die Lösung x = 0 verloren. Richtig ist es mit dem Satz vom Nullprodukt: x = 0 oder x = 6.\n\n- x = 0: p′(−1) = −7, p′(1) = −5, kein Vorzeichenwechsel. **Sattelpunkt** (0 | 9), Tangente **y = 9**.\n- x = 6: p′(5) = −25, p′(7) = 49, Wechsel von − nach +. **Tiefpunkt** (6 | −99), Tangente **y = −99**.\n\n**C. Legende für die ganze Linie**\n\n- Hochpunkte: keine\n- Tiefpunkt: (6 | −99), im Fenster nicht sichtbar\n- Wendepunkte: (0 | 9), zugleich Sattelpunkt, nicht sichtbar; (4 | −55), **sichtbar**\n\nZum Fenster: p(1) = 7,25 liegt noch drin, p(5) = −84,75 liegt schon unter −60. Die Linie verlässt das Fenster also unten, kurz nach x = 4.\n\nDie alte Legende ist falsch: Es gibt einen Tiefpunkt und zwei Wendepunkte.\n\nVollständigkeit: p′ hat nur die Nullstellen 0 und 6, p″ nur 0 und 4. Für x < 6 (außer bei x = 0) ist p′ < 0, die Linie fällt. Für x > 6 ist p′ > 0, sie steigt. Die Krümmung ist für x < 0 links, zwischen 0 und 4 rechts und für x > 4 wieder links. Weitere Wechsel kann es nicht geben.\n\n**D. Spiegelung**\n\np(−x) = x⁴/4 + 2x³ + 9 ≠ p(x), zum Beispiel p(2) = −3, aber p(−2) = 29. Der Graph ist nicht achsensymmetrisch zur y-Achse, beim Spiegeln der rechten Hälfte entsteht also eine **andere Linie** (mit Tiefpunkten bei x = ±6, links dagegen hat p keinen). Dass beide Enden nach oben zeigen, sagt nur etwas über das Verhalten weit außen, nicht über Symmetrie.\n\nEnden: p(x) = x⁴ · (1/4 − 2/x + 9/x⁴). Für x → ±∞ geht die Klammer gegen 1/4 und x⁴ gegen +∞, also p(x) → +∞ auf beiden Seiten.\n\n**E. Zierlinie y = 9**\n\nx⁴/4 − 2x³ + 9 = 9 ⇒ x³(x/4 − 2) = 0 ⇒ x = 0 (dreifach) oder x = 8\n\nGemeinsame Punkte: **(0 | 9) und (8 | 9)**. Bei (0 | 9) ist die Zierlinie die Tangente im Sattelpunkt und wird dort durchquert.\n\nDer Satz ist für diese Linie falsch: Sie trifft die Zierlinie nur zweimal und hat nur eine Extremstelle (x = 6).\n\nWas Grad 4 wirklich sagt:\n- Eine waagerechte Gerade wird **höchstens** viermal getroffen.\n- p′ hat Grad 3, also gibt es höchstens 3 Extremstellen. Da p′ sein Vorzeichen mindestens einmal wechselt, gibt es mindestens eine. Möglich sind **1 oder 3**.\n- p″ hat Grad 2, also gibt es **0 oder 2** Wendestellen. Bei einer doppelten Nullstelle von p″ wechselt das Vorzeichen nicht, dann ist es keine Wendestelle.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 15 von 15 Punkten** (Bestehensgrenze 12,5). Nach meiner Bewertung ist **„Der Bildausschnitt für ein Ornament“ gemeistert und gespeichert.** Stark! 🎉\n\n| Teil | Punkte | Was überzeugt |\n|---|---|---|\n| **A** Koeffizient | 3/3 | $a=-2$ aus Lage und Abstand hergeleitet, beide Krümmungswechsel nachgewiesen, Richtung am rechten Punkt richtig |\n| **B** Waagerechte Tangenten | 3/3 | Die beim Teilen verlorene Stelle $x=0$ gefunden, Sattel- und Tiefpunkt per Vorzeichen unterschieden, Höhen $9$ und $-99$ |\n| **C** Legende | 3/3 | Vollständig, sichtbarer Punkt $(4\\mid-55)$ markiert, Vollständigkeit über alle Nullstellen von $p'$ und $p''$ begründet |\n| **D** Spiegelung | 3/3 | Mit $p(2)\\neq p(-2)$ widerlegt, Verlauf der Enden sauber begründet |\n| **E** Zierlinie | 3/3 | Beide gemeinsamen Punkte bestimmt, den Satz widerlegt, Obergrenzen richtig eingeordnet |\n\n**Vergleich mit der Musterlösung:** Deine Wege stimmen im Kern mit ihr überein. In E gehst du sogar weiter: Du begründest nicht nur die Obergrenzen, sondern auch, dass hier 1 oder 3 Extremstellen und 0 oder 2 Wendestellen möglich sind.\n\nAls Nächstes schlage ich **„Einfache gebrochen rationale und Wurzelfunktionen ableiten“** vor. Wollen wir damit weitermachen, oder möchtest du noch etwas zur Prüfung fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "c8d21ed5-775d-5456-baaf-80ea9a39f598",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "c8d21ed5-775d-5456-baaf-80ea9a39f598",
+      "expectedStateVersion": 59,
+      "earnedPoints": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "c8d21ed5-775d-5456-baaf-80ea9a39f598",
+      "savedMastery": 1,
+      "stateVersion": 60,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "6517427b-cf4e-5ebf-9a76-e1035617687c"
+       ],
+       "offered": 17
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14.7,
+    "learner": 16.2
+   }
+  },
+  {
+   "index": 83,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Einfache gebrochen rationale und Wurzelfunktionen ableiten\n\nDie Potenzregel kennst du für $x^n$ mit natürlichem $n$. Jetzt geht es darum, was passiert, wenn die Potenz **im Nenner** oder **unter der Wurzel** steht, und vor allem, **warum** die Ableitung dann so aussieht.\n\n**Aufgabe: Zwei Kurven an derselben Stelle**\n\nVergleiche $u(x)=\\dfrac{5}{x^4}$ und $v(x)=6\\sqrt{x}$ an der Stelle $x=4$.\n\n1. Bestimme beide Ableitungsfunktionen samt Geltungsbereich und die Steigungen dort.\n2. Begründe jeweils einen Umformungsschritt, der die Ableitung erklärt.\n3. Welche der beiden Kurven erreicht die senkrechte Achse, und hat sie dort eine endliche Steigung?\n4. Der Graph von $z(x)=\\dfrac{5}{(x-2)^4}-1$ entsteht durch Schieben aus dem Graphen von $u$. Beschreibe die Verschiebung. An welcher Stelle hat der Graph von $z$ die Steigung $u'(4)$? Begründe auch das.\n\nVersuch es gern direkt. Wenn dir die Begründungen über den Differenzenquotienten noch neu sind, erkläre ich sie dir vorher an $\\dfrac1x$."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "6517427b-cf4e-5ebf-9a76-e1035617687c",
+      "expectedStateVersion": 60,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 61
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 61,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6517427b-cf4e-5ebf-9a76-e1035617687c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "e28e906e-e4f4-5cb1-b4b1-9bdc67d2ef32"
+       ],
+       "offered": 16
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "6517427b-cf4e-5ebf-9a76-e1035617687c",
+      "expectedStateVersion": 61,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6517427b-cf4e-5ebf-9a76-e1035617687c",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11.4,
+    "learner": 1.5
+   }
+  }
+ ]
+}

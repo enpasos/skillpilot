@@ -1,0 +1,933 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "9939f0f8-86e6-560d-9d87-52f6cb672cfe",
+ "label": "locating-and-counting-points-of-intersection",
+ "title": "Schnittpunkte eingrenzen und zählen",
+ "taskId": "15316db0-8c6a-5703-bc4e-e5379963e1a3",
+ "contentSha256": "sha256:f44b168f5ecc0101bbf3e6e479ceddd8928678a834395d15551e103343901406",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "8788f2130d0142121242e2abd9b52ceb67214014",
+  "backendBuild": "8788f2130d0142121242e2abd9b52ceb67214014",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:f441748c46909ecab1fc1ed6e4ab6eaa2ecacb7912dad80c532a79f9cf30a829"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:d37faeca48f5790e1a245dc01e79f40d74f77aed4028b397187362d706378068",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  },
+  {
+   "fromConversation": 35,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:1ef80958046cdd2a2dcf7458f1a54b5b6a1be7c03ca44ade261f459a37431818",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "e2",
+  "focus": "E2 · Einführungsphase",
+  "blocks": 17,
+  "sequence": [
+   "reading-gradients-from-the-graph-of-the-derivative",
+   "the-power-rule-and-differentiating-polynomials",
+   "monotonicity-and-extrema-using-the-first-derivative",
+   "finding-maxima-and-minima-using-the-second-derivative",
+   "concavity-and-points-of-inflection",
+   "necessary-and-sufficient-conditions-for-features-of-curves",
+   "investigating-the-shape-of-a-polynomial-graph",
+   "differentiating-reciprocals-and-roots",
+   "the-derivatives-of-sine-and-cosine",
+   "tangents-normals-and-angles-of-intersection",
+   "using-a-tangent-as-an-approximation",
+   "locating-and-counting-points-of-intersection",
+   "optimisation-on-an-interval",
+   "reconstructing-a-polynomial-from-two-conditions",
+   "adding-and-scaling-displacements-in-3d",
+   "distance-between-two-points-in-3d",
+   "lines-line-segments-and-travel-time-in-3d"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 225,
+  "conversations": 34,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-e2/autopilot/walk-autopilot-transcript-225.json",
+   "finalSha256": "sha256:2fdcdce6432f7690b701bd18d9040d988f7e139c3cd9749859bcd5355ed85c02",
+   "sha256": "sha256:b79e794435f64fa68e0ec244b5ee03df597830b82e5c278b5a8d6b4642e8df8a",
+   "bytes": 696837,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 128,
+  "restoredOpenings": [
+   "71cec9fb-3751-4d61-8b34-c5adbbf6e5f2"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 127,
+   "firstGoalId": "1675fdde-cba7-5456-ae70-a846e1924a68",
+   "chosenBy": "backend",
+   "startedInTurn": 126
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "1675fdde-cba7-5456-ae70-a846e1924a68",
+     "completed": true,
+     "turn": 129,
+     "conversation": 23,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "f40fcaf7-c630-589c-9f48-6c9e69da0b9d",
+     "completed": true,
+     "turn": 134,
+     "conversation": 24,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "27bdc580-ba17-5399-bf02-48f354846d1d",
+     "completed": true,
+     "turn": 137,
+     "conversation": 24,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 130,
+   "conversation": 23,
+   "stoppedAtGoalId": "f40fcaf7-c630-589c-9f48-6c9e69da0b9d",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 24,
+   "turn": 131,
+   "newLearningSession": true,
+   "resumedAtGoalId": "f40fcaf7-c630-589c-9f48-6c9e69da0b9d",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "15316db0-8c6a-5703-bc4e-e5379963e1a3",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:783d0ab85340caa14eaaa5e10ff8ff18b84d895ee80e3c64b4c916b944891c8b",
+    "rubricRevision": "sha256:786614141d4eed69251dd2298cf7d7e0884ed7b74320682305a7b80a7c1657a0",
+    "fingerprint": "sha256:4014e536e279977dd1ac5cd15bee01dbffe037b1804e79680dc096d78c072a45",
+    "passedAt": "2026-12-25T16:20:45.250502Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 138,
+   "taskCoverage": 0.99,
+   "handedInTurn": 139,
+   "evaluatedInTurn": 139,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 139,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 139,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:783d0ab85340caa14eaaa5e10ff8ff18b84d895ee80e3c64b4c916b944891c8b",
+    "rubricRevision": "sha256:786614141d4eed69251dd2298cf7d7e0884ed7b74320682305a7b80a7c1657a0",
+    "fingerprint": "sha256:4014e536e279977dd1ac5cd15bee01dbffe037b1804e79680dc096d78c072a45",
+    "passedAt": "2026-12-25T16:20:45.250502Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "c0e34fa8-fde5-5a4e-9b84-c5d5db719b58",
+   "toTitle": "Mathematische Probleme erkennen und formulieren",
+   "to": {
+    "block": "optimisation-on-an-interval",
+    "unitId": "becdd912-cca0-5df1-97b5-c2af29ee9bee"
+   },
+   "turn": 139,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 126,
+   "goalId": "1675fdde-cba7-5456-ae70-a846e1924a68",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 129,
+   "goalId": "f40fcaf7-c630-589c-9f48-6c9e69da0b9d",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 134,
+   "goalId": "27bdc580-ba17-5399-bf02-48f354846d1d",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 137,
+   "goalId": "15316db0-8c6a-5703-bc4e-e5379963e1a3",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 139,
+   "goalId": "c0e34fa8-fde5-5a4e-9b84-c5d5db719b58",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 23,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T16:17:56.304Z",
+   "endedAt": "2026-12-25T16:18:44.133Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 24,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T16:18:44.797Z",
+   "endedAt": "2026-12-25T16:20:51.058Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "1675fdde-cba7-5456-ae70-a846e1924a68": "Anzahl von Graph-Schnittpunkten anschaulich begründen",
+  "f40fcaf7-c630-589c-9f48-6c9e69da0b9d": "Bisektionsverfahren zur Nullstellennäherung anwenden",
+  "27bdc580-ba17-5399-bf02-48f354846d1d": "Heuristischen Stetigkeitsbegriff zum Argumentieren nutzen",
+  "15316db0-8c6a-5703-bc4e-e5379963e1a3": "Wann stimmt die Temperatur im Färbebad?",
+  "c0e34fa8-fde5-5a4e-9b84-c5d5db719b58": "Mathematische Probleme erkennen und formulieren",
+  "6986ca35-ff4c-5a8b-aba6-203bc4837770": "Die Höhenmarken am Papierrelief"
+ },
+ "cost": {
+  "coachUsd": 0.5854,
+  "learnerUsd": 0.1441,
+  "totalUsd": 0.7295
+ },
+ "startedAt": "2026-12-25T16:17:56.304Z",
+ "finishedAt": "2026-12-25T16:20:51.058Z",
+ "transcript": [
+  {
+   "index": 126,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Erstes Blatt**\n\nDie Gerade berührt die Kante bei x = 30, ist also dort die Tangente.\n\n- Steigung: (46 − 50)/(38 − 22) = −4/16 = −1/4\n- Höhe bei 30: 50 − 1/4 · 8 = 48\n- Näherung: **t(x) = 48 − 1/4 · (x − 30)**\n\nGesichert sind damit für die Kante selbst die **Höhe P(30) = 48 mm** und die **Steigung P′(30) = −1/4**, weil Tangente und Kante im Berührpunkt darin übereinstimmen.\n\nSchätzung bei x = 33: 48 − 3/4 = **47,25 mm**. Das ist nur ein Näherungswert.\n\nProbe: t(38) = 48 − 2 = 46 ✓\n\n**B. Zweites Blatt**\n\nDie Rechnung 54 − 53 = 1 misst, wie weit die **Tangentenhöhe** über der Mindesthöhe liegt. Sie misst weder den Abstand der Kante zur Mindesthöhe noch den Fehler.\n\nDie Kante ist nach unten gekrümmt, also liegt die Tangente oberhalb der Kante (oder auf ihr). Die wahre Höhe ist daher **höchstens** 54 mm. Sie kann auch unter 53 mm liegen, zum Beispiel bei 52 mm. Die Angaben sichern die geforderte Höhe also **nicht**.\n\nFür eine Freigabe reicht die Angabe, dass der **Fehler an dieser Marke höchstens 1 mm** ist. Dann gilt: Kantenhöhe ≥ 54 − 1 = 53 mm.\n\n**C. Drittes Blatt**\n\nTangente an der Stelle a: P(a) = 80 − a²/25 und P′(a) = −2a/25.\n\nt(x) − P(x) = 80 − a²/25 − (2a/25)(x − a) − 80 + x²/25 = (x² − 2ax + a²)/25 = (x − a)²/25\n\nDer Fehler wächst also mit dem Abstand zur Berührstelle. Bei zwei Berührstellen a und b mit Abstand d = b − a nimmt man immer die nähere. Der Abstand dorthin ist höchstens d/2, und dieser Wert wird **genau in der Mitte** erreicht. Dort ist deshalb der Fehler am größten, und beide Tangenten liefern dort denselben Fehler.\n\n(d/2)²/25 ≤ 9/25, also d/2 ≤ 3 und **d ≤ 6 mm**.\n\nProbe mit a = 10 und b = 16: bei x = 13 ist der Fehler 3²/25 = 9/25 ✓\n\n**D. Tangente bei x = 20**\n\nP(20) = 64 und P′(20) = −1,6, also t(x) = 64 − 1,6 · (x − 20).\n\n| x | Kante P(x) | Tangente t(x) | Fehler |\n|---|---|---|---|\n| 10 | 76 | 80 | 4 |\n| 30 | 44 | 48 | 4 |\n\nDer Schluss ist **falsch**: Beide Tangentenhöhen liegen um **4 mm** daneben, nicht höchstens um 2 mm.\n\nDie Höhenunterschiede stimmen trotzdem überein, weil die Tangente an beiden Marken **gleich viel und in dieselbe Richtung** (zu hoch) abweicht. Beide Marken sind gleich weit (10 mm) von der Berührstelle entfernt. Beim Subtrahieren hebt sich der Fehler deshalb auf:\n\nP(10) − P(30) = (80 − 4) − (48 − 4) = 80 − 48 = **32 mm**\n\nDie Kante liegt bei x = 10 also 32 mm höher als bei x = 30. Ein richtiger Unterschied sagt somit nichts darüber, wie genau die einzelnen Höhen sind.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# 12 von 12 Punkten: bestanden\n\nZum Bestehen waren 10 Punkte nötig. Die Prüfung **„Die Höhenmarken am Papierrelief“** ist gespeichert und gilt als gemeistert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** | 3 / 3 | Die Näherung aus den zwei Marken rekonstruiert, Höhe 48 und Steigung −1/4 über die Berührung auf die Kante übertragen, 47,25 als Schätzwert angegeben. |\n| **B** | 3 / 3 | Die Differenz richtig gedeutet, mit der Krümmung die Überschätzung begründet und eine ausreichende Fehlergrenze (höchstens 1 mm) genannt. |\n| **C** | 3 / 3 | Den Fehler (x − a)²/25 allgemein hergeleitet, das Maximum in der Mitte begründet und d ≤ 6 mm bestimmt. |\n| **D** | 3 / 3 | Den Schluss mit dem Fehler von je 4 mm widerlegt, das Aufheben beim Subtrahieren erklärt und 32 mm angegeben. |\n\n**Vergleich mit der Musterlösung:** Deine Ergebnisse und Begründungen stimmen mit ihr überein. In C nennt sie zusätzlich ausdrücklich, dass jede größere Lücke die Grenze in ihrer Mitte verletzt. Das folgt aus deiner Ungleichung, du kannst den Satz bei „höchstens“-Fragen aber gern dazuschreiben.\n\n**Ein Gedanke zum Mitnehmen aus D:** Die Fehler heben sich hier nur auf, weil beide Marken gleich weit von der Berührstelle entfernt sind und die Kante eine Parabel ist. Bei anderen Kurven gilt das nicht automatisch.\n\nAls Nächstes käme **„Anzahl von Graph-Schnittpunkten anschaulich begründen“**. Sollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "6986ca35-ff4c-5a8b-aba6-203bc4837770",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "6986ca35-ff4c-5a8b-aba6-203bc4837770",
+      "expectedStateVersion": 55,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "6986ca35-ff4c-5a8b-aba6-203bc4837770",
+      "savedMastery": 1,
+      "stateVersion": 56,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1675fdde-cba7-5456-ae70-a846e1924a68",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1675fdde-cba7-5456-ae70-a846e1924a68",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.6,
+    "learner": 12.8
+   }
+  },
+  {
+   "index": 127,
+   "conversation": 23,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Anzahl von Graph-Schnittpunkten anschaulich begründen\n\nDie Kernfrage ist: **Wie oft kann eine Gerade einen Graphen treffen, und woher weißt du, dass es nicht öfter ist?** Dafür verfolgst du den Graphen Abschnitt für Abschnitt und prüfst, ob er dabei die Höhe der Geraden erreicht.\n\n**Deine Aufgabe**\n\nEin glatter Graph\n- fällt streng von der Höhe 11 auf −2,\n- steigt dann streng auf 7\n- und fällt danach streng auf −5.\n\n1. Skizziere zuerst einen passenden Graphen.\n2. Die waagerechte Tangente am inneren Tiefpunkt wird über den ganzen beschriebenen Bereich verlängert. Wie oft trifft sie den Graphen?\n3. Was ändert sich, wenn du die Gerade um eine Einheit nach unten verschiebst?\n4. Begründe beide Anzahlen.\n5. In welchen Höhen musst du eine waagerechte Gerade einzeichnen, damit sie den Graphen genau dreimal trifft?\n\nSchick mir gern ein Foto deiner Skizze oder beschreibe sie, zusammen mit deinen Begründungen. Wenn dir das Thema noch neu ist, sag Bescheid, dann erkläre ich es dir zuerst an einem anderen Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 56,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1675fdde-cba7-5456-ae70-a846e1924a68",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "f40fcaf7-c630-589c-9f48-6c9e69da0b9d"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "1675fdde-cba7-5456-ae70-a846e1924a68",
+      "expectedStateVersion": 56,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1675fdde-cba7-5456-ae70-a846e1924a68",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.2
+   }
+  },
+  {
+   "index": 128,
+   "conversation": 23,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Skizze (beschrieben):** Ich starte links oben bei Höhe 11 und gehe glatt nach unten bis zum Tiefpunkt T auf Höhe −2. Dann steigt der Graph bis zum Hochpunkt H auf Höhe 7 und fällt danach bis auf Höhe −5.\n\nWeil der Graph in jedem Abschnitt streng fällt oder streng steigt, kommt jede Höhe dort **höchstens einmal** vor. Ich prüfe also nur, ob die Höhe im jeweiligen Abschnitt erreicht wird.\n\n**Tangente y = −2: zwei Treffer**\n- Abschnitt 1 (11 → −2): erreicht −2 ganz am Ende, also in T.\n- Abschnitt 2 (−2 → 7): startet bei −2. Das ist wieder T, den zähle ich nicht doppelt. Danach liegt der Graph höher.\n- Abschnitt 3 (7 → −5): −2 liegt zwischen 7 und −5, also genau ein Treffer. Weil der Graph glatt und damit ohne Sprünge ist, kann er die Höhe nicht überspringen.\n\n**Gerade y = −3: ein Treffer**\n- Abschnitt 1 und 2 gehen nicht unter −2, also kein Treffer.\n- Abschnitt 3 geht von 7 bis −5 und trifft −3 genau einmal.\n\nDurch das Verschieben fällt also der Berührpunkt T weg, und der andere Schnittpunkt rutscht ein Stück weiter nach rechts.\n\n**Genau drei Treffer: für −2 < h < 7**\n- Diese Höhen liegen in allen drei Abschnitten echt zwischen Anfangs- und Endhöhe, also gibt es je einen Treffer an drei verschiedenen Stellen.\n- h = −2: nur 2 Treffer (siehe oben).\n- h = 7: einmal in Abschnitt 1 (weil 7 zwischen 11 und −2 liegt) und einmal in H, also auch nur 2.\n- h > 7: höchstens in Abschnitt 1. h < −2: höchstens in Abschnitt 3.",
+   "coach": [
+    "**Das ist vollständig richtig.** Du hast den gemeinsamen Punkt T nur einmal gezählt und sauber getrennt, warum es pro Abschnitt *höchstens* einen Treffer gibt (streng monoton) und wann es *mindestens* einen gibt (keine Sprünge). Auch die Grenzfälle h = −2 und h = 7 stimmen.\n\nBisher waren deine Geraden waagerecht. Zum Lernziel gehören auch **schräge Geraden**. Dort reicht es nicht, auf die Höhen der Kurve allein zu schauen, denn die Gerade ändert ihre Höhe selbst.\n\n**Nächste Aufgabe**\n\nGegeben sind f(x) = x³ − 2x und die Gerade y = x + 2.\n\n1. Zeige, dass die Gerade bei x = −1 Tangente an den Graphen von f ist.\n2. Wie viele gemeinsame Punkte haben Gerade und Graph insgesamt? Begründe das anschaulich über den senkrechten Abstand d(x) = f(x) − (x + 2): Wo wächst er, wo nimmt er ab, und wo kann er null werden?\n3. Betrachte jetzt die Tangente an f im Ursprung. Wie oft trifft sie den Graphen, und was passiert am Berührpunkt mit der Lage der Kurve zur Geraden?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1675fdde-cba7-5456-ae70-a846e1924a68",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10,
+    "learner": 7.7
+   }
+  },
+  {
+   "index": 129,
+   "conversation": 23,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Tangente bei x = −1**\n- f(−1) = −1 + 2 = 1 und Gerade: −1 + 2 = 1. Der Punkt (−1 | 1) liegt also auf beiden.\n- f′(x) = 3x² − 2, also f′(−1) = 1. Das ist die Steigung der Geraden.\n\nGleicher Punkt und gleiche Steigung, also ist die Gerade dort Tangente.\n\n**2. Gemeinsame Punkte**\n\nd(x) = x³ − 2x − (x + 2) = x³ − 3x − 2\n\nd′(x) = 3x² − 3 = 0 bei x = −1 und x = 1.\n\n- x < −1: d′ > 0, d wächst streng bis d(−1) = 0. Vorher ist d also negativ, und der einzige Treffer in diesem Abschnitt ist x = −1.\n- −1 < x < 1: d′ < 0, d fällt streng von 0 auf d(1) = −4. Nach x = −1 gibt es hier keine weitere Nullstelle.\n- x > 1: d′ > 0, d wächst streng von −4 an. Wegen d(2) = 8 − 6 − 2 = 0 gibt es genau einen Treffer bei x = 2.\n\nEs sind also **zwei gemeinsame Punkte**: (−1 | 1) als Berührpunkt und (2 | 4) als Schnittpunkt.\nProbe: f(2) = 8 − 4 = 4 und 2 + 2 = 4.\n\n**3. Tangente im Ursprung**\n\nf(0) = 0 und f′(0) = −2, also t(x) = −2x.\n\nd(x) = x³ − 2x − (−2x) = x³\n\nx³ wächst überall streng und ist nur bei x = 0 null. Die Tangente trifft den Graphen also **genau einmal**.\n\nFür x < 0 ist d negativ, die Kurve liegt also unter der Geraden. Für x > 0 ist d positiv, sie liegt darüber. Die Kurve **durchquert** die Tangente also im Berührpunkt (Wendestelle). Bei x = −1 war das anders: Dort blieb die Kurve auf beiden Seiten unter der Geraden.",
+   "coach": [
+    "**Stark gelöst: Ich sehe das Lernziel „Anzahl von Graph-Schnittpunkten anschaulich begründen“ als erreicht an, und es ist jetzt gespeichert.** ✅\n\n- **Waagerechte Geraden:** Du hast Abschnitt für Abschnitt über die strenge Monotonie und die Stetigkeit argumentiert und gemeinsame Randpunkte nur einmal gezählt.\n- **Schräge Gerade:** Mit dem Abstand d(x) und seinen Monotoniebereichen hast du begründet, dass es genau zwei Punkte sind. Eine Tangente kann den Graphen also anderswo noch einmal treffen.\n- **Tangente im Ursprung:** Du hast erkannt, dass die Kurve dort die Seite wechselt, anders als beim Berührpunkt bei x = −1.\n\nEin kleiner sprachlicher Feinschliff: In Aufgabe 1 kommt die Stetigkeit ins Spiel, weil der Graph keine Sprünge hat. „Glatt“ ist sogar noch mehr als das.\n\nAls Nächstes folgt **„Bisektionsverfahren zur Nullstellennäherung anwenden“**: Damit grenzt du Schnittstellen und Nullstellen, die du nicht direkt ausrechnen kannst, Schritt für Schritt ein.\n\nWollen wir damit weitermachen, oder hast du noch Fragen zu den Schnittpunkten?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "1675fdde-cba7-5456-ae70-a846e1924a68",
+      "expectedStateVersion": 56,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "1675fdde-cba7-5456-ae70-a846e1924a68",
+      "savedMastery": 1,
+      "stateVersion": 57,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f40fcaf7-c630-589c-9f48-6c9e69da0b9d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f40fcaf7-c630-589c-9f48-6c9e69da0b9d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.3,
+    "learner": 7.2
+   }
+  },
+  {
+   "index": 130,
+   "conversation": 23,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann hören wir hier auf. Dein Erfolg bei den Graph-Schnittpunkten ist gespeichert.\n\nWenn du weitermachen möchtest, wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“. Schöne Weihnachtstage! 🎄"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f40fcaf7-c630-589c-9f48-6c9e69da0b9d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.7
+   }
+  },
+  {
+   "index": 131,
+   "conversation": 24,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Bisektionsverfahren zur Nullstellennäherung anwenden\n\nEs gehört zum Abschnitt „Schnittpunkte eingrenzen und zählen“. Die Frage dahinter: Wie findet man eine Nullstelle ziemlich genau, wenn man die Gleichung nicht einfach umstellen kann oder will?\n\nNimm \\(p(x)=x^3-50\\). Du kennst zwei Werte:\n\n- \\(p(3)=-23\\)\n- \\(p(4)=14\\)\n\n**Was verraten dir diese beiden Werte über eine Nullstelle, und warum? Wie würdest du sie danach weiter eingrenzen?**\n\nSchreib einfach deine erste Idee, sie muss noch nicht perfekt sein. Wenn dir das Verfahren neu ist, sag „Erklär's mir“, dann gehe ich es mit dir an einem Beispiel durch."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 57,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f40fcaf7-c630-589c-9f48-6c9e69da0b9d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "c0e34fa8-fde5-5a4e-9b84-c5d5db719b58"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "f40fcaf7-c630-589c-9f48-6c9e69da0b9d",
+      "expectedStateVersion": 57,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f40fcaf7-c630-589c-9f48-6c9e69da0b9d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.2
+   }
+  },
+  {
+   "index": 132,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Weil p(3) = -23 negativ und p(4) = 14 positiv ist und p als Polynom stetig ist (keine Sprünge), muss zwischen 3 und 4 mindestens eine Nullstelle liegen. Zum Eingrenzen würde ich die Mitte 3,5 einsetzen: p(3,5) = 42,875 − 50 = −7,125, also negativ. Die Nullstelle liegt dann zwischen 3,5 und 4, und dort würde ich wieder halbieren.",
+   "coach": [
+    "Das stimmt alles. Du hast beide nötigen Gründe genannt, den Vorzeichenwechsel **und** die Stetigkeit, und nach dem ersten Schritt die richtige Hälfte behalten. Die immer kleineren Intervalle, die so ineinanderliegen, heißen **Intervallschachtelung**.\n\nJetzt du mit einer neuen Funktion, möglichst komplett selbstständig:\n\nFür \\(q(x)=x^3-90\\) liegen die Startgrenzen bei \\(4\\) und \\(5\\).\n\n1. Begründe diese Wahl und halbiere zweimal. Begründe auch, welche Hälfte du jeweils behältst.\n2. Nach wie vielen Halbierungen insgesamt ist die Intervallbreite erstmals höchstens \\(0{,}04\\)?\n3. Jemand behauptet: „Die zuletzt geprüfte Mitte ist schon die genaue Nullstelle.“ Was sagst du dazu?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f40fcaf7-c630-589c-9f48-6c9e69da0b9d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.9,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 133,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1.** q(4) = 64 − 90 = −26 < 0 und q(5) = 125 − 90 = 35 > 0. q ist als Polynom stetig und wechselt das Vorzeichen, also liegt zwischen 4 und 5 eine Nullstelle.\n\n- 1. Halbierung: q(4,5) = 91,125 − 90 = 1,125 > 0. Der Vorzeichenwechsel liegt zwischen 4 (negativ) und 4,5 (positiv), also behalte ich [4; 4,5].\n- 2. Halbierung: q(4,25) = 76,765625 − 90 ≈ −13,23 < 0. Der Wechsel liegt zwischen 4,25 (negativ) und 4,5 (positiv), also behalte ich [4,25; 4,5].\n\n**2.** Am Anfang ist die Breite 1, nach n Halbierungen ist sie 1/2ⁿ. Nach 4 Halbierungen ist sie 0,0625, also noch zu groß. Nach 5 Halbierungen ist sie 0,03125 ≤ 0,04. Es sind also **5 Halbierungen** insgesamt.\n\n**3.** Das stimmt nicht. Die zuletzt geprüfte Mitte ist nur eine Näherung, außer wenn dort wirklich genau 0 herauskommt. Bei mir ist q(4,25) ≈ −13,23, also nicht 0. Die genaue Nullstelle ist ³√90 ≈ 4,48. Das ist keine abbrechende Dezimalzahl, deshalb trifft man sie durch Halbieren nie genau. Man weiß nur, in welchem Intervall sie liegt.",
+   "coach": [
+    "Alle drei Teile sind richtig und sauber begründet, auch die kleinste Schrittzahl mit dem Vergleich von 4 und 5 Halbierungen.\n\nDrei Punkte fehlen noch für dieses Lernziel:\n\n1. **Rückwärts gedacht:** Nach 3 Halbierungen soll das Intervall höchstens \\(0{,}1\\) breit sein. Wie breit darf das Startintervall höchstens sein? Begründe.\n2. **Schätzwert:** Bei einer stetigen Funktion weißt du durch einen Vorzeichenwechsel, dass eine Nullstelle in \\([2{,}3;\\,2{,}4]\\) liegt. Welchen Schätzwert würdest du angeben, und wie groß ist der Fehler dann höchstens? Warum wäre zum Beispiel \\(2{,}32\\) eine schlechtere Wahl?\n3. **Gleiche Vorzeichen:** Für eine stetige Funktion \\(f\\) gilt \\(f(0)>0\\) und \\(f(2)>0\\). Jemand folgert: „Dann gibt es zwischen 0 und 2 keine Nullstelle.“ Stimmt das? Begründe, gern mit einem Beispiel."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f40fcaf7-c630-589c-9f48-6c9e69da0b9d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.9,
+    "learner": 5.8
+   }
+  },
+  {
+   "index": 134,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Rückwärts:** Jede Halbierung halbiert die Breite. Ist w die Startbreite, dann ist das Intervall nach 3 Halbierungen w/2³ = w/8 breit. Es soll w/8 ≤ 0,1 gelten, also **w ≤ 0,8**. Probe: 0,8 → 0,4 → 0,2 → 0,1.\n\n**2. Schätzwert:** Ich würde die Mitte **2,35** nehmen. Die Nullstelle liegt irgendwo in [2,3; 2,4] und ist von der Mitte höchstens eine halbe Intervallbreite entfernt, der Fehler ist also **höchstens 0,05**.\nBei 2,32 könnte die Nullstelle bei 2,4 liegen, dann wäre der Fehler bis zu 0,08. Im Einzelfall kann 2,32 zwar näher dran sein, aber das weiß man vorher nicht. Garantiert ist nur der schlechtere Höchstfehler.\n\n**3. Gleiche Vorzeichen:** Die Folgerung stimmt nicht. Ein Vorzeichenwechsel garantiert bei stetigen Funktionen eine Nullstelle, aber ohne Vorzeichenwechsel kann es trotzdem welche geben.\nBeispiel: f(x) = (x − 0,5)(x − 1,5). Es ist f(0) = 0,75 > 0 und f(2) = 0,75 > 0, aber f hat bei 0,5 und 1,5 zwei Nullstellen. Dazwischen ist f(1) = −0,25 < 0.\nAuch bei f(x) = (x − 1)² sind beide Randwerte positiv (jeweils 1), und bei x = 1 berührt der Graph die x-Achse.",
+   "coach": [
+    "Alle drei Antworten stimmen:\n\n- **Rückwärts:** Aus \\(w/8\\le 0{,}1\\) folgt \\(w\\le 0{,}8\\), richtig hergeleitet und mit Probe.\n- **Schätzwert:** Du hast die Mitte mit dem maximalen Fehler \\(0{,}05\\) gewählt. Stark ist deine Unterscheidung, dass \\(2{,}32\\) im Einzelfall näher liegen kann, aber die schlechtere Garantie hat (\\(0{,}08\\)).\n- **Gleiche Vorzeichen:** Deine zwei Beispiele zeigen beide Möglichkeiten, nämlich zwei Schnitte mit der \\(x\\)-Achse und eine bloße Berührung.\n\n**Damit ist „Bisektionsverfahren zur Nullstellennäherung anwenden“ aus meiner Sicht gemeistert und gespeichert.** 🎉\n\nAls Nächstes käme **„Heuristischen Stetigkeitsbegriff zum Argumentieren nutzen“**. Da geht es genauer um die Idee, auf die du dich beim Vorzeichenwechsel schon gestützt hast.\n\nWollen wir damit weitermachen, oder hast du vorher noch Fragen zur Bisektion?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "f40fcaf7-c630-589c-9f48-6c9e69da0b9d",
+      "expectedStateVersion": 57,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "f40fcaf7-c630-589c-9f48-6c9e69da0b9d",
+      "savedMastery": 1,
+      "stateVersion": 58,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "27bdc580-ba17-5399-bf02-48f354846d1d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "27bdc580-ba17-5399-bf02-48f354846d1d",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.9,
+    "learner": 5.4
+   }
+  },
+  {
+   "index": 135,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Heuristischen Stetigkeitsbegriff zum Argumentieren nutzen\n\nBei der Bisektion hast du mit dem Vorzeichenwechsel argumentiert, also mit dem Zwischenwert null. Jetzt wendest du die **Zwischenwertidee** allgemeiner an. Ein formaler Stetigkeitsbeweis ist nicht nötig, es geht um eine saubere Begründung.\n\n**Der Abstand von zwei Läufern**\n\nZwei Läufer bewegen sich auf getrennten Bahnen in derselben Richtung. Ihre Orte werden von derselben Startlinie aus gemessen und ändern sich ohne Sprung. Anfangs ist Liv sieben Meter hinter Noa, am Ende fünf Meter vor ihm.\n\n1. Muss sie irgendwann genau drei Meter vor ihm sein? Begründe.\n2. Ist dieser Zeitpunkt eindeutig? Welche zusätzliche Aussage über ihre Bewegung würde Eindeutigkeit sichern?\n3. Könntest du denselben Schluss über eine Anzeige ziehen, die nur alle vier Sekunden aktualisiert wird?\n\nProbier es einfach. Wenn du lieber erst eine Erklärung zur Idee möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "27bdc580-ba17-5399-bf02-48f354846d1d",
+      "expectedStateVersion": 58,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "27bdc580-ba17-5399-bf02-48f354846d1d",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.3,
+    "learner": 1.4
+   }
+  },
+  {
+   "index": 136,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Ja.** Ich betrachte den Vorsprung d(t) = Ort von Liv − Ort von Noa. Positiv heißt, Liv ist vorne. Am Anfang ist d = −7, am Ende d = +5. Beide Orte ändern sich ohne Sprung, also ist auch die Differenz d stetig. Weil 3 zwischen −7 und 5 liegt, muss d(t) nach der Zwischenwertidee irgendwann genau 3 sein. Liv ist dann genau 3 m vor Noa.\n\n**2. Nein, eindeutig ist der Zeitpunkt nicht unbedingt.** Liv könnte erst auf 4 m Vorsprung davonziehen, dann auf 2 m zurückfallen und am Ende auf 5 m kommen. Dann wäre d dreimal gleich 3.\nEindeutig wird es, wenn d streng monoton wächst, also wenn Liv während der ganzen Zeit schneller läuft als Noa. Dann wird jeder Vorsprung nur einmal erreicht. Dass beide nur vorwärts laufen, reicht dafür nicht.\n\n**3. Nein.** Die Anzeige ändert sich in Sprüngen und ist deshalb nicht stetig. Sie könnte zum Beispiel erst 2 m anzeigen und vier Sekunden später 4 m, ohne dass je 3 m erscheint. Die Läufer selbst hatten trotzdem irgendwann genau 3 m Abstand, man sieht es nur nicht auf der Anzeige.",
+   "coach": [
+    "Das ist eine sehr gute Begründung:\n\n- Du hast die Differenz gebildet und gezeigt, dass auch ein Zwischenwert ungleich null erreicht wird.\n- Du hast **Existenz** (Stetigkeit reicht) und **Eindeutigkeit** (zusätzlich strenge Monotonie) sauber getrennt. Auch dein Hinweis, dass bloßes Vorwärtslaufen nicht genügt, ist richtig.\n- Du hast erklärt, warum die Anzeige Werte überspringen kann, obwohl die Läufer sie durchlaufen.\n\nEine Anwendung fehlt noch, nämlich **Schnittpunkte zweier Graphen**.\n\nGegeben sind \\(f(x)=12-x\\) und \\(g(x)=x^3\\) für \\(1\\le x\\le 3\\).\n\n1. Begründe mit \\(d(x)=f(x)-g(x)\\), dass sich die beiden Graphen in diesem Bereich schneiden.\n2. Grenze die Schnittstelle auf ein Intervall der Breite \\(0{,}5\\) ein.\n3. Zwischen welchen Werten liegt dann die **Höhe** des Schnittpunkts? Begründe, warum."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "27bdc580-ba17-5399-bf02-48f354846d1d",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.2,
+    "learner": 5.9
+   }
+  },
+  {
+   "index": 137,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1.** d(x) = f(x) − g(x) = 12 − x − x³. Als Polynom ist d stetig.\nd(1) = 12 − 1 − 1 = 10 > 0\nd(3) = 12 − 3 − 27 = −18 < 0\nNach der Zwischenwertidee gibt es also ein x_s zwischen 1 und 3 mit d(x_s) = 0, also f(x_s) = g(x_s). Dort schneiden sich die Graphen. Es ist sogar nur ein Schnittpunkt, weil f streng fällt und g streng wächst, d fällt also streng.\n\n**2.** Die Startbreite ist 2, ich muss zweimal halbieren.\nd(2) = 12 − 2 − 8 = 2 > 0, also behalte ich [2; 3].\nd(2,5) = 12 − 2,5 − 15,625 = −6,125 < 0, also behalte ich [2; 2,5].\nDie Schnittstelle liegt in **[2; 2,5]**, Breite 0,5.\n\n**3.** Die Höhe ist y = f(x_s) = g(x_s). Weil f streng fällt und 2 < x_s < 2,5 ist, gilt f(2,5) < y < f(2), also **9,5 < y < 10**.\nMit g bekäme man 8 < y < 15,625. Das stimmt auch, ist aber viel ungenauer, weil g dort steil ansteigt. Weil beides gleichzeitig gelten muss, bleibt 9,5 < y < 10.",
+   "coach": [
+    "Alles richtig:\n\n- **Schnittpunkt:** Du hast den Zwischenwert null für die Differenz auch in **fallender** Richtung begründet, von \\(10\\) nach \\(-18\\). Die Eindeutigkeit hast du gleich mitgeliefert.\n- **Eingrenzen:** Mit zwei Halbierungen kommst du korrekt auf \\([2;\\,2{,}5]\\).\n- **Höhe:** \\(9{,}5<y<10\\) ist richtig. Gut erkannt ist auch, dass \\(f\\) viel engere Grenzen liefert als das steile \\(g\\).\n\n**„Heuristischen Stetigkeitsbegriff zum Argumentieren nutzen“ ist damit aus meiner Sicht gemeistert und gespeichert.** 🎉\n\nAls Nächstes käme die Prüfungsaufgabe **„Wann stimmt die Temperatur im Färbebad?“**. Sie funktioniert wie eine kleine Klassenarbeit: vier Teile, insgesamt 12 Punkte. Du bearbeitest sie allein, ohne Hinweise, und gibst einmal alles zusammen als Text ab.\n\nWollen wir damit starten, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "27bdc580-ba17-5399-bf02-48f354846d1d",
+      "expectedStateVersion": 58,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "27bdc580-ba17-5399-bf02-48f354846d1d",
+      "savedMastery": 1,
+      "stateVersion": 59,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "15316db0-8c6a-5703-bc4e-e5379963e1a3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "15316db0-8c6a-5703-bc4e-e5379963e1a3",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.1,
+    "learner": 5.6
+   }
+  },
+  {
+   "index": 138,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Wann stimmt die Temperatur im Färbebad?\n\nBearbeite alle Teile allein und gib sie **einmal zusammen** ab. Maximal sind 12 Punkte erreichbar, und du kannst alles als Text abgeben.\n\n---\n\n**A.** Im Färbebad steigt die Solltemperatur auf einer schrägen Geraden. Waagerecht steht die Zeit in Minuten, senkrecht die Temperatur in Grad Celsius. Die tatsächliche Temperatur verläuft glatt. Bei Minute \\(4\\) ist das Bad kälter als vorgesehen. Bis Minute \\(8\\) wird der Rückstand immer kleiner. Dort erreicht es die Solltemperatur und hat dieselbe Steigung wie die Sollgerade. Direkt danach ist das Bad wieder kälter. Sein Rückstand wächst bis Minute \\(11\\) ohne Unterbrechung. Von da an steigt die Badtemperatur schneller als die Solltemperatur. Bei Minute \\(16\\) ist das Bad wärmer als vorgesehen. Im Protokoll steht: „Die Sollgerade ist Tangente. Der Vergleich am Berührpunkt genügt, um alle Treffer zu zählen.“ Prüfe das am beschriebenen Verlauf. Wie viele verschiedene gemeinsame Punkte gibt es zwischen Minute \\(4\\) und Minute \\(16\\), und wo liegen sie?\n\n**B.** Bei einem anderen Bad steigt die tatsächliche Temperatur ohne Sprung streng an. Die Solltemperatur fällt im selben Zeitraum ohne Sprung streng ab. Die exakten Werte stehen in der Reihenfolge Zeit, Bad, Soll: \\((20\\mid61\\mid68)\\), \\((23\\mid63\\mid67)\\), \\((26\\mid64\\mid65)\\), \\((29\\mid66\\mid64)\\), \\((32\\mid70\\mid62)\\). Begründe für den Zeitraum von Minute \\(20\\) bis Minute \\(32\\), wie oft das Bad genau die Solltemperatur hat und wie oft es genau vier Grad wärmer ist. Welche dieser Zusicherungen bliebe für eine Anzeige des Temperaturunterschieds bestehen, die sich nur zu den fünf genannten Zeiten aktualisiert und den letzten Wert bis zur nächsten Aktualisierung festhält?\n\n**C.** Für das zweite Bad lässt sich die Gleichheit zeitlich genauer eingrenzen. Beginne mit dem ganzen Zeitraum. Im gespeicherten Verlauf darfst du jeweils die Mitte des gerade gesicherten Zeitintervalls abfragen. Welche Zeitspanne ist nach zwei Abfragen gesichert? Begründe jede Entscheidung und gib auch Grenzen für die gemeinsame Temperatur an. Im Protokoll soll entweder ein genauer Zeitpunkt oder ein Schätzwert mit sicherer Fehlergrenze stehen. Welchen Eintrag rechtfertigen die Abfragen?\n\n**D.** Auch bei einem weiteren Bad verlaufen Badtemperatur und Solltemperatur ohne Sprung. Du erhältst schon ein Startintervall mit genau einem Treffen und mit verschiedenen Vorzeichen des Temperaturunterschieds an den Enden. Es sind nur sechs solche Abfragen erlaubt. Der gemeldete Zeitpunkt soll garantiert höchstens \\(0{,}03\\) Minuten vom Treffen abweichen. Wie breit darf das Startintervall höchstens sein, wenn dir nur die Lage im verbleibenden Intervall bekannt ist? Begründe, warum eine größere Breite die Garantie verliert, auch wenn ein einzelner Versuch genauer ausfallen kann. Welchen Zeitpunkt meldest du, und warum erlaubt kein anderer eine größere Startbreite?\n\n---\n\nJeder Teil zählt 3 Punkte. Viel Erfolg!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "15316db0-8c6a-5703-bc4e-e5379963e1a3",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.5,
+    "learner": 1.4
+   }
+  },
+  {
+   "index": 139,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A.**\nIch betrachte d(t) = Badtemperatur − Solltemperatur. d ist stetig. Negativ heißt, das Bad ist zu kalt. Gemeinsame Punkte sind die Nullstellen von d.\n\n- **Minute 4 bis 8:** d(4) < 0, und der Rückstand wird immer kleiner, d steigt also bis d(8) = 0. Vor Minute 8 ist d < 0, es gibt dort keinen Treffer.\n- **Minute 8:** Hier ist ein gemeinsamer Punkt. Wegen der gleichen Steigung ist es eine Berührung, und d wechselt das Vorzeichen nicht.\n- **Nach 8 bis 11:** Der Rückstand wächst ununterbrochen, d fällt also und bleibt negativ. Kein Treffer.\n- **11 bis 16:** Das Bad steigt schneller als der Sollwert, d wächst also streng. Es ist d(11) < 0 und d(16) > 0. Nach der Zwischenwertidee gibt es **genau einen** Treffer zwischen 11 und 16.\n\nEs gibt also **zwei gemeinsame Punkte**: bei Minute 8 und bei einer Zeit zwischen Minute 11 und 16, die man nicht genauer kennt. Die Protokollaussage ist falsch. Die Tangente beschreibt nur das Verhalten am Berührpunkt und sagt nichts darüber, ob sich die Kurve später noch einmal mit der Geraden trifft.\n\n**B.**\nd = Bad − Soll zu den Zeiten 20, 23, 26, 29, 32: **−7, −4, −1, 2, 8**.\nDas Bad steigt streng und der Sollwert fällt streng, also wächst d streng. d ist außerdem stetig.\n\n- **d = 0:** d(26) = −1 < 0 < 2 = d(29), also **genau einmal**, zwischen Minute 26 und 29.\n- **d = 4:** d(29) = 2 < 4 < 8 = d(32), also **genau einmal** vier Grad wärmer, zwischen Minute 29 und 32.\n\n**Anzeige:** Sie zeigt nur −7, −4, −1, 2 und 8 und springt dazwischen. Weder 0 noch 4 erscheint je. Keine der beiden Zusicherungen „genau einmal“ bleibt für die Anzeige bestehen, weil sie nicht stetig ist und Werte überspringt. Für das Bad selbst gelten sie weiterhin.\n\n**C.**\nStart ist [20; 32] mit d(20) = −7 < 0 und d(32) = 8 > 0.\n\n1. Abfrage bei 26: d = 64 − 65 = −1 < 0. Der Vorzeichenwechsel liegt in **[26; 32]**.\n2. Abfrage bei 29: d = 66 − 64 = 2 > 0. Der Vorzeichenwechsel liegt in **[26; 29]**.\n\nDas Treffen liegt also zwischen Minute 26 und 29.\n\n**Temperatur T beim Treffen:**\n- Das Bad steigt, also 64 < T < 66.\n- Der Sollwert fällt, also 64 < T < 65.\n- Beides muss gelten: **64 °C < T < 65 °C**.\n\n**Protokoll:** Einen genauen Zeitpunkt darf man nicht eintragen, weil keine Abfrage d = 0 ergeben hat. Gerechtfertigt ist **t ≈ 27,5 min mit einem Fehler von höchstens 1,5 min**.\n\n**D.**\nw ist die Startbreite. Nach 6 Halbierungen ist das Intervall w/64 breit. Ich melde seine **Mitte**, dann ist der Fehler höchstens w/128.\nw/128 ≤ 0,03, also **w ≤ 3,84 Minuten**.\nProbe: 3,84 / 64 = 0,06, die Hälfte davon ist 0,03.\n\n**Größere Breite:** Für w > 3,84 ist das Restintervall breiter als 0,06. Egal welchen Zeitpunkt ich melde, mindestens ein Ende ist weiter als 0,03 entfernt, und das Treffen kann beliebig nahe an diesem Ende liegen. Ein einzelner Versuch kann genauer sein, etwa wenn das Treffen zufällig nahe an der Mitte liegt, aber garantiert ist das nicht. Auch andere Abfragestellen als die Mitte helfen nicht: Sie teilen in ungleiche Stücke, und im ungünstigsten Fall bleibt jedes Mal das größere übrig.\n\n**Warum nur die Mitte:** Bei w = 3,84 ist das Restintervall genau 0,06 breit. Jeder andere gemeldete Zeitpunkt liegt von einem der beiden Enden mehr als 0,03 entfernt. Die Garantie wäre dann nur mit einer kleineren Startbreite zu halten.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten** (Bestehensgrenze 10). 🎉\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** | 3/3 | Zwei Treffer aus dem Verlauf hergeleitet: die Berührung bei Minute 8 ohne Vorzeichenwechsel und genau ein weiterer zwischen 11 und 16. Die Tangentenaussage hast du richtig widerlegt. |\n| **B** | 3/3 | Existenz aus der Stetigkeit und Eindeutigkeit aus der strengen Monotonie, für 0 und für 4. An den fünf Werten hast du gezeigt, dass die Anzeige beide überspringt. |\n| **C** | 3/3 | Beide Einschließungen begründet, \\(64<T<65\\) und als Eintrag 27,5 min mit höchstens 1,5 min Fehler, ohne einen exakten Treffer zu behaupten. |\n| **D** | 3/3 | \\(w\\le 3{,}84\\) rückwärts bestimmt und begründet, warum nur die Mitte diese Breite erlaubt. |\n\n**Vergleich mit der Musterlösung:** Deine Wege und Ergebnisse stimmen mit ihr überein. In D hast du zusätzlich erklärt, warum auch andere Abfragestellen als die Mitte nichts verbessern. Eine kleine Ergänzung: Trifft eine Abfrage zufällig genau \\(d=0\\), ist man sofort fertig. An der Garantie für den ungünstigsten Fall ändert das nichts.\n\nDie Prüfung **„Wann stimmt die Temperatur im Färbebad?“** ist damit aus meiner Sicht gemeistert und gespeichert.\n\nAls Nächstes käme **„Mathematische Probleme erkennen und formulieren“**. Dabei übersetzt du Alltagsfragen in präzise mathematische Probleme. Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "15316db0-8c6a-5703-bc4e-e5379963e1a3",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "15316db0-8c6a-5703-bc4e-e5379963e1a3",
+      "expectedStateVersion": 59,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "15316db0-8c6a-5703-bc4e-e5379963e1a3",
+      "savedMastery": 1,
+      "stateVersion": 60,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c0e34fa8-fde5-5a4e-9b84-c5d5db719b58",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c0e34fa8-fde5-5a4e-9b84-c5d5db719b58",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14.1,
+    "learner": 18.9
+   }
+  }
+ ]
+}

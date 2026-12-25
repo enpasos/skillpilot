@@ -1,0 +1,1666 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+ "unitId": "49c32053-5a40-56ca-b2f9-e3e2248425bb",
+ "label": "energy-balance-on-a-roller-coaster",
+ "title": "Energiebilanz auf der Achterbahn",
+ "taskId": "3be40497-1bea-5d3b-b155-b311067e4f84",
+ "contentSha256": "sha256:f19225e6210cbc623329704cac84c84a3ca4ccde3cfb463757a7b273f3119800",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "8788f2130d0142121242e2abd9b52ceb67214014",
+  "backendBuild": "8788f2130d0142121242e2abd9b52ceb67214014",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:8e3f0c87a453c7b1bae9c4637a0dc884def71c349e9f7911b51839547282926d"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:d37faeca48f5790e1a245dc01e79f40d74f77aed4028b397187362d706378068",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  },
+  {
+   "fromConversation": 29,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:1ef80958046cdd2a2dcf7458f1a54b5b6a1be7c03ca44ade261f459a37431818",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "e2",
+  "focus": "E2 · Einführungsphase",
+  "blocks": 14,
+  "sequence": [
+   "reaction-distance-and-braking-distance",
+   "work-and-kinetic-energy",
+   "energy-balance-on-a-roller-coaster",
+   "terminal-velocity-in-a-fall",
+   "momentum-and-impulse-during-braking",
+   "conservation-of-momentum-in-recoil",
+   "elastic-and-inelastic-collisions",
+   "gravitational-force-and-field-strength",
+   "gravity-in-a-circular-orbit",
+   "simulating-motion-with-friction",
+   "temperature-and-internal-energy-of-a-gas",
+   "irreversible-processes-and-the-loss-of-useful-energy",
+   "the-carbon-footprint-of-a-heating-system",
+   "work-heat-and-internal-energy"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 204,
+  "conversations": 28,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/physik-e2/manual/walk-manual-transcript-204.json",
+   "finalSha256": "sha256:c8da2980304045aa0fcee3fca17c6ce5164901c40dcfb581c6ad607358424c79",
+   "sha256": "sha256:b1a9876b43f73f82d7aa764345fe6282dc01f71a82e14f9eb1655b1d26aa11cf",
+   "bytes": 633648,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 115,
+  "restoredOpenings": [
+   "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 35,
+   "firstGoalId": "6affc2ea-ecd2-4fcd-8877-3ffa15b0425b",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 34
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "6affc2ea-ecd2-4fcd-8877-3ffa15b0425b",
+     "completed": true,
+     "turn": 37,
+     "conversation": 5,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "94784e0a-7ddc-48be-91fb-dc82b78eb322",
+     "completed": true,
+     "turn": 41,
+     "conversation": 5,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "91c49019-ea51-4ce5-a919-c91c45b25e83",
+     "completed": true,
+     "turn": 47,
+     "conversation": 6,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "253a71d2-e751-4c63-acbe-238b71463cd8",
+     "completed": true,
+     "turn": 51,
+     "conversation": 6,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 4,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 44,
+   "conversation": 5,
+   "stoppedAtGoalId": "91c49019-ea51-4ce5-a919-c91c45b25e83",
+   "masteredBlockGoals": 2,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 6,
+   "turn": 45,
+   "newLearningSession": true,
+   "resumedAtGoalId": "91c49019-ea51-4ce5-a919-c91c45b25e83",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "3be40497-1bea-5d3b-b155-b311067e4f84",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:497596ed4c19c5cd2d5005760bcc6d85b4d91a53f034593c8e75c71131bb399d",
+    "rubricRevision": "sha256:f0e96bc3c6ab56a16a7c904466e62981e77fea6346c1f4be2987b956103c7f1a",
+    "fingerprint": "sha256:ce55dc51ba9f977ab5f13628ce1c1283142928e507efe8a82806ecd26bc75871",
+    "passedAt": "2026-12-25T16:00:48.803941Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 53,
+   "taskCoverage": 1,
+   "handedInTurn": 54,
+   "evaluatedInTurn": 54,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 54,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 54,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:497596ed4c19c5cd2d5005760bcc6d85b4d91a53f034593c8e75c71131bb399d",
+    "rubricRevision": "sha256:f0e96bc3c6ab56a16a7c904466e62981e77fea6346c1f4be2987b956103c7f1a",
+    "fingerprint": "sha256:ce55dc51ba9f977ab5f13628ce1c1283142928e507efe8a82806ecd26bc75871",
+    "passedAt": "2026-12-25T16:00:48.803941Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "12260012-cf04-5409-b57d-f5b3a46d9126",
+   "toTitle": "Fallbewegung mit Luftwiderstand und Grenzgeschwindigkeit",
+   "to": {
+    "block": "terminal-velocity-in-a-fall",
+    "unitId": "41af4dd0-9a2c-566a-acd9-6dfea010c874"
+   },
+   "turn": 55,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 34,
+   "goalId": "6affc2ea-ecd2-4fcd-8877-3ffa15b0425b",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 8,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 39,
+   "goalId": "94784e0a-7ddc-48be-91fb-dc82b78eb322",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 43,
+   "goalId": "91c49019-ea51-4ce5-a919-c91c45b25e83",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 8,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 49,
+   "goalId": "253a71d2-e751-4c63-acbe-238b71463cd8",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 9,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 53,
+   "goalId": "3be40497-1bea-5d3b-b155-b311067e4f84",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 9,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 55,
+   "goalId": "12260012-cf04-5409-b57d-f5b3a46d9126",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 8,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 5,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T15:57:23.324Z",
+   "endedAt": "2026-12-25T15:58:50.531Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 6,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T15:58:51.241Z",
+   "endedAt": "2026-12-25T16:01:04.175Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "6affc2ea-ecd2-4fcd-8877-3ffa15b0425b": "Potenzielle Energie (Lageenergie)",
+  "94784e0a-7ddc-48be-91fb-dc82b78eb322": "Mechanische Energie",
+  "91c49019-ea51-4ce5-a919-c91c45b25e83": "Energieerhaltung",
+  "253a71d2-e751-4c63-acbe-238b71463cd8": "Reibungsenergie",
+  "3be40497-1bea-5d3b-b155-b311067e4f84": "Reicht die Fahrt über die Messkuppe?",
+  "12260012-cf04-5409-b57d-f5b3a46d9126": "Fallbewegung mit Luftwiderstand und Grenzgeschwindigkeit",
+  "9f2f5ab8-0ae4-5792-b831-82a05af5895c": "Lernkarten - E-Phase",
+  "53afbda1-5776-502b-8867-471975d7b766": "Einzelimpulse und Gesamtimpuls auf einer Geraden bestimmen"
+ },
+ "cost": {
+  "coachUsd": 1.1275,
+  "learnerUsd": 0.1202,
+  "totalUsd": 1.2477
+ },
+ "startedAt": "2026-12-25T15:57:23.324Z",
+ "finishedAt": "2026-12-25T16:01:04.175Z",
+ "transcript": [
+  {
+   "index": 34,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Potenzielle Energie (Lageenergie)\n\nIn Teil A hast du gesehen, dass die Hubarbeit als Lageenergie im System aus Erde und Wagen steckt. Jetzt geht es darum, von wo aus man die Höhe misst.\n\n**Zwei Höhenmarken am Schacht**\n\nEin Messkopf mit $2{,}5\\,\\text{kg}$ fährt von $0{,}8\\,\\text{m}$ unter dem Schachtrand auf $0{,}4\\,\\text{m}$ darüber. Verwende $g = 9{,}81\\,\\text{m/s}^2$.\n\n1. Berechne die Lageenergie von Erde und Messkopf an beiden Orten relativ zum Rand.\n2. Eine Kollegin setzt null am Start. Welche Werte schreibt sie auf?\n3. Vergleiche beide Rechnungen: Was ändert sich durch die andere Höhenmarke und was nicht? Was bedeutet ein negativer Wert?\n\nWenn dir etwas davon noch unklar ist, frag einfach, dann erkläre ich es."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "6affc2ea-ecd2-4fcd-8877-3ffa15b0425b",
+      "expectedStateVersion": 29,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 30
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 30,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6affc2ea-ecd2-4fcd-8877-3ffa15b0425b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "94784e0a-7ddc-48be-91fb-dc82b78eb322"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "6affc2ea-ecd2-4fcd-8877-3ffa15b0425b",
+      "expectedStateVersion": 30,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6affc2ea-ecd2-4fcd-8877-3ffa15b0425b",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.2,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 35,
+   "conversation": 5,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Potenzielle Energie (Lageenergie)\n\nEs gehört zur Einheit „Energiebilanz auf der Achterbahn“. Wir starten mit einer Frage:\n\n**Eine Bühnenlampe hängt 1,5 m unter einem Laufsteg. Kann ihre Lageenergie negativ sein?**\n\nSag einfach, was du vermutest und warum. Eine erste Idee reicht, sie muss nicht stimmen.\n\nWenn dir das Thema neu ist, erkläre ich es dir zuerst an einem Beispiel. Und falls du an diesem Ziel schon gearbeitet hast: Was hast du dazu bereits gelöst?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 30,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6affc2ea-ecd2-4fcd-8877-3ffa15b0425b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "94784e0a-7ddc-48be-91fb-dc82b78eb322"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "6affc2ea-ecd2-4fcd-8877-3ffa15b0425b",
+      "expectedStateVersion": 30,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6affc2ea-ecd2-4fcd-8877-3ffa15b0425b",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.4
+   }
+  },
+  {
+   "index": 36,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute ja, weil es darauf ankommt, wo man die Höhe null festlegt. Nimmt man den Laufsteg als Nullniveau, hängt die Lampe bei h = −1,5 m und E_pot = m·g·h ist negativ; vom Boden aus gemessen wäre sie dagegen positiv, falls die Lampe über dem Boden hängt.",
+   "coach": [
+    "Genau richtig. Das Vorzeichen hängt am gewählten Nullniveau: Unterhalb davon ist h negativ und damit auch E_pot. Das bedeutet nicht, dass „Energie fehlt“. Eine Ergänzung: Die Lageenergie gehört nicht der Lampe allein, sondern dem **System aus Erde und Lampe**.\n\nJetzt rechnest du selbst:\n\n**Ein Messkopf mit 2,5 kg fährt in einem Schacht von 0,8 m unter dem Schachtrand auf 0,4 m darüber.** Rechne mit g = 9,81 m/s².\n\n1. Berechne die Lageenergie an beiden Orten mit dem Schachtrand als Nullniveau.\n2. Eine Kollegin setzt das Nullniveau an den Startpunkt. Welche zwei Werte schreibt sie auf?\n3. Vergleiche, wie sich die Lageenergie bei dir und bei ihr vom Start zum Ziel ändert. Was fällt dir auf, und warum ist das so?\n\nSchreib deinen Rechenweg kurz mit auf."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6affc2ea-ecd2-4fcd-8877-3ffa15b0425b",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.2,
+    "learner": 2.6
+   }
+  },
+  {
+   "index": 37,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Schachtrand als Nullniveau (h = 0), nach oben positiv:\n- Start: h = −0,8 m, E = 2,5 kg · 9,81 m/s² · (−0,8 m) = **−19,6 J**\n- Ziel: h = +0,4 m, E = 2,5 · 9,81 · 0,4 J = **+9,8 J**\n\n2. Nullniveau am Startpunkt:\n- Start: h = 0, also **0 J**\n- Ziel: h = 0,8 m + 0,4 m = 1,2 m, E = 2,5 · 9,81 · 1,2 J = **29,4 J**\n\n3. Änderung (Ziel minus Start):\n- bei mir: 9,8 J − (−19,6 J) = **+29,4 J**\n- bei ihr: 29,4 J − 0 J = **+29,4 J**\n\nDie einzelnen Werte sind verschieden, aber die Änderung ist gleich. Das liegt daran, dass ein anderes Nullniveau zu beiden Werten dasselbe addiert (hier 19,6 J), und das fällt beim Subtrahieren weg. Die Änderung hängt nur vom Höhenunterschied ab: ΔE = m·g·Δh = 2,5 · 9,81 · 1,2 J ≈ 29,4 J. Das passt als Probe.",
+   "coach": [
+    "Alles richtig, auch die Probe über den Höhenunterschied. Du hast die Vorzeichen passend zum Nullniveau gesetzt, den Bezugspunkt sauber gewechselt und erklärt, warum sich die Änderung dabei nicht ändert: Die Verschiebung um 19,6 J kürzt sich beim Subtrahieren heraus. **Das Lernziel „Potenzielle Energie (Lageenergie)“ ist damit aus meiner Sicht erreicht und gespeichert.**\n\nIn dieser Einheit ist **1 Lernkarte fällig**. Ich schlage vor, sie zuerst zu wiederholen und danach mit **„Mechanische Energie“** weiterzumachen, also der Summe aus Bewegungs- und Lageenergie.\n\nWollen wir mit der Karte starten, oder hast du noch Fragen zur Lageenergie?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "6affc2ea-ecd2-4fcd-8877-3ffa15b0425b",
+      "expectedStateVersion": 30,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "6affc2ea-ecd2-4fcd-8877-3ffa15b0425b",
+      "savedMastery": 1,
+      "stateVersion": 31,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "94784e0a-7ddc-48be-91fb-dc82b78eb322"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8,
+    "learner": 3.8
+   }
+  },
+  {
+   "index": 38,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Kartenübung ist gestartet. Bearbeite die fällige Karte direkt im Kartenfenster und bewerte sie dort selbst.\n\nWenn du fertig bist, schreib einfach **„weiter“**. Dann machen wir mit „Mechanische Energie“ weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "9f2f5ab8-0ae4-5792-b831-82a05af5895c",
+      "practiceScopeId": "physics-e2",
+      "expectedStateVersion": 31,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 31,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.8,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 39,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Mechanische Energie\n\nIn der Achterbahn-Einheit fügst du jetzt Bewegung und Höhe zu einer Bilanz zusammen. Dazu erst deine Idee:\n\n**Ein kleiner Wagen fährt mit 3 m/s über eine Brücke. Derselbe Wagen fährt unten im Tal ebenfalls mit 3 m/s. Hat das System aus Wagen und Erde an beiden Orten gleich viel mechanische Energie?**\n\nWas vermutest du, und aus welchen Anteilen setzt sich die Energie deiner Meinung nach zusammen? Wenn dir der Begriff neu ist, erkläre ich ihn dir zuerst an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 32,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "94784e0a-7ddc-48be-91fb-dc82b78eb322"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "94784e0a-7ddc-48be-91fb-dc82b78eb322",
+      "expectedStateVersion": 32,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 33
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 33,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "94784e0a-7ddc-48be-91fb-dc82b78eb322",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "12260012-cf04-5409-b57d-f5b3a46d9126"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "94784e0a-7ddc-48be-91fb-dc82b78eb322",
+      "expectedStateVersion": 33,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "94784e0a-7ddc-48be-91fb-dc82b78eb322",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.3,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 40,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute nein. Die mechanische Energie ist die Summe aus Bewegungsenergie (½·m·v²) und Lageenergie (m·g·h). Bei gleichem Tempo ist die Bewegungsenergie oben und unten gleich, aber auf der Brücke ist der Wagen höher, also ist dort die Lageenergie und damit auch die Summe größer.",
+   "coach": [
+    "Genau. Die Bewegungsenergie ist an beiden Orten gleich, und oben kommt mehr Lageenergie dazu (bei gleicher Bezugshöhe für beide Orte). Deshalb ist die Summe auf der Brücke größer.\n\nJetzt rechnest du an einem neuen Beispiel. Nutze g = 9,81 m/s² und behandle die Gondel als Massepunkt.\n\n**Eine Gondel mit 10 kg fährt mit Antrieb.**\n- Am Punkt P liegt ihre Mitte 0,9 m über dem Nullniveau, ihr Tempo ist 1,2 m/s.\n- Am Punkt Q liegt sie 0,2 m über dem Nullniveau, ihr Tempo ist 2,6 m/s.\n\n1. Bestimme die mechanische Energie an jedem der beiden Punkte.\n2. Jemand rechnet mit der Höhe von P und dem Tempo von Q. Was beschreibt dieser Wert?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "94784e0a-7ddc-48be-91fb-dc82b78eb322",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.6,
+    "learner": 2.6
+   }
+  },
+  {
+   "index": 41,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Mechanische Energie** (E = ½·m·v² + m·g·h)\n\nPunkt P:\n- E_kin = ½ · 10 kg · (1,2 m/s)² = 7,2 J\n- E_pot = 10 kg · 9,81 m/s² · 0,9 m = 88,29 J\n- E_mech = **95,5 J**\n\nPunkt Q:\n- E_kin = ½ · 10 · 2,6² J = 33,8 J\n- E_pot = 10 · 9,81 · 0,2 J = 19,62 J\n- E_mech = **53,4 J**\n\n**2.** Das wäre 88,29 J + 33,8 J ≈ 122,1 J. Dieser Wert beschreibt keinen Zustand der Gondel: An P hat sie nicht dieses Tempo, und an Q ist sie nicht so hoch. Zur mechanischen Energie gehören Höhe und Tempo vom selben Ort bzw. Zeitpunkt. So hätte sie nur an einer Stelle, wo sie in 0,9 m Höhe mit 2,6 m/s fährt, und davon steht nichts in der Aufgabe.\n\nMir fällt auf, dass die Summe von P nach Q um etwa 42 J abnimmt. Ich denke, das ist möglich, weil die Gondel einen Antrieb hat (der auch bremsen kann) und vielleicht auch Reibung wirkt, sodass die mechanische Energie nicht gleich bleiben muss.",
+   "coach": [
+    "Alles richtig: **P hat rund 95,5 J, Q rund 53,4 J.** Auch deine Deutung stimmt: Die 122,1 J mischen zwei verschiedene Augenblicke und beschreiben keinen belegten Zustand der Gondel. Und die Abnahme um etwa 42 J ist kein Widerspruch, denn durch Antrieb (Bremsen) oder Reibung kann Energie aus dem System Gondel–Erde abgegeben werden. **Das Lernziel „Mechanische Energie“ ist aus meiner Sicht erreicht und gespeichert.**\n\nJetzt ist wieder **1 Lernkarte** dieser Einheit fällig. Danach käme **„Energieerhaltung“**. Deine Beobachtung zu den 42 J passt gut dazu.\n\nWollen wir mit der Karte weitermachen, oder hast du noch Fragen zur mechanischen Energie?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "94784e0a-7ddc-48be-91fb-dc82b78eb322",
+      "expectedStateVersion": 33,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "94784e0a-7ddc-48be-91fb-dc82b78eb322",
+      "savedMastery": 1,
+      "stateVersion": 34,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "91c49019-ea51-4ce5-a919-c91c45b25e83"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.8,
+    "learner": 5.5
+   }
+  },
+  {
+   "index": 42,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Kartenübung läuft. Bearbeite die fällige Karte im Kartenfenster und bewerte sie dort.\n\nWenn du fertig bist, schreib **„weiter“**. Dann geht es mit „Energieerhaltung“ los."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "9f2f5ab8-0ae4-5792-b831-82a05af5895c",
+      "practiceScopeId": "physics-e2",
+      "expectedStateVersion": 34,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 34,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.1,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 43,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Energieerhaltung\n\nDas knüpft an deine Beobachtung mit den 42 J an. Jetzt geht es darum, wann die Energie eines Systems gleich bleibt.\n\n**Ein Wagen rollt aus der Ruhe 7 m über dem Talboden los, fährt durch das Tal und auf der anderen Seite wieder hinauf.** Er hat keinen Antrieb, und wir vernachlässigen die Reibung.\n\nWie hoch kommt er deiner Vermutung nach, und warum? Beschreib dabei auch, was unterwegs mit den Energieformen passiert.\n\nDu kannst einfach deine erste Idee nennen oder mich zuerst um eine Erklärung bitten."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 35,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "91c49019-ea51-4ce5-a919-c91c45b25e83"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "91c49019-ea51-4ce5-a919-c91c45b25e83",
+      "expectedStateVersion": 35,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 36
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 36,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "91c49019-ea51-4ce5-a919-c91c45b25e83",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "12260012-cf04-5409-b57d-f5b3a46d9126"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "91c49019-ea51-4ce5-a919-c91c45b25e83",
+      "expectedStateVersion": 36,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "91c49019-ea51-4ce5-a919-c91c45b25e83",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.8,
+    "learner": 1.4
+   }
+  },
+  {
+   "index": 44,
+   "conversation": 5,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Pause. Wenn du wiederkommst, starte auf [skillpilot.com](https://skillpilot.com/) über „Lernen starten“, falls die aktuelle Sitzung dann abgelaufen ist (sie gilt 24 Stunden).\n\nSchöne Feiertage und bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "91c49019-ea51-4ce5-a919-c91c45b25e83",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.6
+   }
+  },
+  {
+   "index": 45,
+   "conversation": 6,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Energieerhaltung\n\nDie mechanische Energie kennst du schon. Jetzt geht es darum, was sich mit einer Energiebilanz vorhersagen lässt.\n\n**Wie hoch reicht der Schwung?**\nEin Wagen rollt aus der Ruhe von einem Punkt **7 m über dem Talboden** hinunter und auf der anderen Seite wieder hinauf. Der Gegenhang ist hoch genug und etwas steiler. Es gibt keinen Antrieb und keine Reibung, und über die Grenze des Systems Wagen–Erde wird keine Energie übertragen.\n\n**Was vermutest du: Wie hoch kommt der Wagen auf der anderen Seite, und warum?** Beschreibe dabei, welche Energie er oben am Start, unten im Tal und am höchsten Punkt gegenüber hat.\n\nEine erste Idee in eigenen Worten reicht. Wenn dir das Thema neu ist, erkläre ich es dir zuerst. Falls du an diesem Ziel schon gearbeitet hast, schreib mir kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 36,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "91c49019-ea51-4ce5-a919-c91c45b25e83",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "12260012-cf04-5409-b57d-f5b3a46d9126"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "91c49019-ea51-4ce5-a919-c91c45b25e83",
+      "expectedStateVersion": 36,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "91c49019-ea51-4ce5-a919-c91c45b25e83",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.9
+   }
+  },
+  {
+   "index": 46,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, der Wagen kommt auf der anderen Seite wieder genau 7 m hoch, auch wenn der Hang steiler ist, weil ohne Reibung keine Energie verloren geht: Oben am Start hat er nur Höhenenergie (potenzielle Energie), unten im Tal nur Bewegungsenergie und am höchsten Punkt gegenüber, wo er kurz stillsteht, wieder nur Höhenenergie, also gleich viel wie am Anfang.",
+   "coach": [
+    "**Richtig, und gut begründet.** Du hast alle drei Zustände sauber beschrieben, und auch die Steilheit hast du richtig eingeordnet: Sie ändert den Weg, aber nicht die erreichbare Höhe.\n\nEine Präzisierung: Entscheidend ist, dass **keine Energie über die Grenze des Systems** übertragen wird. Dann bleibt die Gesamtenergie gleich. Weil sich hier ohne Reibung nur Höhen- und Bewegungsenergie ändern, bleibt auch deren Summe gleich.\n\n**Jetzt eine neue Situation, diesmal mit Rechnung:**\nEin leerer Schaukelsitz geht mit **2,8 m/s** durch den tiefsten Punkt. Modelliere Sitz und Aufhängung als Punktmasse an einem leichten, gespannten Seil, ohne Reibung. Rechne mit g = 9,81 m/s².\n\n1. Stelle die Energiebilanz zwischen dem tiefsten und dem höchsten Punkt als Gleichung auf und sag, warum du das hier darfst.\n2. Wie weit steigt der Sitz über den tiefsten Punkt?\n3. Ein zweiter Sitz hat die dreifache Masse und unten dasselbe Tempo. Wie hoch steigt er im Vergleich? Begründe."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "91c49019-ea51-4ce5-a919-c91c45b25e83",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.8,
+    "learner": 2.6
+   }
+  },
+  {
+   "index": 47,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. **Energiebilanz:** Ich nehme den tiefsten Punkt als Höhe null. Dann gilt\nE_kin(unten) = E_pot(oben), also ½·m·v² = m·g·h.\nDas darf ich, weil es keine Reibung gibt und keine Energie über die Systemgrenze (Sitz, Seil, Erde) geht. Die Seilkraft steht immer senkrecht zur Bewegung und verrichtet deshalb keine Arbeit. Am höchsten Punkt ist der Sitz kurz in Ruhe, dort hat er also keine Bewegungsenergie.\n\n2. **Höhe:** Die Masse kürzt sich, also h = v² / (2g).\nh = (2,8 m/s)² / (2 · 9,81 m/s²) = 7,84 / 19,62 m ≈ 0,40 m.\nProbe: √(2 · 9,81 · 0,40) ≈ 2,80 m/s, das passt.\n\n3. **Dreifache Masse:** Er steigt genauso hoch, also auch etwa 0,40 m. Er hat zwar unten die dreifache Bewegungsenergie, braucht aber für jeden Meter Höhe auch die dreifache Energie. In ½·m·v² = m·g·h kürzt sich m heraus.",
+   "coach": [
+    "**Sehr gut, alles richtig. „Energieerhaltung“ hast du damit gemeistert, und das ist gespeichert.**\n\n- **Bilanz:** Du hast die Gleichung aufgestellt und begründet, warum sie gilt. Besonders stark ist dein Hinweis, dass die Seilkraft keine Arbeit verrichtet.\n- **Höhe:** h ≈ 0,40 m stimmt, und deine Probe bestätigt es.\n- **Massenvergleich:** Die dreifache Masse bringt die dreifache Bewegungsenergie mit, braucht aber auch dreimal so viel Energie pro Höhenmeter.\n\nAls Nächstes ist **1 Lernkarte** aus dieser Einheit fällig. Danach würde **„Reibungsenergie“** passen: Was passiert mit der Bilanz, wenn die Reibung nicht mehr fehlt?\n\n**Möchtest du mit der Lernkarte weitermachen, oder hast du vorher noch Fragen?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "91c49019-ea51-4ce5-a919-c91c45b25e83",
+      "expectedStateVersion": 36,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "91c49019-ea51-4ce5-a919-c91c45b25e83",
+      "savedMastery": 1,
+      "stateVersion": 37,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "253a71d2-e751-4c63-acbe-238b71463cd8"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.3,
+    "learner": 4
+   }
+  },
+  {
+   "index": 48,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Deine fällige Lernkarte ist bereit. Bearbeite und bewerte sie direkt im Kartenfenster, nicht hier im Chat.\n\nSchreib mir danach **„weiter“**, dann geht es mit **„Reibungsenergie“** los. Falls kein Kartenfenster erscheint, sag mir Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "9f2f5ab8-0ae4-5792-b831-82a05af5895c",
+      "practiceScopeId": "physics-e2",
+      "expectedStateVersion": 37,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 37,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.4,
+    "learner": 2
+   }
+  },
+  {
+   "index": 49,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Reibungsenergie\n\nBisher ging es ohne Reibung: Dein Wagen kam wieder auf die volle Starthöhe. Jetzt schauen wir, was in einer echten Bahn passiert.\n\n**Wo ist die fehlende Energie?**\nEin Wagen (1,6 kg) startet in einer Modellachterbahn aus der Ruhe. Am Gegenhang bleibt er schon **0,35 m unter der Starthöhe** kurz stehen. Es gibt keinen Antrieb. Als System nehmen wir Wagen, Erde, Schiene und die beteiligte Luft, und über dessen Grenze fließt keine Energie.\n\n**Jemand sagt: „Die Reibung hat Energie vernichtet.“ Was würdest du antworten?** Beschreibe, was mit der Energie passiert ist, und schätze oder berechne, um wie viel Joule es geht (g = 9,81 m/s²).\n\nEine erste Idee reicht. Wenn du möchtest, erkläre ich dir zuerst den Begriff."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 38,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "253a71d2-e751-4c63-acbe-238b71463cd8"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "253a71d2-e751-4c63-acbe-238b71463cd8",
+      "expectedStateVersion": 38,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 39
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 39,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "253a71d2-e751-4c63-acbe-238b71463cd8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "12260012-cf04-5409-b57d-f5b3a46d9126"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "253a71d2-e751-4c63-acbe-238b71463cd8",
+      "expectedStateVersion": 39,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "253a71d2-e751-4c63-acbe-238b71463cd8",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.7,
+    "learner": 1.4
+   }
+  },
+  {
+   "index": 50,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich würde sagen: Die Energie ist nicht vernichtet, sondern durch Reibung und Luftwiderstand **in innere Energie umgewandelt** worden. Schiene, Räder, Lager und Luft sind dadurch ein kleines bisschen wärmer geworden (ein kleiner Teil geht vielleicht auch als Schall in die Luft). Die Gesamtenergie im System bleibt gleich, weil nichts über die Grenze fließt. Nur die mechanische Energie nimmt ab.\n\n**Rechnung:** Am Start und am höchsten Punkt gegenüber ist der Wagen in Ruhe, es gibt also jeweils nur Höhenenergie. Die Bilanz ist:\n\nm·g·h_Start = m·g·h_Ende + ΔE_innen\n\nΔE_innen = m·g·Δh = 1,6 kg · 9,81 m/s² · 0,35 m ≈ **5,5 J**\n\nKurze Probe: 1,6 · 9,81 ≈ 15,7 N, und 15,7 N · 0,35 m ≈ 5,5 J.",
+   "coach": [
+    "**Stimmt, das ist richtig.** Du hast sauber zwischen Gesamtenergie und mechanischer Energie unterschieden, und die 5,5 J passen. Die Physik nennt diesen Anteil in der Bilanz **Reibungsenergie**: keine zusätzliche Energieform neben der inneren Energie, sondern der Betrag, der von mechanischer in innere Energie umgewandelt wurde.\n\n**Jetzt eine neue Situation**, diesmal bleibt am Ende Tempo übrig.\n\n**Abfahrt 1:** Ein Schlitten startet aus der Ruhe. Auf der Abfahrt nimmt die Lageenergie um **310 J** ab. Unten hat der Schlitten **184 J** Bewegungsenergie. Außer der Reibung gibt es keine weiteren Einflüsse.\n\n1. Lege fest, was zu deinem System gehört, und bilanziere: Wie groß ist die Reibungsenergie?\n2. Kann man daraus bestimmen, wie viel davon allein die Kufen aufnehmen? Begründe.\n\n**Abfahrt 2:** Wieder Start aus der Ruhe und 310 J weniger Lageenergie. Diesmal wirkt auf **24 m** Weg eine gleichbleibende Reibungskraft von **7,0 N** gegen die Fahrt.\n\n3. Wie viel Bewegungsenergie hat der Schlitten unten?\n\n**Und einmal rückwärts:**\n\n4. Beim Achterbahnwagen (1,6 kg) werden bei einer anderen Fahrt 4,0 J durch Reibung umgewandelt. Er startet wieder aus der Ruhe. Wie weit unter der Starthöhe kommt er am Gegenhang zum Stehen?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "253a71d2-e751-4c63-acbe-238b71463cd8",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.7,
+    "learner": 4
+   }
+  },
+  {
+   "index": 51,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. System und Bilanz:** Zu meinem System gehören Schlitten (mit Kufen), Erde, Schneebahn und Luft. Dann geht keine Energie über die Grenze. Weil er aus der Ruhe startet, wird die abgenommene Lageenergie zu Bewegungsenergie und innerer Energie:\n\n310 J = 184 J + E_Reib\nE_Reib = 310 J − 184 J = **126 J**\n\n**2. Nur die Kufen:** Nein, das kann man daraus nicht bestimmen. Die 126 J sagen nur, wie viel insgesamt in innere Energie umgewandelt wurde. Sie verteilt sich auf Kufen, Schnee und Luft (ein kleiner Teil vielleicht auch auf Schall), und über die Aufteilung sagt die Bilanz nichts.\n\n**3. Abfahrt 2:**\nE_Reib = F_R · s = 7,0 N · 24 m = 168 J\nE_kin = 310 J − 168 J = **142 J**\nProbe: 142 J + 168 J = 310 J, passt.\n\n**4. Achterbahnwagen:** Am Start und am Umkehrpunkt ist er in Ruhe, also fehlen die 4,0 J genau bei der Höhenenergie:\n\nm·g·Δh = E_Reib\nΔh = 4,0 J / (1,6 kg · 9,81 m/s²) = 4,0 / 15,7 m ≈ **0,25 m**\n\nEr bleibt also etwa 25 cm unter der Starthöhe stehen. Das passt auch zum ersten Fall: Dort waren es 5,5 J und 0,35 m, hier ist es weniger Energie und deshalb auch weniger Höhenverlust.",
+   "coach": [
+    "**Alle vier Teile sind richtig. „Reibungsenergie“ hast du damit gemeistert, und das ist gespeichert.**\n\n- **System und Bilanz:** Du hast die Grenze sinnvoll gezogen und 126 J richtig bestimmt.\n- **Aufteilung:** Stimmt, die Bilanz liefert nur den Gesamtbetrag, nicht den Anteil der Kufen.\n- **Kraft und Weg:** 168 J Reibungsenergie und 142 J Bewegungsenergie passen, und du hast selbst die Probe gemacht.\n- **Rückwärts:** Die rund 0,25 m stimmen.\n\nJetzt ist **1 Lernkarte** aus dieser Einheit fällig. Danach folgt die Abschlussaufgabe **„Reicht die Fahrt über die Messkuppe?“**. Das ist eine Prüfungsaufgabe, die du ohne Hilfen allein löst und einmal vollständig abgibst.\n\n**Geht es für dich mit der Lernkarte weiter, oder hast du vorher noch Fragen?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "253a71d2-e751-4c63-acbe-238b71463cd8",
+      "expectedStateVersion": 39,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "253a71d2-e751-4c63-acbe-238b71463cd8",
+      "savedMastery": 1,
+      "stateVersion": 40,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "3be40497-1bea-5d3b-b155-b311067e4f84"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.8,
+    "learner": 5.9
+   }
+  },
+  {
+   "index": 52,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Deine fällige Lernkarte ist bereit. Bearbeite und bewerte sie direkt im Kartenfenster.\n\nSchreib mir danach **„weiter“**, dann starten wir die Abschlussaufgabe **„Reicht die Fahrt über die Messkuppe?“**. Nimm dir dafür am besten etwas Zeit am Stück und leg Stift, Papier und Taschenrechner bereit."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "9f2f5ab8-0ae4-5792-b831-82a05af5895c",
+      "practiceScopeId": "physics-e2",
+      "expectedStateVersion": 40,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 40,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.7,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 53,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Reicht die Fahrt über die Messkuppe?\n\nDas ist eine Prüfungsaufgabe mit **maximal 12 Punkten**. Bearbeite alle Teile allein und gib sie **einmal vollständig** ab. Vor der Abgabe gebe ich keine Hinweise oder Rückmeldungen.\n\n---\n\nEine Versuchsbahn hat im Tal eine Lichtschranke. Dort liegt die Mitte des 16 kg schweren Wagens 0,85 m unter der waagerechten Vermessungslinie. Höhen zählen von dieser Linie nach oben positiv. Im ersten Versuch passiert der Wagen die Schranke mit 5,8 m/s. Er bleibt auf der Bahn. Behandle ihn als Massepunkt ohne Antrieb, mit g = 9,81 m/s². Für die Bewegungsenergie gilt E_k = m·v²/2. Begründe deine Bilanzen.\n\n**A.** Das Protokoll weist an der Schranke eine mechanische Energie aus, die kleiner als die Bewegungsenergie ist. Kann das stimmen? Rekonstruiere beide Werte und gib an, was sich ändert, wenn die Schranke selbst als Nullniveau dient.\n\n**B.** Für eine neue Kuppe 0,65 m über der Vermessungslinie schreibt das Team oben mindestens 1,6 m/s vor. Wie schnell muss der Wagen die Schranke mindestens passieren, wenn die Fahrt reibungsfrei ist? Prüfe, ob der erste Versuch genügt.\n\n**C.** Statt der Kuppe folgt jetzt ein langer, durchgehend steigender Gegenhang. Der Wagen hat im Tal wieder das Tempo des ersten Versuchs und rollt nun reibungsfrei hinauf. Wie hoch über der Vermessungslinie liegt die Wagenmitte am Umkehrpunkt? „Mit einem schwereren Wagen auf einem flacheren Gegenhang kommen wir höher.“ Prüfe das für gleiches Taltempo.\n\n**D.** Bei einer Fahrt mit Reibung ist das Taltempo wieder 5,8 m/s. Der Umkehrpunkt liegt nun bei 0,52 m über der Linie, gemessen auf 0,01 m. Bilanziere den Unterschied zur reibungsfreien Fahrt in Joule. Lege eine Systemgrenze fest, für die die Gesamtenergie erhalten bleibt. Lässt sich die Erwärmung der Schiene allein daraus bestimmen?\n\n---\n\nDu kannst deine Lösung tippen oder gut lesbare Fotos schicken."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 41,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "3be40497-1bea-5d3b-b155-b311067e4f84"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "3be40497-1bea-5d3b-b155-b311067e4f84",
+      "expectedStateVersion": 41,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 42
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 42,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3be40497-1bea-5d3b-b155-b311067e4f84",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "12260012-cf04-5409-b57d-f5b3a46d9126"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3be40497-1bea-5d3b-b155-b311067e4f84",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.4,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 54,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Protokollwert**\n\nNullniveau ist die Vermessungslinie, also liegt die Schranke bei h = −0,85 m.\n\n- E_k = m·v²/2 = 16 kg · (5,8 m/s)² / 2 = **269,1 J**\n- E_pot = m·g·h = 16 kg · 9,81 m/s² · (−0,85 m) = **−133,4 J**\n- E_mech = E_k + E_pot = **135,7 J**\n\nDas kann also stimmen: Die Höhenenergie ist negativ, weil der Wagen unter dem Nullniveau ist. Deshalb ist die mechanische Energie kleiner als die Bewegungsenergie.\n\nMit der Schranke als Nullniveau ist dort E_pot = 0 und damit E_mech = E_k = 269,1 J. Das Tempo und die Bewegungsenergie bleiben gleich, auch die Unterschiede der Höhenenergie bleiben gleich. Nur die Werte von E_pot und E_mech verschieben sich um 133,4 J.\n\n**B. Kuppe**\n\nOhne Reibung und Antrieb geht keine Energie über die Grenze von Wagen, Erde und Bahn (die Schienenkraft steht senkrecht zur Bewegung und verrichtet keine Arbeit). Also bleibt E_mech gleich.\n\nHöhenunterschied Schranke → Kuppe: 0,65 m + 0,85 m = 1,50 m\n\nm·v_min²/2 = m·v_oben²/2 + m·g·Δh\nv_min² = (1,6 m/s)² + 2 · 9,81 m/s² · 1,50 m = 2,56 + 29,43 = 31,99 m²/s²\n**v_min ≈ 5,66 m/s**\n\nDer erste Versuch mit 5,8 m/s **genügt**. Oben wäre v² = 33,64 − 29,43 = 4,21 m²/s², also v ≈ 2,05 m/s > 1,6 m/s. Dabei nehme ich an, dass zwischen Schranke und Kuppe kein noch höherer Punkt liegt.\n\n**C. Gegenhang**\n\nAm Umkehrpunkt ist v = 0. Vom Tal aus gilt:\nm·v²/2 = m·g·H, also H = v²/(2g) = 33,64 / 19,62 m = 1,715 m über der Schranke.\n\nÜber der Vermessungslinie: h = 1,715 m − 0,85 m ≈ **0,86 m**\n\nDie Behauptung ist **falsch**. Die Masse kürzt sich heraus: Ein schwererer Wagen hat zwar mehr Bewegungsenergie, braucht aber pro Höhenmeter auch entsprechend mehr Energie. Die Neigung kommt in der Bilanz gar nicht vor. Auf dem flacheren Hang ist nur der Weg länger, die Höhe bleibt gleich.\n\n**D. Mit Reibung**\n\nSystem: Wagen, Erde, Schiene und umgebende Luft. Darüber geht keine Energie (Schall, der weiter nach außen geht, vernachlässige ich), also bleibt die Gesamtenergie erhalten.\n\nm·v²/2 + m·g·h_Schranke = m·g·h_Ende + ΔE_innen\n\nΔE_innen = m·g·(0,865 m − 0,52 m) = 156,96 N · 0,345 m ≈ **54 J**\n\nProbe: 135,7 J − 16 · 9,81 · 0,52 J = 135,7 J − 81,6 J = 54,1 J\n\nZur Messgenauigkeit: Die Höhe liegt zwischen 0,515 m und 0,525 m, also liegt der Verlust etwa zwischen 53 J und 55 J.\n\nDie **Erwärmung der Schiene lässt sich daraus nicht bestimmen**. Die 54 J sind nur die Summe, die von mechanischer in innere Energie übergegangen ist. Sie verteilt sich auf Schiene, Räder, Lager und Luft, und die Aufteilung ist unbekannt. Für eine Temperaturänderung bräuchte man außerdem die Masse und die spezifische Wärmekapazität des erwärmten Teils.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten** (nötig waren 10). Die Aufgabe „Reicht die Fahrt über die Messkuppe?“ ist damit gemeistert und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** Protokollwert | 3/3 | 269,1 J und −133,4 J ergeben 135,7 J. Du hast das mit der negativen Höhenenergie erklärt und richtig auf das neue Nullniveau übertragen. |\n| **B** Kuppe | 3/3 | Du hast das Resttempo oben mitgerechnet, v_min ≈ 5,66 m/s bestimmt und mit 5,8 m/s verglichen. |\n| **C** Gegenhang | 3/3 | 0,86 m über der Linie, die Masse fällt heraus, und die Neigung ändert nur den Weg. |\n| **D** Reibung | 3/3 | Passendes System, rund 54 J als Zunahme der inneren Energie und die Grenze der Aussage zur Schiene. |\n\n**Zum Vergleich mit der Musterlösung:** Deine Wege und Ergebnisse stimmen mit ihr überein. Zwei Dinge gehen sogar darüber hinaus:\n- In B hast du die Annahme genannt, dass vor der Kuppe kein höherer Punkt liegt.\n- In D hast du aus der Messgenauigkeit den Bereich von etwa 53 bis 55 J abgeschätzt.\n\nAls Nächstes käme **„Fallbewegung mit Luftwiderstand und Grenzgeschwindigkeit“**.\n\n**Ist es für dich okay, damit weiterzumachen, oder hast du noch Fragen zur Aufgabe?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "3be40497-1bea-5d3b-b155-b311067e4f84",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "3be40497-1bea-5d3b-b155-b311067e4f84",
+      "expectedStateVersion": 42,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "3be40497-1bea-5d3b-b155-b311067e4f84",
+      "savedMastery": 1,
+      "stateVersion": 43,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "12260012-cf04-5409-b57d-f5b3a46d9126"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11.4,
+    "learner": 12.9
+   }
+  },
+  {
+   "index": 55,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Fallbewegung mit Luftwiderstand und Grenzgeschwindigkeit\n\nBeim Fallen hast du bisher die Reibung oft weggelassen. Jetzt ist der Luftwiderstand die Hauptperson.\n\n**Wird der Fall immer schneller?**\nEine Papierhaube wird in ruhender Luft losgelassen und sinkt mit der offenen Seite nach oben. Ihre Gewichtskraft beträgt 0,12 N. Den Auftrieb vernachlässigen wir.\n\n**Was vermutest du: Wie ändert sich ihre Bewegung vom Loslassen an, und warum?** Beschreibe dabei, was mit den Kräften, der Beschleunigung und der Geschwindigkeit passiert:\n\n- direkt beim Loslassen,\n- kurz danach,\n- nach längerer Fallzeit.\n\nEine erste Idee in eigenen Worten reicht. Wenn dir das Thema neu ist, erkläre ich es dir zuerst."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "12260012-cf04-5409-b57d-f5b3a46d9126",
+      "expectedStateVersion": 43,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 44
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 44,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "12260012-cf04-5409-b57d-f5b3a46d9126",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "53afbda1-5776-502b-8867-471975d7b766"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "12260012-cf04-5409-b57d-f5b3a46d9126",
+      "expectedStateVersion": 44,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "12260012-cf04-5409-b57d-f5b3a46d9126",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 9,
+    "learner": 1.4
+   }
+  }
+ ]
+}

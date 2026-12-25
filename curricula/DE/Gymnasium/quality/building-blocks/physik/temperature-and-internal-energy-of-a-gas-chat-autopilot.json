@@ -1,0 +1,878 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+ "unitId": "ce24c9e8-b3a2-5a22-89ff-8101b0daae8f",
+ "label": "temperature-and-internal-energy-of-a-gas",
+ "title": "Temperatur und innere Energie eines Gases",
+ "taskId": "342915ca-7a0c-5566-bf3b-7e4983b7f490",
+ "contentSha256": "sha256:e955644882c3fd94948ecfb731215499efb27954d47b81d682886861b9fc7e50",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "8788f2130d0142121242e2abd9b52ceb67214014",
+  "backendBuild": "8788f2130d0142121242e2abd9b52ceb67214014",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:8e3f0c87a453c7b1bae9c4637a0dc884def71c349e9f7911b51839547282926d"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:d37faeca48f5790e1a245dc01e79f40d74f77aed4028b397187362d706378068",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  },
+  {
+   "fromConversation": 29,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:1ef80958046cdd2a2dcf7458f1a54b5b6a1be7c03ca44ade261f459a37431818",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "e2",
+  "focus": "E2 · Einführungsphase",
+  "blocks": 14,
+  "sequence": [
+   "reaction-distance-and-braking-distance",
+   "work-and-kinetic-energy",
+   "energy-balance-on-a-roller-coaster",
+   "terminal-velocity-in-a-fall",
+   "momentum-and-impulse-during-braking",
+   "conservation-of-momentum-in-recoil",
+   "elastic-and-inelastic-collisions",
+   "gravitational-force-and-field-strength",
+   "gravity-in-a-circular-orbit",
+   "simulating-motion-with-friction",
+   "temperature-and-internal-energy-of-a-gas",
+   "irreversible-processes-and-the-loss-of-useful-energy",
+   "the-carbon-footprint-of-a-heating-system",
+   "work-heat-and-internal-energy"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 179,
+  "conversations": 28,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/physik-e2/autopilot/walk-autopilot-transcript-179.json",
+   "finalSha256": "sha256:8cf16531a806a5ea284dc49368f5cd9090b7420fd240d93e3ab2f744b3e5608a",
+   "sha256": "sha256:605bb978ae9c3d087bbc02b488c400487f6b0a91d85d5e84ac61dd7f194fb4e5",
+   "bytes": 558787,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 115,
+  "restoredOpenings": [
+   "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 138,
+   "firstGoalId": "88d07c80-5d7d-5c70-b385-b22769381e44",
+   "chosenBy": "backend",
+   "startedInTurn": 137
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "88d07c80-5d7d-5c70-b385-b22769381e44",
+     "completed": true,
+     "turn": 140,
+     "conversation": 21,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "37b33812-d428-5953-852e-57a53a4347fe",
+     "completed": true,
+     "turn": 146,
+     "conversation": 22,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 141,
+   "conversation": 21,
+   "stoppedAtGoalId": "37b33812-d428-5953-852e-57a53a4347fe",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 22,
+   "turn": 142,
+   "newLearningSession": true,
+   "resumedAtGoalId": "37b33812-d428-5953-852e-57a53a4347fe",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "342915ca-7a0c-5566-bf3b-7e4983b7f490",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:410e190045716380bcfcd02183d37a8987f675bcd2dd67284fe30c349eaded07",
+    "rubricRevision": "sha256:c3beca7398c25338e4a123fdd5e7cc99fc7e2b343e5334aa22867bf98638dae6",
+    "fingerprint": "sha256:0ae17a1541e629ef33a5ca8c632ed94a2d18f60aa6691a5772a9b0230d088c1b",
+    "passedAt": "2026-12-25T16:21:52.111766Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 147,
+   "taskCoverage": 1,
+   "handedInTurn": 148,
+   "evaluatedInTurn": 148,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 148,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 148,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:410e190045716380bcfcd02183d37a8987f675bcd2dd67284fe30c349eaded07",
+    "rubricRevision": "sha256:c3beca7398c25338e4a123fdd5e7cc99fc7e2b343e5334aa22867bf98638dae6",
+    "fingerprint": "sha256:0ae17a1541e629ef33a5ca8c632ed94a2d18f60aa6691a5772a9b0230d088c1b",
+    "passedAt": "2026-12-25T16:21:52.111766Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "2088ccf0-48f4-51d4-be5f-67affd0fb099",
+   "toTitle": "Reversible und irreversible Vorgänge unterscheiden",
+   "to": {
+    "block": "irreversible-processes-and-the-loss-of-useful-energy",
+    "unitId": "b6d0cc5e-5658-5768-b030-f064f9e4fb25"
+   },
+   "turn": 148,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 137,
+   "goalId": "88d07c80-5d7d-5c70-b385-b22769381e44",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 140,
+   "goalId": "37b33812-d428-5953-852e-57a53a4347fe",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 146,
+   "goalId": "342915ca-7a0c-5566-bf3b-7e4983b7f490",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 148,
+   "goalId": "2088ccf0-48f4-51d4-be5f-67affd0fb099",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 21,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T16:19:48.782Z",
+   "endedAt": "2026-12-25T16:20:26.462Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 22,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T16:20:27.088Z",
+   "endedAt": "2026-12-25T16:21:56.920Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "88d07c80-5d7d-5c70-b385-b22769381e44": "Wärmeenergie als innere Energie deuten",
+  "37b33812-d428-5953-852e-57a53a4347fe": "Kinetische Gastheorie & Temperatur",
+  "342915ca-7a0c-5566-bf3b-7e4983b7f490": "Welche Temperatur verraten die Gasproben?",
+  "2088ccf0-48f4-51d4-be5f-67affd0fb099": "Reversible und irreversible Vorgänge unterscheiden",
+  "f78e2585-0500-5faf-9402-0d54ac4f242a": "Zieht die Schnur den Gleiter zurück?",
+  "cbdc0b5f-8a48-5ade-be53-ab6aacaa3e73": "Energieentwertung vs. Energieverbrauch",
+  "9f2f5ab8-0ae4-5792-b831-82a05af5895c": "Lernkarten - E-Phase"
+ },
+ "cost": {
+  "coachUsd": 0.542,
+  "learnerUsd": 0.1074,
+  "totalUsd": 0.6494
+ },
+ "startedAt": "2026-12-25T16:19:48.782Z",
+ "finishedAt": "2026-12-25T16:21:56.920Z",
+ "transcript": [
+  {
+   "index": 137,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Tabellenblatt**\n\nZusätzlich lege ich die Masse in G1 ab (1,25) und den Schnurzug in G2 (hier 0, mit Vorzeichen, rechts positiv).\n\n- D2: `=(-2,5*C2+$G$2)/$G$1`\n- A3: `=A2+E2`\n- B3: `=B2+C2*E2`\n- C3: `=C2+D2*E2`\n- D3: `=(-2,5*C3+$G$2)/$G$1`\n- E3: `=E2`\n\n| t in s | s in m | v in m/s | a in m/s² |\n|---|---|---|---|\n| 0 | 0,12 | 0,60 | −1,2 |\n| 0,25 | 0,12 + 0,60·0,25 = 0,27 | 0,60 − 1,2·0,25 = 0,30 | −0,6 |\n| 0,50 | 0,27 + 0,30·0,25 = 0,345 | 0,30 − 0,6·0,25 = 0,15 | −0,3 |\n\nDer Ausdruck mit 0,2325 m **passt nicht** zu meinem Blatt, denn dort steht 0,345 m. Vermutlich wurde dort der Ort mit der *neuen* Geschwindigkeit berechnet: 0,12 + 0,30·0,25 = 0,195 und 0,195 + 0,15·0,25 = 0,2325. Das widerspricht der Vorgabe, die Werte der alten Zeile zu nehmen.\n\n**B. Schnurzug**\n\n- a = (0,10 − 0,60)/0,25 = −2,0 m/s²\n- F_res = 1,25·(−2,0) = −2,5 N\n- Dämpfer: −2,5·0,60 = −1,5 N\n- Schnur: −2,5 − (−1,5) = −1,0 N, also **1,0 N nach links** (G2 = −1)\n\nMit m = 2,5 kg ist a = −2,5/2,5 = −1,0 m/s².\n\n- **B3 = 0,27 m** (unverändert, weil der erste Ortsschritt nur v₀ benutzt)\n- **C3 = 0,60 − 0,25 = 0,35 m/s**\n\n**C. Umkehr mit Schnur**\n\nJa, die Umkehr ist physikalisch zu erwarten. Bei v = 0 ist die Dämpferkraft null, die Schnur zieht aber weiter mit 1,0 N nach links. Also ist a = −1,0/1,25 = −0,8 m/s² ≠ 0. Der Gleiter bleibt nicht stehen, sondern wird nach links schneller. Die Umkehr bewirkt die Schnur, nicht der Dämpfer.\n\n- Grobes Raster: v(0,25 s) = +0,10 und v(0,50 s) = −0,15 m/s, der Vorzeichenwechsel liegt also zwischen **0,25 s und 0,50 s**.\n- Halbes Raster: v(0,375 s) = +0,022 und v(0,50 s) = −0,084 m/s, er liegt also zwischen **0,375 s und 0,50 s**.\n\nDas sind Eingrenzungen der jeweiligen Rechnung, nicht der exakte Umkehrzeitpunkt. Das feinere Raster ist vermutlich näher an der Wirklichkeit.\n\n**D. Ohne Schnur**\n\nEin grober Schritt (0,75 s): v = 0,60 − 1,2·0,75 = **−0,30 m/s**, s = 0,12 + 0,60·0,75 = 0,57 m.\n\nZwei halbe Schritte (0,375 s):\n- v = 0,60 − 1,2·0,375 = 0,15 m/s, s = 0,345 m, neues a = −0,3 m/s²\n- v = 0,15 − 0,3·0,375 = **+0,0375 m/s**, s = 0,345 + 0,15·0,375 ≈ 0,401 m\n\nDie Rückfahrt verschwindet, sie ist also ein Artefakt der Schrittweite. Der grobe Schritt hält die Anfangskraft von −1,5 N die ganzen 0,75 s fest, obwohl sie mit v kleiner werden müsste. Damit wird mehr Geschwindigkeit abgezogen (0,90 m/s), als vorhanden ist (0,60 m/s).\n\n**Vorschlag des Technikers:** Er verbessert die Physik nicht. Bei Stillstand muss die Dämpferkraft null sein, mit seiner Regel zöge der Dämpfer aber immer noch mit 1,5 N nach links und würde den Gleiter rückwärts beschleunigen. Bei konstantem a = −1,2 m/s² ergibt jedes Raster v(0,75 s) = 0,60 − 1,2·0,75 = −0,30 m/s, mit Umkehr bei 0,50 s. Ein feineres Raster rechnet dann nur das falsche Kraftmodell genau aus.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**12 von 12 Punkten, bestanden.** Nach meiner Einschätzung beherrschst du das Lernziel „Zieht die Schnur den Gleiter zurück?“, und es ist gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Tabellenblatt | 3/3 | Alle Einträge rechnen mit der alten Zeile. Die beiden Folgezeilen sind richtig, und du hast den Ausdruck begründet verworfen. |\n| **B** Schnurzug | 3/3 | Du hast 1,0 N nach links sauber von der Dämpferkraft getrennt. $B3 = 0{,}27\\,\\mathrm m$ und $C3 = 0{,}35\\,\\mathrm{m/s}$ stimmen. |\n| **C** Umkehr | 3/3 | Du hast mit dem Zug bei $v=0$ argumentiert und beide Zeitintervalle richtig angegeben. |\n| **D** Grober Schritt, falsches Modell | 3/3 | Du hast das Überschießen durch die Schrittweite klar vom falschen Kraftansatz unterschieden. |\n\n**Zur Musterlösung:** Sie kommt zu denselben Ergebnissen. In A setzt sie die Zahlen direkt in die Formel ein (`=-2,5*C2/1,25`). Deine Variante mit Masse und Schnurzug in eigenen Zellen ist gleichwertig und praktischer, weil du für B nur diese Zellen ändern musst. Den falschen Wert 0,2325 m erklärt sie genau wie du: Dort wurde schon mit der neuen Geschwindigkeit gerechnet.\n\nAls Nächstes käme **„Wärmeenergie als innere Energie deuten“**. Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "f78e2585-0500-5faf-9402-0d54ac4f242a",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "f78e2585-0500-5faf-9402-0d54ac4f242a",
+      "expectedStateVersion": 77,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "f78e2585-0500-5faf-9402-0d54ac4f242a",
+      "savedMastery": 1,
+      "stateVersion": 78,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "88d07c80-5d7d-5c70-b385-b22769381e44",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "88d07c80-5d7d-5c70-b385-b22769381e44",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.3,
+    "learner": 20.8
+   }
+  },
+  {
+   "index": 138,
+   "conversation": 21,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Wärmeenergie als innere Energie deuten\n\nIn alten Büchern steht oft, ein heißer Körper „besitze Wärmeenergie“. Heute drückt man das genauer aus, und darum geht es jetzt. Deine Vorkenntnisse zur mechanischen Energie helfen dir dabei.\n\n**Zum Einstieg, ganz ohne Bewertung:** Ein Silberlöffel liegt ruhig auf dem Tisch, erst kalt, später warm.\n\nWas, glaubst du, hat im Löffel zugenommen, wenn er warm ist? Denk dabei ruhig an seine Teilchen.\n\nSchreib einfach deine erste Idee auf, auch wenn sie noch unsicher ist. Wenn du lieber erst eine Erklärung mit Beispiel möchtest, sag einfach „erklär mal“."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 78,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "88d07c80-5d7d-5c70-b385-b22769381e44",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "cbdc0b5f-8a48-5ade-be53-ab6aacaa3e73"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "88d07c80-5d7d-5c70-b385-b22769381e44",
+      "expectedStateVersion": 78,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "88d07c80-5d7d-5c70-b385-b22769381e44",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.9
+   }
+  },
+  {
+   "index": 139,
+   "conversation": 21,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee: Im warmen Löffel bewegen sich die Teilchen stärker, sie schwingen heftiger um ihre Plätze. Zugenommen hat also die Bewegungsenergie der Teilchen, obwohl der Löffel als Ganzes ruhig daliegt.",
+   "coach": [
+    "Genau, das ist der Kern. Du hast auch richtig getrennt: Es geht um die ungeordnete Bewegung der Teilchen, nicht um die Bewegung des Löffels als Ganzes.\n\n**Ein Baustein fehlt noch:** Die Teilchen wirken auch aufeinander, ähnlich als wären sie durch kleine Federn verbunden. Deshalb steckt auch in ihrer Anordnung Energie, nämlich potenzielle Energie. Beides zusammen, Bewegungsenergie und potenzielle Energie der Teilchen, heißt **innere Energie U**.\n\nEnergie kann auf verschiedenen Wegen in ein System gelangen:\n\n- als **Wärme**, also wegen eines Temperaturunterschieds,\n- als **Arbeit**, also wenn eine Kraft längs eines Weges wirkt.\n\n**Jetzt bist du dran:** Ein alter Text spricht von der „Wärmeenergie im Silber“. Ein Silberlöffel wird einmal in warmem Wasser erwärmt. Bei einem zweiten Versuch reibst du ihn mit einem Tuch, bis er wieder dieselbe Endtemperatur erreicht. Vorher und nachher liegt er jeweils in Ruhe.\n\n1. Was ist mit der „Wärmeenergie im Silber“ in heutiger Fachsprache gemeint, und was nimmt in den beiden Versuchen zu?\n2. Wie unterscheiden sich die beiden Wege?\n3. Warum ist der heutige Ausdruck genauer als „Wärmeenergie“?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "88d07c80-5d7d-5c70-b385-b22769381e44",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 140,
+   "conversation": 21,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Mit „Wärmeenergie im Silber“ ist heute die **innere Energie U** des Löffels gemeint, also die Bewegungsenergie und die potenzielle Energie seiner Teilchen zusammen. In beiden Versuchen nimmt U zu, weil die Teilchen heftiger um ihre Plätze schwingen. Da der Löffel beide Male gleich anfängt und bei derselben Temperatur endet (und fest bleibt), ist die Zunahme ΔU in beiden Fällen gleich groß.\n\n2. Im warmen Wasser kommt die Energie als **Wärme** hinein: Das Wasser ist wärmer als der Löffel, und wegen dieses Temperaturunterschieds geht Energie auf ihn über. Beim Reiben kommt sie als **Arbeit** hinein: Ich bewege das Tuch mit der Reibungskraft längs eines Weges. Dafür braucht es am Anfang keinen Temperaturunterschied.\n\n3. „Wärmeenergie“ klingt so, als wäre Wärme etwas, das im Löffel gespeichert ist, und als wäre es durch Erwärmen mit Wärme hineingekommen. Am fertigen Löffel kann man aber gar nicht erkennen, ob er im Wasser lag oder gerieben wurde. Gespeichert ist die innere Energie. Wärme und Arbeit beschreiben nur den Weg, auf dem Energie übertragen wird.",
+   "coach": [
+    "Das ist richtig und vollständig begründet. Aus meiner Sicht beherrschst du **„Wärmeenergie als innere Energie deuten“**, und das Lernziel ist gespeichert.\n\n- **Alter Ausdruck:** Du hast „Wärmeenergie im Silber“ als innere Energie U eingeordnet, mit Bewegungsenergie und potenzieller Energie der Teilchen.\n- **Zwei Wege:** Du hast Wärme (wegen des Temperaturunterschieds) und Arbeit (Reibungskraft längs eines Weges) sauber getrennt.\n- **Stark:** Am fertigen Löffel erkennt man nicht, auf welchem Weg die Energie hineinkam. Genau deshalb ist U eine gespeicherte Größe, während Wärme und Arbeit nur Übertragungen beschreiben. Auch dein Schluss, dass ΔU beide Male gleich groß ist, passt.\n\nAls Nächstes ist **1 Lernkarte** aus dieser Einheit fällig. Danach folgt das Thema **„Kinetische Gastheorie & Temperatur“**.\n\nIst es okay, wenn wir so weitermachen, oder möchtest du noch bei Fragen zur inneren Energie bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "88d07c80-5d7d-5c70-b385-b22769381e44",
+      "expectedStateVersion": 78,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "88d07c80-5d7d-5c70-b385-b22769381e44",
+      "savedMastery": 1,
+      "stateVersion": 79,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "37b33812-d428-5953-852e-57a53a4347fe",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "37b33812-d428-5953-852e-57a53a4347fe",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.4,
+    "learner": 4.7
+   }
+  },
+  {
+   "index": 141,
+   "conversation": 21,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Schluss. „Wärmeenergie als innere Energie deuten“ ist gespeichert, das hast du heute gut erklärt.\n\nWenn du weitermachen möchtest, wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“. Bis bald und schöne Feiertage!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "37b33812-d428-5953-852e-57a53a4347fe",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.5
+   }
+  },
+  {
+   "index": 142,
+   "conversation": 22,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "In dieser Einheit ist gerade 1 Lernkarte fällig. Übe sie in der Kartenansicht und schreib mir danach, dann machen wir weiter."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 79,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "37b33812-d428-5953-852e-57a53a4347fe",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "2088ccf0-48f4-51d4-be5f-67affd0fb099"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "9f2f5ab8-0ae4-5792-b831-82a05af5895c",
+      "practiceScopeId": "physics-e2",
+      "expectedStateVersion": 79,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 79,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": "37b33812-d428-5953-852e-57a53a4347fe",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "37b33812-d428-5953-852e-57a53a4347fe",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.8
+   }
+  },
+  {
+   "index": 143,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich habe die Lernkarte geübt und bewertet, wir können weitermachen.",
+   "coach": [
+    "Dein aktives Lernziel: Kinetische Gastheorie & Temperatur\n\nEs geht darum, was ein Thermometer an einem Gas eigentlich „spürt“, wenn man an die einzelnen Teilchen denkt.\n\n**Zum Einstieg:** Du sitzt in einem ICE, die Türen sind zu. Der Zug beschleunigt von 0 auf 250 km/h. Vom Bahnsteig aus gesehen bewegt sich jetzt jedes Luftteilchen im Wagen viel schneller als vorher.\n\n**Ist die Luft im Wagen dadurch wärmer geworden? Warum oder warum nicht?** Überlege dabei, welche Bewegung der Teilchen für die Temperatur zählt.\n\nEine erste Vermutung in eigenen Worten reicht. Wenn dir das Thema neu ist, sag Bescheid, dann erkläre ich es dir zuerst an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 80,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "37b33812-d428-5953-852e-57a53a4347fe",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "2088ccf0-48f4-51d4-be5f-67affd0fb099"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "37b33812-d428-5953-852e-57a53a4347fe",
+      "expectedStateVersion": 80,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "37b33812-d428-5953-852e-57a53a4347fe",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.7,
+    "learner": 2.6
+   }
+  },
+  {
+   "index": 144,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: Nein, die Luft wird dadurch nicht wärmer. Für die Temperatur zählt nur die ungeordnete Bewegung der Teilchen relativ zum Gas als Ganzem, und die gemeinsame Fahrt mit 250 km/h kommt bei allen Teilchen gleich dazu, ändert also an ihrem Durcheinander nichts.",
+   "coach": [
+    "Richtig, und gut begründet: Die gemeinsame Fahrt gibt allen Teilchen dieselbe zusätzliche Geschwindigkeit. An ihrer Bewegung relativ zueinander ändert das nichts, und nur diese zählt für die Temperatur.\n\nJetzt geht es um den quantitativen Zusammenhang. Im klassischen idealen Gas gilt für die ungeordnete Translationsbewegung\n\n$$\\overline E_{\\mathrm{kin}}=\\tfrac32 k_{\\mathrm B}T$$\n\nmit der absoluten Temperatur $T$ in Kelvin. Zum Umrechnen aus Grad Celsius addierst du gerundet 273.\n\n**Ein Eintrag im Laborbuch fehlt**\n\nEine ruhende Probe Neon verhält sich wie ein klassisches ideales Gas. Die mittlere kinetische Energie der ungeordneten Translationsbewegung je Atom sinkt auf sieben Achtel des Anfangswerts. Am Ende zeigt das Thermometer $-21\\,{}^\\circ\\mathrm C$.\n\n1. Welche Temperatur in Grad Celsius fehlt für den Anfang?\n2. Wie groß ist am Ende die Geschwindigkeit im quadratischen Mittel? Ein Neonatom hat die Masse $3{,}35\\cdot10^{-26}\\,\\mathrm{kg}$, und es ist $k_{\\mathrm B}=1{,}38\\cdot10^{-23}\\,\\mathrm{J/K}$.\n3. Lässt sich das Anfangstempo eines bestimmten Atoms ermitteln? Begründe.\n\nSchreib deinen Rechenweg mit auf."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "37b33812-d428-5953-852e-57a53a4347fe",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.1,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 145,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Anfangstemperatur**\n\nDie mittlere kinetische Energie ist proportional zu T in Kelvin, also sinkt auch T auf 7/8.\n\nT_Ende = −21 + 273 = 252 K\nT_Anfang = 252 K · 8/7 = 288 K, also **15 °C**\n\nProbe: 7/8 · 288 K = 252 K, passt. Mit Grad Celsius direkt darf man nicht rechnen.\n\n**2. Geschwindigkeit im quadratischen Mittel am Ende**\n\n½ m · v̄² = 3/2 k_B T, also v_rms = √(3 k_B T / m)\n\nv_rms = √(3 · 1,38·10⁻²³ J/K · 252 K / 3,35·10⁻²⁶ kg)\n= √(1,043·10⁻²⁰ J / 3,35·10⁻²⁶ kg)\n= √(3,11·10⁵ m²/s²)\n≈ **558 m/s**\n\nDie Größenordnung passt, ein paar hundert m/s sind für Gasteilchen normal.\n\n**3. Anfangstempo eines bestimmten Atoms**\n\nNein, das geht nicht. Die Temperatur legt nur den Mittelwert der kinetischen Energie über sehr viele Atome fest. Die einzelnen Atome haben ganz unterschiedliche Geschwindigkeiten, und diese ändern sich durch Stöße ständig. Man könnte für den Anfang nur v_rms für alle Atome zusammen ausrechnen, nicht das Tempo eines einzelnen.",
+   "coach": [
+    "Alle drei Teile stimmen. Du hast auf der Kelvin-Skala gerechnet und Mittelwert und Einzelatom sauber auseinandergehalten.\n\nZum Abschluss des Ziels fehlt noch der Vergleich verschiedener Gase und Gasmengen.\n\n**Zwei Behälter**\n\nBehälter A enthält $2N$ Heliumatome, Behälter B enthält $N$ Neonatome. Ein Neonatom hat die fünffache Masse eines Heliumatoms. Beide Gase sind klassische ideale Gase und haben dieselbe Temperatur $T$.\n\n1. Vergleiche die mittlere kinetische Energie der Translation je Atom in A und B.\n2. In welchem Verhältnis stehen die Geschwindigkeiten im quadratischen Mittel?\n3. Vergleiche die inneren Energien der beiden Gase. Ist das Gas mit der größeren inneren Energie heißer?\n4. Nun wird Behälter B stattdessen mit $N$ Stickstoffmolekülen $\\mathrm{N_2}$ bei derselben Temperatur gefüllt. Was gilt dann für die mittlere Translationsenergie je Teilchen und für die innere Energie, verglichen mit den $N$ Neonatomen?\n\nBegründe jeweils kurz."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "37b33812-d428-5953-852e-57a53a4347fe",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.1,
+    "learner": 5.3
+   }
+  },
+  {
+   "index": 146,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Mittlere Translationsenergie je Atom**\n\nSie ist gleich, denn Ē_kin = 3/2 k_B T hängt nur von der Temperatur ab, nicht von der Masse oder der Anzahl. Also Ē_A : Ē_B = 1 : 1.\n\n**2. Geschwindigkeiten im quadratischen Mittel**\n\nv_rms = √(3 k_B T / m)\n\nv_He / v_Ne = √(m_Ne / m_He) = √5 ≈ **2,24**\n\nDie Heliumatome sind also schneller. Probe: ½ · m · (√5 v)² = ½ · 5m · v², die Energien sind gleich, passt. Die Anzahl der Atome spielt dabei keine Rolle.\n\n**3. Innere Energie**\n\nBei einatomigen idealen Gasen steckt die innere Energie (hier ohne die Bewegung des Behälters) nur in der Translation:\n\nU_A = 2N · 3/2 k_B T = 3 N k_B T\nU_B = N · 3/2 k_B T = 1,5 N k_B T\n\nAlso U_A = 2 · U_B. Heißer ist A trotzdem nicht, beide haben die Temperatur T. Die innere Energie ist die Summe über alle Teilchen und wächst mit der Menge, die Temperatur hängt nur am Mittelwert je Teilchen.\n\n**4. N₂ statt Neon**\n\nDie mittlere Translationsenergie je Teilchen ist gleich, nämlich 3/2 k_B T, weil die Temperatur gleich ist.\n\nDie innere Energie ist beim Stickstoff aber größer, weil die Moleküle zusätzlich rotieren können (um zwei Achsen senkrecht zur Verbindungslinie). Bei Zimmertemperatur gilt ungefähr U = 5/2 N k_B T statt 3/2 N k_B T, also das 5/3-Fache. Schwingungen sind da noch kaum angeregt. Bei sehr tiefen oder sehr hohen Temperaturen wäre der Faktor anders.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Alle vier Teile sind richtig:\n\n- **Energie je Atom:** Du hast erkannt, dass sie nur von der Temperatur abhängt.\n- **Geschwindigkeiten:** Das Verhältnis √5 stimmt, einschließlich der Richtung: Helium ist schneller.\n- **Innere Energie:** A hat die doppelte innere Energie und ist trotzdem nicht heißer. Du hast die Summe über alle Teilchen sauber vom Mittelwert je Teilchen getrennt.\n- **Stickstoff:** Die Translationsenergie ist gleich, die innere Energie durch die Rotation größer. Auch die Einschränkung für sehr tiefe und hohe Temperaturen ist treffend.\n\n**„Kinetische Gastheorie & Temperatur“ ist damit gemeistert und gespeichert.** 🎉\n\nAls Nächstes steht die Prüfungsaufgabe **„Welche Temperatur verraten die Gasproben?“** an (12 Punkte). Du bearbeitest sie allein ohne Hinweise und gibst alles auf einmal ab.\n\nIst es für dich in Ordnung, damit weiterzumachen, oder hast du noch Fragen zum bisherigen Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "37b33812-d428-5953-852e-57a53a4347fe",
+      "expectedStateVersion": 80,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "37b33812-d428-5953-852e-57a53a4347fe",
+      "savedMastery": 1,
+      "stateVersion": 81,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "342915ca-7a0c-5566-bf3b-7e4983b7f490",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "342915ca-7a0c-5566-bf3b-7e4983b7f490",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.5,
+    "learner": 7
+   }
+  },
+  {
+   "index": 147,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Welche Temperatur verraten die Gasproben?\n\nDas ist eine Prüfungsaufgabe mit maximal **12 Punkten**. Bearbeite alle vier Teile allein und gib sie zusammen in einer Nachricht ab.\n\n---\n\nEin Museum bereitet eine Ausstellung über Gase vor. Prüfe vier Aussagen für die Beschriftung. Die Modellgase sind klassische ideale Gase im thermischen Gleichgewicht, soweit nichts anderes gesagt wird. Begründe deine Antworten in Worten oder mit Rechnungen.\n\n**A. Ein altes Etikett.** Zwei verschlossene Glasröhrchen liegen nebeneinander. Sie enthalten gleiche Mengen desselben Gases im selben Zustand. An den Röhrchen wird nichts verändert. Jemand übernimmt den Ausdruck „Wärmeenergie des Gases“ von einem alten Etikett. „Zähle ich beide Gasfüllungen statt einer, ist der Wert doppelt so groß. Also ist Wärme zugeflossen.“ Deute den alten Ausdruck und erkläre beide Teile dieser Folgerung auf Teilchenebene. Was zeigen die Thermometer im Vergleich?\n\n**B. Die fehlende Temperatur.** Eine Auswertung addiert für jede Gasprobe die kinetischen Energien der ungeordneten Translationsbewegung aller Teilchen. Probe Grün enthält dreimal so viele Teilchen wie Probe Blau. Ihre Summe ist aber nur zweieinhalbmal so groß wie die von Blau. Blau hat $312\\,\\mathrm K$. Bei welcher Temperatur in Grad Celsius wurde Grün untersucht? Begründe, welche Information aus den Summen die Temperatur festlegt.\n\n**C. Eine mitbewegte Probe.** Eine Simulation verfolgt dieselben Teilchen. Vom Labor aus gemessen nimmt die Summe ihrer kinetischen Energien um $1{,}4\\,\\mathrm{mJ}$ zu. Eine zweite Ausgabe derselben Simulation zeigt, dass die Energie der gemeinsamen Bewegung des Gases dabei um $1{,}9\\,\\mathrm{mJ}$ zunimmt. Wie ändert sich die Temperatur? Belege dein Urteil und gib die Energieänderung der ungeordneten Bewegung mit Einheit an.\n\n**D. Ein markiertes Teilchen.** In einem ruhenden Gasgemisch haben schwere und leichte Atome dieselbe Temperatur. Ein schweres Atom hat die vierfache Masse eines leichten. Auf einem Standbild ist ein markiertes schweres Atom schneller als ein markiertes leichtes. Jemand hält das für unmöglich. Prüfe den Einwand. Welches Verhältnis der Geschwindigkeiten im quadratischen Mittel erwartest du für schwere zu leichten Atomen? Erkläre, ob das Standbild dieses Verhältnis widerlegt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "342915ca-7a0c-5566-bf3b-7e4983b7f490",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.3,
+    "learner": 2
+   }
+  },
+  {
+   "index": 148,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Das alte Etikett**\n\nMit „Wärmeenergie des Gases“ ist die thermische innere Energie gemeint, also die Energie der ungeordneten Teilchenbewegung, die im Gas steckt. „Wärme“ bezeichnet dagegen in der Physik nur Energie, die wegen eines Temperaturunterschieds *übertragen* wird.\n\n- **Doppelter Wert:** Das stimmt. Zwei gleiche Füllungen haben doppelt so viele Teilchen mit derselben mittleren Energie je Teilchen, also ist die Summe doppelt so groß.\n- **„Also ist Wärme zugeflossen“:** Das ist falsch. Ich habe nur anders gezählt, an den Röhrchen passiert nichts. Kein Teilchen wird schneller und es wird keine Energie übertragen.\n- **Thermometer:** Beide Röhrchen zeigen dieselbe Temperatur, und auch für beide zusammen ist es diese Temperatur. Sie hängt am Mittelwert je Teilchen und addiert sich nicht.\n\n**B. Die fehlende Temperatur**\n\nDie Summe allein legt die Temperatur nicht fest, man braucht die Energie je Teilchen (Summe : Teilchenzahl), denn Ē_kin = 3/2 k_B T.\n\nĒ_Grün / Ē_Blau = (2,5 E_B / 3 N_B) / (E_B / N_B) = 2,5/3 = 5/6\n\nT_Grün = 5/6 · 312 K = 260 K, das sind 260 − 273 = **−13 °C**\n\nProbe: 3 · 260 = 780 und 2,5 · 312 = 780, passt. Grün ist also kälter, obwohl die Summe größer ist.\n\n**C. Die mitbewegte Probe**\n\nDie gesamte kinetische Energie vom Labor aus ist die Energie der gemeinsamen Bewegung plus die Energie der ungeordneten Bewegung relativ zum Gas:\n\nΔE_gesamt = ΔE_gemeinsam + ΔE_ungeordnet\n\nΔE_ungeordnet = 1,4 mJ − 1,9 mJ = **−0,5 mJ**\n\nEs sind dieselben Teilchen, also sinkt auch die mittlere ungeordnete Energie je Teilchen. **Die Temperatur sinkt** (Gleichgewicht vorher und nachher vorausgesetzt), obwohl die Gesamtenergie zunimmt. Um wie viel Kelvin, kann man ohne die Teilchenzahl nicht sagen.\n\n**D. Das markierte Teilchen**\n\nGleiche Temperatur heißt gleiche *mittlere* kinetische Translationsenergie:\n\n½ m_s v_rms,s² = ½ m_l v_rms,l², mit m_s = 4 m_l\n\nv_rms,s / v_rms,l = √(m_l / m_s) = √(1/4) = **1/2**\n\nDer Einwand ist falsch. Das Verhältnis gilt nur für das quadratische Mittel über sehr viele Atome. Die einzelnen Geschwindigkeiten sind breit verteilt und ändern sich durch Stöße ständig, die Verteilungen von schweren und leichten Atomen überlappen. Ein schweres Atom kann in einem Moment also durchaus schneller sein als ein leichtes. Ein Standbild mit zwei markierten Atomen widerlegt das Verhältnis deshalb nicht.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 12 von 12 Punkten, bestanden** (nötig waren 10). Die Prüfungsaufgabe ist damit nach meiner Bewertung gemeistert und gespeichert. 🎉\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A. Altes Etikett** | 3 / 3 | „Wärmeenergie“ als innere Energie gedeutet, die Verdopplung mit der Teilchenzahl erklärt, einen Wärmezufluss verneint und die Thermometer verglichen. |\n| **B. Fehlende Temperatur** | 3 / 3 | Über die Energie je Teilchen und auf der Kelvin-Skala gerechnet: 260 K, also −13 °C. |\n| **C. Mitbewegte Probe** | 3 / 3 | Gemeinsame und ungeordnete Bewegung getrennt, −0,5 mJ erhalten und daraus geschlossen, dass die Temperatur sinkt. |\n| **D. Markiertes Teilchen** | 3 / 3 | Das Verhältnis 1 : 2 hergeleitet und erklärt, warum zwei einzelne Atome es nicht widerlegen. |\n\n**Zum Vergleich mit der Musterlösung:** Deine Wege entsprechen ihr. Sie betont bei D zusätzlich, dass man keinem einzelnen Atom aus seinem Tempo eine eigene Gastemperatur zuweisen kann. Bei C hast du richtig ergänzt, dass sich die Größe der Temperaturänderung ohne die Teilchenzahl nicht angeben lässt.\n\nAls nächstes Thema steht **„Reversible und irreversible Vorgänge unterscheiden“** an. Ist es für dich in Ordnung, damit weiterzumachen, oder möchtest du noch Fragen zur Prüfung stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "342915ca-7a0c-5566-bf3b-7e4983b7f490",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "342915ca-7a0c-5566-bf3b-7e4983b7f490",
+      "expectedStateVersion": 81,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "342915ca-7a0c-5566-bf3b-7e4983b7f490",
+      "savedMastery": 1,
+      "stateVersion": 82,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2088ccf0-48f4-51d4-be5f-67affd0fb099",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2088ccf0-48f4-51d4-be5f-67affd0fb099",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 10.8,
+    "learner": 10.8
+   }
+  }
+ ]
+}
