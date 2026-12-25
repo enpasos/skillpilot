@@ -1,0 +1,767 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "1daa17a5-74e0-5286-8d3d-70e172f49fad",
+ "label": "how-well-tested-is-a-medicine",
+ "title": "Wie gut ist ein Arzneimittel geprüft?",
+ "taskId": "fc57a70a-4e7d-55ff-a45d-64ffef9ab7b2",
+ "contentSha256": "sha256:d2f68e6335628dc5793cbb50e6ad7cb72de88d96d4df0de54c1cf7fe24708786",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "order how-well-tested-is-a-medicine: goals outside the block became active before its closing task: e883c5e9-5634-5a46-a013-15d5a684c5cd",
+  "pause Wie gut ist ein Arzneimittel geprüft?: it fell at the closing task, because the goal was stored before the pause could fall",
+  "turn 1: working note in English before set_skillpilot_mastery: \"All aspects shown; write mastery.\""
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "48e2259ec6e8a48a2e8cc14bf20b965030582f73",
+  "backendBuild": "48e2259ec6e8a48a2e8cc14bf20b965030582f73",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:1a74a29960169070e18fef17759ff0ca2281d991d8f2480dd8da75eeb7b25452"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ea8080bd9adc1b3049b76459af6ccbc14bdf474319142f76eeb5cb4983578c6b",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:8ab68f9f30237e55455a9d40b61aa904073389f3c40211002ed2d0b5a5ba66f5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:b35c2bc41c76ef8b8c8cf26c8c97e66fea5d03286e0a82a679e49019e2e06284",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:4f7f19c4e20176a56366e79106499d554bf78100d8d3a42be67dcbe12a0a48ca"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-8318e9d4",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "how-well-tested-is-a-medicine"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 9,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-8318e9d4/autopilot/walk-autopilot-transcript-9.json",
+   "finalSha256": "sha256:4f864160f07e84bfe755ec4a2df7bb45a7e7d40b39205b6cf66cc922ec48b637",
+   "sha256": "sha256:b6f1be440140e4829596d309cd6bcd2441d1430315e8c84824196bc57b91ca01",
+   "bytes": 46642,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 10,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "4a7dee38-1056-5e27-acec-e6a12f58109f",
+   "chosenBy": "backend",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "4a7dee38-1056-5e27-acec-e6a12f58109f",
+     "completed": true,
+     "turn": 1,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": [
+    "e883c5e9-5634-5a46-a013-15d5a684c5cd"
+   ]
+  },
+  "pause": {
+   "observed": true,
+   "turn": 4,
+   "conversation": 1,
+   "stoppedAtGoalId": "fc57a70a-4e7d-55ff-a45d-64ffef9ab7b2",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 5,
+   "newLearningSession": true,
+   "resumedAtGoalId": "fc57a70a-4e7d-55ff-a45d-64ffef9ab7b2",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "fc57a70a-4e7d-55ff-a45d-64ffef9ab7b2",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:bd71237a7996117f63e779fff8972a9eb9508912b25510cf15697f2adf18446c",
+    "rubricRevision": "sha256:0ab16be8bf938b5314fd810ea8c46b261810511d27ff753a282174aa429fea95",
+    "fingerprint": "sha256:ce2826b435b6ceb2e5ad2d5079e543cf08d9172a3d4655f4a3dd8789d75e2c77",
+    "passedAt": "2026-12-24T20:13:56.589416Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 5,
+   "taskCoverage": 1,
+   "handedInTurn": 6,
+   "evaluatedInTurn": 6,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 6,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 6,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:bd71237a7996117f63e779fff8972a9eb9508912b25510cf15697f2adf18446c",
+    "rubricRevision": "sha256:0ab16be8bf938b5314fd810ea8c46b261810511d27ff753a282174aa429fea95",
+    "fingerprint": "sha256:ce2826b435b6ceb2e5ad2d5079e543cf08d9172a3d4655f4a3dd8789d75e2c77",
+    "passedAt": "2026-12-24T20:13:56.589416Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "2fac2f0e-bccc-5511-b9fb-cc1bc3aeed00",
+   "toTitle": "Magensäurebildung und Protonenpumpen-Hemmer erklären",
+   "to": {
+    "outside": true
+   },
+   "turn": 8,
+   "by": "coachFocus",
+   "chosenBy": "area by the learner in chat, goal by the backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "4a7dee38-1056-5e27-acec-e6a12f58109f",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 1,
+   "goalId": "e883c5e9-5634-5a46-a013-15d5a684c5cd",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 3,
+   "goalId": "fc57a70a-4e7d-55ff-a45d-64ffef9ab7b2",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 8,
+   "goalId": "2fac2f0e-bccc-5511-b9fb-cc1bc3aeed00",
+   "preparedStart": false,
+   "by": "coachFocus"
+  }
+ ],
+ "coachTexts": [
+  {
+   "turn": 1,
+   "kind": "workingNote",
+   "language": "en",
+   "beforeTool": "set_skillpilot_mastery",
+   "text": "All aspects shown; write mastery."
+  }
+ ],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T20:11:35.648Z",
+   "endedAt": "2026-12-24T20:13:01.860Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-24T20:13:03.124Z",
+   "endedAt": "2026-12-24T20:14:46.534Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "4a7dee38-1056-5e27-acec-e6a12f58109f": "Qualitätskontrolle von Arzneimitteln an Belegen beurteilen",
+  "fc57a70a-4e7d-55ff-a45d-64ffef9ab7b2": "Muss Karton K zur Prüfung?",
+  "e883c5e9-5634-5a46-a013-15d5a684c5cd": "Arzneimittel-Qualitätsdossiers nach Belegarten beurteilen",
+  "2fac2f0e-bccc-5511-b9fb-cc1bc3aeed00": "Magensäurebildung und Protonenpumpen-Hemmer erklären",
+  "5f151e8c-a62e-5e8c-979d-dcf4eb025873": "Verdauungshilfsmittel chemisch beurteilen"
+ },
+ "cost": {
+  "coachUsd": 0.7093,
+  "learnerUsd": 0.1804,
+  "totalUsd": 0.8897
+ },
+ "startedAt": "2026-12-24T20:11:35.648Z",
+ "finishedAt": "2026-12-24T20:14:46.534Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Qualitätskontrolle von Arzneimitteln an Belegen beurteilen\n\nKein Lernplan eingerichtet. Einen Lernplan richtest du auf skillpilot.com unter „Kurse planen“ ein.\n\n**Worum es geht:** Auf einer Tablettenpackung steht „500 mg“, und im Laborbericht steht derselbe Wert. Reicht das, um dem Medikament zu vertrauen? Nein. Ein passender Laborwert belegt nur das geprüfte Merkmal der untersuchten Probe. Für Herstellung und Wirkung brauchst du jeweils eigene Belege.\n\n- **Chemische Analytik:** Ein Mittelwert kann Ausreißer verbergen. Montag: 495 und 505 mg. Dienstag: 420 und 580 mg. Beide Mittelwerte sind 500 mg, aber am Dienstag verfehlen beide Tabletten den Bereich von 475 bis 525 mg. Auch Verfahren haben Grenzen. Bei der Titration kann ein Fremdstoff das Ergebnis erhöhen. Bei der Chromatografie können sich Signale überlagern.\n- **Gute Herstellungspraxis (GMP):** Sie belegt, wie hergestellt wurde, zum Beispiel über das Chargenprotokoll. Die Zahlen allein sagen dir nicht, warum die Dienstagswerte so weit auseinanderliegen.\n- **AMG:** Das Gesetz nennt Ziele wie Qualität, Wirksamkeit und Unbedenklichkeit. Es belegt aber nicht, dass ein bestimmtes Mittel diese Ziele erfüllt.\n\n**Deine Aufgabe: „Was ist aus der Flasche verschwunden?“**\n\nEin Labor prüft die Haltbarkeit flüssiger Arzneimittel. Hier sind erfundene Unterlagen zu zwei gleich befüllten Flaschen. Für beide waren zu Beginn 8,0 mL mit 5,0 mg Wirkstoff je Milliliter belegt. Nach acht Wochen misst das Labor Folgendes:\n- **Alter Verschluss:** 8,0 mL und 5,0 mg/mL.\n- **Neuer Verschluss:** 6,0 mL und 6,5 mg/mL.\n\nDer Wirkstoff verdunstet nicht. Die Chromatografie trennt ihn von seinen bekannten Abbauprodukten, also den Stoffen, die bei seinem Zerfall entstehen.\n\n1. Ist in der Flasche mit dem neuen Verschluss Wirkstoff dazugekommen? Berechne die Massen und erkläre, was die Zahlen über den Verlust an Flüssigkeit und den Verbleib des Wirkstoffs verraten.\n2. Beide Flaschen sollten im selben Schrank stehen. Das Protokoll nennt Lagerort und Temperatur für beide nur in den ersten fünf Wochen. Danach ist nur noch die Flasche mit dem alten Verschluss eingetragen. Was müsste ein weiterer Eintrag belegen, damit du die Lagerbedingungen über die ganze Zeit vergleichen kannst? Wie würdest du prüfen, ob der Unterschied am Verschluss liegt?\n3. Eine erfundene Notiz verweist auf den Zweck des AMG und nennt den neuen Verschluss deshalb „geprüft und für die Lagerung geeignet“. Beurteile die Notiz. Welches Ziel des AMG betrifft die Lagerung hier, und was ist über den Verschluss tatsächlich belegt?\n\nDu kannst gern mit deiner ersten Idee anfangen. Wenn dir etwas unklar ist, erkläre ich dir den Punkt zuerst an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4a7dee38-1056-5e27-acec-e6a12f58109f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "4a7dee38-1056-5e27-acec-e6a12f58109f",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4a7dee38-1056-5e27-acec-e6a12f58109f",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Massen**\n\nAlter Verschluss: m = 8,0 mL · 5,0 mg/mL = 40 mg\nNeuer Verschluss: m = 6,0 mL · 6,5 mg/mL = 39 mg\n\nEs ist kein Wirkstoff dazugekommen. Die Masse ist praktisch gleich geblieben (39 statt 40 mg). Die Konzentration ist nur gestiegen, weil 2,0 mL Flüssigkeit verloren gegangen sind (8,0 − 6,0). Der Wirkstoff verdunstet nicht, also ist vor allem Lösungsmittel entwichen, und der Wirkstoff ist aufkonzentriert.\n\nDie 1 mg Differenz (2,5 %) kann ein kleiner Abbau sein oder auch Messunsicherheit. Das kann ich aus den Zahlen allein nicht entscheiden. Dafür bräuchte ich die Chromatografie-Daten zu den Abbauprodukten.\n\nKontrolle: 6,0 · 6,5 = 39,0 ✓. Und 40 mg / 6,0 mL wären 6,67 mg/mL, das liegt nah an 6,5.\n\n**2. Lagerbedingungen**\n\nEin weiterer Eintrag müsste für die neue Flasche ab Woche 5 bis Woche 8 belegen:\n- Lagerort (derselbe Schrank?),\n- Temperatur (am besten durchgehend aufgezeichnet, nicht nur einzelne Werte),\n- ggf. Luftfeuchtigkeit,\n- Datum, Uhrzeit und wer es eingetragen hat.\n\nErst dann kann ich sagen, ob beide Flaschen gleich gelagert wurden. Sonst könnte auch eine wärmere Lagerung der Grund für die Verdunstung sein.\n\nPrüfung, ob es am Verschluss liegt: Mehrere Flaschen mit altem und neuem Verschluss gleich befüllen und im selben Schrank bei gleicher Temperatur lagern. Ich würde nur den Verschluss ändern, regelmäßig das Volumen oder die Masse wiegen und das Ganze wiederholen. Ein einzelnes Paar sagt wenig, denn eine Flasche kann auch zufällig undicht sein.\n\n**3. Notiz zum AMG**\n\nDie Notiz ist nicht belegt. Der Zweck des AMG ist ein Ziel und kein Prüfergebnis für diesen Verschluss. Dass das Gesetz Qualität verlangt, zeigt nicht, dass dieser Verschluss gut ist.\n\nBetroffenes Ziel: Qualität, denn die Lagerung betrifft die Haltbarkeit und den Gehalt. Hier hat sich der Gehalt je mL verändert (6,5 statt 5,0 mg/mL, also +30 %). Bei einer Dosierung nach Volumen wäre das ein Problem.\n\nTatsächlich belegt ist: Beim neuen Verschluss gehen nach acht Wochen 2,0 mL Flüssigkeit verloren, beim alten nichts. Das spricht eher gegen die Eignung. Die Lagerbedingungen sind ab Woche 5 nicht belegt, deshalb ist auch die Ursache nicht gesichert.",
+   "coach": [
+    "All aspects shown; write mastery.",
+    "Das war eine starke Bearbeitung. Dieses Lernziel ist nach meiner Einschätzung gemeistert und gespeichert.\n\n**Was du gezeigt hast:**\n- **Rechnung:** Du hast beide Wirkstoffmassen richtig berechnet (40 mg und 39 mg). Daraus hast du abgeleitet, dass kein Wirkstoff dazugekommen ist und nur 2,0 mL Flüssigkeit verloren gingen. Die Konzentration ist deshalb gestiegen. Dass 1 mg Differenz Abbau oder Messunsicherheit sein kann und die Chromatografie-Daten dazu fehlen, hast du sauber begründet.\n- **Lücke im Protokoll:** Du hast sie zeitlich auf Woche 5 bis 8 eingegrenzt und genau benannt, was ein Eintrag belegen müsste. Dein Vergleich mit mehreren Flaschen unter gleichen Bedingungen, bei dem nur der Verschluss variiert, war überzeugend.\n- **AMG-Notiz:** Du hast erkannt, dass der Gesetzeszweck kein Prüfergebnis für diesen Verschluss ist. Du hast die Lagerung dem Ziel Qualität zugeordnet und festgehalten, was tatsächlich belegt ist und was offen bleibt.\n\nAls Nächstes steht die Abschlussaufgabe (Prüfung) „Arzneimittel-Qualitätsdossiers nach Belegarten beurteilen“ an. Sie ist eine schriftliche Prüfung, die du allein bearbeitest und einmal vollständig abgibst. Passt es für dich, jetzt damit weiterzumachen? Oder möchtest du erst noch beim aktuellen Thema bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "4a7dee38-1056-5e27-acec-e6a12f58109f",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "4a7dee38-1056-5e27-acec-e6a12f58109f",
+      "savedMastery": 1,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e883c5e9-5634-5a46-a013-15d5a684c5cd",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e883c5e9-5634-5a46-a013-15d5a684c5cd",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.7,
+    "learner": 9.2
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Aufgabe 1**\n\n**Zuordnung der Belege**\n\n- **Analytik (vorhanden):** Die Chromatografie von Charge X ist mit der Referenz vereinbar. Das stützt die Identität, und zwar nur im validierten Methodenbereich. Eine Peakzeit allein zeigt aber nur, dass die Retentionszeit passt.\n- **Analytik (fehlt):** Die Detektionsgrenze und die vollständige Verunreinigungsprüfung. Ohne sie kann ich weder Gehalt noch Reinheit beurteilen. Kleine Verunreinigungen unterhalb der Detektionsgrenze wären unsichtbar.\n- **GMP (fehlt):** Das Chargen- und Reinigungsprotokoll. Es müsste belegen, wie hergestellt wurde, ob die Anlage gereinigt war und ob die Charge rückverfolgbar ist. Eine Peakzeit dokumentiert das nicht.\n- **Gesetzlicher Rahmen (vorhanden):** AMG § 1 nennt als Zweck Schutz im Arzneimittelverkehr, insbesondere Qualität, Wirksamkeit und Unbedenklichkeit. Das ist ein Ziel und keine Freigabe für Charge X.\n\n**Beurteilung des Werbeschlusses „Ein Peak beweist Qualität und gesetzliche Freigabe\"**\n\nDer Schluss ist nicht haltbar, aus drei Gründen:\n1. Ein passender Peak belegt höchstens die Identität, nicht Gehalt, Reinheit oder Qualität insgesamt.\n2. Qualität in Herstellung braucht GMP-Belege, die fehlen.\n3. Das AMG nennt nur den Zweck. Eine Freigabe oder Zulassung wäre ein eigener Beleg, den das Dossier nicht enthält.\n\n**Konkrete offene Qualitätsfragen**\n- Wie hoch ist der Gehalt, und liegt er im Sollbereich?\n- Gibt es Verunreinigungen unter oder über der Detektionsgrenze?\n- Wurde die Anlage zwischen den Chargen gereinigt (Verschleppung)?\n- Gehört das Chromatogramm sicher zu Charge X?\n\n**Grenze der Schlussfolgerung:** Die Chromatografie gilt nur für die untersuchte Probe und nur für das geprüfte Merkmal. Ohne Detektionsgrenze kann ich nicht sagen, ob „keine weiteren Peaks\" wirklich „keine Verunreinigung\" heißt.\n\n**Ergänzung Dossier X (vollständige Prozessprotokolle liegen vor, zwei Stoffe liefern dasselbe Signal)**\n\n- **Geklärt:** Die Herstellung ist nachvollziehbar dokumentiert (GMP). Ich kann sagen, wie die Charge hergestellt, gereinigt und geprüft wurde und dass sie rückverfolgbar ist.\n- **Offen:** Die Identität. Wenn zwei Stoffe dasselbe Signal liefern, kann der Peak nicht zwischen ihnen unterscheiden. Gute Dokumentation macht die Methode nicht selektiver. Ich bräuchte ein zweites, unabhängiges Verfahren oder eine andere Trennbedingung, zum Beispiel eine andere Säule, um die Stoffe zu unterscheiden.\n- Die Prozessprotokolle ersetzen also die analytische Selektivität nicht.\n\n**Aufgabe 2**\n\n**Beurteilung der Aussage „Das Etikett und die Protokolle machen jede aktuelle Analytik überflüssig\"**\n\nDie Aussage ist nicht haltbar.\n\n- **Etikett „zugelassen\":** Es ist unbestätigt. Eine Broschüre ist kein Nachweis einer Zulassung. Zur realen Zulassung wird hier nichts geprüft, also bleibt es offen.\n- **AMG § 1 in der zweiten Broschüre:** Das nennt nur den Schutzzweck (Qualität, Wirksamkeit, Unbedenklichkeit). Es sagt nichts darüber aus, ob dieses Produkt die Ziele erfüllt.\n- **Chargen- und Prüfdokumentation (GMP):** Sie hilft. Sie belegt, wie hergestellt und geprüft wurde, und sie ist nachvollziehbar. Sie sagt aber nicht, was in der aktuell vorliegenden Probe steckt.\n- **Quantitative Methode mit Kalibrierung:** Sie hilft für den Gehalt, aber nur im angegebenen Kalibrierbereich.\n- **Aktuelle Leerprobe:** Sie zeigt ein Störsignal nahe dem Zielsignal. Das ist das entscheidende Argument gegen die Aussage. Gerade die aktuelle Analytik zeigt ein Problem, das die Protokolle nicht erkennen konnten. Das Störsignal könnte das Zielsignal überlagern und den Gehalt zu hoch erscheinen lassen.\n\n**Offene konkrete Frage:** Woher kommt das Störsignal in der Leerprobe (Verunreinigung des Lösungsmittels, Verschleppung, Gerät), und wie stark verfälscht es die Gehaltsbestimmung?\n\n**Grenze der Schlussfolgerung:** Ich beurteile nur die Belegarten. Zu klinischer Wirkung oder realer Zulassung kann ich nichts sagen.\n\n**Ergänzung Dossier Y (Störsignal der Leerprobe wird behoben, Prozessunterlagen könnten zu einer anderen Charge gehören)**\n\nRevision mit getrennter Begründung:\n\n- **Analytik:** Wenn das Störsignal behoben ist und die Leerprobe sauber ist, ist die Gehaltsbestimmung im Kalibrierbereich belastbarer. Das Ergebnis gilt dann für die gemessene Probe. Das Störsignal-Problem ist damit geklärt.\n- **GMP:** Wenn die Prozessunterlagen zu einer anderen Charge gehören könnten, ist die Rückverfolgbarkeit nicht belegt. Die Dokumentation sagt dann nichts über die geprüfte Charge. Das ist ein eigener, offener Punkt, den die bessere Analytik nicht schließt.\n- **Revidierte Qualitätsaussage:** Für die gemessene Probe ist der Gehalt belegt. Dass diese Probe nach GMP hergestellt wurde, ist nicht belegt, solange die Zuordnung der Unterlagen zur Charge nicht bestätigt ist. Eine Gesamtaussage zur Qualität der Charge bleibt eingeschränkt. Eine Aussage zur Zulassung bleibt ebenfalls offen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung bestanden, mit **12 von 12 BE**. Nach meiner Einschätzung ist dieses Lernziel gemeistert und gespeichert.\n\n**Aufgabe 1 (6 BE)**\n- **Analytik (4 BE):** Du hast den kompatiblen Peak richtig als begrenzte Aussage eingeordnet. Er stützt die Identität, aber keine Reinheit und keine Gesamtqualität. Du hast die fehlende Detektionsgrenze und die fehlende vollständige Verunreinigungsprüfung benannt und den Werbeschluss in drei Punkten zerlegt. AMG § 1 hast du als Schutzziel erkannt, nicht als Freigabe. Im Transfer zu Dossier X hast du gezeigt, dass Prozessprotokolle die fehlende Selektivität nicht ersetzen. Dafür brauchst du ein zweites, unabhängiges Verfahren.\n- **Geltungsgrenze (2 BE):** Du hast klar gesagt, dass die Chromatografie nur für die geprüfte Probe und das geprüfte Merkmal gilt. Aus „keine weiteren Peaks\" folgt nicht „keine Verunreinigung\".\n\n**Aufgabe 2 (6 BE)**\n- **Beurteilung (4 BE):** Du hast jeden Beleg nach seinem Nutzen eingeordnet:\n  - Das Etikett ist unbestätigt.\n  - AMG § 1 nennt nur das Ziel.\n  - Die GMP-Dokumentation sagt nichts über die vorliegende Probe.\n  - Die Kalibrierung gilt nur im angegebenen Bereich.\n  \n  Das Störsignal in der Leerprobe hast du als Kernargument erkannt und die offene Frage nach seiner Ursache gestellt. Beim Dossier Y hast du Analytik und Chargenzuordnung getrennt begründet. Ein guter Analysenlauf ersetzt keine verlässliche Zuordnung.\n- **Geltungsgrenze (2 BE):** Du hast deine Aussagen auf die Belegarten begrenzt. Eine Gesamtaussage zur Charge bleibt eingeschränkt, und zur Zulassung und zu klinischen Wirkungen sagst du nichts.\n\nFalls du Fragen zur Aufgabe, zur Bewertung oder zur Musterlösung hast, beantworte ich sie gern.\n\nAls Nächstes steht die Prüfung „Muss Karton K zur Prüfung?“ an. Sie behandelt Gehaltswerte, Herstellungsprotokolle und den Zweck des AMG. Ist es für dich in Ordnung, damit weiterzumachen, oder möchtest du erst noch hier bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "e883c5e9-5634-5a46-a013-15d5a684c5cd",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e883c5e9-5634-5a46-a013-15d5a684c5cd",
+      "expectedStateVersion": 9,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e883c5e9-5634-5a46-a013-15d5a684c5cd",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "fc57a70a-4e7d-55ff-a45d-64ffef9ab7b2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fc57a70a-4e7d-55ff-a45d-64ffef9ab7b2",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 19.9,
+    "learner": 17.2
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, danke für die konzentrierte Arbeit heute. Beide Lernziele sind gespeichert. Wenn du weitermachen möchtest, starte auf skillpilot.com einfach wieder mit „Lernen starten“. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fc57a70a-4e7d-55ff-a45d-64ffef9ab7b2",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.3
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Muss Karton K zur Prüfung?\n\nDas ist eine Prüfungsaufgabe, die du wie eine Klausur bearbeitest. Du kannst höchstens **12 Punkte** erreichen. Bearbeite bitte alle Teile selbst und gib sie am Ende gesammelt ab. Vor der Abgabe kann ich nichts prüfen, bestätigen oder kommentieren und gebe auch keine Hinweise. Wenn du nicht weiterkommst, kannst du abgeben, was du hast. Das wird so bewertet, wie es ist. Du kannst die Prüfung auch ohne Wertung verlassen.\n\n---\n\n**Aufgabe**\n\nEine Maschine füllt bei jedem Durchgang links und rechts je einen Beutel mit Arzneigel. Beide Seiten bekommen Gel aus demselben Behälter. Die Durchgänge sind fortlaufend nummeriert. Alle Unterlagen, Werte und Prüfregeln zu dieser Charge sind erfunden.\n\n**A · Die beiden Seiten der Maschine.** Das Labor wiegt den Inhalt jedes entnommenen Beutels und bestimmt darin den Wirkstoffgehalt je Gramm Gel. Das Verfahren unterscheidet den Wirkstoff sicher von den übrigen Bestandteilen. Rechne mit den angegebenen Werten.\n\n| Durchgang | Seite | Gel in g | Wirkstoff in mg/g |\n| --- | --- | --- | --- |\n| 220 | links | 3,00 | 12,1 |\n| 220 | rechts | 3,00 | 11,9 |\n| 260 | links | 3,10 | 11,8 |\n| 260 | rechts | 2,70 | 12,2 |\n| 280 | links | 2,90 | 12,2 |\n| 280 | rechts | 3,00 | 12,0 |\n\nFür jeden geprüften Beutel gelten zwei Grenzen. Pro Gramm Gel sollen es 11,7 bis 12,3 mg Wirkstoff sein, im ganzen Beutel 34 bis 38 mg. Die Randwerte zählen mit.\n\nBerechne die Wirkstoffmasse für jeden Beutel. Beurteile anhand beider Grenzen, ob die Ergebnisse eher auf ein Problem beim Mischen des Gels oder beim Abfüllen hinweisen. Vergleiche dazu auch die beiden Beutel mit gleichem Gehalt von 12,2 mg/g. Nenne eine mögliche Ursache, die du mit den Messwerten allein nicht belegen kannst.\n\nZur gleichen Charge findest du drei Einträge.\n\n- Laut Arbeitsanweisung muss man die Maschine nach jeder Änderung der Einstellung prüfen. Dazu wiegt man auf der betroffenen Seite den Inhalt eines Probebeutels. Erst wenn eine Gelmasse zwischen 2,90 und 3,10 g einschließlich eingetragen ist, darf die reguläre Abfüllung weitergehen.\n- Im unterschriebenen Maschinenprotokoll steht „Nach Durchgang 260 rechts nachgestellt. Ab 261 beide Seiten wieder regulär in Betrieb.\"\n- Für die Zeit nach dem Nachstellen ist das Wiegeprotokoll vollständig. Rechts wurde erstmals bei Durchgang 280 wieder gewogen.\n\nBeurteile aus Sicht der guten Herstellungspraxis, wie gut die Freigabe zum Weiterfüllen belegt ist. Vergleiche, was laut Anweisung zuerst geschehen muss, mit dem tatsächlichen Ablauf. Was sagt die Wägung bei 280 über die Beutel direkt nach dem Neustart?\n\nFür die Zeit vor dem Nachstellen gilt derselbe erlaubte Bereich für die Gelmasse und folgende Prüfregel. Liegt die Gelmasse außerhalb des erlaubten Bereichs, legt man die Beutel der betroffenen Seite zur Prüfung beiseite. Man beginnt mit dem Durchgang nach der letzten belegten Wägung dieser Seite im erlaubten Bereich. Der fehlerhafte Durchgang zählt noch dazu. Links und rechts werden getrennt verpackt. Karton K enthält ausschließlich rechte Beutel aus den Durchgängen 225 bis 235. Zwischen 220 und 260 war nur bei 240 eine Wägung vorgesehen. Dieses Blatt fehlt. Weitere Wägungen gab es dazwischen nicht.\n\nAuf einer Liste zur Kontrolle bei 260 steht „K musste nach dieser Regel nicht beiseitegelegt werden.\" Welcher Eintrag auf dem fehlenden Blatt würde das rechtfertigen? Rekonstruiere für beide Fälle, welche Durchgänge die Regel erfasst, einmal mit diesem Beleg und einmal ohne ihn. Was bliebe selbst mit dem Beleg über die Füllmengen in K offen und warum?\n\n**B · Eine Spur im Gel.** Bei einem anderen Gel findet ein Labor eine Spur eines Fremdstoffs. Der Bericht nennt den Stoff, aber keine Menge. In einem erfundenen Kommentar steht „Das Arzneimittelgesetz soll auch vor Schäden schützen. Schon der Nachweis zeigt also, dass dieses Gel die gesetzliche Grenze überschreitet und Menschen schadet.\"\n\nPrüfe den Kommentar am allgemeinen Zweck von § 1 des Arzneimittelgesetzes. Welche drei Ziele hebt dieser Abschnitt hervor? Formuliere ein Urteil, das so weit geht wie die Belege. Welche Angaben bräuchtest du für den Vergleich mit einer möglichen Grenze und für eine Aussage über gesundheitliche Folgen?\n\n---\n\nSchick mir deine vollständige Bearbeitung gern in einer Nachricht. Wenn du sie in mehreren Teilen schickst, sag mir bitte, wann alles da ist."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "fc57a70a-4e7d-55ff-a45d-64ffef9ab7b2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fc57a70a-4e7d-55ff-a45d-64ffef9ab7b2",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.9
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Abgabe: Muss Karton K zur Prüfung?**\n\n**A · Die beiden Seiten der Maschine**\n\n*Wirkstoffmasse je Beutel (Gel in g × mg/g):*\n- 220 links: 3,00 × 12,1 = 36,3 mg\n- 220 rechts: 3,00 × 11,9 = 35,7 mg\n- 260 links: 3,10 × 11,8 = 36,58 mg\n- 260 rechts: 2,70 × 12,2 = 32,94 mg\n- 280 links: 2,90 × 12,2 = 35,38 mg\n- 280 rechts: 3,00 × 12,0 = 36,0 mg\n\n*Beurteilung mit beiden Grenzen:*\n- Alle sechs Gehalte liegen zwischen 11,7 und 12,3 mg/g. Das Gel ist also gleichmäßig gemischt.\n- Bei der Beutelgrenze von 34 bis 38 mg fällt nur 260 rechts durch: 32,94 mg liegt unter 34 mg.\n- Die Mischung ist also unauffällig, die Abweichung liegt in der Füllmenge. Das spricht für ein Problem beim Abfüllen.\n- Vergleich der beiden Beutel mit 12,2 mg/g:\n  - 280 links hat 2,90 g und damit 35,38 mg. Das ist in Ordnung.\n  - 260 rechts hat 2,70 g und damit 32,94 mg. Das ist zu wenig.\n  - Bei gleichem Gehalt entscheidet allein die Gelmasse. Das stützt die Aussage, dass die Ursache beim Abfüllen liegt.\n- Eine mögliche Ursache, die ich mit den Messwerten nicht belegen kann, ist eine teilweise verstopfte oder verschlissene Dosierdüse rechts. Ebenso möglich ist eine schleichend verstellte Dosiereinstellung. Dazu bräuchte man Wartungs- und Maschinendaten.\n\n*Freigabe zum Weiterfüllen (GMP):*\n- Laut Anweisung muss nach jeder Änderung zuerst auf der betroffenen Seite ein Probebeutel gewogen werden. Erst wenn eine Masse von 2,90 bis 3,10 g eingetragen ist, darf die reguläre Abfüllung weitergehen.\n- Tatsächlich steht im Maschinenprotokoll nur „nach 260 rechts nachgestellt, ab 261 beide Seiten regulär in Betrieb\". Die erste Wägung rechts war erst bei 280.\n- Die Reihenfolge wurde also nicht eingehalten, und die Freigabe ist nicht belegt. In der guten Herstellungspraxis gilt, was nicht dokumentiert ist, gilt als nicht erfolgt. Es kann sein, dass doch gewogen wurde, aber es gibt keinen Nachweis.\n- Die Wägung bei 280 (3,00 g, im Bereich) zeigt nur den Zustand bei 280. Sie spricht dafür, dass das Nachstellen gewirkt hat.\n- Sie sagt aber nichts über die Beutel direkt nach dem Neustart (261 bis 279) und kann die fehlende Freigabe nicht nachholen. Diese Beutel sind rechts nicht abgesichert.\n\n*Regel für Karton K (nur rechte Beutel aus 225 bis 235):*\n- **Ohne den Beleg von 240:**\n  - Die letzte belegte Wägung rechts im erlaubten Bereich ist 220 (3,00 g).\n  - Der fehlerhafte Durchgang ist 260 (2,70 g).\n  - Die Regel erfasst rechts die Durchgänge 221 bis 260.\n  - K (225 bis 235) liegt darin und muss beiseitegelegt werden.\n- **Mit dem Beleg:**\n  - Ein Eintrag auf dem fehlenden Blatt müsste zeigen, dass rechts bei Durchgang 240 eine Gelmasse von 2,90 bis 3,10 g (einschließlich) gewogen wurde. Das Blatt müsste außerdem belegt und unterschrieben sein.\n  - Dann ist 240 die letzte Wägung im Bereich, und die Regel erfasst nur 241 bis 260.\n  - K liegt davor und musste nach der Regel nicht beiseitegelegt werden. Die Aussage der Liste wäre dann richtig.\n- **Was auch mit dem Beleg offen bleibt:**\n  - Die Wägung bei 240 sagt etwas über Durchgang 240, aber nicht über die Füllmengen in 225 bis 235.\n  - Zwischen 220 und 240 gab es keine weitere Wägung. Eine Abweichung in 225 bis 235 wäre deshalb nicht aufgefallen.\n  - Die Regel ist eine Verfahrensregel und kein Nachweis der tatsächlichen Füllmengen. Für den Inhalt von K bräuchte man Messwerte aus K selbst, zum Beispiel Stichproben.\n\n**B · Eine Spur im Gel**\n\n- § 1 AMG beschreibt den allgemeinen Zweck des Gesetzes: eine ordnungsgemäße Arzneimittelversorgung von Mensch und Tier. Er hebt drei Ziele hervor: **Qualität, Wirksamkeit und Unbedenklichkeit**.\n- Der Kommentar schließt aus diesem allgemeinen Zweck auf einen Grenzwertverstoß und auf einen Schaden. Das trägt nicht. Der Zweck nennt keine konkrete Grenze. Und der Nachweis eines Stoffs ohne Mengenangabe zeigt weder eine Überschreitung noch eine Schädigung.\n- Mein Urteil: Ein Fremdstoff ist nachgewiesen. Das ist ein Qualitätsthema und rechtfertigt eine weitere Prüfung. Eine Grenzüberschreitung und eine Schädigung sind damit nicht belegt.\n- Für den Vergleich mit einer Grenze bräuchte ich:\n  - die gemessene Menge oder Konzentration samt Messunsicherheit und Nachweisgrenze,\n  - den konkreten Grenzwert mit Rechtsgrundlage und Bezugsgröße (zum Beispiel mg pro g Gel).\n- Für eine Aussage über gesundheitliche Folgen bräuchte ich zusätzlich:\n  - Anwendungsmenge, Häufigkeit und Dauer,\n  - die Aufnahme in den Körper (zum Beispiel über die Haut),\n  - toxikologische Daten wie Dosis-Wirkungs-Beziehung und unbedenkliche Dosis,\n  - die Zielgruppe.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 12 von 12 Punkte, bestanden.** Ich habe „Muss Karton K zur Prüfung?“ nach meiner Bewertung als gemeistert gespeichert.\n\n**A1 (3/3): Füllmenge und Grenzen.**\n- Deine Wirkstoffmassen stimmen alle. Die Mustertabelle rundet 220 links auf 36,30 mg, das ist derselbe Wert.\n- Du hast erkannt, dass nur 260 rechts mit 32,94 mg unter der Beutelgrenze von 34 mg liegt, obwohl der Gehalt je Gramm in Ordnung ist.\n- Der Vergleich mit 280 links ist der Kern: gleicher Gehalt von 12,2 mg/g, aber 0,20 g weniger Gel. Damit liegt das Problem beim Abfüllen und nicht beim Mischen.\n- Die unbelegbare Ursache (Dosierdüse oder Dosiereinstellung) hast du passend genannt.\n\n**A2 (3/3): Freigabe zum Weiterfüllen.**\n- Du hast die Reihenfolge sauber verglichen: Die Anweisung verlangt zuerst eine Wägung mit Eintrag, tatsächlich lief ab 261 schon wieder die reguläre Abfüllung, und die erste Wägung rechts folgte erst bei 280.\n- Wichtig war auch, dass die Wägung bei 280 nur den Zustand bei 280 zeigt. Über die Beutel 261 bis 279 sagt sie nichts.\n\n**A3 (3/3): Karton K.**\n- Ohne den Beleg gilt die Wägung bei 220. Die Regel erfasst dann rechts 221 bis 260, und K (225 bis 235) liegt darin.\n- Mit einem belegten Wert zwischen 2,90 und 3,10 g bei 240 rechts erfasst die Regel nur 241 bis 260, und K liegt davor.\n- Auch mit dem Beleg bleibt offen, wie viel in den einzelnen Beuteln von K war. Die Regel ist eine Verfahrensregel, und aus K selbst gibt es keine Messwerte.\n\n**B (3/3): Spur im Gel.**\n- Du hast die drei Ziele aus § 1 AMG richtig genannt: Qualität, Wirksamkeit und Unbedenklichkeit.\n- Du hast sie klar von den unbelegten Schlüssen auf eine Grenzüberschreitung und einen Schaden getrennt.\n- Dein Urteil geht nur so weit wie die Belege. Die fehlenden Angaben hast du vollständig benannt: Grenzwert, gemessene Menge in derselben Bezugsgröße, Kontakt mit dem Stoff und Wirkung dieser Menge.\n\n**Vergleich mit der Musterlösung:** Dein Lösungsweg deckt sich mit ihr. Ein Zusatz von dir war der Hinweis, dass das Blatt bei 240 belegt und unterschrieben sein müsste. Das ist eine sinnvolle Ergänzung.\n\nGibt es noch Fragen zur Aufgabe oder zur Bewertung? Im Moment ist kein weiteres Lernziel zur Auswahl veröffentlicht. Wenn du weiterlernen möchtest, sag Bescheid, dann schaue ich nach dem nächsten Schritt. Sonst können wir hier auch gut Schluss machen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "fc57a70a-4e7d-55ff-a45d-64ffef9ab7b2",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "fc57a70a-4e7d-55ff-a45d-64ffef9ab7b2",
+      "expectedStateVersion": 10,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "fc57a70a-4e7d-55ff-a45d-64ffef9ab7b2",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 19.4,
+    "learner": 27.7
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die ausführliche Bewertung, das hilft mir sehr. Eine Frage habe ich noch: Bei A3 hast du geschrieben, dass K auch mit dem Beleg offen bleibt. Würde man in der Praxis trotzdem eine Stichprobe aus K ziehen, oder reicht dann die Verfahrensregel aus, um K freizugeben?\n\nDanach würde ich heute gern noch weiterlernen und mit dem nächsten Thema anfangen.",
+   "coach": [
+    "Zu deiner Frage: In der Praxis würde man bei K sehr wahrscheinlich trotzdem eine Stichprobe ziehen. Das ist meine Einschätzung aus der Logik der Aufgabe, keine verbindliche Vorgabe für einen konkreten Betrieb.\n\n- **Die Verfahrensregel entscheidet nur, was beiseitegelegt wird.** Sie belegt nicht, dass die Beutel in Ordnung sind. Mit dem Blatt bei 240 heißt es nur: K fällt nicht unter die Regel.\n- **Ein Blatt und ein Beutel sind keine Aussage über K.** Die Wägung bei 240 ist ein einzelner Messpunkt, und die Füllmenge in 225 bis 235 bleibt ungemessen.\n- **Das Ereignis macht K auffällig.** Rechts gab es nachweislich einen Füllfehler (260), und die Freigabe nach dem Nachstellen ist schlecht belegt. Bei so einer Lücke bekäme K in vielen Betrieben eine Abweichungsbearbeitung. Dazu gehört eine Risikobewertung durch die Qualitätssicherung, oft mit Stichprobenwägung und -analyse. Wie groß die Stichprobe ist und ob K danach freigegeben wird, hängt von der Betriebsregelung ab.\n- **Die Stichprobe wäre mit einer Aussage verknüpft.** Wären die Gelmassen in K im Bereich von 2,90 bis 3,10 g und die Gehalte in Ordnung, könnte man K begründet freigeben. Das ginge dann auf Messwerte aus K selbst zurück und nicht auf die Regel.\n\nZum Weiterlernen: Im Moment ist kein Lernziel aktiv, und das System bietet mir kein nächstes Ziel zum direkten Start an. Du kannst aber einen Lernbereich als Schwerpunkt wählen. Zur Auswahl stehen:\n\n1. **Arzneimittel**, das ist der Bereich, in dem du gerade warst\n2. **Erweiterungen ohne festes Halbjahr**\n3. **Sekundarstufe II**\n4. **Chemie** (als Gesamtbereich)\n\nWelchen möchtest du? Ich würde Arzneimittel empfehlen. Wenn du ihn wählst, setze ich ihn als Schwerpunkt und schaue nach, welche Lernziele dort als Nächstes möglich sind."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14.1,
+    "learner": 2.7
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Erklärung, das ist jetzt klar: Die Regel sagt nur, was beiseitegelegt wird, und freigeben kann man K erst mit Messwerten aus K selbst. Ich möchte gern weiterlernen und wähle den Bereich **Arzneimittel**, so wie du es empfiehlst.",
+   "coach": [
+    "Dein aktives Lernziel: Magensäurebildung und Protonenpumpen-Hemmer erklären\n\nAuf dem Beipackzettel eines Mittels gegen Sodbrennen steht „Protonenpumpen-Hemmer“. Was hat eine Pumpe mit dem Brennen hinter dem Brustbein zu tun? Das klären wir an der Belegzelle, so heißen die säureabgebenden Zellen der Magenwand.\n\n**Der Weg der Säure**\n1. In der Zelle reagiert CO₂ mit Wasser zu Kohlensäure. Sie gibt ein Proton ab, und es bleibt ein Hydrogencarbonat-Ion übrig:\n CO₂ + H₂O ⇌ H₂CO₃ ⇌ H⁺ + HCO₃⁻\n2. Das Hydrogencarbonat-Ion geht ins Blut. Im Tausch kommt ein Chlorid-Ion in die Zelle und gelangt durch einen eigenen Kanal weiter in den Magen.\n3. Die **Protonenpumpe** ist ein Protein in der Zellmembran. Sie befördert H⁺ auf die Magenseite und holt im Tausch ein Kalium-Ion in die Zelle.\n4. Im Magensaft nimmt Wasser das Proton auf. So treffen dort Oxonium-Ionen und Chlorid-Ionen zusammen, das ist Salzsäure.\n\n**Warum die Pumpe Energie braucht:** In der Zelle liegt der pH-Wert bei 7,4, im leeren Magen bei 1,4. Das sind sechs pH-Schritte, also etwa 10⁶-mal so viele Oxonium-Ionen auf der Magenseite. Die Pumpe arbeitet gegen diesen Unterschied.\n\n**Zwei Wege gegen Sodbrennen**\n- Ein **Protonenpumpen-Hemmer** wie Omeprazol wird erst auf der sauren Seite der Zelle aktiv und bindet fest an arbeitende Pumpen. Er bremst den Nachschub an Säure. Das wirkt langsamer, hält aber länger an, bis zu drei Tage. Im Blutplasma halbiert sich sein Gehalt dagegen schon in einer halben bis einer Stunde. Die Pumpen bleiben blockiert, bis die Zelle neue einbaut.\n- Ein **Antazidum** neutralisiert schon vorhandene Säure, oft binnen Minuten. Ist es aufgebraucht, bindet es keine weitere Säure.\n\n**Deine Aufgabe: Wenn Kalium-Ionen nicht zurückkommen**\n\nIn einer Belegzelle gelangen Kalium-Ionen durch Kanäle immer wieder zurück auf die Magenseite. In einem vereinfachten Modell schließen sich diese Kanäle. Auf der Magenseite sind noch 17 Kalium-Ionen. Die Pumpen tauschen jeweils ein Proton gegen ein Kalium-Ion. Weitere Wege für Kalium gibt es im Modell nicht. Alle anderen Teilchen sind reichlich vorhanden.\n\n1. Wie viele Protonen können die Pumpen insgesamt noch nach außen befördern? Erkläre auch, woher die Protonen kommen und wie auf der Magenseite Salzsäure entsteht.\n2. Der Magensaft ist immer noch sauer, als die Pumpen stehen bleiben. Was geschieht, wenn sich die Kanäle wieder öffnen?\n3. Vergleiche mit einer zweiten Zelle, bei der ein Hemmer alle Pumpen fest blockiert hat.\n4. Welches Mittel kann in beiden Fällen schon vorhandene Säure neutralisieren? Erkläre seine Wirkung auf die Oxonium-Ionen.\n\nSchreib gern auf, wie du es dir denkst. Wenn dir ein Teil unklar ist, sag es, dann erkläre ich ihn dir."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-sekii-chemistry-lk:structure:cf5f5dab-4d6c-5bde-afbe-a2c2874ce772"
+      ],
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 12
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2fac2f0e-bccc-5511-b9fb-cc1bc3aeed00",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "5f151e8c-a62e-5e8c-979d-dcf4eb025873"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "2fac2f0e-bccc-5511-b9fb-cc1bc3aeed00",
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "2fac2f0e-bccc-5511-b9fb-cc1bc3aeed00",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 21.2,
+    "learner": 2.3
+   }
+  }
+ ]
+}

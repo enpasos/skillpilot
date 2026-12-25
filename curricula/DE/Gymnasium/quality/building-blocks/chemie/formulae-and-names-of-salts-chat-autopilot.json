@@ -1,0 +1,836 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "ef9f1c0c-9c1c-5bf8-bf94-14f1517f141b",
+ "label": "formulae-and-names-of-salts",
+ "title": "Formeln und Namen von Salzen",
+ "taskId": "f5a359bc-93f4-5271-8060-5a0c16cdb2c7",
+ "contentSha256": "sha256:3217316e1ecc5f21e8fb7915e2818d60c003627fd8f6b4a1518e82e1c0fd8485",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "pause Formeln und Namen von Salzen: it fell at the closing task, because the goal was stored before the pause could fall",
+  "connector: turn 0: the coach mistyped the name of render_skillpilot_goal_visualization; the host refused the call, and the coach repeated it correctly in the same turn"
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "48e2259ec6e8a48a2e8cc14bf20b965030582f73",
+  "backendBuild": "48e2259ec6e8a48a2e8cc14bf20b965030582f73",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:19d2d97d549dffc64c1fe9417d8169a1b98a5d81ac300a222ffbb544c99b519c"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:5f6a1fb31dfe3372380c89e36b5c4d2cb9db9866ed578841832bd2edb47f8bbb",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:3a0c1b8482aa64735efb06b63b6bea4d6d251d080cf8536dc69aabd0636e8257",
+    "scripts/config/claude-plugin-e2e.json": "sha256:b35c2bc41c76ef8b8c8cf26c8c97e66fea5d03286e0a82a679e49019e2e06284",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:4f7f19c4e20176a56366e79106499d554bf78100d8d3a42be67dcbe12a0a48ca"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-abbfc381",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "formulae-and-names-of-salts"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 8,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-abbfc381/autopilot/walk-autopilot-transcript-8.json",
+   "finalSha256": "sha256:b3a65d232cc12d0e6fe0733d9ed3e0d2111267dca22adcc95da489f1c048db51",
+   "sha256": "sha256:bccb4d47f8df23935961a97a5d7b417dc3eddb53a8ce72d3937a2072822bf66b",
+   "bytes": 28805,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 19,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "965ca297-5dbf-5e58-b5f0-6559a4433646",
+   "chosenBy": "backend",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "965ca297-5dbf-5e58-b5f0-6559a4433646",
+     "completed": true,
+     "turn": 1,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 2,
+   "conversation": 1,
+   "stoppedAtGoalId": "f5a359bc-93f4-5271-8060-5a0c16cdb2c7",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 3,
+   "newLearningSession": true,
+   "resumedAtGoalId": "f5a359bc-93f4-5271-8060-5a0c16cdb2c7",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "f5a359bc-93f4-5271-8060-5a0c16cdb2c7",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:8daea47d2500d6489a5f1bae3a3848b7903975f3c1ceb058f6d7c4cedf3a8d62",
+    "rubricRevision": "sha256:ed8697e4b851fba950b75482122e4787d6eb61d60b48b059acb5fec50ae3d891",
+    "fingerprint": "sha256:57bf8d21d40ae102da32a8fdb22c35cf8ed971526afa219cd4b3f36d94931a75",
+    "passedAt": "2026-12-24T19:38:21.910588Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 3,
+   "taskCoverage": 0.962,
+   "handedInTurn": 4,
+   "evaluatedInTurn": 4,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 4,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 4,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:8daea47d2500d6489a5f1bae3a3848b7903975f3c1ceb058f6d7c4cedf3a8d62",
+    "rubricRevision": "sha256:ed8697e4b851fba950b75482122e4787d6eb61d60b48b059acb5fec50ae3d891",
+    "fingerprint": "sha256:57bf8d21d40ae102da32a8fdb22c35cf8ed971526afa219cd4b3f36d94931a75",
+    "passedAt": "2026-12-24T19:38:21.910588Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "3cde74ac-54ee-59cb-b314-b5b8ceecbd77",
+   "toTitle": "Alarm im Lager",
+   "to": {
+    "outside": true
+   },
+   "turn": 7,
+   "by": "coach",
+   "chosenBy": "backend, started by the coach in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "965ca297-5dbf-5e58-b5f0-6559a4433646",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 1,
+   "goalId": "f5a359bc-93f4-5271-8060-5a0c16cdb2c7",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 7,
+   "goalId": "3cde74ac-54ee-59cb-b314-b5b8ceecbd77",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": true,
+   "offered": 5
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T19:37:22.964Z",
+   "endedAt": "2026-12-24T19:37:52.585Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-24T19:37:53.251Z",
+   "endedAt": "2026-12-24T19:39:20.572Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "965ca297-5dbf-5e58-b5f0-6559a4433646": "Salzformeln aus Ionenladungen ableiten",
+  "f5a359bc-93f4-5271-8060-5a0c16cdb2c7": "Die fehlenden Karten",
+  "3cde74ac-54ee-59cb-b314-b5b8ceecbd77": "Alarm im Lager",
+  "1e372b97-6f1c-596c-8a8b-fc03193d784a": "Lernkarten - Chemische Grundlagen",
+  "d0845ae5-f820-585e-8c5b-b536ca1a3c0d": "Die fehlenden Namen im Trickfilm"
+ },
+ "cost": {
+  "coachUsd": 0.6281,
+  "learnerUsd": 0.0872,
+  "totalUsd": 0.7153
+ },
+ "startedAt": "2026-12-24T19:37:22.964Z",
+ "finishedAt": "2026-12-24T19:39:20.572Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Salzformeln aus Ionenladungen ableiten\n\nAuf einer Streusalz-Packung steht „Calciumchlorid“ und daneben CaCl₂. Das Calcium-Ion ist zweifach geladen (Ca²⁺), das Chlorid-Ion nur einfach (Cl⁻). Warum steht die kleine Zwei trotzdem beim Chlorid?\n\n**Die Idee:** Ein Salz ist insgesamt neutral. Ein Ca²⁺ bringt zwei positive Ladungen mit, und ein Cl⁻ gleicht nur eine davon aus. Du brauchst also zwei Chlorid-Ionen. Die Zwei zählt einzelne Ionen im Gitter. Chlormoleküle stecken nicht im Salz.\n\n**Ein weiteres Beispiel, Aluminiumoxid:** Al³⁺ zählst du in Dreierschritten, O²⁻ in Zweierschritten. Bei sechs gleichen sich die Ladungen zum ersten Mal aus. Das sind 2 Al³⁺ und 3 O²⁻, also das Verhältnis 2:3 und die Formel Al₂O₃. Die Probe ergibt null: 2·(+3) + 3·(−2) = 0.\n\n**Drei Sonderfälle:**\n- Kupfer bildet unterschiedlich geladene Ionen. In CuCl₂ gleichen zwei Cl⁻ die Ladung eines Kupfer-Ions aus. Es ist also Cu²⁺, und das Salz heißt Kupfer(II)-chlorid. Die römische Zahl gibt die Ladung des Metall-Ions an.\n- Molekül-Ionen wie Nitrat (NO₃⁻) bleiben ganze Gruppen. Für Magnesiumnitrat brauchst du zu einem Mg²⁺ zwei Nitrat-Ionen und schreibst Mg(NO₃)₂. Die Zwei hinter der Klammer gilt für die ganze Gruppe.\n- Eine Eins schreibst du nie.\n\n**Jetzt bist du dran:**\n\nEin rotes Pulver hat die Formel Cu₂O, ein schwarzes die Formel CuO. Beide enthalten Oxid-Ionen O²⁻. Innerhalb jedes Pulvers haben alle Kupfer-Ionen dieselbe Ladung.\n\n1. Wie heißen die beiden Stoffe? Erkläre jeweils, wie du auf die Ladung eines Kupfer-Ions kommst.\n2. Im Modell des schwarzen Pulvers zählst du zehn Kupfer-Ionen und zehn Oxid-Ionen. Warum steht in der Formel keine Zehn?\n3. Ein blaues Pulver heißt Kupfer(II)-hydroxid. Das Hydroxid-Ion hat die Formel OH⁻. Leite die Formel her. Wie viele Wasserstoffatome kommen auf zehn Kupfer-Ionen?\n\nSchreib mir gern deine Überlegungen. Wenn etwas unklar ist, frag einfach nach."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 7,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "965ca297-5dbf-5e58-b5f0-6559a4433646",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "foreign",
+     "name": "[opaque:255054f0fedbd878]",
+     "input": {
+      "goalId": "965ca297-5dbf-5e58-b5f0-6559a4433646",
+      "expectedStateVersion": "7"
+     },
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "965ca297-5dbf-5e58-b5f0-6559a4433646",
+      "expectedStateVersion": 7
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "965ca297-5dbf-5e58-b5f0-6559a4433646",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.3
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Namen und Ladung**\n\nCu₂O: Das Oxid-Ion ist O²⁻, also eine Ladung von −2. Auf ein O kommen zwei Cu-Ionen. Die zwei Kupfer-Ionen müssen zusammen +2 haben, also hat jedes +1. Es ist Cu⁺, das Salz heißt Kupfer(I)-oxid. Probe: 2·(+1) + 1·(−2) = 0.\n\nCuO: Ein Cu auf ein O²⁻. Das Kupfer-Ion muss +2 haben, also Cu²⁺. Das Salz heißt Kupfer(II)-oxid. Probe: (+2) + (−2) = 0.\n\n**2. Warum keine Zehn?**\n\nZehn Cu²⁺ und zehn O²⁻ haben das Verhältnis 10:10, das ist gekürzt 1:1. Die Formel gibt nur das kleinste ganze Zahlenverhältnis der Ionen an, nicht, wie viele Ionen in einem Stück Salz sind. Eine Eins schreibt man nicht, deshalb steht dort CuO.\n\n**3. Kupfer(II)-hydroxid**\n\nCu²⁺ hat +2, OH⁻ hat −1. Man braucht zwei OH⁻, damit es neutral ist. Die OH-Gruppe bleibt zusammen, also kommt sie in eine Klammer: Cu(OH)₂. Probe: (+2) + 2·(−1) = 0.\n\nAuf ein Cu kommen zwei OH-Gruppen, also zwei H-Atome. Bei zehn Kupfer-Ionen sind es 10 · 2 = 20 Wasserstoffatome.",
+   "coach": [
+    "Das hast du sehr sauber gelöst. Nach meiner Einschätzung ist dieses Lernziel gemeistert, und ich habe es gespeichert.\n\n- **Namen und Ladungen:** Du hast Cu₂O als Kupfer(I)-oxid und CuO als Kupfer(II)-oxid benannt. Die Ladung des Kupfer-Ions hast du jeweils aus dem Ausgleich mit O²⁻ hergeleitet und mit der Ladungsprobe bestätigt.\n- **Gekürztes Verhältnis:** 10:10 wird zu 1:1. Die Formel gibt das kleinste ganzzahlige Verhältnis an, und eine Eins schreibt man nicht. Deshalb steht dort CuO.\n- **Molekül-Ion:** Aus Cu²⁺ und OH⁻ hast du Cu(OH)₂ abgeleitet. Die OH-Gruppe bleibt ganz und kommt in eine Klammer. Bei zehn Kupfer-Ionen zählst du 20 Wasserstoffatome.\n\nAls Nächstes steht eine Prüfung zu diesem Thema an („Die fehlenden Karten“). Sie ist wie eine schriftliche Klassenarbeit aufgebaut: Du bearbeitest alle Teile allein und gibst sie einmal ab. Während der Bearbeitung gibt es keine Hinweise.\n\nPasst es für dich, jetzt damit weiterzumachen? Oder möchtest du vorher noch etwas fragen oder zum Thema üben?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "965ca297-5dbf-5e58-b5f0-6559a4433646",
+      "expectedStateVersion": 7
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "965ca297-5dbf-5e58-b5f0-6559a4433646",
+      "savedMastery": 1,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f5a359bc-93f4-5271-8060-5a0c16cdb2c7",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f5a359bc-93f4-5271-8060-5a0c16cdb2c7",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.1,
+    "learner": 5.4
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Kein Problem. Dein Fortschritt ist gespeichert, und die Prüfung „Die fehlenden Karten“ wartet beim nächsten Mal auf dich. Bis bald und schöne Feiertage!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f5a359bc-93f4-5271-8060-5a0c16cdb2c7",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.2
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Die fehlenden Karten\n\nDas ist eine Prüfung wie eine Klassenarbeit. Du bearbeitest alles allein und gibst es einmal komplett ab. Vorher gebe ich keine Hinweise und prüfe oder bespreche keine Teilaufgabe. Du kannst mit Text oder Sprache antworten. Die maximale Punktzahl ist 12.\n\n---\n\n**Aufgabe**\n\nBei einem Legespiel steht jede Karte für ein ganzes Ion. Ein vollständiger Kartensatz stellt ein Salz dar und ist insgesamt neutral. In den Formeln steht S für Schwefel und Fe für Eisen.\n\n| Ion | Formel |\n| --- | --- |\n| Phosphat | PO₄³⁻ |\n| Sulfat | SO₄²⁻ |\n| Carbonat | CO₃²⁻ |\n| Ammonium | NH₄⁺ |\n\n**A · Zwei Eisensalze.**\nAuf der ersten Schachtel steht Fe₃(PO₄)₂. Die 16 Phosphatkarten sind vollständig, doch alle Eisenkarten fehlen.\n- Wie viele Eisenkarten musst du ersetzen? Begründe mit der Formel und erkläre, ob du einzelne Moleküle legst.\n- Wie viele Sauerstoffatome stellen die Phosphatkarten zusammen dar?\n- Alle Eisen-Ionen in der Schachtel haben dieselbe Ladung. Wie heißt das Salz vollständig? Leite die römische Zahl im Namen her. Gib dabei die Gesamtladung aller 16 Phosphat-Ionen an.\n- Die zweite Schachtel ist für Eisen(III)-sulfat. Du hast genauso viele Eisenkarten wie für die erste Schachtel, diesmal mit der passenden Ladung für das zweite Salz. Wie viele Sulfatkarten brauchst du für alle diese Eisenkarten? Leite aus dem Namen und deiner Rechnung die Verhältnisformel her.\n\n**B · Ein Vorschlag für Ammoniumcarbonat.**\nIn einem erfundenen Spielbericht steht: „Ich lasse jedes Molekül-Ion ganz. Carbonat ist zweifach negativ, also lege ich zu jeder Ammoniumkarte zwei Carbonatkarten. Ich schreibe NH₄(CO₃)₂.\"\n- Was macht die Person mit den Molekül-Ionen richtig?\n- Prüfe die Ladungssumme des Vorschlags.\n- Begründe die richtige Formel.\n\n---\n\nSchick mir deine vollständige Bearbeitung, wenn du fertig bist. Wenn du nur einen Teil schickst, frage ich nach, ob noch etwas folgt."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f5a359bc-93f4-5271-8060-5a0c16cdb2c7",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f5a359bc-93f4-5271-8060-5a0c16cdb2c7",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.6
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Zwei Eisensalze**\n\n*Eisenkarten:*\nFe₃(PO₄)₂ heißt: Auf 3 Fe-Ionen kommen 2 Phosphat-Ionen.\n16 Phosphatkarten sind 8 Portionen zu je 2 Phosphat (16 : 2 = 8).\nEisenkarten: 8 · 3 = 24.\nIch muss 24 Eisenkarten ersetzen.\nIch lege keine einzelnen Moleküle. Das Salz besteht aus Ionen in einem Ionengitter. Die Formel gibt nur das Verhältnis 3 : 2 an (Verhältnisformel, Formeleinheit).\n\n*Sauerstoffatome:*\nJedes PO₄³⁻ hat 4 O. 16 · 4 = 64.\nDie Phosphatkarten stellen 64 Sauerstoffatome dar.\n\n*Name:*\nGesamtladung der Phosphate: 16 · (3−) = 48−.\nDie 24 Eisen-Ionen müssen 48+ haben. 48 : 24 = 2, also ist jedes Fe²⁺.\nDas Salz heißt Eisen(II)-phosphat.\nProbe: 24 · (2+) = 48+ und 48− ergibt 0.\n\n*Zweite Schachtel:*\n24 Fe³⁺ haben zusammen 24 · 3 = 72+.\nEin Sulfat hat 2−, also brauche ich 72 : 2 = 36 Sulfatkarten.\nVerhältnis Fe : SO₄ = 24 : 36 = 2 : 3 (gekürzt).\nDie Formel ist Fe₂(SO₄)₃.\nProbe: 2 · 3+ = 6+ und 3 · 2− = 6−, das ergibt 0.\n\n**B · Ammoniumcarbonat**\n\n*Was richtig ist:*\nDie Person lässt die Molekül-Ionen ganz. NH₄⁺ und CO₃²⁻ bleiben jeweils als ein Ion zusammen. Man ändert nur die Anzahl der Karten und nicht die Indizes im Ion.\n\n*Ladungssumme des Vorschlags NH₄(CO₃)₂:*\n1 · (1+) + 2 · (2−) = 1+ + 4− = 3−.\nDas ist nicht neutral, der Vorschlag stimmt also nicht.\n\n*Richtige Formel:*\nDer Fehler ist, dass die Person die Ladungszahl 2 des Carbonats als Kartenzahl für Carbonat genommen hat. Man muss die Ladungen ausgleichen.\nEin CO₃²⁻ hat 2−, also brauche ich 2 NH₄⁺ mit zusammen 2+.\nDas Verhältnis NH₄⁺ : CO₃²⁻ ist 2 : 1.\nDie Formel ist (NH₄)₂CO₃.\nDie Klammer steht um NH₄, weil der Index 2 sich auf das ganze Ion bezieht. Bei CO₃ braucht man keine Klammer, weil dort nur 1 Ion steht.\nProbe: 2 · (1+) + 1 · (2−) = 0.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Alles richtig, 12 von 12 Punkten. Ich speichere das jetzt.",
+    "Glückwunsch, du hast **12 von 12 Punkten** erreicht. Nach meiner Bewertung hast du das Lernziel „Die fehlenden Karten“ gemeistert, und das Ergebnis ist gespeichert.\n\n**Bewertung nach Kriterien**\n\n- **A1 (3/3):** Du hast 16 : 2 = 8 Paare gerechnet und daraus 8 · 3 = 24 Eisenkarten abgeleitet. Du hast auch klar begründet, dass die Formel ein Verhältnis im Ionengitter beschreibt und keine einzelnen Moleküle. Die 64 Sauerstoffatome stimmen ebenfalls (16 · 4).\n- **A2 (3/3):** Die Gesamtladung der Phosphate ist 48−. Daraus hast du 48 : 24 = 2, also Fe²⁺, und den Namen Eisen(II)-phosphat abgeleitet. Deine Probe war sauber.\n- **A3 (3/3):** Du hast mit Fe³⁺ gerechnet: 24 · 3 = 72+, also 36 Sulfatkarten. Gekürzt ergibt das 2 : 3 und die Formel Fe₂(SO₄)₃. Du hast die Ladungszahl nicht als Kartenanzahl übernommen.\n- **B (3/3):** Du hast erkannt, dass die Molekül-Ionen ganz bleiben. Die Ladungssumme des Vorschlags (1+ + 4− = 3−) hast du richtig geprüft. Den Fehler hast du präzise benannt: Die Ladungszahl 2 wurde als Kartenzahl gelesen. Daraus hast du (NH₄)₂CO₃ hergeleitet und die Klammer richtig begründet.\n\n**Vergleich mit der Musterlösung:** Dein Lösungsweg stimmt in allen Schritten und Ergebnissen mit der Musterlösung überein. Gut war auch, dass du jede Formel mit einer Ladungsprobe abgesichert hast.\n\nMöchtest du mit dem nächsten Thema weitermachen, oder hast du erst noch Fragen zur Aufgabe?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "f5a359bc-93f4-5271-8060-5a0c16cdb2c7",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "f5a359bc-93f4-5271-8060-5a0c16cdb2c7",
+      "expectedStateVersion": 8,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "f5a359bc-93f4-5271-8060-5a0c16cdb2c7",
+      "savedMastery": 1,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13.4,
+    "learner": 11.4
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung, das war eine gute Rückmeldung. Ich habe keine offene Frage dazu. Heute habe ich noch Zeit und möchte gern mit dem nächsten Thema weiterlernen.",
+   "coach": [
+    "Dein nächstes Thema wird nicht automatisch ausgewählt. Im Moment ist kein Lernziel aktiv, und es gibt auch keinen Lernplan, der eines vorschlägt. Du kannst deshalb den Lernbereich festlegen, in dem ich weitermache:\n\n1. **Vom Kochsalz und seinen Ionen**: Das ist der Bereich, in dem du gerade gearbeitet hast. Er passt direkt an Salze und Ionen an.\n2. **Klasse 9**\n3. **Sekundarstufe I**\n4. **Chemie** (der gesamte Fachbereich)\n\nIch würde dir „Vom Kochsalz und seinen Ionen“ empfehlen. Welchen Bereich möchtest du?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 7.3,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich wähle den Bereich, den du empfiehlst: **Vom Kochsalz und seinen Ionen**. Der passt gut zu dem, was ich gerade mit den Salzen und Ionen gemacht habe.",
+   "coach": [
+    "Der Bereich „Vom Kochsalz und seinen Ionen\" ist jetzt dein Fokus. Zu diesem Bereich sind **2 Lernkarten fällig**. Du kannst sie jetzt im Kartenbereich durchgehen. Sag mir danach einfach Bescheid, dann machen wir mit dem nächsten Lernziel weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-seki-chemistry:structure:94186ec0-d42e-5455-b25f-0ef0085a5984"
+      ],
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 10
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "3cde74ac-54ee-59cb-b314-b5b8ceecbd77"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "1e372b97-6f1c-596c-8a8b-fc03193d784a",
+      "practiceScopeId": "94186ec0-d42e-5455-b25f-0ef0085a5984",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 10,
+      "dueCards": 2
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 2,
+    "storedRatings": 2,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.2,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich habe die 2 Lernkarten durchgearbeitet und bewertet. Ich möchte gern mit dem nächsten Lernziel in diesem Bereich weitermachen.",
+   "coach": [
+    "Jetzt starte ich das vom System gewählte Ziel.",
+    "Dein aktives Lernziel: Alarm im Lager\n\nDas ist wieder eine Prüfung wie eine Klassenarbeit. Du bearbeitest alles allein und gibst es einmal komplett ab. Vorher gebe ich keine Hinweise und prüfe oder bespreche keine Teilaufgabe. Die maximale Punktzahl ist 12.\n\n---\n\n**A · Ein Streifen zwischen zwei Kontakten.**\nIn einem erfundenen Lager soll ein Melder Alarm geben, sobald aus einem Tank Flüssigkeit ausläuft. Sie leitet selbst praktisch nicht. Zwischen den Kontakten liegt ein trockener Streifen. Bei einem Leck soll sich der Streifen in der Flüssigkeit lösen. Sobald zwischen den Kontakten deutlich Strom fließt, ertönt der Alarm.\n\nDie Tabelle zeigt Beispieldaten für drei Streifen. Die festen Proben und die Lösungen wurden bei Zimmertemperatur geprüft. „Leitet\" bedeutet, dass der Strom für den Alarm reicht. Ein Strich bedeutet, dass sich der Stoff nicht löst.\n\n| Stoff | trocken und fest | geschmolzen | in der Tankflüssigkeit gelöst |\n| --- | --- | --- | --- |\n| P | leitet | leitet | – |\n| Q | leitet nicht | leitet | leitet |\n| R | leitet nicht | leitet nicht | leitet nicht |\n\n1. Welcher Streifen eignet sich? Vergleiche für alle drei die festen Proben, Schmelzen und Lösungen als Leiter und Nichtleiter. Was würde bei jedem ungeeigneten Streifen schiefgehen?\n2. Beim Test mit dem passenden Streifen ertönt der Alarm. Zwischen den Kontakten ist eine klare Flüssigkeit. Entweder gab es ein Leck oder Hitze hat den Streifen geschmolzen. Die Probe kühlt auf Zimmertemperatur ab. Sie berührt weiter beide Kontakte. Der Melder funktioniert einwandfrei. Nichts verdunstet. Gelöster Stoff würde gelöst bleiben. Jetzt zeigt das Messgerät keinen Strom mehr an. Was hat den Alarm ausgelöst? Begründe deine Entscheidung mit der Messung nach dem Abkühlen. Warum reichte der Alarm allein als Beweis nicht aus?\n3. Ein Modellfilm zeigt die Lösung in einem zweiten Melder. Darin ist Rubidiumiodid gelöst. Bei seiner Bildung gab jedes Rubidiumatom ein Elektron an ein Iodatom ab. Bei angelegter Spannung wandern die Teilchen des Rubidiums im Film nach rechts. Erkläre aus der Elektronenübertragung, in welche Richtungen die beiden Ionensorten Ladung durch die Lösung tragen. Verwende die Begriffe Kation und Anion. Wo ist der Pluspol?\n\n**B · Die Pause im Film.**\n„Beim Ausschalten hört die gerichtete Wanderung auf. Jetzt sind wieder alle Teilchen neutral. Erst beim Einschalten entstehen wieder Ionen.\" So kommentiert eine Stimme im erfundenen Film die Aufnahme einer weiteren Salzlösung. Auf zwei Bildern nach dem Ausschalten liegen die markierten Teilchen an verschiedenen Stellen.\n- Belegt das, dass noch Strom fließt?\n- Prüfe den Kommentar und begründe dein Urteil mit der Ladung und Bewegung der Teilchen vom trockenen Salz bis zur Pause.\n\n---\n\nSchick mir deine vollständige Bearbeitung, wenn du fertig bist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "3cde74ac-54ee-59cb-b314-b5b8ceecbd77",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "3cde74ac-54ee-59cb-b314-b5b8ceecbd77"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "3cde74ac-54ee-59cb-b314-b5b8ceecbd77",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "3cde74ac-54ee-59cb-b314-b5b8ceecbd77"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "3cde74ac-54ee-59cb-b314-b5b8ceecbd77",
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 13
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3cde74ac-54ee-59cb-b314-b5b8ceecbd77",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "d0845ae5-f820-585e-8c5b-b536ca1a3c0d"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "3cde74ac-54ee-59cb-b314-b5b8ceecbd77",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 23.9,
+    "learner": 2.2
+   }
+  }
+ ]
+}

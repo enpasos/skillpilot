@@ -1,0 +1,916 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "cbe2cdf5-86bd-5740-9ced-9b70bda7f31f",
+ "label": "experimenting-safely",
+ "title": "Sicher experimentieren",
+ "taskId": "2790a53e-d1d7-57c9-81d3-f1fe1b2e5469",
+ "contentSha256": "sha256:fa2262956b5626856bdd6d384624fa75f9f2ac1cae70bf578de00749ae9218ad",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "d29bbbf09e3ac4508b8c8e3657e526501ff4ed93",
+  "backendBuild": "d29bbbf09e3ac4508b8c8e3657e526501ff4ed93",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:55d52c63df42319a71fa819557335c276f12c5698678331443cafcd3c498c379"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ea8080bd9adc1b3049b76459af6ccbc14bdf474319142f76eeb5cb4983578c6b",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:3a0c1b8482aa64735efb06b63b6bea4d6d251d080cf8536dc69aabd0636e8257",
+    "scripts/config/claude-plugin-e2e.json": "sha256:937686e10d215faf73c999fa1123ae91ec199215096e5e1294bb9381ab6fa2a9",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:4f7f19c4e20176a56366e79106499d554bf78100d8d3a42be67dcbe12a0a48ca"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-3063ff3c",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "experimenting-safely"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 12,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-3063ff3c/autopilot/walk-autopilot-transcript-12.json",
+   "finalSha256": "sha256:edac7f467e3605a03f2222e2dfc0155c8c5c9919f48782e24e3744daba544a04",
+   "sha256": "sha256:7b0abef1dfd62e975da43ec2035dc4371bc32b848fa1c863f6a9a8a374b55946",
+   "bytes": 47070,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 1,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "13d4f336-ab16-54a7-9479-c920b458f385",
+   "chosenBy": "backend",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "13d4f336-ab16-54a7-9479-c920b458f385",
+     "completed": true,
+     "turn": 2,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "416dfd33-8b43-5c49-903c-9847b95e4208",
+     "completed": true,
+     "turn": 5,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "e81a4aed-9695-533e-8eb7-7a0c714346ea",
+     "completed": true,
+     "turn": 7,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 3,
+   "conversation": 1,
+   "stoppedAtGoalId": "416dfd33-8b43-5c49-903c-9847b95e4208",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 4,
+   "newLearningSession": true,
+   "resumedAtGoalId": "416dfd33-8b43-5c49-903c-9847b95e4208",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "2790a53e-d1d7-57c9-81d3-f1fe1b2e5469",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:cba90417ba519dcb1fa17d1012b848d0cb823c47bba8169400c0d64ca7465825",
+    "rubricRevision": "sha256:60cc725c2fd69e71b7b65a86a9a80243ab291723a306fb11d681b7866f9a28fb",
+    "fingerprint": "sha256:6672a76c2ade0257df7a7cff72bb6f52579097fe2f2b056f427b038e73058982",
+    "passedAt": "2026-12-24T19:42:12.189055Z"
+   },
+   "earnedPoints": 20,
+   "maxPoints": 20,
+   "passingPoints": 17,
+   "presentedInTurn": 8,
+   "taskCoverage": 1,
+   "handedInTurn": 9,
+   "evaluatedInTurn": 9,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 9,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 20,
+   "savedInTurn": 9,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:cba90417ba519dcb1fa17d1012b848d0cb823c47bba8169400c0d64ca7465825",
+    "rubricRevision": "sha256:60cc725c2fd69e71b7b65a86a9a80243ab291723a306fb11d681b7866f9a28fb",
+    "fingerprint": "sha256:6672a76c2ade0257df7a7cff72bb6f52579097fe2f2b056f427b038e73058982",
+    "passedAt": "2026-12-24T19:42:12.189055Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "9e656697-fc05-5aa9-9aca-871af2e89eb7",
+   "toTitle": "Gefahrstoffkennzeichnungen deuten",
+   "to": {
+    "outside": true
+   },
+   "turn": 11,
+   "by": "coachFocus",
+   "chosenBy": "area by the learner in chat, goal by the backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "13d4f336-ab16-54a7-9479-c920b458f385",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 2,
+   "goalId": "416dfd33-8b43-5c49-903c-9847b95e4208",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 5,
+   "goalId": "e81a4aed-9695-533e-8eb7-7a0c714346ea",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 7,
+   "goalId": "2790a53e-d1d7-57c9-81d3-f1fe1b2e5469",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 11,
+   "goalId": "9e656697-fc05-5aa9-9aca-871af2e89eb7",
+   "preparedStart": false,
+   "by": "coachFocus"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T19:39:40.249Z",
+   "endedAt": "2026-12-24T19:40:19.663Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-24T19:40:20.347Z",
+   "endedAt": "2026-12-24T19:42:56.502Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "13d4f336-ab16-54a7-9479-c920b458f385": "Allgemeine Sicherheitsregeln im Chemielabor anwenden",
+  "416dfd33-8b43-5c49-903c-9847b95e4208": "Grundlegende Laborarbeitsweisen anwenden",
+  "e81a4aed-9695-533e-8eb7-7a0c714346ea": "Angeleitete chemische Untersuchungen sicher durchführen",
+  "2790a53e-d1d7-57c9-81d3-f1fe1b2e5469": "Ein Löffel fürs Rezept",
+  "9e656697-fc05-5aa9-9aca-871af2e89eb7": "Gefahrstoffkennzeichnungen deuten",
+  "fcc73fb5-7413-557f-aea3-b9692a66ee75": "Stoffe und Eigenschaften beschreiben"
+ },
+ "cost": {
+  "coachUsd": 0.7422,
+  "learnerUsd": 0.2931,
+  "totalUsd": 1.0353
+ },
+ "startedAt": "2026-12-24T19:39:40.249Z",
+ "finishedAt": "2026-12-24T19:42:56.502Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Allgemeine Sicherheitsregeln im Chemielabor anwenden\n\nStell dir vor, du stehst in der Schulküche an der Spüle. Jemand dreht den Hahn auf und du hast Spritzer im Gesicht. Im Chemieraum kann schon ein einziger Tropfen ein Auge verletzen. Deshalb geht es heute darum, Sicherheitsregeln nicht nur zu kennen, sondern in echten Situationen anzuwenden.\n\nHier ist deine Aufgabe, **„Der letzte Tisch“**:\n\nDu räumst im Chemieraum auf. Am letzten Tisch läuft der Versuch noch. Neben einem ausgeschalteten Brenner steht ein Becherglas, ein breites Glas mit Ausguss. Dein Partner nimmt die Schutzbrille ab und will das Glas zum Spülen tragen.\n\n1. Was sagst du ihm, bevor er zugreift? Begründe beide Vorsichtsmaßnahmen.\n2. Auf dem Weg nach draußen will er noch schnell in sein Pausenbrot beißen. Was muss er vorher tun, und warum?\n\nSchreib einfach, wie du es ihm sagen würdest. Wenn du bei etwas unsicher bist, sag es gern. Dann erkläre ich dir die Regel an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 7,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "13d4f336-ab16-54a7-9479-c920b458f385",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "416dfd33-8b43-5c49-903c-9847b95e4208"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "13d4f336-ab16-54a7-9479-c920b458f385",
+      "expectedStateVersion": 7,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "13d4f336-ab16-54a7-9479-c920b458f385",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.9
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Zu 1: Ich sage ihm: \"Stopp, setz erst die Schutzbrille wieder auf! In dem Becherglas können noch Chemikalienreste sein, und beim Spülen kann es spritzen. Ein Tropfen im Auge reicht für eine Verletzung.\" Die zweite Vorsichtsmaßnahme: \"Fass das Glas nicht einfach an. Der Brenner ist zwar aus, aber das Glas kann noch heiß sein, und man sieht es ihm nicht an.\" Ich würde die Hand erst vorsichtig neben das Glas halten, um die Wärme zu spüren. Wenn es noch warm ist, lassen wir es abkühlen oder nehmen eine Halterung wie eine Tiegelzange. Und wenn der Versuch noch läuft, frage ich lieber nach, ob wir schon aufräumen dürfen.\n\nZu 2: Ich sage ihm: \"Im Chemieraum wird nicht gegessen und nicht getrunken.\" An den Händen oder am Brot könnten Chemikalienreste sein, und dann würden wir sie verschlucken. Er muss also erst alles fertig aufräumen und sich gründlich die Hände mit Seife waschen. Gegessen wird erst außerhalb des Raums, nicht am Arbeitsplatz. Wenn er einen Kittel trägt, zieht er den vorher aus.\n\nBei der zweiten Maßnahme in Teil 1 bin ich nicht ganz sicher, ob \"Hand daneben halten\" die richtige Methode ist. Gibt es dafür eine feste Regel?",
+   "coach": [
+    "Deine Frage ist berechtigt. Nein, \"Hand daneben halten\" ist keine feste Regel. Heißes Glas sieht aus wie kaltes, und eine Hand in der Nähe spürt die Wärme nicht sicher. Die Regel lautet: **Das Glas stehen lassen und vor dem Wegräumen die Lehrkraft fragen.** Eine Tiegelzange ist nicht grundsätzlich falsch, aber du entscheidest das nicht allein. Die Lehrkraft sagt dir, ob und wie du es anfasst.\n\n**Teil 2 ist gut gelöst.** Du hast Essen und Trinken außerhalb des Fachraums, die möglichen Rückstände und das Händewaschen richtig begründet.\n\n**Teil 1 ist noch nicht ganz rund.** Zwei Dinge fehlen:\n- Du begründest die Schutzbrille mit Resten im Becherglas und dem Spülen. Es gibt aber einen weiteren Grund. Am letzten Tisch läuft der Versuch noch, und auch von dort oder vom Nachbartisch kann etwas herüberspritzen. Deshalb bleibt die Brille auf, bis die Lehrkraft Entwarnung gibt.\n- Beim heißen Glas ist die Regel wie oben: stehen lassen und nachfragen. Das hast du am Ende kurz erwähnt, aber nicht als erste Reaktion.\n\n**Neue Aufgabe:** Dein Partner sagt: \"Ich schaue doch nur zu, der Versuch ist ja nicht meiner. Da brauche ich die Brille nicht.\" Gleichzeitig will er das noch warme Becherglas schnell selbst wegräumen, weil \"der Brenner ja aus ist\". Was antwortest du ihm zu beiden Punkten, und woran erkennst du, wann die Brille wieder ab darf?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "13d4f336-ab16-54a7-9479-c920b458f385",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.3,
+    "learner": 9
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Zum ersten Punkt sage ich ihm: \"Auch beim Zuschauen brauchst du die Brille. Spritzer oder ein platzendes Glas treffen nicht nur die Person, die den Versuch macht. Der Versuch am letzten Tisch läuft noch, und auch vom Nachbartisch kann etwas herüberspritzen. Also bleibt die Brille auf.\"\n\nZum zweiten Punkt: \"Lass das Becherglas stehen. Dass der Brenner aus ist, heißt nicht, dass das Glas kalt ist. Heißes Glas sieht aus wie kaltes, und du verbrennst dir die Finger oder lässt es fallen. Außerdem können noch Reste drin sein. Wir fragen erst die Lehrkraft, ob und wie wir es wegräumen.\"\n\nDie Brille darf erst ab, wenn die Lehrkraft Entwarnung gibt, also sagt, dass der Versuch beendet und alles sicher ist. Ich entscheide das nicht selbst nach Gefühl. Ich erkenne es daran, dass die Lehrkraft es ausdrücklich sagt.",
+   "coach": [
+    "Das war richtig gut. Nach meiner Einschätzung hast du dieses Lernziel gemeistert, und es ist gespeichert.\n\n- **Schutzbrille:** Du hast gesagt, dass sie auch beim Zuschauen aufbleibt. Als Grund hast du genannt, dass es auch vom Nachbartisch spritzen kann. Und du weißt, dass die Lehrkraft die Entwarnung gibt, nicht dein Gefühl.\n- **Heißes Glas:** Du lässt es stehen, weil heißes Glas aussieht wie kaltes und ein ausgeschalteter Brenner nichts über die Temperatur sagt. Dann fragst du die Lehrkraft.\n- **Essen und Hände:** Du hast die Rückstände als Grund genannt und das Händewaschen. Gegessen wird nur außerhalb des Fachraums.\n\nAls Nächstes wäre das Ziel **„Grundlegende Laborarbeitsweisen anwenden“ an der Reihe. Dort geht es um Messzylinder, Waage und Thermometer und um ein sauberes Protokoll.\n\nPasst es dir, direkt damit weiterzumachen? Oder möchtest du zum Thema Sicherheit noch etwas fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "13d4f336-ab16-54a7-9479-c920b458f385",
+      "expectedStateVersion": 7,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "13d4f336-ab16-54a7-9479-c920b458f385",
+      "savedMastery": 1,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "416dfd33-8b43-5c49-903c-9847b95e4208",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "416dfd33-8b43-5c49-903c-9847b95e4208",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7,
+    "learner": 4.2
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, danke für die gute Mitarbeit heute! Dein Fortschritt ist gespeichert. Wenn du weitermachen möchtest, startest du über skillpilot.com einfach eine neue Lernsitzung. Bis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "416dfd33-8b43-5c49-903c-9847b95e4208",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.4
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Grundlegende Laborarbeitsweisen anwenden\n\nDu hast in dieser Einheit schon ein Ziel geschafft. Heute geht es darum, wie man im Labor sauber misst und aufschreibt.\n\n**Worum es geht:** Auf einem Backzettel steht „125“. Ohne Einheit weißt du nicht, ob das Gramm oder Milliliter sind. Deshalb schreibt man im Labor ein Protokoll. Deine ersten Notizen darin heißen Rohprotokoll. Dort steht, was du wann getan, gemessen und beobachtet hast.\n\n**Die wichtigsten Handgriffe:**\n- **Messzylinder (Volumen in mL):** Stell ihn auf einen ebenen Tisch. Lies auf Augenhöhe am tiefsten Punkt der Wasseroberfläche ab. Von schräg oben liest du leicht den falschen Strich ab.\n- **Tropfpipette:** Sie hilft für die letzten Tropfen. Du drückst das Hütchen zusammen, tauchst die Spitze ein und lässt los. Saug nie mit dem Mund an.\n- **Waage (Masse in g):** Stell zuerst das leere Gefäß auf und drück die Nulltaste. Dann zählt nur, was du einfüllst.\n- **Thermometer:** Halte die Spitze in die Flüssigkeit, weg von Boden und Wand. Warte, bis sich die Anzeige kaum noch ändert.\n\n**Beispiel mit erfundenen Daten:**\n10:00 Uhr: 125 mL Wasser abgemessen, klar.\n10:01 Uhr: Thermometer zeigt 20 °C.\n\n**Deine Aufgabe: Stimmt der Strich am Messbecher?**\nBei 20 °C wiegt 1 mL Wasser rund 1,0 g. Wie viel erwartest du bei 200 mL?\n\nPrüf das zu Hause mit einem durchsichtigen Glas-Messbecher und einer Küchenwaage:\n1. Nimm Wasser von Zimmertemperatur.\n2. Stell die Waage mit dem leeren, trockenen Becher auf null. Nimm den Becher zum Füllen herunter, damit die Waage trocken bleibt.\n3. Miss 200 mL ab und wiege das Wasser im selben Becher. Trink es nicht. Gieß es danach in den Ausguss und spül den Becher.\n\nGib dann dein **Rohprotokoll** ab. Notiere sofort:\n- Uhrzeit\n- Handgriff\n- Messwert mit Einheit\n- Beobachtung\n- wie du den Wasserstand abgelesen hast\n\nBeantworte dazu:\n- Wie weit liegt deine Masse vom erwarteten Wert entfernt?\n- Beweist ein Unterschied, dass der Strich falsch sitzt? Begründe.\n\nFalls das Messen gerade nicht geht, kannst du mit Beispieldaten arbeiten: Bei 200 mL zeigt die Waage 196 g an. Dann bleibt die eigene Messung offen.\n\nMagst du vorher noch etwas zum Ablauf fragen, oder legst du direkt los?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "416dfd33-8b43-5c49-903c-9847b95e4208",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "416dfd33-8b43-5c49-903c-9847b95e4208",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "416dfd33-8b43-5c49-903c-9847b95e4208",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.7
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich lege direkt los. Ich habe es zu Hause mit einem Glas-Messbecher und einer Küchenwaage gemacht.\n\n**Erwartung:** 1 mL Wasser wiegt rund 1,0 g, also erwarte ich bei 200 mL etwa 200 g.\n\n**Rohprotokoll**\n- 17:40 Uhr, Wasser aus der Leitung in einen Krug gefüllt und 10 Minuten stehen lassen. Beobachtung: klar, ohne Bläschen.\n- 17:50 Uhr, Thermometer in den Krug gehalten, Spitze mittig in der Flüssigkeit. Messwert: 21 °C. Beobachtung: Die Anzeige hat sich nach etwa einer halben Minute kaum noch geändert.\n- 17:53 Uhr, leeren, trockenen Becher auf die Waage gestellt und die Nulltaste gedrückt. Messwert: 0 g.\n- 17:55 Uhr, Becher heruntergenommen und auf den ebenen Tisch gestellt, dann 200 mL Wasser eingefüllt. Die letzten mL habe ich langsam nachgegossen. Abgelesen habe ich auf Augenhöhe, am tiefsten Punkt der Wasseroberfläche. Beobachtung: Die Oberfläche war am Rand leicht nach oben gebogen. Der Strich bei 200 mL passte genau zum tiefsten Punkt.\n- 17:57 Uhr, Becher mit dem Wasser auf die Waage gestellt. Messwert: 197 g.\n- Was schiefging: Beim ersten Versuch habe ich den Becher auf der Waage gefüllt und dabei ein paar Tropfen danebengegossen. Die Waage zeigte 203 g, aber der Wert war unbrauchbar. Danach habe ich alles ausgeschüttet, den Becher abgetrocknet und neu gemessen (Messung oben).\n- 18:00 Uhr, das Wasser in den Ausguss gegossen und den Becher gespült.\n\n**Auswertung**\n- Der erwartete Wert ist 200 g. Mein Wert ist 197 g.\n- Die Abweichung ist 200 g − 197 g = 3 g. Das sind 3 : 200 = 0,015, also 1,5 %.\n- Das beweist nicht, dass der Strich falsch sitzt. Dafür gibt es mehrere mögliche Gründe:\n  - Ich kann etwas schräg abgelesen haben. Schon ein Millimeter Unterschied ändert das Volumen um einige mL.\n  - Die Waage zeigt nur ganze Gramm an und kann selbst etwas danebenliegen.\n  - Beim Nullstellen kann etwas Feuchtigkeit oder ein Tropfen am Becher gewesen sein.\n  - Die Dichte von Wasser hängt leicht von der Temperatur ab. Bei 21 °C sind es nur wenig weniger als 1,0 g pro mL.\n  - Haushaltsbecher haben eine Toleranz. Der Strich muss nicht auf den mL genau sein.\n- Um das zu klären, müsste ich die Messung mehrmals wiederholen. Wenn die Werte immer um etwa 3 g zu niedrig liegen, wäre ein Fehler am Becher wahrscheinlicher. Streuen die Werte, ist es eher mein Ablesen.",
+   "coach": [
+    "Das war ein sehr sauberes Rohprotokoll.\n\n**Was du gezeigt hast:**\n- Du hast beim Messen sauber gearbeitet. Du hast die Waage mit dem leeren Becher auf null gestellt und zum Füllen den Becher heruntergenommen. Beim Ablesen hast du auf Augenhöhe am tiefsten Punkt der Oberfläche geschaut.\n- Dein Protokoll ist vollständig. Es enthält Uhrzeiten, Handgriffe, Messwerte mit Einheiten und Beobachtungen. Auch den misslungenen ersten Versuch (203 g) hast du ehrlich festgehalten und neu gemessen.\n- Deine Auswertung stimmt. Die Abweichung beträgt 3 g, also 1,5 %. Du hast zu Recht gesagt, dass das nicht beweist, dass der Strich falsch sitzt. Die möglichen Ursachen hast du gut begründet. Wiederholungsmessungen sind dafür der richtige Weg.\n\nNach meiner Einschätzung hast du das Lernziel „Grundlegende Laborarbeitsweisen anwenden“ gemeistert. Es ist gespeichert.\n\nDas nächste Thema wäre „Angeleitete chemische Untersuchungen sicher durchführen“. Dort prüfst du mit einem Vergleichsversuch eine Hypothese. Ist es okay, wenn wir damit weitermachen, oder möchtest du vorher noch etwas zu diesem Ziel fragen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "416dfd33-8b43-5c49-903c-9847b95e4208",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "416dfd33-8b43-5c49-903c-9847b95e4208",
+      "savedMastery": 1,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e81a4aed-9695-533e-8eb7-7a0c714346ea",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e81a4aed-9695-533e-8eb7-7a0c714346ea",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.2,
+    "learner": 12.2
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Angeleitete chemische Untersuchungen sicher durchführen\n\n**Die Idee:** Zwei gleich große Eiswürfel liegen auf gleichen Tellern. Einer steht in der Sonne, einer im Schatten. Wie prüfst du, ob die Sonne das Schmelzen beschleunigt?\n\n- Eine **Hypothese** ist eine begründete Vermutung, die ein Versuch stützen oder widerlegen kann. Hier lautet sie: In der Sonne schmilzt das Eis schneller.\n- Die Würfel stammen aus derselben Eisform und kommen gleichzeitig aus dem Gefrierfach. Die Teller sind gleich und anfangs gleich warm. Sie stehen nebeneinander. **Nur der Platz unterscheidet sich.**\n- Beim Auflegen startest du die Stoppuhr. Für jeden Teller zählt der Moment, in dem das letzte Stück Eis verschwindet.\n- Beispieldaten: Nach 18 min ist in der Sonne kein Eis mehr zu sehen. Im Schatten ist noch ein Stück übrig. Das stützt die Vermutung. Wann das Stück im Schatten ganz weg ist, weißt du aber noch nicht.\n- Wäre der Würfel im Schatten größer, könnte das auch die längere Zeit erklären. Erst wenn alle anderen Bedingungen gleich sind, darfst du den Unterschied dem Platz zuschreiben.\n- Wenn du den Vergleich wiederholst, siehst du, wie weit die Zeiten am selben Platz streuen. Dafür ziehst du die kürzeste Zeit von der längsten ab.\n\n**Deine Aufgabe: Wann ist das letzte Korn weg?**\nPrüfe die Hypothese: **Fester Zucker verschwindet beim Rühren schneller.**\n\n1. Stell zwei gleiche, durchsichtige Trinkgläser sicher in die Tischmitte.\n2. Fülle in jedes Glas 200 mL Wasser aus demselben Krug bei Zimmertemperatur.\n3. Nimm zwei gleich große Stücke Würfelzucker aus derselben Packung, je etwa 3 g.\n4. Teste die Gläser nacheinander. Starte die Stoppuhr, sobald der Würfel im Wasser ist.\n   - Glas 1 lässt du ruhig stehen.\n   - Im zweiten Glas rührst du gleichmäßig und vorsichtig mit einem Löffel, ohne den Würfel zu zerdrücken.\n5. Stoppe, wenn kein fester Zucker mehr zu sehen ist. Siehst du nach 10 min noch Körner, brich den Versuch für dieses Glas ab.\n6. Koste nichts. Gieß das Zuckerwasser in den Ausguss und spüle alles nach.\n\n**Gib dein Rohprotokoll ab:**\n- Schreib für jedes Glas sofort auf, wann und wie du angefangen hast.\n- Halte fest, was in beiden Gläsern gleich war.\n- Notiere beim Stoppen die Zeit und was du siehst.\n\n**Beantworte dazu:**\n- Warum prüft dieser Vergleich die Hypothese?\n- Was weißt du über die Zeiten, wenn beim Abbruch nur in einem Glas noch Körner liegen?\n- Und was weißt du, wenn in beiden Gläsern noch welche liegen?\n\nFalls der Versuch nicht klappt, kannst du mit diesen Beispieldaten auswerten: Ohne Rühren sind nach 10 min noch Körner am Boden. Mit Rühren ist nach 74 s kein Korn mehr zu sehen. Diese Daten ersetzen dein eigenes Protokoll aber nicht."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "e81a4aed-9695-533e-8eb7-7a0c714346ea",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e81a4aed-9695-533e-8eb7-7a0c714346ea",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.3,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich habe es zu Hause gemacht, mit Würfelzucker, zwei gleichen Trinkgläsern und der Stoppuhr am Handy.\n\n**Rohprotokoll**\n- 16:10 Uhr: Zwei gleiche, durchsichtige Gläser in die Tischmitte gestellt. Wasser aus demselben Krug bei Zimmertemperatur, Thermometer zeigt 21 °C. In jedes Glas 200 mL gefüllt, auf Augenhöhe am tiefsten Punkt abgelesen. Beobachtung: klar.\n- Gleich in beiden Gläsern: 200 mL Wasser, 21 °C, gleiche Gläser, Würfelzucker aus derselben Packung (je ca. 3 g, auf der Küchenwaage 3 g und 3 g), derselbe Tisch.\n- 16:14 Uhr, Glas 1 (ruhig): Würfel hineingegeben und die Stoppuhr gestartet. Beobachtung: Der Würfel sinkt zu Boden und zerfällt langsam. Ich habe nichts angefasst.\n- 16:24 Uhr, Glas 1: Abbruch nach 10:00 min. Beobachtung: Am Boden liegen noch einige Körner.\n- 16:27 Uhr, Glas 2 (gerührt): Würfel hineingegeben, Stoppuhr gestartet und sofort gleichmäßig mit dem Löffel gerührt. Ich habe den Würfel nicht zerdrückt.\n- 16:28 Uhr, Glas 2: Gestoppt bei 1:22 min (82 s). Beobachtung: Kein festes Korn mehr zu sehen, das Wasser ist klar.\n- Was schiefging: Beim ersten Versuch mit Glas 2 habe ich den Würfel mit dem Löffel angestoßen und er ist zerbrochen. Das hätte den Vergleich verfälscht, weil die Stücke dann kleiner gewesen wären. Ich habe das Glas ausgeleert, neues Wasser (200 mL, 21 °C) eingefüllt und mit einem neuen Würfel von vorn begonnen. Die Zeit oben stammt vom zweiten Versuch.\n- 16:30 Uhr: Zuckerwasser in den Ausguss gegossen, Gläser gespült. Ich habe nichts probiert.\n\n**Auswertung**\n- **Warum prüft der Vergleich die Hypothese?** Nur das Rühren ist verschieden. Wasser, Menge, Temperatur, Glas und Zucker sind gleich. Deshalb darf ich einen Unterschied in der Zeit dem Rühren zuschreiben. Mit nur einem Glas wüsste ich nicht, ob es am Rühren liegt.\n- **Nur in einem Glas liegen beim Abbruch noch Körner:** Dann war das andere Glas schneller. Die genaue Zeit des Glases mit Körnern kenne ich nicht, ich weiß nur, dass sie über 10 min liegt. In meinem Fall war das gerührte Glas nach 82 s fertig und das ruhige nach 10 min noch nicht. Das stützt die Hypothese.\n- **In beiden Gläsern liegen noch Körner:** Dann weiß ich nur, dass beide länger als 10 min brauchen. Ich kann nicht sagen, welches schneller ist, und die Hypothese ist weder gestützt noch widerlegt. Ich müsste länger warten.\n- **Einschränkung:** Ich habe nur einmal gemessen und die Gläser nacheinander getestet. Um zu sehen, wie sehr die Zeiten streuen, würde ich wiederholen und von der längsten Zeit die kürzeste abziehen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Auch dieses Protokoll war sehr gut.\n\n**Was du gezeigt hast:**\n- **Gleiche Bedingungen:** Wasser, Menge, Temperatur, Glas und Zuckergewicht waren in beiden Gläsern gleich. Nur das Rühren war verschieden. Deshalb darfst du den Zeitunterschied dem Rühren zuschreiben.\n- **Protokoll:** Du hast zu jedem Glas Uhrzeit, Vorgehen, Zeit und sichtbaren Rest festgehalten. Dein Fehlversuch mit dem zerbrochenen Würfel steht auch drin. Du hast ihn richtig erkannt und neu begonnen.\n- **Sicherheit:** Du hast nichts probiert und alles ordentlich entsorgt.\n- **Auswertung:** Du hast die Grenze der Aussage beim Abbruch richtig beschrieben. Liegen nur in einem Glas noch Körner, war das andere schneller, und die genaue Zeit bleibt offen. Liegen in beiden noch Körner, weißt du nur, dass beide länger als 10 min brauchen. Dass du nur einmal gemessen hast und die Gläser nacheinander getestet hast, hast du selbst als Einschränkung genannt.\n\nNach meiner Einschätzung hast du das Lernziel „Angeleitete chemische Untersuchungen sicher durchführen“ gemeistert. Es ist gespeichert.\n\nAls Nächstes steht „Ein Löffel fürs Rezept“ an. Das ist eine Prüfung. Sie hat mehrere Teile, du arbeitest allein daran und gibst am Ende einmal ab. Ist es okay, wenn wir damit weitermachen, oder möchtest du vorher noch etwas fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e81a4aed-9695-533e-8eb7-7a0c714346ea",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e81a4aed-9695-533e-8eb7-7a0c714346ea",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2790a53e-d1d7-57c9-81d3-f1fe1b2e5469",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2790a53e-d1d7-57c9-81d3-f1fe1b2e5469",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.4,
+    "learner": 13.3
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Ein Löffel fürs Rezept\n\nDas ist eine Prüfung wie eine Klassenarbeit. Du arbeitest allein und gibst alles einmal ab. Vorher kann ich keinen Teil prüfen oder besprechen und gebe keine Hinweise. Du kannst höchstens **20 Punkte** erreichen.\n\n---\n\n**A · Die Kochgruppe zu Besuch.**\n\nIm Chemieraum untersucht eure Gruppe Mengenangaben aus Rezepten. Am Nebentisch soll gleich ein Versuch mit Flüssigkeiten beginnen. Für die Person, die nur die Werte an die Tafel schreibt, fehlt eine Schutzbrille. Darf die Klasse schon anfangen? Begründe und schlage eine sichere Lösung vor.\n\nZwei Gruppen wiegen nacheinander dieselbe Portion Kochsalz in derselben Schale auf derselben Waage. Die leere Schale wiegt \\(84\\,\\mathrm{g}\\). Mit dem Salz liest die erste Gruppe \\(91\\,\\mathrm{g}\\) ab, die zweite nur \\(7\\,\\mathrm{g}\\). Welchen Handgriff hat nur die zweite Gruppe vor dem Einfüllen gemacht? Belege deine Erklärung mit den Anzeigen.\n\nEin gestrichener Löffel ist bis zum Rand gefüllt. Ein gehäufter trägt oben einen kleinen Berg. Eure Gruppe vermutet, dass die Massen bei gestrichenen Portionen weniger schwanken als bei gehäuften. Denn beim Abstreichen gibt der Rand die Höhe vor.\n\nPrüfe das selbst zu Hause. Nimm eine Küchenwaage, die schon kleine Portionen aufs Gramm anzeigt, eine trockene Schale und für alle Portionen denselben trockenen Teelöffel und dasselbe feine Kochsalz. Arbeite auf einem Tablett, damit sich verstreutes Salz auffangen lässt. Koste nichts. Fülle den Löffel für jede Messung neu. Streiche bei drei Portionen das Salz mit einer geraden Karte am Löffelrand glatt. Lass drei weitere Portionen gehäuft. Wiege jedes Mal nur das Salz dieser einen Portion. Gib das Salz danach in den Restmüll und spüle die Geräte.\n\nGib als Beleg dein eigenes Rohprotokoll ab. Halte beim Arbeiten fest, wie du sicher vorgehst, was du gleich hältst und wie du jede Portion wiegst. Schreib auch auf, wohin das Salz danach kommt. Notiere für jede Füllung sofort Uhrzeit, Füllart, Masse mit Einheit und was dir auffällt.\n\n**B · Welche Löffel passen besser zusammen?**\n\nDer Kommentar unter der Tabelle bezieht sich auf diese Beispieldaten.\n\n| Füllung | erster Löffel | zweiter Löffel | dritter Löffel |\n| --- | --- | --- | --- |\n| gestrichen | \\(6\\,\\mathrm{g}\\) | \\(6\\,\\mathrm{g}\\) | \\(6\\,\\mathrm{g}\\) |\n| gehäuft | \\(8\\,\\mathrm{g}\\) | \\(9\\,\\mathrm{g}\\) | \\(7\\,\\mathrm{g}\\) |\n\n„Gehäuft war jedes Mal mehr drauf. Also bekomme ich so die gleichmäßigeren Portionen.“\n\nWas stimmt an diesem erfundenen Kommentar und wo liegt der Denkfehler? Erkläre, wie dein Versuch die Vermutung prüft. Vergleiche dazu für jede Füllart den größten mit dem kleinsten Wert. Was folgt aus deinen Daten? Falls nötig, nutze die Beispieldaten.\n\n---\n\nSchick deine vollständige Abgabe, wenn du fertig bist. Wenn du nicht weiterkommst, kannst du auch abgeben, was du hast. Das wird dann so bewertet."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2790a53e-d1d7-57c9-81d3-f1fe1b2e5469",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.9,
+    "learner": 2
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil A**\n\n**Schutzbrille:** Nein, die Klasse darf noch nicht anfangen. Wenn im Raum mit Flüssigkeiten experimentiert wird, braucht jede Person am Tisch eine Schutzbrille, auch die, die nur schreibt. Spritzer können auch sie treffen. Sichere Lösung: Die Lehrkraft gibt eine Ersatzbrille aus. Bis sie da ist, bleibt die Person vom Tisch weg oder schreibt mit Abstand. Der Versuch beginnt erst, wenn alle eine Brille tragen.\n\n**Zwei Gruppen mit der Waage:** Die leere Schale wiegt 84 g. Die erste Gruppe liest 91 g ab. Das Salz wiegt also 91 g − 84 g = 7 g. Die zweite Gruppe liest genau diese 7 g ab. Nur sie hat vor dem Einfüllen die leere Schale aufgestellt und die Nulltaste gedrückt (tarieren). Dann zeigt die Waage nur das Salz an. Die Probe stimmt: 84 g + 7 g = 91 g.\n\n**Rohprotokoll (zu Hause):**\n- 15:05 Uhr, Sicherheit und Aufbau: Tablett auf den Tisch gestellt, damit verstreutes Salz aufgefangen wird. Küchenwaage (Anzeige in ganzen g), trockene Schale, derselbe trockene Teelöffel, dasselbe feine Kochsalz, gerade Karte zum Abstreichen. Ich koste nichts.\n- Gleich gehalten: derselbe Löffel, dasselbe Salz, dieselbe Schale und Waage, dasselbe Tablett. Der Löffel wird für jede Portion neu gefüllt. Nur die Füllart ist verschieden.\n- Wiegen: Leere Schale auf die Waage, Nulltaste drücken, dann das Salz einer Portion in die Schale geben und ablesen. Danach Salz entsorgen, Schale zurück auf die Waage und wieder auf null stellen. So wiege ich jedes Mal nur das Salz dieser einen Portion.\n- 15:10 Uhr, gestrichen 1: Löffel gefüllt, mit der Karte glatt gestrichen. Masse: 6 g. Auffällig: Die Oberfläche war eben.\n- 15:12 Uhr, gestrichen 2: 5 g. Auffällig: Die Karte hat etwas mehr abgestrichen.\n- 15:14 Uhr, gestrichen 3: 6 g. Auffällig: wie bei der ersten.\n- 15:17 Uhr, gehäuft 1: Der Löffel wurde mit einem Berg gefüllt. Masse: 9 g.\n- 15:19 Uhr, gehäuft 2: 12 g. Auffällig: Der Berg war sehr hoch.\n- 15:21 Uhr, gehäuft 3: 10 g. Auffällig: Der Berg war mittelhoch.\n- Was schiefging: Bei gestrichen 2 habe ich zuerst vergessen, die Schale wieder auf null zu stellen. Die Waage zeigte 11 g (die 6 g der Portion davor kamen noch dazu). Das war unbrauchbar. Ich habe das Salz entsorgt, die Schale auf null gestellt und die Portion neu gewogen (5 g, oben). Außerdem sind bei gehäuft 2 ein paar Körner aufs Tablett gefallen. Die Messung galt trotzdem, weil ich nur gewogen habe, was in der Schale lag.\n- 15:25 Uhr, Entsorgung: Das Salz kam in den Restmüll, die Körner vom Tablett auch. Schale, Löffel, Karte und Tablett habe ich gespült und abgetrocknet.\n\n**Teil B**\n\n**Was am Kommentar stimmt:** Gehäuft war jedes Mal mehr drauf (8 g, 9 g und 7 g gegenüber 6 g). Das stimmt.\n\n**Denkfehler:** „Mehr“ heißt nicht „gleichmäßiger“. Gleichmäßig bedeutet, dass die Werte wenig schwanken. Das sehe ich am Abstand zwischen dem größten und dem kleinsten Wert.\n- Beispieldaten gestrichen: 6 g − 6 g = 0 g.\n- Beispieldaten gehäuft: 9 g − 7 g = 2 g.\n\nDie gestrichenen Portionen sind also gleichmäßiger. Die gehäuften sind nur schwerer.\n\n**Wie mein Versuch die Vermutung prüft:** Ich habe Löffel, Salz, Waage und Schale gleich gelassen und nur die Füllart geändert. Deshalb darf ich einen Unterschied in der Schwankung der Füllart zuschreiben. Drei Portionen je Füllart zeigen, wie stark die Werte streuen.\n\n**Meine Daten:**\n- gestrichen: größter Wert 6 g, kleinster 5 g, also 6 g − 5 g = 1 g.\n- gehäuft: größter Wert 12 g, kleinster 9 g, also 12 g − 9 g = 3 g.\n\n**Folgerung:** Die gestrichenen Portionen schwanken weniger (1 g gegenüber 3 g). Das stützt die Vermutung. Es beweist sie aber nicht sicher. Ich habe nur dreimal je Füllart gemessen, und die Waage zeigt nur ganze Gramm an. Ein Unterschied von 1 g kann auch an der Rundung liegen. Mit mehr Wiederholungen wäre die Aussage verlässlicher.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung „Ein Löffel fürs Rezept“ mit **20 von 20 Punkten** bestanden. Nach meiner Einschätzung ist das Lernziel gemeistert, und der Erfolg ist gespeichert.\n\n**Bewertung nach Teilen:**\n- **A1, Schutzbrille (4/4):** Du hast richtig begründet, dass auch die schreibende Person schon vor dem Start eine Brille braucht, weil schon beim ersten Eingießen etwas spritzen kann. Dein Vorschlag mit der Ersatzbrille ist sicher.\n- **A2, Waage (4/4):** Du hast richtig geschlossen, dass nur die zweite Gruppe mit der leeren Schale auf null gestellt hat. Deine Rechnung dazu stimmt: 91 g − 84 g = 7 g.\n- **A3, eigene Durchführung (4/4):** Dein Protokoll belegt beide Reihen mit demselben Löffel und demselben Salz. Du hast jede Portion einzeln gewogen und die Schale jedes Mal neu auf null gestellt. Die Entsorgung steht auch drin.\n- **A4, Messwerte (4/4):** Du hast jede Portion mit Uhrzeit, Füllart, Masse in g und Beobachtung festgehalten. Auch deinen Fehler (11 g ohne Nullstellen) hast du ehrlich notiert und korrigiert.\n- **B, Auswertung (4/4):** Du hast richtig gesehen, dass „mehr“ nicht „gleichmäßiger“ heißt. Dafür hast du den größten und den kleinsten Wert verglichen. Bei den Beispieldaten sind das 0 g gegen 2 g, bei deinen Daten 1 g gegen 3 g. Dein Schluss ist vorsichtig und passend: Die Daten stützen die Vermutung, beweisen sie aber nicht, weil du nur dreimal gemessen hast und die Waage nur ganze Gramm anzeigt.\n\nDie Musterlösung kommt zum gleichen Ergebnis. Die gestrichenen Portionen waren gleichmäßiger, und die Abstände zwischen größtem und kleinstem Wert tragen den Vergleich. Dein Protokoll war sogar ausführlicher als das Beispiel.\n\nDamit sind alle vier Ziele dieser Einheit „Sicher experimentieren“ gemeistert. Gerade ist kein weiteres Ziel aktiv und keine Auswahl veröffentlicht. Möchtest du jetzt eine Pause machen, oder soll ich schauen, was als Nächstes in deinem Curriculum ansteht?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "2790a53e-d1d7-57c9-81d3-f1fe1b2e5469",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "2790a53e-d1d7-57c9-81d3-f1fe1b2e5469",
+      "expectedStateVersion": 10,
+      "language": "de",
+      "earnedPoints": 20
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "2790a53e-d1d7-57c9-81d3-f1fe1b2e5469",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.7,
+    "learner": 21.5
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung! Eine Frage habe ich noch: Du schreibst, dass der Abstand zwischen größtem und kleinstem Wert den Vergleich trägt. Reicht das bei nur drei Portionen pro Füllart aus, oder wäre ein anderes Maß besser? Danach möchte ich gern weiterlernen und mit dem nächsten Thema anfangen, ich habe heute noch Zeit.",
+   "coach": [
+    "Zu deiner Frage: Drei Portionen pro Füllart reichen für einen ersten Eindruck, aber nicht für eine sichere Aussage.\n\n**Warum der Abstand (größter minus kleinster Wert) hier okay ist:**\n- Er lässt sich ohne Rechnen ablesen und passt gut zu kleinen Messreihen.\n- Du siehst sofort, wie weit die Werte auseinanderliegen.\n\n**Seine Schwächen:**\n- Er hängt nur an zwei Werten, dem größten und dem kleinsten. Ein einzelner Ausreißer verändert ihn stark.\n- Er wird mit mehr Messungen von selbst größer, weil die Chance auf einen extremen Wert steigt. Du solltest also immer gleich viele Portionen pro Füllart vergleichen. Das hast du getan.\n- Bei Werten in ganzen Gramm ist 1 g Unterschied so groß wie die Anzeigegenauigkeit. Das hast du selbst richtig bemerkt.\n\n**Bessere Maße und Vorgehen:**\n- **Mehr Wiederholungen:** Zehn Portionen pro Füllart wären deutlich aussagekräftiger.\n- **Mittelwert und mittlere Abweichung vom Mittelwert:** So fließen alle Werte ein, nicht nur zwei. In der Oberstufe kommt dafür die Standardabweichung dazu.\n- **Mittelwert mit nennen:** Wenn gehäuft viel schwerer ist, schwanken die Werte oft auch deshalb stärker. Ein Verhältnis aus Abstand und Mittelwert macht die Reihen fairer vergleichbar.\n\nFür Klasse 8 und für drei Messungen ist dein Vorgehen angemessen.\n\n**Zum Weiterlernen:** Im Moment ist kein Lernziel aktiv, und das System bietet mir keine direkt startbaren Ziele an. Du kannst aber einen Lernbereich als Fokus wählen:\n- **Klasse 8**\n- **Sekundarstufe I**\n- **Chemie** (gemeinsame Wurzel)\n\nWelchen möchtest du? Ich würde dir **Klasse 8** empfehlen. Dort liegt die Einheit, die du gerade abgeschlossen hast."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14.1,
+    "learner": 3
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Erklärung, das hilft mir. Ich möchte gern weiterlernen und wähle **Klasse 8**, so wie du es empfiehlst.",
+   "coach": [
+    "Dein aktives Lernziel: Gefahrstoffkennzeichnungen deuten\n\nDer Fokus steht jetzt auf Klasse 8. Das System hat als Start „Gefahrstoffkennzeichnungen deuten“ gewählt.\n\n**Der Einstieg:** Auf dem Etikett eines Rohrreinigers siehst du zwei Röhrchen. Daraus fallen Tropfen auf eine Hand und ein Stück Metall. Was könnte ein Spritzer anrichten?\n\n**Das Wichtigste:**\n- **Piktogramm:** Das ist ein schwarzes Bildzeichen in einer rot umrandeten Raute. Dieses hier steht für Ätzwirkung. Was genau droht, sagt dir erst der Text.\n- **Signalwort:** „Gefahr“ ist das stärkere, „Achtung“ das schwächere.\n- **H-Satz (Hazard):** Er nennt die Gefahr. H314 bedeutet „Verursacht schwere Verätzungen der Haut und schwere Augenschäden“.\n- **P-Satz (Precaution):** Er sagt dir, was zu tun ist. P102 bedeutet „Darf nicht in die Hände von Kindern gelangen“.\n- **Nur die Nummer lesbar?** Dann suchst du sie in der Stoffinformation zum selben Produkt. Die Nummern selbst stehen nicht auf jeder Packung.\n\n**Die neun Bilder, Beispiele:**\n- Flamme: entzündbare Stoffe.\n- Flamme über einem Kreis: Der Stoff kann Brände verstärken.\n- Explodierende Bombe: Explosionsgefahr.\n- Gasflasche: Gas unter Druck.\n- Totenkopf: schwere Vergiftung.\n- Ausrufezeichen: zum Beispiel Reizung (gereizte Augen können brennen und tränen).\n- Mensch mit Stern auf der Brust: ernste Gesundheitsschäden.\n- Baum und Fisch: Gefahr für Wasserlebewesen.\n\nOhne Zeichen ist nicht alles harmlos. Auch kochendes Wasser trägt keines und kann dich verbrühen.\n\n**Deine Aufgabe: Was fehlt auf dem Foto?**\nLies zusammen mit einem Erwachsenen die Etiketten von drei bis fünf geschlossenen Packungen, etwa Waschmittel, Spülmittel und Spülmaschinentabs. Fotos gehen auch. Lass die Packungen stehen. Nichts öffnen, nichts mischen.\n\n1. Lege eine Tabelle an. Notiere für jedes Produkt: Zeichen, Signalwort, einen H-Satz, einen P-Satz und was fehlt. Auch ohne Nummern kannst du die Sätze sinngemäß wiedergeben.\n2. Welche Gefahr beschreibt der Text auf einem deiner Etiketten genauer, als es das Zeichen allein tut? Fehlt auf allen Packungen ein H-Satz, nutze für diese Frage das Foto unten.\n3. Auf einem erfundenen Foto von Spülmittel siehst du ein Ausrufezeichen, „Achtung“, H319 und P102. Die Texte sind abgeschnitten. Schlage beide Sätze im Verzeichnis unten nach. Es nennt auch einen Hinweis für ein anderes Produkt. Warum reicht das Zeichen allein für die Warnung nicht?\n\n| Kürzel | Wortlaut | Zugehöriges Zeichen in diesen Beispielen |\n| --- | --- | --- |\n| H319 | Verursacht schwere Augenreizung. | Ausrufezeichen |\n| P102 | Darf nicht in die Hände von Kindern gelangen. | kein eigenes Zeichen |\n| H335 | Kann die Atemwege reizen. | Ausrufezeichen |\n\nSchick mir deine Tabelle und deine Antworten, wenn du so weit bist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-seki-chemistry:structure:chemistry-j8"
+      ],
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 12
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9e656697-fc05-5aa9-9aca-871af2e89eb7",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "fcc73fb5-7413-557f-aea3-b9692a66ee75"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "9e656697-fc05-5aa9-9aca-871af2e89eb7",
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "9e656697-fc05-5aa9-9aca-871af2e89eb7",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 18.1,
+    "learner": 2.1
+   }
+  }
+ ]
+}

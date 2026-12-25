@@ -1,0 +1,899 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "ca23f552-9837-58df-8bcf-2f9fa199f9df",
+ "label": "complexes-with-metal-ions",
+ "title": "Komplexe mit Metall-Ionen",
+ "taskId": "06f23ddf-4783-5d65-8f3f-4357760f0aa2",
+ "contentSha256": "sha256:c3b35a717f8150460b341c4ef9e276b09d8c4d92552d01188a58ada7d2b90131",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "connector: turn 3: the coach mistyped the name of render_skillpilot_goal_visualization; the host refused the call, and the coach repeated it correctly in the same turn",
+  "turn 3: working note in English before render_skillpilot_goal_visualization: \"I used the wrong tool name, so I'm retrying with the registered one.\""
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c3d42c2b51df6fdcda0b90b37f32abae95065f32",
+  "backendBuild": "c3d42c2b51df6fdcda0b90b37f32abae95065f32",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:86c99aef96af6365423d78b6e0bcff74415d8c3e4698c40e9f76e89d5e926f44"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:5f6a1fb31dfe3372380c89e36b5c4d2cb9db9866ed578841832bd2edb47f8bbb",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:3a0c1b8482aa64735efb06b63b6bea4d6d251d080cf8536dc69aabd0636e8257",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:4f7f19c4e20176a56366e79106499d554bf78100d8d3a42be67dcbe12a0a48ca"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-f19fd138",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "complexes-with-metal-ions"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 11,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-f19fd138/manual/walk-manual-transcript-11.json",
+   "finalSha256": "sha256:6d5abecbda85ccb56e3ddab6c28e081848110d8a7f0a5159a27e9a892eb1057d",
+   "sha256": "sha256:0c3accdfccef5e16940726b91cdd6fdd446ef7e8f1936a0a4de41fb425462941",
+   "bytes": 43784,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 33,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "363c5740-8a3c-50b8-8c3a-5548c80c36ea",
+   "chosenBy": "learner by a plain request to continue",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "363c5740-8a3c-50b8-8c3a-5548c80c36ea",
+     "completed": true,
+     "turn": 5,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 2,
+   "conversation": 1,
+   "stoppedAtGoalId": "363c5740-8a3c-50b8-8c3a-5548c80c36ea",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 3,
+   "newLearningSession": true,
+   "resumedAtGoalId": "363c5740-8a3c-50b8-8c3a-5548c80c36ea",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "06f23ddf-4783-5d65-8f3f-4357760f0aa2",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:8b5b200acffabcde82f9d5d9d0d72201be55eb10dcd599893580fa4eefca500d",
+    "rubricRevision": "sha256:dbb03150856ed7b911f29555246d4c0273cd932fa233d1ec7825a2e08cd874eb",
+    "fingerprint": "sha256:5aa92f23973c398336311dd7f844d7ed47fb4c6faf91fa040eeea5867bc079e7",
+    "passedAt": "2026-12-24T19:11:50.972633Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 6,
+   "taskCoverage": 0.975,
+   "handedInTurn": 7,
+   "evaluatedInTurn": 7,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 7,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 7,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:8b5b200acffabcde82f9d5d9d0d72201be55eb10dcd599893580fa4eefca500d",
+    "rubricRevision": "sha256:dbb03150856ed7b911f29555246d4c0273cd932fa233d1ec7825a2e08cd874eb",
+    "fingerprint": "sha256:5aa92f23973c398336311dd7f844d7ed47fb4c6faf91fa040eeea5867bc079e7",
+    "passedAt": "2026-12-24T19:11:50.972633Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "54bc6ca0-b770-5f10-ac54-bcc1d04298f5",
+   "toTitle": "Emission und Absorption zur Farbigkeit unterscheiden",
+   "to": {
+    "outside": true
+   },
+   "turn": 10,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "363c5740-8a3c-50b8-8c3a-5548c80c36ea",
+   "preparedStart": true,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 6,
+   "goalId": "06f23ddf-4783-5d65-8f3f-4357760f0aa2",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 10,
+   "goalId": "54bc6ca0-b770-5f10-ac54-bcc1d04298f5",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 14,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [
+  {
+   "turn": 3,
+   "kind": "workingNote",
+   "language": "en",
+   "beforeTool": "render_skillpilot_goal_visualization",
+   "text": "I used the wrong tool name, so I'm retrying with the registered one."
+  }
+ ],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T19:09:37.367Z",
+   "endedAt": "2026-12-24T19:10:07.108Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-24T19:10:08.329Z",
+   "endedAt": "2026-12-24T19:12:46.028Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "363c5740-8a3c-50b8-8c3a-5548c80c36ea": "Koordinative Bindung in der Fehling-Probe deuten",
+  "06f23ddf-4783-5d65-8f3f-4357760f0aa2": "Eine Zuckerprobe von 1841",
+  "54bc6ca0-b770-5f10-ac54-bcc1d04298f5": "Emission und Absorption zur Farbigkeit unterscheiden",
+  "801790f9-be3a-51fe-9b0f-3452c1bba887": "1. Hauptsatz anwenden"
+ },
+ "cost": {
+  "coachUsd": 0.7707,
+  "learnerUsd": 0.2496,
+  "totalUsd": 1.0203
+ },
+ "startedAt": "2026-12-24T19:09:37.367Z",
+ "finishedAt": "2026-12-24T19:12:46.028Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Render required next.",
+    "Dein aktives Lernziel: Koordinative Bindung in der Fehling-Probe deuten\n\nHeute geht es um ein Rätsel aus dem Fachraum. Du gibst Kupfersulfat-Lösung in verdünnte Natronlauge. Es fallen hellblaue Flocken von Cu(OH)₂ aus. Ist genug Tartrat in der Lauge, bleibt die Lösung klar und tiefblau.\n\n**Warum fällt hier kein Kupferhydroxid aus?**\n\nDu kennst bisher Bindungen, bei denen zwei Orbitale mit je einem Elektron überlappen. Es geht auch anders:\n\n- Ein Sauerstoffatom im Tartrat hat ein **freies Elektronenpaar**.\n- Das Cu²⁺-Ion hat **unbesetzte Orbitale**.\n- Überlappen beide, teilen sich die Partner das Paar. Das Paar stammt dabei komplett von einem Partner. Man nennt das eine **koordinative Bindung**.\n- Das Zentralion mit seinen gebundenen Liganden bildet einen **Komplex**. Beispiel: [Fe(H₂O)₆]³⁺. Sechs Wassermoleküle binden mit je einem freien Paar ihres Sauerstoffatoms an Fe³⁺.\n- Zwei Sauerstoffatome desselben Tartrats können an dasselbe Cu²⁺ binden. So entsteht ein Ring. Der Komplex ist wasserlöslich und tiefblau. Es bleiben zu wenige freie Cu²⁺-Ionen, um mit OH⁻ Flocken zu bilden.\n\nEin häufiger Denkfehler: „Das Kupfer bekommt Elektronen, also wird es reduziert.“ Für die Oxidationszahl zählt das gemeinsame Paar aber zum stärker ziehenden Sauerstoff. Kupfer bleibt +II.\n\n**Erste Frage an dich:** Warum kann CH₄ nicht als Ligand binden, H₂O aber schon? Und was meinst du: Warum bleibt die Lösung mit Tartrat klar? Schreib gern deine eigene Idee. Danach gebe ich dir eine Anwendungsaufgabe zur Tollens-Probe."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "363c5740-8a3c-50b8-8c3a-5548c80c36ea"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "363c5740-8a3c-50b8-8c3a-5548c80c36ea",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 10
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "363c5740-8a3c-50b8-8c3a-5548c80c36ea",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "363c5740-8a3c-50b8-8c3a-5548c80c36ea",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "363c5740-8a3c-50b8-8c3a-5548c80c36ea",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.4
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "CH₄ hat kein freies Elektronenpaar, das es teilen könnte: Alle Valenzelektronen des Kohlenstoffs stecken schon in den vier C-H-Bindungen. H₂O hat am Sauerstoff zwei freie Paare, also kann es eins davon an das Cu²⁺ abgeben.\n\nMeine Idee zur Lösung: Die Tartrat-Ionen binden mit ihren Sauerstoffatomen an das Cu²⁺ und bilden einen löslichen, tiefblauen Komplex. Dadurch sind kaum noch freie Cu²⁺-Ionen da, die mit OH⁻ zu Cu(OH)₂ ausfallen können, und die Lösung bleibt klar.",
+   "coach": [
+    "Beides stimmt.\n\n- **CH₄ gegen H₂O:** Du hast richtig begründet, dass CH₄ kein freies Paar hat. Alle Valenzelektronen stecken in den C–H-Bindungen. Das Wasser-Sauerstoffatom hat zwei freie Paare und kann eines davon abgeben.\n- **Fehling-Lösung:** Dein Gedanke passt. Tartrat bindet mit Sauerstoffatomen an Cu²⁺, der Komplex ist löslich und tiefblau. Es bleiben zu wenige freie Cu²⁺-Ionen für Cu(OH)₂.\n\nEin Detail fehlt noch: Zwei Sauerstoffatome desselben Tartrats binden an dasselbe Cu²⁺. Dabei entsteht ein Ring. Die Sauerstoffatome der OH-Gruppen können in der Lauge auch H⁺ abgeben.\n\n**Aufgabe: Wer hält das Silber fest?**\n\nFür die Tollens-Probe braucht man eine klare, alkalische Lösung mit Silber-Ionen. Die Lehrkraft setzt sie im Fachraum an. Du arbeitest mit Beispielbeobachtungen.\n\nZuerst tropft sie etwas Natronlauge in farblose Silbernitrat-Lösung. Sofort fällt ein brauner Stoff aus, Silberoxid Ag₂O. Dann tropft sie Ammoniakwasser dazu, also Wasser mit gelösten NH₃-Molekülen. Nach den ersten Tropfen ist etwas weniger brauner Stoff da. Nach vielen Tropfen ist alles klar und farblos. Im vorherrschenden Komplex ist ein Ag⁺-Ion mit zwei Ammoniakmolekülen verbunden.\n\n1. Stell die Valenzstrichformel von NH₃ auf. Du darfst sie auch in Worten beschreiben: Welche Atome sind verbunden, wo sitzen freie Paare? Erkläre damit, wie die Bindung zum Silber-Ion entsteht. Schreib die Formel des Komplexes mit seiner Ladung. Warum reichen die ersten Tropfen nicht?\n\n2. Vergleiche bei der Fehling- und der Tollens-Probe die Atome, die das Bindungspaar liefern. Gib für die Tollens-Probe die Oxidationszahl des Silbers im braunen Stoff, in der klaren Lösung und im Silberspiegel an. In welchem Schritt nimmt Silber Elektronen auf?\n\n3. Die Lehrkraft entsorgt die Reste sofort als silberhaltigen Laborabfall. Überlege nur auf dem Papier, was bei einem Überschuss an Säure geschieht. Ammoniakmoleküle lösen sich immer wieder vom Silber-Ion und können erneut binden. In saurer Lösung nehmen sie fast alle ein H⁺-Ion auf. So entsteht das Ammonium-Ion NH₄⁺. Stell seine Valenzstrichformel auf, gern in Worten. Warum zerfällt der Silberkomplex dabei? Woher kommen die zwei Elektronen der vierten N–H-Bindung?\n\nNimm dir Zeit. Wenn du bei einem Teil unsicher bist, schreib einfach, wie weit du kommst."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "363c5740-8a3c-50b8-8c3a-5548c80c36ea",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.6,
+    "learner": 3.2
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, bis zum nächsten Mal. Du hast heute schon den Kern verstanden: Ein freies Elektronenpaar und ein leeres Orbital ergeben eine koordinative Bindung, und der Tartrat-Komplex hält das Cu²⁺ in Lösung. Die Tollens-Aufgabe wartet dann auf dich. Schöne Feiertage!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "363c5740-8a3c-50b8-8c3a-5548c80c36ea",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.6
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "I used the wrong tool name, so I'm retrying with the registered one.",
+    "Dein aktives Lernziel: Koordinative Bindung in der Fehling-Probe deuten\n\n**Einstieg:** Gibst du Kupfersulfat-Lösung in verdünnte Natronlauge, fallen hellblaue Flocken von Cu(OH)₂ aus. Ist genug Tartrat in der Lauge, bleibt die Lösung klar und wird tiefblau. Warum fällt dann kein Kupferhydroxid aus?\n\nDu kennst schon eine Art der Bindung: Zwei Orbitale mit je einem Elektron überlappen. Es gibt noch eine zweite Art:\n\n- Ein Tartrat-Sauerstoffatom hat ein **freies Elektronenpaar**.\n- Das Cu²⁺-Ion hat **unbesetzte Orbitale**.\n- Überlappen beide, teilen sie sich das Paar. Ein Partner bringt dabei beide Elektronen mit. Das nennt man eine **koordinative Bindung**.\n- Das Zentralion mit seinen Liganden heißt **Komplex**.\n\nEin Beispiel ist [Fe(H₂O)₆]³⁺. Sechs Wassermoleküle binden mit je einem freien Paar ihres Sauerstoffatoms an Fe³⁺. Methan kann so nicht binden, weil ihm ein freies Elektronenpaar fehlt.\n\n**Erste Frage an dich:** Was glaubst du, warum bleibt in der Fehling-Lösung die Fällung aus? Schreib einfach deine Idee auf. Wenn du unsicher bist, erkläre ich dir die fehlenden Schritte gern."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "363c5740-8a3c-50b8-8c3a-5548c80c36ea",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "foreign",
+     "name": "[opaque:255054f0fedbd878]",
+     "input": {
+      "goalId": "363c5740-8a3c-50b8-8c3a-5548c80c36ea",
+      "expectedStateVersion": "10"
+     },
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "363c5740-8a3c-50b8-8c3a-5548c80c36ea",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "363c5740-8a3c-50b8-8c3a-5548c80c36ea",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.4
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, dass die Tartrat-Ionen mit ihren freien Elektronenpaaren an den Sauerstoffatomen an das Cu²⁺ binden. Dadurch ist das Cu²⁺ in einem Komplex gebunden und steht nicht mehr als freies Ion zur Verfügung, um mit den OH⁻-Ionen Cu(OH)₂ zu bilden. Deshalb bleibt die Lösung klar und wird tiefblau.",
+   "coach": [
+    "Genau, das ist die richtige Grundidee. Du hast die koordinative Bindung über das freie Paar am Sauerstoff erklärt. Du hast auch gesehen, dass zu wenig freies Cu²⁺ für die Fällung bleibt.\n\nZwei Dinge ergänzen den Zusammenhang:\n- Zwei Sauerstoffatome desselben Tartrat-Ions können an dasselbe Cu²⁺ binden. Dabei entsteht ein Ring, und das macht den Komplex stabil.\n- In der Lauge können die O–H-Gruppen des Tartrats H⁺ abgeben. Das erleichtert die Bindung.\n\nJetzt kommt eine Aufgabe, die du allein bearbeitest. Ich arbeite mit Beispielbeobachtungen.\n\n**Wer hält das Silber fest?**\nFür die Tollens-Probe braucht man eine klare, alkalische Lösung mit Silber-Ionen. Eine Lehrkraft setzt sie im Fachraum an. Zuerst tropft sie Natronlauge in farblose Silbernitrat-Lösung. Sofort fällt brauner Stoff aus, Silberoxid Ag₂O. Dann tropft sie Ammoniakwasser (gelöstes NH₃) dazu. Nach den ersten Tropfen ist etwas weniger brauner Stoff da. Nach vielen Tropfen ist alles klar und farblos. Im vorherrschenden Komplex ist ein Ag⁺-Ion mit zwei Ammoniakmolekülen verbunden.\n\n1. Stelle die Valenzstrichformel von NH₃ auf. Du darfst sie auch in Worten beschreiben: Welche Atome sind verbunden, wo sitzen freie Paare? Erkläre damit, wie die Bindung zum Silber-Ion entsteht. Schreibe die Formel des Komplexes mit Ladung. Warum reichen die ersten Tropfen nicht?\n\n2. Vergleiche bei der Fehling- und der Tollens-Probe die Atome, die das Bindungspaar liefern. Gib für die Tollens-Probe die Oxidationszahl des Silbers an: im braunen Stoff, in der klaren Lösung und im Silberspiegel. In welchem Schritt nimmt Silber Elektronen auf?\n\n3. Überlege nur auf dem Papier, was bei einem Überschuss an Säure geschieht. Die Ammoniakmoleküle lösen sich immer wieder vom Silber-Ion und können erneut binden. In saurer Lösung nehmen sie fast alle ein H⁺ auf, und es entsteht das Ammonium-Ion NH₄⁺. Stelle seine Valenzstrichformel auf, gern in Worten. Warum zerfällt der Silberkomplex dabei? Woher kommen die zwei Elektronen der vierten N–H-Bindung?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "363c5740-8a3c-50b8-8c3a-5548c80c36ea",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.9,
+    "learner": 4.3
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. NH₃ und der Komplex**\nNH₃: Das N-Atom ist in der Mitte und mit drei H-Atomen durch drei Bindungsstriche verbunden. Am N sitzt ein freies Elektronenpaar (H–N(:)–H mit H am dritten Arm, pyramidal).\nDas freie Paar des Stickstoffs überlappt mit einem unbesetzten Orbital des Ag⁺. Das Paar wird geteilt, und der Stickstoff liefert beide Elektronen. Das ist eine koordinative Bindung. Zwei NH₃ binden so an ein Ag⁺.\nKomplex: [Ag(NH₃)₂]⁺. Die Ladung bleibt +1, weil NH₃ neutral ist.\nDie ersten Tropfen reichen nicht, weil zu wenig NH₃ da ist. Dann ist nur ein Teil des Ag⁺ im Komplex gebunden, und der Rest bleibt im Ag₂O. Erst bei viel NH₃ ist praktisch alles Silber als Komplex gelöst, und die Lösung wird klar.\n\n**2. Vergleich Fehling und Tollens**\nBei Fehling liefern Sauerstoffatome des Tartrats (freie Paare an O) das Bindungspaar, bei Tollens liefert das Stickstoffatom des NH₃ das Paar. Beide Male ist das Metallion der Empfänger, bei Fehling Cu²⁺, bei Tollens Ag⁺.\nOxidationszahl von Silber:\n- Im braunen Ag₂O: +I\n- Im klaren Komplex [Ag(NH₃)₂]⁺: +I\n- Im Silberspiegel (elementares Ag): 0\n\nSilber nimmt im Schritt Komplex → Silberspiegel Elektronen auf: Ag⁺ + e⁻ → Ag. Das ist eine Reduktion. Das Aldehyd gibt die Elektronen ab. Die Oxidationszahl ändert sich von +I auf 0. Beim Lösen des Ag₂O im Ammoniak ändert sie sich nicht.\n\n**3. Säureüberschuss**\nNH₄⁺: Das N-Atom sitzt in der Mitte und hat vier Bindungsstriche zu vier H-Atomen (tetraedrisch). Es gibt kein freies Elektronenpaar mehr am N. Die Ladung +1 steht am N.\nDie vierte N–H-Bindung entsteht so: Das freie Paar des N im NH₃ bindet an ein H⁺. H⁺ hat kein Elektron, aber ein leeres 1s-Orbital. Beide Elektronen der vierten Bindung kommen also vom Stickstoff. Das ist ebenfalls eine koordinative Bindung.\nWarum zerfällt der Silberkomplex? Das freie Paar am N ist jetzt in der N–H-Bindung gebunden. NH₄⁺ kann nicht mehr an Ag⁺ binden. Da sich die NH₃-Moleküle immer wieder lösen, werden sie von H⁺ abgefangen und fehlen dem Silber. Der Komplex zerfällt, und Ag⁺ bleibt frei. Wenn Halogenid-Ionen oder OH⁻ da sind, kann es ausfallen. In reiner Säure mit Nitrat bleibt es gelöst als Ag⁺.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Das Lernziel „Koordinative Bindung in der Fehling-Probe deuten“ ist gemeistert und gespeichert. Deine Abgabe hat alle Punkte abgedeckt:\n\n- **Ammoniak und Silber:** Du hast die Valenzstrichformel von NH₃ richtig aufgestellt. Du hast erklärt, dass das freie Paar am N mit einem leeren Orbital des Ag⁺ überlappt. Die Komplexformel [Ag(NH₃)₂]⁺ mit Ladung stimmt, und du hast begründet, warum erst viel NH₃ das Ag₂O löst.\n- **Fehling und Tollens im Vergleich:** Bei Fehling liefert O das Paar, bei Tollens liefert N das Paar. Die Oxidationszahlen +I, +I und 0 stimmen. Die Elektronenaufnahme gehört zum Schritt Komplex → Silberspiegel, und beim Lösen des Ag₂O ändert sich die Oxidationszahl nicht. Das ist genau die Unterscheidung zwischen Komplexbildung und Redoxreaktion.\n- **Ammonium-Ion:** Du hast gezeigt, dass das frühere freie Paar jetzt die vierte N–H-Bindung bildet. Deshalb fehlt es für die Bindung an Silber, und der Komplex zerfällt.\n\nAls Nächstes steht die Prüfung **„Eine Zuckerprobe von 1841“** an. Sie ist der Abschluss dieses Themenblocks. Möchtest du damit weitermachen, oder hast du vorher noch Fragen zu diesem Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "363c5740-8a3c-50b8-8c3a-5548c80c36ea",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "363c5740-8a3c-50b8-8c3a-5548c80c36ea",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "06f23ddf-4783-5d65-8f3f-4357760f0aa2"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.5,
+    "learner": 9.6
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Eine Zuckerprobe von 1841\n\nDas ist eine Prüfung. Du bearbeitest sie allein und gibst sie einmal vollständig ab. Vorher gibt es kein Feedback und keine Hinweise. Maximal erreichbar sind **12 Punkte**. Hast du nur Teile geschickt, frage ich nach, ob noch mehr kommt.\n\n---\n\n**Aufgabe**\n\n1841 beschrieb der Chemiker Trommer eine Probe auf Traubenzucker mit Kupfersulfat-Lösung und Natronlauge. Bei der später entwickelten Fehling-Probe enthält die Lauge zusätzlich Tartrat. Die folgenden Beobachtungen stammen aus einem Modellversuch zu Trommers Probe. Solche Versuche gehören in den Fachraum, denn Lauge ätzt und Kupferabfall muss gesammelt werden.\n\nVier Gläser enthalten gleich viel Natronlauge und die in der Tabelle genannte Zugabe. In jedes Glas kommt gleich viel Kupfersulfat-Lösung. Die Lehrkraft beobachtet die Gläser sofort und nach kurzem Erhitzen.\n\n| Glas | Zugabe | kalt | nach dem Erhitzen |\n| --- | --- | --- | --- |\n| 1 | nichts | hellblaue Flocken | schwarzer Stoff |\n| 2 | viel Traubenzucker | klar, tiefblau | rotbrauner Stoff |\n| 3 | sehr wenig Traubenzucker | hellblaue Flocken | schwarzer Stoff, kein Rotbraun erkennbar |\n| 4 | viel Sorbit | klar, tiefblau | klar, tiefblau |\n\nDie hellblauen Flocken sind Kupferhydroxid, Cu(OH)₂. Beim Erwärmen zerfallen sie zu Wasser und schwarzem Kupferoxid, CuO. Der rotbraune Stoff ist Cu₂O.\n\nSorbit ist ein Süßungsmittel. Oben steht die offenkettige Form von Traubenzucker, darunter Sorbit.\n\nCHO–CH(OH)–CH(OH)–CH(OH)–CH(OH)–CH₂–OH\n\nHO–CH₂–CH(OH)–CH(OH)–CH(OH)–CH(OH)–CH₂–OH\n\n**A · Vier Gläser, eine Flasche**\n\n1. Wie kann Sorbit in Glas 4 an ein Kupfer-Ion binden? Betrachte zunächst das abgebildete Molekül. Welche Atome können das Bindungspaar liefern, welche nicht und warum? Was stellt das Kupfer-Ion bereit? Erkläre, warum bei der Bindung die Edelgasregel am bindenden Atom des Sorbits erfüllt bleibt.\n\n2. Vergleiche Glas 2 mit Glas 1 und Glas 4. Welche beiden Aufgaben hat Traubenzucker in Glas 2? Erkläre mit den Oxidationszahlen des Kupfers, wann es Elektronen aufnimmt. Eine Fehling-Probe mit derselben kleinen Zuckermenge wie in Glas 3 zeigt einen erkennbaren rotbraunen Niederschlag. Erkläre den Unterschied zu Glas 3 damit, welche Aufgabe das Tartrat übernimmt und wie es an Kupfer bindet.\n\n3. In einer Flasche ohne Etikett ist ein Butandiol. Das Molekül hat eine unverzweigte Kette aus vier Kohlenstoffatomen mit je einer OH-Gruppe an zwei verschiedenen Kohlenstoffatomen. Im Modell binden beide Sauerstoffatome an dasselbe Kupfer-Ion. So schließt sich ein Ring aus insgesamt fünf Atomen. Zähle dafür vom Kupfer über das erste Sauerstoffatom entlang der Kette bis zum zweiten Sauerstoffatom. Das Kupfer zählt nur einmal. Welche Halbstrukturformeln passen? Begründe mit der Ringgröße und zeige auch, welche Anordnungen ausscheiden. Unterschiede in der räumlichen Anordnung spielen hier keine Rolle.\n\n**B · Zwei weitere Gläser**\n\nIn einem erfundenen Gespräch sagt Jana: „Für die Flocken braucht man Kupfer-Ionen und Hydroxid-Ionen. In Glas 4 gibt es keine Flocken, also fehlt eine der beiden Sorten. Sorbit hat die Hydroxid-Ionen weggefangen. Die Kupfer-Ionen schwimmen so frei herum wie vorher.“\n\nDie Lehrkraft füllt daraufhin einen Teil des kalten Inhalts von Glas 4 in zwei neue Gläser. In das eine gibt sie noch mehr Natronlauge: Es bleibt klar und tiefblau. In das andere gibt sie viel Kupfersulfat-Lösung: Nun fallen hellblaue Flocken aus.\n\nWas stimmt an Janas Gedanken? Prüfe mit beiden Beobachtungen ihre Erklärung für das Ausbleiben der Flocken. Unterscheide dabei zwischen zu wenigen und gar keinen freien Ionen.\n\n---\n\nDu kannst schriftlich oder mündlich antworten. Gib alles in einer Abgabe ab, wenn du fertig bist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "06f23ddf-4783-5d65-8f3f-4357760f0aa2",
+      "expectedStateVersion": 11
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 12
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "06f23ddf-4783-5d65-8f3f-4357760f0aa2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "06f23ddf-4783-5d65-8f3f-4357760f0aa2",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.8,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Vier Gläser, eine Flasche**\n\n**1. Bindung von Sorbit an Kupfer**\n- Das Bindungspaar können nur die Sauerstoffatome der OH-Gruppen liefern. Jedes hat zwei freie Elektronenpaare.\n- Die C-Atome haben vier Bindungen und kein freies Paar. Die H-Atome haben kein freies Paar, nur ihr Bindungselektron.\n- Das Cu²⁺-Ion stellt unbesetzte Orbitale bereit. Das freie Paar des O überlappt damit, und beide Elektronen kommen vom O. Das ist eine koordinative Bindung.\n- Das O in –OH hat zwei Bindungspartner (C, H) und zwei freie Paare, das sind 2·2 + 2·2 = 8 Elektronen. Bei der koordinativen Bindung gehört das Paar weiter zum O und wird nur mit dem Cu geteilt. Das O hat dann drei Bindungen und ein freies Paar, wieder 8 Elektronen. Das Oktett bleibt erhalten. In der Lauge kann die OH-Gruppe zuvor ein H⁺ abgeben, das erleichtert die Bindung.\n\n**2. Glas 2 im Vergleich**\n- Glas 1 hat keinen Zucker und Flocken. Glas 4 hat Sorbit und bleibt klar, wird aber nicht rotbraun. Glas 2 bleibt klar und wird rotbraun. Der Traubenzucker hat daher zwei Aufgaben:\n  1. **Komplexbildner:** Seine OH-Gruppen binden an Cu²⁺, das bleibt gelöst und fällt nicht als Cu(OH)₂ aus (wie bei Sorbit).\n  2. **Reduktionsmittel:** Die Aldehydgruppe –CHO gibt Elektronen ab und wird oxidiert. Sorbit hat keine CHO-Gruppe und reduziert deshalb nicht.\n- Oxidationszahlen: In Cu²⁺ ist Cu +II, in Cu₂O ist Cu +I (O ist –II, also 2·(+I) + (–II) = 0). Cu nimmt je ein Elektron auf: Cu²⁺ + e⁻ → Cu⁺. Das geschieht beim Erhitzen, wenn gelöstes Cu²⁺ auf die Aldehydgruppe trifft.\n- Glas 3: Der wenige Zucker kann nicht genug Cu²⁺ komplexieren, und es fallen Flocken aus. Beim Erhitzen werden sie zu CuO (Cu +II). Dieses wird kaum reduziert, und das wenige Rotbraun geht im Schwarz unter.\n- Fehling-Probe: Das Tartrat übernimmt die Komplexbildung. Zwei seiner Sauerstoffatome binden an dasselbe Cu²⁺ (Chelatring, deprotoniert über O⁻/OH). Das Cu²⁺ bleibt dadurch klar gelöst, es entsteht kein CuO, und der Zucker muss nur noch reduzieren. Deshalb reicht die kleine Zuckermenge für sichtbares Cu₂O.\n\n**3. Butandiol**\n- Ring: Cu – O – C – C – O. Das sind fünf Atome, also müssen die beiden OH-tragenden C-Atome direkt benachbart sein.\n- Es passen:\n  - 1,2-Butandiol: HO–CH₂–CH(OH)–CH₂–CH₃ (die Ringatome sind Cu, O, C1, C2, O, also 5)\n  - 2,3-Butandiol: CH₃–CH(OH)–CH(OH)–CH₃ (Cu, O, C2, C3, O, also 5)\n- Es scheiden aus:\n  - 1,3-Butandiol: HO–CH₂–CH₂–CH(OH)–CH₃. Dazwischen liegt ein weiteres C, das ergibt einen Sechsring.\n  - 1,4-Butandiol: HO–CH₂–CH₂–CH₂–CH₂–OH. Das ergibt einen Siebenring.\n- Die Anordnung 2,4 ist identisch mit 1,3, und 3,4 ist identisch mit 1,2.\n\n**B · Zwei weitere Gläser**\n\n**Was stimmt bei Jana?**\n- Richtig ist, dass Flocken nur ausfallen, wenn genug Cu²⁺ und genug OH⁻ vorliegen. Bleiben sie aus, ist mindestens eine der beiden Sorten zu knapp.\n\n**Was stimmt nicht?**\n- Mehr Natronlauge: Die Lösung bleibt klar. Hätte Sorbit das OH⁻ weggefangen, müsste das neue OH⁻ Flocken auslösen. Das tut es nicht. OH⁻ ist also nicht das, was fehlt. Sorbit hat auch keine unbesetzten Orbitale, um OH⁻ zu binden.\n- Mehr Kupfersulfat: Es fallen Flocken aus. Das OH⁻ war also da. Das neue Cu²⁺ übersteigt, was das Sorbit komplexieren kann, und der Überschuss fällt mit OH⁻ aus.\n- Es fehlt also das freie Cu²⁺, nicht das OH⁻. Janas Aussage, das Cu²⁺ schwimme so frei herum wie vorher, ist falsch, denn es ist im Komplex gebunden.\n\n**Zu wenig oder gar keine?**\n- Der Komplex zerfällt im Gleichgewicht ein wenig. Es gibt daher noch freie Cu²⁺-Ionen, aber ihre Konzentration ist zu klein, um Cu(OH)₂ auszufällen. Es sind zu wenige freie Ionen, nicht gar keine.\n- Das passt dazu, dass nach Zugabe von viel Cu²⁺ die Fällung doch eintritt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung **„Eine Zuckerprobe von 1841“** mit **12 von 12 Punkten** bestanden. Sie ist als gemeistert gespeichert.\n\n**Bewertung nach Kriterium**\n\n- **A1 – Sorbit bindet an Kupfer (3/3):** Du hast richtig erklärt, dass nur die O-Atome Paare liefern können. C und H haben kein freies Paar. Das Paar überlappt mit unbesetzten Orbitalen am Cu²⁺. Dein Oktett-Argument stimmt: Das Paar zählt vor und nach der Bindung zu den acht Außenelektronen.\n- **A2 – Rollen des Traubenzuckers (3/3):** Du hast die zwei Rollen sauber getrennt. Er ist Ligand, das hast du am Vergleich der Gläser 1, 2 und 4 gezeigt. Außerdem ist er über die Aldehydgruppe Reduktionsmittel. Cu geht von +II auf +I. Die Beobachtung in Glas 3 hast du mit dem schwarzen CuO erklärt. Beim Tartrat hast du erkannt, dass es nur die Ligandenrolle übernimmt.\n- **A3 – Butandiol (3/3):** Du hast aus dem Fünfring die beiden benachbarten Möglichkeiten hergeleitet: 1,2- und 2,3-Butandiol. 1,3 (Sechsring) und 1,4 (Siebenring) hast du richtig ausgeschlossen.\n- **B – Janas Erklärung (3/3):** Du hast beide Beobachtungen genutzt. Mehr Lauge ändert nichts. Mehr Kupfersulfat führt zur Fällung. Also ist OH⁻ vorhanden, und es fehlt freies Cu²⁺. Dein Gleichgewichtsargument zu „zu wenige“ statt „gar keine“ freien Ionen ist genau der Punkt der Musterlösung.\n\nDu hast dieses Thema vom Elektronenpaar bis zur Bewertung einer fremden Deutung gut verbunden.\n\nIm aktuellen Kontext gibt es gerade kein weiteres Lernziel, das ich dir direkt anbieten kann. Mehr Lernziele und deine Kurse richtest du auf skillpilot.com im Cockpit ein. Möchtest du an dieser Stelle aufhören, oder hast du noch Fragen zur Prüfung oder zur Musterlösung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "06f23ddf-4783-5d65-8f3f-4357760f0aa2"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "06f23ddf-4783-5d65-8f3f-4357760f0aa2",
+      "expectedStateVersion": 12,
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "06f23ddf-4783-5d65-8f3f-4357760f0aa2",
+      "savedMastery": 1,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 19.6,
+    "learner": 29.7
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung, das hat mir geholfen. Eine Frage habe ich noch: Bei A2 habe ich geschrieben, dass das Tartrat nur die Ligandenrolle übernimmt. Gilt das auch dann, wenn die Lösung heiß wird, oder kann das Tartrat selbst dabei auch oxidiert werden? Danach möchte ich heute gern noch weiterlernen, ich habe noch Zeit.",
+   "coach": [
+    "Zur Frage: Im Rahmen der Aufgabe und der Musterlösung ist das Tartrat Ligand und wird nicht oxidiert. Ganz ausschließen kann man es chemisch aber nicht.\n\n- **Warum Tartrat meist unverändert bleibt:** Es hat zwar Hydroxygruppen an C-Atomen, die man grundsätzlich oxidieren kann. Eine Aldehydgruppe ist aber viel leichter oxidierbar als diese sekundären Alkohole. Unter den milden Bedingungen der Fehling-Probe, also kurz erwärmt, übernimmt deshalb der Aldehyd die Elektronenabgabe. Tartrat bindet nur an Cu²⁺ und hält es gelöst.\n- **Einschränkung:** Bei sehr langem oder starkem Erhitzen in Lauge kann auch Tartrat langsam zersetzt oder oxidiert werden. Das gehört nicht zum Schulmodell der Fehling-Probe, und ich kann dir keine Details dazu belegen. Für die Aufgabe gilt: Ohne Aldehyd gibt es kein Cu₂O. Das zeigt Glas 4 mit Sorbit.\n\nDann machen wir weiter. Ich schaue nach, welche Lernmöglichkeiten gerade veröffentlicht sind.",
+    "Du kannst jetzt zwischen diesen Lernbereichen wählen:\n\n- **Halbjahr Q2**\n- **Sekundarstufe II**\n- **Chemie** (die gesamte Chemie am Gymnasium)\n\nDas sind alles weite Bereiche. Mit dem Fokus auf **Halbjahr Q2** bleibst du bei deinem aktuellen Stoff. Möchtest du das, oder soll ich einen anderen Bereich einstellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13
+     }
+    }
+   ],
+   "order": [
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 10.3,
+    "learner": 2.7
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ja, gern den Fokus auf **Halbjahr Q2**, damit ich bei meinem aktuellen Stoff bleibe.",
+   "coach": [
+    "Der Fokus steht jetzt auf **Halbjahr Q2**. Du kannst mit diesen Lernzielen starten:\n\n1. 1. Hauptsatz anwenden\n2. Energieumsatz mit Bindungsänderungen erklären\n3. Geschwindigkeiten bestimmen\n4. Energieprofile chemischer Reaktionen deuten\n5. Gleichgewichtsdynamik nachweisen\n6. Die Aussagekraft chemischer Daten beurteilen\n7. Chemische Erkenntniswege und ihre Reichweite erklären\n8. Chemische Pro- und Kontra-Argumente abwägen\n9. Chemische Modelle nutzen und kritisch vergleichen\n10. Chemische Sachverhalte fachlich diskutieren\n11. Löslichkeit und Sättigung aus Daten erklären\n12. Lösungsvorgänge mit dem Teilchenmodell beschreiben\n13. Salzbildung energetisch mit Gitterenergie erklären\n14. Emission und Absorption zur Farbigkeit unterscheiden\n\nIch habe keine Reihenfolge für dich festgelegt. Weil du gerade bei Komplexen und der Fehling-Probe warst, würde thematisch **Emission und Absorption zur Farbigkeit unterscheiden** gut passen. Die tiefblaue Farbe des Kupferkomplexes hat genau damit zu tun. Welches Ziel möchtest du als Nächstes lernen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-sekii-chemistry-lk:structure:chemistry-q2"
+      ],
+      "expectedStateVersion": 13
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 14
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "801790f9-be3a-51fe-9b0f-3452c1bba887"
+       ],
+       "offered": 14
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11.4,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich möchte als Nächstes **Emission und Absorption zur Farbigkeit unterscheiden** lernen, so wie du es empfohlen hast. Die tiefblaue Farbe des Kupferkomplexes passt gut dazu, und ich bin gespannt, wie man sie mit Absorption erklärt.",
+   "coach": [
+    "Dein aktives Lernziel: Emission und Absorption zur Farbigkeit unterscheiden\n\nEine Vorbemerkung zum Kupferkomplex: Dass die tiefblaue Farbe des Kupferkomplexes mit Absorption zusammenhängt, stimmt. Wie genau Kupfer-Komplexe Licht absorbieren, gehört aber zu späteren Zielen. Heute legen wir die Grundlage dafür.\n\n**Ein Gedankenexperiment:** Im dunklen Keller siehst du nur das grüne Lämpchen der Gefriertruhe. Die Karotten in der Kiste gegenüber sind unsichtbar. Du drückst den Schalter, und sie sind kräftig orange. Warum braucht die Karotte eine Lampe und das Lämpchen nicht?\n\n**Licht:** Sichtbares Licht hat Wellenlängen von etwa 400 bis 700 nm. Von kurz nach lang folgen Violett, Blau, Grün, Gelb, Orange und Rot. Viele Farben zusammen können weiß aussehen.\n\n**Zwei Vorgänge, die man leicht verwechselt:**\n- **Emission:** Ein Körper sendet selbst Licht aus. Dafür braucht er Energie, etwa Strom, Wärme oder anderes Licht. Das Lämpchen sendet Licht um 530 nm aus, also grün.\n- **Absorption:** Ein Stoff nimmt Licht auf, das von außen kommt. Die Energie wird meist zu Wärme. Was der Stoff nicht aufnimmt, wirft er zurück oder lässt es hindurch.\n\n**Der Weg zur Karotte:**\n1. Die Deckenlampe emittiert weißes Licht.\n2. Die Karotte absorbiert davon vor allem den blauen Teil.\n3. Das zurückgeworfene Gemisch erreicht dein Auge. Es sieht orange aus.\n\nEine Falle dabei: „Die Karotte leuchtet selbst orange.“ Das stimmt nicht. Aber auch Dunkelheit allein beweist keine Emission. Fasern in Geldscheinen leuchten unter UV-Licht bunt und werden dunkel, wenn man die UV-Lampe ausschaltet. Frag dich bei einer Farbe immer: **Wo ist das Licht entstanden, das mein Auge erreicht, und welche Wellenlängen fehlen unterwegs?**\n\n**Deine Aufgabe, Teil 1:** Stell dir zwei rötliche Punkte am Winterhimmel vor.\n- **Mars:** Seine staubige Oberfläche ist vereinfacht eine undurchsichtige Schicht. Sie wirft vom blauen Sonnenlicht (445 nm) viel weniger zurück als vom roten (658 nm).\n- **Beteigeuze:** ein Stern, eine riesige Gaskugel mit etwa 3300 °C Oberflächentemperatur. Er sendet mehr rotes als blaues Licht aus.\n\nBei welchem der beiden Punkte entsteht die Farbe durch Emission, bei welchem durch Absorption? Beschreibe für jeden den Weg des Lichts bis in dein Auge.\n\nSchreib gern deine eigene Idee auf. Wenn etwas unklar ist, erkläre ich es noch einmal anders."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "54bc6ca0-b770-5f10-ac54-bcc1d04298f5",
+      "expectedStateVersion": 14
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 15
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "54bc6ca0-b770-5f10-ac54-bcc1d04298f5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "801790f9-be3a-51fe-9b0f-3452c1bba887"
+       ],
+       "offered": 13
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "54bc6ca0-b770-5f10-ac54-bcc1d04298f5",
+      "expectedStateVersion": 15
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "54bc6ca0-b770-5f10-ac54-bcc1d04298f5",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 18.3,
+    "learner": 2.3
+   }
+  }
+ ]
+}

@@ -1,0 +1,1037 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "be303485-ad25-5ff7-b38d-a291bbe5906e",
+ "label": "softening-hard-water",
+ "title": "Hartes Wasser enthärten",
+ "taskId": "f098c6ea-2408-57d9-8685-a1793061d4b5",
+ "contentSha256": "sha256:1e487012e2353d1b708b7616068e1694893badee4b30ee86de005b5fd79c5824",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c3d42c2b51df6fdcda0b90b37f32abae95065f32",
+  "backendBuild": "c3d42c2b51df6fdcda0b90b37f32abae95065f32",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:5847782dcc4745b8692989fb64ebf082c47bb532acf518194340679aadfb42c0"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ea8080bd9adc1b3049b76459af6ccbc14bdf474319142f76eeb5cb4983578c6b",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:8ab68f9f30237e55455a9d40b61aa904073389f3c40211002ed2d0b5a5ba66f5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:4f7f19c4e20176a56366e79106499d554bf78100d8d3a42be67dcbe12a0a48ca"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-3a6f3596",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "softening-hard-water"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 14,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-3a6f3596/manual/walk-manual-transcript-14.json",
+   "finalSha256": "sha256:b3332dea1fd6471edc861b035a6927d7336603b7f375ee0f837faadc69a70e74",
+   "sha256": "sha256:be04fb3330d1267d7d3325b7091196450b54a54d384ba5884d5c5b1e0e89db13",
+   "bytes": 48051,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 41,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "8a491e3b-5d0b-51d3-9b14-0977ec035dd6",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 1
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "8a491e3b-5d0b-51d3-9b14-0977ec035dd6",
+     "completed": true,
+     "turn": 3,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "2d16528c-1424-5999-b3d2-af4593a147fc",
+     "completed": true,
+     "turn": 8,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 5,
+   "conversation": 1,
+   "stoppedAtGoalId": "2d16528c-1424-5999-b3d2-af4593a147fc",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 6,
+   "newLearningSession": true,
+   "resumedAtGoalId": "2d16528c-1424-5999-b3d2-af4593a147fc",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "f098c6ea-2408-57d9-8685-a1793061d4b5",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:928e963978527e53541aa4e407561610157a48f62ca78e54c26bc6f12da276fd",
+    "rubricRevision": "sha256:f46e921c1cf0592abac5d3b64219af478f5b8998be7910ea71e4bd93ee64866a",
+    "fingerprint": "sha256:7850d460ced8220a10786697bd09bc47f2b6b28ac6ad0415c15c05d6100a5fe3",
+    "passedAt": "2026-12-24T19:56:58.534917Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 9,
+   "taskCoverage": 0.964,
+   "handedInTurn": 10,
+   "evaluatedInTurn": 10,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 10,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 10,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:928e963978527e53541aa4e407561610157a48f62ca78e54c26bc6f12da276fd",
+    "rubricRevision": "sha256:f46e921c1cf0592abac5d3b64219af478f5b8998be7910ea71e4bd93ee64866a",
+    "fingerprint": "sha256:7850d460ced8220a10786697bd09bc47f2b6b28ac6ad0415c15c05d6100a5fe3",
+    "passedAt": "2026-12-24T19:56:58.534917Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "6765f741-42a6-55c5-a218-81b883b1f5ae",
+   "toTitle": "Seifen herstellen",
+   "to": {
+    "outside": true
+   },
+   "turn": 13,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 1,
+   "goalId": "8a491e3b-5d0b-51d3-9b14-0977ec035dd6",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 4,
+   "goalId": "2d16528c-1424-5999-b3d2-af4593a147fc",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 9,
+   "goalId": "f098c6ea-2408-57d9-8685-a1793061d4b5",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 13,
+   "goalId": "6765f741-42a6-55c5-a218-81b883b1f5ae",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 10,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T19:54:09.692Z",
+   "endedAt": "2026-12-24T19:55:24.835Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-24T19:55:26.284Z",
+   "endedAt": "2026-12-24T19:57:50.553Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "8a491e3b-5d0b-51d3-9b14-0977ec035dd6": "Wasserhärte unterscheiden und Enthärtung erklären (LK)",
+  "2d16528c-1424-5999-b3d2-af4593a147fc": "Zeolith-Enthärter strukturell erklären",
+  "f098c6ea-2408-57d9-8685-a1793061d4b5": "Wie viel Wasser muss die Färberei erhitzen?",
+  "6765f741-42a6-55c5-a218-81b883b1f5ae": "Seifen herstellen",
+  "bf6c39f0-1e44-53b2-8ff6-025f2e36e125": "Campingseife in hartem Wasser"
+ },
+ "cost": {
+  "coachUsd": 0.9071,
+  "learnerUsd": 0.2771,
+  "totalUsd": 1.1842
+ },
+ "startedAt": "2026-12-24T19:54:09.692Z",
+ "finishedAt": "2026-12-24T19:57:50.553Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Willkommen zurück! Du lernst gerade Chemie (Leistungskurs, Sekundarstufe II). Zurzeit ist kein Lernziel aktiv. Zwei Ziele stehen zur Auswahl:\n\n1. **Wasserhärte unterscheiden und Enthärtung erklären (LK):** Du unterscheidest temporäre, permanente und Gesamthärte anhand der beteiligten Ionen. Außerdem erklärst du, wie geeignete Enthärtungsverfahren wirken.\n2. **Zeolith-Enthärter strukturell erklären:** Du erklärst die vereinfachte Alumosilikatstruktur eines ionentauschenden Zeolith-Enthärters. Sie hat feste negative Gerüstladungen und bewegliche Gegenionen. Damit begründest du den Austausch von Härteionen und die begrenzte Kapazität.\n\nZiel 1 ist ein guter Einstieg, weil es die Grundlagen zur Wasserhärte legt, die Ziel 2 braucht. Welches möchtest du angehen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "8a491e3b-5d0b-51d3-9b14-0977ec035dd6"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.3
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Wasserhärte unterscheiden und Enthärtung erklären (LK)\n\n**Einstieg:** Dein Wasserkocher ist frisch entkalkt. Ein paar Tage später liegt am Boden wieder ein weißer Rand, obwohl das Leitungswasser klar ist. Woher kommt dieser Kalk? Was vermutest du?\n\nKurz die Grundidee: Härte entsteht durch gelöste Calcium-Ionen (Ca²⁺) und Magnesium-Ionen (Mg²⁺). Zusammen bilden sie die **Gesamthärte**. Du gibst sie meist in mmol/L an.\n\n- **Temporäre Härte:** Sie hängt an Hydrogencarbonat-Ionen (HCO₃⁻). Beim Kochen läuft diese Reaktion ab:\n  Ca²⁺ + 2 HCO₃⁻ → CaCO₃ + CO₂ + H₂O\n  Das CaCO₃ fällt als fester Kalk aus.\n- **Permanente Härte:** Sie bleibt nach dem Kochen gelöst. Dazu gehören Härteionen, deren Ladung zum Beispiel Sulfat oder Chlorid ausgleicht.\n\n**Beispiel:** Ein Wasser enthält 3,1 mmol/L Ca²⁺, 4,8 mmol/L HCO₃⁻ und 0,7 mmol/L Sulfat. Die Gleichung braucht 2 HCO₃⁻ pro Ca²⁺. Die temporäre Härte beträgt also 4,8 / 2 = 2,4 mmol/L. Von den 3,1 mmol/L Calcium bleiben 0,7 mmol/L als permanente Härte übrig. Kochen entfernt also nicht jede Härte.\n\n**Erste Aufgabe:** Eine Seifensiederei prüft zwei Wasserproben. Beide enthalten nur die angegebenen Ionen.\n\n| Probe | Positive Ionen | Negative Ionen |\n| --- | --- | --- |\n| Bach | 2,6 mmol/L Ca²⁺ | 5,2 mmol/L HCO₃⁻ |\n| Brunnen | 2,6 mmol/L Mg²⁺ | 5,2 mmol/L Cl⁻ |\n\n1. Vergleiche die Gesamthärte der beiden Proben. Ordne jeder Probe zu, ob ihre Härte temporär oder permanent ist.\n2. Beide Proben werden lange gekocht und gefiltert. Nimm dabei an, dass die temporäre Härte ganz ausfällt und verdampftes Wasser durch reines Wasser ersetzt wird. Danach kommt zu gleich großen Proben gleich viel Seife. In welcher Probe entsteht weniger Kalkseife? Begründe mit den noch gelösten Ionen.\n\nWenn du magst, fang mit deiner Idee zum Wasserkocher an. Du kannst auch gleich mit Aufgabe 1 starten. Wenn dir etwas unklar ist, erkläre ich es dir gern noch einmal."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "8a491e3b-5d0b-51d3-9b14-0977ec035dd6",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 10
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8a491e3b-5d0b-51d3-9b14-0977ec035dd6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "2d16528c-1424-5999-b3d2-af4593a147fc"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "8a491e3b-5d0b-51d3-9b14-0977ec035dd6",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8a491e3b-5d0b-51d3-9b14-0977ec035dd6",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.8,
+    "learner": 2
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Wasserkocher: Ich vermute, der Kalk kommt aus dem Hydrogencarbonat im Leitungswasser. Beim Kochen fällt CaCO₃ aus, und das setzt sich am Boden ab.\n\n**Aufgabe 1:**\nBach: 2,6 mmol/L Ca²⁺ und 5,2 mmol/L HCO₃⁻. Das passt zusammen, denn 2 · 2,6 = 5,2. Gesamthärte = 2,6 mmol/L. Die ganze Härte ist temporär, weil sie am HCO₃⁻ hängt.\nBrunnen: 2,6 mmol/L Mg²⁺ und 5,2 mmol/L Cl⁻. Gesamthärte = 2,6 mmol/L. Die ganze Härte ist permanent, weil Chlorid beim Kochen nicht ausfällt.\nDie Gesamthärte ist also in beiden Proben gleich groß (2,6 mmol/L). Sie unterscheidet sich nur in der Art.\n\n**Aufgabe 2:**\nBach nach dem Kochen: Ca²⁺ + 2 HCO₃⁻ → CaCO₃ + CO₂ + H₂O. Die 2,6 mmol/L Ca²⁺ fallen vollständig als CaCO₃ aus. Es bleiben etwa 0 mmol/L Härteionen gelöst.\nBrunnen nach dem Kochen: Mg²⁺ und Cl⁻ bleiben gelöst. Es sind weiterhin 2,6 mmol/L Härteionen.\nAlso entsteht in der Bachprobe weniger Kalkseife, nämlich praktisch keine, weil kaum noch Ca²⁺ oder Mg²⁺ da sind, die mit der Seife ausfallen können. In der Brunnenprobe reagiert das Mg²⁺ weiter mit der Seife und bildet Niederschlag.\n\nKurzer Check: Die Ladungen stimmen in beiden Proben (2 · 2,6 = 5,2 positive und negative Ladungen).",
+   "coach": [
+    "Das stimmt in beiden Aufgaben.\n\n- **Wasserkocher:** Deine Vermutung ist richtig. Das HCO₃⁻ im Leitungswasser ist der Ursprung des Kalks.\n- **Aufgabe 1:** Beide Proben haben 2,6 mmol/L Gesamthärte. Bach ist rein temporär, Brunnen rein permanent. Die Zuordnung über die Anionen ist sauber begründet. Dein Ladungscheck (2 · 2,6 = 5,2) passt ebenfalls.\n- **Aufgabe 2:** Die Bachprobe hat nach dem Kochen praktisch keine Härteionen mehr, die Brunnenprobe weiterhin 2,6 mmol/L. Deshalb entsteht im Brunnenwasser mehr Kalkseife. Das ist richtig begründet.\n\n**Zweiter Schritt: Soda.** Kochen hilft beim Brunnenwasser nicht, weil seine Härte permanent ist. Ein anderer Weg ist Soda (Na₂CO₃). Sie liefert Carbonat-Ionen (CO₃²⁻). Nimm zunächst das Bachwasser, **ohne es zu kochen**:\n\n1. Stelle die Ionengleichung für die Fällung der Calcium-Ionen mit Carbonat auf.\n2. Wie viel Carbonat (in mmol) braucht man rechnerisch für 8 L Bachwasser?\n3. Es stehen nur 10,4 mmol Carbonat-Ionen zur Verfügung. Wie viele Liter Bachwasser lassen sich damit im Modell vollständig enthärten?\n4. Wie kannst du den entstandenen Kalk danach vom Wasser trennen?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8a491e3b-5d0b-51d3-9b14-0977ec035dd6",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.8,
+    "learner": 5.9
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Ionengleichung:**\nCa²⁺ + CO₃²⁻ → CaCO₃ (fest)\n\n**2. Carbonat für 8 L Bachwasser:**\nDas Bachwasser hat 2,6 mmol/L Ca²⁺. Nach der Gleichung reagiert 1 Ca²⁺ mit 1 CO₃²⁻.\nn(Ca²⁺) = 2,6 mmol/L · 8 L = 20,8 mmol\nAlso braucht man n(CO₃²⁻) = 20,8 mmol.\n\n**3. Volumen mit 10,4 mmol Carbonat:**\nV = 10,4 mmol / 2,6 mmol/L = 4 L\nCheck: 4 L · 2,6 mmol/L = 10,4 mmol Ca²⁺. Das passt zu 10,4 mmol CO₃²⁻ im Verhältnis 1:1. Es sind genau die Hälfte von 8 L, passend zur Hälfte der 20,8 mmol.\n\n**4. Kalk abtrennen:**\nCaCO₃ ist schwer löslich und liegt als Feststoff vor. Man kann es absetzen lassen und dann filtrieren (oder dekantieren). Das Filtrat ist dann das enthärtete Wasser.",
+   "coach": [
+    "Alles richtig gelöst, und das Lernziel **Wasserhärte unterscheiden und Enthärtung erklären (LK)** ist gespeichert.\n\n- **Soda-Fällung:** Deine Gleichung Ca²⁺ + CO₃²⁻ → CaCO₃ stimmt. Für 8 L Bachwasser brauchst du 2,6 mmol/L · 8 L = 20,8 mmol Carbonat. Mit 10,4 mmol kannst du 10,4 / 2,6 = 4 L enthärten.\n- **Abtrennung:** Das schwer lösliche CaCO₃ setzt sich ab. Du kannst es filtrieren oder dekantieren.\n- **Dein Check:** Die Plausibilitätsprüfung (4 L sind die Hälfte von 8 L) war gut.\n\nInsgesamt hast du Gesamthärte, temporäre und permanente Härte sauber unterschieden. Du hast begründet, warum Kochen nur die temporäre Härte entfernt, und die Fällung mit Soda berechnet.\n\nAls Nächstes steht **Zeolith-Enthärter strukturell erklären** an. Dort geht es um Ionentausch und warum die Kapazität begrenzt ist. Das passt direkt an das Gelernte an. Passt das für dich, oder möchtest du vorher noch Fragen zur Wasserhärte klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "8a491e3b-5d0b-51d3-9b14-0977ec035dd6",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "8a491e3b-5d0b-51d3-9b14-0977ec035dd6",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "2d16528c-1424-5999-b3d2-af4593a147fc"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.3,
+    "learner": 4.5
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Zeolith-Enthärter strukturell erklären\n\n**Einstieg:** Ein Waschpulver enthält kleine Körner, die sich im Wasser nicht lösen. Trotzdem nehmen sie dem Wasser Calcium-Ionen weg. Wie kommen die Ionen in ein festes Korn hinein? Hast du eine Idee?\n\n**Die Grundidee:**\n- **Gerüst:** Zeolith A ist ein Alumosilikat. Jedes Si- und jedes Al-Atom sitzt zwischen vier Sauerstoffatomen, und jedes Sauerstoffatom verbindet zwei Nachbarn. So entsteht ein Gerüst mit Hohlräumen, die durch enge Öffnungen verbunden sind.\n- **Feste Ladungen:** Silicium hat 4 Außenelektronen, Aluminium nur 3. Sitzt Al statt Si im Gerüst, fehlt ein Elektron. Dadurch trägt jedes Al-Atom eine feste negative Ladung im Gerüst.\n- **Bewegliche Gegenionen:** In frischem Natrium-Zeolith gleichen Na⁺-Ionen in den Hohlräumen diese Ladungen aus. Diese Ionen sind beweglich.\n- **Ionentausch:** Ein Ca²⁺ wandert durch die Öffnungen ins Korn und gleicht dort zwei negative Gerüstladungen aus. Dafür gehen zwei Na⁺ ins Wasser. Mg²⁺ tauscht genauso, aber oft langsamer. Es hält seine Wasserhülle fester und muss sie am engen Eingang teilweise abstreifen.\n- **Begrenzte Kapazität:** Angenommen, eine Portion hat 32 mmol Al im Gerüst. Dann sitzen anfangs 32 mmol Na⁺ darin. Sie kann höchstens 32 / 2 = 16 mmol Härteionen aufnehmen. Bei 4 mmol/L Härte reicht das für 16 / 4 = 4 L. Danach sind alle Gerüstladungen durch Härteionen ausgeglichen.\n- **Leitfähigkeit:** Das Wasser leitet danach weiter Strom. Die Anionen sind noch da, und für jedes entfernte Härteion schwimmen jetzt zwei Na⁺ im Wasser.\n\n**Aufgabe: Was steckt schon im Korn?** Zwei Portionen Zeolith enthalten je 52 mmol Al-Atome im Gerüst. In Portion P sitzen als Gegenionen nur Na⁺. In Q sind es Na⁺ und 7 mmol Mg²⁺. Alle Plätze sind im Modell erreichbar.\n\n1. Beschreibe den Bau der Körner. Wie viele mmol Na⁺ stecken noch in Q? Begründe mit den Ladungen.\n2. Ein Waschbad enthält als einzige Härteionen 23 mmol Ca²⁺. Welche Portion kann dem Bad allein alle Härteionen entziehen? Rechne für beide Portionen aus, wie viele Härteionen mindestens im Wasser bleiben. Zähle Mg²⁺ mit, falls es das Korn verlässt.\n3. Wie viele mmol Na⁺ müsste man nach einem vollständigen Austausch mit der geeigneten Portion zusätzlich im Wasser finden? Woran erkennst du, dass das Wasser weiter Strom leiten kann?\n\nWenn du magst, starte mit deiner Idee zum Waschpulver-Korn. Du kannst auch direkt die Aufgabe bearbeiten."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "2d16528c-1424-5999-b3d2-af4593a147fc",
+      "expectedStateVersion": 11
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 12
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2d16528c-1424-5999-b3d2-af4593a147fc",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "2d16528c-1424-5999-b3d2-af4593a147fc",
+      "expectedStateVersion": 12
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2d16528c-1424-5999-b3d2-af4593a147fc",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 18.1,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, kein Problem. Das Lernziel „Zeolith-Enthärter strukturell erklären“ bleibt aktiv, und „Wasserhärte unterscheiden und Enthärtung erklären (LK)“ ist gespeichert. Wenn du wiederkommst, starte auf skillpilot.com mit „Lernen starten“. Bis bald und frohe Weihnachten!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2d16528c-1424-5999-b3d2-af4593a147fc",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.6
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Zeolith-Enthärter strukturell erklären\n\nKein Lernplan eingerichtet. Einen Lernplan richtest du auf skillpilot.com unter „Kurse planen“ ein.\n\nLos geht's mit einer Frage. Ein Waschpulver enthält kleine Körner, die sich im Wasser gar nicht lösen. Trotzdem nehmen sie dem Wasser Calcium-Ionen weg. Wie kommen die Ionen in ein festes Korn hinein?\n\nSchreib einfach deine erste Idee dazu auf. Wenn dir das Thema noch neu ist, erkläre ich dir den Aufbau gern an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2d16528c-1424-5999-b3d2-af4593a147fc",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "2d16528c-1424-5999-b3d2-af4593a147fc",
+      "expectedStateVersion": 12
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2d16528c-1424-5999-b3d2-af4593a147fc",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.6
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich glaube, die Körner haben winzige Poren oder Hohlräume, und die Calcium-Ionen wandern da hinein. Dafür geben sie vielleicht andere Ionen ab, zum Beispiel Natrium-Ionen, damit die Ladung ausgeglichen bleibt.",
+   "coach": [
+    "Genau, das ist die richtige Grundidee. Die Körner haben Hohlräume, die durch enge Öffnungen verbunden sind. Ionen wandern hinein und andere heraus, und dabei bleibt die Ladung ausgeglichen. Ein Detail fehlt noch: *Warum* sitzen im Korn überhaupt Natrium-Ionen, die sich austauschen lassen?\n\n**Der Bau des Korns (Zeolith A)**\n- Das Gerüst ist ein Alumosilikat. Jedes Si- und jedes Al-Atom sitzt zwischen vier Sauerstoffatomen, und jedes O-Atom verbindet zwei Nachbarn.\n- Silicium hat 4 Außenelektronen, Aluminium nur 3. Ein Al-Atom im Gerüst bringt also ein Elektron zu wenig für die Bindungen mit. Dadurch trägt **jedes Al-Atom eine feste negative Ladung** im Gerüst.\n- Diese Ladungen gleichen **bewegliche Gegenionen** in den Hohlräumen aus. Im frischen Natrium-Zeolith sind das Na⁺-Ionen.\n- Ein Ca²⁺-Ion gleicht zwei negative Gerüstladungen aus. Dafür verlassen **zwei Na⁺** das Korn. Das ist der Ionentausch im Verhältnis 1 : 2.\n- Mg²⁺ tauscht genauso, oft aber langsamer. Es muss einen Teil seiner Wasserhülle am engen Eingang abstreifen.\n\n**Beispielrechnung:** Eine Portion hat 32 mmol Al im Gerüst. Dann stecken anfangs 32 mmol Na⁺ darin. Jedes Härteion ersetzt zwei Na⁺, also nimmt die Portion höchstens 32/2 = 16 mmol Härteionen auf. Bei einer Härte von 4 mmol/L reicht das für 16 / 4 = 4 L Wasser. Danach ist die Kapazität erschöpft.\n\n**Deine Aufgabe: „Was steckt schon im Korn?\"**\nZwei Portionen Zeolith enthalten je 52 mmol Aluminiumatome im Gerüst. In Portion P sitzen als Gegenionen nur Na⁺. In Q sind es Na⁺ und 7 mmol Mg²⁺. Alle Plätze sind im Modell erreichbar.\n\n1. Beschreibe den Bau der Körner. Wie viele mmol Na⁺ stecken noch in Q? Begründe mit den Ladungen.\n2. Ein Waschbad enthält als einzige Härteionen 23 mmol Ca²⁺. Welche Portion kann dem Bad allein alle Härteionen entziehen? Rechne für beide aus, wie viele Härteionen mindestens im Wasser bleiben. Zähle Mg²⁺ mit, falls es das Korn verlässt.\n3. Wie viele mmol Na⁺ müsste man nach einem vollständigen Austausch mit der geeigneten Portion zusätzlich im Wasser finden? Woran erkennst du, dass das Wasser weiter Strom leiten kann?\n\nVersuch es erst einmal allein. Ich gebe dir danach Rückmeldung."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2d16528c-1424-5999-b3d2-af4593a147fc",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.3,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Lösung**\n\n**1. Bau und Na⁺ in Q**\nDas Korn hat ein Alumosilikat-Gerüst. Jedes Si und jedes Al sitzt in der Mitte von vier O-Atomen, und jedes O verbindet zwei Nachbarn. Al hat nur 3 Außenelektronen, Si hat 4. Jedes Al-Atom trägt deshalb eine feste negative Gerüstladung. Bewegliche Kationen in den Hohlräumen gleichen diese Ladungen aus.\n\n- Gerüstladung: 52 mmol Al ergeben 52 mmol negative Ladung.\n- P: 52 mmol Na⁺.\n- Q: 7 mmol Mg²⁺ gleichen 2 · 7 = 14 mmol Ladung aus. Es bleiben 52 − 14 = 38 mmol Ladung für Na⁺, also stecken **38 mmol Na⁺** in Q.\n- Kontrolle: 38 + 14 = 52 ✓\n\n**2. Welche Portion schafft 23 mmol Ca²⁺?**\nBei Ca²⁺ gilt Ca²⁺ : 2 Na⁺ = 1 : 2.\n\n- P: 52 mmol Na⁺ können 52/2 = 26 mmol Ca²⁺ ersetzen. 26 ≥ 23, also reicht das. Es bleiben **0 mmol** Härteionen im Wasser.\n- Q: 38 mmol Na⁺ können 38/2 = 19 mmol Ca²⁺ ersetzen. Es bleiben 23 − 19 = **4 mmol Ca²⁺** im Wasser.\n- Mg²⁺ in Q: Falls es gegen Ca²⁺ getauscht wird (1 : 1), kommt für jedes aufgenommene Ca²⁺ ein Mg²⁺ ins Wasser. Die Zahl der Härteionen ändert sich dadurch nicht. Es bleiben also mindestens 4 mmol Härteionen.\n\nNur **P** kann dem Bad allein alle Härteionen entziehen.\n\n**3. Na⁺ im Wasser und Leitfähigkeit**\nMit P werden 23 mmol Ca²⁺ aufgenommen. Dafür verlassen 2 · 23 = **46 mmol Na⁺** das Korn und gehen ins Wasser.\n\nDas Wasser kann weiter Strom leiten, weil es frei bewegliche Ionen enthält. Die Anionen, etwa Cl⁻ oder HCO₃⁻, bleiben im Wasser, und die Ladung bleibt ausgeglichen (46 mmol positive Ladung als Na⁺ statt als Ca²⁺). Es sind sogar mehr Ionen als vorher: 46 mmol Na⁺ ersetzen 23 mmol Ca²⁺. Das Wasser ist also weicher, aber nicht ionenfrei.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Das ist sehr gut gelöst. Das Lernziel „Zeolith-Enthärter strukturell erklären“ ist nach meiner Einschätzung gemeistert und gespeichert.\n\n**Was du gezeigt hast**\n- **Bau und Na⁺ in Q:** Du hast die festen negativen Gerüstladungen (ein Al-Atom, eine Ladung) und die beweglichen Gegenionen sauber begründet. Die Rechnung 52 − 2·7 = 38 mmol Na⁺ stimmt, und du hast sie mit 38 + 14 = 52 kontrolliert.\n- **Welche Portion reicht:** P kann bis zu 26 mmol Ca²⁺ ersetzen, also bleiben 0 mmol Härteionen im Wasser. In Q bleiben mindestens 4 mmol. Besonders gut finde ich deine Überlegung zu Mg²⁺. Wenn es gegen Ca²⁺ getauscht wird, bleibt die Zahl der Härteionen im Wasser gleich.\n- **Na⁺ und Leitfähigkeit:** 46 mmol Na⁺ kommen zusätzlich ins Wasser. Das Wasser leitet weiter Strom, weil frei bewegliche Ionen und die Anionen im Wasser bleiben.\n\nAls Nächstes steht im Lehrplan der Abschluss dieses Abschnitts an: **„Wie viel Wasser muss die Färberei erhitzen?“**. Dort erschließt du die Härte aus einer Kochprobe, erklärst den Ionentausch im Zeolith und prüfst, wie weit eine Portion reicht.\n\nMöchtest du damit weitermachen, oder bleibst du noch bei Fragen zum Zeolith?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "2d16528c-1424-5999-b3d2-af4593a147fc",
+      "expectedStateVersion": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "2d16528c-1424-5999-b3d2-af4593a147fc",
+      "savedMastery": 1,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "f098c6ea-2408-57d9-8685-a1793061d4b5"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.6,
+    "learner": 13.2
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Wie viel Wasser muss die Färberei erhitzen?\n\nDas ist eine Prüfung wie eine Klausur. Du bearbeitest alles allein und gibst am Ende einmal ab. Vorher kommentiere ich keine Teilaufgabe und gebe keine Hinweise. Erreichbar sind **12 Punkte**.\n\n**Aufgabe**\n\nEine Färberei braucht für ein Stoffmuster 9 L Wasser ohne Härteionen. Das Wasser enthält anfangs nur Calcium-, Magnesium-, Hydrogencarbonat- und Nitrat-Ionen. Rechne mit den folgenden Modelldaten.\n- Beim Kochen bleibt Nitrat gelöst.\n- Das gesamte Hydrogencarbonat reagiert nach der Gleichung aus der Lektion.\n- Beim Ionentausch bleibt das Wasservolumen gleich.\n\n**A · Die Kochprobe**\n\nDas Labor hat vorab 9 L desselben Wassers gekocht. Dabei fiel die gesamte temporäre Härte als 15,3 mmol Calciumcarbonat aus. Nach dem Filtern und Auffüllen mit reinem Wasser auf das alte Volumen fand man noch 1,1 mmol/L Calcium-Ionen und 0,8 mmol/L Magnesium-Ionen.\n\n1. Wie groß waren die temporäre, die permanente und die Gesamthärte vor dem Kochen? Leite die Werte mit der Reaktionsgleichung her.\n2. Welche Anionen gleichen die Ladung der Härteionen vor und nach dem Kochen aus?\n3. Wie viel Hydrogencarbonat war je Liter gelöst?\n4. Die Färberei könnte die ganzen 9 L ohne Kochen mit reichlich frischem Natrium-Zeolith enthärten. Erkläre anhand der Gerüstatome und der Gegenionen, welche Ionen in welchem Verhältnis wohin wandern und wie die Ladungen ausgeglichen bleiben. Welche Ionen bleiben im Wasser? Berechne den Natriumgehalt in mmol/L.\n5. Tatsächlich hat die Färberei nur eine Portion frischen Natrium-Zeolith mit 44,4 mmol Aluminiumatomen im Gerüst. Sie kann einen Teil des Wassers wie im Labor kochen, filtern und auffüllen. Dann mischt sie ihn mit dem Rest und gibt den Zeolith zu. Rechne in beiden Fällen mit vollständigem Austausch, solange noch Natrium-Ionen im Zeolith sind. Alle Plätze sind erreichbar. Wie viele Liter muss sie mindestens kochen? Begründe die Grenze mit der Zahl der Plätze und rechne zur Probe mit einem Liter weniger.\n\n**B · Kleinere Körner**\n\nIn einem anderen Bad sind alle Plätze im Gerüst eines Zeoliths schon mit Härteionen besetzt. Die Körner lassen sich in kleinere Körner teilen. Dabei bleiben alle Bausteine des Gerüsts erhalten. In einem erfundenen Gespräch sagt Jule dazu: „Jetzt berührt das Wasser eine größere Fläche. So kann dieselbe Portion dem Bad noch einmal genauso viele Härteionen entziehen.\"\n\nWas stimmt daran? Prüfe den Schluss am Gerüst. Erkläre, wie das Zerteilen bei frischen Körnern die Dauer des Austauschs beeinflussen könnte.\n\nSchick mir deine vollständige Lösung, wenn du fertig bist. Schriftlich oder gesprochen geht beides."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "f098c6ea-2408-57d9-8685-a1793061d4b5",
+      "expectedStateVersion": 13
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 14
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f098c6ea-2408-57d9-8685-a1793061d4b5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f098c6ea-2408-57d9-8685-a1793061d4b5",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.6,
+    "learner": 2
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Lösung**\n\n**A1 · Härten**\nGleichung beim Kochen: Ca²⁺ + 2 HCO₃⁻ → CaCO₃↓ + CO₂ + H₂O\nEs fielen 15,3 mmol CaCO₃ aus 9 L aus, also waren 15,3 mmol Ca²⁺ an Hydrogencarbonat gebunden.\n- Temporäre Härte: 15,3 / 9 = **1,7 mmol/L**\n- Permanente Härte (nach dem Kochen übrig): 1,1 + 0,8 = **1,9 mmol/L**\n- Gesamthärte: 1,7 + 1,9 = **3,6 mmol/L**\n\nVor dem Kochen waren es demnach c(Ca²⁺) = 1,1 + 1,7 = 2,8 mmol/L und c(Mg²⁺) = 0,8 mmol/L. Zusammen sind das 3,6 mmol/L.\n\n**A2 · Anionen**\n- Vor dem Kochen: Die Ladung der Härteionen beträgt 2 · 3,6 = 7,2 mmol/L. Sie wird von HCO₃⁻ und NO₃⁻ ausgeglichen.\n- Nach dem Kochen: 2 · (1,1 + 0,8) = 3,8 mmol/L positive Ladung. Sie wird nur von NO₃⁻ ausgeglichen, da das Hydrogencarbonat vollständig weg ist. Also c(NO₃⁻) = 3,8 mmol/L.\n- Kontrolle: Vor dem Kochen gilt 7,2 − 3,8 = 3,4 mmol/L HCO₃⁻. Das passt zu A3.\n\n**A3 · Hydrogencarbonat**\nAus der Gleichung folgt n(HCO₃⁻) = 2 · n(Ca²⁺). Also c(HCO₃⁻) = 2 · 1,7 = **3,4 mmol/L**.\n\n**A4 · Zeolith ohne Kochen**\nDas Gerüst ist ein Alumosilikat. Si und Al sitzen jeweils in der Mitte von vier O-Atomen, und jedes O verbindet zwei Nachbarn. Al hat nur 3 Außenelektronen, Si hat 4. Deshalb trägt jedes Al-Atom eine feste negative Gerüstladung. Bewegliche Na⁺-Ionen in den Hohlräumen gleichen sie aus.\n\nCa²⁺ und Mg²⁺ wandern aus dem Wasser durch die engen Öffnungen in die Hohlräume. Für jedes zweifach geladene Ion verlassen 2 Na⁺ das Korn, das Verhältnis ist also 1 : 2. So bleibt die Ladung im Korn und im Wasser ausgeglichen.\n\nIm Wasser bleiben Na⁺, HCO₃⁻ und NO₃⁻.\nc(Na⁺) = 2 · 3,6 = **7,2 mmol/L**\nKontrolle: Die Anionenladung beträgt 3,4 + 3,8 = 7,2 mmol/L ✓\n\n**A5 · Mindestens zu kochendes Volumen**\nDie Portion hat 44,4 mmol Na⁺ und kann daher höchstens 44,4 / 2 = 22,2 mmol Härteionen aufnehmen.\n\nEs werden x L gekocht, das sind 1,9 mmol/L. Die restlichen (9 − x) L haben 3,6 mmol/L. Die Härteionen müssen höchstens 22,2 mmol ergeben:\n1,9x + 3,6(9 − x) ≤ 22,2\n32,4 − 1,7x ≤ 22,2\nx ≥ 10,2 / 1,7 = 6\n\nDie Färberei muss also mindestens **6 L** kochen.\n\nProbe mit 6 L: 6 · 1,9 + 3 · 3,6 = 11,4 + 10,8 = 22,2 mmol. Das ist genau die Zahl der Plätze, alle 44,4 mmol Na⁺ werden gebraucht, und es bleibt keine Härte übrig. ✓\nProbe mit 5 L: 5 · 1,9 + 4 · 3,6 = 9,5 + 14,4 = 23,9 mmol. Es sind nur 22,2 mmol Plätze da, also bleiben 1,7 mmol Härteionen im Wasser (≈ 0,19 mmol/L). Das Wasser ist dann nicht ganz enthärtet.\n\n**B · Kleinere Körner**\n- **Was stimmt:** Kleinere Körner haben zusammen eine größere Oberfläche, das Wasser berührt mehr Fläche.\n- **Was nicht stimmt:** Beim Zerteilen bleiben alle Bausteine erhalten. Die Zahl der Al-Atome, der Gerüstladungen und der Plätze ist also gleich. Da alle Plätze schon mit Härteionen besetzt sind, sitzen keine austauschbaren Na⁺ mehr im Korn. Das Zerteilen schafft keine neuen Plätze, und die Portion kann nicht noch einmal genauso viele Härteionen aufnehmen. Jules Schluss ist falsch.\n- **Frische Körner:** Die Kapazität bleibt gleich, nur die Dauer ändert sich. Die Ionen müssen kürzere Wege durch die engen Öffnungen zurücklegen, und mehr Eingänge liegen direkt an der Oberfläche. Der Austausch läuft dann schneller ab und das Gleichgewicht stellt sich früher ein. Das gilt besonders für Mg²⁺, das erst seine Wasserhülle abstreifen muss.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung bestanden: **12 von 12 Punkten**. Das Ziel „Wie viel Wasser muss die Färberei erhitzen?“ ist nach meiner Einschätzung gemeistert und gespeichert. Die Hürde lag bei 10 Punkten.\n\n**Bewertung nach Kriterien**\n\n- **A · Härten und Hydrogencarbonat (3/3):** Mit der Reaktionsgleichung kommst du auf temporäre Härte 1,7 mmol/L, permanente Härte 1,9 mmol/L und Gesamthärte 3,6 mmol/L. Die 3,4 mmol/L Hydrogencarbonat stimmen auch. Dass nur Nitrat die Ladung der übrigen Härteionen nach dem Kochen ausgleicht, hast du sauber begründet und mit 7,2 − 3,8 = 3,4 kontrolliert.\n- **A · Ionentausch im Zeolith (3/3):** Du hast die festen negativen Gerüstladungen (eine je Al-Atom) und das Verhältnis 1 : 2 gegen bewegliche Na⁺ richtig erklärt. Im Wasser bleiben Na⁺, HCO₃⁻ und NO₃⁻. Der Natriumgehalt von 7,2 mmol/L stimmt, und das Wasser ist nicht ionenfrei.\n- **A · Mindestens zu kochendes Volumen (3/3):** Du kommst auf 6 L. Die Probe mit 5 L zeigt 23,9 mmol bei nur 22,2 mmol Plätzen, also bleiben 1,7 mmol Härte übrig. Die Musterlösung rechnet über die auszufällende Menge (10,2 mmol / 1,7 mmol/L). Dein Weg mit der Ungleichung ist gleichwertig.\n- **B · Kleinere Körner (3/3):** Du hast Jules Schluss mit der unveränderten Zahl der Gerüstladungen und besetzten Plätze widerlegt. Außerdem hast du erklärt, dass kürzere Wege und mehr Eingänge bei frischen Körnern nur den Austausch beschleunigen, ohne die Kapazität zu ändern.\n\nDamit sind alle vier Lernziele dieses Bereichs gemeistert.\n\nAktuell ist für diesen Bereich kein weiteres Lernziel vorgeschlagen. Wenn du weiterlernen möchtest, schau auf skillpilot.com im Cockpit nach dem nächsten Abschnitt. Hast du noch Fragen zur Aufgabe oder zur Musterlösung, gehen wir sie gern durch."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "f098c6ea-2408-57d9-8685-a1793061d4b5"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "f098c6ea-2408-57d9-8685-a1793061d4b5",
+      "expectedStateVersion": 14,
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "f098c6ea-2408-57d9-8685-a1793061d4b5",
+      "savedMastery": 1,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 17.8,
+    "learner": 20.7
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung, das hilft mir sehr. Eine Frage habe ich noch: Bei A5 hast du geschrieben, die Musterlösung rechnet über die auszufällende Menge. Heißt das, man bekommt dasselbe Ergebnis, wenn man die Härte zuerst durch Kochen um 1,7 mmol/L senkt und dann die Plätze vergleicht? Ich würde danach gern noch heute weiterlernen, auch wenn gerade kein nächstes Lernziel vorgeschlagen ist. Gibt es ein verwandtes Thema, mit dem wir anfangen können?",
+   "coach": [
+    "**Zu deiner Frage:** Ja, das ergibt dasselbe Ergebnis. Es ist derselbe Rechenweg in anderer Reihenfolge.\n\n- Kochen senkt die Härte von 3,6 auf 1,9 mmol/L, also um 1,7 mmol/L. Das gilt für jeden Liter, der gekocht wird.\n- Ohne Kochen müssten die 9 L insgesamt 9 · 3,6 = 32,4 mmol Härteionen an den Zeolith abgeben. Die Portion hat nur 44,4 / 2 = 22,2 mmol Plätze.\n- Es müssen also mindestens 32,4 − 22,2 = 10,2 mmol durch Kochen verschwinden. Bei 1,7 mmol pro gekochtem Liter sind das 10,2 / 1,7 = 6 L.\n\nDein Ansatz ist die gleiche Bilanz, nur andersherum. Du setzt zuerst die Härte nach dem Kochen an (1,9 mmol/L für den gekochten Teil, 3,6 mmol/L für den Rest) und vergleichst die Summe mit den 22,2 mmol Plätzen. Die Ungleichung 1,9x + 3,6(9 − x) ≤ 22,2 formt sich zu 32,4 − 1,7x ≤ 22,2 um. Beide Wege hängen daran, dass jeder gekochte Liter 1,7 mmol Härte beseitigt, und beide ergeben x ≥ 6.\n\n**Zum Weiterlernen heute:** Das ist selbstverständlich möglich. Ein vorgeschlagenes nächstes Lernziel gibt es gerade nicht, aber der Server bietet diese Lernbereiche zur Auswahl an:\n\n1. **Seifen und Waschmittel**: Das ist das nächstliegende Thema. Der Bereich enthält auch deinen gerade bestandenen Abschnitt zu hartem Wasser. Dazu gehören zum Beispiel „Campingseife in hartem Wasser“ und Tenside (CMC, Schaum, Modellschmutz). Das schließt gut an, denn Härteionen und Seife haben direkt miteinander zu tun.\n2. **Erweiterungen ohne festes Halbjahr**\n3. **Sekundarstufe II**\n4. **Chemie** (die gesamte Chemie als Oberbereich)\n\nSoll ich den Fokus auf **Seifen und Waschmittel** setzen und dort mit dem nächsten passenden Ziel anfangen? Du kannst auch einen anderen Bereich wählen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 10.4,
+    "learner": 3.7
+   }
+  },
+  {
+   "index": 12,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ja, das passt, danke für die Erklärung. Die Bilanz 32,4 − 22,2 = 10,2 mmol und dann 10,2 / 1,7 = 6 L ist für mich nachvollziehbar.\n\nIch möchte gern mit **Seifen und Waschmittel** weitermachen, so wie du es empfiehlst. Bitte fang dort mit dem nächsten passenden Ziel an.",
+   "coach": [
+    "Der Fokus liegt jetzt auf **Seifen und Waschmittel**. Du hast in diesem Bereich schon 8 von 29 Zielen gemeistert. Zur Auswahl stehen diese Ziele:\n\n**Lehrziele**\n1. **Seifen herstellen**: Du stellst Seife durch alkalische Hydrolyse eines Fetts her, trennst sie durch Aussalzen ab und erklärst an den Estergruppen, warum Glycerin und Fettsäuresalze entstehen.\n2. **Seifen und moderne Tenside vergleichen**\n3. **Tensid-Performance bewerten**\n4. **Tensidstrukturen optimieren**\n5. **Biologische Abbaubarkeit**\n6. **Biologische Abbauwege von Tensiden beschreiben**\n7. **Nachhaltigkeit bewerten**\n8. **Green-Chemistry-Metriken**\n\n**Prüfungsaufgaben**\n9. **Campingseife in hartem Wasser**: eine materialgestützte Aufgabe zu Seifen, Micellen, Wasserhärte und Waschleistung\n10. **Luftblasen im Wasser der Druckwerkstatt**\n\nIch empfehle **„Seifen herstellen“** als Einstieg. Es baut auf dem auf, was du gerade geübt hast, und es ist die Grundlage für den Vergleich mit modernen Tensiden. Mit den Prüfungsaufgaben 9 und 10 kannst du dein Wissen später testen.\n\nWelches Ziel möchtest du angehen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-sekii-chemistry-lk:structure:74779a54-65b4-593b-b502-7c167aefede4"
+      ],
+      "expectedStateVersion": 15
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 16
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "6765f741-42a6-55c5-a218-81b883b1f5ae"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.3,
+    "learner": 2.7
+   }
+  },
+  {
+   "index": 13,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich möchte mit **Seifen herstellen** weitermachen, so wie du es empfiehlst. Fang bitte mit der ersten Frage dazu an.",
+   "coach": [
+    "Dein aktives Lernziel: Seifen herstellen\n\nAuf der Banderole eines festen Seifenstücks steht „aus Sonnenblumenöl“. Wie wird aus flüssigem Pflanzenöl feste Seife? Auch wenn du das Öl kalt stellst, bleibt es doch Öl.\n\nWas vermutest du? Schreib deine erste Idee auf. Du kannst auch einfach sagen, wenn dir das noch neu ist. Dann erkläre ich dir den Bau eines Fettmoleküls und die Reaktion mit Natronlauge an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "6765f741-42a6-55c5-a218-81b883b1f5ae",
+      "expectedStateVersion": 16
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 17
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6765f741-42a6-55c5-a218-81b883b1f5ae",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "bf6c39f0-1e44-53b2-8ff6-025f2e36e125"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "6765f741-42a6-55c5-a218-81b883b1f5ae",
+      "expectedStateVersion": 17
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "6765f741-42a6-55c5-a218-81b883b1f5ae",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.7,
+    "learner": 2.2
+   }
+  }
+ ]
+}

@@ -114,12 +114,12 @@ type GoalVisualizationRecord = {
   skillpilotId: string | null
   role: string | null
   title: string | null
+  titleEn?: string
   provider: string | null
   description: string | null
+  descriptionEn?: string
   altText: string | null
-  titleEn: string | null
-  descriptionEn: string | null
-  altTextEn: string | null
+  altTextEn?: string
   lang: string | null
   license: string | null
   reviewStatus: string | null
@@ -574,7 +574,7 @@ const parseObject = (input: string): TripleObject => {
   }
   const suffix = input.slice(end + 1)
   const datatypeMatch = suffix.match(/^\^\^<([^>]+)>/u)
-  const langMatch = suffix.match(/^@([a-zA-Z-]+)/u)
+  const langMatch = suffix.match(/^@([a-zA-Z]+(?:-[a-zA-Z0-9]+)*)/u)
   return {
     kind: 'literal',
     value: unescapeLiteral(input.slice(1, end)),
@@ -682,7 +682,7 @@ const lits = (model: RdfModel, subject: string, predicate: string) => (
 
 const literalByLanguage = (
   values: LiteralObject[],
-  language: 'de' | 'en',
+  language: string,
 ) => {
   const normalizedLanguage = language.toLowerCase()
   return values.find((value) => value.lang?.toLowerCase() === normalizedLanguage)?.value
@@ -693,7 +693,7 @@ const localizedLit = (
   model: RdfModel,
   subject: string,
   predicate: string,
-  language: 'de' | 'en',
+  language: string,
 ) => {
   const values = literalObjects(model, subject, predicate)
   return literalByLanguage(values, language)
@@ -870,12 +870,9 @@ const reconstructGoalVisualizations = (model: RdfModel): GoalVisualizationRecord
     const lang = image
       ? (nullableLiteral(model, image, P.inLanguage) ?? nullableLiteral(model, image, P.dctermsLanguage))
       : null
-    // The text in the image's own language, and the English one that may stand beside it.
-    const textIn = (predicate: string, language: string | null) => (image && language
-      ? literalObjects(model, image, predicate)
-        .find((value) => value.lang?.toLowerCase() === language.toLowerCase())?.value ?? null
-      : null)
-    const englishText = (predicate: string) => (/^en(?:-|$)/iu.test(lang ?? '') ? null : textIn(predicate, 'en'))
+    const primaryText = (predicate: string) => image
+      ? localizedLit(model, image, predicate, lang ?? 'de') ?? null
+      : null
     const record: GoalVisualizationRecord = {
       referenceIri: reference,
       imageIri: image,
@@ -890,13 +887,10 @@ const reconstructGoalVisualizations = (model: RdfModel): GoalVisualizationRecord
       sha256: image ? nullableLiteral(model, image, P.sha256) : null,
       skillpilotId: image ? nullableLiteral(model, image, P.skillpilotId) : null,
       role,
-      title: textIn(P.title, lang),
+      title: primaryText(P.title),
       provider: image ? nullableLiteral(model, image, P.provider) : null,
-      description: textIn(P.description, lang),
-      altText: textIn(P.accessibilitySummary, lang),
-      titleEn: englishText(P.title),
-      descriptionEn: englishText(P.description),
-      altTextEn: englishText(P.accessibilitySummary),
+      description: primaryText(P.description),
+      altText: primaryText(P.accessibilitySummary),
       lang,
       license: image
         ? (nullableLiteral(model, image, P.schemaLicense) ?? nullableLiteral(model, image, P.dctermsLicense))
@@ -904,6 +898,17 @@ const reconstructGoalVisualizations = (model: RdfModel): GoalVisualizationRecord
       reviewStatus: image ? nullableLiteral(model, image, P.creativeWorkStatus) : null,
       zipPath,
       structureIssues,
+    }
+    // Untagged legacy text belongs only to the primary language.
+    if (image && !/^en(?:-|$)/iu.test(lang ?? '')) {
+      for (const [field, predicate] of [
+        ['titleEn', P.title],
+        ['descriptionEn', P.description],
+        ['altTextEn', P.accessibilitySummary],
+      ] as const) {
+        const value = literalByLanguage(literalObjects(model, image, predicate), 'en')
+        if (value !== undefined) record[field] = value
+      }
     }
 
     if (record.order === null || !Number.isInteger(record.order) || record.order < 0) {
@@ -1889,7 +1894,7 @@ export const reconstructViews = (model: RdfModel) => {
   return views
 }
 
-const reconstructSemantic = (model: RdfModel): SemanticReconstruction => {
+export const reconstructSemantic = (model: RdfModel): SemanticReconstruction => {
   const mappings = reconstructMappings(model)
   const goalVisualizations = reconstructGoalVisualizations(model)
   return {
@@ -2386,12 +2391,12 @@ const visualizationLinkFromRecord = (record: GoalVisualizationRecord): JsonValue
   role: record.role,
   skillpilotId: record.skillpilotId,
   title: record.title,
+  titleEn: record.titleEn,
   url: record.publicUrl,
   provider: record.provider,
   description: record.description,
-  altText: record.altText,
-  titleEn: record.titleEn,
   descriptionEn: record.descriptionEn,
+  altText: record.altText,
   altTextEn: record.altTextEn,
   lang: record.lang,
   license: record.license,
@@ -2412,9 +2417,6 @@ const visualizationIndexAssetFromRecord = (record: GoalVisualizationRecord): Jso
   provider: record.provider,
   description: record.description,
   altText: record.altText,
-  titleEn: record.titleEn,
-  descriptionEn: record.descriptionEn,
-  altTextEn: record.altTextEn,
   lang: record.lang,
   license: record.license,
   reviewStatus: record.reviewStatus,
@@ -2463,7 +2465,7 @@ const writeIndependentFile = (target: string, content: Buffer) => {
   writeFileSync(target, content)
 }
 
-const validateSemanticReconstruction = (params: {
+export const validateSemanticReconstruction = (params: {
   zipPath: string
   rdfPath: string
   outDir: string

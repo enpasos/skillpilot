@@ -1,0 +1,1269 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "87df31e7-d692-563a-ad91-989d9f85368d",
+ "label": "the-hybridisation-model",
+ "title": "Das Hybridisierungsmodell",
+ "taskId": "ce1553e1-3ab7-588d-bb01-eefda01ad4d5",
+ "contentSha256": "sha256:e2fcd84b36d065d12ba8546d5da422da964985b53c8402333d7b1104fcdfd1fb",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "connector: turn 0: the coach mistyped the name of confirm_skillpilot_completion_contract; the host refused the call, and the coach repeated it correctly in the same turn",
+  "turn 0: working note in German before confirm_skillpilot_completion_contract: \"Ich habe den falschen Tool-Namen verwendet; ich nutze jetzt den registrierten.\""
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "d29bbbf09e3ac4508b8c8e3657e526501ff4ed93",
+  "backendBuild": "d29bbbf09e3ac4508b8c8e3657e526501ff4ed93",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:ceac7d0c0e4ae4730545b8a1028a442288385157636f2bd6bbb0bf2f59207585"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ea8080bd9adc1b3049b76459af6ccbc14bdf474319142f76eeb5cb4983578c6b",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:8ab68f9f30237e55455a9d40b61aa904073389f3c40211002ed2d0b5a5ba66f5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:937686e10d215faf73c999fa1123ae91ec199215096e5e1294bb9381ab6fa2a9",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:4f7f19c4e20176a56366e79106499d554bf78100d8d3a42be67dcbe12a0a48ca"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-ee91f817",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "the-hybridisation-model"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 14,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-ee91f817/manual/walk-manual-transcript-14.json",
+   "finalSha256": "sha256:b21ae839eef67f3e5a43e6a777694490395ca9c39e90b1dac3e02362502ef017",
+   "sha256": "sha256:5a342d866dbcbb345803b7c3cb8b45c0c7e2885731703ae8d9b63a67e358e7c0",
+   "bytes": 56626,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 25,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "37b4081a-244a-58d8-b448-88ed83344210",
+   "chosenBy": "learner by a plain request to continue",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "37b4081a-244a-58d8-b448-88ed83344210",
+     "completed": true,
+     "turn": 1,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "c98683ae-3309-581e-b02b-b10ad703d8a0",
+     "completed": true,
+     "turn": 7,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "e8ec00a8-48d4-5fa3-9f0e-2ae365328a2e",
+     "completed": true,
+     "turn": 9,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 5,
+   "conversation": 1,
+   "stoppedAtGoalId": "c98683ae-3309-581e-b02b-b10ad703d8a0",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 6,
+   "newLearningSession": true,
+   "resumedAtGoalId": "c98683ae-3309-581e-b02b-b10ad703d8a0",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "ce1553e1-3ab7-588d-bb01-eefda01ad4d5",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:664f41f3da09ca6acce34f161540944e98e549543c55baadb5f9fba6d1171123",
+    "rubricRevision": "sha256:dbacd28ef036971d68efce4ee99f09ad6505485806d32f23a850c1caa6d5f11e",
+    "fingerprint": "sha256:656e21d0090ee30b5044394f375911d75b6114b55527a739c0ce833343e08173",
+    "passedAt": "2026-12-24T19:54:16.571954Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 10,
+   "taskCoverage": 0.974,
+   "handedInTurn": 11,
+   "evaluatedInTurn": 11,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 11,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 11,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:664f41f3da09ca6acce34f161540944e98e549543c55baadb5f9fba6d1171123",
+    "rubricRevision": "sha256:dbacd28ef036971d68efce4ee99f09ad6505485806d32f23a850c1caa6d5f11e",
+    "fingerprint": "sha256:656e21d0090ee30b5044394f375911d75b6114b55527a739c0ce833343e08173",
+    "passedAt": "2026-12-24T19:54:16.571954Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "707998c1-872d-582d-a2d6-14e7d967cbdb",
+   "toTitle": "Organische Moleküle mit Molecular Modelling darstellen",
+   "to": {
+    "outside": true
+   },
+   "turn": 13,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "37b4081a-244a-58d8-b448-88ed83344210",
+   "preparedStart": true,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 4,
+   "goalId": "c98683ae-3309-581e-b02b-b10ad703d8a0",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 8,
+   "goalId": "e8ec00a8-48d4-5fa3-9f0e-2ae365328a2e",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 10,
+   "goalId": "ce1553e1-3ab7-588d-bb01-eefda01ad4d5",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 13,
+   "goalId": "707998c1-872d-582d-a2d6-14e7d967cbdb",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [
+  {
+   "turn": 0,
+   "kind": "workingNote",
+   "language": "de",
+   "beforeTool": "confirm_skillpilot_completion_contract",
+   "text": "Ich habe den falschen Tool-Namen verwendet; ich nutze jetzt den registrierten."
+  }
+ ],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T19:50:17.243Z",
+   "endedAt": "2026-12-24T19:51:46.442Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-24T19:51:47.754Z",
+   "endedAt": "2026-12-24T19:55:06.347Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "37b4081a-244a-58d8-b448-88ed83344210": "Hybridisierung zur Vorhersage organischer Bindungsverhältnisse nutzen",
+  "c98683ae-3309-581e-b02b-b10ad703d8a0": "Organische Moleküle mit dem Hybridisierungsmodell darstellen",
+  "e8ec00a8-48d4-5fa3-9f0e-2ae365328a2e": "Räumlichen Bau organischer Moleküle modellgestützt begründen",
+  "ce1553e1-3ab7-588d-bb01-eefda01ad4d5": "Der Blick entlang der Kette",
+  "707998c1-872d-582d-a2d6-14e7d967cbdb": "Organische Moleküle mit Molecular Modelling darstellen",
+  "1e519951-9850-5a07-ac82-d9f0075e3d05": "Lernkarten - Atombau und Bindung"
+ },
+ "cost": {
+  "coachUsd": 1.1979,
+  "learnerUsd": 0.3299,
+  "totalUsd": 1.5278
+ },
+ "startedAt": "2026-12-24T19:50:17.243Z",
+ "finishedAt": "2026-12-24T19:55:06.347Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Ich habe den falschen Tool-Namen verwendet; ich nutze jetzt den registrierten.",
+    "Dein aktives Lernziel: Hybridisierung zur Vorhersage organischer Bindungsverhältnisse nutzen\n\nDu kennst schon Orbitalmodell, EPA-Modell und Alkane/Alkene/Alkine. Darauf bauen wir jetzt auf.\n\n**Der Kern in Kürze:** Methan hat vier gleich lange C–H-Bindungen (rund 109 pm), obwohl Kohlenstoff im Grundzustand ein 2s- und drei 2p-Orbitale hat. Die Hybridisierung ist eine Näherung. Man bildet Linearkombinationen (gewichtete Summen) aus Orbitalen desselben Atoms. Beim Methan ergeben 2s und drei 2p vier gleichwertige sp³-Orbitale, die zu den Ecken eines Tetraeders zeigen. Jedes überlappt mit einem H-1s-Orbital zu einer σ-Bindung.\n\nAm Atom zählst du die σ-Bindungen plus die freien Elektronenpaare:\n- Summe 4: sp³, 109,5°, kein übriges p-Orbital\n- Summe 3: sp², 120°, ein übriges p-Orbital\n- Summe 2: sp, 180°, zwei übrige p-Orbitale\n\nÜbrige p-Orbitale überlappen seitlich mit denen des Nachbarn und bilden π-Bindungen. Eine Mehrfachbindung zählt dabei nur als eine σ-Bindung zum Nachbarn.\n\n**Deine Aufgabe: Ein Platz am Stickstoffatom**\n\nIm Dimethylamin, CH₃–NH–CH₃, hat das Stickstoffatom fünf Valenzelektronen. Du kannst am Stickstoff dieselbe Zählweise wie am Kohlenstoff benutzen.\n\n1. Welche Elektronengruppen findest du am Stickstoffatom? Erkläre an diesem Atom, wie du durch Linearkombination die passenden Hybridorbitale erhältst und wozu du jedes davon brauchst.\n2. Welche Orbitale treffen bei einer Bindung zwischen Kohlenstoff und Stickstoff aufeinander? Sage voraus, ob das Stickstoffatom mit seinen drei Nachbarn in einer Ebene liegt. Begründe.\n3. Stell dir einen Film vor. Er zeigt ein einzelnes Stickstoffatom, das erst seine Orbitale mischt und dann die anderen Atome an sich bindet. Welche Erklärung müsste der Film dazu geben, damit kein falscher Eindruck entsteht?\n\nSchreib einfach auf, was dir dazu einfällt. Wenn du bei einem Punkt unsicher bist, sag Bescheid, dann erkläre ich ihn dir noch einmal."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "37b4081a-244a-58d8-b448-88ed83344210"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "foreign",
+     "name": "[opaque:57c3c4924f6974d2]",
+     "input": {},
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "37b4081a-244a-58d8-b448-88ed83344210"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "37b4081a-244a-58d8-b448-88ed83344210",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 10
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "37b4081a-244a-58d8-b448-88ed83344210",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "37b4081a-244a-58d8-b448-88ed83344210",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "37b4081a-244a-58d8-b448-88ed83344210",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 27.1
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Elektronengruppen am N:**\nStickstoff hat zwei σ-Bindungen zu den C-Atomen, eine σ-Bindung zum H und ein freies Elektronenpaar. Das sind 3 + 1 = 4 Gruppen, also sp³.\nIch mische das 2s-Orbital und die drei 2p-Orbitale von N durch Linearkombination (gewichtete Summe). Daraus entstehen vier gleichwertige sp³-Hybridorbitale, die zu den Ecken eines Tetraeders zeigen.\n- Drei davon sind je mit einem Elektron besetzt. Sie überlappen mit einem C-sp³-Orbital (zweimal) bzw. mit dem H-1s-Orbital und bilden die drei σ-Bindungen.\n- Das vierte ist mit zwei Elektronen besetzt und ist das freie Elektronenpaar.\nKontrolle der Elektronen: 3 · 1 + 2 = 5, das passt zu den fünf Valenzelektronen.\n\n**2. C–N-Bindung und Geometrie:**\nEs treffen ein sp³-Hybridorbital des Kohlenstoffs und ein sp³-Hybridorbital des Stickstoffs aufeinander. Sie überlappen frontal, das ergibt eine σ-Bindung.\nDas N-Atom liegt mit seinen drei Nachbarn (C, C, H) nicht in einer Ebene. Die vier sp³-Orbitale zeigen tetraedrisch, das freie Paar nimmt eine Ecke ein. Die drei Bindungspartner bilden daher eine trigonale Pyramide, N sitzt an der Spitze. Der Winkel ist etwa 109,5°, durch die stärkere Abstoßung des freien Paares vermutlich etwas kleiner (ich glaube, rund 107° oder weniger).\n\n**3. Der Film:**\nDer Film müsste klarstellen, dass Hybridisierung kein echter zeitlicher Vorgang ist, bei dem das Atom erst mischt und dann bindet. Sie ist ein mathematisches Modell, eine Näherung, mit der man die tatsächliche Geometrie im Molekül beschreibt. Das Mischen und das Bilden der Bindungen passieren nicht nacheinander. Außerdem würde ein einzelnes isoliertes N-Atom nicht hybridisieren, die Hybridorbitale beschreiben den Zustand im Molekül, in dem die Nachbaratome die Geometrie bestimmen.\n\nBei der Winkelabweichung durch das freie Paar bin ich nicht ganz sicher, ob meine Begründung so stimmt.",
+   "coach": [
+    "Alle drei Kriterien sind erfüllt, deshalb speichere ich das jetzt.",
+    "Das hast du sehr gut gelöst. Meiner Einschätzung nach ist das Lernziel „Hybridisierung zur Vorhersage organischer Bindungsverhältnisse nutzen“ damit gemeistert, und ich habe es gespeichert.\n\n**Was du gezeigt hast:**\n- **Hybridorbitale:** Du hast am Stickstoff 3 σ-Bindungen und 1 freies Paar gezählt, also vier Gruppen und sp³. Die vier Hybridorbitale hast du als Linearkombination aus 2s und den drei 2p-Orbitalen erklärt. Dazu hast du die drei Bindungen und das freie Paar richtig zugeordnet und die Elektronenzahl kontrolliert (3·1 + 2 = 5).\n- **C–N-Bindung und Geometrie:** Die C–N-σ-Bindung entsteht durch frontale Überlappung von sp³ mit sp³. Dass das N-Atom nicht in einer Ebene mit seinen Nachbarn liegt, hast du mit der trigonalen Pyramide begründet.\n- **Der Film:** Du hast Hybridisierung als Näherungsmodell erkannt und vom zeitlichen Ablauf beim Binden getrennt. Dass die Hybridorbitale den Zustand im Molekül beschreiben, hast du auch benannt.\n\n**Zu deiner Unsicherheit beim Winkel:** Deine Begründung stimmt. Das freie Paar liegt nur am eigenen Kern und braucht mehr Raum. Es stößt die Bindungspartner stärker ab als eine Bindung es täte. Dadurch rücken die Bindungen näher zusammen, und der Winkel ist kleiner als 109,5°. Bei Aminen liegt er etwa bei 107° oder etwas darunter. Das passt zu deiner Vermutung.\n\nFür dich sind außerdem Karteikarten dieser Einheit fällig (1 Karte). Möchtest du mit den Karten weitermachen? Danach kann es mit dem nächsten Thema weitergehen. Oder möchtest du noch bei Hybridisierung bleiben und Fragen klären?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "37b4081a-244a-58d8-b448-88ed83344210",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "37b4081a-244a-58d8-b448-88ed83344210",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "c98683ae-3309-581e-b02b-b10ad703d8a0"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.9,
+    "learner": 7.9
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Deine Lernkarte zum Hybridisierungsmodell ist bereit. Du siehst sie im Karten-Fenster. Dort bewertest du sie auch selbst.\n\nSag mir danach einfach Bescheid, dann machen wir mit dem nächsten Thema weiter. Zur Wahl stehen:\n- Organische Moleküle mit dem Hybridisierungsmodell darstellen\n- Räumlichen Bau organischer Moleküle modellgestützt begründen"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "1e519951-9850-5a07-ac82-d9f0075e3d05",
+      "practiceScopeId": "87df31e7-d692-563a-ad91-989d9f85368d",
+      "expectedStateVersion": 11
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 11,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.1,
+    "learner": 2
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Karte ist erledigt, es sind keine Karten mehr fällig. Jetzt geht es mit dem nächsten Thema weiter. Du kannst wählen:\n\n1. **Organische Moleküle mit dem Hybridisierungsmodell darstellen**: Du zeigst Hybridorbitale, übrige p-Orbitale und ihre Überlappung zu σ- und π-Bindungen so, dass auch die räumliche Ausrichtung erkennbar ist.\n2. **Räumlichen Bau organischer Moleküle modellgestützt begründen**: Du leitest aus der Strukturformel Winkel und die Reihenfolge der Bindungslängen ab, mit Hybridisierung und EPA-Modell.\n\nWelches möchtest du zuerst angehen? Ich würde mit der ersten Option beginnen, weil sie die Grundlage für die zweite legt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "c98683ae-3309-581e-b02b-b10ad703d8a0"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.7,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Organische Moleküle mit dem Hybridisierungsmodell darstellen\n\n**Warum ist Ethin gerade?** Beim Schweißgas Ethin, H–C≡C–H, liegen alle Kerne auf einer Linie. Trotzdem gibt es drei Bindungsstriche. Das geht so:\n- Jedes C-Atom hat zwei Nachbarn und kein freies Paar. Es bekommt deshalb zwei sp-Orbitale aus 2s und einem 2p-Orbital. Sie zeigen in entgegengesetzte Richtungen (180°).\n- Die sp-Orbitale bilden alle drei σ-Bindungen: eine C–C-Bindung und zwei C–H-Bindungen.\n- An jedem C bleiben zwei 2p-Orbitale übrig. Sie stehen senkrecht zur Linie und senkrecht zueinander. Sie überlappen seitlich und bilden zwei π-Bindungen, eine „oben/unten\" und eine „vorn/hinten\". Ethin hat also eine σ- und zwei π-Bindungen.\n\n**Doppelbindung (sp²):** An jedem C liegen drei σ-Bindungen in einer Ebene (120°). Das übrige 2p-Orbital steht senkrecht auf dieser Ebene. Damit die beiden 2p-Orbitale parallel liegen und überlappen können, müssen die beiden C-Atome und ihre direkten Nachbarn in einer Ebene liegen.\n\n**Deine Aufgabe: Welche Atome liegen auf dem Blatt?**\n\nDu willst ein Modell von 2-Methylbut-2-en zeichnen: CH₃–C(CH₃)=CH–CH₃. Leg die Doppelbindung in die Papierebene. Denk dir die Atomkerne als Punkte, die auch vor oder hinter dem Blatt liegen können.\n\n1. Beschreibe das ganze Molekül in Worten. Welche Hybridorbitale und welche idealen Winkel passen zu den einzelnen Kohlenstoffatomen? Welche Orbitale überlappen bei jeder Art von Bindung? Zähle die σ- und die π-Bindungen getrennt.\n2. Stell dir die beiden 2p-Orbitale der Doppelbindung senkrecht zum Blatt vor. Welche Kerne müssen dann in der Papierebene liegen? Begründe.\n3. Kannst du auch alle übrigen Kerne auf das Blatt drücken, ohne Bindungswinkel zu verändern?\n\nSchreib auf, was dir einfällt. Wenn du irgendwo nicht weiterkommst, erkläre ich dir den Punkt gern."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "c98683ae-3309-581e-b02b-b10ad703d8a0",
+      "expectedStateVersion": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 13
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c98683ae-3309-581e-b02b-b10ad703d8a0",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "e8ec00a8-48d4-5fa3-9f0e-2ae365328a2e"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "c98683ae-3309-581e-b02b-b10ad703d8a0",
+      "expectedStateVersion": 13
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c98683ae-3309-581e-b02b-b10ad703d8a0",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.4,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, bis zum nächsten Mal! Das Lernziel „Organische Moleküle mit dem Hybridisierungsmodell darstellen“ bleibt offen, und die Aufgabe zu 2-Methylbut-2-en kannst du dann in Ruhe angehen. Das Ziel „Hybridisierung zur Vorhersage organischer Bindungsverhältnisse nutzen“ hast du heute schon gemeistert. Schönen Tag und frohe Weihnachten!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c98683ae-3309-581e-b02b-b10ad703d8a0",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.9
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Organische Moleküle mit dem Hybridisierungsmodell darstellen\n\nEthin (H–C≡C–H) sieht auf dem Papier gerade aus, und trotzdem stehen dort drei Striche zwischen den Atomen. Das passt, weil die drei Bindungen nicht gleich sind. Eine davon ist eine σ-Bindung. Zwei sind π-Bindungen.\n\n- **σ-Bindungen:** Jedes C-Atom bildet zwei sp-Hybridorbitale, die in entgegengesetzte Richtungen zeigen (180°). Die nach innen gerichteten überlappen längs der Linie. Die nach außen überlappen mit dem 1s-Orbital von H.\n- **π-Bindungen:** An jedem C-Atom bleiben zwei 2p-Orbitale übrig. Sie stehen senkrecht zur Kernverbindung und senkrecht zueinander. Mit den Nachbar-Orbitalen überlappen sie seitlich: einmal oben und unten, einmal vorn und hinten.\n- **Doppelbindung (sp²):** Die drei σ-Bindungen an jedem C-Atom liegen in einer Ebene (ca. 120°). Das 2p-Orbital steht senkrecht dazu. Damit die 2p-Orbitale parallel liegen und überlappen können, müssen die beiden C-Atome und ihre direkten Nachbarn in einer Ebene liegen.\n\n**Aufgabe: Welche Atome liegen auf dem Blatt?**\nDu willst ein Modell von 2-Methylbut-2-en zeichnen: CH₃–C(CH₃)=CH–CH₃. Leg die Doppelbindung in die Papierebene. Die Atomkerne darfst du dir als Punkte denken, die auch vor oder hinter dem Blatt liegen können.\n\n1. Beschreibe das ganze Molekül in Worten. Welche Hybridorbitale und welche idealen Winkel gehören zu den fünf Kohlenstoffatomen?\n2. Welche Orbitale überlappen bei jeder Art von Bindung? Zähle die σ- und die π-Bindungen getrennt.\n3. Stell dir die beiden 2p-Orbitale der Doppelbindung senkrecht zum Blatt vor. Welche Kerne müssen dann in der Papierebene liegen? Begründe.\n4. Kannst du auch alle übrigen Kerne auf das Blatt drücken, ohne Bindungswinkel zu verändern?\n\nWenn du magst, fang mit deiner eigenen Idee an. Wenn dir etwas unklar ist, erkläre ich es dir gern noch einmal an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c98683ae-3309-581e-b02b-b10ad703d8a0",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "e8ec00a8-48d4-5fa3-9f0e-2ae365328a2e"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "c98683ae-3309-581e-b02b-b10ad703d8a0",
+      "expectedStateVersion": 13
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c98683ae-3309-581e-b02b-b10ad703d8a0",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.4
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Zu 1 (Beschreibung):**\nDas Molekül hat fünf C-Atome, davon zwei sp²- und drei sp³-hybridisierte.\n- C2 (das C mit den zwei CH₃-Gruppen) und C3 (das =CH) sind sp². Sie haben je drei σ-Bindungen in einer Ebene mit idealen Winkeln von ca. 120° und je ein übriges 2p-Orbital senkrecht zu dieser Ebene.\n- Die drei CH₃-Kohlenstoffe (C1, die zweite Methylgruppe an C2 und C4) sind sp³. Sie sind tetraedrisch gebaut, mit Winkeln von ca. 109,5°.\n\n**Zu 2 (Bindungen):**\n- σ C–C: C1–C2 und C2–CH₃ (sp³–sp²), C2–C3 (sp²–sp²), C3–C4 (sp²–sp³). Das sind 4 σ-Bindungen.\n- σ C–H: 9 H an den Methylgruppen (sp³–1s) und 1 H an C3 (sp²–1s). Das sind 10 σ-Bindungen.\n- Insgesamt gibt es also 14 σ-Bindungen.\n- π: Es gibt 1 π-Bindung, nämlich 2p–2p seitlich zwischen C2 und C3.\n- Kontrolle: C₅H₁₀ hat 4 + 10 = 14 σ-Bindungen. Dazu kommt die eine π-Bindung für die Doppelbindung, also insgesamt 15 Bindungen. Das passt.\n\n**Zu 3 (Ebene):**\nStehen die 2p-Orbitale senkrecht zum Blatt, liegen die σ-Gerüste von C2 und C3 im Blatt. Das gilt für die zwei sp²-C-Atome und ihre direkten Nachbarn: die beiden C der Methylgruppen an C2, das H an C3 und das C4. Das sind 6 Kerne. Die Begründung ist: Die zwei p-Orbitale können nur seitlich überlappen, wenn sie parallel stehen. Dann müssen auch die beiden trigonalen Ebenen zusammenfallen. Eine Drehung um die C=C-Achse würde die Überlappung zerstören, deshalb ist die Bindung nicht drehbar.\n\n**Zu 4 (alle Kerne aufs Blatt?):**\nNein. Die Methylgruppen sind sp³ mit ca. 109,5°. Von jeder CH₃-Gruppe kann höchstens ein H in der Blattebene liegen. Die anderen zwei liegen dann vor und hinter dem Blatt. Alle H flach zu drücken würde die Winkel auf 120° oder 180° aufweiten. Das ändert die Bindungswinkel und passt nicht zum sp³-Modell. Mindestens 6 der 9 Methyl-H liegen also außerhalb der Ebene.",
+   "coach": [
+    "Das war eine sehr saubere Lösung, und ich habe das Lernziel **Organische Moleküle mit dem Hybridisierungsmodell darstellen** als gemeistert gespeichert.\n\n- **Hybridisierung:** Du hast die zwei sp²-Kohlenstoffe (ca. 120°, 2p-Orbital senkrecht zur Ebene) und die drei sp³-Kohlenstoffe (ca. 109,5°) richtig zugeordnet.\n- **Bindungen:** Du hast für jede Bindungsart die überlappenden Orbitale genannt und 14 σ- und 1 π-Bindung gezählt. Deine Kontrolle über C₅H₁₀ war ein guter Check.\n- **Ebene:** Du hast die sechs Kerne in der Ebene richtig bestimmt. Du hast begründet, dass nur parallele 2p-Orbitale seitlich überlappen können und dass die Bindung deshalb nicht drehbar ist.\n- **Grenze des Flachlegens:** Du hast erkannt, dass die Tetraeder der CH₃-Gruppen nicht flach werden können, ohne die Winkel zu ändern. Mindestens 6 der 9 Methyl-H liegen außerhalb der Ebene.\n\nAls Nächstes steht das Ziel **Räumlichen Bau organischer Moleküle modellgestützt begründen** an. Dabei begründest du aus der Strukturformel, wie die Atome im Raum liegen. Du schließt aus der Hybridisierung auf die Winkel und ordnest die Bindungslängen nach Einfach-, Doppel- und Dreifachbindung.\n\nPasst es für dich, damit weiterzumachen, oder möchtest du vorher noch etwas zum Hybridisierungsmodell fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "c98683ae-3309-581e-b02b-b10ad703d8a0",
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "c98683ae-3309-581e-b02b-b10ad703d8a0",
+      "savedMastery": 1,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "e8ec00a8-48d4-5fa3-9f0e-2ae365328a2e"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11,
+    "learner": 13.8
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Räumlichen Bau organischer Moleküle modellgestützt begründen\n\nEin reifer Apfel gibt Ethen ab, und das Gas lässt Bananen schneller reifen. Vom Ethan (CH₃–CH₃) zum Ethen (CH₂=CH₂) musst du an jedem Ende ein H wegnehmen. Warum rücken dabei die C-Atome näher zusammen, und warum ändern sich die Winkel?\n\n**Bindungslänge:**\n- Im Ethan überlappen zwei sp³-Orbitale längs der Kernverbindung. Der C–C-Abstand beträgt etwa 154 pm.\n- Im Ethen kommt zur σ-Bindung durch die seitliche Überlappung eine π-Bindung dazu. Beide Kerne ziehen auch dieses gemeinsame Elektronenpaar an. Der Abstand sinkt auf etwa 134 pm.\n- Bei einer Dreifachbindung kommt noch eine π-Bindung dazu, und der Abstand ist meist noch kleiner.\n\n**Winkel (EPA-Modell):**\n- Die Elektronengruppen stoßen einander ab und weichen sich möglichst weit aus.\n- Im Ethan hat jedes C vier Gruppen, das passt zu sp³ (tetraedrisch).\n- Im Ethen hat jedes C drei Gruppen, das passt zu sp² (eben).\n- Die Doppelbindung zählt als eine Gruppe, braucht aber mehr Raum. Sie drückt die beiden C–H-Bindungen etwas zusammen, der H–C–H-Winkel beträgt nur etwa 117°. Die beiden anderen Winkel sind dann je (360° − 117°)/2 = 121,5°.\n\n**Einfachbindungen können unterschiedlich lang sein.** Im Propen (CH₃–CH=CH₂) ist die C–C-Einfachbindung etwa 150 pm lang, kürzer als im Ethan. Die Faustregel lautet: Je größer der s-Anteil der Hybridorbitale, desto kürzer ist die Bindung meist. sp³ hat ¼ s-Anteil, sp² ⅓ und sp ½. Der s-Anteil allein erklärt das aber nicht, die genaue Länge liefert die Messung.\n\n**Aufgabe: Wo sitzt die Doppelbindung?**\nAuf dem Etikett eines Alkens steht „Hex-…-en“, die Zahl ist verwischt. Die Kette ist unverzweigt. In der Mitte ist der Abstand benachbarter C-Kerne besonders kurz. Auf beiden Seiten ist die Bindung gleich neben der Mitte etwas kürzer als die ganz außen.\n\n1. Wie viele Bindungsstriche bleiben bei C₆H₁₂ für die Bindungen zwischen C-Atomen? Leite die Halbstrukturformel her. Warum passt Hex-2-en nicht?\n2. Vergleiche die Orbitale an den beiden längeren Bindungen auf jeder Seite. Wie passt der Längenunterschied zur Faustregel?\n3. Wo erwartest du den größeren Winkel zwischen den Bindungen zu den benachbarten C-Atomen, am zweiten oder am dritten Atom von links? Begründe mit dem EPA-Modell. Wie sicher kennst du den Winkel damit?\n\nProbier es gern zuerst selbst. Wenn du bei einem Punkt hängst, sag Bescheid, dann erkläre ich ihn dir."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "e8ec00a8-48d4-5fa3-9f0e-2ae365328a2e",
+      "expectedStateVersion": 14,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 15
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e8ec00a8-48d4-5fa3-9f0e-2ae365328a2e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "e8ec00a8-48d4-5fa3-9f0e-2ae365328a2e",
+      "expectedStateVersion": 15
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e8ec00a8-48d4-5fa3-9f0e-2ae365328a2e",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 18.6,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Zu 1 (Halbstrukturformel):**\nC₆H₁₂ hat zwei H weniger als Hexan (C₆H₁₄), also genau eine C=C-Doppelbindung. Die Kette hat 5 Verbindungen zwischen C-Atomen, eine davon ist doppelt. Das sind 6 Bindungsstriche zwischen C-Atomen.\nDie Mitte der sechs C-Atome liegt zwischen C3 und C4. Dort ist der Abstand am kürzesten, also sitzt hier die Doppelbindung: CH₃–CH₂–CH=CH–CH₂–CH₃, Hex-3-en.\nHex-2-en (CH₃–CH=CH–CH₂–CH₂–CH₃) passt nicht, weil die Doppelbindung dann zwischen C2 und C3 läge, nicht in der Mitte. Außerdem wäre das Molekül nicht symmetrisch. Die Bindungslängen wären auf beiden Seiten nicht gleich verteilt.\n\n**Zu 2 (Orbitale und Faustregel):**\n- C1–C2 (außen): sp³–sp³, der s-Anteil beträgt je ¼.\n- C2–C3 (neben der Mitte): sp³–sp². C3 hat ⅓ s-Anteil, die Bindung hat also im Mittel mehr s-Anteil.\n- Nach der Faustregel ist die Bindung C2–C3 kürzer als C1–C2, und das passt zur Beobachtung. Auf der anderen Seite gilt dasselbe für C4–C5 und C5–C6.\n- C3=C4 ist am kürzesten (sp²–sp² mit σ- und π-Bindung).\n\n**Zu 3 (Winkel):**\n- Am zweiten Atom (C2) hat das C vier Elektronengruppen, ideal sind ca. 109,5° (tetraedrisch).\n- Am dritten Atom (C3) hat das C drei Gruppen, ideal sind ca. 120° (trigonal-planar). Die Doppelbindung braucht mehr Raum und die Alkylgruppe ist größer als H, deshalb erwarte ich eher etwas mehr als 120°.\n- Der größere Winkel (C2–C3=C4) liegt also am dritten Atom.\n- Sicher ist die Tendenz (am C3 größer als am C2). Eine genaue Gradzahl liefert das EPA-Modell nicht, dafür braucht man eine Messung. Mein Tipp ist ca. 109–112° am C2 und ca. 120–125° am C3, aber das ist eine Schätzung.",
+   "coach": [
+    "Auch dieses Lernziel, **Räumlichen Bau organischer Moleküle modellgestützt begründen**, ist gemeistert und gespeichert.\n\n- **Struktur:** Du hast aus C₆H₁₂ genau eine C=C-Doppelbindung abgeleitet. Mit dem kürzesten Abstand in der Mitte kamst du auf Hex-3-en und konntest Hex-2-en ausschließen.\n- **Faustregel:** Du hast die kürzere Einfachbindung neben der Doppelbindung (sp³–sp²) dem größeren s-Anteil am sp²-Kohlenstoff zugeordnet. Die Doppelbindung C3=C4 hast du richtig als die kürzeste Bindung erkannt.\n- **Winkel:** Du hast den größeren Winkel am C3 begründet: Dort gibt es drei statt vier Elektronengruppen. Du hast auch gesagt, dass das EPA-Modell nur Tendenzen liefert und die genauen Gradzahlen eine Messung brauchen.\n\nAls Nächstes steht die Prüfung **Der Blick entlang der Kette** an. Darin erschließt du aus Kernabständen zwei Strukturen und stellst ihre Bindungen im Orbitalmodell dar. Du sagst die Lage der Wasserstoffatome voraus und prüfst eine Erklärung der Hybridisierung. Sie läuft wie eine schriftliche Arbeit: Du bekommst alle Teile auf einmal und gibst einmal ab. Währenddessen gibt es keine Hilfen.\n\nMöchtest du direkt damit weitermachen, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e8ec00a8-48d4-5fa3-9f0e-2ae365328a2e",
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e8ec00a8-48d4-5fa3-9f0e-2ae365328a2e",
+      "savedMastery": 1,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "ce1553e1-3ab7-588d-bb01-eefda01ad4d5"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.4,
+    "learner": 13.3
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Der Blick entlang der Kette\n\nDas ist die Prüfung. Du arbeitest allein und gibst alles einmal ab. Vor der Abgabe bespreche oder korrigiere ich nichts und gebe keine Hinweise. Maximal sind **12 Punkte** erreichbar.\n\n**Aufgabe**\n\nFür eine Ausstellung sollst du Modelle von zwei verschiedenen Molekülen bauen. Auf beiden Schildern steht C₃H₄. Die Kohlenstoffatome bilden jeweils eine offene Kette. Jedes Kohlenstoffatom hat vier Bindungsstriche. Auf der Rückseite stehen die gerundeten Abstände benachbarter Kohlenstoffkerne.\n\n| Modell | links bis Mitte | Mitte bis rechts |\n| --- | --- | --- |\n| X | 131 pm | 131 pm |\n| Y | 146 pm | unleserlich |\n\n**A · Die beiden Modelle**\n\n1. Welche Halbstrukturformel gehört auf welches Schild? Leite aus der Summenformel her, wie viele Bindungsstriche du zwischen den Kohlenstoffatomen insgesamt verteilen musst. Begründe die Zuordnung der Abstände mit der Wirkung der π-Bindungen. Wo ordnest du den fehlenden Abstand im Vergleich zu den beiden bekannten Längen ein?\n2. Schreibe für beide Modelle eine Bauanleitung in Worten. Gib für jedes Kohlenstoffatom die Hybridisierung und die idealen Bindungswinkel an. Beschreibe für jede Art von Bindung, welche Orbitale wie überlappen. Gleiche Bindungen kannst du zusammenfassen. Wie viele σ- und wie viele π-Bindungen hat jedes Molekül insgesamt?\n3. Schau bei X vom linken Kohlenstoffatom aus die Kette entlang. Welches Muster bilden aus dieser Sicht die Bindungen zu den Wasserstoffatomen an beiden Enden? Begründe deine Vorhersage vom mittleren Atom bis zu den Enden mit dem EPA-Modell und der Ausrichtung der Orbitale. Dreh das Modell so, dass du ein vorderes Wasserstoffatom auf zwölf Uhr siehst. Wo siehst du die übrigen Wasserstoffatome auf dem Zifferblatt?\n\n**B · Ein Text für die Ausstellung**\n\nIn einem erfundenen Entwurf zu CH₃–C(CH₃)₂–CH₃ steht über das mittlere Kohlenstoffatom:\n\n„Wir brauchen vier gleichwertige Hybridorbitale. Jedes der vier äußeren Kohlenstoffatome liefert dafür ein Orbital. Noch bevor die Bindungen entstehen, mischt das mittlere Atom diese vier Orbitale.\"\n\n- Was stimmt an dem Entwurf?\n- Ersetze die falsche Erklärung durch eine richtige.\n- Erkläre die Linearkombination am mittleren Atom. Welche Orbitale gehen wie in die Rechnung ein? Welche Rolle spielen die Orbitale der Nachbarn?\n- Was sagt die Rechnung über den zeitlichen Ablauf aus?\n- Welchen Anteil hat das s-Orbital an jedem dieser Hybridorbitale?\n\nWenn du Teile schickst, bestätige ich nur den Eingang und frage, ob noch mehr kommt. Wenn du nicht weiterkommst, kannst du abgeben, was du hast, und es wird so bewertet. Du kannst die Prüfung auch ohne Punktzahl verlassen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "ce1553e1-3ab7-588d-bb01-eefda01ad4d5",
+      "expectedStateVersion": 16,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 17
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ce1553e1-3ab7-588d-bb01-eefda01ad4d5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ce1553e1-3ab7-588d-bb01-eefda01ad4d5",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.3,
+    "learner": 2
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Abgabe: Der Blick entlang der Kette**\n\n**A1 · Halbstrukturformeln**\n- Rechnung: Drei C-Atome mit je vier Strichen ergeben 12 Striche. 4 davon gehen an die H-Atome, es bleiben 8 Strichenden für C–C. Das sind 4 Bindungsstriche zwischen den C-Atomen, verteilt auf die zwei Verbindungen der offenen Kette.\n- Kontrolle: Propan C₃H₈ hat 2 C–C-Striche. C₃H₄ hat 4 H weniger, also 2 zusätzliche Bindungen (π-Bindungen).\n- Möglich sind 2+2 oder 1+3.\n- **X (131 pm / 131 pm):** Beide Abstände sind gleich und kürzer als eine Einfachbindung (ca. 154 pm). Das passt zu 2+2, also **H₂C=C=CH₂** (Propadien). Jede Verbindung hat eine π-Bindung zusätzlich zur σ-Bindung, die beiden Kerne werden stärker zusammengezogen.\n- **Y (146 pm / ?):** 146 pm ist deutlich länger als 131 pm. Das ist eine Einfachbindung, die durch den sp-Anteil etwas kürzer ist als 154 pm. Die andere Verbindung trägt dann 3 Striche: **H₃C–C≡CH** (Propin).\n- Der fehlende Abstand ist die Dreifachbindung. Ich erwarte etwa 120 pm. Sie ist kürzer als die Doppelbindung (131 pm) und die Einfachbindung (146 pm): C≡C < C=C < C–C.\n\n**A2 · Bauanleitung**\n\n*X (H₂C=C=CH₂):*\n- Mittleres C: sp, 180° (linear). Es hat zwei sp-Orbitale und zwei 2p-Orbitale, die senkrecht zur Achse und senkrecht zueinander stehen.\n- Die beiden äußeren C: sp², ca. 120° (trigonal-planar). Jedes hat ein 2p-Orbital senkrecht zu seiner CH₂-Ebene.\n- σ C–H: 4 Bindungen, sp²–1s (längs überlappend).\n- σ C–C: 2 Bindungen, sp²–sp (längs überlappend).\n- π: 2 Bindungen. Ein 2p des linken C überlappt seitlich mit einem 2p des mittleren C. Das andere 2p des mittleren C überlappt seitlich mit dem 2p des rechten C.\n- Summe: **6 σ und 2 π**.\n\n*Y (H₃C–C≡CH):*\n- CH₃-Kohlenstoff: sp³, ca. 109,5°.\n- Mittleres C: sp, 180°.\n- Endständiges CH: sp, 180°.\n- σ C–H an CH₃: 3 Bindungen, sp³–1s.\n- σ C–H am Ende: 1 Bindung, sp–1s.\n- σ C–C: sp³–sp und sp–sp, zusammen 2 Bindungen.\n- π: 2 Bindungen, jeweils 2p–2p seitlich zwischen den beiden sp-C-Atomen. Die beiden p-Paare stehen senkrecht zueinander.\n- Summe: **6 σ und 2 π**.\n- Kontrolle: Beide Moleküle haben 8 Bindungen insgesamt, wie aus 4 C–C-Strichen plus 4 C–H-Strichen.\n\n**A3 · Blick entlang der Kette bei X**\n- Das mittlere C hat zwei Elektronengruppen (zwei Doppelbindungen). Das EPA-Modell sagt 180°, die Kette ist linear. Die Orbitale passen dazu: sp, und die zwei 2p-Orbitale stehen senkrecht zueinander.\n- Jede π-Bindung braucht parallele 2p-Orbitale. Das linke C-Ende überlappt mit dem einen 2p des mittleren C, das rechte Ende mit dem anderen. Diese beiden p-Orbitale stehen senkrecht zueinander.\n- Die CH₂-Ebene steht senkrecht zum eigenen 2p-Orbital. Daher liegen die beiden CH₂-Ebenen **um 90° gegeneinander gedreht**.\n- Das Muster ist ein Kreuz aus vier H-Atomen. Das vordere H₂-Paar liegt auf einer Linie durch die Achse, das hintere Paar auf einer dazu senkrechten Linie.\n- Mit einem vorderen H auf **12 Uhr** liegt das zweite vordere H auf **6 Uhr**. Die zwei hinteren H liegen auf **3 Uhr** und **9 Uhr**.\n\n**B · Ausstellungstext zu CH₃–C(CH₃)₂–CH₃**\n\n*Was stimmt:* Das mittlere C braucht vier gleichwertige Hybridorbitale. Es sind sp³-Orbitale in tetraedrischer Anordnung (ca. 109,5°), passend zu vier Bindungspartnern.\n\n*Was falsch ist:* Die vier äußeren C-Atome liefern keine Orbitale für die Mischung. Gemischt werden die Orbitale des mittleren Atoms selbst.\n\n*Richtige Erklärung:* Das mittlere C mischt sein eigenes 2s- und seine drei 2p-Orbitale (2pₓ, 2p_y, 2p_z) zu vier gleichwertigen sp³-Hybridorbitalen. Jedes davon überlappt anschließend längs mit einem sp³-Orbital eines Nachbarn.\n\n*Linearkombination am mittleren Atom:* Jedes Hybridorbital ist eine gewichtete Summe aus den vier Orbitalen des Atoms, zum Beispiel:\n- h₁ = ½(2s + 2pₓ + 2p_y + 2p_z)\n- h₂ = ½(2s + 2pₓ − 2p_y − 2p_z)\n- h₃ = ½(2s − 2pₓ + 2p_y − 2p_z)\n- h₄ = ½(2s − 2pₓ − 2p_y + 2p_z)\n\nDie Vorzeichen bestimmen die Richtungen zu den Tetraederecken. Die vier Hybridorbitale sind gleichwertig und stehen orthogonal zueinander. Die Orbitale der Nachbarn gehen in diese Rechnung nicht ein. Sie kommen erst bei der Überlappung ins Spiel.\n\n*Zeitlicher Ablauf:* Die Rechnung sagt nichts über eine zeitliche Abfolge aus. Es gibt kein „erst mischen, dann binden“. Die Hybridisierung ist ein mathematisches Modell, das die Bindungssituation im fertigen Molekül beschreibt, und kein realer Zwischenschritt.\n\n*s-Anteil:* Jedes Hybridorbital hat den Koeffizienten ½ vor dem 2s-Orbital. Der s-Anteil ist (½)² = **¼**, der p-Anteil ¾. Kontrolle: 4 · ¼ = 1, das 2s-Orbital ist vollständig verteilt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast **12 von 12 Punkten** erreicht und die Prüfung **Der Blick entlang der Kette** bestanden. Das Ergebnis ist gespeichert, und damit sind alle 5 Lernziele dieses Abschnitts gemeistert.\n\n**Bewertung**\n\n| Teil | Punkte | Begründung |\n| --- | --- | --- |\n| A1 | 3/3 | Du hast aus C₃H₄ vier C–C-Striche hergeleitet. X ist CH₂=C=CH₂ und Y ist CH₃–C≡CH. Den fehlenden Abstand hast du als kürzesten eingeordnet (C≡C < C=C < C–C). |\n| A2 | 3/3 | Die Hybridisierungen und Idealwinkel stimmen. Du hast die Orbitalüberlappungen für alle σ- und π-Bindungen angegeben, mit 6 σ und 2 π je Molekül. Die Dreifachbindung hast du als eine σ- und zwei zueinander senkrechte π-Bindungen dargestellt. |\n| A3 | 3/3 | Du hast das rechtwinklige Kreuz aus dem linearen Bau (EPA) und den zwei senkrecht zueinander stehenden 2p-Orbitalen der Mitte abgeleitet. Die Uhrzeiten stimmen: 12 und 6 Uhr vorn, 3 und 9 Uhr hinten. |\n| B | 3/3 | Du hast die Mischung des 2s- und der drei 2p-Orbitale am mittleren Atom von der Überlappung mit den Nachbarn getrennt. Du hast ausdrücklich gesagt, dass die Hybridisierung ein Modell ist und kein zeitlicher Ablauf. Der s-Anteil von ¼ stimmt. |\n\n**Vergleich mit der Musterlösung**\n- Bei Y ist der Abstand links (146 pm) größer als bei X (131 pm). Du hast das als Einfachbindung gedeutet, und die Musterlösung sieht es genauso. Dein Hinweis auf den sp-Anteil war eine gute Ergänzung.\n- Die Musterlösung begründet das Kreuz bei X ebenfalls mit den zwei senkrechten 2p-Orbitalen der Mitte. Das EPA-Modell allein legt nur die Linearität fest, nicht die Drehung der Ebenen. Das hast du richtig herausgearbeitet.\n- Deine explizite Linearkombination mit ½(2s ± 2pₓ ± 2p_y ± 2p_z) ging über die Musterlösung hinaus.\n\nDer Abschnitt „Das Hybridisierungsmodell“ ist damit abgeschlossen. Im Moment gibt es kein weiteres Lernziel, das automatisch ansteht. Möchtest du jetzt eine Pause machen, oder soll ich dir zeigen, wie es weitergehen kann?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "ce1553e1-3ab7-588d-bb01-eefda01ad4d5",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "ce1553e1-3ab7-588d-bb01-eefda01ad4d5",
+      "expectedStateVersion": 17,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "ce1553e1-3ab7-588d-bb01-eefda01ad4d5",
+      "savedMastery": 1,
+      "stateVersion": 18,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 22.6,
+    "learner": 32.5
+   }
+  },
+  {
+   "index": 12,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Vielen Dank für die Bewertung und den Vergleich mit der Musterlösung! Ich habe heute noch Zeit und würde gern weiterlernen. Zeig mir gern, wie es weitergehen kann, ich möchte mit dem nächsten Thema anfangen.",
+   "coach": [
+    "Du kannst gleich weitermachen. Der Abschnitt „Das Hybridisierungsmodell“ ist abgeschlossen. Danach gibt es im Moment kein Lernziel, das automatisch drankommt. Du wählst deshalb einen Lernbereich aus, in dem ich weiter mit dir lerne:\n\n1. **Molekülbau im Modell**: der übergeordnete Bereich des Abschnitts, den du gerade abgeschlossen hast. Er hat 8 Lernziele und eine weitere Prüfung, „Zwei Löcher in der Grundplatte“. Das ist der naheliegendste nächste Schritt.\n2. **Erweiterungen ohne festes Halbjahr**: ein breiter Bereich mit vielen vertiefenden Themen und Anwendungen.\n3. **Sekundarstufe II**: der gesamte Oberstufenbereich in der Reihenfolge, die das Curriculum vorsieht.\n4. **Chemie**: der gesamte Chemie-Bereich als Ganzes.\n\nIch empfehle Option 1, weil sie direkt an das anknüpft, was du gerade gelernt hast. Welchen Bereich möchtest du?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 18
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 7.6,
+    "learner": 2.6
+   }
+  },
+  {
+   "index": 13,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich wähle **Molekülbau im Modell**, so wie du es empfiehlst. Das knüpft direkt an das an, was ich gerade gelernt habe. Danke für die Übersicht, ich freue mich aufs Weiterlernen.",
+   "coach": [
+    "Ich habe das nächste Lernziel für dich geöffnet. Jetzt folgt die Einführung.\n\nDein aktives Lernziel: Organische Moleküle mit Molecular Modelling darstellen\n\nAuf der Gasflasche am Grill steht „Propan“, CH₃–CH₂–CH₃. In der Formel stehen die Kohlenstoffatome schön in einer Reihe. Wie weit sind die beiden äußeren im Raum voneinander entfernt?\n\nDas kannst du mit **Molecular Modelling** am Computer herausfinden, zum Beispiel mit der kostenlosen Desktopversion von **Avogadro**:\n\n1. **Bauen:** Wähle beim Zeichenwerkzeug Kohlenstoff und Einfachbindungen. Lass Wasserstoff automatisch ergänzen („Adjust Hydrogens“). Setze mit einem Klick das erste Atom. Zieh von dort zum zweiten und von diesem schräg weiter zum dritten. Zähle nach, ob du acht Wasserstoffatome hast. Ein Klick auf eine Einfachbindung macht daraus eine Doppelbindung.\n2. **Ansehen:** Wähle die Kugel-Stab-Darstellung und dreh das Modell mit dem Navigationswerkzeug. Die Stäbe helfen dir, die Bindungen zu verfolgen. Im echten Molekül gibt es keine Stäbe.\n3. **Rechnen lassen:** Öffne unter „Extensions“ → „Calculate“ den Punkt „Configure“. Wähle das Kraftfeld UFF. Starte dann unter „Extensions“ den Befehl „Optimize Geometry“. Ein Kraftfeld ist ein Satz von Rechenregeln. Weicht eine Bindung von ihrer bevorzugten Länge ab, steigt im Modell die Energie, ähnlich wie bei einer Feder. Auch Bindungswinkel und Abstände zwischen Atomen ohne direkte Bindung zählen. Das Programm verschiebt die Atome, bis die Energie kaum noch sinkt.\n4. **Messen:** Klick mit dem Messwerkzeug die drei C-Atome der Reihe nach an. Der Winkel liegt am zweiten. Ein Beispiel mit UFF ergibt rund 111,3° und je 152,6 pm für beide Bindungen. Falls dein Programm Ångström anzeigt: 1 Å = 100 pm.\n\nEin häufiger Fehler ist, beide Längen zu addieren. Die Kette hat einen Knick. Miss den Abstand der Enden direkt, im Beispiel rund 252 pm. Du hast am Modell gemessen, der Wert für das Molekül ist gerechnet.\n\n**Aufgabe: Wie lang sind die beiden Bindungen?**\nBaue 3-Methylbut-1-en, CH₂=CH–CH(CH₃)–CH₃, selbst in einem Modellierprogramm.\n\n1. Nummeriere die Hauptkette von links nach rechts. Kontrolliere an den Wasserstoffatomen, ob die Doppelbindung und die Seitenkette richtig sitzen. Zeige das Molekül räumlich an.\n2. Miss vor der Minimierung den Winkel an C2 zwischen C1 und C3. Minimiere die Energie. Miss denselben Winkel und die beiden angrenzenden Bindungslängen nochmal.\n3. Gib dein eigenes Rohprotokoll ab, mit Programm, Methode, Halbstrukturformel, Ansicht, Arbeitsschritten, Atomen, Werten und Einheiten. Ein Bild brauchst du nicht.\n4. Dreh das ganze Modell, bis die beiden Bindungen im Bild möglichst gleich lang aussehen. Lies die Längen erneut ab. Was hat sich geändert, was ist gleich geblieben? Begründe.\n\nFalls du kein Programm zur Hand hast, kannst du die letzte Frage mit Beispieldaten bearbeiten. Vor dem Drehen beträgt eine Länge 133,8 pm, die andere 151,2 pm. Die eigene Durchführung bleibt dann offen.\n\nLeg gern los und schick mir dein Protokoll. Wenn du bei einem Schritt hängst, helfe ich dir."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-sekii-chemistry-lk:structure:418203a1-c0d0-576a-a4a8-e49414f22fe6"
+      ],
+      "expectedStateVersion": 18,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 19
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "707998c1-872d-582d-a2d6-14e7d967cbdb"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "707998c1-872d-582d-a2d6-14e7d967cbdb",
+      "expectedStateVersion": 19,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 20
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 20,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "707998c1-872d-582d-a2d6-14e7d967cbdb",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "707998c1-872d-582d-a2d6-14e7d967cbdb",
+      "expectedStateVersion": 20
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "707998c1-872d-582d-a2d6-14e7d967cbdb",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 28.3,
+    "learner": 2.2
+   }
+  }
+ ]
+}

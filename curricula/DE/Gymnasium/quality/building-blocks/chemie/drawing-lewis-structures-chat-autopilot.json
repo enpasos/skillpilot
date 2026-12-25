@@ -1,0 +1,683 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "b4322846-5f10-5da0-9b37-a17ed303c7eb",
+ "label": "drawing-lewis-structures",
+ "title": "Valenzstrichformeln zeichnen",
+ "taskId": "3d096a87-2d51-53ac-884d-2ac4945d05c0",
+ "contentSha256": "sha256:4669ba26fa61133c4563fab850cecbaa4508d1f18763619721ffac30f39b53e9",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "pause Valenzstrichformeln zeichnen: it fell at the closing task, because the goal was stored before the pause could fall"
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "d29bbbf09e3ac4508b8c8e3657e526501ff4ed93",
+  "backendBuild": "d29bbbf09e3ac4508b8c8e3657e526501ff4ed93",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:ec3b2ba140aca54f23c9b55ca85f90812290467b41dcc64bd8ee766553962abc"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:5f6a1fb31dfe3372380c89e36b5c4d2cb9db9866ed578841832bd2edb47f8bbb",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:3a0c1b8482aa64735efb06b63b6bea4d6d251d080cf8536dc69aabd0636e8257",
+    "scripts/config/claude-plugin-e2e.json": "sha256:937686e10d215faf73c999fa1123ae91ec199215096e5e1294bb9381ab6fa2a9",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:4f7f19c4e20176a56366e79106499d554bf78100d8d3a42be67dcbe12a0a48ca"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-fb89bc63",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "drawing-lewis-structures"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 7,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-fb89bc63/autopilot/walk-autopilot-transcript-7.json",
+   "finalSha256": "sha256:f6eb8d3c80b910861850e112c3d8d8d9212e8c016e66844e8cfee4990adab835",
+   "sha256": "sha256:7691a378ac51cbe943ea7c02fcd287e1f189b13da314c4e59f0db29d4ad984e9",
+   "bytes": 26319,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 19,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "23533087-89ea-5f29-8ec1-9f2e01197bb6",
+   "chosenBy": "backend",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "23533087-89ea-5f29-8ec1-9f2e01197bb6",
+     "completed": true,
+     "turn": 1,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 2,
+   "conversation": 1,
+   "stoppedAtGoalId": "3d096a87-2d51-53ac-884d-2ac4945d05c0",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 3,
+   "newLearningSession": true,
+   "resumedAtGoalId": "3d096a87-2d51-53ac-884d-2ac4945d05c0",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "3d096a87-2d51-53ac-884d-2ac4945d05c0",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:ad5e9a9fff8a2317222ac5f85a01b2978b091b3c60f4e80fabbacbd778ed9b63",
+    "rubricRevision": "sha256:aa5bbe125cc879042db7260fd3790ef3eca03483a9493c07967917b068402bc6",
+    "fingerprint": "sha256:583fcf534d9675b840d4fb3e26b388520a3cf3b1c12e9e2c33e4497cc6e51efd",
+    "passedAt": "2026-12-24T19:26:51.056128Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 3,
+   "taskCoverage": 0.982,
+   "handedInTurn": 4,
+   "evaluatedInTurn": 4,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 4,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 4,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:ad5e9a9fff8a2317222ac5f85a01b2978b091b3c60f4e80fabbacbd778ed9b63",
+    "rubricRevision": "sha256:aa5bbe125cc879042db7260fd3790ef3eca03483a9493c07967917b068402bc6",
+    "fingerprint": "sha256:583fcf534d9675b840d4fb3e26b388520a3cf3b1c12e9e2c33e4497cc6e51efd",
+    "passedAt": "2026-12-24T19:26:51.056128Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "e74f5301-70d3-5869-bd3d-79a5763a1718",
+   "toTitle": "Orbitalmodell und Valenzstrichschreibweise anwenden",
+   "to": {
+    "outside": true
+   },
+   "turn": 6,
+   "by": "coachFocus",
+   "chosenBy": "area by the learner in chat, goal by the backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "23533087-89ea-5f29-8ec1-9f2e01197bb6",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 1,
+   "goalId": "3d096a87-2d51-53ac-884d-2ac4945d05c0",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 6,
+   "goalId": "e74f5301-70d3-5869-bd3d-79a5763a1718",
+   "preparedStart": false,
+   "by": "coachFocus"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T19:25:38.786Z",
+   "endedAt": "2026-12-24T19:26:12.969Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-24T19:26:13.637Z",
+   "endedAt": "2026-12-24T19:27:26.115Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "23533087-89ea-5f29-8ec1-9f2e01197bb6": "Valenzstrichformeln aufstellen",
+  "3d096a87-2d51-53ac-884d-2ac4945d05c0": "Was bleibt von der Kette?",
+  "e74f5301-70d3-5869-bd3d-79a5763a1718": "Orbitalmodell und Valenzstrichschreibweise anwenden",
+  "95dc0ee5-a0af-5682-af32-d66e36fbeb50": "Chemische Fach- und Symbolsprache ebenengerecht verwenden"
+ },
+ "cost": {
+  "coachUsd": 0.4905,
+  "learnerUsd": 0.0893,
+  "totalUsd": 0.5798
+ },
+ "startedAt": "2026-12-24T19:25:38.786Z",
+ "finishedAt": "2026-12-24T19:27:26.115Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Valenzstrichformeln aufstellen\n\nStickstoff in der Chipstüte schützt die Chips davor, ranzig zu werden. Seine Moleküle lassen sich viel schwerer in Atome spalten als Chlormoleküle. Der Grund steckt in den Valenzstrichformeln.\n\n**Die Idee in Kürze**\n- Ein Strich steht für ein Elektronenpaar. Zwischen zwei Atomen ist es ein bindendes Paar. An einem einzelnen Atom ist es ein freies Paar.\n- Mit der Edelgasregel will jedes Atom acht Außenelektronen haben. Wasserstoff will zwei.\n- Die Bindigkeit ist die Zahl der Elektronen, die zur vollen Schale fehlen:\n  - Stickstoff hat 5 Außenelektronen und ist dreibindig.\n  - Chlor hat 7 und ist einbindig.\n  - Kohlenstoff hat 4 und ist vierbindig.\n  - Sauerstoff hat 6 und ist zweibindig.\n  - Wasserstoff hat 1 und ist einbindig.\n- Beispiel N₂: 2·5 = 10 Außenelektronen. Sechs davon stecken in der Dreifachbindung N≡N, die übrigen vier bilden an jedem Atom ein freies Paar. Jedes N zählt dann acht Elektronen, denn gemeinsame Paare zählen für beide Atome.\n- Bei Cl–Cl reicht eine Einfachbindung. Jedes Atom behält drei freie Paare. Die Dreifachbindung im N₂ hält deutlich fester.\n- Bei Molekül-Ionen zählst du pro negativer Ladung ein Elektron dazu und pro positiver eines weniger. Beispiel OH⁻: 6 + 1 + 1 = 8 Elektronen. Das ergibt [O–H]⁻ mit drei freien Paaren am Sauerstoff.\n\n**Deine Aufgabe: Wo sitzt das letzte Paar?**\n\nIm Molekül Methanal CH₂O sind beide Wasserstoffatome und das Sauerstoffatom direkt mit dem Kohlenstoffatom verbunden.\n\n1. Sag die Bindigkeit aller drei Atomarten mit der Edelgasregel voraus. Wie viele Striche brauchst du zwischen Kohlenstoff und Sauerstoff?\n2. Stelle die Valenzstrichformel auf und prüfe die Gesamtzahl der Außenelektronen.\n3. Im Oxonium-Ion H₃O⁺ sind alle Wasserstoffatome an Sauerstoff gebunden. Stelle auch dafür die Valenzstrichformel auf. Warum hat der Sauerstoff hier mehr Bindungen als im Methanal? Zeige es durch Zählen.\n\nDu kannst die Formeln in Worten beschreiben, zum Beispiel \"C oben, O unten, zwei Striche dazwischen\". Wenn du an einer Stelle unsicher bist, schreib deine Idee auf und wir bauen darauf auf."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 7,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "23533087-89ea-5f29-8ec1-9f2e01197bb6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "23533087-89ea-5f29-8ec1-9f2e01197bb6",
+      "expectedStateVersion": 7
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "23533087-89ea-5f29-8ec1-9f2e01197bb6",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.4
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil 1: Bindigkeit**\n- H hat 1 Außenelektron, also 1 Bindung.\n- O hat 6 Außenelektronen, also 2 Bindungen.\n- C hat 4 Außenelektronen, also 4 Bindungen.\n- Die zwei H brauchen je 1 Bindung zu C, damit hat C schon 2 von 4 Bindungen. Die restlichen 2 Bindungen von C gehen zu O, und O braucht genau 2. Zwischen C und O stehen also **2 Striche**, eine Doppelbindung C=O.\n\n**Teil 2: Valenzstrichformel von CH₂O**\nBeschreibung: C in der Mitte, links und rechts je ein H (einfacher Strich), unten O mit Doppelstrich zum C. Am O sitzen zwei freie Paare.\n\nZählprobe der Außenelektronen:\n- Vorhanden: 4 (C) + 2·1 (H) + 6 (O) = 12.\n- Verteilt: 2 C–H-Striche = 4 Elektronen, C=O = 4 Elektronen, 2 freie Paare am O = 4 Elektronen. Das sind 4 + 4 + 4 = 12. ✓\n- Oktett: C hat 4 Striche = 8 Elektronen. O hat 2 Striche + 2 freie Paare = 4 + 4 = 8. Jedes H hat 2. ✓\n\n**Teil 3: H₃O⁺**\nElektronen: 6 (O) + 3·1 (H) − 1 (positive Ladung) = 8.\n- Verteilt: 3 O–H-Striche = 6 Elektronen, dazu 1 freies Paar am O = 2 Elektronen. Das sind 6 + 2 = 8. ✓\n- Formel: [H₃O]⁺, O in der Mitte mit drei Strichen zu H und einem freien Paar oben.\n- Oktett: O hat 3 Striche + 1 freies Paar = 6 + 2 = 8. ✓ Jedes H hat 2. ✓\n\n**Warum hat O hier mehr Bindungen?**\nDurch die positive Ladung fehlt dem Ion ein Elektron. Der Sauerstoff hat dann nur noch 5 Außenelektronen, also genauso viele wie Stickstoff. Bis acht fehlen ihm 3, daher ist er dreibindig. Im Methanal hat O dagegen alle 6 Elektronen, braucht nur 2 zusätzliche und bildet 2 Bindungen. Bei 5 Elektronen bleibt nach 3 Bindungen nur noch ein freies Paar übrig, bei 6 Elektronen bleiben zwei freie Paare.",
+   "coach": [
+    "Evidenz ist vollständig. Ich speichere.",
+    "Das Lernziel „Valenzstrichformeln aufstellen“ ist gespeichert. Nach meiner Einschätzung beherrschst du es.\n\n**Was du gezeigt hast**\n- Du hast die Bindigkeit aus den fehlenden Elektronen hergeleitet. H ist einbindig, O zweibindig und C vierbindig. Daraus hast du richtig auf die Doppelbindung C=O geschlossen.\n- Bei CH₂O hast du die Außenelektronen sauber nachgezählt: 12 vorhanden, 12 verteilt. Die Oktette stimmen.\n- Beim H₃O⁺ hast du mit der Ladung gerechnet (6 + 3 − 1 = 8). Du hast die drei Bindungen und das eine freie Paar richtig gesetzt.\n- Deine Begründung war stark: Durch die positive Ladung hat der Sauerstoff nur noch 5 Außenelektronen. Damit verhält er sich wie Stickstoff und ist dreibindig.\n\nAls Nächstes kommt die Prüfung **„Was bleibt von der Kette?“**. Sie läuft wie eine schriftliche Klausur: Alle Teile stehen auf einmal da, du arbeitest allein und gibst einmal ab. Vorher gibt es keine Hinweise.\n\nPasst es dir, damit weiterzumachen? Oder möchtest du vorher noch etwas zu den Valenzstrichformeln fragen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "23533087-89ea-5f29-8ec1-9f2e01197bb6",
+      "expectedStateVersion": 7,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "23533087-89ea-5f29-8ec1-9f2e01197bb6",
+      "savedMastery": 1,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3d096a87-2d51-53ac-884d-2ac4945d05c0",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3d096a87-2d51-53ac-884d-2ac4945d05c0",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.9,
+    "learner": 10.8
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, danke für das Lernen heute! „Valenzstrichformeln aufstellen“ ist gespeichert. Wenn du wieder dran bist, startest du über skillpilot.com mit „Lernen starten“. Bis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3d096a87-2d51-53ac-884d-2ac4945d05c0",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.4
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Was bleibt von der Kette?\n\nDas ist eine Prüfungsaufgabe, die du allein bearbeitest und einmal abgibst. Bis zur Abgabe kann ich nichts prüfen, bestätigen oder dazu Hinweise geben. Du kannst maximal 12 Punkte erreichen.\n\n---\n\nFür ein erfundenes Rätsel sind vier Atome zu einer Kette verbunden. An jedem Ende sitzt ein Wasserstoffatom. Die beiden inneren Atome sind gleich. Das ungeladene Molekül hat 14 Außenelektronen. Wasserstoff bringt eines mit. Für die Mitte kommen Stickstoff, Sauerstoff und Fluor aus der fünften, sechsten und siebten Hauptgruppe infrage.\n\n**A · Die Mitte der Kette.**\n1. Wie viele Bindungen bildet jedes der beiden inneren Atome nach der Edelgasregel? Leite die Zahl aus den 14 Elektronen her und nenne das Element.\n2. Zeichne die vollständige Valenzstrichformel des Moleküls. Zeige durch Nachzählen, wie viele Elektronen jedes Atom um sich hat. Alle Formeln kannst du auch in Worten beschreiben.\n3. Nimm im Modell an beiden Enden je einen Wasserstoffkern ohne Elektron weg. Die Bindung zwischen den inneren Atomen bleibt erhalten. Stelle die vollständige Valenzstrichformel des verbleibenden Ions auf. Erkläre, was aus den beiden äußeren Bindungspaaren wird und wie die Ladung entsteht.\n\n**B · Reicht eine Kontrolle?**\nEin anderes Molekül hat die Formel C₂F₄. Kohlenstoff bringt vier Außenelektronen mit, Fluor sieben. In einer erfundenen Lösung steht:\n\n„Ich verbinde die Kohlenstoffatome durch einen Strich. An jedes binde ich zwei Fluoratome mit je einem Strich. Jedes Fluoratom bekommt drei freie Paare, jedes Kohlenstoffatom eines. Jetzt hat jedes Atom acht Elektronen. Also stimmt die Formel.“\n\nPrüfe die letzten beiden Sätze durch Zählen. Verbessere die Formel so, dass jedes Atom dieselben Nachbarn behält. Begründe deine Korrektur und gib alle freien Paare an.\n\n---\n\nZeichnungen kannst du als gut lesbare Fotos hier im Chat teilen oder in Worten beschreiben. Schick mir deine Lösung, wenn du fertig bist. Wenn du nur einen Teil schickst, frage ich nach, ob noch etwas folgt."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3d096a87-2d51-53ac-884d-2ac4945d05c0",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3d096a87-2d51-53ac-884d-2ac4945d05c0",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.8
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Abgabe**\n\n**A1 · Die Mitte**\nRechnung: 14 Außenelektronen − 2 (von den zwei H) = 12 Elektronen für die beiden inneren Atome. Das sind 6 pro Atom, also die sechste Hauptgruppe. Es ist Sauerstoff, das Molekül ist H–O–O–H.\nSauerstoff hat 6 Außenelektronen und braucht für die Edelgasregel 8. Jedes O bildet daher 8 − 6 = **2 Bindungen**: eine zum H und eine zum anderen O.\nPrüfung für Stickstoff: 12 : 2 = 6, nicht 5. Fluor: 12 : 2 = 6, nicht 7. Beides passt nicht.\n\n**A2 · Valenzstrichformel**\nH–Ö–Ö–H: Jedes O hat eine Bindung zum H, eine Bindung zum anderen O und 2 freie Paare.\nNachzählen:\n- Jedes O: 2 Bindungen (4 Elektronen) + 2 freie Paare (4 Elektronen) = 8 Elektronen. ✓\n- Jedes H: 1 Bindung = 2 Elektronen. ✓\n- Gesamt: 3 Bindungspaare (6 Elektronen) + 4 freie Paare (8 Elektronen) = 14 Elektronen. ✓\n\n**A3 · Das Ion**\nIch nehme die beiden H⁺-Kerne weg, die Elektronen bleiben aber am Sauerstoff. Die beiden äußeren Bindungspaare (O–H) gehören dann nur noch dem Sauerstoff und werden zu je einem dritten freien Paar.\nFormel: [|Ō–Ō|]²⁻. Jedes O hat 1 Bindung (zum anderen O) und 3 freie Paare.\nNachzählen: Jedes O hat 2 + 6 = 8 Elektronen. Insgesamt sind es 1 Bindungspaar + 6 freie Paare = 14 Elektronen, es sind also keine Elektronen verschwunden.\nLadung: Es wurden zwei positive Kerne (Protonen) entfernt, die Elektronen blieben. Dadurch gibt es zwei negative Ladungen mehr als positive, das Ion ist **2−** (Peroxid-Ion O₂²⁻). Jedes O trägt formal eine negative Ladung (6 − 1 − 6 = −1).\n\n**B · Reicht eine Kontrolle?**\nZählen: Alle Atome haben zwar 8 Elektronen um sich, aber die Formel hat zu viele Elektronen.\n- Verfügbar: 2 · 4 + 4 · 7 = 36 Elektronen.\n- Gezeichnet: 5 Bindungen (1 C–C + 4 C–F) = 10 Elektronen, dazu 12 freie Paare an F und 2 freie Paare an C, also 14 freie Paare = 28 Elektronen. Das sind 38 Elektronen. Es fehlt also eine Kontrolle: 38 ≠ 36.\n- Außerdem hat jedes C nur 3 Bindungen und ein freies Paar. Es besitzt dadurch 5 eigene Elektronen statt 4 und wäre formal negativ geladen. Das Molekül ist aber ungeladen. Die Achterkontrolle allein reicht also nicht, man muss auch die Gesamtzahl und die Bindungszahl prüfen.\n\nKorrektur: Die beiden C-Atome werden durch eine **Doppelbindung** verbunden, und die freien Paare am Kohlenstoff entfallen. Die Nachbarn bleiben gleich: C=C, an jedem C zwei F.\nFormel: F₂C=CF₂, jedes F mit 3 freien Paaren, **insgesamt 12 freie Paare**, keines am C.\nPrüfung:\n- Jedes C: 4 Bindungen (2 zur C=C-Doppelbindung, 2 zu F) = 8 Elektronen, formal 4 eigene. ✓\n- Jedes F: 1 Bindung + 3 freie Paare = 8 Elektronen. ✓\n- Gesamt: 6 Bindungspaare (12 Elektronen) + 12 freie Paare (24 Elektronen) = 36 Elektronen. ✓\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast **12 von 12 Punkten** erreicht. Die Prüfung ist bestanden (Grenze: 10 Punkte). Das Lernziel „Was bleibt von der Kette?“ ist nach meiner Bewertung gemeistert und gespeichert.\n\n**Bewertung nach Kriterien**\n- **A1, Bindigkeit und Element (3/3):** Du ziehst die 2 Elektronen der beiden H ab und kommst auf 12 für die inneren Atome, also 6 pro Atom. Daraus leitest du 8 − 6 = 2 Bindungen her und nennst Sauerstoff. Dass Stickstoff und Fluor nicht passen, hast du zusätzlich geprüft.\n- **A2, Valenzstrichformel (3/3):** H–Ö–Ö–H mit je 2 freien Paaren an jedem O. Du hast an jedem Atom nachgezählt (O: 8, H: 2) und in der Summe 14 Elektronen erhalten.\n- **A3, Ion (3/3):** [|Ō–Ō|]²⁻ mit 3 freien Paaren an jedem O. Du hast richtig erklärt, dass die Bindungspaare zu freien Paaren am O werden und dass die Ladung entsteht, weil zwei Kerne ohne ihre Elektronen entfernt werden. Die Probe mit 7 Paaren und die formale Ladung −1 je O passen auch.\n- **B, C₂F₄ (3/3):** Du hast 38 gezeichnete gegen 36 verfügbare Elektronen gezählt und erkannt, dass das C so nur 3 Bindungen hat. Die Korrektur zu F₂C=CF₂ hast du mit 12 freien Paaren und der Probe über 36 Elektronen begründet.\n\nDer Satz „Es fehlt also eine Kontrolle: 38 ≠ 36“ ist sprachlich etwas schief. Gemeint war wohl, dass die Elektronenzahl nicht stimmt. Inhaltlich war deine Rechnung richtig, und es gab dafür keinen Punktabzug.\n\nDie Musterlösung geht denselben Weg wie du. Dein Zusatz, dass die Achterkontrolle allein nicht reicht und man auch die Gesamtzahl prüfen muss, bringt den Kern von Teil B gut auf den Punkt.\n\nMöchtest du weitermachen, oder hast du noch Fragen zur Aufgabe oder zur Lösung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "3d096a87-2d51-53ac-884d-2ac4945d05c0",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "3d096a87-2d51-53ac-884d-2ac4945d05c0",
+      "expectedStateVersion": 8,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "3d096a87-2d51-53ac-884d-2ac4945d05c0",
+      "savedMastery": 1,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14.8,
+    "learner": 19.1
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung, die ist für mich klar. Ich habe heute noch Zeit und würde gern mit dem nächsten Thema weiterlernen.",
+   "coach": [
+    "Das Ziel „Was bleibt von der Kette?“ war das einzige Ziel, das gerade offen war. Einen automatischen Nachfolger gibt es deshalb nicht, und du musst einen Lernbereich als Schwerpunkt wählen. Zur Auswahl stehen:\n\n1. **Klasse 10**: der Lernbereich der 10. Klasse, in dem auch deine Valenzstrichformeln liegen\n2. **Sekundarstufe I**: der gesamte Bereich der Sekundarstufe I\n3. **Chemie**: das ganze Fach Chemie am Gymnasium\n\nWelchen Bereich möchtest du? Wenn du keine besondere Vorliebe hast, passt **Klasse 10** am besten, weil es direkt an das anschließt, was du gerade gelernt hast."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 7.9,
+    "learner": 2
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich wähle **Klasse 10**, wie du es empfiehlst, weil es direkt an die Valenzstrichformeln anschließt. Lass uns damit weitermachen.",
+   "coach": [
+    "Render required first.",
+    "Dein aktives Lernziel: Orbitalmodell und Valenzstrichschreibweise anwenden\n\nAuf einer Zahnpasta-Tube steht „mit Fluorid“. Wie zeigst du auf einem Zettel, was ein Fluorid-Ion von einem Fluoratom unterscheidet? Dafür brauchst du nur die äußeren Elektronen, die Valenzelektronen.\n\n**Das Orbitalmodell**\n- Für jedes äußere Orbital zeichnest du einen kleinen Kreis. Er steht für den Raum um den Kern, in dem du ein Elektron sehr wahrscheinlich antriffst.\n- Ein Punkt im Kreis bedeutet „einfach besetzt“, zwei Punkte bedeuten „voll“.\n- Für H und He zeichnest du nur einen Kreis. Für Atome der 2. und 3. Periode zeichnest du vier gleichwertige Kreise.\n- Du setzt zuerst in jeden Kreis einen Punkt und bildest erst danach Paare.\n\n**Beispiel Fluor (7 Valenzelektronen)**\n- Die erste Runde verteilt 4 Elektronen, 3 bleiben übrig.\n- Diese 3 füllst du in drei Kreise auf. Drei Kreise sind dann voll und einer hat nur ein einzelnes Elektron.\n\n**Die Valenzstrichschreibweise**\n- An jeder Seite des Symbols steht ein gedachter Kreis. Ein Strich steht für ein Paar, ein Punkt für ein einzelnes Elektron.\n- Fluor sieht dann so aus: drei Striche und ein Punkt. Vier Striche wären ein Elektron zu viel.\n- Nimmt F ein Elektron auf, entsteht F⁻. Alle vier Orbitale sind voll, also vier Striche um das F. Das Ganze steht in eckigen Klammern, das Minus rechts oben außen.\n- Gibt Na sein einziges Valenzelektron ab, schreibst du Na⁺ ohne Punkt. Die volle Schale darunter zeichnest du hier nicht mit.\n\n**Deine Aufgabe: „Ein Strich zu früh?“**\nEin Stickstoffatom hat fünf Valenzelektronen. In einem erfundenen Hefteintrag stehen um N zwei Striche und ein Punkt.\n1. Stimmt die Zahl der Elektronen? Zeige mit vier Kreisen, wie du die Elektronen im Modell verteilst. Erkläre und berichtige den Fehler.\n2. In einem Salz kommt Stickstoff als Nitrid-Ion N³⁻ vor. Was ändert sich in den Kreisen und am Symbol? Zeichne beide Darstellungen für das Ion.\n\nDu kannst alle Zeichnungen auch in Worten beschreiben. Probiere es gern zuerst allein. Wenn du unsicher bist, erkläre ich dir einzelne Schritte noch einmal."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-seki-chemistry:structure:chemistry-j10"
+      ],
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 10
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e74f5301-70d3-5869-bd3d-79a5763a1718",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "95dc0ee5-a0af-5682-af32-d66e36fbeb50"
+       ],
+       "offered": 13
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "e74f5301-70d3-5869-bd3d-79a5763a1718",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "e74f5301-70d3-5869-bd3d-79a5763a1718",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16,
+    "learner": 2
+   }
+  }
+ ]
+}

@@ -1,0 +1,923 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "edcd7959-89c3-5fa1-9c73-26a56bf7580d",
+ "label": "metals-and-their-mobile-electrons",
+ "title": "Metalle und ihre beweglichen Elektronen",
+ "taskId": "7ec2a627-5e56-5801-9ad4-1cb3b195daac",
+ "contentSha256": "sha256:66e25c68db48b6f2e70b08790e54707b62acdd5aacd6e2b46d6dcca0434d5aa1",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "assessment metals-and-their-mobile-electrons: 2 learner message(s) before the hand-in",
+  "pause Metalle und ihre beweglichen Elektronen: it fell at the closing task, because the goal was stored before the pause could fall"
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "d29bbbf09e3ac4508b8c8e3657e526501ff4ed93",
+  "backendBuild": "d29bbbf09e3ac4508b8c8e3657e526501ff4ed93",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:26f55cbf410a272196f9ed0760fa951abc1fce85439b74eb76580e2cb2d3418a"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ea8080bd9adc1b3049b76459af6ccbc14bdf474319142f76eeb5cb4983578c6b",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:3a0c1b8482aa64735efb06b63b6bea4d6d251d080cf8536dc69aabd0636e8257",
+    "scripts/config/claude-plugin-e2e.json": "sha256:937686e10d215faf73c999fa1123ae91ec199215096e5e1294bb9381ab6fa2a9",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:4f7f19c4e20176a56366e79106499d554bf78100d8d3a42be67dcbe12a0a48ca"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-34e60a7e",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "metals-and-their-mobile-electrons"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 10,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-34e60a7e/manual/walk-manual-transcript-10.json",
+   "finalSha256": "sha256:ca5f1beda78fe3dece421f9098261ae992e455edf32485c47439fb968ca78792",
+   "sha256": "sha256:5c0a6509f43cad577f5d2c33f2f1b34d91924db0d83a243a3603316c2edd846b",
+   "bytes": 37176,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 11,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "fcaf8c9b-bd81-552e-9d91-43649895471e",
+   "chosenBy": "learner by a plain request to continue",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "fcaf8c9b-bd81-552e-9d91-43649895471e",
+     "completed": true,
+     "turn": 1,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 3,
+   "conversation": 1,
+   "stoppedAtGoalId": "7ec2a627-5e56-5801-9ad4-1cb3b195daac",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 4,
+   "newLearningSession": true,
+   "resumedAtGoalId": "7ec2a627-5e56-5801-9ad4-1cb3b195daac",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "7ec2a627-5e56-5801-9ad4-1cb3b195daac",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:638cd006c8120e8b1368fc8c66775465c500b3d0a397aa01ab174791a9d37866",
+    "rubricRevision": "sha256:690edfd4167db705bc0da72c60e5b8dba4456367f8bbd78ff0faf5776a127d16",
+    "fingerprint": "sha256:e2d3e28314aa6d35290413a94da5997f8a7338d9b22cff7c19e903d0b74cc1fe",
+    "passedAt": "2026-12-24T19:39:35.043461Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 2,
+   "taskCoverage": 0.974,
+   "handedInTurn": 5,
+   "evaluatedInTurn": 5,
+   "learnerMessagesBeforeHandIn": 2,
+   "savedInTurn": 5,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 5,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:638cd006c8120e8b1368fc8c66775465c500b3d0a397aa01ab174791a9d37866",
+    "rubricRevision": "sha256:690edfd4167db705bc0da72c60e5b8dba4456367f8bbd78ff0faf5776a127d16",
+    "fingerprint": "sha256:e2d3e28314aa6d35290413a94da5997f8a7338d9b22cff7c19e903d0b74cc1fe",
+    "passedAt": "2026-12-24T19:39:35.043461Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "f5efab9d-2c61-44ea-b36a-87f873b51fd8",
+   "toTitle": "Energiestufenmodell und Elektronenverteilung anwenden",
+   "to": {
+    "outside": true
+   },
+   "turn": 9,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "fcaf8c9b-bd81-552e-9d91-43649895471e",
+   "preparedStart": true,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 2,
+   "goalId": "7ec2a627-5e56-5801-9ad4-1cb3b195daac",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 9,
+   "goalId": "f5efab9d-2c61-44ea-b36a-87f873b51fd8",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 11,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T19:38:08.175Z",
+   "endedAt": "2026-12-24T19:39:00.274Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-24T19:39:00.999Z",
+   "endedAt": "2026-12-24T19:40:33.585Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "fcaf8c9b-bd81-552e-9d91-43649895471e": "Metallmodell aus Stoffeigenschaften entwickeln",
+  "7ec2a627-5e56-5801-9ad4-1cb3b195daac": "Alarm an der Vitrine",
+  "f5efab9d-2c61-44ea-b36a-87f873b51fd8": "Energiestufenmodell und Elektronenverteilung anwenden",
+  "e7c363d4-e02d-4895-8750-ba62c2eb63fe": "Chemische Symbole und Formeln sicher nutzen",
+  "1e372b97-6f1c-596c-8a8b-fc03193d784a": "Lernkarten - Chemische Grundlagen"
+ },
+ "cost": {
+  "coachUsd": 0.7005,
+  "learnerUsd": 0.1437,
+  "totalUsd": 0.8442
+ },
+ "startedAt": "2026-12-24T19:38:08.175Z",
+ "finishedAt": "2026-12-24T19:40:33.585Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Metallmodell aus Stoffeigenschaften entwickeln\n\nStell dir ein Ladekabel vor, das einen Bogen um die Tischkante macht. Die dünnen Kupferdrähte darin biegen sich mit und leiten danach den Strom noch genauso gut. Wie kann das sein?\n\n**Daltons Kugeln:** Sie sind unteilbar und haben keine kleineren Teile. Du kannst sie dicht aneinanderlegen, aber es gibt nichts in ihnen, das Ladung durch die ganze Reihe tragen könnte.\n\n**Das Metallmodell:**\n- Die äußeren Elektronen sind weit vom Kern entfernt. Einige gehören keinem einzelnen Atom mehr und bewegen sich durch den ganzen Draht.\n- Der Kern und die übrigen Elektronen bilden den **Atomrumpf**. Er ist positiv, weil ihm negative Ladung fehlt.\n- Die Rümpfe und die beweglichen Elektronen ziehen sich gegenseitig an. Das hält das Metall zusammen. Insgesamt ist das Stück neutral.\n- Die beweglichen Elektronen sind schon im Draht. Die Batterie muss ihn nicht erst füllen. Im geschlossenen Stromkreis wandern die Elektronen im Mittel vom Minuspol zum Pluspol, während die Rümpfe an ihren Plätzen schwingen.\n- Die Elektronen transportieren auch Wärme. Sie werfen Licht zurück, und das ergibt den Glanz.\n- Beim Biegen verschieben sich Gruppen von Rümpfen gegeneinander. Die Rümpfe sind auch neben den neuen Nachbarn von Elektronen umgeben. Die Anziehung bleibt, und der Draht leitet weiter.\n\n**Deine Aufgabe: Aluminium in der Gießerei**\n\nIn einer Gießerei wird Aluminium flüssig und später in einer Form wieder fest. In beiden Zuständen leitet es Strom.\n\n1. Was lässt sich am Schmelzen mit Daltons Kugeln zeigen? Warum bleibt gerade der Strom im festen Stück damit rätselhaft?\n2. Entwirf in Worten ein Modell für einen neutralen Ausschnitt aus einem Stück Aluminium. Der Ausschnitt soll acht Atomrümpfe enthalten, und jeder Rumpf trägt drei positive Ladungen. Wie viele bewegliche Elektronen brauchst du, wo sind sie und was hält das Stück zusammen?\n3. Beim Schmelzen verlieren die Rümpfe ihre festen Plätze. Prüfe, ob dein Modell zur Beobachtung an der Schmelze passt. Was würde ein Modell für den Elektronentransport in der Schmelze vorhersagen, wenn die Elektronen dafür feste Reihen von Rümpfen bräuchten?\n\nSchreib mir gern, wie du es dir vorstellst. Wenn du an einer Stelle unsicher bist, sag Bescheid, dann erkläre ich sie dir genauer."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "fcaf8c9b-bd81-552e-9d91-43649895471e"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "fcaf8c9b-bd81-552e-9d91-43649895471e",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 9
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "fcaf8c9b-bd81-552e-9d91-43649895471e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "fcaf8c9b-bd81-552e-9d91-43649895471e",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fcaf8c9b-bd81-552e-9d91-43649895471e",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.5
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Zu 1: Daltons Kugeln und das Schmelzen**\nAm Schmelzen kann man zeigen, dass die Kugeln im festen Stück an festen Plätzen liegen. In der Schmelze werden sie beweglich und gleiten aneinander vorbei. Das ist ein Bild für den Zustandswechsel.\nDer Strom im festen Stück bleibt damit rätselhaft, weil die Kugeln unteilbar sind. In ihnen gibt es nichts, das sich bewegen und Ladung weitertragen könnte. Die Kugeln sitzen außerdem fest, also kann auch nichts durch das Stück wandern. Das Modell sagt also \"kein Strom\" voraus, aber Aluminium leitet.\n\n**Zu 2: Modell für den Ausschnitt**\nRechnung: 8 Rümpfe · 3 positive Ladungen = 24 positive Ladungen. Damit das Stück neutral ist, brauche ich 24 negative Ladungen, also 24 bewegliche Elektronen (3 pro Atom). Prüfung: +24 − 24 = 0.\nDie Rümpfe sitzen regelmäßig angeordnet im festen Stück. Die 24 Elektronen gehören keinem einzelnen Rumpf, sondern bewegen sich zwischen den Rümpfen durch den ganzen Ausschnitt. Zusammen halten die positiven Rümpfe und die negativen Elektronen, weil sie sich gegenseitig anziehen. Diese Anziehung ist insgesamt stärker als die Abstoßung der gleich geladenen Teilchen.\n\n**Zu 3: Passt das Modell zur Schmelze?**\nJa. In der Schmelze verlieren die Rümpfe ihre festen Plätze, aber die Elektronen sind auch vorher an keinen Platz gebunden. Sie umgeben weiterhin die Rümpfe, die Anziehung bleibt, und die Elektronen können Ladung weitertragen. Also leitet die Schmelze, wie beobachtet.\nBräuchten die Elektronen dagegen feste Reihen von Rümpfen, würde die Vorhersage lauten: Beim Schmelzen bricht die Leitfähigkeit zusammen, weil die Reihen verschwinden. Das widerspricht der Beobachtung, denn flüssiges Aluminium leitet. Dieses Modell passt also nicht.",
+   "coach": [
+    "Das Lernziel „Metallmodell aus Stoffeigenschaften entwickeln“ ist gemeistert und gespeichert. Das hast du gut gelöst.\n\n- **Zu 1:** Du hast Daltons Kugeln am Schmelzen als Bild für den Zustandswechsel gedeutet. Außerdem hast du erklärt, warum sie den Strom im festen Stück nicht erklären können: Die Kugeln sind unteilbar und sitzen fest. Das Modell sagt also „kein Strom“ voraus, obwohl Aluminium leitet.\n- **Zu 2:** Du hast sauber gerechnet: 8 · 3 = 24 positive Ladungen, also 24 bewegliche Elektronen. Du hast auch beschrieben, wo sie sind und wie die gegenseitige Anziehung das Stück zusammenhält.\n- **Zu 3:** Du hast beide Vorhersagen verglichen. Ein Modell mit festen Reihen würde beim Schmelzen einen Zusammenbruch der Leitfähigkeit vorhersagen. Das widerspricht der Beobachtung. Dein Modell mit beweglichen Elektronen passt dagegen.\n\nAls Nächstes steht eine Prüfung an: **„Alarm an der Vitrine“**. Sie baut direkt auf diesem Thema auf. Möchtest du damit weitermachen, oder bleibst du lieber noch kurz bei Fragen zum Metallmodell?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "fcaf8c9b-bd81-552e-9d91-43649895471e",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "fcaf8c9b-bd81-552e-9d91-43649895471e",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "7ec2a627-5e56-5801-9ad4-1cb3b195daac"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.6,
+    "learner": 11.1
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Alarm an der Vitrine\n\nDas ist eine Prüfung. Du arbeitest allein daran und gibst sie einmal komplett ab. Bis dahin kann ich keine Teile kontrollieren, bestätigen oder kommentieren und gebe auch keine Hinweise. Du kannst maximal **12 Punkte** erreichen.\n\n---\n\nEin dünner Silberstreifen läuft über die Glasscheibe einer Vitrine. Reißt der Streifen, geht der Alarm los. Heute ist die Scheibe heil, doch irgendwo ist der Streifen einmal gerissen.\n\n**A · Brücken und Biegen**\n\nDer Streifen ist von der Alarmanlage getrennt. Seine Enden sind an ein Prüfgerät mit Batterie angeschlossen.\n\n1. Ein Stück trockenes Glas berührt beide Ränder des Risses. Es fließt weiterhin kein Strom von einem Ende des Streifens zum anderen. Mit einem Stück Silber an derselben Stelle fließt er wieder.\n   - Was ist bei beiden Brücken an den Rändern des Risses gleich? Beschreibe das mit Daltons Kugeln.\n   - Warum erklärt sein Modell den Unterschied beim Stromfluss nicht?\n2. Die silberne Brücke bleibt liegen. Vertauscht man die Pole der Prüfbatterie, kehrt sich der Strom um. Entwickle aus diesem Befund ein Modell für das feste Silber.\n   - Was ist schon vor dem Anschließen im Silber?\n   - Was bewegt sich beim Umpolen anders?\n   - Was bleibt am Platz?\n   - Was hält die Brücke selbst zusammen?\n3. Beim Einbau wurde der noch heile Streifen um eine Kante der Scheibe gebogen. Er leitete danach praktisch genauso gut wie vorher. Jemand schließt: „Also hat sich im Silber kein Teilchen an einen anderen Platz bewegt.“\n   - Prüfe den Schluss mit deinem Modell.\n   - Erkläre, warum das Silber dabei zusammenhält und weiter leitet.\n   - Erkläre, worin sich die Biegung von der Rissstelle ohne Brücke unterscheidet.\n\n**B · Die Wahl des Metalls**\n\nBei 20 °C beträgt die elektrische Leitfähigkeit von Silber rund 63 MS/m, die von Eisen rund 10 MS/m. Die Einheit bedeutet Millionen Siemens je Meter. Je größer der Wert, desto besser leitet der Stoff.\n\n„Silber leitet mehr als sechsmal so gut wie Eisen. Also muss ein Stück Silber schon vor dem Anschließen insgesamt negativ geladen sein“, heißt es in einem erfundenen Prüfbericht.\n\n1. Prüfe den Vergleich, indem du den Faktor aus den angegebenen Werten berechnest.\n2. Prüfe den Schluss anhand der Ladungen im Modell.\n3. Lässt sich der genaue Faktor aus diesem Modell allein vorhersagen?\n\n---\n\nSchick mir deine Lösung gern in einer Nachricht, geschrieben oder gesprochen. Wenn nur ein Teil kommt, frage ich nach, ob noch mehr folgt. Wenn du nicht weiterkommst, kannst du abgeben, was du hast, oder die Prüfung ohne Punktzahl verlassen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "7ec2a627-5e56-5801-9ad4-1cb3b195daac",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 11
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7ec2a627-5e56-5801-9ad4-1cb3b195daac",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7ec2a627-5e56-5801-9ad4-1cb3b195daac",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.8,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles gut, danke fürs Lernen heute. Das Metallmodell ist gespeichert. Die Prüfung „Alarm an der Vitrine“ bleibt offen und ohne Punktzahl. Du kannst sie ein anderes Mal neu angehen. Bis dann!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7ec2a627-5e56-5801-9ad4-1cb3b195daac",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.3
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Alarm an der Vitrine\n\nDas hier ist eine schriftliche Prüfung. Du bekommst alle Teile auf einmal und bearbeitest sie allein. Gib danach eine vollständige Abgabe ab. Vorher kann ich nichts bestätigen, korrigieren oder andeuten. Du kannst maximal **12 Punkte** erreichen.\n\n---\n\n**Aufgabe**\n\nEin dünner Silberstreifen läuft über die Glasscheibe einer Vitrine. Reißt der Streifen, geht der Alarm los. Heute ist die Scheibe heil, doch irgendwo ist der Streifen einmal gerissen.\n\n**A · Brücken und Biegen.** Der Streifen ist von der Alarmanlage getrennt. Seine Enden sind an ein Prüfgerät mit Batterie angeschlossen.\n\nEin Stück trockenes Glas berührt beide Ränder des Risses. Es fließt weiterhin kein Strom von einem Ende des Streifens zum anderen. Mit einem Stück Silber an derselben Stelle fließt er wieder. Was ist bei beiden Brücken an den Rändern des Risses gleich? Beschreibe das mit Daltons Kugeln. Warum erklärt sein Modell den Unterschied beim Stromfluss nicht?\n\nDie silberne Brücke bleibt liegen. Vertauscht man die Pole der Prüfbatterie, kehrt sich der Strom um. Entwickle aus diesem Befund ein Modell für das feste Silber. Was ist schon vor dem Anschließen im Silber? Was bewegt sich beim Umpolen anders, was bleibt am Platz und was hält die Brücke selbst zusammen?\n\nBeim Einbau wurde der noch heile Streifen um eine Kante der Scheibe gebogen. Er leitete danach praktisch genauso gut wie vorher. Jemand schließt: „Also hat sich im Silber kein Teilchen an einen anderen Platz bewegt.\" Prüfe den Schluss mit deinem Modell. Erkläre, warum das Silber dabei zusammenhält und weiter leitet, und worin sich die Biegung von der Rissstelle ohne Brücke unterscheidet.\n\n**B · Die Wahl des Metalls.** Bei 20 °C beträgt die elektrische Leitfähigkeit von Silber rund 63 MS/m, die von Eisen rund 10 MS/m. Die Einheit bedeutet Millionen Siemens je Meter. Je größer der Wert, desto besser leitet der Stoff.\n\n„Silber leitet mehr als sechsmal so gut wie Eisen. Also muss ein Stück Silber schon vor dem Anschließen insgesamt negativ geladen sein\", heißt es in einem erfundenen Prüfbericht. Prüfe den Vergleich, indem du den Faktor aus den angegebenen Werten berechnest. Prüfe den Schluss anhand der Ladungen im Modell. Lässt sich der genaue Faktor aus diesem Modell allein vorhersagen?\n\n---\n\nSchick mir deine Antworten, wenn du fertig bist. Wenn du nicht weiterkommst, kannst du auch abgeben, was du hast. Das wird dann so bewertet. Du kannst die Prüfung auch ohne Wertung verlassen."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7ec2a627-5e56-5801-9ad4-1cb3b195daac",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7ec2a627-5e56-5801-9ad4-1cb3b195daac",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.1
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Abgabe**\n\n**A · Brücken und Biegen**\n\n*Was ist bei beiden Brücken gleich?*\nBeide Brücken bestehen aus Teilchen, die den Riss überspannen und beide Ränder berühren. In Daltons Bild sind das Kugeln, die an den Randkugeln anliegen. Die Berührung und die Anordnung sehen bei Glas und Silber gleich aus.\n\n*Warum erklärt Dalton den Unterschied nicht?*\nDaltons Kugeln sind massiv, unteilbar und ohne Ladung und ohne Innenleben. Es gibt in ihnen nichts, was fließen könnte. Das Modell kann nur sagen, dass Kugeln aneinanderliegen. Warum Silber leitet und Glas nicht, kann es nicht erklären, denn dafür bräuchte man bewegliche geladene Teilchen.\n\n*Modell für festes Silber:*\n- Schon vor dem Anschließen besteht Silber aus positiven Atomrümpfen, die in einem Gitter fest an ihren Plätzen sitzen. Dazwischen sind frei bewegliche Elektronen (Elektronengas). Insgesamt ist das Silber neutral, weil sich die Ladungen ausgleichen.\n- Beim Anschließen bewegen sich die Elektronen vom Minuspol Richtung Pluspol. Beim Umpolen kehren sie ihre Richtung um, deshalb kehrt sich der Strom um.\n- Die Atomrümpfe bleiben am Platz.\n- Die Brücke hält zusammen, weil die positiven Rümpfe die negativen Elektronen anziehen (metallische Bindung).\n\n*Prüfung des Schlusses „Beim Biegen hat sich kein Teilchen bewegt\":*\nDer Schluss ist falsch. Beim Biegen verschieben sich Lagen von Atomrümpfen gegeneinander, einzelne Rümpfe sitzen danach also an anderen Plätzen. Das Silber reißt dabei nicht, weil das Elektronengas überall zwischen den Rümpfen bleibt und sie weiter zusammenhält. Die Bindung ist nicht an bestimmte Nachbarn gebunden. Weil das Elektronengas durchgehend bleibt, leitet der Streifen auch weiter. An der Biegung ist das Metall durchgehend, an der Rissstelle ohne Brücke fehlt es. Dort ist eine Lücke, in der weder Rümpfe noch Elektronen sind, die Elektronen also nicht weiterkommen. Deshalb fließt dort kein Strom.\n\n**B · Die Wahl des Metalls**\n\n*Rechnung:* 63 MS/m : 10 MS/m = 6,3. Die Aussage „mehr als sechsmal so gut\" stimmt also.\n\n*Prüfung des Schlusses:* Der Schluss auf eine negative Gesamtladung ist falsch. Im Modell hat Silber genauso viele Elektronen wie positive Ladungen in den Rümpfen und ist deshalb neutral. Gut leitet es, weil es viele frei bewegliche Elektronen gibt, nicht weil es überschüssige Ladung hat. Größere Leitfähigkeit bedeutet nicht, dass es negativ geladen ist.\n\n*Faktor vorhersagbar?* Nein. Das einfache Modell sagt nur, dass bewegliche Elektronen leiten. Wie gut, hängt von der Zahl der beweglichen Elektronen, dem Gitter, der Temperatur und Störungen ab. Den genauen Faktor 6,3 kann man daraus nicht berechnen, er muss gemessen werden.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast **12 von 12 Punkten** erreicht. Die Prüfung „Alarm an der Vitrine“ ist bestanden und als gemeistert gespeichert.\n\n**Bewertung**\n\n| Teil | Punkte | Begründung |\n|---|---|---|\n| A1: Schluss zur Biegung | 3/3 | Du hast gezeigt, dass sich Lagen von Atomrümpfen verschieben können, weil das Elektronengas überall bleibt und sie weiter zusammenhält. Du hast auch den durchgehenden Weg in der Biegung von der Lücke am Riss ohne Brücke unterschieden. |\n| A2: Dalton-Modell | 3/3 | Du hast begründet, dass Daltons Kugeln keine beweglichen geladenen Teile haben. Den Kontakt an beiden Rändern hast du als Gemeinsamkeit von Glas und Silber genannt. |\n| A3: Modell für festes Silber | 3/3 | Die Rümpfe sitzen fest, die Elektronen sind schon vor dem Anschließen beweglich, und beim Umpolen wechselt ihre Richtung. Den Zusammenhalt hast du mit der Anziehung zwischen Rümpfen und Elektronen erklärt. |\n| B: Metallwahl | 3/3 | Du hast den Faktor 6,3 richtig berechnet. Den Schluss auf eine negative Gesamtladung hast du mit dem Ladungsausgleich im neutralen Metall widerlegt. Außerdem hast du gesagt, dass sich der genaue Faktor nicht aus dem Modell vorhersagen lässt. |\n\n**Vergleich mit der Musterlösung:** Dein Lösungsweg entspricht ihr inhaltlich. Ein Zusatz von dir passt gut dazu: Zahl der beweglichen Elektronen, Gitter, Temperatur und Störungen bestimmen, wie gut ein Metall leitet.\n\nDamit sind jetzt 1 von 63 Pflichtprüfungen bestanden.\n\nMöchtest du weitermachen, oder hast du noch Fragen zur Aufgabe oder zur Lösung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "7ec2a627-5e56-5801-9ad4-1cb3b195daac",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "7ec2a627-5e56-5801-9ad4-1cb3b195daac",
+      "expectedStateVersion": 11,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "7ec2a627-5e56-5801-9ad4-1cb3b195daac",
+      "savedMastery": 1,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13.2,
+    "learner": 15.9
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung, die ist für mich klar. Ich habe heute noch Zeit und möchte gern mit dem nächsten Thema weiterlernen.",
+   "coach": [
+    "Für das nächste Thema muss ich erst einen Lernbereich festlegen. Im Moment ist kein Ziel aktiv und keins zur direkten Auswahl freigegeben. Der Plan-Weiterlauf ist nicht eingerichtet, deshalb wählt der Server nicht automatisch ein Ziel aus.\n\nDiese Lernbereiche stehen zur Wahl:\n\n1. **Klasse 9**: Das ist der engste Bereich. Er enthält 45 Ziele, darunter die Prüfung „Alarm an der Vitrine“, die du gerade bestanden hast.\n2. **Sekundarstufe I**: Das ist der Gesamtbereich mit 173 Zielen.\n3. **Chemie**: Das ist die gemeinsame Wurzel für Chemie am Gymnasium. Dazu gibt es einen zweiten Eintrag „Chemie“ als geplanten Lernbereich aus der Curriculum-Ansicht.\n\nDa du gerade im Bereich Metalle und Elektronen warst, würde ich **Klasse 9** vorschlagen. Welchen Bereich möchtest du?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 6.6,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich wähle **Klasse 9**, so wie du es empfohlen hast. Damit können wir mit dem nächsten Ziel in diesem Bereich weitermachen.",
+   "coach": [
+    "Der Fokus steht jetzt auf **Klasse 9**.\n\n**Zuerst die Lernkarten:** In dieser Einheit ist **1 Lernkarte** fällig. Wenn du möchtest, beginnen wir damit.\n\n**Danach kannst du eines dieser Ziele wählen:**\n\n1. Chemische Symbole und Formeln sicher nutzen\n2. Lichtblitze am Eingang (Prüfung): Treffer im Streuversuch deuten und ein Silberatom rekonstruieren\n3. Chemische Modelle nutzen und kritisch vergleichen\n4. Chemische Erkenntniswege und ihre Reichweite erklären\n5. Energiestufenmodell und Elektronenverteilung anwenden\n6. Saure Alltagslösungen nach Bedeutung, Verwendung und Umgang einordnen\n7. Saure, alkalische und neutrale Lösungen unterscheiden\n8. Alkalimetalle und ihre Verbindungen charakterisieren\n9. Halogene und ihre Verwendung charakterisieren\n10. Chemische Informationen aus Quellen erschließen\n11. Partikelgröße und Oberflächen-Volumen-Verhältnis deuten\n\nDer Server empfiehlt kein bestimmtes Ziel. Inhaltlich passen zu deinem Silbermodell gut Nr. 5 (Energiestufenmodell) oder Nr. 2 (Streuversuch).\n\nMöchtest du zuerst die Lernkarte, und welches Ziel soll es danach sein?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-seki-chemistry:structure:chemistry-j9"
+      ],
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 13
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "e7c363d4-e02d-4895-8750-ba62c2eb63fe"
+       ],
+       "offered": 11
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 10.7,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ja, gern, ich fange zuerst mit der Lernkarte an. Danach möchte ich das Ziel **Energiestufenmodell und Elektronenverteilung anwenden** machen, weil du es als passend zu meinem Silbermodell genannt hast.",
+   "coach": [
+    "Die Lernkarte ist bereit. Du siehst sie im Kartenfenster. Bewerte sie dort. Wenn du fertig bist, schreib mir kurz. Dann lade ich den Stand neu und starte mit dir das Ziel **Energiestufenmodell und Elektronenverteilung anwenden**."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "1e372b97-6f1c-596c-8a8b-fc03193d784a",
+      "practiceScopeId": "chemistry-j9",
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 13,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 4.5,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich habe die Lernkarte bewertet. Bitte lade den Stand neu, dann können wir mit dem Ziel **Energiestufenmodell und Elektronenverteilung anwenden** weitermachen.",
+   "coach": [
+    "Dein aktives Lernziel: Energiestufenmodell und Elektronenverteilung anwenden\n\nAn einer Jacke gehen die Druckknöpfe etwa gleich schwer auf. Bei Natrium ist das anders: Für das zweite Elektron brauchst du gut neunmal so viel Energie wie für das erste. Was hält das zweite so fest?\n\n**Das Modell (nach Bohr)**\n- Elektronen besetzen nur bestimmte Energiestufen, auch Schalen genannt. Das sind keine festen Bahnen.\n- Für neutrale Atome mit bis zu 20 Protonen im Zustand niedrigster Energie füllst du von innen nach außen. Auf Stufe 1 passen bis zu 2 Elektronen, auf Stufe 2 bis zu 8, auf Stufe 3 zunächst bis zu 8. Der Rest kommt auf Stufe 4.\n- Natrium hat 11 Protonen und 11 Elektronen. Es hat also die Verteilung 2 | 8 | 1 und ein Außenelektron.\n\n**Die Ionisierungsenergie**\nDie erste Ionisierungsenergie ist die Energie, die du mindestens brauchst, um ein Elektron von einem einzelnen neutralen Atom ganz abzutrennen. Du entfernst die Elektronen nacheinander von der äußersten besetzten Stufe. Der Rest wird mit jedem Schritt positiver und hält die übrigen Elektronen fester. Deshalb kostet jeder Schritt mehr Energie.\n\nBei Natrium ergeben die ersten drei Werte, geteilt durch den ersten, rund 1, 9,2 und 13,9. Nach dem ersten Schritt ist Stufe 3 leer. Das zweite Elektron muss deshalb aus der tieferen Stufe 2 kommen, wo der Kern es viel fester hält. Das ist der große Sprung. Er spricht für die Stufen. Das dritte Elektron kommt aus derselben Stufe, daher ist der Anstieg danach kleiner.\n\n**Deine Aufgabe: Reicht die Energie für Magnesium?**\nEin neutrales Magnesiumatom hat 12 Protonen.\n\n1. Verteile die Elektronen auf die Stufen. Nach welchem Schritt erwartest du den ersten großen Sprung, wenn du ein Elektron nach dem anderen entfernst?\n2. Setze die erste Ionisierungsenergie gleich 1. Die nächsten beiden Messwerte sind dann gerundet 2,0 und 10,5.\n   - Wie passen die Werte zu deiner Vorhersage?\n   - Warum steigt der Wert schon vom ersten zum zweiten Schritt?\n   - Um welchen Faktor steigt er vom zweiten zum dritten Schritt? Rechne mit den gerundeten Werten.\n3. In einem Rechenspiel hast du insgesamt das Vierfache der ersten Ionisierungsenergie zur Verfügung. Du zahlst für jeden Schritt einzeln. Wie weit kommst du, wie sind die übrigen Elektronen verteilt und welche Ladung hat der Rest?\n\nNimm dir Zeit und schreib mir deine Überlegungen. Wenn du an einer Stelle nicht weiterkommst, sag es mir, dann erkläre ich dir die Stelle."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "e7c363d4-e02d-4895-8750-ba62c2eb63fe"
+       ],
+       "offered": 11
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "f5efab9d-2c61-44ea-b36a-87f873b51fd8",
+      "expectedStateVersion": 14,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 15
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f5efab9d-2c61-44ea-b36a-87f873b51fd8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "e7c363d4-e02d-4895-8750-ba62c2eb63fe"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "f5efab9d-2c61-44ea-b36a-87f873b51fd8",
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "f5efab9d-2c61-44ea-b36a-87f873b51fd8",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 19.9,
+    "learner": 2.3
+   }
+  }
+ ]
+}

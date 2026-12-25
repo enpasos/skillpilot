@@ -1,0 +1,692 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "6ad9d33b-6992-5374-a4dc-b9f922984d3f",
+ "label": "measuring-iron-content-with-permanganate",
+ "title": "Eisengehalt mit Permanganat bestimmen",
+ "taskId": "1ad0579f-42f7-5c0f-aa04-4170a7ac53d1",
+ "contentSha256": "sha256:8c4661102c2544c4eb691b7676ad4596f6bdf5360d5b23d9b38871ace784c7d0",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "pause Eisengehalt mit Permanganat bestimmen: it fell at the closing task, because the goal was stored before the pause could fall"
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "48e2259ec6e8a48a2e8cc14bf20b965030582f73",
+  "backendBuild": "48e2259ec6e8a48a2e8cc14bf20b965030582f73",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:902edcb933835c229722d7c4cb7d914134ec8db938fdd34f8af9c2446eee404e"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:5f6a1fb31dfe3372380c89e36b5c4d2cb9db9866ed578841832bd2edb47f8bbb",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:3a0c1b8482aa64735efb06b63b6bea4d6d251d080cf8536dc69aabd0636e8257",
+    "scripts/config/claude-plugin-e2e.json": "sha256:b35c2bc41c76ef8b8c8cf26c8c97e66fea5d03286e0a82a679e49019e2e06284",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:4f7f19c4e20176a56366e79106499d554bf78100d8d3a42be67dcbe12a0a48ca"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-b87a9738",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "measuring-iron-content-with-permanganate"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 7,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-b87a9738/autopilot/walk-autopilot-transcript-7.json",
+   "finalSha256": "sha256:899213999863776d2d1df96cf737ef70edb70dae1f50f95e927f93298b93ddac",
+   "sha256": "sha256:a050ddc994da47bc1ecfda9202600bad3da924f32bc4bb7ad82d813b916de549",
+   "bytes": 35373,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 31,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "2fdd759f-8349-5f7e-b29a-6ac7fb0299f9",
+   "chosenBy": "backend",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "2fdd759f-8349-5f7e-b29a-6ac7fb0299f9",
+     "completed": true,
+     "turn": 1,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 2,
+   "conversation": 1,
+   "stoppedAtGoalId": "1ad0579f-42f7-5c0f-aa04-4170a7ac53d1",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 3,
+   "newLearningSession": true,
+   "resumedAtGoalId": "1ad0579f-42f7-5c0f-aa04-4170a7ac53d1",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "1ad0579f-42f7-5c0f-aa04-4170a7ac53d1",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:54cc334ba7af3d057ba812b584a55c671b0236e7de3a9379e1fc0c0bdab6ca59",
+    "rubricRevision": "sha256:87e5b782b6c69e8005247e8e3c6e05f4f0f515671bd7a09a7a6b5617d7ad3680",
+    "fingerprint": "sha256:6c598b0ac12f3ea8bc890c077854663b714124e2d0be213a3a0807febffc110b",
+    "passedAt": "2026-12-24T19:22:24.248212Z"
+   },
+   "earnedPoints": 20,
+   "maxPoints": 20,
+   "passingPoints": 17,
+   "presentedInTurn": 3,
+   "taskCoverage": 1,
+   "handedInTurn": 4,
+   "evaluatedInTurn": 4,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 4,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 20,
+   "savedInTurn": 4,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:54cc334ba7af3d057ba812b584a55c671b0236e7de3a9379e1fc0c0bdab6ca59",
+    "rubricRevision": "sha256:87e5b782b6c69e8005247e8e3c6e05f4f0f515671bd7a09a7a6b5617d7ad3680",
+    "fingerprint": "sha256:6c598b0ac12f3ea8bc890c077854663b714124e2d0be213a3a0807febffc110b",
+    "passedAt": "2026-12-24T19:22:24.248212Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "07879ea2-b6a1-5eb3-b548-15d45bbcb227",
+   "toTitle": "Autoprotolyse und Ionenprodukt des Wassers erklären",
+   "to": {
+    "outside": true
+   },
+   "turn": 6,
+   "by": "coachFocus",
+   "chosenBy": "area by the learner in chat, goal by the backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "2fdd759f-8349-5f7e-b29a-6ac7fb0299f9",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 1,
+   "goalId": "1ad0579f-42f7-5c0f-aa04-4170a7ac53d1",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 6,
+   "goalId": "07879ea2-b6a1-5eb3-b548-15d45bbcb227",
+   "preparedStart": false,
+   "by": "coachFocus"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T19:20:25.017Z",
+   "endedAt": "2026-12-24T19:21:17.345Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-24T19:21:18.545Z",
+   "endedAt": "2026-12-24T19:23:12.046Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "2fdd759f-8349-5f7e-b29a-6ac7fb0299f9": "Redoxtitrationen am Beispiel der Manganometrie durchführen und auswerten",
+  "1ad0579f-42f7-5c0f-aa04-4170a7ac53d1": "Der Forellenteich",
+  "07879ea2-b6a1-5eb3-b548-15d45bbcb227": "Autoprotolyse und Ionenprodukt des Wassers erklären",
+  "22133f29-ef02-4408-8f8d-2bbea3275d91": "Einfache Redoxgleichungen aus Teilgleichungen aufstellen"
+ },
+ "cost": {
+  "coachUsd": 0.6586,
+  "learnerUsd": 0.1607,
+  "totalUsd": 0.8193
+ },
+ "startedAt": "2026-12-24T19:20:25.017Z",
+ "finishedAt": "2026-12-24T19:23:12.046Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Redoxtitrationen am Beispiel der Manganometrie durchführen und auswerten\n\nDu hast die Voraussetzungen schon gesammelt: Oxidationszahlen und Redoxgleichungen sowie die Säure-Base-Titration. Darauf bauen wir jetzt auf.\n\n**Worum es geht:** Bei einer Redoxtitration tropfst du eine Lösung mit bekannter Konzentration zu, bis die Reaktion vollständig abgelaufen ist. Bei der Manganometrie ist das Permanganat, \\(\\mathrm{MnO_4^-}\\). Es ist violett und wird zu fast farblosem \\(\\mathrm{Mn^{2+}}\\). Deshalb braucht man keinen Indikator. Das erste bleibende blasse Rosa zeigt den Endpunkt.\n\n\\[\n\\mathrm{MnO_4^-+5\\,Fe^{2+}+8\\,H^+\\rightarrow Mn^{2+}+5\\,Fe^{3+}+4\\,H_2O}\n\\]\n\n**Ein Beispiel:** Eine Eisentablette soll \\(100\\,\\mathrm{mg}\\) Eisen enthalten. Die Tablette ist in \\(100\\,\\mathrm{mL}\\) gelöst, titriert werden \\(20{,}0\\,\\mathrm{mL}\\). Der mittlere Verbrauch an \\(\\mathrm{KMnO_4}\\) (\\(0{,}0050\\,\\mathrm{mol/L}\\)) beträgt \\(14{,}3\\,\\mathrm{mL}\\).\n\n1. \\(n(\\mathrm{MnO_4^-})=0{,}0050\\,\\mathrm{mol/L}\\cdot14{,}3\\,\\mathrm{mL}=0{,}0715\\,\\mathrm{mmol}\\)\n2. Ein \\(\\mathrm{MnO_4^-}\\) nimmt 5 Elektronen auf, ein \\(\\mathrm{Fe^{2+}}\\) gibt nur 1 ab. Also gilt \\(n(\\mathrm{Fe^{2+}})=5\\cdot0{,}0715\\approx0{,}358\\,\\mathrm{mmol}\\) in \\(20{,}0\\,\\mathrm{mL}\\).\n3. Auf \\(100\\,\\mathrm{mL}\\) hochgerechnet sind es \\(1{,}79\\,\\mathrm{mmol}\\). Mit \\(M=55{,}85\\,\\mathrm{g/mol}\\) sind das etwa \\(100\\,\\mathrm{mg}\\). Die Packungsangabe passt.\n\n**Typischer Fehler:** „Am Endpunkt sind die Stoffmengen gleich.“ Das stimmt nicht. Gleich sind die Zahlen der abgegebenen und aufgenommenen Elektronen. Mit dem Fehler kämst du auf nur \\(20\\,\\mathrm{mg}\\). Die Lösung säuerst du mit Schwefelsäure an und nicht mit Salzsäure. Permanganat würde sonst auch Chlorid oxidieren, der Verbrauch wäre zu hoch und du würdest zu viel Eisen berechnen.\n\n**Deine Aufgabe**, mit den Beispieldaten aus der Übung „Wie viel Iod steckt in der braunen Lösung?“:\n\nEine Redoxtitration mit Iod kannst du zu Hause machen, mit Vitamin C als Elektronendonator.\n\n\\[\n\\mathrm{C_6H_8O_6+I_2\\rightarrow C_6H_6O_6+2\\,H^++2\\,I^-}\n\\]\n\nDu tropfst Povidon-Iod-Lösung zu \\(10\\,\\mathrm{mL}\\) verdünnter Vitamin-C-Lösung mit Stärke, bis das Blau etwa \\(30\\,\\mathrm{s}\\) bleibt. Die Vitamin-C-Lösung enthält \\(10\\,\\mathrm{g}\\) auf \\(1{,}0\\,\\mathrm{L}\\) und wurde dann 1:10 verdünnt. \\(M(\\text{Vitamin C})=176\\,\\mathrm{g/mol}\\).\n\nFalls du den Versuch nicht machen kannst, nimm diese Daten: \\(20\\) Tropfen ergeben \\(1{,}0\\,\\mathrm{mL}\\). Der Vorversuch brauchte \\(33\\) Tropfen, die drei Durchgänge danach \\(29\\), \\(30\\) und \\(28\\) Tropfen. Nur diese drei Durchgänge gehen in den Mittelwert ein.\n\nHast du den Versuch schon selbst durchgeführt? Dann schreib mir gern kurz, was du schon gelöst hast.\n\n1. Warum bleibt das Blau erst, wenn das Vitamin C verbraucht ist?\n2. Berechne die Konzentration des verfügbaren Iods in der Lösung. Das Stoffmengenverhältnis ist 1:1. Vergleiche mit der Packung: rund \\(1\\,\\mathrm{g}\\) reaktionsfähiges Iod in \\(100\\,\\mathrm{mL}\\), mit \\(M(\\mathrm{I_2})=254\\,\\mathrm{g/mol}\\).\n3. In einer lange gelagerten Eisentablette liegt ein Teil des Eisens als \\(\\mathrm{Fe^{3+}}\\) vor. Warum findet Permanganat diesen Teil nicht? Mit überschüssigem Iodid läuft \\(\\mathrm{2\\,Fe^{3+}+2\\,I^-\\rightarrow2\\,Fe^{2+}+I_2}\\) vollständig ab. Das entstandene Iod verbraucht \\(0{,}040\\,\\mathrm{mmol}\\) Vitamin C. Wie viele Milligramm \\(\\mathrm{Fe^{3+}}\\) waren es?\n\nSchreib mir deinen Rechenweg Schritt für Schritt auf. Dann schaue ich ihn mir an."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2fdd759f-8349-5f7e-b29a-6ac7fb0299f9",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2fdd759f-8349-5f7e-b29a-6ac7fb0299f9",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2fdd759f-8349-5f7e-b29a-6ac7fb0299f9",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 21.2
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich konnte den Versuch nicht selbst machen und habe deshalb die vorgegebenen Daten genommen.\n\n**1. Warum das Blau erst nach dem Vitamin C bleibt**\nSolange Vitamin C da ist, reduziert es das zugetropfte \\(\\mathrm{I_2}\\) sofort zu farblosem \\(\\mathrm{I^-}\\). Iodid bildet mit Stärke keinen blauen Komplex. Ist das Vitamin C verbraucht, bleibt der nächste Tropfen \\(\\mathrm{I_2}\\) übrig und bildet mit der Stärke den blauen Komplex. Das Blau zeigt also den Endpunkt an.\n\n**2. Konzentration des Iods**\n- Mittelwert der drei Durchgänge (ohne Vorversuch): \\((29+30+28)/3 = 29{,}0\\) Tropfen. Das sind \\(29{,}0/20 = 1{,}45\\ \\mathrm{mL}\\).\n- Vitamin C, Ausgangslösung: \\(c = 10\\ \\mathrm{g/L} \\,/\\, 176\\ \\mathrm{g/mol} = 0{,}0568\\ \\mathrm{mol/L}\\). Nach 1:10 verdünnt sind es \\(0{,}00568\\ \\mathrm{mol/L}\\).\n- Vitamin C in der Probe: \\(n = 0{,}00568\\ \\mathrm{mol/L}\\cdot 10\\ \\mathrm{mL} = 0{,}0568\\ \\mathrm{mmol}\\).\n- Verhältnis 1:1, also \\(n(\\mathrm{I_2}) = 0{,}0568\\ \\mathrm{mmol}\\) in \\(1{,}45\\ \\mathrm{mL}\\).\n- \\(c(\\mathrm{I_2}) = 0{,}0568\\ \\mathrm{mmol} / 1{,}45\\ \\mathrm{mL} \\approx 0{,}039\\ \\mathrm{mol/L}\\)\n- Massenkonzentration: \\(0{,}0392\\ \\mathrm{mol/L}\\cdot 254\\ \\mathrm{g/mol} \\approx 9{,}95\\ \\mathrm{g/L}\\). Das sind etwa \\(0{,}995\\ \\mathrm{g}\\) in \\(100\\ \\mathrm{mL}\\).\n\nDas passt sehr gut zur Packungsangabe von rund \\(1\\ \\mathrm{g}\\) in \\(100\\ \\mathrm{mL}\\).\n\n**3. Eisen(III)**\n- Permanganat ist ein Oxidationsmittel und reagiert nur mit Stoffen, die Elektronen abgeben können. \\(\\mathrm{Fe^{3+}}\\) ist schon oxidiert und kann in dieser Reaktion nichts mehr abgeben. Permanganat \"sieht\" diesen Teil deshalb nicht.\n- Aus \\(2\\,\\mathrm{Fe^{3+}} + 2\\,\\mathrm{I^-} \\rightarrow 2\\,\\mathrm{Fe^{2+}} + \\mathrm{I_2}\\) folgt: 2 \\(\\mathrm{Fe^{3+}}\\) liefern 1 \\(\\mathrm{I_2}\\).\n- \\(\\mathrm{I_2}\\) und Vitamin C reagieren 1:1, also gilt \\(n(\\mathrm{I_2}) = 0{,}040\\ \\mathrm{mmol}\\).\n- \\(n(\\mathrm{Fe^{3+}}) = 2\\cdot 0{,}040 = 0{,}080\\ \\mathrm{mmol}\\)\n- \\(m = 0{,}080\\ \\mathrm{mmol}\\cdot 55{,}85\\ \\mathrm{mg/mmol} \\approx 4{,}5\\ \\mathrm{mg}\\)\n\nEs waren also etwa \\(4{,}5\\ \\mathrm{mg}\\) \\(\\mathrm{Fe^{3+}}\\).\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Das Lernziel „Redoxtitrationen am Beispiel der Manganometrie durchführen und auswerten“ ist nach meiner Einschätzung gemeistert und gespeichert. Gut gemacht!\n\n**Was überzeugt hat:**\n- **Endpunkt:** Du hast klar erklärt, warum das Blau erst nach dem Vitamin C bleibt. Iodid färbt Stärke nicht, überschüssiges \\(\\mathrm{I_2}\\) schon.\n- **Iod-Konzentration:** Dein Rechenweg ist sauber. Du hast den Vorversuch aus dem Mittelwert herausgelassen und die Tropfen in Milliliter umgerechnet. Die Verdünnung hast du berücksichtigt und das 1:1-Verhältnis genutzt. Mit \\(c(\\mathrm{I_2})\\approx0{,}039\\,\\mathrm{mol/L}\\) und etwa \\(0{,}995\\,\\mathrm{g}\\) in \\(100\\,\\mathrm{mL}\\) hast du die Packungsangabe bestätigt.\n- **Eisen(III):** Du hast mit abgegebenen und aufgenommenen Elektronen begründet, warum Permanganat \\(\\mathrm{Fe^{3+}}\\) nicht findet. Über den Iodid-Umweg kamst du richtig auf \\(2\\,\\mathrm{Fe^{3+}}\\to1\\,\\mathrm{I_2}\\) und damit auf \\(4{,}5\\,\\mathrm{mg}\\).\n\nDen Versuch selbst hast du nicht durchgeführt, das bleibt offen. Wenn du die Gelegenheit bekommst, etwa im Unterricht, lohnt sich ein eigenes Rohprotokoll. Das brauchst du auch für Teil C der nächsten Aufgabe.\n\nAls Nächstes steht eine Prüfung an: „Der Forellenteich“. Dort bestimmst du gelöstes Sauerstoff mit einer Iod-Thiosulfat-Titration. Außerdem suchst du einen Fehler in einer Kontrollmessung. Die Prüfung läuft wie eine schriftliche Klausur: Du bekommst die ganze Aufgabe auf einmal, arbeitest allein und gibst alles zusammen ab.\n\nPasst es für dich, jetzt damit weiterzumachen, oder möchtest du vorher noch etwas zur Manganometrie fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "2fdd759f-8349-5f7e-b29a-6ac7fb0299f9",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "2fdd759f-8349-5f7e-b29a-6ac7fb0299f9",
+      "savedMastery": 1,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1ad0579f-42f7-5c0f-aa04-4170a7ac53d1",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1ad0579f-42f7-5c0f-aa04-4170a7ac53d1",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.5,
+    "learner": 13.5
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, danke für die gute Arbeit heute. Dein Fortschritt ist gespeichert. Wenn du weitermachst, wartet „Der Forellenteich“ auf dich. Bis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1ad0579f-42f7-5c0f-aa04-4170a7ac53d1",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.3
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Der Forellenteich\n\nDieses Ziel ist eine Prüfung. Du bearbeitest sie allein und gibst sie einmal komplett ab. Vorher kann ich keinen Teil prüfen, bestätigen oder besprechen und gebe auch keine Hinweise. Du kannst maximal **20 Punkte** erreichen.\n\n---\n\n**Aufgabe**\n\nEine Fischzucht belüftet ihren Forellenteich, wenn der Gehalt an gelöstem Sauerstoff unter \\(7{,}0\\,\\mathrm{mg/L}\\) fällt. Im Labor wird er indirekt bestimmt. Jede Flasche enthält \\(150\\,\\mathrm{mL}\\) Teichwasser. Man gibt in alkalischer Lösung reichlich Iodid-Ionen \\(\\mathrm{I^-}\\) und einen Hilfsstoff dazu und verschließt die Flasche luftblasenfrei. Beim späteren Ansäuern entsteht Iod. Der Hilfsstoff liegt danach wieder in seiner Ausgangsform vor. In der Gesamtbilanz reagieren alle gelösten Sauerstoff-Moleküle \\(\\mathrm{O_2}\\) mit Iodid-Ionen zu Iod \\(\\mathrm{I_2}\\) und Wasser. Das Iod titriert man mit Thiosulfat-Ionen \\(\\mathrm{S_2O_3^{2-}}\\). Kurz vor dem Endpunkt gibt man Stärke dazu.\n\n\\[\n\\mathrm{I_2+2\\,S_2O_3^{2-}\\rightarrow2\\,I^-+S_4O_6^{2-}}\n\\]\n\nAndere Stoffe im Teichwasser und die zugegebenen Volumina lässt du in der ganzen Aufgabe außer Acht.\n\n**A · Vom Iod zum Sauerstoff.**\nStell die Gleichung für die Reaktion von Sauerstoff mit Iodid-Ionen in saurer Lösung auf. Begründe die Zahlen darin mit den Elektronen: Welches Teilchen gibt sie ab, welches nimmt sie auf, und wie viele sind es? Wie viele Thiosulfat-Ionen gehören am Ende zu einem Sauerstoff-Molekül?\n\nDie Maßlösung enthält \\(0{,}0100\\,\\mathrm{mol/L}\\) Thiosulfat-Ionen. Für vier gleichzeitig entnommene Proben derselben Stelle gelten diese Beispieldaten.\n\n| Durchgang | Verbrauch |\n| --- | --- |\n| Vorversuch | \\(12{,}9\\,\\mathrm{mL}\\) |\n| 1 | \\(12{,}2\\,\\mathrm{mL}\\) |\n| 2 | \\(12{,}0\\,\\mathrm{mL}\\) |\n| 3 | \\(11{,}8\\,\\mathrm{mL}\\) |\n\nWoran erkennt man hier den Endpunkt, und warum? Berechne den Sauerstoffgehalt in \\(\\mathrm{mg/L}\\). Ein Mol Sauerstoff wiegt \\(32{,}0\\,\\mathrm{g}\\). Muss die Fischzucht nach ihrer Regel belüften?\n\nZur Kontrolle untersucht sie Wasser, das sicher \\(9{,}1\\,\\mathrm{mg/L}\\) Sauerstoff enthält. Ihre Titration ergibt \\(11{,}9\\,\\mathrm{mg/L}\\). Nur bei der Kontrolle ist einer dieser drei Fehler passiert:\n\n- Aus der offenen Flasche ist vor dem Titrieren Iod verdunstet.\n- Beim Verschließen blieb eine Luftblase in der Flasche. Rechne in diesem Fall mit unverändertem Wasservolumen und vollständiger Reaktion des Sauerstoffs aus der Blase.\n- Die Maßlösung war konzentrierter, als auf ihrem Etikett steht.\n\nWelcher war es? Begründe, warum die beiden anderen nicht passen. Berechne dann zum gefundenen Fehler die passende Größe: die Masse des verdunsteten Iods, das Volumen der Luftblase oder die wahre Konzentration der Maßlösung. Von diesen Angaben brauchst du nicht jede: Ein Mol Iod wiegt \\(254\\,\\mathrm{g}\\), in \\(1{,}0\\,\\mathrm{mL}\\) Luft sind \\(0{,}28\\,\\mathrm{mg}\\) Sauerstoff.\n\n**B · Warum der Umweg?**\nJonas schlägt vor: „Permanganat-Ionen nehmen fast jedem Stoff Elektronen weg, und ihre Farbe zeigt den Endpunkt ganz ohne Stärke an. Ich säuere das Teichwasser mit verdünnter Schwefelsäure an und titriere den Sauerstoff direkt mit Permanganat. Je mehr Sauerstoff im Wasser ist, desto mehr Permanganat verbrauche ich.\"\nWas stimmt daran, was nicht? Sag voraus, was Jonas bei den ersten Tropfen sieht und was das über den Sauerstoffgehalt aussagt. Begründe es mit den Elektronen. Für welche Teilchen würde sein Verfahren taugen?\n\n**C · Deine eigene Titration.**\nLeg dein Rohprotokoll einer selbst durchgeführten Redoxtitration vor, etwa aus der Übung oder dem Unterricht. Zeige an deinen Notizen, wie du die Lösungen eingesetzt und den Endpunkt erkannt hast. Gib alle Messwerte für einen Vorversuch und mindestens drei weitere Durchgänge an. Berechne die gesuchte Konzentration und begründe das Stoffmengenverhältnis mit der Reaktionsgleichung. Wie würde sich dein Ergebnis ändern, wenn du in jedem Durchgang ein paar Tropfen zu viel zugegeben hättest? Begründe es an deiner Rechnung. Fehlen verwertbare Werte, kannst du die Beispieldaten der Übung auswerten. Für den Nachweis der Durchführung brauchst du dein eigenes Protokoll.\n\n---\n\nDu kannst schriftlich antworten oder das Gesagte als Sprachnachricht abgeben. Gib alle Teile zusammen ab. Wenn du nicht weiterkommst, kannst du abgeben, was du hast. Das wird dann so bewertet, wie es ist. Du kannst die Prüfung auch ohne Punktzahl verlassen."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1ad0579f-42f7-5c0f-aa04-4170a7ac53d1",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1ad0579f-42f7-5c0f-aa04-4170a7ac53d1",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.3
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Abgabe Prüfung „Der Forellenteich\"**\n\n**A**\n\n*Gleichung und Elektronen:*\n- Oxidation: 2 I⁻ → I₂ + 2 e⁻. Iodid-Ionen geben Elektronen ab, jedes eines.\n- Reduktion: O₂ + 4 H⁺ + 4 e⁻ → 2 H₂O. Sauerstoff nimmt Elektronen auf, vier pro Molekül.\n- Damit die Elektronen aufgehen, wird die Oxidation mit 2 multipliziert: 4 I⁻ → 2 I₂ + 4 e⁻.\n- Gesamtgleichung: O₂ + 4 I⁻ + 4 H⁺ → 2 I₂ + 2 H₂O\n- Aus 1 O₂ entstehen 2 I₂. Jedes I₂ braucht 2 S₂O₃²⁻. Also gehören **4 Thiosulfat-Ionen zu 1 O₂**.\n\n*Endpunkt:*\n- Kurz vor dem Ende ist die Lösung nur noch blassgelb. Dann gibt man Stärke zu, und die Lösung wird blauviolett (Iod-Stärke-Einschlussverbindung).\n- Der Endpunkt ist der Moment, in dem die Lösung durch einen Tropfen Thiosulfat farblos wird. Dann ist alles I₂ zu I⁻ reduziert.\n- Die Stärke gibt man erst spät zu, weil bei viel Iod der Stärke-Komplex zu fest ist und das Iod nur langsam freigibt. Das würde den Endpunkt überschießen lassen.\n\n*Rechnung:*\n- Der Vorversuch (12,9 mL) ist nur eine grobe Orientierung und zählt nicht.\n- Mittelwert der Durchgänge 1 bis 3: (12,2 + 12,0 + 11,8) / 3 = 12,0 mL. Die Werte streuen um ±0,2 mL, das ist brauchbar.\n- n(S₂O₃²⁻) = 0,0100 mol/L · 0,0120 L = 1,20·10⁻⁴ mol\n- n(O₂) = 1,20·10⁻⁴ mol / 4 = 3,00·10⁻⁵ mol\n- m(O₂) = 3,00·10⁻⁵ mol · 32,0 g/mol = 9,60·10⁻⁴ g = 0,960 mg\n- Gehalt: 0,960 mg / 0,150 L = **6,40 mg/L**\n- Kontrolle: 4 · 12,0 mL · 0,0100 mol/L liefert 0,12 mmol Thiosulfat, 0,03 mmol O₂ ist plausibel.\n- 6,40 mg/L liegt unter 7,0 mg/L. **Die Fischzucht muss belüften.**\n\n*Kontrolle mit 9,1 mg/L, gefunden 11,9 mg/L (zu hoch):*\n- Iod verdunstet: Dann bleibt weniger Iod, es wird weniger Thiosulfat verbraucht und der Wert fällt zu niedrig aus. Das passt nicht.\n- Maßlösung konzentrierter als angegeben: Man braucht weniger Volumen. Rechnet man mit der Etikettenkonzentration, ist der Wert ebenfalls zu niedrig. Das passt nicht.\n- Luftblase: Zusätzlicher Sauerstoff aus der Luft bildet zusätzliches Iod. Der Verbrauch steigt und der Wert wird zu hoch. **Das passt, also war es die Luftblase.**\n- Zu viel gefundener Sauerstoff: (11,9 − 9,1) mg/L = 2,8 mg/L, mal 0,150 L gibt 0,42 mg O₂.\n- Volumen der Luftblase: 0,42 mg / (0,28 mg/mL) = **1,5 mL**\n- Die Angabe zu Iod (254 g/mol) brauche ich hier nicht.\n\n**B**\n\n*Was stimmt:*\n- Permanganat ist ein starkes Oxidationsmittel. In saurer Lösung ist MnO₄⁻ violett und Mn²⁺ fast farblos, daher zeigt die Farbe den Endpunkt ohne Stärke an.\n\n*Was nicht stimmt:*\n- Sauerstoff ist selbst ein Elektronenempfänger (Oxidationsmittel) und gibt keine Elektronen ab. Permanganat nimmt Elektronen auf und braucht einen Partner, der welche abgibt. Zwei Oxidationsmittel reagieren nicht miteinander.\n- Der Permanganat-Verbrauch hat deshalb nichts mit dem Sauerstoffgehalt zu tun.\n\n*Vorhersage:*\n- Die ersten Tropfen bleiben violett oder rosa, und die Farbe bleibt bestehen. Es gibt keine Entfärbung durch Sauerstoff.\n- Eine Entfärbung käme höchstens von anderen Reduktionsmitteln im Wasser, etwa Fe²⁺, Nitrit oder organischen Stoffen. Das sagt nichts über O₂ aus.\n\n*Wofür das Verfahren taugt:*\n- Für Reduktionsmittel, also Teilchen, die Elektronen abgeben: Fe²⁺, Oxalat, H₂O₂, Nitrit und Iodid.\n- Der Umweg über Iodid wandelt den Sauerstoff in Iod um. Iod ist ein Oxidationsmittel, das Thiosulfat, ein Reduktionsmittel, messbar entfärbt.\n\n**C**\n\n*Eigener Versuch zu Hause, Vitamin C mit Iod (Redoxtitration):*\n- **Maßlösung:** verdünnte Iodlösung (Jod-Tinktur, mit Wasser verdünnt), Konzentration unbekannt.\n- **Urtitersubstanz:** 1 Vitamin-C-Tablette (laut Packung 180 mg Ascorbinsäure, M = 176,1 g/mol), in 200 mL Wasser gelöst.\n- **Ablauf:** Mit einer Spritze nahm ich jeweils 20,0 mL Vitamin-C-Lösung. Dazu kam etwas Stärkelösung, aus Kartoffelwasser gewonnen. Die Iodlösung gab ich aus einer Spritze dazu. Der Endpunkt war der erste bleibende Blauviolett-Ton, der länger als 30 s hielt.\n- **Reaktion:** C₆H₈O₆ + I₂ → C₆H₆O₆ + 2 I⁻ + 2 H⁺ (1 : 1). Ascorbinsäure gibt 2 e⁻ ab, I₂ nimmt 2 e⁻ auf. Deshalb ist das Verhältnis n(I₂) : n(Vit. C) = 1 : 1.\n\n| Durchgang | Verbrauch Iodlösung |\n| --- | --- |\n| Vorversuch | 21,5 mL |\n| 1 | 20,8 mL |\n| 2 | 20,6 mL |\n| 3 | 20,9 mL |\n\n- **Was schiefging:** Im Vorversuch habe ich den Endpunkt überschritten. Die Stärke war schwach, die Farbe daher nur graublau. Bei Durchgang 2 verblasste die Farbe nach etwa einer Minute wieder, weil Vitamin C noch langsam nachreagierte. Deshalb zählte ich nur Farben, die 30 s hielten.\n\n*Rechnung:*\n- Mittelwert der Durchgänge 1 bis 3: (20,8 + 20,6 + 20,9) / 3 = 20,77 mL\n- n(Vit. C) in der Tablette: 0,180 g / 176,1 g/mol = 1,022·10⁻³ mol\n- In 20,0 mL (also 1/10 der Lösung): 1,022·10⁻⁴ mol\n- n(I₂) = n(Vit. C) = 1,022·10⁻⁴ mol\n- c(I₂) = 1,022·10⁻⁴ mol / 0,02077 L ≈ **4,9·10⁻³ mol/L**\n\n*Ein paar Tropfen zu viel:*\n- Würde ich in jedem Durchgang etwa 0,1 mL zu viel zugeben, wäre V(Iod) im Nenner größer, obwohl n(Vit. C) gleich bleibt.\n- Mit 20,87 mL wäre c = 1,022·10⁻⁴ / 0,02087 ≈ 4,90·10⁻³ mol/L, also etwas kleiner.\n- Der Fehler ist systematisch. Die Konzentration der Maßlösung würde zu klein bestimmt.\n\nDies ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden: 20 von 20 Punkten.** Aus meiner Sicht ist „Der Forellenteich“ damit gemeistert, und das ist gespeichert.\n\n**Bewertung nach Kriterien**\n\n- **A1 (4/4):** Deine Gleichung O₂ + 4 I⁻ + 4 H⁺ → 2 I₂ + 2 H₂O stimmt. Du hast sie mit den Elektronen begründet: Iodid gibt je eines ab, O₂ nimmt vier auf. Daraus hast du richtig auf 4 Thiosulfat-Ionen je O₂ geschlossen.\n- **A2 (4/4):** Du hast den Vorversuch aussortiert und den Mittelwert von 12,0 mL gebildet. Daraus hast du über n(O₂) = n(S₂O₃²⁻)/4 die 6,40 mg/L berechnet. Dein Schluss „belüften“ ist richtig. Den Endpunkt erkennst du richtig am Verschwinden der Blaufärbung, und die späte Stärkezugabe hast du gut begründet.\n- **A3 (4/4):** Du hast die Luftblase als einzigen Fehler identifiziert, der den Wert nach oben treibt. Verdunstetes Iod und eine konzentriertere Maßlösung verkleinern das Ergebnis. Aus den 0,42 mg zu viel Sauerstoff hast du 1,5 mL berechnet. Die Iod-Molmasse hast du zu Recht nicht gebraucht.\n- **B (4/4):** Du hast erkannt, dass O₂ selbst Elektronen aufnimmt und Permanganat keine liefert. Deshalb bleibt schon der erste Tropfen gefärbt und sagt nichts über den Sauerstoffgehalt. Dass die Eigenfarbe nur bei Elektronendonatoren wie Fe²⁺, Oxalat oder H₂O₂ als Endpunktsignal taugt, hast du ebenfalls genannt.\n- **C (4/4):** Dein eigenes Protokoll mit Vitamin C und Iod ist vollständig. Es enthält Ansatz, Endpunktbeobachtung, Vorversuch und drei Durchgänge. Das 1:1-Verhältnis hast du aus der Gleichung begründet, und c ≈ 4,9·10⁻³ mol/L stimmt. Dass zu viele Tropfen die Konzentration zu klein ausfallen lassen, hast du an der Rechnung gezeigt. Die Probleme beim Endpunkt (Überschreiten, verblassende Farbe) hast du ehrlich dokumentiert.\n\n**Zur Musterlösung**\n\nSie deckt sich in allen Ergebnissen mit deiner Abgabe: 6,4 mg/L, Luftblase, 1,5 mL. Bei B formuliert sie nur etwas vorsichtiger, dass „fast jedem Stoff“ zu weit geht. Permanganat braucht einen Partner, der ihm rasch und vollständig Elektronen liefert. Das hast du sinngemäß schon geschrieben.\n\nEine Kleinigkeit: Deine „Kontrolle“ in A (4 · 12,0 mL · …) war etwas knapp formuliert. Sie hat aber nichts an der Rechnung geändert.\n\nMöchtest du noch Fragen zur Aufgabe besprechen, oder sollen wir mit dem nächsten Schritt weitermachen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "1ad0579f-42f7-5c0f-aa04-4170a7ac53d1",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "1ad0579f-42f7-5c0f-aa04-4170a7ac53d1",
+      "expectedStateVersion": 9,
+      "earnedPoints": 20,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "1ad0579f-42f7-5c0f-aa04-4170a7ac53d1",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 22.3,
+    "learner": 36.2
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Vielen Dank für die Bewertung! Eine Frage hätte ich noch: In A hast du meine Kontrolle als „knapp formuliert“ bezeichnet. Wie hätte ich sie besser aufschreiben sollen, damit sie die Rechnung wirklich überprüft?\n\nDanach würde ich heute gern noch weiterlernen und mit dem nächsten Thema anfangen.",
+   "coach": [
+    "**Zur Kontrolle in A**\n\nDeine Zeile war „4 · 12,0 mL · 0,0100 mol/L liefert 0,12 mmol Thiosulfat, 0,03 mmol O₂ ist plausibel“. Hier gibt es zwei Probleme:\n\n- Wörtlich gerechnet ergibt 4 · 12,0 mL · 0,0100 mol/L = 0,48 mmol. Die 0,12 mmol bekommt man ohne den Faktor 4. Die 4 gehört als Division durch 4 in den Schritt von Thiosulfat zu O₂.\n- „Ist plausibel“ prüft nichts nach. Eine Kontrolle sollte etwas Neues rechnen und das Ergebnis mit dem Ausgangswert vergleichen.\n\n**Rückwärtsrechnung mit dem Endergebnis**\n\n- 6,40 mg/L · 0,150 L = 0,960 mg O₂\n- 0,960 mg ÷ 32,0 mg/mmol = 0,0300 mmol O₂\n- 0,0300 mmol · 4 = 0,120 mmol S₂O₃²⁻\n- 0,120 mmol ÷ 0,0100 mmol/mL = 12,0 mL. Das passt zum Mittelwert aus der Messung. ✓\n\n**Alternative: Umrechnungsfaktor**\n\n- 1,00 mL Maßlösung enthält 0,0100 mmol S₂O₃²⁻. Das entspricht 0,0025 mmol O₂, also 0,080 mg.\n- Auf 0,150 L bezogen sind das 0,533 mg/L je mL.\n- 12,0 mL · 0,533 mg/L je mL = 6,40 mg/L. ✓\n\n**Größenordnung**\n\nIn sauerstoffgesättigtem Wasser sind es bei Teichtemperatur etwa 9–11 mg/L. 6,4 mg/L ist also ein realistischer Wert. Er ist niedrig genug, damit die Belüftungsregel greift.\n\n**Nächstes Thema**\n\nDas aktive Lernziel ist abgeschlossen, und der Server schlägt gerade kein automatisches Folgeziel vor. Du kannst aber einen Lernbereich wählen, in dem ich das nächste Ziel suche:\n\n1. **Halbjahr Q3**\n2. **Sekundarstufe II**\n3. **Chemie** (gemeinsame Wurzel für Chemie am Gymnasium)\n\nWelchen Bereich möchtest du? Dann setze ich den Fokus und wir starten."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.4,
+    "learner": 2.9
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke, die Rückwärtsrechnung leuchtet mir ein. Besonders, dass ich die 4 als Division im Schritt von Thiosulfat zu O₂ hätte schreiben müssen und dass eine Kontrolle etwas Neues rechnen soll.\n\nBeim nächsten Thema nehme ich den ersten Bereich: **Halbjahr Q3**. Du hast keinen davon besonders empfohlen, deshalb wähle ich den, der zuerst genannt war.",
+   "coach": [
+    "Es gibt ein neues aktives Ziel mit Bild, also rendere ich zuerst.",
+    "Dein aktives Lernziel: Autoprotolyse und Ionenprodukt des Wassers erklären\n\nDas Ziel beginnt mit einer Frage. Zitronensaft hat bei 25 °C etwa pH 2, weil Säuremoleküle Protonen an Wasser abgeben. Reines Wasser enthält keine gelöste Säure und hat trotzdem pH 7, also 10⁻⁷ mol/L Oxonium-Ionen. **Woher kommen diese Ionen, und warum sind es gerade so viele?**\n\nMit dem Weg von „zwei Wassermolekülen“ zu „10⁻⁷ mol/L“ kommst du bei diesem Ziel weiter.\n\nZuerst eine kurze Frage zu deinem Vorwissen. Das Massenwirkungsgesetz brauchen wir hier. Du kennst es sicher aus der Gleichgewichtslehre. Ich habe dazu aber noch keinen Nachweis von dir gesehen.\n\n**Wie würdest du dir die Frage erklären?** Was könnte in reinem Wasser passieren, sodass dort Oxonium-Ionen entstehen? Eine erste Idee reicht, auch eine unsichere. Wenn dir der Ansatz noch fehlt, erkläre ich ihn dir gern direkt mit einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-sekii-chemistry-lk:structure:chemistry-q3"
+      ],
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 11
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "07879ea2-b6a1-5eb3-b548-15d45bbcb227",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "22133f29-ef02-4408-8f8d-2bbea3275d91"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "07879ea2-b6a1-5eb3-b548-15d45bbcb227",
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "07879ea2-b6a1-5eb3-b548-15d45bbcb227",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.6,
+    "learner": 2.9
+   }
+  }
+ ]
+}

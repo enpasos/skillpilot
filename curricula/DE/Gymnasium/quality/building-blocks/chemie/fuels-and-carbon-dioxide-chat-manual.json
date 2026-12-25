@@ -1,0 +1,1163 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "b1affb9a-bfe5-516a-807f-0877d8b93a68",
+ "label": "fuels-and-carbon-dioxide",
+ "title": "Brennstoffe und Kohlenstoffdioxid",
+ "taskId": "5cee5704-32b1-5692-a87f-3659393bcb3f",
+ "contentSha256": "sha256:5c09451ec3979e73658f51082ffea5acfa7f8c79739a1c4e13b082aa9ca038d0",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "connector: turn 4: the coach mistyped the name of render_skillpilot_goal_visualization; the host refused the call, and the coach repeated it correctly in the same turn",
+  "turn 5: working note in English before set_skillpilot_mastery: \"All three criteria are met. Saving now.\""
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "d29bbbf09e3ac4508b8c8e3657e526501ff4ed93",
+  "backendBuild": "d29bbbf09e3ac4508b8c8e3657e526501ff4ed93",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:16f23f329372d32c1983c15a82224e0d8af2cb9abb1a8358316a486867b54190"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:5f6a1fb31dfe3372380c89e36b5c4d2cb9db9866ed578841832bd2edb47f8bbb",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:3a0c1b8482aa64735efb06b63b6bea4d6d251d080cf8536dc69aabd0636e8257",
+    "scripts/config/claude-plugin-e2e.json": "sha256:937686e10d215faf73c999fa1123ae91ec199215096e5e1294bb9381ab6fa2a9",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:4f7f19c4e20176a56366e79106499d554bf78100d8d3a42be67dcbe12a0a48ca"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-7ea8b7f5",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "fuels-and-carbon-dioxide"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 13,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-7ea8b7f5/manual/walk-manual-transcript-13.json",
+   "finalSha256": "sha256:13f2682005661ef912a0e45d01b152f8b3806c746ac3f1dd8a909b7cbc565a5f",
+   "sha256": "sha256:7dfc6a9aeb1809f833041dacdb6cdce071eab0be44cfd674aca0cb1b5dcade03",
+   "bytes": 47370,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 15,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "4dab7d52-5b89-52ab-a425-17a7707f44c8",
+   "chosenBy": "learner by a plain request to continue",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "4dab7d52-5b89-52ab-a425-17a7707f44c8",
+     "completed": true,
+     "turn": 1,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "0503c975-3934-5206-962e-b1c247de0c12",
+     "completed": true,
+     "turn": 5,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "9198b4cf-e454-562f-83f0-b1b74e68765d",
+     "completed": true,
+     "turn": 7,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 3,
+   "conversation": 1,
+   "stoppedAtGoalId": "0503c975-3934-5206-962e-b1c247de0c12",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 4,
+   "newLearningSession": true,
+   "resumedAtGoalId": "0503c975-3934-5206-962e-b1c247de0c12",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "5cee5704-32b1-5692-a87f-3659393bcb3f",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:f960a4abd1f3d908942fa97d2f21f0fc47852d00ff17719b63c04b8dd94933bb",
+    "rubricRevision": "sha256:3d7f98b8c863c1ce73be1df9ce33b94f14f8ee7d696135751fa935ac4b0f7f43",
+    "fingerprint": "sha256:80a0ea64da3ea0872ed8f2062b012bf8d8f9628f527c88d10c2d45f088452cd7",
+    "passedAt": "2026-12-24T19:33:29.430123Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 8,
+   "taskCoverage": 0.972,
+   "handedInTurn": 9,
+   "evaluatedInTurn": 9,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 9,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 9,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:f960a4abd1f3d908942fa97d2f21f0fc47852d00ff17719b63c04b8dd94933bb",
+    "rubricRevision": "sha256:3d7f98b8c863c1ce73be1df9ce33b94f14f8ee7d696135751fa935ac4b0f7f43",
+    "fingerprint": "sha256:80a0ea64da3ea0872ed8f2062b012bf8d8f9628f527c88d10c2d45f088452cd7",
+    "passedAt": "2026-12-24T19:33:29.430123Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "a530ee7d-1002-5f02-ae05-a9d46410ac78",
+   "toTitle": "Energieumsatz mit Bindungsänderungen erklären",
+   "to": {
+    "outside": true
+   },
+   "turn": 12,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "4dab7d52-5b89-52ab-a425-17a7707f44c8",
+   "preparedStart": true,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 2,
+   "goalId": "0503c975-3934-5206-962e-b1c247de0c12",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 6,
+   "goalId": "9198b4cf-e454-562f-83f0-b1b74e68765d",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 8,
+   "goalId": "5cee5704-32b1-5692-a87f-3659393bcb3f",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 12,
+   "goalId": "a530ee7d-1002-5f02-ae05-a9d46410ac78",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 12,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [
+  {
+   "turn": 5,
+   "kind": "workingNote",
+   "language": "en",
+   "beforeTool": "set_skillpilot_mastery",
+   "text": "All three criteria are met. Saving now."
+  }
+ ],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T19:31:05.069Z",
+   "endedAt": "2026-12-24T19:31:51.308Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-24T19:31:51.981Z",
+   "endedAt": "2026-12-24T19:34:17.628Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "4dab7d52-5b89-52ab-a425-17a7707f44c8": "Kohlenstoffdioxid und Reaktionswärme von Brennstoffen vergleichen",
+  "0503c975-3934-5206-962e-b1c247de0c12": "Fossilen CO2-Anstieg mit dem Kohlenstoffkreislauf begründen",
+  "9198b4cf-e454-562f-83f0-b1b74e68765d": "Energieträger kriteriengeleitet bewerten",
+  "5cee5704-32b1-5692-a87f-3659393bcb3f": "Woher kommt die Wärme für den Trockenraum?",
+  "a530ee7d-1002-5f02-ae05-a9d46410ac78": "Energieumsatz mit Bindungsänderungen erklären",
+  "bbe038e9-86ed-5ec6-ab33-316758ddb16d": "Elektronenpaarbindung mit Orbitalüberlappung erklären"
+ },
+ "cost": {
+  "coachUsd": 0.9597,
+  "learnerUsd": 0.2591,
+  "totalUsd": 1.2188
+ },
+ "startedAt": "2026-12-24T19:31:05.069Z",
+ "finishedAt": "2026-12-24T19:34:17.628Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Kohlenstoffdioxid und Reaktionswärme von Brennstoffen vergleichen\n\nIch habe das nächste Lernziel für dich aktiviert und das Bild dazu angezeigt. Jetzt geht's los.\n\n**Die Ausgangsfrage:** Die Turnhalle bekommt eine neue Heizung. Warum entsteht mit Erdgas (Methan, CH₄) weniger Kohlenstoffdioxid als mit Steinkohle (C), wenn beide gleich viel Wärme liefern?\n\n**Kurz erklärt:** Bei der Verbrennung wird jedes Kohlenstoffatom zu einem CO₂-Molekül. Die Wasserstoffatome im Methan bilden Wasser. Das liefert zusätzlich Wärme, aber kein CO₂.\n\nHier sind Beispielwerte je 1 kg Brennstoff:\n\n| Brennstoff | Reaktionswärme | direktes CO₂ |\n| --- | --- | --- |\n| Methan | 13,9 kWh | 2,74 kg |\n| Steinkohle | 8,1 kWh | 2,74 kg |\n\nJe Kilogramm entsteht also gleich viel CO₂. Für die Halle zählt aber die Wärme. Deshalb nehmen wir die **Kilowattstunde als Bezugsgröße** und teilen das CO₂ durch die Wärme:\n\n- Methan: 2,74 : 13,9 ≈ 0,20 kg CO₂ je kWh\n- Steinkohle: 2,74 : 8,1 ≈ 0,34 kg CO₂ je kWh\n\nAußerdem muss die **Systemgrenze** bei beiden gleich sein. Hier zählt nur die Verbrennung. Förderung und Transport bleiben draußen.\n\n**Jetzt bist du dran:** Ein Jugendhaus prüft zwei Heizungen.\n- 5 kg Heizöl liefern 59 kWh und geben 15,9 kg CO₂ ab.\n- 10 kg trockenes Holz liefern 50 kWh. Im Bericht stehen 20,5 kg CO₂. Darin steckt auch die Fahrt des Lieferwagens mit 1 kg CO₂.\n\nAufgaben:\n1. Wie viel Wärme wird je Kilogramm frei? Vergleiche beide Brennstoffe.\n2. Wie viel CO₂ entsteht direkt beim Verbrennen je kWh? Runde auf zwei Nachkommastellen.\n3. Jetzt soll bei beiden auch die Lieferung eingerechnet werden. Welche Angabe fehlt für diesen Vergleich je kWh?\n\nProbier es gern selbst. Wenn du unsicher bist, sag Bescheid, dann gehen wir es Schritt für Schritt durch."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "4dab7d52-5b89-52ab-a425-17a7707f44c8"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "4dab7d52-5b89-52ab-a425-17a7707f44c8",
+      "expectedStateVersion": 8
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 9
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4dab7d52-5b89-52ab-a425-17a7707f44c8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "4dab7d52-5b89-52ab-a425-17a7707f44c8",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4dab7d52-5b89-52ab-a425-17a7707f44c8",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.8
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Wärme je kg:**\n- Heizöl: 59 kWh : 5 kg = 11,8 kWh/kg\n- Holz: 50 kWh : 10 kg = 5 kWh/kg\n\nHeizöl liefert pro Kilogramm mehr als doppelt so viel Wärme wie Holz. Kontrolle: 11,8 · 5 = 59 ✓ und 5 · 10 = 50 ✓\n\n**2. Direktes CO₂ je kWh:**\n- Heizöl: 15,9 : 59 ≈ 0,27 kg CO₂/kWh\n- Holz: Die Lieferung muss raus. 20,5 − 1 = 19,5 kg CO₂ direkt. 19,5 : 50 = 0,39 kg CO₂/kWh\n\nKontrolle: 0,27 · 59 ≈ 15,93 ✓ und 0,39 · 50 = 19,5 ✓\n\n**3. Was fehlt:**\nBeim Heizöl fehlt die Angabe, wie viel CO₂ die Lieferung (Fahrt des Lieferwagens) verursacht. Beim Holz steht sie schon drin (1 kg). Ohne diese Zahl kann ich die Systemgrenze nicht bei beiden gleich setzen.",
+   "coach": [
+    "Das hast du sauber gelöst.\n\n- **Wärme je kg:** Heizöl liefert 11,8 kWh/kg, Holz 5 kWh/kg. Du hast den Vergleich richtig gezogen und deine Ergebnisse durch Rückrechnen kontrolliert.\n- **Direktes CO₂ je kWh:** Beim Holz hast du die Fahrt des Lieferwagens zuerst herausgerechnet (20,5 − 1 = 19,5 kg). Damit gilt für beide dieselbe Systemgrenze. Das ergibt Heizöl ≈ 0,27 kg/kWh und Holz 0,39 kg/kWh.\n- **Fehlende Angabe:** Du hast richtig erkannt, dass für das Heizöl die CO₂-Menge der Lieferung fehlt.\n\nNach meiner Einschätzung hast du dieses Lernziel gemeistert, und ich habe es gespeichert.\n\nAls Nächstes steht **„Fossilen CO₂-Anstieg mit dem Kohlenstoffkreislauf begründen“** an. Passt das für dich, oder möchtest du noch bei diesem Thema bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "4dab7d52-5b89-52ab-a425-17a7707f44c8",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "4dab7d52-5b89-52ab-a425-17a7707f44c8",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "0503c975-3934-5206-962e-b1c247de0c12"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.7,
+    "learner": 4
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Fossilen CO2-Anstieg mit dem Kohlenstoffkreislauf begründen\n\n**Die Ausgangsfrage:** Beim Sprint atmest du kräftig CO₂ aus. Auch eine Gasheizung stößt CO₂ aus. Warum macht es für die Luft trotzdem einen Unterschied, woher der Kohlenstoff stammt?\n\n**Kurz erklärt:**\n- **Kurzer Kreislauf:** Ein Blatt nimmt CO₂ aus der Luft auf und baut daraus per Fotosynthese Zucker auf. Der Zucker steckt im Apfel. Dein Körper baut ihn ab, und du atmest das Kohlenstoffatom wieder als CO₂ aus. Auch Pflanzen atmen, und verrottende Äpfel geben CO₂ ab. Dasselbe Atom war also vor Kurzem schon in der Luft.\n- **Fossiler Kohlenstoff:** Erdgas, Erdöl und Kohle entstanden aus Resten von Lebewesen. Ihr Kohlenstoff lag Millionen Jahre unter der Erde. Beim Verbrennen kommt er **zusätzlich** in die Atmosphäre.\n- **Bilanz:** Pflanzen und Meer nehmen viel CO₂ auf, geben aber auch welches ab. Man vergleicht deshalb für dasselbe Jahr den **gesamten Zufluss** in die Luft mit der **gesamten Aufnahme**. Ist der Zufluss größer, steigt der CO₂-Gehalt, und ein kleiner Überschuss summiert sich von Jahr zu Jahr. Um 1750 waren es rund 280 ppm, 2024 weltweit über 420 ppm.\n\n**Deine Aufgabe: Der Weg einer alten Brotdose**\n\nDer Kunststoff einer Brotdose wurde aus Erdöl hergestellt. In einer Müllverbrennungsanlage verbrennt er vollständig.\n\n1. Beschreibe den Weg eines Kohlenstoffatoms aus dem Erdöl bis in einen Grashalm und über ein Kaninchen wieder in die Luft.\n2. In einem Modell gelangen in einem Jahr 150 Kohlenstoffatome durch natürliche Vorgänge in die Luft. Pflanzen und Meer nehmen zusammen 155 auf. Die Anlage bringt weitere 9 hinein. Berechne und erkläre, wie sich die Zahl der Kohlenstoffatome in der Luft ändert.\n3. Wie viele Atome dürfte die Anlage bei sonst gleichen Zahlen abgeben, damit der Vorrat gleich bleibt?\n\nVersuch es gern selbst. Wenn du eine Stelle unklar findest, sag Bescheid, dann erkläre ich sie dir."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "0503c975-3934-5206-962e-b1c247de0c12",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 11
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0503c975-3934-5206-962e-b1c247de0c12",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "0503c975-3934-5206-962e-b1c247de0c12",
+      "expectedStateVersion": 11
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0503c975-3934-5206-962e-b1c247de0c12",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.8,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, kein Problem. Das Lernziel „Fossilen CO₂-Anstieg mit dem Kohlenstoffkreislauf begründen“ bleibt aktiv, und du kannst dort beim nächsten Mal weitermachen. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0503c975-3934-5206-962e-b1c247de0c12",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.2
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Fossilen CO2-Anstieg mit dem Kohlenstoffkreislauf begründen\n\nKurz zur Einordnung: Beim Sprint atmest du kräftig aus, und auch aus dem Schornstein einer Gasheizung kommt Kohlenstoffdioxid. Warum macht es für die Luft trotzdem einen Unterschied, woher der Kohlenstoff stammt? Genau das klären wir heute.\n\n**Aufgabe: Der Weg einer alten Brotdose**\n\nDer Kunststoff einer alten Brotdose wurde aus Erdöl hergestellt. In einer Müllverbrennungsanlage verbrennt er vollständig.\n\n1. Beschreibe den Weg eines Kohlenstoffatoms aus dem Erdöl bis in einen Grashalm und über ein Kaninchen wieder in die Luft.\n2. In einem Modell gelangen in einem Jahr 150 Kohlenstoffatome durch natürliche Vorgänge in die Luft. Pflanzen und Meer nehmen zusammen 155 auf. Die Anlage bringt weitere 9 hinein. Berechne und erkläre, wie sich die Zahl der Kohlenstoffatome in der Luft ändert.\n3. Wie viele Atome dürfte die Anlage bei sonst gleichen Zahlen abgeben, damit der Vorrat gleich bleibt?\n\nSchreib einfach deine Gedanken auf. Wenn dir der Einstieg schwerfällt, sag Bescheid, dann erkläre ich dir zuerst die Grundidee mit einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0503c975-3934-5206-962e-b1c247de0c12",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "foreign",
+     "name": "[opaque:255054f0fedbd878]",
+     "input": {
+      "goalId": "0503c975-3934-5206-962e-b1c247de0c12",
+      "expectedStateVersion": "11"
+     },
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "0503c975-3934-5206-962e-b1c247de0c12",
+      "expectedStateVersion": 11
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0503c975-3934-5206-962e-b1c247de0c12",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.8
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1.** Das Kohlenstoffatom steckt zuerst im Erdöl, das vor Millionen Jahren aus toten Meereslebewesen entstanden ist. Es wird im Kunststoff der Brotdose gebunden. Bei der Verbrennung entsteht daraus Kohlenstoffdioxid (CO2), und das Atom gelangt in die Luft. Ein Grashalm nimmt das CO2 bei der Fotosynthese auf und baut das Kohlenstoffatom in Traubenzucker und andere Stoffe ein. Das Kaninchen frisst das Gras, und das Atom wird Teil seines Körpers. Bei der Zellatmung wird der Stoff abgebaut, und das Atom kommt als CO2 wieder in die Luft, wenn das Kaninchen ausatmet.\n\n**2.** Rechenweg:\n- Eintrag in die Luft: 150 + 9 = 159\n- Aufnahme aus der Luft: 155\n- Änderung: 159 − 155 = +4\n\nDie Zahl der Kohlenstoffatome in der Luft steigt pro Jahr um 4. Die natürlichen Vorgänge sind fast im Gleichgewicht (150 raus, 155 rein, das wären sogar −5). Die 9 Atome aus der Anlage kommen zusätzlich dazu. Sie stammen aus dem Erdöl, also aus einem Vorrat, der vorher im Boden festgelegt war. Deshalb wächst der Vorrat in der Luft.\n\nProbe: −5 + 9 = +4. Stimmt.\n\n**3.** Damit der Vorrat gleich bleibt, muss die Änderung 0 sein. Natürlich ist die Bilanz −5, also darf die Anlage 5 Atome abgeben: 150 + 5 − 155 = 0.\n\nBei 9 Atomen sind es 4 zu viel, und das passt zum Ergebnis aus Teil 2.",
+   "coach": [
+    "All three criteria are met. Saving now.",
+    "Das hast du sauber gelöst. Nach meiner Einschätzung ist dieses Lernziel (Fossilen CO2-Anstieg mit dem Kohlenstoffkreislauf begründen) damit gemeistert und gespeichert.\n\n- **Weg des Atoms:** Du bist vom Erdöl (langfristiger Speicher) über die Verbrennung als CO₂ in die Luft gegangen. Von dort ging es über Fotosynthese ins Gras, ins Kaninchen und per Zellatmung zurück in die Luft.\n- **Bilanz:** Du hast den gesamten Zufluss (150 + 9 = 159) mit der gesamten Aufnahme (155) verglichen und kommst auf +4 pro Jahr. Den Grund hast du auch genannt: Die 9 Atome stammen aus einem Speicher, der vorher im Boden festgelegt war.\n- **Ausgleich:** Mit der natürlichen Bilanz von −5 darf die Anlage genau 5 Atome abgeben. Deine Probe (−5 + 9 = +4) hat das bestätigt.\n\nAls Nächstes steht „Energieträger kriteriengeleitet bewerten“ an. Passt das für dich, oder möchtest du noch bei diesem Thema bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "0503c975-3934-5206-962e-b1c247de0c12",
+      "expectedStateVersion": 11
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "0503c975-3934-5206-962e-b1c247de0c12",
+      "savedMastery": 1,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "9198b4cf-e454-562f-83f0-b1b74e68765d"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.3,
+    "learner": 6.2
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Energieträger kriteriengeleitet bewerten\n\nStell dir vor, für das Schwimmbad neben deiner Schule werden drei Heizungen verglichen. Eine verbrennt Wasserstoff, eine Methan, eine Steinkohle. Ist die mit Wasserstoff auf jeden Fall die beste? Dafür brauchst du Kriterien, also Maßstäbe für dein Urteil, zum Beispiel:\n\n- **Chemie:** Was entsteht beim Verbrennen? Wasserstoff enthält keinen Kohlenstoff und gibt am Brenner kein CO₂ ab.\n- **Herkunft:** Wie wird der Energieträger gewonnen? Wasserstoff aus Erdgas kann bei der Herstellung viel CO₂ freisetzen.\n- **Nutzung:** Wie kommt er zum Bad, und braucht man einen Lagerplatz? Eine vorhandene Methanleitung ist ein Pluspunkt.\n\nWie wichtig dir jedes Kriterium ist, musst du selbst begründen. Genau das übst du jetzt.\n\n**Aufgabe: Holzreste für die Gärtnerei?**\n\nEine Gärtnerei kann ihr Gewächshaus mit trockenem Holz aus einem Sägewerk oder mit Briketts aus Braunkohle heizen. Briketts sind feste, gepresste Stücke. Die Beispieldaten gelten für dieselbe Wärme:\n\n- Holz setzt direkt 58,5 kg Kohlenstoffdioxid frei, Briketts 54 kg.\n- Die Holzreste würden sonst verrotten, und im Wald wächst Holz nach.\n- Der Schuppen fasst den Holzvorrat für eine Woche, den Vorrat an Briketts für vier Wochen.\n\n1. Wie würdest du die beiden Angebote bewerten? Wäge ab, was beim Verbrennen entsteht, woher der Kohlenstoff kommt und wie oft die Gärtnerei Nachschub braucht. Sag, was für dich den Ausschlag gibt.\n2. Ein Lieferant behauptet, bis zum Ende des ersten Winters gäben die Holzreste beim Verrotten genauso viel Kohlenstoffdioxid ab wie beim vollständigen Verbrennen. Erkläre, welche Angabe dir fehlt, um das zu prüfen.\n\nSchreib einfach los. Wenn du unsicher bist, sag Bescheid, dann erkläre ich dir einen Teil noch einmal."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "9198b4cf-e454-562f-83f0-b1b74e68765d",
+      "expectedStateVersion": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 13
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9198b4cf-e454-562f-83f0-b1b74e68765d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "9198b4cf-e454-562f-83f0-b1b74e68765d",
+      "expectedStateVersion": 13
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9198b4cf-e454-562f-83f0-b1b74e68765d",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.8,
+    "learner": 2
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1.** Beim Verbrennen entsteht bei beiden Kohlenstoffdioxid. Holz setzt 58,5 kg frei, Briketts 54 kg, also 4,5 kg mehr beim Holz (58,5 − 54 = 4,5). Das ist nur ein kleiner Unterschied, und er allein entscheidet für mich nicht.\n\nWichtiger ist die Herkunft des Kohlenstoffs. Beim Holz stammt er aus dem CO₂, das der Baum beim Wachsen aus der Luft aufgenommen hat. Außerdem wächst im Wald neues Holz nach, das wieder CO₂ bindet. Die Holzreste würden sonst verrotten und das CO₂ ebenfalls abgeben. Der Kohlenstoff bleibt also im Kreislauf. Bei der Braunkohle kommt der Kohlenstoff aus einem Speicher im Boden, der lange festgelegt war. Das CO₂ ist zusätzlich in der Luft, und der Vorrat dort steigt, so wie bei der Brotdose.\n\nBei der Nutzung hat Holz einen Nachteil. Die Gärtnerei braucht alle 1 Woche Nachschub, bei Briketts nur alle 4 Wochen (4 : 1 = 4-mal seltener). Das bedeutet mehr Lieferungen und mehr Aufwand.\n\nDen Ausschlag gibt für mich die Herkunft. Ich würde das Holz nehmen, weil der Kohlenstoff im Kreislauf bleibt, solange das Holz nachwächst. Den Mehraufwand bei der Lieferung finde ich weniger wichtig. Die 4,5 kg mehr CO₂ am Schornstein zählen auch weniger, weil bei der Kohle das CO₂ zusätzlich zum Vorrat in der Luft kommt.\n\n**2.** Mir fehlt die Angabe, wie schnell das Holz verrottet, also wie viel CO₂ bis zum Ende des ersten Winters tatsächlich frei wird. Das Verrotten ist ein langsamer Abbau. Wenn nach dem Winter erst ein Teil abgebaut ist, stimmt die Behauptung nicht. Dafür bräuchte ich die Menge CO₂, die in dieser Zeit beim Verrotten entsteht, zum Beispiel in kg, um sie mit den 58,5 kg zu vergleichen. Vermutlich hängt das auch von Temperatur und Feuchtigkeit ab.",
+   "coach": [
+    "Nach meiner Einschätzung ist dieses Lernziel (Energieträger kriteriengeleitet bewerten) damit gemeistert und gespeichert.\n\n- **Direkter Ausstoß und Herkunft:** Du hast die 4,5 kg Unterschied beim Verbrennen (58,5 − 54) richtig eingeordnet. Dann hast du den Kohlenstoff aus nachwachsendem Holz, der im Kreislauf bleibt, vom Kohlenstoff aus der Braunkohle unterschieden. Den hat sie aus einem langfristigen Speicher zusätzlich in die Luft gebracht.\n- **Eigene Gewichtung:** Du hast den Nachteil beim Holz erkannt: Es braucht alle 1 Woche Nachschub, die Briketts nur alle 4 Wochen. Deine Entscheidung für das Holz hast du klar begründet.\n- **Prüfbarkeit der Behauptung:** Dir fehlt die CO₂-Menge, die die Holzreste bis zum Winterende beim Verrotten tatsächlich abgeben. Du hast außerdem gesehen, dass Verrotten langsam abläuft und von Temperatur und Feuchtigkeit abhängt.\n\nAls Nächstes steht die Prüfung „Woher kommt die Wärme für den Trockenraum?“ an. Du bearbeitest sie allein, wie eine Klassenarbeit, und gibst sie einmal komplett ab. Ist weiter okay, oder möchtest du vorher noch bei diesem Thema bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "9198b4cf-e454-562f-83f0-b1b74e68765d",
+      "expectedStateVersion": 13
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "9198b4cf-e454-562f-83f0-b1b74e68765d",
+      "savedMastery": 1,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "5cee5704-32b1-5692-a87f-3659393bcb3f"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.1,
+    "learner": 7.2
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Woher kommt die Wärme für den Trockenraum?\n\nDas ist eine Prüfung, die wie eine Klassenarbeit abläuft. Du arbeitest allein und gibst alles einmal komplett ab. Vorher gibt es keine Hinweise und keine Rückmeldung zu einzelnen Teilen. Erst nach der Abgabe bewerte ich und bespreche die Aufgabe mit dir. Höchstpunktzahl: 12 Punkte.\n\n**Aufgabe**\n\nEine Töpferei trocknet ihre Schalen vor dem Brennen. Sie testet zwei fossile Brennstoffe. Die Beispieldaten gelten jeweils für die ganze Probe bei vollständiger Verbrennung. Rechne ohne Wärmeverluste.\n\n| Probe | Masse | Reaktionswärme | CO₂ samt Lieferung | davon für die Lieferung |\n| --- | --- | --- | --- | --- |\n| X | 7,5 kg | 90 kWh | 23,4 kg | 0,9 kg |\n| Y | 11 kg | 88 kWh | 26,84 kg | 0,44 kg |\n\n**A · Die Heizung**\n\n1. Vergleiche die Reaktionswärme je Kilogramm und die direkte Abgabe von CO₂ je Kilowattstunde. Zeig deine Rechnung. Vergleiche auch die beiden Werte für den direkten Ausstoß je Kilogramm Brennstoff. Was bedeutet der Wechsel der Bezugsgröße für die Reihenfolge? Begründe mit den Werten.\n2. Am Dienstag kamen im Trockenraum 144 kWh an. Davon stammten 24 kWh aus der heißen Abluft des Brennofens. Die Heizung verbrannte nur einen der beiden Brennstoffe und gab dabei 36 kg CO₂ ab. Welcher war es? Schließe den anderen rechnerisch aus.\n3. Für Mittwoch soll die Heizung allein 240 kWh liefern. X kostet 120 ct je Kilogramm, Y 64 ct. Berechne für beide Brennstoffe, welche Masse du für Mittwoch brauchst, wie viel Kohlenstoffdioxid direkt entsteht und was der Brennstoff kostet. Begründe deine Wahl anhand dieser Ergebnisse. Was wiegt für dich am schwersten? Um wie viel Euro unterscheiden sich die Tageskosten?\n\n**B · Die Luft**\n\nIn einem Modell zählen wir Kohlenstoffatome, die als CO₂ in die Luft gelangen. Aus natürlichen Quellen kommen in zwei aufeinanderfolgenden Jahren je 198 Atome. Aus fossilen Brennstoffen kommen im ersten Jahr 11 dazu, im nächsten 7. Insgesamt verlassen jedes Jahr 202 die Luft.\n\n„Im zweiten Jahr kommt weniger in die Luft. Also ist am Jahresende weniger drin als zu Jahresbeginn“, meint eine Schülerin.\n\n1. Was stimmt daran? Prüfe den Schluss mit beiden Jahresbilanzen.\n2. Erkläre dabei an einem Atom, wie fossiler Kohlenstoff zusätzlich in die Luft kommt und von dort über eine Pflanze wieder in die Luft gelangen kann.\n\nSchreib deine Lösung auf und schick sie als eine vollständige Abgabe. Rechenwege gehören dazu. Viel Erfolg!"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "5cee5704-32b1-5692-a87f-3659393bcb3f",
+      "expectedStateVersion": 14
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 15
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5cee5704-32b1-5692-a87f-3659393bcb3f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5cee5704-32b1-5692-a87f-3659393bcb3f",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.3,
+    "learner": 2
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil A · Die Heizung**\n\n**A1.** Rechnung:\n- Direkte CO₂-Abgabe = CO₂ samt Lieferung − Lieferanteil.\n X: 23,4 kg − 0,9 kg = 22,5 kg\n Y: 26,84 kg − 0,44 kg = 26,4 kg\n- Wärme je kg:\n X: 90 kWh : 7,5 kg = 12 kWh/kg\n Y: 88 kWh : 11 kg = 8 kWh/kg\n- CO₂ je kWh:\n X: 22,5 kg : 90 kWh = 0,25 kg/kWh\n Y: 26,4 kg : 88 kWh = 0,30 kg/kWh\n- CO₂ je kg Brennstoff:\n X: 22,5 kg : 7,5 kg = 3,0 kg/kg\n Y: 26,4 kg : 11 kg = 2,4 kg/kg\n\nPro kWh Wärme gibt X weniger CO₂ ab (0,25 < 0,30), und X liefert mehr Wärme je kg (12 > 8). Pro kg Brennstoff gibt dagegen Y weniger CO₂ ab (2,4 < 3,0). Die Reihenfolge dreht sich also, wenn die Bezugsgröße wechselt. Y wirkt je kg besser, weil in einem kg Y weniger Wärme steckt. Für die Heizung zählt die gelieferte Wärme, also ist der Wert je kWh der sinnvollere Vergleich. Danach ist X besser.\n\n**A2.** Die Heizung lieferte 144 kWh − 24 kWh = 120 kWh.\n- Wäre es X gewesen: 120 kWh · 0,25 kg/kWh = 30 kg CO₂. Das sind nicht 36 kg, also ist X ausgeschlossen.\n- Wäre es Y gewesen: 120 kWh · 0,30 kg/kWh = 36 kg CO₂. Das passt.\n\nEs war Y.\n\n**A3.** Für 240 kWh:\n\n| | X | Y |\n| --- | --- | --- |\n| Masse | 240 : 12 = 20 kg | 240 : 8 = 30 kg |\n| CO₂ direkt | 240 · 0,25 = 60 kg | 240 · 0,30 = 72 kg |\n| Kosten | 20 · 120 ct = 2400 ct = 24,00 € | 30 · 64 ct = 1920 ct = 19,20 € |\n\nProbe CO₂: X 20 kg · 3,0 = 60 kg, Y 30 kg · 2,4 = 72 kg. Stimmt.\n\nUnterschied der Tageskosten: 24,00 € − 19,20 € = **4,80 €**. Y ist billiger. X gibt dafür 72 kg − 60 kg = 12 kg weniger CO₂ ab und braucht weniger Masse (20 kg statt 30 kg), also weniger Lagerplatz und Transport.\n\nMeine Wahl ist X. Am schwersten wiegt für mich die CO₂-Abgabe, denn beide Stoffe sind fossil und der Kohlenstoff kommt zusätzlich in die Luft. 12 kg weniger CO₂ kosten 4,80 € mehr, das sind 0,40 € je kg CO₂. Das finde ich vertretbar. Wenn das Geld sehr knapp wäre, könnte man auch Y nehmen.\n\n**Teil B · Die Luft**\n\n**B1.**\n- Jahr 1: Zufluss 198 + 11 = 209, Abfluss 202, Änderung 209 − 202 = **+7**\n- Jahr 2: Zufluss 198 + 7 = 205, Abfluss 202, Änderung 205 − 202 = **+3**\n\nRichtig ist, dass im zweiten Jahr weniger hineinkommt (205 < 209). Falsch ist der Schluss, dass am Jahresende weniger drin ist als am Anfang. In beiden Jahren kommt mehr hinein, als herausgeht, also steigt der Vorrat in beiden Jahren (zusammen +10). Er steigt im zweiten Jahr nur langsamer. Er würde erst sinken, wenn der Zufluss unter 202 läge, also bei weniger als 4 fossilen Atomen.\n\n**B2.** Ein Kohlenstoffatom liegt zuerst lange im Boden, zum Beispiel in Kohle oder Erdöl. Bei der Verbrennung wird es zu CO₂ und gelangt zusätzlich in die Luft, denn dieser Kohlenstoff war vorher dem Kreislauf entzogen. Eine Pflanze nimmt das CO₂ bei der Fotosynthese auf und baut das Atom in Traubenzucker ein. Wenn die Pflanze gefressen wird und das Tier atmet, oder wenn sie verrottet, wird der Stoff durch Zellatmung oder Abbau wieder zu CO₂ und das Atom ist wieder in der Luft. Das Atom ist damit im schnellen Kreislauf. Der Vorrat in der Luft ist aber größer geblieben, weil das Atom aus dem Speicher dazugekommen ist.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 12 von 12 Punkten. Bestanden.** Nach meiner Einschätzung ist dieses Lernziel (Woher kommt die Wärme für den Trockenraum?) damit gemeistert und gespeichert.\n\n**A1 · Vergleich (3/3):** Du hast die Lieferung richtig abgezogen und den direkten Ausstoß berechnet: X 22,5 kg, Y 26,4 kg. Je kWh gibt X 0,25 kg ab und Y 0,30 kg. Je kg Brennstoff ist es umgekehrt, X 3,0 kg und Y 2,4 kg. Du hast richtig erklärt, dass die Reihenfolge wechselt, weil in einem kg X mehr Wärme steckt. Die Musterlösung formuliert das mit dem 1,5-Fachen an Wärme und dem 1,25-Fachen an CO₂. Das ist dieselbe Aussage.\n\n**A2 · Dienstag (3/3):** Aus 144 − 24 = 120 kWh hast du für Y 36 kg CO₂ berechnet. Für X ergeben sich nur 30 kg, also ist X ausgeschlossen.\n\n**A3 · Mittwoch (3/3):** Die Massen (20 kg und 30 kg), das CO₂ (60 kg und 72 kg) und die Kosten (24,00 € und 19,20 €) stimmen. Der Unterschied von 4,80 € stimmt auch. Deine Wahl von X hast du als eigene Gewichtung begründet: 12 kg weniger CO₂ für 4,80 € Aufpreis, also 0,40 € je kg CO₂. Du hast sie nicht als zwingende Folge der Zahlen dargestellt.\n\n**B · Luft (3/3):** Die Bilanzen +7 und +3 stimmen. Du hast erkannt, dass der Zufluss im zweiten Jahr zwar sinkt, der Vorrat aber weiter wächst. Der Weg des Atoms vom fossilen Speicher über die Verbrennung, die Pflanze und die Atmung zurück in die Luft war vollständig.\n\nDamit hast du alle vier Ziele dieses Abschnitts gemeistert. Möchtest du jetzt eine Pause machen, oder soll ich schauen, wie es weitergeht?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "5cee5704-32b1-5692-a87f-3659393bcb3f"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "5cee5704-32b1-5692-a87f-3659393bcb3f",
+      "expectedStateVersion": 15,
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "5cee5704-32b1-5692-a87f-3659393bcb3f",
+      "savedMastery": 1,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14.7,
+    "learner": 17.8
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung! Eine Frage habe ich noch: Bei A1 hast du geschrieben, die Musterlösung nennt das 1,5-Fache an Wärme und das 1,25-Fache an CO₂. Das habe ich so nicht gerechnet. Ich sehe, dass 12 : 8 = 1,5 und 3,0 : 2,4 = 1,25 ist. Heißt das, dass X je kg 1,5-mal so viel Wärme liefert, aber nur 1,25-mal so viel CO₂ abgibt, und dass deshalb X je kWh besser ist (1,25 : 1,5 ≈ 0,83, also 0,25 : 0,30)?\n\nDanach würde ich gern weiterlernen, ich habe heute noch Zeit. Was ist das nächste Thema?",
+   "coach": [
+    "Ja, genau so ist es.\n\n- Ein kg X liefert 12 kWh, ein kg Y nur 8 kWh. Das ist das 1,5-Fache.\n- Ein kg X gibt direkt 3,0 kg CO₂ ab, ein kg Y 2,4 kg. Das ist das 1,25-Fache.\n- Je kWh bekommst du also von X 1,25 : 1,5 ≈ 0,83 so viel CO₂ wie von Y. Das passt zu 0,25 : 0,30 ≈ 0,83.\n\nX gibt je kg zwar mehr CO₂ ab, liefert aber im Verhältnis noch mehr Wärme. Deshalb ist X je kWh besser. Dein Rechenweg über die Werte je kWh kommt zum selben Ergebnis wie dieser Verhältnisvergleich.\n\nIch schaue kurz nach, was als Nächstes möglich ist.",
+    "Das Kapitel „Brennstoffe und Kohlenstoffdioxid“ hast du komplett abgeschlossen. Ein automatisch gewähltes nächstes Thema gibt es deshalb nicht. Du kannst jetzt einen Lernbereich als Schwerpunkt wählen:\n\n- **Klasse 10**: der Bereich, in dem du gerade gearbeitet hast. Er enthält noch viele offene Ziele.\n- **Sekundarstufe I**: der gesamte Chemie-Stoff dieser Stufe.\n- **Chemie**: das gesamte Fach.\n\nIch empfehle **Klasse 10**, weil dort direkt an das anschließt, was du jetzt kannst. Welchen Bereich möchtest du?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 16
+     }
+    }
+   ],
+   "order": [
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 7.3,
+    "learner": 3.4
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke, das ist jetzt klar. Ich wähle **Klasse 10**, so wie du es empfiehlst. Dort kann ich direkt an das anknüpfen, was ich gerade gelernt habe.",
+   "coach": [
+    "Dein Fokus ist jetzt **Klasse 10**. Hier sind die Ziele, die du jetzt starten kannst:\n\n1. Elektronenpaarbindung mit Orbitalüberlappung erklären\n2. Orbitalmodell und Valenzstrichschreibweise anwenden\n3. Chemische Fach- und Symbolsprache ebenengerecht verwenden\n4. Molekulare und ionogene Verbindungen unterscheiden\n5. Energieumsatz mit Bindungsänderungen erklären\n6. Säuren und Basen nach Arrhenius erklären\n7. Saure und basische Lösungen auf Teilchenebene deuten\n8. pH-Werte in Alltag, Technik und Biologie erörtern\n9. Einfache Redoxgleichungen aus Teilgleichungen aufstellen\n10. Halogenide, Sulfate, Nitrate und Carbonate einordnen\n11. Chemische Anwendungen und ihre gesellschaftliche Bedeutung diskutieren\n12. Chemische Informationen in geeignete Darstellungen überführen\n\nWeil du gerade Brennstoffe, Reaktionswärme und CO₂ behandelt hast, empfehle ich **Nr. 5, „Energieumsatz mit Bindungsänderungen erklären“**. Dort erklärst du, warum bei einer Verbrennung Wärme frei wird. Das ist die Frage hinter den kWh-Werten aus deiner Prüfung. Du kannst aber jedes andere Ziel wählen.\n\nWelches möchtest du starten?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-seki-chemistry:structure:chemistry-j10"
+      ],
+      "expectedStateVersion": 16
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 17
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "bbe038e9-86ed-5ec6-ab33-316758ddb16d"
+       ],
+       "offered": 12
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 9.8,
+    "learner": 2
+   }
+  },
+  {
+   "index": 12,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich wähle Nr. 5, „Energieumsatz mit Bindungsänderungen erklären“, so wie du es empfiehlst. Das passt gut zu den kWh-Werten aus der Prüfung, und ich möchte verstehen, warum bei einer Verbrennung Wärme frei wird.",
+   "coach": [
+    "Dein aktives Lernziel: Energieumsatz mit Bindungsänderungen erklären\n\nIm Video aus dem Chemieraum siehst du einen winzigen Funken, dann knallt es. Wasserstoff reagiert mit Sauerstoff zu Wasserdampf. Woher kommt bei der Verpuffung so viel Energie? Mit den Kriterien aus deiner Prüfung hast du schon gefragt, wie viel Wärme ein Brennstoff liefert. Jetzt geht es darum, woher diese Wärme kommt.\n\n**Die Grundidee**\n\n- Atome in einem Molekül halten durch chemische Bindungen zusammen. Eine Bindung zu spalten kostet Energie, denn du musst die Atome gegen ihre Anziehung trennen.\n- Bildet sich dieselbe Bindung wieder, wird genau so viel Energie frei.\n- Bei einer Reaktion werden alte Bindungen gespalten und neue gebildet. Es zählt der Vergleich beider Beträge.\n\n**Beispiel:** Aus 2 H₂ und 1 O₂ werden 2 H₂O. Für eine große Gasportion kostet das Spalten rund 1 370 kJ. Beim Bilden der Bindungen im Wasserdampf werden rund 1 852 kJ frei. Es bleiben 1 852 kJ − 1 370 kJ = 482 kJ für die Umgebung übrig. Die Reaktion ist exotherm. Kostet das Spalten mehr, als beim Bilden frei wird, ist sie endotherm.\n\nEin kleiner Funke reicht, weil er die ersten Bindungen spaltet. Beim Bilden der neuen Bindungen wird dann genug Energie frei, damit weitere Moleküle reagieren.\n\n**Aufgabe: Neue Partner im Gas**\n\nEin Modell zeigt, wie bei einem Blitz Stickstoff und Sauerstoff zu Stickstoffmonooxid reagieren. Die Ausgangsmoleküle bestehen jeweils aus zwei gleichen Atomen. Im Produkt ist je ein Stickstoffatom mit einem Sauerstoffatom verbunden.\n\n1. Beschreibe den Umbau für ein Stickstoffmolekül und ein Sauerstoffmolekül. Vergleiche die Zahl der verbundenen Atompaare vorher und nachher. Zähle jedes Atompaar nur einmal, egal wie fest es zusammenhält.\n2. Für eine ganze Gasprobe zeigt das Modell beim Spalten 1 443 kJ und beim Bilden 1 262 kJ an. Wie viel Energie nimmt das Gas insgesamt auf oder gibt es ab? Erkläre, warum es nicht reicht, die verbundenen Atompaare zu zählen.\n3. Wie ändert sich das Ergebnis, wenn nur die Hälfte der Probe reagiert? Begründe.\n\nSchreib deine Gedanken einfach auf. Wenn dir etwas unklar ist, frag gern nach."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "a530ee7d-1002-5f02-ae05-a9d46410ac78",
+      "expectedStateVersion": 17
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 18
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 18,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a530ee7d-1002-5f02-ae05-a9d46410ac78",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "bbe038e9-86ed-5ec6-ab33-316758ddb16d"
+       ],
+       "offered": 11
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "a530ee7d-1002-5f02-ae05-a9d46410ac78",
+      "expectedStateVersion": 18
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "a530ee7d-1002-5f02-ae05-a9d46410ac78",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.8,
+    "learner": 2.2
+   }
+  }
+ ]
+}

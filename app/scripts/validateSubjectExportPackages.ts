@@ -5,10 +5,8 @@ import { existsSync, lstatSync, mkdirSync, readFileSync, readdirSync, rmSync, wr
 import { basename, dirname, isAbsolute, relative, resolve, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import {
-  GOAL_VISUALIZATION_ENGLISH_FIELDS,
   GOAL_VISUALIZATION_LINK_FIELDS,
   parseSubjectExportVisualizationMetadata,
-  type GoalVisualizationEnglishTexts,
 } from './subjectExportVisualizationMetadata'
 import { parseSubjectExportSourceReferences } from './subjectExportSourceReferences'
 import { readPreparationEvidence, readPreparationCanonicalGraphs } from './subjectExportPreparationEvidence'
@@ -104,7 +102,7 @@ type GoalVisualizationAssetRecord = {
   lang: string
   license: string
   reviewStatus: string
-} & GoalVisualizationEnglishTexts
+}
 
 type GoalRecord = {
   id: string
@@ -681,7 +679,7 @@ type CanonicalGoalVisualizationRecord = Pick<GoalVisualizationAssetRecord,
   | 'lang'
   | 'license'
   | 'reviewStatus'
-> & GoalVisualizationEnglishTexts
+>
 
 const expectedGoalVisualizationPath = subjectExportGoalVisualizationPath
 
@@ -764,9 +762,6 @@ const collectCanonicalGoalVisualizations = (canonicalData: JsonValue, subjectSlu
         lang: values.lang,
         license: values.license,
         reviewStatus: values.reviewStatus,
-        titleEn: values.titleEn,
-        descriptionEn: values.descriptionEn,
-        altTextEn: values.altTextEn,
       })
     })
   })
@@ -798,9 +793,6 @@ const parseGoalVisualizationAssetRecord = (value: JsonValue): GoalVisualizationA
     license: stringField(data, 'license', 'goal visualization asset'),
     reviewStatus: stringField(data, 'reviewStatus', 'goal visualization asset'),
   }
-  GOAL_VISUALIZATION_ENGLISH_FIELDS.forEach((field) => {
-    if (data[field] !== undefined) record[field] = stringField(data, field, 'goal visualization asset')
-  })
   if (!Number.isInteger(record.order) || record.order < 0) {
     throw new Error(`Invalid goal visualization order: ${record.order}`)
   }
@@ -1501,7 +1493,6 @@ const validatePackage = (zipPath: string, readinessDir: string): PackageValidati
       'lang',
       'license',
       'reviewStatus',
-      ...GOAL_VISUALIZATION_ENGLISH_FIELDS,
     ] as const
     const visualizationMetadataIssues = canonicalVisualizations.records.flatMap((expected) => {
       const key = visualizationKey(expected)

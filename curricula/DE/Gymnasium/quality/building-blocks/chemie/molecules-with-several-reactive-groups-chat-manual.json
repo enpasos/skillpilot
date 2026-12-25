@@ -1,0 +1,1068 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "e4a1d5a7-f5af-5326-91b1-e4290f6d9df5",
+ "label": "molecules-with-several-reactive-groups",
+ "title": "Moleküle mit mehreren reaktiven Gruppen",
+ "taskId": "4e965332-a28b-5fb6-87ad-6e7f66b81a7e",
+ "contentSha256": "sha256:6e0e1cce3dba44e5c37ce0ee14f1e17f08aa9a23d23d1da778d095a47202c623",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "connector: turn 6: set_skillpilot_mastery answered INVALID_INPUT, repaired in the same turn"
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c3d42c2b51df6fdcda0b90b37f32abae95065f32",
+  "backendBuild": "c3d42c2b51df6fdcda0b90b37f32abae95065f32",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:56da64206a6b824ffc15345a4f7067bafc074af92df0fa6846e720be135c459e"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ea8080bd9adc1b3049b76459af6ccbc14bdf474319142f76eeb5cb4983578c6b",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:8ab68f9f30237e55455a9d40b61aa904073389f3c40211002ed2d0b5a5ba66f5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:4f7f19c4e20176a56366e79106499d554bf78100d8d3a42be67dcbe12a0a48ca"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-813eb869",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "molecules-with-several-reactive-groups"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 12,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-813eb869/manual/walk-manual-transcript-12.json",
+   "finalSha256": "sha256:a08aaa2d6340b1f0b1e563a74ce9c8732309adba84f6831b935bf1bab7b06b58",
+   "sha256": "sha256:2805bc04ccf661e3f736613f42b91d3d852aecf6f8e64ff674321974edd8a0c8",
+   "bytes": 47778,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 29,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "bd36dc58-c93e-5247-9e82-da2f9e4e2bed",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 1
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "bd36dc58-c93e-5247-9e82-da2f9e4e2bed",
+     "completed": true,
+     "turn": 2,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "39c85aa0-b01f-56ec-a148-b8009bf650f5",
+     "completed": true,
+     "turn": 6,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 4,
+   "conversation": 1,
+   "stoppedAtGoalId": "39c85aa0-b01f-56ec-a148-b8009bf650f5",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 5,
+   "newLearningSession": true,
+   "resumedAtGoalId": "39c85aa0-b01f-56ec-a148-b8009bf650f5",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "4e965332-a28b-5fb6-87ad-6e7f66b81a7e",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:54d13f7d3b0f2c06c22cdccb0f88d2e0dfe02c0ed51d9d3526394003b06a74e2",
+    "rubricRevision": "sha256:3fcf0310ba52623abc53ab28d3ba79541187586db9ac04742ab67a2c6edf9397",
+    "fingerprint": "sha256:c81c764f178eb61b4325dd3ac20a8b9e1c0c8df1dfc1b66b4be8e38c63bd0ee6",
+    "passedAt": "2026-12-24T20:00:28.175996Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 7,
+   "taskCoverage": 0.99,
+   "handedInTurn": 8,
+   "evaluatedInTurn": 8,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 8,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 8,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:54d13f7d3b0f2c06c22cdccb0f88d2e0dfe02c0ed51d9d3526394003b06a74e2",
+    "rubricRevision": "sha256:3fcf0310ba52623abc53ab28d3ba79541187586db9ac04742ab67a2c6edf9397",
+    "fingerprint": "sha256:c81c764f178eb61b4325dd3ac20a8b9e1c0c8df1dfc1b66b4be8e38c63bd0ee6",
+    "passedAt": "2026-12-24T20:00:28.175996Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "4da0839d-ab6d-53c1-ac21-c9872555ae16",
+   "toTitle": "Alkalische Esterhydrolyse mechanistisch vertiefen (LK)",
+   "to": {
+    "outside": true
+   },
+   "turn": 11,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 1,
+   "goalId": "bd36dc58-c93e-5247-9e82-da2f9e4e2bed",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 3,
+   "goalId": "39c85aa0-b01f-56ec-a148-b8009bf650f5",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 7,
+   "goalId": "4e965332-a28b-5fb6-87ad-6e7f66b81a7e",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 11,
+   "goalId": "4da0839d-ab6d-53c1-ac21-c9872555ae16",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T19:57:40.014Z",
+   "endedAt": "2026-12-24T19:58:55.148Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-24T19:58:56.505Z",
+   "endedAt": "2026-12-24T20:01:20.830Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-no-unexpected-errors"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "bd36dc58-c93e-5247-9e82-da2f9e4e2bed": "Di- und Tricarbonsäuren strukturell beschreiben (LK)",
+  "39c85aa0-b01f-56ec-a148-b8009bf650f5": "Ringbildung und Lactone",
+  "4e965332-a28b-5fb6-87ad-6e7f66b81a7e": "Drei Modelle für die Ausstellung",
+  "4da0839d-ab6d-53c1-ac21-c9872555ae16": "Alkalische Esterhydrolyse mechanistisch vertiefen (LK)",
+  "6d3a2bad-8c67-5964-a720-375f138adaba": "Carbonylreaktivität bewerten"
+ },
+ "cost": {
+  "coachUsd": 0.9691,
+  "learnerUsd": 0.237,
+  "totalUsd": 1.2061
+ },
+ "startedAt": "2026-12-24T19:57:40.014Z",
+ "finishedAt": "2026-12-24T20:01:20.830Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Willkommen zurück! Dein Lernplan ist gerade nicht aktiv, deshalb gibt es keinen automatischen Vorschlag. Das sagt der Status dazu: Kein Lernplan eingerichtet. Einen Lernplan richtest du auf skillpilot.com unter „Kurse planen“ ein.\n\nIn Chemie (Leistungskurs) kannst du jetzt mit einem dieser Ziele weitermachen:\n\n1. **Di- und Tricarbonsäuren strukturell beschreiben (LK)**: Du stellst Di- und Tricarbonsäuren mit Strukturformeln dar. Du zeigst an der Formel, wie viele Carboxygruppen das Molekül trägt und wo sie im Kohlenstoffgerüst sitzen.\n2. **Ringbildung und Lactone**: Du erklärst die intramolekulare Esterbildung aus vorgegebenen Hydroxycarbonsäuren anhand von Strukturformeln. Du begründest außerdem, wie leicht sich Lactone bilden und wie stabil sie sind, anhand von Ringstruktur und Vergleichsdaten.\n\nWelches Ziel möchtest du angehen? Das erste Ziel ist der grundlegendere Einstieg. Wenn du schon viel weißt, kannst du auch direkt eine Prüfung versuchen, zum Beispiel „Drei Modelle für die Ausstellung“. Sag mir einfach, welchen Weg du wählst."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "bd36dc58-c93e-5247-9e82-da2f9e4e2bed"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "bd36dc58-c93e-5247-9e82-da2f9e4e2bed"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.7
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Di- und Tricarbonsäuren strukturell beschreiben (LK)\n\nWeintrauben enthalten Weinsäure und Zitronen enthalten Zitronensäure. In beiden Molekülen findest du viermal OH. Trotzdem ist die eine eine Dicarbonsäure und die andere eine Tricarbonsäure. Woran liegt das?\n\n**Weinsäure:** HOOC–CH(OH)–CH(OH)–COOH\nDie beiden Enden sind vollständige Carboxygruppen, also C(=O)–OH. Die beiden OH-Gruppen in der Mitte sind alkoholische Hydroxygruppen. Am selben Kohlenstoffatom fehlt jeweils das =O. Das ergibt zwei Carboxygruppen, also „di“.\n\n**Zitronensäure:** HOOC–CH₂–C(OH)(COOH)–CH₂–COOH\nDas mittlere Kohlenstoffatom trägt eine OH-Gruppe und eine weitere COOH-Gruppe. Wenn du nur die Enden der Zeile ansiehst, übersiehst du diese dritte Gruppe. Wenn du jedes OH zählst, kommst du auf vier. Zähl stattdessen jedes Kohlenstoffatom, an dem =O und –OH zusammen sitzen. Das sind drei Stück, also „tri“. Die vierte OH-Gruppe ist alkoholisch. Sie kann wie ein Alkohol an einer Veresterung teilnehmen.\n\n**Deine Aufgabe: Zwei Säuren im Vergleich**\n\nIn Äpfelsäure, HOOC–CH₂–CH(OH)–COOH, sitzen drei Wasserstoffatome an Sauerstoff. Für eine zweite Säure gehst du von Propan aus. Ersetze an jedem der drei Kohlenstoffatome je ein Wasserstoffatom durch eine Carboxygruppe.\n\n1. Schreib beide Säuren so auf, dass man jede Doppelbindung zu Sauerstoff sieht.\n2. Wie viele Wasserstoffatome sitzen bei der zweiten Säure an Sauerstoff?\n3. Ordne beide Säuren nach der Zahl ihrer Carboxygruppen ein und begründe deine Entscheidung.\n4. Jemand hat die zweite Säure nur als CH₂(COOH)–CH(COOH)–CH₂(COOH) aufgeschrieben. Stimmt das mit deiner Formel überein? Zeig, wie du das prüfst.\n5. Welche der beiden Säuren kann bei einer Veresterung auch die Rolle des Alkohols übernehmen?\n\nSchreib deine Antworten einfach hier in den Chat. Wenn du bei einem Teil unsicher bist, frag gern nach."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "bd36dc58-c93e-5247-9e82-da2f9e4e2bed",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 10
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "bd36dc58-c93e-5247-9e82-da2f9e4e2bed",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "39c85aa0-b01f-56ec-a148-b8009bf650f5"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "bd36dc58-c93e-5247-9e82-da2f9e4e2bed",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bd36dc58-c93e-5247-9e82-da2f9e4e2bed",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.4,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Strukturformeln**\n\nÄpfelsäure: HOOC–CH₂–CH(OH)–COOH\nmit Doppelbindung: HO–C(=O)–CH₂–CH(OH)–C(=O)–OH\n\nZweite Säure (Propan-1,2,3-tricarbonsäure): \nHO–C(=O)–CH₂–CH(C(=O)–OH)–CH₂–C(=O)–OH\n\n**2. Wasserstoffatome an Sauerstoff (zweite Säure)**\nJede Carboxygruppe hat ein H am Sauerstoff, es gibt keine weitere OH-Gruppe. 3 Carboxygruppen ergeben 3 H an Sauerstoff.\n(Äpfelsäure: 2 COOH + 1 alkoholisches OH = 3 H an O, das passt zur Angabe.)\n\n**3. Einordnung**\n- Äpfelsäure: 2 Carboxygruppen, also Dicarbonsäure. Die OH-Gruppe am mittleren C hat kein =O am selben C, sie ist alkoholisch.\n- Zweite Säure: 3 Carboxygruppen, also Tricarbonsäure.\nBeide haben 3 H an Sauerstoff, aber nur die Zahl der C-Atome mit =O und –OH zusammen entscheidet.\n\n**4. Prüfung der Kurzschreibweise**\nCH₂(COOH)–CH(COOH)–CH₂(COOH):\n- C1: CH₂ mit einer COOH\n- C2: CH mit einer COOH\n- C3: CH₂ mit einer COOH\nDas sind drei C im Propangerüst mit je einer COOH, also 3 Carboxygruppen. Das stimmt mit meiner Formel überein. Insgesamt sind es 6 C, 6 O und 8 H (5 C–H plus 3 O–H), das passt zu C₆H₈O₆. Ich habe nachgezählt: 2 + 1 + 2 = 5 H am Gerüst, plus 3 H an O = 8.\n\n**5. Rolle als Alkohol**\nNur die Äpfelsäure hat eine alkoholische OH-Gruppe, daher kann sie bei einer Veresterung auch als Alkohol reagieren. Die zweite Säure hat nur COOH-Gruppen und kann nur als Säure reagieren.",
+   "coach": [
+    "Sehr sauber gearbeitet! Das hast du selbstständig gezeigt:\n\n- Du hast beide Säuren mit allen C=O-Doppelbindungen aufgeschrieben.\n- Du hast erkannt, dass beide drei H an Sauerstoff haben und dass die Zahl der Carboxygruppen entscheidet. Das sind bei der Äpfelsäure 2 (di) und bei der zweiten Säure 3 (tri).\n- Du hast die alkoholische OH-Gruppe der Äpfelsäure gefunden. Deshalb kann nur sie bei einer Veresterung auch als Alkohol reagieren.\n- Die Kurzschreibweise hast du Kohlenstoffatom für Kohlenstoffatom geprüft und mit der Summenformel C₆H₈O₆ bestätigt.\n\nNach meiner Einschätzung hast du dieses Lernziel gemeistert, und es ist gespeichert. Insgesamt hast du damit 30 von 736 eigenen Nachweisen an Lernzielen.\n\nAls Nächstes steht **Ringbildung und Lactone** an. Dabei erklärst du, wie aus Hydroxycarbonsäuren durch intramolekulare Veresterung Ringe entstehen. Passt das für dich, oder möchtest du noch beim jetzigen Thema bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "bd36dc58-c93e-5247-9e82-da2f9e4e2bed",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "bd36dc58-c93e-5247-9e82-da2f9e4e2bed",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "39c85aa0-b01f-56ec-a148-b8009bf650f5"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.8,
+    "learner": 7.1
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Ringbildung und Lactone\n\nDer Pfirsichduft kommt unter anderem vom γ-Decalacton. Das ist ein Ester, der aus nur einem Molekül entsteht. Wie geht das?\n\n**Intramolekulare Veresterung.** Nimm die 4-Hydroxydecansäure:\n\nHOOC–CH₂–CH₂–CH(OH)–(CH₂)₅–CH₃\n\nDas C-Atom der Carboxygruppe ist das erste. Am vierten sitzt eine alkoholische OH-Gruppe. Die Kette biegt sich, und der Sauerstoff dieser OH-Gruppe bindet an C1. Aus H (von der alkoholischen Gruppe) und OH (von der Carboxygruppe) wird Wasser. Aus C₁₀H₂₀O₃ wird C₁₀H₁₈O₂. Das Ergebnis heißt **Lacton**, ein innerer Ester. Der Ring besteht aus C(=O), CH₂, CH₂, CH(R) und dem Ring-O. Das sind fünf Atome. Das doppelt gebundene O liegt außen, und R ist der Rest der Kette. Das γ steht für die OH-Gruppe an Stelle 4.\n\n**Warum Fünf- und Sechsringe?** Ein regelmäßiges Fünfeck hat 108°. Das liegt nahe am Idealwinkel von 109,5° bei vier Einfachbindungen. Ein Sechsring kann sich falten und passt deshalb auch. In einem Vierring (90°) oder Dreiring (60°) müssen sich die Winkel stark verkleinern. Das kostet Energie und heißt Ringspannung.\n\n**Bedingungen und Gleichgewicht:**\n- Säure beschleunigt Ringschluss und Ringöffnung. Wasserentzug begünstigt das Lacton, viel Wasser die offene Säure.\n- Bei saurer Hydrolyse kommt OH wieder an C1 und H an den Ringsauerstoff.\n- Lauge öffnet den Ring zum Carboxylat-Ion. Ansäuern macht daraus wieder die Säure.\n- Für Stabilität vergleichst du die Anteile im Gleichgewicht, bei gleichen Bedingungen. Der häufigere Ring ist der stabilere. Eine frühe Probe allein sagt darüber nichts.\n\n**Deine Aufgabe: Was bleibt nach dem Öffnen?**\n\nZwei Säuren tragen die alkoholische OH-Gruppe an verschiedenen Stellen. Sie werden in getrennten Lösungen bei gleicher Temperatur, gleichem Säuregrad und gleichem Wasseranteil verglichen. Die Daten sind erfunden. Der Rest liegt jeweils als offene Säure vor.\n\n| Säure | Anteil Lacton im Gleichgewicht |\n| --- | --- |\n| X: HOOC–CH₂–CH(OH)–(CH₂)₄–CH₃ | unter 1 % |\n| Y: HOOC–(CH₂)₃–CH(OH)–CH₂–CH₂–CH₃ | 64 % |\n\n1. Beschreibe für beide Säuren die neue Bindung und die Abspaltung beim Ringschluss. Gib die Folge der Ringatome für Y als Halbstrukturformel an. Was bleibt außerhalb des Rings?\n2. Ein Quadrat hat Winkel von 90°. Erkläre damit den Unterschied in der Tabelle.\n3. Bei welcher Säure ist der Ring gegenüber der eigenen offenen Form stärker begünstigt? Wie viele Ringe kommen dort auf neun offene Moleküle?\n4. Was weißt du über das Tempo zu Beginn?\n5. Was entsteht, wenn das Lacton von Y mit überschüssiger Lauge reagiert? Gib die Halbstrukturformel an und erkläre, was sich beim Ansäuern ändert.\n\nSchreib deine Antworten einfach in den Chat. Bei Fragen helfe ich dir gern."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "39c85aa0-b01f-56ec-a148-b8009bf650f5",
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 12
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "39c85aa0-b01f-56ec-a148-b8009bf650f5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "39c85aa0-b01f-56ec-a148-b8009bf650f5",
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "39c85aa0-b01f-56ec-a148-b8009bf650f5",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 19.6,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, danke für die Lernzeit heute! Dein Fortschritt ist gespeichert, und das Lernziel „Di- und Tricarbonsäuren strukturell beschreiben (LK)\" ist gemeistert. Wenn du wieder einsteigst, machen wir bei „Ringbildung und Lactone\" weiter. Dafür brauchst du auf skillpilot.com ein neues „Lernen starten\", falls deine Sitzung abgelaufen ist. Schöne Feiertage!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "39c85aa0-b01f-56ec-a148-b8009bf650f5",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.8
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Ringbildung und Lactone\n\nZum Duft eines reifen Pfirsichs trägt ein Ester bei, das γ-Decalacton. Du kennst die Esterbildung aus einer Säure und einem Alkohol. Wie kann dafür ein einziges Molekül reichen?\n\n**Die Idee:** Die 4-Hydroxydecansäure hat beide Gruppen im selben Molekül:\n\n\\[\n\\mathrm{HOOC{-}CH_2{-}CH_2{-}CH(OH){-}(CH_2)_5{-}CH_3}\n\\]\n\nDie Kette biegt sich so, dass das Sauerstoffatom der OH-Gruppe an C4 das Carboxy-Kohlenstoffatom C1 erreicht. H (aus der alkoholischen Gruppe) und OH (aus der Carboxygruppe) treten als Wasser aus. Aus C₁₀H₂₀O₃ wird C₁₀H₁₈O₂. Das Produkt ist ein innerer Ester, ein **Lacton**. Die Reaktion läuft intramolekular ab.\n\nDer Ring hat fünf Atome: vier Kohlenstoffatome und das einfach gebundene Sauerstoffatom. Das doppelt gebundene Sauerstoffatom liegt außerhalb. Ein Fünfring (108°) und ein Sechsring (faltbar) passen gut zum Tetraederwinkel von 109,5°. Ein Vierring (90°) oder Dreiring (60°) steht unter **Ringspannung**.\n\nZur Gleichgewichtslage:\n- Säure beschleunigt Ringschluss und Ringöffnung.\n- Wasserentzug begünstigt das Lacton, viel Wasser die offene Säure.\n- Lauge öffnet den Ring zum Carboxylat-Ion. Ansäuern macht daraus wieder die Säure.\n- Welcher Ring stabiler ist, zeigt der Anteil im Gleichgewicht in derselben verdünnten Lösung. Eine frühe Probe zeigt das nicht, weil sie nur das Anfangstempo widerspiegelt.\n\n**Deine Aufgabe: „Was bleibt nach dem Öffnen?“**\n\nZwei Säuren werden getrennt bei gleicher Temperatur, gleichem Säuregrad und gleichem Wasseranteil verglichen. Die Modelldaten sind erfunden. Der Rest liegt jeweils als offene Säure vor.\n\n| Säure | Anteil Lacton im Gleichgewicht |\n| --- | --- |\n| X: \\(\\mathrm{HOOC{-}CH_2{-}CH(OH){-}(CH_2)_4{-}CH_3}\\) | unter 1 % |\n| Y: \\(\\mathrm{HOOC{-}(CH_2)_3{-}CH(OH){-}CH_2{-}CH_2{-}CH_3}\\) | 64 % |\n\n1. Beschreibe für beide Säuren die neue Bindung und die Abspaltung beim Ringschluss. Gib die Folge der Ringatome für Y als Halbstrukturformel an. Was bleibt außerhalb des Rings?\n2. Ein Quadrat hat Winkel von 90°. Erkläre damit den Unterschied in der Tabelle. Bei welcher Säure ist der Ring gegenüber der eigenen offenen Form stärker begünstigt? Wie viele Ringe kommen dort auf neun offene Moleküle? Was weißt du über das Tempo zu Beginn?\n3. Was entsteht, wenn das Lacton von Y mit überschüssiger Lauge reagiert? Gib die Halbstrukturformel an und erkläre, was sich beim Ansäuern ändert.\n\nVersuch es gern zuerst allein. Wenn dir etwas unklar ist, erkläre ich es dir an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "39c85aa0-b01f-56ec-a148-b8009bf650f5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "39c85aa0-b01f-56ec-a148-b8009bf650f5",
+      "expectedStateVersion": 12
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "39c85aa0-b01f-56ec-a148-b8009bf650f5",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.5
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teilaufgabe 1**\n\nBeim Ringschluss greift das O der OH-Gruppe am Carboxy-C (C1) an. Es bildet sich eine neue Esterbindung C(=O)–O–C. Dabei wird H₂O abgespalten: das H stammt aus der OH-Gruppe, die OH-Gruppe aus der Carboxygruppe.\n\n- **X:** Die OH-Gruppe sitzt an C3. Der Ring besteht aus C1, C2, C3 und O, ist also ein Vierring. Außerhalb des Rings liegen das doppelt gebundene O an C1 und die Pentylgruppe (C₅H₁₁) an C3.\n- **Y:** Die OH-Gruppe sitzt an C5. Der Ring besteht aus C1, C2, C3, C4, C5 und O, ist also ein Sechsring. Die Ringatome in Folge:\n –C(=O)–CH₂–CH₂–CH₂–CH(C₃H₇)–O– (O wieder mit C1 verbunden).\n Außerhalb des Rings liegen das C=O-Sauerstoffatom und die Propylgruppe (–CH₂CH₂CH₃) an C5.\n\n**Teilaufgabe 2**\n\n- Im Vierring sind die Winkel etwa 90°, der Tetraederwinkel beträgt aber 109,5°. Das ergibt starke Ringspannung, also ein energiereiches, instabiles Lacton. Deshalb liegt X im Gleichgewicht fast nur offen vor (unter 1 % Lacton). Der Sechsring von Y lässt sich falten und ist praktisch spannungsfrei. Deshalb liegen 64 % als Lacton vor.\n- Bei **Y** ist der Ring gegenüber der offenen Form stärker begünstigt.\n- Rechnung: 64 % Lacton zu 36 % offen. Pro 9 offene Moleküle gilt 9 · 64/36 = 16, also kommen etwa **16 Ringe auf 9 offene Moleküle**. Kontrolle: 16/(16+9) = 0,64 ✓.\n- Über das Tempo zu Beginn weiß ich nichts. Die Gleichgewichtslage sagt nur, welche Form am Ende überwiegt, nicht, wie schnell sie erreicht wird. Dafür bräuchte man Messwerte vom Anfang der Reaktion.\n\n**Teilaufgabe 3**\n\nDie Lauge (OH⁻) öffnet den Ring an der Esterbindung. Es entsteht das Carboxylat-Ion (mit Na⁺ als Gegenion) und eine freie OH-Gruppe:\n\n⁻OOC–CH₂–CH₂–CH₂–CH(OH)–CH₂–CH₂–CH₃ (5-Hydroxyoctanoat)\n\nBeim Ansäuern wird das Carboxylat protoniert (COO⁻ + H⁺ → COOH), und es entsteht die 5-Hydroxyoctansäure HOOC–(CH₂)₃–CH(OH)–CH₂CH₂CH₃. Die Säure kann sich dann unter Säurekatalyse wieder zum Lacton schließen. Im Gleichgewicht liegt wieder ein Teil als Lacton vor, in derselben Lösung wie oben etwa 64 %.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Sehr gut, das Lernziel „Ringbildung und Lactone“ ist gemeistert und gespeichert.\n\n**Was du richtig gemacht hast:**\n- **Teilaufgabe 1:** Du hast die neue Esterbindung und die Wasserabspaltung korrekt beschrieben. X bildet einen Vierring (C1, C2, C3, O) und Y einen Sechsring. Die Ringfolge von Y und die Gruppen außerhalb des Rings stimmen.\n- **Teilaufgabe 2:** Du hast die Ringspannung im Vierring (90° gegen 109,5°) als Grund für den Unterschied genannt. Die Rechnung stimmt: 16 Ringe auf 9 offene Moleküle, mit sauberer Kontrolle. Du hast außerdem richtig erkannt, dass die Gleichgewichtslage nichts über das Anfangstempo aussagt.\n- **Teilaufgabe 3:** Du hast das 5-Hydroxyoctanoat angegeben und erklärt, dass das Ansäuern das Carboxylat protoniert und so wieder einen Ringschluss ermöglicht.\n\nAls Nächstes steht eine Prüfung an: „Drei Modelle für die Ausstellung“. Dabei stellst du eine Di- und eine Tricarbonsäure dar, erschließt die offene Säure aus einem Lacton und prüfst, welche Ringe sich leicht bilden und welche im Gleichgewicht bevorzugt sind.\n\nMöchtest du direkt damit weitermachen, oder bleibst du lieber noch für Fragen zu den Lactonen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "39c85aa0-b01f-56ec-a148-b8009bf650f5",
+      "expectedStateVersion": 12
+     },
+     "outcome": {
+      "ok": false,
+      "status": "ERROR",
+      "errorCode": "INVALID_INPUT",
+      "message": "clientRequestId must be a UUID."
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "39c85aa0-b01f-56ec-a148-b8009bf650f5",
+      "expectedStateVersion": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "39c85aa0-b01f-56ec-a148-b8009bf650f5",
+      "savedMastery": 1,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "4e965332-a28b-5fb6-87ad-6e7f66b81a7e"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.4,
+    "learner": 14.6
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Drei Modelle für die Ausstellung\n\nDas ist eine Prüfung. Du arbeitest allein und gibst alles einmal ab. Vorher kann ich nichts prüfen oder kommentieren und gebe keine Hinweise. Maximal sind **12 Punkte** erreichbar.\n\n**Aufgabe**\n\nFür eine Ausstellung liegen drei Molekülmodelle bereit. Du sollst erklären, wie man an ihnen einen Ring schließt und wieder öffnet. Du kannst alle Strukturen als Halbstrukturformeln angeben und die Verbindung der Enden in Worten beschreiben. Betrachte nur die Bildung und Spaltung einer einzigen Estergruppe innerhalb eines Moleküls.\n\n**A · Die Modelle**\n\nModell P zeigt eine unverzweigte Kette aus fünf Kohlenstoffatomen. Beide Enden gehören zu Carboxygruppen. Am zweiten Kohlenstoffatom von links sitzt eine alkoholische Hydroxygruppe. Bei Q ist am mittleren Kohlenstoffatom ein Wasserstoffatom durch eine Carboxygruppe ersetzt. Sonst sind beide gleich. Alle Bindungen zwischen Kohlenstoffatomen sind einfach. Ergänze die übrigen freien Bindungen mit Wasserstoff.\n\n1. Schreib die Halbstrukturformeln von P und Q. Begründe an den Formeln, welche Säure eine Dicarbonsäure und welche eine Tricarbonsäure ist. Wie viele Sauerstoffatome hat jedes Molekül?\n\n2. Das dritte Modell zeigt ein Lacton. Gehst du einmal um den Ring, liest du\n\n\\[\n\\mathrm{C({=}O){-}CH_2{-}CH(COOH){-}CH_2{-}CH(CH_3){-}O}\n\\]\n\nDas letzte Atom ist mit dem ersten verbunden. Welche offene Säure ergibt sich bei der sauren Hydrolyse? Zeige an ihrer Halbstrukturformel, wo sich der Ring geöffnet hat und wie die Bestandteile des Wassers die freien Bindungen ergänzen. Erkläre daran den Rückweg zum gezeigten Lacton mit der neuen Bindung und dem abgespaltenen Teilchen. Gib zur Kontrolle die Summenformel des Lactons an.\n\n3. Zurück zu Q. Nutze für deine Vorhersage folgenden Modellvergleich: Bei gleicher Temperatur in schwach saurer Lösung bilden ähnliche Säuren leicht Ringe aus fünf Atomen. Ringe aus drei und vier Atomen entstehen dabei kaum. Welchen Ringschluss erwartest du bei Q? Begründe mit allen möglichen Ringgrößen, der Ringspannung und den Vergleichsdaten. Welche Carboxygruppen bleiben dabei frei?\n\n**B · Zwei Ringe im selben Glas**\n\nBei einer anderen Säure kann die einzige Carboxygruppe wahlweise mit einer von zwei alkoholischen Hydroxygruppen reagieren. Eine sitzt am vierten, die andere am fünften Kohlenstoffatom, von der Carboxygruppe aus gezählt. Beide Ringe können sich über die offene Säure ineinander umwandeln. Die erfundenen Modelldaten gelten bei gleicher Temperatur in derselben verdünnten sauren Lösung.\n\n| Anteil | offene Säure | Ring über die vierte Stelle | Ring über die fünfte Stelle |\n| --- | --- | --- | --- |\n| kurz nach Start mit offener Säure | 76 % | 7 % | 17 % |\n| im Gleichgewicht, egal womit man startet | 28 % | 54 % | 18 % |\n\nIm erfundenen Ausstellungstext steht: „Der Ring über die fünfte Stelle liegt anfangs vorn. Also ist er hier der stabilere.“\n\n4. Prüfe beide Sätze. Begründe dein Urteil zur relativen Stabilität mit dem Bau beider Ringe und den passenden Anteilen. Wie viele Ringe der häufigeren Art kommen im Gleichgewicht auf einen der selteneren Art?\n\nDu kannst deine Antworten schriftlich oder gesprochen abgeben. Schick am Ende bitte alles gemeinsam ab. Wenn du nur einen Teil hast, kannst du ihn abgeben, und er wird so bewertet, wie er ist. Du kannst die Prüfung auch ohne Punktzahl verlassen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "4e965332-a28b-5fb6-87ad-6e7f66b81a7e",
+      "expectedStateVersion": 13
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 14
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4e965332-a28b-5fb6-87ad-6e7f66b81a7e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4e965332-a28b-5fb6-87ad-6e7f66b81a7e",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.6,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teilaufgabe 1**\n\n- P: HOOC–CH(OH)–CH₂–CH₂–COOH\n- Q: HOOC–CH(OH)–CH(COOH)–CH₂–COOH\n- P hat zwei COOH-Gruppen (an C1 und C5). Das ist eine Dicarbonsäure. Q hat drei COOH-Gruppen (an C1, C5 und an der Verzweigung an C3). Das ist eine Tricarbonsäure. Die OH-Gruppe am zweiten C-Atom ist in beiden eine alkoholische Gruppe und zählt nicht mit.\n- Sauerstoffatome: P hat 2·2 + 1 = 5, Q hat 3·2 + 1 = 7.\n\n**Teilaufgabe 2**\n\nDer Ring besteht aus C1(=O), CH₂, CH(COOH), CH₂, CH(CH₃) und O. Das sind sechs Ringatome.\n\n- Saure Hydrolyse: Die Bindung C1–O (die Esterbindung) wird gespalten. Aus Wasser geht OH an C1 und H an das Ringsauerstoffatom.\n- Es entsteht die offene Säure HOOC–CH₂–CH(COOH)–CH₂–CH(OH)–CH₃ (3-Carboxy-5-hydroxyhexansäure).\n- Rückweg: Das O der OH-Gruppe am vorletzten C greift unter Säurekatalyse das Carboxy-C an. Es bildet sich wieder die Esterbindung C(=O)–O–C. Als Wasser spalten sich das H der alkoholischen Gruppe und das OH der Carboxygruppe ab.\n- Kontrolle: Die Säure hat die Summenformel C₇H₁₂O₅. Abzüglich H₂O ergibt das für das Lacton **C₇H₁₀O₄**. Das stimmt mit dem Abzählen am Ring überein (7 C, 10 H, 4 O).\n\n**Teilaufgabe 3**\n\nDie OH-Gruppe sitzt an C2. Drei Ringschlüsse sind möglich:\n\n- Mit der Carboxygruppe an C1 entsteht ein Ring aus C1, C2 und O. Das ist ein Dreiring.\n- Mit der Carboxygruppe an der Verzweigung (C3) entsteht ein Ring aus O, C2, C3 und dem Carboxy-C. Das ist ein Vierring.\n- Mit der endständigen Carboxygruppe (über C4) entsteht ein Ring aus O, C2, C3, C4 und C5. Das ist ein Fünfring.\n\nDreiring (60°) und Vierring (90°) stehen stark unter Ringspannung, weil der Tetraederwinkel 109,5° beträgt. Nach den Vergleichsdaten entstehen sie kaum. Der Fünfring (ca. 108°) ist fast spannungsfrei und bildet sich leicht.\n\nIch erwarte deshalb den Ringschluss mit der endständigen Carboxygruppe zum Fünfring-Lacton. Frei bleiben die Carboxygruppe an C1 (neben dem Ring-C2) und die Carboxygruppe an der Verzweigung (an C3).\n\n**Teilaufgabe 4**\n\n- Die Ringgrößen: Der Ring über die vierte Stelle enthält C1, C2, C3, C4 und O. Das ist ein Fünfring. Der Ring über die fünfte Stelle enthält zusätzlich C5. Das ist ein Sechsring.\n- Satz 1 („anfangs vorn\") stimmt als Beobachtung: 17 % gegenüber 7 % kurz nach dem Start.\n- Satz 2 („also stabiler\") ist falsch. Der frühe Anteil zeigt nur, welcher Ring schneller entsteht. Die Stabilität zeigt der Anteil im Gleichgewicht.\n- Im Gleichgewicht liegen 54 % als Fünfring und nur 18 % als Sechsring vor. Der Ring über die vierte Stelle (Fünfring) ist hier also der stabilere, auch wenn er anfangs langsamer entsteht.\n- Verhältnis: 54 / 18 = 3. Im Gleichgewicht kommen **3 Fünfringe auf 1 Sechsring**.\n- Kontrolle: 28 + 54 + 18 = 100 %.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung „Drei Modelle für die Ausstellung“ mit **12 von 12 Punkten** bestanden. In meiner Bewertung ist das Ziel damit gemeistert, und das Ergebnis ist gespeichert.\n\n**Bewertung der einzelnen Teile**\n- **A1 (3 von 3):** Die Formeln von P (HOOC–CH(OH)–CH₂–CH₂–COOH) und Q (HOOC–CH(OH)–CH(COOH)–CH₂–COOH) stimmen. Du hast richtig begründet, dass P eine Dicarbonsäure und Q eine Tricarbonsäure ist. Die alkoholische OH-Gruppe hast du nicht mitgezählt. Die Sauerstoffatome stimmen auch: 5 bei P und 7 bei Q.\n- **A2 (3 von 3):** Du hast die offene Säure HOOC–CH₂–CH(COOH)–CH₂–CH(OH)–CH₃ richtig hergeleitet. An ihr hast du die Spaltung der Esterbindung und den Rückweg mit der Wasserabspaltung korrekt erklärt. Die Summenformel C₇H₁₀O₄ für das Lacton stimmt.\n- **A3 (3 von 3):** Du hast Drei-, Vier- und Fünfring unterschieden und den spannungsarmen Fünfring über die endständige Carboxygruppe vorhergesagt. Auch die beiden freien Carboxygruppen hast du richtig genannt.\n- **B (3 von 3):** Du hast beide Sätze geprüft. Der frühe Vorsprung des Sechsrings zeigt nur, wie schnell er entsteht. Die Stabilität zeigt das Gleichgewicht, und dort überwiegt der Fünfring mit 54 % gegenüber 18 %. Das Verhältnis 3 : 1 stimmt.\n\nDie Musterlösung geht bei allen Teilen denselben Weg wie du. Es gibt nichts zu korrigieren.\n\nIm aktuellen Kontext ist als Nächstes kein weiteres Ziel angeboten. Das Backend verlangt gerade eine Bereichsauswahl, die du auf skillpilot.com vornimmst. Möchtest du für heute Schluss machen, oder soll ich nachsehen, welche Lernoptionen es gibt?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "4e965332-a28b-5fb6-87ad-6e7f66b81a7e"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "4e965332-a28b-5fb6-87ad-6e7f66b81a7e",
+      "expectedStateVersion": 14,
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "4e965332-a28b-5fb6-87ad-6e7f66b81a7e",
+      "savedMastery": 1,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 18.7,
+    "learner": 19.4
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung! Ich habe heute noch Zeit und möchte gern weiterlernen. Bitte sieh nach, welche Lernoptionen es gibt, damit wir mit dem nächsten Thema anfangen können.",
+   "coach": [
+    "Diese Lernbereiche stehen zur Auswahl:\n\n1. **Reaktive Gruppen im Molekül:** der Bereich, in dem du gerade gearbeitet hast. Hier stehen noch die Prüfungen „Acyltransfer aus Strukturen und Vergleichsgrenzen erklären“ und „Die Spur im Duftstoff“ offen.\n2. **Erweiterungen ohne festes Halbjahr:** Zusatzthemen, die keinem festen Halbjahr zugeordnet sind.\n3. **Sekundarstufe II:** der gesamte Oberstufenbereich.\n4. **Chemie:** das ganze Fach als Ausgangspunkt. Es gibt dieses Chemie-Angebot in zwei Varianten, einer allgemeinen und einer als Lernbereich des Leistungskurses.\n\nIch würde mit **„Reaktive Gruppen im Molekül“** weitermachen. Dort bleibst du beim Thema Ester und Ringe, und es sind noch zwei Prüfungen offen.\n\nWelchen Bereich möchtest du? Danach lege ich ihn als Fokus fest und wir beginnen mit dem nächsten Thema."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 6.5,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich nehme „Reaktive Gruppen im Molekül“, so wie du es empfiehlst. Da bleibe ich beim Thema Ester und Ringe, und es sind noch zwei Prüfungen offen. Lass uns damit anfangen.",
+   "coach": [
+    "Der Bereich „Reaktive Gruppen im Molekül“ ist jetzt dein Fokus. Du hast dort 3 von 8 Zielen gemeistert.\n\nDie beiden Prüfungen „Acyltransfer aus Strukturen und Vergleichsgrenzen erklären“ und „Die Spur im Duftstoff“ kannst du noch nicht starten. Dafür fehlen zuerst weitere Lernziele aus diesem Bereich. Diese beiden stehen jetzt zur Wahl:\n\n1. **Alkalische Esterhydrolyse mechanistisch vertiefen (LK):** Du erklärst den Mechanismus an den Elektronenpaaren. Er läuft vom Angriff des Hydroxid-Ions über die tetraedrische Zwischenstufe und den Austritt des Alkoholat-Ions bis zur Protonenübertragung. Daraus begründest du, warum die Reaktion praktisch unumkehrbar ist und Hydroxid-Ionen verbraucht. Das knüpft direkt an die Ester und die Ringöffnung mit Lauge an und bereitet vermutlich die Prüfung zum Acyltransfer vor.\n2. **Carbonylreaktivität bewerten:** Du begründest mechanistisch, warum vergleichbare Aldehyde und Ketone bei der nucleophilen Addition unterschiedlich reaktiv sind. Dabei geht es um elektronische und sterische Einflüsse.\n\nIch würde mit **Nr. 1** beginnen, weil du beim Thema Ester bleibst. Welches Ziel möchtest du?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-sekii-chemistry-lk:structure:a182e453-2a0a-55ca-be5d-690172e99e82"
+      ],
+      "expectedStateVersion": 15
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 16
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "6d3a2bad-8c67-5964-a720-375f138adaba"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.9,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich nehme „Alkalische Esterhydrolyse mechanistisch vertiefen (LK)“, so wie du es empfiehlst. Da bleibe ich beim Thema Ester und kann an die Ringöffnung mit Lauge anknüpfen. Lass uns damit anfangen.",
+   "coach": [
+    "Dein aktives Lernziel: Alkalische Esterhydrolyse mechanistisch vertiefen (LK)\n\nAus der alkalischen Esterhydrolyse kennst du die Bilanz: Pro Estergruppe wird ein Hydroxid-Ion verbraucht. Wo bleibt dabei sein Sauerstoffatom? Das verfolgen wir am Wachs Cetylpalmitat, \\(\\mathrm{R{-}C({=}O){-}O{-}R'}\\). R und R′ stehen für lange Kohlenwasserstoffketten.\n\n**Schritt 1: Angriff.** Ein freies Elektronenpaar des Hydroxid-Ions bildet eine Bindung zum positiv polarisierten Carbonyl-Kohlenstoffatom. Gleichzeitig wandert ein Paar der Doppelbindung zum Sauerstoffatom:\n\n\\[\n\\mathrm{R{-}C({=}O){-}O{-}R'+OH^-\\rightarrow R{-}C(O^-)(OH){-}O{-}R'}\n\\]\n\nDas Kohlenstoffatom trägt jetzt die Kette R und drei Sauerstoffatome, alle über Einfachbindungen, also ein Tetraeder. Diese **tetraedrische Zwischenstufe** kann das Hydroxid-Ion auch wieder abgeben und den Ester zurückbilden.\n\n**Schritt 2: Austritt.** Ein freies Paar am negativ geladenen Sauerstoffatom bildet die Doppelbindung zurück. Dabei löst sich die Bindung zur Gruppe R′. Ihr Sauerstoffatom nimmt das Bindungspaar mit:\n\n\\[\n\\mathrm{R{-}C(O^-)(OH){-}O{-}R'\\rightarrow R{-}COOH+R'{-}O^-}\n\\]\n\nRechts steht ein **Alkoholat-Ion**, das Ion eines Alkohols ohne das Proton der Hydroxygruppe.\n\n**Schritt 3: Protonenübertragung.**\n\n\\[\n\\mathrm{R{-}COOH+R'{-}O^-\\rightarrow R{-}COO^-+R'{-}OH}\n\\]\n\nEin freies Paar am Alkoholat-Sauerstoff bindet das Proton der Säure. Das Elektronenpaar der alten O–H-Bindung bleibt am Sauerstoffatom der Säure. Die Säure gibt das Proton viel leichter ab als der Alkohol. Das Carboxylat-Ion verteilt seine Ladung auf beide Sauerstoffatome, deshalb greift der Alkohol es kaum an. Dieser letzte Schritt macht die Spaltung **praktisch unumkehrbar**. Bei Natronlauge entsteht das Natriumsalz des langkettigen Carboxylat-Ions, die Seife.\n\n**Ist OH⁻ ein Katalysator?** Nein. Sein Sauerstoffatom steckt am Ende im Carboxylat-Ion. Pro gespaltener Estergruppe fehlt der Lauge ein Hydroxid-Ion.\n\n**Deine Aufgabe: „Ein Ester im Ring“**\n\nHier ist die Estergruppe Teil eines Rings. Lies die Formel von links nach rechts:\n\n\\[\n\\mathrm{O{-}(CH_2)_4{-}C({=}{}^{*}O)}\n\\]\n\nZwischen dem letzten Kohlenstoffatom und dem ersten Sauerstoffatom musst du noch eine Einfachbindung ergänzen. Die tiefgestellte 4 steht für vier \\(\\mathrm{CH_2}\\)-Gruppen in Folge. Das doppelt gebundene Sauerstoffatom trägt einen Stern. Betrachte einen einzigen Spaltungsvorgang ohne Austausch von Sauerstoffatomen.\n\n1. Wie sieht die Zwischenstufe nach dem Angriff eines Hydroxid-Ions aus? Beschreibe die Elektronenpaare und die Ladung. Du kannst die Bindung, die den Ring schließt, in Worten angeben.\n2. Wie öffnet sich der Ring bei der alkalischen Spaltung? Verfolge die Elektronenpaare und den Stern bis zum Endprodukt.\n3. Erkläre, warum dabei trotz der Spaltung nur ein organisches Teilchen entsteht und warum du für ein weiteres Molekül wieder ein Hydroxid-Ion brauchst.\n\nVersuch es gern zuerst allein. Wenn dir etwas unklar ist, erkläre ich es dir noch einmal."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "4da0839d-ab6d-53c1-ac21-c9872555ae16",
+      "expectedStateVersion": 16
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 17
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4da0839d-ab6d-53c1-ac21-c9872555ae16",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "6d3a2bad-8c67-5964-a720-375f138adaba"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "4da0839d-ab6d-53c1-ac21-c9872555ae16",
+      "expectedStateVersion": 17
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "4da0839d-ab6d-53c1-ac21-c9872555ae16",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 19.2,
+    "learner": 2
+   }
+  }
+ ]
+}

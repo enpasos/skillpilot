@@ -1,0 +1,929 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "d28efb4f-1176-5464-ac8a-3cf26e003e7c",
+ "label": "voltage-from-two-concentrations",
+ "title": "Spannung aus zwei Konzentrationen",
+ "taskId": "d13287da-af88-568c-ae81-901cc7798de5",
+ "contentSha256": "sha256:cfffc037fb4f95baa3e73715ffabbfa7d0cade2bf6df664b1c67abbf09a11787",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "connector: turn 3: the coach mistyped the name of render_skillpilot_goal_visualization; the host refused the call, and the coach repeated it correctly in the same turn",
+  "turn 3: working note in English before render_skillpilot_goal_visualization: \"I typed the tool name wrong, so I'm retrying with the correct one.\"",
+  "turn 6: working note in English before confirm_skillpilot_completion_contract: \"Guidance: confirm the contract silently, reload, then set the active goal.\""
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "48e2259ec6e8a48a2e8cc14bf20b965030582f73",
+  "backendBuild": "48e2259ec6e8a48a2e8cc14bf20b965030582f73",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:87d798fbd7fcf0a251abf41ae28f22c06512b41de8010b870f666e50c7ff9357"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:5f6a1fb31dfe3372380c89e36b5c4d2cb9db9866ed578841832bd2edb47f8bbb",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:3a0c1b8482aa64735efb06b63b6bea4d6d251d080cf8536dc69aabd0636e8257",
+    "scripts/config/claude-plugin-e2e.json": "sha256:b35c2bc41c76ef8b8c8cf26c8c97e66fea5d03286e0a82a679e49019e2e06284",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:4f7f19c4e20176a56366e79106499d554bf78100d8d3a42be67dcbe12a0a48ca"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-a12af8cc",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "voltage-from-two-concentrations"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 10,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-a12af8cc/autopilot/walk-autopilot-transcript-10.json",
+   "finalSha256": "sha256:d3c638177e149e3ecd8874299930ba3fde71fb7f6105e9c5e4e51d9f45c899f3",
+   "sha256": "sha256:8fa064565933499d0a8df9e60d64100a21008a2ea07d8fa3df865b6a157ec7c6",
+   "bytes": 39336,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 40,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "b781745a-256e-52b2-8d86-c1072845ccdd",
+   "chosenBy": "backend",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "b781745a-256e-52b2-8d86-c1072845ccdd",
+     "completed": true,
+     "turn": 1,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "b7521ac7-4ad1-5e63-96ca-4c6c9b2b1e0b",
+     "completed": true,
+     "turn": 4,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 2,
+   "conversation": 1,
+   "stoppedAtGoalId": "b7521ac7-4ad1-5e63-96ca-4c6c9b2b1e0b",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 3,
+   "newLearningSession": true,
+   "resumedAtGoalId": "b7521ac7-4ad1-5e63-96ca-4c6c9b2b1e0b",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "d13287da-af88-568c-ae81-901cc7798de5",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:fb61fc357aac2fffb2db7b592ceb97c59200cdedca37de6cd566b484efeb20bc",
+    "rubricRevision": "sha256:db740aee936516b9ac8761547f7ef0bd294d6c0dbfa791ed518980604d167685",
+    "fingerprint": "sha256:4baeae5a2ab83e52e665acd3214856239e4b03b5f345927d30197468aeab2a40",
+    "passedAt": "2026-12-24T19:21:16.577441Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 6,
+   "taskCoverage": 0.951,
+   "handedInTurn": 7,
+   "evaluatedInTurn": 7,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 7,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 7,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:fb61fc357aac2fffb2db7b592ceb97c59200cdedca37de6cd566b484efeb20bc",
+    "rubricRevision": "sha256:db740aee936516b9ac8761547f7ef0bd294d6c0dbfa791ed518980604d167685",
+    "fingerprint": "sha256:4baeae5a2ab83e52e665acd3214856239e4b03b5f345927d30197468aeab2a40",
+    "passedAt": "2026-12-24T19:21:16.577441Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "0e3f849b-133d-57da-882c-0d67c3eb05b8",
+   "toTitle": "Faraday-Gesetze qualitativ erklären",
+   "to": {
+    "outside": true
+   },
+   "turn": 9,
+   "by": "coachFocus",
+   "chosenBy": "area by the learner in chat, goal by the backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "b781745a-256e-52b2-8d86-c1072845ccdd",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 1,
+   "goalId": "b7521ac7-4ad1-5e63-96ca-4c6c9b2b1e0b",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 6,
+   "goalId": "d13287da-af88-568c-ae81-901cc7798de5",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": true,
+   "offered": 1
+  },
+  {
+   "turn": 9,
+   "goalId": "0e3f849b-133d-57da-882c-0d67c3eb05b8",
+   "preparedStart": false,
+   "by": "coachFocus"
+  }
+ ],
+ "coachTexts": [
+  {
+   "turn": 3,
+   "kind": "workingNote",
+   "language": "en",
+   "beforeTool": "render_skillpilot_goal_visualization",
+   "text": "I typed the tool name wrong, so I'm retrying with the correct one."
+  },
+  {
+   "turn": 6,
+   "kind": "workingNote",
+   "language": "en",
+   "beforeTool": "confirm_skillpilot_completion_contract",
+   "text": "Guidance: confirm the contract silently, reload, then set the active goal."
+  }
+ ],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T19:18:52.086Z",
+   "endedAt": "2026-12-24T19:19:29.322Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-24T19:19:30.541Z",
+   "endedAt": "2026-12-24T19:21:57.183Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "b781745a-256e-52b2-8d86-c1072845ccdd": "Standard-Wasserstoff-Halbzelle erklären",
+  "b7521ac7-4ad1-5e63-96ca-4c6c9b2b1e0b": "Nernst-Gleichung auf galvanische Zellen anwenden (LK)",
+  "d13287da-af88-568c-ae81-901cc7798de5": "Die unvollständige Skizze",
+  "0e3f849b-133d-57da-882c-0d67c3eb05b8": "Faraday-Gesetze qualitativ erklären",
+  "1f2021c0-c633-5240-ae97-e58ecc9d48ca": "Lernkarten - Gleichgewichte und Elektrochemie",
+  "3eada74b-25b8-55dc-811a-acb473196f53": "Ionenentladung und Überspannung deuten"
+ },
+ "cost": {
+  "coachUsd": 0.7939,
+  "learnerUsd": 0.1959,
+  "totalUsd": 0.9898
+ },
+ "startedAt": "2026-12-24T19:18:52.086Z",
+ "finishedAt": "2026-12-24T19:21:57.183Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Standard-Wasserstoff-Halbzelle erklären\n\n**Einstieg:** Hältst du die Messspitzen an die beiden Pole einer Batterie, zeigt der Spannungsmesser eine Spannung an. Einen einzelnen Pol kannst du so nicht messen. Wie kommt man dann zum Wert „Kupfer allein“? Man braucht einen festgelegten Nullpunkt: die Standard-Wasserstoff-Halbzelle.\n\nZuerst interessiert mich, was du schon weißt: Wie stellst du dir diese Halbzelle vor? Was könnte in ihr stecken, damit man an ein Gas eine Klemme anschließen kann? Wenn du magst, schreib einfach deine Idee auf. Wenn das Thema neu ist, erkläre ich es dir gern Schritt für Schritt.\n\n**Aufgabe „Ein anderer Nullpunkt“** (kannst du auch direkt bearbeiten):\n\nEine Eisen-Halbzelle liefert im Schulmodell unter Standardbedingungen gegen die Standard-Wasserstoff-Halbzelle 0,44 V. Eisen ist der Minuspol. In der Eisenlösung liegen Fe²⁺-Ionen vor.\n\n1. Nenne den Gasdruck und die Ionenkonzentration im Schulmodell.\n2. Beschreibe die Wasserstoffseite bei 25 °C so, dass klar wird, wo Gas, Lösung und Draht zusammenwirken.\n3. Was geschieht dort bei Stromfluss? Gib die Teilgleichung an.\n4. Welches Standardpotenzial hat das Eisenpaar?\n5. Eine Gruppe möchte auf ihrer eigenen Skala dem Eisenpaar den Wert null geben. Welchen Wert hätte dann die Wasserstoffseite? Wie wirkt sich das auf die gemessene Spannung aus? Begründe."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b781745a-256e-52b2-8d86-c1072845ccdd",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "b7521ac7-4ad1-5e63-96ca-4c6c9b2b1e0b"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "b781745a-256e-52b2-8d86-c1072845ccdd",
+      "expectedStateVersion": 8
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b781745a-256e-52b2-8d86-c1072845ccdd",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.7
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Idee zur Halbzelle: Ein Gas kann man nicht direkt anklemmen, also braucht man einen Leiter, der das Gas an seiner Oberfläche festhält. Ich vermute ein Platinblech in saurer Lösung, das von Wasserstoff umspült wird. Die Aufgabe habe ich gleich bearbeitet:\n\n**1.** Im Schulmodell gilt p(H₂) = 1013 hPa (ca. 1 bar) und c(H⁺) = 1 mol/L, also eine saure Lösung wie HCl mit pH = 0. Dazu kommt die Temperatur von 25 °C.\n\n**2.** Ein Platinblech (platiniert) taucht in die saure Lösung mit c(H⁺) = 1 mol/L. Es wird ständig von H₂-Gas mit 1013 hPa umspült. An der Platinoberfläche treffen Gas, Lösung und Metall zusammen. Dort können H⁺-Ionen und H₂ Elektronen mit dem Platin austauschen. Am Platin ist der Draht zum Messgerät angeschlossen. Das Platin selbst reagiert nicht, es ist nur der Elektronenleiter.\n\n**3.** Eisen ist der Minuspol und gibt Elektronen ab (Oxidation). Die Wasserstoffseite ist daher der Pluspol, und dort läuft eine Reduktion ab:\n2 H⁺ + 2 e⁻ → H₂\n\n**4.** Die Wasserstoffseite hat per Definition E° = 0 V. Eisen ist der Minuspol, also liegt sein Potenzial 0,44 V darunter:\nE°(Fe²⁺/Fe) = 0 V − 0,44 V = −0,44 V\n\n**5.** Setzt die Gruppe Fe²⁺/Fe auf 0 V, verschiebt sich die ganze Skala um +0,44 V. Die Wasserstoffseite hätte dann +0,44 V.\nKontrolle: U = E(Pluspol) − E(Minuspol) = 0,44 V − 0 V = 0,44 V.\nDie gemessene Spannung ändert sich also nicht. Sie ist eine Potenzialdifferenz und hängt nicht davon ab, wo man den Nullpunkt legt. Nur die einzelnen Potenzialwerte verschieben sich.",
+   "coach": [
+    "Das Lernziel „Standard-Wasserstoff-Halbzelle erklären“ ist damit als gemeistert gespeichert.\n\nDeine Idee war schon richtig: Ein Leiter hält das Gas an seiner Oberfläche, und das ist das platinierte Platinblech in saurer Lösung. In der Aufgabe hast du alles Wesentliche selbst gezeigt:\n- **Aufbau:** Du hast Gaszufuhr, Platinoberfläche, Draht und saure Lösung mit c = 1 mol/L genannt. Du hast auch erkannt, dass Platin nur Elektronenleiter und Katalysator ist und nicht selbst reagiert.\n- **Teilgleichung:** Am Platin nehmen H⁺ (H₃O⁺) die Elektronen auf. Das ist 2 H⁺ + 2 e⁻ → H₂ in der Richtung, in der Eisen der Minuspol ist.\n- **Potenziale:** E°(Fe²⁺/Fe) = −0,44 V stimmt. Auf der verschobenen Skala hat die Wasserstoffseite +0,44 V. Die Spannung bleibt gleich, weil sie eine Potenzialdifferenz ist.\n\nEin kleiner Hinweis zum Druck: Der Standarddruck im Schulmodell ist 1000 hPa (1 bar). Die 1013 hPa stammen aus älteren Tabellen. In deiner Antwort hast du beides gleichgesetzt („1013 hPa, ca. 1 bar“). Merk dir 1000 hPa als Standardwert.\n\nWie geht es weiter? Als Nächstes steht „Nernst-Gleichung auf galvanische Zellen anwenden (LK)“ an. Dort berechnest du Zellspannungen unter Nichtstandardbedingungen, auch bei Konzentrationszellen. Passt das für dich, oder möchtest du vorher noch etwas zur Wasserstoff-Halbzelle fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "b781745a-256e-52b2-8d86-c1072845ccdd",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "b781745a-256e-52b2-8d86-c1072845ccdd",
+      "savedMastery": 1,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b7521ac7-4ad1-5e63-96ca-4c6c9b2b1e0b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b7521ac7-4ad1-5e63-96ca-4c6c9b2b1e0b",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.9,
+    "learner": 11.4
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, danke fürs Lernen heute. Dein Fortschritt zur Standard-Wasserstoff-Halbzelle ist gespeichert. Wenn du das nächste Mal weitermachst, geht es mit der Nernst-Gleichung weiter. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b7521ac7-4ad1-5e63-96ca-4c6c9b2b1e0b",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.4
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "I typed the tool name wrong, so I'm retrying with the correct one.",
+    "Dein aktives Lernziel: Nernst-Gleichung auf galvanische Zellen anwenden (LK)\n\nDu hast dieses Ziel schon angefangen. Zwei Voraussetzungen sind erfüllt: Spannungsreihen und Le-Chatelier-Prinzip. Erzähl mir bitte kurz, was du hier schon selbst gerechnet hast. Dann setze ich die nächste Aufgabe genau an dieser Stelle an.\n\n**Der Einstieg:** Eine Goldschmiedin taucht zwei Stücke vom selben Silberdraht in Silbernitratlösungen. Die eine hat 0,0010 mol/L, die andere 0,10 mol/L. Eine Salzbrücke verbindet die Gläser. Obwohl beide Seiten Silber sind, misst sie eine Spannung.\n\nDie Nernst-Gleichung (25 °C, Schulmodell) erklärt das:\n\nE = E⁰ + (0,059 V / z) · lg c\n\n- **Links** (lg = −3): E = 0,80 V − 3·0,059 V = 0,623 V\n- **Rechts** (lg = −1): E = 0,80 V − 0,059 V = 0,741 V\n- **Spannung:** Rechts ist der Pluspol, also U = 0,741 V − 0,623 V = 0,118 V.\n\nDie Standardpotenziale fallen beim Abziehen weg. Deshalb zählt nur das Konzentrationsverhältnis. Sobald Strom fließt, nähern sich die Konzentrationen an. Sind sie gleich, ist die Spannung null.\n\n**Deine Aufgabe: „Zwei Zellen auf dem Labortisch“**\nRechne mit 0,059 V bei 25 °C.\n\n1. Ein Daniell-Element hat Zink in c(Zn²⁺) = 0,010 mol/L und Kupfer in c(Cu²⁺) = 1,0 mol/L. Es gilt E⁰(Zn) = −0,76 V und E⁰(Cu) = +0,34 V. Wie groß ist die Spannung? Warum weicht sie von der Standardspannung ab?\n2. In einer zweiten Zelle tauchen zwei Kupferbleche in getrennte Kupfer(II)-Lösungen. Am Pluspol ist c(Cu²⁺) = 0,20 mol/L, die Spannung beträgt 0,01776 V. Wie groß ist die Konzentration am Minuspol?\n3. Jetzt wird nur die Lösung am Pluspol auf ein Zehntel ihrer Konzentration verdünnt. Welches Blech ist danach der Pluspol? Begründe das und berechne die neue Spannung.\n\nSchreib mir deinen Rechenweg. Wenn du bei einem Schritt unsicher bist, sag es, dann erkläre ich ihn dir."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b7521ac7-4ad1-5e63-96ca-4c6c9b2b1e0b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "foreign",
+     "name": "[opaque:255054f0fedbd878]",
+     "input": {
+      "goalId": "b7521ac7-4ad1-5e63-96ca-4c6c9b2b1e0b",
+      "expectedStateVersion": "9"
+     },
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "b7521ac7-4ad1-5e63-96ca-4c6c9b2b1e0b",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b7521ac7-4ad1-5e63-96ca-4c6c9b2b1e0b",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.6
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Zu deiner Frage: Die Silber-Konzentrationszelle habe ich nachgerechnet und komme ebenfalls auf 0,118 V. Hier mein Rechenweg zu deiner Aufgabe, mit z = 2 und 0,059 V / 2 = 0,0295 V:\n\n**1. Daniell-Element**\n- Zn: E = −0,76 V + 0,0295 V · lg(0,010) = −0,76 V + 0,0295 V · (−2) = −0,819 V\n- Cu: E = 0,34 V + 0,0295 V · lg(1,0) = 0,34 V + 0 = 0,34 V\n- U = 0,34 V − (−0,819 V) = **1,159 V ≈ 1,16 V**\n\nDie Standardspannung ist 0,34 V − (−0,76 V) = 1,10 V. Die Spannung weicht ab, weil c(Zn²⁺) kleiner als 1 mol/L ist. Dadurch ist das Zink-Potenzial negativer, weil das Gleichgewicht Zn ⇌ Zn²⁺ + 2 e⁻ nach rechts verschoben ist (Le Chatelier). Die Triebkraft der Reaktion ist also größer.\n\n**2. Kupfer-Konzentrationszelle**\n- U = 0,0295 V · lg(0,20 / c(Minus)) = 0,01776 V\n- lg(0,20 / c) = 0,01776 / 0,0295 = 0,602\n- 0,20 / c = 10^0,602 = 4,0\n- c(Minus) = 0,20 / 4,0 = **0,050 mol/L**\n\nProbe: lg 4 = 0,602, und 0,0295 V · 0,602 = 0,01776 V. Das stimmt.\n\n**3. Pluspol verdünnt**\n- Die frühere Pluslösung hat jetzt 0,20 / 10 = 0,020 mol/L.\n- Die frühere Minuslösung hat weiterhin 0,050 mol/L und ist damit nun die höher konzentrierte Seite.\n- Das höhere Potenzial hat die Seite mit der höheren Konzentration. Deshalb ist jetzt das **Blech, das vorher der Minuspol war**, der Pluspol. Die Polung kehrt sich also um.\n- U = 0,0295 V · lg(0,050 / 0,020) = 0,0295 V · lg 2,5 = 0,0295 V · 0,398 = **0,0117 V ≈ 0,012 V**\n\nUnsicher bin ich bei Teil 3 nur, ob man es wirklich so begründen darf: Es zählt nur, welche Seite die größere Cu²⁺-Konzentration hat, weil E⁰ bei beiden Blechen gleich ist. Stimmt das so?",
+   "coach": [
+    "Deine Rechnung stimmt in allen drei Teilen.\n\n- **Teil 1:** Mit E(Zn) = −0,819 V, E(Cu) = 0,34 V und U ≈ 1,16 V liegst du richtig. Auch deine Begründung passt. Die kleinere Zn²⁺-Konzentration macht das Zink-Potenzial negativer, und die Triebkraft steigt gegenüber 1,10 V.\n- **Teil 2:** Die Konzentration am Minuspol ist 0,050 mol/L. Deine Probe mit lg 4 = 0,602 ist ein gutes Vorgehen.\n- **Teil 3:** Dein Ergebnis ist richtig: Der Pluspol wechselt, und die Spannung beträgt ≈ 0,012 V. Zu deiner Frage: Ja, die Begründung gilt so. Beide Bleche sind Kupfer mit demselben E⁰ und demselben z. Deshalb entscheidet nur das Konzentrationsverhältnis. Das Blech in der höher konzentrierten Lösung ist der Pluspol.\n\nNach meiner Einschätzung hast du das Lernziel „Nernst-Gleichung auf galvanische Zellen anwenden (LK)“ gemeistert, und es ist gespeichert.\n\nFür dich sind außerdem Karteikarten dieser Einheit fällig. Ich würde sie als Nächstes machen. Danach käme die Prüfung „Die unvollständige Skizze“.\n\nPasst es für dich, mit den Karteikarten weiterzumachen? Oder möchtest du noch bei der Nernst-Gleichung bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "b7521ac7-4ad1-5e63-96ca-4c6c9b2b1e0b",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "b7521ac7-4ad1-5e63-96ca-4c6c9b2b1e0b",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "d13287da-af88-568c-ae81-901cc7798de5"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.6,
+    "learner": 11.1
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Für diese Einheit ist 1 Karteikarte fällig. Du kannst sie jetzt im Karten-Fenster durchgehen. Sag mir danach Bescheid, dann machen wir weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "1f2021c0-c633-5240-ae97-e58ecc9d48ca",
+      "practiceScopeId": "d28efb4f-1176-5464-ac8a-3cf26e003e7c",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 10,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.5,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Die Karteikarte habe ich durchgesehen und bewertet. Ich bin bereit für den nächsten Schritt.",
+   "coach": [
+    "Ich lade zuerst den aktuellen Stand neu, weil sich durch die Kartenbewertung etwas geändert hat.",
+    "Guidance: confirm the contract silently, reload, then set the active goal.",
+    "Dein aktives Lernziel: Die unvollständige Skizze\n\nDas ist eine Prüfung, die du wie eine Klausur allein bearbeitest. Gib am Ende alles auf einmal ab. Vorher prüfe oder bespreche ich keinen Teil und gebe keine Hinweise. Du kannst höchstens **12 Punkte** erreichen.\n\n---\n\n**Die unvollständige Skizze**\n\nFür eine Ausstellung im Fachraum wertest du ein erfundenes Laborheft aus. Die Zahlen sind Modellwerte. Bei den Spannungen ist jeweils der Betrag der Leerlaufspannung angegeben. Rechne im Schulmodell bei 25 °C mit dem Faktor 0,059 V. Berücksichtige nur die angegebenen Redoxpaare. Die Salzbrücken tragen im Modell nichts zur Spannung bei.\n\n**A · Die Vergleichsmessung**\n\nEine Skizze zeigt rechts die Standard-Halbzelle M/M²⁺ eines unbekannten Metalls. Links steht „Standard-Wasserstoff-Halbzelle“. Die Salzbrücke taucht in beide Lösungen. Der Draht vom Spannungsmesser endet links frei im Gas über der Lösung.\n\n1. Erkläre in Worten, wie du die Skizze links korrigierst, damit Elektronen zwischen Draht und Redoxpaar ausgetauscht werden können. Nenne Material und Oberfläche der Elektrode sowie die Bedingungen für Lösung und Gas. Gib die umkehrbare Teilgleichung an.\n2. Zur korrekt aufgebauten Zelle steht im Heft „0,26 V. Als die Zelle danach Strom lieferte, nahm die Masse des Metallblechs ab.“ Wo liegt M auf der Skala der Standardpotenziale? Leite den Wert samt Vorzeichen aus beiden Beobachtungen und der Wahl des Nullpunkts her. Gib auch die Teilgleichung am Metallblech an.\n3. Auf der nächsten Seite steht das Metallblech in einer Probe mit unbekannter Konzentration an M²⁺. Die Gegenseite ist jetzt Cobalt in einer Lösung mit c(Co²⁺) = 0,080 mol/L. Für Co/Co²⁺ gilt E⁰ = −0,28 V. Cobalt ist der Pluspol, die Spannung beträgt 0,03012 V.\n   - Wie groß ist c(M²⁺)? Zeig deinen Rechenweg.\n   - Vergleiche die Polung mit der einer Zelle aus Standard-Halbzellen von M und Cobalt.\n   - Erkläre deinen Befund am Gleichgewicht der Elektrode aus M.\n\n**B · Zwei Bleizellen**\n\nIn jeder Zelle stehen zwei Bleibleche in getrennten Lösungen von Pb²⁺. Die Tabelle nennt die Konzentrationen.\n\n| Zelle | links | rechts |\n| --- | --- | --- |\n| P | 0,0020 mol/L | 0,018 mol/L |\n| R | 0,024 mol/L | 0,072 mol/L |\n\nIm Heft steht: „Bei R sind beide Konzentrationen höher. Auch der Abstand zwischen den Konzentrationen ist größer. Also liefert R die höhere Spannung.“\n\n1. Berechne beide Spannungen und prüfe damit die Begründung.\n2. Zeig dabei, warum du ohne Tabellenwert für Blei auskommst.\n3. Welches Blech in R wird bei Stromfluss leichter, und was passiert dort mit den Atomen?\n\n---\n\nDu kannst schriftlich antworten. Die Teile mit Erklärungen kannst du auch sprechen. Schick mir alles in einer Abgabe, sobald du fertig bist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "d13287da-af88-568c-ae81-901cc7798de5",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "d13287da-af88-568c-ae81-901cc7798de5"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "d13287da-af88-568c-ae81-901cc7798de5",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "d13287da-af88-568c-ae81-901cc7798de5"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "d13287da-af88-568c-ae81-901cc7798de5",
+      "expectedStateVersion": 11
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 12
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d13287da-af88-568c-ae81-901cc7798de5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "coach",
+    "tool",
+    "coach",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d13287da-af88-568c-ae81-901cc7798de5",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 24.2,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Meine vollständige Abgabe**\n\n**A · Die Vergleichsmessung**\n\n**A1: Korrektur der Skizze links**\nDer Draht darf nicht frei im Gas enden. Links steht eine platinierte Platinelektrode, also ein inertes Blech mit rauer, großer Oberfläche. Sie taucht in eine saure Lösung mit c(H₃O⁺) = 1 mol/L (pH 0). Um das Blech wird Wasserstoffgas mit 1013 hPa (1 bar) bei 25 °C geleitet, sodass die Oberfläche vom Gas umspült wird und zugleich in der Lösung steht. Nur an dieser Dreiphasengrenze können Elektronen zwischen Draht und Redoxpaar ausgetauscht werden.\nTeilgleichung: 2 H₃O⁺ + 2 e⁻ ⇌ H₂ + 2 H₂O\n\n**A2: Lage von M**\n- Die Zelle zeigt 0,26 V. Die Masse des Metallblechs nimmt ab, also wird M oxidiert: M → M²⁺ + 2 e⁻.\n- Oxidation läuft am Minuspol ab. M ist also der Minuspol, die Wasserstoffhalbzelle der Pluspol.\n- Der Nullpunkt der Skala ist E⁰(H₂/H₃O⁺) = 0 V. Es gilt U = E⁰(Plus) − E⁰(Minus) = 0 V − E⁰(M) = 0,26 V.\n- Daraus folgt **E⁰(M/M²⁺) = −0,26 V**. M steht also leicht unterhalb des Wasserstoffs und ist unedler als Wasserstoff.\n- Teilgleichung am Blech: M → M²⁺ + 2 e⁻ (Oxidation, Minuspol).\n\n**A3: Probe mit unbekanntem c(M²⁺)**\nRechenweg (0,059 V / 2 = 0,0295 V):\n- E(Co) = −0,28 V + 0,0295 V · lg 0,080 = −0,28 V + 0,0295 V · (−1,097) = −0,28 V − 0,0324 V = −0,3124 V\n- Co ist der Pluspol, also gilt E(M) = E(Co) − 0,03012 V = −0,3424 V.\n- E(M) = −0,26 V + 0,0295 V · lg c, also lg c = (−0,3424 V + 0,26 V) / 0,0295 V = −0,0824 / 0,0295 = −2,796.\n- c = 10^(−2,796) ≈ **1,6 · 10⁻³ mol/L**\n\nProbe: lg 0,0016 = −2,796. Dann ist E(M) = −0,26 V − 0,0825 V = −0,3425 V, und U = −0,3124 V − (−0,3425 V) = 0,030 V. Das stimmt.\n\nPolung im Vergleich:\n- Mit Standard-Halbzellen gilt E⁰(M) = −0,26 V > E⁰(Co) = −0,28 V. Dann wäre M der Pluspol und Co der Minuspol (U⁰ = 0,02 V).\n- In der Probe ist es umgekehrt: Co ist der Pluspol und M der Minuspol. Die Polung ist also umgekehrt.\n\nErklärung am Gleichgewicht M ⇌ M²⁺ + 2 e⁻:\n- Bei der sehr kleinen Konzentration c(M²⁺) = 0,0016 mol/L liegt das Gleichgewicht nach Le Chatelier weiter rechts.\n- Auf dem Blech bleiben mehr Elektronen zurück, und das Potenzial wird negativer (−0,342 V statt −0,26 V).\n- Die Verschiebung von etwa 0,08 V ist größer als der Abstand der Standardpotenziale von 0,02 V. Deshalb liegt M jetzt unter Cobalt, und die Polung kippt.\n\n**B · Zwei Bleizellen**\n\n**B1: Spannungen**\nBeide Bleche sind Blei mit demselben E⁰ und z = 2. Daher gilt U = 0,0295 V · lg(c_groß / c_klein).\n- Zelle P: 0,018 / 0,0020 = 9, lg 9 = 0,954, also U = 0,0295 V · 0,954 = **0,028 V**\n- Zelle R: 0,072 / 0,024 = 3, lg 3 = 0,477, also U = 0,0295 V · 0,477 = **0,014 V**\n\nDie Begründung im Heft ist falsch. P liefert fast die doppelte Spannung von R. Höhere Konzentrationen und ein größerer Abstand (R: 0,048 mol/L, P: 0,016 mol/L) sind nicht entscheidend. Es zählt nur das Verhältnis der Konzentrationen, und das ist bei P mit 9 größer als bei R mit 3.\n\n**B2: Kein Tabellenwert nötig**\nFür beide Halbzellen gilt E = E⁰(Pb) + 0,0295 V · lg c. Beim Bilden der Differenz E(Plus) − E(Minus) fällt E⁰(Pb) heraus, weil es auf beiden Seiten gleich ist. Übrig bleibt 0,0295 V · lg(c₁/c₂), und dafür brauche ich nur die Konzentrationen.\n\n**B3: Welches Blech in R wird leichter?**\n- Der Minuspol ist die Seite mit der kleineren Konzentration, also links mit 0,024 mol/L. Dort wird das **linke Blech** leichter.\n- Dort wird oxidiert: Pb → Pb²⁺ + 2 e⁻. Die Bleiatome geben je zwei Elektronen ab und gehen als Pb²⁺-Ionen in die Lösung. Die Elektronen fließen über den Draht zum rechten Blech.\n- Rechts wird Pb²⁺ + 2 e⁻ → Pb reduziert. Dort scheidet sich Blei ab, und das Blech wird schwerer.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast **12 von 12 Punkten** erreicht. Nach meiner Einschätzung hast du die Prüfung „Die unvollständige Skizze“ bestanden, und das Ergebnis ist gespeichert.\n\n**A1 (3/3):** Du hast die Skizze richtig korrigiert. Dazu gehören ein platiniertes Platinblech, saure Lösung mit c(H₃O⁺) = 1 mol/L, Wasserstoff bei 1 bar und die Dreiphasengrenze. Die Teilgleichung stimmt. Die Musterlösung nennt 1000 hPa, aber 1013 hPa ist gleichwertig.\n\n**A2 (3/3):** Du hast E⁰(M) = −0,26 V sauber hergeleitet. Der Massenverlust zeigt die Oxidation und damit den Minuspol. Der Nullpunkt liegt bei der Wasserstoff-Halbzelle. Die Teilgleichung M → M²⁺ + 2 e⁻ ist richtig.\n\n**A3 (3/3):** Du hast E(Co) ≈ −0,312 V und E(M) ≈ −0,342 V berechnet und daraus c(M²⁺) ≈ 1,6 · 10⁻³ mol/L erhalten. Die Probe hast du selbst gemacht. Auch deine Erklärung des Polwechsels stimmt. Bei der kleinen Konzentration bleiben mehr Elektronen auf dem Blech zurück. Die Verschiebung von etwa 0,08 V ist größer als der Abstand der Standardpotenziale von 0,02 V.\n\n**B (3/3):** Du hast U(P) ≈ 0,028 V und U(R) ≈ 0,014 V berechnet. Damit widerlegst du die Begründung im Heft. Entscheidend ist das Konzentrationsverhältnis (9 gegenüber 3). E⁰(Pb) fällt beim Abziehen weg. Das linke Blech in R wird leichter, weil dort Pb zu Pb²⁺ oxidiert wird.\n\nDein Weg entspricht der Musterlösung, auch in der Struktur deiner Begründungen.\n\nDamit sind alle Ziele dieses Abschnitts abgeschlossen. Für die Einheit gibt es noch eine Karteikarte in deinem Kartenfach. Möchtest du dazu eine Abfrage machen? Oder möchtest du eine weitere Prüfung versuchen, zum Beispiel aus „Elektrolysen genau planen“? Wenn du lieber hier bleiben und Fragen zur Prüfung stellen willst, ist das auch möglich."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "d13287da-af88-568c-ae81-901cc7798de5"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d13287da-af88-568c-ae81-901cc7798de5",
+      "expectedStateVersion": 12,
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d13287da-af88-568c-ae81-901cc7798de5",
+      "savedMastery": 1,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 18.8,
+    "learner": 20.7
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung, das war eine klare Rückmeldung. Eine Frage habe ich noch: Du schreibst, mein Weg entspricht der Musterlösung. Hätte ich bei A3 die Erklärung am Gleichgewicht noch anders oder genauer formulieren können, etwa mit dem Bezug auf die Triebkraft der Auflösung von M?\n\nDanach möchte ich heute noch gern weiterlernen und mit dem nächsten Thema anfangen. Welches Lernziel empfiehlst du als nächsten Schritt?",
+   "coach": [
+    "**Zu A3:** Ja, du hättest es noch genauer formulieren können. Deine Erklärung hat die volle Punktzahl bekommen, denn der Kern war vollständig. Mit dem Bezug auf die Triebkraft wäre sie noch eine Stufe präziser gewesen:\n\n- **Triebkraft der Auflösung:** Bei c(M²⁺) = 0,0016 mol/L ist die Lösung weit von der Gleichgewichtskonzentration entfernt. Die Triebkraft für M → M²⁺ + 2 e⁻ ist deshalb größer als unter Standardbedingungen. Das Gleichgewicht liegt weiter rechts, und am Blech bleiben mehr Elektronen zurück.\n- **Verbindung zur Nernst-Gleichung:** Der Term 0,0295 V · lg c wird bei c < 1 mol/L negativ. Er senkt das Potenzial von M gegenüber E⁰ um etwa 0,08 V.\n- **Vergleich der Beträge:** Cobalt wird durch seine Konzentration (0,080 mol/L) nur um etwa 0,03 V abgesenkt, M aber um etwa 0,08 V. Beide Verschiebungen zusammen sind größer als der Standardabstand von 0,02 V, und deshalb kippt die Polung.\n\nDas Wort „Triebkraft“ verknüpft die Nernst-Rechnung mit dem Gleichgewichtsbild. Bei deiner Argumentation fehlte nur dieser Name dafür.\n\n**Zum Weiterlernen:** Ich habe nachgesehen, was der Server gerade anbietet. Ein einzelnes Lernziel schlägt er nicht vor. Du kannst aber einen Lernbereich wählen. Mein Vorschlag ist **„Elektrolysen genau planen“**. Er schließt direkt an deine Arbeit mit Elektrodenpotenzialen und Nernst-Gleichung an. Dort geht es um die quantitative Seite (Faraday-Gesetze).\n\nDie anderen Optionen sind „Halbjahr Q3“, „Sekundarstufe II“ und „Chemie“. Sie sind breiter gefasst.\n\nSoll ich „Elektrolysen genau planen“ als Fokus setzen und mit dem nächsten Lernziel beginnen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11.1,
+    "learner": 3
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke, die Erklärung mit der Triebkraft hilft mir. So verbinde ich die Nernst-Rechnung besser mit dem Gleichgewichtsbild. Ja, bitte, ich möchte mit „Elektrolysen genau planen“ weitermachen und mit dem nächsten Lernziel beginnen.",
+   "coach": [
+    "Dein aktives Lernziel: Faraday-Gesetze qualitativ erklären\n\nDer Fokus liegt jetzt auf „Elektrolysen genau planen“. Dieses Ziel baut auf der Nernst-Gleichung auf. Hier geht es um die Stoffmenge: Wie viel Metall scheidet sich bei welcher Ladung ab? Zahlen brauchst du dafür noch nicht, es geht um das Begründen.\n\n**Der Einstieg:** Zwei Löffel sollen einen Silberüberzug bekommen. Einer hängt länger im Silberbad als der andere. Ist hinterher mehr Silber darauf?\n\nAm Löffel läuft diese Reaktion ab:\n\nAg⁺ + e⁻ → Ag\n\nJedes Elektron bringt dieselbe Ladung mit. An der insgesamt geflossenen Ladung lässt sich daher ablesen, wie viele Elektronen angekommen sind. Gehen alle an Silber-Ionen, dann entstehen bei doppelter Ladung doppelt so viele Silber-Atome. Stoffmenge und Masse wachsen also im selben Verhältnis wie die Ladung. Das ist das erste Faraday-Gesetz.\n\nMehr Zeit im Bad bringt aber nur dann mehr Silber, wenn pro Sekunde gleich viele Elektronen ankommen. Entscheidend ist die Ladung, die tatsächlich für die gewünschte Reaktion genutzt wird.\n\nBei Kupfer sieht es anders aus:\n\nCu²⁺ + 2 e⁻ → Cu\n\nDie Elektronen, die für zwei Silber-Atome reichen, liefern nur ein Kupfer-Atom. Dazu kommt, dass ein Mol Kupfer weniger wiegt als ein Mol Silber. Das ist die Idee des zweiten Faraday-Gesetzes.\n\nDu hast die Voraussetzung „Elektrolyse beschreiben“ noch nicht belegt, aber „Molare Masse bestimmen und verwenden“ hast du schon. Wenn dir bei der Elektrolyse etwas unklar ist, sag es einfach. Ich erkläre es dann direkt.\n\n**Zum Einstieg in eigenen Worten:** Zwei Haken bekommen in getrennten Bädern einen Überzug, der eine aus Nickel (Ni²⁺), der andere aus Zink (Zn²⁺). Durch beide Bäder fließt gleich viel Ladung, und die gesamte Ladung wird für die Abscheidung genutzt. Was erwartest du für die **Anzahl der abgeschiedenen Atome**? Und was für die **Massen** der beiden Haken, wenn ein Mol Zink mehr wiegt als ein Mol Nickel? Begründe das bitte mit den Teilgleichungen.\n\nWenn du lieber zuerst eine Erklärung hören möchtest, sag mir Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-sekii-chemistry-lk:structure:af3a2fef-fc3b-582a-acce-83a042349567"
+      ],
+      "expectedStateVersion": 13
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 14
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0e3f849b-133d-57da-882c-0d67c3eb05b8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "3eada74b-25b8-55dc-811a-acb473196f53"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "0e3f849b-133d-57da-882c-0d67c3eb05b8",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.6,
+    "learner": 3.2
+   }
+  }
+ ]
+}

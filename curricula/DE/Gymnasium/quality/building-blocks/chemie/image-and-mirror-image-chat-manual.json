@@ -1,0 +1,1729 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "150a03ca-a607-5b75-964f-3965d6d790a9",
+ "label": "image-and-mirror-image",
+ "title": "Bild und Spiegelbild",
+ "taskId": "2fafccca-5735-5eb8-a4ae-d0012d4bec49",
+ "contentSha256": "sha256:7365f8f8108e30ecb32713d13b59be15843d5d339937222bcad6348268897c07",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "assessment image-and-mirror-image: 1 learner message(s) before the hand-in",
+  "feedback image-and-mirror-image: 19.5 of 20 points",
+  "order image-and-mirror-image: goals outside the block became active before its closing task: 684ffe86-3a9f-5514-866a-47d16372f2d4, dfaef897-dcd4-55d4-a1fe-3dd90b818853, 1d2e7b80-653d-57b8-a284-8ede5a353b73, 96d33fb6-ed14-50ab-b5c7-5ce0559d518a, 7b477c2b-0919-5d70-810b-188a88c55ffc, 68292f39-04e7-5924-b6a5-731c7f7f82ee, 127e2fc9-23f3-5ce8-a1c9-8c9e014c8a8a, 1b3d5281-af06-5fe7-aa8e-696433adb236, 9e73a6e2-f71d-5a4f-b03f-120fe66ef7ad, bf116022-3f7f-5f63-be4d-c525defb0fe2",
+  "connector: turn 5: the coach mistyped the name of render_skillpilot_goal_visualization; the host refused the call, and the coach repeated it correctly in the same turn",
+  "turn 5: working note in English before render_skillpilot_goal_visualization: \"I used the wrong tool name, so I'm retrying with the registered one.\"",
+  "harness: the harness changed during the walk, from conversation 7 on"
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "d29bbbf09e3ac4508b8c8e3657e526501ff4ed93",
+  "backendBuild": "d29bbbf09e3ac4508b8c8e3657e526501ff4ed93",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:072f7d3181c82357a69b1cb3a75065cc539c270b69f65f43e6a09bf57d701474"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:e035655cbd74eedab8088b95d015cd334e2b8b6ac6b0af4db499c39fbb18d249",
+    "scripts/claude_plugin_e2e.mjs": "sha256:28d5da0f5321c732b3f0ac9b2d58413615dd535888a53b60b550cf8455ce737b",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:3ab1bb00b76030e7c8b0f53938d13907331d69e559cdffbb0516922cd5ddf060",
+    "scripts/config/claude-plugin-e2e.json": "sha256:937686e10d215faf73c999fa1123ae91ec199215096e5e1294bb9381ab6fa2a9",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:d2f6533ff886bb2fd532aaf4b353f5d630edb6ad7f857e0b3270b8a829d44429"
+   }
+  },
+  {
+   "fromConversation": 7,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:5f6a1fb31dfe3372380c89e36b5c4d2cb9db9866ed578841832bd2edb47f8bbb",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:3a0c1b8482aa64735efb06b63b6bea4d6d251d080cf8536dc69aabd0636e8257",
+    "scripts/config/claude-plugin-e2e.json": "sha256:937686e10d215faf73c999fa1123ae91ec199215096e5e1294bb9381ab6fa2a9",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:4f7f19c4e20176a56366e79106499d554bf78100d8d3a42be67dcbe12a0a48ca"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-68975003",
+  "focus": "the selected building blocks",
+  "blocks": 5,
+  "sequence": [
+   "from-glucose-to-starch-and-sweeteners",
+   "how-an-ester-forms-step-by-step",
+   "sugars-as-chains-and-rings",
+   "image-and-mirror-image"
+  ],
+  "leftOpen": [],
+  "status": "stalled",
+  "turns": 77,
+  "conversations": 11,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-68975003/manual/walk-manual-transcript-77.json",
+   "finalSha256": "sha256:380a15bec812c4ce4f7a0917f6ae9631711625da205e44a9e1f0fa07de7b6c47",
+   "sha256": "sha256:ee68a77103f910a1524b54c671e5a824f55961a30187bca8832a6bb5d641760f",
+   "bytes": 307752,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 47,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 5,
+   "firstGoalId": "b92bfa45-b500-5647-8fd2-a14b708aaf59",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 9
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "b92bfa45-b500-5647-8fd2-a14b708aaf59",
+     "completed": true,
+     "turn": 10,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "9decc36b-a69a-5599-a9f0-fcebdf0203d8",
+     "completed": true,
+     "turn": 14,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "85342c52-9722-54b0-8fbb-513d9d648363",
+     "completed": true,
+     "turn": 20,
+     "conversation": 3,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "d8eeed29-d1b7-5a48-94b5-343629f8e867",
+     "completed": true,
+     "turn": 23,
+     "conversation": 3,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 4,
+   "interleavedWith": [
+    "684ffe86-3a9f-5514-866a-47d16372f2d4",
+    "dfaef897-dcd4-55d4-a1fe-3dd90b818853",
+    "1d2e7b80-653d-57b8-a284-8ede5a353b73",
+    "96d33fb6-ed14-50ab-b5c7-5ce0559d518a",
+    "7b477c2b-0919-5d70-810b-188a88c55ffc",
+    "68292f39-04e7-5924-b6a5-731c7f7f82ee",
+    "127e2fc9-23f3-5ce8-a1c9-8c9e014c8a8a",
+    "1b3d5281-af06-5fe7-aa8e-696433adb236",
+    "9e73a6e2-f71d-5a4f-b03f-120fe66ef7ad",
+    "bf116022-3f7f-5f63-be4d-c525defb0fe2"
+   ]
+  },
+  "pause": {
+   "observed": true,
+   "turn": 18,
+   "conversation": 2,
+   "stoppedAtGoalId": "85342c52-9722-54b0-8fbb-513d9d648363",
+   "masteredBlockGoals": 2,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 3,
+   "turn": 19,
+   "newLearningSession": true,
+   "resumedAtGoalId": "85342c52-9722-54b0-8fbb-513d9d648363",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "2fafccca-5735-5eb8-a4ae-d0012d4bec49",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 19.5,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:40db54050dbb3480af45d2492d3f6529ba83f61a146e8b0a484ed35d7a5389a8",
+    "rubricRevision": "sha256:e28e1b7b3cf2a4e3abf66a05d5f7ad8db89b0e0560e2dec841ed0b0ddb9dcefd",
+    "fingerprint": "sha256:eeb4234c2490be3d807e4b07e350fcdf1f3a11440bde381f9feb4cb274b296cc",
+    "passedAt": "2026-12-24T19:09:57.134593Z"
+   },
+   "earnedPoints": 19.5,
+   "maxPoints": 20,
+   "passingPoints": 17,
+   "presentedInTurn": 60,
+   "taskCoverage": 0.939,
+   "handedInTurn": 62,
+   "evaluatedInTurn": 62,
+   "learnerMessagesBeforeHandIn": 1,
+   "savedInTurn": 62,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 19.5,
+   "savedInTurn": 62,
+   "receipt": {
+    "earnedPoints": 19.5,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:40db54050dbb3480af45d2492d3f6529ba83f61a146e8b0a484ed35d7a5389a8",
+    "rubricRevision": "sha256:e28e1b7b3cf2a4e3abf66a05d5f7ad8db89b0e0560e2dec841ed0b0ddb9dcefd",
+    "fingerprint": "sha256:eeb4234c2490be3d807e4b07e350fcdf1f3a11440bde381f9feb4cb274b296cc",
+    "passedAt": "2026-12-24T19:09:57.134593Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "994068b1-d8f2-5c18-ae36-808f3fa4f52f",
+   "toTitle": "Reduzierende Zucker und Glucose betreut nachweisen",
+   "to": {
+    "outside": true
+   },
+   "turn": 65,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 9,
+   "goalId": "b92bfa45-b500-5647-8fd2-a14b708aaf59",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 3
+  },
+  {
+   "turn": 13,
+   "goalId": "9decc36b-a69a-5599-a9f0-fcebdf0203d8",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 17,
+   "goalId": "85342c52-9722-54b0-8fbb-513d9d648363",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 22,
+   "goalId": "d8eeed29-d1b7-5a48-94b5-343629f8e867",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 2
+  },
+  {
+   "turn": 24,
+   "goalId": "684ffe86-3a9f-5514-866a-47d16372f2d4",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 2
+  },
+  {
+   "turn": 60,
+   "goalId": "2fafccca-5735-5eb8-a4ae-d0012d4bec49",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 65,
+   "goalId": "994068b1-d8f2-5c18-ae36-808f3fa4f52f",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [
+  {
+   "turn": 5,
+   "kind": "workingNote",
+   "language": "en",
+   "beforeTool": "render_skillpilot_goal_visualization",
+   "text": "I used the wrong tool name, so I'm retrying with the registered one."
+  }
+ ],
+ "conversations": [
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T15:45:52.223Z",
+   "endedAt": "2026-12-24T15:49:34.063Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 3,
+   "reason": "resumption",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T15:49:35.446Z",
+   "endedAt": "2026-12-24T15:52:22.893Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 10,
+   "reason": "continue",
+   "endReason": "block",
+   "startedAt": "2026-12-24T19:08:40.380Z",
+   "endedAt": "2026-12-24T19:10:32.965Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "b92bfa45-b500-5647-8fd2-a14b708aaf59": "Stereozentren erkennen",
+  "9decc36b-a69a-5599-a9f0-fcebdf0203d8": "Stereoisomerietypen zuordnen",
+  "85342c52-9722-54b0-8fbb-513d9d648363": "Konfiguration und Konformation unterscheiden",
+  "d8eeed29-d1b7-5a48-94b5-343629f8e867": "Aminosäuren stereochemisch darstellen",
+  "2fafccca-5735-5eb8-a4ae-d0012d4bec49": "Zwiebel und Knoblauch",
+  "684ffe86-3a9f-5514-866a-47d16372f2d4": "Kohlenhydratklassen strukturbezogen unterscheiden",
+  "994068b1-d8f2-5c18-ae36-808f3fa4f52f": "Reduzierende Zucker und Glucose betreut nachweisen",
+  "dfaef897-dcd4-55d4-a1fe-3dd90b818853": "Zuckerkonfigurationen und Anomere darstellen",
+  "1d2e7b80-653d-57b8-a284-8ede5a353b73": "Reduzierende Kohlenhydrate nachweisen und erklären",
+  "96d33fb6-ed14-50ab-b5c7-5ce0559d518a": "Reduzierende Kohlenhydrate und Glucose nachweisen",
+  "7b477c2b-0919-5d70-810b-188a88c55ffc": "Glykosidische Bindungen",
+  "68292f39-04e7-5924-b6a5-731c7f7f82ee": "Zucker strukturbezogen vergleichen",
+  "127e2fc9-23f3-5ce8-a1c9-8c9e014c8a8a": "Zucker in Alltag und Ernährung bewerten",
+  "1b3d5281-af06-5fe7-aa8e-696433adb236": "Was in der Jackentasche steckt",
+  "9e73a6e2-f71d-5a4f-b03f-120fe66ef7ad": "Pfirsichduft aus einer Kette",
+  "bf116022-3f7f-5f63-be4d-c525defb0fe2": "Vom Knopf zum Speiseeis",
+  "98ae3f8e-4800-5ff3-bd2c-89434c006143": "Carbonsäureester und Carbonsäureamide durch Kondensation bilden",
+  "e3e8582a-976b-5f0f-b31b-3cf59a4fff24": "Lernkarten - Organische Stoffklassen",
+  "2c73e46d-0bbe-5e21-a3e3-ddb28b03e024": "Womit die Heuschrecke fliegt"
+ },
+ "cost": {
+  "coachUsd": 1.7787,
+  "learnerUsd": 0.7155,
+  "totalUsd": 2.4942
+ },
+ "startedAt": "2026-12-24T15:45:52.223Z",
+ "finishedAt": "2026-12-24T19:10:32.965Z",
+ "transcript": [
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "I used the wrong tool name, so I'm retrying with the registered one.",
+    "Dein aktives Lernziel: Carbonsäureester und Carbonsäureamide durch Kondensation bilden\n\nBevor wir einsteigen: In dieser Einheit sind 4 Lernkarten fällig. Möchtest du zuerst die Karten durchgehen, oder starten wir direkt mit dem Lernziel?\n\nZum Einstieg kurz die Ausgangsfrage. Viele Fruchtaromen sind Ester, die man aus Carbonsäure und Alkohol mit ein paar Tropfen Schwefelsäure herstellt. Dabei entsteht Wasser. Stammt das Sauerstoffatom dieses Wassers aus der Säure oder aus dem Alkohol? Roberts und Urey haben das 1938 mit markiertem Methanol (¹⁸O) geklärt.\n\nHast du dazu eine erste Idee? Wenn du sie nicht hast, ist das auch in Ordnung. Dann erkläre ich es dir Schritt für Schritt an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "98ae3f8e-4800-5ff3-bd2c-89434c006143",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 4,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "b92bfa45-b500-5647-8fd2-a14b708aaf59"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "foreign",
+     "name": "[opaque:255054f0fedbd878]",
+     "input": {
+      "goalId": "98ae3f8e-4800-5ff3-bd2c-89434c006143",
+      "expectedStateVersion": "10"
+     },
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "98ae3f8e-4800-5ff3-bd2c-89434c006143",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "98ae3f8e-4800-5ff3-bd2c-89434c006143",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.3
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Stereozentren erkennen\n\nDie Lernkarten sind erledigt. Jetzt geht es um eine Frage aus dem Alltag: **Carvon** steckt in Krauseminze und in Kümmel. Beide Moleküle haben die gleiche Strukturformel, Bindung für Bindung. Trotzdem riecht das eine nach Minze und das andere nach Kümmel. Wie kann das sein?\n\nDie Antwort liegt in einem **Stereozentrum**. Das ist ein Kohlenstoffatom mit vier verschiedenen Resten. Stell dir eine Weintraube als C-Atom vor, in der vier Zahnstocher in die Ecken eines Tetraeders zeigen. Auf jedem Ende sitzt eine andere Farbe Knete. Das Modell und sein Spiegelbild lassen sich dann nicht zur Deckung bringen, so wie deine linke und deine rechte Hand. Sitzt eine Farbe doppelt, passen Modell und Spiegelbild aufeinander, und es gibt kein Stereozentrum.\n\nWichtig ist: Zu einem Rest gehört alles, was an dieser Bindung hängt. Es reicht nicht, nur das erste Atom anzuschauen.\n\n**Beispiel Carvon.** Ein Sechserring mit diesen Plätzen:\n1. C=O\n2. C(CH₃), Doppelbindung zu Platz 3\n3. CH\n4. CH₂\n5. CH mit dem Rest C(CH₃)=CH₂\n6. CH₂, verbunden mit Platz 1\n\nZuerst schließt du aus:\n- Ein C-Atom mit Doppelbindung hat nur drei Bindungspartner. Damit fallen die Plätze 1, 2 und 3 weg.\n- Jedes CH₂ und jedes CH₃ trägt gleiche H-Atome und scheidet auch aus.\n\nÜbrig bleibt Platz 5. Dort hängen H, der Rest C(CH₃)=CH₂ und zwei Wege in den Ring. Beide Ringwege beginnen mit CH₂. Geh deshalb ein Atom weiter: Über Platz 6 kommst du zu C=O, über Platz 4 zu einem CH mit Doppelbindung. Das sind vier verschiedene Reste, also ist Platz 5 das einzige Stereozentrum. Es gibt zwei Carvone, Bild und Spiegelbild. Unsere Riechrezeptoren sind selbst Eiweiße mit festem räumlichem Bau und passen deshalb unterschiedlich gut zu den beiden Formen.\n\n**Deine Aufgabe: Drei Düfte, eine Summenformel.** Lavendel, Rosen und Zitronenmelisse enthalten Stoffe mit der Summenformel C₁₀H₁₈O:\n\n- Linalool: CH₂=CH–C(CH₃)(OH)–CH₂–CH₂–CH=C(CH₃)–CH₃\n- Geraniol: HO–CH₂–CH=C(CH₃)–CH₂–CH₂–CH=C(CH₃)–CH₃\n- Citronellal: OHC–CH₂–CH(CH₃)–CH₂–CH₂–CH=C(CH₃)–CH₃\n\n**a)** Suche in jedem Molekül die Stereozentren und schreibe zu jedem die vier Reste auf. Begründe auch, warum die übrigen C-Atome keine sind. Atome mit demselben Grund darfst du zusammenfassen.\n\n**b)** Hexan, CH₃–CH₂–CH₂–CH₂–CH₂–CH₃, hat kein Stereozentrum. Ersetze an einem der sechs C-Atome ein H-Atom durch CH₃. An welchen Plätzen entsteht dabei ein Stereozentrum? Prüfe alle sechs Plätze.\n\nSchreib gern in eigenen Worten und in einfacher Formelschreibweise."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 3,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "9e73a6e2-f71d-5a4f-b03f-120fe66ef7ad"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "b92bfa45-b500-5647-8fd2-a14b708aaf59",
+      "expectedStateVersion": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 13
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b92bfa45-b500-5647-8fd2-a14b708aaf59",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "9e73a6e2-f71d-5a4f-b03f-120fe66ef7ad"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "b92bfa45-b500-5647-8fd2-a14b708aaf59",
+      "expectedStateVersion": 13
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b92bfa45-b500-5647-8fd2-a14b708aaf59",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 23.6,
+    "learner": 3
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Stereozentren**\n\n**Linalool:** CH₂=CH–C(CH₃)(OH)–CH₂–CH₂–CH=C(CH₃)–CH₃\nDas C-Atom mit OH (Platz 3) ist ein Stereozentrum. Die vier Reste sind:\n- –OH\n- –CH₃\n- –CH=CH₂ (Vinyl)\n- –CH₂–CH₂–CH=C(CH₃)₂\n\nAlle vier sind verschieden. Die übrigen C-Atome sind keine Stereozentren: Die C-Atome mit Doppelbindung (CH₂=, =CH–, =CH– und =C(CH₃)–) haben nur drei Bindungspartner. Die CH₂-Gruppen und die CH₃-Gruppen tragen zwei bzw. drei gleiche H-Atome. Die zwei CH₃-Gruppen am Ende sitzen am Doppelbindungs-C, das nur drei Partner hat.\n\n**Geraniol:** HO–CH₂–CH=C(CH₃)–CH₂–CH₂–CH=C(CH₃)–CH₃\nKein Stereozentrum. Die vier C-Atome mit Doppelbindung haben nur drei Bindungspartner. Das HO–CH₂ und die beiden CH₂ tragen je zwei gleiche H-Atome. Die CH₃-Gruppen tragen drei gleiche H-Atome. Es gibt keinen sp³-Kohlenstoff mit vier verschiedenen Resten.\n\n**Citronellal:** OHC–CH₂–CH(CH₃)–CH₂–CH₂–CH=C(CH₃)–CH₃\nDas CH(CH₃) (Platz 3 von der Aldehydgruppe aus) ist ein Stereozentrum. Die vier Reste sind:\n- –H\n- –CH₃\n- –CH₂–CHO\n- –CH₂–CH₂–CH=C(CH₃)₂\n\nDie beiden CH₂-Wege beginnen gleich, unterscheiden sich aber ein Atom weiter: Auf der einen Seite folgt CHO, auf der anderen ein CH₂. Also sind alle vier Reste verschieden. Die anderen C-Atome sind keine Stereozentren: CHO und die Doppelbindungs-C-Atome haben nur drei Partner, CH₂ und CH₃ tragen gleiche H-Atome.\n\n**b) Hexan mit zusätzlicher CH₃-Gruppe**\n\nIch nummeriere die C-Atome 1 bis 6: C1–C2–C3–C4–C5–C6. Ersetzt man dort ein H durch CH₃, prüfe ich, ob dieses C-Atom danach vier verschiedene Reste hat.\n\n- **Platz 1:** Es entsteht CH₃–CH₂–CH₂–CH₂–CH₂–CH₂–CH₃ (Heptan). C1 wird zu CH₂ und hat zwei gleiche H. Kein Stereozentrum.\n- **Platz 2:** Es entsteht 2-Methylhexan. C2 hat H, CH₃, CH₃ (die neue und das alte C1) und Butyl. Zwei gleiche Reste, also kein Stereozentrum.\n- **Platz 3:** Es entsteht 3-Methylhexan. C3 hat H, CH₃, Ethyl (–CH₂–CH₃) und Propyl (–CH₂–CH₂–CH₃). Alle vier sind verschieden. **Stereozentrum.**\n- **Platz 4:** Es entsteht 3-Methylhexan, nur von der anderen Seite gezählt. C4 hat H, CH₃, Propyl und Ethyl. Das ist dasselbe Molekül wie bei Platz 3, wieder ein **Stereozentrum**.\n- **Platz 5:** Es entsteht 2-Methylhexan, von der anderen Seite gezählt. Zwei CH₃ am selben C, also kein Stereozentrum.\n- **Platz 6:** Es entsteht Heptan. Kein Stereozentrum.\n\nErgebnis: Nur an den Plätzen 3 und 4 entsteht ein Stereozentrum. Beide führen zum selben Stoff, 3-Methylhexan. Das Molekül ist symmetrisch, deshalb sind die Plätze 1 und 6, 2 und 5 sowie 3 und 4 gleichwertig.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Das Lernziel „Stereozentren erkennen“ ist in meiner Einschätzung gemeistert und gespeichert. Das war sauber gearbeitet.\n\n- **Linalool und Citronellal:** Du hast jeweils das Stereozentrum gefunden und die vier Reste richtig benannt. Bei Citronellal hast du außerdem bemerkt, dass beide CH₂-Wege gleich beginnen und sich erst ein Atom weiter unterscheiden. Das ist genau die Stelle, an der viele stolpern.\n- **Geraniol:** Du hast richtig gesehen, dass es kein Stereozentrum hat.\n- **Ausschlüsse:** Du hast die übrigen C-Atome begründet ausgeschlossen. Die Doppelbindungs-C haben nur drei Partner, und CH₂ und CH₃ tragen gleiche H-Atome.\n- **Hexan:** Du hast alle sechs Plätze geprüft und richtig gefolgert, dass nur die Plätze 3 und 4 ein Stereozentrum ergeben. Dass beide zum selben Stoff, 3-Methylhexan, führen, hast du über die Symmetrie des Moleküls begründet.\n\nIn dieser Einheit ist noch 1 Lernkarte fällig. Als Nächstes stehen unter anderem „Stereoisomerietypen zuordnen“ und „Aminosäuren stereochemisch darstellen“ zur Auswahl.\n\nMöchtest du zuerst die Karte machen und dann weitermachen, oder noch etwas zu Stereozentren fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "b92bfa45-b500-5647-8fd2-a14b708aaf59",
+      "expectedStateVersion": 13
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "b92bfa45-b500-5647-8fd2-a14b708aaf59",
+      "savedMastery": 1,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "9e73a6e2-f71d-5a4f-b03f-120fe66ef7ad"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10,
+    "learner": 10.3
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die fällige Lernkarte zu „Bild und Spiegelbild“ ist bereit. Sie läuft im eigenen Kartenfenster, nicht hier im Chat.\n\nSchreib mir danach „weiter“. Dann suchen wir das nächste Lernziel aus. Zur Auswahl stehen „Stereoisomerietypen zuordnen“, „Aminosäuren stereochemisch darstellen“ und „Kohlenhydratklassen strukturbezogen unterscheiden“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "e3e8582a-976b-5f0f-b31b-3cf59a4fff24",
+      "practiceScopeId": "150a03ca-a607-5b75-964f-3965d6d790a9",
+      "expectedStateVersion": 14
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 14,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.7,
+    "learner": 2
+   }
+  },
+  {
+   "index": 12,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Lernkarten sind erledigt, und es ist nichts mehr fällig. Jetzt kannst du das nächste Lernziel wählen:\n\n1. **Stereoisomerietypen zuordnen**: Du begründest an Molekülpaaren mit gleicher Konstitution, ob Stereoisomerie vorliegt und welcher Typ es ist. Das baut direkt auf den Stereozentren auf.\n2. **Aminosäuren stereochemisch darstellen**: Du erklärst Chiralität und Enantiomerie an Aminosäuren, zeichnest Fischer-Projektionen und unterscheidest D- und L-Konfiguration.\n3. **Kohlenhydratklassen strukturbezogen unterscheiden**: Du unterscheidest Mono-, Di- und Polysaccharide anhand ihrer Bausteine und Verknüpfungen.\n4. **Pfirsichduft aus einer Kette**: Das ist eine Prüfung zum Ringschluss von Estern und zum Verhalten einer Aminosäure.\n\nIch würde dir Nummer 1 empfehlen, weil es nahtlos an Stereozentren anschließt. Welches möchtest du angehen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "9e73a6e2-f71d-5a4f-b03f-120fe66ef7ad"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.2,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 13,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Stereoisomerietypen zuordnen\n\nDu hast „weiter“ geschrieben und kein Ziel genannt. Ich habe deshalb meine Empfehlung genommen, weil sie direkt an die Stereozentren anschließt. Wenn du lieber ein anderes Ziel möchtest, sag es einfach.\n\n**Einstieg:** Fumarsäure (E 297) steckt in Weingummi und schmeckt sauer. Maleinsäure hat dieselbe Halbstrukturformel, HOOC–CH=CH–COOH, reizt aber Haut und Augen und ist in Lebensmitteln nicht zugelassen. Wie können das zwei verschiedene Stoffe sein?\n\nBeide haben dieselbe **Konstitution**: Die Atome sind in derselben Reihenfolge verbunden. Unterscheiden können sie sich nur in der räumlichen Anordnung. Bei so einem Paar stellst du zwei Fragen:\n\n1. **Lässt sich das eine Molekül durch Drehen in das andere überführen?** Gemeint ist das Drehen als Ganzes oder um Einfachbindungen. Wenn ja, ist es derselbe Stoff. Eine Butankette ist mal gestreckt, mal geknickt. Solche Momentaufnahmen heißen Konformere, und du kannst sie nicht getrennt in Flaschen füllen.\n2. **Wenn nicht, sind es Stereoisomere. Sind sie dann Bild und Spiegelbild?** Dann sind es **Enantiomere**, sonst **Diastereomere**.\n\n**Fumarsäure und Maleinsäure:** Um eine Doppelbindung dreht sich bei Raumtemperatur nichts. Bei Maleinsäure liegen beide COOH-Gruppen auf derselben Seite der Doppelbindung, bei Fumarsäure auf verschiedenen. Das Spiegelbild der Maleinsäure ist wieder Maleinsäure, nicht Fumarsäure. Die beiden sind also Diastereomere. Weil die Abstände der Gruppen verschieden sind, unterscheiden sich auch die Eigenschaften, zum Beispiel der Schmelzpunkt: etwa 135 °C bei Maleinsäure und 287 °C bei Fumarsäure.\n\n**Faustregel:** Jedes Stereozentrum und jede solche Doppelbindung verdoppelt die Zahl der Stereoisomere höchstens, denn manchmal sind zwei Formen gleich.\n\n**Milchsäure als Beispiel für Enantiomere:** CH₃–CH(OH)–COOH hat ein Stereozentrum. Halte das Modell so, dass H von dir weg zeigt. Die drei anderen Reste stehen dann wie auf einem Zifferblatt:\n\n| Modell | 12 Uhr | 4 Uhr | 8 Uhr |\n| --- | --- | --- | --- |\n| A | OH | COOH | CH₃ |\n| B | OH | CH₃ | COOH |\n| C | CH₃ | OH | COOH |\n\nWer nur die Uhrzeiten vergleicht, hält alle drei für verschieden. Lies stattdessen im Uhrzeigersinn: In A folgen OH, COOH, CH₃ aufeinander, in C auch. C ist also A, nur weitergedreht. In B läuft die Reihenfolge andersherum, B ist das Spiegelbild. A und B sind Enantiomere. Weil alle Abstände gleich sind, schmelzen beide bei 53 °C.\n\n**Deine Aufgabe: Menthol auf der Pappscheibe.**\nMenthol kühlt in Hustenbonbons. Sechs C-Atome bilden einen Ring ohne Doppelbindungen. An Platz 1 hängt OH, an Platz 2 CH(CH₃)₂, an Platz 5 CH₃. Alles andere am Ring sind H-Atome. Stell dir eine Pappscheibe als Ring vor. Die Plätze 1 bis 6 stehen am Rand, und an den Plätzen 1, 2 und 5 steckt je ein Zahnstocher nach oben oder unten. Die Modelle sind von oben gesehen:\n\n| Modell | Plätze 1 bis 6 laufen | OH | CH(CH₃)₂ | CH₃ |\n| --- | --- | --- | --- | --- |\n| A (Menthol) | im Uhrzeigersinn | oben | unten | oben |\n| B | im Uhrzeigersinn | unten | oben | unten |\n| C | im Uhrzeigersinn | unten | unten | oben |\n| D | gegen den Uhrzeigersinn | unten | oben | unten |\n\n**a)** Zeige, dass Platz 5 ein Stereozentrum ist.\n\n**b)** Vergleiche B, C und D jeweils mit A. Welche Modelle zeigen einen anderen Stoff? Welcher Typ von Stereoisomeren liegt dann vor? Begründe mit der räumlichen Anordnung.\n\n**c)** Wie viele Stereoisomere mit dieser Konstitution gibt es höchstens? Menthol schmilzt erst bei 43 °C. Eines der Modelle zeigt einen Stoff, der bei Raumtemperatur flüssig ist. Kann es B sein?\n\nSchreib gern in eigenen Worten."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "9decc36b-a69a-5599-a9f0-fcebdf0203d8",
+      "expectedStateVersion": 15
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 16
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9decc36b-a69a-5599-a9f0-fcebdf0203d8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "9e73a6e2-f71d-5a4f-b03f-120fe66ef7ad"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "9decc36b-a69a-5599-a9f0-fcebdf0203d8",
+      "expectedStateVersion": 16
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9decc36b-a69a-5599-a9f0-fcebdf0203d8",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 21.6,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 14,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Platz 5 als Stereozentrum**\n\nPlatz 5 hat vier Bindungspartner: H, CH₃ und zwei Wege in den Ring. Beide Ringwege beginnen mit CH₂ (Platz 4 und Platz 6), also muss ich ein Atom weitergehen:\n- Über Platz 4 komme ich zu Platz 3, einem CH₂, und danach zu Platz 2 mit dem CH(CH₃)₂.\n- Über Platz 6 komme ich zu Platz 1, einem CH mit OH.\n\nSchon am zweiten Atom sind die Wege verschieden (CH₂ gegenüber CH–OH). Damit sind die vier Reste H, CH₃, der Weg über 4 und der Weg über 6 alle verschieden. Platz 5 ist ein Stereozentrum. Mit derselben Überlegung sind auch Platz 1 und Platz 2 Stereozentren, also gibt es insgesamt drei.\n\n**b) Vergleich mit A**\n\n- **B:** Gleiche Zählrichtung, aber alle drei Zahnstocher sind umgekehrt (OH unten, iPr oben, CH₃ unten). Das ist die Spiegelung an der Scheibenebene, also das Spiegelbild von A. Es gibt keine Drehung, die B in A überführt. B ist ein anderer Stoff, und zwar ein **Enantiomer** von A.\n- **C:** Gleiche Zählrichtung, aber nur OH ist umgekehrt, iPr und CH₃ stehen wie in A. Das ist nicht das Spiegelbild, denn dafür müssten alle drei umgekehrt sein. C ist ein anderer Stoff, und zwar ein **Diastereomer** von A.\n- **D:** Die Zählrichtung ist entgegengesetzt, und alle drei Zahnstocher sind umgekehrt. Ich drehe die Scheibe um. Dann laufen die Plätze im Uhrzeigersinn, und oben und unten tauschen. Damit steht OH oben, iPr unten und CH₃ oben, das ist genau A. D ist **derselbe Stoff** wie A. Es ist nur umgedreht, also kein Stereoisomer.\n\n**c) Anzahl und Schmelzpunkt**\n\nEs gibt drei Stereozentren und keine Symmetrie, die zwei Formen gleich macht. Also gibt es höchstens 2³ = **8 Stereoisomere**.\n\nB kann nicht der flüssige Stoff sein. Enantiomere haben gleiche physikalische Eigenschaften, also schmilzt B wie A bei 43 °C und ist bei Raumtemperatur fest. D ist derselbe Stoff wie A und damit ebenfalls fest. Der flüssige Stoff ist **C**, weil Diastereomere verschiedene Abstände und Wechselwirkungen haben und sich deshalb im Schmelzpunkt unterscheiden dürfen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Das Lernziel „Stereoisomerietypen zuordnen“ ist in meiner Einschätzung gemeistert und gespeichert. Das war eine starke Abgabe.\n\n- **a)** Du hast beide Ringwege von Platz 5 bis zum ersten Unterschied verfolgt, nämlich CH₂ gegenüber CH–OH. Damit hast du das Stereozentrum begründet. Dass Platz 1 und Platz 2 ebenfalls Stereozentren sind, hast du von dir aus ergänzt.\n- **b)** Die Zuordnung stimmt. B ist ein Enantiomer, weil alle drei Zahnstocher umgekehrt sind. C ist ein Diastereomer, weil nur OH umgekehrt ist. D ist derselbe Stoff wie A, weil die umgedrehte Scheibe genau A ergibt.\n- **c)** Mit 2³ = 8 Stereoisomeren liegst du richtig. Du hast B ausgeschlossen, weil Enantiomere den gleichen Schmelzpunkt haben. Für den flüssigen Stoff bleibt dann C.\n\nIn dieser Einheit ist 1 Lernkarte fällig. Danach stehen zum Beispiel „Konfiguration und Konformation unterscheiden“ und „Aminosäuren stereochemisch darstellen“ zur Auswahl.\n\nMöchtest du zuerst die Karte machen und dann weitermachen, oder noch etwas zu diesem Thema fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "9decc36b-a69a-5599-a9f0-fcebdf0203d8",
+      "expectedStateVersion": 16
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "9decc36b-a69a-5599-a9f0-fcebdf0203d8",
+      "savedMastery": 1,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "9e73a6e2-f71d-5a4f-b03f-120fe66ef7ad"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.9,
+    "learner": 15.5
+   }
+  },
+  {
+   "index": 15,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die fällige Lernkarte ist bereit. Sie läuft im Kartenfenster, nicht hier im Chat.\n\nSchreib mir danach „weiter“. Dann wählen wir das nächste Lernziel aus. Zur Auswahl stehen „Konfiguration und Konformation unterscheiden“, „Aminosäuren stereochemisch darstellen“ und „Kohlenhydratklassen strukturbezogen unterscheiden“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "e3e8582a-976b-5f0f-b31b-3cf59a4fff24",
+      "practiceScopeId": "150a03ca-a607-5b75-964f-3965d6d790a9",
+      "expectedStateVersion": 17
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 17,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.7,
+    "learner": 2
+   }
+  },
+  {
+   "index": 16,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Lernkarten sind erledigt, und es ist nichts mehr fällig. Jetzt kannst du das nächste Lernziel wählen:\n\n1. **Konfiguration und Konformation unterscheiden**: Du unterscheidest Konstitution, Konfiguration (R/S, E/Z) und Konformation und stellst sie dar. Das vertieft direkt, was du gerade bei den Stereoisomeren gemacht hast.\n2. **Aminosäuren stereochemisch darstellen**: Du erklärst Chiralität und Enantiomerie an Aminosäuren, zeichnest Fischer-Projektionen und unterscheidest D- und L-Konfiguration.\n3. **Kohlenhydratklassen strukturbezogen unterscheiden**: Du unterscheidest Mono-, Di- und Polysaccharide anhand ihrer Bausteine und Verknüpfungen.\n4. **Pfirsichduft aus einer Kette**: Das ist eine Prüfung zum Ringschluss von Estern und zum Verhalten einer Aminosäure.\n\nIch würde Nummer 1 empfehlen. Welches möchtest du angehen? Wenn du wieder nur „weiter“ schreibst, starte ich mit Nummer 1."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 18,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "9e73a6e2-f71d-5a4f-b03f-120fe66ef7ad"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 17,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Konfiguration und Konformation unterscheiden\n\n**Einstieg:** In einem Duftlabor stehen zwei Fläschchen. (R)-Carvon riecht nach Krauseminze, (S)-Carvon nach Kümmel. Was sagt dir der Buchstabe?\n\nSchau dazu auf deine Hand:\n- **Konstitution:** Welcher Finger wo angewachsen ist, also welche Atome miteinander verbunden sind.\n- **Konfiguration:** Ob es die linke oder die rechte Hand ist. Sie ändert sich nur, wenn Bindungen brechen.\n- **Konformation:** Ob du die Finger streckst oder eine Faust machst. Sie wechselt ständig durch Drehen um Einfachbindungen.\n\nR und S beschreiben die Konfiguration an einem Stereozentrum.\n\n**So bestimmst du R oder S:**\n1. Ordne die vier Reste nach der Ordnungszahl des Atoms, das direkt am Stereozentrum sitzt.\n2. Bei Gleichstand vergleichst du die Atome, die an diesem Atom hängen, das höchste zuerst. Ein doppelt gebundenes Atom zählt zweimal. Der erste Unterschied entscheidet, nicht die Summe. So steht CH₂–OH (O, H, H) vor CH(CH₃)₂ (C, C, H), weil O vor C kommt.\n3. Halte das Modell so, dass der Rest mit Rang 4 von dir weg zeigt. Geh von Rang 1 über 2 zu 3. Im Uhrzeigersinn heißt das R, gegen den Uhrzeigersinn S.\n\n**Beispiel Milchsäure,** CH₃–CH(OH)–COOH: Die Ordnungszahlen sind 8 für O, 6 für C und 1 für H. OH hat also Rang 1 und H Rang 4. COOH (O, O, O) bekommt Rang 2 und CH₃ (H, H, H) Rang 3. Zeigt H von dir weg, steht OH bei 12 Uhr, COOH bei 4 Uhr und CH₃ bei 8 Uhr. Du läufst im Uhrzeigersinn, das ist (R)-Milchsäure.\n\n**Doppelbindungen** haben auch eine Konfiguration. Bestimme an jedem der beiden C-Atome den Rest mit dem höheren Rang. Liegen beide auf derselben Seite, ist es Z (zusammen), sonst E (entgegen). Maleinsäure ist Z, Fumarsäure ist E. Trägt eines der beiden C-Atome zwei gleiche Reste, gibt es weder E noch Z.\n\nHeißt R also „riecht nach Minze“? Nein. Der Buchstabe sagt nur, wie die vier Reste im Raum stehen. Wie ein Stoff riecht, muss man ausprobieren. Dreht sich das Molekül um Einfachbindungen, bleibt der Buchstabe gleich, denn das ändert nur die Konformation.\n\n**Deine Aufgabe: Pilz und Gras.**\nFrische Champignons riechen nach Oct-1-en-3-ol, CH₂=CH–CH(OH)–(CH₂)₄–CH₃. Frisch gemähtes Gras riecht nach Hex-3-en-1-ol, HO–CH₂–CH₂–CH=CH–CH₂–CH₃. Im Grasduft liegen die beiden Kettenstücke auf derselben Seite der Doppelbindung.\n\nDas Modell des Pilzdufts sieht so aus: H am Stereozentrum zeigt von dir weg, OH steht bei 12 Uhr, (CH₂)₄–CH₃ bei 4 Uhr und CH=CH₂ bei 8 Uhr.\n\n**a)** Stelle die Rangfolge der vier Reste auf und bestimme R oder S. Stärker nach Pilz riecht die andere Form. Beschreibe ein Modell von ihr.\n\n**b)** Ist der Grasduft E oder Z? Warum gibt es das Molekül des Pilzdufts nicht als E und Z?\n\n**c)** Was ändert sich hier jeweils: Konstitution, Konfiguration oder Konformation? Und bei welcher Änderung entsteht kein neuer Stoff?\n- (i) Im Pilzduft tauschen OH und das H-Atom am Stereozentrum die Plätze.\n- (ii) Im Pilzduft knickt die lange Kette ab.\n- (iii) Im Grasduft liegen die Kettenstücke nun auf verschiedenen Seiten der Doppelbindung.\n- (iv) Im Grasduft liegt die Doppelbindung nun am Ende der Kette.\n\nSchreib gern in eigenen Worten."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "85342c52-9722-54b0-8fbb-513d9d648363",
+      "expectedStateVersion": 18
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 19
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "85342c52-9722-54b0-8fbb-513d9d648363",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "9e73a6e2-f71d-5a4f-b03f-120fe66ef7ad"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "85342c52-9722-54b0-8fbb-513d9d648363",
+      "expectedStateVersion": 19
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "85342c52-9722-54b0-8fbb-513d9d648363",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 21.4,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 18,
+   "conversation": 2,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, kein Problem. Bis zum nächsten Mal!\n\nHeute hast du drei Lernziele gemeistert: die Ester- und Amidbildung, die Stereozentren und die Stereoisomerietypen. Die Aufgabe „Pilz und Gras“ zu Konfiguration und Konformation ist noch offen. Wenn du wiederkommst, steht sie bereit.\n\nFrohe Weihnachten und bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "85342c52-9722-54b0-8fbb-513d9d648363",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.8
+   }
+  },
+  {
+   "index": 19,
+   "conversation": 3,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Konfiguration und Konformation unterscheiden\n\nStell dir zwei Fläschchen im Duftlabor vor. (R)-Carvon riecht nach Krauseminze, (S)-Carvon nach Kümmel. Was sagt dir dieser Buchstabe?\n\n**Die Grundidee: deine Hand**\n- **Konstitution** ist, welche Atome miteinander verbunden sind. Das entspricht der Frage, welcher Finger wo angewachsen ist.\n- **Konfiguration** ist, ob es die linke oder die rechte Hand ist. Sie ändert sich nur, wenn Bindungen brechen. R/S und E/Z gehören hierher.\n- **Konformation** ist, ob du die Finger streckst oder eine Faust machst. Sie wechselt ständig durch Drehen um Einfachbindungen.\n\n**R/S bestimmen**\n1. Ordne die vier Reste nach der Ordnungszahl des Atoms, das direkt am Stereozentrum sitzt. Bei Gleichstand vergleichst du die Atome, die daran hängen, das höchste zuerst. Ein doppelt gebundenes Atom zählt zweimal. Der erste Unterschied entscheidet, nicht die Summe.\n2. Halte das Modell so, dass der Rest mit Rang 4 von dir weg zeigt.\n3. Geh von Rang 1 über 2 zu 3. Im Uhrzeigersinn heißt R, gegen den Uhrzeigersinn S.\n\n*Beispiel Milchsäure:* OH hat Rang 1 und H Rang 4. COOH (O, O, O) bekommt Rang 2 und CH₃ (H, H, H) Rang 3. Steht OH bei 12 Uhr, COOH bei 4 Uhr und CH₃ bei 8 Uhr, läufst du im Uhrzeigersinn. Das ist (R)-Milchsäure.\n\n**E/Z bei Doppelbindungen**\nBestimme an jedem der beiden C-Atome den Rest mit dem höheren Rang. Liegen beide auf derselben Seite, ist es Z, sonst E. Maleinsäure ist Z, Fumarsäure ist E. Trägt ein C-Atom zwei gleiche Reste, gibt es weder E noch Z.\n\nDer Buchstabe sagt nur, wie die Reste im Raum stehen. Er sagt nichts über den Geruch. Und wenn sich das Molekül um Einfachbindungen dreht, bleibt der Buchstabe gleich.\n\n**Deine Aufgabe: „Pilz und Gras“**\nFrische Champignons riechen nach Oct-1-en-3-ol, CH₂=CH–CH(OH)–(CH₂)₄–CH₃. Frisch gemähtes Gras riecht nach Hex-3-en-1-ol, HO–CH₂–CH₂–CH=CH–CH₂–CH₃. Im Grasduft liegen die beiden Kettenstücke auf derselben Seite der Doppelbindung.\n\nBeim Modell des Pilzdufts zeigt das H-Atom am Stereozentrum von dir weg. OH steht bei 12 Uhr, (CH₂)₄–CH₃ bei 4 Uhr und CH=CH₂ bei 8 Uhr.\n\n1. Stell die Rangfolge der vier Reste auf und bestimme R oder S. Stärker nach Pilz riecht die andere Form. Beschreibe ein Modell von ihr.\n2. Ist der Grasduft E oder Z? Warum gibt es das Molekül des Pilzdufts nicht als E und Z?\n3. Was ändert sich jeweils: Konstitution, Konfiguration oder Konformation? Bei welcher Änderung entsteht kein neuer Stoff?\n   - a) Im Pilzduft tauschen OH und das H-Atom am Stereozentrum die Plätze.\n   - b) Im Pilzduft knickt die lange Kette ab.\n   - c) Im Grasduft liegen die Kettenstücke nun auf verschiedenen Seiten der Doppelbindung.\n   - d) Im Grasduft liegt die Doppelbindung nun am Ende der Kette.\n\nProbier es gern zuerst allein. Wenn du irgendwo hängst, sag Bescheid, dann erkläre ich dir den Schritt."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "85342c52-9722-54b0-8fbb-513d9d648363",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "9e73a6e2-f71d-5a4f-b03f-120fe66ef7ad"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "85342c52-9722-54b0-8fbb-513d9d648363",
+      "expectedStateVersion": 19,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "85342c52-9722-54b0-8fbb-513d9d648363",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.8
+   }
+  },
+  {
+   "index": 20,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Zu 1: Rangfolge und R/S**\nAm Stereozentrum hängen OH, CH=CH₂, (CH₂)₄–CH₃ und H.\n- OH hat Rang 1, weil O die höchste Ordnungszahl hat.\n- H hat Rang 4.\n- Bei den beiden C-Resten vergleiche ich die Atome, die daran hängen. CH=CH₂ hat (C, C, H), weil die Doppelbindung das C doppelt zählt. (CH₂)₄CH₃ hat (C, H, H). Also hat Vinyl Rang 2 und Pentyl Rang 3.\n\nIm gegebenen Modell zeigt H von mir weg. OH (1) steht bei 12 Uhr, Vinyl (2) bei 8 Uhr und Pentyl (3) bei 4 Uhr. Der Weg 12 → 8 → 4 läuft gegen den Uhrzeigersinn, das ist **(S)-Oct-1-en-3-ol**.\n\nDie stärker nach Pilz riechende Form ist die andere, also (R). Modell: H zeigt von mir weg, OH bei 12 Uhr, Vinyl (Rang 2) bei 4 Uhr und Pentyl (Rang 3) bei 8 Uhr. Dann läuft 1 → 2 → 3 im Uhrzeigersinn.\n\n**Zu 2: E/Z**\nIm Grasduft liegen die beiden Kettenstücke auf derselben Seite. An C3 ist der Rest mit höherem Rang die CH₂-Kette, an C4 ebenfalls, denn der Rest dort ist CH₂CH₃ gegenüber H. Beide liegen auf derselben Seite, also **Z**: (Z)-Hex-3-en-1-ol.\n\nDen Pilzduft gibt es nicht als E und Z, weil das eine C-Atom der Doppelbindung (CH₂=) zwei gleiche Reste trägt, nämlich zwei H. Dann gibt es keine zwei unterscheidbaren Anordnungen.\n\n**Zu 3: Was ändert sich?**\n- a) OH und H tauschen die Plätze: **Konfiguration**. Dafür müssen Bindungen brechen. Aus (R) wird (S), das ist ein anderer Stoff, nämlich das Spiegelbild.\n- b) Die Kette knickt ab: **Konformation**. Das ist nur Drehen um Einfachbindungen, und der Stoff bleibt derselbe.\n- c) Z wird zu E: **Konfiguration**, also ein anderer Stoff.\n- d) Die Doppelbindung wandert ans Kettenende: **Konstitution**, weil sich die Verknüpfung der Atome ändert. Das ist ein anderer Stoff, ein Konstitutionsisomer.\n\nNur bei b) entsteht kein neuer Stoff.\n\nHabe ich die Rangfolge bei Vinyl gegen Pentyl richtig begründet?",
+   "coach": [
+    "Ja, deine Begründung stimmt. Bei Vinyl gegen Pentyl entscheidet der erste Unterschied an den Atomen, die direkt am C-Atom hängen. Vinyl hat (C, C, H), weil die Doppelbindung das C doppelt zählt. Pentyl hat nur (C, H, H). Damit hat Vinyl Rang 2 und Pentyl Rang 3.\n\nDas Ergebnis im Überblick:\n- **R/S:** Das gegebene Modell ist (S), und dein Modell der R-Form stimmt.\n- **E/Z:** Der Grasduft ist Z. Beim Pilzduft trägt das CH₂= zwei H-Atome, also gibt es dort weder E noch Z.\n- **Zuordnung:** a) und c) sind Konfiguration, b) ist Konformation und d) ist Konstitution. Nur beim Abknicken der Kette (b) bleibt es derselbe Stoff.\n\nDu hast alle Teile selbstständig und sauber gelöst. Das Lernziel „Konfiguration und Konformation unterscheiden“ ist damit gemeistert und gespeichert.\n\nZu den Lernkarten dieser Einheit: Es sind 2 Karten fällig. Möchtest du sie als Nächstes durchgehen? Danach kann es mit dem nächsten Thema weitergehen. Oder hast du noch Fragen zu diesem Ziel?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "85342c52-9722-54b0-8fbb-513d9d648363",
+      "expectedStateVersion": 19,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "85342c52-9722-54b0-8fbb-513d9d648363",
+      "savedMastery": 1,
+      "stateVersion": 20,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "9e73a6e2-f71d-5a4f-b03f-120fe66ef7ad"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.9,
+    "learner": 11.5
+   }
+  },
+  {
+   "index": 21,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dann geht es mit einem neuen Thema weiter. Die Lernkarten bleiben für später. Diese Ziele stehen zur Wahl:\n\n1. **Aminosäuren stereochemisch darstellen:** Du erklärst Chiralität und Enantiomerie an Aminosäuren, überführst räumliche Strukturmodelle in Fischer-Projektionen und unterscheidest D- und L-Konfiguration. Das schließt direkt an R/S und Konfiguration an.\n2. **Kohlenhydratklassen strukturbezogen unterscheiden:** Du ordnest Mono-, Di- und Polysaccharide nach Bausteinen und Verknüpfungen und begründest ihre Eigenschaften mit der Struktur.\n3. **Pfirsichduft aus einer Kette:** Das ist eine Prüfung. Du erklärst Schritt für Schritt, wie aus einer Kette ein ringförmiger Ester wird, und prüfst einen Syntheseplan.\n\nWelches möchtest du angehen? Ich würde mit der Nummer 1 starten, weil sie am besten auf das aufbaut, was du gerade gezeigt hast."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5,
+    "learner": 2
+   }
+  },
+  {
+   "index": 22,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Aminosäuren stereochemisch darstellen\n\nAuf einer Dose mit Aminosäurepulver steht L-Valin. Das L ist wichtig, denn D-Valin kann dein Körper nicht in seine Eiweiße einbauen. Was unterscheidet die beiden?\n\n**Chiralität und Enantiomere**\nValin ist (CH₃)₂CH–CH(NH₂)–COOH. Ladungen lassen wir weg. Am C-Atom mit der Aminogruppe hängen vier verschiedene Reste: COOH, NH₂, H und die Seitenkette CH(CH₃)₂. Molekül und Spiegelbild kommen nicht zur Deckung. Solche Moleküle heißen **chiral**, und die beiden Formen sind **Enantiomere**. Unter den Eiweiß-Aminosäuren ist nur Glycin nicht chiral, weil sein C-Atom zwei H trägt.\n\n**Fischer-Projektion**\n- Die Kohlenstoffkette steht senkrecht. Oben steht das am stärksten oxidierte Ende, hier COOH.\n- Waagrechte Bindungen zeigen nach vorn zu dir, senkrechte nach hinten.\n- Steht NH₂ links, ist es die L-Form. Steht es rechts, ist es die D-Form.\n\n**Ein Modell überführen**\nHalte COOH nach oben. Die drei anderen Reste stehen ab wie die Beine eines Hockers. Im Beispielmodell folgen von oben gesehen im Uhrzeigersinn Seitenkette, H und NH₂. Dreh den Hocker, bis die Seitenkette nach hinten zeigt. Dann stehen vorn H rechts und NH₂ links. Beim Flachdrücken rutscht die Seitenkette nach unten. Das ergibt L-Valin.\n\n**L ist nicht dasselbe wie S**\nD/L fragt nur, auf welcher Seite NH₂ steht. R/S fragt nach den Rängen aller vier Reste. L-Valin ist auch S, und so ist es bei fast allen L-Aminosäuren. Kommt eine Seitenkette im Rang vor COOH, wechselt der Buchstabe, obwohl NH₂ weiter links steht. L heißt auch nicht „linksdrehend“. Die Drehrichtung des Lichts zeigt nur eine Messung.\n\n**Deine Aufgabe: „Bitter oder süß“**\nL-Leucin, (CH₃)₂CH–CH₂–CH(NH₂)–COOH, schmeckt bitter, D-Leucin süß. Auf zwei Zetteln steht je ein Modell für das C-Atom mit der Aminogruppe:\n- **Zettel 1:** H zeigt von dir weg. COOH steht bei 12 Uhr, die Seitenkette bei 4 Uhr, NH₂ bei 8 Uhr.\n- **Zettel 2:** COOH zeigt nach oben. Von oben gesehen folgen im Uhrzeigersinn H, NH₂ und die Seitenkette.\n\n1. Überführe beide Modelle in Fischer-Projektionen. Welcher Zettel gehört zum süßen Leucin? Du kannst zeichnen oder in Worten sagen, was oben, unten, links und rechts steht.\n2. Erkläre mit den Begriffen *chiral* und *Enantiomere*, warum es zwei Formen gibt.\n3. Jana dreht das Blatt mit der Projektion des bitteren Leucins auf dem Tisch um eine halbe Umdrehung. Nun steht NH₂ rechts. Sieht sie jetzt D-Leucin?\n\nWenn du bei einem Schritt nicht weiterkommst, sag Bescheid. Dann gehen wir ihn gemeinsam durch."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "d8eeed29-d1b7-5a48-94b5-343629f8e867",
+      "expectedStateVersion": 20,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 21
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 21,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d8eeed29-d1b7-5a48-94b5-343629f8e867",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "9e73a6e2-f71d-5a4f-b03f-120fe66ef7ad"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d8eeed29-d1b7-5a48-94b5-343629f8e867",
+      "expectedStateVersion": 21,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d8eeed29-d1b7-5a48-94b5-343629f8e867",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 20.2,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 23,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Zu 1: Fischer-Projektionen**\n\nRangfolge am C-Atom: NH₂ (N) hat Rang 1. COOH (O, O, O) hat Rang 2, die Seitenkette CH₂–CH(CH₃)₂ (C, H, H) Rang 3, H Rang 4.\n\n**Zettel 1:** H zeigt von mir weg. NH₂ (1) steht bei 8 Uhr, COOH (2) bei 12 Uhr und die Seitenkette (3) bei 4 Uhr. Der Weg 8 → 12 → 4 läuft im Uhrzeigersinn, also ist es (R).\nZur Fischer-Projektion: COOH steht oben und die Seitenkette unten. Ich prüfe, wo NH₂ stehen muss. Bei L steht NH₂ links und H rechts. Dann geht 1 → 2 → 3 von links über oben nach unten, also im Uhrzeigersinn. H liegt aber auf der waagrechten Bindung und zeigt zu mir, deshalb kehrt sich das Ergebnis um und L ist (S). Zettel 1 ist (R) und damit D. In der Projektion steht COOH oben, die Seitenkette unten, **NH₂ rechts und H links**.\n\n**Zettel 2:** COOH zeigt nach oben. Von oben gesehen folgen im Uhrzeigersinn H, NH₂ und die Seitenkette. Das ist dieselbe Reihenfolge wie im Valin-Beispiel (Seitenkette, H, NH₂), nur anders gestartet. Ich drehe den Hocker, bis die Seitenkette nach hinten zeigt. Dann steht vorn NH₂ links und H rechts, und beim Flachdrücken rutscht die Seitenkette nach unten. In der Projektion steht COOH oben, die Seitenkette unten, **NH₂ links und H rechts**. Das ist L-Leucin.\n\nDas süße D-Leucin gehört also zu **Zettel 1**. Zettel 2 ist das bittere L-Leucin.\n\n**Zu 2: Warum es zwei Formen gibt**\nAm C-Atom mit der Aminogruppe hängen vier verschiedene Reste: NH₂, COOH, H und die Seitenkette. Das Molekül ist deshalb **chiral**, denn es lässt sich mit seinem Spiegelbild nicht zur Deckung bringen. Die beiden Spiegelbildformen sind **Enantiomere**. Sie haben dieselbe Konstitution und unterscheiden sich nur in der Konfiguration. Der Geschmack ist verschieden, weil die Geschmacksrezeptoren selbst chiral sind und die beiden Formen unterschiedlich binden.\n\n**Zu 3: Jana**\nNein, Jana sieht kein D-Leucin. Eine halbe Drehung des Blattes in der Ebene ändert in der Fischer-Projektion nichts an der Konfiguration. Nach der Drehung steht COOH aber unten, und die Regel „NH₂ links oder rechts“ gilt nur, wenn COOH oben steht. Dreht Jana das Blatt zurück, steht NH₂ wieder links. Es bleibt L-Leucin und schmeckt bitter. Ein Enantiomer würde erst entstehen, wenn man zwei Reste an einem Stereozentrum vertauscht oder die Projektion aus dem Blatt herausklappt.",
+   "coach": [
+    "Das hast du gut gelöst. Das Lernziel „Aminosäuren stereochemisch darstellen“ ist damit gemeistert und gespeichert.\n\n- **Zu 1:** Zettel 1 ist (R) und damit D-Leucin, also das süße. Dort steht NH₂ rechts. Zettel 2 ist L-Leucin mit NH₂ links. Auch deine Überlegung, dass die waagrechte Bindung nach vorn zeigt und sich dadurch der Drehsinn umkehrt, war richtig.\n- **Zu 2:** Du hast chiral und Enantiomere sauber erklärt. Vier verschiedene Reste am C-Atom ergeben ein Molekül, das sich nicht mit seinem Spiegelbild deckt.\n- **Zu 3:** Jana sieht weiter L-Leucin. D und L liest man nur ab, wenn COOH oben steht.\n\nEine Kleinigkeit zu deinem letzten Satz: Eine Projektion aus der Blattebene herauszuklappen ist kein erlaubter Schritt, weil dabei die Vorn-hinten-Zuordnung verloren geht. Ein Enantiomer entsteht nur, wenn man zwei Reste am Stereozentrum tatsächlich vertauscht.\n\nZwei Karten dieser Einheit sind noch fällig. Möchtest du sie als Nächstes durchgehen? Danach stehen „Zwiebel und Knoblauch“ (Prüfung), „Pfirsichduft aus einer Kette“ (Prüfung) und „Kohlenhydratklassen strukturbezogen unterscheiden“ zur Wahl. Passt das, oder hast du noch Fragen zu diesem Ziel?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d8eeed29-d1b7-5a48-94b5-343629f8e867",
+      "expectedStateVersion": 21,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d8eeed29-d1b7-5a48-94b5-343629f8e867",
+      "savedMastery": 1,
+      "stateVersion": 22,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "9e73a6e2-f71d-5a4f-b03f-120fe66ef7ad"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.8,
+    "learner": 19.1
+   }
+  },
+  {
+   "index": 24,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Kohlenhydratklassen strukturbezogen unterscheiden\n\nDu hast mit „weiter“ geantwortet. Deshalb habe ich das einzige Lernziel gewählt, das keine Prüfung ist. Wenn du lieber eine der beiden Prüfungen angehen willst, sag es einfach.\n\nEin Teller Nudeln macht satt, ein T-Shirt aus Baumwolle nicht, so lange du auch kaust. Stärke und Cellulose bestehen aber beide aus Glucose. Woran liegt das?\n\n**Bausteine und Verknüpfung**\n- **Glucose**, C₆H₁₂O₆, ist ein Einfachzucker (Monosaccharid). Ihr Molekül bildet meist einen Ring aus fünf C-Atomen und einem O-Atom. Stell ihn dir liegend vor, die Plätze von oben gesehen im Uhrzeigersinn. An Platz 1 zeigt die OH-Gruppe nach unten (**α**) oder nach oben (**β**).\n- Zwei Einfachzucker verbinden sich, indem aus zwei OH-Gruppen ein Wassermolekül austritt. Ein O-Atom bleibt als Brücke zwischen den Ringen, die **glycosidische Bindung**. So entsteht ein Disaccharid: 2 C₆H₁₂O₆ → C₁₂H₂₂O₁₁ + H₂O.\n- Viele Bausteine ergeben ein **Polysaccharid**. Fructose und Galactose sind Isomere der Glucose.\n\n| Zucker | Bausteine | Verknüpfung |\n| --- | --- | --- |\n| Maltose (Malz) | Glucose, Glucose | α-1,4 |\n| Saccharose (Haushaltszucker) | Glucose, Fructose | α-1,β-2 |\n| Lactose (Milch) | Galactose, Glucose | β-1,4 |\n| Stärke | viele Glucose | α-1,4, teils verzweigt |\n| Cellulose | viele Glucose | β-1,4 |\n\nLies α-1,4 so: Das O-Atom sitzt an Platz 1 unten und führt zu Platz 4 des nächsten Rings.\n\n**Stärke gegen Cellulose**\n- Mit α windet sich die Kette zu einer Schraube. Mit β liegt jeder zweite Ring umgedreht, und die Kette ist gestreckt.\n- Gestreckte Ketten legen sich eng aneinander. Zwischen ihnen wirken viele Wasserstoffbrücken, und das ergibt feste Fasern. Wasser trennt diese Ketten nicht. In die gewundene Stärke dringt es leichter ein, darum quellen Nudeln beim Kochen.\n- Beim Verdauen spalten Enzyme die Brücken mit Wasser. Sie passen nur zu einer bestimmten räumlichen Form. Für die Brücken der Stärke hat dein Körper Enzyme, für die der Cellulose nicht. Gleicher Baustein heißt also nicht gleicher Stoff, denn auch die Verknüpfung zählt.\n\n**Deine Aufgabe: „Der Vorrat im Muskel“**\nBeim Sprint greift dein Muskel auf Glykogen zurück. Es besteht nur aus Glucose. In den Ketten sind die Einheiten α-1,4 verknüpft. An vielen Einheiten beginnt zusätzlich ein Zweig. Er ist α-1,6 verknüpft und hängt an Platz 6. Das ist das C-Atom, das an Platz 5 außerhalb des Rings sitzt.\n\n1. Ist Glykogen ein Mono-, Di- oder Polysaccharid? Was hat es mit einer unverzweigten Stärkekette gemeinsam, was ist anders?\n2. Enzyme lösen Glucose nur von Kettenenden ab, an denen Platz 4 frei ist. Eine unverzweigte Kette hat genau ein solches Ende, und jeder Zweig bringt eines dazu. Vergleiche ein Stück Glykogen aus 1000 Einheiten mit 90 Zweigen und eine unverzweigte Stärkekette aus 1000 Einheiten: An wie vielen Enden können Enzyme gleichzeitig arbeiten? Warum passt der Bau von Glykogen zum Sprint?\n3. Viele Erwachsene bilden kaum noch Lactase, das Enzym, das Lactose spaltet. Milch bekommt ihnen nicht, Maltose vertragen sie. Erkläre das mit den Verknüpfungen. Könnte ihnen ein Enzym helfen, das Stärke spaltet?\n\nProbier es gern zuerst allein. Wenn du irgendwo hängst, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "684ffe86-3a9f-5514-866a-47d16372f2d4",
+      "expectedStateVersion": 22,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 23
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 23,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "684ffe86-3a9f-5514-866a-47d16372f2d4",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "9e73a6e2-f71d-5a4f-b03f-120fe66ef7ad"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "684ffe86-3a9f-5514-866a-47d16372f2d4",
+      "expectedStateVersion": 23,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "684ffe86-3a9f-5514-866a-47d16372f2d4",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 22.3,
+    "learner": 2
+   }
+  },
+  {
+   "index": 60,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Zwiebel und Knoblauch\n\nIch habe das erste der drei Themen für dich gestartet, weil es direkt an das Spiegelbild-Thema aus der letzten Prüfung anknüpft. Auch das ist eine Prüfung. Du bearbeitest alles allein und gibst es einmal komplett ab. Vorher kann ich nichts prüfen, bestätigen oder kommentieren und auch keine Hinweise geben. Du kannst maximal **20 Punkte** erreichen.\n\n---\n\n**Aufgabe**\n\nZwiebel und Knoblauch verdanken ihren Geschmack Stoffen mit Schwefelatomen. Um ihre Moleküle geht es hier. Du darfst bei allen Teilen Modelle aus Zahnstochern und Knete bauen. Ladungen lässt du weg. Die Ordnungszahlen sind 1 für H, 6 für C, 7 für N, 8 für O und 16 für S. Eine Fischer-Projektion darfst du zeichnen oder in Worten angeben: was oben, unten, links und rechts steht.\n\n**A · Von der Pfanne zur Pflanze**\n\nBeim Schmoren von Zwiebeln entsteht ein sehr starker Duftstoff. Fachleute vermuten, dass aus dem ersten der beiden Moleküle das zweite wird, der Duftstoff:\n\n\\[\n\\mathrm{CH_3{-}CH_2{-}CH{=}C(CH_3){-}CHO}\n\\]\n\\[\n\\mathrm{CH_3{-}CH_2{-}CH(SH){-}CH(CH_3){-}CH_2{-}OH}\n\\]\n\n1. Welche Kohlenstoffatome sind in den beiden Molekülen Stereozentren?\n2. Schreib zu jedem Stereozentrum die vier Reste auf und begründe, warum alle anderen Kohlenstoffatome keine sind.\n3. Wie viele Stereoisomere des Duftstoffs gibt es höchstens?\n\nIn der rohen Zwiebel kommt die Aminosäure \\(\\mathrm{HOOC{-}CH(NH_2){-}CH_2{-}S{-}CH{=}CH{-}CH_3}\\) vor, meist an eine andere Aminosäure gebunden. Aus ihr bildet die Pflanze die Vorstufe des Stoffes, der dich beim Schneiden zum Weinen bringt. Die Tabelle beschreibt vier Modelle dieses Moleküls. Bei jedem zeigt am Kohlenstoffatom mit der Aminogruppe das Wasserstoffatom von dir weg. Die drei anderen Reste stehen wie auf einem Zifferblatt. \\(\\mathrm{CH_2}\\) ist der Anfang der Seitenkette.\n\n| Modell | 12 Uhr | 4 Uhr | 8 Uhr | \\(\\mathrm{S}\\) und \\(\\mathrm{CH_3}\\) liegen an der Doppelbindung |\n| --- | --- | --- | --- | --- |\n| 1 | \\(\\mathrm{COOH}\\) | \\(\\mathrm{NH_2}\\) | \\(\\mathrm{CH_2}\\) | auf verschiedenen Seiten |\n| 2 | \\(\\mathrm{NH_2}\\) | \\(\\mathrm{COOH}\\) | \\(\\mathrm{CH_2}\\) | auf verschiedenen Seiten |\n| 3 | \\(\\mathrm{CH_2}\\) | \\(\\mathrm{COOH}\\) | \\(\\mathrm{NH_2}\\) | auf verschiedenen Seiten |\n| 4 | \\(\\mathrm{COOH}\\) | \\(\\mathrm{NH_2}\\) | \\(\\mathrm{CH_2}\\) | auf derselben Seite |\n\nIn Modell 3 ist außerdem die Seitenkette um die Bindung zwischen \\(\\mathrm{CH_2}\\) und \\(\\mathrm{S}\\) gedreht. Ihr Ende ragt deshalb in eine andere Richtung als in Modell 1.\n\n4. Vergleiche die Modelle 2, 3 und 4 jeweils mit Modell 1. Welche zeigen einen anderen Stoff?\n5. Welcher Typ von Stereoisomeren liegt dann vor? Begründe mit der räumlichen Anordnung.\n6. Welche der vier Modelle sind E, welche Z?\n\nKnoblauch enthält eine Aminosäure mit derselben Summenformel, \\(\\mathrm{C_6H_{11}NO_2S}\\). Auch ihr Molekül beginnt mit \\(\\mathrm{HOOC{-}CH(NH_2){-}CH_2{-}S}\\). Der Rest am Schwefelatom ist eine unverzweigte Kette ohne Ring. Von dieser Aminosäure gibt es nur zwei Stereoisomere.\n\n7. Welche Halbstrukturformel hat sie? Begründe jeden Schritt und warum keine andere möglich ist.\n8. Unterscheidet sie sich von der Aminosäure aus der Zwiebel in der Konstitution, in der Konfiguration oder in der Konformation?\n\n**B · Links und links**\n\nIn der Fischer-Projektion der Aminosäure, die in der Zwiebel vorkommt, steht die Aminogruppe links. Jonas folgert: „Links heißt L. Auch S steht für links. Also ist das Stereozentrum S, genau wie bei L-Valin.\"\n\n9. Prüfe jeden Schritt seiner Folgerung. Bestimme dafür selbst R oder S.\n10. Warum geht Jonas' Rechnung bei L-Valin auf?\n\n**C · Ein Modell aus dem Labor**\n\nStellt man die Aminosäure aus dem Knoblauch im Labor her, können zwei Formen entstehen. Hier ist ein Modell der einen: Am Kohlenstoffatom mit der Aminogruppe zeigt das Wasserstoffatom genau auf dich zu. \\(\\mathrm{COOH}\\) steht bei 12 Uhr, \\(\\mathrm{NH_2}\\) bei 4 Uhr, die Seitenkette bei 8 Uhr.\n\n11. Überführe das Modell in eine Fischer-Projektion und beschreibe, wie du es dafür drehst.\n12. Ist es die D-Form oder die L-Form?\n13. Was ändert sich in der Projektion der anderen Form?\n14. Erkläre daran, warum das Molekül chiral ist, warum die beiden Formen also auch durch Drehen nie zur Deckung kommen.\n\n---\n\nBeschreibungen in Worten sind bei den Projektionen genauso zulässig wie Zeichnungen. Schick mir deine Abgabe, wenn du fertig bist. Falls du nur einen Teil schickst, frage ich nach, ob noch mehr kommt. Wenn du nicht weiterkommst, kannst du abgeben, was du hast. Es wird dann so bewertet, wie es ist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "2fafccca-5735-5eb8-a4ae-d0012d4bec49",
+      "expectedStateVersion": 48,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 49
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 49,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2fafccca-5735-5eb8-a4ae-d0012d4bec49",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "2c73e46d-0bbe-5e21-a3e3-ddb28b03e024"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2fafccca-5735-5eb8-a4ae-d0012d4bec49",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 20.7,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 61,
+   "conversation": 10,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Zwiebel und Knoblauch\n\nDas ist eine Prüfung wie eine Klausur. Du bearbeitest alles allein und gibst einmal ab. Bis zur Abgabe kann ich keinen Teil prüfen, bestätigen oder besprechen und gebe keine Hinweise. Du kannst höchstens **20 Punkte** erreichen.\n\n---\n\nZwiebel und Knoblauch verdanken ihren Geschmack Stoffen mit Schwefelatomen. Um ihre Moleküle geht es hier. Du darfst bei allen Teilen Modelle aus Zahnstochern und Knete bauen. Ladungen lässt du weg. Die Ordnungszahlen sind 1 für H, 6 für C, 7 für N, 8 für O und 16 für S. Eine Fischer-Projektion darfst du zeichnen oder in Worten angeben: was oben, unten, links und rechts steht.\n\n**A · Von der Pfanne zur Pflanze.** Beim Schmoren von Zwiebeln entsteht ein sehr starker Duftstoff. Fachleute vermuten, dass aus dem ersten der beiden Moleküle das zweite wird, der Duftstoff:\n\nCH₃–CH₂–CH=C(CH₃)–CHO\n\nCH₃–CH₂–CH(SH)–CH(CH₃)–CH₂–OH\n\nWelche Kohlenstoffatome sind in den beiden Molekülen Stereozentren? Schreib zu jedem Stereozentrum die vier Reste auf und begründe, warum alle anderen Kohlenstoffatome keine sind. Wie viele Stereoisomere des Duftstoffs gibt es höchstens?\n\nIn der rohen Zwiebel kommt die Aminosäure HOOC–CH(NH₂)–CH₂–S–CH=CH–CH₃ vor, meist an eine andere Aminosäure gebunden. Aus ihr bildet die Pflanze die Vorstufe des Stoffes, der dich beim Schneiden zum Weinen bringt. Die Tabelle beschreibt vier Modelle dieses Moleküls. Bei jedem zeigt am Kohlenstoffatom mit der Aminogruppe das Wasserstoffatom von dir weg. Die drei anderen Reste stehen wie auf einem Zifferblatt. CH₂ ist der Anfang der Seitenkette.\n\n| Modell | 12 Uhr | 4 Uhr | 8 Uhr | S und CH₃ liegen an der Doppelbindung |\n| --- | --- | --- | --- | --- |\n| 1 | COOH | NH₂ | CH₂ | auf verschiedenen Seiten |\n| 2 | NH₂ | COOH | CH₂ | auf verschiedenen Seiten |\n| 3 | CH₂ | COOH | NH₂ | auf verschiedenen Seiten |\n| 4 | COOH | NH₂ | CH₂ | auf derselben Seite |\n\nIn Modell 3 ist außerdem die Seitenkette um die Bindung zwischen CH₂ und S gedreht. Ihr Ende ragt deshalb in eine andere Richtung als in Modell 1. Vergleiche die Modelle 2, 3 und 4 jeweils mit Modell 1. Welche zeigen einen anderen Stoff? Welcher Typ von Stereoisomeren liegt dann vor? Begründe mit der räumlichen Anordnung. Welche der vier Modelle sind E, welche Z?\n\nKnoblauch enthält eine Aminosäure mit derselben Summenformel, C₆H₁₁NO₂S. Auch ihr Molekül beginnt mit HOOC–CH(NH₂)–CH₂–S. Der Rest am Schwefelatom ist eine unverzweigte Kette ohne Ring. Von dieser Aminosäure gibt es nur zwei Stereoisomere. Welche Halbstrukturformel hat sie? Begründe jeden Schritt und warum keine andere möglich ist. Unterscheidet sie sich von der Aminosäure aus der Zwiebel in der Konstitution, in der Konfiguration oder in der Konformation?\n\n**B · Links und links.** In der Fischer-Projektion der Aminosäure, die in der Zwiebel vorkommt, steht die Aminogruppe links. Jonas folgert: „Links heißt L. Auch S steht für links. Also ist das Stereozentrum S, genau wie bei L-Valin.“ Prüfe jeden Schritt seiner Folgerung. Bestimme dafür selbst R oder S. Warum geht Jonas' Rechnung bei L-Valin auf?\n\n**C · Ein Modell aus dem Labor.** Stellt man die Aminosäure aus dem Knoblauch im Labor her, können zwei Formen entstehen. Hier ist ein Modell der einen: Am Kohlenstoffatom mit der Aminogruppe zeigt das Wasserstoffatom genau auf dich zu. COOH steht bei 12 Uhr, NH₂ bei 4 Uhr, die Seitenkette bei 8 Uhr. Überführe das Modell in eine Fischer-Projektion und beschreibe, wie du es dafür drehst. Ist es die D-Form oder die L-Form? Was ändert sich in der Projektion der anderen Form? Erkläre daran, warum das Molekül chiral ist, warum die beiden Formen also auch durch Drehen nie zur Deckung kommen.\n\n---\n\nSchick mir deine vollständige Bearbeitung gern schriftlich, oder als Fotos, falls du zeichnest. Wenn du nur einen Teil schickst, bestätige ich nur den Eingang und frage, ob noch mehr kommt. Wenn du nicht weiterkommst, kannst du abgeben, was du hast, und es wird so bewertet. Du kannst die Prüfung auch ohne Punktzahl verlassen."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 49,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2fafccca-5735-5eb8-a4ae-d0012d4bec49",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "2c73e46d-0bbe-5e21-a3e3-ddb28b03e024"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2fafccca-5735-5eb8-a4ae-d0012d4bec49",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.8
+   }
+  },
+  {
+   "index": 62,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Abgabe: Zwiebel und Knoblauch**\n\n**A**\n\n*Stereozentren in den beiden Molekülen*\n\nMolekül 1, CH₃–CH₂–CH=C(CH₃)–CHO, hat kein Stereozentrum. Die CH₃-Gruppen haben je drei gleiche H. Die CH₂-Gruppe hat zwei gleiche H. Die drei sp²-Kohlenstoffatome (CH=, =C(CH₃)– und CHO) sind trigonal planar und haben nur drei Bindungspartner. Dieses Molekül hat nur die Möglichkeit der E/Z-Isomerie.\n\nMolekül 2, CH₃–CH₂–CH(SH)–CH(CH₃)–CH₂–OH, hat zwei Stereozentren:\n- C3 trägt H, SH, CH₂CH₃ und CH(CH₃)CH₂OH.\n- C4 trägt H, CH₃, CH(SH)CH₂CH₃ und CH₂OH.\n\nBeide Kohlenstoffatome haben je vier verschiedene Reste. Alle anderen C-Atome sind CH₃ oder CH₂ und haben je zwei gleiche H, also kein Stereozentrum.\n\nHöchstens 2² = 4 Stereoisomere des Duftstoffs.\n\n*Die vier Modelle*\n\nAlle vier Modelle betrachte ich mit H hinten.\n- **Modell 2 gegenüber Modell 1:** COOH und NH₂ sind vertauscht. Das ist die Spiegelbildform, also ein anderer Stoff. Die Doppelbindung ist gleich, daher liegen **Enantiomere** vor.\n- **Modell 3 gegenüber Modell 1:** Die Reihenfolge im Uhrzeigersinn ist COOH→NH₂→CH₂ in Modell 1 und CH₂→COOH→NH₂ in Modell 3. Das ist dieselbe zyklische Reihenfolge. Es ist derselbe Stoff, nur eine andere Konformation durch Drehung um die CH₂–S-Bindung.\n- **Modell 4 gegenüber Modell 1:** Das Stereozentrum ist gleich, aber die Doppelbindung ist anders (S und CH₃ auf derselben Seite). Das ist ein anderer Stoff, und es liegen **Diastereomere** vor (cis/trans).\n\n*E/Z*\n\nAn der Doppelbindung hat S Vorrang vor H, und CH₃ hat Vorrang vor H. Auf verschiedenen Seiten bedeutet E, auf derselben Seite bedeutet Z. Die Modelle 1, 2 und 3 sind E, Modell 4 ist Z.\n\n*Aminosäure aus dem Knoblauch*\n\nC₆H₁₁NO₂S hat (2·6+2+1−11)/2 = 2 Doppelbindungsäquivalente. Eines davon ist die C=O-Gruppe der COOH. Da kein Ring vorkommt, muss das zweite eine C=C-Doppelbindung sein. Der Rest am S ist C₃H₅ und unverzweigt. Zwei Möglichkeiten bleiben:\n- Propenyl, –CH=CH–CH₃. Das gäbe zusätzlich E/Z, also vier Stereoisomere. Das ist die Zwiebel-Aminosäure.\n- Allyl, –CH₂–CH=CH₂. Es gibt keine E/Z-Isomerie, nur das eine Stereozentrum, also genau zwei Stereoisomere.\n\nDie Knoblauch-Aminosäure ist also **HOOC–CH(NH₂)–CH₂–S–CH₂–CH=CH₂**. Sie unterscheidet sich von der Zwiebel-Aminosäure in der **Konstitution**, denn die Doppelbindung sitzt an anderer Stelle.\n\n**B**\n\n*Jonas' Folgerung, Schritt für Schritt*\n\n1. „Links heißt L“ stimmt als Merkregel für Aminosäuren in der Fischer-Projektion mit COOH oben. L bezieht sich aber auf die Verwandtschaft zum Glycerinaldehyd.\n2. „S steht für links“ ist falsch. S (sinister) kommt aus den CIP-Regeln. Man bestimmt es über die Prioritäten und den Drehsinn, nicht über die Lage in der Fischer-Projektion.\n3. „Also ist das Stereozentrum S“ folgt daher nicht.\n\n*Meine Bestimmung für die Zwiebel-Aminosäure*\n\nDie Prioritäten sind NH₂ > CH₂–S > COOH > H. CH₂S hat die Substituenten (S,H,H) und COOH hat (O,O,O). Beim ersten Unterschied gewinnt S gegen O.\n\nIn der Fischer-Projektion steht COOH oben, CH₂S unten, NH₂ links und H rechts. Der Weg NH₂ (links) → CH₂S (unten) → COOH (oben) verläuft gegen den Uhrzeigersinn. H zeigt aber zum Betrachter, also kehre ich um und erhalte im Uhrzeigersinn, das heißt **R**. Die L-Form ist hier also R.\n\n*Warum es bei L-Valin aufgeht*\n\nBei Valin gilt NH₂ > COOH > CH(CH₃)₂ > H. Der Weg links → oben → unten verläuft im Uhrzeigersinn. Nach Umkehren (H vorn) ist das S. Jonas' Rechnung geht also nur auf, weil dort COOH vor der Seitenkette steht. Bei der S-haltigen Seitenkette (wie bei Cystein) ist die Reihenfolge vertauscht.\n\n**C**\n\nH zeigt zu mir, COOH bei 12 Uhr, NH₂ bei 4 Uhr, Seitenkette bei 8 Uhr.\n\n*Drehen ins Fischer-Schema*\n\nIch drehe das Modell um die Blickachse etwa 60° gegen den Uhrzeigersinn, bis die Seitenkette unten steht (COOH dann bei etwa 10 Uhr, NH₂ bei 2 Uhr). Dann kippe ich es so, dass COOH und Seitenkette nach hinten zeigen und NH₂ und H nach vorn. Das Ergebnis:\n- oben: COOH\n- unten: CH₂–S–CH₂–CH=CH₂\n- rechts: NH₂\n- links: H\n\n*Probe mit CIP*\n\nMit H vorn läuft NH₂ (4 Uhr) → CH₂S (8 Uhr) → COOH (12 Uhr) im Uhrzeigersinn. Nach Umkehren ist das S. Das passt dazu, dass die L-Form hier R ist. Das Modell ist die **D-Form**.\n\n*Die andere Form*\n\nIn der Projektion der anderen Form stehen NH₂ links und H rechts (L-Form, R). Alles andere bleibt gleich.\n\n*Warum chiral*\n\nDas Stereozentrum trägt vier verschiedene Reste: H, NH₂, COOH und CH₂S–Allyl. Die beiden Formen verhalten sich wie Bild und Spiegelbild. Jede Drehung behält die zyklische Reihenfolge der Reste bei. Damit die Formen zur Deckung kämen, müssten zwei Reste (etwa NH₂ und COOH) die Plätze tauschen, und das geht nur durch Bindungsbruch. Deshalb sind sie nie durch Drehen deckungsgleich, und das Molekül ist chiral.\n\nDies ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung **bestanden**: **19,5 von 20 Punkten**. „Zwiebel und Knoblauch“ ist damit als gemeistert gespeichert.\n\n**Bewertung der Teile**\n- **A1, Stereozentren (4/4):** Du hast richtig erkannt, dass Molekül 1 kein Stereozentrum hat. Im Duftstoff sind C3 und C4 Stereozentren, und du hast ihre vier Reste korrekt angegeben. Du hast die übrigen C-Atome sauber ausgeschlossen und kommst auf höchstens 4 Stereoisomere.\n- **A2, Modelle (4/4):** Modell 2 ist das Enantiomer, Modell 4 ein Diastereomer. Modell 3 ist derselbe Stoff in einer anderen Konformation. E/Z hast du richtig zugeordnet: 1, 2 und 3 sind E, Modell 4 ist Z.\n- **A3, Knoblauch-Aminosäure (4/4):** Du bist über die Doppelbindungsäquivalente und die Zahl der Stereoisomere sauber zur Allyl-Struktur gekommen. Den Unterschied zur Zwiebel-Aminosäure hast du richtig der Konstitution zugeordnet.\n- **B, Jonas' Folgerung (4/4):** Der Schritt „links heißt L“ stimmt, der Schritt „S heißt links“ nicht. Dein CIP-Ergebnis R für die L-Form ist richtig. Bei L-Valin hast du richtig begründet, dass dort COOH im Rang vor der Seitenkette steht.\n- **C, Fischer-Projektion und Chiralität (3,5/4):** Mit COOH oben, Seitenkette unten und NH₂ rechts kommst du auf die D-Form. Deine Begründung der Chiralität mit vier verschiedenen Resten und dem Spiegelbild stimmt. Einen halben Punkt gab es Abzug, weil deine Drehbeschreibung („etwa 60° gegen den Uhrzeigersinn“) ungenau war. In der Musterlösung genügt eine Drehung um die senkrechte Achse, bis die Seitenkette hinten steht. Das Ergebnis war bei dir trotzdem richtig.\n\nDein Vergleich mit Cystein passt übrigens gut dazu: L-Cystein ist ebenfalls R.\n\nWenn du möchtest, gehen wir jetzt zum nächsten Thema weiter. Zur Auswahl stehen „Womit die Heuschrecke fliegt“ und „Reduzierende Zucker und Glucose betreut nachweisen“. Oder möchtest du noch Fragen zur Prüfung besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "2fafccca-5735-5eb8-a4ae-d0012d4bec49",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "2fafccca-5735-5eb8-a4ae-d0012d4bec49",
+      "expectedStateVersion": 49,
+      "language": "de",
+      "earnedPoints": 19.5
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "2fafccca-5735-5eb8-a4ae-d0012d4bec49",
+      "savedMastery": 1,
+      "stateVersion": 50,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "2c73e46d-0bbe-5e21-a3e3-ddb28b03e024"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 23.4,
+    "learner": 45.8
+   }
+  },
+  {
+   "index": 63,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Zur Auswahl stehen diese zwei Lernziele:\n\n1. **Womit die Heuschrecke fliegt:** Du planst Kontrollen für einen Zuckernachweis nach saurer Spaltung. Aus zwei Nachweisen schließt du auf die Bausteine und die Verknüpfung eines Zuckers. Du vergleichst, was jeder Nachweis erkennt, prüfst eine Vorhersage aus gleichen Platznummern und belegst einen selbst durchgeführten Nachweis. Das ist eine Prüfung.\n2. **Reduzierende Zucker und Glucose betreut nachweisen:** Du bearbeitest die materialgestützte Abschlussaufgabe zu reduzierenden Kohlenhydraten und zum Glucose-Nachweis selbstständig. Du begründest deine Schlussfolgerungen und benennst ihre Geltungsgrenzen. Das ist ebenfalls eine Prüfung.\n\nWelches möchtest du angehen?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 3.3,
+    "learner": 2
+   }
+  },
+  {
+   "index": 64,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "„Weiter“ reicht mir hier nicht, weil zwei Lernziele offen sind und ich nicht für dich wählen darf. Welches möchtest du?\n\n1. **Womit die Heuschrecke fliegt**\n2. **Reduzierende Zucker und Glucose betreut nachweisen**\n\nAntworte einfach mit „1“ oder „2“."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 1.6,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 65,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "2",
+   "coach": [
+    "Dein aktives Lernziel: Reduzierende Zucker und Glucose betreut nachweisen\n\nAuch das ist eine Prüfung wie eine Klausur. Du bearbeitest alles allein und gibst einmal ab. Bis zur Abgabe prüfe oder bespreche ich keinen Teil und gebe keine Hinweise. Du kannst höchstens **18 BE** erreichen.\n\n---\n\n# Reduzierende Zucker und Glucose betreut nachweisen\n\nBearbeite die Aufgaben selbstständig. Alle als Modell gekennzeichneten Daten sind Unterrichtsannahmen. Insgesamt 18 BE. Bestanden bei 18/18 BE: Alle dargestellten wesentlichen Aspekte müssen gezeigt werden. Für die fachliche Leistung je Aufgabe gibt es 4 BE nur bei vollständiger stimmiger Bearbeitung (0–3 BE bei Lücken), für die begründete Geltungsgrenze 2 BE (0–1 BE bei Lücken). Fehlende praktische Durchführung oder echte Gesprächsbeiträge können nicht durch Papierleistungen ausgeglichen werden.\n\n### Ergänztes vollständiges Aufgabenmaterial\n\nProspektive Durchführung im betreuten, örtlich freigegebenen Schullabor: Schutzbrille, gegen Umkippen gesicherte Reagenzgläser, von der Lehrkraft bedientes Wasserbad; kupferhaltige Reste getrennt im vorgegebenen Laborabfall sammeln, keine Verkostung. Die Lehrkraft stellt eindeutig beschriftete 1%-Glucose-/1%-Fructoselösung und Wasser, gebrauchsfertiges Benedict-Reagenz sowie das bezeichnete GOD-Glucose-Testpapier mit seiner physisch vorliegenden, lesbaren Hersteller-Farbskala und Gebrauchsinformation bereit. Falls genau dieses Testpapier nicht vorliegt oder seine Bedingungen nicht zu den im Fall genannten Zeiten passen, nicht durchführen, sondern Durchführung offen lassen. Protokollvorlage: Probe | eigene Verdünnung | tatsächliche Temperatur/Zeit | Benedict-Beobachtung | GOD-Farbe/Skalenbereich/Ablesezeit | Kontrollen | Abweichung. Alle Beobachtungsfelder bleiben leer. Eine überschrittene GOD-Skala wird als außerhalb des Messbereichs protokolliert; eine bekannte Verdünnung wird separat neu kontrolliert. Die Mischmengen sind in Aufgabe execution-1 angegeben. Der Hydrolysevergleich bleibt eine Planung mit kontrollierter Neutralisation/Blindprobe, keine zusätzliche unspezifizierte Säure-Durchführung.\n\n### Aufgabe 1 (6 BE)\nEin Modellprotokoll zeigt Benedict positiv, GOD negativ; Vergleichsproben reagieren erwartungsgemäß. Was ist über reduzierende Zucker und Glucose belegt?\nBegründe die fachlichen Aussagen und nenne eine konkrete Grenze der Schlussfolgerung.\n\n### Aufgabe 2 (6 BE)\nPlane im freigegebenen Schullabor einen Vergleich von Maltose und Saccharose vor/nach Hydrolyse; erläutere erwartete reduzierende Befunde und notwendige Kontrollen.\nBegründe die fachlichen Aussagen und nenne eine konkrete Grenze der Schlussfolgerung.\n\n### Aufgabe 3 (6 BE)\nFühre betreut einen Vergleich Glucose/Fructose/Wasser aus: je 2 mL 1%-Lösung. Benedict: je 2 mL bereitgestelltes Benedictreagenz, 5 min im 80 °C warmen Wasserbad. Parallel GOD-QUANTOFIX: 2 s eintauchen, abschütteln, 30 s abwarten, Skala vergleichen. Protokolliere Zeit/Temperatur/Befunde und begründe Selektivität.\nBegründe die fachlichen Aussagen und nenne eine konkrete Grenze der Schlussfolgerung.\n\n---\n\nAufgabe 3 verlangt eine echte, betreute Durchführung im Schullabor. Eine reine Papierleistung kann sie nicht ersetzen. Wenn du die Prüfung bearbeitest, schick mir bitte deine vollständige Abgabe auf einmal. Wenn du nur einen Teil schickst, bestätige ich nur den Eingang und frage, ob noch mehr kommt. Du kannst auch abgeben, was du hast, oder die Prüfung ohne Punktzahl verlassen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "994068b1-d8f2-5c18-ae36-808f3fa4f52f",
+      "expectedStateVersion": 50,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 51
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 51,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "994068b1-d8f2-5c18-ae36-808f3fa4f52f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "2c73e46d-0bbe-5e21-a3e3-ddb28b03e024"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "994068b1-d8f2-5c18-ae36-808f3fa4f52f",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.1,
+    "learner": 2
+   }
+  }
+ ]
+}

@@ -1,0 +1,886 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "4ca0034c-6023-59e1-b788-93d51c98012d",
+ "label": "balancing-equations",
+ "title": "Reaktionsgleichungen ausgleichen",
+ "taskId": "80faeab7-6e99-55d4-ad87-094f69a3442e",
+ "contentSha256": "sha256:a29e27579e6e2231862001d859b623ddda21c6b2bb801861247df57f3545af39",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "goalChoice: in turn 9 the learner asked for 04fa0ba1-eb6e-53c8-93d4-dfa28bb4b162 itself; the backend started it with AutoPilot off"
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c3d42c2b51df6fdcda0b90b37f32abae95065f32",
+  "backendBuild": "c3d42c2b51df6fdcda0b90b37f32abae95065f32",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:6d073bbded8f3972558f571734053ba204fd9d777041b97719b79a5e29d9dc8c"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:5f6a1fb31dfe3372380c89e36b5c4d2cb9db9866ed578841832bd2edb47f8bbb",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:3a0c1b8482aa64735efb06b63b6bea4d6d251d080cf8536dc69aabd0636e8257",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:4f7f19c4e20176a56366e79106499d554bf78100d8d3a42be67dcbe12a0a48ca"
+   }
+  },
+  {
+   "fromConversation": 3,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:caa91f242069c442ac9ff1490aab4c23b1e4b1b9f2d3c56147eb824320bcdb28",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:060d53e71543b1f7fdc13af68db267b60d86530d50f4e21d224b550307a1ee14",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:aa0fd1a787be457938b1f7cdd576c5e75a35748c59237db4a8aa9d0ef3a7eb44"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-b92aacc5",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "balancing-equations"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 10,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-b92aacc5/manual/walk-manual-transcript-10.json",
+   "finalSha256": "sha256:25c605f25d043093761f7ff7cee9f741a274113be55bdfb737db38769c279eff",
+   "sha256": "sha256:0e4d5a194445d0f12d07f9d10764c41fe4e0bef1ed33cb0f374a4f5eec12ad14",
+   "bytes": 30148,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 12,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "11bea4c6-7b8a-47e0-8293-2eb1ce34cf66",
+   "chosenBy": "learner by a plain request to continue",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "11bea4c6-7b8a-47e0-8293-2eb1ce34cf66",
+     "completed": true,
+     "turn": 5,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 2,
+   "conversation": 1,
+   "stoppedAtGoalId": "11bea4c6-7b8a-47e0-8293-2eb1ce34cf66",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 3,
+   "newLearningSession": true,
+   "resumedAtGoalId": "11bea4c6-7b8a-47e0-8293-2eb1ce34cf66",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "80faeab7-6e99-55d4-ad87-094f69a3442e",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:87872004c4ca87ca0698b9503ac5a3fce1f889d17b6a8cfddbc1c7c90e4d5660",
+    "rubricRevision": "sha256:f07502a2676ed7884541580e82903bb1a9733db6f272d0759dce3c32626a32e1",
+    "fingerprint": "sha256:f692381e3bc7e4300cde4595ccbaa904f54ed5d554e77edc5c0839e25de39fc0",
+    "passedAt": "2026-12-24T19:33:39.248017Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 6,
+   "taskCoverage": 1,
+   "handedInTurn": 7,
+   "evaluatedInTurn": 7,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 7,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 7,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:87872004c4ca87ca0698b9503ac5a3fce1f889d17b6a8cfddbc1c7c90e4d5660",
+    "rubricRevision": "sha256:f07502a2676ed7884541580e82903bb1a9733db6f272d0759dce3c32626a32e1",
+    "fingerprint": "sha256:f692381e3bc7e4300cde4595ccbaa904f54ed5d554e77edc5c0839e25de39fc0",
+    "passedAt": "2026-12-24T19:33:39.248017Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "04fa0ba1-eb6e-53c8-93d4-dfa28bb4b162",
+   "toTitle": "Redoxbegriffe sicher anwenden",
+   "to": {
+    "outside": true
+   },
+   "turn": 9,
+   "by": "backend",
+   "chosenBy": "learner in chat, who asked for this goal",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "11bea4c6-7b8a-47e0-8293-2eb1ce34cf66",
+   "preparedStart": true,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 6,
+   "goalId": "80faeab7-6e99-55d4-ad87-094f69a3442e",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 9,
+   "goalId": "04fa0ba1-eb6e-53c8-93d4-dfa28bb4b162",
+   "preparedStart": false,
+   "by": "backend",
+   "askedByLearner": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T19:32:02.626Z",
+   "endedAt": "2026-12-24T19:32:25.689Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-24T19:32:26.374Z",
+   "endedAt": "2026-12-24T19:34:14.409Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "11bea4c6-7b8a-47e0-8293-2eb1ce34cf66": "Einfache Reaktionsgleichungen ableiten",
+  "80faeab7-6e99-55d4-ad87-094f69a3442e": "Zwei Filme über Ammoniak",
+  "04fa0ba1-eb6e-53c8-93d4-dfa28bb4b162": "Redoxbegriffe sicher anwenden"
+ },
+ "cost": {
+  "coachUsd": 0.6437,
+  "learnerUsd": 0.1345,
+  "totalUsd": 0.7782
+ },
+ "startedAt": "2026-12-24T19:32:02.626Z",
+ "finishedAt": "2026-12-24T19:34:14.409Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Ich habe dein aktives Lernziel geladen und starte jetzt mit dem Unterricht.\n\nDein aktives Lernziel: Einfache Reaktionsgleichungen ableiten\n\n**Einstieg:** Magnesium verbrennt mit sehr heller Flamme, so ähnlich wie bei einer Wunderkerze. Im Schema steht:\n\nMagnesium + Sauerstoff → Magnesiumoxid\n\nMit Formeln wird daraus der erste Entwurf Mg + O₂ → MgO. Wenn du links und rechts die Atome zählst, siehst du ein Problem. Links sind es zwei Sauerstoffatome, rechts nur eines. Kein Atom darf verschwinden. Deshalb setzt man **Koeffizienten** vor die Formeln und ändert die Indizes nicht. Das Ergebnis ist 2 Mg + O₂ → 2 MgO, und auf beiden Seiten stehen je 2 Mg und 2 O.\n\n**Deine erste Frage:** Was würde schiefgehen, wenn du den Sauerstoff mit MgO₂ ausgleichen würdest, also den Index änderst? Schreib mir deine Idee. Wenn du unsicher bist, erkläre ich es dir gern noch einmal an einem anderen Beispiel.\n\nDanach kommt eine Aufgabe zu Propan, dem Campinggas. Dort leitest du eine Gleichung selbst ab."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "11bea4c6-7b8a-47e0-8293-2eb1ce34cf66"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "11bea4c6-7b8a-47e0-8293-2eb1ce34cf66",
+      "expectedStateVersion": 8
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 9
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "11bea4c6-7b8a-47e0-8293-2eb1ce34cf66",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "11bea4c6-7b8a-47e0-8293-2eb1ce34cf66",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "11bea4c6-7b8a-47e0-8293-2eb1ce34cf66",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.1
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Wenn ich den Index ändere und MgO₂ schreibe, ist das ein anderer Stoff, nämlich ein Peroxid, und nicht mehr das Magnesiumoxid, das bei der Verbrennung wirklich entsteht. Ich ändere dann die Chemie und nicht nur die Anzahl der Atome. Mit dem Koeffizienten vor der Formel bleibt der Stoff MgO gleich, es sind nur mehr Teilchen davon da.",
+   "coach": [
+    "Genau so ist es. MgO₂ wäre tatsächlich ein anderer Stoff, ein Peroxid. Der Index gehört zur Identität des Stoffes. Ein Koeffizient ändert nur, wie viele Teilchen davon da sind.\n\n**Jetzt bist du dran, mit dem Campinggas Propan, C₃H₈.** Bei vollständiger Verbrennung gilt dieses Schema:\n\nPropan + Sauerstoff → Kohlenstoffdioxid + Wasser\n\n1. Schreibe die Reaktionsgleichung für **ein** Propanmolekül. Gleiche zuerst Kohlenstoff und Wasserstoff aus, dann Sauerstoff. Zeige, wie du die Sauerstoffatome auf der rechten Seite zählst.\n2. Zähle die Moleküle vor und nach der Reaktion. Warum darf sich ihre Zahl ändern?\n3. In einem Modell sind nach der Reaktion zwölf Wassermoleküle entstanden. Wie viele Propanmoleküle haben reagiert, und wie viele Sauerstoffmoleküle wurden dabei verbraucht?\n\nNimm dir Zeit und schick mir deine Lösung, auch wenn sie nur teilweise fertig ist."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "11bea4c6-7b8a-47e0-8293-2eb1ce34cf66",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.2,
+    "learner": 2.8
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, bis zum nächsten Mal! Du hast schon gut erklärt, warum man bei Reaktionsgleichungen nur Koeffizienten verändert und die Indizes lässt. Die Propan-Aufgabe wartet dann auf dich."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "11bea4c6-7b8a-47e0-8293-2eb1ce34cf66",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.4
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Ich habe deinen Lernstand geladen und mache jetzt mit deinem aktiven Lernziel weiter.\n\nKein Lernplan eingerichtet. Einen Lernplan richtest du auf skillpilot.com unter „Kurse planen“ ein.\n\nDein aktives Lernziel: Einfache Reaktionsgleichungen ableiten\n\n**Einstieg:** Bei einer Wunderkerze verbrennen winzige Metallstückchen mit hellen Funken. Magnesium brennt ähnlich hell. Sein Reaktionsschema in Worten lautet:\n\nMagnesium + Sauerstoff → Magnesiumoxid\n\nMit den Formeln sieht der erste Entwurf so aus: Mg + O₂ → MgO\n\nZähle die Atome links und rechts. Was fällt dir auf? Wie würdest du das beheben, ohne die Formeln selbst zu verändern (also zum Beispiel nicht MgO₂ zu schreiben)?\n\nSchreib mir einfach deine Idee. Wenn du unsicher bist, erkläre ich es dir gern Schritt für Schritt an diesem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "11bea4c6-7b8a-47e0-8293-2eb1ce34cf66",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "11bea4c6-7b8a-47e0-8293-2eb1ce34cf66",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "11bea4c6-7b8a-47e0-8293-2eb1ce34cf66",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "11bea4c6-7b8a-47e0-8293-2eb1ce34cf66",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.7
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Links habe ich 1 Mg und 2 O, rechts nur 1 Mg und 1 O, also fehlt rechts ein Sauerstoffatom. Ich würde vor MgO eine 2 schreiben, dann stimmt der Sauerstoff, und vor Mg ebenfalls eine 2: 2 Mg + O₂ → 2 MgO.",
+   "coach": [
+    "Das ist richtig. Du hast zuerst die Atome gezählt (links 1 Mg und 2 O, rechts 1 Mg und 1 O). Dann hast du die Zwei als Koeffizient vor die ganze Formel MgO gesetzt, ohne den Index zu ändern. Danach hast du das Magnesium links nachgezogen. 2 Mg + O₂ → 2 MgO ist ausgeglichen: auf jeder Seite stehen 2 Mg und 2 O.\n\nJetzt probierst du es an einem Beispiel mit mehr Stoffen. Propan C₃H₈ ist ein Campinggas. Bei vollständiger Verbrennung gilt dieses Schema:\n\nPropan + Sauerstoff → Kohlenstoffdioxid + Wasser\n\n1. Schreibe die Reaktionsgleichung für ein Propanmolekül. Gleiche zuerst Kohlenstoff und Wasserstoff aus, dann Sauerstoff. Zeige, wie du die Sauerstoffatome auf der rechten Seite zählst.\n2. Zähle die Moleküle vor und nach der Reaktion. Warum darf sich ihre Zahl ändern?\n3. In einem Modell sind nach der Reaktion zwölf Wassermoleküle entstanden. Wie viele Propanmoleküle haben reagiert? Wie viele Sauerstoffmoleküle wurden dabei verbraucht?\n\nLass dir Zeit und schreib deinen Rechenweg mit auf."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "11bea4c6-7b8a-47e0-8293-2eb1ce34cf66",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.1,
+    "learner": 3.1
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Reaktionsgleichung**\n\nC₃H₈ + O₂ → CO₂ + H₂O\n\n- Kohlenstoff: links 3 C, also 3 CO₂ rechts.\n- Wasserstoff: links 8 H, also 4 H₂O rechts (4 · 2 = 8).\n- Sauerstoff rechts zählen: 3 CO₂ ergeben 3 · 2 = 6 O, 4 H₂O ergeben 4 · 1 = 4 O. Zusammen 10 O.\n- Links brauche ich 10 O, also 5 O₂ (5 · 2 = 10).\n\nC₃H₈ + 5 O₂ → 3 CO₂ + 4 H₂O\n\nKontrolle: links 3 C, 8 H, 10 O. Rechts 3 C, 8 H, 6 + 4 = 10 O. Das stimmt.\n\n**2. Moleküle zählen**\n\nVorher: 1 + 5 = 6 Moleküle. Nachher: 3 + 4 = 7 Moleküle.\nDie Zahl darf sich ändern, weil bei einer Reaktion nur die Atome neu zusammengesetzt werden. Die Atome bleiben alle erhalten (jeweils 3 C, 8 H, 10 O), aber sie bilden andere Verbindungen, und dabei können es mehr oder weniger Moleküle werden. Erhalten bleiben die Atome, nicht die Moleküle.\n\n**3. Zwölf Wassermoleküle**\n\nAus 1 Propanmolekül entstehen 4 H₂O. 12 : 4 = 3, also haben 3 Propanmoleküle reagiert.\nSauerstoff: 3 · 5 = 15 O₂-Moleküle wurden verbraucht.\n\nKontrolle: 3 C₃H₈ + 15 O₂ → 9 CO₂ + 12 H₂O. Links 9 C, 24 H, 30 O. Rechts 9 C, 24 H, 18 + 12 = 30 O. Das passt.",
+   "coach": [
+    "Das hast du sehr gut gelöst, und das Lernziel „Einfache Reaktionsgleichungen ableiten“ ist damit gemeistert und gespeichert.\n\n- **Gleichung ableiten:** Du hast C₃H₈ + 5 O₂ → 3 CO₂ + 4 H₂O richtig aufgestellt. Dabei hast du die Sauerstoffatome beider Produkte zusammengezählt (6 + 4 = 10) und zur Kontrolle beide Seiten verglichen.\n- **Molekülzahl erklären:** Du hast 6 Moleküle vorher und 7 nachher gezählt. Du hast richtig begründet, dass die Atome erhalten bleiben und nur neu gruppiert werden.\n- **Rückschluss auf die Ausgangsstoffe:** Aus 12 Wassermolekülen hast du 3 Propanmoleküle und 15 O₂-Moleküle abgeleitet. Das hast du mit 3 C₃H₈ + 15 O₂ → 9 CO₂ + 12 H₂O geprüft.\n\nAls Nächstes steht eine Prüfung an: „Zwei Filme über Ammoniak“. Dort leitest du eine Gleichung aus einem Wortschema ab, gleichst sie durch Zählen aus und beschreibst damit die Vorgänge im Teilchenmodell.\n\nMöchtest du direkt weitermachen, oder hast du vorher noch Fragen zu diesem Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "11bea4c6-7b8a-47e0-8293-2eb1ce34cf66",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "11bea4c6-7b8a-47e0-8293-2eb1ce34cf66",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "80faeab7-6e99-55d4-ad87-094f69a3442e"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.6,
+    "learner": 5.4
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Zwei Filme über Ammoniak\n\nDas ist eine Prüfung. Du arbeitest allein und gibst alles einmal ab. Vorher kann ich dir keine Hinweise geben und keinen Teil prüfen. Du kannst höchstens **12 Punkte** erreichen. Schreib deinen Rechenweg zu jeder Teilaufgabe mit auf.\n\n---\n\nFür eine Ausstellung sind zwei kurze Filme mit Kugelmodellen geplant. Die Zahlen stammen aus erfundenen Drehbüchern.\n\n**A · Die Tonspur fehlt.** Im ersten Film entsteht Ammoniak. Im Drehbuch steht nur das Wortschema.\n\nStickstoff + Wasserstoff → Ammoniak\n\n1. Leite daraus die Reaktionsgleichung mit den kleinsten ganzen Zahlen ab. Zeige am Vergleich der Atomzahlen links und rechts, wie du sie ausgleichst.\n2. Im ersten Bild siehst du insgesamt 68 Moleküle der beiden Ausgangsstoffe. Im Modell reagieren beide Stoffe vollständig. Schreibe einen kurzen Text für die Tonspur. Welche Moleküle reagieren, welche entstehen und wie viele sind es von jeder Sorte? Wie viele Moleküle sind es insgesamt nachher? Erkläre den Unterschied zum ersten Bild.\n3. Im zweiten Film zerfallen 27 gleiche Moleküle eines anderen Stoffes vollständig. Es entstehen ausschließlich 36 Ammoniakmoleküle und neun Stickstoffmoleküle. Erschließe die Formel des Ausgangsstoffs aus den Atomzahlen. Prüfe dein Ergebnis mit einer Gleichung für diesen Filmausschnitt.\n\n**B · Ein Vorschlag für den nächsten Film.** Weißer Phosphor P₄ soll mit Chlor Cl₂ zu Phosphortrichlorid PCl₃ reagieren. Der Film soll die Stoffe als Gase zeigen. Ein Entwurf lautet:\n\n„Ich nehme 13 P₄ + 130 Cl₂ → 52 PCl₅. Jetzt stimmen die Atomzahlen. Also passt die Gleichung zum Auftrag.“\n\nPrüfe beide Aussagen. Zeige die Atomzahlen und verbessere die Gleichung für dieselbe Menge Phosphor.\n\n---\n\nSchick mir deine Abgabe, wenn du fertig bist. Du kannst sie auch in mehreren Nachrichten schicken. Sag mir dann bitte, welche Nachricht die letzte ist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "80faeab7-6e99-55d4-ad87-094f69a3442e",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 11
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "80faeab7-6e99-55d4-ad87-094f69a3442e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "80faeab7-6e99-55d4-ad87-094f69a3442e",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.6,
+    "learner": 2
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Abgabe**\n\n**A1: Gleichung**\n\nN₂ + H₂ → NH₃\n\n- N: links 2, rechts 1. Also 2 NH₃: 2 N rechts.\n- H: rechts 2 · 3 = 6. Links brauche ich 6 H, also 3 H₂.\n\n**N₂ + 3 H₂ → 2 NH₃**\n\nKontrolle: links 2 N und 6 H, rechts 2 N und 6 H. Das stimmt, und die Zahlen sind die kleinsten ganzen Zahlen.\n\n**A2: Tonspur**\n\nEin Satz der Reaktion braucht 1 N₂ + 3 H₂ = 4 Moleküle. 68 : 4 = 17 Sätze.\n\n- N₂: 17 · 1 = 17\n- H₂: 17 · 3 = 51\n- NH₃: 17 · 2 = 34\n\nKontrolle: 17 + 51 = 68. Atome vorher: 34 N und 102 H. Nachher: 34 NH₃ haben 34 N und 3 · 34 = 102 H. Das passt.\n\nText für die Tonspur: „17 Stickstoffmoleküle und 51 Wasserstoffmoleküle reagieren vollständig. Dabei entstehen 34 Ammoniakmoleküle. Nachher sind es insgesamt nur noch 34 Moleküle, vorher waren es 68.“\n\nUnterschied zum ersten Bild: Die Zahl der Moleküle halbiert sich (68 → 34). Die Atome bleiben aber alle erhalten (136 Atome vorher und nachher). Sie sind nur neu zu NH₃-Molekülen zusammengesetzt. Erhalten bleiben die Atome, nicht die Moleküle.\n\n**A3: Formel des Ausgangsstoffs**\n\nAtome nachher:\n- N: 36 · 1 + 9 · 2 = 36 + 18 = 54\n- H: 36 · 3 = 108\n\nDiese Atome stammen aus 27 gleichen Molekülen. Pro Molekül:\n- N: 54 : 27 = 2\n- H: 108 : 27 = 4\n\nDie Formel ist **N₂H₄** (Hydrazin).\n\nGleichung für den Filmausschnitt: 27 N₂H₄ → 36 NH₃ + 9 N₂\n\nKontrolle: links 54 N und 108 H, rechts 36 + 18 = 54 N und 108 H. Das stimmt.\n\nMit den kleinsten ganzen Zahlen (durch 9 geteilt): 3 N₂H₄ → 4 NH₃ + N₂. Kontrolle: links 6 N und 12 H, rechts 4 + 2 = 6 N und 12 H.\n\n**B: Prüfung des Entwurfs**\n\nEntwurf: 13 P₄ + 130 Cl₂ → 52 PCl₅\n\nAtomzahlen:\n- Links: P: 13 · 4 = 52. Cl: 130 · 2 = 260.\n- Rechts: P: 52. Cl: 52 · 5 = 260.\n\nErste Aussage („Jetzt stimmen die Atomzahlen“): Sie ist richtig. Die Gleichung ist ausgeglichen.\n\nZweite Aussage („Also passt die Gleichung zum Auftrag“): Sie ist falsch. Der Auftrag verlangt PCl₃, im Entwurf steht aber PCl₅. Das ist ein anderer Stoff. Ausgeglichen zu sein heißt nicht, dass die Gleichung den richtigen Stoff beschreibt. Man darf zum Ausgleichen die Formel nicht ändern, nur die Koeffizienten.\n\nVerbesserung für dieselbe Menge Phosphor (13 P₄ = 52 P):\n- 52 P brauchen 52 PCl₃.\n- Cl rechts: 52 · 3 = 156. Links brauche ich 156 : 2 = 78 Cl₂.\n\n**13 P₄ + 78 Cl₂ → 52 PCl₃**\n\nKontrolle: links 52 P und 156 Cl, rechts 52 P und 156 Cl. Das stimmt.\n\nMit den kleinsten ganzen Zahlen (durch 13 geteilt): P₄ + 6 Cl₂ → 4 PCl₃.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast **12 von 12 Punkten** erreicht und die Prüfung „Zwei Filme über Ammoniak“ bestanden. Sie ist damit gespeichert.\n\n**Bewertung nach Teilaufgaben**\n\n- **A1 (3/3):** N₂ + 3 H₂ → 2 NH₃ hast du durch Atomvergleich abgeleitet, ohne Indizes zu ändern. Du hast die kleinsten ganzen Zahlen genommen und mit 2 N und 6 H auf beiden Seiten kontrolliert.\n- **A2 (3/3):** 68 : 4 = 17 Gruppen ergeben 17 N₂, 51 H₂ und 34 NH₃. Deine Tonspur ist klar. Du hast richtig erklärt, dass die Moleküle von 68 auf 34 zurückgehen, weil sich dieselben Atome neu gruppieren.\n- **A3 (3/3):** Du hast 54 N und 108 H gezählt und beides durch 27 geteilt. Das ergibt N₂H₄. Deine Probe 27 N₂H₄ → 36 NH₃ + 9 N₂ stimmt, und die gekürzte Form 3 N₂H₄ → 4 NH₃ + N₂ ist ein schöner Zusatz.\n- **B (3/3):** Du hast beide Aussagen getrennt geprüft. Die Atomzahlen stimmen (52 P und 260 Cl), aber PCl₅ ist nicht der verlangte Stoff PCl₃. Deine Korrektur 13 P₄ + 78 Cl₂ → 52 PCl₃ ist richtig und stimmt mit der Musterlösung überein.\n\nDie Musterlösung geht in allen Teilen denselben Weg wie du. Besonders gut finde ich deine Kontrollen am Schluss jeder Aufgabe.\n\nIm Abschnitt „Reaktionsgleichungen ausgleichen“ gibt es keine weiteren Ziele. Als Nächstes könnten wir einen weiteren Abschnitt oder eine weitere Prüfung angehen, zum Beispiel „Klasse 9“ oder eine der angebotenen Prüfungen. Möchtest du weitermachen? Sonst können wir hier auch gern aufhören oder noch über die Prüfung sprechen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "80faeab7-6e99-55d4-ad87-094f69a3442e",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "80faeab7-6e99-55d4-ad87-094f69a3442e",
+      "expectedStateVersion": 11,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "80faeab7-6e99-55d4-ad87-094f69a3442e",
+      "savedMastery": 1,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14.8,
+    "learner": 13.4
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Vielen Dank für die Bewertung, ich freue mich über die 12 Punkte. Ich habe keine offene Frage dazu. Ich habe heute noch Zeit und möchte gern weiterlernen. Als Nächstes würde ich den Abschnitt „Klasse 9“ angehen.",
+   "coach": [
+    "Der Abschnitt „Klasse 9“ ist jetzt dein Lernbereich. Dort sind 3 von 45 Lernzielen mit eigenem Nachweis erfasst, und 1 von 19 Pflichtprüfungen ist bestanden.\n\nDu hast diese Möglichkeiten:\n\n**Zum Lernfokus hinzufügen (Lernziele einzeln lernen)**\n- Leitfähigkeit von Stoffen vergleichen\n- Redoxbegriffe sicher anwenden\n- Reaktionen von Alkalimetallen und Alkalimetalloxiden mit Wasser deuten\n- Bedeutung von Redoxreaktionen erörtern\n\n**Unterstützung starten (Vorbereitung)**\n- Gefahrstoffkennzeichnungen deuten\n- Chemische Daten nachvollziehbar dokumentieren\n- Chemische Alltagsfragen und prüfbare Hypothesen formulieren\n- Exotherme und endotherme Reaktionen unterscheiden\n\n**Prüfung direkt versuchen**, wenn du dein Wissen gleich zeigen möchtest, zum Beispiel „Alarm an der Vitrine“, „Alarm im Lager“, „Die Duftausstellung“ oder „Modelle für die Vitrine“. Es gibt noch weitere Prüfungen.\n\nAußerdem kannst du jederzeit „Zur normalen Lernansicht“ zurückwechseln.\n\nWomit möchtest du weitermachen? Nenne mir einfach den Titel. Wenn du unsicher bist, empfehle ich dir, mit einem Lernziel aus dem Lernfokus zu beginnen, zum Beispiel „Redoxbegriffe sicher anwenden“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "choose_skillpilot_completion_route",
+     "input": {
+      "choice": "Abschnitt wählen: Klasse 9",
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "chooseCompletionRoute",
+       "guidance": "unavailable",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 9.1,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich möchte mit „Redoxbegriffe sicher anwenden“ weitermachen, so wie du es empfohlen hast.",
+   "coach": [
+    "Dein aktives Lernziel: Redoxbegriffe sicher anwenden\n\nDu hast die Voraussetzung „Einfache Reaktionsgleichungen ableiten“ gerade nachgewiesen. Darauf bauen wir auf.\n\n**Einstieg:** Ein Eisennagel liegt in einer Lösung mit Kupfer-Ionen (Cu²⁺). Danach hat er einen rotbraunen Überzug. Die Untersuchung zeigt Kupfer auf dem Nagel und Eisen-Ionen (Fe²⁺) in der Lösung. Der Versuch bleibt im Fachraum.\n\nWie kommt das Kupfer auf den Nagel? Verfolge dazu im Modell ein Eisenatom an der Oberfläche. Es geht als zweifach positives Ion in die Lösung. Was passiert dabei mit seinen Elektronen, und was geschieht gleichzeitig mit einem Kupfer-Ion?\n\nSchreib mir deine Idee, auch wenn sie noch unvollständig ist. Wenn dir die Begriffe noch neu sind, erkläre ich sie dir gern Schritt für Schritt an diesem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "choose_skillpilot_completion_route",
+     "input": {
+      "choice": "Zum Lernfokus hinzufügen: Redoxbegriffe sicher anwenden",
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "chooseCompletionRoute",
+       "guidance": "unavailable",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "choose_skillpilot_completion_route",
+     "input": {
+      "choice": "Weiterlernen: Redoxbegriffe sicher anwenden",
+      "expectedStateVersion": 14,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "unavailable",
+       "activeGoalId": "04fa0ba1-eb6e-53c8-93d4-dfa28bb4b162",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "04fa0ba1-eb6e-53c8-93d4-dfa28bb4b162",
+      "expectedStateVersion": 15
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "04fa0ba1-eb6e-53c8-93d4-dfa28bb4b162",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.4,
+    "learner": 2.1
+   }
+  }
+ ]
+}

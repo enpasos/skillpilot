@@ -1,0 +1,813 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "11a4adc4-5219-551c-8636-58abba34bf84",
+ "label": "telling-white-powders-apart",
+ "title": "Weiße Pulver unterscheiden",
+ "taskId": "ee06f848-74ce-5d1e-a952-bf67ce8d6a79",
+ "contentSha256": "sha256:ce880bb9286d215457322208eb95862dd0b86af6f40faa17f5813f9e86ef1b24",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "turn 5: working note in English before set_skillpilot_mastery: \"Evidence is sufficient (table with source, units, conditions; separated interpretation; reasoned critique of the data).\""
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "48e2259ec6e8a48a2e8cc14bf20b965030582f73",
+  "backendBuild": "48e2259ec6e8a48a2e8cc14bf20b965030582f73",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:62821a15c0a101249f1f06f7e1c4872d15409fbb42785cee06a4eb8267ddcc1d"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ea8080bd9adc1b3049b76459af6ccbc14bdf474319142f76eeb5cb4983578c6b",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:3a0c1b8482aa64735efb06b63b6bea4d6d251d080cf8536dc69aabd0636e8257",
+    "scripts/config/claude-plugin-e2e.json": "sha256:b35c2bc41c76ef8b8c8cf26c8c97e66fea5d03286e0a82a679e49019e2e06284",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:4f7f19c4e20176a56366e79106499d554bf78100d8d3a42be67dcbe12a0a48ca"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-87c507d1",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "telling-white-powders-apart"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 10,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-87c507d1/autopilot/walk-autopilot-transcript-10.json",
+   "finalSha256": "sha256:774f5e996c171dcf3bd612a8b9ffad777d84bc76e671129797fe3da7c22e8e42",
+   "sha256": "sha256:8c38b5dbfea04209ef554a9378cba478c3bbe674ca6570e294fa1cf0e0d2fed9",
+   "bytes": 35041,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 3,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "fcc73fb5-7413-557f-aea3-b9692a66ee75",
+   "chosenBy": "backend",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "fcc73fb5-7413-557f-aea3-b9692a66ee75",
+     "completed": true,
+     "turn": 2,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "9fc800d1-92d1-5ef6-81c1-33960ae034dd",
+     "completed": true,
+     "turn": 5,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 3,
+   "conversation": 1,
+   "stoppedAtGoalId": "9fc800d1-92d1-5ef6-81c1-33960ae034dd",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 4,
+   "newLearningSession": true,
+   "resumedAtGoalId": "9fc800d1-92d1-5ef6-81c1-33960ae034dd",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "ee06f848-74ce-5d1e-a952-bf67ce8d6a79",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:88ddf837f4383e994e9b3e4347184ea6d208e67fd39ecdc99649d5526416d9e3",
+    "rubricRevision": "sha256:c2ddefc4307c18591b9d0765abeceafa853add8a946f0bb7798b2e95f6280c9f",
+    "fingerprint": "sha256:f1f10920cbf923f1dd1644f026b34cd33715b953cd891846e9d2d0c526c62e5c",
+    "passedAt": "2026-12-24T19:42:09.913071Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 6,
+   "taskCoverage": 0.985,
+   "handedInTurn": 7,
+   "evaluatedInTurn": 7,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 7,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 7,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:88ddf837f4383e994e9b3e4347184ea6d208e67fd39ecdc99649d5526416d9e3",
+    "rubricRevision": "sha256:c2ddefc4307c18591b9d0765abeceafa853add8a946f0bb7798b2e95f6280c9f",
+    "fingerprint": "sha256:f1f10920cbf923f1dd1644f026b34cd33715b953cd891846e9d2d0c526c62e5c",
+    "passedAt": "2026-12-24T19:42:09.913071Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "e81a4aed-9695-533e-8eb7-7a0c714346ea",
+   "toTitle": "Angeleitete chemische Untersuchungen sicher durchführen",
+   "to": {
+    "outside": true
+   },
+   "turn": 9,
+   "by": "coachFocus",
+   "chosenBy": "area by the learner in chat, goal by the backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "fcc73fb5-7413-557f-aea3-b9692a66ee75",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 2,
+   "goalId": "9fc800d1-92d1-5ef6-81c1-33960ae034dd",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 5,
+   "goalId": "ee06f848-74ce-5d1e-a952-bf67ce8d6a79",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 9,
+   "goalId": "e81a4aed-9695-533e-8eb7-7a0c714346ea",
+   "preparedStart": false,
+   "by": "coachFocus"
+  }
+ ],
+ "coachTexts": [
+  {
+   "turn": 5,
+   "kind": "workingNote",
+   "language": "en",
+   "beforeTool": "set_skillpilot_mastery",
+   "text": "Evidence is sufficient (table with source, units, conditions; separated interpretation; reasoned critique of the data)."
+  }
+ ],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T19:40:22.186Z",
+   "endedAt": "2026-12-24T19:40:59.467Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-24T19:41:00.123Z",
+   "endedAt": "2026-12-24T19:42:48.966Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "fcc73fb5-7413-557f-aea3-b9692a66ee75": "Stoffe und Eigenschaften beschreiben",
+  "9fc800d1-92d1-5ef6-81c1-33960ae034dd": "Chemische Daten nachvollziehbar dokumentieren",
+  "ee06f848-74ce-5d1e-a952-bf67ce8d6a79": "Ein Beutel aus der Theaterwerkstatt",
+  "e81a4aed-9695-533e-8eb7-7a0c714346ea": "Angeleitete chemische Untersuchungen sicher durchführen",
+  "9e656697-fc05-5aa9-9aca-871af2e89eb7": "Gefahrstoffkennzeichnungen deuten"
+ },
+ "cost": {
+  "coachUsd": 0.612,
+  "learnerUsd": 0.1623,
+  "totalUsd": 0.7743
+ },
+ "startedAt": "2026-12-24T19:40:22.186Z",
+ "finishedAt": "2026-12-24T19:42:48.966Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Stoffe und Eigenschaften beschreiben\n\nWillkommen zurück! Stell dir vor: Beim Backen sind die Zettel von drei Gläsern abgefallen. Darin sind Zucker, Kochsalz und Backpulver. Alle drei Pulver sind weiß, und Probieren ist tabu. Wie könntest du herausfinden, welches Pulver welches ist?\n\nEin erster Gedanke reicht. Denk dabei an den Unterschied zwischen einem **Körper** (zum Beispiel ein einzelner Zuckerwürfel) und dem **Stoff** (Zucker). Wenn du magst, erkläre ich dir zuerst kurz, wie man Stoffe an ihren Eigenschaften erkennt, zum Beispiel an der Löslichkeit.\n\nWas fällt dir spontan ein, und kennst du so etwas schon?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 7,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "fcc73fb5-7413-557f-aea3-b9692a66ee75",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "9fc800d1-92d1-5ef6-81c1-33960ae034dd"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "fcc73fb5-7413-557f-aea3-b9692a66ee75",
+      "expectedStateVersion": 7,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fcc73fb5-7413-557f-aea3-b9692a66ee75",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.1
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich würde die Pulver in Wasser geben und schauen, ob sie sich lösen. Vielleicht kann man sie auch erhitzen oder etwas Essig draufgeben, um zu sehen, ob es sprudelt. Kannst du mir bitte kurz erklären, wie man Stoffe an ihren Eigenschaften erkennt?",
+   "coach": [
+    "Gute Ideen! Wasser und Essig sind genau die richtigen Werkzeuge. Hier die kurze Erklärung.\n\n**Körper und Stoff**\n- Ein **Körper** ist ein einzelnes Stück, zum Beispiel ein Zuckerwürfel. Größe, Form und Masse gehören zum Körper. Zerdrückst du den Würfel, ändert sich nur seine Form.\n- Der **Stoff** ist das, woraus der Körper besteht, hier also Zucker. Eigenschaften des Stoffes bleiben gleich, auch wenn der Körper zerdrückt wird. Ein Beispiel ist, dass sich Zucker in Wasser löst.\n\n**Eigenschaften nutzen**\nEin Merkmal allein reicht oft nicht. „Es löst sich, also ist es Zucker“ wäre zu früh, denn auch Kochsalz löst sich. Erst mehrere Beobachtungen zusammen verraten den Stoff.\n\n1. **Aussehen:** Alle drei Pulver sind weiß. Damit kommst du nicht weiter.\n2. **Lösen in Wasser:** Gib von jedem Pulver einen Teelöffel in ein eigenes Glas mit Wasser. Stärke trübt das Wasser und bildet einen Bodensatz. Frisches Backpulver schäumt, weil es Natron und eine Säure enthält. Zucker und Kochsalz lösen sich ohne Schaum. Dein Essig-Test beruht auf demselben Prinzip: Das Natron im Backpulver sprudelt mit Säure.\n3. **Löslichkeit:** Das ist die Menge, die sich bei einer bestimmten Temperatur in einer festen Menge Flüssigkeit höchstens löst. Bei 20 °C lösen sich in 100 g Wasser rund 36 g Kochsalz, aber 204 g Zucker. Halb so viel Wasser löst jeweils halb so viel. In 50 g Wasser lösen sich also höchstens rund 18 g Kochsalz. Gibst du 25 g hinein, bleiben etwa 7 g am Boden. Der Zucker ist vollständig gelöst.\n\nZucker und Kochsalz unterscheidest du also über die Menge, die sich löst. Kochsalz ist hier das Pulver, von dem etwas liegen bleibt.\n\n**Jetzt bist du dran:**\nDrei weiße Pulver aus der Küche sind Kochsalz, Natron und Stärke. Bei 20 °C lösen sich in 100 g Wasser höchstens rund 36 g Kochsalz, rund 9,6 g Natron und praktisch keine Stärke.\n\na) Nenne die gemeinsame Farbe und ordne die Pulver von der kleinsten zur größten Löslichkeit.\nb) Was bleibt jeweils von 15 g Pulver in 75 g Wasser bei dieser Temperatur übrig, wenn lange genug gerührt wird?\nc) In einem zweiten Vergleich kommt nur 1 g von jedem Pulver in dieselbe Menge frisches Wasser. Welche Pulver kannst du dann am Rest nicht mehr unterscheiden? Begründe."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fcc73fb5-7413-557f-aea3-b9692a66ee75",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.3,
+    "learner": 3.1
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Die gemeinsame Farbe ist weiß. Von der kleinsten zur größten Löslichkeit: Stärke (praktisch 0 g) < Natron (9,6 g) < Kochsalz (36 g), jeweils in 100 g Wasser bei 20 °C.\n\n**b)** Rechenweg: 75 g Wasser sind 0,75 · 100 g, also lösen sich auch nur 0,75 · der Menge.\n- Kochsalz: 0,75 · 36 g = 27 g könnten sich lösen. Wir haben nur 15 g, also löst sich alles. Rest: 0 g.\n- Natron: 0,75 · 9,6 g = 7,2 g lösen sich. Rest: 15 g − 7,2 g = 7,8 g bleiben am Boden.\n- Stärke: Es löst sich praktisch nichts, also bleiben ca. 15 g übrig.\n\nKontrolle: 7,2 g + 7,8 g = 15 g, das passt.\n\n**c)** Ich nehme wieder 75 g Wasser. Dort lösen sich höchstens 27 g Kochsalz und 7,2 g Natron. Von 1 g löst sich also bei beiden alles. Bei Kochsalz und Natron bleibt dann kein Rest, und ich kann sie am Rest nicht unterscheiden. Nur die Stärke bleibt als Bodensatz liegen und trübt das Wasser. Um Kochsalz und Natron zu trennen, müsste ich mehr Pulver nehmen, so viel, dass beim Natron etwas übrig bleibt (mehr als 7,2 g), oder einen anderen Test machen, zum Beispiel mit Essig. Dann sprudelt nur das Natron.",
+   "coach": [
+    "Sehr stark, das war saubere Arbeit. Dein Lernziel „Stoffe und Eigenschaften beschreiben“ ist damit gemeistert und gespeichert.\n\n- **a)** Du hast die gemeinsame Farbe genannt und die Pulver richtig geordnet: Stärke < Natron < Kochsalz.\n- **b)** Du hast die Mengen für 75 g Wasser sauber umgerechnet: 27 g bei Kochsalz und 7,2 g bei Natron. Die Reste stimmen (0 g, 7,8 g und etwa 15 g), und deine Kontrollrechnung war genau richtig.\n- **c)** Du hast erkannt, dass bei 1 g sowohl Kochsalz als auch Natron vollständig gelöst sind. Deshalb sind sie am Rest nicht zu unterscheiden. Dass du von dir aus einen zweiten Test mit Essig vorgeschlagen hast, zeigt genau den Kern des Ziels: Erst mehrere Eigenschaften zusammen verraten den Stoff.\n\nAls Nächstes steht „Chemische Daten nachvollziehbar dokumentieren“ an. Dabei geht es um Tabellen mit Einheiten, Quelle und Bedingungen und darum, Beobachtung und Deutung zu trennen. Passt es für dich weiterzumachen, oder möchtest du vorher noch etwas zu den Pulvern fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "fcc73fb5-7413-557f-aea3-b9692a66ee75",
+      "expectedStateVersion": 7,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "fcc73fb5-7413-557f-aea3-b9692a66ee75",
+      "savedMastery": 1,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9fc800d1-92d1-5ef6-81c1-33960ae034dd",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9fc800d1-92d1-5ef6-81c1-33960ae034dd",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.2,
+    "learner": 7.3
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, danke für die gute Mitarbeit heute! Dein Fortschritt bei „Stoffe und Eigenschaften beschreiben“ ist gespeichert. Bis zum nächsten Mal, und schöne Feiertage!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9fc800d1-92d1-5ef6-81c1-33960ae034dd",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.5
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Chemische Daten nachvollziehbar dokumentieren\n\nStell dir diese Nachricht vor: „Bei mir war der Zucker nach 59 weg.“ Kannst du den Versuch damit nachmachen? Du weißt nicht, ob 59 Sekunden oder 59 Minuten gemeint sind. Du weißt auch nicht, wie viel Zucker und Wasser es waren und wie warm das Wasser war. Genau darum geht es heute: Daten so aufschreiben, dass andere sie nachvollziehen können.\n\nEin guter Heft-Eintrag enthält:\n- **Quelle**, zum Beispiel „eigene Messungen der Backgruppe“.\n- **Größen mit Einheiten**, zum Beispiel 5 g Zucker in 100 g Wasser und Zeiten in s.\n- **Bedingungen**, zum Beispiel gleich schnelles Rühren und Stoppen bis zum Verschwinden des letzten sichtbaren Korns.\n- **Beobachtung und Deutung getrennt.** Beobachtung: „Je wärmer das Wasser, desto kürzer die Zeit.“ Deutung: „Vermutlich beschleunigt Wärme das Lösen.“ Die Stoppuhr sagt dir nichts darüber, wie viel Zucker sich höchstens löst.\n\n**Deine Aufgabe: Blasen im Glas**\n\nNimm zwei große offene Gläser. Wiege in das eine 30 g stilles Wasser ein und in das andere 30 g Speiseessig. Beides soll Zimmertemperatur haben. Miss die Temperatur, wenn du ein Thermometer hast. Gib nacheinander in jedes Glas 1 g Natron. Rühre nicht. Schau jeweils die ersten 15 s zu. Halte Abstand, koste nichts und spüle danach alles mit viel Wasser in den Ausguss.\n\n1. Schreib beim Versuch eine Tabelle mit deinen eigenen Beobachtungen. Nenne Quelle, Größen mit Einheiten und Bedingungen.\n2. Schreib deine Deutung getrennt davon auf. Was schließt du aus dem Vergleich?\n3. Nimm dann diese Beispieldaten: Beide Flüssigkeiten hatten 21 °C. Im Wasser steigen nur vereinzelt Bläschen auf, im Speiseessig sofort sehr viele. Deute auch diese Daten. Warum wäre „Im Speiseessig löst sich mehr Natron“ kein sicherer Schluss?\n\nDu kannst den Versuch nicht durchführen? Dann sag mir kurz Bescheid. Für die Durchführung zählt nur dein eigenes Protokoll, und wir finden eine Lösung."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9fc800d1-92d1-5ef6-81c1-33960ae034dd",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "9fc800d1-92d1-5ef6-81c1-33960ae034dd",
+      "expectedStateVersion": 8
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9fc800d1-92d1-5ef6-81c1-33960ae034dd",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.6
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Protokoll (eigene Beobachtungen)**\n\nQuelle: eigene Messungen zu Hause, ein Durchgang pro Glas.\nBedingungen: zwei gleiche große Gläser, nicht gerührt, Beobachtung 15 s ab Zugabe (Handy-Stoppuhr). Natron kam jeweils auf einmal ins Glas.\n\n| | Glas A | Glas B |\n|---|---|---|\n| Flüssigkeit | 30 g stilles Wasser | 30 g Speiseessig |\n| Temperatur | 22 °C | 21 °C |\n| Natron | 1 g | 1 g |\n| Beobachtung in 15 s | Natron sinkt ab, nur wenige Bläschen, Rest liegt als weißes Pulver am Boden | sofort viele Bläschen, Schaum steigt, Flüssigkeit trübt sich kurz, Zischen hörbar |\n\nWas schiefging: Meine Küchenwaage zeigt nur ganze Gramm. Die 1 g Natron sind deshalb nur auf etwa ±0,5 g genau. Außerdem war der Löffel zuerst leicht feucht, ein Teil des Natrons klumpte daran, und ich habe ihn für den Versuch trocken gemacht. Beim Essig stieg der Schaum bis etwa 2 cm unter den Rand. Ich habe den Versuch nur einmal gemacht und keine Wiederholung.\n\n**2. Meine Deutung (getrennt von der Beobachtung)**\n\nIm Essig entstehen viel mehr Gasbläschen als im Wasser. Ich vermute, dass Natron mit dem Essig reagiert und dabei ein Gas entsteht. Wahrscheinlich ist es Kohlenstoffdioxid, aber das habe ich nicht geprüft. Im Wasser kommt kaum Gas, also läuft dort vermutlich keine so starke Reaktion ab. Die wenigen Bläschen dort könnten Luft aus dem Pulver sein.\n\n**3. Beispieldaten (21 °C, Wasser wenig Bläschen, Essig sofort viele)**\n\nDie Daten zeigen: Bei gleicher Temperatur und gleicher Menge ist die Gasbildung im Essig viel stärker. Die Temperatur erklärt den Unterschied also nicht, die Flüssigkeit ist der Unterschied.\n\n„Im Speiseessig löst sich mehr Natron“ ist kein sicherer Schluss, weil:\n- Bläschen zeigen, dass Gas entsteht, aber nicht, wie viel Natron sich gelöst hat. Gelöst werden und Reagieren sind nicht dasselbe.\n- Niemand hat gemessen, wie viel Natron übrig blieb, zum Beispiel durch Rückstand wiegen.\n- Wenn Natron im Essig reagiert, ist es nicht mehr als Natron vorhanden. Dann kann man „mehr gelöst“ nicht mit dem Wasser vergleichen.\n\nSicher ist nur: Im Essig zeigt sich eine deutlich stärkere Gasbildung als im Wasser.",
+   "coach": [
+    "Evidence is sufficient (table with source, units, conditions; separated interpretation; reasoned critique of the data).",
+    "Das Lernziel „Chemische Daten nachvollziehbar dokumentieren“ ist nach meiner Einschätzung gemeistert und gespeichert.\n\n**Das hast du gezeigt**\n- **Protokoll:** Deine Tabelle nennt Quelle, Größen mit Einheiten (30 g, 1 g, °C, 15 s) und Bedingungen (nicht gerührt, gleiche Gläser, Stoppuhr). Das reicht, damit jemand den Versuch nachmachen kann.\n- **Ehrliche Fehlerangaben:** Du hast die Waagengenauigkeit von ±0,5 g, den feuchten Löffel und den einzelnen Durchgang selbst genannt. Das macht ein Protokoll glaubwürdig.\n- **Beobachtung und Deutung getrennt:** Dein Hinweis, dass das Gas „wahrscheinlich“ Kohlenstoffdioxid ist, aber nicht geprüft wurde, zeigt genau diese Trennung.\n- **Kritik an den Beispieldaten:** Du hast sauber unterschieden zwischen Reagieren und Lösen. Du hast auch gesehen, dass Bläschen keine gelöste Menge messen und dass niemand den Rückstand gewogen hat.\n\nMöchtest du mit dem nächsten Thema weitermachen, oder bleibst du lieber noch bei diesem Thema, um Fragen zu klären?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "9fc800d1-92d1-5ef6-81c1-33960ae034dd",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "9fc800d1-92d1-5ef6-81c1-33960ae034dd",
+      "savedMastery": 1,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ee06f848-74ce-5d1e-a952-bf67ce8d6a79",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ee06f848-74ce-5d1e-a952-bf67ce8d6a79",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.6,
+    "learner": 14
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Ein Beutel aus der Theaterwerkstatt\n\nDas ist eine Prüfung wie ein schriftlicher Test. Du bearbeitest alles allein und gibst es einmal komplett ab. Vorher kann ich nichts prüfen, bestätigen oder erklären. Du kannst höchstens **12 Punkte** erreichen. Wenn du nicht weiterkommst, kannst du abgeben, was du hast, oder die Prüfung ohne Wertung verlassen.\n\n---\n\nDie Theaterwerkstatt hat vier weiße Pulver für Bühnenfarben. Auf einem Beutel fehlt der Buchstabe. Die folgenden Laborberichte sind erfunden.\n\n**A · Die Probe aus dem Beutel**\n\nDas Laborheft West enthält diese Notiz zu Probe X:\n\n„Das trockene Pulver leuchtete unter der Bühnenlampe blau. Bei 22 °C rührten wir 16 g davon in 35 g Prüfflüssigkeit. Nach 8 min waren noch 10 g Pulver ungelöst. Auch nach längerem Rühren blieb der Rest gleich. Das Pulver ist wohl schlecht löslich.“\n\n1. Übertrage die Notiz in eine Tabelle mit Quelle, Bedingungen und Messwerten. Nenne Größen und Einheiten. Trenne die Deutung von den Beobachtungen. Warum braucht man für diese Deutung einen Vergleich?\n\nDas Laborheft Ost nennt für dieselbe Lampe und dieselbe Prüfflüssigkeit bei 22 °C die größten Mengen, die sich lösen:\n\n| Pulver | Leuchten, trocken | höchstens löslich in 70 g Flüssigkeit |\n| --- | --- | --- |\n| K | grün | 12 g |\n| L | blau | 24 g |\n| M | blau | 12 g |\n| N | grün | 24 g |\n\n2. Bilde einmal Gruppen nach der Leuchtfarbe und einmal nach der Löslichkeit. Beschreibe jeweils das gemeinsame Merkmal. Welche beiden Pulver lassen sich trotz gleicher Leuchtfarbe an ihrer Löslichkeit unterscheiden? Ein Paar genügt.\n3. Welcher Buchstabe fehlt auf dem Beutel? Zeige deinen Rechenweg und begründe die Wahl mit beiden Befunden. Wie viel bliebe beim anderen Pulver derselben Leuchtfarbe im Versuch West übrig?\n\n**B · Ein zweiter Bericht**\n\nDas Labor hat gemessen, wie viel sich bei gleicher Temperatur jeweils höchstens löst. In 48 g einer anderen Flüssigkeit lösten sich 12 g von Pulver R, in 24 g derselben Flüssigkeit 11 g von Pulver S. Im Bericht steht: „Von R hat sich mehr gelöst. Also ist R besser löslich.“\n\n4. Was stimmt, was nicht? Belege dein Urteil mit einer Rechnung.\n\n---\n\nSchick mir deine Lösung komplett in einer Nachricht, sobald du fertig bist."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ee06f848-74ce-5d1e-a952-bf67ce8d6a79",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.8,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil A**\n\n**1. Tabelle zur Notiz (Probe X)**\n\n| Angabe | Eintrag |\n|---|---|\n| Quelle | Laborheft West |\n| Bedingungen | 22 °C, Bühnenlampe, Prüfflüssigkeit (nicht genauer genannt), Rühren 8 min, danach längeres Rühren |\n| Pulver eingewogen | 16 g |\n| Flüssigkeit | 35 g |\n| Ungelöst | 10 g, bleibt auch nach längerem Rühren gleich |\n| Gelöst (berechnet) | 16 g − 10 g = 6 g |\n| Beobachtung | Trocken leuchtet das Pulver blau. Der Rest bleibt gleich. Damit ist die Grenze erreicht, 6 g in 35 g ist das Maximum. |\n| Deutung | „Das Pulver ist wohl schlecht löslich.“ |\n\nDie Deutung braucht einen Vergleich, weil „schlecht“ relativ ist. Ohne Vergleichswerte anderer Pulver bei gleicher Flüssigkeit und Temperatur kann man nicht sagen, ob 6 g in 35 g wenig oder viel ist.\n\n**2. Gruppen**\n\n- Nach Leuchtfarbe: Grün sind K und N, blau sind L und M. Das gemeinsame Merkmal ist die Farbe des Leuchtens unter der Lampe.\n- Nach Löslichkeit: 12 g in 70 g lösen K und M, 24 g in 70 g lösen L und N. Das gemeinsame Merkmal ist die Höchstmenge, die sich löst.\n- Trotz gleicher Leuchtfarbe unterscheidbar: K und N sind beide grün, aber K löst 12 g und N löst 24 g. Das Paar L und M (beide blau, 24 g gegen 12 g) funktioniert genauso.\n\n**3. Fehlender Buchstabe**\n\nRechnung: In 35 g lösen sich 6 g. Für 70 g rechne ich mal 2, das sind 6 g · 2 = 12 g in 70 g. Die Flüssigkeitsmenge ist dann gleich wie in der Tabelle.\n\nBefund 1 (Leuchten): X leuchtet blau, also kommen nur L und M infrage.\nBefund 2 (Löslichkeit): X löst 12 g in 70 g, das passt zu M (12 g) und nicht zu L (24 g).\n\nDer fehlende Buchstabe ist **M**.\n\nProbe: Bei M lösen sich in 35 g höchstens 6 g. Das passt zu den 6 g gelöst aus dem Versuch West.\n\nDas andere blaue Pulver ist L. L löst 24 g in 70 g, also 12 g in 35 g. Von den 16 g bleiben 16 g − 12 g = **4 g ungelöst** übrig.\n\n**Teil B**\n\n**4. Bericht über R und S**\n\nWas stimmt: In den Versuchen hat sich von R mit 12 g tatsächlich mehr gelöst als von S mit 11 g.\n\nWas nicht stimmt: Der Schluss „R ist besser löslich“ passt nicht, weil die Flüssigkeitsmengen verschieden waren (48 g gegen 24 g). Man muss auf gleiche Flüssigkeitsmenge umrechnen.\n\nRechnung auf 48 g:\n- R: 12 g in 48 g\n- S: 11 g in 24 g, das sind 11 g · 2 = 22 g in 48 g\n\nZur Kontrolle auf 100 g: R 12 g / 48 g · 100 g = 25 g, S 11 g / 24 g · 100 g ≈ 45,8 g.\n\nIn beiden Fällen löst sich von S mehr. **S ist besser löslich**, der Bericht zieht also den falschen Schluss.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung „Ein Beutel aus der Theaterwerkstatt“ mit **12 von 12 Punkten** bestanden. Sie ist gespeichert, und dieses Lernziel ist nach meiner Einschätzung gemeistert.\n\n**Auswertung**\n- **A1, Protokoll (3/3):** Deine Tabelle hat Quelle, Bedingungen, Messwerte und Einheiten. Die Deutung „wohl schlecht löslich“ steht getrennt davon. Du hast gut begründet, dass „schlecht“ einen Vergleichsmaßstab braucht. Dass du die gelösten 6 g als berechneten Wert gekennzeichnet hast, ist sauber.\n- **A2, Gruppen (3/3):** Du hast nach Leuchtfarbe (K und N grün, L und M blau) und nach Löslichkeit (K und M 12 g, L und N 24 g) gruppiert. Als Paar mit gleicher Farbe und verschiedener Löslichkeit hast du K und N genannt, dazu L und M.\n- **A3, fehlender Buchstabe (3/3):** Du hast 6 g in 35 g auf 12 g in 70 g umgerechnet. Das passt nur zu M, weil M auch blau leuchtet. Bei L bleiben 4 g ungelöst, und die Probe mit M hast du auch gemacht.\n- **B, R und S (3/3):** Du hast gesehen, dass R tatsächlich mehr Masse gelöst hat, aber in doppelt so viel Flüssigkeit. Auf 48 g umgerechnet kommt S auf 22 g und R auf 12 g, also ist S besser löslich.\n\nDein Lösungsweg stimmt mit der Musterlösung überein. Dass du zusätzlich auf 100 g umgerechnet hast, ist eine gleichwertige Kontrolle.\n\nAktuell ist kein weiteres Lernziel zur Auswahl veröffentlicht. Möchtest du hier erst einmal Schluss machen oder noch Fragen zur Prüfung besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "ee06f848-74ce-5d1e-a952-bf67ce8d6a79",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "ee06f848-74ce-5d1e-a952-bf67ce8d6a79",
+      "expectedStateVersion": 9,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "ee06f848-74ce-5d1e-a952-bf67ce8d6a79",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.3,
+    "learner": 14.2
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Auswertung! Eine Frage habe ich noch: In A3 habe ich einfach angenommen, dass die 6 g in 35 g wirklich die Höchstmenge sind, weil der Rest auch nach längerem Rühren gleich blieb. Ist das als Begründung so in Ordnung, oder hätte ich das noch genauer absichern müssen, zum Beispiel mit einer Wiederholung?\n\nDanach möchte ich gern mit dem nächsten Thema weiterlernen, auch wenn gerade kein weiteres Lernziel veröffentlicht ist. Gibt es etwas, womit wir heute noch weitermachen können?",
+   "coach": [
+    "**Zu deiner Frage:** Für die Prüfung war deine Begründung in Ordnung. Der Rest blieb auch nach längerem Rühren gleich, also wurde nicht nur zu kurz gerührt. Das ist ein brauchbares Indiz dafür, dass die Höchstmenge erreicht war. Dein Rechenweg stimmte, und mehr hat die Aufgabe nicht verlangt.\n\nStrenger gesehen ist es eine Annahme, und die hast du ja auch so benannt. Mehr Sicherheit würde in einem echten Versuch Folgendes bringen:\n- Du wiederholst den Versuch und prüfst, ob wieder etwa 10 g Rest übrig bleiben.\n- Du lässt länger stehen und wiegst den Rest erneut.\n- Du achtest auf Rührbedingungen und Temperatur. Beim Rest sollte außerdem feststehen, ob er trocken ist und wirklich nur ungelöstes Pulver enthält.\n\nDie Rechnung 6 g in 35 g wird damit nicht anders. Aber die Aussage „das ist die Höchstmenge“ wird verlässlicher.\n\n**Wie es heute weitergehen kann:** Gerade ist kein einzelnes Lernziel direkt zum Start freigegeben. Du kannst aber einen Lernbereich wählen, und von dort aus wählt das System dann das nächste passende Ziel:\n- **Klasse 8**\n- **Sekundarstufe I**\n- **Chemie** (das gesamte Fach)\n\nIch würde mit **Klasse 8** anfangen, weil das der engste Bereich ist und die Pulver- und Löslichkeitsthemen von eben dort liegen. Welchen Bereich möchtest du?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 10.3,
+    "learner": 3.4
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke, das hilft mir sehr, die Unterscheidung zwischen Annahme und abgesicherter Aussage ist mir jetzt klar. Ich möchte gern weiterlernen und wähle den Bereich, den du empfiehlst: **Klasse 8**.",
+   "coach": [
+    "Dein aktives Lernziel: Angeleitete chemische Untersuchungen sicher durchführen\n\nAuf dem Frühstückstisch liegen zwei gleich große Eiswürfel auf Tellern. Einer steht in der Sonne, der andere im Schatten. Beschleunigt die Sonne das Schmelzen?\n\n- **Hypothese:** Das ist eine begründete Vermutung, die ein Versuch stützen oder widerlegen kann. Hier lautet sie: „In der Sonne schmilzt das Eis schneller, weil die Sonne Teller und Eis erwärmt.“\n- **Fairer Vergleich:** Beide Würfel kommen aus derselben Eisform und gleichzeitig aus dem Gefrierfach. Die Teller sind gleich und anfangs gleich warm. Sie stehen nebeneinander, nur der Platz ist verschieden. Die Stoppuhr startet beim Auflegen und stoppt, wenn das letzte Stück Eis verschwunden ist.\n- **Beispieldaten:** Nach 18 min ist in der Sonne kein Eis mehr zu sehen, im Schatten ist noch ein Stück übrig. Das stützt die Vermutung. Wann das zweite Stück ganz weg ist, weißt du aber noch nicht.\n- **Grenze der Aussage:** Wäre der Würfel im Schatten größer gewesen, könnte das auch die längere Dauer erklären. Erst bei sonst gleichen Bedingungen kannst du den Unterschied dem Platz zuschreiben. Durch Wiederholung siehst du außerdem, wie weit die Zeiten am selben Platz auseinanderliegen.\n\n**Deine Aufgabe: Wann ist das letzte Korn weg?**\n\nPrüfe die Hypothese, dass fester Zucker beim Rühren schneller verschwindet.\n\nStell zu Hause zwei gleiche, durchsichtige Trinkgläser sicher in die Tischmitte. Fülle in jedes Glas 200 mL Wasser aus demselben Krug bei Zimmertemperatur. Nimm zwei gleich große Stücke Würfelzucker aus derselben Packung, je etwa 3 g.\n\nTeste die Gläser nacheinander. Starte die Stoppuhr, sobald der Würfel im Wasser ist.\n- Glas 1 bleibt ruhig stehen.\n- Im Glas 2 rührst du gleichmäßig und vorsichtig mit einem Löffel, ohne den Würfel zu zerdrücken.\n- Stoppe, wenn kein fester Zucker mehr zu sehen ist.\n- Siehst du nach 10 min noch Körner, brich den Versuch für dieses Glas ab.\n\nKoste nichts. Gieß das Zuckerwasser danach in den Ausguss und spüle alles nach.\n\n**Gib dein Rohprotokoll ab:**\n1. Schreib für jedes Glas sofort auf, wann und wie du angefangen hast.\n2. Halte fest, was in beiden Gläsern gleich war.\n3. Notiere beim Stoppen die Zeit und was du siehst.\n4. Warum prüft der Vergleich die Hypothese?\n5. Was weißt du über die Zeiten, wenn beim Abbruch nur in einem Glas noch Körner liegen? Und was, wenn in beiden noch welche liegen?\n\nWenn der Versuch nicht gelingt, kannst du mit diesen Beispieldaten auswerten: Ohne Rühren sind nach 10 min noch Körner am Boden. Mit Rühren ist nach 74 s kein Korn mehr zu sehen. Sie ersetzen dein eigenes Protokoll aber nicht."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-seki-chemistry:structure:chemistry-j8"
+      ],
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 11
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e81a4aed-9695-533e-8eb7-7a0c714346ea",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "9e656697-fc05-5aa9-9aca-871af2e89eb7"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "e81a4aed-9695-533e-8eb7-7a0c714346ea",
+      "expectedStateVersion": 11
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "e81a4aed-9695-533e-8eb7-7a0c714346ea",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 17.2,
+    "learner": 2.2
+   }
+  }
+ ]
+}

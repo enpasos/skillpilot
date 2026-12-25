@@ -1,0 +1,1382 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "48b1c395-f2db-501e-9dbd-e6e97f9b776a",
+ "label": "spontaneous-or-not",
+ "title": "Freiwillig oder nicht?",
+ "taskId": "370799e0-d910-5120-9fb2-3a87dda708e6",
+ "contentSha256": "sha256:3138ace7c75bf5e8ed43d6e1a6fbee1b9949b5f7ee1fde085d9ab13e61fe0ffa",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "connector: turn 0: the coach mistyped the name of get_skillpilot_coach_context; the host refused the call, and the coach repeated it correctly in the same turn"
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c3d42c2b51df6fdcda0b90b37f32abae95065f32",
+  "backendBuild": "c3d42c2b51df6fdcda0b90b37f32abae95065f32",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:f1108f7e87bff0df83c59e2cfd88e78eeb329d4fe79e68ba71e1d4f4b409a433"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:5f6a1fb31dfe3372380c89e36b5c4d2cb9db9866ed578841832bd2edb47f8bbb",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:3a0c1b8482aa64735efb06b63b6bea4d6d251d080cf8536dc69aabd0636e8257",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:4f7f19c4e20176a56366e79106499d554bf78100d8d3a42be67dcbe12a0a48ca"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-a360e987",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "spontaneous-or-not"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 15,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-a360e987/manual/walk-manual-transcript-15.json",
+   "finalSha256": "sha256:b7d4ab74d74e3d3f3fa99a359e132a85ec1cec9538b36c41a13c35970f5bec72",
+   "sha256": "sha256:65d478386269ead73048b63d4bf6cf5824f3348c2501b332ba00d6936ce73b56",
+   "bytes": 66725,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 32,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "f7a335a7-265e-5d22-b2ba-08ee9a0326c6",
+   "chosenBy": "learner by a plain request to continue",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "f7a335a7-265e-5d22-b2ba-08ee9a0326c6",
+     "completed": true,
+     "turn": 1,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "5169bb6b-f065-5798-8164-9b4521e44ae8",
+     "completed": true,
+     "turn": 5,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "dcbad4e4-e954-51d7-97ca-3bacb6f0d8d5",
+     "completed": true,
+     "turn": 7,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 3,
+   "conversation": 1,
+   "stoppedAtGoalId": "5169bb6b-f065-5798-8164-9b4521e44ae8",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 4,
+   "newLearningSession": true,
+   "resumedAtGoalId": "5169bb6b-f065-5798-8164-9b4521e44ae8",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "370799e0-d910-5120-9fb2-3a87dda708e6",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:7b8c8731501d91f458cef7ae3c7b965787234a732c65eb9699e3342212ea493d",
+    "rubricRevision": "sha256:8c00b6282058b525990fbbf69025d8161410b39308b958550cb75cdc9f611cc6",
+    "fingerprint": "sha256:01a7564fc7561b6a26e1400d67d1e28b7829e998ac9c3b1bbeb08837bf99838f",
+    "passedAt": "2026-12-24T19:11:39.416990Z"
+   },
+   "earnedPoints": 20,
+   "maxPoints": 20,
+   "passingPoints": 17,
+   "presentedInTurn": 9,
+   "taskCoverage": 0.909,
+   "handedInTurn": 10,
+   "evaluatedInTurn": 10,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 10,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 20,
+   "savedInTurn": 10,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:7b8c8731501d91f458cef7ae3c7b965787234a732c65eb9699e3342212ea493d",
+    "rubricRevision": "sha256:8c00b6282058b525990fbbf69025d8161410b39308b958550cb75cdc9f611cc6",
+    "fingerprint": "sha256:01a7564fc7561b6a26e1400d67d1e28b7829e998ac9c3b1bbeb08837bf99838f",
+    "passedAt": "2026-12-24T19:11:39.416990Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "20f92ba0-f7f4-5407-bb96-07e30da9002f",
+   "toTitle": "Massenwirkungsgesetz anwenden",
+   "to": {
+    "outside": true
+   },
+   "turn": 14,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "f7a335a7-265e-5d22-b2ba-08ee9a0326c6",
+   "preparedStart": true,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 2,
+   "goalId": "5169bb6b-f065-5798-8164-9b4521e44ae8",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 6,
+   "goalId": "dcbad4e4-e954-51d7-97ca-3bacb6f0d8d5",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 9,
+   "goalId": "370799e0-d910-5120-9fb2-3a87dda708e6",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 14,
+   "goalId": "20f92ba0-f7f4-5407-bb96-07e30da9002f",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 19,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T19:07:51.175Z",
+   "endedAt": "2026-12-24T19:09:04.224Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-24T19:09:05.429Z",
+   "endedAt": "2026-12-24T19:13:00.921Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "f7a335a7-265e-5d22-b2ba-08ee9a0326c6": "Gibbs-Helmholtz-Gleichung qualitativ anwenden",
+  "5169bb6b-f065-5798-8164-9b4521e44ae8": "Reaktionsentropien berechnen (LK)",
+  "dcbad4e4-e954-51d7-97ca-3bacb6f0d8d5": "Gibbs-Helmholtz-Gleichung quantitativ anwenden (LK)",
+  "370799e0-d910-5120-9fb2-3a87dda708e6": "Nickel im Gasstrom",
+  "20f92ba0-f7f4-5407-bb96-07e30da9002f": "Massenwirkungsgesetz anwenden",
+  "6122faf0-6718-52b3-b40d-b206a2e963ae": "Lernkarten - Energie und Nachhaltigkeit",
+  "84ee8edd-c0bf-5232-8fa1-44e858a2a8e3": "Hirschhornsalz im Zylinder"
+ },
+ "cost": {
+  "coachUsd": 1.4415,
+  "learnerUsd": 0.5033,
+  "totalUsd": 1.9448
+ },
+ "startedAt": "2026-12-24T19:07:51.175Z",
+ "finishedAt": "2026-12-24T19:13:00.921Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Ich aktiviere gerade dein nächstes Lernziel und lade den aktuellen Stand, dann geht es gleich los.",
+    "Dein aktives Lernziel: Gibbs-Helmholtz-Gleichung qualitativ anwenden\n\n**Der Einstieg:** Du gibst ein bisschen Kaliumchlorid in ein Glas Wasser. Es löst sich von selbst, und das Wasser wird dabei kälter. Niemand heizt. Warum läuft ein Vorgang freiwillig ab, obwohl er Wärme braucht?\n\nDie Antwort steckt in der Gibbs-Helmholtz-Gleichung:\n\n$$\\Delta_\\mathrm{r}G=\\Delta_\\mathrm{r}H-T\\cdot\\Delta_\\mathrm{r}S$$\n\n- Ist $\\Delta_\\mathrm{r}G<0$, ist der Vorgang exergonisch und kann freiwillig ablaufen.\n- Bei der Temperatur $T$ zählt der Entropiebeitrag $T\\cdot\\Delta_\\mathrm{r}S$. Je höher $T$ ist, desto stärker wirkt er.\n- Dabei ergibt sich diese Zuordnung:\n\n| $\\Delta_\\mathrm{r}H$ | $\\Delta_\\mathrm{r}S$ | exergonisch |\n| --- | --- | --- |\n| negativ | positiv | bei jeder Temperatur |\n| positiv | negativ | nie |\n| negativ | negativ | nur bei niedriger Temperatur |\n| positiv | positiv | nur bei hoher Temperatur |\n\nBeim Lösen von KCl ist $\\Delta_\\mathrm{r}H>0$, denn das Wasser kühlt ab. Auch $\\Delta_\\mathrm{r}S>0$, denn die Ionen verteilen sich frei im Wasser. Bei Zimmertemperatur überwiegt der Entropieterm, deshalb löst sich das Salz.\n\nZwei Missverständnisse solltest du vermeiden. „Von selbst läuft nur ab, was Wärme abgibt“ ist falsch. „Freiwillig heißt schnell“ stimmt auch nicht, denn $\\Delta_\\mathrm{r}G$ sagt nur etwas über die Richtung und nichts über das Tempo.\n\n**Deine Aufgabe: Drei Reaktionen rund ums Auto.** Nimm Standardzustände an und behandle $\\Delta_\\mathrm{r}H$ und $\\Delta_\\mathrm{r}S$ als konstant.\n\n| Nr. | Reaktion | Wärme |\n| --- | --- | --- |\n| 1 | $\\mathrm{2\\,NaN_3(s)\\rightarrow2\\,Na(s)+3\\,N_2(g)}$ | exotherm |\n| 2 | $\\mathrm{2\\,NO(g)+O_2(g)\\rightarrow2\\,NO_2(g)}$ | exotherm |\n| 3 | $\\mathrm{3\\,O_2(g)\\rightarrow2\\,O_3(g)}$ | endotherm |\n\nReaktion 1 beschreibt vereinfacht das Airbag-Gas. Reaktion 2 macht aus farblosem NO braunes NO₂. Reaktion 3 ist die Bildung von Ozon.\n\n1. Welches Vorzeichen hat $\\Delta_\\mathrm{r}S^0$ jeweils? Begründe es mit den Gasteilchen.\n2. Ist die Reaktion immer, nie, nur bei niedriger oder nur bei hoher Temperatur exergonisch? Begründe das mit der Gibbs-Helmholtz-Gleichung, ohne zu rechnen.\n3. Ein Airbag liegt jahrelang unverändert im Lenkrad. Widerspricht das deiner Vorhersage für Reaktion 1?\n4. Aus dem heißen Motor kommt überwiegend NO. In kühler Luft kann daraus NO₂ entstehen. An sonnigen Tagen bildet sich bodennah viel Ozon. Wie passt das zu deinen Vorhersagen?\n\nFang gern mit dem an, was dir leichtfällt. Wenn du irgendwo unsicher bist, sag Bescheid, dann erkläre ich es dir an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "f7a335a7-265e-5d22-b2ba-08ee9a0326c6"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "f7a335a7-265e-5d22-b2ba-08ee9a0326c6"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "f7a335a7-265e-5d22-b2ba-08ee9a0326c6",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 10
+     }
+    },
+    {
+     "source": "foreign",
+     "name": "[opaque:a97eea92b6dac41c]",
+     "input": {},
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f7a335a7-265e-5d22-b2ba-08ee9a0326c6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "f7a335a7-265e-5d22-b2ba-08ee9a0326c6",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f7a335a7-265e-5d22-b2ba-08ee9a0326c6",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 29.2
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Vorzeichen von ΔrS⁰**\n\n- Reaktion 1: Links nur Feststoff, rechts 3 mol N₂(g) entstehen. Die Gasteilchenzahl steigt von 0 auf 3, also ΔrS⁰ > 0.\n- Reaktion 2: Links 3 mol Gas (2 NO + 1 O₂), rechts 2 mol Gas. Die Gasteilchenzahl sinkt, also ΔrS⁰ < 0.\n- Reaktion 3: Links 3 mol Gas, rechts 2 mol Gas. Die Gasteilchenzahl sinkt, also ΔrS⁰ < 0.\n\n**2. Exergonisch bei welcher Temperatur?**\n\nΔrG = ΔrH − T·ΔrS\n\n- Reaktion 1: exotherm, also ΔrH < 0, und ΔrS > 0. Dann ist −T·ΔrS negativ und ΔrH negativ, also ΔrG < 0 bei jeder Temperatur. Sie ist **immer** exergonisch.\n- Reaktion 2: ΔrH < 0 und ΔrS < 0. Bei niedriger Temperatur ist der Term −T·ΔrS klein und ΔrH dominiert, also ΔrG < 0. Bei hoher Temperatur wird −T·ΔrS positiv und groß genug. Das heißt: **nur bei niedriger Temperatur** exergonisch.\n- Reaktion 3: ΔrH > 0 und ΔrS < 0. Beide Terme sind positiv, also ΔrG > 0 bei jeder Temperatur. Die Reaktion ist **nie** exergonisch.\n\n**3. Airbag**\n\nNein, das ist kein Widerspruch. ΔrG < 0 sagt nur, dass die Reaktion freiwillig ablaufen kann, aber nichts über die Geschwindigkeit. Bei Zimmertemperatur ist die Aktivierungsenergie so hoch, dass die Reaktion praktisch nicht startet. Erst der Zündimpuls liefert die Energie, dann läuft sie sehr schnell ab. Das Natriumazid ist also kinetisch gehemmt, aber thermodynamisch instabil.\n\n**4. Motor, NO₂ und Ozon**\n\n- NO/NO₂: Reaktion 2 ist nur bei niedriger Temperatur exergonisch. Im heißen Motor überwiegt der Term −T·ΔrS, ΔrG > 0, also bleibt NO stabil bzw. NO₂ zerfällt. In kühler Luft ist ΔrG < 0, und NO kann zu NO₂ reagieren. Das passt zur Vorhersage.\n- Ozon: Reaktion 3 ist nie exergonisch, also bildet sich Ozon nicht freiwillig aus O₂ allein. An sonnigen Tagen wird aber Energie in Form von Licht zugeführt. Sonnenlicht spaltet z. B. NO₂ in NO und O, und das O-Atom reagiert mit O₂ zu O₃. Das ist ein anderer Weg mit Energiezufuhr von außen, der Widerspruch zu ΔrG > 0 für die reine Reaktion 3 besteht deshalb nicht.\n\nFalls ich bei 4 etwas verwechselt habe, sag bitte Bescheid.",
+   "coach": [
+    "Das war sauber gelöst, und ich sehe dieses Lernziel als gemeistert und gespeichert: **Gibbs-Helmholtz-Gleichung qualitativ anwenden**.\n\nDas hast du gezeigt:\n- **Vorzeichen von ΔrS⁰:** Du hast sie bei allen drei Reaktionen an der Änderung der Gasteilchenzahl begründet. Reaktion 1 hat ΔrS⁰ > 0 (0 → 3 mol Gas). Die Reaktionen 2 und 3 haben ΔrS⁰ < 0 (3 → 2 mol Gas).\n- **Temperaturbereich:** Du hast ihn mit ΔrG = ΔrH − T·ΔrS richtig zugeordnet. Reaktion 1 läuft immer ab, Reaktion 2 nur bei niedriger Temperatur und Reaktion 3 nie. Dein Argument über die Vorzeichen der beiden Terme war korrekt.\n- **Airbag:** Du hast klar unterschieden, dass ΔrG die Richtung angibt und nichts über das Tempo aussagt. Die Aktivierungsenergie und der Zündimpuls passen dazu.\n- **NO₂ und Ozon:** Du hast die Temperaturabhängigkeit der NO₂-Bildung erklärt. Beim Ozon hast du das Sonnenlicht als Energiequelle eingeordnet. Dein Weg über die NO₂-Photolyse ist ein schöner Zusatz.\n\nBei Teil 4 hast du nichts verwechselt.\n\nAls Nächstes kommt das Ziel **Reaktionsentropien berechnen (LK)**. Dort berechnest du ΔrS⁰ aus Tabellenwerten. Du vergleichst außerdem T·ΔrS⁰ mit ΔrH⁰ und erklärst so, warum auch endotherme Vorgänge freiwillig ablaufen können.\n\nIst es für dich okay, damit weiterzumachen? Oder möchtest du noch bei diesem Thema bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "f7a335a7-265e-5d22-b2ba-08ee9a0326c6",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "f7a335a7-265e-5d22-b2ba-08ee9a0326c6",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "5169bb6b-f065-5798-8164-9b4521e44ae8"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.2,
+    "learner": 8.6
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Reaktionsentropien berechnen (LK)\n\n**Der Einstieg:** In manchen Sofortkühlbeuteln löst sich Ammoniumnitrat in Wasser. Der Beutel wird kalt, das Lösen ist also endotherm. Reicht die Entropiezunahme trotzdem aus, damit es freiwillig abläuft?\n\n**So rechnest du:**\n- Die molare Standardentropie $S^0$ (in J/(mol·K), bei 25 °C) gibt die Entropie eines Mols im Standardzustand an. Auch Elemente haben positive Werte.\n- Die Standard-Reaktionsentropie ist die Summe der Produkte minus die Summe der Edukte. Die Zahlen vor den Formeln zählen mit.\n\nEin Beispiel ist die Ammoniaksynthese $\\mathrm{N_2+3\\,H_2\\rightarrow2\\,NH_3}$ mit den Werten 191,6, 130,7 und 192,8:\n\n$$\\Delta_\\mathrm{r}S^0=(2\\cdot192{,}8-191{,}6-3\\cdot130{,}7)\\,\\mathrm{J/(mol\\cdot K)}=-198{,}1\\,\\mathrm{J/(mol\\cdot K)}$$\n\nDas Vorzeichen passt, denn aus vier Gasteilchen werden zwei.\n\nBeim Lösen von $\\mathrm{NH_4NO_3}$ ist $\\Delta_\\mathrm{r}H^0=+25{,}7\\,\\mathrm{kJ/mol}$ und $\\Delta_\\mathrm{r}S^0=+108{,}7\\,\\mathrm{J/(mol\\cdot K)}$. Bei 298 K gilt dann:\n\n$$T\\cdot\\Delta_\\mathrm{r}S^0\\approx32{,}4\\,\\mathrm{kJ/mol}>25{,}7\\,\\mathrm{kJ/mol}$$\n\nDamit ist $\\Delta_\\mathrm{r}G^0<0$. „Endotherm heißt unmöglich“ stimmt also nicht. Achte beim Vergleich darauf, vorher von J auf kJ umzurechnen.\n\n**Deine Aufgabe: Warum Brause kalt wird.** Brausepulver enthält $\\mathrm{NaHCO_3}$ und eine feste Säure. In Wasser liefert die Säure $\\mathrm{H_3O^+}$. Es sprudelt, und die Brause wird kälter:\n\n$$\\mathrm{NaHCO_3(s)+H_3O^+(aq)\\rightarrow Na^+(aq)+CO_2(g)+2\\,H_2O(l)}$$\n\nBei 25 °C ist $\\Delta_\\mathrm{r}H^0=+31{,}4\\,\\mathrm{kJ/mol}$. Für das Oxonium-Ion zählt der Tabellenwert eines gelösten Protons (vereinbarungsgemäß null) plus der Wert für ein Wassermolekül.\n\n| Stoff | $S^0$ in J/(mol·K) |\n| --- | --- |\n| $\\mathrm{NaHCO_3(s)}$ | 101,7 |\n| $\\mathrm{H_3O^+(aq)}$ | 70,0 |\n| $\\mathrm{Na^+(aq)}$ | 59,0 |\n| $\\mathrm{CO_2(g)}$ | 213,8 |\n| $\\mathrm{H_2O(l)}$ | 70,0 |\n\n1. Welches Vorzeichen erwartest du für $\\Delta_\\mathrm{r}S^0$? Begründe es, bevor du rechnest. Berechne dann den Wert.\n2. Erkläre mit deinem Wert, warum die Reaktion im Standardzustand freiwillig ablaufen kann, obwohl sie Wärme aufnimmt.\n3. Wasserfreies Calciumchlorid löst sich ebenfalls freiwillig in Wasser. Auch im Standardzustand ist das Lösen exergonisch, mit $\\Delta_\\mathrm{r}S^0=-48{,}5\\,\\mathrm{J/(mol\\cdot K)}$, denn die Ionen schränken die Bewegung vieler Wassermoleküle ein. Wird die Lösung warm oder kalt? Begründe das mit der Gibbs-Helmholtz-Gleichung.\n\nLeg gern los. Wenn du an einer Stelle unsicher bist, erkläre ich es dir an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "5169bb6b-f065-5798-8164-9b4521e44ae8",
+      "expectedStateVersion": 11
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 12
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5169bb6b-f065-5798-8164-9b4521e44ae8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "5169bb6b-f065-5798-8164-9b4521e44ae8",
+      "expectedStateVersion": 12
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5169bb6b-f065-5798-8164-9b4521e44ae8",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 18.5,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, das ist kein Problem. Das Lernziel „Gibbs-Helmholtz-Gleichung qualitativ anwenden“ ist gespeichert. Die Aufgabe „Warum Brause kalt wird“ wartet beim nächsten Mal auf dich. Bis dahin gutes Gelingen und schöne Weihnachten!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5169bb6b-f065-5798-8164-9b4521e44ae8",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.4
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Reaktionsentropien berechnen (LK)\n\n**Ausgangsfrage:** In manchen Sofortkühlbeuteln löst sich Ammoniumnitrat in Wasser, und der Beutel wird kalt. Das Lösen ist also endotherm. Reicht die Entropiezunahme trotzdem aus, damit es freiwillig abläuft?\n\n**Das Werkzeug**\n\n- Die Standard-Reaktionsentropie ist Σ S⁰(Produkte) − Σ S⁰(Edukte). Die Koeffizienten der Reaktionsgleichung zählen mit.\n- Beispiel Ammoniaksynthese: N₂ + 3 H₂ → 2 NH₃\n  ΔᵣS⁰ = (2·192,8 − 191,6 − 3·130,7) J/(mol·K) = −198,1 J/(mol·K).\n  Das Vorzeichen passt, denn aus 4 Gasteilchen werden 2.\n- Beispiel Kühlbeutel: NH₄NO₃(s) → NH₄⁺(aq) + NO₃⁻(aq)\n  ΔᵣS⁰ = (113,4 + 146,4 − 151,1) J/(mol·K) = +108,7 J/(mol·K).\n- Dann vergleichst du in kJ/mol:\n  T·ΔᵣS⁰ = 298 K · 108,7 J/(mol·K) ≈ 32,4 kJ/mol.\n  Das ist größer als ΔᵣH⁰ = +25,7 kJ/mol. Also ist ΔᵣG⁰ < 0, und das Lösen läuft freiwillig ab.\n- „Endotherm heißt unmöglich“ ist also falsch.\n- Rechne J und kJ erst um, bevor du vergleichst.\n\n**Deine Aufgabe: Warum Brause kalt wird**\n\nBrausepulver enthält Natriumhydrogencarbonat und eine feste Säure. Es sprudelt, und die Brause wird kälter:\n\nNaHCO₃(s) + H₃O⁺(aq) → Na⁺(aq) + CO₂(g) + 2 H₂O(l)\n\nBei 25 °C ist ΔᵣH⁰ = +31,4 kJ/mol. Für das Oxonium-Ion zählt hier der Tabellenwert eines gelösten Protons (vereinbarungsgemäß null) plus der Wert für ein Wassermolekül.\n\n| Stoff | S⁰ in J/(mol·K) |\n| --- | --- |\n| NaHCO₃(s) | 101,7 |\n| H₃O⁺(aq) | 70,0 |\n| Na⁺(aq) | 59,0 |\n| CO₂(g) | 213,8 |\n| H₂O(l) | 70,0 |\n\n1. Welches Vorzeichen erwartest du für ΔᵣS⁰? Begründe es, bevor du rechnest. Berechne dann den Wert.\n2. Erkläre mit deinem Wert, warum die Reaktion im Standardzustand freiwillig ablaufen kann, obwohl sie Wärme aufnimmt.\n3. Wasserfreies Calciumchlorid löst sich ebenfalls freiwillig in Wasser, auch im Standardzustand exergonisch. Dabei ist ΔᵣS⁰ = −48,5 J/(mol·K), denn die Ionen schränken die Bewegung vieler Wassermoleküle ein. Wird die Lösung warm oder kalt? Begründe mit der Gibbs-Helmholtz-Gleichung.\n\nSchreib deine Lösung einfach hier in den Chat. Wenn du an einer Stelle nicht weiterkommst, sag Bescheid. Dann erkläre ich dir den Schritt."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5169bb6b-f065-5798-8164-9b4521e44ae8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "5169bb6b-f065-5798-8164-9b4521e44ae8",
+      "expectedStateVersion": 12
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5169bb6b-f065-5798-8164-9b4521e44ae8",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.5
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Vorzeichen von ΔᵣS⁰**\nIch erwarte ein positives Vorzeichen. Links steht kein Gas, rechts entsteht 1 mol CO₂(g). Ein Feststoff und ein Ion werden zu einem Gas, gelösten Ionen und Wasser. Das bedeutet viel mehr Unordnung.\n\nRechnung:\n- Edukte: 101,7 + 70,0 = 171,7 J/(mol·K)\n- Produkte: 59,0 + 213,8 + 2·70,0 = 412,8 J/(mol·K)\n- ΔᵣS⁰ = 412,8 − 171,7 = **+241,1 J/(mol·K)**\n\nDas passt zu meiner Erwartung.\n\n**2. Warum die Reaktion trotz Wärmeaufnahme freiwillig abläuft**\nZuerst rechne ich in kJ um:\n- T·ΔᵣS⁰ = 298 K · 241,1 J/(mol·K) = 71.848 J/mol ≈ 71,8 kJ/mol\n- ΔᵣG⁰ = ΔᵣH⁰ − T·ΔᵣS⁰ = 31,4 − 71,8 = **−40,4 kJ/mol**\n\nΔᵣG⁰ ist negativ, also ist die Reaktion exergonisch. Der Entropieterm (71,8 kJ/mol) ist größer als die aufgenommene Wärme (31,4 kJ/mol). Die Brause wird kalt, weil die Reaktion Wärme aus der Umgebung aufnimmt. Freiwillig läuft sie trotzdem ab, weil die Entropie so stark zunimmt, vor allem durch das entweichende CO₂.\n\n**3. Calciumchlorid**\n- ΔᵣS⁰ = −48,5 J/(mol·K), also −T·ΔᵣS⁰ = +298 K · 48,5 J/(mol·K) = +14.453 J/mol ≈ **+14,5 kJ/mol**\n- Mit ΔᵣG⁰ = ΔᵣH⁰ − T·ΔᵣS⁰ gilt: ΔᵣG⁰ = ΔᵣH⁰ + 14,5 kJ/mol.\n- Damit ΔᵣG⁰ < 0 wird, muss ΔᵣH⁰ < −14,5 kJ/mol sein.\n\nΔᵣH⁰ ist also deutlich negativ, das Lösen ist stark exotherm. Die Lösung wird **warm**. Der Entropieterm wirkt hier gegen die Reaktion, und die frei werdende Wärme muss ihn überkompensieren.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Das hast du sauber gelöst. Nach meiner Einschätzung ist dieses Lernziel (Reaktionsentropien berechnen, LK) gemeistert, und der Fortschritt ist gespeichert.\n\n**Das hast du selbstständig gezeigt**\n- **Vorzeichen vorhersagen:** Du hast das positive Vorzeichen mit dem entstehenden Gas begründet, bevor du gerechnet hast.\n- **Rechnen:** Du hast ΔᵣS⁰ = +241,1 J/(mol·K) korrekt berechnet, mit dem Faktor 2 für Wasser.\n- **Einheiten:** Du hast vor dem Vergleich in kJ umgerechnet. Aus T·ΔᵣS⁰ ≈ 71,8 kJ/mol und ΔᵣH⁰ = +31,4 kJ/mol ergab sich ΔᵣG⁰ ≈ −40,4 kJ/mol. Damit hast du gezeigt, warum die endotherme Reaktion freiwillig abläuft.\n- **Transfer auf CaCl₂:** Mit −T·ΔᵣS⁰ = +14,5 kJ/mol und ΔᵣG⁰ < 0 hast du gefolgert, dass ΔᵣH⁰ deutlich negativ ist. Das Lösen ist also exotherm, und die Lösung wird warm.\n\nAls Nächstes steht **„Gibbs-Helmholtz-Gleichung quantitativ anwenden (LK)“** an. Dort berechnest du ΔᵣG mit der Gibbs-Helmholtz-Gleichung. Du beurteilst, ob eine Reaktion unter gegebenen Bedingungen freiwillig abläuft oder im Gleichgewicht ist. Dabei unterscheidest du den Standardwert vom Wert für das vorliegende Gemisch.\n\nPasst es für dich, damit weiterzumachen, oder möchtest du noch bei diesem Thema bleiben und Fragen klären?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "5169bb6b-f065-5798-8164-9b4521e44ae8",
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "5169bb6b-f065-5798-8164-9b4521e44ae8",
+      "savedMastery": 1,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "dcbad4e4-e954-51d7-97ca-3bacb6f0d8d5"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.3,
+    "learner": 9.3
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Gibbs-Helmholtz-Gleichung quantitativ anwenden (LK)\n\n**Ausgangsfrage:** Kalkstein hält in den Bergen Jahrmillionen. Im Kalkwerk zerfällt er in Stunden zu gebranntem Kalk. Ab welcher Temperatur ist der Zerfall bei 1 bar CO₂ begünstigt?\n\nCaCO₃(s) ⇌ CaO(s) + CO₂(g)\n\n**Das Werkzeug**\n- ΔᵣG⁰ = ΔᵣH⁰ − T·ΔᵣS⁰. Bring zuerst die Einheiten zusammen: 160,2 J sind 0,1602 kJ. Setze immer Kelvin ein.\n- Hier sind ΔᵣH⁰ = +179,2 kJ/mol und ΔᵣS⁰ = +160,2 J/(mol·K). Für einen Überschlag behandelst du beide als konstant.\n- Bei 298 K ist ΔᵣG⁰ ≈ +131,5 kJ/mol, der Zerfall ist also endergonisch.\n- Bei 1 200 K ist ΔᵣG⁰ = 179,2 − 192,2 = −13,0 kJ/mol, der Zerfall läuft also freiwillig ab.\n- Dazwischen liegt die Grenztemperatur mit ΔᵣG⁰ = 0:\n  T = ΔᵣH⁰/ΔᵣS⁰ = 179,2/0,1602 ≈ 1 119 K, das sind rund 850 °C.\n- Oberhalb dieser Grenze ist der Zerfall mit positivem ΔᵣS⁰ begünstigt.\n- Ein positives ΔᵣG⁰ heißt nicht, dass gar kein Gas entsteht. Der Standardwert gilt nur für den festgelegten Druck. Die tatsächliche freie Reaktionsenthalpie ΔᵣG hängt auch von der Zusammensetzung ab:\n  - Ist anfangs kaum CO₂ da, kann sich welches bilden.\n  - Mit steigendem Gasdruck wird die Rückreaktion günstiger. Bei ΔᵣG = 0 stellt sich ein Gleichgewicht ein.\n  - Entweicht das Gas ständig, läuft der Zerfall weiter.\n\n**Deine Aufgabe: Hirschhornsalz im Lebkuchen**\n\nHirschhornsalz (reines Ammoniumhydrogencarbonat) lockert flache Lebkuchen. In der Hitze zerfällt es ganz in Gase:\n\nNH₄HCO₃(s) ⇌ NH₃(g) + CO₂(g) + H₂O(g)\n\n| Stoff | ΔfH⁰ in kJ/mol | S⁰ in J/(mol·K) |\n| --- | --- | --- |\n| NH₄HCO₃(s) | −849,4 | 120,9 |\n| NH₃(g) | −45,9 | 192,8 |\n| CO₂(g) | −393,5 | 213,8 |\n| H₂O(g) | −241,8 | 188,8 |\n\n1. Berechne ΔᵣH⁰ und ΔᵣS⁰. Beim Zerfall von Kalkstein nimmt die Entropie nur um 160,2 J/(mol·K) zu. Woher kommt der Unterschied? Wie groß ist die Entropieänderung je Mol neu gebildeten Gases in beiden Fällen ungefähr?\n2. Berechne ΔᵣG⁰ bei 25 °C und die Grenztemperatur für die Standardzustände. Wie begünstigt die Hitze im Backofen das Aufgehen des Teigs?\n3. Eine Dose mit Hirschhornsalz stand lange geschlossen bei 25 °C. Beim Öffnen riecht es nach Ammoniak. Widerspricht das deinem Ergebnis? Was geschieht mit dem Salz, wenn die Dose danach lange offen bleibt?\n\nSchreib deine Lösung hier in den Chat. Wenn du an einer Stelle nicht weiterkommst, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "dcbad4e4-e954-51d7-97ca-3bacb6f0d8d5",
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 14
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "dcbad4e4-e954-51d7-97ca-3bacb6f0d8d5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "dcbad4e4-e954-51d7-97ca-3bacb6f0d8d5",
+      "expectedStateVersion": 14
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "dcbad4e4-e954-51d7-97ca-3bacb6f0d8d5",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 18,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. ΔᵣH⁰ und ΔᵣS⁰**\n\nΔᵣH⁰ = [−45,9 + (−393,5) + (−241,8)] − (−849,4) = −681,2 + 849,4 = **+168,2 kJ/mol**\n\nΔᵣS⁰ = (192,8 + 213,8 + 188,8) − 120,9 = 595,4 − 120,9 = **+474,5 J/(mol·K)**\n\nDer Unterschied zum Kalkstein kommt daher, dass hier aus 1 mol Feststoff 3 mol Gas entstehen. Beim CaCO₃ entsteht nur 1 mol Gas. Die Entropie je mol neu gebildetem Gas:\n- Hirschhornsalz: 474,5 / 3 ≈ 158 J/(mol·K)\n- Kalkstein: 160,2 / 1 ≈ 160 J/(mol·K)\n\nPro mol Gas ist die Zunahme also fast gleich, etwa 160 J/(mol·K). Beim Hirschhornsalz gibt es dreimal so viele Gasteilchen.\n\n**2. ΔᵣG⁰ bei 25 °C und Grenztemperatur**\n\nT·ΔᵣS⁰ = 298 K · 0,4745 kJ/(mol·K) = 141,4 kJ/mol\n\nΔᵣG⁰ = 168,2 − 141,4 = **+26,8 kJ/mol**. Im Standardzustand ist der Zerfall bei 25 °C also endergonisch.\n\nGrenztemperatur (ΔᵣG⁰ = 0): T = 168,2 / 0,4745 ≈ **354,5 K ≈ 81 °C**\n\nIm Backofen bei etwa 180 °C (453 K) gilt:\nΔᵣG⁰ = 168,2 − 453 · 0,4745 = 168,2 − 214,9 ≈ −46,7 kJ/mol\n\nDas ist deutlich negativ. Der Term T·ΔᵣS⁰ wächst mit der Temperatur und überwiegt dann die aufgenommene Wärme. Der Zerfall läuft also freiwillig ab, und die entstehenden Gase lockern den Teig. Wegen ΔᵣS⁰ > 0 begünstigt Hitze die Reaktion.\n\n**3. Dose geschlossen und offen**\n\nDas ist kein Widerspruch. ΔᵣG⁰ > 0 gilt nur für den Standardzustand, bei dem jedes Gas mit 1 bar vorliegt. Tatsächlich gilt ΔᵣG = ΔᵣG⁰ + RT·ln Q mit Q = p(NH₃)·p(CO₂)·p(H₂O)/(p⁰)³. Ist kaum Gas in der Dose, ist Q sehr klein und ln Q stark negativ. Dann ist ΔᵣG < 0, und es bildet sich etwas Gas, bis ΔᵣG = 0 erreicht ist, also das Gleichgewicht.\n\nZur Größenordnung:\nK = exp(−26 800 / (8,314 · 298)) = exp(−10,8) ≈ 2·10⁻⁵\n\nWenn ich grob alle drei Partialdrücke gleich ansetze, ist p ≈ K^(1/3) ≈ 0,03 bar. Das ist wenig Gas, aber genug, um Ammoniak zu riechen.\n\nBleibt die Dose offen, entweichen die Gase ständig. Q bleibt dadurch klein, ΔᵣG bleibt negativ, und das Gleichgewicht wird nie erreicht. Das Salz zersetzt sich deshalb nach und nach weiter, bis es ganz weg ist. Bei 25 °C geht das vermutlich langsam, weil die Kinetik eine Rolle spielt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Auch diese Aufgabe hast du ohne Fehler gelöst. Nach meiner Einschätzung ist dieses Lernziel (Gibbs-Helmholtz-Gleichung quantitativ anwenden, LK) gemeistert, und der Fortschritt ist gespeichert.\n\n**Das hast du selbstständig gezeigt**\n- **Rechnung:** Du hast ΔᵣH⁰ = +168,2 kJ/mol, ΔᵣS⁰ = +474,5 J/(mol·K), ΔᵣG⁰ ≈ +26,8 kJ/mol und die Grenztemperatur von rund 355 K (etwa 81 °C) mit passenden Einheiten berechnet.\n- **Entropie je Mol Gas:** Die große Reaktionsentropie hast du mit 3 mol entstehendem Gas erklärt. Je Mol Gas ist die Zunahme mit etwa 160 J/(mol·K) fast gleich wie beim Kalkstein.\n- **Backofen:** Bei 453 K hast du ΔᵣG⁰ ≈ −47 kJ/mol gefunden. Du hast erklärt, dass T·ΔᵣS⁰ mit der Temperatur wächst und die Gasbildung den Teig lockert.\n- **Standardwert und Gemisch:** Du hast ΔᵣG⁰ von ΔᵣG = ΔᵣG⁰ + RT·ln Q unterschieden. Der Ammoniakgeruch in der geschlossenen Dose ist ein Gleichgewicht bei ΔᵣG = 0. Die offene Dose erreicht es nie, weil das Gas entweicht. Deine Größenordnung für K war ebenfalls richtig.\n\nFür dieses Unit-Thema sind 2 Lernkarten fällig. Ich biete dir zuerst die Karten an, danach die nächste Station: die Prüfung **„Nickel im Gasstrom“**. Dort kombinierst du die Vorzeichen von Enthalpie und Entropie, Reaktionsentropie und freie Reaktionsenthalpie, bestimmst eine unbekannte Formel und prüfst einen fremden Schluss.\n\nIst das für dich in Ordnung? Soll ich die Karten starten, oder möchtest du noch bei diesem Thema bleiben und Fragen klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "dcbad4e4-e954-51d7-97ca-3bacb6f0d8d5",
+      "expectedStateVersion": 14,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "dcbad4e4-e954-51d7-97ca-3bacb6f0d8d5",
+      "savedMastery": 1,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "370799e0-d910-5120-9fb2-3a87dda708e6"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.7,
+    "learner": 15.9
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Lernkarten zu „Freiwillig oder nicht?“ sind bereit. Es sind 2 Karten. Du bearbeitest sie in der Kartenansicht, nicht hier im Chat.\n\nSag mir einfach Bescheid, wenn du fertig bist. Dann lade ich den Stand neu und wir machen mit der Prüfung „Nickel im Gasstrom“ weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "6122faf0-6718-52b3-b40d-b206a2e963ae",
+      "practiceScopeId": "48b1c395-f2db-501e-9dbd-e6e97f9b776a",
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 15,
+      "dueCards": 2
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 2,
+    "storedRatings": 2,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.2,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich bin mit den zwei Lernkarten fertig. Ich bin bereit für die Prüfung „Nickel im Gasstrom“.",
+   "coach": [
+    "Dein aktives Lernziel: Nickel im Gasstrom\n\nDas ist eine Prüfung (maximal 20 Punkte). Du arbeitest allein und gibst alles einmal komplett ab. Bis dahin kann ich keinen Teil prüfen, bestätigen oder mit Hinweisen unterstützen. Wenn du nicht weiterkommst, kannst du abgeben, was du hast, und es wird so bewertet. Du kannst die Prüfung auch ohne Punktzahl verlassen.\n\n**Aufgabe**\n\nSehr reines Nickel lässt sich auf einem Umweg gewinnen. Im ersten Ofen strömt Kohlenstoffmonooxid bei 60 °C über unreines Nickel. Es bildet sich gasförmiges Nickeltetracarbonyl. Im zweiten Ofen bei 230 °C zerfällt diese Verbindung wieder. Reines Nickel setzt sich ab. Das Kohlenstoffmonooxid strömt zurück in den ersten Ofen.\n\nNi(s) + 4 CO(g) ⇌ Ni(CO)₄(g)\n\nBeide Gase sind sehr giftig. Die Anlage ist deshalb geschlossen und wird überwacht. Vergleiche die Reaktionen im Standardzustand. Rechne näherungsweise mit konstanten Werten für ΔᵣH⁰ und ΔᵣS⁰. Die Zitate und der Vergleich der Bildungsgeschwindigkeiten sind erfunden.\n\n| Stoff | ΔfH⁰ in kJ/mol | S⁰ in J/(mol·K) |\n| --- | --- | --- |\n| Ni(s) | 0 | 29,9 |\n| CO(g) | −110,5 | 197,7 |\n| Ni(CO)₄(g) | −602,9 | 410,6 |\n\n**A · Hin und zurück**\n\nAuch im Standardzustand ist bei der niedrigeren Temperatur die Bildung des Carbonyls begünstigt und bei der höheren der Zerfall.\n\nWelche Vorzeichen müssen ΔᵣH⁰ und ΔᵣS⁰ für die Bildung deshalb haben? Begründe ohne Rechnung mit der Gibbs-Helmholtz-Gleichung. Prüfe das Vorzeichen von ΔᵣS⁰ an der Reaktionsgleichung.\n\nBei 50 °C bildet sich in den ersten Sekunden weniger Carbonyl als bei 60 °C. Jemand folgert: „Bei 50 °C ist die Bildung endergonisch.“ Prüfe das und erkläre, wie das Heizen des ersten Ofens Tempo und freie Standard-Reaktionsenthalpie beeinflusst.\n\nBerechne ΔᵣH⁰ und ΔᵣS⁰ für den Zerfall des Nickeltetracarbonyls. Erkläre mit deinen Werten, warum er bei 230 °C freiwillig abläuft. Jemand wendet ein: „Der zweite Ofen wird doch ständig geheizt. Also wird der Zerfall dort nur erzwungen.“ Was antwortest du? Wozu braucht der Ofen die Wärme wirklich?\n\n**Vergleich mit Eisen**\n\nAuch Eisen bildet mit Kohlenstoffmonooxid eine flüchtige Verbindung. Ein Molekül enthält ein Eisenatom und eine unbekannte Zahl x gebundener CO-Moleküle.\n\nFe(s) + x CO(g) ⇌ Fe(CO)ₓ(g)\n\nFür das gasförmige Produkt ergibt sich im Modell ΔᵣH⁰ = −175,2 kJ/mol. Die freie Standard-Reaktionsenthalpie wechselt bei rund 304 K das Vorzeichen. Der Gaszustand ist hier ein rechnerischer Vergleichszustand. Berechne ΔᵣS⁰. Schätze daraus x auf die nächste ganze Zahl. Setze dazu je Mol Gas, um das die Gasmenge abnimmt, dieselbe Entropieänderung an wie beim Nickel.\n\n**B · Energie sparen am zweiten Ofen**\n\nUm Energie zu sparen, soll die Temperatur auf 130 °C sinken. Im Plan steht: „Bei dieser Temperatur ist ΔᵣG⁰ für die Bildung des Carbonyls positiv. Also verlässt nur reines Kohlenstoffmonooxid den Ofen. Den Warnmelder für Nickeltetracarbonyl können wir abschalten.“\n\nPrüfe den Schluss mit einer Rechnung. Was gilt für den Standardwert und was für die tatsächliche freie Reaktionsenthalpie, falls sich ein Gleichgewicht einstellt? Vergleiche die Standardwerte für den bisherigen und den geplanten Betrieb und beurteile den Vorschlag zum Warnmelder.\n\nSchreib deine vollständige Abgabe hier in den Chat. Du kannst sie auch in mehreren Nachrichten senden. Sag dann dazu, dass sie vollständig ist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "370799e0-d910-5120-9fb2-3a87dda708e6"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "370799e0-d910-5120-9fb2-3a87dda708e6",
+      "expectedStateVersion": 17,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 18
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 18,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "370799e0-d910-5120-9fb2-3a87dda708e6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "370799e0-d910-5120-9fb2-3a87dda708e6",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 19.8,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil A · Hin und zurück**\n\n**Vorzeichen für die Bildung**\nBei niedriger T soll ΔᵣG⁰ < 0 sein, bei hoher T soll ΔᵣG⁰ > 0 sein. Aus ΔᵣG⁰ = ΔᵣH⁰ − T·ΔᵣS⁰ folgt: Der Term −T·ΔᵣS⁰ muss mit steigender T positiver werden, also ist ΔᵣS⁰ < 0. Bei niedriger T muss ΔᵣH⁰ den Entropieterm überwiegen, also ist ΔᵣH⁰ < 0. Die Bildung ist exotherm und entropisch ungünstig.\n\nPrüfung an der Gleichung: 4 mol CO(g) werden zu 1 mol Ni(CO)₄(g). Das Ni(s) trägt kaum bei. Die Gasmenge sinkt um 3 mol, also ist ΔᵣS⁰ < 0. Das passt.\n\n**Rechnung für die Bildung**\n- ΔᵣH⁰ = −602,9 − 4·(−110,5) = −602,9 + 442,0 = **−160,9 kJ/mol**\n- ΔᵣS⁰ = 410,6 − (29,9 + 4·197,7) = 410,6 − 820,7 = **−410,1 J/(mol·K)**\n- Pro mol verschwundenem Gas: −410,1/3 ≈ −136,7 J/(mol·K)\n\n**Der Schluss „bei 50 °C endergonisch“**\n- 323 K: T·ΔᵣS⁰ = 323 · (−0,4101) = −132,5 kJ/mol, also ΔᵣG⁰ = −160,9 + 132,5 = **−28,4 kJ/mol**\n- 333 K: ΔᵣG⁰ = −160,9 + 136,6 = **−24,3 kJ/mol**\n\nBei 50 °C ist die Bildung also exergonisch, sogar stärker als bei 60 °C. Der Schluss ist falsch. Dass sich anfangs weniger bildet, ist eine Frage der Kinetik. ΔᵣG⁰ sagt nichts über das Tempo. Heizen erhöht die Geschwindigkeit, denn mehr Teilchen überwinden die Aktivierungsenergie. Gleichzeitig macht Heizen ΔᵣG⁰ der Bildung weniger negativ, weil ΔᵣS⁰ < 0. Die Grenztemperatur liegt bei T = 160,9/0,4101 ≈ 392 K ≈ 119 °C. Die 60 °C sind ein Kompromiss aus Tempo und günstiger Lage des Gleichgewichts.\n\n**Zerfall**\n- ΔᵣH⁰ = **+160,9 kJ/mol**, ΔᵣS⁰ = **+410,1 J/(mol·K)** (Vorzeichen umgekehrt)\n- 503 K: T·ΔᵣS⁰ = 503 · 0,4101 = 206,3 kJ/mol\n- ΔᵣG⁰(Zerfall) = 160,9 − 206,3 = **−45,4 kJ/mol**\n\nDer Zerfall ist exergonisch, weil aus 1 mol Gas 4 mol Gas plus Feststoff entstehen. Der Entropieterm (206,3 kJ/mol) ist größer als die aufzunehmende Wärme (160,9 kJ/mol).\n\n**Antwort auf den Einwand**\nDer Zerfall wird nicht erzwungen, er läuft freiwillig ab, denn ΔᵣG < 0. Der Ofen liefert zwei Dinge:\n1. Die Wärme, die die endotherme Reaktion aufnimmt (160,9 kJ je mol).\n2. Die hohe Temperatur, bei der T·ΔᵣS⁰ größer als ΔᵣH⁰ wird. Sie sorgt außerdem für ein ausreichendes Tempo.\n\nDie Wärme ist also der Energieeintrag für die endotherme Reaktion und stellt T ein. Sie ersetzt nicht den Antrieb durch die Entropie.\n\n**Vergleich mit Eisen**\n- ΔᵣG⁰ = 0 bei 304 K, also ΔᵣS⁰ = ΔᵣH⁰/T = −175,2 kJ/mol / 304 K = −0,5763 kJ/(mol·K) = **−576,3 J/(mol·K)**\n- Gasabnahme: 576,3/136,7 ≈ 4,2, also ≈ 4 mol\n- Die Gasmenge nimmt um x − 1 ab (x mol CO weg, 1 mol Fe(CO)ₓ neu). Also x − 1 ≈ 4 und **x = 5**. Die Formel ist Fe(CO)₅.\n- Kontrolle: Für x = 5 wären es 4 · 136,7 = 546,8 J/(mol·K). Das liegt nahe an 576,3.\n\n**Teil B · Energie sparen am zweiten Ofen**\n\n**Rechnung bei 130 °C (403 K)**\n- T·ΔᵣS⁰ = 403 · (−0,4101) = −165,3 kJ/mol\n- ΔᵣG⁰(Bildung) = −160,9 + 165,3 = **+4,4 kJ/mol**\n\nDas stimmt mit dem Plan, aber der Schluss daraus ist falsch.\n\n**Standardwert und tatsächliche Reaktionsenthalpie**\nΔᵣG⁰ > 0 gilt nur für den Standardzustand, in dem alle Gase mit 1 bar vorliegen. Die tatsächliche freie Reaktionsenthalpie ist ΔᵣG = ΔᵣG⁰ + RT·ln Q. Bei Gleichgewicht ist ΔᵣG = 0, also ΔᵣG⁰ = −RT·ln K.\n\nK = exp(−4400/(8,314 · 403)) = exp(−1,31) ≈ 0,27 = p(Ni(CO)₄)/(p(CO)⁴) in bar-Einheiten.\n\nBei p(CO) ≈ 1 bar bleiben im Gleichgewicht also etwa 0,27 bar Ni(CO)₄. Das ist ein großer Anteil und kein „nur reines CO“. Ein kleines positives ΔᵣG⁰ heißt nur, dass das Gleichgewicht nicht ganz auf der Produktseite liegt. Es heißt nicht, dass kein Produkt entsteht.\n\n**Vergleich der Standardwerte**\n\n| | ΔᵣG⁰ (Bildung) | K |\n| --- | --- | --- |\n| bisher, 230 °C | +45,4 kJ/mol | exp(−45 400/(8,314 · 503)) ≈ 2·10⁻⁵ |\n| geplant, 130 °C | +4,4 kJ/mol | ≈ 0,27 |\n\nIm geplanten Betrieb liegt K um etwa vier Zehnerpotenzen höher. Es bleibt also viel mehr Ni(CO)₄ im Gasstrom. Außerdem liegt 130 °C nur wenig über der Grenztemperatur von 119 °C. Der Zerfall hat dort nur noch ΔᵣG⁰ ≈ −4,4 kJ/mol und läuft wahrscheinlich langsamer ab.\n\n**Beurteilung**\nDer Vorschlag ist abzulehnen. Der Warnmelder darf nicht abgeschaltet werden, im geplanten Betrieb ist er sogar wichtiger. Der Gasstrom, der zurück in den ersten Ofen geht, enthält dann deutlich mehr des hochgiftigen Ni(CO)₄. Die Energieeinsparung rechtfertigt dieses Risiko nicht. Außerdem würde weniger reines Nickel abgeschieden.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung „Nickel im Gasstrom“ mit **20 von 20 Punkten** bestanden. Das Ergebnis ist gespeichert, und das Lernziel gilt nach meiner Einschätzung als gemeistert.\n\n**Bewertung**\n\n| Teil | Punkte | Was du gezeigt hast |\n| --- | --- | --- |\n| A1 · Vorzeichen | 4/4 | Bei niedriger Temperatur entscheidet ΔᵣH⁰, bei hoher T·ΔᵣS⁰. Beide Größen sind für die Bildung negativ. Das hast du an 4 → 1 Gasteilchen bestätigt. |\n| A2 · 50 °C | 4/4 | ΔᵣG⁰ liegt bei 50 °C mit −28,4 kJ/mol tiefer als bei 60 °C (−24,3 kJ/mol). Du hast Tempo und Freiwilligkeit sauber getrennt. Außerdem hast du erklärt, dass Heizen beschleunigt, obwohl ΔᵣG⁰ dabei weniger negativ wird. |\n| A3 · Zerfall | 4/4 | ΔᵣH⁰ = +160,9 kJ/mol und ΔᵣS⁰ = +410,1 J/(mol·K). Bei 503 K ist T·ΔᵣS⁰ ≈ 206,3 kJ/mol, also ΔᵣG⁰ ≈ −45,4 kJ/mol. Den Einwand „erzwungen“ hast du richtig beantwortet: Die Heizung liefert die aufgenommene Wärme und stellt die Temperatur ein. |\n| A4 · Eisen | 4/4 | ΔᵣS⁰ ≈ −576 J/(mol·K), eine Gasabnahme von rund 4 mol, also x = 5 und Fe(CO)₅. |\n| B · Warnmelder | 4/4 | Bei 130 °C ist ΔᵣG⁰ ≈ +4,4 kJ/mol. Du hast Standardwert und tatsächliche Reaktionsenthalpie unterschieden und mit K ≈ 0,27 gezeigt, dass viel Carbonyl im Gasstrom bleibt. Dein Rat, den Melder weiterlaufen zu lassen, ist richtig. |\n\n**Zur Musterlösung:** Dein Weg deckt sich mit ihr. Die Zusatzrechnungen mit der Grenztemperatur von rund 119 °C und mit K sind fachlich korrekt und gehen über die Musterlösung hinaus.\n\nFür diesen Abschnitt „Freiwillig oder nicht?“ sind damit alle 4 Lernziele erreicht. Im Moment ist kein weiteres Lernziel direkt freigeschaltet. Wenn du weitermachen willst, richtest du den nächsten Schritt auf skillpilot.com ein. Oder wir klären hier noch Fragen zur Prüfung oder zum Thema. Was möchtest du?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "370799e0-d910-5120-9fb2-3a87dda708e6",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "370799e0-d910-5120-9fb2-3a87dda708e6",
+      "expectedStateVersion": 18,
+      "earnedPoints": 20,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "370799e0-d910-5120-9fb2-3a87dda708e6",
+      "savedMastery": 1,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 19,
+    "learner": 27.7
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Vielen Dank für die Bewertung! Ich habe heute noch Zeit und möchte gern weiterlernen. Eine offene Frage habe ich vorher: Bei Teil B hast du meine Zusatzrechnung mit K gelobt. War es in Ordnung, dass ich ΔᵣG⁰ und ΔᵣS⁰ als konstant genommen habe, obwohl der Temperaturbereich von 60 °C bis 230 °C ziemlich groß ist? Oder hätte ich dazu in der Antwort etwas anmerken sollen?",
+   "coach": [
+    "Deine Frage ist berechtigt. Kurz gesagt: Die Näherung war in Ordnung, ein Satz dazu hätte deine Antwort aber noch besser gemacht.\n\n**Warum es in Ordnung war**\n- Die Aufgabe hat ausdrücklich verlangt, näherungsweise mit konstanten Werten für ΔᵣH⁰ und ΔᵣS⁰ zu rechnen. Du hast also genau das getan, was gefordert war.\n- Beide Größen hängen nur schwach von der Temperatur ab. Ihre Änderung ergibt sich aus den Wärmekapazitäten. Bei einer Reaktion mit 4 → 1 Gasteilchen ist sie nicht null, aber sie ist viel kleiner als ΔᵣH⁰ und T·ΔᵣS⁰ selbst. Die Vorzeichen und die Aussage der Teile A und B bleiben unberührt.\n\n**Was du hättest anmerken können**\nEin Satz wie „Die Werte gelten bei 298 K und sind über 60–230 °C nur genähert konstant, deshalb sind Zahlen wie 119 °C Grenztemperatur oder K ≈ 0,27 Größenordnungen und keine exakten Werte“ hätte gereicht.\n- Der Grund: Gerade deine Zusatzrechnung mit K reagiert empfindlich. K hängt exponentiell von ΔᵣG⁰ ab. Schon wenige kJ/mol Abweichung verschieben K um einen Faktor 2 bis 3.\n- Die Schlussfolgerung bleibt trotzdem robust. Bei 130 °C liegt ΔᵣG⁰ nahe null, also bleibt eine merkliche Menge Carbonyl im Gasstrom. Die Aussage „Warnmelder an“ ändert sich durch die Näherung nicht.\n\nEin Beispiel aus dem Kalkstein-Thema zeigt das auch: Die Rechnung ergab dort 850 °C, tatsächlich liegt die Grenze bei etwa 900 °C. Der Unterschied kommt genau aus der Temperaturabhängigkeit der Tabellenwerte.\n\n**Wie es weitergeht**\nEin Lernziel ist im Moment nicht direkt vorgeschlagen. Der Server bietet dir aber diese Lernbereiche zum Weiterlernen an:\n- Was von selbst abläuft\n- Halbjahr Q2\n- Sekundarstufe II\n- Chemie (gemeinsame Wurzel)\n\nWelchen Bereich möchtest du als Fokus wählen? „Halbjahr Q2“ passt am besten zu dem, was du gerade gemacht hast. Danach schlage ich dir ein konkretes nächstes Lernziel vor."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 19
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.9,
+    "learner": 3.3
+   }
+  },
+  {
+   "index": 12,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke, das hilft mir: Dann merke ich mir, bei Näherungen mit konstanten Werten kurz zu sagen, dass die Ergebnisse nur Größenordnungen sind. Ich nehme den Bereich „Halbjahr Q2“, wie du ihn empfiehlst, und möchte gern gleich damit weiterlernen.",
+   "coach": [
+    "Der Fokus steht jetzt auf „Halbjahr Q2“. Dort hast du schon 11 von 81 Zielen erreicht.\n\nFür diesen Bereich sind **3 Lernkarten fällig**. Ich schlage vor, sie zuerst zu machen. Danach geht es mit einem Lernziel weiter.\n\nDiese Lernziele kannst du danach wählen:\n\n- **Massenwirkungsgesetz anwenden.** Das passt am besten zu deinem Wissen über K und das Gleichgewicht.\n- **Energetische Kopplung endergoner und exergoner Reaktionen erklären.** Sie baut direkt auf Gibbs-Helmholtz auf.\n- **Geschwindigkeiten bestimmen.** Das ist die Kinetik, die du in der Nickel-Aufgabe von ΔᵣG⁰ getrennt hast.\n- **Energieumsatz mit Bindungsänderungen erklären.**\n- **Energieprofile chemischer Reaktionen deuten.**\n- **Das Schiff, das vom warmen Meer lebt** (Prüfung).\n- **Ein Thermometer im Gärtank** (Prüfung).\n- **Hirschhornsalz im Zylinder** (Prüfung).\n- **Traubenzucker in zwei Formen** (Prüfung).\n- Weitere Lernziele, zum Beispiel zu Löslichkeit, Gitterenergie, Farbigkeit und zu Methoden und Datenbeurteilung.\n\nSoll ich die 3 Karten starten? Und mit welchem Lernziel möchtest du danach weitermachen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-sekii-chemistry-lk:structure:chemistry-q2"
+      ],
+      "expectedStateVersion": 19,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 20
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 20,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 3,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "84ee8edd-c0bf-5232-8fa1-44e858a2a8e3"
+       ],
+       "offered": 19
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.8,
+    "learner": 2.8
+   }
+  },
+  {
+   "index": 13,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ja, bitte starte die 3 Lernkarten. Danach möchte ich mit dem Lernziel „Massenwirkungsgesetz anwenden\" weitermachen, weil du es als passendsten nächsten Schritt empfiehlst.",
+   "coach": [
+    "Die Lernkarten zu „Halbjahr Q2“ sind bereit. Es sind 3 fällige Karten. Du bearbeitest sie in der Kartenansicht, nicht hier im Chat.\n\nSag mir einfach Bescheid, wenn du fertig bist. Dann lade ich den Stand neu und wir starten mit „Massenwirkungsgesetz anwenden“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "6122faf0-6718-52b3-b40d-b206a2e963ae",
+      "practiceScopeId": "chemistry-q2",
+      "expectedStateVersion": 20,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 20,
+      "dueCards": 3
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 3,
+    "storedRatings": 3,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 5.1,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 14,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich bin mit den drei Lernkarten fertig. Bitte starte jetzt mit dem Lernziel „Massenwirkungsgesetz anwenden“.",
+   "coach": [
+    "Dein aktives Lernziel: Massenwirkungsgesetz anwenden\n\nBei Näherungen sagst du ja künftig dazu, dass die Ergebnisse nur Größenordnungen sind. Hier gilt das gleich mit: Das Modell nimmt ideales Verhalten an.\n\n**Ausgangsfrage:** Mancher Klebstoff riecht fruchtig. Das kann am Essigsäureethylester liegen. Er entsteht aus Essigsäure und Ethanol:\n\nCH₃COOH + C₂H₅OH ⇌ CH₃COOC₂H₅ + H₂O\n\nWie viel Ester entsteht im geschlossenen Gefäß? Im Modell starten wir bei fester Temperatur nur mit Säure und Ethanol.\n\n**Das Werkzeug**\n- Aus je 1,00 mol Säure und Ethanol entstehen im Gleichgewicht 0,667 mol Ester. Mit 2,00 mol Säure sind es 0,845 mol.\n- Das Massenwirkungsgesetz: Du nimmst die Gleichgewichtskonzentrationen. Das Produkt der Produkte teilst du durch das Produkt der Edukte:\n  K_c = c(Ester)·c(H₂O) / (c(Säure)·c(Ethanol)).\n- Erste Mischung: 0,667 mol Ester und ebenso viel Wasser, je 0,333 mol Säure und Ethanol bleiben. Dann ist K_c = (0,667·0,667)/(0,333·0,333) ≈ 4,0.\n- Zweite Mischung: 0,845² / (1,155·0,155) ergibt ebenfalls rund 4,0.\n- Hier stehen auf beiden Seiten zwei Moleküle. Deshalb kürzen sich Volumen und Einheiten im Bruch.\n- Allgemein gilt für aA + bB ⇌ cC + dD: K_c = c(C)^c · c(D)^d / (c(A)^a · c(B)^b). Die Zahlen vor den Formeln werden zu Exponenten, zum Beispiel c(HI)² bei 2 HI. Bei ungleichen Exponentensummen behält K_c eine Einheit.\n- Dreht man die Gleichung um, gilt der Kehrwert (beim Ester 0,25).\n- K_c weit über 1 (ohne Einheit) heißt: Die Produkte sind begünstigt. Weit darunter sind es die Ausgangsstoffe.\n- K_c = 4,0 ist kein festes Mengenverhältnis. Die Mengen hängen auch vom Start ab.\n- Setzt du Anfangsmengen ein, bekommst du statt K_c einen anderen Quotienten. Mit erst 0,40 mol Ester sind es 0,40²/0,60² ≈ 0,44.\n- K_c sagt nichts darüber, wie lange es bis zum Gleichgewicht dauert.\n\n**Deine Aufgabe: Iod im Reaktor**\n\nIn einem Reaktor mit 100 L reagieren Wasserstoff und Ioddampf bei rund 477 °C zu Iodwasserstoff. Alle drei sind Gase:\n\nH₂ + I₂ ⇌ 2 HI\n\n1. Im Rechenbeispiel enthält der Reaktor im Gleichgewicht 0,20 mol H₂, 0,20 mol I₂ und 1,40 mol HI. Stell das Massenwirkungsgesetz auf und berechne K_c aus den Konzentrationen. Auf welcher Seite liegt das Gleichgewicht? Ist auch K_c-mal so viel HI da wie H₂?\n2. Ein zweiter, gleich großer Reaktor wird bei derselben Temperatur mit je 1,00 mol H₂ und I₂ gefüllt. Zu einem bestimmten Zeitpunkt sind 0,80 mol HI entstanden. Berechne den Quotienten auch für diese Mischung. Ist das Gleichgewicht erreicht? Kannst du an K_c ablesen, wie lange es noch dauert?\n3. Wie viel HI enthält der zweite Reaktor, wenn das Gleichgewicht erreicht ist?\n\nSchreib deine Lösung hier in den Chat. Wenn du an einer Stelle nicht weiterkommst, sag Bescheid. Dann erkläre ich dir den Schritt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 23,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "84ee8edd-c0bf-5232-8fa1-44e858a2a8e3"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "20f92ba0-f7f4-5407-bb96-07e30da9002f",
+      "expectedStateVersion": 23,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 24
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 24,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "20f92ba0-f7f4-5407-bb96-07e30da9002f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "84ee8edd-c0bf-5232-8fa1-44e858a2a8e3"
+       ],
+       "offered": 18
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "20f92ba0-f7f4-5407-bb96-07e30da9002f",
+      "expectedStateVersion": 24
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "20f92ba0-f7f4-5407-bb96-07e30da9002f",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 23,
+    "learner": 2.5
+   }
+  }
+ ]
+}

@@ -1,0 +1,938 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "cb9274d3-5998-5c80-9791-14f08fba99ec",
+ "label": "what-a-formula-tells-you",
+ "title": "Was eine Formel verrät",
+ "taskId": "e46ebb02-7e0c-5390-8371-34ff99d852b0",
+ "contentSha256": "sha256:351acab45f57a9bbaa4fba20958b00a342182e3aa3db73ebd2e0622b1680cb7f",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "d29bbbf09e3ac4508b8c8e3657e526501ff4ed93",
+  "backendBuild": "d29bbbf09e3ac4508b8c8e3657e526501ff4ed93",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:84fdc4896ed55c9ae87c95110c0f1b4efe242c5e45a78c50e66f7a270122ade9"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:5f6a1fb31dfe3372380c89e36b5c4d2cb9db9866ed578841832bd2edb47f8bbb",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:3a0c1b8482aa64735efb06b63b6bea4d6d251d080cf8536dc69aabd0636e8257",
+    "scripts/config/claude-plugin-e2e.json": "sha256:937686e10d215faf73c999fa1123ae91ec199215096e5e1294bb9381ab6fa2a9",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:4f7f19c4e20176a56366e79106499d554bf78100d8d3a42be67dcbe12a0a48ca"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-0c614ec7",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "what-a-formula-tells-you"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 11,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-0c614ec7/manual/walk-manual-transcript-11.json",
+   "finalSha256": "sha256:459ac5aa4e6cdee94956407533402a09faceab10eb3eaa27c5090c4910777972",
+   "sha256": "sha256:8846d9d8932d206c63a125e9395e7f32cf00a20e08c6fd896524c48340c4b318",
+   "bytes": 32928,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 11,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "e7c363d4-e02d-4895-8750-ba62c2eb63fe",
+   "chosenBy": "learner by a plain request to continue",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "e7c363d4-e02d-4895-8750-ba62c2eb63fe",
+     "completed": true,
+     "turn": 4,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 2,
+   "conversation": 1,
+   "stoppedAtGoalId": "e7c363d4-e02d-4895-8750-ba62c2eb63fe",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 3,
+   "newLearningSession": true,
+   "resumedAtGoalId": "e7c363d4-e02d-4895-8750-ba62c2eb63fe",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "e46ebb02-7e0c-5390-8371-34ff99d852b0",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:4bcc3ac10620dbff46af1e250ba79cc73cf10cc3c5f62c23c163644e7f244a78",
+    "rubricRevision": "sha256:e1060b39a6ca9a67775e69facfba9ef8d48f9e94b32345ff04f5142dbe9e726e",
+    "fingerprint": "sha256:bca9f237ebdedaee860d63d89b5e29505b4ad9b4c1e3795e94ea456b8ac29484",
+    "passedAt": "2026-12-24T19:34:13.376106Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 6,
+   "taskCoverage": 1,
+   "handedInTurn": 7,
+   "evaluatedInTurn": 7,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 7,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 7,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:4bcc3ac10620dbff46af1e250ba79cc73cf10cc3c5f62c23c163644e7f244a78",
+    "rubricRevision": "sha256:e1060b39a6ca9a67775e69facfba9ef8d48f9e94b32345ff04f5142dbe9e726e",
+    "fingerprint": "sha256:bca9f237ebdedaee860d63d89b5e29505b4ad9b4c1e3795e94ea456b8ac29484",
+    "passedAt": "2026-12-24T19:34:13.376106Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "11bea4c6-7b8a-47e0-8293-2eb1ce34cf66",
+   "toTitle": "Einfache Reaktionsgleichungen ableiten",
+   "to": {
+    "outside": true
+   },
+   "turn": 10,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "e7c363d4-e02d-4895-8750-ba62c2eb63fe",
+   "preparedStart": true,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 6,
+   "goalId": "e46ebb02-7e0c-5390-8371-34ff99d852b0",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 10,
+   "goalId": "11bea4c6-7b8a-47e0-8293-2eb1ce34cf66",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 10,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T19:32:43.499Z",
+   "endedAt": "2026-12-24T19:33:04.018Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-24T19:33:04.646Z",
+   "endedAt": "2026-12-24T19:35:10.483Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "e7c363d4-e02d-4895-8750-ba62c2eb63fe": "Chemische Symbole und Formeln sicher nutzen",
+  "e46ebb02-7e0c-5390-8371-34ff99d852b0": "Die Duftausstellung",
+  "11bea4c6-7b8a-47e0-8293-2eb1ce34cf66": "Einfache Reaktionsgleichungen ableiten",
+  "1e372b97-6f1c-596c-8a8b-fc03193d784a": "Lernkarten - Chemische Grundlagen",
+  "72236f2c-771e-4ab6-933a-e549ee49d15b": "Kern-Hülle-Modell und Atombausteine beschreiben"
+ },
+ "cost": {
+  "coachUsd": 0.7106,
+  "learnerUsd": 0.1543,
+  "totalUsd": 0.8649
+ },
+ "startedAt": "2026-12-24T19:32:43.499Z",
+ "finishedAt": "2026-12-24T19:35:10.483Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Chemische Symbole und Formeln sicher nutzen\n\nIch habe das Lernziel für dich geöffnet und starte jetzt mit der ersten Frage.\n\nEin Gerät misst im Klassenraum \\(\\mathrm{CO_2}\\). Am Kamin warnt ein Melder vor \\(\\mathrm{CO}\\). Fehlt da eine kleine Zwei?\n\nWas liest du aus den beiden Formeln ab? Welche Atome stecken in jedem Molekül, und wie viele davon? Schreib mir einfach deine erste Idee. Wenn du unsicher bist, erkläre ich es dir gern an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e7c363d4-e02d-4895-8750-ba62c2eb63fe"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "e7c363d4-e02d-4895-8750-ba62c2eb63fe",
+      "expectedStateVersion": 8
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 9
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e7c363d4-e02d-4895-8750-ba62c2eb63fe",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "e7c363d4-e02d-4895-8750-ba62c2eb63fe",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e7c363d4-e02d-4895-8750-ba62c2eb63fe",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.1
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Nein, da fehlt keine Zwei, die beiden Formeln sind einfach zwei verschiedene Stoffe. Bei CO₂ stecken ein Kohlenstoffatom (C) und zwei Sauerstoffatome (O) im Molekül. Bei CO sind es ein Kohlenstoffatom und nur ein Sauerstoffatom. Die kleine tiefgestellte Zahl sagt, wie viele Atome des Elements davor im Molekül sind, und wenn keine Zahl dasteht, ist es eins.",
+   "coach": [
+    "Genau, das stimmt. CO₂ und CO sind zwei verschiedene Stoffe. Du hast auch die Regel mit dem Index richtig erklärt: Er gilt für das Symbol direkt davor, und wo keine Zahl steht, ist es ein Atom.\n\nJetzt kommt die Umkehrung. Die Aufgabe heißt „Ein Platz im Modellkasten“. Gelbe Kugeln stehen für Stickstoff (N), rote für Sauerstoff (O).\n\n1. Auf einer Karte steht nur der Name **Distickstofftetraoxid**. Schreib die Formel und erkläre, welche Kugeln du für das Modell brauchst.\n2. Im Kasten liegen sechs Kugeln, eine davon gelb, die übrigen rot. Reicht das für dein Modell? Begründe das. Wenn nicht, beschreibe den kleinsten nötigen Tausch.\n3. Eine andere Karte trägt die Formel \\(\\mathrm{N_2O_3}\\). Wie heißt der Stoff mit den Zahlwörtern? Wie änderst du dein fertiges Modell, damit die Atomzahlen dazu passen?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e7c363d4-e02d-4895-8750-ba62c2eb63fe",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.9,
+    "learner": 2.8
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, kein Problem. Bis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e7c363d4-e02d-4895-8750-ba62c2eb63fe",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Chemische Symbole und Formeln sicher nutzen\n\nWillkommen zurück! Wir machen mit Chemie weiter.\n\n**Einstieg:** Ein Gerät misst CO₂ im Klassenraum. Am Kamin warnt ein Melder vor CO. Fehlt dort eine kleine Zwei?\n\n**Die Kernideen:**\n- Jeder **Großbuchstabe** beginnt ein neues Elementsymbol. Ein Kleinbuchstabe gehört dazu. Na ist Natrium und Cl ist Chlor. Co ist ein Element, nämlich Cobalt. CO sind dagegen zwei Elemente, Kohlenstoff und Sauerstoff.\n- Die **tiefgestellte Zahl (Index)** gilt nur für das Symbol direkt davor. H₂O bedeutet 2 H-Atome und 1 O-Atom. Die Eins schreibt man nicht.\n- Zahlwörter zählen die Atome des folgenden Elements: mono = 1, di = 2, tri = 3, tetra = 4, penta = 5. „Oxid“ weist auf Sauerstoff hin. Kohlenstoffdioxid ist also CO₂ und Kohlenstoffmonooxid ist CO.\n- Manche Elemente bilden Paare: H₂, N₂, O₂, F₂, Cl₂, Br₂ und I₂. Metalle und Edelgase wie He schreibt man nur mit dem Symbol.\n- Merken solltest du: N, S, Mg, K, Ca, Fe, Cu und Zn. Dazu kommen die Formeln von Wasser (H₂O), Ammoniak (NH₃) und Methan (CH₄).\n\nAm Kamin fehlt also nichts. Beide Moleküle haben ein C-Atom. CO₂ hat zwei O-Atome und CO nur eines. CO ist giftig, weil es im Blut Plätze für Sauerstoff besetzt.\n\n**Deine Aufgabe: Ein Platz im Modellkasten**\n\nGelb steht für Stickstoff und Rot für Sauerstoff.\n\n1. Auf einer Karte steht nur der Name **Distickstofftetraoxid**. Schreibe die Formel und erkläre, welche Kugeln du brauchst.\n2. Im Kasten liegen sechs Kugeln. Eine ist gelb, die übrigen sind rot. Reicht das für dein Modell? Begründe das und beschreibe den kleinsten nötigen Tausch.\n3. Eine andere Karte trägt die Formel **N₂O₃**. Welchen Namen gibst du dem Stoff mit den Zahlwörtern? Wie änderst du dein fertiges Modell, damit die Atomzahlen passen?\n\nSchreib mir deine Lösung, wenn du so weit bist. Wenn du bei einem Punkt unsicher bist, sag es einfach, dann erkläre ich ihn dir genauer."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e7c363d4-e02d-4895-8750-ba62c2eb63fe",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "e7c363d4-e02d-4895-8750-ba62c2eb63fe",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e7c363d4-e02d-4895-8750-ba62c2eb63fe",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.9
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1.** Di = 2, tetra = 4. Distickstofftetraoxid hat also 2 N-Atome und 4 O-Atome, die Formel ist N₂O₄.\nIch brauche 2 gelbe Kugeln (Stickstoff) und 4 rote Kugeln (Sauerstoff), zusammen 6 Kugeln.\n\n**2.** Im Kasten sind 6 Kugeln, davon 1 gelbe und 5 rote. Die Gesamtzahl 6 passt, aber die Farben nicht: Ich brauche 2 gelbe und 4 rote, habe aber nur 1 gelbe und 5 rote. Der kleinste Tausch: Ich tausche eine rote Kugel gegen eine gelbe. Dann habe ich 2 gelbe und 4 rote.\nKontrolle: 2 + 4 = 6, passt.\n\n**3.** N₂O₃ hat 2 N-Atome und 3 O-Atome. Di = 2 und tri = 3, also heißt der Stoff Distickstofftrioxid.\nVom fertigen Modell N₂O₄ (2 gelbe, 4 rote) nehme ich eine rote Kugel weg. Dann habe ich 2 gelbe und 3 rote Kugeln, das passt zu N₂O₃.\nKontrolle: Es sind jetzt 5 Kugeln, 2 + 3 = 5.",
+   "coach": [
+    "Sehr gut gemacht! Dein Ziel „Chemische Symbole und Formeln sicher nutzen“ ist gemeistert und gespeichert.\n\n**Das hast du gezeigt:**\n- **Formel aus dem Namen bilden:** Du hast di = 2 und tetra = 4 richtig zugeordnet. Daraus hast du N₂O₄ gemacht und die Kugeln den Atomarten zugeordnet (2 gelb, 4 rot).\n- **Begründeter Tausch:** Du hast gesehen, dass die Gesamtzahl 6 passt, die Farben aber nicht (1 gelb und 5 rot statt 2 gelb und 4 rot). Dein Tausch einer roten gegen eine gelbe Kugel ist der kleinste nötige.\n- **Formel in Namen und Modell übersetzen:** N₂O₃ ist Distickstofftrioxid. Dafür hast du aus dem Modell N₂O₄ eine rote Kugel entfernt. Deine Kontrollen durch Nachzählen waren ein gutes Vorgehen.\n\n**Wie geht es weiter?** Für diese Einheit sind 3 Lernkarten fällig. Ich würde sie als Nächstes anbieten. Danach käme die Prüfung „Die Duftausstellung“.\n\nMöchtest du mit den Karten weitermachen? Oder bleibst du noch bei Fragen zum eben Gelernten?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e7c363d4-e02d-4895-8750-ba62c2eb63fe",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e7c363d4-e02d-4895-8750-ba62c2eb63fe",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 3,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "e46ebb02-7e0c-5390-8371-34ff99d852b0"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.5,
+    "learner": 4.6
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die 3 fälligen Lernkarten zu „Was eine Formel verrät“ sind jetzt bereit. Du übst sie direkt im Kartenfenster und bewertest dich dort selbst. Die Karteninhalte zeige ich hier im Chat nicht.\n\nSag mir einfach Bescheid, wenn du fertig bist. Dann lade ich deinen Lernstand neu und wir machen mit der Prüfung „Die Duftausstellung“ weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "1e372b97-6f1c-596c-8a8b-fc03193d784a",
+      "practiceScopeId": "cb9274d3-5998-5c80-9791-14f08fba99ec",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 10,
+      "dueCards": 3
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 3,
+    "storedRatings": 3,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.6,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich bin mit den 3 Lernkarten fertig. Wir können jetzt mit der Prüfung „Die Duftausstellung“ weitermachen.",
+   "coach": [
+    "Dein aktives Lernziel: Die Duftausstellung\n\nDas ist eine Prüfung wie eine Klassenarbeit. Du arbeitest allein, gibst alles einmal ab und bekommst vorher keine Hinweise. Es gibt höchstens **12 Punkte**. Schreib deine Antworten gern zusammen in eine Nachricht.\n\n---\n\nIn den Modellen einer erfundenen Duftausstellung steht jede Kugel für ein Atom und trägt dessen Symbol. Alle Kugeln, die zusammen ein Molekül darstellen, sind fest miteinander verbunden.\n\n**A · Die Karten für die Vitrine**\n\nAuf der Karte für Campher steht C₁₀H₁₆O. Schreib für die Besucher auf, wofür jedes Symbol steht und wie viele Kugeln jeder Art ein Molekül braucht. Erkläre dabei, wie du die Zahl am letzten Symbol abliest.\n\nDas Mentholmodell hat insgesamt 31 Kugeln. Zehn tragen ein C, doppelt so viele ein H und alle übrigen ein O. Schreibe die fehlende Molekülformel in derselben Reihenfolge wie bei Campher. Zeige, wie du die Zahl der übrigen Kugeln berechnest.\n\nVon einem weiteren Modell ist die Karte abgefallen. In der Liste stehen noch C₁₄H₁₄O und C₁₀H₁₈O. Im Protokoll steht nur „29 Kugeln\". Reicht der Eintrag für eine eindeutige Wahl? Belege dein Urteil mit beiden Rechnungen. Schlage eine einzige weitere Zählung vor und gib für jede Karte das erwartete Ergebnis an.\n\n**B · Ein Foto für den Katalog**\n\nAuf dem Foto stehen zwei getrennte, vollständige Modelle mit den Karten C₇H₈ und C₈H₁₆. Ein Entwurf für den Bildtext lautet: „Zusammen 15 Kugeln mit C und 24 mit H. Das Foto zeigt also ein Molekül C₁₅H₂₄.\"\n\nPrüfe die Rechnung und den Schluss. Schreibe einen passenden Bildtext, der erklärt, worauf es beim Zählen ankommt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "e46ebb02-7e0c-5390-8371-34ff99d852b0"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "e46ebb02-7e0c-5390-8371-34ff99d852b0",
+      "expectedStateVersion": 13
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 14
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e46ebb02-7e0c-5390-8371-34ff99d852b0",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e46ebb02-7e0c-5390-8371-34ff99d852b0",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Abgabe: Die Duftausstellung**\n\n**A · Die Karten für die Vitrine**\n\n*Campher C₁₀H₁₆O:*\n- C steht für Kohlenstoff. Ein Molekül braucht 10 C-Kugeln.\n- H steht für Wasserstoff. Es braucht 16 H-Kugeln.\n- O steht für Sauerstoff. Es braucht 1 O-Kugel.\n- Am letzten Symbol O steht keine Zahl. Eine Zahl, die fehlt, bedeutet 1, denn die Eins schreibt man nicht. Der Index gilt immer nur für das Symbol direkt davor.\n- Zusammen sind das 10 + 16 + 1 = 27 Kugeln.\n\n*Menthol:*\n- C: 10 Kugeln.\n- H: doppelt so viele, also 2 · 10 = 20 Kugeln.\n- Übrige Kugeln (O): 31 − 10 − 20 = 1.\n- Die Formel ist **C₁₀H₂₀O**.\n- Kontrolle: 10 + 20 + 1 = 31. Das passt.\n\n*Das unbekannte Modell mit 29 Kugeln:*\n- C₁₄H₁₄O: 14 + 14 + 1 = 29 Kugeln.\n- C₁₀H₁₈O: 10 + 18 + 1 = 29 Kugeln.\n- Beide Karten ergeben 29 Kugeln. Der Eintrag „29 Kugeln“ reicht also **nicht** für eine eindeutige Wahl.\n- Weitere Zählung: Ich zähle nur die Kugeln mit C.\n  - Bei C₁₄H₁₄O erwarte ich 14 C-Kugeln.\n  - Bei C₁₀H₁₈O erwarte ich 10 C-Kugeln.\n- Die Zahlen sind verschieden, also ist die Wahl dann eindeutig.\n- Alternativ könnte ich die H-Kugeln zählen (14 oder 18).\n\n**B · Ein Foto für den Katalog**\n\n*Prüfung der Rechnung:*\n- C: 7 + 8 = 15. Das stimmt.\n- H: 8 + 16 = 24. Das stimmt.\n- Insgesamt sind es 15 + 24 = 39 Kugeln.\n\n*Prüfung des Schlusses:* Der Schluss ist falsch. Die Modelle stehen getrennt, es sind also zwei Moleküle. Die Kugeln sind nur innerhalb eines Moleküls verbunden. Ein Molekül C₁₅H₂₄ würde aus 39 fest verbundenen Kugeln bestehen. Das ist hier nicht der Fall. Die Summe der Atome aller Modelle gibt also keine Formel für ein Molekül an.\n\n*Bildtext:* „Das Foto zeigt zwei getrennte Moleküle: C₇H₈ mit 7 C- und 8 H-Kugeln (15 Kugeln) und C₈H₁₆ mit 8 C- und 16 H-Kugeln (24 Kugeln). Zusammen sind das 15 C-Kugeln, 24 H-Kugeln und 39 Kugeln. Beim Zählen kommt es darauf an, jedes Molekül für sich zu betrachten. Eine Formel beschreibt immer nur ein einzelnes Molekül.“\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Glückwunsch! Du hast **12 von 12 Punkten** erreicht. Die Prüfung „Die Duftausstellung“ ist bestanden und gespeichert.\n\n**Bewertung der einzelnen Teile**\n\n- **A1, Campher lesen (3 von 3):** Du hast C, H und O richtig als 10 Kohlenstoff-, 16 Wasserstoff- und 1 Sauerstoffatom gedeutet. Du hast auch erklärt, dass die fehlende Zahl am O eine 1 bedeutet und dass ein Index nur für das Symbol direkt davor gilt.\n- **A2, Menthol (3 von 3):** Du hast 2 · 10 = 20 H-Kugeln und 31 − 10 − 20 = 1 O-Kugel berechnet. Daraus ergibt sich C₁₀H₂₀O. Deine Kontrolle mit 10 + 20 + 1 = 31 war sauber.\n- **A3, die Karte mit „29 Kugeln“ (3 von 3):** Beide Karten ergeben 29 Kugeln, also reicht der Eintrag nicht für eine eindeutige Wahl. Mit der Zählung der C-Kugeln (14 oder 10) kann man die Karten unterscheiden. Die Musterlösung zählt die H-Kugeln (14 oder 18). Beide Wege sind gleichwertig, und du hast sogar beide genannt.\n- **B, das Katalogfoto (3 von 3):** Du hast die Summen 15 C und 24 H bestätigt und den Schluss widerlegt. Es sind zwei getrennte Moleküle, und eine Formel beschreibt nur ein einzelnes Molekül. Dein Bildtext trägt genau diese Aussage.\n\nEs gibt keine fachlichen Fehler, die ich anmerken müsste.\n\nMöchtest du zur Prüfung noch etwas besprechen oder nachfragen? Wenn nicht, sag Bescheid. Dann schaue ich, wie es mit deinem Personal Curriculum weitergeht."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "e46ebb02-7e0c-5390-8371-34ff99d852b0"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e46ebb02-7e0c-5390-8371-34ff99d852b0",
+      "expectedStateVersion": 14,
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e46ebb02-7e0c-5390-8371-34ff99d852b0",
+      "savedMastery": 1,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14.6,
+    "learner": 11.3
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung, ich habe dazu keine Fragen mehr. Ich habe heute noch Zeit und möchte gern mit dem nächsten Thema weiterlernen.",
+   "coach": [
+    "Die Prüfung ist abgeschlossen, und im aktuellen Lernbereich ist nichts mehr offen. Für das nächste Thema brauche ich deshalb eine Auswahl von dir. Ich wähle nicht selbst, weil es keinen eindeutig vorgegebenen Nachfolger gibt.\n\nDiese Lernbereiche stehen zur Wahl:\n\n1. **Klasse 9**\n2. **Sekundarstufe I**\n3. **Chemie** (die gemeinsame Wurzel für Chemie am Gymnasium in Deutschland). Dafür gibt es zwei Einträge, die beide „Chemie“ heißen.\n\nMit welchem Bereich möchtest du weitermachen? Ich würde mit **Klasse 9** beginnen, weil du dort gerade gelernt hast. Sobald du dich entschieden hast, setze ich den Fokus und suche das nächste Lernziel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 8,
+    "learner": 7.2
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich nehme deine Empfehlung und wähle **Klasse 9**. Dann können wir dort mit dem nächsten Lernziel weitermachen.",
+   "coach": [
+    "Der Fokus steht jetzt auf **Klasse 9**. Dort kannst du mit diesen Lernzielen starten:\n\n1. **Einfache Reaktionsgleichungen ableiten.** Du leitest Gleichungen aus Reaktionsschemata ab und gleichst sie über die Atomanzahlen aus. Das knüpft direkt an das Zählen von Atomen an, das du gerade geübt hast.\n2. **Kern-Hülle-Modell und Atombausteine beschreiben.** Es geht um Protonen, Neutronen und Elektronen sowie um Rutherfords Streuversuch.\n3. **Chemische Erkenntniswege und ihre Reichweite erklären**\n4. **Saure Alltagslösungen nach Bedeutung, Verwendung und Umgang einordnen**\n5. **Saure, alkalische und neutrale Lösungen unterscheiden.** Dabei nutzt du Indikatoren und grobe pH-Bereiche.\n6. **Alkalimetalle und ihre Verbindungen charakterisieren**\n7. **Halogene und ihre Verwendung charakterisieren**\n8. **Leitfähigkeit von Stoffen vergleichen**\n9. **Chemische Informationen aus Quellen erschließen**\n10. **Partikelgröße und Oberflächen-Volumen-Verhältnis deuten**\n\nDie Plan-Vorgabe gibt keine feste Reihenfolge vor. Ich empfehle dir deshalb **Nr. 1, Einfache Reaktionsgleichungen**, weil es inhaltlich am besten an das anschließt, was du heute schon gemacht hast.\n\nMit welchem Ziel möchtest du anfangen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-seki-chemistry:structure:chemistry-j9"
+      ],
+      "expectedStateVersion": 15
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 16
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "11bea4c6-7b8a-47e0-8293-2eb1ce34cf66"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 10.4,
+    "learner": 7
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich nehme deine Empfehlung und wähle **Einfache Reaktionsgleichungen ableiten**. Das passt gut zum Zählen von Atomen, das wir gerade geübt haben.",
+   "coach": [
+    "Dein aktives Lernziel: Einfache Reaktionsgleichungen ableiten\n\n**Einstieg:** Eine Wunderkerze sprüht helle Funken. Da verbrennen winzige Metallstückchen. Auch Magnesium brennt sehr hell. Warum steht in der Gleichung für seine Reaktion mit Sauerstoff eine **Zwei** vor dem Metall?\n\n**Das Reaktionsschema.** Links vom Pfeil stehen die **Ausgangsstoffe**, rechts die **Produkte**. Den Pfeil liest du als „reagieren zu“:\n\nMagnesium + Sauerstoff → Magnesiumoxid\n\n**Formeln einsetzen.** Magnesium ist Mg, Sauerstoff ist O₂ und Magnesiumoxid ist MgO. Das Magnesiumoxid bildet einen großen Verband und keine einzelnen Moleküle. Der erste Entwurf lautet:\n\nMg + O₂ → MgO\n\n**Zählen.** Links und rechts steht je 1 Mg. Links stecken aber 2 O-Atome im Sauerstoffmolekül, rechts nur 1. Bei einer Reaktion ordnen sich die Atome neu, und kein Atom darf verschwinden.\n\n**Die Falle:** Du darfst nicht MgO₂ schreiben. Das würde den Index ändern und damit einen anderen Stoff meinen. Stattdessen setzt du eine Zahl vor die ganze Formel. Diese Zahl heißt **Koeffizient**.\n\n- 2 MgO ergibt 2 Mg und 2 O. Jetzt fehlt links ein Magnesiumatom.\n- Mit einer 2 vor Mg bekommst du die ausgeglichene Gleichung:\n\n**2 Mg + O₂ → 2 MgO**\n\nAuf jeder Seite stehen jetzt 2 Mg und 2 O. Die Zwei vorn sagt dir, dass auf ein Sauerstoffmolekül zwei Magnesiumatome kommen.\n\n**Regeln zum Mitnehmen:**\n- Ausgleichen darfst du nur mit Koeffizienten. Indizes bleiben unverändert.\n- Eine 1 schreibt man nicht.\n- Meist nimmt man die kleinsten ganzen Zahlen, die passen.\n- Auf beiden Seiten müssen gleich viele Atome jeder Art stehen. Die Zahl der Moleküle darf sich ändern.\n\nDas passt zu deinem Vorwissen, denn die Formeln selbst kennst du schon aus dem vorherigen Ziel.\n\n**Deine Aufgabe: Was aus dem Campinggas wird**\n\nPropan C₃H₈ ist ein Campinggas. Bei vollständiger Verbrennung gilt dieses Schema:\n\nPropan + Sauerstoff → Kohlenstoffdioxid + Wasser\n\n1. Schreibe die Reaktionsgleichung für ein Propanmolekül. Gleiche zuerst Kohlenstoff und Wasserstoff aus, dann Sauerstoff. Zeige, wie du die Sauerstoffatome auf der rechten Seite zählst.\n2. Zähle die Moleküle vor und nach der Reaktion. Warum darf sich ihre Zahl ändern?\n3. In einem Modell sind nach der Reaktion zwölf Wassermoleküle entstanden. Wie viele Propanmoleküle haben reagiert? Wie viele Sauerstoffmoleküle wurden dabei verbraucht?\n\nSchreib mir deine Lösung. Wenn du bei einem Schritt nicht weiterkommst, sag es einfach, dann helfe ich dir."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "11bea4c6-7b8a-47e0-8293-2eb1ce34cf66",
+      "expectedStateVersion": 16
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 17
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "11bea4c6-7b8a-47e0-8293-2eb1ce34cf66",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "72236f2c-771e-4ab6-933a-e549ee49d15b"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "11bea4c6-7b8a-47e0-8293-2eb1ce34cf66",
+      "expectedStateVersion": 17
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "11bea4c6-7b8a-47e0-8293-2eb1ce34cf66",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.2,
+    "learner": 1.9
+   }
+  }
+ ]
+}

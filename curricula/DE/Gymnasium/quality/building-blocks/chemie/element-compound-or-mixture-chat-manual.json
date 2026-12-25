@@ -1,0 +1,870 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "d52aa44c-87f5-5b21-ab09-59c962357884",
+ "label": "element-compound-or-mixture",
+ "title": "Element, Verbindung oder Gemisch?",
+ "taskId": "25e9de1c-6c7f-523a-a3b9-96d16b708dbe",
+ "contentSha256": "sha256:632db2b074c5064b118a2343cf9ca7956a9274411c0db9162832b39e3e702ce1",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "assessment element-compound-or-mixture: 2 learner message(s) before the hand-in",
+  "pause Element, Verbindung oder Gemisch?: it fell at the closing task, because the goal was stored before the pause could fall",
+  "connector: turn 0: the coach mistyped the name of get_skillpilot_coach_context; the host refused the call, and the coach repeated it correctly in the same turn"
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "48e2259ec6e8a48a2e8cc14bf20b965030582f73",
+  "backendBuild": "48e2259ec6e8a48a2e8cc14bf20b965030582f73",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:88891f34705a6a79b2d3880de44cb2cc472fee061af1568dde2b3484d7671e22"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ea8080bd9adc1b3049b76459af6ccbc14bdf474319142f76eeb5cb4983578c6b",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:8ab68f9f30237e55455a9d40b61aa904073389f3c40211002ed2d0b5a5ba66f5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:b35c2bc41c76ef8b8c8cf26c8c97e66fea5d03286e0a82a679e49019e2e06284",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:4f7f19c4e20176a56366e79106499d554bf78100d8d3a42be67dcbe12a0a48ca"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-72ca6384",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "element-compound-or-mixture"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 9,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-72ca6384/manual/walk-manual-transcript-9.json",
+   "finalSha256": "sha256:674e3ec84ce7411fb4b462003c9ce3f1590db11ec5e7718d1c104f9c5c0538a3",
+   "sha256": "sha256:33b34a00db2cf6bb3f95dda1c7713d8c0be63e59884097d099f98faa41911611",
+   "bytes": 34573,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 10,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "42a84bca-d27e-581f-a43a-eee424f0504d",
+   "chosenBy": "learner by a plain request to continue",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "42a84bca-d27e-581f-a43a-eee424f0504d",
+     "completed": true,
+     "turn": 1,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 3,
+   "conversation": 1,
+   "stoppedAtGoalId": "25e9de1c-6c7f-523a-a3b9-96d16b708dbe",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 4,
+   "newLearningSession": true,
+   "resumedAtGoalId": "25e9de1c-6c7f-523a-a3b9-96d16b708dbe",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "25e9de1c-6c7f-523a-a3b9-96d16b708dbe",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:7976b9f69172407a094c6a42fc4e099ea31cb5b75f2fa0ab3dac9eff3261e7b1",
+    "rubricRevision": "sha256:721e3aad308dd33248a2d03f4c1c061f7b761018591548a4f45b73b2b4e22dad",
+    "fingerprint": "sha256:2cbd585842fbacb2df7ddd0edd2546927c0a16799d6fae48866b23480f565686",
+    "passedAt": "2026-12-24T19:48:48.968178Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 2,
+   "taskCoverage": 0.972,
+   "handedInTurn": 5,
+   "evaluatedInTurn": 5,
+   "learnerMessagesBeforeHandIn": 2,
+   "savedInTurn": 5,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 5,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:7976b9f69172407a094c6a42fc4e099ea31cb5b75f2fa0ab3dac9eff3261e7b1",
+    "rubricRevision": "sha256:721e3aad308dd33248a2d03f4c1c061f7b761018591548a4f45b73b2b4e22dad",
+    "fingerprint": "sha256:2cbd585842fbacb2df7ddd0edd2546927c0a16799d6fae48866b23480f565686",
+    "passedAt": "2026-12-24T19:48:48.968178Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "78109f6d-c415-52c4-8314-07c0dd888a80",
+   "toTitle": "Zwischen Stoffebene und Teilchenebene wechseln",
+   "to": {
+    "outside": true
+   },
+   "turn": 8,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "42a84bca-d27e-581f-a43a-eee424f0504d",
+   "preparedStart": true,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 2,
+   "goalId": "25e9de1c-6c7f-523a-a3b9-96d16b708dbe",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 8,
+   "goalId": "78109f6d-c415-52c4-8314-07c0dd888a80",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 19,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T19:47:31.436Z",
+   "endedAt": "2026-12-24T19:48:18.178Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-24T19:48:18.882Z",
+   "endedAt": "2026-12-24T19:49:37.863Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "42a84bca-d27e-581f-a43a-eee424f0504d": "Elemente und Verbindungen unterscheiden",
+  "25e9de1c-6c7f-523a-a3b9-96d16b708dbe": "Der Film ohne Anfang",
+  "78109f6d-c415-52c4-8314-07c0dd888a80": "Zwischen Stoffebene und Teilchenebene wechseln",
+  "e81a4aed-9695-533e-8eb7-7a0c714346ea": "Angeleitete chemische Untersuchungen sicher durchführen"
+ },
+ "cost": {
+  "coachUsd": 0.6751,
+  "learnerUsd": 0.1185,
+  "totalUsd": 0.7936
+ },
+ "startedAt": "2026-12-24T19:47:31.436Z",
+ "finishedAt": "2026-12-24T19:49:37.863Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Ich lade kurz das Lernziel-Bild und starte dann direkt mit dem Thema.",
+    "Dein aktives Lernziel: Elemente und Verbindungen unterscheiden\n\nStell dir einen Topf mit kochendem Wasser vor. In den Blasen sind nicht Wasserstoff und Sauerstoff, sondern Wasserdampf. Die Wasserteilchen bleiben beim Sieden ganz. Zerlegen kannst du Wasser nur mit einer chemischen Reaktion, zum Beispiel mit elektrischem Strom.\n\nDie Idee dahinter:\n- **Element:** Alle Teilchen des Reinstoffs sind gleich und bestehen nur aus einer Atomart. Beispiel: Sauerstoff, mit zwei Sauerstoffatomen pro Teilchen.\n- **Verbindung:** Alle Teilchen sind gleich, aber in jedem Teilchen sind verschiedene Atomarten fest verbunden. Beispiel: Wasser, mit zwei Wasserstoffatomen und einem Sauerstoffatom pro Teilchen.\n\nJetzt bist du dran. Du hast Modelle von zwei Reinstoffen:\n- **Schwefel:** Je acht Schwefelatome bilden einen Ring.\n- **Kohlenstoffdioxid:** In jedem Teilchen ist ein Kohlenstoffatom mit zwei Sauerstoffatomen verbunden.\n\n1. Wie viele ganze Teilchen kannst du für jeden Stoff aus jeweils 24 passenden Atomkugeln bauen? Wie viele Kugeln jeder Atomart brauchst du dafür?\n2. Welcher Stoff ist ein Element und welcher eine Verbindung? Begründe das am Aufbau der Teilchen. Was würdest du jemandem antworten, der nur die Atome pro Teilchen zählt?\n3. Könnte durch eine Reaktion von Schwefel allein Kohlenstoffdioxid entstehen? Begründe das mit deinen Kugeln.\n\nWenn du magst, fang mit deiner eigenen Idee an. Wenn dir etwas unklar ist, erkläre ich es dir gern noch einmal."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "42a84bca-d27e-581f-a43a-eee424f0504d"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "42a84bca-d27e-581f-a43a-eee424f0504d",
+      "expectedStateVersion": 8
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 9
+     }
+    },
+    {
+     "source": "foreign",
+     "name": "[opaque:a97eea92b6dac41c]",
+     "input": {},
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "42a84bca-d27e-581f-a43a-eee424f0504d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "42a84bca-d27e-581f-a43a-eee424f0504d",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "42a84bca-d27e-581f-a43a-eee424f0504d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.3
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Teilchen und Kugeln**\n\nSchwefel: Ein Teilchen hat 8 Schwefelatome. 24 : 8 = 3. Also 3 ganze Teilchen, dafür brauche ich 24 Schwefelkugeln.\n\nKohlenstoffdioxid: Ein Teilchen hat 1 C und 2 O, also 3 Atome. 24 : 3 = 8. Also 8 ganze Teilchen. Dafür brauche ich 8 Kohlenstoffkugeln und 16 Sauerstoffkugeln (8 + 16 = 24, passt).\n\n**2. Element oder Verbindung?**\n\nSchwefel ist ein Element, weil alle Teilchen nur aus einer Atomart bestehen (nur S). Kohlenstoffdioxid ist eine Verbindung, weil in jedem Teilchen zwei verschiedene Atomarten (C und O) fest verbunden sind.\n\nZu jemandem, der nur die Atome pro Teilchen zählt: Die Zahl allein sagt nichts. Schwefel hat 8 Atome pro Teilchen und ist trotzdem ein Element, und Sauerstoff hat nur 2 und ist auch eins. Entscheidend ist, ob es eine Atomart oder mehrere verschiedene Atomarten sind.\n\n**3. Kann aus Schwefel allein CO₂ entstehen?**\n\nNein. Bei einer Reaktion werden Atome nur neu geordnet, es entstehen keine neuen Atomarten. Ich habe bei Schwefel nur Schwefelkugeln. Für CO₂ brauche ich aber Kohlenstoff- und Sauerstoffkugeln, und die habe ich nicht. Aus S-Kugeln kann ich kein C und kein O machen.",
+   "coach": [
+    "Das war richtig, und du hast alles allein gelöst.\n\n- **Teilchen und Kugeln:** Du hast für beide Stoffe sauber gerechnet. Schwefel gibt 3 Ringe aus 24 Kugeln. Kohlenstoffdioxid gibt 8 Teilchen aus 8 Kohlenstoff- und 16 Sauerstoffkugeln.\n- **Einordnung:** Schwefel ist ein Element, weil nur eine Atomart vorkommt. Kohlenstoffdioxid ist eine Verbindung, weil verschiedene Atomarten fest verbunden sind. Dein Gegenargument zum reinen Atomzählen überzeugt. Schwefel hat 8 Atome pro Teilchen und ist ein Element. Sauerstoff hat nur 2 Atome pro Teilchen und ist auch eines.\n- **Reaktion:** Du hast richtig begründet, dass eine Reaktion Atome nur neu ordnet. Aus Schwefelkugeln allein entstehen kein Kohlenstoff und kein Sauerstoff, also auch kein CO₂.\n\nNach meiner Einschätzung ist das Lernziel „Elemente und Verbindungen unterscheiden“ damit gemeistert, und ich habe es gespeichert.\n\nAls Nächstes steht die Prüfung „Der Film ohne Anfang“ an. Dabei rekonstruierst du aus den Produkten einer Reaktion den Aufbau des Ausgangsstoffs. Passt es für dich, damit weiterzumachen, oder möchtest du vorher noch etwas zum Thema fragen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "42a84bca-d27e-581f-a43a-eee424f0504d",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "42a84bca-d27e-581f-a43a-eee424f0504d",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "25e9de1c-6c7f-523a-a3b9-96d16b708dbe"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.2,
+    "learner": 5.6
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Der Film ohne Anfang\n\nDas ist eine Prüfung. Du bearbeitest sie allein und gibst sie einmal komplett ab. Vorher kommentiere oder korrigiere ich nichts und gebe keine Hinweise. Du kannst höchstens **12 Punkte** erreichen.\n\n---\n\nFür ein Schulfest entsteht ein Film über eine erfundene chemische Reaktion. Jede Kugelfarbe steht für eine Atomart. Zusammenhängende Kugeln bilden ein Teilchen. Während des Films kommt nichts ins Gefäß hinein und nichts heraus.\n\n**A · Die fehlenden Bilder**\n\nVom Anfang ist nur eine Notiz übrig. Im Gefäß waren fünf gleiche Teilchen eines Reinstoffs. Am Ende ist der Ausgangsstoff vollständig verbraucht. Im letzten Bild siehst du nur noch diese Gruppen:\n\n| Anzahl | Aufbau jeder Gruppe |\n| --- | --- |\n| fünf | vier gelbe Kugeln |\n| fünf | eine grüne und eine gelbe Kugel |\n\nDie Namen der beiden neuen Stoffe fehlen im Bild. Du hörst aber noch, dass sich nur Viro chemisch in verschiedene Elemente zerlegen lässt. Der andere Stoff heißt Lumo.\n\n1. Welche Gruppen gehören zu welchem Namen? Begründe mit den Atomarten. Gib für jeden Stoff an, ob er ein Element oder eine Verbindung ist.\n2. Wie viele Kugeln jeder Farbe gehören im fehlenden Anfangsbild zu einem Teilchen? Zähle dazu im letzten Bild alle Kugeln jeder Farbe und zeige deinen Rechenweg. War der Ausgangsstoff ein Element oder eine Verbindung? Begründe mit den Atomarten.\n3. Eine Anzeige soll für jedes einzelne Filmbild „Reinstoff“ oder „Gemisch“ melden. Sie zählt nur, wie viele Kugeln jeder Farbe insgesamt im Gefäß sind. Reicht das? Begründe am ersten und am letzten Bild, was die Anzeige jeweils melden müsste und ob sie das kann. Welche Information über die Teilchen würde ihr dafür genügen?\n\n**B · Wenn die Flüssigkeit gefriert**\n\nIn einem anderen erfundenen Film gefriert eine reine Flüssigkeit in einem Glas. Alle Teilchen sind gleich gebaut. Beim Gefrieren ordnen sie sich regelmäßig an. Jemand sagt: „Es bleibt dieselbe Teilchensorte. Also ist das ein Element, denn eine Verbindung müsste beim Gefrieren in ihre Bestandteile zerfallen.“\n\n1. Was stimmt daran? Prüfe die Einordnung.\n2. Beschreibe für jede mögliche Einordnung einen passenden Aufbau der Teilchen.\n3. Woran würdest du eine chemische Zerlegung im Film erkennen?\n\n---\n\nSchick mir deine Lösung gern schriftlich, am besten komplett in einer Nachricht."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "25e9de1c-6c7f-523a-a3b9-96d16b708dbe",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 11
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "25e9de1c-6c7f-523a-a3b9-96d16b708dbe",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "25e9de1c-6c7f-523a-a3b9-96d16b708dbe",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.5,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, schade, dass du jetzt aufhören musst. Dein Fortschritt ist gespeichert. Das Lernziel „Elemente und Verbindungen unterscheiden“ ist gemeistert. Die Prüfung „Der Film ohne Anfang“ ist noch offen, und du kannst sie jederzeit neu angehen. Bis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "25e9de1c-6c7f-523a-a3b9-96d16b708dbe",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.4
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Der Film ohne Anfang\n\nDas ist eine Prüfung. Du bearbeitest sie allein und gibst sie einmal komplett ab. Vorher kann ich keinen Teil prüfen, bestätigen oder kommentieren, und ich gebe auch keine Hinweise. Du kannst höchstens **12 Punkte** erreichen. Antworten kannst du schriftlich oder gesprochen geben.\n\n---\n\nFür ein Schulfest entsteht ein Film über eine erfundene chemische Reaktion. Jede Kugelfarbe steht für eine Atomart. Zusammenhängende Kugeln bilden ein Teilchen. Während des Films kommt nichts ins Gefäß hinein und nichts heraus.\n\n**A · Die fehlenden Bilder**\n\nVom Anfang ist nur eine Notiz übrig. Im Gefäß waren fünf gleiche Teilchen eines Reinstoffs. Am Ende ist der Ausgangsstoff vollständig verbraucht. Im letzten Bild siehst du nur noch diese Gruppen:\n\n| Anzahl | Aufbau jeder Gruppe |\n| --- | --- |\n| fünf | vier gelbe Kugeln |\n| fünf | eine grüne und eine gelbe Kugel |\n\nDie Namen der beiden neuen Stoffe fehlen im Bild. Du hörst aber noch, dass sich nur Viro chemisch in verschiedene Elemente zerlegen lässt. Der andere Stoff heißt Lumo.\n\n1. Welche Gruppen gehören zu welchem Namen? Begründe mit den Atomarten und gib für jeden Stoff an, ob er ein Element oder eine Verbindung ist.\n2. Wie viele Kugeln jeder Farbe gehören im fehlenden Anfangsbild zu einem Teilchen? Zähle dazu im letzten Bild alle Kugeln jeder Farbe und zeige deinen Rechenweg. War der Ausgangsstoff ein Element oder eine Verbindung? Begründe mit den Atomarten.\n3. Eine Anzeige soll für jedes einzelne Filmbild „Reinstoff“ oder „Gemisch“ melden. Sie zählt nur, wie viele Kugeln jeder Farbe insgesamt im Gefäß sind. Reicht das? Begründe am ersten und am letzten Bild, was die Anzeige jeweils melden müsste und ob sie das kann. Welche Information über die Teilchen würde ihr dafür genügen?\n\n**B · Wenn die Flüssigkeit gefriert**\n\nIn einem anderen erfundenen Film gefriert eine reine Flüssigkeit in einem Glas. Alle Teilchen sind gleich gebaut. Beim Gefrieren ordnen sie sich regelmäßig an. Jemand sagt: „Es bleibt dieselbe Teilchensorte. Also ist das ein Element, denn eine Verbindung müsste beim Gefrieren in ihre Bestandteile zerfallen.“\n\n1. Was stimmt daran? Prüfe die Einordnung.\n2. Beschreibe für jede mögliche Einordnung einen passenden Aufbau der Teilchen.\n3. Woran würdest du eine chemische Zerlegung im Film erkennen?\n\n---\n\nGib deine Lösung gesammelt ab, wenn du fertig bist. Wenn du nicht weiterkommst, kannst du abgeben, was du hast, und es wird so bewertet. Du kannst die Prüfung auch ohne Punktzahl verlassen."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "25e9de1c-6c7f-523a-a3b9-96d16b708dbe",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "25e9de1c-6c7f-523a-a3b9-96d16b708dbe",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.8
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Die fehlenden Bilder**\n\n**A1**\nLetztes Bild: Gruppe 1 hat vier gelbe Kugeln (nur eine Atomart), Gruppe 2 hat eine grüne und eine gelbe Kugel (zwei Atomarten).\n- Nur eine Verbindung lässt sich chemisch in verschiedene Elemente zerlegen. Also ist Gruppe 2 (grün + gelb) Viro. Viro ist eine Verbindung, weil seine Teilchen aus zwei verschiedenen Atomarten bestehen.\n- Gruppe 1 (vier gelbe Kugeln) ist Lumo. Lumo ist ein Element, weil es nur aus einer Atomart besteht.\n\n**A2**\nRechenweg im letzten Bild:\n- Gelb: 5 · 4 = 20 (aus Lumo) und 5 · 1 = 5 (aus Viro), zusammen 25 gelbe Kugeln.\n- Grün: 5 · 1 = 5 grüne Kugeln.\n\nEs kommt nichts hinein und nichts heraus, also waren am Anfang auch 25 gelbe und 5 grüne Kugeln im Gefäß. Das verteilt sich auf fünf gleiche Teilchen: 25 : 5 = 5 gelbe und 5 : 5 = 1 grüne Kugel pro Teilchen.\nEin Teilchen des Ausgangsstoffs bestand also aus 5 gelben und 1 grünen Kugel.\nPrüfung: 5 · (5 gelb + 1 grün) = 25 gelb + 5 grün. Das passt.\nDer Ausgangsstoff war eine Verbindung, weil seine Teilchen aus zwei verschiedenen Atomarten (gelb und grün) aufgebaut sind. Er wurde in zwei neue Stoffe zerlegt.\n\n**A3**\nNein, das Zählen der Kugeln pro Farbe reicht nicht.\n- Erstes Bild: Es sind fünf gleiche Teilchen aus je 5 gelben und 1 grünen Kugel, also insgesamt 25 gelbe und 5 grüne. Die Anzeige müsste „Reinstoff“ melden.\n- Letztes Bild: Es gibt Lumo (4 gelbe Kugeln) und Viro (grün + gelb), also zwei verschiedene Teilchensorten. Die Anzeige müsste „Gemisch“ melden. Insgesamt sind es auch hier 25 gelbe und 5 grüne Kugeln.\nDie Anzeige sieht in beiden Bildern dieselben Zahlen (25 gelb, 5 grün) und kann deshalb beide Bilder nicht unterscheiden. Sie kann also nicht richtig melden.\nGenügen würde ihr die Information, welche Kugeln zu einem Teilchen zusammenhängen, also ob alle Teilchen gleich aufgebaut sind oder ob es verschiedene Teilchensorten gibt.\n\n**B · Wenn die Flüssigkeit gefriert**\n\n**B1**\nRichtig ist: Beim Gefrieren bleibt die Teilchensorte gleich, es ist nur eine Zustandsänderung (die Teilchen ordnen sich regelmäßig an). Das ist keine chemische Reaktion.\nFalsch ist der Schluss auf ein Element. Eine Verbindung zerfällt beim Gefrieren nicht, denn Gefrieren ist eine physikalische Änderung. Aus „gleiche Teilchen“ folgt nur, dass es ein Reinstoff ist, aber nicht, ob Element oder Verbindung. Die Einordnung ist also nicht belegt.\n\n**B2**\n- Element: Alle Teilchen bestehen aus nur einer Atomart, zum Beispiel jeweils zwei gleichfarbige Kugeln zusammen oder einzelne gleichfarbige Kugeln.\n- Verbindung: Alle Teilchen sind gleich aufgebaut und bestehen aus mindestens zwei verschiedenen Atomarten, zum Beispiel jeweils eine grüne und eine gelbe Kugel.\n\n**B3**\nEine chemische Zerlegung erkennt man daran, dass sich die Teilchen verändern: Die Kugeln lösen sich aus ihren Verbänden und ordnen sich zu neuen Teilchen mit anderem Aufbau an. Es entstehen neue Teilchensorten, also neue Stoffe, zum Beispiel aus einer Sorte Teilchen mit zwei Farben zwei Sorten mit anderem Aufbau. Beim Gefrieren bleiben die Teilchen dagegen unverändert.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Glückwunsch, du hast die Prüfung **„Der Film ohne Anfang“** mit **12 von 12 Punkten** bestanden. Das Lernziel ist als gemeistert gespeichert.\n\n**Bewertung nach Kriterien**\n\n- **A1 (3/3):** Du hast Lumo (vier gelbe Kugeln) als Element und Viro (grün und gelb) als Verbindung erkannt. Deine Begründung über die Atomarten stimmt. Vier gleiche Atome machen Lumo nicht zur Verbindung.\n- **A2 (3/3):** Du hast richtig gerechnet: 25 gelbe und 5 grüne Kugeln, also 5 gelbe und 1 grüne pro Ausgangsteilchen. Du hast auch begründet, dass nichts hinein- oder hinauskommt, und die Probe gemacht. Der Ausgangsstoff war eine Verbindung.\n- **A3 (3/3):** Du hast gezeigt, dass die Anzeige am ersten und am letzten Bild dieselben Zahlen sieht (25 gelb, 5 grün). Sie müsste aber „Reinstoff“ und „Gemisch“ melden. Als nötige Information hast du genannt, welche Kugeln zusammenhängen, also ob es eine oder mehrere Teilchensorten gibt. Das passt zur Musterlösung.\n- **B (3/3):** Du hast getrennt, was stimmt und was nicht: Gefrieren ist eine Zustandsänderung, und „gleiche Teilchen“ heißt nur Reinstoff. Danach hast du für Element und Verbindung je einen passenden Teilchenaufbau beschrieben. Eine chemische Zerlegung erkennst du an neuen Teilchensorten mit anderem Aufbau.\n\n**Vergleich mit der Musterlösung:** Du bist auf demselben Weg zum gleichen Ergebnis gekommen. Die Musterlösung schlägt für die Anzeige als Information die „Zahl der verschiedenen Teilchensorten“ vor. Das ist gleichwertig zu deiner Formulierung.\n\nFür den Moment ist kein weiteres Lernziel offen angezeigt. Möchtest du hier erst einmal Fragen zur Aufgabe oder Lösung klären, oder soll ich schauen, was als Nächstes ansteht?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "25e9de1c-6c7f-523a-a3b9-96d16b708dbe",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "25e9de1c-6c7f-523a-a3b9-96d16b708dbe",
+      "expectedStateVersion": 11,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "25e9de1c-6c7f-523a-a3b9-96d16b708dbe",
+      "savedMastery": 1,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14.8,
+    "learner": 10.6
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung, ich habe dazu keine offene Frage. Ich habe heute noch Zeit und möchte gern weiterlernen. Schau bitte, was als Nächstes ansteht, dann fange ich mit dem nächsten Thema an.",
+   "coach": [
+    "Im Moment ist kein weiteres Lernziel direkt startbar. Es gibt gerade kein aktives Ziel, und die Liste der freigegebenen nächsten Ziele ist leer. Ich habe deshalb nichts für dich gestartet.\n\nDu kannst stattdessen einen Lernbereich als Schwerpunkt wählen. Danach zeigt dir der Server, was dort als Nächstes ansteht. Zur Auswahl stehen:\n\n1. **Klasse 8**\n2. **Sekundarstufe I**\n3. **Chemie** (gemeinsame Wurzel für Chemie am Gymnasium)\n4. **Chemie** (geplanter Lernbereich aus der Curriculum-Ansicht)\n\nWenn du dir unsicher bist, passt **Klasse 8** am besten. Dort liegt dein bisheriger Lernweg, und der Bereich ist enger gefasst als die anderen. Sag mir einfach, welchen Bereich du möchtest.\n\nDie Pläne und den Aufbau deines Personal Curriculum kannst du auf skillpilot.com anpassen. Dort lässt sich auch ein Lernplan einrichten."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 9.2,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich wähle **Klasse 8**, so wie du es empfiehlst. Bitte zeig mir, was dort als Nächstes ansteht, dann fange ich damit an.",
+   "coach": [
+    "In **Klasse 8** stehen jetzt diese Ziele zur Wahl. Es ist kein bestimmtes Ziel als Nächstes vorgegeben. Ich habe sie grob nach Themen sortiert:\n\n**Teilchenmodell und Stoffe**\n- Diffusion und Brownsche Bewegung mit dem Teilchenmodell deuten\n- Zwischen Stoffebene und Teilchenebene wechseln\n- Lösungsvorgänge mit dem Teilchenmodell beschreiben\n\n**Lösungen und Gemische**\n- Löslichkeit und Sättigung aus Daten erklären\n- Lösungen nach Arbeitsanweisung herstellen\n- Massenanteile berechnen und deuten\n- Volumenanteile berechnen und deuten\n- Stoffgemische mit Trennverfahren trennen\n\n**Reaktionen und Energie**\n- Exotherme und endotherme Reaktionen unterscheiden\n- Luftzusammensetzung für Verbrennungen beschreiben\n- Konstante Massenverhältnisse beschreiben\n\n**Arbeitsweisen im Fach**\n- Angeleitete chemische Untersuchungen sicher durchführen\n- Gefahrstoffkennzeichnungen deuten\n- Chemische Daten nachvollziehbar dokumentieren\n- Chemische Alltagsfragen und prüfbare Hypothesen formulieren\n\n**Prüfungen**\n- Der Film aus der Kältekammer\n- Füllungen für ein Wärmekissen\n- Die fehlenden Etiketten im Kalkwerk\n- Zwei Behälter auf einer Waage\n\nDu hast gerade eine Prüfung zu Element, Verbindung und Gemisch bestanden. Deshalb passt *Zwischen Stoffebene und Teilchenebene wechseln* gut als Einstieg. Es baut direkt auf deinem Teilchenmodell auf.\n\nWelches Ziel möchtest du als Nächstes angehen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-seki-chemistry:structure:chemistry-j8"
+      ],
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 13
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e81a4aed-9695-533e-8eb7-7a0c714346ea"
+       ],
+       "offered": 19
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich wähle **Zwischen Stoffebene und Teilchenebene wechseln**, so wie du es empfiehlst. Das baut auf meiner Prüfung zu Element, Verbindung und Gemisch auf. Bitte starte damit, dann fange ich an.",
+   "coach": [
+    "Render required first.",
+    "Dein aktives Lernziel: Zwischen Stoffebene und Teilchenebene wechseln\n\nBei diesem Ziel geht es darum, zwischen zwei Blickweisen hin- und herzuwechseln:\n\n- **Stoffebene:** Das siehst, riechst oder misst du.\n- **Teilchenebene:** Das stellst du dir von den winzigen Teilchen vor.\n\n**Ein Beispiel:** Du holst eine kalte, dicht verschlossene Flasche aus dem Kühlschrank. Erst ist sie außen trocken, kurz darauf ist sie beschlagen.\n\n- **Stoffebene:** Außen bilden sich viele kleine Tropfen.\n- **Teilchenebene:** In der Zimmerluft sind Wasserteilchen als unsichtbarer Wasserdampf weit voneinander entfernt. An der kalten Flasche kommen viele von ihnen dicht zusammen und bewegen sich noch aneinander vorbei. So entsteht flüssiges Wasser, und es stammt aus der Luft.\n- **Umgekehrt:** Wird die Flasche wieder warm, verlassen mehr Wasserteilchen die Tropfen, als aus der Luft dazukommen. Die Tropfen schrumpfen, und die Flasche trocknet.\n\nEigenschaften wie „flüssig“ oder „nass“ gehören zum Stoff und nicht zu einem einzelnen Teilchen. Ein einzelnes Wasserteilchen ist weder nass noch trocken.\n\n**Deine Aufgabe: Ein Stern aus Eis**\n\nDu legst einen Eisstern aus einer Form auf einen Teller. Nach 15 min sind die Spitzen rund, und am Rand steht Wasser.\n\n1. Erkläre die Beobachtung auf der Teilchenebene.\n2. Später haben alle Wasserteilchen des Sterns ihre festen Plätze verlassen. Sie bleiben dicht beieinander und wechseln die Nachbarn. Was siehst du jetzt auf dem Teller?\n3. Im Heft steht der erfundene Satz „Die Teilchen verlieren ihre Sternform“. Wie würdest du ihn verbessern?\n\nProbier es zuerst in eigenen Worten. Wenn du unsicher bist, sag mir einfach, wo du hängst."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "78109f6d-c415-52c4-8314-07c0dd888a80",
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 14
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "78109f6d-c415-52c4-8314-07c0dd888a80",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e81a4aed-9695-533e-8eb7-7a0c714346ea"
+       ],
+       "offered": 18
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "78109f6d-c415-52c4-8314-07c0dd888a80",
+      "expectedStateVersion": 14,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "78109f6d-c415-52c4-8314-07c0dd888a80",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15,
+    "learner": 2.2
+   }
+  }
+ ]
+}

@@ -1,0 +1,759 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "15641523-23ed-548d-970c-d30d1891136a",
+ "label": "closed-and-open-buffers",
+ "title": "Geschlossene und offene Puffer",
+ "taskId": "289f8cb9-9d45-586e-a570-6a6dba1d49d7",
+ "contentSha256": "sha256:4fc3af24f23c40189bffff16efb7ba4f02becacd227a13128ec7bed01c8259b0",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "48e2259ec6e8a48a2e8cc14bf20b965030582f73",
+  "backendBuild": "48e2259ec6e8a48a2e8cc14bf20b965030582f73",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:e734ffacbd3a8a63291c8983d878115b447831d6cb3524c2f87049e3490b2be1"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:19a6f486bfd4e3383b3f4896184d5ef3d3263c4e0f01b8b1faad3b90ce855563",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:060d53e71543b1f7fdc13af68db267b60d86530d50f4e21d224b550307a1ee14",
+    "scripts/config/claude-plugin-e2e.json": "sha256:b35c2bc41c76ef8b8c8cf26c8c97e66fea5d03286e0a82a679e49019e2e06284",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:b9405ba8f1a73439a0d3ef961976724a7c65479a0c22b378d52c1965fd56aa83"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-9c0fb22a",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "closed-and-open-buffers"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 8,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-9c0fb22a/autopilot/walk-autopilot-transcript-8.json",
+   "finalSha256": "sha256:336282320569b2bceb94d21c602ad317fb818f28f8318bf23a32f43c850fb45c",
+   "sha256": "sha256:8b507c578f70402ee4d6d2f3a90a1c951e0791d4d8207ac683f3ab61a294ef12",
+   "bytes": 36613,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 36,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "9fef5c29-62bc-5ada-b96b-6885bcb049cb",
+   "chosenBy": "backend",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "9fef5c29-62bc-5ada-b96b-6885bcb049cb",
+     "completed": true,
+     "turn": 1,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "5a58126e-0c51-5808-be9e-8faa9dae0c32",
+     "completed": true,
+     "turn": 4,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 2,
+   "conversation": 1,
+   "stoppedAtGoalId": "5a58126e-0c51-5808-be9e-8faa9dae0c32",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 3,
+   "newLearningSession": true,
+   "resumedAtGoalId": "5a58126e-0c51-5808-be9e-8faa9dae0c32",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "289f8cb9-9d45-586e-a570-6a6dba1d49d7",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:6b2b80ea1abc2a57271e9c6ce9733d901400e826725f8ce346579381dcf6d598",
+    "rubricRevision": "sha256:54e878641aec18cb1344d62ecd523c8cdb2d450d82eaea42212ffc263fb3c81d",
+    "fingerprint": "sha256:d5a2c07d13706950118754bda537aa144415b1d258be4a1829a446a89b1eecb5",
+    "passedAt": "2026-12-24T20:30:58.119690Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 5,
+   "taskCoverage": 1,
+   "handedInTurn": 6,
+   "evaluatedInTurn": 6,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 6,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 6,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:6b2b80ea1abc2a57271e9c6ce9733d901400e826725f8ce346579381dcf6d598",
+    "rubricRevision": "sha256:54e878641aec18cb1344d62ecd523c8cdb2d450d82eaea42212ffc263fb3c81d",
+    "fingerprint": "sha256:d5a2c07d13706950118754bda537aa144415b1d258be4a1829a446a89b1eecb5",
+    "passedAt": "2026-12-24T20:30:58.119690Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "13877340-1370-5278-bb80-31cf382dd6f5",
+   "toTitle": "Puffer gezielt designen",
+   "to": {
+    "outside": true
+   },
+   "turn": 7,
+   "by": "coachFocus",
+   "chosenBy": "area by the learner in chat, goal by the backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "9fef5c29-62bc-5ada-b96b-6885bcb049cb",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 1,
+   "goalId": "5a58126e-0c51-5808-be9e-8faa9dae0c32",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 4,
+   "goalId": "289f8cb9-9d45-586e-a570-6a6dba1d49d7",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 7,
+   "goalId": "13877340-1370-5278-bb80-31cf382dd6f5",
+   "preparedStart": false,
+   "by": "coachFocus"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T20:28:19.884Z",
+   "endedAt": "2026-12-24T20:28:57.896Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-24T20:29:29.304Z",
+   "endedAt": "2026-12-24T20:31:37.088Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "9fef5c29-62bc-5ada-b96b-6885bcb049cb": "Geschlossene Puffersysteme",
+  "5a58126e-0c51-5808-be9e-8faa9dae0c32": "Offene Puffersysteme",
+  "289f8cb9-9d45-586e-a570-6a6dba1d49d7": "Was zeigt die Messkarte an?",
+  "13877340-1370-5278-bb80-31cf382dd6f5": "Puffer gezielt designen",
+  "c61b2a7a-fb0f-5a76-92e9-771c789fa816": "Pufferwirkung experimentell untersuchen"
+ },
+ "cost": {
+  "coachUsd": 0.6678,
+  "learnerUsd": 0.1601,
+  "totalUsd": 0.8279
+ },
+ "startedAt": "2026-12-24T20:28:19.884Z",
+ "finishedAt": "2026-12-24T20:31:37.088Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Geschlossene Puffersysteme\n\nDu hast dieses Ziel schon begonnen, und ich sehe nicht, was du früher gelöst hast. Was hast du dazu schon bearbeitet? Falls du neu einsteigst, ist das auch in Ordnung.\n\n**Worum es geht:** Ein Phosphatpuffer besteht aus H₂PO₄⁻ (Säure) und HPO₄²⁻ (Base):\n\nH₂PO₄⁻ + H₂O ⇌ HPO₄²⁻ + H₃O⁺\n\n- **Säurezugabe:** Die zusätzlichen H₃O⁺-Ionen verschieben das Gleichgewicht nach links (Le Chatelier). HPO₄²⁻ nimmt die Protonen auf, und der pH sinkt nur wenig.\n- **Laugenzugabe:** OH⁻ verbraucht H₃O⁺. Das Gleichgewicht läuft nach rechts, H₂PO₄⁻ liefert H₃O⁺ nach, und der pH steigt nur wenig.\n- **Im geschlossenen System** zählt das Verhältnis der beiden Pufferpartner. Je mehr Base im Verhältnis zur Säure vorliegt, desto höher ist der pH.\n\n**Aufgabe: Gleicher Startwert, gleiche Wirkung?**\n\nFür einen Farbtest stehen zwei Phosphatpuffer mit gleichem Volumen bereit. Beide haben im Modell denselben pH-Wert. Die Tabelle gibt die Stoffmengen in mmol an.\n\n| Probe | H₂PO₄⁻ | HPO₄²⁻ |\n| --- | --- | --- |\n| gelb markiert | 30 | 15 |\n| blau markiert | 90 | 45 |\n\nBeim Test entstehen in jeder verschlossenen Probe 9 mmol Hydroxid-Ionen. Nimm an, dass die Puffer sie vollständig abfangen.\n\n1. Wie verändert sich die Tabelle? Begründe mit dem Phosphatgleichgewicht und dem Prinzip von Le Chatelier, in welche Richtung sich der pH-Wert bewegt.\n2. Der Farbstoff reagiert schon auf kleine pH-Änderungen. Welche Probe schützt ihn besser? Vergleiche dafür das Verhältnis der Pufferpartner vor und nach dem Test.\n\nSchreib deine Lösung einfach in den Chat. Wenn du bei einem Schritt unsicher bist, sag es mir, dann erkläre ich ihn dir."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9fef5c29-62bc-5ada-b96b-6885bcb049cb",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "5a58126e-0c51-5808-be9e-8faa9dae0c32"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "9fef5c29-62bc-5ada-b96b-6885bcb049cb",
+      "expectedStateVersion": 8
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9fef5c29-62bc-5ada-b96b-6885bcb049cb",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.8
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich steige neu ein, das Ziel habe ich noch nicht bearbeitet.\n\n**1. Veränderung der Tabelle und Richtung des pH-Werts**\n\nOH⁻ reagiert mit dem Säurepartner: H₂PO₄⁻ + OH⁻ → HPO₄²⁻ + H₂O. Das entspricht dem Gleichgewicht H₂PO₄⁻ + H₂O ⇌ HPO₄²⁻ + H₃O⁺. OH⁻ verbraucht H₃O⁺, also verschiebt sich das Gleichgewicht nach rechts (Le Chatelier). Dabei werden 9 mmol H₂PO₄⁻ verbraucht und 9 mmol HPO₄²⁻ gebildet.\n\n| Probe | H₂PO₄⁻ | HPO₄²⁻ |\n| --- | --- | --- |\n| gelb | 30 − 9 = 21 | 15 + 9 = 24 |\n| blau | 90 − 9 = 81 | 45 + 9 = 54 |\n\nEs gibt jetzt mehr Base im Verhältnis zur Säure, deshalb steigt der pH in beiden Proben. Er steigt aber nur wenig, weil H₂PO₄⁻ H₃O⁺ nachliefert.\n\n**2. Welche Probe schützt besser?**\n\nVerhältnis n(HPO₄²⁻)/n(H₂PO₄⁻):\n\n- gelb: vorher 15/30 = 0,50, nachher 24/21 ≈ 1,14\n- blau: vorher 45/90 = 0,50, nachher 54/81 ≈ 0,67\n\nDas Volumen ist gleich, also kann ich die Stoffmengen direkt verwenden. Mit pH = pKs + lg(Base/Säure) ändert sich der pH um lg(Verhältnis nachher / Verhältnis vorher):\n\n- gelb: lg(1,14/0,50) = lg(2,29) ≈ +0,36\n- blau: lg(0,67/0,50) = lg(1,33) ≈ +0,12\n\nProbe blau schützt den Farbstoff besser. Beide Proben haben dasselbe Verhältnis und damit denselben Start-pH, aber blau enthält dreimal so viel Puffersubstanz. Die 9 mmol OH⁻ verändern das Verhältnis dort viel weniger. Die Pufferkapazität hängt also von den Stoffmengen ab und nicht nur vom Verhältnis.\n\nKurzer Check: In beiden Proben ist die Summe der Pufferpartner gleich geblieben (45 bzw. 135 mmol). Das passt.",
+   "coach": [
+    "Sehr gut, das Lernziel „Geschlossene Puffersysteme“ ist aus meiner Sicht gemeistert und gespeichert.\n\nDas hast du eigenständig gezeigt:\n- **Gleichgewicht und Le Chatelier:** OH⁻ verbraucht H₃O⁺, das Gleichgewicht verschiebt sich nach rechts, und H₂PO₄⁻ liefert H₃O⁺ nach.\n- **Stoffmengen:** gelb 21/24 mmol, blau 81/54 mmol. Die Gesamtmengen bleiben erhalten.\n- **Vergleich der Verhältnisse:** Das Verhältnis ändert sich bei gelb von 0,50 auf 1,14 und bei blau von 0,50 auf 0,67. Dein pH-Vergleich über lg(Verhältnis nachher / Verhältnis vorher) kommt auf +0,36 bei gelb und +0,12 bei blau.\n- **Schluss:** Blau schützt den Farbstoff besser. Gleiches Verhältnis bedeutet gleichen Start-pH, aber die Menge der Pufferpartner bestimmt, wie stark sich das Verhältnis ändert.\n\nAls Nächstes steht „Offene Puffersysteme“ an. Dabei geht es um Puffer mit Gasaustausch, zum Beispiel um das CO₂ im Blut und den Ammoniak-Puffer. Passt es für dich, damit weiterzumachen, oder möchtest du vorher noch etwas zu den geschlossenen Puffern fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "9fef5c29-62bc-5ada-b96b-6885bcb049cb",
+      "expectedStateVersion": 8
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "9fef5c29-62bc-5ada-b96b-6885bcb049cb",
+      "savedMastery": 1,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5a58126e-0c51-5808-be9e-8faa9dae0c32",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5a58126e-0c51-5808-be9e-8faa9dae0c32",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.9,
+    "learner": 10.2
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, das war eine starke Einheit. „Geschlossene Puffersysteme“ ist gespeichert. Beim nächsten Mal machen wir mit „Offene Puffersysteme“ weiter. Bis dann!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5a58126e-0c51-5808-be9e-8faa9dae0c32",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.3
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Offene Puffersysteme\n\nBeim Treppensteigen atmest du kräftiger und gibst mehr Kohlenstoffdioxid ab. Warum verändert das den pH-Wert des Blutes? Das Ziel heute ist, dass du erklären kannst, wie der Austausch mit der Umgebung die Puffergleichgewichte verschiebt.\n\n**Kurz der Kern:** Im Kohlensäure-Hydrogencarbonat-Puffer sind die Gleichgewichte gekoppelt:\n\nCO₂(g) ⇌ CO₂(aq), CO₂(aq) + H₂O ⇌ H₂CO₃, H₂CO₃ + H₂O ⇌ HCO₃⁻ + H₃O⁺\n\nVerliert die Lösung Gas, wird nachgebildet. Beim Ammonium-Ammoniak-Puffer gilt das auch: NH₃(g) ⇌ NH₃(aq) und NH₄⁺ + H₂O ⇌ NH₃(aq) + H₃O⁺.\n\n**Aufgabe: „Was die Luftblasen mitbringen“**\n\n**Teil 1:** Die Pflanzen in einem Aquarium haben im Licht viel Kohlenstoffdioxid aufgenommen. Ein Luftsprudler treibt nun kleine Blasen durch das Wasser. Dabei geht insgesamt Kohlenstoffdioxid aus den Blasen ins Wasser über. Der pH-Wert fällt von 7,8 auf 7,5 (Beispieldaten). Betrachte nur den Gasaustausch und den Kohlensäure-Hydrogencarbonat-Puffer.\n\na) Erkläre den pH-Abfall anhand des Gasaustauschs und der Reaktionen beider Pufferpartner.\nb) Unter welcher Bedingung könnte derselbe Sprudler den pH-Wert anheben? Begründe deine Antwort.\n\n**Teil 2:** Im Fachraum vergleicht eine Lehrerin unter dem Abzug zwei Flaschen mit demselben Ammonium-Ammoniak-Puffer. Eine ist randvoll. In der anderen Flasche ist über der Lösung ein kleiner Gasraum, der anfangs nur Stickstoff enthält. Beide Flaschen sind dicht und gleich warm. Der Stickstoff reagiert hier nicht. Vernachlässige die Verdunstung von Wasser.\n\nc) Erkläre, wie sich der pH-Wert der zweiten Lösung im Vergleich zur ersten ändert, bis das Gleichgewicht erreicht ist.\nd) Ist dabei Ammoniak aus der Flasche verloren gegangen?\n\nVersuch es gern zuerst in eigenen Worten. Wenn etwas unklar ist, erkläre ich es dir an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5a58126e-0c51-5808-be9e-8faa9dae0c32",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "5a58126e-0c51-5808-be9e-8faa9dae0c32",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5a58126e-0c51-5808-be9e-8faa9dae0c32",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.7
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Im Wasser liegt CO₂(aq) im Gleichgewicht mit H₂CO₃ und HCO₃⁻. Gelangt zusätzlich CO₂ aus den Blasen ins Wasser, steigt c(CO₂(aq)). Das Gleichgewicht CO₂ + H₂O ⇌ H₂CO₃ verschiebt sich nach rechts, es entsteht mehr H₂CO₃. Dieses gibt Protonen ab: H₂CO₃ + H₂O ⇌ HCO₃⁻ + H₃O⁺. Dadurch steigt c(H₃O⁺) und der pH fällt. Die Säure H₂CO₃ (bzw. CO₂) nimmt zu, HCO₃⁻ nimmt ein wenig zu. Das Verhältnis c(HCO₃⁻)/c(CO₂) wird kleiner, deshalb sinkt der pH (Henderson-Hasselbalch: pH = pKs + lg(c(HCO₃⁻)/c(CO₂))).\n\n**b)** Der Sprudler kann den pH anheben, wenn das Wasser mehr CO₂ enthält, als zum Gleichgewicht mit der Luft passt (z. B. nachts oder bei viel Atmung der Fische). Dann geht CO₂ aus dem Wasser in die Blasen über. c(CO₂(aq)) sinkt, H₂CO₃ wird nachgebildet und verbraucht dabei H₃O⁺ (HCO₃⁻ + H₃O⁺ → H₂CO₃ → CO₂ + H₂O). Das Verhältnis HCO₃⁻/CO₂ steigt, der pH steigt. Entscheidend ist also, ob der CO₂-Partialdruck im Wasser höher ist als in den Blasen.\n\n**c)** In der ersten Flasche gibt es keinen Gasraum, also kann kein NH₃ entweichen. Bei der zweiten Flasche geht ein Teil des gelösten NH₃ in den Gasraum über: NH₃(aq) ⇌ NH₃(g). c(NH₃(aq)) sinkt, daher verschiebt sich NH₄⁺ + H₂O ⇌ NH₃(aq) + H₃O⁺ nach rechts. NH₄⁺ wird verbraucht, H₃O⁺ entsteht, der pH sinkt also etwas im Vergleich zur ersten Lösung. Der Effekt ist klein, weil der Gasraum klein ist und der Puffer die Änderung abfängt. Dann stellt sich ein neues Gleichgewicht ein, bei dem sich nichts mehr ändert.\n\n**d)** Aus der Lösung ist etwas NH₃ in den Gasraum gegangen, aber aus der dichten Flasche insgesamt nicht verloren. Die Gesamtmenge an NH₃ und NH₄⁺ in der Flasche bleibt gleich, nur ein kleiner Teil liegt jetzt gasförmig über der Lösung vor. Aus der Lösung fehlt er, aus der Flasche nicht.",
+   "coach": [
+    "Sehr gut gemacht. Nach meiner Einschätzung hast du das Lernziel „Offene Puffersysteme“ gemeistert, und es ist gespeichert.\n\n**Was du gezeigt hast:**\n- **a)** Du hast den pH-Abfall über die ganze Kette erklärt: mehr gelöstes CO₂, mehr H₂CO₃, mehr H₃O⁺. Das Verhältnis HCO₃⁻/CO₂ wird dadurch kleiner. Dass du die Henderson-Hasselbalch-Gleichung dazu genutzt hast, war eine gute Ergänzung.\n- **b)** Du hast die Umkehrrichtung richtig an den Gasanteilen festgemacht. Ist im Wasser mehr CO₂ gelöst, als zur Luft im Gleichgewicht passt, geht CO₂ in die Blasen über, und der pH steigt.\n- **c)** Du hast erkannt, dass nur die Flasche mit Gasraum NH₃ abgeben kann. Dann verschiebt sich das NH₄⁺/NH₃-Gleichgewicht, und der pH sinkt leicht. Deine Einordnung, dass der Effekt wegen des kleinen Gasraums gering bleibt, passt auch.\n- **d)** Du hast sauber unterschieden: NH₃ ist aus der Lösung, aber nicht aus der dichten Flasche verschwunden.\n\nAls Nächstes wartet eine Prüfung mit dem Titel „Was zeigt die Messkarte an?“. Sie verbindet geschlossene und offene Puffer. Sie läuft wie eine schriftliche Klausur: Du bekommst alle Teile auf einmal, arbeitest allein und gibst einmal ab.\n\nPasst es für dich, damit weiterzumachen, oder möchtest du vorher noch etwas zu offenen Puffern fragen oder wiederholen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "5a58126e-0c51-5808-be9e-8faa9dae0c32",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "5a58126e-0c51-5808-be9e-8faa9dae0c32",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "289f8cb9-9d45-586e-a570-6a6dba1d49d7",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "289f8cb9-9d45-586e-a570-6a6dba1d49d7",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.9,
+    "learner": 8.6
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Was zeigt die Messkarte an?\n\nDas ist eine Prüfung wie eine schriftliche Klausur. Bearbeite alles allein und gib am Ende einmal alles zusammen ab. Vorher kann ich keinen Teil prüfen und keine Hinweise geben. Maximal erreichbar sind **12 Punkte**. Fotos von Zeichnungen sind hier nicht nötig. Du kannst schriftlich oder gesprochen antworten.\n\n---\n\nEin Labor entwirft eine Messkarte für Gase. Jede Kammer enthält eine Pufferlösung und ein kleines pH-Messgerät. Die Kammern sind voneinander getrennt. Du wertest erfundene Testdaten aus. Betrachte nur die genannten Reaktionen bei gleichbleibender Temperatur und gleichem Flüssigkeitsvolumen. Alle Versuche mit Ammoniak gehören in den Fachraum unter den Abzug.\n\n**A · Die Karte im Test**\n\nDie Kontrollkammer ist dicht. Sie enthält einen Phosphatpuffer und zwei kleine Beutel. Zuerst platzt der Beutel mit Natriumhydrogensulfat. Im Modell gibt jedes Hydrogensulfat-Ion ein Proton an Wasser ab. Sobald die Anzeige zur Ruhe kommt, platzt der Beutel mit Kaliumhydroxid. Er liefert genau so viele Hydroxid-Ionen, wie zuvor Protonen abgegeben wurden. Von beiden Pufferpartnern ist jeweils viel mehr vorhanden.\n\nVergleiche die Anzeige nach jedem der beiden Schritte mit dem Startwert. Stelle die Reaktionsgleichung für das Phosphatgleichgewicht auf und erkläre den Verlauf mit dem Prinzip von Le Chatelier. Zeige an der Gleichung, wie sich die Mengen beider Pufferpartner und ihre Summe bei jedem Schritt entwickeln.\n\nDie übrigen Kammern in Teil A haben je ein Fenster aus einer dünnen Folie. Sie lässt nur das jeweilige Messgas durch, und zwar in beide Richtungen. Über jedes Fenster strömt so lange ein Gasgemisch, bis sich das Gleichgewicht eingestellt hat. Der Gasdruck bleibt gleich. Im Modell bestimmt der Anteil des Messgases im Gemisch die Konzentration seiner gelösten Moleküle. Je größer der Anteil, desto höher die Konzentration.\n\nHinter zwei Fenstern liegen Ammonium-Ammoniak-Puffer. Über das linke Fenster strömte bisher ein Gemisch mit wenig Ammoniak, über das rechte eines mit viel Ammoniak. Jetzt strömt über beide dasselbe Gemisch. Sein Ammoniakanteil liegt dazwischen. Wie ändert sich der pH-Wert auf jeder Seite gegenüber dem eigenen Startwert? Erkläre mit beiden Gleichgewichten, wohin das Ammoniak insgesamt wandert und was mit den Ammonium-Ionen und den Oxonium-Ionen geschieht. Begründe auch, ob sich aus den Angaben auf gleiche Endwerte schließen lässt. Über die anfänglichen Mengen an Ammoniumsalz weißt du nichts.\n\nHinter dem letzten Fenster liegt ein Kohlensäure-Hydrogencarbonat-Puffer. Nacheinander strömen die Gasproben R, S und T vorbei. Die Anzeige fällt von R zu S. Bei T steigt sie wieder, bleibt aber unter dem Wert bei R. Ordne die Proben nach steigendem Anteil an Kohlenstoffdioxid. Begründe die Reihenfolge über den Gasaustausch, die beiden Pufferpartner und die Oxonium-Ionen. In welche Richtung wandert das Gas insgesamt beim direkten Wechsel von T zurück zu R?\n\n**B · Ein Fenster zu viel?**\n\nIn zwei weiteren Kammern entsteht jeweils die gleiche kleine Menge an Hydroxid-Ionen. Der pH-Wert soll möglichst wenig steigen. Beide Kammern enthalten anfangs gleich viel vom selben Puffer aus einer flüchtigen schwachen Säure HA und ihrer Base A⁻. Flüchtig heißt hier, dass die Säure als Gas in die Umgebung übergehen kann. Eine Kammer ist randvoll und dicht. Die andere hat ein Fenster nur für HA. Für das Fenster gelten dieselben Bedingungen wie in Teil A. Draußen strömt weiter das Gasgemisch vorbei, mit dem die Lösung anfangs im Gleichgewicht war. Vergleiche die Kammern, sobald sich die Gleichgewichte wieder eingestellt haben.\n\nIn einem erfundenen Entwurf steht: „Die Hydroxid-Ionen verbrauchen einen Teil der Säure. Durch das Fenster verliert die Lösung dann noch mehr Säure. Ein offener Puffer schützt also immer schlechter. Wir sollten das Fenster zukleben.\"\n\nPrüfe den Vorschlag. Zeige den richtigen Teil mit einer Reaktionsgleichung. Begründe deine Wahl zwischen den beiden Kammern mit der Richtung des Stoffaustauschs und dem Verhältnis von Base zu Säure. Würde deine Wahl den pH-Wert genau festhalten?\n\n---\n\nSchick mir deine Lösung, wenn du fertig bist. Wenn du sie in mehreren Nachrichten schickst, sag mir bitte, wann alles komplett ist."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "289f8cb9-9d45-586e-a570-6a6dba1d49d7",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Abgabe: Was zeigt die Messkarte an?**\n\n**A · Die Karte im Test**\n\n**Kontrollkammer (dicht, Phosphatpuffer)**\n\nGleichgewicht: H₂PO₄⁻ + H₂O ⇌ HPO₄²⁻ + H₃O⁺\n\n*Schritt 1, NaHSO₄:* HSO₄⁻ + H₂O → SO₄²⁻ + H₃O⁺. Die zugefügten H₃O⁺ werden von der Base HPO₄²⁻ abgefangen: HPO₄²⁻ + H₃O⁺ → H₂PO₄⁻ + H₂O.\n- Nach Le Chatelier weicht das Gleichgewicht der Störung (mehr H₃O⁺) aus und verschiebt sich nach links.\n- Sei x die Stoffmenge der zugefügten Protonen. Dann gilt n(HPO₄²⁻) = n₀ − x und n(H₂PO₄⁻) = n₀' + x. Die Summe bleibt gleich, weil die Kammer dicht ist.\n- Das Verhältnis HPO₄²⁻/H₂PO₄⁻ wird kleiner, also liegt die Anzeige etwas unter dem Startwert. Weil von beiden Partnern viel vorhanden ist, ist der Abfall klein.\n\n*Schritt 2, KOH (x Hydroxid-Ionen):* OH⁻ + H₂PO₄⁻ → HPO₄²⁻ + H₂O. Die OH⁻ nehmen H₃O⁺ weg, das Gleichgewicht verschiebt sich nach rechts.\n- n(H₂PO₄⁻) sinkt um x und n(HPO₄²⁻) steigt um x. Beide Mengen sind wieder wie am Start, die Summe ist unverändert.\n- Das Verhältnis ist wieder das ursprüngliche, die Anzeige liegt wieder beim Startwert. Na⁺, K⁺ und SO₄²⁻ greifen im Modell nicht ein.\n\n**Ammonium-Ammoniak-Puffer (links und rechts)**\n\nGleichgewichte: NH₃(g) ⇌ NH₃(aq) und NH₄⁺ + H₂O ⇌ NH₃(aq) + H₃O⁺\n\n*Links:* Das Gemisch enthält jetzt mehr NH₃ als vorher. NH₃ wandert insgesamt ins Wasser, c(NH₃(aq)) steigt.\n- Das zweite Gleichgewicht verschiebt sich nach links: NH₃ + H₃O⁺ → NH₄⁺ + H₂O.\n- NH₄⁺ nimmt zu, H₃O⁺ nimmt ab, der **pH steigt**.\n\n*Rechts:* Das Gemisch enthält jetzt weniger NH₃ als vorher. NH₃ wandert insgesamt aus der Lösung ins Gas, c(NH₃(aq)) sinkt.\n- Das zweite Gleichgewicht verschiebt sich nach rechts. NH₄⁺ nimmt ab, H₃O⁺ nimmt zu, der **pH sinkt**.\n\n*Gleiche Endwerte?* Nicht sicher.\n- Beide Seiten haben danach dasselbe c(NH₃(aq)), weil das Gemisch gleich ist.\n- Es gilt aber pH = pKs + lg(c(NH₃)/c(NH₄⁺)). Der pH hängt auch von c(NH₄⁺) ab.\n- Die Mengen an Ammoniumsalz sind unbekannt. Gleiche Endwerte gibt es nur, wenn auch c(NH₄⁺) gleich ist, und das lässt sich aus den Angaben nicht schließen.\n\n**Kohlensäure-Hydrogencarbonat-Puffer (R, S, T)**\n\n**Reihenfolge nach steigendem CO₂-Anteil: R < T < S.**\n\nBegründung:\n- Mehr CO₂ im Gas bedeutet, dass CO₂ ins Wasser übergeht. c(CO₂(aq)) steigt, H₂CO₃ wird gebildet und gibt H₃O⁺ ab: CO₂ + H₂O ⇌ H₂CO₃, H₂CO₃ + H₂O ⇌ HCO₃⁻ + H₃O⁺.\n- c(H₃O⁺) steigt, das Verhältnis HCO₃⁻/CO₂ wird kleiner, der pH fällt. Also hat S mehr CO₂ als R.\n- Bei T steigt der pH wieder, bleibt aber unter dem Wert bei R. Das heißt, T hat weniger CO₂ als S, aber mehr als R.\n\n*Wechsel von T zu R:* R hat weniger CO₂ als T. Das Gas wandert insgesamt **aus der Lösung ins Gasgemisch**.\n- c(CO₂(aq)) sinkt, H₂CO₃ wird nachgebildet: HCO₃⁻ + H₃O⁺ → H₂CO₃ + H₂O → CO₂ + H₂O. Dabei werden H₃O⁺ verbraucht.\n- Der pH steigt wieder auf den Wert bei R.\n\n**B · Ein Fenster zu viel?**\n\n**Prüfung des Entwurfs**\n- *Richtig:* Die Hydroxid-Ionen verbrauchen Säure: HA + OH⁻ → A⁻ + H₂O.\n- *Falsch:* Die Lösung verliert durch das Fenster nicht noch mehr Säure. Die Hydroxid-Ionen senken c(HA(aq)), das Gas draußen ist aber unverändert. Also wandert HA **aus dem Gas in die Lösung**: HA(g) → HA(aq). Die verbrauchte Säure wird nachgeliefert.\n- Ein offener Puffer schützt hier **besser**, nicht schlechter. Das Zukleben ist ein schlechter Vorschlag.\n\n**Wahl:** die Kammer mit Fenster.\n\n*Dichte Kammer:* HA sinkt um x und A⁻ steigt um x. Das Verhältnis ist (n(A⁻) + x)/(n(HA) − x).\n\n*Kammer mit Fenster:* c(HA(aq)) wird über den Gasaustausch wieder auf den alten Wert gebracht. Nur A⁻ steigt um x, das Verhältnis ist (n(A⁻) + x)/n(HA).\n- Das Verhältnis A⁻/HA steigt hier weniger stark als in der dichten Kammer.\n- Mit pH = pKs + lg(c(A⁻)/c(HA)) steigt der pH dann weniger.\n\n**Genau festhalten?** Nein. A⁻ nimmt um x zu, während c(HA) gleich bleibt. Das Verhältnis ändert sich also, und der pH steigt trotzdem ein kleines Stück, nämlich um lg(1 + x/n(A⁻)). Er steigt aber weniger als in der dichten Kammer.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 12 von 12 Punkten, bestanden.** Die Prüfung „Was zeigt die Messkarte an?“ ist damit gespeichert, und das Lernziel ist nach meiner Einschätzung gemeistert.\n\n**Bewertung nach Kriterien**\n\n- **A1, Phosphatpuffer (3/3):** Du hast die Gleichung H₂PO₄⁻ + H₂O ⇌ HPO₄²⁻ + H₃O⁺ aufgestellt. Den leichten pH-Abfall nach dem ersten Beutel hast du mit Le Chatelier erklärt (Verschiebung nach links). Nach dem zweiten Beutel kehrt die Anzeige zum Startwert zurück, weil das Verhältnis wieder dasselbe ist. Mit n₀ − x und n₀' + x hast du gezeigt, dass die Phosphat-Gesamtmenge gleich bleibt.\n- **A2, Ammoniakfenster (3/3):** Links steigt der pH, rechts sinkt er. Beides hast du aus der Wanderrichtung des NH₃ und der gekoppelten Reaktion mit H₃O⁺ hergeleitet. Dass sich gleiche Endwerte nicht sicher schließen lassen, hast du richtig begründet. Dasselbe c(NH₃(aq)) reicht nicht, weil der pH auch von c(NH₄⁺) abhängt und das Ammoniumsalz unbekannt ist.\n- **A3, Gasproben R, S, T (3/3):** Die Reihenfolge R < T < S stimmt. Du hast sie über die Kette aus Lösen des Gases, Bildung von Kohlensäure und Protonenabgabe begründet. Beim Wechsel von T zu R entweicht CO₂ aus der Lösung, und du hast die Folgen für H₂CO₃, HCO₃⁻ und H₃O⁺ richtig beschrieben.\n- **B, Fenster oder nicht (3/3):** Du hast den richtigen Teil des Entwurfs herausgearbeitet, mit HA + OH⁻ → A⁻ + H₂O. Den falschen Teil hast du widerlegt: HA strömt aus dem Gas nach und gleicht den Verlust aus. Du hast dich für die Kammer mit Fenster entschieden, weil das Verhältnis A⁻/HA dort weniger stark steigt. Dass der pH trotzdem nicht exakt konstant bleibt, hast du sogar mit lg(1 + x/n(A⁻)) beziffert.\n\nDein Lösungsweg stimmt mit der Musterlösung überein. Besonders gut fand ich, dass du „Richtung des Gesamtflusses“ konsequent als Argument genutzt hast, statt nur zu sagen „Gas entweicht“.\n\nAlle drei Ziele in diesem Abschnitt sind jetzt gemeistert. Im Moment ist kein Folgeziel aktiv. Wenn du weitermachen willst, sag mir, was du als Nächstes lernen möchtest, zum Beispiel ein weiteres Thema aus „Puffer in Körper und Labor“. Du kannst auch hier Schluss machen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "289f8cb9-9d45-586e-a570-6a6dba1d49d7",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "289f8cb9-9d45-586e-a570-6a6dba1d49d7",
+      "expectedStateVersion": 10,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "289f8cb9-9d45-586e-a570-6a6dba1d49d7",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 21.2,
+    "learner": 28.3
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung! Eine Frage habe ich noch: Bei B hast du geschrieben, dass der pH trotzdem nicht exakt konstant bleibt. Das heißt, ein offener Puffer hält den pH nur näherungsweise fest, weil A⁻ ja trotzdem zunimmt, oder?\n\nDanach möchte ich heute gern noch weiterlernen und mit dem nächsten Thema anfangen, zum Beispiel mit einem weiteren Thema aus „Puffer in Körper und Labor“.",
+   "coach": [
+    "**Zu deiner Frage:** Ja, genau so. Auch ein offener Puffer hält den pH-Wert nur näherungsweise fest. Der pH hängt am Verhältnis c(A⁻)/c(HA). Das Fenster stellt nur c(HA) wieder her, weil der Gasaustausch die Säure nachliefert. Die zugefügte Base bleibt als A⁻ in der Lösung, denn A⁻ kann nicht durch die Folie. Das Verhältnis wächst also weiter, nur weniger als in der dichten Kammer. Ein offener Puffer ist deshalb kein „schlechterer“ Puffer. Er kann in der Richtung, in der Gas nachströmt, sogar besser puffern. Exakt konstant ist der pH aber nur, wenn beide Partner nachgeliefert oder abgeführt werden können.\n\n---\n\nDein aktives Lernziel: Puffer gezielt designen\n\nDas passt zu „Puffer in Körper und Labor“. Du planst jetzt selbst einen Puffer und rechnest aus, wie viel Säure oder Base er verträgt.\n\nBei einer Schulvorführung zeigt Rotkohlsaft an, wie sauer eine Lösung ist. Schon ein wenig Säure kann den Farbton ändern. Wie mischst du eine Lösung, deren pH-Wert dabei fast gleich bleibt?\n\n**Aufgabe: „Ein Prüfwert knapp am Rand“**\n\nFür den Vergleich zweier pH-Meter soll ein Puffer bei pH 5,00 starten. In 75 mL sollen beide Partner zusammen 7,50 mmol ausmachen. Zur Wahl stehen Propansäure mit Propanoat (pKS = 4,87) und Ammonium mit Ammoniak (pKS = 9,25). Jede Vorratslösung enthält 0,250 mol/L des jeweiligen Partners. Arbeite im idealen Modell und rechne intern ungerundet.\n\na) Begründe deine Wahl des Paares. Welche Stoffmengen und Volumina brauchst du für das Rezept?\n\nb) Wie viele Millimol Oxonium- bzw. Hydroxid-Ionen darfst du in getrennten Ansätzen höchstens zugeben, wenn der pH-Wert zwischen 4,80 und 5,10 bleiben soll? Prüfe auch die Restmengen.\n\nc) Im Beispiel zeigt ein Gerät nach Zugabe von 0,42 mmol Hydroxid-Ionen pH 5,10. Beweist die Anzeige, dass die Zugabe erlaubt ist? Prüfe mit der Rechnung und erkläre die Anzeige.\n\nVersuch es gern zuerst allein. Wenn du beim Ansatz Hilfe brauchst, erkläre ich dir die Rechnung an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-sekii-chemistry-lk:structure:2e17abe5-d11f-50f0-96ed-338e172089af"
+      ],
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 12
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "13877340-1370-5278-bb80-31cf382dd6f5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "c61b2a7a-fb0f-5a76-92e9-771c789fa816"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "13877340-1370-5278-bb80-31cf382dd6f5",
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "13877340-1370-5278-bb80-31cf382dd6f5",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 26.9,
+    "learner": 3.1
+   }
+  }
+ ]
+}

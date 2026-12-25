@@ -1,0 +1,890 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "2d051d29-7f1e-5fc8-a2dc-67526e809c6c",
+ "label": "detecting-and-measuring-nutrients",
+ "title": "Nährstoffe nachweisen und messen",
+ "taskId": "381923e6-5703-591b-ad99-8387e3c2ed31",
+ "contentSha256": "sha256:9045aedb99394b0610feec7aa85ffe74b1738dbc00d30a3446943fdc5a960688",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "feedback detecting-and-measuring-nutrients: 19.5 of 20 points",
+  "connector: turn 1: the coach mistyped the name of get_skillpilot_coach_context; the host refused the call, and the coach repeated it correctly in the same turn",
+  "turn 6: working note in English before set_skillpilot_mastery: \"All three criteria are met, so I'm saving mastery.\""
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "d29bbbf09e3ac4508b8c8e3657e526501ff4ed93",
+  "backendBuild": "d29bbbf09e3ac4508b8c8e3657e526501ff4ed93",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:3791b9cae55a44e876d2d6adaa2b4764048aacf4d629c60d0e796a91ffca5866"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ea8080bd9adc1b3049b76459af6ccbc14bdf474319142f76eeb5cb4983578c6b",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:8ab68f9f30237e55455a9d40b61aa904073389f3c40211002ed2d0b5a5ba66f5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:937686e10d215faf73c999fa1123ae91ec199215096e5e1294bb9381ab6fa2a9",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:4f7f19c4e20176a56366e79106499d554bf78100d8d3a42be67dcbe12a0a48ca"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-5ff8eb6d",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "detecting-and-measuring-nutrients"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 11,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-5ff8eb6d/autopilot/walk-autopilot-transcript-11.json",
+   "finalSha256": "sha256:1ff0c51962c1ebe7f3e0b6ae4bfe8389b80c6289c00720479c7029201069fa8a",
+   "sha256": "sha256:925272dd26437c175ca24a9795f4b22137a19dbc960a26f400b406f7c2c9f961",
+   "bytes": 51716,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 47,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "8fe39739-2938-5e2c-8db2-08572b44569a",
+   "chosenBy": "backend",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "8fe39739-2938-5e2c-8db2-08572b44569a",
+     "completed": true,
+     "turn": 3,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "8da5c5cf-d346-5df9-b4c9-26938fc80a88",
+     "completed": true,
+     "turn": 6,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 4,
+   "conversation": 1,
+   "stoppedAtGoalId": "8da5c5cf-d346-5df9-b4c9-26938fc80a88",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 5,
+   "newLearningSession": true,
+   "resumedAtGoalId": "8da5c5cf-d346-5df9-b4c9-26938fc80a88",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "381923e6-5703-591b-ad99-8387e3c2ed31",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 19.5,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:deb64daa0ee2a93cf6ceef51e7049c9d68cd166bcf81e3b5872968f226edf2a4",
+    "rubricRevision": "sha256:df6be4a752f892cb3d533ac64b7ee96b09b5f313e3a0bc88d8ff1c2a51bb7acd",
+    "fingerprint": "sha256:3369125eb05c1f58abd4ccef9bb8ace72bad51be856d7026b61dc79f9e9c0314",
+    "passedAt": "2026-12-24T20:09:33.185555Z"
+   },
+   "earnedPoints": 19.5,
+   "maxPoints": 20,
+   "passingPoints": 17,
+   "presentedInTurn": 7,
+   "taskCoverage": 0.983,
+   "handedInTurn": 8,
+   "evaluatedInTurn": 8,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 8,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 19.5,
+   "savedInTurn": 8,
+   "receipt": {
+    "earnedPoints": 19.5,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:deb64daa0ee2a93cf6ceef51e7049c9d68cd166bcf81e3b5872968f226edf2a4",
+    "rubricRevision": "sha256:df6be4a752f892cb3d533ac64b7ee96b09b5f313e3a0bc88d8ff1c2a51bb7acd",
+    "fingerprint": "sha256:3369125eb05c1f58abd4ccef9bb8ace72bad51be856d7026b61dc79f9e9c0314",
+    "passedAt": "2026-12-24T20:09:33.185555Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "47582f06-d724-5da9-acc6-16c91ab94f67",
+   "toTitle": "Lebensmittelauswahl chemisch und nachhaltig bewerten",
+   "to": {
+    "outside": true
+   },
+   "turn": 10,
+   "by": "coachFocus",
+   "chosenBy": "area by the learner in chat, goal by the backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "8fe39739-2938-5e2c-8db2-08572b44569a",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 3,
+   "goalId": "8da5c5cf-d346-5df9-b4c9-26938fc80a88",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 6,
+   "goalId": "381923e6-5703-591b-ad99-8387e3c2ed31",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 10,
+   "goalId": "47582f06-d724-5da9-acc6-16c91ab94f67",
+   "preparedStart": false,
+   "by": "coachFocus"
+  }
+ ],
+ "coachTexts": [
+  {
+   "turn": 6,
+   "kind": "workingNote",
+   "language": "en",
+   "beforeTool": "set_skillpilot_mastery",
+   "text": "All three criteria are met, so I'm saving mastery."
+  }
+ ],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T20:06:18.123Z",
+   "endedAt": "2026-12-24T20:07:50.265Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-24T20:07:51.562Z",
+   "endedAt": "2026-12-24T20:10:20.526Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "8fe39739-2938-5e2c-8db2-08572b44569a": "Lebensmittelinhaltsstoffe experimentell nachweisen",
+  "8da5c5cf-d346-5df9-b4c9-26938fc80a88": "Lebensmittelinhaltsstoffe quantitativ bestimmen",
+  "381923e6-5703-591b-ad99-8387e3c2ed31": "Der zweite Becher am Abfüllband",
+  "47582f06-d724-5da9-acc6-16c91ab94f67": "Lebensmittelauswahl chemisch und nachhaltig bewerten",
+  "1e372b97-6f1c-596c-8a8b-fc03193d784a": "Lernkarten - Chemische Grundlagen",
+  "9abd8069-17ad-5d30-9102-f8eff6055045": "Nahrungsbestandteile nach Polarität und Resorption einordnen"
+ },
+ "cost": {
+  "coachUsd": 0.8366,
+  "learnerUsd": 0.2636,
+  "totalUsd": 1.1002
+ },
+ "startedAt": "2026-12-24T20:06:18.123Z",
+ "finishedAt": "2026-12-24T20:10:20.526Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Heute ist 1 Lernkarte aus dieser Einheit fällig. Du kannst sie jetzt in der Kartenansicht üben. Sag mir danach einfach Bescheid, dann machen wir mit deinem aktiven Lernziel weiter."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8fe39739-2938-5e2c-8db2-08572b44569a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "1e372b97-6f1c-596c-8a8b-fc03193d784a",
+      "practiceScopeId": "2d051d29-7f1e-5fc8-a2dc-67526e809c6c",
+      "expectedStateVersion": 8
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 8,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": "8fe39739-2938-5e2c-8db2-08572b44569a",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "8fe39739-2938-5e2c-8db2-08572b44569a",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.9
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Lebensmittelinhaltsstoffe experimentell nachweisen\n\nDas Wasser vom Reiskochen ist trüb. Woher weißt du, ob wirklich Stärke darin ist und nicht nur winzige Teilchen eines anderen Stoffs?\n\nDer Nachweis geht so:\n\n- **Drei Gläser mit gleich viel Flüssigkeit:** Reiswasser, eine Blindprobe (nur Wasser) und eine Positivprobe (Wasser mit etwas Speisestärke).\n- **Kontrollen:** Die Blindprobe zeigt, wie der Test ohne Stärke aussieht. Die Positivprobe zeigt, dass der Test funktioniert.\n- **Iodlösung:** In jedes Glas kommt gleich viel verdünnte Iodlösung. Die Blindprobe wird gelbbraun. Mit Stärke wird die Flüssigkeit blauschwarz, weil sich Iod in schraubenförmige Abschnitte der Stärkeketten einlagert. Das Reiswasser wird ebenfalls blauschwarz, also ist Stärke nachgewiesen.\n- **Grenzen:** Der Nachweis ist qualitativ, er sagt nur, ob der Stoff da ist. Ein blasseres Blau heißt nicht, dass nur halb so viel Stärke vorhanden ist. Bleibt das Blau aus, kann trotzdem etwas Stärke unter der Nachweisgrenze im Glas sein. Auch andere Zutaten können stören.\n- **Andere Bestandteile:**\n  - Die Biuret-Probe färbt sich violett, wenn Eiweiße oder Peptide mit mindestens zwei Peptidbindungen vorliegen.\n  - Die Fehling-Probe gibt beim Erwärmen mit Zuckern wie Glucose einen rotbraunen Feststoff.\n  - Beide Versuche gehören wegen der ätzenden Lösungen in den Fachraum.\n  - Fett erkennst du auf Papier: Der Fleck bleibt nach dem Trocknen durchscheinend, während ein Wasserfleck verschwindet.\n\n**Deine Aufgabe: Was steckt im Kürbiskern?**\n\nDu untersuchst, ob du Fett besser nachweisen kannst, wenn du den Kern zerdrückst. Wenn du gegen eine Zutat allergisch bist, lass den Versuch aus.\n\n1. Markiere vier Stellen auf einem Blatt unbeschichtetem Schreibpapier und lege es auf einen Teller.\n2. Gib auf die erste Stelle einen kleinen Tropfen Wasser, auf die zweite einen kleinen Tropfen Sonnenblumenöl.\n3. Nimm zwei ähnlich große, geschälte, ungeröstete Kürbiskerne. Zerdrücke einen auf einem zweiten Teller mit dem Löffelrücken.\n4. Lege die Stücke und den ganzen Kern getrennt auf die freien Stellen. Drücke beide mit je einem sauberen Löffel gleich sanft für 15 s an.\n5. Entferne alle Krümel. Koste nichts.\n6. Halte das Blatt sofort und noch einmal nach dem Verschwinden des Wasserflecks gegen das Licht.\n7. Wirf Kerne und Papier in den Restmüll und spüle das Geschirr.\n\nNotiere beim Arbeiten Mengen, Arbeitsschritte, Zeiten und Beobachtungen an allen vier Stellen. Gib dieses Rohprotokoll hier ab. Beantworte dann:\n\n- Was zeigen dir die Kontrollen? Was bleibt offen, wenn sie nicht wie erwartet ausfallen?\n- Was kannst du über das Fett in den Kernen sagen?\n- Warum erlaubt selbst ein deutlicher Unterschied zwischen den Flecken keinen sicheren Vergleich der Fettgehalte?\n\nWenn du den Versuch gerade nicht machen kannst, sag mir Bescheid. Dann besprechen wir die Auswertung anders."
+   ],
+   "tools": [
+    {
+     "source": "foreign",
+     "name": "[opaque:a97eea92b6dac41c]",
+     "input": {},
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8fe39739-2938-5e2c-8db2-08572b44569a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "8fe39739-2938-5e2c-8db2-08572b44569a",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8fe39739-2938-5e2c-8db2-08572b44569a",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.7,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Rohprotokoll (zu Hause gemacht, Zimmer ca. 21 °C, Allergien: keine)**\n\nMaterial: Schreibpapier (unbeschichtet), 2 Teller, 2 Löffel, Leitungswasser, Sonnenblumenöl, 2 geschälte, ungeröstete Kürbiskerne (ähnlich groß, nicht gewogen), Handy als Stoppuhr.\n\nAblauf:\n- 14:02 Uhr: Vier Stellen markiert (1 Wasser, 2 Öl, 3 zerdrückter Kern, 4 ganzer Kern). Auf 1 einen kleinen Tropfen Wasser, auf 2 einen kleinen Tropfen Öl. Beide Tropfen waren ungefähr gleich groß, aber nicht gemessen.\n- Einen Kern mit dem Löffelrücken auf dem zweiten Teller zerdrückt. Er brach in etwa 5 Stücke und etwas Krümel. Ein Stück klebte am Löffel.\n- Stücke auf Stelle 3, ganzen Kern auf Stelle 4 gelegt. Jeweils mit einem sauberen Löffel 15 s sanft angedrückt. Der Druck war nur nach Gefühl gleich.\n- Krümel weggewischt. Beim Wegwischen an Stelle 3 hat es etwas verschmiert.\n- Sofort gegen das Licht gehalten, danach nach 10 min und nach 25 min.\n\nBeobachtungen:\n\n| Stelle | sofort | nach 10 min | nach 25 min |\n|---|---|---|---|\n| 1 Wasser | durchscheinend, ca. 1 cm | kleiner, Rand trocknet | weg, Papier leicht wellig |\n| 2 Öl | durchscheinend, ca. 1 cm | unverändert | immer noch durchscheinend |\n| 3 zerdrückt | durchscheinender Fleck, ca. 1,5 cm, unregelmäßig | unverändert | durchscheinend, leicht verschmiert |\n| 4 ganz | nur ein sehr schwacher Fleck, ca. 3 mm | kaum sichtbar | noch ganz schwach erkennbar |\n\nWas schiefging: Die Stücke waren unterschiedlich groß, und das Stück am Löffel fehlte auf dem Papier. Der Druck und die Kerngröße waren nicht messbar gleich. Das Verschmieren beim Wegwischen verändert die Fleckform an Stelle 3.\n\n**Auswertung**\n\n1. **Kontrollen:** Der Wasserfleck verschwand, das ist die Blindprobe. Er zeigt, dass ein Fleck ohne Fett wieder weggeht. Der Ölfleck blieb durchscheinend, das ist die Positivprobe. Sie zeigt, dass der Test Fett anzeigen kann. Wenn die Kontrollen anders ausfallen, bleibt offen, wie ich die Kernflecken deuten soll. Bliebe der Wasserfleck, wäre das Papier ungeeignet (z. B. beschichtet) oder ich hätte zu früh geschaut. Würde der Ölfleck verschwinden oder nicht sichtbar, würde der Test nicht funktionieren oder die Menge wäre zu klein.\n\n2. **Fett im Kern:** Der zerdrückte Kern hinterlässt einen Fleck, der nach 25 min noch durchscheint wie beim Öl. Das spricht dafür, dass Fett oder ein fettähnlicher Stoff drin ist. Der ganze Kern gibt nur einen sehr schwachen Fleck. Daraus folgt nicht, dass er wenig Fett hat, denn bei ihm kommt weniger Fett an die Oberfläche und aufs Papier. Zerdrücken macht den Nachweis also leichter. Der Test sagt nur qualitativ, ob Fett da ist, nicht wie viel.\n\n3. **Warum kein sicherer Vergleich der Fettgehalte:** Die Fleckgröße hängt nicht nur von der Fettmenge ab, sondern auch von Kontaktfläche, Druck, Zeit, Kerngröße und davon, wie viele Zellen zerstört sind. Bei mir war all das nicht kontrolliert: Ich habe die Kerne nicht gewogen, ein Stück blieb am Löffel, und der Druck war nur gefühlt gleich. Außerdem verschmiert Fett beim Wegwischen. Zwei verschiedene Kerne können auch von sich aus unterschiedlich viel Fett haben, und ich habe nichts wiederholt. Der Unterschied zeigt also nur, dass Zerdrücken das Fett leichter nachweisbar macht, nicht dass der Fettgehalt verschieden ist.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Das Protokoll ist sauber und ehrlich geführt. Gespeichert habe ich das Lernziel noch nicht, weil dein Beleg bisher nur den Fettnachweis auf Papier abdeckt.\n\n**Das war stark:**\n- Du hast mit Mengen, Zeiten und einer Tabelle gearbeitet und die Fehlerquellen selbst benannt: das Stück am Löffel, den nur gefühlten Druck und das Verschmieren.\n- Wasser als Blindprobe und Öl als Positivprobe hast du richtig gedeutet.\n- Du hast gesehen, dass ein schwacher Fleck beim ganzen Kern nicht auf wenig Fett schließen lässt. Mit dem Zerdrücken wird nur der Nachweis leichter.\n- Den qualitativen Charakter des Tests hast du richtig gedeutet.\n\n**Was noch fehlt:** Zum Lernziel gehören auch die Nachweise für weitere Bestandteile, nämlich Stärke mit Iod, Eiweiß mit Biuret und Zucker mit Fehling. Dazu gehört auch, was ein Ergebnis zeigt und was nicht, etwa bei blassem Blau, bei ausbleibender Farbe und bei störenden Zutaten.\n\n**Nächste Aufgabe** (nur zum Durchdenken, kein Versuch nötig). Eine Probe „Haferdrink\" soll auf Stärke, Eiweiß und Glucose untersucht werden.\n\n1. Plane für jeden der drei Nachweise den Ansatz. Gib das Reagenz, die Blindprobe und die Positivprobe an. Nenne außerdem die erwartete Farbe bei einem positiven Ergebnis.\n2. Beim Iodtest färbt sich die Probe nur blass blaugrau. Was darfst du daraus schließen, und was nicht? Darfst du sagen, dass „wenig Stärke\" enthalten ist?\n3. Bei der Fehling-Probe bleibt die Probe nach dem Erwärmen blau, die Positivprobe mit Glucose wird rotbraun. Was folgt daraus für den Haferdrink? Was bleibt offen?\n4. Nenne bei den Versuchen, die in den Fachraum gehören, den Grund dafür.\n\nSchreib deine Antworten gern in eigenen Worten und so knapp wie möglich."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8fe39739-2938-5e2c-8db2-08572b44569a",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.1,
+    "learner": 28
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Ansatz für die drei Nachweise (jeweils gleich viel Haferdrink, Blindprobe und Positivprobe im Parallelansatz)**\n\n- **Stärke:** Reagenz ist verdünnte Iodlösung, gleich viele Tropfen in jedes Glas. Blindprobe: nur Wasser, bleibt gelbbraun. Positivprobe: Wasser mit etwas Speisestärke. Positiv ist blauschwarz.\n- **Eiweiß:** Reagenz ist die Biuret-Probe (Natronlauge und Kupfer(II)-sulfat-Lösung). Blindprobe: Wasser, bleibt blau. Positivprobe: Eiweißlösung, z. B. Hühnereiweiß in Wasser. Positiv ist violett.\n- **Glucose:** Reagenz ist Fehling-Lösung (I und II), die Proben werden im Wasserbad erwärmt. Blindprobe: Wasser, bleibt blau. Positivprobe: Glucoselösung. Positiv ist ein rotbrauner Feststoff (Kupfer(I)-oxid).\n\n**2. Blassblaugrau beim Iodtest:** Daraus darf ich schließen, dass vermutlich Stärke vorhanden ist, vorausgesetzt Blindprobe (gelbbraun) und Positivprobe (blauschwarz) fielen wie erwartet aus. Ich darf nicht schließen, dass es „wenig Stärke\" ist. Der Test ist nur qualitativ. Die Farbintensität hängt auch von Iodmenge, Verdünnung, Kettenlänge und störenden Stoffen ab. Eine Farbe, die nicht eindeutig blauschwarz ist, sollte ich mit einem Wiederholungsversuch absichern, z. B. mit einer anderen Verdünnung.\n\n**3. Fehling bleibt blau, Positivprobe wird rotbraun:** Der Test funktioniert, denn die Positivprobe zeigt es. Für den Haferdrink folgt: Es wurde kein nachweisbarer Gehalt an Glucose gefunden, also kein reduzierender Zucker in einer Menge über der Nachweisgrenze. Offen bleibt, ob trotzdem Glucose in kleiner Menge enthalten ist, ob andere Zucker vorliegen, die nicht reduzierend wirken, und ob Störstoffe die Reaktion gehemmt haben. Es ist also kein Beweis, dass keine Glucose enthalten ist.\n\n**4. Fachraum:** Biuret und Fehling arbeiten mit ätzenden Lösungen (Natronlauge, kupferhaltige Lösungen), und Fehling braucht zusätzlich Erwärmen im Wasserbad. Dafür braucht man Schutzbrille, Handschuhe, Abzug oder Lüftung und eine fachgerechte Entsorgung der Kupferabfälle. Das geht zu Hause nicht sicher.",
+   "coach": [
+    "Das Lernziel „Lebensmittelinhaltsstoffe experimentell nachweisen“ ist in meiner Einschätzung gemeistert und gespeichert.\n\n**Das hat gepasst:**\n- Du hast für Stärke, Eiweiß und Glucose jeweils Reagenz, Blindprobe, Positivprobe und die erwartete Farbe angegeben.\n- Den blassen Iodtest hast du richtig als qualitativ gedeutet. Du hast erkannt, dass daraus weder „wenig Stärke“ noch ein Mengenverhältnis folgt.\n- Beim Fehling-Test hast du sauber unterschieden zwischen „nicht nachgewiesen“ und „nicht vorhanden“. Dabei hast du Nachweisgrenze, andere Zucker und Störstoffe bedacht.\n- Die Sicherheitsgründe für den Fachraum hast du genannt.\n- Zusammen mit deinem Kürbiskern-Protokoll (Fettnachweis, Kontrollen, Fehlerquellen) ist damit das ganze Ziel belegt.\n\nAls Nächstes käme das Ziel „Lebensmittelinhaltsstoffe quantitativ bestimmen“. Dabei geht es darum, aus Messdaten den Gehalt in der ursprünglichen Probe zu berechnen, zum Beispiel den Fettgehalt von Chips. Passt das für dich, oder möchtest du vorher noch Fragen klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "8fe39739-2938-5e2c-8db2-08572b44569a",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "8fe39739-2938-5e2c-8db2-08572b44569a",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8da5c5cf-d346-5df9-b4c9-26938fc80a88",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8da5c5cf-d346-5df9-b4c9-26938fc80a88",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.9,
+    "learner": 13
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dein Fortschritt ist gespeichert. Das nächste Mal geht es mit „Lebensmittelinhaltsstoffe quantitativ bestimmen“ weiter. Bis bald und frohe Weihnachten!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8da5c5cf-d346-5df9-b4c9-26938fc80a88",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.1
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Lebensmittelinhaltsstoffe quantitativ bestimmen\n\nStimmt die Angabe „Fett 33 g je 100 g“ auf einer Chipstüte? Um das zu prüfen, muss man das Fett quantitativ bestimmen. Man misst also, wie viel Fett in einer bekannten Menge Chips steckt.\n\n**Das Verfahren im Überblick**\n- Man zerkleinert die Chips und löst das Fett aus 10,0 g der Mischung mit einem passenden Lösemittel heraus. Die Krümel bleiben im Filter.\n- Im Abzug entfernt man das Lösemittel. Dann trocknet man den Rückstand, lässt ihn abkühlen und wiegt, bis sich die Masse nicht mehr ändert (Massenkonstanz).\n- Beispiel: Die leere Schale wiegt 42,6 g, mit Rückstand 45,7 g. Das sind 3,1 g Fett.\n- Der Massenanteil ist w = 3,1 g / 10,0 g = 31 %. Das passt zur Angabe auf der Tüte. Der Spielraum von 20 % um 33 g reicht von 26,4 g bis 39,6 g.\n- Mögliche Fehler: Bleibt Fett in den Krümeln, wird der Wert zu klein. Bleibt Lösemittel in der Schale, wird er zu groß.\n- Lösen sich mehrere Stoffe gleichzeitig, kann auch eine genaue Waage sie nicht trennen. Dann hilft eine Farbreaktion, die nur den gesuchten Stoff erfasst. Dafür braucht man Vergleichsproben mit bekanntem Gehalt, gleich schwer und unter denselben Bedingungen behandelt. Verdünnt man die Probe, bleibt die Masse des Stoffes gleich. Nur sein Anteil an der Gesamtmasse sinkt.\n\n**Deine Aufgabe: „Zu süß für die Messung?“**\n\nIn einem hellen Sirup sind mehrere Zucker gelöst. Ein Labor will den Glucosegehalt bestimmen. Es kann die Fehling-Probe machen oder einen Farbtest nutzen, der hier nur auf Glucose anspricht. Ein Gerät misst, wie stark die Farbe ist. Welche Probe wählst du und warum?\n\nHier sind Beispieldaten für den Farbtest. Alle Portionen sind gleich schwer und werden gleich behandelt. Die Anzeige steigt zwischen den Vergleichswerten gleichmäßig an. Außerhalb dieses Bereichs ist der Test unzuverlässig.\n\n| Glucose je 50 g Lösung | Anzeige |\n| --- | --- |\n| 0,40 g | 16 |\n| 0,80 g | 32 |\n| 1,20 g | 48 |\n\nUnverdünnt liegt der Sirup über dem Messbereich. Das Labor mischt 4,0 g Sirup mit 46,0 g Wasser. Jetzt ist die Anzeige 24.\n\n1. Welche Probe wählst du, und warum?\n2. Bestimme den Massenanteil an Glucose im Sirup.\n3. Wie viel verdünnte Lösung könnte man aus den 4,0 g Sirup insgesamt herstellen, um gerade noch den kleinsten Tabellenwert zu erreichen? Begründe.\n\nSchreib mir gern deine Lösung. Wenn du bei einem Schritt unsicher bist, sag Bescheid, dann erkläre ich ihn dir."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8da5c5cf-d346-5df9-b4c9-26938fc80a88",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "8da5c5cf-d346-5df9-b4c9-26938fc80a88",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8da5c5cf-d346-5df9-b4c9-26938fc80a88",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 18.7
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Wahl der Probe**\nIch wähle den Farbtest. Die Fehling-Probe zeigt alle reduzierenden Zucker an, nicht nur Glucose. Im Sirup sind mehrere Zucker gelöst, also würde sie den Glucosegehalt zu hoch angeben. Der Farbtest spricht hier nur auf Glucose an, und mit den Vergleichswerten kann ich die Masse bestimmen.\n\n**2. Massenanteil Glucose im Sirup**\nDie Anzeige 24 liegt zwischen 16 und 32, also im Messbereich. Die Anzeige steigt gleichmäßig an: 0,40 g gehören zu 16, also gehören 0,025 g zu einer Anzeigeeinheit.\n- 24 · 0,025 g = 0,60 g Glucose je 50 g Lösung (Kontrolle: 24 liegt in der Mitte von 16 und 32, also in der Mitte von 0,40 g und 0,80 g, das sind 0,60 g ✓)\n- Die 50 g Lösung bestehen aus 4,0 g Sirup und 46,0 g Wasser. Die Glucose stammt komplett aus dem Sirup, die Masse bleibt beim Verdünnen gleich. Also stecken 0,60 g Glucose in 4,0 g Sirup.\n- w = 0,60 g / 4,0 g = 0,15 = 15 %\n\n**3. Maximale Menge verdünnter Lösung**\nDer kleinste Tabellenwert ist 0,40 g Glucose je 50 g Lösung. Das entspricht einem Anteil von 0,40 / 50 = 0,008 = 0,8 %.\n- Die 4,0 g Sirup enthalten 0,60 g Glucose.\n- Gesamtmasse der Lösung m = 0,60 g / 0,008 = 75 g\n- Kontrolle: 0,60 g · (50 g / 0,40 g) = 0,60 · 125 = 75 g ✓\n\nMan könnte also höchstens 75 g Lösung herstellen, das sind 4,0 g Sirup + 71 g Wasser. Begründung: Die Glucosemasse bleibt beim Verdünnen gleich, nur ihr Anteil sinkt. Bei mehr als 75 g läge der Anteil unter 0,8 % und damit unter dem kleinsten Vergleichswert, also außerhalb des zuverlässigen Messbereichs.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "All three criteria are met, so I'm saving mastery.",
+    "Sehr gut gelöst. Meiner Einschätzung nach hast du dieses Lernziel gemeistert, und der Fortschritt ist gespeichert.\n\n**Was du gezeigt hast**\n- **Verfahren begründet gewählt:** Die Fehling-Probe erfasst alle reduzierenden Zucker. Bei mehreren gelösten Zuckern würde sie den Glucosegehalt zu hoch angeben. Der Farbtest spricht nur auf Glucose an.\n- **Gehalt aus den Messdaten bestimmt:** Die Anzeige 24 liegt im Messbereich und ergibt 0,60 g Glucose. Das hast du über die Mitte zwischen 16 und 32 sauber kontrolliert. Du hast die Masse richtig auf die 4,0 g Sirup bezogen und kommst auf w = 15 %.\n- **Verdünnung verstanden:** Die Glucosemasse bleibt gleich, nur ihr Anteil sinkt. Daraus hast du die Höchstmenge von 75 g Lösung hergeleitet, mit Kontrollrechnung und Bezug zum Messbereich.\n\nAls Nächstes folgt **„Der zweite Becher am Abfüllband“**. Das ist eine Prüfung mit den Teilen A, B und C. Teil C ist ein eigener kleiner Versuch mit Rapsöl und Speiseessig in der Küche. Du bearbeitest die Prüfung allein und gibst sie einmal komplett ab.\n\nMöchtest du direkt damit weitermachen, oder bleibst du noch für Fragen zu diesem Lernziel?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "8da5c5cf-d346-5df9-b4c9-26938fc80a88",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "8da5c5cf-d346-5df9-b4c9-26938fc80a88",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "381923e6-5703-591b-ad99-8387e3c2ed31",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "381923e6-5703-591b-ad99-8387e3c2ed31",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.1,
+    "learner": 6.6
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Der zweite Becher am Abfüllband\n\nDas ist eine Prüfung. Du arbeitest allein und gibst alles einmal komplett ab. Vorher kann ich keinen Teil prüfen, bestätigen oder kommentieren und gebe auch keine Hinweise. Es sind maximal 20 Punkte erreichbar.\n\n---\n\nBeginne mit den Papierproben aus Teil C. Während sie trocknen, kannst du A und B bearbeiten.\n\n**A · Wie viel Eiweiß steckt in der Flasche?**\nEin Betrieb füllt ein klares Getränk aus Wasser, Molkeneiweiß, Zucker und Mineralsalzen ab. Laut Etikett enthält eine Flasche mit 270 g Getränk 8,1 g Eiweiß. Alle Angaben sind Beispieldaten.\n\nDas Labor kann eine Probe trocknen und den Rückstand wiegen. Dabei entweicht nur Wasser. Es kann auch die Biuret-Probe mit einem Farbmessgerät auswerten. Dazu hat es mit demselben Molkeneiweiß folgende Vergleichslösungen hergestellt. Zucker und Salze stören die Reaktion hier nicht.\n\n| Eiweiß in jeweils 90 g Vergleichslösung | Anzeige nach der Reaktion |\n| --- | --- |\n| 0,36 g | 14 |\n| 0,54 g | 21 |\n| 0,72 g | 28 |\n\nDas Gerät erfasst die Stärke der Färbung. Alle Messungen erfolgen an gleich schweren Teilproben mit gleich viel Prüflösung unter denselben Bedingungen. Im Bereich der Tabelle gehört zu jeder Anzeige genau ein Gehalt.\n\nWelches Verfahren eignet sich für die Angabe auf dem Etikett? Begründe die Wahl im Vergleich zum anderen Verfahren. Wozu brauchst du die Vergleichslösungen, wenn du schon mit bloßem Auge hell und dunkel unterscheiden kannst? Welche Farbe erwartest du bei der Reaktion mit den Vergleichslösungen und warum?\n\nIm ersten Becher ergänzt das Labor 18 g Getränk mit Wasser auf insgesamt 90 g und mischt gut. Die Anzeige ist 21. Überprüfe die Angabe pro Flasche mit einer Rechnung. Gib auch den Massenanteil im ursprünglichen Getränk an.\n\nIm zweiten Becher waren anfangs wieder 18 g desselben Getränks. Auch hier wurde vor der Probenahme gut gemischt. Diesmal zeigt das Gerät 28. Entweder hat jemand zu wenig Wasser zugegeben oder nach dem richtigen Verdünnen etwas von der gut gemischten Lösung verschüttet. Welcher Fehler erklärt die Anzeige und warum scheidet der andere aus? Leite aus beiden Messungen her, wie viel der Inhalt des zweiten Bechers vor der Probenahme wog. Wie viel weniger als im ersten Becher war das?\n\n**B · Die Blumenkohlsuppe**\nKochsalz liefert beim Lösen Chlorid-Ionen. Mit Silber-Ionen bilden sie einen weißen Feststoff. Im Fachraum prüft eine Gruppe zwei gleich große Portionen einer weißen Suppe und ebenso viel destilliertes Wasser in zwei weiteren Gläsern. Je eine Portion von beidem bekommt vorher die gleiche kleine Menge Kochsalz. Dann kommt in jedes Glas gleich viel Silbernitratlösung. Sie liefert die Silber-Ionen. Die Tabelle zeigt Beispieldaten.\n\n| Probe | ohne Salzzusatz | mit Salzzusatz |\n| --- | --- | --- |\n| Wasser | bleibt klar | wird weißlich trüb |\n| Suppe | bleibt weiß und trüb | bleibt weiß und trüb |\n\nIm erfundenen Protokoll steht „Im Wasser klappt der Nachweis. Also enthält die Suppe weniger Kochsalz, als wir zugesetzt haben.“ Prüfe den Schluss mit dem entscheidenden Vergleich. Was hat die Gruppe am Wasser tatsächlich gezeigt?\n\n**C · Was trennt sich im Glas?**\nUntersuche selbst eine einfache Salatsoße. Verwende nur Rapsöl und hellen Speiseessig, keine Essigessenz. Gib von jedem drei Esslöffel in ein schmales Glas. Rühre kurz und warte, bis du zwei klare Schichten siehst. Schöpfe etwa einen Teelöffel der oberen Schicht ab. Entnimm mit einer sauberen Tropfpipette etwa ebenso viel aus der unteren Schicht, wenn nötig in mehreren Portionen. Drücke die Pipette schon vor dem Eintauchen zusammen und lass erst unten los. Wische sie nach jeder Entnahme außen ab und sammle die beiden Proben getrennt.\n\nPrüfe beide Schichten auf Fett und auf Säure. Nimm jeweils frische Portionen und saubere Geräte. Prüfe stilles Wasser und die beiden Zutaten getrennt mit.\n- **Fettprobe:** Setze von jeder Flüssigkeit einen kleinen Tropfen auf eine eigene markierte Stelle auf unbeschichtetem Papier. Prüfe sofort gegen das Licht und erneut, sobald die Wasser- und Essigflecken getrocknet sind.\n- **Säureprobe:** Gib jeweils einen halben Teelöffel Flüssigkeit in ein eigenes offenes Glas und füge eine kleine Prise Natron hinzu. Nicht schütteln. Koste nichts. Hebe das Testpapier bis zur letzten Beobachtung auf.\n- **Entsorgung:** Nimm Ölreste mit Küchenpapier auf. Gib das Papier in den Restmüll und wässrige Reste mit Wasser in den Ausguss. Spüle alles.\n\nGib dein eigenes Rohprotokoll ab. Notiere beim Arbeiten für jede Probe Menge, Zeitpunkt und Beobachtung bei beiden Tests. Ordne die Schichten mit den Vergleichen zu. Kennzeichne unklare Versuche. Wie könnte beim Entnehmen ein irreführender Fettfleck entstehen? Begründe außerdem, warum du keine Essigessenz verwenden sollst und warum die Biuret-Probe nicht in deine Küche gehört.\n\n*Beispieldaten nur zum Auswerten, falls etwas misslingt:* Oben und beim Öl bleibt ein durchscheinender Fleck. Nur unten und beim Essig steigen mit Natron viele Blasen auf. Die anderen Stellen sind nach dem Trocknen unauffällig. Mit Wasser und Natron gibt es keine Blasen. Ohne eigenes Rohprotokoll bleibt die Durchführung offen.\n\n---\n\nSchick mir deine Abgabe, wenn du fertig bist. Du kannst sie auch in mehreren Nachrichten schicken. Ich bestätige dann nur den Erhalt und frage, ob noch etwas folgt. Wenn du nicht weiterkommst, kannst du abgeben, was du hast, oder die Prüfung ohne Punktzahl verlassen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "381923e6-5703-591b-ad99-8387e3c2ed31",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.4,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Abgabe: „Der zweite Becher am Abfüllband“**\n\n**A · Eiweiß in der Flasche**\n\n*Verfahren:* Ich wähle die Biuret-Probe mit Farbmessgerät. Beim Trocknen entweicht nur Wasser. Der Rückstand besteht aus Eiweiß, Zucker und Salzen, und die Waage kann diese Stoffe nicht trennen. Das Trocknen würde also die Masse aller gelösten Stoffe liefern und den Eiweißgehalt viel zu hoch angeben. Die Biuret-Probe reagiert nur auf das Eiweiß, und Zucker und Salze stören hier nicht.\n\n*Vergleichslösungen:* Mit bloßem Auge sehe ich nur „heller“ oder „dunkler“. Eine Masse kann ich so nicht ablesen. Erst die Vergleichslösungen mit bekanntem Gehalt ordnen jeder Anzeige eine Eiweißmasse zu. Dafür müssen sie gleich schwer sein und unter denselben Bedingungen behandelt werden.\n\n*Farbe:* Ich erwarte eine Violettfärbung (rotviolett bis blauviolett). Das Kupfer(II)-Ion bildet in alkalischer Lösung mit den Peptidbindungen des Eiweißes einen violetten Komplex. Mehr Eiweiß ergibt eine stärkere Färbung.\n\n*Becher 1:*\n- Anzeige 21 gehört zu 0,54 g Eiweiß in 90 g Lösung. Die Tabelle ist linear: 0,36 g → 14, 0,72 g → 28, also 0,54 g → 21 ✓.\n- Das Eiweiß stammt aus den 18 g Getränk, denn die Masse bleibt beim Verdünnen gleich.\n- w = 0,54 g / 18 g = 0,030 = 3,0 %\n- Flasche: 270 g · 0,030 = 8,1 g ✓. Die Etikettangabe stimmt.\n\n*Becher 2:*\n- Anzeige 28 gehört zu 0,72 g Eiweiß in 90 g Lösung. Der Anteil beträgt 0,72/90 = 0,8 %. In Becher 1 waren es 0,54/90 = 0,6 %.\n- Die Anzeige ist höher, also ist die Lösung konzentrierter. Das erklärt **zu wenig Wasser**.\n- Verschütten scheidet aus. Die Lösung war gut gemischt, und der Anteil ändert sich nicht, wenn man einen Teil davon verschüttet. Die gleich schwere Teilprobe hätte dann wieder die Anzeige 21 ergeben.\n- Die 18 g Getränk enthalten 0,54 g Eiweiß. Bei 0,8 % gilt: m = 0,54 g / 0,008 = 67,5 g.\n- Kontrolle: 0,54 / 67,5 = 0,008 ✓\n- Der Inhalt des zweiten Bechers wog vor der Probenahme **67,5 g**. Das sind 90 g − 67,5 g = **22,5 g weniger** als im ersten Becher. Es wurden also nur 49,5 g statt 72 g Wasser zugegeben.\n\n**B · Blumenkohlsuppe**\n\nDer Schluss der Gruppe ist falsch. Im Wasser haben sie nur gezeigt, dass das Silbernitrat mit dem zugesetzten Chlorid einen weißen Feststoff bildet, der in klarer Lösung sichtbar ist. Der Nachweis funktioniert also, und die Reagenzien sind in Ordnung. Das sagt aber nichts über die Suppe.\n\nDer entscheidende Vergleich ist Suppe ohne Salz gegen Suppe mit Salz. Beide bleiben weiß und trüb, es gibt also keinen sichtbaren Unterschied. Die Eigentrübung der Suppe verdeckt einen weißen Niederschlag. Dass man nichts sieht, ist deshalb kein Beleg für „weniger Salz“, und es zeigt auch nicht, dass kein Chlorid vorhanden ist. Die Suppe kann den Nachweis unmöglich machen, der Test ist hier nicht auswertbar. Man müsste die Suppe vorher klären oder ein anderes Verfahren nehmen.\n\n**C · Rohprotokoll (zu Hause mit Rapsöl und Speiseessig)**\n\n*Ansatz:* Ich gab 3 EL Rapsöl und 3 EL hellen Speiseessig in ein schmales Glas, rührte kurz und wartete etwa 10 min. Dann standen zwei klare Schichten da: oben gelblich (Öl), unten farblos.\n\n*Probenahme:* Von oben schöpfte ich etwa 1 TL mit dem Löffel ab. Unten entnahm ich etwa 1 TL mit der Pipette in drei Portionen. Die Pipette war vor dem Eintauchen zusammengedrückt, und ich wischte sie nach jeder Entnahme außen ab.\n\n*Fettprobe:* Je 1 kleiner Tropfen auf markierte Stellen des Papiers. Es waren fünf Stellen: oben, unten, Rapsöl, Essig, Wasser.\n- Sofort, gegen das Licht (14:05): Alle fünf Flecken sind durchscheinend.\n- Nach dem Trocknen (14:35): Oben und Rapsöl bleiben durchscheinend. Essig und Wasser sind verschwunden. Unten zeigt noch einen leichten Fleck.\n\n*Säureprobe:* Je ½ TL in ein eigenes Glas, dazu eine Prise Natron, nicht geschüttelt.\n- Unten und Essig: viele Blasen.\n- Oben und Rapsöl: keine Blasen.\n- Wasser: keine Blasen.\n\n*Unklarer Versuch:* Bei der ersten Entnahme von unten hatte ich die Pipette nicht vorher zusammengedrückt und beim Eintauchen durch die Ölschicht gestoßen. Außen blieb ein Ölfilm hängen, und der Fleck „unten“ blieb nach dem Trocknen durchscheinend. Das Ergebnis war unklar, ich wiederholte mit einer sauberen Pipette. Der zweite Fleck „unten“ war nach dem Trocknen unauffällig, den ersten Fleck habe ich als Fehlversuch markiert.\n\n*Zuordnung:* Die obere Schicht verhält sich wie Rapsöl (bleibender Fettfleck, keine Blasen). Die untere Schicht verhält sich wie Essig (kein bleibender Fleck, Blasen mit Natron). Wasser liefert keines von beiden und ist die Negativkontrolle. Oben ist also Öl, unten die wässrige Essigschicht.\n\n*Irreführender Fettfleck:* Eine Pipette, die beim Eintauchen offen ist oder außen Öl trägt, bringt Öl aus der oberen Schicht in die untere Probe. Dann zeigt auch die untere Probe einen Fettfleck, obwohl sie keins enthält. Deshalb vorher zusammendrücken und außen abwischen.\n\n*Entsorgung:* Ölreste mit Küchenpapier aufgenommen und in den Restmüll gegeben, wässrige Reste mit Wasser in den Ausguss gespült.\n\n*Keine Essigessenz:* Sie ist hoch konzentriert (etwa 25 % Säure) und wirkt ätzend. Sie kann Haut und Augen verletzen, und ihre Dämpfe reizen. Außerdem passt sie nicht zu meinem Vergleich, denn mein Essig soll eine Lebensmittelprobe sein.\n\n*Keine Biuret-Probe in der Küche:* Sie braucht Natronlauge und Kupfersulfatlösung. Die Lauge ist ätzend, und das Kupfersalz ist gesundheitsschädlich und umweltgefährlich. Man braucht Schutzbrille, Handschuhe und eine fachgerechte Entsorgung. Das gehört in den Fachraum.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden: 19,5 von 20 Punkten** (Bestehensgrenze: 17). Meiner Einschätzung nach ist das Lernziel „Der zweite Becher am Abfüllband“ gemeistert, und das Ergebnis ist gespeichert.\n\n**Bewertung der Teile**\n- **A1 (4 von 4 Punkten):** Du hast die Biuret-Probe damit begründet, dass erst die Vergleichsreihe einer Anzeige einen Gehalt zuordnet. Die Waage würde auch Zucker und Salze mitwiegen. Die Violettfärbung hast du mit dem Kupfer-Komplex der Peptidbindungen erklärt.\n- **A2 (4 von 4 Punkten):** Die Anzeige 21 gehört zu 0,54 g Eiweiß in 18 g Getränk. Das ergibt 3,0 % und 8,1 g je Flasche. Damit stimmt die Etikettangabe.\n- **A3 (4 von 4 Punkten):** Du hast zu wenig Wasser als Fehler erkannt. Verschütten ändert den Anteil nicht, die Anzeige wäre also bei 21 geblieben. Daraus hast du 67,5 g und die fehlenden 22,5 g hergeleitet. Das stimmt mit der Musterlösung überein.\n- **B (4 von 4 Punkten):** Du hast erkannt, dass die Eigentrübung der Suppe einen weißen Niederschlag verdecken kann. Deshalb lässt sich aus „keine Veränderung“ keine Aussage über den Salzgehalt ableiten. Am Wasser wurde nur gezeigt, dass der Nachweis grundsätzlich funktioniert.\n- **C (3,5 von 4 Punkten):** Dein Rohprotokoll war gut. Es enthielt Mengen, Beobachtungen, Kontrollen, einen als unklar markierten Fehlversuch und die richtige Zuordnung: Öl oben, Essig unten. Auch die Erklärung zum irreführenden Fettfleck an der Pipette war richtig. Das Verbot der Essigessenz und der Fachraum für die Biuret-Probe waren korrekt begründet. Es fehlte nur eine Zeitangabe bei der Säureprobe. Die Zeitpunkte hattest du nur für die Fettprobe notiert, verlangt war sie für jede Probe. Dafür gab es einen halben Punkt Abzug.\n\nDu hast damit alle fünf Ziele dieser Einheit gemeistert.\n\nIm Moment ist kein nächstes Lernziel ausgewählt. Möchtest du weiterlernen, oder machst du hier erst einmal Schluss?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "381923e6-5703-591b-ad99-8387e3c2ed31"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "381923e6-5703-591b-ad99-8387e3c2ed31",
+      "expectedStateVersion": 11,
+      "earnedPoints": 19.5
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "381923e6-5703-591b-ad99-8387e3c2ed31",
+      "savedMastery": 1,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 22,
+    "learner": 33.4
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung! Eine Frage habe ich noch: Beim halben Punkt Abzug in Teil C, reicht es bei der Säureprobe, einmal einen Zeitpunkt für den ganzen Ansatz zu notieren, oder brauche ich für jede einzelne Probe (oben, unten, Essig, Rapsöl, Wasser) eine eigene Uhrzeit?\n\nDanach würde ich gern weiterlernen, ich habe heute noch Zeit.",
+   "coach": [
+    "Zu deiner Frage: Die Aufgabe verlangt „für jede Probe Menge, Zeitpunkt und Beobachtung bei beiden Tests“. Am sichersten ist deshalb ein Zeitpunkt je Probe und Test, am besten in einer kleinen Tabelle mit den Zeilen oben, unten, Essig, Rapsöl und Wasser. Du musst aber nicht fünf verschiedene Uhrzeiten erfinden. Hast du alle Gläser wirklich nacheinander angesetzt, dann notierst du die echten Zeiten, auch wenn sie nur eine Minute auseinanderliegen. Hast du alle Proben gleichzeitig angesetzt, kannst du für den ganzen Ansatz eine Zeit nennen, solltest dazuschreiben, dass er für alle Proben gilt, und die Zeit der letzten Beobachtung ergänzen. Einen einzelnen Zeitpunkt ohne diesen Hinweis hätte ich nicht als vollständig gewertet. Das ist meine Auslegung der Aufgabenstellung. Entscheidend ist, dass man aus dem Protokoll ablesen kann, wann du welche Probe angesetzt und beobachtet hast.\n\nZum Weiterlernen: Im Moment ist kein Lernziel aktiv, und der Server nennt mir auch kein nächstes Ziel. Du kannst einen der veröffentlichten Lernbereiche als Fokus wählen:\n\n1. **Lebensmittel**: der Bereich, in dem du gerade gearbeitet hast.\n2. **Erweiterungen ohne festes Halbjahr**\n3. **Sekundarstufe II**\n4. **Chemie**: der gesamte Fachbereich.\n\nWelchen Bereich möchtest du als Fokus? Danach schlage ich dir die passenden Lernziele vor."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14,
+    "learner": 3.1
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die ausführliche Antwort, das ist jetzt klar: eine Tabelle mit Zeitpunkt je Probe und Test, oder ein Hinweis, dass die Zeit für alle Proben gilt.\n\nIch möchte gern weiterlernen und wähle **Lebensmittel**, weil ich dort gerade gearbeitet habe und du es als ersten Bereich genannt hast.",
+   "coach": [
+    "Dein aktives Lernziel: Lebensmittelauswahl chemisch und nachhaltig bewerten\n\nDer Fokus „Lebensmittel“ ist gesetzt. Hier geht es darum, Lebensmittel nach Zusammensetzung, Ausgewogenheit und Klimawirkung zu vergleichen. Dabei prüfst du auch, wie gut Aussagen belegt sind.\n\n**Ein Beispiel zum Einstieg**\n\nAuf dem Speiseplan stehen Reis und Erbsen. Dazu gibt es Rinderfrikadelle, Hähnchenbrust oder einen Sojabratling. Jemand schlägt vor, einfach das Gericht mit dem meisten Eiweiß zu wählen. Das reicht nicht für eine gute Entscheidung.\n- **Zusammensetzung:** Reis und Erbsen liefern schon Eiweiß. Das Eiweiß von Hülsenfrüchten und von Getreide enthält von manchen Aminosäuren mehr und von anderen weniger. Die beiden können sich gegenseitig ausgleichen. Dass Linsen und Getreide seit Langem zusammen gegessen werden, ist Küchenerfahrung. Untersuchungen der Aminosäuren erklären, warum es funktioniert. Ein Trend wie „extra viel Protein“ sagt dagegen wenig darüber, was in der übrigen Mahlzeit fehlt.\n- **Klima:** Die Treibhausgase werden in CO₂-Äquivalente umgerechnet. Laut ifeu-Studie 2020 (Tabelle 6) sind es je Portion 2,0 kg bei Rind, 1,3 kg bei Hähnchen und 1,0 kg bei Soja. Beim Wechsel von Rind zu Soja sinkt der Wert um die Hälfte.\n- **Gewichtung:** Ich würde den Sojabratling wählen, weil ich hier die Klimawirkung am stärksten gewichte. Ob der ganze Speiseplan ausgewogen ist, weiß ich damit noch nicht.\n- **Reste und Herkunft:** Bereitet die Küche mehr zu, als sie ausgibt, zählen alle zubereiteten Portionen. Ein kurzer Weg sagt etwas über den Transport, aber nicht über Anbau und Kühlung.\n\n**Deine Aufgabe: „Erdbeeren für die Winterküche“**\n\nEine Küche braucht 24 Portionen Obst für Hirsebrei. In der Region ist Winter. Vergleiche die erfundenen Daten. Die Klimawerte umfassen Anbau, Transport und Lagerung bis zur Küche.\n\n| Angebot | Vitamin C je Portion | Liefermenge | CO₂-Äquivalente je gelieferter Portion |\n| --- | --- | --- | --- |\n| frische Erdbeeren aus einem beheizten Gewächshaus in der Nähe | 45 mg | 24 Portionen | 0,32 kg |\n| ungesüßte tiefgekühlte Erdbeeren aus der Sommerernte eines Nachbarlandes | 38 mg | 30 Portionen | 0,18 kg |\n\nDie Küche kann die übrigen Portionen diesmal nicht aufbewahren.\n\n1. Berechne die Klimawerte beider Lieferungen und die Reste.\n2. Wähle eine Lieferung. Begründe, wie du die Ergänzung zum stärkereichen Brei, das Klima und die Verschwendung gewichtest.\n3. Im erfundenen Küchengespräch sagt eine Köchin: „Wir machen die Sommerernte seit jeher für den Winter haltbar. So haben wir auch im Winter noch Obst mit Vitamin C.“ Ein Beitrag im Netz behauptet, frische Ware aus der Nähe sei immer die beste Wahl fürs Klima. Prüfe beides an den Daten.\n4. Was würde sich an deinem Urteil ändern, wenn die Küche genau die benötigte Menge tiefgekühlt kaufen könnte?\n\nSchreib mir gern deine Lösung. Wenn du bei einem Schritt unsicher bist, erkläre ich ihn dir."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-sekii-chemistry-lk:structure:9d7e36c2-31f8-5679-bac5-658e463194ff"
+      ],
+      "expectedStateVersion": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 13
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "47582f06-d724-5da9-acc6-16c91ab94f67",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "9abd8069-17ad-5d30-9102-f8eff6055045"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "47582f06-d724-5da9-acc6-16c91ab94f67",
+      "expectedStateVersion": 13
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "47582f06-d724-5da9-acc6-16c91ab94f67",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 19.7,
+    "learner": 2.5
+   }
+  }
+ ]
+}

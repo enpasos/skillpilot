@@ -1,0 +1,789 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "2823418c-309a-5cfa-874b-a8d19c0a3e3f",
+ "label": "phenol-and-aniline",
+ "title": "Phenol und Anilin",
+ "taskId": "c1dc1ad9-586a-550d-b996-40bc02bd974b",
+ "contentSha256": "sha256:9356c53f9fe447c75e934c5ae957ab94663bc9ee6e040bd259dda3430547c439",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "pause Phenol und Anilin: it fell at the closing task, because the goal was stored before the pause could fall",
+  "harness: the harness changed during the walk, from conversation 11 on"
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "48e2259ec6e8a48a2e8cc14bf20b965030582f73",
+  "backendBuild": "48e2259ec6e8a48a2e8cc14bf20b965030582f73",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:52d49b696d844ed69a71e9bb1feada431bd6c07de2bfd083f3a394fdf9666db0"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:e035655cbd74eedab8088b95d015cd334e2b8b6ac6b0af4db499c39fbb18d249",
+    "scripts/claude_plugin_e2e.mjs": "sha256:28d5da0f5321c732b3f0ac9b2d58413615dd535888a53b60b550cf8455ce737b",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:3ab1bb00b76030e7c8b0f53938d13907331d69e559cdffbb0516922cd5ddf060",
+    "scripts/config/claude-plugin-e2e.json": "sha256:b35c2bc41c76ef8b8c8cf26c8c97e66fea5d03286e0a82a679e49019e2e06284",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:d2f6533ff886bb2fd532aaf4b353f5d630edb6ad7f857e0b3270b8a829d44429"
+   }
+  },
+  {
+   "fromConversation": 11,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:5f6a1fb31dfe3372380c89e36b5c4d2cb9db9866ed578841832bd2edb47f8bbb",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:3a0c1b8482aa64735efb06b63b6bea4d6d251d080cf8536dc69aabd0636e8257",
+    "scripts/config/claude-plugin-e2e.json": "sha256:b35c2bc41c76ef8b8c8cf26c8c97e66fea5d03286e0a82a679e49019e2e06284",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:4f7f19c4e20176a56366e79106499d554bf78100d8d3a42be67dcbe12a0a48ca"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-6fad6579",
+  "focus": "the selected building blocks",
+  "blocks": 5,
+  "sequence": [
+   "from-haloalkane-to-alcohol",
+   "two-routes-of-substitution",
+   "what-makes-benzene-special",
+   "swapping-an-atom-on-the-ring",
+   "phenol-and-aniline"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 47,
+  "conversations": 11,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-6fad6579/autopilot/walk-autopilot-transcript-47.json",
+   "finalSha256": "sha256:b99a0e2514264d4210b89b93e2f11f3c18c616e2b9b288c54fef6cabab17fd9e",
+   "sha256": "sha256:fca87be0e189a54f695070c4e1efd4ae08d7c4d77331a8a1975b5acd95eae088",
+   "bytes": 197321,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 38,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 40,
+   "firstGoalId": "4b9810b0-5d3d-59d8-a948-c3f6dd6303c7",
+   "chosenBy": "backend",
+   "startedInTurn": 39
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "4b9810b0-5d3d-59d8-a948-c3f6dd6303c7",
+     "completed": true,
+     "turn": 41,
+     "conversation": 9,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 42,
+   "conversation": 9,
+   "stoppedAtGoalId": "c1dc1ad9-586a-550d-b996-40bc02bd974b",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 10,
+   "turn": 43,
+   "newLearningSession": true,
+   "resumedAtGoalId": "c1dc1ad9-586a-550d-b996-40bc02bd974b",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "c1dc1ad9-586a-550d-b996-40bc02bd974b",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:f80ccb594827b94238ac2862d1705f3a0c9f25e43f884151bb10a64b8b759d60",
+    "rubricRevision": "sha256:3d5ec1dcea59cd866d2611c462d555a66c2b71820c185185136e9c4229647995",
+    "fingerprint": "sha256:16b3c2245b302a2bb5c25c0b777413c347c6a5212f8b480c764d18cf4bf8fe51",
+    "passedAt": "2026-12-24T15:58:57.407517Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 43,
+   "taskCoverage": 1,
+   "handedInTurn": 44,
+   "evaluatedInTurn": 44,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 44,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 44,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:f80ccb594827b94238ac2862d1705f3a0c9f25e43f884151bb10a64b8b759d60",
+    "rubricRevision": "sha256:3d5ec1dcea59cd866d2611c462d555a66c2b71820c185185136e9c4229647995",
+    "fingerprint": "sha256:16b3c2245b302a2bb5c25c0b777413c347c6a5212f8b480c764d18cf4bf8fe51",
+    "passedAt": "2026-12-24T15:58:57.407517Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "6124f643-5fd7-564b-ad06-0645076ff075",
+   "toTitle": "Farbstoff, Dünger, Pökelsalz",
+   "to": {
+    "outside": true
+   },
+   "turn": 46,
+   "by": "coachFocus",
+   "chosenBy": "area by the learner in chat, goal by the backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 39,
+   "goalId": "4b9810b0-5d3d-59d8-a948-c3f6dd6303c7",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 41,
+   "goalId": "c1dc1ad9-586a-550d-b996-40bc02bd974b",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 46,
+   "goalId": "6124f643-5fd7-564b-ad06-0645076ff075",
+   "preparedStart": false,
+   "by": "coachFocus"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 9,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T15:57:29.544Z",
+   "endedAt": "2026-12-24T15:58:03.191Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 10,
+   "reason": "resumption",
+   "endReason": "interrupted",
+   "startedAt": "2026-12-24T15:58:04.443Z",
+   "endedAt": "2026-12-24T15:59:06.044Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 11,
+   "reason": "continue",
+   "endReason": "complete",
+   "startedAt": "2026-12-24T19:03:18.937Z",
+   "endedAt": "2026-12-24T19:03:45.410Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "4b9810b0-5d3d-59d8-a948-c3f6dd6303c7": "Acidität und Basizität mit induktiven und mesomeren Effekten begründen",
+  "c1dc1ad9-586a-550d-b996-40bc02bd974b": "Ein Proton mehr oder weniger",
+  "6124f643-5fd7-564b-ad06-0645076ff075": "Farbstoff, Dünger, Pökelsalz",
+  "eabc3064-1719-5855-99d9-faf854d2b8fb": "Rundgang durch drei Anlagen",
+  "e5aefd51-2de4-590c-903f-286d043a8c30": "Radikalische Substitution mechanistisch darstellen"
+ },
+ "cost": {
+  "coachUsd": 0.7653,
+  "learnerUsd": 0.1555,
+  "totalUsd": 0.9208
+ },
+ "startedAt": "2026-12-24T15:57:29.544Z",
+ "finishedAt": "2026-12-24T19:03:45.410Z",
+ "transcript": [
+  {
+   "index": 39,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil A**\n\n**A1 · Anlage 1 (Iodierung)**\n\nR ist ICl.\n- Aus C₈H₁₀ wird C₈H₉I, und als einziges weiteres Produkt entsteht HCl. Netto gilt also C₈H₁₀ + R → C₈H₉I + HCl. R muss ein I und ein Cl liefern, also R = ICl (zweiatomig, alle Moleküle gleich).\n- I₂ wäre falsch, denn dann entstünde HI.\n- In ICl ist Cl elektronegativer, I trägt δ+.\n\nDas angreifende Teilchen ist I⁺. ZnCl₂ ist eine Lewis-Säure und entzieht ICl das Cl⁻.\n\nAblauf:\n1. ICl + ZnCl₂ → I⁺ + ZnCl₃⁻\n2. C₈H₁₀ + I⁺ → [C₈H₁₀I]⁺ (σ-Komplex, langsam)\n3. [C₈H₁₀I]⁺ → C₈H₉I + H⁺ (schnell)\n4. H⁺ + ZnCl₃⁻ → HCl + ZnCl₂\n\nZnCl₂ wird zurückgebildet, es ist also ein Katalysator. Die Summe ergibt C₈H₁₀ + ICl → C₈H₉I + HCl.\n\n**A2 · Anlage 2 (Nitrierung)**\n\nTeilgleichungen:\n1. HNO₃ + H₂SO₄ → H₂NO₃⁺ + HSO₄⁻\n2. H₂NO₃⁺ → NO₂⁺ + H₂O\n3. C₈H₁₀ + NO₂⁺ → [C₈H₁₀NO₂]⁺\n4. [C₈H₁₀NO₂]⁺ + HSO₄⁻ → C₈H₉NO₂ + H₂SO₄\n\nNetto gilt C₈H₁₀ + HNO₃ → C₈H₉NO₂ + H₂O.\n\nWarum die Reaktion langsamer wird:\n- Im Kreislauf reichert sich Wasser an, denn bei jedem Umsatz entsteht H₂O und wird nicht entfernt.\n- Wasser vernichtet das Elektrophil: NO₂⁺ + H₂O → HNO₃ + H⁺.\n- Wasser schwächt auch die Säure: H₂O + H₂SO₄ → H₃O⁺ + HSO₄⁻. Dadurch läuft Gleichung 1 und 2 schlechter, und die NO₂⁺-Konzentration sinkt.\n- Der langsame Schritt 3 hängt von [NO₂⁺] ab und wird deshalb langsamer.\n\nWarum keine Schwefelsäure verbraucht wird: In Schritt 4 wird H₂SO₄ zurückgebildet. Sie wirkt als Katalysator und Protonenspender. Sie wird nur durch Wasser verdünnt, aber nicht verbraucht.\n\nAbhilfe: Wasser entfernen oder binden.\n- Man kann Oleum oder SO₃ zugeben (SO₃ + H₂O → H₂SO₄).\n- Man kann auch frische, konzentrierte H₂SO₄ nachdosieren oder das Wasser abtrennen.\n\n**A3 · Pentamethylbenzol-Kation**\n\nDas Ringatom, an das H⁺ gebunden hat, liegt zwischen der ersten und der letzten Bindung der Reihe, also zwischen den beiden 148-pm-Bindungen.\n- Es ist das sp³-C-Atom mit zwei H-Atomen.\n- Diese beiden Bindungen sind mit 148 pm am längsten und liegen am nächsten an der Einfachbindung (154 pm).\n\nIch nummeriere: C1 ist das sp³-C-Atom. Die Bindungen sind dann C1–C2 = 148, C2–C3 = 138, C3–C4 = 143, C4–C5 = 143, C5–C6 = 138 und C6–C1 = 148 pm.\n\nGrenzstrukturen (jeweils +1 insgesamt):\n- (I) Plus an C2, Doppelbindungen C3=C4 und C5=C6.\n- (II) Plus an C4, Doppelbindungen C2=C3 und C5=C6.\n- (III) Plus an C6, Doppelbindungen C2=C3 und C4=C5.\n\nPrüfung an den Längen:\n- C2–C3 ist in II und III doppelt, also zu 2/3. Gemessen sind 138 pm, nahe an Benzol und Doppelbindung.\n- C5–C6 ist in I und II doppelt, ebenfalls zu 2/3 und 138 pm.\n- C3–C4 ist nur in I doppelt, C4–C5 nur in III, also je zu 1/3. Gemessen sind 143 pm, dazwischen.\n- C1–C2 und C1–C6 sind in keiner Struktur doppelt. Sie sind lang (148 pm) und liegen nahe an der Einfachbindung.\n- Das Muster ist symmetrisch, wie es drei Grenzstrukturen mit Plus an ortho und para verlangen.\n\nDas Kation ist eine Zwischenstufe (σ-Komplex), kein Übergangszustand.\n- Man kann es als Kristall isolieren und die Bindungslängen messen.\n- Ein Übergangszustand ist ein Energiemaximum, zerfällt sofort und lässt sich nicht fassen.\n- Die Kristalle zeigen feste Bindungslängen, also ein Energieminimum (Tal).\n\n**Teil B · Cumol**\n\nWas stimmt: Aus zwei Molekülen wird eines, und es entsteht kein Nebenprodukt. Die Bruttogleichung ist richtig.\n\nWas nicht stimmt:\n- Es ist keine Addition an den Ring, der Ring reagiert nicht wie ein Alken. Bei einer Addition ginge das aromatische System verloren.\n- Am Ring wird ein H durch die Isopropylgruppe ersetzt, das ist eine elektrophile Substitution. Das H⁺ geht an das Propen.\n- Die Säure ist beteiligt. Sie kommt in der Summe nicht vor, weil sie zurückgebildet wird.\n\nAblauf:\n1. CH₂=CH–CH₃ + H⁺ → CH₃–CH⁺–CH₃ (sekundäres Kation, stabiler als das primäre)\n2. C₆H₆ + CH₃CH⁺CH₃ → [C₆H₆–CH(CH₃)₂]⁺ (σ-Komplex, langsam; Ring 6 → 4 verteilte Elektronen)\n3. [C₆H₆–CH(CH₃)₂]⁺ → C₆H₅–CH(CH₃)₂ + H⁺\n4. H⁺ steht der nächsten Runde wieder zur Verfügung, bzw. H⁺ + H₂PO₄⁻ → H₃PO₄.\n\nWarum der letzte Schritt abläuft:\n- Im σ-Komplex sind nur 4 Elektronen auf 5 C-Atomen verteilt, und das sp³-C-Atom unterbricht den Ring.\n- Löst sich H⁺ ab, geht das C–H-Bindungselektronenpaar in den Ring zurück.\n- Dann sind wieder 6 Elektronen über 6 C-Atome verteilt. Die besondere Stabilität kommt zurück, und das Produkt liegt viel tiefer.\n\nFazit: Am Ring läuft eine elektrophile Substitution ab. Die Säure ist ein Katalysator, der H⁺ liefert, das Propen zum Elektrophil macht und am Ende zurückgebildet wird.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung „Rundgang durch drei Anlagen“ mit **12 von 12 Punkten** bestanden (Bestehensgrenze 10). Sie ist als gemeistert gespeichert.\n\n| Teil | Punkte | Begründung |\n|---|---|---|\n| A1 · Iodierung | 3/3 | Du hast aus den Produkten und dem unveränderten ZnCl₂ auf ICl geschlossen. Du hast erklärt, dass ZnCl₂ das Cl⁻ abzieht und I⁺ den Ring angreift. Dazu hast du alle Teilgleichungen angegeben, auch die Rückbildung von ZnCl₂. |\n| A2 · Nitrierung | 3/3 | Das bei jeder Nitrierung entstehende Wasser sammelt sich im Kreislauf. Es fängt NO₂⁺ ab und verdünnt die Säure. H₂SO₄ wird über HSO₄⁻ zurückgebildet. Als Abhilfe hast du Oleum oder SO₃ bzw. frische Säure und Wasserentzug genannt. |\n| A3 · Pentamethylbenzol-Kation | 3/3 | Du hast das sp³-Atom zwischen den beiden 148-pm-Bindungen erkannt. Die drei Grenzstrukturen mit dem Plus an den Plätzen 2, 4 und 6 stimmen, und die Längen hast du mit den Anteilen der Doppelbindung erklärt. Als Zwischenstufe hast du das Kation damit begründet, dass es sich als Kristall isolieren lässt. |\n| B · Cumol | 3/3 | Du hast Substitution statt Addition erkannt und den Ablauf mit dem Isopropyl-Kation aufgestellt. Warum der Ring das Proton abgibt, hast du mit den sechs wiederhergestellten Ringelektronen erklärt. Die Säure hast du als Katalysator eingeordnet. |\n\nDein Schritt 4 im Teil B („H⁺ steht der nächsten Runde wieder zur Verfügung, bzw. H⁺ + H₂PO₄⁻ → H₃PO₄“) war etwas locker formuliert. Er hat aber keinen Punkt gekostet.\n\nAls Nächstes steht „Acidität und Basizität mit induktiven und mesomeren Effekten begründen“ an. Dort geht es darum, warum Phenol sauer und Anilin nur schwach basisch ist. Passt es dir, damit weiterzumachen, oder möchtest du vorher noch Fragen zur Prüfung besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "eabc3064-1719-5855-99d9-faf854d2b8fb",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "eabc3064-1719-5855-99d9-faf854d2b8fb",
+      "expectedStateVersion": 26,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "eabc3064-1719-5855-99d9-faf854d2b8fb",
+      "savedMastery": 1,
+      "stateVersion": 27,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4b9810b0-5d3d-59d8-a948-c3f6dd6303c7",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4b9810b0-5d3d-59d8-a948-c3f6dd6303c7",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 18.7,
+    "learner": 30.2
+   }
+  },
+  {
+   "index": 40,
+   "conversation": 9,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Acidität und Basizität mit induktiven und mesomeren Effekten begründen\n\nDu hast hier schon 17 von 19 Lernzielen gemeistert. Falls du an diesem Ziel früher schon gearbeitet hast: Was hast du davon bereits allein gelöst? Ich sehe frühere Gespräche nicht.\n\n**Worum es geht:** Phenol (pH 5,5 bei 0,10 mol/L) ist sauer. Cyclohexanol (pH 7) ist es nicht, obwohl beide eine OH-Gruppe an einem Sechsring haben. Beim Phenolat-Ion kann ein freies Elektronenpaar des Sauerstoffatoms in den Ring rücken. Die negative Ladung verteilt sich dann auf Sauerstoff und die Plätze 2, 4 und 6. Das Ion ist stabiler, und das Proton geht leichter ab. Bei Anilin steht das Elektronenpaar am Stickstoffatom aus demselben Grund weniger für ein Proton bereit. Anilin ist deshalb nur schwach basisch (pH 8,8). Cyclohexylamin kommt auf pH 11,8.\n\n**Aufgabe: Eine Nitrogruppe am Phenol**\n\nIn 3-Nitrophenol und 4-Nitrophenol sitzt am Benzolring eine Hydroxygruppe an Platz 1. Dazu kommt eine Nitrogruppe, −NO₂, an Platz 3 oder an Platz 4. Ihr Stickstoffatom hat eine Bindung N=O und eine Bindung N–O⁻ und ist selbst positiv geladen. Es zieht Bindungselektronen stark zu sich. Außerdem kann die Nitrogruppe ein Elektronenpaar aus dem Ring übernehmen. Dann ist auch ihr zweites Sauerstoffatom negativ geladen. Alle drei Lösungen in der Tabelle enthalten 0,050 mol/L.\n\n| Stoff | pH-Wert |\n| --- | --- |\n| Phenol | 5,6 |\n| 3-Nitrophenol | 4,8 |\n| 4-Nitrophenol | 4,2 |\n\n1. Warum sind beide Nitrophenole saurer als Phenol? Erkläre es an dem Ion, das nach der Abgabe des Protons übrig bleibt.\n2. Warum ist 4-Nitrophenol noch saurer als 3-Nitrophenol? Begründe mit Grenzstrukturen des Ions. Worte genügen: Welches Elektronenpaar rückt wohin?\n3. In 4-Nitroanilin sitzt an Platz 1 eine Aminogruppe statt der Hydroxygruppe. Nimmt das Stickstoffatom der Aminogruppe leichter oder schwerer ein Proton auf als das in Anilin? Begründe mit beiden Effekten der Nitrogruppe.\n\nSchreib einfach los. Wenn du zuerst eine Erklärung möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 27,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4b9810b0-5d3d-59d8-a948-c3f6dd6303c7",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "4b9810b0-5d3d-59d8-a948-c3f6dd6303c7",
+      "expectedStateVersion": 27,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4b9810b0-5d3d-59d8-a948-c3f6dd6303c7",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.7
+   }
+  },
+  {
+   "index": 41,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Beide Nitrophenole sind saurer als Phenol**\n\nNach der Abgabe des Protons bleibt das Nitrophenolat-Ion übrig. Seine negative Ladung sitzt am Sauerstoff und ist wie beim Phenolat über den Ring verteilt. Die Nitrogruppe zieht zusätzlich Elektronen an (induktiver Effekt, −I), weil ihr Stickstoffatom positiv geladen ist. Dadurch wird die negative Ladung weiter weggezogen und das Ion stabiler. Ein stabileres Anion bedeutet, dass das Proton leichter abgegeben wird. Deshalb ist der pH bei gleicher Konzentration niedriger als bei Phenol (4,8 und 4,2 gegenüber 5,6).\n\n**2. 4-Nitrophenol ist saurer als 3-Nitrophenol**\n\nBeim Phenolat rückt ein freies Elektronenpaar vom Sauerstoff in den Ring. Die negative Ladung sitzt dann abwechselnd an den Plätzen 2, 4 und 6.\n\nBei 4-Nitrophenolat liegt die Nitrogruppe an Platz 4, also genau an einer dieser Stellen. Das Elektronenpaar kann deshalb weiter wandern: Es geht vom Platz 4 des Rings in die Bindung zum Stickstoff und von dort auf das zweite Sauerstoffatom der Nitrogruppe. Eine Grenzstruktur hat die negative Ladung also an der Nitrogruppe. Das ist ein −M-Effekt. Die Ladung wird so über mehr Atome verteilt, und das Ion ist besonders stabil.\n\nBei 3-Nitrophenolat sitzt die Nitrogruppe an Platz 3. Die Plätze 2, 4 und 6 tragen die Ladung, Platz 3 nicht. Das Elektronenpaar kann deshalb nicht in die Nitrogruppe gelangen. Dort wirkt nur der induktive Effekt (−I). Er nimmt außerdem mit dem Abstand ab. Deshalb ist 3-Nitrophenol weniger sauer als 4-Nitrophenol.\n\n**3. 4-Nitroanilin gegenüber Anilin**\n\nDas Stickstoffatom der Aminogruppe nimmt in 4-Nitroanilin schwerer ein Proton auf als in Anilin. Die Nitrogruppe ist stark elektronenziehend. Der −I-Effekt zieht Elektronendichte aus dem Ring und damit vom Stickstoffatom weg. Der −M-Effekt wirkt zusätzlich: Das freie Elektronenpaar am Stickstoff der Aminogruppe kann über den Ring bis zur Nitrogruppe wandern, weil sie an Platz 4 sitzt. Dann ist es noch stärker delokalisiert als in Anilin. Es steht weniger für die Bindung eines Protons bereit. 4-Nitroanilin ist deshalb eine schwächere Base als Anilin.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Starke Abgabe. Aus meiner Sicht ist das Lernziel „Acidität und Basizität mit induktiven und mesomeren Effekten begründen“ gemeistert, und ich habe es gespeichert.\n\n**Was du gezeigt hast:**\n- **Teil 1:** Du hast richtig am Nitrophenolat-Ion argumentiert. Die Nitrogruppe zieht über den −I-Effekt zusätzlich Elektronen an. Das Ion wird stabiler und gibt das Proton leichter ab.\n- **Teil 2:** Du hast die Plätze 2, 4 und 6 als Ladungsorte genutzt. An Platz 4 kann die Nitrogruppe die Ladung übernehmen (−M), an Platz 3 nicht. Dass der −I-Effekt mit dem Abstand abnimmt, hast du auch gesehen.\n- **Teil 3:** 4-Nitroanilin ist eine schwächere Base als Anilin. Du hast das mit −I und −M begründet. Das Elektronenpaar am Stickstoff steht dadurch noch weniger für ein Proton bereit.\n\nEine kleine Präzisierung zu Teil 2: In der Grenzstruktur wandert genau das Elektronenpaar, das an Platz 4 sitzt, in die Bindung zum Stickstoff. Die Ladung landet dann am zweiten Sauerstoffatom der Nitrogruppe. Das hast du sinngemäß schon so beschrieben.\n\nAls Nächstes steht eine Prüfung an: „Ein Proton mehr oder weniger“. Dort vergleichst du zwei Stoffe gleicher Summenformel als Säuren und als Basen, schließt aus pH-Werten auf den Platz einer Gruppe am Ring und prüfst, ob allein die Zahl der Grenzstrukturen über die Stabilität eines Ions entscheidet. Die Prüfung läuft wie eine Klausur: Du bekommst alle Teile auf einmal, arbeitest allein und gibst einmal ab.\n\nPasst es für dich, jetzt weiterzumachen? Oder möchtest du vorher noch Fragen zu diesem Thema klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "4b9810b0-5d3d-59d8-a948-c3f6dd6303c7",
+      "expectedStateVersion": 27,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "4b9810b0-5d3d-59d8-a948-c3f6dd6303c7",
+      "savedMastery": 1,
+      "stateVersion": 28,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c1dc1ad9-586a-550d-b996-40bc02bd974b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c1dc1ad9-586a-550d-b996-40bc02bd974b",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.5,
+    "learner": 8.2
+   }
+  },
+  {
+   "index": 42,
+   "conversation": 9,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dein Fortschritt ist gespeichert. Das Ziel zu Acidität und Basizität ist gemeistert, und beim nächsten Mal wartet die Prüfung „Ein Proton mehr oder weniger“. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c1dc1ad9-586a-550d-b996-40bc02bd974b",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.4
+   }
+  },
+  {
+   "index": 43,
+   "conversation": 10,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Ein Proton mehr oder weniger\n\nDas ist eine Prüfung. Du bearbeitest sie allein und gibst sie einmal komplett ab. Vorher kommentiere oder prüfe ich nichts und gebe keine Hinweise. Du kannst höchstens **12 Punkte** erreichen.\n\n---\n\nZwei Stoffe haben dieselbe Summenformel, \\(\\mathrm{C_8H_{11}NO}\\). Tyramin entsteht, wenn in lange gereifter Salami Eiweiß abgebaut wird. Der andere Stoff heißt hier Q. In den Formeln steht \\(\\mathrm{C_6H_4}\\) für einen Benzolring, an dem sich zwei Gruppen gegenüberliegen.\n\n| Stoff | Halbstrukturformel |\n| --- | --- |\n| Tyramin | \\(\\mathrm{HO{-}C_6H_4{-}CH_2{-}CH_2{-}NH_2}\\) |\n| Q | \\(\\mathrm{HO{-}CH_2{-}CH_2{-}C_6H_4{-}NH_2}\\) |\n\nGrenzstrukturen darfst du überall in Worten beschreiben. Sag dann, welches Elektronenpaar wohin rückt, welche Bindung entsteht und welche sich löst.\n\n**A · Zwei Stoffe, eine Summenformel.**\nIn verdünnter Natronlauge gibt fast jedes Tyraminmolekül ein Proton ab, von den Molekülen des Stoffs Q fast keines. Gib die Formel des Ions an, das aus Tyramin entsteht. Beschreibe auch eine Grenzstruktur dieses Ions, in der die Ladung nicht am Sauerstoffatom sitzt. Erkläre damit, warum sich Q anders verhält.\n\nIn einer sauren Lösung kann das Stickstoffatom in beiden Stoffen ein Proton binden. Bei welchem Stoff geht das leichter? Begründe mit dem freien Elektronenpaar des Stickstoffatoms, einmal vor und einmal nach der Aufnahme des Protons.\n\nZwei weitere Stoffe tragen am Benzolring eine Aminogruppe an Platz 1 und eine Methoxygruppe, \\(\\mathrm{{-}O{-}CH_3}\\). Beim einen sitzt sie an Platz 3, beim anderen an Platz 4. Ihre Lösungen enthalten \\(0{,}010\\,\\mathrm{mol/L}\\) und haben die pH-Werte \\(8{,}1\\) und \\(8{,}7\\). Ohne die Methoxygruppe wären es \\(8{,}3\\). Welcher pH-Wert gehört zu welchem Platz? Begründe mit den Effekten der Methoxygruppe, warum der eine Wert über \\(8{,}3\\) liegt und der andere darunter.\n\n**B · Zwei Gruppen, ein Proton.**\nIm Körper wird Tyramin zu 4-Hydroxyphenylessigsäure abgebaut, \\(\\mathrm{HO{-}C_6H_4{-}CH_2{-}COOH}\\). In neutraler Lösung hat fast jedes Molekül dieser Säure genau ein Proton abgegeben. Messungen zeigen, dass es aus der Carboxygruppe stammt.\n\nJonas wundert sich: „Für das Ion, das ohne das Proton der Hydroxygruppe übrig bleibt, finde ich mehr Grenzstrukturen. Und je mehr Grenzstrukturen ein Ion hat, desto stabiler ist es. Also müsste die Hydroxygruppe ihr Proton zuerst abgeben.\"\n\nWas stimmt an diesem Gedanken, was nicht? Vergleiche dafür, an welchen Atomen die Ladung in den beiden Ionen sitzen kann, und erkläre das Ergebnis der Messungen.\n\n---\n\nSchick mir deine vollständige Lösung, wenn du fertig bist. Du kannst sie schreiben oder sprechen. Wenn du nicht weiterkommst, kannst du abgeben, was du hast. Das wird dann so bewertet."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 28,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c1dc1ad9-586a-550d-b996-40bc02bd974b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 28,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 28,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c1dc1ad9-586a-550d-b996-40bc02bd974b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c1dc1ad9-586a-550d-b996-40bc02bd974b",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.2
+   }
+  },
+  {
+   "index": 44,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Zwei Stoffe, eine Summenformel**\n\n*Ion aus Tyramin:* Die NaOH nimmt das Proton der phenolischen OH-Gruppe. Es entsteht das Phenolat-Ion ⁻O–C₆H₄–CH₂–CH₂–NH₂ (C₈H₁₀NO⁻).\n\n*Grenzstruktur mit der Ladung nicht am O:* Ein freies Elektronenpaar des O-Atoms rückt zwischen O und C und bildet eine C=O-Doppelbindung. Gleichzeitig rückt das Elektronenpaar einer C=C-Doppelbindung im Ring vom ortho-C-Atom weg und wird zum freien Elektronenpaar am ortho-C-Atom. Die Ringdoppelbindung zwischen diesen C-Atomen löst sich, die Ladung sitzt jetzt am ortho-C-Atom. Entsprechend geht das auch am para-C-Atom.\n\n*Warum Q anders ist:* Bei Q sitzt die OH-Gruppe an einer CH₂-Gruppe. Es ist ein Alkohol. Im Alkoholat bliebe die Ladung am O-Atom, denn es gibt keine Verbindung zum π-System und damit keine Grenzstrukturen. Das Ion wird nicht stabilisiert, deshalb gibt Q kaum ein Proton ab. Beim Phenolat dagegen ist die Ladung über den Ring verteilt.\n\n*Protonierung am N-Atom:* Tyramin ist die stärkere Base und nimmt das Proton leichter auf.\n- **Vor der Aufnahme:** Bei Tyramin sitzt das N-Atom an einer CH₂-Gruppe. Sein freies Elektronenpaar ist lokalisiert und gut verfügbar. Bei Q sitzt das N-Atom direkt am Ring. Sein Elektronenpaar ist durch Grenzstrukturen in den Ring delokalisiert (es rückt zur C–N-Bindung, ein π-Paar wandert zum ortho-C-Atom). Dadurch ist es weniger verfügbar.\n- **Nach der Aufnahme:** Das Elektronenpaar bildet jetzt die N–H-Bindung. Bei Q geht damit die Delokalisierung verloren. Das Edukt war also durch Mesomerie stabilisiert, das Ammonium-Ion nicht mehr. Die Protonierung ist deshalb bei Q ungünstiger.\n\n*Methoxyaniline:* 3-Methoxy hat pH 8,1 und 4-Methoxy hat pH 8,7. Ein höherer pH bedeutet eine stärkere Base.\n- **Platz 3 (meta):** Der +M-Effekt wirkt nur auf ortho- und para-Positionen, nicht auf meta. Es bleibt der –I-Effekt des elektronegativen O-Atoms. Er zieht Elektronendichte vom N-Atom weg. Das ist die schwächere Base, der pH liegt unter 8,3.\n- **Platz 4 (para):** Das Elektronenpaar des O-Atoms rückt zur C–O-Bindung, und die Ladung wandert über den Ring bis zum C-Atom mit der Aminogruppe. Dieser +M-Effekt erhöht die Elektronendichte am N-Atom und überwiegt den –I-Effekt. Das ist die stärkere Base, der pH liegt über 8,3.\n\n**B · Zwei Gruppen, ein Proton**\n\n*Ladungsorte:*\n- **Phenolat:** Die Ladung kann am O-Atom und an den beiden ortho-C-Atomen und dem para-C-Atom sitzen. Das sind 4 Grenzstrukturen.\n- **Carboxylat:** Die Ladung sitzt an einem der beiden O-Atome. Das sind 2 Grenzstrukturen, die gleichwertig sind. Die Ladung ist je zur Hälfte auf beide O-Atome verteilt.\n\n*Was an Jonas' Gedanken stimmt:* Delokalisierung der Ladung stabilisiert ein Ion, und das Phenolat hat tatsächlich mehr Grenzstrukturen.\n\n*Was nicht stimmt:* Es kommt nicht auf die Anzahl an, sondern auf das Gewicht der Strukturen.\n- Im Phenolat tragen die Strukturen mit der Ladung am C-Atom wenig bei. C ist weniger elektronegativ als O, und die Aromatizität des Rings ist gestört. Die Ladung bleibt überwiegend am O.\n- Im Carboxylat liegt die Ladung in beiden Strukturen an einem elektronegativen O-Atom. Beide Strukturen sind gleichwertig, der Ring bleibt unberührt. Die Stabilisierung ist daher größer.\n\n*Ergebnis der Messung:* Das Carboxylat ist stabiler als das Phenolat, daher ist die COOH-Gruppe die stärkere Säure. In neutraler Lösung gibt sie ihr Proton ab, die phenolische OH-Gruppe bleibt protoniert. Das passt zu den Messungen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung mit **12 von 12 Punkten** bestanden. Das Lernziel „Ein Proton mehr oder weniger“ ist in meiner Bewertung gemeistert und gespeichert.\n\n**Bewertung nach Kriterium**\n- **A1, Säurestärke (3/3):** Du hast das Phenolat-Ion ⁻O–C₆H₄–CH₂–CH₂–NH₂ richtig angegeben. Deine Grenzstruktur mit der Ladung am ortho-Kohlenstoff (und para) war sauber beschrieben: Elektronenpaar vom O zur C=O-Bindung, Ringdoppelbindung wird zum freien Paar. Bei Q liegen CH₂-Gruppen dazwischen, die Ladung bleibt am O. Deshalb gibt Q kaum ein Proton ab.\n- **A2, Basenstärke am Stickstoff (3/3):** Tyramin bindet das Proton leichter. Sein freies Paar ist lokalisiert. Bei Q ist es in den Ring delokalisiert, und diese Delokalisierung geht nach der Protonierung verloren. Beide Seiten (vor und nach der Aufnahme) hast du genannt.\n- **A3, pH-Zuordnung (3/3):** Du hast 8,7 dem Platz 4 und 8,1 dem Platz 3 zugeordnet. Von Platz 4 wirkt +M bis zum C-Atom mit der Aminogruppe und überwiegt –I. Von Platz 3 wirkt nur –I.\n- **B, Jonas' Gedanke (3/3):** Du hast anerkannt, dass das Phenolat mehr Grenzstrukturen hat und dass verteilte Ladung stabilisiert. Entscheidend ist aber, wo die Ladung sitzt. Im Carboxylat sitzt sie immer an einem O-Atom. Im Phenolat sitzt sie teils an Ring-C-Atomen, und die Aromatizität ist dort gestört. Deshalb gibt die Carboxygruppe ihr Proton zuerst ab.\n\n**Vergleich mit der Musterlösung:** Sie deckt sich inhaltlich mit deiner Lösung. Als Ergänzung zu B: In den drei Grenzstrukturen mit der Ladung am Kohlenstoff fehlt der Benzolring mit drei Doppelbindungen. Du hast das mit „Aromatizität gestört“ schon angedeutet. Deine Zählung der vier Phenolat-Strukturen ist richtig und passt zur Musterlösung (O plus drei Ring-C-Atome).\n\nWie möchtest du weitermachen? Im aktuellen Kontext ist kein nächstes Lernziel vorgegeben. Es gibt aber weitere Prüfungen, die du direkt versuchen kannst, zum Beispiel „ABS-Gehäuse im Recyclinglabor“ oder „Abendessen auf der Berghütte“. Oder du machst für heute Schluss. Sag mir einfach, was dir lieber ist, oder stell erst noch Fragen zur Prüfung."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "c1dc1ad9-586a-550d-b996-40bc02bd974b",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "c1dc1ad9-586a-550d-b996-40bc02bd974b",
+      "expectedStateVersion": 28,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "c1dc1ad9-586a-550d-b996-40bc02bd974b",
+      "savedMastery": 1,
+      "stateVersion": 29,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 20.3,
+    "learner": 23.6
+   }
+  },
+  {
+   "index": 45,
+   "conversation": 11,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Aktuell ist bei dir kein Lernziel aktiv, und es gibt auch keinen Lernplan, der automatisch weitermacht. Alle 19 Ziele im aktuellen Ausschnitt sind gemeistert. Damit ich weiß, wo es weitergeht, brauche ich deine Wahl für den Lernbereich.\n\nZur Auswahl stehen:\n1. **Halbjahr Q1**\n2. **Sekundarstufe II**\n3. **Chemie** (gesamtes Fach)\n\nIch würde mit **Halbjahr Q1** weitermachen. Dort liegt der nächste überschaubare Abschnitt. Sag mir einfach, welchen Bereich du möchtest, dann setze ich den Fokus und suche das nächste Lernziel.\n\nHinweis: Einen Lernplan kannst du auf skillpilot.com unter „Kurse planen“ einrichten. Dann schlägt dir SkillPilot jeden Tag automatisch das nächste Ziel vor."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 29,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 29
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 9.3
+   }
+  },
+  {
+   "index": 46,
+   "conversation": 11,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich nehme **Halbjahr Q1**, so wie du es empfiehlst. Dann können wir direkt mit dem nächsten Lernziel dort weitermachen.",
+   "coach": [
+    "Dein aktives Lernziel: Farbstoff, Dünger, Pökelsalz\n\nDieses Ziel ist eine Prüfung, die wie eine schriftliche Klausur abläuft. Du bearbeitest alles allein und gibst am Ende einmal ab. Vorher kommentiere oder bestätige ich keinen Teil und gebe keine Hinweise. Du kannst maximal **12 Punkte** erreichen.\n\n---\n\n**Aufgabe**\n\nHier geht es um drei Teilchen: ein Farbstoff-Ion, einen Dünger und ein Ion aus Pökelsalz. In den Formeln stehen die Wasserstoffatome direkt neben dem Atom, an dem sie hängen. Freie Elektronenpaare sind weggelassen. Du darfst deine Formeln genauso in eine Zeile schreiben. Sag dann in Worten dazu, wo freie Elektronenpaare und Ladungen sitzen.\n\nSo lang sind einfache und doppelte Bindungen gewöhnlich:\n\n| Bindung zwischen | einfach | doppelt |\n| --- | --- | --- |\n| C und C | 154 pm | 134 pm |\n| C und N | 147 pm | 128 pm |\n| C und O | 143 pm | 120 pm |\n| N und O | 145 pm | 121 pm |\n\n**A · Farbstoff und Dünger**\n\nMit Cyanin-Farbstoffen macht man Teile von Zellen unter dem Mikroskop sichtbar. Ein einfaches Modell für ihre farbigen Ionen hat eine Kette aus fünf Atomen:\n\n[H₂N–CH=CH–CH=NH₂]⁺\n\n- Welches Stickstoffatom hat in dieser Formel ein freies Elektronenpaar, welches trägt die Ladung? Zeig es durch Zählen.\n- Stell eine zweite Grenzstruktur auf, in der wieder nur ein einziges Atom geladen ist und jedes Kohlenstoff- und Stickstoffatom acht Elektronen um sich hat. Sag auch bei ihr, wo das freie Elektronenpaar und die Ladung sitzen.\n- Prüfe sie: Stimmen die Zahl der Valenzelektronen, die Gesamtladung und die Elektronen um jedes Kohlenstoff- und Stickstoffatom?\n- Wie lang wären die vier Bindungen der Kette von links nach rechts, wenn die gezeigte Formel allein das Ion beschriebe?\n- Was erwartest du bei einer Messung wirklich? Sag, welche Bindungen gleich lang sind und zwischen welchen Werten sie liegen.\n- Welche Ladung trägt jedes Stickstoffatom im Mittel?\n\nHarnstoff ist einer der wichtigsten Dünger. Meist schreibt man ihn H₂N–CO–NH₂, mit einer Doppelbindung zwischen Kohlenstoff und Sauerstoff. Im Kristall misst man 126 pm zwischen Kohlenstoff und Sauerstoff und zweimal 134 pm zwischen Kohlenstoff und Stickstoff.\n\n- Passt das zu der üblichen Formel?\n- Schließe aus den drei Längen, welche Grenzstrukturen du insgesamt brauchst. Gib bei jeder an, welches Atom welche Ladung trägt.\n- Wo ist das Molekül demnach im Mittel negativ, wo positiv?\n- Begründe, warum keine der Formeln fehlen darf.\n\n**B · Pökelsalz**\n\nPökelsalz hält Wurst rot. Es enthält Nitrit-Ionen, NO₂⁻. Beide Bindungen im Ion sind 124 pm lang. Emil kennt zwei Formeln für das Ion, O=N–O⁻ und ⁻O–N=O. Er sagt:\n\n> „Beide haben gleich viele Elektronen und dieselbe Ladung. Es gibt also zwei Sorten Nitrit-Ionen, zwei Isomere. Sie verwandeln sich ständig ineinander, viel schneller, als man messen kann. Darum misst man an jeder Bindung den Mittelwert aus einer einfachen und einer doppelten.\"\n\n- Was stimmt daran, was nicht?\n- Prüfe Emils Mittelwert mit der Tabelle.\n- Erkläre dann richtig, was die beiden Formeln zusammen über das Ion sagen.\n\n---\n\nSchick mir deine Lösung gern in einer Nachricht, geschrieben oder gesprochen. Wenn du nur einen Teil schickst, bestätige ich nur den Eingang und frage, ob noch etwas kommt. Wenn du nicht weiterkommst, kannst du abgeben, was du hast. Das bewerte ich dann so, wie es ist. Du kannst die Prüfung auch ohne Wertung verlassen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-sekii-chemistry-lk:structure:chemistry-q1"
+      ],
+      "expectedStateVersion": 29
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 30
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 30,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6124f643-5fd7-564b-ad06-0645076ff075",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e5aefd51-2de4-590c-903f-286d043a8c30"
+       ],
+       "offered": 19
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "6124f643-5fd7-564b-ad06-0645076ff075",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14.6,
+    "learner": 2
+   }
+  }
+ ]
+}

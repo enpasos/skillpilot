@@ -1,0 +1,771 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "79b50996-899d-5c6d-8e00-693da5b0c263",
+ "label": "saturated-solutions-and-crystals",
+ "title": "Gesättigte Lösungen und Kristalle",
+ "taskId": "7c88f1f7-faab-51f1-a878-5ba52bc1744f",
+ "contentSha256": "sha256:42b68f029fcff041e6007155453d69b79bb5f27dd1c31b04d8fd610fcd2b5bb0",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "d29bbbf09e3ac4508b8c8e3657e526501ff4ed93",
+  "backendBuild": "d29bbbf09e3ac4508b8c8e3657e526501ff4ed93",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:db8442d2bc633d183fdc01ed0b2d81020c5eec1b4a4f74bed64642da8e637471"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ea8080bd9adc1b3049b76459af6ccbc14bdf474319142f76eeb5cb4983578c6b",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:3a0c1b8482aa64735efb06b63b6bea4d6d251d080cf8536dc69aabd0636e8257",
+    "scripts/config/claude-plugin-e2e.json": "sha256:937686e10d215faf73c999fa1123ae91ec199215096e5e1294bb9381ab6fa2a9",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:4f7f19c4e20176a56366e79106499d554bf78100d8d3a42be67dcbe12a0a48ca"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-62ddb04c",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "saturated-solutions-and-crystals"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 9,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-62ddb04c/autopilot/walk-autopilot-transcript-9.json",
+   "finalSha256": "sha256:88a6ab19cd6dca7f1e6124558f34dd6fb271f50f0db21f89002e1a4dc64e6319",
+   "sha256": "sha256:9a88a4445532f72423737b522a2eafd0f6c0f5b3f4a436e766e31e31711272e3",
+   "bytes": 37383,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 5,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "413040cd-ba74-5227-948c-a778b0bd0f56",
+   "chosenBy": "backend",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "413040cd-ba74-5227-948c-a778b0bd0f56",
+     "completed": true,
+     "turn": 1,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "8b2d351e-e44f-5385-9b89-13ef54b5918f",
+     "completed": true,
+     "turn": 4,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 2,
+   "conversation": 1,
+   "stoppedAtGoalId": "8b2d351e-e44f-5385-9b89-13ef54b5918f",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 3,
+   "newLearningSession": true,
+   "resumedAtGoalId": "8b2d351e-e44f-5385-9b89-13ef54b5918f",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "7c88f1f7-faab-51f1-a878-5ba52bc1744f",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:4fe83908545b94f4b6d6e642e2c49fdd85ed2c80e24e3997ef6814a8075ea40e",
+    "rubricRevision": "sha256:e5435171ee4f75fcfc4372f6e7e53c151a653821bf172cd163a9f7a65f807dbf",
+    "fingerprint": "sha256:7d953a2556ebc39134a9519f6e7ee6de0d9a6ec552a1f1cfc40335fc221c0570",
+    "passedAt": "2026-12-24T19:45:00.754436Z"
+   },
+   "earnedPoints": 20,
+   "maxPoints": 20,
+   "passingPoints": 17,
+   "presentedInTurn": 5,
+   "taskCoverage": 0.961,
+   "handedInTurn": 6,
+   "evaluatedInTurn": 6,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 6,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 20,
+   "savedInTurn": 6,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:4fe83908545b94f4b6d6e642e2c49fdd85ed2c80e24e3997ef6814a8075ea40e",
+    "rubricRevision": "sha256:e5435171ee4f75fcfc4372f6e7e53c151a653821bf172cd163a9f7a65f807dbf",
+    "fingerprint": "sha256:7d953a2556ebc39134a9519f6e7ee6de0d9a6ec552a1f1cfc40335fc221c0570",
+    "passedAt": "2026-12-24T19:45:00.754436Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "1351706f-4ea6-56e9-951b-87b24cbcdee8",
+   "toTitle": "Lösungen nach Arbeitsanweisung herstellen",
+   "to": {
+    "outside": true
+   },
+   "turn": 8,
+   "by": "coachFocus",
+   "chosenBy": "area by the learner in chat, goal by the backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "413040cd-ba74-5227-948c-a778b0bd0f56",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 1,
+   "goalId": "8b2d351e-e44f-5385-9b89-13ef54b5918f",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 4,
+   "goalId": "7c88f1f7-faab-51f1-a878-5ba52bc1744f",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 8,
+   "goalId": "1351706f-4ea6-56e9-951b-87b24cbcdee8",
+   "preparedStart": false,
+   "by": "coachFocus"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T19:42:51.162Z",
+   "endedAt": "2026-12-24T19:43:21.831Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-24T19:43:22.537Z",
+   "endedAt": "2026-12-24T19:45:40.760Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "413040cd-ba74-5227-948c-a778b0bd0f56": "Löslichkeit und Sättigung aus Daten erklären",
+  "8b2d351e-e44f-5385-9b89-13ef54b5918f": "Temperaturabhängige Löslichkeit und Kristallbildung untersuchen",
+  "7c88f1f7-faab-51f1-a878-5ba52bc1744f": "Die Lücke im Laborbuch",
+  "1351706f-4ea6-56e9-951b-87b24cbcdee8": "Lösungen nach Arbeitsanweisung herstellen",
+  "4aeced1e-15cd-58df-83f7-68e2531c2d32": "Massenanteile berechnen und deuten"
+ },
+ "cost": {
+  "coachUsd": 0.6494,
+  "learnerUsd": 0.2202,
+  "totalUsd": 0.8696
+ },
+ "startedAt": "2026-12-24T19:42:51.162Z",
+ "finishedAt": "2026-12-24T19:45:40.760Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Löslichkeit und Sättigung aus Daten erklären\n\nStell dir vor, du gibst Kochsalz Löffel für Löffel in ein Glas Wasser und rührst um. Erst verschwinden die Körner, irgendwann bleiben welche liegen. Hilft es dann, einfach länger zu rühren?\n\n**Zum Einstieg:** Was vermutest du? Warum bleiben irgendwann Körner liegen?\n\nWenn dir das Thema neu ist, erkläre ich es dir gern mit einem Beispiel. Sag einfach Bescheid.\n\n**Kurz vorab, damit wir dieselbe Sprache sprechen:**\n- Das Wasser ist das *Lösungsmittel*. Das Salz ist der *gelöste Stoff*.\n- Die Löslichkeit ist die größte Masse eines Stoffes, die sich bei einer bestimmten Temperatur in 100 g Wasser löst. Bei 20 °C sind das für Kochsalz etwa 36 g.\n\n**Aufgabe: Ein kleines Glas Sirup**\n\nIn 25 g Wasser sind 39 g Zucker gelöst. Die Temperatur bleibt bei 20 °C. In 100 g Wasser lösen sich bei dieser Temperatur höchstens 204 g Zucker.\n\n1. Ist der Sirup gesättigt? Berechne, wie viel Zucker sich noch lösen kann.\n2. Nun kommen 16 g Zucker dazu. Auch nach langem Rühren liegen Körner am Boden. Erkläre, wie viel Zucker dort liegt und was das für die Flüssigkeit darüber bedeutet.\n3. Dann kommen weitere 25 g Wasser dazu. Was geschieht mit den Körnern? Wie viel Zucker könnte sich danach noch zusätzlich lösen?\n\nSchreib mir gern deinen Rechenweg dazu. Wenn du an einer Stelle nicht weiterkommst, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 7,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "413040cd-ba74-5227-948c-a778b0bd0f56",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "413040cd-ba74-5227-948c-a778b0bd0f56",
+      "expectedStateVersion": 7
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "413040cd-ba74-5227-948c-a778b0bd0f56",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.6
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung zum Einstieg: Das Wasser kann nur eine bestimmte Menge Salz aufnehmen. Wenn es voll ist, bleiben die Körner liegen, egal wie lange ich rühre.\n\n**Aufgabe 1**\nPro 100 g Wasser lösen sich höchstens 204 g Zucker, und 25 g Wasser sind ein Viertel davon.\n204 g : 4 = 51 g, das ist die Höchstmenge in 25 g Wasser.\nGelöst sind 39 g, also 51 g − 39 g = 12 g weniger als möglich.\nDer Sirup ist nicht gesättigt. Es können sich noch 12 g Zucker lösen.\n\n**Aufgabe 2**\nInsgesamt sind es dann 39 g + 16 g = 55 g Zucker.\nDavon lösen sich nur 12 g, denn dann sind 51 g gelöst und das Maximum ist erreicht.\nAm Boden liegen 16 g − 12 g = 4 g Zucker.\nDie Flüssigkeit darüber ist gesättigt. Sie enthält 51 g Zucker in 25 g Wasser und kann nichts mehr aufnehmen. Rühren ändert daran nichts.\n\n**Aufgabe 3**\nJetzt sind es 25 g + 25 g = 50 g Wasser.\nDort lösen sich höchstens 204 g : 2 = 102 g Zucker.\nDie 4 g vom Boden lösen sich, weil mehr Platz da ist. Dann sind 51 g + 4 g = 55 g gelöst. Das passt zur Gesamtmenge von 55 g.\nZusätzlich könnten sich noch 102 g − 55 g = 47 g Zucker lösen.\n\nKontrolle: 55 g + 47 g = 102 g, das stimmt mit der Höchstmenge überein.\n\nIst das so richtig?",
+   "coach": [
+    "Ja, alles richtig, und dein Rechenweg ist sauber.\n\n- **Einstieg:** Deine Vermutung stimmt. Das Wasser hat eine Grenze, und Rühren ändert sie nicht. Es macht nur das Lösen schneller.\n- **Aufgabe 1:** Die Höchstmenge in 25 g Wasser ist 51 g. Davon sind 39 g gelöst, also können sich noch 12 g lösen. Der Sirup ist ungesättigt.\n- **Aufgabe 2:** Von den 16 g lösen sich 12 g. Die restlichen 4 g bleiben am Boden liegen, und die Lösung darüber ist gesättigt.\n- **Aufgabe 3:** Die Höchstmenge in 50 g Wasser ist 102 g. Der Bodensatz von 4 g löst sich dann, und es können noch 47 g Zucker dazukommen. Deine Kontrolle mit 55 g + 47 g = 102 g war ein guter Abschluss.\n\nDu hast alle drei Fälle selbstständig gerechnet und begründet. Nach meiner Einschätzung ist das Lernziel „Löslichkeit und Sättigung aus Daten erklären“ damit gemeistert und gespeichert.\n\nAls Nächstes steht „Temperaturabhängige Löslichkeit und Kristallbildung untersuchen“ an. Dabei geht es um Löslichkeitsdiagramme und darum, wie beim Abkühlen Kristalle entstehen. Passt es für dich, damit weiterzumachen, oder möchtest du noch beim jetzigen Thema bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "413040cd-ba74-5227-948c-a778b0bd0f56",
+      "expectedStateVersion": 7
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "413040cd-ba74-5227-948c-a778b0bd0f56",
+      "savedMastery": 1,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8b2d351e-e44f-5385-9b89-13ef54b5918f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8b2d351e-e44f-5385-9b89-13ef54b5918f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9,
+    "learner": 8.2
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, bis zum nächsten Mal! Dein Fortschritt ist gespeichert. Das Ziel „Löslichkeit und Sättigung aus Daten erklären“ hast du schon geschafft."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8b2d351e-e44f-5385-9b89-13ef54b5918f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.2
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Temperaturabhängige Löslichkeit und Kristallbildung untersuchen\n\nWillkommen zurück! Die Frage dahinter: Wie wächst aus klarem Zuckerwasser ein dicker Kandiskristall? Es kommt darauf an, wie viel Zucker das Wasser beim Abkühlen noch lösen kann.\n\n**Kurze Idee vorweg:** Bei 60 °C lösen sich in 100 g Wasser bis zu 287 g Zucker, bei 40 °C nur noch 238 g. Kühlt eine bei 60 °C gesättigte Lösung auf 40 °C ab, werden bis zu 49 g Zucker wieder fest und lagern sich an einem Kristall an. „Gesättigt“ heißt dabei nicht „konzentriert“. Eine gesättigte Gipslösung ist sehr verdünnt, weil sich nur etwa 0,25 g Gips in 100 g Wasser lösen.\n\n**Deine Aufgabe: Wie viele Portionen Natron lösen sich?**\n\nWenn du den Versuch machen möchtest, brauchst du einen Erwachsenen, der vorher die Anleitung liest, den Versuch freigibt und dabei bleibt. Nimm reines Natron, kein Backpulver. Koste nichts. Du brauchst eine Waage mit 0,1 g Genauigkeit, ein Thermometer, einen Löffel, drei Gläser und eine große Schüssel.\n\n1. Wiege in jedes Glas 200 g Wasser ein. Prüfe nacheinander 10 °C, 20 °C und 40 °C (höchstens 40 °C). Stell das Glas jeweils in ein Wasserbad aus der Schüssel mit Wasser derselben Temperatur. Es darf kein Wasser ins Glas laufen.\n2. Gib jeweils 2 g Natron ins Glas und rühre. Das Wasser kühlt dabei ab, also prüfe die Temperatur und gleiche sie über das Bad aus. Gib erst dann die nächste Portion zu, wenn sich alles gelöst hat. Bleibt nach mehreren Minuten Rühren ein Rest, hör für dieses Glas auf.\n3. Notiere für jede Portion die Temperatur, die Gesamtmenge Natron im Glas und ob etwas am Boden liegt. Spüle die Reste mit viel Wasser in den Ausguss.\n\n**Auswertung (Fragen a bis d):**\n\na) Rechne deine Messpaare auf 100 g Wasser um und stelle sie im Diagramm dar (Temperatur nach rechts, Masse nach oben). Gib jeweils die letzte Menge ohne Rest und die erste mit Rest an. Du kannst Achsen und Punkte auch in Worten beschreiben. Beschreibe den Verlauf. Was begrenzt die Genauigkeit der Messung?\n\nb) Trage auch die Beispieldaten ins Diagramm ein und kennzeichne sie als solche. Jede Zeile gilt für 200 g Wasser:\n\n| Temperatur | Alles gelöst bis | Erster Rest bei |\n| --- | --- | --- |\n| 10 °C | 16 g | 18 g |\n| 20 °C | 18 g | 20 g |\n| 40 °C | 24 g | 26 g |\n\nc) In einem weiteren Glas sind bei 40 °C genau 24 g Natron in 200 g Wasser gelöst. In welchem Bereich liegt die Kristallmasse nach dem Abkühlen auf 10 °C? Kein Wasser verdunstet, und die Kristalle sind fertig gewachsen. Begründe das mit den Beispieldaten im Diagramm.\n\nd) Vergleiche das warme Glas vor dem Abkühlen mit einer bei 10 °C gesättigten Natronlösung. Welche ist konzentrierter? Reichen die Beispieldaten, um zu entscheiden, ob die warme Lösung gesättigt ist? Was sagt die letzte vollständig gelöste Portion über die Sättigung aus?\n\nFalls du den Versuch nicht machen kannst, ist das kein Problem. Dann sag mir kurz Bescheid, und wir schauen, wie wir die Messung gemeinsam durchdenken. Wenn du lieber erst eine Erklärung hören möchtest, sag es einfach."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8b2d351e-e44f-5385-9b89-13ef54b5918f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "8b2d351e-e44f-5385-9b89-13ef54b5918f",
+      "expectedStateVersion": 8
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8b2d351e-e44f-5385-9b89-13ef54b5918f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.6
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich habe den Versuch zu Hause gemacht, mit meinem Vater als Aufsicht, reinem Natron und 200 g Wasser pro Glas.\n\n**Meine Messwerte (je 200 g Wasser, Portionen à 2 g):**\n\n| Temperatur | Alles gelöst bis | Erster Rest bei |\n| --- | --- | --- |\n| 10 °C | 14 g | 16 g |\n| 20 °C | 18 g | 20 g |\n| 40 °C | 22 g | 24 g |\n\nWas schiefging: Beim 40-°C-Glas fiel die Temperatur nach einer Portion auf etwa 37 °C. Ich habe sie über das Wasserbad wieder ausgeglichen und länger gerührt. Beim 10-°C-Glas lag die Temperatur zeitweise bei 11–12 °C. Bei den letzten Portionen war ich unsicher, ob wirklich ein Rest am Boden lag oder nur feine Körnchen schwebten.\n\n**a) Umrechnung auf 100 g Wasser (alles halbieren):**\n- 10 °C: 7 g gelöst, 8 g mit Rest\n- 20 °C: 9 g gelöst, 10 g mit Rest\n- 40 °C: 11 g gelöst, 12 g mit Rest\n\nIm Diagramm liegt die Temperatur auf der x-Achse und die Masse Natron pro 100 g Wasser auf der y-Achse. Die Punkte steigen von links nach rechts leicht an, die Kurve ist also flach. Die Löslichkeit nimmt mit der Temperatur zu, aber nur langsam.\n\nDie Genauigkeit ist begrenzt durch:\n- die Portionsgröße von 2 g (das sind 1 g pro 100 g Wasser)\n- schwankende Temperaturen\n- die Rührzeit, denn zu kurzes Rühren täuscht einen Rest vor\n- schwer erkennbare feine Reste\n- die Waage (0,1 g), die dagegen kaum ins Gewicht fällt\n\n**b) Beispieldaten pro 100 g Wasser (halbiert):**\n- 10 °C: 8 bis 9 g\n- 20 °C: 9 bis 10 g\n- 40 °C: 12 bis 13 g\n\nIch trage sie im Diagramm mit anderer Farbe ein und beschrifte sie als Beispieldaten. Meine Werte liegen bei 10 °C und 40 °C etwa 1 g tiefer. Der Verlauf ist gleich, nur der Anstieg ist bei den Beispieldaten etwas steiler.\n\n**c) Abkühlen von 40 °C auf 10 °C:**\nNach den Beispieldaten ist bei 10 °C alles bis 16 g gelöst, bei 18 g bleibt ein Rest. Die Löslichkeit L von 200 g Wasser bei 10 °C liegt also zwischen 16 g und 18 g (16 ≤ L < 18).\nKristallmasse = 24 g − L, also 24 − 18 = 6 g bis 24 − 16 = 8 g.\nEs kristallisieren etwa 6 bis 8 g Natron aus. Im Diagramm ist das der senkrechte Abstand zwischen dem 24-g-Punkt (umgerechnet 12 g pro 100 g) bei 40 °C und dem Band der Löslichkeit bei 10 °C.\n\n**d) Vergleich:**\nDie warme Lösung enthält 24 g in 200 g Wasser. Die bei 10 °C gesättigte Lösung enthält höchstens 18 g in 200 g Wasser. Die warme Lösung ist also konzentrierter.\n\nDie Beispieldaten reichen nicht aus, um zu entscheiden, ob die warme Lösung gesättigt ist. Bis 24 g ist alles gelöst, bei 26 g gibt es einen Rest. Die Sättigungsgrenze liegt also zwischen 24 g und 26 g. Die letzte vollständig gelöste Portion sagt nur, dass die Grenze mindestens bei 24 g liegt. Die Lösung mit 24 g kann genau gesättigt oder noch bis zu 2 g unter der Grenze sein, also ungesättigt. Erst ein Rest zeigt, dass die Lösung gesättigt ist.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Das Lernziel „Temperaturabhängige Löslichkeit und Kristallbildung untersuchen“ ist nach meiner Einschätzung gemeistert und gespeichert. Du hast mit deinem Vater als Aufsicht wirklich gemessen und alle Teile selbstständig gelöst.\n\n**Was besonders gut war**\n- **Messprotokoll:** Du hast die Temperaturabweichungen (37 °C, 11–12 °C) offen genannt und erklärt, wie du sie ausgeglichen hast. Auch die Unsicherheit bei den feinen Körnchen hast du benannt. Als Messgrenzen hast du die 2-g-Portionen, die schwankende Temperatur, die Rührzeit und die schwer erkennbaren Reste angegeben.\n- **Umrechnung und Diagramm:** Das Halbieren auf 100 g Wasser stimmt. Du hast den Verlauf richtig beschrieben und die Beispieldaten als solche gekennzeichnet.\n- **Kristallmasse:** Du bist von 24 g − L mit 16 ≤ L < 18 auf 6 bis 8 g gekommen. Das ist sauber begründet.\n- **Konzentriert und gesättigt:** Du hast beides unterschieden. Du hast auch erkannt, dass die letzte vollständig gelöste Portion nur eine Untergrenze liefert und erst ein Rest die Sättigung zeigt.\n\nDie Gesamtübersicht zeigt jetzt 7 von 173 eigenen Nachweisen an Lernzielen.\n\n**Wie geht es weiter?** Das nächste Ziel ist „Die Lücke im Laborbuch“. Es ist eine Prüfung, die du allein und in einem Zug abgibst, ohne Hinweise vorher. Sie knüpft an genau diese Themen an. Passt es dir, damit weiterzumachen, oder möchtest du erst noch Fragen zum Versuch klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "8b2d351e-e44f-5385-9b89-13ef54b5918f",
+      "expectedStateVersion": 8
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "8b2d351e-e44f-5385-9b89-13ef54b5918f",
+      "savedMastery": 1,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7c88f1f7-faab-51f1-a878-5ba52bc1744f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7c88f1f7-faab-51f1-a878-5ba52bc1744f",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.9,
+    "learner": 20.9
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dann los mit der Prüfung „Die Lücke im Laborbuch“. Du arbeitest alleine und gibst am Ende alles in einem Zug ab. Vorher kann ich nichts prüfen oder erklären und gebe keine Hinweise. Du kannst höchstens **20 Punkte** erreichen.\n\nAchsen und Markierungen im Diagramm darfst du in Worten beschreiben.\n\n---\n\n**Aufgabe**\n\nIn einem erfundenen Laborbuch fehlt eine Zahl. Die Angaben zum Salz Kaliumnitrat sind nur zum Rechnen. Verwende die gerundeten Werte für jeweils 250 g Wasser.\n\n| Temperatur | Höchstens löslich | Zuletzt alles gelöst | Erstmals ein Rest |\n| --- | --- | --- | --- |\n| 30 °C | 115 g | 110 g | 120 g |\n| 50 °C | 214 g | 210 g | 220 g |\n| 70 °C | 345 g | 340 g | 350 g |\n\nDie letzten beiden Spalten zeigen Beispieldaten einer zweiten Gruppe. Sie gab das Salz portionsweise zu und rührte jedes Mal lange bei gleichbleibender Temperatur. Angegeben ist die gesamte zugegebene Salzmasse.\n\n**A · Die offene Schale**\n\nBei 70 °C enthält die Schale 547 g klare Lösung aus 250 g Wasser und Kaliumnitrat. Es gibt keinen Bodensatz. Erkläre mit einer Rechnung, ob die Lösung gesättigt ist und wie viel noch hineinpassen würde. Warum reicht der Blick in die klare Flüssigkeit nicht?\n\nEs kommt nichts dazu. Die Schale kühlt auf 50 °C ab und bleibt bei dieser Temperatur. Bis die Schale abgedeckt wird, entweicht nur Wasser. Als sich nichts mehr ändert, wiegen die Kristalle zusammen 190 g.\n- Aus welchem Stoff bestehen die Kristalle?\n- Wie viel Wasser ist verdunstet? Zeige, wie du die Kristalle dabei mitrechnest.\n- Erkläre auch, wie viel Salz allein durch Abkühlen auskristallisiert wäre.\n\nBei der Endtemperatur gab die zweite Gruppe in einem weiteren Glas insgesamt 212 g Salz zu 250 g Wasser. Sie rührte nur kurz, sah einen Rest und brach ab. Wie eng grenzen ihre Beobachtungen in den letzten beiden Spalten und im weiteren Glas die Löslichkeit ein? Begründe und schlage eine genauere Messung vor.\n\n**B · Zwei weitere Schalen**\n\nBeide Schalen enthalten je 250 g Wasser. Bei 30 °C bleibt von 132 g Kaliumnitrat auch nach langem Rühren ein Rest. Bei 50 °C lösen sich 156 g vollständig.\n\n„Die wärmere Lösung ist konzentrierter. Also muss sie auch die gesättigte sein.“ So steht es im Laborbuch.\n\nPrüfe beide Sätze mit den Zahlen. Wie viel bliebe in der kälteren Schale nach noch längerem Rühren bei gleicher Temperatur und Wassermenge fest?\n\n**C · Deine Messung**\n\nLege dein Rohprotokoll aus der Untersuchung der Übung vor. Es muss für jede Zugabe die Temperatur, die bisher zugegebene Gesamtmasse und die Beobachtung zum Bodensatz enthalten.\n\nZeige in einem Löslichkeitsdiagramm, wo nach deinen Beobachtungen bei verschiedenen Temperaturen die Grenze liegt. Gib die Wassermasse an.\n\nWähle anhand von zwei Stellen im Diagramm selbst eine Stoffmasse, die sich warm ganz löst und beim Abkühlen ohne Wasserverlust teilweise auskristallisieren kann. Begründe deine Wahl.\n\nBei fehlenden Messwerten kannst du die letzten beiden Tabellenspalten für die niedrigste und höchste Temperatur auswerten. Die eigene Messung bleibt dann offen.\n\n---\n\nSchick mir deine vollständige Abgabe, sobald du fertig bist. Wenn du nur Teile schickst, bestätige ich nur den Eingang und frage, ob noch mehr kommt. Wenn du nicht weiterkommst, kannst du abgeben, was du hast, oder die Prüfung ohne Wertung verlassen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7c88f1f7-faab-51f1-a878-5ba52bc1744f",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Prüfung „Die Lücke im Laborbuch“, meine Abgabe**\n\n**A · Die offene Schale**\n\n*Sättigung bei 70 °C:*\n- Salz = 547 g − 250 g Wasser = 297 g.\n- Höchstens löslich sind bei 70 °C 345 g pro 250 g Wasser.\n- 297 g < 345 g, die Lösung ist also nicht gesättigt. Es passen noch 345 − 297 = 48 g hinein.\n- Der Blick in die klare Flüssigkeit reicht nicht. Eine ungesättigte und eine gerade gesättigte Lösung sehen beide klar aus. Nur ein Rest am Boden zeigt Sättigung, und man muss die Salzmasse mit der Löslichkeit vergleichen.\n\n*Abkühlen auf 50 °C mit Verdunsten:*\n- Die Kristalle bestehen aus Kaliumnitrat. Das Wasser ist verdunstet, und die Lösung ist bei 50 °C gesättigt.\n- In der Lösung bleiben 297 g − 190 g Kristalle = 107 g Salz. Die Kristalle muss ich mitrechnen, sonst setze ich zu viel Salz in der Lösung an.\n- Bei 50 °C lösen sich 214 g in 250 g Wasser, das sind 0,856 g Salz pro g Wasser.\n- Restwasser = 107 g : 0,856 g/g = 125 g.\n- Verdunstet sind 250 g − 125 g = **125 g Wasser**.\n- Probe: 125 g · 0,856 = 107 g. Das passt.\n\n*Nur Abkühlen, ohne Verdunsten:*\n- Es bleiben 250 g Wasser, in denen sich 214 g lösen können.\n- Auskristallisieren würden 297 − 214 = **83 g**.\n- Die übrigen 190 − 83 = 107 g Kristalle kommen vom Verdunsten.\n\n*Zweite Gruppe bei 50 °C:*\n- Sicher gelöst sind 210 g (langes Rühren). Ein Rest entsteht erst bei 220 g. Die Löslichkeit liegt also bei 210 g ≤ L < 220 g, das Intervall ist 10 g breit.\n- Das Glas mit 212 g hilft nicht weiter. Es wurde nur kurz gerührt, und der „Rest“ kann einfach noch nicht gelöst gewesen sein. Es darf die Grenze nicht auf 210 bis 212 g eingrenzen.\n- Bessere Messung: Bei 50 °C genau konstant bleiben. Zwischen 210 und 220 g in kleinen Portionen von 2 g zugeben, nach jeder Portion lange rühren und die Temperatur prüfen. Die Grenze wäre dann auf 2 g genau.\n\n**B · Zwei weitere Schalen**\n\n*Satz 1: „Die wärmere Lösung ist konzentrierter.“*\n- Das stimmt. Warm sind 156 g in 250 g Wasser gelöst, kalt höchstens 115 g.\n- Als Massenanteil: warm 156 : 406 ≈ 38 %, kalt 115 : 365 ≈ 31 %.\n\n*Satz 2: „Also muss sie auch die gesättigte sein.“*\n- Das ist falsch. Bei 50 °C lösen sich bis zu 214 g, und 156 g < 214 g. Die warme Lösung ist ungesättigt, es passen noch 214 − 156 = 58 g hinein.\n- Gesättigt ist die kalte Schale, denn dort bleibt ein Rest. Gesättigt bedeutet „an der Löslichkeitsgrenze“ und hat nichts mit „konzentrierter“ zu tun.\n\n*Rest in der kälteren Schale:*\n- Bei 30 °C lösen sich 115 g. Es bleiben 132 − 115 = **17 g fest**, auch nach noch längerem Rühren.\n\n**C · Meine Messung (Natron, 200 g Wasser, Portionen à 2 g, mit meinem Vater als Aufsicht)**\n\n*Rohprotokoll (Gesamtmasse in g, Temperatur, Boden):*\n- **10 °C-Glas:** 2, 4, 6, 8, 10, 12, 14 g. Temperatur 10 °C, zeitweise 11–12 °C, jeweils klar, kein Bodensatz. Bei 16 g war die Temperatur 11 °C, und ich sah einen Rest. Ich war unsicher, ob es Bodensatz oder nur schwebende feine Körnchen waren.\n- **20 °C-Glas:** 2, 4, …, 18 g. Temperatur 20 °C, jeweils klar. Bei 20 g war die Temperatur 20 °C, und ein Rest lag am Boden.\n- **40 °C-Glas:** 2 g bei 40 °C, klar. Bei 4 g lag die Temperatur bei etwa 37 °C. Ich habe sie über das Wasserbad wieder auf 40 °C gebracht und länger gerührt. Danach 6, 8, …, 22 g bei 40 °C jeweils klar. Bei 24 g war die Temperatur 40 °C, und es lag ein Rest am Boden.\n\n*Diagramm:*\n- x-Achse: Temperatur in °C. y-Achse: g Natron pro 100 g Wasser. Meine Messungen wurden mit 200 g Wasser gemacht und halbiert.\n- Die Grenze liegt als Band zwischen „alles gelöst“ und „erster Rest“:\n  - 10 °C: zwischen 7 und 8 g.\n  - 20 °C: zwischen 9 und 10 g.\n  - 40 °C: zwischen 11 und 12 g.\n- Die Grenze steigt flach mit der Temperatur. Die Unsicherheit beträgt wegen der Portionen ±1 g pro 100 g Wasser.\n\n*Gewählte Stoffmasse: 22 g Natron in 200 g Wasser (11 g pro 100 g)*\n- Bei 40 °C ist 22 g die letzte Menge ohne Rest, sie löst sich also ganz.\n- Bei 10 °C liegt die Löslichkeit zwischen 14 und 16 g pro 200 g Wasser. 22 g liegt klar darüber.\n- Beim Abkühlen kristallisieren 22 − 16 = 6 g bis 22 − 14 = 8 g aus.\n- Auch bei 20 °C (18 g ≤ L < 20 g) würden schon 2 bis 4 g auskristallisieren.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast **20 von 20 Punkten** erreicht. Die Prüfung „Die Lücke im Laborbuch“ ist damit bestanden und gespeichert.\n\n**Bewertung der Teile**\n\n- **A, ungesättigte Lösung (4/4):** Du hast gerechnet: 547 − 250 = 297 g gelöst, bei 70 °C wären 345 g möglich, also fehlen 48 g bis zur Grenze. Du hast auch erklärt, dass eine Lösung an der Grenze genauso klar aussieht.\n- **A, Wasserverlust (4/4):** Du hast die Kristalle richtig mitgerechnet. Aus 297 − 190 = 107 g gelöstem Salz folgen 125 g Restwasser und damit 125 g verdunstetes Wasser. Dazu kommen die 83 g, die allein durch Abkühlen auskristallisieren würden. Deine Probe war eine gute Idee. Die Musterlösung kommt über „107 g sind die Hälfte von 214 g“ zum gleichen Ergebnis.\n- **A, Eingrenzung (4/4):** Du hast die Löslichkeit auf 210 g ≤ L < 220 g eingegrenzt. Du hast erkannt, dass das Glas mit 212 g wegen der kurzen Rührzeit nichts aussagt. Dein Vorschlag mit 2-g-Portionen und langem Rühren ist genau die richtige Verbesserung.\n- **B, Sättigung (4/4):** Du hast richtig gezeigt, dass die warme Lösung konzentrierter, aber nur mit 156 g von 214 g gelöst und damit ungesättigt ist. In der kalten Schale bleiben 17 g fest. Die Trennung von „gesättigt“ und „konzentriert“ hast du sauber gemacht.\n- **C, eigene Messung (4/4):** Dein Rohprotokoll enthielt Temperatur, Gesamtmasse und Bodensatzbeobachtung. Du hast das Diagramm mit Achsen und Wassermasse beschrieben. Mit 22 g Natron (löst sich bei 40 °C, 6 bis 8 g kristallisieren bei 10 °C aus) hast du eine begründete Stoffmasse gewählt.\n\nDie Übersicht zeigt jetzt 8 von 173 eigenen Nachweisen und 1 von 63 bestandenen Pflichtprüfungen.\n\nIm Moment ist kein weiteres Lernziel zum Starten freigegeben. Möchtest du jetzt mit dem Weiterlernen fortfahren, damit ich das nächste Ziel suche? Oder möchtest du erst noch Fragen zur Prüfung oder zur Musterlösung klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "7c88f1f7-faab-51f1-a878-5ba52bc1744f",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "7c88f1f7-faab-51f1-a878-5ba52bc1744f",
+      "expectedStateVersion": 9,
+      "earnedPoints": 20
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "7c88f1f7-faab-51f1-a878-5ba52bc1744f",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 17.6,
+    "learner": 29.3
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung, die ist für mich klar. Ich habe heute noch Zeit und möchte gern mit dem nächsten Thema weiterlernen.",
+   "coach": [
+    "Im Moment ist kein nächstes Lernziel automatisch freigegeben. Das Ziel im Bereich „Gesättigte Lösungen und Kristalle“ ist abgeschlossen, und die Übersicht zeigt gerade keine weiter startbaren Ziele an. Du kannst aber den Bereich auswählen, in dem es weitergehen soll. Zur Wahl stehen:\n\n1. **Salz aus Meerwasser**, der Lernbereich, in dem du gerade gearbeitet hast.\n2. **Klasse 8**\n3. **Sekundarstufe I**\n4. **Chemie** (das ganze Fach)\n\nWelcher Bereich soll es sein? Wenn du keine besondere Vorliebe hast, würde ich **Salz aus Meerwasser** nehmen, weil es thematisch direkt an die Löslichkeit anschließt. Sag mir einfach die Nummer oder den Namen. Danach suche ich das passende nächste Lernziel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 9.9,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich nehme **Salz aus Meerwasser**, so wie du es empfohlen hast. Das passt gut zur Löslichkeit, und ich möchte damit weitermachen.",
+   "coach": [
+    "Dein aktives Lernziel: Lösungen nach Arbeitsanweisung herstellen\n\nDas Ziel gehört zu „Salz aus Meerwasser“. Die Frage dahinter: Zwei Gläser sehen aus, als wäre nur Wasser darin. In einem steckt Kochsalz. Woran erkennst du später, welches das ist und wie viel hineinkam? Dafür brauchst du eine Beschriftung und ein Protokoll, das du gleich beim Arbeiten schreibst.\n\n**Kurz zum Prinzip (Beispiel mit Kochsalz)**\n- Du mischst nach Anleitung 10 g Kochsalz mit 490 g Wasser. Wasser ist das Lösungsmittel. Du willst eine homogene Lösung, also keine Körner am Boden und den Stoff gleichmäßig verteilt.\n- Das Glas bekommt eine Beschriftung („Kochsalzlösung, nicht trinken“). Du stellst es auf die Waage und drückst die Nulltaste. Dann wiegst du das Wasser ein und stellst wieder auf null. Danach gibst du das Salz dazu, bis 10 g angezeigt werden. Zum Schluss rührst du, bis am Boden nichts mehr zu sehen ist.\n- Die Lösung wiegt 500 g, in 100 g davon sind 2 g Salz, das sind 2 % der Masse.\n- „Das Wasser war klar“ ist kein Protokoll, denn das war es schon vorher. Besser wäre: „Ich habe 490 g Wasser und 10 g Kochsalz abgewogen. Erst lagen Körner am Boden. Nach dem Rühren war die Flüssigkeit überall klar und der Boden frei.“\n\n**Deine Aufgabe: Was zeigt die Waage am Schluss?**\n\nDu stellst selbst eine Zuckerlösung her. Ein Erwachsener sollte vorher die Anleitung lesen und dabei sein. Koste nichts.\n\n1. Beschrifte ein sauberes, trockenes Glas mit „Zuckerlösung, nicht trinken“. Stelle es auf eine Küchenwaage und drücke die Nulltaste.\n2. Wiege 125 g Wasser bei Zimmertemperatur ein.\n3. Gib 25 g Zucker dazu, **ohne** die Waage noch einmal auf null zu stellen. Überlege vorher, bei welcher Anzeige du aufhören musst.\n4. Nimm das Glas herunter und rühre, bis du keine Körner mehr siehst. Spüle die Lösung danach mit viel Wasser in den Ausguss.\n\nSchreibe dabei ein eigenes Rohprotokoll mit:\n- der Beschriftung,\n- der Rechnung zur Endanzeige,\n- beiden abgelesenen Werten,\n- deinen Schritten,\n- deinen Beobachtungen vor und nach dem Rühren.\n\nBeantworte dann diese Fragen:\n- Woran erkennst du eine homogene Lösung?\n- In einem erfundenen Protokoll steht nur: „Nach dem Rühren war keine Spur von Zucker zu sehen.“ Kannst du daran erkennen, ob die richtige Zuckermasse im Glas war? Begründe.\n\n**Falls etwas misslingt oder du nicht wiegen kannst:** Du kannst die Beispieldaten auswerten. Dort wurde etwas zu wenig Wasser eingewogen, die Waage zeigt erst 123 g, dann 148 g. Zuerst liegen Zuckerkörner am Boden, nach dem Rühren ist die Flüssigkeit klar. Die eigene Durchführung zählt aber nur mit deinem Protokoll.\n\nSchick mir deine Ergebnisse, sobald du fertig bist. Wenn du erst eine Erklärung hören möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-seki-chemistry:structure:cb4ec5b6-7bda-5ced-b085-06908b158841"
+      ],
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 11
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1351706f-4ea6-56e9-951b-87b24cbcdee8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "4aeced1e-15cd-58df-83f7-68e2531c2d32"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "1351706f-4ea6-56e9-951b-87b24cbcdee8",
+      "expectedStateVersion": 11
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "1351706f-4ea6-56e9-951b-87b24cbcdee8",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 17.8,
+    "learner": 2.6
+   }
+  }
+ ]
+}

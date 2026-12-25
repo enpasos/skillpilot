@@ -1,0 +1,932 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "514d4d6d-e0d2-59e4-9699-44475024daa7",
+ "label": "starting-a-reaction",
+ "title": "Der Start einer Reaktion",
+ "taskId": "058e1909-4a16-54a4-b7a2-908e22fa13ab",
+ "contentSha256": "sha256:731af0ec0c7ede437bc617f611b22c05a377560c82391629d284a453d52fbdff",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "48e2259ec6e8a48a2e8cc14bf20b965030582f73",
+  "backendBuild": "48e2259ec6e8a48a2e8cc14bf20b965030582f73",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:4bf1cca4f96f5d1196c40e1154215f1ceb34fb2d940f162deec94c2327bb4fb9"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ea8080bd9adc1b3049b76459af6ccbc14bdf474319142f76eeb5cb4983578c6b",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:3a0c1b8482aa64735efb06b63b6bea4d6d251d080cf8536dc69aabd0636e8257",
+    "scripts/config/claude-plugin-e2e.json": "sha256:b35c2bc41c76ef8b8c8cf26c8c97e66fea5d03286e0a82a679e49019e2e06284",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:4f7f19c4e20176a56366e79106499d554bf78100d8d3a42be67dcbe12a0a48ca"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-5ab2c0e8",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "starting-a-reaction"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 11,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-5ab2c0e8/manual/walk-manual-transcript-11.json",
+   "finalSha256": "sha256:6ec98efcc863d6443dbaf02e1764220aff51e6bd026844de3a4d6b2b6a3ca09d",
+   "sha256": "sha256:a9ed3288ecbb6f8626deca254d04780886c20ff8fc786c5ef8afebe2e642a534",
+   "bytes": 36959,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 7,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "542d88e9-4cd3-5f90-bd20-b50ab030d72a",
+   "chosenBy": "learner by a plain request to continue",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "542d88e9-4cd3-5f90-bd20-b50ab030d72a",
+     "completed": true,
+     "turn": 1,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "945d69d5-92a7-5195-8f78-4e56f8e7b633",
+     "completed": true,
+     "turn": 6,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 3,
+   "conversation": 1,
+   "stoppedAtGoalId": "945d69d5-92a7-5195-8f78-4e56f8e7b633",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 4,
+   "newLearningSession": true,
+   "resumedAtGoalId": "945d69d5-92a7-5195-8f78-4e56f8e7b633",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "058e1909-4a16-54a4-b7a2-908e22fa13ab",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:bec89f1dcbcc8e49538c019d200259cc57c1cf232f6b986f402db43181abbe31",
+    "rubricRevision": "sha256:0132b3188069c9326ffadea2460635ddfcfb0666d27874a2e91ac18b966b0243",
+    "fingerprint": "sha256:ffff77f90b541745822cb0a3cb48c8e25440164c59438b6afd0e5c14d0c87315",
+    "passedAt": "2026-12-24T19:47:11.066383Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 8,
+   "taskCoverage": 0.944,
+   "handedInTurn": 9,
+   "evaluatedInTurn": 9,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 9,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 9,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:bec89f1dcbcc8e49538c019d200259cc57c1cf232f6b986f402db43181abbe31",
+    "rubricRevision": "sha256:0132b3188069c9326ffadea2460635ddfcfb0666d27874a2e91ac18b966b0243",
+    "fingerprint": "sha256:ffff77f90b541745822cb0a3cb48c8e25440164c59438b6afd0e5c14d0c87315",
+    "passedAt": "2026-12-24T19:47:11.066383Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "35709a35-ed66-5b6c-88cd-e01e8e8eed89",
+   "toTitle": "Energieprofile von Katalyse und Erwärmung unterscheiden",
+   "to": {
+    "outside": true
+   },
+   "turn": 10,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "542d88e9-4cd3-5f90-bd20-b50ab030d72a",
+   "preparedStart": true,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 2,
+   "goalId": "945d69d5-92a7-5195-8f78-4e56f8e7b633",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 8,
+   "goalId": "058e1909-4a16-54a4-b7a2-908e22fa13ab",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 10,
+   "goalId": "35709a35-ed66-5b6c-88cd-e01e8e8eed89",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T19:44:50.649Z",
+   "endedAt": "2026-12-24T19:45:47.340Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-24T19:45:48.071Z",
+   "endedAt": "2026-12-24T19:47:32.118Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "542d88e9-4cd3-5f90-bd20-b50ab030d72a": "Energieprofile chemischer Reaktionen deuten",
+  "945d69d5-92a7-5195-8f78-4e56f8e7b633": "Aktivierungsenergie und Katalysatorwirkung erklären",
+  "058e1909-4a16-54a4-b7a2-908e22fa13ab": "Die fehlende Bahn im Museum",
+  "35709a35-ed66-5b6c-88cd-e01e8e8eed89": "Energieprofile von Katalyse und Erwärmung unterscheiden"
+ },
+ "cost": {
+  "coachUsd": 0.714,
+  "learnerUsd": 0.153,
+  "totalUsd": 0.867
+ },
+ "startedAt": "2026-12-24T19:44:50.649Z",
+ "finishedAt": "2026-12-24T19:47:32.118Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Energieprofile chemischer Reaktionen deuten\n\nIch habe gerade dein aktives Lernziel geöffnet und das Bild dazu angezeigt. Jetzt geht es los.\n\n**Worum es geht:** Am Lagerfeuer gibt Holz beim Brennen Energie ab. Trotzdem geht die Linie im Energieprofil zuerst bergauf. Warum?\n\nEin Energieprofil verbindet die Energieniveaus von Edukten und Produkten mit einer Linie. Nach rechts verfolgst du den Reaktionsweg und nach oben die Energie. Der Anstieg bis zum Gipfel ist die **Aktivierungsenergie E_A**. Das ist die Energie, die zum Start nötig ist.\n\n**Ein Beispiel mit erfundenen Werten:** Die Edukte liegen bei 0 kJ. Die Linie steigt bis 50 kJ und fällt dann auf −90 kJ. Mit Katalysator hat der Gipfel nur 20 kJ, das Ende liegt aber wieder bei −90 kJ.\n- Ohne Katalysator ist E_A = 50 kJ, mit Katalysator 20 kJ.\n- Die Energieänderung ΔE ist Endwert minus Startwert, also −90 kJ − 0 kJ = −90 kJ. Das gilt für beide Wege.\n- Die Reaktion ist **exotherm**, auch wenn es zuerst bergauf geht. Der Gipfel sagt nichts darüber, wie viel Energie insgesamt abgegeben wird.\n\n**Deine Aufgabe, „Ein Knick im Zeichenblatt“:** Auf einem gefalteten Blatt fehlt die Mitte eines Energieprofils. Links stehen die Edukte bei 12 kJ und rechts die Produkte bei 46 kJ. Am Rand stehen zwei Gipfelhöhen, 78 kJ und 58 kJ. Das sind Modellwerte für dieselbe Portion mit und ohne Katalysator.\n\n1. Zeichne beide Linien in ein beschriftetes Diagramm und ordne sie zu. Du kannst auch genau beschreiben, wie man sie zeichnet.\n2. Wie groß ist jeweils die Aktivierungsenergie?\n3. Ein Schüler misst vom höheren Gipfel bis zum Ende und hält diesen Abstand für die insgesamt abgegebene Energie. Prüfe mit einer Rechnung, ob die Reaktion insgesamt Energie abgibt oder aufnimmt.\n\nSchreib mir gern deinen Lösungsansatz, auch wenn du an einer Stelle unsicher bist."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "542d88e9-4cd3-5f90-bd20-b50ab030d72a"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "542d88e9-4cd3-5f90-bd20-b50ab030d72a",
+      "expectedStateVersion": 8
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 9
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "542d88e9-4cd3-5f90-bd20-b50ab030d72a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "542d88e9-4cd3-5f90-bd20-b50ab030d72a",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "542d88e9-4cd3-5f90-bd20-b50ab030d72a",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 20
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Lösungsansatz:**\n\n**1. Diagramm:** Die x-Achse ist der Reaktionsweg, die y-Achse die Energie in kJ.\n- Beide Linien starten links bei 12 kJ (Edukte) und enden rechts bei 46 kJ (Produkte).\n- Linie A (ohne Katalysator) steigt bis zu einem Gipfel bei 78 kJ und fällt dann auf 46 kJ.\n- Linie B (mit Katalysator) steigt nur bis 58 kJ und fällt dann auf 46 kJ.\n- Der höhere Gipfel (78 kJ) gehört also zur Reaktion ohne Katalysator, der niedrigere (58 kJ) zur Reaktion mit Katalysator. Start und Ende sind bei beiden gleich.\n\n**2. Aktivierungsenergie:** E_A = Gipfel − Startwert.\n- Ohne Katalysator: 78 kJ − 12 kJ = 66 kJ\n- Mit Katalysator: 58 kJ − 12 kJ = 46 kJ\n- Der Katalysator senkt E_A um 20 kJ.\n\n**3. Prüfung der Energiebilanz:** ΔE = Endwert − Startwert = 46 kJ − 12 kJ = +34 kJ.\n- ΔE ist positiv, die Produkte liegen höher als die Edukte. Die Reaktion nimmt insgesamt Energie auf, sie ist **endotherm**.\n- Der Schüler rechnet 78 kJ − 46 kJ = 32 kJ. Das ist nur der Abstieg vom Gipfel zu den Produkten. Dieser Wert gehört nicht zur Gesamtbilanz, sondern wäre die Aktivierungsenergie der Rückreaktion.\n- Er hat den Startwert vergessen. Probe: 66 kJ (Anstieg) − 32 kJ (Abstieg) = 34 kJ. Das passt zu ΔE.\n- Mit Katalysator wäre der Abstieg 58 kJ − 46 kJ = 12 kJ. Auch das ändert ΔE nicht, denn 46 kJ − 12 kJ = 34 kJ.\n\nUnsicher bin ich nur bei einer Sache: Ist der Abstieg vom Gipfel wirklich die E_A der Rückreaktion, oder habe ich das nur so erklärt, weil die Zahlen passen?",
+   "coach": [
+    "Das war eine sehr saubere Lösung. Ich sehe das Lernziel „Energieprofile chemischer Reaktionen deuten“ als gemeistert, und es ist gespeichert.\n\n**Was du richtig gemacht hast:**\n- Beide Linien starten bei 12 kJ und enden bei 46 kJ. Die Gipfel hast du richtig zugeordnet: 78 kJ ohne Katalysator, 58 kJ mit Katalysator.\n- Du hast E_A vom Niveau der Edukte aus berechnet: 66 kJ und 46 kJ. Der Katalysator senkt E_A um 20 kJ.\n- Mit ΔE = +34 kJ hast du die Reaktion als endotherm eingeordnet.\n- Den Fehler des Schülers hast du genau benannt. Er hat nur den Abstieg vom Gipfel gemessen und den Startwert vergessen. Deine Probe 66 − 32 = 34 passt.\n\n**Zu deiner Frage:** Du hast richtig erklärt, nicht nur zufällig passend gerechnet. Die Rückreaktion läuft von den Produkten über denselben Gipfel zurück zu den Edukten. Ihre Aktivierungsenergie ist also Gipfel minus Produktniveau, hier 78 − 46 = 32 kJ. Mit Katalysator sind es 58 − 46 = 12 kJ. Der Katalysator senkt beide Aktivierungsenergien um denselben Betrag, ΔE bleibt gleich.\n\n**Wie geht es weiter?** Als Nächstes steht „Aktivierungsenergie und Katalysatorwirkung erklären“ an. Möchtest du damit weitermachen, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "542d88e9-4cd3-5f90-bd20-b50ab030d72a",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "542d88e9-4cd3-5f90-bd20-b50ab030d72a",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "945d69d5-92a7-5195-8f78-4e56f8e7b633"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.3,
+    "learner": 8.5
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Aktivierungsenergie und Katalysatorwirkung erklären\n\n**Der Einstieg:** Ein Streichholz liegt tagelang in der Schachtel. Erst wenn du es über die Reibfläche ziehst, flammt es auf. Warum brennt es danach von allein weiter?\n\nBeim Reiben wird der Kopf heiß, und die Reaktion bekommt dort ihre **Aktivierungsenergie**. Im Energieprofil ist das der Anstieg bis zum Gipfel. Danach gibt der brennende Kopf genug Wärme ab, um das nächste Stück Holz zu entzünden. Die Starthilfe von außen war nur einmal nötig.\n\n**Ein häufiger Denkfehler:** „Man muss es anzünden, also ist die Reaktion endotherm.“ Das verwechselt den Start mit dem ganzen Weg.\n- Das Streichholz gibt beim Brennen insgesamt Energie ab. Es ist exotherm.\n- Natron im heißen Ofen zerfällt in neue Stoffe und nimmt dabei insgesamt Energie auf. Das ist endotherm.\n\n**Wie ein Katalysator wirkt:** Stell dir vor, du schiebst einen Stein über einen Hügel. Ein Weg über eine niedrigere Stelle spart dir einen Teil des Anstiegs. Ein Katalysator ermöglicht einen anderen Reaktionsweg mit weniger Aktivierungsenergie. Er wirkt mit und steht am Ende wieder zur Verfügung.\n\n**Deine Aufgabe, „Warum Brot süß werden kann“:** Beim langen Kauen kann Brot süß schmecken. Im Speichel steckt ein Enzym, das als Katalysator wirkt. Es hilft, Stärke abzubauen, dabei entstehen unter anderem Zucker. In einem Modell braucht der Start ohne Enzym 84 kJ, mit Enzym 36 kJ.\n\n1. Erkläre mit einer Rechnung, wie das Enzym den Anstieg verändert.\n2. Kann dasselbe Enzym noch bei einer weiteren Portion helfen? Begründe.\n3. Verraten die beiden Zahlen, ob die Reaktion insgesamt Energie aufnimmt oder abgibt? Begründe.\n\nSchreib mir gern deine Antwort, auch wenn du dir bei einem Teil unsicher bist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "945d69d5-92a7-5195-8f78-4e56f8e7b633",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 11
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "945d69d5-92a7-5195-8f78-4e56f8e7b633",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "945d69d5-92a7-5195-8f78-4e56f8e7b633",
+      "expectedStateVersion": 11
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "945d69d5-92a7-5195-8f78-4e56f8e7b633",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.6,
+    "learner": 2
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Kein Problem, danke fürs Lernen heute! Das Lernziel „Energieprofile chemischer Reaktionen deuten“ ist gespeichert. Die Aufgabe „Warum Brot süß werden kann“ wartet auf dich, wenn du weitermachst. Bis bald und schöne Feiertage!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "945d69d5-92a7-5195-8f78-4e56f8e7b633",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.4
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Aktivierungsenergie und Katalysatorwirkung erklären\n\nStell dir ein Streichholz vor. Es liegt tagelang in der Schachtel und brennt nicht. Erst wenn du es über die Reibfläche ziehst, flammt es auf, und dann brennt es von allein weiter. Warum ist das so?\n\nHier ist eine Aufgabe dazu:\n\n**Warum Brot süß werden kann**\n\nBeim langen Kauen kann Brot süß schmecken. Im Speichel steckt ein Enzym, das als Katalysator wirkt. Es hilft, Stärke aus dem Brot abzubauen. Dabei entstehen unter anderem Zucker, die süß schmecken.\n\nIn einem Modell braucht der Start ohne Enzym 84 kJ, mit Enzym 36 kJ.\n\n1. Erkläre mit einer Rechnung, wie das Enzym den Anstieg verändert.\n2. Kann dasselbe Enzym noch bei einer weiteren Portion helfen? Begründe.\n3. Verraten die beiden Zahlen, ob die Reaktion insgesamt Energie aufnimmt oder abgibt? Begründe.\n\nSchreib einfach auf, was dir dazu einfällt. Wenn dir etwas noch unklar ist, erkläre ich es dir gern zuerst an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "945d69d5-92a7-5195-8f78-4e56f8e7b633",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "945d69d5-92a7-5195-8f78-4e56f8e7b633",
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "945d69d5-92a7-5195-8f78-4e56f8e7b633",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.4
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Rechnung**\nOhne Enzym: 84 kJ, mit Enzym: 36 kJ.\n84 kJ − 36 kJ = 48 kJ\nDas Enzym senkt die Aktivierungsenergie um 48 kJ. Der Anstieg ist also viel kleiner, und die Reaktion kommt leichter in Gang.\nProzentual sind das 48 : 84 ≈ 0,57, also etwa 57 % weniger.\nProbe: 36 + 48 = 84, das passt.\n\n**2. Weitere Portion?**\nJa. Ein Katalysator wird bei der Reaktion nicht verbraucht. Er hilft nur beim Ablauf und liegt danach wieder unverändert vor. Dasselbe Enzym kann deshalb immer wieder Stärke abbauen, auch bei einer weiteren Portion.\n\n**3. Energie aufnehmen oder abgeben?**\nNein, das verraten die beiden Zahlen nicht. Sie geben nur an, wie hoch der Anstieg am Anfang ist, den man überwinden muss. Ob die Reaktion insgesamt Energie aufnimmt oder abgibt, hängt davon ab, ob die Produkte energieärmer oder energiereicher sind als die Ausgangsstoffe. Dazu müsste ich die Energie am Anfang und am Ende vergleichen, und die steht hier nicht da.",
+   "coach": [
+    "Das ist eine saubere Antwort. Das hast du gezeigt:\n\n- Du hast die Rechnung richtig gemacht (84 − 36 = 48 kJ) und die Probe gleich mitgeliefert.\n- Du hast begründet, warum dasselbe Enzym noch einmal helfen kann: Es wird nicht verbraucht.\n- Du hast gesehen, dass die beiden Zahlen nichts über exotherm oder endotherm aussagen. Dafür müsste man Edukte und Produkte vergleichen.\n\nDiese Aufgabe ist damit gelöst. Für das Lernziel fehlt mir noch ein Baustein: **Wie schafft es der Katalysator, den Anstieg zu verkleinern?** Du schreibst, die Reaktion komme „leichter in Gang“. Das beschreibt die Wirkung, aber noch nicht den Mechanismus.\n\nEine kurze Frage dazu:\n\nEin Streichholz braucht Reibung, damit es zündet. Jemand sagt: „Ein Katalysator liefert der Reaktion die fehlenden 48 kJ, deshalb startet sie leichter.“ Stimmt das? Erkläre in zwei bis drei Sätzen, was der Katalysator stattdessen tut. Wenn du magst, nutze dazu das Bild vom Stein, der über einen Hügel muss."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "945d69d5-92a7-5195-8f78-4e56f8e7b633",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.1,
+    "learner": 6.9
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Nein, das stimmt nicht. Der Katalysator liefert keine Energie, die 48 kJ fehlen also nicht und werden auch nicht von ihm geschenkt. Er öffnet einen anderen Reaktionsweg, auf dem der Anstieg von Anfang an niedriger ist (36 statt 84 kJ). Beim Stein wäre das so, als würde man einen niedrigeren Pass im Hügel finden, statt den Stein höher zu schieben. Der Stein liegt danach am selben Ort wie vorher, nur der Weg dorthin war leichter.",
+   "coach": [
+    "Genau so ist es richtig. Du hast gezeigt:\n\n- Der Katalysator liefert keine Energie. Er öffnet einen anderen Reaktionsweg mit niedrigerem Anstieg (36 statt 84 kJ).\n- Dein Bild vom niedrigeren Pass passt. Der Stein liegt danach am selben Ort, nur der Weg war leichter.\n- Der Katalysator wird nicht verbraucht, deshalb kann er bei der nächsten Portion wieder helfen.\n- Die Angaben zum Start sagen nichts darüber, ob die Reaktion insgesamt Energie aufnimmt oder abgibt.\n\nNach meiner Einschätzung hast du dieses Lernziel gemeistert, und es ist gespeichert. 🎉\n\nAls Nächstes stehen zwei Abschlussaufgaben zur Wahl: „Die fehlende Bahn im Museum“ und „Energieprofile von Katalyse und Erwärmung unterscheiden“. Das sind Prüfungsaufgaben, bei denen du alleine arbeitest und alles auf einmal abgibst.\n\nSollen wir damit weitermachen, oder möchtest du noch bei Aktivierungsenergie und Katalysatoren bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "945d69d5-92a7-5195-8f78-4e56f8e7b633",
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "945d69d5-92a7-5195-8f78-4e56f8e7b633",
+      "savedMastery": 1,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "058e1909-4a16-54a4-b7a2-908e22fa13ab"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.9,
+    "learner": 3
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Gern. Zur Wahl stehen zwei Prüfungsaufgaben:\n\n1. **Die fehlende Bahn im Museum**: Du rekonstruierst zwei Energieprofile, erklärst die Wirkung eines Katalysators und unterscheidet die Energie für den Start von der Energie, die eine Reaktion insgesamt aufnimmt.\n2. **Energieprofile von Katalyse und Erwärmung unterscheiden**: Du bearbeitest eine materialgestützte Abschlussaufgabe zu Aktivierungsenergie und Katalysatorwirkung. Dabei begründest du deine Schlüsse selbstständig und nennst Geltungsgrenzen.\n\nWelche möchtest du angehen? Die erste passt direkt zu dem, was du gerade gezeigt hast."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.6,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich nehme die erste: „Die fehlende Bahn im Museum“.",
+   "coach": [
+    "Dein aktives Lernziel: Die fehlende Bahn im Museum\n\nDas ist eine Prüfungsaufgabe, wie eine Klassenarbeit. Du arbeitest alleine und gibst am Ende alles auf einmal ab. Bis dahin kann ich nichts prüfen und keine Tipps geben. Du kannst höchstens **12 Punkte** erreichen.\n\n**Für ein Museum sollen zwei Kugelbahnen die Energieprofile derselben Reaktion zeigen.** Die Höhe steht für die Energie. Von der alten Bahn ohne Katalysator steht nur noch das Ziel. Die zweite Bahn soll den Weg mit Katalysator zeigen. Die Baukarte enthält erfundene Modellwerte für eine Portion.\n\n| Was ist bekannt? | Energie |\n| --- | --- |\n| Höhe des Ziels | 47 kJ |\n| Abstieg vom alten Gipfel zum Ziel | 45 kJ |\n| Anstieg vom Start zum alten Gipfel | 63 kJ |\n| Anstieg vom Start zum neuen Gipfel | 31 kJ |\n\n**A · Der Bauplan**\n\n1. Rekonstruiere beide Profile in einem Diagramm. Beschrifte die Achsen und die beiden Wege. Gib deinen Rechenweg an. Du kannst die Zeichnung auch so genau in Worten beschreiben, dass jemand danach bauen kann.\n2. Ein Kind fragt, ob der Katalysator die Energie für den Anstieg liefert. Erkläre ihm mit den Bahnen, wie der Katalysator tatsächlich wirkt. Um wie viel ändert sich die Aktivierungsenergie? Was wird aus dem Katalysator?\n3. Am Modell soll ein Schild erklären, ob die Reaktion exotherm oder endotherm ist. Schreibe den Text für beide Wege. Begründe mit den Höhen, wie viel Energie je Portion insgesamt in welche Richtung fließt und warum der Anstieg dafür die falsche Strecke wäre.\n\n**B · Der Behälter im Film**\n\nIn einem erfundenen Lehrfilm läuft eine andere Reaktion in einem beheizten Behälter. Zuerst muss die Heizung die Reaktion in Gang bringen. Danach bleibt die Temperatur gleich. In dieser Zeit gehen durch die Wand 39 kJ verloren. Die Heizung liefert 24 kJ. Nur die Heizung, die Reaktion und der Wärmeverlust durch die Wand spielen hier eine Rolle.\n\n„Die Heizung liefert die Startenergie“, sagt der Sprecher. „Weil sie danach weiterläuft, muss die Reaktion endotherm sein.“\n\n1. Was stimmt? Prüfe den Schluss mit einer Rechnung.\n2. Erkläre, wozu die Energie am Anfang und später dient.\n3. Was müsste die Heizung bei gleichen Verlusten zusätzlich leisten, um die Temperatur auch bei einer endothermen Reaktion zu halten?\n\nZeichnungen kannst du als lesbares Foto im Chat teilen. Alternativ beschreibst du sie in Worten so genau, dass man sie bauen kann. Wenn du fertig bist, gib alles in einer Abgabe ab."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "058e1909-4a16-54a4-b7a2-908e22fa13ab",
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 13
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "058e1909-4a16-54a4-b7a2-908e22fa13ab",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "35709a35-ed66-5b6c-88cd-e01e8e8eed89"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "058e1909-4a16-54a4-b7a2-908e22fa13ab",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.2,
+    "learner": 3.5
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Abgabe: Die fehlende Bahn im Museum**\n\n**A · Der Bauplan**\n\n**1. Rechenweg**\n- Ziel: 47 kJ\n- Alter Gipfel = Ziel + Abstieg = 47 + 45 = 92 kJ\n- Start = alter Gipfel − Anstieg = 92 − 63 = 29 kJ\n- Neuer Gipfel = Start + Anstieg = 29 + 31 = 60 kJ\n- Probe: 29 + 63 = 92, und 92 − 45 = 47. Das passt. Der neue Gipfel (60 kJ) liegt über Start und Ziel, das ist sinnvoll.\n\n**Diagramm in Worten:** Die senkrechte Achse heißt „Energie in kJ\", die waagerechte „Reaktionsverlauf\" (von den Edukten zu den Produkten). Beide Bahnen beginnen bei 29 kJ.\n- Weg ohne Katalysator: Er steigt auf einen hohen Gipfel bei 92 kJ und fällt dann auf das Ziel bei 47 kJ.\n- Weg mit Katalysator: Er beginnt am selben Start (29 kJ), steigt nur bis 60 kJ und fällt dann auf dasselbe Ziel (47 kJ).\n- Start und Ziel liegen bei beiden Wegen gleich hoch. Nur der Gipfel ist unterschiedlich.\n\n**2. Erklärung für das Kind**\nDer Katalysator liefert keine Energie für den Anstieg. Er öffnet einen anderen Weg mit einem niedrigeren Gipfel, wie ein niedrigerer Pass im Hügel. Die Aktivierungsenergie sinkt von 63 kJ auf 31 kJ, also um 63 − 31 = 32 kJ. Der Katalysator wird nicht verbraucht und liegt danach unverändert vor. Er kann deshalb bei der nächsten Portion wieder helfen.\n\n**3. Schildtext**\nEntscheidend sind nur Start und Ziel, nicht der Gipfel. Das Ziel (47 kJ) liegt höher als der Start (29 kJ). Es gilt 47 − 29 = 18 kJ.\n\n- *Weg ohne Katalysator:* Die Reaktion ist **endotherm**. Je Portion werden insgesamt 18 kJ aufgenommen.\n- *Weg mit Katalysator:* Die Reaktion ist ebenfalls **endotherm**, mit denselben 18 kJ je Portion, weil Start und Ziel gleich bleiben.\n\nDer Anstieg (63 kJ oder 31 kJ) wäre die falsche Strecke. Er sagt nur, wie hoch der Gipfel ist, den man am Anfang überwinden muss. Er sagt nichts darüber, ob das Ziel höher oder tiefer liegt als der Start. Beim alten Weg geht es nach dem Gipfel sogar wieder 45 kJ hinunter. Die Energie, die insgesamt aufgenommen wird, ergibt sich nur aus dem Vergleich von Start und Ziel.\n\n**B · Der Behälter im Film**\n\n**1. Prüfung des Schlusses**\nDie Temperatur bleibt gleich, also muss die Bilanz null sein. Die Energie, die hineinkommt, ist gleich der, die hinausgeht:\nHeizung + Reaktion = Verlust\n24 kJ + Reaktion = 39 kJ\nReaktion = 39 − 24 = 15 kJ\n\nDie Reaktion gibt also 15 kJ ab und ist **exotherm**. Probe: 24 + 15 = 39. Der Schluss des Sprechers ist falsch. Dass die Heizung weiterläuft, heißt nicht, dass die Reaktion endotherm ist. Sie gleicht hier nur den Teil des Verlusts aus, den die Reaktion nicht deckt.\n\n**2. Wozu die Energie dient**\nAm Anfang dient die Energie der Heizung dazu, die Aktivierungsenergie aufzubringen und die Reaktion in Gang zu bringen. Später dient sie dazu, den Wärmeverlust durch die Wand (zusammen mit der Reaktionswärme) auszugleichen, damit die Temperatur gleich bleibt. Das sind zwei verschiedene Aufgaben.\n\n**3. Endotherme Reaktion**\nWäre die Reaktion endotherm und nähme E kJ auf, müsste die Heizung die 39 kJ Verlust und zusätzlich diese E kJ liefern:\nHeizung = 39 kJ + E\nSie müsste also zusätzlich zum Verlustausgleich genau die von der Reaktion aufgenommene Energie E leisten, insgesamt mehr als 39 kJ.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast **12 von 12 Punkten** erreicht. Nach meiner Einschätzung hast du „Die fehlende Bahn im Museum“ bestanden, und das Ergebnis ist gespeichert. 🎉\n\n**A1 · Bauplan (3/3):** Du bist rückwärts vom Ziel aus gerechnet: alter Gipfel 47 + 45 = 92 kJ, Start 92 − 63 = 29 kJ, neuer Gipfel 29 + 31 = 60 kJ. Achsen, beide Wege und die Probe waren vollständig. Das stimmt mit der Musterlösung überein.\n\n**A2 · Katalysator (3/3):** Du hast erklärt, dass der Katalysator keine Energie liefert, sondern einen anderen Weg mit niedrigerem Gipfel öffnet. Die Aktivierungsenergie sinkt um 32 kJ, und der Katalysator bleibt erhalten.\n\n**A3 · Schild (3/3):** Du hast beide Wege als endotherm eingeordnet, mit 47 − 29 = 18 kJ je Portion. Du hast auch begründet, warum der Anstieg die falsche Strecke ist, weil danach noch ein Abstieg kommt.\n\n**B · Behälter im Film (3/3):** Deine Bilanz 39 − 24 = 15 kJ zeigt, dass die Reaktion exotherm ist. Der Schluss des Sprechers war also falsch. Du hast die Startenergie klar vom späteren Verlustausgleich getrennt. Bei einer endothermen Reaktion müsste die Heizung 39 kJ plus die aufgenommene Energie E liefern. Das entspricht der Musterlösung.\n\nAls Nächstes steht „Energieprofile von Katalyse und Erwärmung unterscheiden“ an. Das ist eine weitere Prüfungsaufgabe, bei der du alleine arbeitest und alles auf einmal abgibst.\n\nMachen wir damit weiter, oder möchtest du noch Fragen zur Aufgabe oder zur Musterlösung besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "058e1909-4a16-54a4-b7a2-908e22fa13ab",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "058e1909-4a16-54a4-b7a2-908e22fa13ab",
+      "expectedStateVersion": 13,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "058e1909-4a16-54a4-b7a2-908e22fa13ab",
+      "savedMastery": 1,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "35709a35-ed66-5b6c-88cd-e01e8e8eed89"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16,
+    "learner": 16.4
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung, die ist für mich klar. Ich habe heute noch Zeit und möchte gern weiterlernen. Lass uns mit „Energieprofile von Katalyse und Erwärmung unterscheiden“ weitermachen.",
+   "coach": [
+    "Dein aktives Lernziel: Energieprofile von Katalyse und Erwärmung unterscheiden\n\nDas ist wieder eine Prüfungsaufgabe. Du arbeitest alleine und gibst alles auf einmal ab. Bis dahin kann ich nichts prüfen und keine Tipps geben. Du kannst höchstens **12 Punkte** erreichen.\n\nAlle Daten sind Modellannahmen für den Unterricht. Zeichnungen kannst du als lesbares Foto teilen oder in Worten so genau beschreiben, dass man sie nachzeichnen kann.\n\n### Aufgabenmaterial\n\nDie Energien sind frei gewählte relative Modellwerte in kJ pro mol Reaktionsumsatz. Sie sind keine Messwerte.\n\n- **Exotherme Reaktion:** Edukte 0, Produkte −40. Weg A hat den Gipfel bei +70, Weg B bei +35.\n- **Neuer endothermer Modellfall bei 20 °C:** Edukte 0, Produkte +25. Weg A hat den Gipfel bei +80, ein möglicher katalysierter Weg B bei +50.\n\nZeichne beide Energieprofile und kennzeichne Aktivierungsbarriere und Reaktionsenergie. Die äußeren Zustandsbedingungen der Profilvergleiche sind sonst gleich. Vergleiche Katalysieren mit Erwärmen, ohne Temperatur als neue Gipfelhöhe zu zeichnen.\n\n### Aufgabe 1 (6 Punkte)\n\nFür eine neue exotherme Reaktion liegen zwei qualitative Profile mit denselben Edukt- und Produktniveaus, aber verschiedenen Gipfelhöhen vor. Erkläre, welches Profil einen katalysierten Weg darstellen kann und warum beide exotherm bleiben.\n\nBegründe die fachlichen Aussagen und nenne eine konkrete Grenze der Schlussfolgerung.\n\n### Aufgabe 2 (6 Punkte)\n\nEine unabhängig beschriebene endotherme Reaktion startet bei 20 °C langsam. Zwei Vorschläge lauten: erwärmen oder einen passenden Katalysator verwenden. Erkläre mit einem qualitativen Profil, welche Barriereänderung nur der Katalysator bewirkt und warum die Reaktion in beiden Fällen endotherm bleibt.\n\nBegründe die fachlichen Aussagen und nenne eine konkrete Grenze der Schlussfolgerung.\n\n### Bewertung\n\nFür die fachliche Leistung gibt es je Aufgabe 4 Punkte, und zwar nur bei vollständiger, stimmiger Bearbeitung. Bei Lücken gibt es 0 bis 3 Punkte. Für die begründete Geltungsgrenze gibt es 2 Punkte, bei Lücken 0 bis 1 Punkt. Bestanden ist die Prüfung nur mit 12 von 12 Punkten. Dafür müssen alle wesentlichen Aspekte gezeigt werden.\n\nGib deine Lösung in einer Abgabe ab. Viel Erfolg!"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "35709a35-ed66-5b6c-88cd-e01e8e8eed89",
+      "expectedStateVersion": 14,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 15
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "35709a35-ed66-5b6c-88cd-e01e8e8eed89",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "35709a35-ed66-5b6c-88cd-e01e8e8eed89",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13.2,
+    "learner": 2.1
+   }
+  }
+ ]
+}

@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-"""Mathematics and Physics up to M9: where each block stands on main, what is being built and when it may be done."""
+"""The school subjects up to M9: where each block stands on main, what is being built and when it may be done."""
 from datetime import datetime, timedelta
 import json
 
@@ -12,6 +12,12 @@ PACKAGES = "scripts/config/school-m9-packages.json"
 STAGES = (*((term, (term,)) for term in ("E1", "E2", "Q1", "Q2", "Q3")),
           ("Klassen 5 bis 10", tuple("56789") + ("10",)), ("Erweiterungen", ("frei",)))
 SUBJECTS = {"M": "Mathematik", "P": "Physik"}
+# Chemistry has a page and a pace of its own, so that neither forecast rests on the work of the other. All its blocks
+# are read (24 December 2026). What is left is the walk in the chat, so its pace counts the blocks on M9.
+CHEMISTRY = {"C": "scripts/config/canonical-course-chemie.json"}
+CHEMISTRY_START = "2026-12-23"
+CHEMISTRY_PARTS = {"I": "Klassen 8 bis 10", "E": "Einführungsphase", "G": "Grundkurs, Q1 bis Q3",
+                   "L": "Leistungskurs-Kern, Q1 bis Q3", "X": "Erweiterungen"}
 # A pace is worth a date from this many finished blocks on, measured over this many days, and only for ten times as much.
 SAMPLE, DAYS, REACH = 5, 3, 10
 EMPTY, STARTED, COMPLETE, READ, M9 = range(5)
@@ -28,14 +34,14 @@ def state(met, missing):
     return STARTED if met or not {"closingTask", "lesson", "exercise"} <= missing else EMPTY
 
 
-def blocks(sha, objects):
-    """The blocks of both courses at a commit in course order; None before the report existed."""
+def blocks(sha, objects, courses=COURSES):
+    """The blocks of the courses at a commit in course order; None before the report existed."""
     raw = objects.read(f"{sha}:{STATUS}")
     if not raw:
         return None
     reports = {row["subject"]: {b["unitId"]: b for b in row["buildingBlocks"]} for row in json.loads(raw)["courses"]}
     rows = []
-    for subject, path in COURSES.items():
+    for subject, path in courses.items():
         course = json.loads(objects.read(f"{sha}:{path}"))
         report = reports.get(course["subject"], {})
         if set(report) != {b["id"] for b in course["blocks"]}:
@@ -49,13 +55,13 @@ def blocks(sha, objects):
     return rows
 
 
-def finished(rows):
-    return sum(b["state"] >= READ for b in rows or [])
+def finished(rows, goal=READ):
+    return sum(b["state"] >= goal for b in rows or [])
 
 
 def milestone(name, note, rows, before, pace, today):
     """`before` blocks have to be finished first. The date is that of the last block of this milestone."""
-    left = sum(b["state"] < READ for b in rows)
+    left = len(rows) - finished(rows, pace["goal"])
     ahead = before + left
     result = dict(name=name, note=note, total=len(rows), m9=sum(b["state"] == M9 for b in rows),
                   read=finished(rows), complete=sum(b["state"] >= COMPLETE for b in rows),
@@ -80,34 +86,59 @@ def work_note(path, now):
     return None
 
 
+def page(name, subjects, rows, packages, stages, started, goal, now, note):
+    """`packages` and `stages` name parts of the course in the order in which they are finished: title, note, blocks."""
+    today = now.astimezone(BERLIN).date()
+    pace = dict(done=finished(rows, goal), days=max(1, (today - datetime.fromisoformat(started).date()).days + 1),
+                since=started, goal=goal)
+    pace["known"] = pace["done"] >= SAMPLE and pace["days"] >= DAYS
+
+    def in_order(parts):
+        before = 0
+        for title, text, part in parts:
+            item = milestone(title, text, part, before, pace, today)
+            before += item["left"]
+            yield {**item, "blocks": [b["id"] for b in part]}
+
+    return dict(subjects=subjects, blocks=rows, day=today.isoformat(), pace=pace, packages=list(in_order(packages)),
+                stages=list(in_order(stages)), total=milestone(name, "alle Bausteine", rows, 0, pace, today),
+                rule=dict(sample=SAMPLE, days=DAYS, reach=REACH), work=note)
+
+
 def school(head, now, objects, note=None):
+    """Mathematics and Physics side by side. A block is finished when everything but the chat is confirmed."""
     rows, raw = blocks(head, objects), objects.read(f"{head}:{PACKAGES}")
     if rows is None or not raw:
         return None
-    plan = json.loads(raw)
-    today = now.astimezone(BERLIN).date()
-    started = datetime.fromisoformat(plan["started"]).date()
-    pace = dict(done=finished(rows), days=max(1, (today - started).days + 1), since=plan["started"])
-    pace["known"] = pace["done"] >= SAMPLE and pace["days"] >= DAYS
-    by_id = {b["id"]: b for b in rows}
-    packages, before, planned = [], 0, set()
+    plan, by_id = json.loads(raw), {b["id"]: b for b in rows}
+    packages, planned = [], set()
     for entry in plan["packages"]:
         if planned.intersection(entry["blocks"]) or not set(entry["blocks"]) <= set(by_id):
             raise ValueError(f"Paket „{entry['title']}“ nennt einen unbekannten oder doppelten Baustein.")
         planned.update(entry["blocks"])
-        part = [by_id[key] for key in entry["blocks"]]
-        item = milestone(entry["title"], {"mathematik": "Mathematik", "physik": "Physik"}[entry["subject"]],
-                         part, before, pace, today)
-        before += item["left"]
-        packages.append({**item, "blocks": entry["blocks"]})
-    stages, before = [], 0
+        packages.append((entry["title"], {"mathematik": "Mathematik", "physik": "Physik"}[entry["subject"]],
+                         [by_id[key] for key in entry["blocks"]]))
+    stages = []
     for name, terms in STAGES:
         part = [b for b in rows if b["term"] in terms]
         text = ", ".join(f"{label} {sum(b['subject'] == key for b in part)}" for key, label in SUBJECTS.items())
-        item = milestone(name, text, part, before, pace, today)
-        before += item["left"]
-        stages.append(item)
-    total = milestone("Beide Fächer auf M9", "alle Bausteine", rows, 0, pace, today)
-    rule = dict(sample=SAMPLE, days=DAYS, reach=REACH)
-    return dict(blocks=rows, day=today.isoformat(), pace=pace, packages=packages, stages=stages, total=total,
-                rule=rule, work=note)
+        stages.append((name, text, part))
+    return page("Beide Fächer auf M9", SUBJECTS, rows, packages, stages, plan["started"], READ, now, note)
+
+
+def chemistry(head, now, objects, note=None):
+    """Chemistry by parts of the course and by term. A block is finished when it has M9."""
+    if not objects.read(f"{head}:{CHEMISTRY['C']}"):
+        return None
+    rows = blocks(head, objects, CHEMISTRY)
+    if rows is None:
+        return None
+    packages = [(name, "", [b for b in rows if b["level"] == level]) for level, name in CHEMISTRY_PARTS.items()]
+    stages = []
+    for term in dict.fromkeys(b["term"] for b in rows):
+        part = [b for b in rows if b["term"] == term]
+        counts = [(label, sum(b["level"] == level for b in part))
+                  for level, label in (("G", "Grundkurs"), ("L", "Leistungskurs"))]
+        stages.append((f"Klasse {term}" if term.isdigit() else "Erweiterungen" if term == "frei" else term,
+                       ", ".join(f"{label} {count}" for label, count in counts if count), part))
+    return page("Chemie auf M9", {"C": "Chemie"}, rows, packages, stages, CHEMISTRY_START, M9, now, note)

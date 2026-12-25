@@ -1,0 +1,1076 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "856878e6-6873-51a1-8683-936560eab4d5",
+ "label": "protons-change-partners",
+ "title": "Protonen wechseln den Partner",
+ "taskId": "f1e6477a-093d-56fe-90f3-dafde9599760",
+ "contentSha256": "sha256:5eb1a24fe7480596eb1eb0e9e0df2bbf274c24713babafe1df5f60348f78c3a6",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "48e2259ec6e8a48a2e8cc14bf20b965030582f73",
+  "backendBuild": "48e2259ec6e8a48a2e8cc14bf20b965030582f73",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:0c8d2ed329b45a25b3e38c61915e0760a9e2810d89a5427ee86f314105a2dd40"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:5f6a1fb31dfe3372380c89e36b5c4d2cb9db9866ed578841832bd2edb47f8bbb",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:3a0c1b8482aa64735efb06b63b6bea4d6d251d080cf8536dc69aabd0636e8257",
+    "scripts/config/claude-plugin-e2e.json": "sha256:b35c2bc41c76ef8b8c8cf26c8c97e66fea5d03286e0a82a679e49019e2e06284",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:4f7f19c4e20176a56366e79106499d554bf78100d8d3a42be67dcbe12a0a48ca"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-e8468ccd",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "protons-change-partners"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 12,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-e8468ccd/manual/walk-manual-transcript-12.json",
+   "finalSha256": "sha256:b1b786bf1fe2ce010ca2312adc06bc0b685b9d2c0df4e3eff7c2daf9f713c409",
+   "sha256": "sha256:aa70799114588240d942941f958c5d9bd0f0a75d90d7ee9071c08b568505f38e",
+   "bytes": 43004,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 25,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "1c1420c2-a8e2-520f-8015-6df637a973bd",
+   "chosenBy": "learner by a plain request to continue",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "1c1420c2-a8e2-520f-8015-6df637a973bd",
+     "completed": true,
+     "turn": 1,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "597ac03c-d25f-5c34-a87c-52c059c87295",
+     "completed": true,
+     "turn": 5,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 3,
+   "conversation": 1,
+   "stoppedAtGoalId": "597ac03c-d25f-5c34-a87c-52c059c87295",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 4,
+   "newLearningSession": true,
+   "resumedAtGoalId": "597ac03c-d25f-5c34-a87c-52c059c87295",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "f1e6477a-093d-56fe-90f3-dafde9599760",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:a83a78e44d1e01939e1361a440e1160bfdfad1c845813d784a3a36c2f13f733b",
+    "rubricRevision": "sha256:ab53b1582bfe39960862aa6ababf72f048a527635e15f6df51bcbf4926657bd1",
+    "fingerprint": "sha256:c4ac9ca70294c39521a1c40339c9b518269327aa496ef97082b4e1edd31b5bd8",
+    "passedAt": "2026-12-24T19:30:01.708677Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 6,
+   "taskCoverage": 1,
+   "handedInTurn": 7,
+   "evaluatedInTurn": 7,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 7,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 7,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:a83a78e44d1e01939e1361a440e1160bfdfad1c845813d784a3a36c2f13f733b",
+    "rubricRevision": "sha256:ab53b1582bfe39960862aa6ababf72f048a527635e15f6df51bcbf4926657bd1",
+    "fingerprint": "sha256:c4ac9ca70294c39521a1c40339c9b518269327aa496ef97082b4e1edd31b5bd8",
+    "passedAt": "2026-12-24T19:30:01.708677Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "28bb9d15-f865-5843-a035-6066580fea64",
+   "toTitle": "Säuren und Basen nach Arrhenius erklären",
+   "to": {
+    "outside": true
+   },
+   "turn": 11,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "1c1420c2-a8e2-520f-8015-6df637a973bd",
+   "preparedStart": true,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 2,
+   "goalId": "597ac03c-d25f-5c34-a87c-52c059c87295",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 6,
+   "goalId": "f1e6477a-093d-56fe-90f3-dafde9599760",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 11,
+   "goalId": "28bb9d15-f865-5843-a035-6066580fea64",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T19:28:05.006Z",
+   "endedAt": "2026-12-24T19:28:57.232Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-24T19:28:57.994Z",
+   "endedAt": "2026-12-24T19:31:02.040Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "1c1420c2-a8e2-520f-8015-6df637a973bd": "Brønsted-Konzept anwenden",
+  "597ac03c-d25f-5c34-a87c-52c059c87295": "Säure-Base-Eignung von Teilchenstrukturen erkennen",
+  "f1e6477a-093d-56fe-90f3-dafde9599760": "Das letzte Bild im Trickfilm",
+  "28bb9d15-f865-5843-a035-6066580fea64": "Säuren und Basen nach Arrhenius erklären",
+  "1e372b97-6f1c-596c-8a8b-fc03193d784a": "Lernkarten - Chemische Grundlagen",
+  "d8bdf486-7295-5393-b6f7-54f6e485c848": "Reversibilität von Protonenübergängen ableiten"
+ },
+ "cost": {
+  "coachUsd": 0.8646,
+  "learnerUsd": 0.2245,
+  "totalUsd": 1.0891
+ },
+ "startedAt": "2026-12-24T19:28:05.006Z",
+ "finishedAt": "2026-12-24T19:31:02.040Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Brønsted-Konzept anwenden\n\nRauch ohne Feuer: Wenn Chlorwasserstoff (HCl) und Ammoniak (NH₃) aufeinandertreffen, entsteht eine weiße Wolke. Dabei wechselt nur ein Proton, H⁺, den Partner:\n\nHCl + NH₃ → NH₄⁺ + Cl⁻\n\n- **Säure** ist das Teilchen, das ein Proton abgibt (Donator). Hier ist das HCl.\n- **Base** ist das Teilchen, das ein Proton aufnimmt (Akzeptor). Hier ist das NH₃.\n- **Korrespondierende Paare** unterscheiden sich um genau ein Proton. Die protonenreichere Form steht vorn: HCl/Cl⁻ und NH₄⁺/NH₃.\n- **Wasser** kann beides. Bei HCl + H₂O → H₃O⁺ + Cl⁻ ist es die Base. Bei NH₃ + H₂O → NH₄⁺ + OH⁻ ist es die Säure. Ein solches Teilchen heißt Ampholyt.\n- „Sauer“ oder „alkalisch“ beschreibt ein Gemisch (Lösung). „Säure“ und „Base“ beschreiben einzelne Teilchen.\n\n**Deine Aufgabe:** Natriumfluorid (NaF) ist in Wasser gelöst. Ein Fluorid-Ion F⁻ nimmt von Wasser ein Proton auf. Das entstehende Molekül gibt in einem anderen Schritt ein Proton an ein Wassermolekül ab.\n\n1. Schreibe für jeden der beiden Schritte die Protolysegleichung. Wer ist jeweils Donator und wer Akzeptor?\n2. Ordne die korrespondierenden Paare zu. Welches Paar kommt zweimal vor? Erkläre an den übrigen Paaren, warum Wasser ein Ampholyt ist.\n3. Eine NaF-Lösung ist leicht alkalisch, obwohl die Formel NaF keinen Sauerstoff enthält. Wie kann das sein? Welches Teilchen ist im ersten Schritt die Base? Was ist das alkalische Gemisch?\n\nProbier es gern zuerst allein. Wenn du irgendwo unsicher bist, erkläre ich dir den Schritt noch einmal."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "1c1420c2-a8e2-520f-8015-6df637a973bd"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "1c1420c2-a8e2-520f-8015-6df637a973bd",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 9
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1c1420c2-a8e2-520f-8015-6df637a973bd",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "1c1420c2-a8e2-520f-8015-6df637a973bd",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1c1420c2-a8e2-520f-8015-6df637a973bd",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.4
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Aufgabe 1**\n\nSchritt 1: F⁻ + H₂O → HF + OH⁻\n- Donator (Säure): H₂O\n- Akzeptor (Base): F⁻\n\nSchritt 2: HF + H₂O → F⁻ + H₃O⁺\n- Donator (Säure): HF\n- Akzeptor (Base): H₂O\n\n**Aufgabe 2**\n\nDie korrespondierenden Paare (protonenreichere Form vorn):\n- HF/F⁻ (Schritt 1 und Schritt 2)\n- H₂O/OH⁻ (Schritt 1)\n- H₃O⁺/H₂O (Schritt 2)\n\nZweimal kommt HF/F⁻ vor. Das ist logisch, weil Schritt 2 praktisch die Rückreaktion von Schritt 1 ist.\n\nWasser ist ein Ampholyt, weil es in den übrigen Paaren beide Rollen hat:\n- Im Paar H₂O/OH⁻ gibt H₂O ein Proton ab, es ist also die Säure.\n- Im Paar H₃O⁺/H₂O nimmt H₂O ein Proton auf, es ist also die Base.\n\n**Aufgabe 3**\n\nDas Sauerstoffatom im OH⁻ stammt nicht aus dem NaF, sondern aus dem Wasser. F⁻ entreißt einem Wassermolekül ein Proton, und dabei entsteht OH⁻. Na⁺ macht nichts, es bleibt Zuschauer-Ion.\n\nDie Base im ersten Schritt ist F⁻. Das alkalische Gemisch ist die ganze Lösung, weil darin mehr OH⁻ als H₃O⁺ vorkommt. Das OH⁻ allein ist nur ein Teilchen. Die Lösung ist nur leicht alkalisch, weil F⁻ eine schwache Base ist und das Gleichgewicht überwiegend auf der Seite von F⁻ und H₂O liegt.\n\nKurze Kontrolle: In beiden Gleichungen stimmen Atome und Ladungen. In Schritt 1 sind links und rechts je eine negative Ladung, in Schritt 2 ebenfalls.",
+   "coach": [
+    "Das war sauber gelöst. Das Lernziel „Brønsted-Konzept anwenden“ ist nach meiner Einschätzung gemeistert und gespeichert.\n\n- **Gleichungen und Rollen:** Beide Protolyse-Schritte stimmen, auch Ladungen und Atome. Donator und Akzeptor hast du jeweils richtig zugeordnet.\n- **Paare und Ampholyt:** HF/F⁻ kommt zweimal vor. Mit H₂O/OH⁻ und H₃O⁺/H₂O zeigst du, dass Wasser einmal Säure und einmal Base ist.\n- **Alkalische Lösung:** Der Sauerstoff im OH⁻ stammt aus dem Wasser. F⁻ ist die Base, Na⁺ bleibt unbeteiligt. Alkalisch ist das Gemisch, nicht das einzelne Teilchen.\n\nAls Nächstes steht „Säure-Base-Eignung von Teilchenstrukturen erkennen“ an. Dabei begründest du an der Valenzstrichformel, wo ein Teilchen ein Proton abgeben oder aufnehmen kann. Passt das für dich, oder möchtest du vorher noch etwas zum Brønsted-Konzept fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "1c1420c2-a8e2-520f-8015-6df637a973bd",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "1c1420c2-a8e2-520f-8015-6df637a973bd",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "597ac03c-d25f-5c34-a87c-52c059c87295"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.9,
+    "learner": 9.3
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Säure-Base-Eignung von Teilchenstrukturen erkennen\n\nMethan (CH₄) und das Ammonium-Ion (NH₄⁺) haben gleich viele H-Atome. Trotzdem gibt nur das Ion in Wasser ein Proton ab. Das siehst du an der Valenzstrichformel.\n\n**Säure: Wo kann ein Proton abgehen?**\n- Der Wasserstoff muss polar gebunden sein, zum Beispiel H–Cl, H–O oder H–N⁺.\n- Der Bindungspartner zieht das Elektronenpaar stärker an. H trägt dann eine positive Teilladung (δ⁺).\n- Beim Abgeben des Protons bleibt das Bindungspaar beim Partner. Aus NH₄⁺ wird so NH₃.\n- Bei CH₄ ist die C–H-Bindung fast unpolar. Deshalb gibt Methan in Wasser praktisch kein Proton ab.\n\n**Base: Wo kann ein Proton andocken?**\n- Dafür braucht das Teilchen ein freies Elektronenpaar. NH₃ hat eines am Stickstoff.\n- Im NH₄⁺ steckt dieses Paar schon in der vierten Bindung. Es ist keines mehr frei.\n- CH₄ hat kein freies Elektronenpaar.\n- Wasser (H–O–H) hat beides: polare O–H-Bindungen und zwei freie Paare am Sauerstoff.\n\n**Achtung:** Eine polare Bindung allein genügt nicht als Vorhersage. Ethanol hat eine polare O–H-Bindung, gibt an Wasser aber kaum Protonen ab.\n\n**Deine Aufgabe: Gleiche Formel auf zwei Karten**\n\nAuf zwei Karten steht vorne C₃H₈O. Die Rückseiten zeigen verschiedene Moleküle:\n- **Karte P:** CH₃–CH₂–CH₂–OH\n- **Karte Q:** CH₃–O–CH₂–CH₃\n\n1. Welche Karte zeigt eine deutlich polare Bindung zu Wasserstoff? Erkläre, wo dort ein Proton abgegeben werden könnte und was dabei mit dem Bindungspaar geschieht.\n2. Wie viele freie Elektronenpaare hat jedes Sauerstoffatom? Welche Moleküle kommen als Base infrage? Beschreibe jeweils das Teilchen nach der Aufnahme eines Protons, auch seine Ladung.\n3. Verrät dir die Vorderseite (C₃H₈O), ob eines der Moleküle Wasser merklich sauer macht? Begründe.\n\nProbier es gern zuerst allein. Sag Bescheid, wenn ich einen Schritt nochmal erklären soll."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "597ac03c-d25f-5c34-a87c-52c059c87295",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 11
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "597ac03c-d25f-5c34-a87c-52c059c87295",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "597ac03c-d25f-5c34-a87c-52c059c87295",
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "597ac03c-d25f-5c34-a87c-52c059c87295",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.2,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, danke fürs Lernen heute. Das Ziel „Brønsted-Konzept anwenden“ ist gespeichert. Bei „Säure-Base-Eignung von Teilchenstrukturen erkennen“ hast du die Aufgabe noch offen. Wenn du weitermachst, steigst du dort wieder ein. Bis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "597ac03c-d25f-5c34-a87c-52c059c87295",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.6
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Säure-Base-Eignung von Teilchenstrukturen erkennen\n\nDu kennst schon das Brønsted-Konzept und die Bindungspolarität. Jetzt nutzt du beides an der Valenzstrichformel.\n\n**Die Leitfrage:** Erdgas enthält viel Methan, CH₄. Ein Ammonium-Ion, NH₄⁺, hat genauso viele Wasserstoffatome. Trotzdem gibt NH₄⁺ in Wasser ein Proton ab und CH₄ praktisch nicht. Warum?\n\n**Zwei Fragen für die Formel:**\n- **Säure (Protonenabgabe):** Woran hängt das H-Atom? Bei H–Cl zieht Cl das Bindungspaar zu sich. Die Bindung ist polar, und H trägt δ⁺. Gibt das Teilchen H⁺ ab, bleibt das Elektronenpaar beim Cl.\n- **Base (Protonenaufnahme):** Gibt es ein freies Elektronenpaar? In NH₃ hat N neben den drei Bindungen ein freies Paar. In NH₄⁺ steckt dieses Paar schon in der vierten Bindung. CH₄ hat gar keins.\n\nWasser, H–O–H, hat beides: polare O–H-Bindungen und freie Elektronenpaare am Sauerstoff. Eine polare Bindung allein reicht aber nicht, um die Wirkung auf einen bestimmten Partner vorherzusagen. Ethanol hat auch eine polare O–H-Bindung und gibt an Wasser trotzdem kaum Protonen ab.\n\n**Deine Aufgabe: „Gleiche Formel auf zwei Karten“**\n\nAuf zwei Karten steht vorne C₃H₈O. Die Rückseiten zeigen verschiedene Moleküle:\n- Karte P: CH₃–CH₂–CH₂–OH\n- Karte Q: CH₃–O–CH₂–CH₃\n\n1. Welche Karte zeigt eine deutlich polare Bindung zu Wasserstoff? Erkläre, wo dort ein Proton abgegeben werden könnte und was mit dem Bindungspaar geschieht.\n2. Wie viele freie Elektronenpaare hat jedes Sauerstoffatom? Welche Moleküle kommen als Base infrage? Beschreibe jeweils das Teilchen nach der Aufnahme eines Protons, auch seine Ladung.\n3. Verrät dir die Vorderseite, ob eines der Moleküle Wasser merklich sauer macht? Begründe.\n\nSchreib einfach deine Gedanken auf. Wenn du irgendwo unsicher bist, sag es mir, dann erkläre ich es dir an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "597ac03c-d25f-5c34-a87c-52c059c87295",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "597ac03c-d25f-5c34-a87c-52c059c87295",
+      "expectedStateVersion": 11
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "597ac03c-d25f-5c34-a87c-52c059c87295",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.3
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Polare Bindung zu H:**\nKarte P (Propanol) hat eine O–H-Bindung. O ist viel elektronegativer als H, also zieht O das Bindungspaar zu sich, und H trägt δ⁺. Dort könnte H⁺ abgegeben werden. Das Bindungspaar bleibt dann beim Sauerstoff, und es entsteht CH₃–CH₂–CH₂–O⁻. Die C–H-Bindungen sind kaum polar. Bei Karte Q gibt es keine O–H-Bindung, nur C–H und C–O.\n\n**2. Freie Elektronenpaare und Base:**\nSauerstoff hat 6 Valenzelektronen. Er bildet zwei Bindungen (2 Elektronen), die übrigen 4 Elektronen sind zwei freie Paare. Das gilt bei P (R–O–H) und bei Q (R–O–R) gleichermaßen: je 2 freie Paare.\nBeide Moleküle kommen als Base infrage. Nimmt ein Molekül ein Proton auf, bindet H⁺ an eines der freien Paare:\n- P: CH₃–CH₂–CH₂–OH₂⁺. O hat dann drei Bindungen und noch ein freies Paar, die Ladung ist 1+.\n- Q: CH₃–O⁺(H)–CH₂–CH₃. Auch hier hat O drei Bindungen, ein freies Paar und die Ladung 1+.\n\n**3. Verrät die Vorderseite etwas?**\nNein. C₃H₈O sagt nur, wie viele Atome es gibt, nicht, wie sie verbunden sind. Beide Karten haben dieselbe Formel, aber nur P hat eine polare O–H-Bindung. Also könnte nur P überhaupt als Säure wirken, Q nicht. Ob Wasser merklich sauer wird, kann ich aber auch bei P nicht allein aus der Polarität sagen. Ethanol hat ja auch O–H und macht Wasser kaum sauer. P ist ein ähnlicher Alkohol, deshalb vermute ich, dass Wasser durch P ebenfalls kaum sauer wird. Die Strukturformel auf der Rückseite brauche ich also, die Summenformel reicht nicht.",
+   "coach": [
+    "Das Lernziel „Säure-Base-Eignung von Teilchenstrukturen erkennen“ ist gemeistert und gespeichert.\n\n**Was bei dir gestimmt hat:**\n- **Säure:** Du hast die polare O–H-Bindung in Karte P gefunden. Das Bindungspaar bleibt beim Sauerstoff, es entsteht CH₃–CH₂–CH₂–O⁻. Dass die C–H-Bindungen kaum polar sind und Karte Q keine O–H-Bindung hat, hast du auch erkannt.\n- **Base:** Du hast richtig hergeleitet, dass Sauerstoff in beiden Molekülen zwei freie Elektronenpaare hat. Nach der Protonenaufnahme hat O drei Bindungen und ein freies Paar, die Ladung ist 1+.\n- **Grenze der Vorhersage:** Du hast erkannt, dass C₃H₈O nichts über die Verknüpfung der Atome verrät. Mit dem Ethanol-Beispiel hast du außerdem begründet, dass eine polare Bindung allein noch nicht heißt, dass Wasser merklich sauer wird.\n\nAls Nächstes steht im Curriculum der Baustein **„Das letzte Bild im Trickfilm“** bereit. Es ist eine Prüfung: Du erschließt dabei eine Protolyse aus ihren Produkten und unterscheidest eine Säure von einer sauren Lösung.\n\nMöchtest du direkt dorthin weitergehen, oder hast du vorher noch Fragen zu diesem Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "597ac03c-d25f-5c34-a87c-52c059c87295",
+      "expectedStateVersion": 11
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "597ac03c-d25f-5c34-a87c-52c059c87295",
+      "savedMastery": 1,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "f1e6477a-093d-56fe-90f3-dafde9599760"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.2,
+    "learner": 6.8
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Das letzte Bild im Trickfilm\n\nDas ist eine Prüfung wie eine Klassenarbeit. Du bearbeitest alles allein und gibst am Ende einmal alles ab. Bis dahin kann ich nichts prüfen oder kommentieren und keine Hinweise geben. Du kannst maximal **12 Punkte** erreichen. Die Antworten kannst du schreiben oder sprechen.\n\n---\n\n**A · Die fehlenden Bilder.**\nEin Trickfilm zeigt, wie zwischen zwei neutralen Molekülen ein Proton wechselt. Nur das letzte Bild ist noch da. Es zeigt diese Ionen:\n\n| Ion | Was du zum Bau wissen musst |\n| --- | --- |\n| HCOO⁻ | Das Wasserstoffatom sitzt am Kohlenstoff. Beide Sauerstoffatome hängen am Kohlenstoff. |\n| (CH₃)₃NH⁺ | Am Stickstoff sitzen drei CH₃-Gruppen und ein Wasserstoffatom. |\n\nAlle Wasserstoffatome am Kohlenstoff bleiben an ihrem Platz.\n\n- Rekonstruiere den Film als Protolysegleichung. Erkläre an den Ladungen, welches Molekül als Säure und welches als Base reagiert.\n- Beschreibe für das mittlere Bild, wo die Bindung zum wechselnden Proton bricht und wo eine neue entsteht. Begründe beides mit dem Bau der Ausgangsmoleküle. Wo bleibt das Elektronenpaar der alten Bindung?\n- Nenne die beiden korrespondierenden Paare des Films.\n- Nun soll in zwei neuen Fassungen jeweils ein anderes Ausgangsmolekül durch Wasser ersetzt werden. Das übrige Molekül bildet jeweils dasselbe Ion wie im Film. Welche Rolle spielt Wasser in jeder Fassung? Gib dazu die beiden Paare mit Wasser an und nenne den Fachbegriff für seine Doppelrolle.\n\n**B · Der Untertitel.**\nStell dir einen zweiten Film vor. Ein Molekül in klarem Apfelsaft gibt ein Proton ab. Im Saft gibt es mehr Oxonium-Ionen als Hydroxid-Ionen. Ein Vorschlag für den Untertitel lautet:\n\n> „Der Saft ist sauer. Also ist der ganze Saft der Protonendonator. Ein einzelnes Molekül kann keine Säure sein, denn es ist keine Flüssigkeit.“\n\n- Begründe mit dem Ionenbefund, ob der erste Satz stimmt.\n- Verbessere den Untertitel so, dass klar wird, was hier die Säure und was das Gemisch ist.\n\n---\n\nSchick mir deine Antworten, sobald du fertig bist. Wenn du sie in mehreren Nachrichten schickst, sag mir bitte, wann alles komplett ist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "f1e6477a-093d-56fe-90f3-dafde9599760",
+      "expectedStateVersion": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 13
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f1e6477a-093d-56fe-90f3-dafde9599760",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f1e6477a-093d-56fe-90f3-dafde9599760",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.4,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Antworten zur Prüfung „Das letzte Bild im Trickfilm“**\n\n**A · Die fehlenden Bilder**\n\n*Protolysegleichung:*\nHCOO⁻ entsteht, wenn HCOOH (Ameisensäure) ein H⁺ vom O abgibt. (CH₃)₃NH⁺ entsteht, wenn (CH₃)₃N (Trimethylamin) ein H⁺ aufnimmt.\n\nHCOOH + (CH₃)₃N → HCOO⁻ + (CH₃)₃NH⁺\n\n*Säure und Base an den Ladungen:*\n- HCOOH ist neutral und wird zu HCOO⁻. Die Ladung sinkt um eine Einheit, weil H⁺ weggeht. Das Molekül ist also die Säure (Protonendonator).\n- (CH₃)₃N ist neutral und wird zu (CH₃)₃NH⁺. Die Ladung steigt um eine Einheit, weil H⁺ dazukommt. Das Molekül ist also die Base (Protonenakzeptor).\n- Kontrolle: Links 0, rechts (−1) + (+1) = 0. Die Gesamtladung stimmt.\n\n*Mittleres Bild:*\n- Gebrochen wird die O–H-Bindung der Carboxylgruppe. Das H am Kohlenstoff bleibt, wie in der Aufgabe verlangt. O ist viel elektronegativer als H, die Bindung ist stark polar, und H trägt δ⁺. Das Proton kann sich daher ablösen.\n- Das Bindungspaar der alten O–H-Bindung bleibt beim Sauerstoff. Es entsteht HCOO⁻, und die negative Ladung verteilt sich über beide O-Atome.\n- Die neue Bindung entsteht am Stickstoff. N hat drei Bindungen und ein freies Elektronenpaar. Dieses Paar bildet die neue N–H-Bindung zum H⁺. Danach hat N vier Bindungen und die Ladung 1+.\n\n*Korrespondierende Paare:*\n- HCOOH / HCOO⁻ (Säure / korrespondierende Base)\n- (CH₃)₃NH⁺ / (CH₃)₃N (Säure / korrespondierende Base)\n\n*Zwei Fassungen mit Wasser:*\n1. Wasser ersetzt die Ameisensäure:\n H₂O + (CH₃)₃N → OH⁻ + (CH₃)₃NH⁺\n Wasser gibt hier ein Proton ab und ist die **Säure**. Die Paare sind H₂O / OH⁻ und (CH₃)₃NH⁺ / (CH₃)₃N.\n2. Wasser ersetzt das Trimethylamin:\n HCOOH + H₂O → HCOO⁻ + H₃O⁺\n Wasser nimmt hier ein Proton auf und ist die **Base**. Die Paare sind HCOOH / HCOO⁻ und H₃O⁺ / H₂O.\n\nWasser kann also je nach Partner Säure oder Base sein. Der Fachbegriff für diese Doppelrolle ist **Ampholyt** (Wasser ist amphoter).\n\n**B · Der Untertitel**\n\n*Stimmt der erste Satz?*\nMehr H₃O⁺ als OH⁻ heißt: Der Saft ist eine **saure Lösung**. Das stimmt. Der Folgesatz „also ist der ganze Saft der Protonendonator“ stimmt aber nicht. Die H₃O⁺-Ionen entstehen, weil einzelne Moleküle (z. B. Säuremoleküle im Saft) ein Proton an Wasser abgeben. Der Donator ist also das einzelne Teilchen. Der Saft ist ein Gemisch aus Wasser, Ionen und vielen anderen Stoffen. Auch der Satz „ein einzelnes Molekül kann keine Säure sein“ ist falsch. Säure ist ein Teilchen mit seiner Rolle (Protonendonator), keine Flüssigkeit.\n\n*Verbesserter Untertitel:*\n„Ein Molekül im Apfelsaft gibt ein Proton an Wasser ab. Dieses Molekül ist die Säure. Dabei entstehen H₃O⁺-Ionen, und es gibt mehr H₃O⁺ als OH⁻. Deshalb ist der Saft, also das Gemisch, eine saure Lösung.“\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast **12 von 12 Punkten** erreicht und die Prüfung bestanden. In meiner Bewertung ist „Das letzte Bild im Trickfilm“ damit gemeistert und gespeichert.\n\n**Bewertung nach Kriterien**\n- **A1 (3/3):** Du hast die Protolysegleichung HCOOH + (CH₃)₃N → HCOO⁻ + (CH₃)₃NH⁺ aus den Ionen rekonstruiert. Dass ein H⁺ übertragen wird und kein ganzes H-Atom, hast du richtig beachtet. Die Rollen hast du über die Ladungsänderungen begründet und die Gesamtladung kontrolliert.\n- **A2 (3/3):** Du hast die polare O–H-Bindung als Abgabestelle begründet und das H am Kohlenstoff ausgeschlossen. Das Bindungspaar bleibt beim Sauerstoff. Am Stickstoff entsteht die neue Bindung aus dem freien Elektronenpaar, und dort steigt die Bindungszahl auf vier mit der Ladung 1+.\n- **A3 (3/3):** Die Paare HCOOH/HCOO⁻ und (CH₃)₃NH⁺/(CH₃)₃N hast du richtig zugeordnet. Mit Wasser hast du H₂O/OH⁻ (Wasser als Säure) und H₃O⁺/H₂O (Wasser als Base) angegeben und den Begriff **Ampholyt** genannt.\n- **B (3/3):** Du hast die Aussage „Der Saft ist sauer“ mit dem Überschuss an H₃O⁺ gegenüber OH⁻ begründet. Außerdem hast du den Fehler im Untertitel erkannt: Der Donator ist das einzelne Molekül, der Saft ist das Gemisch und eine saure Lösung. Dein verbesserter Untertitel trennt beides sauber.\n\nDas passt zur Musterlösung. Der Unterschied zwischen einer Säure (Teilchen mit Rolle) und einer sauren Lösung (Gemisch) sitzt bei dir.\n\nFür den Moment steht im Curriculum kein direkter Nachfolger bereit. Wenn du weitermachen möchtest, schau ich gern mit dir nach, welche Lernziele oder Prüfungen als Nächstes erreichbar sind. Oder du machst hier eine Pause. Was passt dir besser?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "f1e6477a-093d-56fe-90f3-dafde9599760"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "f1e6477a-093d-56fe-90f3-dafde9599760",
+      "expectedStateVersion": 13,
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "f1e6477a-093d-56fe-90f3-dafde9599760",
+      "savedMastery": 1,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.3,
+    "learner": 15.8
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung! Ich habe heute noch Zeit und möchte gern weiterlernen. Schau bitte nach, welche Lernziele oder Prüfungen als Nächstes für mich erreichbar sind.",
+   "coach": [
+    "Im Moment ist kein einzelnes Lernziel oder keine Prüfung direkt startbar. Die Frontier ist leer, und alle 3 Ziele in deinem aktuellen Fokus sind gemeistert. Auch Direktprüfungen kann ich dir gerade nicht anbieten, denn bei allen steht „Start nicht verfügbar“.\n\nDu kannst aber den Lernfokus auf einen größeren Bereich ausweiten. Dann zeigt mir das System, welche Lernziele dort als Nächstes erreichbar sind. Diese Bereiche stehen zur Wahl:\n\n1. **Säuren und Laugen**\n2. **Klasse 10**\n3. **Sekundarstufe I**\n4. **Chemie** (die Wurzel des gesamten Fachs)\n5. **Chemie** (der geplante Lernbereich aus der Curriculum-Ansicht)\n\nIch würde mit **Säuren und Laugen** weitermachen. Dann bleibst du direkt beim Thema, und dort stehen noch drei weitere Prüfungen aus: „Warum verschwinden die Kristalle wieder?“, „Was steckt hinter der Klappe?“ und „Wohin mit dem Wasser aus der Färberei?“. Ob sie nach einem Fokuswechsel startbar sind, zeigt sich erst danach.\n\nWelchen Bereich soll ich als Fokus setzen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 8.4,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich wähle **Säuren und Laugen**, so wie du es empfiehlst. Dann bleibe ich beim Thema und kann danach schauen, welche der drei Prüfungen startbar sind.",
+   "coach": [
+    "Der Fokus liegt jetzt auf **Säuren und Laugen**. Dort sind 4 von 13 Zielen gemeistert.\n\n**Zuerst: Lernkarten.** In dieser Einheit ist **1 Lernkarte** fällig. Möchtest du sie vorher wiederholen?\n\n**Diese Lernziele kannst du als Nächstes starten:**\n1. **Säuren und Basen nach Arrhenius erklären:** Du erklärst, welche Ionen typische anorganische Säuren und Basen in Wasser liefern und warum die Lösung sauer oder alkalisch wird. Dazu nennst du Name und Formel und stellst die Gleichung auf.\n2. **Reversibilität von Protonenübergängen ableiten:** Du leitest aus Beobachtungen ab, dass Protonenübergänge umkehrbar sind.\n3. **Neutralisation auf Teilchenebene erklären:** Du beschreibst Neutralisationen auf der Teilchenebene und erklärst damit Anwendungen wie Antazida oder die Entsorgung saurer und basischer Lösungen.\n4. **pH-Werte in Alltag, Technik und Biologie erörtern:** Du erörterst die Bedeutung saurer und basischer Lösungen und schätzt Folgen von pH-Änderungen ab.\n\nDie drei Prüfungen in diesem Bereich sind weiterhin noch nicht startbar. Vermutlich schalten die Lernziele sie frei, aber das kann ich dir nicht zusichern.\n\nWie möchtest du weitermachen? Zuerst die Lernkarte, oder gleich eines der vier Lernziele?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-seki-chemistry:structure:90c900a5-272e-5b6d-8f37-8462b3cd3b58"
+      ],
+      "expectedStateVersion": 14
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 15
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "28bb9d15-f865-5843-a035-6066580fea64"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 10.5,
+    "learner": 2
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich möchte zuerst die Lernkarte wiederholen. Danach mache ich gern mit dem ersten Lernziel weiter: **Säuren und Basen nach Arrhenius erklären**.",
+   "coach": [
+    "Deine Lernkarte ist bereit. Sie öffnet sich im Kartenfenster. Dort siehst du sie und bewertest sie auch selbst. Im Chat zeige ich keine Karteninhalte.\n\nSag mir danach einfach Bescheid, dass du fertig bist. Dann lade ich den Stand neu und starte mit dir das Lernziel **Säuren und Basen nach Arrhenius erklären**."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "1e372b97-6f1c-596c-8a8b-fc03193d784a",
+      "practiceScopeId": "90c900a5-272e-5b6d-8f37-8462b3cd3b58",
+      "expectedStateVersion": 15
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 15,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 4.9,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich bin mit der Lernkarte fertig. Bitte starte jetzt das Lernziel **Säuren und Basen nach Arrhenius erklären**.",
+   "coach": [
+    "Zuerst lade ich den Stand neu, weil sich durch die Kartenbewertung etwas geändert haben kann.",
+    "Dein aktives Lernziel: Säuren und Basen nach Arrhenius erklären\n\nDie Lernkarte ist erledigt. Jetzt geht es mit Arrhenius weiter.\n\n**Ist das Gas HCl schon Salzsäure?** Nein. Chlorwasserstoff besteht aus Molekülen. Erst die Lösung in Wasser heißt Salzsäure.\n\n**Säuren nach Arrhenius:** Eine Säure gibt in Wasser H⁺ ab. Kein H⁺ bleibt frei, jedes bindet sich sofort an ein Wassermolekül, und es entsteht ein Oxonium-Ion H₃O⁺:\n\nHCl + H₂O → H₃O⁺ + Cl⁻\n\nVerfolge die H-Atome: Zwei bringt das Wasser mit, eines kommt vom HCl. Übrig bleibt das Chlorid-Ion. Die zusätzlichen H₃O⁺-Ionen machen die Lösung sauer.\n\n**Basen nach Arrhenius:** Eine Base erhöht in Wasser die Zahl der OH⁻-Ionen. Bei NaOH sitzen die OH⁻-Ionen schon zusammen mit den Na⁺-Ionen im festen Gitter. Wasser trennt sie nur, damit sie beweglich werden:\n\nNaOH → Na⁺ + OH⁻\n\nDie Lösung heißt Natronlauge, bei KOH Kalilauge.\n\n**Namen und Formeln zum Merken:**\n- Salpetersäure HNO₃ hinterlässt das Nitrat-Ion NO₃⁻.\n- Schwefelsäure H₂SO₄, Phosphorsäure H₃PO₄ und Kohlensäure H₂CO₃. Reine Kohlensäure lässt sich nicht abfüllen, sie zerfällt in Wasser und CO₂.\n- Bariumhydroxid Ba(OH)₂ löst sich in Wasser, die Lösung heißt Barytwasser.\n\nEin H in der Formel macht noch keine Säure. Bei NaOH bleibt das H Teil des OH⁻-Ions, und NaOH ist eine Base. Offen bleibt auch: Ammoniak NH₃ enthält gar keinen Sauerstoff, und seine Lösung ist trotzdem alkalisch. Das bloße Trennen von Ionen erklärt das nicht. Darauf kommen wir später zurück.\n\n**Deine Aufgabe: „Was bedeutet die kleine Zwei?“**\n\n1. Schwefelsäure H₂SO₄ gibt im ersten Schritt ein H⁺ an Wasser ab. Das zurückbleibende Ion heißt Hydrogensulfat-Ion. Welche Formel hat es? Schreibe die Gleichung für diesen Schritt und erkläre, warum die Lösung sauer wird.\n2. Die klare Lösung von Calciumhydroxid Ca(OH)₂ heißt Kalkwasser. Wie viele Hydroxid-Ionen kommen auf ein Calcium-Ion? Leite daraus die Ladung des Calcium-Ions ab. Schreibe die Gleichung für den Teil, der sich löst. Warum ist Kalkwasser alkalisch?\n3. Vergleiche die Rolle des Wassers in beiden Gleichungen. Warum steht es nur bei einer links?\n\nSchreib deine Gedanken einfach auf. Wenn du bei einem Teil unsicher bist, sag es mir, dann erkläre ich es dir an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "28bb9d15-f865-5843-a035-6066580fea64"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "28bb9d15-f865-5843-a035-6066580fea64",
+      "expectedStateVersion": 16
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 17
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "28bb9d15-f865-5843-a035-6066580fea64",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "d8bdf486-7295-5393-b6f7-54f6e485c848"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "28bb9d15-f865-5843-a035-6066580fea64",
+      "expectedStateVersion": 17
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "coach",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "28bb9d15-f865-5843-a035-6066580fea64",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 19,
+    "learner": 1.9
+   }
+  }
+ ]
+}

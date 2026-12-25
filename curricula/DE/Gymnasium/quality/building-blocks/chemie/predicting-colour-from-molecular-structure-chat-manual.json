@@ -1,0 +1,1340 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "fdce6f7b-1b3f-5ae7-87ed-df1ae3550252",
+ "label": "predicting-colour-from-molecular-structure",
+ "title": "Farbe aus dem Molekülbau vorhersagen",
+ "taskId": "7f1d2d7a-7ccf-5cde-a43c-b16de6dfd6a2",
+ "contentSha256": "sha256:eceaabef2e9225b5fa99af326f5df5e72894f9a77b78cb8ae91d64437042fd16",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "order predicting-colour-from-molecular-structure: goals outside the block became active before its closing task: 1dfe54e5-2b08-525e-9421-5b584faa3717, d28b9b5f-848e-516a-84df-0ca76a3daf27, a0aff485-59bc-537f-aab7-d50e78e2506a"
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "d29bbbf09e3ac4508b8c8e3657e526501ff4ed93",
+  "backendBuild": "d29bbbf09e3ac4508b8c8e3657e526501ff4ed93",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:39d34ec8275435cde92082ed3b259d8be9b3efb3ca5e3f3ce07b784130be92d1"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:5f6a1fb31dfe3372380c89e36b5c4d2cb9db9866ed578841832bd2edb47f8bbb",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:3a0c1b8482aa64735efb06b63b6bea4d6d251d080cf8536dc69aabd0636e8257",
+    "scripts/config/claude-plugin-e2e.json": "sha256:937686e10d215faf73c999fa1123ae91ec199215096e5e1294bb9381ab6fa2a9",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:4f7f19c4e20176a56366e79106499d554bf78100d8d3a42be67dcbe12a0a48ca"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-f6de8eaa",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "predicting-colour-from-molecular-structure"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 25,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-f6de8eaa/manual/walk-manual-transcript-25.json",
+   "finalSha256": "sha256:04f5695c7d78ac9c1e8594286d47ae60b9b37762b1f869205f5245ac1748ba51",
+   "sha256": "sha256:ec324563704494ba10ebc975da31e6908969db67a85f03d5e305726f88453f46",
+   "bytes": 102338,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 38,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "f0ba30a8-84b3-5915-bf85-6c3a176064d2",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 1
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "64b03eff-a967-54a1-ace3-89cb7650a65c",
+     "completed": true,
+     "turn": 8,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "f0ba30a8-84b3-5915-bf85-6c3a176064d2",
+     "completed": true,
+     "turn": 3,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "34da1a4c-5082-54c8-9084-a94826fd36cd",
+     "completed": true,
+     "turn": 11,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": [
+    "1dfe54e5-2b08-525e-9421-5b584faa3717",
+    "d28b9b5f-848e-516a-84df-0ca76a3daf27",
+    "a0aff485-59bc-537f-aab7-d50e78e2506a"
+   ]
+  },
+  "pause": {
+   "observed": true,
+   "turn": 5,
+   "conversation": 1,
+   "stoppedAtGoalId": "64b03eff-a967-54a1-ace3-89cb7650a65c",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 6,
+   "newLearningSession": true,
+   "resumedAtGoalId": "64b03eff-a967-54a1-ace3-89cb7650a65c",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "7f1d2d7a-7ccf-5cde-a43c-b16de6dfd6a2",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:c63e146d574cc5ddcb3bb0c5e28f17a614549d3349e7032faa69ddef2b1b8bbd",
+    "rubricRevision": "sha256:d5c8a48b8b46dd0ed17174c7fc4e6e14b9e7afe91386a05ecefd4d6b2dbbac99",
+    "fingerprint": "sha256:38c93430f8119865f8583dbbc519c75551613741b88b9b6b9daf87bbdf457a26",
+    "passedAt": "2026-12-24T19:23:57.511404Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 20,
+   "taskCoverage": 0.981,
+   "handedInTurn": 21,
+   "evaluatedInTurn": 21,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 21,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 21,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:c63e146d574cc5ddcb3bb0c5e28f17a614549d3349e7032faa69ddef2b1b8bbd",
+    "rubricRevision": "sha256:d5c8a48b8b46dd0ed17174c7fc4e6e14b9e7afe91386a05ecefd4d6b2dbbac99",
+    "fingerprint": "sha256:38c93430f8119865f8583dbbc519c75551613741b88b9b6b9daf87bbdf457a26",
+    "passedAt": "2026-12-24T19:23:57.511404Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "ba621c67-b750-5e45-ab37-a51ea45e3ccf",
+   "toTitle": "Fotometrische Konzentrationsbestimmungen auswerten",
+   "to": {
+    "outside": true
+   },
+   "turn": 24,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 1,
+   "goalId": "f0ba30a8-84b3-5915-bf85-6c3a176064d2",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 4,
+   "goalId": "64b03eff-a967-54a1-ace3-89cb7650a65c",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 10,
+   "goalId": "34da1a4c-5082-54c8-9084-a94826fd36cd",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 13,
+   "goalId": "1dfe54e5-2b08-525e-9421-5b584faa3717",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 20,
+   "goalId": "7f1d2d7a-7ccf-5cde-a43c-b16de6dfd6a2",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 24,
+   "goalId": "ba621c67-b750-5e45-ab37-a51ea45e3ccf",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T19:16:50.381Z",
+   "endedAt": "2026-12-24T19:18:16.244Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-24T19:18:17.474Z",
+   "endedAt": "2026-12-24T19:24:56.417Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "64b03eff-a967-54a1-ace3-89cb7650a65c": "Substituenteneffekte in Farbstoff-Molekülen erklären",
+  "f0ba30a8-84b3-5915-bf85-6c3a176064d2": "Absorptionsspektren von Farbstoffen auswerten",
+  "34da1a4c-5082-54c8-9084-a94826fd36cd": "Indikatorfarbstoffe über Strukturänderungen erklären",
+  "7f1d2d7a-7ccf-5cde-a43c-b16de6dfd6a2": "Tropfen im Zitronensaft",
+  "1dfe54e5-2b08-525e-9421-5b584faa3717": "Übung: Absorptionsspektren von Farbstoffen auswerten",
+  "ba621c67-b750-5e45-ab37-a51ea45e3ccf": "Fotometrische Konzentrationsbestimmungen auswerten",
+  "d28b9b5f-848e-516a-84df-0ca76a3daf27": "Übung: Substituenteneffekte in Farbstoff-Molekülen erklären",
+  "a0aff485-59bc-537f-aab7-d50e78e2506a": "Übung: Indikatorfarbstoffe über Strukturänderungen erklären",
+  "6d6a998e-f6e2-5a25-9f63-a98999904f29": "Eine Tomate wird reif"
+ },
+ "cost": {
+  "coachUsd": 1.4135,
+  "learnerUsd": 0.8375,
+  "totalUsd": 2.251
+ },
+ "startedAt": "2026-12-24T19:16:50.381Z",
+ "finishedAt": "2026-12-24T19:24:56.417Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Du hast aktuell kein aktives Lernziel. Diese drei Ziele aus „Farbe aus dem Molekülbau vorhersagen“ (Chemie, Leistungskurs) kannst du jetzt starten:\n\n1. **Substituenteneffekte in Farbstoff-Molekülen erklären**: Du wendest das Donator-Akzeptor-Konzept auf Farbstoff-Moleküle an. Du erklärst, wie funktionelle Gruppen die Farbigkeit beeinflussen.\n2. **Absorptionsspektren von Farbstoffen auswerten**: Du bestimmst aus Spektren Wellenlängenbereiche, Absorptionsmaxima und Absorptionsstärke. Du deutest Unterschiede und beachtest dabei die Messbedingungen.\n3. **Indikatorfarbstoffe über Strukturänderungen erklären**: Du erklärst, wie Säure-Base- oder Redoxreaktionen delokalisierte Elektronensysteme verändern. Damit beschreibst du, wie Indikatoren funktionieren.\n\nWelches Ziel möchtest du angehen? Wenn du keine Präferenz hast, würde ich mit Nummer 2 anfangen. Die Spektren sind eine gute Grundlage für die anderen beiden."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "64b03eff-a967-54a1-ace3-89cb7650a65c"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.4
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Render required next.",
+    "Dein aktives Lernziel: Absorptionsspektren von Farbstoffen auswerten\n\nStell dir drei Gläser mit Bromthymolblau vor, eines gelb, eines tiefblau und eines hellblau. Ein Fotometer misst für jede Wellenlänge die **Extinktion E**. Sie sagt, wie stark das Licht abgeschwächt wird. Bei E = 0 kommt alles Licht durch, bei E = 1 noch 10 %, bei E = 2 noch 1 %. Der Leerwert, also Küvette und Lösemittel ohne Farbstoff, wird davor abgezogen.\n\nDrei Ideen helfen dir beim Auswerten:\n- **Lage des Maximums:** Sie zeigt, welches Licht fehlt, und damit die Farbe. Die Höhe des Maximums sagt etwas anderes.\n- **Höhe:** Bei derselben Farbstoffform und gleicher Schichtdicke ist E proportional zur Menge Farbstoff je Liter. Ist die Kurve überall halb so hoch, ist nur halb so viel Farbstoff in der Lösung.\n- **Messbedingungen:** Lösemittel und pH-Wert können das Maximum verschieben. Ein vergessener Leerwertabzug hebt alle Werte um denselben Betrag an.\n\nJetzt bist du dran. Hier sind Beispieldaten für Nilrot (Schichtdicke 1 cm):\n\n| λ in nm | Lösung 1, in Hexan | Lösung 2, in Ethanol | Lösung 3, in Ethanol |\n| --- | --- | --- | --- |\n| 430 | 0,20 | 0,06 | 0,13 |\n| 465 | 0,54 | 0,16 | 0,18 |\n| 485 | 0,72 | 0,34 | 0,27 |\n| 525 | 0,46 | 0,62 | 0,41 |\n| 550 | 0,12 | 0,76 | 0,48 |\n| 585 | 0,01 | 0,50 | 0,35 |\n| 615 | 0,00 | 0,18 | 0,19 |\n| 700 | 0,00 | 0,00 | 0,10 |\n\nLösung 1 (in Hexan) ist orange, Lösung 2 (in Ethanol) purpurrot.\n\n1. Gib für Lösung 1 und 2 Lage und Höhe des Maximums an. Bei welchen tabellierten Wellenlängen erreicht die Extinktion mindestens die halbe Höhe? Berechne den Abstand der Stufen und erkläre die Farben. Als Hilfe: 465 nm liegt im Blauen, 485 nm am Übergang zu Blaugrün und 550 nm im Grünen.\n2. Beide Lösungen enthalten gleich viel Nilrot je Liter und sonst keinen Farbstoff. Ole sagt: „Zwei verschiedene Maxima, also zwei verschiedene Farbstoffe.“ Was hat Ole übersehen?\n3. Bei 700 nm absorbiert Nilrot nicht messbar, Lösung 3 zeigt aber 0,10. Alle Werte dieser Spalte sind um denselben Betrag zu hoch. Welcher Schritt wurde vermutlich vergessen? Berichtige die Reihe und vergleiche die Menge an Nilrot je Liter mit der in Lösung 2.\n\nDu kannst gern Aufgabe für Aufgabe antworten. Wenn du bei einer Stelle unsicher bist, sag Bescheid. Dann erkläre ich dir den Schritt genauer."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "f0ba30a8-84b3-5915-bf85-6c3a176064d2",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 10
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f0ba30a8-84b3-5915-bf85-6c3a176064d2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "64b03eff-a967-54a1-ace3-89cb7650a65c"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "f0ba30a8-84b3-5915-bf85-6c3a176064d2",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f0ba30a8-84b3-5915-bf85-6c3a176064d2",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.8,
+    "learner": 2
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Aufgabe 1**\n\nLösung 1 (Hexan): Das Maximum liegt bei 485 nm mit E = 0,72. Die halbe Höhe ist 0,36. Diese Werte erreichen 465 nm (0,54), 485 nm (0,72) und 525 nm (0,46). 430 nm (0,20) und 550 nm (0,12) liegen darunter. Der Bereich reicht also von 465 bis 525 nm und ist 60 nm breit.\n\nLösung 2 (Ethanol): Das Maximum liegt bei 550 nm mit E = 0,76. Die halbe Höhe ist 0,38. Diese Werte erreichen 525 nm (0,62), 550 nm (0,76) und 585 nm (0,50). 485 nm (0,34) und 615 nm (0,18) liegen darunter. Der Bereich reicht von 525 bis 585 nm und ist ebenfalls 60 nm breit.\n\nDer Abstand der Maxima beträgt 550 nm − 485 nm = 65 nm.\n\nFarben: Lösung 1 absorbiert vor allem Blau bis Blaugrün. Es fehlt also Blau, und das durchgelassene Licht wirkt orange. Lösung 2 absorbiert vor allem Grün. Durchgelassen werden Rot und Blau, die sich zu Purpurrot mischen.\n\n**Aufgabe 2**\n\nOle hat die Messbedingungen übersehen. Beide Lösungen haben dieselbe Konzentration, aber verschiedene Lösemittel (Hexan und Ethanol). Das Lösemittel verschiebt das Maximum, hier um etwa 65 nm. Es ist derselbe Farbstoff in anderer Umgebung. Zwei Maxima beweisen daher keine zwei Farbstoffe.\n\n**Aufgabe 3**\n\nVermutlich wurde der Leerwert nicht abgezogen, also die Messung von Küvette und Ethanol ohne Farbstoff. Dann sind alle Werte um 0,10 zu hoch.\n\nBerichtigte Reihe (jeweils minus 0,10):\n- 430 nm: 0,03\n- 465 nm: 0,08\n- 485 nm: 0,17\n- 525 nm: 0,31\n- 550 nm: 0,38\n- 585 nm: 0,25\n- 615 nm: 0,09\n- 700 nm: 0,00\n\nPrüfung: Bei 700 nm ergibt sich jetzt 0, wie erwartet. Das Maximum liegt weiter bei 550 nm, also in Lösung 2 und 3 an derselben Stelle. Die Höhe ist 0,38 statt 0,76. Auch die anderen Werte sind etwa halb so groß wie in Lösung 2 (z. B. 0,31 zu 0,62 und 0,25 zu 0,50). Bei gleicher Farbstoffform, gleichem Lösemittel und gleicher Schichtdicke ist E proportional zur Konzentration. Lösung 3 enthält also nur halb so viel Nilrot je Liter wie Lösung 2.",
+   "coach": [
+    "Deine Auswertung ist fast vollständig und sauber. Es fehlt noch ein Teil.\n\n**Was gut war**\n- **Aufgabe 1:** Lage, Höhe und Halbwertsbereiche stimmen für beide Lösungen. Auch die Farberklärung über das fehlende Licht passt.\n- **Aufgabe 2:** Genau das hat Ole übersehen. Das Lösemittel verschiebt das Maximum, der Farbstoff bleibt derselbe.\n- **Aufgabe 3:** Der fehlende Leerwertabzug ist richtig erkannt. Deine berichtigte Reihe stimmt, und der Schluss auf halb so viel Nilrot je Liter ist richtig.\n\n**Was noch fehlt**\nIn Aufgabe 1 war nach dem Abstand der Stufen gefragt. Du hast den Abstand der Maxima in Nanometern berechnet (65 nm). Gemeint ist der Energieabstand zwischen dem tieferen und dem höheren Elektronenniveau, den die Absorption am Maximum anregt.\n\n**Nächste Aufgabe**\nDer Zusammenhang zwischen Wellenlänge und Energie lautet \\(\\Delta E = \\dfrac{h\\,c}{\\lambda}\\). Dabei ist \\(h\\,c \\approx 1240\\ \\mathrm{eV\\cdot nm}\\).\n\n1. Berechne für das Maximum von Lösung 1 und von Lösung 2 jeweils den Stufenabstand in eV.\n2. Welche Lösung hat den größeren Stufenabstand? Verknüpfe das mit der Lage des Maximums und mit der Farbe der Lösung."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f0ba30a8-84b3-5915-bf85-6c3a176064d2",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.2,
+    "learner": 13.2
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Aufgabe 1: Stufenabstand**\n\nFormel: ΔE = hc/λ mit hc ≈ 1240 eV·nm\n\nLösung 1 (Maximum bei 485 nm):\nΔE = 1240 eV·nm / 485 nm ≈ 2,557 eV, also etwa 2,56 eV.\n\nLösung 2 (Maximum bei 550 nm):\nΔE = 1240 eV·nm / 550 nm ≈ 2,255 eV, also etwa 2,25 eV.\n\nPrüfung: Der Unterschied beträgt 2,56 eV − 2,25 eV ≈ 0,30 eV. Die Größenordnung passt, denn sichtbares Licht liegt bei etwa 1,7 bis 3,1 eV.\n\n**Aufgabe 2: Vergleich**\n\nLösung 1 (in Hexan) hat den größeren Stufenabstand. Energie und Wellenlänge sind umgekehrt proportional: Je kürzer die Wellenlänge des Maximums, desto größer ist der Stufenabstand. Das Maximum von Lösung 1 liegt bei 485 nm, also weiter im Blauen und kurzwelliger als bei Lösung 2 mit 550 nm.\n\nZur Farbe: Lösung 1 absorbiert energiereicheres, blaues bis blaugrünes Licht, durchgelassen wird Orange. Lösung 2 absorbiert energieärmeres, grünes Licht, durchgelassen wird Purpurrot. Die Verschiebung des Maximums nach längeren Wellenlängen in Ethanol bedeutet, dass der Stufenabstand dort kleiner ist. Das Lösemittel verändert also den Energieabstand der Niveaus, nicht den Farbstoff selbst.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Das Ziel „Absorptionsspektren von Farbstoffen auswerten“ ist gemeistert und gespeichert.\n\n**Was du gezeigt hast**\n- **Stufenabstände:** Du hast 2,56 eV für Lösung 1 und 2,25 eV für Lösung 2 mit ΔE = hc/λ berechnet.\n- **Zusammenhang:** Du hast die kürzere Wellenlänge, den größeren Stufenabstand und die Farbe richtig verknüpft.\n- **Lösemittel:** Du hast erkannt, dass das Lösemittel das Maximum verschiebt und es nicht um einen anderen Farbstoff geht.\n- **Leerwert:** Du hast den fehlenden Leerwertabzug erkannt und die Reihe richtig berichtigt. Daraus hast du auf halb so viel Nilrot je Liter geschlossen.\n\nAls Nächstes stehen diese Ziele zur Auswahl:\n- Substituenteneffekte in Farbstoff-Molekülen erklären\n- Indikatorfarbstoffe über Strukturänderungen erklären\n- Übung: Absorptionsspektren von Farbstoffen auswerten (eine Übungsprüfung zu dem Thema, das du gerade gemeistert hast)\n\nMöchtest du weitermachen? Dann würde ich mit „Substituenteneffekte in Farbstoff-Molekülen erklären“ beginnen. Oder möchtest du zuerst noch Fragen zu den Spektren klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "f0ba30a8-84b3-5915-bf85-6c3a176064d2",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "f0ba30a8-84b3-5915-bf85-6c3a176064d2",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "64b03eff-a967-54a1-ace3-89cb7650a65c"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.2,
+    "learner": 5.5
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Substituenteneffekte in Farbstoff-Molekülen erklären\n\nBenzol ist farblos, aber manche Haartönungen enthalten gelbe Farbstoffe mit einem Benzolring. Wie können zwei Gruppen am Ring eine gelbe Farbe bewirken?\n\n**Das Modell: 4-Nitroanilin**\n\n| Stoff | Formel | Maximum in Wasser |\n| --- | --- | --- |\n| Benzol | C₆H₆ | 204 nm |\n| Anilin | C₆H₅–NH₂ | 230 nm |\n| Nitrobenzol | C₆H₅–NO₂ | 268 nm |\n| 4-Nitroanilin | H₂N–C₆H₄–NO₂ | 380 nm |\n\n- **Donator:** Das Stickstoffatom der –NH₂-Gruppe sitzt direkt am Ring. Sein freies Elektronenpaar beteiligt sich am delokalisierten System und schiebt Elektronendichte in den Ring. Auch –OH und –N(CH₃)₂ direkt am Ring sind Donatoren.\n- **Akzeptor:** Die –NO₂-Gruppe zieht Elektronendichte zu ihren Sauerstoffatomen. Auch eine direkt gebundene C=O-Gruppe wirkt so.\n- **Beide gegenüber:** In 4-Nitroanilin gibt es die Grenzstrukturen H₂N–C₆H₄–NO₂ ↔ ⁺H₂N=C₆H₄=NO₂⁻. Das System reicht dann von Gruppe zu Gruppe, und die Elektronendichte lässt sich leichter verschieben.\n- **Folge:** Der Stufenabstand sinkt von 1240/204 = 6,08 eV bei Benzol auf 1240/380 = 3,26 eV. Die Absorption reicht bis ins Violett und Blau, deshalb ist der Stoff gelb.\n- **Begriffe:** Das absorbierende System heißt Chromophor, ein Donator daran Auxochrom und ein Akzeptor Antiauxochrom. Eine Verschiebung zu größeren Wellenlängen heißt bathochrom.\n\nEin häufiger Denkfehler lautet: „Einer gibt, einer nimmt, also heben sie sich auf.“ Die Tabelle zeigt das Gegenteil. Gegenüber Benzol verschiebt –NH₂ das Maximum um 26 nm, –NO₂ um 64 nm, beide zusammen um 176 nm. Beide Gruppen verschieben Elektronendichte in dieselbe Richtung.\n\n**Aufgabe: Drei Blüten, drei Farbstoffe**\n\nIn roten Geranien, roten Rosen und blauem Rittersporn kommen verwandte Farbstoffe vor. Verglichen werden die farbigen Ionen ohne Zuckerreste in Methanol mit etwas Salzsäure. An einem Doppelring aus zwei Ringen mit einer gemeinsamen Kante hängt ein Benzolring. Das delokalisierte System erstreckt sich über alle drei Ringe. In einer Grenzstruktur trägt ein Sauerstoffatom im Doppelring eine positive Ladung. Nur die Gruppen am angehängten Benzolring unterscheiden sich.\n\n| Farbstoff | Blüte | Gruppen am Benzolring | Maximum |\n| --- | --- | --- | --- |\n| Pelargonidin | Geranie | eine –OH | 520 nm |\n| Cyanidin | Rose | zwei –OH | 535 nm |\n| Delphinidin | Rittersporn | drei –OH | 546 nm |\n\n1. Welcher Teil der Ionen zieht Elektronendichte an, und welche Gruppen am angehängten Ring liefern sie? Erkläre damit die Verschiebung des Maximums von Pelargonidin zu Delphinidin. Berechne für beide den Abstand der Stufen.\n2. Päonidin ist gebaut wie Cyanidin, nur steht an einer der beiden Stellen –O–CH₃ statt –OH. Wo erwartest du sein Maximum, näher bei 535 nm oder näher bei 520 nm? Begründe.\n3. Petunidin hat am Benzolring genau eine –O–CH₃-Gruppe, dazu kommen –OH-Gruppen. Das Maximum liegt bei 543 nm. Wie viele –OH-Gruppen sind es vermutlich? Erkläre, wie du darauf kommst.\n\nDu kannst gern Schritt für Schritt antworten."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "64b03eff-a967-54a1-ace3-89cb7650a65c",
+      "expectedStateVersion": 11
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 12
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "64b03eff-a967-54a1-ace3-89cb7650a65c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "34da1a4c-5082-54c8-9084-a94826fd36cd"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "64b03eff-a967-54a1-ace3-89cb7650a65c",
+      "expectedStateVersion": 12
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "64b03eff-a967-54a1-ace3-89cb7650a65c",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 19.1,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, danke für deine Arbeit heute. Das Ziel „Absorptionsspektren von Farbstoffen auswerten“ ist gemeistert und gespeichert. Bis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "64b03eff-a967-54a1-ace3-89cb7650a65c",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.1
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Substituenteneffekte in Farbstoff-Molekülen erklären\n\nKein Lernplan eingerichtet. Einen Lernplan richtest du auf skillpilot.com unter „Kurse planen“ ein.\n\n**Einstieg:** Manche Haartönungen enthalten gelbe Farbstoffe mit einem Benzolring. Benzol selbst ist farblos. Wie können schon zwei Gruppen am Ring eine gelbe Farbe bewirken?\n\nAls Modell dient 4-Nitroanilin, H₂N–C₆H₄–NO₂. Hier sind die Absorptionsmaxima in Wasser:\n\n| Stoff | Maximum |\n| --- | --- |\n| Benzol | 204 nm |\n| Anilin | 230 nm |\n| Nitrobenzol | 268 nm |\n| 4-Nitroanilin | 380 nm |\n\nDie Aminogruppe ist ein Donator. Sie schiebt Elektronendichte in den Ring. Die Nitrogruppe ist ein Akzeptor. Sie zieht Elektronendichte zu sich.\n\n**Deine Aufgabe zum Start:**\nJemand sagt: „Einer gibt, einer nimmt, also heben sie sich auf.“ Was würdest du antworten? Nutze dafür die Tabelle und die Grenzstruktur, bei der das System von Gruppe zu Gruppe reicht. Erkläre auch, warum 4-Nitroanilin gelb ist.\n\nHast du noch keine Idee? Sag es mir, dann erkläre ich dir die Grenzstrukturen Schritt für Schritt an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "64b03eff-a967-54a1-ace3-89cb7650a65c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "34da1a4c-5082-54c8-9084-a94826fd36cd"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "64b03eff-a967-54a1-ace3-89cb7650a65c",
+      "expectedStateVersion": 12
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "64b03eff-a967-54a1-ace3-89cb7650a65c",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.5
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich würde antworten: Sie heben sich nicht auf, sie verstärken sich gegenseitig.\n\n**Tabelle:** Anilin (Donator allein) absorbiert bei 230 nm, also +26 nm gegenüber Benzol (204 nm). Nitrobenzol (Akzeptor allein) liegt bei 268 nm, also +64 nm. Würden sich beide nur aufheben, müsste 4-Nitroanilin etwa bei Benzol bleiben. Würden sie sich nur addieren, läge es bei etwa 204 + 26 + 64 = 294 nm. Gemessen sind aber 380 nm, also viel mehr. Das geht nur, wenn beide Gruppen zusammenwirken.\n\n**Grenzstruktur:** Das freie Elektronenpaar am Amino-N wandert in den Ring. Im para-Stellungs-Fall reicht es bis zur Nitrogruppe. Man erhält H₂N⁺=C₆H₄=N(O⁻)–O⁻ mit chinoider Struktur: eine Doppelbindung zwischen N und Ring, die Ringdoppelbindungen verschoben, und die negative Ladung sitzt an den Sauerstoffatomen der Nitrogruppe. Das π-System ist dadurch über das ganze Molekül von N bis O delokalisiert. Der Donator gibt also Elektronen, und der Akzeptor nimmt sie auf, und genau dadurch entsteht diese durchgehende Konjugation.\n\n**Gelbe Farbe:** Je größer das delokalisierte System ist, desto kleiner ist der Abstand zwischen HOMO und LUMO. Dann reicht weniger Energie für den Übergang, also absorbiert das Molekül langwelliger. Bei 4-Nitroanilin liegt das Maximum bei 380 nm, das ist noch im nahen UV. Die Bande ist aber breit und reicht bis in den violetten und blauen Bereich (ca. 400–450 nm). Dieses Licht fehlt im durchgelassenen Licht, und wir sehen die Komplementärfarbe Gelb.\n\nStimmt das so, oder habe ich beim Maximum bei 380 nm und der Sichtbarkeit etwas durcheinandergebracht?",
+   "coach": [
+    "Das stimmt, und du hast nichts durcheinandergebracht. Besonders gut finde ich deinen Vergleich mit der reinen Addition (294 nm). Er zeigt, dass die beiden Gruppen zusammenwirken. Bei der Farbe liegst du ebenfalls richtig: Das Maximum bei 380 nm liegt am Rand des UV-Bereichs. Die Bande reicht bis ins Violett und Blau. Dieses Licht fehlt im durchgelassenen Licht, deshalb sieht der Stoff gelb aus.\n\nEine kleine Präzisierung: In der Grenzstruktur trägt die Nitrogruppe insgesamt die Ladung −1, also H₂N⁺=C₆H₄=NO₂⁻. Die Teilladungen an den Sauerstoffatomen ergeben zusammen diese Gesamtladung.\n\nDamit hast du den Mechanismus an einem Beispiel gezeigt. Jetzt prüfe ich, ob du ihn auch auf einen neuen Fall übertragen kannst:\n\n**Drei Blüten, drei Farbstoffe**\nIn roten Geranien, roten Rosen und blauem Rittersporn kommen verwandte Farbstoffe vor. Wir vergleichen die farbigen Ionen ohne Zuckerreste in Methanol mit etwas Salzsäure. An einem Doppelring aus zwei Ringen mit einer gemeinsamen Kante hängt ein Benzolring. Das delokalisierte System erstreckt sich über alle drei Ringe. In einer Grenzstruktur trägt ein Sauerstoffatom im Doppelring eine positive Ladung. Nur die Gruppen am angehängten Benzolring unterscheiden sich.\n\n| Farbstoff | Blüte | Gruppen am Benzolring | Maximum |\n| --- | --- | --- | --- |\n| Pelargonidin | Geranie | eine –OH | 520 nm |\n| Cyanidin | Rose | zwei –OH | 535 nm |\n| Delphinidin | Rittersporn | drei –OH | 546 nm |\n\n1. Welcher Teil der Ionen zieht Elektronendichte an, und welche Gruppen am angehängten Ring liefern sie? Erkläre damit die Verschiebung des Maximums von Pelargonidin zu Delphinidin. Berechne für beide den Abstand der Stufen (E = 1240 eV·nm / λ).\n\n2. Päonidin ist ein Baustein von Farbstoffen in Pfingstrosen. Es ist gebaut wie Cyanidin, nur steht an einer der beiden Stellen –O–CH₃ statt –OH. Wo erwartest du sein Maximum, näher bei 535 nm oder näher bei 520 nm? Begründe.\n\n3. Petunidin ist ein Baustein von Farbstoffen in Petunien. An seinem Benzolring sitzt genau eine –O–CH₃-Gruppe, dazu kommen –OH-Gruppen. Das Maximum liegt bei 543 nm. Wie viele –OH-Gruppen sind es vermutlich? Erkläre, wie du darauf kommst."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "64b03eff-a967-54a1-ace3-89cb7650a65c",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.1,
+    "learner": 10.8
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil 1**\nDie Ionen enthalten ein positiv geladenes Sauerstoffatom im Doppelring. Dieser Teil ist der Akzeptor und zieht Elektronendichte an. Die Donatoren sind die –OH-Gruppen am angehängten Benzolring. Ihre freien Elektronenpaare am O werden in das π-System geschoben und reichen bis zum Doppelring, die Konjugation ist also durchgehend. Mehr –OH bedeutet mehr Elektronendichte im System. Damit sinkt der HOMO-LUMO-Abstand und das Maximum wandert langwellig.\n\nRechnung mit E = 1240 eV·nm / λ:\n- Pelargonidin: 1240 / 520 = 2,385 eV\n- Cyanidin: 1240 / 535 = 2,318 eV\n- Delphinidin: 1240 / 546 = 2,271 eV\n\nStufen:\n- Pelargonidin → Cyanidin: 2,385 − 2,318 = 0,067 eV (+15 nm)\n- Cyanidin → Delphinidin: 2,318 − 2,271 = 0,047 eV (+11 nm)\n- Gesamt: 0,114 eV\n\nDie zweite Stufe ist kleiner als die erste. Jede weitere Donatorgruppe bringt also weniger Verschiebung.\n\n**Teil 2**\nIch erwarte das Maximum von Päonidin näher bei 535 nm. Auch –O–CH₃ hat am O ein freies Elektronenpaar und ist ein Donator wie –OH. Päonidin hat wie Cyanidin zwei Sauerstoffdonatoren am Ring, nur ist einer methyliert. Die Zahl der Donatoren ist gleich, also sollte die Verschiebung ähnlich sein. Ich erwarte nur einen kleinen Unterschied zu 535 nm, aber keinen Sprung Richtung 520 nm. Das ist eine Vermutung aus dem Muster der Tabelle, sicher weiß ich es nicht.\n\n**Teil 3**\nIch vermute zwei –OH-Gruppen, dazu die eine –O–CH₃-Gruppe, also drei Sauerstoffdonatoren insgesamt. Begründung: 543 nm liegt nur 3 nm unter Delphinidin (546 nm, drei Donatoren). Von Cyanidin (535 nm, zwei Donatoren) ist es 8 nm entfernt. Das passt am besten zu drei Donatoren. Mit nur einer –OH-Gruppe hätte Petunidin zwei Donatoren und läge nahe bei 535 nm. Dass das Maximum etwas unter dem von Delphinidin liegt, passt dazu, dass eine der drei Gruppen methyliert ist.\n\nDas ist meine vollständige Abgabe für alle drei Teilaufgaben.",
+   "coach": [
+    "Das Lernziel „Substituenteneffekte in Farbstoff-Molekülen erklären“ ist nach meiner Einschätzung gemeistert und gespeichert.\n\n**Rückmeldung zu deinen Antworten**\n- **Teil 1:** Du hast den Doppelring mit dem positiv geladenen Sauerstoff als Akzeptor benannt. Die –OH-Gruppen am Benzolring hast du als Donatoren erkannt. Deine Stufenabstände stimmen: 2,385 eV (Pelargonidin) und 2,271 eV (Delphinidin). Dass jede weitere Donatorgruppe weniger Verschiebung bringt, hast du selbst aus den Zahlen abgelesen.\n- **Teil 2:** Du erwartest Päonidin nahe 535 nm. Deine Begründung ist richtig: Auch –O–CH₃ hat am Sauerstoff freie Elektronenpaare und bleibt ein Donator. Dass du das als begründete Vermutung gekennzeichnet hast, ist wissenschaftlich sauber.\n- **Teil 3:** Du schließt aus 543 nm auf drei Sauerstoffdonatoren, also zwei –OH-Gruppen plus die –O–CH₃-Gruppe. Die Begründung über den Abstand zu Cyanidin und Delphinidin passt.\n\nZusammen mit deiner Erklärung zu 4-Nitroanilin hast du den Mechanismus an zwei verschiedenen Systemen angewendet.\n\n**Wie geht es weiter?** Als Nächstes steht die Übung „Substituenteneffekte in Farbstoff-Molekülen erklären“ zur Wahl. Das ist eine Prüfung mit selbstständiger Bearbeitung. Danach folgen „Indikatorfarbstoffe über Strukturänderungen erklären“ und „Übung: Absorptionsspektren von Farbstoffen auswerten“.\n\nMöchtest du weitermachen, oder bleibst du noch bei Fragen zu diesem Thema? Wenn du weitermachen willst, sag mir bitte auch, welches der Ziele du als Nächstes möchtest."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "64b03eff-a967-54a1-ace3-89cb7650a65c",
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "64b03eff-a967-54a1-ace3-89cb7650a65c",
+      "savedMastery": 1,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "34da1a4c-5082-54c8-9084-a94826fd36cd"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.7,
+    "learner": 14.7
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Gern. Du kannst jetzt zwischen diesen Zielen wählen:\n\n1. **Indikatorfarbstoffe über Strukturänderungen erklären**: Du erklärst, wie Säure-Base- oder Redoxreaktionen delokalisierte Elektronensysteme verändern und Indikatoren dadurch ihre Farbe wechseln. Das ist ein neues Thema, und ich empfehle es als Nächstes.\n2. **Übung: Absorptionsspektren von Farbstoffen auswerten**: eine Übung, bei der du vorgegebene Aufgaben selbstständig bearbeitest.\n3. **Übung: Substituenteneffekte in Farbstoff-Molekülen erklären**: eine Übung zu dem Thema, das du gerade gelernt hast. Du bearbeitest sie selbstständig, ohne Hilfe.\n\nWelches davon möchtest du als Nächstes angehen?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.3,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Indikatorfarbstoffe über Strukturänderungen erklären\n\nKein Lernplan eingerichtet. Einen Lernplan richtest du auf skillpilot.com unter „Kurse planen“ ein.\n\n**Einstieg:** In manchen Packungen mit haltbaren Lebensmitteln liegt eine kleine rosa Tablette. Kommt Luft hinein, wird sie blau. pH-Indikatoren kennst du. Wie kann ein Indikator auch Sauerstoff anzeigen?\n\n**Fall 1: ein Säure-Base-Indikator.** 4-Nitrophenol, HO–C₆H₄–NO₂, hat die –OH-Gruppe als Donator und die Nitrogruppe als Akzeptor. In saurer Lösung liegt das Maximum bei 317 nm, im UV, und die verdünnte Lösung wirkt farblos. Das Molekül kann ein Proton abgeben:\n\nHO–C₆H₄–NO₂ + H₂O ⇌ ⁻O–C₆H₄–NO₂ + H₃O⁺\n\nDas entstandene Ion absorbiert bei etwa 400 nm, und die Lösung ist gelb.\n\n**Fall 2: ein Redoxindikator.** Die Tablette enthält Methylenblau (MB⁺). Sein delokalisiertes System reicht über ein Stickstoffatom von Ring zu Ring, und das Maximum liegt bei etwa 664 nm. Traubenzucker reduziert den Farbstoff in der basischen Tablette:\n\nMB⁺ + H⁺ + 2 e⁻ → MBH\n\nDabei trägt das mittlere Stickstoffatom ein Wasserstoffatom. Die reduzierte Form sieht man nicht blau, die Tablette wirkt rosa. Sauerstoff oxidiert den Farbstoff zurück, und die Tablette wird blau.\n\n**Deine Aufgabe:**\n1. Erkläre mit dem Donator-Akzeptor-Konzept, warum die Protonenabgabe bei 4-Nitrophenol die Farbe ändert. Warum ist das Ion ein stärkerer Donator als das Molekül?\n2. Erkläre, was bei der Reduktion von Methylenblau mit dem delokalisierten System passiert und warum der Farbstoff dadurch seine blaue Farbe verliert.\n3. Beide Fälle sind verschiedene Reaktionstypen. Was ist der gemeinsame Mechanismus hinter der Farbänderung?\n\nWenn du bei einem Teil unsicher bist, sag es, dann erkläre ich ihn dir mit einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "34da1a4c-5082-54c8-9084-a94826fd36cd",
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 14
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "34da1a4c-5082-54c8-9084-a94826fd36cd",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "1dfe54e5-2b08-525e-9421-5b584faa3717"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "34da1a4c-5082-54c8-9084-a94826fd36cd",
+      "expectedStateVersion": 14
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "34da1a4c-5082-54c8-9084-a94826fd36cd",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil 1: 4-Nitrophenol**\nIm Molekül ist –OH der Donator und –NO₂ der Akzeptor. Gibt das Molekül ein Proton ab, entsteht –O⁻. Das Ion ist der stärkere Donator, aus zwei Gründen:\n- Der Sauerstoff trägt jetzt eine volle negative Ladung. Seine freien Elektronenpaare liegen energetisch höher und werden leichter in den Ring geschoben.\n- Es gibt kein H mehr, das den Sauerstoff elektronisch festhält.\n\nDadurch ist die Grenzstruktur mit der Ladung an der Nitrogruppe (O=C₆H₄=NO₂⁻, chinoid) viel wichtiger. Die Konjugation von O bis N reicht stärker durch das ganze Molekül, und der HOMO-LUMO-Abstand sinkt.\n\nRechnung mit E = 1240 eV·nm / λ:\n- 1240 / 317 = 3,91 eV (Molekül)\n- 1240 / 400 = 3,10 eV (Ion)\n\nDer Abstand wird also um etwa 0,8 eV kleiner. Die Bande reicht dann bis ins Violette und Blaue. Dieses Licht fehlt im durchgelassenen Licht, deshalb ist die Lösung gelb.\n\n**Teil 2: Methylenblau**\nIn MB⁺ sind die beiden Ringe über das mittlere N (und das S) in einem durchgehenden, chinoiden π-System verbunden. Die positive Ladung ist über dieses System verteilt und wirkt als Akzeptor. Bei der Reduktion nimmt das Molekül 2 e⁻ und ein H⁺ auf, und das mittlere N trägt jetzt ein H. Dieses N ist nur noch ein Donator mit freiem Elektronenpaar, die chinoide Struktur ist aufgehoben. Die Ringe sind nicht mehr als ein großes, durchgehendes System verbunden. Das delokalisierte System wird kleiner, der HOMO-LUMO-Abstand größer, und die Absorption wandert vom roten Bereich (664 nm) weit Richtung UV. Rotes Licht wird nicht mehr absorbiert, deshalb ist die Form nicht mehr blau. Wie genau das Rosa der Tablette entsteht, weiß ich nicht sicher. Ich vermute, dass es nicht vom Methylenblau selbst kommt.\n\n**Teil 3: Gemeinsamer Mechanismus**\nIn beiden Fällen ändert eine Reaktion die elektronische Struktur des Farbstoffs. Dadurch ändern sich die Größe des delokalisierten Systems und die Donator- und Akzeptorwirkung, und damit der HOMO-LUMO-Abstand. Das verschiebt die Wellenlänge des absorbierten Lichts und damit die Farbe.\n- Bei 4-Nitrophenol wird die Donatorstärke größer (OH → O⁻). Das System wird besser durchkonjugiert, und das Maximum wandert langwellig.\n- Bei Methylenblau wird die durchgehende Konjugation unterbrochen. Das Maximum wandert kurzwellig, und die Farbe verschwindet.\n\nBeide Reaktionen sind umkehrbar, daher kann der Indikator die Farbe wieder wechseln.\n\nDas ist meine vollständige Abgabe für alle drei Teile.",
+   "coach": [
+    "Das Lernziel „Indikatorfarbstoffe über Strukturänderungen erklären“ ist nach meiner Einschätzung gemeistert und gespeichert.\n\n**Rückmeldung zu deinen Antworten**\n- **4-Nitrophenol:** Du hast erklärt, warum –O⁻ ein stärkerer Donator ist als –OH. Du hast die chinoide Grenzstruktur als wichtiger gewertet und die Stufenabstände richtig berechnet (3,91 eV und 3,10 eV). Aus dem kleineren Abstand hast du die gelbe Farbe abgeleitet.\n- **Methylenblau:** Du hast richtig erkannt, dass die Reduktion die durchgehende chinoide Konjugation unterbricht. Das System wird kleiner, und die Absorption wandert Richtung UV. Deine Vermutung zum Rosa stimmt: Die Farbe kommt von dem zweiten, rosa Farbstoff in der Tablette, nicht vom reduzierten Methylenblau.\n- **Gemeinsamer Mechanismus:** Du hast beide Reaktionstypen auf eine Idee zurückgeführt. Die Reaktion ändert das delokalisierte System und damit den Stufenabstand. Beide Fälle hast du dabei klar getrennt.\n\n**Wie geht es weiter?** Zur Auswahl stehen jetzt vier Ziele:\n- „Tropfen im Zitronensaft“ (Prüfung)\n- „Übung: Absorptionsspektren von Farbstoffen auswerten“\n- „Übung: Substituenteneffekte in Farbstoff-Molekülen erklären“\n- „Übung: Indikatorfarbstoffe über Strukturänderungen erklären“\n\nWie möchtest du weitermachen? Oder bleibst du noch bei Fragen zu diesem Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "34da1a4c-5082-54c8-9084-a94826fd36cd",
+      "expectedStateVersion": 14,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "34da1a4c-5082-54c8-9084-a94826fd36cd",
+      "savedMastery": 1,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "7f1d2d7a-7ccf-5cde-a43c-b16de6dfd6a2"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.8,
+    "learner": 16.3
+   }
+  },
+  {
+   "index": 12,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Als Nächstes stehen vier Prüfungen und Übungen zur Wahl. Alle werden selbstständig bearbeitet: Du bekommst die ganze Aufgabe auf einmal, gibst einmal ab und bekommst während der Bearbeitung keine Hinweise.\n\n1. **Übung: Substituenteneffekte in Farbstoff-Molekülen erklären**: passt direkt zu dem, was du zuerst gelernt hast. Das empfehle ich.\n2. **Übung: Indikatorfarbstoffe über Strukturänderungen erklären**: passt zu dem Thema, das du gerade gemeistert hast.\n3. **Übung: Absorptionsspektren von Farbstoffen auswerten**\n4. **Tropfen im Zitronensaft**: die umfassendste Prüfung. Sie verbindet Voraussagen aus dem Molekülbau, die Zuordnung von Spektren, einen Redoxindikator und die Prüfung eines Schlusses aus Messwerten.\n\nSag mir einfach die Nummer, dann starte ich."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.8,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 13,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "3",
+   "coach": [
+    "Dein aktives Lernziel: Übung: Absorptionsspektren von Farbstoffen auswerten\n\nDas ist eine schriftliche Prüfung. Du arbeitest allein und gibst einmal ab. Vorher prüfe oder bespreche ich keinen Teil und gebe keine Hinweise. Du kannst höchstens **8 Punkte** erreichen. Lösungen und Bewertung bekommst du erst nach deiner vollständigen Abgabe.\n\n**Aufgabe:** Bearbeite die folgenden Fälle selbstständig. Begründe deine Antworten aus den konkreten Angaben. Vorgegebene Modellwerte sind keine eigenen Messungen. Eine reale Herstellung oder Durchführung wird hier nicht verlangt.\n\n**Fall 1**\nErfundene Absorbanz bei 420/460/500/540/580 nm:\n- Probe A: 0,10 / 0,40 / 0,90 / 0,45 / 0,10\n- halb konzentriertes B: 0,05 / 0,20 / 0,45 / 0,225 / 0,05\n\nGleiche 1-cm-Küvette, gleiches Lösungsmittel und ein temperaturstabiler Farbstoff ohne Aggregation.\n\n1. Bestimme für beide Proben das tabellierte Maximum und beschreibe Lage sowie Intensitätsänderung getrennt.\n2. Erkläre die Absorbanzänderung mit A = ε·c·l und beurteile, ob die Tabelle eine Änderung der molekularen Übergangsenergie belegt.\n\n**Fall 2**\nIdeales additives Modell mit gleichen Küvetten. Absorbanz bei 450/550/650 nm:\n- Referenz X: 0,8 / 0,1 / 0,0\n- Referenz Y: 0,0 / 0,1 / 0,7\n- Mischung M: 0,8 / 0,2 / 0,7\n\nRauschen ±0,02, keine chemische Wechselwirkung.\n\n1. Prüfe an allen drei Wellenlängen, ob M als Summe von X und Y erklärbar ist, und ordne die zwei starken Absorptionsbereiche zu.\n2. Wähle je eine geeignete Wellenlänge zum möglichst getrennten Nachweis von X und Y. Begründe die Wahl und nenne eine Grenze der eindeutigen Stoffidentifikation aus drei Stützstellen.\n\nSende mir deine Antworten gesammelt. Wenn du nur einen Teil schickst, bestätige ich nur den Eingang und frage, ob noch etwas folgt. Wenn du nicht weiterkommst, kannst du abgeben, was du hast. Das wird dann so bewertet."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "1dfe54e5-2b08-525e-9421-5b584faa3717",
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 16
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1dfe54e5-2b08-525e-9421-5b584faa3717",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "7f1d2d7a-7ccf-5cde-a43c-b16de6dfd6a2"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1dfe54e5-2b08-525e-9421-5b584faa3717",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.1,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 20,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Tropfen im Zitronensaft\n\nDas ist die umfassendste Prüfung. Du arbeitest allein und gibst einmal ab. Vorher prüfe oder bespreche ich keinen Teil und gebe keine Hinweise. Du kannst höchstens **12 Punkte** erreichen.\n\n**Aufgabe**\nZitronensaft enthält Vitamin C. Labors können den Gehalt mit einem Farbstoff namens DCPIP bestimmen. Betrachte im Modell diese drei Formen:\n- Form I: HO–C₆H₄–N=C₆H₂Cl₂=O\n- Form II: ⁻O–C₆H₄–N=C₆H₂Cl₂=O\n- Form III: HO–C₆H₄–NH–C₆H₂Cl₂–OH\n\nC₆H₄ und C₆H₂Cl₂ stehen für Ringe aus sechs Kohlenstoffatomen. Stickstoff und Sauerstoff sitzen an gegenüberliegenden Plätzen jedes Rings. Führen dort zwei Doppelbindungen nach außen, bleiben im Ring zwei Doppelbindungen. Sonst ist es ein Benzolring. Vernachlässige den Einfluss der Chloratome auf die Farbe.\n\nVom unreduzierten Farbstoff überwiegt in sauren Proben eine andere Form als in neutralem Wasser. Für diesen Anteil zählt im Modell jeweils nur die vorherrschende Form. Vitamin C reduziert den Farbstoff in saurer Lösung zu Form III. Pro Molekül gibt es dabei zwei Elektronen und zwei Protonen ab. Für alle Proben gilt im Modell, dass nur Vitamin C den Farbstoff reduziert. Die Tabellenwerte sind Beispieldaten. Du misst nichts selbst.\n\n**A · Drei Formen, vier Küvetten**\n\nDenk dir ein Molekül Z. Es ist gebaut wie Form I, nur sitzt links statt der –OH-Gruppe eine –CH₂–OH-Gruppe. Vergleiche bei Z, Form I und Form II die Anregung des Systems über beide Ringe. In welcher Reihenfolge erwartest du die Absorptionsmaxima, beginnend mit der kürzesten Wellenlänge? Begründe mit der Anbindung und Stärke des Donators, der Rolle des Akzeptors und dem Abstand der Stufen. Stelle für Form II eine weitere mesomere Grenzstruktur dar. Eine einzeilige Formel genügt.\n\nVier Flüssigkeiten bekommen gleich viel Farbstoff je Liter:\n1. Leitungswasser, weder sauer noch basisch\n2. Wasser mit Zitronensäure, so sauer wie die beiden Säfte\n3. frisch gepresster Zitronensaft, mit Wasser verdünnt\n4. derselbe Saft, nachdem er tagelang offen stand, genauso verdünnt\n\nBeim Stehen geht Vitamin C verloren. Sobald die Reaktion beendet ist, wird die Extinktion durch eine Schicht von 1,2 cm gemessen. Nur in Küvette 2 ist die Schicht 0,24 cm dick. Für jede Probe ist der passende Leerwert abgezogen. Nimm an, dass jede Form in allen Proben bei gleicher Teilchenzahl je Liter und gleicher Schichtdicke dasselbe Spektrum hat. Behandle die Tabellenwerte im Modell als exakt.\n\n| λ in nm | Küvette 1 | Küvette 2 | Küvette 3 | Küvette 4 |\n| --- | --- | --- | --- | --- |\n| 440 | 0,051 | 0,018 | 0,000 | 0,153 |\n| 475 | 0,113 | 0,043 | 0,000 | 0,339 |\n| 515 | 0,147 | 0,079 | 0,000 | 0,441 |\n| 565 | 0,091 | 0,141 | 0,000 | 0,273 |\n| 605 | 0,023 | 0,203 | 0,000 | 0,069 |\n| 645 | 0,004 | 0,151 | 0,000 | 0,012 |\n| 690 | 0,000 | 0,039 | 0,000 | 0,000 |\n\n- Ordne die vier Flüssigkeiten den Küvetten zu. Begründe die Zuordnung mit den Farbstoffformen und der Lage und Höhe der tabellierten Maxima. Berücksichtige die Schichtdicke.\n- Welcher Anteil des Farbstoffs ist im alten Saft noch farbig?\n- Bei welchen tabellierten Wellenlängen erreicht die Extinktion in Küvette 4 mindestens die halbe Höhe ihres Maximums?\n\nNun gibt man den Farbstoff tropfenweise in eine neue Portion sauren Saft.\n- Erkläre am Bau der Formen und an der Absorption, wie du erkennst, dass das Vitamin C verbraucht ist.\n- Welche Farbe siehst du beim ersten kleinen Überschuss an Farbstoff?\n- Stelle die Teilgleichung von Form I zu Form III mit Elektronen und Protonen auf.\n\nZur Orientierung: Schwächt eine Lösung vor allem grünes Licht, wirkt sie purpurfarben. Bei vorwiegender Absorption von Blau wirkt sie gelb und von Rot blaugrün. 515 nm liegt im grünen Bereich, 605 nm nach unserer Einteilung am Anfang des roten Bereichs.\n\n**B · Unter der Messgrenze**\n\nLeyla untersucht eine klare Limonade, die so sauer ist wie die Säfte. Sie gibt gleich viel Farbstoff je Liter dazu wie in A und misst unter denselben Bedingungen durch 1,2 cm bei den drei längsten Wellenlängen der Tabelle. Unterhalb von 0,095 meldet ihr Gerät nur „unter der Messgrenze“. Das zeigt es bei allen drei Messungen an. Leyla schreibt: „Die Anzeige passt dazu, dass viel Vitamin C in der Limonade ist. Damit ist es bewiesen.“\n\n- Prüfe beide Sätze anhand der Vergleichswerte im untersuchten Wellenlängenbereich.\n- Bei welcher tabellierten Wellenlänge würde schon eine kleine Abnahme des farbigen Anteils die Extinktion am stärksten senken? Begründe deine Wahl mit dem Vergleichswert.\n\nSende mir deine Antworten gesammelt. Wenn du nur einen Teil schickst, bestätige ich nur den Eingang und frage, ob noch etwas folgt. Wenn du nicht weiterkommst, kannst du abgeben, was du hast. Das wird dann so bewertet."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "7f1d2d7a-7ccf-5cde-a43c-b16de6dfd6a2",
+      "expectedStateVersion": 21,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 22
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 22,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7f1d2d7a-7ccf-5cde-a43c-b16de6dfd6a2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7f1d2d7a-7ccf-5cde-a43c-b16de6dfd6a2",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 21,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil A**\n\n**Reihenfolge der Maxima (kurz → lang): Z < Form I < Form II**\n\n- Der Akzeptor ist in allen drei Molekülen gleich: der chinoide Teil C₆H₂Cl₂=O mit der C=N-Brücke. Der Unterschied liegt nur im Donator am linken Ring.\n- **Z:** Die CH₂-Gruppe ist sp³ und trennt das O-Elektronenpaar vom Ring. Das freie Paar der OH-Gruppe ist also nicht konjugiert. Als Donator wirkt nur der alkylsubstituierte Ring (schwach, +I). Das HOMO wird kaum angehoben, die Lücke ist am größten, das Maximum liegt bei der kürzesten Wellenlänge.\n- **Form I:** Die OH-Gruppe sitzt direkt am Ring. Ihr freies Elektronenpaar koppelt per +M ins π-System, das ist ein mittelstarker Donator. Das HOMO steigt, die Lücke wird kleiner.\n- **Form II:** Der Sauerstoff ist O⁻ und direkt gebunden. Das ist der stärkste Donator, das HOMO liegt am höchsten und die Lücke ist am kleinsten.\n- Das passt zu den Tabellenwerten: Form I liegt bei etwa 515 nm (2,41 eV), Form II bei etwa 605 nm (2,05 eV). Die Stufe I → II beträgt rund 0,36 eV.\n- Die Reihenfolge der Stufen gilt qualitativ. Für Z habe ich keinen Zahlenwert.\n\n**Weitere Grenzstruktur von Form II:**\n⁻O–C₆H₄–N=C₆H₂Cl₂=O ↔ O=C₆H₄=N–C₆H₂Cl₂–O⁻ (beide Ringe chinoid, Ladung am rechten O)\n\n**Zuordnung der Küvetten**\n\n- **Küvette 3** (überall 0,000) ist der frische Saft. Genug Vitamin C hat den ganzen Farbstoff zu Form III reduziert. Form III hat unterbrochene Konjugation, absorbiert nur im UV und ist farblos.\n- **Küvette 2** hat ihr Maximum bei 605 nm, das ist Form II (blau). Form II überwiegt in neutralem Wasser, also ist es das **Leitungswasser**. Die Schicht ist nur 0,24 cm dick. Auf 1,2 cm umgerechnet (×5) ergibt sich 0,090 / 0,215 / 0,395 / 0,705 / 1,015 / 0,755 / 0,195. Das Maximum ist dann etwa 1,0 und der Farbstoff liegt vollständig als Form II vor.\n- **Küvette 1 und 4** haben beide das Maximum bei 515 nm. Das ist Form I, die in saurer Lösung vorliegt. Beide Schichten sind gleich dick. Küvette 4 ist an jeder Wellenlänge genau das Dreifache von Küvette 1 (z. B. 0,147 × 3 = 0,441). Beide haben dieselbe Form und dasselbe Spektrum, sie unterscheiden sich nur in der Menge.\n  - **Küvette 4** hat am meisten farbigen Farbstoff. Das ist die **Zitronensäure-Lösung ohne Vitamin C**, in der nichts reduziert wird.\n  - **Küvette 1** ist der **alte Saft**. Ein Teil des Farbstoffs wurde reduziert, der Rest ist noch farbig. Der Saft hat also noch etwas Vitamin C, aber weniger als der frische.\n\n**Anteil farbig im alten Saft:** 0,147 / 0,441 = 1/3, also etwa 33 %. Das gilt an jeder Wellenlänge. Rund zwei Drittel des Farbstoffs sind reduziert.\n\n**Halbe Höhe in Küvette 4:** Das Maximum ist 0,441, die Hälfte also 0,2205. Das erreichen **475 nm (0,339), 515 nm (0,441) und 565 nm (0,273)**. 440 nm (0,153) und 605 nm (0,069) liegen darunter.\n\n**Titration mit tropfenweise zugegebenem Farbstoff**\n\n- **Erkennen, dass das Vitamin C verbraucht ist:** Solange Vitamin C da ist, wird jeder Tropfen zu Form III reduziert. Dort ist das π-System durch die NH-Brücke unterbrochen, die beiden Ringe sind benzoid, und das Molekül absorbiert nur im UV. Die Lösung bleibt farblos. Sobald das Vitamin C verbraucht ist, bleibt Form I stehen. Sie ist über C=N und beide Ringe konjugiert, die Lücke ist klein, und sie absorbiert im Sichtbaren (bei etwa 515 nm). Die Lösung färbt sich und bleibt gefärbt. Das ist der Endpunkt.\n- **Farbe beim ersten Überschuss:** Form I absorbiert vor allem Grün (515 nm). Die Lösung wirkt daher **purpurfarben (rosa-rot)**.\n- **Teilgleichung:** HO–C₆H₄–N=C₆H₂Cl₂=O + 2 H⁺ + 2 e⁻ → HO–C₆H₄–NH–C₆H₂Cl₂–OH\n  - Die Ladung stimmt: (+2) + (−2) = 0 auf der linken Seite und neutral auf der rechten.\n  - Die Atome stimmen: Je ein H geht an N und an O.\n\n**Teil B**\n\n**Prüfung der beiden Sätze**\n\n- Die drei längsten Wellenlängen sind 605, 645 und 690 nm. Als Vergleich nehme ich Form I in saurer Lösung mit vollem Farbstoff, also Küvette 4 (gleicher Säuregrad, gleiche Schicht). Dort sind die Werte 0,069 / 0,012 / 0,000, alle **unter 0,095**.\n- Das Gerät würde also **auch ohne jedes Vitamin C** dreimal „unter der Messgrenze“ anzeigen.\n- **Satz 1 („Die Anzeige passt zu viel Vitamin C“):** Das ist nur im Sinn von „nicht widersprüchlich“ richtig. Die Anzeige passt genauso zu gar keinem Vitamin C und unterscheidet die beiden Fälle nicht. Sie liefert deshalb keinen Hinweis auf viel Vitamin C.\n- **Satz 2 („Damit ist es bewiesen“):** Das ist **falsch**. In diesem Bereich liegt selbst der unreduzierte Farbstoff unter der Messgrenze. Der Bereich ist ungeeignet, ein Beweis ist nicht möglich. Man müsste bei 515 nm (oder 475/565 nm) messen. Dort liegt der Vergleichswert deutlich über 0,095.\n\n**Wellenlänge mit stärkster Abnahme:** **515 nm**. Dort hat der volle Farbstoff in saurer Lösung den höchsten Wert (0,441). Bei gleichem relativen Rückgang des farbigen Anteils sinkt die Extinktion dort absolut am stärksten. Bei einem Rückgang um 10 % wären es 0,044 bei 515 nm, aber nur 0,007 bei 645 nm. Bei 515 nm wäre auch ein Anteil messbar, der bis auf etwa 0,095 / 0,441 ≈ 21,5 % gefallen ist.\n\nDas ist meine vollständige Abgabe für alle Teile von A und B.",
+   "coach": [
+    "**Ergebnis: 12 von 12 Punkten (Bestehensgrenze: 10). Bestanden und gespeichert.**\n\n**Bewertung nach Kriterien**\n- **A · Drei Formen (3/3):** Die Reihenfolge Z < Form I < Form II hast du richtig begründet. Dafür hast du erkannt, dass die CH₂-Gruppe in Z das freie Elektronenpaar vom Ring trennt. Außerdem wird der Donator von OH zu O⁻ immer stärker, und der Akzeptor C=O bleibt gleich. Die zweite Grenzstruktur von Form II stimmt.\n- **A · Zuordnung der Küvetten (3/3):** Du hast alle vier Flüssigkeiten richtig zugeordnet:\n  - Küvette 3: frischer Saft\n  - Küvette 2: Leitungswasser\n  - Küvette 4: Zitronensäure-Lösung\n  - Küvette 1: alter Saft\n\n  Die Schichtdicke hast du berücksichtigt (×5). Der farbige Anteil im alten Saft ist ein Drittel. Die Wellenlängen mit mindestens halber Höhe in Küvette 4 sind 475, 515 und 565 nm.\n- **A · Endpunkt (3/3):** Du hast erklärt, dass das durchgehende Donator-Akzeptor-System bei der Reduktion verloren geht und die Lösung farblos bleibt. Beim ersten Überschuss bleibt Form I stehen und absorbiert Grün, deshalb wirkt die Lösung purpurfarben. Die Teilgleichung mit 2 H⁺ und 2 e⁻ ist richtig.\n- **B · Messgrenze (3/3):** Du hast gezeigt, dass die saure Vergleichsprobe ohne Vitamin C bei 605, 645 und 690 nm ebenfalls unter 0,095 liegt. Die Anzeige beweist also nichts. Der empfindlichste Test liegt bei 515 nm.\n\n**Vergleich mit der Musterlösung:** Dein Weg stimmt weitgehend mit ihr überein. Ein Unterschied betrifft Leylas ersten Satz. Die Musterlösung nennt ihn richtig, weil viel Vitamin C den Farbstoff vollständig entfärben würde. Du hast ihn nur als „nicht widersprüchlich“ gewertet und dazu gesagt, dass die Anzeige keinen Hinweis liefert. Das ist strenger als die Musterlösung, kostet aber keinen Punkt, weil der Kern stimmt: Die Anzeige beweist nichts.\n\n**Damit hast du alle sieben Ziele dieses Abschnitts gemeistert.** Das sind drei Lernziele und vier Prüfungen und Übungen. Gerade sind keine weiteren Ziele in deinem aktuellen Fokus verfügbar. Wie es weitergeht, legst du auf skillpilot.com im Cockpit fest, zum Beispiel mit einem neuen Fokus oder Lernplan.\n\nMöchtest du noch Fragen zu einer der Prüfungen besprechen, oder machst du für heute Schluss?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "7f1d2d7a-7ccf-5cde-a43c-b16de6dfd6a2",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "7f1d2d7a-7ccf-5cde-a43c-b16de6dfd6a2",
+      "expectedStateVersion": 22,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "7f1d2d7a-7ccf-5cde-a43c-b16de6dfd6a2",
+      "savedMastery": 1,
+      "stateVersion": 23,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 22,
+    "learner": 46
+   }
+  },
+  {
+   "index": 22,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung, das war hilfreich. Eine Frage noch zu Leylas erstem Satz: Du schreibst, die Musterlösung nennt ihn richtig, weil viel Vitamin C den Farbstoff vollständig entfärben würde. Heißt das, der Satz ist nur dann richtig, wenn man ihn als „passt dazu“ liest und nicht als Hinweis? Denn ohne Vitamin C wäre die Anzeige in diesem Bereich ja dieselbe.\n\nDanach möchte ich gern weiterlernen, ich habe heute noch Zeit und möchte mit dem nächsten Thema anfangen.",
+   "coach": [
+    "**Zu Leylas erstem Satz:** Ja, du liest es richtig. Er stimmt nur als „passt dazu“. Wenn viel Vitamin C den ganzen Farbstoff entfärbt, liegt die Extinktion überall unter der Messgrenze, und die Anzeige ist mit dieser Aussage vereinbar. Als Hinweis taugt sie nicht, weil dieselbe Anzeige in diesem Wellenlängenbereich auch ohne Vitamin C erscheint, wie die saure Vergleichsprobe in Küvette 4 zeigt. Die Musterlösung nennt den Satz zwar richtig, aber nur in diesem engen Sinn. Der entscheidende Fehler liegt im zweiten Satz („bewiesen“). Deine strengere Lesart ist fachlich sauber.\n\n**Weiter geht's.** Die sieben Ziele im aktuellen Fokus hast du abgeschlossen, deshalb steht gerade kein nächstes Ziel fest. Du kannst einen Lernbereich als neuen Fokus wählen:\n\n1. **Farbe und Licht** (empfohlen): Dieser Bereich enthält deinen Abschnitt „Farbe aus dem Molekülbau vorhersagen“. Er hat noch weitere Ziele, zum Beispiel „Absorbiertes und reflektiertes Licht verknüpfen“ und „Farbigkeit durch delokalisierte Elektronen erklären“.\n2. **Halbjahr Q2**: der größere Bereich mit weiteren Themen wie Ammoniak, Katalyse oder Konzentrationsvariation.\n3. **Sekundarstufe II**: der Gesamtbereich.\n4. **Chemie**: die gemeinsame Wurzel für das ganze Fach.\n\nWelchen Bereich möchtest du als Fokus setzen? Sag mir die Nummer, dann lege ich ihn fest und wir starten mit dem nächsten Ziel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 23
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 10.5,
+    "learner": 3.4
+   }
+  },
+  {
+   "index": 23,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Erklärung, jetzt ist mir der Unterschied klar: Der Satz gilt nur als „passt dazu“, nicht als Hinweis, und der eigentliche Fehler liegt im „bewiesen“.\n\nIch möchte gern weiterlernen und wähle Nummer 1, **Farbe und Licht**, wie du es empfiehlst.",
+   "coach": [
+    "Der Fokus liegt jetzt auf **Farbe und Licht**. In diesem Bereich hast du bereits 10 von 16 Zielen. Zur Auswahl stehen vier Ziele:\n\n1. **Fotometrische Konzentrationsbestimmungen auswerten** (Lernziel, kein Test). Du lernst, Absorptionsmaxima zu bestimmen, eine Kalibriergerade zu erstellen, daraus die Konzentration eines Reinstoffs abzulesen und die Genauigkeit der Bestimmung zu beurteilen. Das ist ein neues Thema und baut auf dem auf, was du heute mit Extinktionen gemacht hast. Das empfehle ich als Nächstes.\n2. **Übung: Absorbiertes und reflektiertes Licht verknüpfen** (Prüfung).\n3. **Übung: Farbigkeit durch delokalisierte Elektronen erklären** (Prüfung).\n4. **Eine Tomate wird reif** (Prüfung). Hier erklärst du die Farben unreifer und reifer Tomaten mit absorbiertem und reflektiertem Licht und mit einem Energiestufenschema. Außerdem schließt du aus der Lichtabsorption zweier Lösungen auf den Bau eines Moleküls und prüfst eine Behauptung über eine leuchtende Lösung.\n\nBei den Prüfungen arbeitest du wieder allein und gibst einmal ab. Mit welchem Ziel möchtest du anfangen? Sag mir die Nummer."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-sekii-chemistry-lk:structure:9e85826d-d275-57f7-93e4-cd435ed753eb"
+      ],
+      "expectedStateVersion": 23,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 24
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 24,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "6d6a998e-f6e2-5a25-9f63-a98999904f29"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11.7,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 24,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich möchte mit Nummer 1 anfangen: **Fotometrische Konzentrationsbestimmungen auswerten**. Das empfiehlst du als Nächstes, und es baut auf den Extinktionen von heute auf.",
+   "coach": [
+    "Dein aktives Lernziel: Fotometrische Konzentrationsbestimmungen auswerten\n\nKein Lernplan eingerichtet. Einen Lernplan richtest du auf skillpilot.com unter „Kurse planen“ ein.\n\n**Einstieg:** Für Nitrat, NO₃⁻, gilt im Trinkwasser in Deutschland ein Grenzwert von 50 mg/L. Nitrat ist farblos. Wie misst man es trotzdem?\n\nIm Labor entsteht aus Nitrat über eine Zwischenstufe ein purpurroter Farbstoff. Das Fotometer misst, wie stark das Licht in der Küvette abgeschwächt wird. Aus der Lichtintensität I₀ vor der Küvette und I dahinter berechnest du die Extinktion:\n\nE = lg(I₀ / I)\n\nKommt ein Zehntel des Lichts hindurch, ist E = 1. Allgemein kommt der Anteil 10^(−E) an. In verdünnten Lösungen ist der Beitrag des Farbstoffs zu E bei fester Wellenlänge proportional zur Konzentration und zur Länge des Lichtwegs.\n\n**Welche Wellenlänge?** Beispieldaten nach Leerwertabzug: bei 500 nm ist E = 0,38, bei 540 nm E = 0,64 und bei 580 nm E = 0,21. Das Maximum liegt bei 540 nm, im Grünen. Dazu passt das Purpurrot der Lösung. Dort ändert mehr Farbstoff die Extinktion am stärksten, deshalb misst man dort.\n\n**Kalibrierung:** Du misst bei dieser Wellenlänge Standards, also Lösungen mit bekanntem Gehalt, und behandelst sie wie die Probe:\n\n| Nitrat in mg/L | 0 | 10 | 20 | 30 | 40 |\n| --- | --- | --- | --- | --- | --- |\n| E (Rohwert) | 0,03 | 0,19 | 0,35 | 0,51 | 0,67 |\n\nOhne Nitrat zeigt das Gerät 0,03. Diesen Leerwert ziehst du einmal ab. Trägst du den Gehalt waagerecht und die korrigierte Extinktion senkrecht auf, liegen die Punkte auf einer Geraden durch null, der Kalibriergeraden. Sie steigt je mg/L um 0,64 / 40 = 0,016.\n\n**Probe:** Die Wasserprobe zeigt 0,47, ohne Leerwert 0,44. Aus 0,44 / 0,016 = 27,5 folgt 27,5 mg/L. Das liegt unter dem Grenzwert.\n\n**Grenzen:** Über dem Rohwert 0,67 ist die Gerade ungeprüft. Dann verdünnst du vor der Farbreaktion, zum Beispiel 10 mL auf 50 mL. Liegt der neue Wert im Bereich, rechnest du den berechneten Gehalt mal fünf.\n\n**Streuung und Richtigkeit:** Messwerte wie 0,47, 0,47 und 0,48 streuen wenig. Das spricht für gute Präzision. Daraus folgt aber keine Richtigkeit. Falsch angesetzte Standards können alle Ergebnisse gleichmäßig verschieben. Findest du bei einer unabhängigen Kontrolle statt 20 mg/L nur 18 mg/L, also ein Zehntel zu wenig, prüfst du zuerst die Kalibrierung.\n\n**Deine Aufgabe:** Eine zweite Nitratprobe soll untersucht werden. Mit demselben Verfahren, den gleichen Standards und demselben Leerwert (0,03) misst du die Rohwerte 0,53, 0,54 und 0,53.\n\n1. Berechne die korrigierten Extinktionen und den Nitratgehalt der Probe als Mittelwert. Liegt sie unter dem Grenzwert von 50 mg/L?\n2. Gib die Spannweite der drei Messwerte an. Was sagt sie über die Präzision, und was sagt sie nicht über die Richtigkeit?\n3. Eine unabhängige Kontrolle einer 30-mg/L-Lösung ergibt mit derselben Kalibrierung nur 27 mg/L. Was würdest du als Erstes prüfen? Begründe kurz.\n\nWenn du bei einem Teil unsicher bist, sag es, dann erkläre ich ihn dir mit einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "ba621c67-b750-5e45-ab37-a51ea45e3ccf",
+      "expectedStateVersion": 24,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 25
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 25,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ba621c67-b750-5e45-ab37-a51ea45e3ccf",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "6d6a998e-f6e2-5a25-9f63-a98999904f29"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "ba621c67-b750-5e45-ab37-a51ea45e3ccf",
+      "expectedStateVersion": 25
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "ba621c67-b750-5e45-ab37-a51ea45e3ccf",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 20.3,
+    "learner": 2.1
+   }
+  }
+ ]
+}

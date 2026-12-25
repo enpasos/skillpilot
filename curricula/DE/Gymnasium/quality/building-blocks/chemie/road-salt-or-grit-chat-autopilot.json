@@ -1,0 +1,915 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "030fee39-9bb8-584d-9efc-30564b038c34",
+ "label": "road-salt-or-grit",
+ "title": "Streusalz oder Splitt?",
+ "taskId": "799556bc-5f04-5125-bf93-c31348e5d4b1",
+ "contentSha256": "sha256:a936fdbb631e498ad63aa527d0efb3c7fb5a41d243ed5b91917d55573675efc2",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c3d42c2b51df6fdcda0b90b37f32abae95065f32",
+  "backendBuild": "c3d42c2b51df6fdcda0b90b37f32abae95065f32",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:af45283079d29296234a4b504bbc68eb225ddfadff56b44a80b43ae991ecbc96"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ea8080bd9adc1b3049b76459af6ccbc14bdf474319142f76eeb5cb4983578c6b",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:3a0c1b8482aa64735efb06b63b6bea4d6d251d080cf8536dc69aabd0636e8257",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:4f7f19c4e20176a56366e79106499d554bf78100d8d3a42be67dcbe12a0a48ca"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-a7c0c31d",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "road-salt-or-grit"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 11,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-a7c0c31d/autopilot/walk-autopilot-transcript-11.json",
+   "finalSha256": "sha256:6d48a4a2e9c9461a193ffec5bd33370064d64bcf96f4eee13756d40218be84ca",
+   "sha256": "sha256:7b57c4c9e166660cf0bc21005c2e66bf552051c4d860fc15aef1c8d97dbf4433",
+   "bytes": 50753,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 1,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog; where its task asks for research of its own, it searched and read the public web without the pages of this project, and the turn lists each look-up",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "5b1bb5d9-07b1-5ba9-b320-cc97be917c60",
+   "chosenBy": "backend",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "5b1bb5d9-07b1-5ba9-b320-cc97be917c60",
+     "completed": true,
+     "turn": 1,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "431a0f03-f28a-5e56-a61f-000336d0b410",
+     "completed": true,
+     "turn": 4,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "1df17884-96ae-57d7-9da9-dbebd082596f",
+     "completed": true,
+     "turn": 6,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 2,
+   "conversation": 1,
+   "stoppedAtGoalId": "431a0f03-f28a-5e56-a61f-000336d0b410",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 3,
+   "newLearningSession": true,
+   "resumedAtGoalId": "431a0f03-f28a-5e56-a61f-000336d0b410",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "799556bc-5f04-5125-bf93-c31348e5d4b1",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:6198da44c6e6d0c23adb22917d5320ce83ac3cc20c4a9b6f9a6ffcdbc686b45e",
+    "rubricRevision": "sha256:1853fde23ee8d267e41f3637d412154549c48b3c0ed8499b95de97889c0463a2",
+    "fingerprint": "sha256:88b9ff0011e84f8bb8f112f1236d41ff8f3648bf215ac5b3a83be8898c48a986",
+    "passedAt": "2026-12-24T19:42:03.057345Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 7,
+   "taskCoverage": 1,
+   "handedInTurn": 8,
+   "evaluatedInTurn": 8,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 8,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 8,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:6198da44c6e6d0c23adb22917d5320ce83ac3cc20c4a9b6f9a6ffcdbc686b45e",
+    "rubricRevision": "sha256:1853fde23ee8d267e41f3637d412154549c48b3c0ed8499b95de97889c0463a2",
+    "fingerprint": "sha256:88b9ff0011e84f8bb8f112f1236d41ff8f3648bf215ac5b3a83be8898c48a986",
+    "passedAt": "2026-12-24T19:42:03.057345Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "e7c363d4-e02d-4895-8750-ba62c2eb63fe",
+   "toTitle": "Chemische Symbole und Formeln sicher nutzen",
+   "to": {
+    "outside": true
+   },
+   "turn": 10,
+   "by": "coachFocus",
+   "chosenBy": "area by the learner in chat, goal by the backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "5b1bb5d9-07b1-5ba9-b320-cc97be917c60",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 1,
+   "goalId": "431a0f03-f28a-5e56-a61f-000336d0b410",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 4,
+   "goalId": "1df17884-96ae-57d7-9da9-dbebd082596f",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 6,
+   "goalId": "799556bc-5f04-5125-bf93-c31348e5d4b1",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 10,
+   "goalId": "e7c363d4-e02d-4895-8750-ba62c2eb63fe",
+   "preparedStart": false,
+   "by": "coachFocus"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T19:38:58.992Z",
+   "endedAt": "2026-12-24T19:39:58.574Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-24T19:39:59.291Z",
+   "endedAt": "2026-12-24T19:42:39.029Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "5b1bb5d9-07b1-5ba9-b320-cc97be917c60": "Chemische Informationen aus Quellen erschließen",
+  "431a0f03-f28a-5e56-a61f-000336d0b410": "Chemische Pro- und Kontra-Argumente abwägen",
+  "1df17884-96ae-57d7-9da9-dbebd082596f": "Chemische Handlungsoptionen kriteriengeleitet bewerten",
+  "799556bc-5f04-5125-bf93-c31348e5d4b1": "Lichter für die Nachtwanderung",
+  "e7c363d4-e02d-4895-8750-ba62c2eb63fe": "Chemische Symbole und Formeln sicher nutzen",
+  "72236f2c-771e-4ab6-933a-e549ee49d15b": "Kern-Hülle-Modell und Atombausteine beschreiben"
+ },
+ "cost": {
+  "coachUsd": 0.7483,
+  "learnerUsd": 0.3899,
+  "totalUsd": 1.1382
+ },
+ "startedAt": "2026-12-24T19:38:58.992Z",
+ "finishedAt": "2026-12-24T19:42:39.029Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Chemische Informationen aus Quellen erschließen\n\nKein Lernplan eingerichtet. Einen Lernplan richtest du auf skillpilot.com unter „Kurse planen“ ein.\n\n**Worum es geht:** Gestern war die Straße vor der Schule nass. Heute früh hat die Fahrbahn −4 °C. Neben der Straße ist eine Pfütze zugefroren, die Straße selbst ist aber noch nass. Warum ist das so? Du willst es im Klassenchat erklären. Dafür musst du entscheiden, welche Quellen dir helfen und wie du sie nutzt.\n\n**Ein Beispiel mit drei erfundenen Quellen:**\n- **Messbericht „Schulstraße“:** Der Winterdienst hat dort gestern Kochsalz gestreut. Das liefert den Ort und das Streumittel.\n- **Fachtext „Eis und Salz“:** Eine Kochsalzlösung gefriert bei tieferer Temperatur als reines Wasser. Reines Wasser gefriert bei 0 °C. Löst du 10 g Kochsalz in 100 g Wasser, bildet sich erst bei rund −6 °C Eis. Die heutigen −4 °C liegen dazwischen. Das erklärt die Wirkung.\n- **Werbung „Eisfrei bis −21 °C!“:** Dieser tiefste Gefrierpunkt stimmt für eine Kochsalzlösung mit etwa 23 % Salz. Der Händler will aber Salz verkaufen. Auf der Straße verdünnt Schmelzwasser die Lösung, deshalb hilft Kochsalz dort meist nur bis etwa −10 °C. Du solltest diesen Wert also nicht für jede Straße übernehmen.\n\n**Eine mögliche Antwort für den Chat:** „Laut Messbericht wurde vor der Schule Salz gestreut. Laut dem Text ‚Eis und Salz‘ gefriert Salzwasser bei tieferer Temperatur. Mit genug Salz kann das Wasser heute noch flüssig sein. Wie viel Salz darin ist, wissen wir nicht.“ Bei einer Internetseite gehören außerdem Verfasser, Titel, Datum und Adresse dazu.\n\n**Jetzt bist du dran:**\n\n*Nasse Erde und trotzdem Durst?* Am Rand des Schulhofs stehen Büsche. Nach dem Winter fragt die Garten-AG, wie Streusalz den Büschen trotz feuchter Erde schaden kann und was auf dem geräumten Weg gegen Glätte hilft.\n\n1. Suche selbst zwei verschiedene Internetseiten dazu. Gib für jede Seite Verfasser oder Einrichtung, Titel, Datum und vollständige Adresse an. Fehlt das Datum, nenne deinen Abruftag.\n2. Füge je einen kurzen wörtlichen Beleg mit der Überschrift des Abschnitts bei, damit man deine Antwort ohne Öffnen der Seiten prüfen kann.\n3. Ordne die Belege den beiden Fragen zu: Schaden an den Büschen und Mittel gegen Glätte.\n4. Schreib für die Garten-AG eine kurze Antwort in eigenen Worten. Woran erkennt ihr im Beleg, ob das vorgeschlagene Mittel Eis taut oder nur den Halt verbessert?\n\nWenn du vorher etwas klären oder dir etwas erklären lassen möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 7,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5b1bb5d9-07b1-5ba9-b320-cc97be917c60",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "5b1bb5d9-07b1-5ba9-b320-cc97be917c60",
+      "expectedStateVersion": 7,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5b1bb5d9-07b1-5ba9-b320-cc97be917c60",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.9
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich habe zwei Seiten des Umweltbundesamts (UBA) gelesen. Beide sind Antworten aus der Rubrik „UBA fragen“. Das ist zwar dieselbe Einrichtung, aber zwei verschiedene Seiten. Ich habe Salzschäden und Glätte getrennt gesucht und im Suchergebnis keine zweite Einrichtung geöffnet.\n\n**Seite 1 (Schaden an den Büschen)**\n- Einrichtung: Umweltbundesamt. Einen Verfasser nennt die Seite nicht.\n- Titel: „Welche Schäden verursacht Streusalz an Pflanzen, Böden, Tieren und Bauwerken?“\n- Datum: Die Seite nennt keins. Mein Abruftag ist der 24.12.2026.\n- Adresse: https://www.umweltbundesamt.de/service/uba-fragen/welche-schaeden-verursacht-streusalz-an-pflanzen\n- Beleg: Der Antworttext hat keine eigene Zwischenüberschrift, nur den Seitentitel. Dort steht: „Gelangt Streusalz in den Boden, schädigt es die Wurzeln von Straßenbäumen“. Außerdem steht dort, dass es „die Wasseraufnahme [erschwert] und […] zu vorzeitigem Laubfall sowie verminderter Vitalität der Pflanzen“ führt.\n\n**Seite 2 (Mittel gegen Glätte)**\n- Einrichtung: Umweltbundesamt. Einen Verfasser nennt die Seite nicht.\n- Titel: „Wie beseitige ich Schnee und Glätte umweltschonend ohne den Einsatz von Salz?“\n- Datum: Die Seite nennt keins. Mein Abruftag ist der 24.12.2026.\n- Adresse: https://www.umweltbundesamt.de/service/uba-fragen/wie-beseitige-ich-schnee-glaette-umweltschonend\n- Beleg: Auch hier gibt es keine Zwischenüberschrift. Man soll „sparsam mit salzfreien, abstumpfenden Mitteln wie Sand, Splitt oder Granulat“ streuen. Diese Mittel sollen „die Griffigkeit erhöhen“.\n\n**Zuordnung**\n- Schaden an den Büschen: Seite 1.\n- Mittel gegen Glätte: Seite 2.\n\n**Antwort für die Garten-AG (in eigenen Worten)**\nLaut UBA gelangt Streusalz in den Boden und schädigt dort die Wurzeln. Die Pflanzen können dann schlechter Wasser aufnehmen. Der Boden kann also feucht sein, und die Büsche haben trotzdem „Durst“. Ihre Vitalität sinkt, und sie verlieren früher Laub. Warum das trotz feuchter Erde passiert, erklärt die Seite nicht. Ich vermute, dass das Salz im Boden das Wasser schwerer verfügbar macht. Das habe ich aber nicht belegt. Auf dem geräumten Weg empfiehlt das UBA Sand, Splitt oder Granulat statt Salz. Diese Mittel tauen kein Eis. Sie machen den Weg nur griffiger.\n\n**Woran erkennt man im Beleg, ob ein Mittel taut oder nur den Halt verbessert?**\nMan achtet auf die Wörter. „Griffigkeit erhöhen“ und „abstumpfend“ bedeuten, dass nur der Halt besser wird. Ein Mittel taut Eis nur dann, wenn der Text sagt, dass es Eis schmilzt oder den Gefrierpunkt senkt, so wie bei Salz. Das steht bei Seite 2 nicht. Die Seite nennt keine Wirkung zum Auftauen.\n\nEine Einschränkung habe ich noch. Seite 1 und Seite 2 haben kein Datum. Die Daten am Seitenrand gehören zu anderen Meldungen. Ich weiß also nicht, wie aktuell die Angaben sind. Eine Zahl zur Streumenge habe ich nur in einem Suchergebnis gesehen. Auf der geöffneten Seite stand sie nicht, deshalb nenne ich sie nicht.",
+   "coach": [
+    "Das Lernziel „Chemische Informationen aus Quellen erschließen“ ist nach meiner Einschätzung gemeistert und gespeichert.\n\n**Das hast du gezeigt:**\n- Du hast zwei selbst gefundene Seiten vollständig angegeben. Dazu gehören Einrichtung, Titel, Adresse und Abruftag, weil das Datum fehlt. Dass es dieselbe Einrichtung ist, hast du offen benannt.\n- Die wörtlichen Belege hast du passend den beiden Fragen zugeordnet. Dass die Seiten keine Zwischenüberschrift haben, hast du ehrlich vermerkt.\n- Deine Antwort für die Garten-AG ist in eigenen Worten geschrieben. Du hast die Folge für die Wasseraufnahme erklärt: feuchter Boden, aber trotzdem „Durst“. Du hast auch klar getrennt, was belegt ist und was nur deine Vermutung ist. Das gilt für den Mechanismus im Boden und für die Streumenge, die nur im Suchergebnis stand.\n- Du erkennst an den Formulierungen im Beleg, ob ein Mittel Eis taut oder nur den Halt verbessert. „Griffigkeit erhöhen“ und „abstumpfend“ stehen für mehr Halt, ohne Auftauen. Dass die Seite kein Auftauen nennt, hast du ebenfalls festgehalten.\n\nAls Nächstes käme „Chemische Pro- und Kontra-Argumente abwägen“. Dabei suchst du belegte Argumente für und gegen Salz oder Splitt und gewichtest sie nach Kriterien. Passt es dir, damit weiterzumachen, oder möchtest du vorher noch etwas zu diesem Ziel besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "5b1bb5d9-07b1-5ba9-b320-cc97be917c60",
+      "expectedStateVersion": 7,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "5b1bb5d9-07b1-5ba9-b320-cc97be917c60",
+      "savedMastery": 1,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "431a0f03-f28a-5e56-a61f-000336d0b410",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "learnerResearch": [
+    {
+     "tool": "WebSearch",
+     "target": "Streusalz Schäden an Bäumen und Sträuchern Wirkung auf Pflanzen Wurzeln",
+     "ok": true
+    },
+    {
+     "tool": "WebSearch",
+     "target": "Glätte Gehweg umweltfreundlich abstumpfende Mittel Splitt statt Streusalz",
+     "ok": true
+    },
+    {
+     "tool": "WebFetch",
+     "target": "https://www.umweltbundesamt.de/service/uba-fragen/welche-schaeden-verursacht-streusalz-an-pflanzen",
+     "ok": true
+    },
+    {
+     "tool": "WebFetch",
+     "target": "https://www.umweltbundesamt.de/service/uba-fragen/wie-beseitige-ich-schnee-glaette-umweltschonend",
+     "ok": true
+    }
+   ],
+   "state": {
+    "activeGoalId": "431a0f03-f28a-5e56-a61f-000336d0b410",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.4,
+    "learner": 32.1
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, danke für die gute Arbeit heute! Dein Fortschritt ist gespeichert. Wenn du weitermachen möchtest, starte auf skillpilot.com einfach wieder über „Lernen starten“. Frohe Weihnachten!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "431a0f03-f28a-5e56-a61f-000336d0b410",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.4
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Chemische Pro- und Kontra-Argumente abwägen\n\nWillkommen zurück! Du hast schon einen Teil des Weges geschafft, denn dein Vorwissen „Chemische Informationen aus Quellen erschließen“ ist erledigt. Heute geht es darum, ein chemisches Thema fair zu bewerten. Du sammelst Argumente dafür und dagegen und wägst sie dann begründet ab.\n\n**Das Beispiel:** Dein Bus muss morgens einen steilen Berg hinauf. Am Straßenrand liegt ein Brunnen. Eine Mitschülerin sagt: „Lieber Splitt, der bringt kein Salz ins Grundwasser.“ Der Busfahrer will die dünne Eisschicht loswerden. Was spricht bei leichtem Frost für Salz, was dagegen?\n\n**Das Vorgehen:**\n1. **Kriterien festlegen.** Ein Kriterium ist ein Maßstab, zum Beispiel Sicherheit, Umweltschutz oder Kosten.\n2. **Belege suchen.** Salz löst sich im dünnen Wasserfilm auf dem Eis. Salzwasser gefriert erst bei tieferer Temperatur, deshalb kann weiteres Eis schmelzen. Das spricht am Hang für Salz. Gelöstes Salz kann mit dem Schmelzwasser ins Grundwasser gelangen. Wie viel davon den Brunnen erreicht, weiß man aber nicht. Splitt gibt den Reifen Halt, taut das Eis aber nicht weg, und die Stadt muss ihn später wieder einsammeln.\n3. **Abwägen.** Zählen reicht nicht. Du musst begründen, welches Kriterium am jeweiligen Ort mehr wiegt.\n\n**Jetzt bist du dran:** Vor einem Spiel ist die Fußgängerbrücke zum Stadion vereist. In einem erfundenen Test bei leichtem Frost wurden zwei gleich große Stücke der Brücke gleich gründlich geräumt. Nach 25 min war die Fläche mit Salz eisfrei. Auf der Fläche mit Splitt lag noch Eis. Wie rutschig es war, hat niemand geprüft. Die Brücke hat ein Geländer aus Stahl. Salzwasser kann Stahl schneller rosten lassen.\n\nEin Fan meint: „Mit Splitt liegt noch Eis da. Also stürzen dort mehr Leute.“\n\n1. Leite aus dem Test und den Angaben zum Geländer selbst je ein Argument **für** und eines **gegen** Salz ab.\n2. Was davon passt zur Aussage des Fans, und was geht über die Daten hinaus?\n3. Lege fest, welche Kriterien du für den Spieltag wie stark gewichtest. Was empfiehlst du, und welche zusätzliche Beobachtung könnte deine Meinung ändern?\n\nSchreib einfach auf, was dir einfällt. Wenn du an einer Stelle nicht weiterkommst, sag Bescheid, dann erkläre ich dir das genauer."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "431a0f03-f28a-5e56-a61f-000336d0b410",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "431a0f03-f28a-5e56-a61f-000336d0b410",
+      "expectedStateVersion": 8
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "431a0f03-f28a-5e56-a61f-000336d0b410",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.8
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Mein Rechenweg ist hier eher ein Gedankenweg:\n\n**1. Argumente**\n- **Für Salz:** Im Test war die Salzfläche nach 25 min eisfrei, die Splittfläche nicht. Salz löst sich im Wasserfilm, das Salzwasser gefriert erst bei tieferer Temperatur, und so schmilzt das Eis. Das ist ein Pluspunkt für die Sicherheit.\n- **Gegen Salz:** Das Geländer ist aus Stahl, und Salzwasser kann Stahl schneller rosten lassen. Das könnte auf Dauer das Geländer schädigen und Reparaturkosten verursachen.\n\n**2. Aussage des Fans**\n- **Passt zu den Daten:** „Mit Splitt liegt noch Eis da.“ Das hat der Test gezeigt, zumindest bei leichtem Frost und nach 25 min.\n- **Geht über die Daten hinaus:** „Also stürzen dort mehr Leute.“ Die Rutschigkeit wurde nicht geprüft. Splitt gibt den Schuhen vielleicht trotz Eis Halt. Außerdem hat niemand Stürze gezählt. Der Fan schließt also von „Eis liegt noch da“ auf „mehr Stürze“, und das ist nur eine Vermutung.\n\n**3. Gewichtung und Empfehlung**\n- **Sicherheit der Fans:** sehr hoch, weil viele Menschen gleichzeitig über die Brücke gehen.\n- **Zeit:** hoch, weil bis zum Spiel nicht viel Zeit bleibt und Salz im Test schneller wirkte.\n- **Schäden am Geländer und Kosten:** mittel. Rost ist ärgerlich, aber er entsteht langsam und lässt sich vielleicht begrenzen, zum Beispiel durch Abspülen oder Pflege nach dem Spiel.\n- **Umwelt (Grundwasser):** gering bis mittel. Über einen Brunnen oder ein Gewässer steht in der Aufgabe nichts, das weiß ich also nicht.\n\nIch empfehle deshalb **Salz** auf der Brücke und danach das Geländer zu kontrollieren. Das ist eine Abwägung und keine reine Zählung der Argumente, denn die Sicherheit wiegt hier mehr als der mögliche Rost.\n\n**Beobachtungen, die meine Meinung ändern könnten:**\n- Ein Rutschtest zeigt, dass Splitt trotz Eis genauso guten Halt gibt wie die Salzfläche. Dann würde ich eher Splitt nehmen.\n- Es fällt deutlich kältere Temperatur als „leichter Frost“, sodass Salz schlechter wirkt.\n- Unter der Brücke liegt ein Bach oder Brunnen, oder das Geländer rostet nachweislich schon stark.",
+   "coach": [
+    "Das war eine starke Abwägung. Meiner Einschätzung nach ist das Lernziel „Chemische Pro- und Kontra-Argumente abwägen“ damit gemeistert und gespeichert.\n\nDas hast du allein gezeigt:\n- **Argumente ableiten:** Du hast aus dem Test einen Vorteil des Salzes abgeleitet, nämlich die eisfreie Fläche nach 25 min. Aus dem Stahlgeländer hast du ein Risiko abgeleitet, nämlich Rost und Folgekosten.\n- **Beobachtung und Vermutung trennen:** „Mit Splitt liegt noch Eis da“ hat der Test gezeigt. „Also stürzen dort mehr Leute“ ist dagegen eine Vermutung, weil niemand die Rutschigkeit geprüft oder Stürze gezählt hat.\n- **Gewichten und entscheiden:** Du hast die Kriterien begründet gewichtet und dich für Salz entschieden. Außerdem hast du drei Beobachtungen genannt, die deine Entscheidung ändern könnten. Dass du die Umwelt auf der Brücke nur gering gewichtest, weil über einen Brunnen oder Bach nichts bekannt ist, war sauber gedacht.\n\nDas nächste Thema wäre „Chemische Handlungsoptionen kriteriengeleitet bewerten“. Dort bewertest du eine Entscheidung wie „Soll die Stadt alle Straßen salzen?“ mit mehreren Kriterien und einer Punktewertung. Du siehst dabei auch, wie sich die Wahl ändert, wenn du ein Gewicht änderst.\n\nIst es für dich in Ordnung, dort weiterzumachen? Oder möchtest du noch bei diesem Ziel bleiben und etwas fragen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "431a0f03-f28a-5e56-a61f-000336d0b410",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "431a0f03-f28a-5e56-a61f-000336d0b410",
+      "savedMastery": 1,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1df17884-96ae-57d7-9da9-dbebd082596f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1df17884-96ae-57d7-9da9-dbebd082596f",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.4,
+    "learner": 12.1
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Chemische Handlungsoptionen kriteriengeleitet bewerten\n\n**Die Ausgangsfrage:** Soll die Stadt bei Glatteis alle Straßen salzen? Stell dir vor, du sitzt im Jugendrat.\n\n**Zum Vergleich ein Schulfest:** Ihr habt die Wahl zwischen Mehrwegflaschen aus Glas, Mehrwegflaschen aus Kunststoff und Einwegflaschen. Ihr fragt, wie leicht sie zerbrechen und wie oft man sie wieder füllen kann. Genauso suchst du bei Glatteis passende Fragen. Sie lassen sich in Gruppen ordnen:\n- **Sicherheit:** Wie gut verhindert die Stadt Stürze?\n- **Umwelt:** Wie viel Salz gelangt ins Grundwasser?\n- **Wirtschaft:** Salz fördert Rost an Autos und Brücken. Was kosten die Reparaturen?\n- **Soziales:** Kommen Menschen mit Rollator zur Haltestelle?\n- **Ethik:** Ist es fair, späteren Generationen die Schäden zu überlassen?\n\n**Entscheiden mit Punkten.** Im erfundenen Beispiel bei leichtem Frost gibt es je 1 bis 3 Punkte, mehr ist besser. Weil gerade viele Menschen stürzen, zählt Sicherheit doppelt, der Bodenschutz einfach.\n\n| Nach dem Räumen | Sicherheit | Bodenschutz |\n| --- | --- | --- |\n| überall Salz | 3 | 1 |\n| überall Splitt | 1 | 3 |\n| Salz an Gefahrenstellen, sonst Splitt | 3 | 2 |\n\nDu multiplizierst die Punkte mit dem Gewicht und addierst. Salz ergibt 3·2+1 = 7, Splitt 1·2+3 = 5 und der gemischte Plan 3·2+2 = 8. Ich würde also nur an Gefahrenstellen salzen.\n\nZählt der Bodenschutz künftig fünfmal, ergeben sich in derselben Reihenfolge 6+5 = 11, 2+15 = 17 und 6+10 = 16. Jetzt gewinnt Splitt. War die erste Rechnung falsch? Nein. Chemie erklärt die Wirkung des Salzes. Wie wichtig uns die Folgen sind, legen wir fest. Müssen alle die Haltestelle erreichen können, scheiden Pläne, die das nicht leisten, schon vor dem Punktevergleich aus.\n\n**Deine Aufgabe: Zwei Wege zur Bücherei**\nZur Bücherei führen eine kurze Treppe und eine lange Rampe. Bei leichtem Frost sind beide nach dem Schneeräumen noch glatt. Viele Kinder kommen mit dem Roller, manche Erwachsene mit einem Kinderwagen. Neben der Rampe wächst eine Hecke. Im Frühjahr muss die Stadt Splitt einsammeln. Salz im Boden kann die Hecke schädigen.\n\n1. Welche Fragen ergeben sich daraus für Sicherheit, Umwelt, Kosten, Zugang und Fairness?\n2. Entwirf neben „überall Salz“ und „überall Splitt“ einen dritten Plan. Nenne für ihn eine Chance und ein Risiko.\n3. Vergib für den Schutz der Hecke und eine weitere deiner Fragen je 1 bis 4 Punkte pro Plan, mehr ist besser. Lege vorher fest, welche Frage doppelt zählt und welche einfach. Begründe deine Wahl und entscheide mit den Summen.\n4. Jetzt zeigt sich, dass die Hecke besonders empfindlich ist. Verändere ein Gewicht und prüfe deine Wahl erneut.\n5. Welche wichtige Frage lässt deine Rechnung offen? Was könnte eine chemische Untersuchung dazu beitragen, und was kannst du damit nicht entscheiden?\n\nNimm dir die Zeit, die du brauchst. Wenn du bei einem Schritt unsicher bist, frag einfach nach."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "1df17884-96ae-57d7-9da9-dbebd082596f",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1df17884-96ae-57d7-9da9-dbebd082596f",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Fragen**\n- **Sicherheit:** Wie gut verhindern die Maßnahmen Stürze auf Treppe und Rampe, vor allem bei Rollern und Kinderwagen? Rutscht man auf Splitt mit Rollerrädern oder Kinderwagen vielleicht weg oder bleibt stecken?\n- **Umwelt:** Wie viel Salz gelangt in den Boden neben der Rampe? Wie viel Splitt bleibt liegen?\n- **Kosten:** Was kostet das Einsammeln des Splitts im Frühjahr? Was kostet es, wenn die Hecke wegen Salz ersetzt werden muss?\n- **Zugang:** Können Kinderwagen und Roller die Rampe sicher nutzen? Ist die Treppe für Kinderwagen ohnehin keine Option?\n- **Fairness:** Ist es fair, dass die Rampe mehr Aufwand braucht, obwohl gerade Menschen mit Kinderwagen sie brauchen? Ist es fair, der Stadt später die Kosten für Schäden zu überlassen?\n\n**2. Dritter Plan:** Rampe mit Splitt, Treppe mit Salz.\n- **Chance:** Die Treppe wird eisfrei, und die Rampe liegt direkt an der Hecke, die so kein Salz abbekommt. Wer einen Kinderwagen hat, nimmt die Rampe, und das Salz auf der Treppe schadet der Hecke weniger.\n- **Risiko:** Auf der Rampe liegt vielleicht noch Eis, weil Splitt das Eis nicht wegtaut. Dann könnten Rollerfahrer oder Kinderwagen dort rutschen. Außerdem muss die Stadt den Splitt im Frühjahr einsammeln.\n\n**3. Punktewertung (1 bis 4, mehr ist besser)**\nIch nehme den Schutz der Hecke (einfach) und die Sicherheit (doppelt). Die Sicherheit zählt doppelt, weil bei Glätte Stürze Menschen verletzen, vor allem Kinder und Erwachsene mit Kinderwagen. Eine Hecke kann man nachpflanzen.\n\n| Plan | Sicherheit (×2) | Heckenschutz (×1) | Summe |\n| --- | --- | --- | --- |\n| überall Salz | 4 | 1 | 4·2+1 = 9 |\n| überall Splitt | 2 | 4 | 2·2+4 = 8 |\n| Rampe Splitt, Treppe Salz | 3 | 3 | 3·2+3 = 9 |\n\nDie Punkte sind meine Schätzung, denn es gibt keine Messwerte. Bei der Sicherheit gebe ich Splitt nur 2, weil im Test an der Brücke Eis liegen blieb, aber nicht klar ist, wie rutschig es war. Beim dritten Plan gebe ich der Sicherheit eine 3, weil die Treppe sicher ist und die Rampe vielleicht noch glatt bleibt.\n\nSalz und der dritte Plan liegen mit 9 Punkten gleichauf. Dann würde ich den dritten Plan nehmen, weil er bei gleicher Summe die Hecke besser schützt und weil die Rampe ohnehin der Weg für Kinderwagen ist. Bei diesem Gleichstand bin ich aber unsicher. Sicherer wäre es, die Rampe an den glattesten Stellen punktuell zu salzen. Das wäre dann aber ein vierter Plan.\n\n**4. Gewicht ändern**\nDie Hecke ist besonders empfindlich, also zähle ich den Heckenschutz jetzt dreifach, die Sicherheit bleibt doppelt.\n- überall Salz: 4·2 + 1·3 = 8+3 = 11\n- überall Splitt: 2·2 + 4·3 = 4+12 = 16\n- dritter Plan: 3·2 + 3·3 = 6+9 = 15\n\nJetzt gewinnt Splitt mit 16, knapp vor dem dritten Plan mit 15. Die Wahl ändert sich also. Die Rechnung davor war nicht falsch. Ich habe nur die Gewichtung verändert. Wenn ich wüsste, dass die Rampe mit Splitt wirklich sicher genug ist, wäre Splitt die Empfehlung. Wenn Salz auf der Treppe die Hecke auch erreicht, rückt der dritte Plan weiter nach unten.\n\n**5. Offene Frage**\nMeine Rechnung lässt offen, wie rutschig Splitt auf der Rampe für Roller und Kinderwagen wirklich ist, und wie viel Salz überhaupt in den Boden an der Hecke kommt. Eine chemische Untersuchung könnte messen, wie viel Salz im Boden neben der Rampe ist, auch vor und nach dem Streuen, und ab welcher Konzentration die Hecke Schaden nimmt. Damit weiß man, wie stark das Risiko ist. Sie kann aber nicht entscheiden, wie wichtig uns der Schutz der Hecke gegenüber der Sicherheit der Kinder ist. Das ist eine Wertentscheidung. Die Rutschigkeit misst man auch nicht chemisch, sondern mit einem Reibungstest.",
+   "coach": [
+    "Sehr gut gemacht. Meiner Einschätzung nach ist das Lernziel „Chemische Handlungsoptionen kriteriengeleitet bewerten“ damit gemeistert und gespeichert.\n\nDas hast du allein gezeigt:\n- **Fragen entwickeln:** Du hast zu Sicherheit, Umwelt, Kosten, Zugang und Fairness passende Fragen gestellt, zum Beispiel ob Kinderwagen und Roller auf Splitt wegrutschen oder stecken bleiben.\n- **Dritten Plan entwerfen:** „Rampe Splitt, Treppe Salz“ hat bei dir eine Chance und ein Risiko, die zum Fall passen.\n- **Punkte und Gewichte begründen:** Du hast die Summen sauber berechnet und deine Schätzungen als solche benannt. Dass du bei Gleichstand ehrlich unsicher warst und einen vierten Plan angedeutet hast, zeigt gutes Urteilsvermögen.\n- **Entscheidung prüfen:** Mit dem dreifachen Gewicht beim Heckenschutz siehst du, dass die Wahl kippt (16 zu 15 zu 11). Du erkennst auch, dass die erste Rechnung nicht falsch war, sondern nur eine andere Gewichtung hatte.\n- **Grenzen der Chemie:** Eine Untersuchung kann den Salzgehalt im Boden und die Schädigungsgrenze der Hecke messen. Wie wichtig Hecke und Sicherheit sind, bleibt eine Wertentscheidung. Die Rutschigkeit misst man mit einem Reibungstest.\n\nAls Nächstes kommt „Lichter für die Nachtwanderung“. Das ist eine Prüfung mit mehreren Teilen. Du arbeitest sie allein durch und gibst sie einmal komplett ab. Vorher gibt es keine Hinweise.\n\nIst es für dich in Ordnung, damit weiterzumachen? Oder möchtest du noch bei diesem Ziel bleiben und etwas fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "1df17884-96ae-57d7-9da9-dbebd082596f",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "1df17884-96ae-57d7-9da9-dbebd082596f",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "799556bc-5f04-5125-bf93-c31348e5d4b1",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "799556bc-5f04-5125-bf93-c31348e5d4b1",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.8,
+    "learner": 13.1
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Lichter für die Nachtwanderung\n\nDas ist eine Prüfung. Du bearbeitest alles allein und gibst einmal komplett ab. Vorher prüfe, bestätige oder bespreche ich keinen Teil und gebe keine Hinweise. Du kannst höchstens **12 Punkte** erreichen. Schreib deine Antworten gesammelt in eine Nachricht. Wenn du nur einen Teil schickst, bestätige ich nur den Eingang und frage, ob noch etwas folgt.\n\n---\n\n**Aufgabe**\n\nEure Klasse markiert einen Rundweg für mehrere Nachtwanderungen. Die Wanderungen dauern gleich lang und liegen jeweils eine Woche auseinander. Alle Quellen und Daten sind erfunden.\n\n- **Q, Chemieheft.** Im Knicklicht entstehen aus den Stoffen im Inneren neue Stoffe. Bei dieser Reaktion wird Licht frei. Je mehr Stoff pro Sekunde reagiert, desto heller leuchtet der Stab. Wärme beschleunigt die Reaktion. Wenn der Vorrat an einem nötigen Stoff knapp wird, lässt das Leuchten nach. Spätestens am nächsten Tag sind diese Stäbe verbraucht.\n- **T, Probegang.** Wir knickten zu Beginn jeder Runde frische Stäbe derselben Sorte. Außer der Temperatur waren die Bedingungen gleich. Am warmen Abend waren sie zuerst heller als am kühlen. Am Ende waren nur die am kühlen Abend noch gut sichtbar. Geliehene Akkulampen blieben an beiden Abenden gut sichtbar. Eine Ladung reichte jeweils für die ganze Runde. Danach gaben wir sie zurück.\n- **W, Werbung eines Knicklichthändlers.** „Unsere bunten Lichter brauchen unterwegs keine Steckdose. Das können Lampen nicht bieten!“\n\n**A · Was soll an den Weg?**\n\nWarum waren die Stäbe am warmen Abend erst heller und am Ende schlechter zu sehen? Erkläre das den jüngeren Kindern mit Quellenkürzeln. Welche Absicht hat W?\n\nVergleiche W mit je einem eigenen Argument für und gegen Knicklichter aus den Quellen und der Tabelle. Welches Argument wiegt für mehrere Wanderungen schwerer? Begründe deine Wahl mit passenden Kriterien. Prüfe die Aussage von W zur Steckdose am Probegang.\n\nDas Team vergibt Punkte für die ganze Reihe von Wanderungen. Mehr ist besser. Beim Abfall zählt nur, was nach den Wanderungen weggeworfen wird.\n\n| Plan | geringe Kosten | wenig Abfall |\n| --- | --- | --- |\n| K, überall Knicklichter | 40 | 30 |\n| M, Lampen an Abzweigen, sonst Knicklichter | 36 | 36 |\n| L, überall Lampen | 30 | 40 |\n\nDie Kosten haben das Gewicht 20. Beim Abfall stand auf dem Zettel 19 oder 35. Nur das Ergebnis ist lesbar. M lag allein vorn. Welches Gewicht fehlt? Zeige beide Rangfolgen mit den berechneten Punktzahlen. Wie müsste das Team Plan M ändern, um den Sieger der anderen Rechnung umzusetzen?\n\n**B · Eine neue Bedingung**\n\nAuch Kinder mit Sehschwäche sollen ohne Hilfe mitgehen können. Dafür muss jede Markierung bis zum Schluss ausreichen. Beim neuen Test mit diesen Kindern schaffen das an warmen Abenden nur die Lampen.\n\nIm Team sagt jemand: „Mit unseren Punkten können wir Kosten und Abfall vergleichen. Wenn wir genug sparen, darf man dafür ruhig ein paar Markierungen übersehen. Die Chemie gibt uns ja das richtige Gewicht vor.“\n\nPrüfe den Vorschlag. Entwickle aus Sicherheit, Teilhabe und Fairness eine Regel für die Auswahl. Welchen Plan empfiehlst du damit für warme Abende?\n\nSchlage außerdem selbst eine Möglichkeit vor, die in K, M und L nicht vorkommt und bei der an warmen Abenden vielleicht doch Knicklichter verwendet werden könnten. Nenne eine Chance, ein Risiko und was ihr vor dem Einsatz nach deiner Regel prüfen müsstet. Was kann Chemie hier klären und was bleibt eure Entscheidung?\n\n---\n\nViel Erfolg! Gib deine Lösung ab, sobald du fertig bist. Wenn du nicht weiterkommst, kannst du auch das abgeben, was du hast."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "799556bc-5f04-5125-bf93-c31348e5d4b1",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.2,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Abgabe: Lichter für die Nachtwanderung**\n\n**A · Was soll an den Weg?**\n\n**Erklärung für die jüngeren Kinder:**\n- In den Stäben reagieren Stoffe zu neuen Stoffen, dabei wird Licht frei (Q).\n- Je mehr Stoff pro Sekunde reagiert, desto heller ist der Stab. Wärme macht die Reaktion schneller (Q). Darum waren die Stäbe am warmen Abend zuerst heller (T).\n- Wenn schneller reagiert wird, ist der Vorrat an einem nötigen Stoff früher knapp. Dann lässt das Leuchten nach (Q). Deshalb waren die Stäbe am warmen Abend am Ende schlechter zu sehen.\n- Am kühlen Abend läuft die Reaktion langsamer ab, der Vorrat hält länger, und die Stäbe waren noch gut sichtbar (T).\n- Dass der Vorrat früher knapp wird, schließe ich aus Q und T zusammen. Gemessen wurde es nicht.\n\n**Absicht von W:** Der Händler will Knicklichter verkaufen. W ist Werbung und keine neutrale Quelle.\n\n**W an T geprüft:**\n- Die Akkulampen blieben in T an beiden Abenden die ganze Runde über gut sichtbar, ohne Steckdose unterwegs. Eine Ladung reichte.\n- Die Steckdose braucht man nur vorher zum Laden. Die Aussage „Das können Lampen nicht bieten“ stimmt für diese Lampen also nicht.\n- Einschränkung: T hatte nur eine Runde und geliehene Lampen.\n\n**Argumente:**\n- **Für Knicklichter:** Sie sind billiger (Tabelle: Kosten K 40, L 30). Sie brauchen kein Laden (Q) und waren am kühlen Abend bis zum Ende gut sichtbar (T).\n- **Gegen Knicklichter:** Am warmen Abend waren sie am Ende schlecht zu sehen (T). Sie sind nach dem Tag verbraucht (Q) und müssen jede Woche neu gekauft und weggeworfen werden. Beim Abfall hat K nur 30 Punkte, L 40.\n- **Gewichtung:** Für mehrere Wanderungen wiegt das Argument gegen Knicklichter schwerer.\n  - Kriterium Sicherheit: Die Markierung muss bis zum Schluss reichen, sonst verirrt man sich.\n  - Kriterium Abfall über die ganze Reihe: Stäbe sind Einwegprodukte, Lampen werden wiederverwendet.\n  - Kriterium Kosten: Sie sprechen für Knicklichter, aber ich gewichte sie weniger.\n\n**Fehlendes Gewicht:** Punkte = 20·Kosten + x·Abfall.\n- Mit x = 19:\n  - K: 20·40 + 19·30 = 800 + 570 = 1370\n  - M: 20·36 + 19·36 = 720 + 684 = 1404\n  - L: 20·30 + 19·40 = 600 + 760 = 1360\n  - Rangfolge: M (1404), K (1370), L (1360). M liegt allein vorn.\n- Mit x = 35:\n  - K: 800 + 1050 = 1850\n  - M: 720 + 1260 = 1980\n  - L: 600 + 1400 = 2000\n  - Rangfolge: L (2000), M (1980), K (1850). Hier liegt L vorn.\n- Weil M laut Zettel allein vorn lag, fehlt das Gewicht **19**. Die Rechnung mit 35 ist die andere.\n\n**Plan M ändern:** Um den Sieger der anderen Rechnung (L) umzusetzen, müsste das Team auch auf den Strecken zwischen den Abzweigen Lampen statt Knicklichter nehmen. Dann ist M gleich L, also überall Lampen.\n\n**B · Eine neue Bedingung**\n\n**Vorschlag prüfen:**\n- Der Vorschlag ist nicht in Ordnung.\n- Die Punkte vergleichen nur Kosten und Abfall. Teilhabe und Sicherheit kommen darin nicht vor.\n- Wenn man Markierungen „übersieht“, werden Kinder mit Sehschwäche ausgeschlossen und alle gefährdet. Das kann man nicht mit gesparten Euro verrechnen.\n- Die Chemie gibt auch kein Gewicht vor. Sie erklärt nur, warum die Stäbe nachlassen. Wie wichtig Kosten und Teilhabe sind, legen wir fest.\n\n**Regel:**\n1. Zuerst ein Muss-Kriterium: Jede Markierung muss für alle, auch für Kinder mit Sehschwäche, bis zum Schluss sichtbar sein. Das gilt, weil es um Sicherheit, Teilhabe und Fairness geht und alle ohne Hilfe mitgehen sollen. Das wird im Test mit diesen Kindern am warmen Abend gezeigt.\n2. Nur Pläne, die das schaffen, kommen in die Punktewertung für Kosten und Abfall.\n\n**Empfehlung für warme Abende:** K und M fallen aus, weil dort Knicklichter dabei sind, die am Ende nicht reichen. Im Test schafften das an warmen Abenden nur Lampen. Ich empfehle **Plan L, überall Lampen**.\n\n**Eigene Möglichkeit:** Die Knicklichter kühl lagern, zum Beispiel in einer Kühltasche, und erst kurz vor dem Start knicken.\n- **Chance:** Kälte verlangsamt die Reaktion (Q). Der Vorrat hält dann vielleicht länger, und die Stäbe sind am Ende noch sichtbar.\n- **Risiko:**\n  - Die Stäbe erwärmen sich am warmen Abend draußen trotzdem und lassen vielleicht doch zu früh nach.\n  - Sie leuchten anfangs schwächer.\n  - Es bleibt Abfall.\n- **Vor dem Einsatz nach meiner Regel prüfen:** Ein Test an einem warmen Abend mit gekühlten Stäben und mit den Kindern mit Sehschwäche. Die Stäbe müssen am Anfang und am Ende der ganzen Runde gut sichtbar sein. Dazu kommt ein Plan, wer die Stäbe wann knickt und aufstellt. Reicht der Test nicht, nehmen wir Lampen.\n- **Chemie kann klären:** Wie Temperatur Helligkeit und Leuchtdauer verändert. Das lässt sich durch Vergleiche unter gleichen Bedingungen und Messen der Helligkeit über die Zeit zeigen.\n- **Unsere Entscheidung bleibt:** Wie hell die Markierung mindestens sein muss, wie viel Restrisiko wir akzeptieren, wie wichtig uns Abfall und Kosten gegenüber der Teilhabe sind.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Bestanden mit **12 von 12 Punkten**. Meiner Einschätzung nach ist das Lernziel „Lichter für die Nachtwanderung“ damit gemeistert und gespeichert.\n\n**Bewertung nach Teilen**\n- **A1 (3 von 3):** Du erklärst, dass Wärme die Reaktion beschleunigt. Dadurch sind die Stäbe zuerst heller, aber der Vorrat ist früher knapp. Du belegst das mit Q und T und kennzeichnest den Schluss ehrlich als nicht gemessen. Die Verkaufsabsicht von W hast du benannt.\n- **A2 (3 von 3):** Du hast Argumente für und gegen Knicklichter nach Kriterien abgewogen, statt sie nur zu zählen. Die Steckdosen-Aussage hast du am Probegang geprüft: Die Lampen brauchten unterwegs keine, eine Ladung reichte. Dass T nur eine Runde mit geliehenen Lampen war, hast du als Einschränkung genannt.\n- **A3 (3 von 3):** Beide Rangfolgen sind richtig berechnet: mit 19 gilt M vor K vor L, mit 35 gilt L vor M vor K. Daraus hast du das fehlende Gewicht 19 abgeleitet. Für den Sieg von L müsste M überall Lampen haben.\n- **B (3 von 3):** Du trennst klar zwischen dem chemischen Befund und der Gewichtung, die das Team festlegt. Deine Regel macht die Sichtbarkeit für alle zum Muss-Kriterium, erst danach zählen Punkte. Daraus folgt Plan L. Deine eigene Idee mit gekühlten Stäben hat Chance, Risiko und einen konkreten Test.\n\n**Zur Musterlösung:** Sie nennt als eigene Möglichkeit eine kürzere Runde mit Knicklichtern, du hast gekühlte Stäbe vorgeschlagen. Beides ist gleichwertig, weil es mit Chance, Risiko und einer Prüfung durch die Kinder mit Sehschwäche verbunden ist. Dein Kühlen-Vorschlag knüpft sogar direkt an die Temperaturabhängigkeit aus Q an.\n\nDamit sind alle vier Ziele dieses Abschnitts „Streusalz oder Splitt?“ gemeistert. Im Moment ist kein weiteres Ziel direkt zum Start freigegeben. Wenn du weiterlernen möchtest, kann ich nachsehen, was der Lernkontext als Nächstes anbietet. Möchtest du das, oder machst du hier lieber Schluss?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "799556bc-5f04-5125-bf93-c31348e5d4b1",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "799556bc-5f04-5125-bf93-c31348e5d4b1",
+      "expectedStateVersion": 10,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "799556bc-5f04-5125-bf93-c31348e5d4b1",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 17.7,
+    "learner": 31.5
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung! Ich habe heute noch Zeit und möchte gern weiterlernen. Ja, bitte schau nach, was der Lernkontext als Nächstes anbietet.",
+   "coach": [
+    "Im Moment ist kein einzelnes Lernziel direkt zum Start freigegeben. Der Abschnitt „Streusalz oder Splitt?“ ist komplett erledigt. Der Lernkontext bietet dir stattdessen vier größere Lernbereiche an, in denen du dein Lernen fortsetzen kannst:\n\n1. **Klasse 9**: der Bereich, in dem auch dein bisheriger Abschnitt lag.\n2. **Sekundarstufe I**: der gesamte Stufenbereich.\n3. **Chemie** (Gymnasium Deutschland): die gemeinsame Wurzel des Fachs.\n4. **Chemie** (geplanter Lernbereich aus der Curriculum-Ansicht): das gesamte Fach in der Curriculum-Ansicht.\n\nWenn du einen davon wählst, setze ich ihn als Schwerpunkt. Danach schaue ich, welches Lernziel dort als Nächstes sinnvoll ist. „Klasse 9“ liegt am nächsten an dem, was du gerade gemacht hast. Welchen Bereich möchtest du?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 8.2,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich wähle **Klasse 9**, weil du das als den Bereich nennst, der am nächsten an dem liegt, was ich gerade gemacht habe. Dort möchte ich gern weiterlernen.",
+   "coach": [
+    "Dein Schwerpunkt ist jetzt „Klasse 9“. Dein aktives Lernziel: Chemische Symbole und Formeln sicher nutzen\n\n**Der Einstieg:** Ein Gerät misst CO₂ im Klassenraum. Am Kamin warnt ein Melder vor CO. Fehlt da eine kleine Zwei?\n\nAm Kamin fehlt nichts. Beide Moleküle haben ein Kohlenstoffatom. CO₂ hat dazu zwei Sauerstoffatome, CO nur eines. CO ist ein giftiges, farbloses und geruchloses Gas, weil es im Blut Plätze für Sauerstoff besetzt.\n\n**Symbole**\n- Jeder Großbuchstabe beginnt ein Symbol. Ein Kleinbuchstabe gehört dazu: Na ist Natrium und Cl ist Chlor.\n- C steht für Kohlenstoff und O für Sauerstoff. Co ist dagegen Cobalt, während CO zwei Symbole enthält.\n- Diese Symbole lernst du auswendig: N Stickstoff, S Schwefel, Mg Magnesium, K Kalium, Ca Calcium, Fe Eisen, Cu Kupfer, Zn Zink.\n\n**Formeln**\n- Ein Molekül ist eine abgegrenzte Gruppe fest verbundener Atome. Die Molekülformel nennt die Zahl der Atome jeder Art darin. Sie ist kein Rezept zum Mischen.\n- Wasser hat zwei Wasserstoffatome und ein Sauerstoffatom, also H₂O. Die Eins lässt man weg. Die tiefgestellte Zahl heißt Index und gilt für das Symbol direkt davor.\n- Die Zahlwörter mono, di, tri, tetra und penta bedeuten eins bis fünf. Sie zählen die Atome des folgenden Elements. „Oxid“ weist auf Sauerstoff hin.\n- Wasserstoff H₂, Stickstoff N₂, Sauerstoff O₂, Fluor F₂, Chlor Cl₂, Brom Br₂ und Iod I₂ bilden Atompaare. Metalle und Edelgase wie He genügen mit dem Symbol.\n- Merke dir auch Ammoniak NH₃ und Methan CH₄.\n\n**Deine Aufgabe: Ein Platz im Modellkasten**\nIn diesem Kasten steht Gelb für Stickstoff und Rot für Sauerstoff.\n1. Auf der Karte für ein Molekül Distickstofftetraoxid steht nur der Name. Schreib die Formel und erkläre, welche Kugeln du brauchst.\n2. Im Kasten liegen sechs Kugeln. Eine ist gelb, die übrigen sind rot. Reicht das für dein Modell? Begründe und beschreibe den kleinsten nötigen Tausch.\n3. Eine andere Karte trägt die Formel N₂O₃. Welchen Namen gibst du dem Stoff mit den Zahlwörtern? Wie änderst du dein fertiges Modell, damit die Atomzahlen passen?\n\nSchreib einfach auf, wie du vorgehst. Wenn dir etwas unklar ist, frag gern nach."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-seki-chemistry:structure:chemistry-j9"
+      ],
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 12
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e7c363d4-e02d-4895-8750-ba62c2eb63fe",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "72236f2c-771e-4ab6-933a-e549ee49d15b"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "e7c363d4-e02d-4895-8750-ba62c2eb63fe",
+      "expectedStateVersion": 12
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "e7c363d4-e02d-4895-8750-ba62c2eb63fe",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.2,
+    "learner": 2
+   }
+  }
+ ]
+}

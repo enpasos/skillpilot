@@ -1,0 +1,1186 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "2d05eb14-a022-5c89-9fc3-5c23280e9429",
+ "label": "enzymes-at-work",
+ "title": "Enzyme bei der Arbeit",
+ "taskId": "bf79f502-3775-556e-883d-6f901f785ec5",
+ "contentSha256": "sha256:522b6fd294c28ef043bafe523a54bf7863a29aeb16cab6847b5af198774fbd77",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c50a80e6a9f35ca29e5e25667070f50f9c06ff02",
+  "backendBuild": "c50a80e6a9f35ca29e5e25667070f50f9c06ff02",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:0ae05382028a5a934e955bc77cba7f7f0abba414076fe66890d09566c5a82b0c"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:e3a3c1dbcc209d067a80d5d73aab82b8440055f3573b737c3303ffe7a975e01f",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b0faec72df4d30711c9a04c3055946d354f0804883618df5faafa269c5d52c1d",
+    "scripts/config/claude-plugin-e2e.json": "sha256:b35c2bc41c76ef8b8c8cf26c8c97e66fea5d03286e0a82a679e49019e2e06284",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:c6dcaa0a2211634eef56adbf8dd06768937e910d5a0e5e148f5aac04f162dd4a"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-93553744",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "enzymes-at-work"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 15,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-w3-enzymes-at-work/manual/walk-manual-transcript-15.json",
+   "finalSha256": "sha256:8a47622c444d6db26f1454a5b2374d3b27f3d218d3185d7ab6e442bffa5588c9",
+   "sha256": "sha256:b2445b097369af5a6552aaa19c16ddee92f4a38d347ccaf9285eb0c48c95b472",
+   "bytes": 60285,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 42,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "f7f35d71-927a-511c-a49e-65a66794a9bc",
+   "chosenBy": "learner by a plain request to continue",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "f7f35d71-927a-511c-a49e-65a66794a9bc",
+     "completed": true,
+     "turn": 1,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "b4ca3af2-77f1-59e8-955d-c4959e284242",
+     "completed": true,
+     "turn": 7,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "014e6d85-eecf-5228-9031-52a39981cd0d",
+     "completed": true,
+     "turn": 9,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 4,
+   "conversation": 1,
+   "stoppedAtGoalId": "b4ca3af2-77f1-59e8-955d-c4959e284242",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 5,
+   "newLearningSession": true,
+   "resumedAtGoalId": "b4ca3af2-77f1-59e8-955d-c4959e284242",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "bf79f502-3775-556e-883d-6f901f785ec5",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:1b95f02d24e24018343045ed8facc35e9e9148fc697c4c97ad91b66aa52570a3",
+    "rubricRevision": "sha256:8d87d44602117af6607f1db3da8c610f31ac8387c20af3f49b070554da6cf7b7",
+    "fingerprint": "sha256:5f71b51789b66f5c8024fe29bbd3abdcfeed97cfaac427a8c6c185f5762c981f",
+    "passedAt": "2026-12-24T20:50:07.131949Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 10,
+   "taskCoverage": 0.93,
+   "handedInTurn": 11,
+   "evaluatedInTurn": 11,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 11,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 11,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:1b95f02d24e24018343045ed8facc35e9e9148fc697c4c97ad91b66aa52570a3",
+    "rubricRevision": "sha256:8d87d44602117af6607f1db3da8c610f31ac8387c20af3f49b070554da6cf7b7",
+    "fingerprint": "sha256:5f71b51789b66f5c8024fe29bbd3abdcfeed97cfaac427a8c6c185f5762c981f",
+    "passedAt": "2026-12-24T20:50:07.131949Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "c245d5fd-ce46-5b45-ab2e-e610547b5f7c",
+   "toTitle": "Enzymkinetik vertiefen",
+   "to": {
+    "outside": true
+   },
+   "turn": 14,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "f7f35d71-927a-511c-a49e-65a66794a9bc",
+   "preparedStart": true,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 3,
+   "goalId": "b4ca3af2-77f1-59e8-955d-c4959e284242",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 8,
+   "goalId": "014e6d85-eecf-5228-9031-52a39981cd0d",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 10,
+   "goalId": "bf79f502-3775-556e-883d-6f901f785ec5",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 14,
+   "goalId": "c245d5fd-ce46-5b45-ab2e-e610547b5f7c",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 5,
+   "offeredWithoutBackendChoice": true,
+   "askedByLearner": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T20:46:37.751Z",
+   "endedAt": "2026-12-24T20:47:49.525Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-24T20:47:50.779Z",
+   "endedAt": "2026-12-24T20:51:06.496Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "f7f35d71-927a-511c-a49e-65a66794a9bc": "Enzymreaktionen und Hemmung modellieren",
+  "b4ca3af2-77f1-59e8-955d-c4959e284242": "Einfluss von Außenfaktoren auf Enzymreaktionen beschreiben",
+  "014e6d85-eecf-5228-9031-52a39981cd0d": "Proteine in der Biotechnologie erklären",
+  "bf79f502-3775-556e-883d-6f901f785ec5": "Stau am Saftfilter",
+  "c245d5fd-ce46-5b45-ab2e-e610547b5f7c": "Enzymkinetik vertiefen",
+  "5c8f0bbb-103a-579f-87fc-c997afe4fd18": "Aminocarbonsäuren und Peptide nachweisen"
+ },
+ "cost": {
+  "coachUsd": 1.096,
+  "learnerUsd": 0.3813,
+  "totalUsd": 1.4773
+ },
+ "startedAt": "2026-12-24T20:46:37.751Z",
+ "finishedAt": "2026-12-24T20:51:06.496Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Render required first.",
+    "Dein aktives Lernziel: Enzymreaktionen und Hemmung modellieren\n\n**Einstieg:** Du rührst frische grüne Kiwi in abgekühlten, noch flüssigen Wackelpudding, und er wird nicht fest. Mit vorher gekochter Kiwi gelingt er. Was hat sich beim Kochen verändert?\n\nDie Gelatine bildet beim Abkühlen aus langen Proteinketten ein Netz, das Wasser festhält. Die Kiwi enthält das Enzym Actinidin. Es beschleunigt die Spaltung von Peptidbindungen und zerschneidet so die Ketten. Dann bleibt das Netz aus.\n\n**Das Modell in Kürze:**\n- Ein Abschnitt der Gelatinekette (das Substrat S) passt in die Tasche des Enzyms E. Diese Tasche heißt aktives Zentrum. Form und Anziehung, zum Beispiel durch Wasserstoffbrücken, sorgen für die passende Lage.\n- Ein Durchgang lässt sich so schreiben: E + S ⇌ ES → E + P. Der Doppelpfeil zeigt, dass sich der Komplex ES auch ohne Reaktion wieder lösen kann. Der Weg über ES hat eine geringere Aktivierungsenergie. Das Enzym wird dabei nicht verbraucht. Es ist ein Biokatalysator.\n- **Kompetitive Hemmung:** Ein Hemmstoff, der dem Substrat ähnelt, besetzt die Tasche. Er löst sich auch wieder. Je mehr Substrat da ist, desto öfter gewinnt das Substrat.\n- **Nicht kompetitive Hemmung:** Der Hemmstoff bindet an einer anderen Stelle und verändert die Form des Enzyms. Das Substrat bindet noch, wird aber nicht umgesetzt. Mehr Substrat verdrängt den Hemmstoff hier nicht.\n- Gehemmt heißt nicht zerstört. Beim Kochen dagegen denaturiert das Enzym, sein aktives Zentrum verliert die passende Form.\n\n**Deine Aufgabe: „Ein Platz für zwei Farbstoffe“**\n\nIn einem erfundenen Modell ordnet ein Enzym die Atome eines gelben Farbstoffs so um, dass ein blauer Farbstoff entsteht. Ein roter Farbstoff ähnelt dem gelben. Er passt in dieselbe Tasche und löst sich unverändert wieder. Blau bindet in diesem Modell nicht an das freie Enzym.\n\n1. Stell für jeden Farbstoff, der an das freie Enzym bindet, ein Schema mit Pfeilen auf. Für welchen Schritt senkt das Enzym die Aktivierungsenergie?\n2. Eine Momentaufnahme zeigt 40 Enzymmoleküle. An 14 sitzt Rot, an 17 Gelb. Jedes hat nur eine Tasche. Wie viele Taschen sind frei? Wie viele der gerade gebundenen Moleküle können in diesem Durchgang höchstens zu Blau werden? Warum könnten es auch weniger sein?\n3. Vergleiche Proben mit immer mehr Gelb bei sonst gleichen Bedingungen. Wie ändert sich die Menge an Blau, die in der ersten Sekunde entsteht? Vergleiche dabei auch mit Proben ohne Rot. Benenne die Hemmung und begründe.\n\nSchreib gern los, auch wenn du dir bei einem Teil unsicher bist. Wenn du an einer Stelle Hilfe möchtest, erkläre ich sie dir."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "f7f35d71-927a-511c-a49e-65a66794a9bc"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "f7f35d71-927a-511c-a49e-65a66794a9bc",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 10
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f7f35d71-927a-511c-a49e-65a66794a9bc",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "f7f35d71-927a-511c-a49e-65a66794a9bc",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f7f35d71-927a-511c-a49e-65a66794a9bc",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 20.4
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Aufgabe 1: Schemata**\n\n- Gelb (G): E + G ⇌ EG → E + B\n- Rot (R): E + R ⇌ ER. Es entsteht kein Produkt, Rot löst sich unverändert wieder.\n\nDas Enzym senkt die Aktivierungsenergie für den Schritt EG → E + B, also für die Umordnung der Atome im Komplex, bei der aus Gelb Blau wird. Das Binden und Lösen ist nicht dieser Schritt. Blau bindet nicht an das freie Enzym, deshalb gibt es kein Schema dafür.\n\n**Aufgabe 2: Momentaufnahme**\n\n- Freie Taschen: 40 − 14 − 17 = 9.\n- Höchstens 17 Moleküle können zu Blau werden. Das sind die 17 mit gebundenem Gelb. Die 14 mit Rot werden nicht umgesetzt.\n- Es können weniger sein, weil EG ⇌ sich auch wieder lösen kann, ohne dass reagiert wurde. Außerdem ist es nur eine Momentaufnahme. Die Umsetzung braucht Zeit, und nicht jedes Gelb schafft sie in diesem Durchgang.\n\n**Aufgabe 3: Mehr Gelb**\n\n- Ohne Rot steigt die Menge Blau in der ersten Sekunde zuerst fast proportional mit der Gelbmenge. Dann flacht die Kurve ab und nähert sich einem Maximum, weil irgendwann alle Taschen besetzt sind.\n- Mit Rot entsteht bei gleicher Gelbmenge in der ersten Sekunde weniger Blau als ohne Rot. Rot besetzt Taschen, sodass weniger EG entsteht.\n- Bei sehr viel Gelb nähert sich die Kurve mit Rot dem gleichen Maximum wie ohne Rot. Gelb verdrängt Rot immer öfter aus den Taschen.\n- Das ist kompetitive Hemmung. Rot ähnelt Gelb, konkurriert um dieselbe Tasche und bindet reversibel. Mehr Substrat hebt die Hemmung auf. Bei nicht kompetitiver Hemmung würde das Maximum dagegen auch bei viel Gelb niedriger bleiben.\n\nDas ist mein Lösungsvorschlag. Bei Aufgabe 3 bin ich mir bei der Begründung mit dem Maximum nicht ganz sicher.",
+   "coach": [
+    "Das hast du sauber gelöst. Nach meiner Einschätzung ist das Lernziel „Enzymreaktionen und Hemmung modellieren“ damit gemeistert und gespeichert.\n\n**Das hast du gezeigt:**\n- **Schemata:** Du hast Gelb und Rot beide als umkehrbar bindend dargestellt. Du hast auch erkannt, dass die Aktivierungsenergie nur für den Schritt EG → E + B sinkt. Bindung und Ablösung sind nicht dieser Schritt.\n- **Momentaufnahme:** Du hast 9 freie Taschen und höchstens 17 mögliche Umsetzungen berechnet. Du hast richtig begründet, warum es weniger sein können: Gelb kann sich unverändert wieder lösen.\n- **Hemmung:** Du hast den Verlauf mit und ohne Rot beschrieben und ihn mit der Konkurrenz um die Tasche erklärt. Du hast das Ganze als kompetitive Hemmung benannt und sie von der nicht kompetitiven abgegrenzt.\n\n**Zu deiner Unsicherheit bei Aufgabe 3:** Deine Begründung mit dem Maximum stimmt. Bei viel Gelb verdrängt das Substrat Rot immer häufiger aus den Taschen. Das Maximum ist dann dasselbe wie ohne Rot. Bei nicht kompetitiver Hemmung bliebe es dagegen niedriger. Der Unterschied ist genau dieser.\n\nAls Nächstes stehen zwei Themen zur Auswahl: „Einfluss von Außenfaktoren auf Enzymreaktionen beschreiben“ und „Proteine in der Biotechnologie erklären“. Passt es für dich, weiterzumachen, oder möchtest du noch beim jetzigen Thema bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "f7f35d71-927a-511c-a49e-65a66794a9bc",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "f7f35d71-927a-511c-a49e-65a66794a9bc",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "b4ca3af2-77f1-59e8-955d-c4959e284242"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.5,
+    "learner": 11.2
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Es gibt zwei Themen, die jetzt zur Wahl stehen:\n\n1. **Einfluss von Außenfaktoren auf Enzymreaktionen beschreiben**: Wie wirken Temperatur, pH-Wert, Konzentrationen und weitere Faktoren auf die Geschwindigkeit von Enzymreaktionen?\n2. **Proteine in der Biotechnologie erklären**: Welche Aufgabe haben Proteine, besonders Enzyme, in ausgewählten biotechnologischen Verfahren? Wie tragen ihre Eigenschaften zum gewünschten Ergebnis bei?\n\nMit Nummer 1 baust du direkt auf Enzymmodell und Hemmung auf. Welches möchtest du angehen?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.6,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Einfluss von Außenfaktoren auf Enzymreaktionen beschreiben\n\nDann machen wir mit Nummer 1 weiter. Sie baut direkt auf dem Enzymmodell auf.\n\n**Einstieg:** Wenn du lange auf Brot kaust, schmeckt es süß. Die Amylase im Speichel spaltet die Stärke in kürzere Stücke, darunter ein süßer Zucker. Im warmen, sauren Magen geht das aber nicht mehr so weiter. Woran liegt das?\n\n**Die wichtigsten Faktoren:**\n- **Temperatur:** In wärmeren Proben stoßen die Teilchen häufiger und öfter mit genug Energie zusammen. Als grobe Faustregel steigt die Geschwindigkeit je 10 °C auf etwa das Doppelte, aber nur in einem engen Bereich. Wird es zu heiß, denaturieren immer mehr Enzyme und die Geschwindigkeit sinkt.\n- **pH-Wert:** Seitenketten im aktiven Zentrum nehmen Protonen auf oder geben sie ab. Dadurch ändern sich ihre Ladungen, und das Substrat wird schlechter gehalten oder die Spaltung klappt nicht mehr. Der günstigste pH-Wert heißt pH-Optimum. Es liegt bei Speichelamylase bei etwa 7, bei Pepsin bei etwa 2 und bei Trypsin bei etwa 8.\n- **Konzentrationen:** Mehr Enzym bedeutet mehr aktive Zentren. Mehr Substrat bei gleicher Enzymmenge hilft nur so lange, bis die Zentren fast ständig besetzt sind.\n- **Fair vergleichen:** Ändere immer nur eine Größe. Sonst weißt du nicht, woran der Unterschied liegt.\n\n**Deine Aufgabe: „Gleich viel Sauerstoff“**\n\nDas Enzym Katalase beschleunigt den Zerfall von Wasserstoffperoxid zu Wasser und Sauerstoff. Die Tabelle zeigt erfundene Modellwerte. Die Proben A bis C haben dasselbe Volumen, denselben pH-Wert und dieselbe hohe Konzentration an Wasserstoffperoxid. Das Gasvolumen bezieht sich immer auf dieselbe Temperatur und denselben Druck.\n\n| Probe | Temperatur der Reaktion | Katalase | Sauerstoff in der ersten Minute |\n| --- | --- | --- | --- |\n| A | 18 °C | einfache Menge | 6 mL |\n| B | 28 °C | einfache Menge | 12 mL |\n| C | 18 °C | doppelte Menge | 12 mL |\n\n1. Wie kommt es, dass B und C gleich viel Gas liefern? Vergleiche beide Proben mit A und erkläre die Unterschiede auf Teilchenebene.\n2. Du willst mit Probe D prüfen, wie sich mehr Säure auswirkt. Was musst du im Vergleich zu B ändern, was beibehalten? Nenne einen Grund, warum dort weniger Gas entstehen könnte.\n3. In Probe E ist anfangs so wenig Wasserstoffperoxid, dass es schon nach wenigen Sekunden vollständig zerfallen ist. Was kann sich durch mehr Katalase an der Dauer der Reaktion ändern und was an der Gasmenge nach einer Minute?\n\nLeg gern los. Wenn dir bei einem Teil etwas unklar ist, erkläre ich es dir."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "b4ca3af2-77f1-59e8-955d-c4959e284242",
+      "expectedStateVersion": 11
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 12
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b4ca3af2-77f1-59e8-955d-c4959e284242",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "014e6d85-eecf-5228-9031-52a39981cd0d"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "b4ca3af2-77f1-59e8-955d-c4959e284242",
+      "expectedStateVersion": 12
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b4ca3af2-77f1-59e8-955d-c4959e284242",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 18.7,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, danke für die Session. Das Lernziel „Enzymreaktionen und Hemmung modellieren“ ist gespeichert. Beim nächsten Mal machst du mit „Einfluss von Außenfaktoren auf Enzymreaktionen beschreiben“ weiter. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b4ca3af2-77f1-59e8-955d-c4959e284242",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.3
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Einfluss von Außenfaktoren auf Enzymreaktionen beschreiben\n\nKaust du lange auf Brot, schmeckt es allmählich süß. Im Speichel steckt Amylase. Sie spaltet die langen Stärkeketten in kürzere Stücke, darunter ein süß schmeckender Zucker. Geht das im warmen, sauren Magen genauso schnell weiter?\n\nDieses Ziel handelt davon, wie Temperatur, pH-Wert sowie Enzym- und Substratkonzentration die Geschwindigkeit einer Enzymreaktion beeinflussen. Zum Einstieg habe ich eine Aufgabe für dich:\n\n**Gleich viel Sauerstoff**\n\nDas Enzym Katalase beschleunigt den Zerfall von Wasserstoffperoxid zu Wasser und Sauerstoff. Die Tabelle zeigt erfundene Modellwerte. Die Proben A bis C haben dasselbe Volumen, denselben pH-Wert und dieselbe hohe Konzentration an Wasserstoffperoxid. Das Gasvolumen bezieht sich immer auf dieselbe Temperatur und denselben Druck.\n\n| Probe | Temperatur der Reaktion | Katalase | Sauerstoff in der ersten Minute |\n| --- | --- | --- | --- |\n| A | 18 °C | einfache Menge | 6 mL |\n| B | 28 °C | einfache Menge | 12 mL |\n| C | 18 °C | doppelte Menge | 12 mL |\n\n1. Wie kommt es, dass B und C gleich viel Gas liefern? Vergleiche beide Proben mit A und erkläre die Unterschiede auf Teilchenebene.\n2. Du willst mit Probe D prüfen, wie sich mehr Säure auswirkt. Was musst du im Vergleich zu B ändern, was beibehalten? Nenne einen Grund, warum dort weniger Gas entstehen könnte.\n3. In E ist anfangs so wenig Wasserstoffperoxid, dass es schon nach wenigen Sekunden vollständig zerfallen ist. Was kann sich durch mehr Katalase an der Dauer der Reaktion ändern und was an der Gasmenge nach einer Minute?\n\nWenn du magst, starte mit deiner ersten Idee. Wenn du unsicher bist, erkläre ich dir gern zuerst etwas."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b4ca3af2-77f1-59e8-955d-c4959e284242",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "014e6d85-eecf-5228-9031-52a39981cd0d"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "b4ca3af2-77f1-59e8-955d-c4959e284242",
+      "expectedStateVersion": 12
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b4ca3af2-77f1-59e8-955d-c4959e284242",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.8
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee: In B sind die Teilchen bei 28 °C schneller, also stoßen Katalase und Wasserstoffperoxid öfter und mit genug Energie zusammen. In C gibt es doppelt so viele Enzymmoleküle, also können gleichzeitig mehr Substratmoleküle umgesetzt werden, und deshalb entsteht in beiden Fällen doppelt so viel Gas wie in A.",
+   "coach": [
+    "Das ist ein guter Start. Teil 1 stimmt:\n\n- **B:** Bei 28 °C bewegen sich die Teilchen schneller. Es gibt mehr wirksame Stöße pro Sekunde, und mehr davon haben genug Energie. Das passt auch zur Faustregel, dass +10 °C die Geschwindigkeit etwa verdoppeln.\n- **C:** Doppelt so viele Enzymmoleküle bedeuten doppelt so viele aktive Zentren. Weil H₂O₂ im Überschuss da ist, können sie alle gleichzeitig arbeiten.\n- Du hast beide Proben mit A verglichen und die Ursachen auf Teilchenebene getrennt. Genau darum ging es.\n\nNoch offen sind Teil 2 und Teil 3.\n\n**Teil 2 (Probe D):** Du willst nur die Wirkung von mehr Säure prüfen. Was änderst du im Vergleich zu B, und was hältst du bewusst gleich? Nenne außerdem einen Grund, warum dort weniger Gas entstehen könnte. Denk dabei an die Seitenketten im aktiven Zentrum.\n\n**Teil 3 (Probe E):** Es ist so wenig H₂O₂ da, dass es schon nach wenigen Sekunden aufgebraucht ist. Was ändert sich durch mehr Katalase an der *Dauer* der Reaktion? Was ändert sich an der *Gasmenge* nach einer Minute?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b4ca3af2-77f1-59e8-955d-c4959e284242",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.9,
+    "learner": 4.5
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil 2 (Probe D):**\nIch ändere nur den pH-Wert: Ich gebe mehr Säure zu, sodass der pH-Wert niedriger ist als in B. Gleich bleiben müssen alles andere: 28 °C, Volumen, einfache Menge Katalase, dieselbe hohe H₂O₂-Konzentration, und ich messe wieder die Sauerstoffmenge in der ersten Minute. Nur so kann ich den Unterschied auf die Säure zurückführen.\nGrund für weniger Gas: Bei mehr H⁺ können sich die Ladungen der Seitenketten im aktiven Zentrum ändern (z. B. wird –COO⁻ zu –COOH, –NH₂ zu –NH₃⁺). Dann stimmen Ionenbindungen und Wasserstoffbrücken nicht mehr, die Struktur des aktiven Zentrums verändert sich, das Substrat passt schlechter hinein oder das Enzym denaturiert teilweise. Weniger Enzymmoleküle sind aktiv, also läuft die Reaktion langsamer.\n\n**Teil 3 (Probe E):**\nDauer: Mit mehr Katalase sind mehr aktive Zentren da, das wenige H₂O₂ wird schneller umgesetzt. Die Reaktion ist also schon nach noch kürzerer Zeit zu Ende, die Dauer sinkt.\nGasmenge nach einer Minute: Sie bleibt gleich. Die Menge an Sauerstoff hängt nur davon ab, wie viel H₂O₂ am Anfang da war (2 H₂O₂ → 2 H₂O + O₂). Das Enzym wird nicht verbraucht und ändert nur die Geschwindigkeit, nicht die Stoffmenge, die entstehen kann. Nach einer Minute ist in beiden Fällen schon alles zerfallen.",
+   "coach": [
+    "Das Lernziel „Einfluss von Außenfaktoren auf Enzymreaktionen beschreiben“ ist in meiner Einschätzung gemeistert und gespeichert.\n\n**Teil 2 (Probe D):**\n- Du hast nur den pH-Wert geändert und alles andere gleich gelassen: 28 °C, Volumen, einfache Katalase-Menge und H₂O₂-Konzentration. So lässt sich der Unterschied auf die Säure zurückführen.\n- Deine Begründung ist stimmig. Mehr H⁺ verändert die Ladungen der Seitenketten, etwa –COO⁻ zu –COOH und –NH₂ zu –NH₃⁺. Dann passen die Ionenbindungen und Wasserstoffbrücken nicht mehr, das aktive Zentrum verändert sich und weniger Enzym ist aktiv.\n\n**Teil 3 (Probe E):**\n- Du hast die Dauer der Reaktion und die Gasmenge sauber getrennt. Mehr Katalase verkürzt die Dauer, die Gasmenge bleibt gleich.\n- Dass sie gleich bleibt, hast du mit der Stoffmenge begründet: Der Sauerstoff hängt nur vom anfangs vorhandenen H₂O₂ ab, und das Enzym wird nicht verbraucht.\n\nZusammen mit Teil 1 hast du damit Temperatur, Enzymkonzentration, pH-Wert und Substratmangel selbstständig erklärt.\n\nAls Nächstes steht im Lernpfad **„Proteine in der Biotechnologie erklären“** an. Dabei geht es um die Rolle von Proteinen, vor allem Enzymen, in biotechnologischen Verfahren. Möchtest du dort weitermachen, oder bleibst du lieber noch kurz bei Fragen zu diesem Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "b4ca3af2-77f1-59e8-955d-c4959e284242",
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "b4ca3af2-77f1-59e8-955d-c4959e284242",
+      "savedMastery": 1,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "014e6d85-eecf-5228-9031-52a39981cd0d"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.3,
+    "learner": 6
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Proteine in der Biotechnologie erklären\n\nAus einem Bottich voll lauwarmer Milch soll Käse werden. Die Käserin gibt ein wenig flüssiges Lab dazu. Darin steckt das Enzym Chymosin. Bald wird die Milch dick. Wie bringt so wenig Protein so viel Milch zum Gerinnen?\n\n- **Die Milch:** Winzige Teilchen aus Milchproteinen schweben darin. Von ihrer Oberfläche ragen Kettenstücke ins Wasser und halten die Teilchen auf Abstand, wie zwei gegeneinandergedrückte Bürsten.\n- **Das Enzym:** Chymosin spaltet an einem dieser Proteine gezielt eine einzelne Peptidbindung. Ein Kettenstück löst sich, und das Enzym wird frei für die nächste Kette.\n- **Das Gerinnen:** Fehlen genug abstehende Stücke, lagern sich die Teilchen mithilfe von Calcium-Ionen zu einem Netz zusammen. Die Masse wird dick, und die Molke läuft ab.\n- **Mild und gezielt:** Chymosin soll nur diese eine Stelle spalten. Würde es alle Milchproteine zerlegen, fehlten lange Ketten für das Netz. Zu große Hitze würde das Enzym selbst denaturieren.\n- **Enzym wiederverwenden:** Bei der Sirupherstellung ist Glucose-Isomerase an Körnchen in einem Rohr gebunden. Glucoselösung fließt vorbei, es entsteht Fructose, und das Enzym bleibt im Rohr.\n- **Rollen von Proteinen:** Ein Protein ist nicht immer der Helfer. Beim Käse liefert das Milchprotein den Baustoff. Bei Insulin ist das Protein sogar das gewünschte Produkt.\n\nJetzt bist du dran:\n\n**Seide ohne Leim**\n\nEin Seidenfaden besteht aus dem Protein Fibroin. Außen haftet ein weiteres Protein, der Seidenleim Sericin. Er soll ab, damit der Stoff weich wird. Eine erfundene Weberei vergleicht zwei Enzyme. Beide sind Proteine und spalten Peptidbindungen. Nach gleich langer Behandlung sind folgende Anteile der jeweiligen Ausgangsmenge übrig:\n\n| Enzym | Sericin | Fibroin |\n| --- | --- | --- |\n| X | 4 % | 99 % |\n| Y | 1 % | 72 % |\n\nHöchstens 5 % des Leims dürfen bleiben.\n\n1. Welches Enzym schont dabei den Faden besser? Begründe mit beiden Spalten und beschreibe die Rolle der drei Proteine bei deiner Wahl.\n2. Wie kann es sein, dass das Enzym die beiden Proteine so unterschiedlich gut angreift, obwohl beide Peptidbindungen enthalten?\n3. Jemand will das Enzym an Körner im Inneren eines Beutels binden. Die Flüssigkeit kann hinein, der umhüllte Faden bleibt draußen. Wo liegt der Nachteil, solange der Leim fest am Faden haftet? Schlage eine Änderung vor.\n\nFang gern mit deiner ersten Idee an."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "014e6d85-eecf-5228-9031-52a39981cd0d",
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 14
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "014e6d85-eecf-5228-9031-52a39981cd0d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "014e6d85-eecf-5228-9031-52a39981cd0d",
+      "expectedStateVersion": 14
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "014e6d85-eecf-5228-9031-52a39981cd0d",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.6,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee:\n\n1. Y entfernt den Leim besser (1 % übrig), aber es greift auch das Fibroin stark an (nur 72 % bleiben, also gehen 28 % verloren). X lässt das Fibroin fast unberührt (99 %), entfernt den Leim aber nur auf 4 % Rest. Das erfüllt die Vorgabe von höchstens 5 %. Ich wähle X, weil es den Faden besser schont und den Leim trotzdem weit genug abbaut. Rollen: Sericin ist das Substrat, das weg soll, Fibroin ist das Produkt, das erhalten bleiben soll, und das Enzym ist der Biokatalysator, der gezielt Peptidbindungen im Leim spaltet.\n\n2. Obwohl beide Proteine Peptidbindungen haben, unterscheiden sie sich in Aminosäuresequenz, Faltung und Zugänglichkeit. Das Enzym erkennt nicht nur die Bindung, sondern auch die Umgebung der Spaltstelle, die ins aktive Zentrum passen muss (Substratspezifität). Fibroin ist dicht gepackt und kristallin, die Bindungen sind schlecht erreichbar. Sericin liegt außen und ist besser zugänglich, und X passt wohl besser zu dessen Spaltstellen.\n\n3. Nachteil: Solange der Leim fest am Faden haftet, kommt er nicht zu den Enzymkörnern im Beutel. Der Leim ist ein festes Substrat und kann nicht hinein, das Enzym kommt nicht an ihn heran, deshalb läuft die Reaktion kaum ab. Änderung: Das Enzym frei in die Lösung geben, damit es am Faden angreifen kann. Danach kann man es zurückgewinnen, zum Beispiel durch Abtrennen mit einem Filter, oder es an Körnchen binden, die sich in der Lösung bewegen und am Stoff vorbeistreichen, sodass das Enzym an den Leim herankommt.",
+   "coach": [
+    "Das Lernziel „Proteine in der Biotechnologie erklären“ ist in meiner Einschätzung gemeistert und gespeichert.\n\n1. **Enzymwahl:** X ist die richtige Wahl. Du hast beide Spalten genutzt: X lässt nur 4 % Leim übrig (Vorgabe: höchstens 5 %) und lässt das Fibroin mit 99 % fast unberührt. Y baut zwar mehr Leim ab, zerstört aber 28 % des Fadens. Auch die Rollen hast du richtig unterschieden: Sericin ist das Substrat, das weg soll, und das Enzym ist der Biokatalysator. Eine kleine Präzisierung: Fibroin ist kein Produkt. Es ist das Material, das erhalten bleiben soll.\n2. **Unterschiedlicher Angriff:** Du hast die Substratspezifität erklärt. Das Enzym erkennt die Umgebung der Spaltstelle, also Sequenz und Faltung, und nicht nur die Peptidbindung. Dass das dicht gepackte Fibroin schlecht zugänglich ist, passt dazu.\n3. **Beutel:** Du hast erkannt, dass der feste, am Faden haftende Leim nicht zu den Enzymkörnern im Beutel kommt. Dein Vorschlag, das Enzym frei in die Lösung zu geben oder an bewegliche Körnchen zu binden, stellt den direkten Kontakt her. Die Rückgewinnung durch Filtern hast du gleich mitgedacht.\n\nAls Nächstes steht **„Stau am Saftfilter“** an. Das ist eine Prüfung zur Wirkung einer Pektinase. Dabei sollst du Geschwindigkeiten unter verschiedenen Bedingungen vergleichen, die Reihenfolge von Arbeitsschritten erschließen und eine Deutung der Hemmung prüfen. Passt es für dich, damit weiterzumachen, oder möchtest du vorher noch etwas zu diesem Thema fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "014e6d85-eecf-5228-9031-52a39981cd0d",
+      "expectedStateVersion": 14,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "014e6d85-eecf-5228-9031-52a39981cd0d",
+      "savedMastery": 1,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "bf79f502-3775-556e-883d-6f901f785ec5"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.7,
+    "learner": 6.5
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Stau am Saftfilter\n\nDas ist eine Prüfung. Du arbeitest alleine und gibst am Ende alles auf einmal ab. Bis dahin kann ich keinen Teil prüfen, bestätigen oder kommentieren und gebe auch keine Hinweise. Du kannst schriftlich oder gesprochen antworten. Die Höchstpunktzahl beträgt **12 Punkte**.\n\n---\n\nEine Mosterei presst Birnen. Lange Ketten aus einem Stoff namens Pektin machen den Saft dickflüssig. Der Saft fließt durch ein Rohr voller kleiner Kugeln. Daran sitzt ein Protein, eine Pektinase. Sie spaltet mit Wasser Bindungen im Inneren der Pektinketten. Alle Angaben zur Anlage und alle Zahlen sind erfunden.\n\n**A · Auf dem Weg zur Flasche.**\n\nIm Modell trifft eine lange, unverzweigte Kette auf ein einziges Pektinasemolekül. Am Ende liegen 23 getrennte Stücke vor.\n\n1. Erkläre in Worten, wie dieses Molekül das schafft. Beschreibe einen vollständigen Durchgang am aktiven Zentrum samt Wirkung auf die Aktivierungsenergie.\n2. Wie viele Durchgänge mit je einer Spaltung waren nötig? Begründe die Zahl.\n\nIm Labor vergleicht die Mosterei gleich große Saftproben. Ein Messgerät zeigt an, wie viele Bindungen ganz zu Beginn in derselben kurzen Zeit gespalten werden. Doppelt so viele Spaltungen geben den doppelten Messwert. Die Konzentrationen sind als Vielfache des Werts in K angegeben. Alles Übrige bleibt gleich.\n\n| Probe | Temperatur | pH | Pektinase | Pektin | Messwert |\n| --- | --- | --- | --- | --- | --- |\n| K | 21 °C | 3,2 | 1 | 1 | 15 |\n| L | 34 °C | 3,2 | 1 | 1 | 30 |\n| M | 34 °C | 4,2 | 1 | 1 | 60 |\n| N | 34 °C | 4,2 | 3 | 1 | 180 |\n| R | 34 °C | 4,2 | 3 | 3 | 198 |\n\n3. Beschreibe den Einfluss jeder der vier Größen auf die Geschwindigkeit mit passenden Wertepaaren.\n4. Erkläre die unterschiedlichen Folgen der beiden Verdreifachungen anhand der Zahl und der Belegung der aktiven Zentren im Modell.\n5. Wie kann der pH-Wert über die Ladungen der Seitenketten am aktiven Zentrum wirken?\n\nIm Betrieb durchläuft der Saft das Rohr und einen Filter für Fruchtfleisch je einmal. Gelöstes Pektin jeder Kettenlänge passiert den Filter. Je dickflüssiger der Saft dort ankommt, desto länger dauert das Filtern. Die Mosterei füllt denselben Saft über die Leitungen Nord und Süd in Flaschen. Bei gleichem Druck dauert das Filtern einer gleich großen Portion im Norden viel länger als im Süden. In beiden Flaschen findet man nur noch kurze Pektinstücke. Die Leitungen unterscheiden sich allein in der Reihenfolge von Rohr und Filter.\n\n6. Wo sitzt das Rohr in jeder Leitung? Begründe mit der Wirkung des gebundenen Proteins.\n7. Warum reichen die Proben aus den Flaschen allein für die Zuordnung nicht aus?\n\n**B · Ein Zusatz im Saft.**\n\nIn einem eigenen Test mit demselben Gerät sinkt der Messwert bei wenig Pektin durch den Zusatz von 54 auf 27, bei sehr viel Pektin von 162 auf 81. Die Werte gelten im Modell exakt. Die Konzentration des freien, also ungebundenen Zusatzes ist in beiden Proben mit Zusatz gleich. Außer Pektin und Zusatz ändert sich nichts. Nach dem Auswaschen erreicht dieselbe Pektinase ohne Ersatz bei sehr viel Pektin wieder 162. Betrachte nur die beiden einfachen Modelle der Hemmung.\n\nIm erfundenen Laborbericht heißt es: „Bei viel Pektin sinkt die Zahl der Spaltungen sogar stärker als bei wenig. Der Zusatz hat also einen Teil der Enzymmoleküle zerstört.\"\n\n8. Prüfe beide Aussagen. Vergleiche dazu, um wie viel der Messwert jeweils fällt und welcher Anteil des Ausgangswerts das ist.\n9. Welche Art der Hemmung passt zu allen Befunden? Begründe deine Wahl auch mit dem Test nach dem Auswaschen. Beschreibe dazu, wo der Zusatz bindet und was sich dadurch ändert.\n\n---\n\nSchick mir deine vollständige Abgabe, wenn du fertig bist. Wenn du nicht weiterkommst, kannst du auch das abgeben, was du hast. Es wird so bewertet, wie es ist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "bf79f502-3775-556e-883d-6f901f785ec5",
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 16
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "bf79f502-3775-556e-883d-6f901f785ec5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bf79f502-3775-556e-883d-6f901f785ec5",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.8,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Abgabe: Stau am Saftfilter**\n\n**A1 Ein Durchgang am aktiven Zentrum**\nDie Pektinkette lagert sich mit einer Stelle im Inneren passend ins aktive Zentrum der Pektinase an, und es entsteht der Enzym-Substrat-Komplex. Dabei passt sich das Zentrum leicht an. Ein Wassermolekül wird herangeführt und die Bindung zwischen zwei Bausteinen hydrolytisch gespalten. Die zwei Kettenstücke lösen sich, und das Enzym liegt unverändert vor und kann die nächste Stelle binden. Das Enzym stabilisiert den Übergangszustand und senkt dadurch die Aktivierungsenergie. Die Reaktion läuft schneller ab, ohne dass sich Energiebilanz oder Gleichgewicht ändern.\n\n**A2 Zahl der Durchgänge**\nEine unverzweigte Kette mit 23 Stücken braucht 22 Spaltungen, denn jede Spaltung erzeugt genau ein Stück mehr (1 Stück am Anfang, 23 − 1 = 22). Es waren also 22 Durchgänge nötig. Das eine Enzymmolekül wird dabei nicht verbraucht und führt alle Durchgänge nacheinander aus.\n\n**A3 Einfluss der Größen**\n- Temperatur: K → L (21 → 34 °C) bei pH 3,2: 15 → 30. Der Messwert verdoppelt sich, die Teilchen sind schneller, und es gibt mehr wirksame Stöße.\n- pH-Wert: L → M (3,2 → 4,2) bei 34 °C: 30 → 60. Der Messwert verdoppelt sich, pH 4,2 liegt näher am Optimum.\n- Enzymkonzentration: M → N (1 → 3): 60 → 180. Der Messwert verdreifacht sich, die Geschwindigkeit ist hier proportional zur Enzymmenge.\n- Substratkonzentration: N → R (1 → 3): 180 → 198. Der Messwert steigt nur um etwa 10 %, die Geschwindigkeit nähert sich einem Höchstwert (Sättigung).\n\n**A4 Die zwei Verdreifachungen**\nDreimal so viel Enzym bedeutet dreimal so viele aktive Zentren. Bei Pektin 1 ist ein großer Teil der Zentren schon belegt. Ich habe das mit v = V·S/(K+S) abgeschätzt und komme auf etwa 85 % Belegung. Der Anteil belegter Zentren bleibt bei mehr Enzym gleich, also arbeiten dreimal so viele Zentren, und der Wert wird dreimal so groß (60 → 180).\nDreimal so viel Pektin kann nur noch die wenigen freien Zentren belegen, also von etwa 85 % auf etwa 95 %. Das sind etwa 10 % mehr (180 → 198). Fast alle Zentren sind dann besetzt, und mehr Substrat bringt kaum etwas.\n\n**A5 pH-Wert und Ladungen**\nSeitenketten im aktiven Zentrum wie –COOH/–COO⁻ (Asp, Glu), –NH₂/–NH₃⁺ (Lys) oder His nehmen bei Änderung des pH-Werts H⁺ auf oder geben es ab, und ihre Ladung ändert sich. Das Substrat Pektin trägt Säuregruppen, und die katalytischen Gruppen müssen in der richtigen Ladung vorliegen. Bei zu niedrigem pH ist zum Beispiel –COO⁻ zu –COOH protonthat. Dann gehen Ionenbindungen und Wasserstoffbrücken verloren, Substrat und Zentrum passen schlechter, und die Katalyse wird langsamer. Extreme pH-Werte können das Enzym zusätzlich denaturieren. Bei 4,2 liegt die Ladungsverteilung offenbar günstiger als bei 3,2.\n\n**A6 Lage des Rohrs**\nDas gebundene Enzym spaltet im Rohr die langen Ketten in kurze Stücke, der Saft wird dünnflüssiger. Der Filter lässt alle Kettenlängen durch, aber dickflüssiger Saft filtert langsamer.\n- Süd: Rohr vor dem Filter. Der Saft kommt schon dünn am Filter an, das Filtern geht schnell.\n- Nord: Filter vor dem Rohr. Der dickflüssige Saft muss zuerst durch den Filter, das dauert viel länger.\n\nIn beiden Flaschen sind nur kurze Stücke, weil der Saft in beiden Leitungen das Rohr einmal passiert hat. Das Enzym bleibt am Träger und gelangt nicht in die Flasche.\n\n**A7 Warum die Flaschenproben nicht reichen**\nBeide Flaschen enthalten dasselbe, nämlich kurze Pektinstücke. Die Endprodukte zeigen also nicht, ob die Spaltung vor oder nach dem Filter stattfand. Der Unterschied liegt nur in der Zähflüssigkeit und der Zeit am Filter. Man müsste eine Probe direkt vor dem Filter nehmen, also Viskosität bzw. Kettenlänge dort messen.\n\n**B8 Prüfung der Aussagen**\n- Wenig Pektin: 54 → 27, der Abfall beträgt 27, das sind 50 % des Ausgangswerts.\n- Viel Pektin: 162 → 81, der Abfall beträgt 81, das sind ebenfalls 50 %.\n\nAussage 1: Absolut sinkt der Wert bei viel Pektin stärker (81 gegenüber 27). Das liegt aber nur am höheren Ausgangswert. Relativ ist der Abfall gleich, nämlich 50 %. Die Aussage ist also nur in absoluten Zahlen richtig.\nAussage 2: Falsch. Nach dem Auswaschen erreicht dasselbe Enzym wieder 162. Wäre ein Teil der Moleküle zerstört, würde der Wert nicht zurückkehren. Der Zusatz wirkt also reversibel.\n\n**B9 Art der Hemmung**\nEs passt die nicht-kompetitive Hemmung. Der Zusatz bindet reversibel außerhalb des aktiven Zentrums an einer anderen Stelle und verändert die Struktur des Enzyms. Das aktive Zentrum arbeitet dadurch schlechter, das Substrat kann trotzdem binden. Bei gleicher Konzentration des freien Zusatzes ist ein gleicher Anteil der Enzymmoleküle gehemmt, also sinkt der Wert bei wenig und viel Pektin um denselben Anteil (50 %). Mehr Substrat hebt die Hemmung nicht auf. Bei kompetitiver Hemmung wäre das anders: Der Hemmstoff würde mit dem Substrat um das aktive Zentrum konkurrieren, und bei viel Pektin würde der relative Verlust deutlich kleiner. Das ist hier nicht der Fall. Dass nach dem Auswaschen wieder 162 erreicht werden, passt zu einer reversiblen Bindung ohne Zerstörung des Enzyms.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung „Stau am Saftfilter“ mit **12 von 12 Punkten** bestanden. Die Bestehensgrenze lag bei 10 Punkten. Das Ergebnis ist gespeichert.\n\n**A1 (Durchgang und Zahl): 3 von 3 Punkten.**\n- Du hast den Kreislauf aus Bindung am aktiven Zentrum, Hydrolyse mit geringerer Aktivierungsenergie und Freigabe der Stücke beschrieben. Dass das Enzym dabei unverändert bleibt, hast du auch genannt.\n- 22 Durchgänge hast du richtig daraus abgeleitet, dass jede Spaltung ein Stück mehr erzeugt.\n\n**A2 (Einflussgrößen): 3 von 3 Punkten.**\n- Die Wertepaare stimmen: 15→30, 30→60, 60→180 und 180→198.\n- Die beiden Verdreifachungen hast du über Zahl und Belegung der aktiven Zentren erklärt: dreimal so viele Zentren bei etwa gleichem belegtem Anteil gegenüber Sättigung.\n- Die Ladungen der Seitenketten hast du schlüssig dargestellt.\n\n**A3 (Rohr und Filter): 3 von 3 Punkten.**\n- Du hast richtig geschlossen, dass das Rohr im Süden vor dem Filter sitzt und im Norden dahinter.\n- Auch dass die Flaschenproben allein nichts verraten, weil auf beiden Wegen kurze Stücke entstehen, hast du richtig begründet.\n- Dein Vorschlag, direkt vor dem Filter zu messen, passt.\n\n**B (Hemmung): 3 von 3 Punkten.**\n- Die absoluten Abfälle (27 und 81) und der gleiche Anteil von 50 % sind richtig.\n- Die Aussage über die „Zerstörung\" hast du mit dem Wert 162 nach dem Auswaschen widerlegt.\n- Die nicht-kompetitive Hemmung hast du mit Bindung außerhalb des aktiven Zentrums und Formänderung gut begründet. Dass sie bei viel Pektin nicht aufgehoben wird, passt dazu.\n\nEine Kleinigkeit ohne Punktabzug: Die Belegungswerte von etwa 85 % und 95 % sind Schätzwerte aus deinem Modell. Die Aufgabe verlangte sie nicht, und ihr Zweck war nur die Erklärung.\n\nMit diesem Ergebnis sind alle vier Ziele dieses Lernbereichs gemeistert. Im aktuellen Fokus ist kein weiteres Ziel mehr offen. Möchtest du als Nächstes ein neues Lernfeld auswählen, oder machst du hier erst einmal Schluss?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "bf79f502-3775-556e-883d-6f901f785ec5",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "bf79f502-3775-556e-883d-6f901f785ec5",
+      "expectedStateVersion": 16,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "bf79f502-3775-556e-883d-6f901f785ec5",
+      "savedMastery": 1,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 20.3,
+    "learner": 32.7
+   }
+  },
+  {
+   "index": 12,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung! Eine Frage hätte ich noch dazu: Du schreibst, die Belegungswerte von 85 % und 95 % seien nur Schätzwerte. Wäre es in der Prüfung auch ohne die Formel v = V·S/(K+S) gegangen, nur mit dem Vergleich der Messwerte 180 → 198?\n\nDanach möchte ich gern weiterlernen und ein neues Lernfeld auswählen.",
+   "coach": [
+    "**Zu deiner Frage:** Ja, das wäre auch ohne die Formel gegangen. Die Prüfung verlangte die Belegungswerte nicht. Verlangt war eine Erklärung der beiden Verdreifachungen über die Zahl und die Belegung der aktiven Zentren. Dein Vergleich der Messwerte hätte dafür gereicht:\n\n- **M → N (Enzym ×3):** 60 → 180 ist genau das Dreifache. Dreimal so viele aktive Zentren mit etwa gleichem belegtem Anteil ergeben dreimal so viele Spaltungen.\n- **N → R (Pektin ×3):** 180 → 198 ist nur etwa 10 % mehr. Daraus folgt, dass schon bei Pektin 1 die meisten Zentren belegt sind. Dann kann mehr Pektin nur noch die wenigen freien Zentren auffüllen.\n\nDas ist die Argumentation der Musterlösung. Deine Rechnung mit v = V·S/(K+S) war eine zusätzliche Absicherung und ist nicht falsch. Sie gibt aber nur eine Größenordnung an, weil K und die Modellannahmen nicht vorgegeben waren. Deshalb habe ich sie Schätzwerte genannt. Die qualitative Aussage „bei N sind die Zentren schon fast ständig besetzt\" reicht und ist sicherer.\n\n**Neues Lernfeld:** Diese Bereiche stehen zur Auswahl:\n\n1. **Proteine und Enzyme**\n2. **Erweiterungen ohne festes Halbjahr**\n3. **Sekundarstufe II**\n4. **Chemie** (die gemeinsame Wurzel für Chemie am Gymnasium)\n5. **Chemie** (der geplante Lernbereich aus der Curriculum-Ansicht)\n\nWelchen möchtest du als Nächstes angehen? Ich lege den Fokus danach fest und wir starten mit dem nächsten Lernziel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 17
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 8.9,
+    "learner": 2.9
+   }
+  },
+  {
+   "index": 13,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke, das hat meine Frage geklärt: Der Vergleich 180 → 198 reicht als Argument, die Formel war nur eine zusätzliche Absicherung.\n\nIch möchte gern weiterlernen und wähle **Proteine und Enzyme**. Der Coach hat keinen Bereich besonders empfohlen, deshalb nehme ich den zuerst genannten.",
+   "coach": [
+    "Der Fokus steht jetzt auf **Proteine und Enzyme**. Dort sind 4 von 15 Zielen gemeistert. Diese fünf Ziele kannst du als Nächstes starten:\n\n1. **Aminocarbonsäuren und Peptide nachweisen:** Du führst geeignete Nachweisreaktionen durch und begründest mit Kontrollproben, was die Beobachtungen zeigen und was nicht.\n2. **Proteine mit der Biuret-Reaktion nachweisen und erklären:** Du wertest positive und negative Befunde aus und erklärst die violette Färbung als Koordination von Kupfer(II)-Ionen.\n3. **Ammonium als Proteinabbauprodukt nachweisen:** Du erklärst den Nachweis als Säure-Base-Reaktion und begründest, warum ein positiver Befund zu Proteinabbau passt, ihn aber allein nicht belegt.\n4. **Elektrophoreseergebnisse von Aminocarbonsäuren auswerten:** Du wertest die Ergebnisse über Ladungszustand, pH-Wert und Seitenketten aus.\n5. **Enzymkinetik vertiefen:** Du deutest den Zusammenhang zwischen Substratkonzentration und Anfangsgeschwindigkeit im einfachen Michaelis-Menten-Modell mit Sättigung, v_max und K_M.\n\nDas Ziel 5 knüpft direkt an deine Prüfung an. Dort hast du die Sättigung bei 180 → 198 schon qualitativ erklärt, und die Formel v = V·S/(K+S) war dein eigener Ansatz. Du könntest dort also schnell vorankommen. Welches Ziel möchtest du angehen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-sekii-chemistry-lk:structure:caa040d3-6687-5619-8032-7811606ded5e"
+      ],
+      "expectedStateVersion": 17,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 18
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 18,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "5c8f0bbb-103a-579f-87fc-c997afe4fd18"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14.6,
+    "learner": 2.9
+   }
+  },
+  {
+   "index": 14,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich wähle **Enzymkinetik vertiefen**, weil du das als direkten Anschluss an meine Prüfung nennst. Ich fange gern an und höre zuerst, was du mir dazu zeigst.",
+   "coach": [
+    "Dein aktives Lernziel: Enzymkinetik vertiefen\n\nNach dem Frühstück steigt die Glucosekonzentration im Blut. Arbeiten alle Enzyme, die Glucose umsetzen, deshalb schneller? Das schauen wir uns jetzt an.\n\n**Das Modell:** In einer Reihe von Gläsern ist jeweils gleich viel aktives Enzym. Nur die Substratkonzentration [S] steigt von Glas zu Glas. Die Anfangsgeschwindigkeit v ist die Abnahme von [S] zu Beginn, solange noch kaum etwas verbraucht ist. Trägst du v gegen [S] auf, flacht die Kurve ab. Bei viel Substrat sind fast alle aktiven Zentren besetzt, und jeder Umsatz braucht Zeit. Dann nähert sich v der Höchstgeschwindigkeit v_max.\n\n**Die Formel:** Im einfachen Michaelis-Menten-Modell gilt\n\nv = v_max · [S] / (K_M + [S])\n\n- Der Bruch gibt an, welcher Anteil der Zentren im Mittel besetzt ist.\n- Bei [S] = K_M ist der Nenner doppelt so groß wie der Zähler. K_M ist also die Konzentration bei halber Höchstgeschwindigkeit.\n- Bei 3·K_M, 4·K_M und 9·K_M sind es 75 %, 80 % und 90 % von v_max.\n- Doppelt so viel aktives Enzym verdoppelt v_max. K_M bleibt gleich.\n\n**Beispiel Glucose:** Hexokinase hat im Modell K_M = 0,05 mmol/L. Bei 5 mmol/L ist sie zu etwa 99 % ausgelastet, bei 10 mmol/L zu etwa 99,5 %. Glucokinase hat K_M = 8 mmol/L. Dort sind es etwa 38 % und etwa 56 %. Die Hexokinase ist also schon vor dem Frühstück fast ausgelastet, und die Glucokinase kann noch deutlich zulegen. Für Glucokinase ist die Formel nur eine Näherung, weil ihre Kurve S-förmig ist.\n\nDu hast diesen Zusammenhang in der Prüfung schon qualitativ und mit der Formel genutzt. Jetzt rechnest du damit gezielt.\n\n**Wie schnell verschwindet der Duftstoff?**\n\nIn einem Modell für eine Duftcreme wandelt ein Enzym einen gelösten Duftstoff in einen geruchlosen Stoff um. Alle Werte sind Modellangaben. Es gilt K_M = 0,7 mmol/L. Bei 1,4 mmol/L beträgt die Anfangsgeschwindigkeit 44 µmol/(L·min). Anfangs werden also pro Liter und Minute 44 µmol Duftstoff umgesetzt. Ein Mikromol ist ein Tausendstel Millimol.\n\n1. Mit welchem Anteil der Höchstgeschwindigkeit arbeitet das Enzym? Berechne daraus v_max und gib die Einheit an.\n2. Bei welcher Konzentration würde die Anfangsgeschwindigkeit unter sonst gleichen Bedingungen 55 µmol/(L·min) betragen? Prüfe durch Einsetzen.\n3. Eine zweite Creme enthält im gleichen Volumen nur halb so viel aktives Enzym. Sonst bleibt alles gleich. Kann man dort durch mehr Duftstoff wenigstens die ursprünglichen 44 µmol/(L·min) erreichen? Begründe.\n\nFang gern mit deiner ersten Idee an. Wenn du an einer Stelle unsicher bist, erkläre ich dir vorher etwas."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "c245d5fd-ce46-5b45-ab2e-e610547b5f7c",
+      "expectedStateVersion": 18,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 19
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c245d5fd-ce46-5b45-ab2e-e610547b5f7c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "5c8f0bbb-103a-579f-87fc-c997afe4fd18"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "c245d5fd-ce46-5b45-ab2e-e610547b5f7c",
+      "expectedStateVersion": 19
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "c245d5fd-ce46-5b45-ab2e-e610547b5f7c",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 18.8,
+    "learner": 2.6
+   }
+  }
+ ]
+}

@@ -6,7 +6,7 @@ Was zu einem Baustein gehört, wie geprüft wird und wie der Aufwand klein bleib
 
 ## 1. Wo wir stehen
 
-Seit dem 24. Dezember 2026 sind alle 247 Bausteine gebaut. Jedes der 456 Lernziele hat eine Lektion mit durchgerechnetem Beispiel und eine Übung, jeder Baustein eine eigene Abschlussaufgabe, alles auf Deutsch und Englisch. Unabhängige Leser haben für jeden Baustein Weg, Niveau und Abnahme bestätigt. Damit sind vier der fünf Bedingungen für M9 erfüllt. Die fünfte ist der Durchlauf im Chat, einmal mit und einmal ohne AutoPilot. Die ersten 47 Bausteine haben ihn bestanden und tragen M9. Den Stand je Baustein berechnet der [Bericht](https://github.com/enpasos/skillpilot/blob/main/docs/qa-ci/status/school-building-block-quality-status.json), der Zuschnitt selbst steht in `scripts/config/canonical-course-chemie.json`.
+Seit dem 24. Dezember 2026 sind alle 247 Bausteine gebaut. Jedes der 456 Lernziele hat eine Lektion mit durchgerechnetem Beispiel und eine Übung, jeder Baustein eine eigene Abschlussaufgabe, alles auf Deutsch und Englisch. Unabhängige Leser haben für jeden Baustein Weg, Niveau und Abnahme bestätigt. Damit sind vier der fünf Bedingungen für M9 erfüllt. Die fünfte ist der Durchlauf im Chat, einmal mit und einmal ohne AutoPilot. 204 Bausteine haben ihn bestanden und tragen M9. Den Stand je Baustein berechnet der [Bericht](https://github.com/enpasos/skillpilot/blob/main/docs/qa-ci/status/school-building-block-quality-status.json), der Zuschnitt selbst steht in `scripts/config/canonical-course-chemie.json`.
 
 | Kursteil | Bausteine | Lernziele |
 | --- | ---: | ---: |
@@ -16,6 +16,8 @@ Seit dem 24. Dezember 2026 sind alle 247 Bausteine gebaut. Jedes der 456 Lernzie
 | Leistungskurs-Kern, Q1 bis Q3 | 32 | 62 |
 | Erweiterungen | 85 | 156 |
 | **Summe** | **247** | **456** |
+
+Das lokale Dashboard zeigt unter „Chemie“, welche Bausteine M9 haben, was den übrigen fehlt und wann der Kurs bei gleichbleibendem Tempo fertig wäre. Gestartet wird es mit `python3 scripts/progress_dashboard.py`, die Seite steht dann unter `http://127.0.0.1:8770/?kurs=chemie`. Das Tempo zählt nur Bausteine mit M9, denn in Chemie fehlt allein der Durchlauf im Chat.
 
 Die Abschlussaufgaben haben 12 oder 20 Punkte und sind ab 10 oder 17 Punkten bestanden. 71 ältere Aufgaben bleiben als zusätzliche Übung im Kurs. 64 von ihnen verlangen noch alle Punkte.
 
@@ -70,9 +72,12 @@ Chemie beginnt in Klasse 8. Die Klassen 8 bis 10 und die Einführungsphase sind 
 4. **Die Grundlagen für den Rest des Kurses.** Fertig seit dem 24. Dezember 2026. Vor dem Bau von Q2, Q3, den Klassen 8 bis 10 und den Erweiterungen haben wir alle übrigen Lernziele gelesen und ihre Voraussetzungen ergänzt. „Molekülgeometrien mit dem EPA-Modell erklären“ verlangte zum Beispiel gar nichts. 240 Lernziele haben jetzt andere Voraussetzungen, 153 einen klareren Text. Reinstoffe und Gemische haben ein eigenes Lernziel am Anfang von Klasse 8. Alle Lernzielbilder wurden einzeln angesehen, 246 neu gezeichnet. Die Lernkarten gibt es auf Deutsch und Englisch. Was sich warum geändert hat und wie es geprüft wurde, steht in der [Übersicht der Nachweise](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/learning-units/kanonischer-kurs-chemie-20261223-v1/voraussetzungen-fundament-nachweise/README.md).
 5. **Die Klassen 8 bis 10.** Fertig seit dem 24. Dezember 2026, bis auf den Durchlauf im Chat. Sechs Lernziele aus den Klassen 9 und 10 trugen noch ein Halbjahr der Oberstufe, zum Beispiel das Brønsted-Konzept. Diese Angabe ist weg. 23 Lernzielbilder sind neu, weil den Lesern der Bausteine etwas Falsches oder Verwirrendes aufgefallen war. Beides beschreibt die [Übersicht zum Abschluss des Kurses](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/learning-units/kanonischer-kurs-chemie-20261223-v1/voraussetzungen-kursabschluss/README.md).
 6. **Die Erweiterungen.** Fertig seit dem 24. Dezember 2026, bis auf den Durchlauf im Chat.
-7. **Der Durchlauf im Chat**, mit einer Pause in jedem Baustein, einmal mit und einmal ohne AutoPilot. E1 ist durchlaufen, dazu der größte Teil von E2 und gut die Hälfte des Grundkurses in Q1 und Q2. Der Rest folgt. Drei Dinge haben wir dabei gelernt:
+7. **Der Durchlauf im Chat**, mit einer Pause in jedem Baustein, einmal mit und einmal ohne AutoPilot. Die Klassen 9 und 10, E1 und der Grundkurs in Q1 und Q3 sind fertig. In Klasse 8, E2, Q2 und im Leistungskurs fehlen einzelne Bausteine, bei den Erweiterungen 32 von 85. Das haben wir dabei gelernt:
    - Wer ohne AutoPilot ein ganzes Halbjahr lernt, arbeitet viele Bausteine nebeneinander durch. Bricht der Lauf ab, ist nach vielen Runden noch keiner fertig. Ein Lauf je Baustein kostet dasselbe und hält sein Ergebnis fest.
-   - 23 Lernziele verlangen eigene Quellen. Der simulierte Lernende darf dort im Netz suchen und lesen, nur nicht auf unseren Seiten mit den Lösungen.
+   - Am Ende eines Lernbereichs schickte der Coach Lernende manchmal ins Cockpit, obwohl jeder Schritt im Chat möglich sein soll. Der Server sagt ihm jetzt, dass er den nächsten Lernbereich im Chat anbietet. Auch fällige Karteikarten bietet er dort an.
+   - 20 ältere Prüfungen verlangen einen Versuch im Fachraum. Mit AutoPilot kamen Lernende daran nicht vorbei. Sie stehen jetzt hinter der Abschlussaufgabe ihres Bausteins.
+   - Versuche für zu Hause stellt sich der simulierte Lernende vor und berichtet seine Messwerte. Der Beleg zeigt also das Gespräch. Ob ein Versuch in der Küche gelingt, zeigt erst die Erprobung mit echten Lernenden.
+   - 25 Lernziele verlangen eigene Quellen. Der simulierte Lernende darf dort im Netz suchen und lesen, nur nicht auf unseren Seiten mit den Lösungen.
    - Coach und Lernende laufen seit dem Nachmittag des 24. Dezember 2026 mit Claude Sonnet 5.5, davor lief der Coach mit Opus 5.5. Jeder Beleg nennt seine Modelle.
 8. **Die Länderansichten.** Danach ordnen wir die amtlichen Zeilen genauer zu. Was dabei ansteht, sagt Abschnitt 5.
 
