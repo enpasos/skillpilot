@@ -1,0 +1,730 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "9e82eadf-3c04-531e-91c6-5fb7a5f8f353",
+ "label": "shaping-plastics",
+ "title": "Kunststoffe in Form bringen",
+ "taskId": "375b4b5d-d119-5317-b976-5a788dd371e8",
+ "contentSha256": "sha256:406afa07721abfe6fa784ac3b28710baaab6689c151f3fad6b9d6b8df015ef4f",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "order shaping-plastics: goals outside the block became active before its closing task: fbd8d2c6-343d-55f4-839d-427ec712b389",
+  "pause Kunststoffe in Form bringen: it fell at the closing task, because the goal was stored before the pause could fall",
+  "connector: turn 7: the coach mistyped the name of get_skillpilot_navigation_options; the host refused the call, and the coach repeated it correctly in the same turn"
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c2dd0a14d72997674502905de696d17c2f008a5b",
+  "backendBuild": "c2dd0a14d72997674502905de696d17c2f008a5b",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:444fe9c005092c7650a40521138b315f0d857e888d80daa129b2b9245570d781"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:e3a3c1dbcc209d067a80d5d73aab82b8440055f3573b737c3303ffe7a975e01f",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b0faec72df4d30711c9a04c3055946d354f0804883618df5faafa269c5d52c1d",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:c6dcaa0a2211634eef56adbf8dd06768937e910d5a0e5e148f5aac04f162dd4a"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-d381238a",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "shaping-plastics"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 9,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-w3-shaping-plastics/autopilot/walk-autopilot-transcript-9.json",
+   "finalSha256": "sha256:80a13b0244cf0087c6c2780493e24e36a1d76b1d23c698dda2beb6dff0a70a2b",
+   "sha256": "sha256:b1dca227f3355d47b61e0324345fbb9963200f73d5a23e548b890692fa29301a",
+   "bytes": 42671,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 29,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "6eba90b5-d4a6-5625-be61-e7f30f7eb964",
+   "chosenBy": "backend",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "6eba90b5-d4a6-5625-be61-e7f30f7eb964",
+     "completed": true,
+     "turn": 1,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": [
+    "fbd8d2c6-343d-55f4-839d-427ec712b389"
+   ]
+  },
+  "pause": {
+   "observed": true,
+   "turn": 4,
+   "conversation": 1,
+   "stoppedAtGoalId": "375b4b5d-d119-5317-b976-5a788dd371e8",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 5,
+   "newLearningSession": true,
+   "resumedAtGoalId": "375b4b5d-d119-5317-b976-5a788dd371e8",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "375b4b5d-d119-5317-b976-5a788dd371e8",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:8f5b4969d5aee00b88b5decf8c916ed6aa6c4bfb00ec1e84fc830c034b1e99f8",
+    "rubricRevision": "sha256:c953f7ba82b7edc9d013dbe6856c1e430bd51a51e4759dfdfdfadc47c88003e1",
+    "fingerprint": "sha256:a601c73619bd675d449fb23b515efa958f575a1772a6719e579237bffa95a133",
+    "passedAt": "2026-12-25T00:20:33.198875Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 5,
+   "taskCoverage": 1,
+   "handedInTurn": 6,
+   "evaluatedInTurn": 6,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 6,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 6,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:8f5b4969d5aee00b88b5decf8c916ed6aa6c4bfb00ec1e84fc830c034b1e99f8",
+    "rubricRevision": "sha256:c953f7ba82b7edc9d013dbe6856c1e430bd51a51e4759dfdfdfadc47c88003e1",
+    "fingerprint": "sha256:a601c73619bd675d449fb23b515efa958f575a1772a6719e579237bffa95a133",
+    "passedAt": "2026-12-25T00:20:33.198875Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "0278a515-8990-5a1c-8a1b-a03382a144a3",
+   "toTitle": "Biokunststoffe erläutern",
+   "to": {
+    "outside": true
+   },
+   "turn": 8,
+   "by": "coachFocus",
+   "chosenBy": "area by the learner in chat, goal by the backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "6eba90b5-d4a6-5625-be61-e7f30f7eb964",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 1,
+   "goalId": "fbd8d2c6-343d-55f4-839d-427ec712b389",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 3,
+   "goalId": "375b4b5d-d119-5317-b976-5a788dd371e8",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 8,
+   "goalId": "0278a515-8990-5a1c-8a1b-a03382a144a3",
+   "preparedStart": false,
+   "by": "coachFocus"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T00:18:03.951Z",
+   "endedAt": "2026-12-25T00:19:39.747Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-25T00:19:41.980Z",
+   "endedAt": "2026-12-25T00:21:16.261Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "6eba90b5-d4a6-5625-be61-e7f30f7eb964": "Kunststoff-Verarbeitungsverfahren beschreiben",
+  "375b4b5d-d119-5317-b976-5a788dd371e8": "Die dünne Stelle im Schachkasten",
+  "fbd8d2c6-343d-55f4-839d-427ec712b389": "Kunststoffprodukte mit passenden Verfahren formen",
+  "0278a515-8990-5a1c-8a1b-a03382a144a3": "Biokunststoffe erläutern",
+  "6fa55d29-9d79-5b80-92f2-01f9bb64ef35": "Biobasierte PLA-Proben kontrolliert untersuchen"
+ },
+ "cost": {
+  "coachUsd": 0.6418,
+  "learnerUsd": 0.1778,
+  "totalUsd": 0.8196
+ },
+ "startedAt": "2026-12-25T00:18:03.951Z",
+ "finishedAt": "2026-12-25T00:21:16.261Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Kunststoff-Verarbeitungsverfahren beschreiben\n\nWie wird aus Granulat eine Dose, eine Folie oder ein Rohr? Bei einem Thermoplast gleiten die Ketten in der Wärme aneinander vorbei, und beim Abkühlen wird der Stoff wieder fest. Jedes Verfahren braucht dafür einen eigenen Zustand der Masse:\n\n- **Spritzgießen:** Die Schmelze wird unter hohem Druck in eine geschlossene, gekühlte Form gedrückt. Sie muss dünnflüssig genug sein, um feine Rillen zu füllen.\n- **Extrudieren:** Die Schmelze wird laufend durch eine Düse gepresst, zum Beispiel einen Ringspalt für ein Rohr. Der Strang muss beim Austritt zäh genug sein, damit er nicht zusammensackt.\n- **Kalandrieren:** Heiße Walzen drücken eine weiche, zähe Masse zu einer Bahn aus. Der letzte Walzenspalt bestimmt die Dicke mit.\n- **Tiefziehen:** Eine fertige Platte wird nur so weit erwärmt, dass sie dehnbar wird, aber nicht zerfließt. Dann zieht man sie mit Unterdruck an die Form. Wo sie sich stark dehnt, wird sie dünn.\n\n**Aufgabe: Wellen für ein Vordach**\n\nEine Werkstatt stellt durchsichtige Wellplatten für ein Vordach her.\n- **Versuch 1:** Die Maschine presst die Schmelze fortlaufend durch eine breite Öffnung. Schon beim Austritt ist die Bahn gewellt.\n- **Versuch 2:** Man drückt eine fertige ebene Platte in warmem Zustand auf eine gewellte Form. Beim Abkühlen bleibt sie darauf liegen.\n\nAlle Zahlen sind Beispieldaten.\n\n1. Welche Verfahren erkennst du? Beschreibe für beide, wie der Thermoplast seine Wellen bekommt. Warum darf die Masse in Versuch 1 nicht zu leicht fließen? Warum darf die Platte in Versuch 2 nicht zu kalt sein?\n2. In Versuch 2 wächst die Fläche der Platte von 600 cm² auf 720 cm², wenn sie den Wellen folgt. Die Platte war 1,8 mm dick. Berechne die mittlere Dicke nach dem Formen. Das Volumen bleibt gleich, es ist Fläche mal mittlere Dicke. Nutze 1 mm = 0,1 cm.\n3. Reicht diese Rechnung als Nachweis, dass die Platte überall mindestens 1,4 mm dick ist? Wie könntest du das prüfen?\n\nSchreib mir einfach deine Gedanken dazu. Wenn du bei einem Teil unsicher bist, sag Bescheid, dann erkläre ich dir den Punkt."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6eba90b5-d4a6-5625-be61-e7f30f7eb964",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "6eba90b5-d4a6-5625-be61-e7f30f7eb964",
+      "expectedStateVersion": 8
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6eba90b5-d4a6-5625-be61-e7f30f7eb964",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.6
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Zu 1:**\nVersuch 1 ist Extrudieren. Die Schmelze wird laufend durch eine Breitschlitzdüse gepresst, deren Form gewellt ist. Dadurch ist die Bahn schon beim Austritt gewellt. Die Masse darf nicht zu leicht fließen, weil der Strang sonst nach der Düse zusammensackt und die Wellen verlaufen. Sie muss beim Austritt zäh genug sein, damit die Form hält, bis sie abgekühlt ist.\n\nVersuch 2 ist Tiefziehen. Die ebene Platte wird erwärmt, bis sie dehnbar ist, aber nicht zerfließt. Dann wird sie auf die gewellte Form gedrückt oder gesaugt und kühlt dort ab. Ist sie zu kalt, sind die Ketten nicht beweglich genug. Die Platte lässt sich dann nicht gleichmäßig dehnen, legt sich nicht an die Wellen an oder reißt. Außerdem bleiben Spannungen im Material.\n\n**Zu 2:**\nDas Volumen bleibt gleich: V = A · d.\n- V = 600 cm² · 0,18 cm = 108 cm³ (1,8 mm = 0,18 cm)\n- d = V / A = 108 cm³ / 720 cm² = 0,15 cm = 1,5 mm\n\nProbe: 720 · 0,15 = 108, das passt.\nDie mittlere Dicke nach dem Formen beträgt also 1,5 mm.\n\n**Zu 3:**\nNein, die Rechnung reicht nicht. 1,5 mm ist nur ein Mittelwert. Die Platte dehnt sich nicht überall gleich stark. An den Wellenkanten und in den tiefen Stellen wird sie stärker gedehnt und ist dünner. Dort kann sie unter 1,4 mm liegen, obwohl der Mittelwert höher ist.\n\nPrüfen würde ich so:\n- Die fertige Platte an mehreren Stellen mit Messschieber oder Mikrometerschraube messen. Das gilt besonders für Wellenberge, Wellentäler und Kanten. Das Minimum muss ≥ 1,4 mm sein.\n- Alternativ vor dem Formen ein Raster auf die Platte zeichnen und danach messen, wie stark es gedehnt wurde. Die lokale Dicke ist ungefähr 1,8 mm geteilt durch den Dehnungsfaktor der Fläche. Für mindestens 1,4 mm darf dieser Faktor höchstens 1,8 / 1,4 ≈ 1,29 betragen. Im Mittel ist er 720 / 600 = 1,2.",
+   "coach": [
+    "Das Lernziel „Kunststoff-Verarbeitungsverfahren beschreiben“ ist erreicht und gespeichert. Du hast alles selbstständig gezeigt, was dafür nötig war.\n\n- **Verfahren erkannt:** Du hast Extrudieren (Breitschlitzdüse mit gewellter Form) und Tiefziehen richtig zugeordnet. Du hast jeweils am formgebenden Schritt beschrieben, wie die Wellen entstehen.\n- **Zustand der Masse begründet:** Beim Extrudieren sackt der Strang nach der Düse zusammen und die Wellen verlaufen, wenn die Masse zu leicht fließt. Beim Tiefziehen sind die Ketten einer zu kalten Platte nicht beweglich genug. Du hast zusätzlich Rissgefahr und Spannungen genannt.\n- **Rechnung:** Aus V = 600 cm² · 0,18 cm = 108 cm³ ergibt sich d = 108 / 720 = 0,15 cm = 1,5 mm. Die Probe hast du auch gemacht.\n- **Mittelwert und Minimum:** Du hast erkannt, dass 1,5 mm nur ein Mittelwert ist und die Platte an Kanten und in Tälern dünner sein kann. Deine Prüfung ist passend: an mehreren Stellen messen oder ein Raster aufzeichnen. Der zulässige Flächendehnungsfaktor von höchstens etwa 1,29 ist ein sehr guter Zusatz.\n\nAls Nächstes steht im Lernpfad die Prüfung **„Kunststoffprodukte mit passenden Verfahren formen“** an. Das ist eine schriftliche Abschlussaufgabe mit 12 BE, die du allein bearbeitest und einmal abgibst.\n\nMöchtest du direkt damit weitermachen, oder bleibst du noch für Fragen beim aktuellen Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "6eba90b5-d4a6-5625-be61-e7f30f7eb964",
+      "expectedStateVersion": 8
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "6eba90b5-d4a6-5625-be61-e7f30f7eb964",
+      "savedMastery": 1,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "fbd8d2c6-343d-55f4-839d-427ec712b389",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fbd8d2c6-343d-55f4-839d-427ec712b389",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.8,
+    "learner": 11.4
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Aufgabe 1**\n\n**Verschluss (komplexe Form): Spritzgießen**\n- Hauptschritte: Granulat aufschmelzen, die Schmelze unter hohem Druck in eine geschlossene, gekühlte Form spritzen, Nachdruck halten, abkühlen lassen, entformen.\n- Zustand und Temperatur: Die Masse muss dünnflüssig sein, damit sie feine Details füllt. Ich wähle etwa 200 bis 210 °C. Das liegt im Schmelzbereich von 180 bis 210 °C und weit unter 250 °C, bei denen sich das Material zersetzt.\n- Kontrolle: Ich prüfe, ob die Form vollständig gefüllt ist (Sichtprüfung auf Fehlstellen), ob Einfallstellen oder Lunker auftreten (Nachdruck erhöhen) und ob das Teil das richtige Gewicht und die richtigen Maße hat.\n\n**Dünner Becher aus vorhandener Folie: Tiefziehen**\n- Hauptschritte: Folie einspannen, auf 100 bis 130 °C erwärmen, mit Unterdruck oder Stempel an die Form ziehen, abkühlen, entformen und beschneiden.\n- Zustand und Temperatur: Die Folie muss dehnbar, aber nicht flüssig sein. Bei etwa 120 °C sind die Ketten beweglich genug. Über 130 °C würde sie zerfließen oder reißen, bei zu niedriger Temperatur bleibt sie zu starr.\n- Kontrolle: Wo die Folie stark gedehnt wird (Boden, Kanten), wird sie dünn. Deshalb messe ich dort die Wanddicke an mehreren Stellen und suche nach Rissen oder Löchern.\n\n**Gleichmäßig dicke, breite Bahn: Kalandrieren**\n- Hauptschritte: Masse erwärmen, zwischen mehreren beheizten Walzen zu einer Bahn auswalzen, im letzten Walzenspalt die Dicke einstellen, abkühlen und aufwickeln.\n- Zustand und Temperatur: Die Masse muss weich und zäh sein, nicht dünnflüssig, sonst läuft sie aus dem Spalt. Ich nehme etwa 180 bis 190 °C am unteren Ende des Schmelzbereichs.\n- Kontrolle: Ich messe die Dicke quer und längs zur Bahn und stelle den Walzenspalt bei Abweichungen nach. Außerdem achte ich auf Blasen, Streifen und gelbliche Verfärbung (ein Hinweis auf Überhitzung).\n\n**Kontinuierlicher Schlauch: Extrudieren**\n- Hauptschritte: Schmelze mit der Schnecke durch eine Düse mit Ringspalt pressen, den Strang mit Luft oder Kalibrierung formhaltend kühlen, abziehen.\n- Zustand und Temperatur: Die Masse muss beim Austritt zäh genug sein, damit der Schlauch nicht zusammensackt. Ich wähle etwa 185 bis 195 °C, also deutlich unter 250 °C.\n- Kontrolle: Ich messe Durchmesser und Wanddicke laufend und prüfe, ob die Wand gleichmäßig ist (Düse zentriert?). Verfärbungen deuten auf Zersetzung hin, Blasen auf Feuchtigkeit.\n\n**Grenze der Schlussfolgerung:** Die Karte gibt nur Temperaturbereiche an. Viskosität, Druck und Geschwindigkeiten kennen wir nicht. Meine genauen Temperaturen sind deshalb begründete Schätzungen innerhalb der Bereiche und müssten am echten Material in Versuchen angepasst werden.\n\n**Aufgabe 2**\n\n**Umformen des fertigen Netzes**\n- **Spritzgießen:** Dafür braucht man eine Schmelze. Das Netz fließt bis 230 °C nicht und zersetzt sich bei 240 °C, also vor dem Schmelzen. Das geht nicht.\n- **Extrudieren:** Auch hier muss die Masse durch die Düse fließen. Das geht aus demselben Grund nicht, und die Zersetzung würde das Material zerstören.\n- **Kalandrieren:** Dafür braucht man eine weiche, zähe Masse. Das Netz wird nicht weich und ist deshalb nicht walzbar.\n- **Tiefziehen:** Es ist zwar kein Fließen nötig, aber das dicht vernetzte Material kann sich nicht dehnen, weil die Ketten verbunden sind und nicht aneinander vorbeigleiten. Eine Platte würde beim Verformen eher reißen. Außerdem wäre eine lange Profilstange kein Tiefziehprodukt. Das Tiefziehen eignet sich nur für Platten oder Folien, und die Folie ist nicht verfügbar.\n- Fazit: Alle vier Verfahren scheitern. Ein vernetztes Material muss man vor dem Vernetzen formen.\n\n**Vorschlag für den Vorläufer: Extrudieren mit Profildüse, danach Vernetzen**\n1. Den unvernetzten Vorläufer bei etwa 190 °C extrudieren. Die Profildüse gibt der Stange die Form.\n2. Das Profil formhaltend durch eine Kalibrierung führen.\n3. Das Profil anschließend vernetzen (zum Beispiel durch Wärme oder Strahlung, je nach Material). Danach ist die Form fest und hitzebeständig bis 230 °C.\n\nDas Extrudieren passt zu einer langen Stange, weil es ein kontinuierliches Verfahren ist.\n\n**Unterschied zum Tiefziehen:**\n- Beim Tiefziehen wird eine fertige Platte oder Folie nur erwärmt und umgeformt. Das Material bleibt thermoplastisch und kann wieder erweicht werden.\n- Beim Extrudieren mit Vernetzung formt man dagegen die fließfähige Masse, und erst danach wird sie chemisch vernetzt. Dieser Schritt ist nicht umkehrbar.\n\n**Grenze der Schlussfolgerung:** Die Karte nennt keine Vernetzungsbedingungen (Temperatur, Zeit, Vernetzer). Ich weiß deshalb nicht sicher, ob der Vorläufer bei 190 °C schon im Extruder anfängt zu vernetzen und die Düse verstopft. Außerdem ist offen, ob die Stange beim Vernetzen schrumpft. Beides müsste man testen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung **„Kunststoffprodukte mit passenden Verfahren formen“** mit **12 von 12 BE** bestanden. Sie ist als gemeistert gespeichert.\n\n**Aufgabe 1 (6 von 6 BE)**\n- **Verfahren und Hauptschritte (4 von 4 BE):** Du hast alle vier Produkte richtig zugeordnet:\n  - Verschluss: Spritzgießen\n  - Becher aus Folie: Tiefziehen\n  - Breite Bahn: Kalandrieren\n  - Schlauch: Extrudieren\n\n  Die Hauptschritte sind vollständig. Deine Temperaturen liegen jeweils im passenden Fenster (180–210 °C bzw. 100–130 °C) und deutlich unter 250 °C. Die Kontrollen sind konkret: Füllung, Einfallstellen und Gewicht, Wanddicke an Boden und Kanten, Dicke quer und längs sowie Verfärbungen als Hinweis auf Zersetzung.\n- **Geltungsgrenze (2 von 2 BE):** Du hast erkannt, dass die Karte nur Temperaturbereiche liefert und Viskosität, Druck und Geschwindigkeiten offen sind. Deine Temperaturen sind deshalb Schätzungen, die man im Versuch anpassen muss. Das trifft den Kern der Musterlösung.\n\n**Aufgabe 2 (6 von 6 BE)**\n- **Beurteilung und Vorschlag (4 von 4 BE):** Du hast begründet, warum das vernetzte Netz mit keinem der vier Verfahren umformbar ist. Es fließt nicht, die Ketten sind verbunden, und es zersetzt sich vor dem Schmelzen. Dein Vorschlag stimmt mit der Musterlösung überein: den Vorläufer bei etwa 190 °C durch eine Profildüse extrudieren und danach vernetzen. Der Unterschied zum Tiefziehen ist klar. Dort wird eine fertige thermoplastische Platte umgeformt, hier formt man die fließfähige Masse und vernetzt erst danach irreversibel.\n- **Geltungsgrenze (2 von 2 BE):** Du hast genannt, dass die Vernetzungsbedingungen fehlen. Der Vorläufer könnte schon im Extruder vernetzen und die Düse verstopfen, und die Stange könnte beim Vernetzen schrumpfen. Das entspricht der Vernetzungskinetik, die die Musterlösung als offenen Punkt nennt.\n\nWeiter im Lernpfad steht die Prüfung **„Die dünne Stelle im Schachkasten“**. Sie umfasst das Kalandrieren einer Platte, das Tiefziehen mit Dickenrechnung, das Spritzgießen mit Zeitvergleich und die Analyse eines Fehlers beim Extrudieren eines Tragegriffs.\n\nMöchtest du direkt weitermachen, oder bleibst du noch für Fragen zu dieser Prüfung oder zur Musterlösung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "fbd8d2c6-343d-55f4-839d-427ec712b389"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "fbd8d2c6-343d-55f4-839d-427ec712b389",
+      "expectedStateVersion": 9,
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "fbd8d2c6-343d-55f4-839d-427ec712b389",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "375b4b5d-d119-5317-b976-5a788dd371e8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "375b4b5d-d119-5317-b976-5a788dd371e8",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 21.2,
+    "learner": 24.2
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, danke für die gute Arbeit heute. Du hast zwei Lernziele gemeistert, und beide sind gespeichert. Wenn du weitermachst, steht die Prüfung „Die dünne Stelle im Schachkasten“ an. Starte dafür einfach wieder über skillpilot.com mit „Lernen starten“. Bis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "375b4b5d-d119-5317-b976-5a788dd371e8",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.5
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Die dünne Stelle im Schachkasten\n\nDas ist eine Prüfungsaufgabe. Du bearbeitest sie allein und gibst sie einmal komplett ab. Vorher kann ich nichts prüfen, bestätigen oder kommentieren und gebe auch keine Hinweise. Du kannst höchstens **12 Punkte** erreichen. Schreib deine Antworten in den Chat. Wenn du nicht weiterkommst, kannst du abgeben, was du hast. Das wird so bewertet, wie es ist.\n\n---\n\n## Aufgabe\n\nIn einem Schachkasten hat jede Figur eine eigene Mulde. An der tiefsten Stelle reißt die Einlage manchmal ein. Du bekommst die folgenden erfundenen Daten aus der Fertigung. Alle Maße gelten nach dem Abkühlen. Rechne ohne Materialverlust.\n\n### A · Vom Granulat zum Spiel\n\nFür die Einlage braucht man zuerst eine glatte, überall gleich dicke Platte aus einem Thermoplasten. Nach dem Erwärmen kommt die Masse zwischen mehrere beheizte Walzen. Vor dem letzten Spalt staut sich eine kleine Menge Kunststoff. Ist die Masse zu kalt, bleiben einzelne Körner sichtbar. Ist sie zu heiß, läuft sie seitlich weg.\n\nNenne und beschreibe das Verfahren vom Granulat bis zur festen Platte. Erkläre, welchen Zustand die Masse zwischen den Walzen haben muss. Womit stellt man die Dicke ein? Ein Plattenstück von 60 cm Breite und 75 cm Länge wiegt 405 g. Die Dichte beträgt 1,2 g/cm³. Berechne die Dicke in Millimetern.\n\nAuf die Platte druckt man ein Gitter aus gleich großen Quadraten. An der fertigen Einlage erkennst du dieselben Linien bis in die Mulden hinein. Am flachen Rand misst ein Feld wie zuvor 8 mm mal 8 mm. An der dünnsten Stelle misst ein anderes Feld entlang der Oberfläche 12 mm mal 10 mm. Es ist dort noch rechteckig. Nimm die Wand innerhalb eines Feldes als gleich dick an. Die Linien bewegen sich mit dem Kunststoff. Das Material innerhalb des Feldes behält sein Volumen.\n\nWie sind die Mulden wohl entstanden? Leite aus der Spur das Verfahren und den nötigen Zustand der Platte ab. Beschreibe, wie die Platte bis in die Mulden gelangt und dort ihre Form behält. Berechne aus der Dehnung die Wanddicke im vergrößerten Feld. Dort sind mindestens 0,48 mm gefordert. Wie dick müsste die Ausgangsplatte bei gleicher Dehnung mindestens sein?\n\nFür die Schachfiguren gibt es eine geschlossene, gekühlte Form. Durch einen kleinen Eingang gelangt eine Portion eines anderen Thermoplasts hinein. Beim Springer fehlt manchmal die Spitze eines Ohrs. In allen Probeläufen sind Druck und Form gleich. Beide Zeiten in der Tabelle beginnen mit dem Füllen der Form. Sobald die Schmelze im engen Durchgang zum Ohr erstarrt, kommt dort kein Material mehr an.\n\n| Lauf | Zeit, die die Schmelze bis zur Ohrspitze braucht, wenn der Weg offen bleibt | Weg offen für |\n| --- | --- | --- |\n| K | 0,86 s | 0,63 s |\n| L | 0,54 s | 0,71 s |\n\nIn K und L bleiben die Ketten heil. In Lauf M fließt die Schmelze noch leichter als in L. Bei der dafür nötigen Temperatur beginnen die Ketten aber zu zerfallen.\n\nErkläre, mit welchem Verfahren und in welchem Lauf sich das Ohr vollständig und ohne Zersetzung formen lässt. Beschreibe, wie die Schmelze in die Form gelangt. Begründe deine Wahl im Vergleich zu den beiden anderen Läufen anhand der Zeiten und des Zustands der Ketten. Wie viel Zeit bleibt im passenden Lauf nach Erreichen der Spitze, bis der Kunststoff im engen Durchgang erstarrt?\n\n### B · Der Tragegriff\n\nFür den Griff läuft eine feste Schnur durch eine Maschine. Sie läuft waagerecht mit gleichbleibender Geschwindigkeit und bekommt rundherum einen durchgehenden Mantel aus einem Thermoplasten. Gleich hinter der Austrittsöffnung ist der Mantel überall gleich dick. Auf dem Weg zum Kühlbad sackt er etwas nach unten. Erst im Bad wird der Mantel fest. Die Länge der Polymerketten im Granulat und im Mantel ist gleich.\n\nLies den erfundenen Vorschlag aus der Werkstatt:\n\n> „Eine ringförmige Düse passt gut für den Mantel. Unten wird er dicker, weil sich in der Maschine noch nicht alle Monomere zu Ketten verbunden haben. Wir sollten das Kühlbad weiter weg stellen, damit die Masse länger heiß bleibt.\"\n\nPrüfe den Vorschlag. Beschreibe das passende Verfahren und erkläre an der Bewegung der Ketten, wie sich ein längerer Weg zum Kühlbad auf die Dicke des Mantels oben und unten auswirken würde. Nenne eine gezielte Änderung an der Anlage, die den Fehler verringern dürfte.\n\n---\n\nSende mir deine vollständige Bearbeitung, wenn du fertig bist."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "375b4b5d-d119-5317-b976-5a788dd371e8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "375b4b5d-d119-5317-b976-5a788dd371e8",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.9
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "# Abgabe: Die dünne Stelle im Schachkasten\n\n## A · Vom Granulat zum Spiel\n\n**Platte: Verfahren**\nDas Verfahren ist das **Kalandrieren**. Das Granulat wird erwärmt und plastifiziert, z. B. im Extruder oder Walzwerk. Die Masse läuft dann durch mehrere beheizte Walzen und wird dabei Spalt für Spalt dünner und glatter. Vor dem letzten Spalt staut sich ein kleiner Wulst, der den Spalt gleichmäßig füllt. Danach kühlt die Bahn ab, die Ketten erstarren in ihrer Lage und die Platte ist fest.\n\n**Zustand der Masse**\nDie Masse muss **thermoplastisch-zähviskos** sein, also oberhalb des Erweichungs- bzw. Schmelzbereichs, aber nicht dünnflüssig. Die Ketten müssen so beweglich sein, dass sie aneinander abgleiten und die Körner zu einer einheitlichen Masse verschmelzen. Bei zu niedriger Temperatur bleiben die Körner sichtbar. Bei zu hoher Temperatur ist die Viskosität zu klein und die Masse läuft seitlich weg.\n\n**Dicke einstellen**\nMan stellt sie über den **Abstand der Walzen (Walzspalt)** ein. Dazu kommen Walzentemperatur und Abzugsgeschwindigkeit.\n\n**Dicke des Plattenstücks**\n- V = m/ρ = 405 g / 1,2 g/cm³ = 337,5 cm³\n- A = 60 cm · 75 cm = 4500 cm²\n- d = V/A = 337,5 / 4500 = 0,075 cm = **0,75 mm**\n- Kontrolle: 4500 · 0,075 = 337,5 ✓\n\n**Mulden: Verfahren**\nDas Gitter ist in den Mulden gedehnt. Das spricht für **Tiefziehen (Thermoformen)**. Die Platte wird bis in den **thermoelastischen Zustand** erwärmt, also erweicht, aber nicht geschmolzen, damit sie noch Form und Zusammenhalt hat. Dann wird sie mit Vakuum, Druckluft oder Stempel in die Form gezogen und gestreckt. An der kühlen Formwand kühlt sie unter den Erweichungsbereich ab. Dabei werden die Ketten in der gestreckten Lage festgehalten und die Form bleibt.\n\n**Wanddicke im vergrößerten Feld**\n- Fläche vorher: 8 · 8 = 64 mm²\n- Fläche nachher: 12 · 10 = 120 mm²\n- Flächenfaktor: 120/64 = 1,875\n- Das Volumen bleibt gleich, also gilt d_neu = 0,75 mm / 1,875 = **0,40 mm**\n- Das ist weniger als die geforderten 0,48 mm. Deshalb reißt die Einlage dort.\n\n**Nötige Ausgangsdicke**\nd₀ ≥ 0,48 mm · 1,875 = **0,90 mm**\nKontrolle: 0,90 / 1,875 = 0,48 ✓\n\n**Schachfiguren**\nDas Verfahren ist das **Spritzgießen**. Das Granulat wird im Zylinder aufgeschmolzen. Die Schnecke drückt die Schmelze dann unter hohem Druck durch den Anguss in die geschlossene, gekühlte Form. Dort kühlt sie ab und erstarrt.\n\nDie Lösung ist **Lauf L**:\n- **K:** Die Schmelze braucht 0,86 s bis zur Spitze, der Weg ist aber nur 0,63 s offen (0,86 > 0,63). Sie erstarrt im engen Durchgang vorher, die Ohrspitze fehlt.\n- **L:** Sie braucht 0,54 s und der Weg ist 0,71 s offen (0,54 < 0,71). Die Spitze wird gefüllt, und die Ketten bleiben heil.\n- **M:** Die Schmelze fließt zwar noch leichter, aber die dafür nötige Temperatur zersetzt die Ketten. Das schädigt das Material, deshalb scheidet M aus.\n\n**Restzeit in L:** 0,71 s − 0,54 s = **0,17 s**\n\n## B · Der Tragegriff\n\n**Verfahren**\nPassend ist die **Extrusion als Umhüllung (Ummantelung)**. Die Schnur läuft durch einen Querspritzkopf mit **Ringdüse**. Dass eine Ringdüse passt, stimmt also.\n\n**Prüfung des Vorschlags**\nDie Begründung „nicht alle Monomere haben sich zu Ketten verbunden“ ist falsch. Das Granulat besteht schon aus fertigen Ketten, und die Kettenlänge ist laut Aufgabe gleich. Im Extruder wird nur aufgeschmolzen, nicht polymerisiert. Ursache für den dickeren Mantel unten ist die **Schwerkraft**. Die noch heiße, viskose Schmelze fließt auf dem Weg zum Bad nach unten, weil die Ketten aneinander abgleiten. Oben wird der Mantel dünner, unten dicker.\n\n**Folge eines längeren Wegs**\nDas Kühlbad weiter weg zu stellen ist **falsch**. Die Masse bleibt länger heiß und beweglich, die Ketten haben mehr Zeit zum Abgleiten, und der Unterschied zwischen oben (dünner) und unten (dicker) wird größer.\n\n**Gezielte Änderung**\nDas **Kühlbad direkt hinter die Düse stellen**, also den Weg verkürzen. Dann erstarrt der Mantel schneller, bevor die Ketten nach unten fließen können. Alternativ kann man die Schmelze zähflüssiger machen, indem man sie etwas kühler fährt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Glückwunsch, du hast die Prüfung **bestanden: 12 von 12 Punkten**. Das Lernziel „Die dünne Stelle im Schachkasten“ ist nach meiner Bewertung gemeistert und gespeichert.\n\n## Bewertung nach Kriterien\n\n**A1: Platte, 3 von 3 Punkten**\n- Du hast das Kalandrieren richtig beschrieben: Granulat plastifizieren, durch beheizte Walzen auswalzen, abkühlen.\n- Der Zustand der Masse stimmt: zähviskos, nicht dünnflüssig.\n- Die Dicke stellt man über den Walzspalt ein.\n- Die Rechnung ergibt 0,75 mm.\n\n**A2: Tiefziehen, 3 von 3 Punkten**\n- Du hast das gedehnte Gitter als Hinweis auf Tiefziehen gelesen.\n- Die Platte ist dabei thermoelastisch erweicht. Sie wird mit Vakuum, Druckluft oder Stempel in die Form gezogen und kühlt dort ab.\n- Der Flächenfaktor ist 1,875.\n- Daraus ergeben sich 0,40 mm Wanddicke und mindestens 0,90 mm Ausgangsdicke.\n\n**A3: Spritzgießen, 3 von 3 Punkten**\n- Du hast Lauf L gewählt und gegenüber K und M sauber begründet:\n  - K erstarrt zu früh (0,86 s > 0,63 s).\n  - M zersetzt die Ketten.\n- Die Restzeit von 0,17 s stimmt.\n\n**B: Tragegriff, 3 von 3 Punkten**\n- Du hast den Fehler im Vorschlag erkannt: Es findet keine Polymerisation in der Maschine statt. Die Ketten sind schon im Granulat vorhanden.\n- Ursache ist das Eigengewicht der noch heißen Schmelze, bei der die Ketten aneinander abgleiten.\n- Ein längerer Weg zum Bad verstärkt den Fehler: oben dünner, unten dicker.\n- Dein Gegenvorschlag, das Kühlbad näher an die Düse zu rücken, passt.\n\n## Zur Musterlösung\nDein Ergebnis stimmt mit der Musterlösung überein. Dein Rechenweg über den Flächenfaktor ist gleichwertig zu ihrem Weg über 64/120.\n\nBei A2 hast du zusätzlich erklärt, dass die Ketten in der gestreckten Lage festgehalten werden. Das war nicht verlangt, ist aber fachlich richtig.\n\nDer Zusatz „Extruder oder Walzwerk“ beim Plastifizieren war unkritisch.\n\n## Wie geht es weiter?\nIn deinem aktuellen Fokus ist kein Lernziel mehr offen. Wenn du weitermachen willst, können wir als Nächstes ein neues Lernfeld wählen. Ich zeige dir dann die verfügbaren Bereiche. Möchtest du weitermachen, oder reicht es für heute?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "375b4b5d-d119-5317-b976-5a788dd371e8",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "375b4b5d-d119-5317-b976-5a788dd371e8",
+      "expectedStateVersion": 10,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "375b4b5d-d119-5317-b976-5a788dd371e8",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 18.4,
+    "learner": 24.6
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung! Ich habe heute noch Zeit und möchte gern weiterlernen. Eine kurze Frage vorher: Bei A2 hatte ich angenommen, dass die Wand innerhalb des Feldes gleich dick ist und nur der Flächenfaktor zählt. Gilt das Vorgehen auch dann, wenn die Dehnung nicht gleichmäßig ist, oder müsste man dann mit mehreren Feldern rechnen?",
+   "coach": [
+    "Kurz zu deiner Frage: Bei ungleichmäßiger Dehnung gilt die Volumenerhaltung weiterhin, aber nur **pro Feld**.\n\n- In der Aufgabe war die Wand innerhalb eines Feldes als gleich dick vorgegeben. Dann reicht der Flächenfaktor dieses einen Feldes: d_neu = d₀ · A_alt / A_neu.\n- Wird ein Feld selbst ungleichmäßig gedehnt, ist die Dicke innerhalb des Feldes nicht konstant. Dann stimmt nur noch die Bilanz für das ganze Feld: d₀ · A_alt = ∫ d dA. Der Flächenfaktor liefert dann nur die **mittlere** Dicke.\n- Die dünnste Stelle liegt dort, wo die lokale Dehnung am größten ist. Dafür muss man das Feld feiner unterteilen und für jedes Teilstück den eigenen Flächenfaktor nehmen.\n- Das Gitter eignet sich dafür gut. Je kleiner die Felder, desto genauer die lokale Dicke. In der Praxis rechnet man also mit mehreren Feldern, oder man misst dort, wo es am kritischsten ist.\n\nZum Weiterlernen gibt es diese Lernbereiche:\n\n- Besondere Kunststoffe\n- Erweiterungen ohne festes Halbjahr\n- Sekundarstufe II\n- Chemie (Gesamtbereich)\n\nDa du zuletzt bei Kunststoffen warst, würde ich **„Besondere Kunststoffe“** vorschlagen. Welchen Bereich möchtest du?"
+   ],
+   "tools": [
+    {
+     "source": "foreign",
+     "name": "[opaque:453e9a13dea4dc94]",
+     "input": {},
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 9.7,
+    "learner": 2.9
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke, das hat meine Frage geklärt: Dann rechne ich pro Feld mit dem eigenen Flächenfaktor und bekomme bei ungleichmäßiger Dehnung nur die mittlere Dicke. Ich möchte gern mit dem Bereich **„Besondere Kunststoffe“** weitermachen, so wie du es vorgeschlagen hast.",
+   "coach": [
+    "Dein aktives Lernziel: Biokunststoffe erläutern\n\nDurch das Fenster einer Nudelschachtel siehst du die gelben Spiralen. Auch das klare Fenster kann aus einer Pflanze stammen. Wie wird aus Zucker eine feste Folie?\n\nDie Kurzfassung:\n- **Milchsäure als Baustein:** Milchsäurebakterien vergären Zucker zu Milchsäure, HO–CH(CH₃)–COOH. Das Molekül hat links eine alkoholische Hydroxygruppe und rechts eine Carboxygruppe. Deshalb kann es mit sich selbst reagieren.\n- **Direkte Polykondensation:** Die Carboxygruppe des einen Moleküls verbindet sich mit der Hydroxygruppe des nächsten. Es entsteht eine Esterbindung, und ein Wassermolekül wird frei. Bei vier Molekülen sind das drei Esterbindungen und 3 H₂O. Für lange Ketten muss man das Wasser immer wieder entfernen. Sonst spaltet es die Esterbindungen wieder, und die Ketten bleiben kurz.\n- **Umweg über das Dilactid:** In der Fabrik macht man aus kurzen Ketten Ringe aus je zwei Milchsäurebausteinen, das Dilactid. Ein Katalysator öffnet die Ringe, und die Bausteine verknüpfen sich zu langen Ketten. Dabei tritt kein weiteres Wasser aus. Das Produkt ist Polymilchsäure (PLA).\n- **Eigenschaften:** Gewöhnliches PLA ist bei Zimmertemperatur steif und kann durchsichtig sein. Der Glasübergang liegt bei etwa 55–60 °C. Dort werden Kettenabschnitte in den ungeordneten Bereichen beweglicher, und die Folie gibt unter Zug leichter nach. Die geordneten Bereiche schmelzen erst bei etwa 150–180 °C. „Weich“ heißt also nicht gleich „geschmolzen“.\n\n**Zum Einstieg:** Schau dir die Wiederholungseinheit von PLA an, [–O–CH(CH₃)–CO–]ₙ. Wie würdest du in eigenen Worten erklären, wie aus Milchsäure diese Kette entsteht? Oder soll ich etwas davon noch genauer erklären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-sekii-chemistry-lk:structure:d6dd187f-70d8-543e-8915-bf4f0ddca20b"
+      ],
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 12
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0278a515-8990-5a1c-8a1b-a03382a144a3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "6fa55d29-9d79-5b80-92f2-01f9bb64ef35"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "0278a515-8990-5a1c-8a1b-a03382a144a3",
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "0278a515-8990-5a1c-8a1b-a03382a144a3",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 18.3,
+    "learner": 2.7
+   }
+  }
+ ]
+}

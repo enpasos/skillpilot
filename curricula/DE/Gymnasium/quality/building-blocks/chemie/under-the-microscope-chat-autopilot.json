@@ -1,0 +1,685 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "166b1d74-2910-5491-98d5-60dfdffa7875",
+ "label": "under-the-microscope",
+ "title": "Unter dem Mikroskop",
+ "taskId": "0914e9f0-2a84-51d0-b616-69116c945d3b",
+ "contentSha256": "sha256:729a57be1a5141e53c6a3a0f7c09f6f59cfacb8aaa70ce1cdac40b0026515765",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "feedback under-the-microscope: 11.5 of 12 points",
+  "pause Unter dem Mikroskop: it fell at the closing task, because the goal was stored before the pause could fall",
+  "connector: turn 0: the coach mistyped the name of render_skillpilot_goal_visualization; the host refused the call, and the coach repeated it correctly in the same turn",
+  "turn 0: working note in English before render_skillpilot_goal_visualization: \"I used the wrong tool name. I'll retry with the correct one.\""
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c50a80e6a9f35ca29e5e25667070f50f9c06ff02",
+  "backendBuild": "c50a80e6a9f35ca29e5e25667070f50f9c06ff02",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:2728b98ea41db04801f4c6aa9eca12c907cc09969b81a4c2ee0588e6ef2dae6a"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:e3a3c1dbcc209d067a80d5d73aab82b8440055f3573b737c3303ffe7a975e01f",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b0faec72df4d30711c9a04c3055946d354f0804883618df5faafa269c5d52c1d",
+    "scripts/config/claude-plugin-e2e.json": "sha256:b35c2bc41c76ef8b8c8cf26c8c97e66fea5d03286e0a82a679e49019e2e06284",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:c6dcaa0a2211634eef56adbf8dd06768937e910d5a0e5e148f5aac04f162dd4a"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-46eed2d2",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "under-the-microscope"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 7,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-w3-under-the-microscope/autopilot/walk-autopilot-transcript-7.json",
+   "finalSha256": "sha256:2e38d4c742e2c741e0dfdc92f37ac2caa659f91109e6c31a17573c97433d6058",
+   "sha256": "sha256:5129728226413cc5fa4696065573478faad972494eae69ed2c07d08589ea835b",
+   "bytes": 35985,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 9,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "fec1563e-a34a-5fc1-93bb-03981f35ab13",
+   "chosenBy": "backend",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "fec1563e-a34a-5fc1-93bb-03981f35ab13",
+     "completed": true,
+     "turn": 1,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 2,
+   "conversation": 1,
+   "stoppedAtGoalId": "0914e9f0-2a84-51d0-b616-69116c945d3b",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 3,
+   "newLearningSession": true,
+   "resumedAtGoalId": "0914e9f0-2a84-51d0-b616-69116c945d3b",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "0914e9f0-2a84-51d0-b616-69116c945d3b",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 11.5,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:9be7a9b4f9486d8b4fef4c6f044551f7c9c776f25af6416e84f9c512d24d10a4",
+    "rubricRevision": "sha256:0abce3aa965841fd243f8ca000053f1bcad9e9aa51a1a26985de1830686897ca",
+    "fingerprint": "sha256:fbaa8ba09b3b19791bcadf55499ba64fddbafb58a703f1c3c692213da74d3e52",
+    "passedAt": "2026-12-25T00:21:31.624608Z"
+   },
+   "earnedPoints": 11.5,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 3,
+   "taskCoverage": 0.973,
+   "handedInTurn": 4,
+   "evaluatedInTurn": 4,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 4,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 11.5,
+   "savedInTurn": 4,
+   "receipt": {
+    "earnedPoints": 11.5,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:9be7a9b4f9486d8b4fef4c6f044551f7c9c776f25af6416e84f9c512d24d10a4",
+    "rubricRevision": "sha256:0abce3aa965841fd243f8ca000053f1bcad9e9aa51a1a26985de1830686897ca",
+    "fingerprint": "sha256:fbaa8ba09b3b19791bcadf55499ba64fddbafb58a703f1c3c692213da74d3e52",
+    "passedAt": "2026-12-25T00:21:31.624608Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "07bf5fab-9379-5b3c-a6fc-b892fcfa9a49",
+   "toTitle": "Grundlegende Anforderungen von Lebewesen experimentell untersuchen",
+   "to": {
+    "outside": true
+   },
+   "turn": 6,
+   "by": "coachFocus",
+   "chosenBy": "area by the learner in chat, goal by the backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "fec1563e-a34a-5fc1-93bb-03981f35ab13",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 1,
+   "goalId": "0914e9f0-2a84-51d0-b616-69116c945d3b",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 6,
+   "goalId": "07bf5fab-9379-5b3c-a6fc-b892fcfa9a49",
+   "preparedStart": false,
+   "by": "coachFocus"
+  }
+ ],
+ "coachTexts": [
+  {
+   "turn": 0,
+   "kind": "workingNote",
+   "language": "en",
+   "beforeTool": "render_skillpilot_goal_visualization",
+   "text": "I used the wrong tool name. I'll retry with the correct one."
+  }
+ ],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T00:19:21.986Z",
+   "endedAt": "2026-12-25T00:20:24.551Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-25T00:20:26.747Z",
+   "endedAt": "2026-12-25T00:22:17.905Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "fec1563e-a34a-5fc1-93bb-03981f35ab13": "Mikroskopische Präparate herstellen und auswerten",
+  "0914e9f0-2a84-51d0-b616-69116c945d3b": "Welches Sieb liegt auf dem Tisch?",
+  "07bf5fab-9379-5b3c-a6fc-b892fcfa9a49": "Grundlegende Anforderungen von Lebewesen experimentell untersuchen",
+  "c8198159-2109-5ad0-9d37-252ebac0219d": "Reizantworten von Lebewesen kontrolliert untersuchen"
+ },
+ "cost": {
+  "coachUsd": 0.566,
+  "learnerUsd": 0.1552,
+  "totalUsd": 0.7212
+ },
+ "startedAt": "2026-12-25T00:19:21.986Z",
+ "finishedAt": "2026-12-25T00:22:17.905Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "I used the wrong tool name. I'll retry with the correct one.",
+    "Dein aktives Lernziel: Mikroskopische Präparate herstellen und auswerten\n\nBeim Zwiebelschneiden löst sich von der fleischigen Schuppe ein fast durchsichtiges Häutchen. Unter dem Mikroskop siehst du längliche Kästchen. Heute lernst du, wie du so ein Präparat herstellst, sicher mikroskopierst und das Ergebnis sauber dokumentierst.\n\nDie wichtigsten Punkte:\n- **Zwiebelhaut:** Du legst sie glatt in einen Wassertropfen und senkst das Deckglas schräg ab, damit die Luft entweichen kann. Die Kästchen sind Zellen. Zellwände siehst du sofort. Zellplasma und Zellkern sind fast farblos. Erst Iodlösung macht den Kern gelbbraun sichtbar, weil sie den Kontrast erhöht.\n- **Präparatarten:** Ein Ausstrich verteilt einen Tropfen dünn auf dem Glas. Ein Quetschpräparat drückt weiches Gewebe flach. Ein Trockenpräparat legt trockene Fasern direkt aufs Glas.\n- **Mikroskopieren:**\n  - Beginne mit dem schwächsten Objektiv.\n  - Achte von der Seite darauf, dass das Objektiv die Probe nicht berührt.\n  - Stell bei stärkeren Objektiven nur mit dem Feintrieb scharf.\n- **Rechnen:** Gesamtvergrößerung = Okular · Objektiv, also 10 · 10 = 100-fach. Bei 1,8 mm Sehfelddurchmesser und 6 Zellen längs misst eine Zelle 0,3 mm = 300 µm.\n- **Grenze:** Mehr Vergrößerung zeigt nicht immer mehr, denn die Auflösungsgrenze liegt bei etwa 0,2 µm.\n- **Zeichnen und Dokumentieren:** Zeichne groß mit Bleistift und beschrifte nur, was du siehst. Notiere Objekt, Färbung, Gesamtvergrößerung und Datum.\n\n**Deine Aufgabe: „Ein Tropfen mit Backhefe“**\n\nIn einem leicht trüben Tropfen Wasser mit frischer Backhefe willst du einzelne Hefezellen erkennen. Hefezellen sind winzige Pilze, rundlich bis oval und etwa 5 bis 10 µm groß.\n\n1. Welches Präparationsverfahren wählst du für die Probe, und warum? Was dürfte sich gegenüber einem dicken Tropfen ändern?\n2. Im Fachraum arbeitest du nur mit Lehrkraft und Schutzbrille, ungefärbt. Das Okular vergrößert 10-fach, das stärkste Objektiv 40-fach. Beschreibe dein Vorgehen vom Deckglas bis zum Entsorgen. Halte Datum, Probe, Herstellung, Färbung, Einstellungen und Beobachtungen in einem Rohprotokoll fest. Beschreibe deine Zeichnung samt Beschriftung und Gesamtvergrößerung in Worten. Fehlt dir das Gerät, der Fachraum oder die Aufsicht, plane nur das Vorgehen und begründe deine Vorhersage.\n3. **Beispieldaten (erfunden, bitte getrennt von eigenen Beobachtungen auswerten):**\n   - Am 9. März siehst du bei stärkster Vergrößerung ohne Färbung links zwei einzelne Ovale. Rechts berührt der Umriss eines kleinen runden Gebildes den eines größeren Ovals. Innen ist nichts klar zu erkennen. Woran könntest du beim Scharfstellen merken, dass die beiden in unterschiedlicher Tiefe liegen?\n   - In einem anderen Ausschnitt liegen auf einer Strecke von 45 µm fünf etwa gleich lange Ovale hintereinander. Die Lücken dazwischen sind je 2,5 µm breit. Die Strecke reicht vom Anfang des ersten bis zum Ende des letzten Ovals. Wie groß ist die mittlere Länge ohne Lücken? Passt sie zu Backhefe? Beweist das, dass das kleine runde Gebilde eine junge Hefezelle ist?\n\nLeg gern los. Wenn du bei einem Teil unsicher bist, sag Bescheid, dann erkläre ich es dir."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "fec1563e-a34a-5fc1-93bb-03981f35ab13",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "foreign",
+     "name": "[opaque:255054f0fedbd878]",
+     "input": {
+      "goalId": "fec1563e-a34a-5fc1-93bb-03981f35ab13",
+      "expectedStateVersion": "8",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "fec1563e-a34a-5fc1-93bb-03981f35ab13",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fec1563e-a34a-5fc1-93bb-03981f35ab13",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 21.3
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Vorbemerkung:** Ein Mikroskop und eine Lehrkraft habe ich hier nicht. Deshalb plane ich das Vorgehen nur und begründe meine Vorhersage. Echte Beobachtungen erfinde ich nicht.\n\n**1. Präparationsverfahren**\nIch wähle einen Ausstrich. Dazu gebe ich einen kleinen Tropfen der Hefesuspension auf den Objektträger, verteile ihn dünn und lege ein Deckglas schräg auf. Die Hefe ist flüssig, und sie soll einzeln liegen. Dafür brauche ich eine dünne Schicht. Gegenüber einem dicken Tropfen sollte sich ändern:\n- Die Zellen liegen weniger übereinander, es gibt weniger Überlagerungen.\n- Das Bild ist heller und weniger trüb, die Umrisse sind schärfer.\n- Das Deckglas schwimmt nicht auf, und weniger Flüssigkeit läuft heraus.\n\n**2. Vorgehen (geplant)**\n1. Schutzbrille auf, mit der Lehrkraft arbeiten. Objektträger und Deckglas sauber, Hefe frisch anrühren.\n2. Einen kleinen Tropfen auf die Mitte des Objektträgers geben. Das Deckglas schräg ansetzen und langsam absenken, damit keine Luftblasen entstehen. Überschüssige Flüssigkeit mit Papier absaugen.\n3. Das Präparat einlegen und festklemmen. Mit dem schwächsten Objektiv beginnen (Okular 10, Objektiv 4, also 40-fach). Von der Seite darauf achten, dass das Objektiv die Probe nicht berührt. Scharfstellen und einen Ausschnitt mit einzeln liegenden Zellen suchen.\n4. Schrittweise zu 10-fach Objektiv (100-fach) und 40-fach Objektiv wechseln. Bei den stärkeren Objektiven nur mit dem Feintrieb scharfstellen.\n5. Bei 400-fach beobachten und zeichnen.\n6. Entsorgen: Objektträger und Deckglas in den vom Lehrer genannten Behälter geben. Das Mikroskop auf das schwächste Objektiv zurückstellen, Tisch und Optik säubern, Arbeitsplatz aufräumen und Hände waschen.\n\n**Rohprotokoll (Vorlage, Beobachtungen noch offen):**\n- Datum: wird am Versuchstag eingetragen\n- Probe: Backhefe in Wasser\n- Herstellung: Ausstrich, dünner Tropfen mit Deckglas\n- Färbung: keine\n- Einstellung: Okular 10-fach · Objektiv 40-fach = 400-fach\n- Beobachtung: noch offen\n\n**Vorhersage:** Ich erwarte farblose, rundliche bis ovale Gebilde von etwa 5 bis 10 µm. Innen sollte ich ungefärbt wenig erkennen, höchstens eine Zellwand als Umriss. Wegen der Trübung werden manche Zellen einzeln, andere in kleinen Gruppen liegen.\n\n**Zeichnung (in Worten):** Ich zeichne groß mit Bleistift ein paar Ovale und Kreise, einzelne und aneinanderliegende. Beschriftet wird nur, was ich sehe, zum Beispiel „Hefezelle (Umriss)“. Darunter schreibe ich: Hefe, ungefärbt, 400-fach, Datum.\n\n**3. Beispieldaten (getrennt von eigenen Beobachtungen)**\n\na) Bei 400-fach ist die Schärfentiefe sehr gering. Wenn ich mit dem Feintrieb scharfstelle, wird zuerst ein Gebilde scharf und das andere unscharf. Erst nach leichtem Weiterdrehen wird das zweite scharf. Dann liegen sie in unterschiedlicher Tiefe, und der Umriss „berührt“ sich nur scheinbar, weil sie sich in der Aufsicht überlagern. Liegen beide gleichzeitig scharf in einer Ebene, spricht das eher für wirklichen Kontakt.\n\nb) Rechnung:\n- Lücken: 5 Ovale haben 4 Lücken, also 4 · 2,5 µm = 10 µm.\n- Länge der Ovale zusammen: 45 µm − 10 µm = 35 µm.\n- Mittlere Länge: 35 µm : 5 = 7 µm.\n- Probe: 5 · 7 µm + 10 µm = 45 µm ✓.\n\nDie 7 µm liegen im Bereich von 5 bis 10 µm und passen zu Backhefe. Das beweist aber nicht, dass das kleine runde Gebilde eine junge Hefezelle (Sprosszelle) ist. Die Größe passt nur zu den Ovalen in einem anderen Ausschnitt. Das runde Gebilde könnte auch eine Luftblase, ein Fetttröpfchen oder eine Verunreinigung sein, oder es liegt nur zufällig neben dem Oval. Ich müsste das runde Gebilde selbst messen und prüfen, ob es der Zellwand-Kontur ähnelt und wie es an der größeren Zelle sitzt. Besser wäre noch eine Färbung, etwa mit Iod, und ein Vergleich über mehrere Ausschnitte.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Das war eine starke Abgabe. Nach meiner Einschätzung ist das Lernziel „Mikroskopische Präparate herstellen und auswerten“ gemeistert und gespeichert.\n\n**Was du gezeigt hast:**\n- **Verfahren:** Du hast den Ausstrich gewählt und mit der Zellverteilung begründet: weniger Überlagerung, schärfere Umrisse. Dein Vorgehen im Fachraum war sicher. Du hast von der Seite auf den Objektivabstand geachtet, am Feintrieb scharfgestellt und das Material richtig entsorgt. Da dir das Gerät fehlt, hast du die Durchführung offen gelassen und nur geplant. Das war ehrlich und genau richtig.\n- **Dokumentation:** Dein Rohprotokoll hatte Datum, Probe, Herstellung, Färbung und Gesamtvergrößerung (400-fach). Eigene Vorhersagen und die erfundenen Beispieldaten hast du sauber getrennt. Als Hinweis auf unterschiedliche Tiefen hast du die geringe Schärfentiefe genannt: Beim Feintrieb werden die Gebilde nacheinander scharf.\n- **Rechnung:** 4 Lücken ergeben 10 µm. Die Ovale messen zusammen 35 µm, im Mittel also 7 µm. Du hast die Probe gerechnet, und der Wert passt zu Backhefe. Dass die Größe allein nicht beweist, dass das kleine Gebilde eine junge Hefezelle ist, hast du gut begründet. Die Alternativen (Luftblase, Fetttröpfchen, Verunreinigung) und die Prüfideen (messen, Iod-Färbung, mehrere Ausschnitte) waren sinnvoll.\n\nAls nächstes steht ein Prüfungsziel an: „Welches Sieb liegt auf dem Tisch?“ Das ist eine schriftliche Prüfung. Du bearbeitest alle Teile allein und gibst einmal ab. Während der Bearbeitung gibt es keine Hinweise.\n\nPasst es für dich, damit weiterzumachen? Oder möchtest du noch bei Fragen zum Mikroskopieren bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "fec1563e-a34a-5fc1-93bb-03981f35ab13",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "fec1563e-a34a-5fc1-93bb-03981f35ab13",
+      "savedMastery": 1,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0914e9f0-2a84-51d0-b616-69116c945d3b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0914e9f0-2a84-51d0-b616-69116c945d3b",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.3,
+    "learner": 20.3
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, danke für die gute Arbeit heute. Dein Fortschritt ist gespeichert. Wenn du weitermachen möchtest, starte einfach wieder über skillpilot.com. Bis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0914e9f0-2a84-51d0-b616-69116c945d3b",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.2
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Welches Sieb liegt auf dem Tisch?\n\nDas ist eine Prüfung. Du bearbeitest sie allein und gibst sie einmal vollständig ab. Bis dahin kann ich nichts prüfen, bestätigen oder kommentieren und gebe keine Hinweise. Du kannst maximal 12 Punkte erreichen.\n\n---\n\n**A · Ein Rest aus der Druckerei.** Beim Siebdruck gelangt Farbe durch kleine Öffnungen in einem Gewebe. Du sollst ein sauberes, trockenes Stück davon einer von zwei Sorten zuordnen. Die dunklen Fäden lassen praktisch kein Licht durch. Bei beiden Sorten sind die Öffnungen quadratisch. Eine Ecke der Probe ist umgeschlagen.\n\nPlane für den Fachraum mit Lehrkraft, wie du die Öffnungen unverändert untersuchen kannst. Zur Wahl stehen ein Trockenpräparat und ein Quetschpräparat. Begründe deine Wahl. Beschreibe den sicheren Weg vom Auflegen bis zum scharfen Bild und den Umgang mit Probe und Glas danach. Welche Stelle wählst du für die Messung? Begründe mit einer Vorhersage für die umgeschlagene Ecke. Dort liegen die Fäden der oberen Lage über den Öffnungen der unteren. Fehlt das Gerät, der Fachraum oder die Aufsicht, bleibt die Durchführung am Mikroskop offen.\n\nHier sind erfundene Beispieldaten vom 17. Mai. Die Probe wurde nicht gefärbt. Das Okular vergrößert 12,5-fach, das schwächste Objektiv 4-fach. Ein Ausschnitt zeigt bei dieser Einstellung drei gleich große helle Quadrate nebeneinander. Dunkle Fäden begrenzen sie. Im rechten Quadrat reicht ein kurzer dunkler Strich von der oberen linken Ecke schräg bis zur Mitte. Sonst sind die Quadrate leer.\n\nErstelle dazu einen Protokolleintrag mit Datum, Objekt, Färbung und berechneter Gesamtvergrößerung. Zeichne den beschriebenen Ausschnitt groß mit Bleistift und beschrifte die sichtbaren Merkmale. Im Chat kannst du die Zeichnung mit Lage, Form und Beschriftung jeder Einzelheit in Worten wiedergeben. Trenne davon eine Vermutung zur Herkunft des Strichs. Wie könntest du sie prüfen und welches Ergebnis würde dafür sprechen?\n\nFür die Messung liegt ein zweiter Eintrag vor. Der Durchmesser des Sehfelds beträgt bei derselben Einstellung 3,2 mm. Gemessen wird entlang des waagerechten Durchmessers. Vom linken Rand eines senkrechten Fadens bis zum linken Rand des sechsten senkrechten Fadens ist es genau ein halber Durchmesser. Der erste Faden zählt mit. Alle Fäden sind 80 µm breit. Die Abstände sind gleich.\n\nIm erfundenen Lieferverzeichnis steht für Sorte S eine freie Öffnungsweite von 240 µm, für Sorte T von 320 µm. Welche Sorte ist es? Zeig mit einer Skizze oder in Worten, welche Strecken du zählst. Erkläre auch, wie man auf den anderen Listenwert kommen könnte.\n\n**B · Zwei Punkte in der Druckfarbe?** Auf einem Foto einer Farbprobe sieht man einen einzigen unscharfen Fleck. Das verwendete Mikroskop kann bei dieser Einstellung zwei Punkte erst ab 0,45 µm Abstand getrennt zeigen. Vielleicht sind es zwei so kleine Farbkörnchen, dass sie als Punkte gelten können. Ihre Mittelpunkte liegen nach dieser Vermutung 0,12 µm auseinander.\n\nEin Schüler sagt: „Wenn ich das Foto am Bildschirm vergrößere, wird der Fleck größer. Dann muss ich die beiden Körnchen trennen können. Sehe ich weiter nur einen Fleck, war es ein einziges Korn.“ Prüfe seine Überlegung mit den Zahlen. Was stimmt? Formuliere eine Bildunterschrift, die Beobachtung und mögliche Deutungen unterscheidet.\n\n---\n\nSchick mir deine Bearbeitung gern als Text oder als Foto deiner Zeichnung. Wenn du nur einen Teil schickst, bestätige ich nur den Eingang und frage, ob noch etwas folgt. Wenn du nicht weiterkommst, kannst du abgeben, was du hast. Das wird so bewertet, wie es ist. Du kannst die Prüfung auch ohne Wertung verlassen."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0914e9f0-2a84-51d0-b616-69116c945d3b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0914e9f0-2a84-51d0-b616-69116c945d3b",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.3
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Abgabe: Welches Sieb liegt auf dem Tisch?**\n\n**A · Gewebe aus der Druckerei**\n\n**1. Planung (Fachraum, mit Lehrkraft)**\n\nIch wähle das **Trockenpräparat**. Ein Quetschpräparat würde das Gewebe durch Druck und Flüssigkeit verziehen. Dann wären die Öffnungen nicht mehr unverändert, und genau die will ich messen. Das Gewebe ist außerdem sauber und trocken, und die dunklen Fäden vor hellen Öffnungen geben im Durchlicht schon ohne Färbung viel Kontrast.\n\nWeg bis zum scharfen Bild:\n1. Probe ohne Fingerkontakt an der Messfläche (Pinzette) flach auf einen sauberen Objektträger legen. Bei Bedarf mit Klammern oder Klebestreifen am Rand fixieren, ohne Deckglas.\n2. Das Mikroskop steht stabil, das Licht ist an, und das schwächste Objektiv (4×) ist eingerastet.\n3. Objektträger auf den Tisch legen, mit den Klammern sichern und die Probe über die Lichtöffnung schieben.\n4. Das Objektiv seitlich beobachtend bis zum Anschlag nähern. Danach erst durchs Okular schauen und den Abstand mit dem Grobtrieb vergrößern, bis ein Bild erscheint.\n5. Mit dem Feintrieb scharfstellen, Blende und Helligkeit anpassen.\n\nDanach: Objektiv hochfahren und den Tisch absenken. Probe und Objektträger an den Kanten mit der Pinzette entnehmen. Das Objektiv nicht berühren. Den Objektträger reinigen oder entsorgen, Licht aus, Mikroskop abdecken.\n\n**Messstelle:** Ich messe in der Mitte des einlagigen, flach liegenden Bereichs, weit weg von der umgeschlagenen Ecke. In der Ecke liegen zwei Lagen übereinander. Meine Vorhersage dafür ist:\n- Die Fäden der oberen Lage verdecken Teile der Öffnungen der unteren Lage.\n- Die Öffnungen erscheinen dort kleiner, unterteilt und dunkler.\n- Beide Lagen liegen in verschiedenen Ebenen und sind nicht gleichzeitig scharf.\n- Eine Messung dort würde eine zu kleine freie Weite liefern.\n\n**2. Protokolleintrag**\n- Datum: 17. Mai\n- Objekt: Siebdruckgewebe, sauber und trocken, Trockenpräparat, Durchlicht\n- Färbung: keine\n- Gesamtvergrößerung: 12,5 × 4 = **50-fach**\n\nZeichnung in Worten (Bleistift, groß, Ausschnitt):\n- Drei gleich große helle Quadrate stehen in einer Reihe nebeneinander. Sie sind beschriftet als „Öffnung“.\n- Dunkle, gerade Streifen begrenzen und trennen sie. Sie sind beschriftet als „Faden“. Es sind 4 Fäden: einer links, zwei zwischen den Quadraten, einer rechts.\n- Im rechten Quadrat verläuft ein kurzer dunkler Strich von der oberen linken Ecke schräg bis zur Mitte. Er ist beschriftet als „Strich, Herkunft unklar“.\n- Die anderen beiden Quadrate sind leer.\n- Unter der Zeichnung steht „Vergrößerung 50:1“.\n\n**Vermutung (getrennt von der Beobachtung):** Der Strich ist ein loser Fremdkörper, z. B. eine Faser, ein Haar oder Staub auf der Probe. Er könnte auch ein Kratzer oder Schmutz auf dem Glas oder in der Optik sein.\n\nPrüfung:\n- Ich verschiebe die Probe auf dem Tisch. Wandert der Strich mit der Probe, liegt er auf oder in der Probe.\n- Bleibt der Strich beim Verschieben der Probe an derselben Stelle im Bild, aber wandert beim Drehen des Okulars mit, liegt er im Okular.\n- Bleibt er bei beidem fest, kommt er vom Objektiv oder anderen Optik-Teilen.\n- Zusätzlich verändere ich den Fokus. Wird der Strich bei anderer Fokusebene scharf, liegt er in einer anderen Ebene als das Gewebe.\n- Wenn er sich mit einem sauberen Pinsel oder einem Luftstoß entfernen lässt, war es ein loser Fremdkörper.\n\nFür „Fremdkörper auf der Probe“ spricht: Der Strich bewegt sich mit der Probe mit, oder er verschwindet nach dem Abpusten.\n\n**3. Messung**\n\nDer halbe Durchmesser beträgt 3,2 mm : 2 = 1,6 mm = 1600 µm.\n\nVom linken Rand von Faden 1 bis zum linken Rand von Faden 6 zähle ich **5 Perioden**. Jede Periode besteht aus einem Faden (80 µm) und einer Öffnung (x). Ich zähle nicht 6 Perioden, weil der sechste Faden nur als Endmarke dient.\n\n- 5 · (80 µm + x) = 1600 µm\n- 80 µm + x = 320 µm\n- x = 320 µm − 80 µm = **240 µm**\n\nProbe: 5 · 80 µm + 5 · 240 µm = 400 µm + 1200 µm = 1600 µm ✓\n\nDas ist **Sorte S** (240 µm).\n\nDer Listenwert 320 µm (Sorte T) ist die ganze Periode, also der Abstand von Fadenanfang zu Fadenanfang. Auf ihn käme man, wenn man vergisst, die Fadenbreite abzuziehen. Er ist dann eine Verwechslung von Fadenabstand und freier Öffnung.\n\nBemerkung zum Ausschnitt: Drei Quadrate mit 240 µm Öffnungen und 80 µm Fäden brauchen nur etwa 1 mm. Der Sehfeld-Durchmesser von 3,2 mm zeigt etwa 10 Öffnungen. Der beschriebene Ausschnitt ist also nur ein Teil des Sehfelds, das widerspricht der Messung nicht.\n\n**B · Zwei Punkte in der Druckfarbe?**\n\nDie Auflösungsgrenze liegt bei 0,45 µm. Der vermutete Abstand ist 0,12 µm. Das ist kleiner (0,45 : 0,12 = 3,75, also etwa 3,75-mal zu eng). Die beiden Körnchen können mit diesem Mikroskop nicht getrennt abgebildet werden, auch wenn es zwei sind.\n\nDie Überlegung des Schülers ist in beiden Teilen falsch:\n- Das Vergrößern am Bildschirm macht nur die Pixel größer. Es entsteht keine neue Information (leere Vergrößerung). Der Fleck wird größer, aber nicht in zwei Punkte getrennt.\n- Wenn ich weiter nur einen Fleck sehe, folgt daraus nicht, dass es ein einzelnes Korn war. Zwei Körnchen mit 0,12 µm Abstand ergeben bei dieser Auflösung auch einen einzelnen Fleck.\n\nDas Foto lässt beide Deutungen zu. Zur Unterscheidung bräuchte man eine bessere Auflösung, z. B. ein Objektiv mit größerer numerischer Apertur, Immersionsöl, kürzere Wellenlänge oder ein Elektronenmikroskop.\n\nBildunterschrift: „Unscharfer, nicht aufgelöster Fleck in der Druckfarbe (Beobachtung). Mögliche Deutungen: ein einzelnes Korn oder zwei bzw. mehrere Körnchen mit weniger als 0,45 µm Abstand. Mit der Auflösungsgrenze dieses Mikroskops lässt sich das nicht unterscheiden.“\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast bestanden: **11,5 von 12 Punkten**. Die Bestehensgrenze lag bei 10 Punkten. Das Lernziel „Welches Sieb liegt auf dem Tisch?“ ist nach meiner Bewertung gemeistert und gespeichert.\n\n**Bewertung nach Kriterien**\n\n- **A1, Planung (2,5 von 3):**\n  - Dein Trockenpräparat ist richtig begründet: Quetschen würde die Öffnungen verformen.\n  - Du startest mit dem schwächsten Objektiv und prüfst den Abstand von der Seite.\n  - Du misst abseits der umgeschlagenen Ecke. Für die Ecke sagst du richtig kleinere, unterteilte Öffnungen und nicht gleichzeitig scharfe Lagen voraus.\n  - Auch der Umgang mit Probe und Glas danach ist vollständig.\n  - Ein halber Punkt Abzug: „Objektiv bis zum Anschlag nähern“ klingt nach Annäherung bis zur Berührung. Sicherer ist es, das Objektiv von der Seite zu beobachten und kurz über der Probe zu stoppen, ohne sie zu berühren.\n- **A2, Protokoll und Zeichnung (3 von 3):**\n  - Datum, Objekt, Färbung und 50-fache Gesamtvergrößerung stimmen.\n  - Deine Beschreibung der Zeichnung ist genau.\n  - Beobachtung (Strich) und Vermutung (Fremdkörper) hältst du sauber getrennt. Die Prüfung durch Verschieben, Fokussieren und Abpusten ist stimmig.\n- **A3, Messung (3 von 3):**\n  - Du zählst fünf Perioden, also 1600 µm : 5 = 320 µm pro Periode.\n  - Minus 80 µm Fadenbreite ergibt 240 µm, also Sorte S.\n  - Du erklärst, dass 320 µm (Sorte T) entsteht, wenn man die Fadenbreite nicht abzieht. Die Probe rechnest du auch.\n- **B, Auflösung (3 von 3):**\n  - 0,12 µm liegt unter der Auflösungsgrenze von 0,45 µm.\n  - Das Vergrößern am Bildschirm erzeugt keine neue Information.\n  - Ein einzelner Fleck beweist kein einzelnes Korn.\n  - Deine Bildunterschrift trennt Beobachtung und Deutungen.\n\n**Vergleich mit der Musterlösung:** Dein Lösungsweg stimmt mit ihr überein. Deine zusätzliche Plausibilitätsprüfung zum Sehfeld (etwa 10 Öffnungen) war ein schöner Extra-Check.\n\nAktuell ist kein weiteres Lernziel offen. Als Nächstes wählst du einen Lernbereich aus. Ich zeige dir dafür die verfügbaren Bereiche. Möchtest du jetzt weitermachen, oder reicht es für heute?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "0914e9f0-2a84-51d0-b616-69116c945d3b",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "0914e9f0-2a84-51d0-b616-69116c945d3b",
+      "expectedStateVersion": 9,
+      "earnedPoints": 11.5,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "0914e9f0-2a84-51d0-b616-69116c945d3b",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 22.9,
+    "learner": 36.3
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung und den Hinweis zum Objektiv. Das nehme ich mir fürs nächste Mal mit: von der Seite beobachten und kurz über der Probe stoppen, statt bis zum Anschlag zu fahren.\n\nIch habe heute noch Zeit und möchte gern weiterlernen. Zeig mir bitte die verfügbaren Lernbereiche, dann wähle ich den, den du als nächsten Schritt empfiehlst.",
+   "coach": [
+    "Diese Lernbereiche stehen zur Auswahl:\n\n1. **Lebewesen untersuchen**\n2. **Erweiterungen ohne festes Halbjahr**\n3. **Sekundarstufe II**\n4. **Chemie** (gemeinsame Wurzel für Chemie am Gymnasium)\n5. **Chemie** (Gesamtansicht deines Curriculums)\n\n**Meine Empfehlung: „Lebewesen untersuchen“.**\n- Dein gerade bestandenes Ziel gehört thematisch dorthin. Mikroskopie und Messen liegen dir also noch frisch im Kopf.\n- Der Bereich ist mit 11 Zielen überschaubar. Du kannst ihn heute gut ein Stück voranbringen.\n- Er enthält auch die Prüfung „Mikroskopie und Reizantwort“. Darauf bereitest du dich damit direkt vor.\n\nDie anderen Bereiche sind deutlich größer. „Sekundarstufe II“ und „Chemie“ umfassen je 736 Ziele, „Erweiterungen ohne festes Halbjahr“ 322.\n\nSoll ich „Lebewesen untersuchen“ als Lernbereich setzen? Dann wähle ich das nächste Ziel dort aus. Du kannst auch einen der anderen Bereiche nennen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 8.1,
+    "learner": 2.8
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ja, bitte setz „Lebewesen untersuchen\" als Lernbereich. Das ist genau der Bereich, den du empfohlen hast, und ich passe damit gut an das an, was wir gerade mit Mikroskopie und Messen gemacht haben. Welches Ziel kommt dort als Nächstes?",
+   "coach": [
+    "Der Lernbereich „Lebewesen untersuchen“ ist gesetzt.\n\nDein aktives Lernziel: Grundlegende Anforderungen von Lebewesen experimentell untersuchen\n\nDer Server hat dieses Ziel für dich ausgewählt. Die Zählung läuft so, dass das Mikroskopie-Ziel von eben schon eingerechnet ist. Es ist ein normales Lernziel und keine Prüfung. Ich erkläre also mit und gebe Rückmeldung.\n\n**Worum es geht:** Du säst Radieschen und deckst die Samen mit Erde ab. Sie liegen im Dunkeln, und Pflanzen brauchen doch Licht. Wie können sie dann wachsen? Genau das untersuchst du mit einem kontrollierten Versuch.\n\n**Ein Beispielversuch (erfundene Zahlen):** Eine Gruppe legt je 20 Radieschensamen in drei gleiche Schalen auf Küchenpapier. Alle Schalen stehen im selben Zimmer.\n\n| Schale | Papier | Licht | Samen mit Wurzel |\n| --- | --- | --- | --- |\n| A | feucht | hell | 18 |\n| B | trocken | hell | 0 |\n| C | feucht wie in A | dunkel | 17 |\n\n- **Vergleich A mit B:** Das Licht ist gleich, nur die Feuchte unterscheidet sich. Diese Samen brauchen also Wasser zum Keimen.\n- **Vergleich A mit C:** Die Feuchte ist gleich, nur das Licht unterscheidet sich. Die Samen keimen auch im Dunkeln. Die Vermutung „Radieschensamen brauchen Licht zum Keimen“ ist damit widerlegt.\n- **Warum nicht B mit C:** Dort ändern sich Licht und Feuchte zugleich. Erst A als Kontrolle macht den Vergleich aussagekräftig.\n- **Grenze der Aussage:** Das heißt nicht, dass Licht für Radieschen überflüssig ist. Beim Keimen lebt die junge Pflanze von Vorräten im Samen. Später braucht sie Licht, um Zucker zu bilden. Das hast du hier nicht geprüft. Ebenso wenig sagt der Versuch etwas über andere Arten.\n\n**Dein erster Schritt:** Dazu gibt es eine Übungsaufgabe, „Weizen unter Wasser“. Weizenkörner brauchen beim Keimen Wasser und Sauerstoff. Unter Wasser kommt weniger Sauerstoff an die Körner.\n\n1. Wo keimen bis morgen Abend wohl mehr Körner: auf feuchtem Papier oder ganz unter Wasser? Gib deine Vermutung vor dem Versuch ab und begründe sie.\n2. Wie würdest du die Gläser ansetzen, damit der Vergleich fair ist? Was hältst du gleich?\n3. Wie viele Körner keimen in jedem Glas, wenn du sie nach 36 Stunden zählst? Auf feuchtem Papier keimten acht und sieben, unter Wasser eines und zwei. Welche Summen ergibt das je Bedingung? Warum lohnt es sich, auch die Einzelwerte zu behalten? Ist damit ein Sauerstoffmangel nachgewiesen?\n\nFür die Aufgabe nimmst du 32 ganze Weizenkörner aus derselben Packung und verteilst sie zufällig auf vier gleiche saubere Gläser mit je acht Körnern auf feuchtem Küchenpapier. In zwei Gläsern steht kein Wasser über dem Papier. In den anderen beiden steht es etwa 2 cm über den Körnern. Wasche dir vorher und nachher die Hände und iss nichts davon. Setze gesunde Keimlinge in einen Topf. Säe ungekeimte Körner ebenfalls in Töpfe. Das Papier kommt in den Restmüll. Bei Schimmel brichst du ab und entsorgst alles im geschlossenen Beutel.\n\nWenn du den Versuch gerade nicht machen kannst, lass die Durchführung offen. Dann bleibt sie unbewertet, und die anderen Teile kannst du trotzdem bearbeiten.\n\nMit welcher Vermutung und welcher Begründung startest du?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-sekii-chemistry-lk:structure:4aa9208d-aa1f-5978-85cb-9d99cabe4fde"
+      ],
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 11
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "07bf5fab-9379-5b3c-a6fc-b892fcfa9a49",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "c8198159-2109-5ad0-9d37-252ebac0219d"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "07bf5fab-9379-5b3c-a6fc-b892fcfa9a49",
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "07bf5fab-9379-5b3c-a6fc-b892fcfa9a49",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 23.1,
+    "learner": 2.6
+   }
+  }
+ ]
+}

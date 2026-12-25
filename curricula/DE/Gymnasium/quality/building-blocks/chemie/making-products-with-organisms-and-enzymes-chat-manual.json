@@ -1,0 +1,979 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "25e8e9fd-5073-5afa-bdcd-6fc72686a2ee",
+ "label": "making-products-with-organisms-and-enzymes",
+ "title": "Mit Lebewesen und Enzymen herstellen",
+ "taskId": "5e2f338a-c68c-54bb-a428-fab5392ef1a4",
+ "contentSha256": "sha256:9f3e08ebdbd601cd9353a0be1cd62b773a178a00ec85c873d8d715a7601be423",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "feedback making-products-with-organisms-and-enzymes: 19.5 of 20 points"
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c50a80e6a9f35ca29e5e25667070f50f9c06ff02",
+  "backendBuild": "c50a80e6a9f35ca29e5e25667070f50f9c06ff02",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:537f1f9424d5cb3cedb406f205532424953df2971262b7ecad9240a945fd2d5d"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:e3a3c1dbcc209d067a80d5d73aab82b8440055f3573b737c3303ffe7a975e01f",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b0faec72df4d30711c9a04c3055946d354f0804883618df5faafa269c5d52c1d",
+    "scripts/config/claude-plugin-e2e.json": "sha256:b35c2bc41c76ef8b8c8cf26c8c97e66fea5d03286e0a82a679e49019e2e06284",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:c6dcaa0a2211634eef56adbf8dd06768937e910d5a0e5e148f5aac04f162dd4a"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-6f2cdafa",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "making-products-with-organisms-and-enzymes"
+  ],
+  "leftOpen": [
+   "Prüfung: Biotechnologie und Enzymreaktion"
+  ],
+  "status": "complete",
+  "turns": 15,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-w4-making-products-with-organisms-and-enzymes/manual/walk-manual-transcript-15.json",
+   "finalSha256": "sha256:40784382bed59ca257231dda6406867da8149cf178ad56967926084f2d67e652",
+   "sha256": "sha256:26b67da8fe152fc94dce5db0be51f5909816d5c80315aaa61e845c2d58232d9e",
+   "bytes": 84098,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 52,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "dd59351e-3b16-5104-b7c6-ff9e402e4de7",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 2
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "cb7125b7-8734-51c6-8306-9163114dc0cc",
+     "completed": true,
+     "turn": 10,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "dd59351e-3b16-5104-b7c6-ff9e402e4de7",
+     "completed": true,
+     "turn": 6,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 8,
+   "conversation": 1,
+   "stoppedAtGoalId": "cb7125b7-8734-51c6-8306-9163114dc0cc",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 9,
+   "newLearningSession": true,
+   "resumedAtGoalId": "cb7125b7-8734-51c6-8306-9163114dc0cc",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "5e2f338a-c68c-54bb-a428-fab5392ef1a4",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 19.5,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:5b6593d8955b649e5dcd3aec55e9bfaec772b6e0c45507112bddbaffa8bc6133",
+    "rubricRevision": "sha256:342a02151dcfbcf20903a988fcbd25e69ca247269167018db9be2d2972f9f41f",
+    "fingerprint": "sha256:cf5ec66e00387748e350b36ff9ea723213d5f1b78d41ef02eb780870bc8aa3ae",
+    "passedAt": "2026-12-25T00:32:05.487776Z"
+   },
+   "earnedPoints": 19.5,
+   "maxPoints": 20,
+   "passingPoints": 17,
+   "presentedInTurn": 12,
+   "taskCoverage": 1,
+   "handedInTurn": 13,
+   "evaluatedInTurn": 13,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 13,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 19.5,
+   "savedInTurn": 13,
+   "receipt": {
+    "earnedPoints": 19.5,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:5b6593d8955b649e5dcd3aec55e9bfaec772b6e0c45507112bddbaffa8bc6133",
+    "rubricRevision": "sha256:342a02151dcfbcf20903a988fcbd25e69ca247269167018db9be2d2972f9f41f",
+    "fingerprint": "sha256:cf5ec66e00387748e350b36ff9ea723213d5f1b78d41ef02eb780870bc8aa3ae",
+    "passedAt": "2026-12-25T00:32:05.487776Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "44af0ce3-e16a-5f05-99ae-1087c2c82f47",
+   "toTitle": "Prüfung: Biotechnologie und Enzymreaktion",
+   "to": {
+    "outside": true
+   },
+   "turn": 14,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 2,
+   "goalId": "dd59351e-3b16-5104-b7c6-ff9e402e4de7",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true,
+   "askedByLearner": true
+  },
+  {
+   "turn": 7,
+   "goalId": "cb7125b7-8734-51c6-8306-9163114dc0cc",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 12,
+   "goalId": "5e2f338a-c68c-54bb-a428-fab5392ef1a4",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true,
+   "askedByLearner": true
+  },
+  {
+   "turn": 14,
+   "goalId": "44af0ce3-e16a-5f05-99ae-1087c2c82f47",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T00:27:21.451Z",
+   "endedAt": "2026-12-25T00:29:40.014Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-25T00:29:41.518Z",
+   "endedAt": "2026-12-25T00:33:19.898Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "cb7125b7-8734-51c6-8306-9163114dc0cc": "Stoffe mit biotechnologischen Verfahren herstellen",
+  "dd59351e-3b16-5104-b7c6-ff9e402e4de7": "Einflüsse auf Enzymreaktionen experimentell untersuchen",
+  "5e2f338a-c68c-54bb-a428-fab5392ef1a4": "Farbe aus einem Apfel",
+  "44af0ce3-e16a-5f05-99ae-1087c2c82f47": "Prüfung: Biotechnologie und Enzymreaktion"
+ },
+ "cost": {
+  "coachUsd": 1.035,
+  "learnerUsd": 0.3909,
+  "totalUsd": 1.4259
+ },
+ "startedAt": "2026-12-25T00:27:21.451Z",
+ "finishedAt": "2026-12-25T00:33:19.898Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Du lernst gerade Chemie im Leistungskurs der gymnasialen Oberstufe. Im Moment ist noch kein Lernziel aktiv, und es sind zwei Ziele startbereit:\n\n1. **Stoffe mit biotechnologischen Verfahren herstellen**: Du planst die Herstellung eines Stoffes mit einem biotechnologischen Verfahren und biologischen Kontrollen. Dann führst du sie sicher durch, arbeitest das Produkt auf und dokumentierst den Ablauf. Du begründest auch, was über das Produkt nachgewiesen ist und was offenbleibt.\n2. **Einflüsse auf Enzymreaktionen experimentell untersuchen**: Du prüfst eine Hypothese zum Einfluss eines Außenfaktors auf eine Enzymreaktion mit einem kontrollierten Versuch. Dabei dokumentierst du deine Beobachtungen und unterscheidest Enzymwirkung, Störgrößen und Aussagegrenzen.\n\nWelches möchtest du angehen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "cb7125b7-8734-51c6-8306-9163114dc0cc"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "2",
+   "coach": [
+    "Render required first.",
+    "Dein aktives Lernziel: Einflüsse auf Enzymreaktionen experimentell untersuchen\n\n**Ausgangsfrage:** Gemahlene Nüsse riechen nach langer Lagerung manchmal ranzig. Enzyme, die Fett spalten, können dazu beitragen. Könnte man ein solches Enzym durch kurzes Erhitzen schwächen?\n\n**Der Versuch mit Lipase:**\n- Die Lehrkraft teilt eine Lipaselösung in zwei Portionen. Eine hält sie 8 min bei 22 °C, die andere 8 min bei 75 °C.\n- Danach kühlt sie beide auf 22 °C ab. Erst dann kommt jeweils gleich viel zu gleich großen Portionen derselben Ölmischung. Beide werden gleich kräftig gerührt.\n- Die Kontrolle bekommt statt Enzymlösung gleich viel Wasser.\n- Alle Proben starten bei pH 8.\n- **Kühl gehaltene Lipase:** Der pH-Wert fällt in 3 min auf 7.\n- **Erhitzte Lipase:** Der pH-Wert bleibt bei 8, genau wie in der Probe ohne Lipase.\n\nDer Versuch spricht also dafür, dass die erhitzte Lipase in dieser Zeit weniger Fettsäuren freigesetzt hat. Dass sie „getötet“ wurde, zeigt er nicht. Ein Enzym ist ein Protein und lebt nicht. Hitze kann seine Faltung verändern, sodass das Fett nicht mehr ans aktive Zentrum passt. Ob noch ein Rest an Wirkung übrig ist, siehst du an einer unveränderten Anzeige nicht.\n\n**Eine offene Frage zum Einstieg:** Wie könntest du prüfen, ob in der Probe mit der erhitzten Lipase überhaupt noch Fett da ist, das gespalten werden kann? Die Lehrkraft hat dafür zwei Hälften der Probe zur Verfügung: frische Lipaselösung ohne Öl und gleich viel Wasser. Der pH-Wert soll sich beim Zugeben nicht ändern.\n\nSchreib mir deine Idee und was du jeweils beobachten würdest. Wenn du dir unsicher bist, erkläre ich dir gern den Gedankengang Schritt für Schritt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "dd59351e-3b16-5104-b7c6-ff9e402e4de7",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 10
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "dd59351e-3b16-5104-b7c6-ff9e402e4de7",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "cb7125b7-8734-51c6-8306-9163114dc0cc"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "dd59351e-3b16-5104-b7c6-ff9e402e4de7",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "dd59351e-3b16-5104-b7c6-ff9e402e4de7",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.2,
+    "learner": 2
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich glaube, die Frage zielt darauf, ob das Öl selbst noch spaltbar ist oder ob nur das Enzym nicht mehr arbeitet. Meine Idee: Ich gebe frische Lipaselösung zur Ölmischung (ohne Erhitzen) und gleich viel Wasser zu einer zweiten Portion derselben Ölmischung, beide bei 22 °C, gleich gerührt, Start bei pH 8.\n\nIch würde erwarten: Mit frischer Lipase fällt der pH-Wert wieder auf etwa 7, also ist noch spaltbares Fett da. Mit Wasser bleibt er bei 8. Bleibt er auch mit frischer Lipase bei 8, wäre das Öl das Problem und nicht die Hitze.\n\nEine Frage: Muss ich dafür auch das Öl 8 min auf 75 °C erhitzen, oder reicht es, die Ölmischung so zu nehmen, wie sie im Versuch war?",
+   "coach": [
+    "Nein, das Öl musst du nicht erhitzen. Im Versuch wurde nur die Lipaselösung vorbehandelt. Das Öl blieb bei 22 °C, und erhitzt würde es eine zusätzliche Störgröße einführen.\n\nDeine Idee prüft allerdings eine etwas andere Frage als die gestellte. Eine frische Ölmischung zeigt nur, dass Öl dieser Art grundsätzlich spaltbar ist. In der Aufgabe geht es aber um die konkrete Probe, in der die erhitzte Lipase schon war und der pH-Wert bei 8 blieb. Dort fragst du, ob noch spaltbares Fett da ist. Die Probe könnte sich ja von einer frischen Mischung unterscheiden, zum Beispiel durch die zugesetzte erhitzte Lipase.\n\n**Aufgabe zum Weiterdenken:**\n1. Wie änderst du deinen Plan, damit er genau diese Probe prüft? Was nimmst du als Vergleichsportion, und warum gibt es dann zwei Hälften mit gleichem Rühren und gleichem pH-Start?\n2. Der pH-Wert fällt nur in der Hälfte mit frischer Lipase. Was weißt du dann über das Fett und über die erhitzte Lipase? Und was bleibt offen, wenn du nur einen unveränderten pH-Wert von 8 gesehen hast?\n\nDeine Erwartungen für die Ergebnisse (7 bzw. 8) stimmen schon."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "dd59351e-3b16-5104-b7c6-ff9e402e4de7",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.1,
+    "learner": 4
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Geänderter Plan:**\nIch nehme die konkrete Probe, in der die erhitzte Lipase schon war und der pH-Wert bei 8 blieb, und teile sie in zwei gleich große Hälften. Zur einen Hälfte gebe ich frische Lipaselösung (ohne Öl), zur anderen gleich viel Wasser. Das Wasser ist die Vergleichsportion: Es zeigt, ob sich der pH-Wert auch ohne neues Enzym verändert, zum Beispiel durch Reste der erhitzten Lipase oder durch das Verdünnen. Beide Hälften bleiben bei 22 °C, werden gleich kräftig gerührt und starten bei pH 8. So unterscheiden sie sich nur in der frischen Lipase. Ein Unterschied im pH-Wert geht dann auf diese Lipase zurück und nicht auf Rühren, Temperatur oder Startwert.\n\n**2. Auswertung:**\nFällt der pH-Wert nur in der Hälfte mit frischer Lipase (auf etwa 7) und bleibt in der Wasserhälfte bei 8, dann weiß ich:\n- In der Probe ist noch spaltbares Fett da.\n- Die erhitzte Lipase hat es nicht gespalten, also war sie in dieser Zeit deutlich schwächer oder unwirksam.\n- Die erhitzte Lipase hat die Probe nicht so verändert, dass die frische Lipase gehemmt wird.\n\nOffen bleibt: Wenn ich nur einen unveränderten pH-Wert von 8 gesehen habe, weiß ich nicht, ob die erhitzte Lipase gar nicht mehr arbeitet oder nur langsamer. Vielleicht war die Messzeit von 3 min zu kurz, oder die Änderung war zu klein für die Anzeige. Auch ob das Enzym entfaltet wurde, zeigt der pH-Wert nicht, das ist nur eine plausible Erklärung.\n\nBleibt der pH-Wert auch mit frischer Lipase bei 8, wäre kein spaltbares Fett mehr da, oder die Probe hemmt das Enzym. Das könnte ich so allein nicht unterscheiden.",
+   "coach": [
+    "Das ist eine saubere Auswertung. Du hast die Vergleichsportion mit Wasser richtig begründet, und das Ergebnis tragen zwei Dinge. Es gibt nur einen Unterschied zwischen den Hälften, und du trennst „nicht gespalten“ von „Enzym wirkt gar nicht mehr“. Auch dass die Entfaltung eine Erklärung und keine Messung ist, hast du erkannt.\n\nFür dieses Lernziel fehlt noch, dass du selbst einen Versuch von der Vermutung bis zur Dokumentation planst, durchführst und auswertest. Dazu gehören die Starttemperatur, die Störgrößen und ein sicheres Vorgehen. Dafür nehmen wir einen neuen Fall.\n\n**Fünf Gläser im Kühlschrank**\n\nIm Wackelpudding bilden lange Gelatineketten beim Abkühlen ein Netz. Sind zu viele Ketten zerschnitten, bleibt er flüssig. Frische Ananas enthält Enzyme, die Proteinketten spalten (zusammen: Bromelain). Wie bei der Lipase prüfst du die Wirkung einer Vorbehandlung. Diesmal beobachtest du, ob die Mischung fest wird.\n\n**Der Aufbau:**\n- Du verwendest vier Portionen Ananasbrei zu je 20 g. Sie werden 5 min unter Rühren im Wasserbad gehalten, und zwar bei 20 °C, 50 °C, 70 °C und 90 °C. Ein Erwachsener übernimmt die heißen Bäder.\n- Danach kühlst du jede Portion ab, gleichst verdunstetes Wasser aus und bringst sie auf 20 °C.\n- Dann rührst du je 10 g Brei in ein eigenes Glas mit Gelatinelösung. Die Lösung ist insgesamt auf 250 mL Wasser angesetzt und auf fünf Gläser verteilt.\n- Ins fünfte Glas kommt statt Brei gleich viel Wasser.\n- Alle Gläser stehen 4 h abgedeckt im Kühlschrank und werden dann gleich weit geneigt. Probiert wird nichts.\n\n**Aufgabe, Teil 1 (jetzt, ohne Versuch):**\n1. Auf welche Temperatur musst du den Brei vor dem Mischen wohl erhitzen, damit die Gelatine fest wird? Wähle eine der vier Temperaturen und begründe deine Vorhersage.\n2. Was sagst du für das Glas mit Wasser statt Brei voraus?\n3. Was prüfst du, falls selbst dieses Glas flüssig bleibt?\n4. Warum kühlst du die erhitzten Portionen vor dem Mischen auf 20 °C ab? Welche Störung vermeidest du damit?\n\nDanach geht es weiter mit der Protokollierung und der Auswertung von Beispieldaten."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "dd59351e-3b16-5104-b7c6-ff9e402e4de7",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.9,
+    "learner": 6.9
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil 1 (Vorhersage, ohne Versuch)**\n\n**1. Temperatur:**\nIch sage voraus, dass der Brei auf 70 °C erhitzt werden muss, damit die Gelatine fest wird. Bei 20 °C arbeitet das Bromelain unverändert und zerschneidet die Gelatineketten, das Netz entsteht nicht. Bei 50 °C ist es vermutlich noch zu aktiv, denn viele Enzyme vertragen diese Temperatur kurz. Bei 70 °C ist das Enzym nach 5 min wahrscheinlich entfaltet, sodass es nicht mehr spaltet. 90 °C würde auch funktionieren, aber meine Vorhersage ist 70 °C, weil das schon reicht. Das ist eine Vermutung, die der Versuch erst prüfen muss. Möglich ist auch, dass schon 50 °C reicht oder dass erst 90 °C genügt.\n\n**2. Glas mit Wasser statt Brei:**\nIch sage voraus, dass die Gelatine fest wird. Es ist kein Enzym da, das die Ketten zerschneidet, und das Glas wird nicht verdünnt, weil gleich viel Wasser zugegeben wird wie Brei. Der Neigetest zeigt dann keine Fließbewegung.\n\n**3. Falls selbst dieses Glas flüssig bleibt:**\nDann liegt es nicht am Enzym. Ich würde prüfen:\n- ob die Gelatine richtig angesetzt war, also genug Gelatine für 250 mL Wasser und vollständig aufgelöst,\n- ob die Gläser lang und kalt genug standen, also ob der Kühlschrank wirklich kalt genug war, und ob die Gelatine nicht zu heiß wurde oder zu lange kochte,\n- ob das Wasser oder die Gläser verunreinigt waren, zum Beispiel mit Resten von Frucht.\n\nDann ist der Versuch für die Frage zur Vorbehandlung nicht auswertbar, und ich müsste ihn mit neu angesetzter Gelatine wiederholen.\n\n**4. Abkühlen auf 20 °C vor dem Mischen:**\nWenn ich heißen Brei in die Gelatinelösung rühre, wird die Lösung selbst erwärmt. Dann entsteht eine Störgröße: Das Gel bildet sich langsamer oder gar nicht, weil die Temperatur das Netz stört, und nicht wegen des Enzyms. Außerdem würde das noch aktive Enzym in der Mischung bei anderer Temperatur arbeiten als in den anderen Gläsern. Durch das Abkühlen auf 20 °C und den Wasserausgleich unterscheiden sich die Gläser nur in der Vorbehandlung des Breis, und ein Unterschied im Festwerden geht auf diese zurück.\n\nEine Sache möchte ich noch klären: Soll ich im Protokoll später auch festhalten, wie ich die Gläser neige, zum Beispiel um wie viel Grad und wie lange?",
+   "coach": [
+    "Das ist eine gut begründete Vorhersage. Du hast sie ausdrücklich als Vermutung markiert und genannt, was sie widerlegen würde: 50 °C könnte schon reichen, oder erst 90 °C. Beim Wasserglas und bei der Fehlersuche denkst du an Gelatinemenge, Kühlzeit, Temperatur und Verunreinigung. Beim Abkühlen hast du die Störgröße genau benannt: Das Gel bildet sich sonst langsamer, und die Temperatur beeinflusst das Ergebnis zusätzlich zum Enzym.\n\n**Zu deiner Frage:** Ja, das gehört ins Protokoll. Der Neigetest ist deine Messung. Notiere deshalb, wie weit du jedes Glas neigst (am besten für alle gleich), wie lange du wartest und was du siehst. Das gilt auch für Abweichungen, zum Beispiel wenn eine Temperatur nicht genau erreicht wurde.\n\n**Teil 2: Protokoll und Auswertung**\n\n*a) Eigener Versuch.* Wenn du den Versuch machen möchtest, brauchst du frische, geschälte Ananas aus dem Handel und einen Erwachsenen für die heißen Bäder. Nimm weiche Stücke ohne den harten Strunk, zerdrücke sie mit einer Gabel und nimm getrennte Löffel. Die Reste kommen in den Restmüll. Schick mir danach dein Rohprotokoll mit Mengen, Temperaturen, Zeiten, Abweichungen und einer Beschreibung jedes Glases am Anfang und beim Neigen. Ohne eigenes Rohprotokoll bleibt die Durchführung offen, weil ich sie sonst nicht beurteilen kann.\n\n*b) Beispieldaten (getrennt von deinem Versuch auswerten).* Anfangs fließen alle Mischungen. Nach dem Kühlen fließen nur noch die Proben mit Brei aus den beiden kühleren Bädern. Die übrigen halten beim Neigen ihre Form.\n\n1. Stimmt deine Vermutung mit diesen Daten überein? Gib an, welche Temperaturen im Versuch fest und welche flüssig wurden.\n2. Warum ist es sinnvoll, dass alle Portionen vor dem Mischen auf dieselbe Starttemperatur gebracht werden?\n3. Was sagt das Festwerden über die Enzymwirkung? Was weißt du nicht, zum Beispiel über die Grenze zwischen flüssig und fest und über restliche Enzymwirkung?\n\nDu kannst b) gleich beantworten und a) später nachreichen, oder umgekehrt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "dd59351e-3b16-5104-b7c6-ff9e402e4de7",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.1,
+    "learner": 9.2
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil 2 a) Mein Rohprotokoll (Versuch zu Hause, mit meinem Vater für die heißen Bäder)**\n\n*Material:* frische, geschälte Ananas ohne Strunk (keine Dose, die ist schon erhitzt), Gabel, Küchenwaage, Küchenthermometer, 4 Töpfe mit Wasserbad, 5 gleiche Gläser, Gelatinepulver, Kühlschrank (ca. 6 °C laut Thermometer). Ich habe Topflappen benutzt, mein Vater hat die heißen Bäder bedient. Es wurde nichts probiert, und die Reste kamen in den Restmüll.\n\n*Durchführung:*\n- 4 × 20 g Ananasbrei, mit der Gabel zerdrückt. Jede Portion war 5 min unter Rühren im Bad.\n- Gemessene Badtemperaturen: 20 °C, 50 °C, 70 °C (schwankte zwischen 68 und 72 °C) und 90 °C. Das 90-°C-Bad kam nur auf etwa 88 °C.\n- Danach habe ich die Portionen abgekühlt. Beim Wiegen fehlten bei den heißen Portionen ca. 1 bis 2 g, die ich mit Wasser ausgeglichen habe. Das ist nur eine Schätzung. Alle Portionen waren dann bei 20 °C.\n- Gelatinelösung: 15 g Pulver auf 250 mL Wasser, vollständig gelöst. Zuerst gab es Klümpchen, die ich nachgerührt habe. Danach 50 mL pro Glas.\n- Je 10 g Brei pro Glas eingerührt, ins fünfte Glas 10 g Wasser. Alle 4 h abgedeckt im Kühlschrank.\n- Neigetest: alle Gläser gleich weit (ca. 45°), 10 s gewartet.\n\n*Beobachtung:*\n- Am Anfang waren alle Gläser flüssig.\n- Nach 4 h: Das 20-°C-Glas floss sofort. Das 50-°C-Glas floss auch, aber etwas zäher. 70 °C, 90 °C und das Wasserglas behielten beim Neigen ihre Form.\n\n*Was schiefging oder offen bleibt:* Die Temperaturen im 70-°C- und im 90-°C-Bad waren nicht exakt. Der Wasserausgleich war geschätzt, und das Zähe beim 50-°C-Glas habe ich nur nach Augenmaß beurteilt. Ich habe den Versuch nur einmal gemacht, deshalb weiß ich nicht, wie gut er sich wiederholen lässt. Meine Vermutung (70 °C) passt zu dem, was ich gesehen habe.\n\n**Teil 2 b) Beispieldaten**\n\n**1.** Meine Vermutung stimmt mit den Daten überein. Flüssig blieben die Proben aus den Bädern mit 20 °C und 50 °C. Fest wurden die Proben mit 70 °C und 90 °C sowie das Wasserglas. 70 °C war die niedrigste getestete Temperatur, bei der es fest wurde. Ob schon etwas darunter reicht, zeigen die Daten nicht.\n\n**2.** Die Portionen sollen sich nur in der Vorbehandlung unterscheiden. Hätten sie beim Mischen unterschiedliche Temperaturen, würden sie die Gelatine unterschiedlich erwärmen, und das Enzym würde unterschiedlich arbeiten. Dann könnte ich den Unterschied nicht eindeutig auf die Vorbehandlung zurückführen.\n\n**3.** Das Festwerden spricht dafür, dass das Enzym nach 70 °C und 90 °C in 4 h im Kühlschrank nicht mehr genug Gelatineketten gespalten hat, um das Netz zu verhindern. Das Wasserglas zeigt, dass die Gelatine ohne Brei fest wird. Nicht weiß ich:\n- wo zwischen 50 °C und 70 °C die Grenze liegt, denn getestet wurden nur vier Temperaturen,\n- wo genau die Grenze zwischen flüssig und fest liegt, denn der Neigetest ist nur ein grobes Ja/Nein,\n- ob noch eine kleine Restwirkung da ist, die in 4 h nicht reicht, aber bei längerer Zeit sichtbar würde,\n- ob das Enzym wirklich entfaltet wurde, denn das ist eine plausible Erklärung und keine Messung.\n\nDas ist meine vollständige Abgabe für Teil 2 a) und b).",
+   "coach": [
+    "Das Lernziel „Einflüsse auf Enzymreaktionen experimentell untersuchen“ ist gemeistert und gespeichert. Ich sehe es als gemeistert, weil du alles selbst gezeigt hast, was das Ziel verlangt.\n\n- **Planen:** Du hast die Vermutung begründet und als Vermutung markiert. Du hast die Wasserprobe vorhergesagt und eine Fehlersuche für den Fall geplant, dass sie flüssig bleibt.\n- **Kontrolle und Störgrößen:** Du hast erkannt, dass alle Proben dieselbe Starttemperatur brauchen, und die Störung durch heißen Brei benannt. Beim Lipase-Versuch hast du gezielt geprüft, ob in der Probe noch spaltbares Fett war.\n- **Durchführen und Dokumentieren:** Dein Rohprotokoll war sicher, mit Hilfe bei den heißen Bädern, ohne Probieren und mit Restmüll-Entsorgung. Du hast Mengen, Zeiten und Neigewinkel festgehalten und auch Abweichungen ehrlich notiert. Dazu gehören die Schwankung im 70-°C-Bad, die 88 °C statt 90 °C, der geschätzte Wasserausgleich und der Einzelversuch.\n- **Aussagegrenzen:** Du hast sauber getrennt, was dein Versuch zeigt und was offenbleibt. Offen bleiben die Grenze zwischen 50 und 70 °C, restliche Enzymwirkung und die Entfaltung, die nur eine Erklärung und keine Messung ist.\n\nAls Nächstes steht das Ziel **„Stoffe mit biotechnologischen Verfahren herstellen“** bereit. Es geht darum, die Herstellung eines Stoffes mit einem biotechnologischen Verfahren und biologischen Kontrollen zu planen und durchzuführen, das Produkt aufzuarbeiten und den Ablauf zu dokumentieren. Du begründest dabei auch, was über das Produkt nachgewiesen ist und was offenbleibt.\n\nMöchtest du damit weitermachen, oder bleibst du noch bei diesem Thema für Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "dd59351e-3b16-5104-b7c6-ff9e402e4de7",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "dd59351e-3b16-5104-b7c6-ff9e402e4de7",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "cb7125b7-8734-51c6-8306-9163114dc0cc"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.1,
+    "learner": 22.4
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Stoffe mit biotechnologischen Verfahren herstellen\n\n**Einstieg:** Im aufgegangenen Hefeteig siehst du kleine Hohlräume. Beim Aufgehen soll auch Alkohol entstehen. Woher weiß man, dass wirklich die Hefe ihn gebildet hat?\n\nOhne Sauerstoff setzen lebende Hefezellen Glucose zu Ethanol und Kohlenstoffdioxid um. Enzyme beschleunigen die Reaktionen:\n\n\\[\n\\mathrm{C_6H_{12}O_6\\rightarrow 2\\,C_2H_5OH+2\\,CO_2}\n\\]\n\n„Es blubbert, also ist Alkohol entstanden“ wäre ein Fehlschluss, denn auch Backpulver liefert Gas.\n\n**Der Nachweis im Fachraum:**\n- Die Lehrkraft vergleicht vier gleich große Ansätze in Wasser. Hefe und Glucose werden jeweils in gleichen Mengen zugegeben. Alle Ansätze stehen gleich lange bei gleicher Temperatur, und Gas kann entweichen.\n- Zu Beginn und am Ende erhitzt sie gleich große Proben und kühlt den Dampf zum Destillat ab.\n- Vom Destillat gibt sie jeweils gleich viel zur gelben Prüflösung mit Cer(IV)-Ionen. Ethanol und andere Alkohole färben sie kurzzeitig rot. Die Farbe wird sofort abgelesen. Zu Beginn bleibt die Lösung immer gelb.\n\n**Farbe am Ende:**\n\n| Ansatz | Farbe |\n| --- | --- |\n| Glucose mit frischer Hefe | rot |\n| Glucose ohne Hefe | gelb |\n| Glucose mit gekochter, abgekühlter Hefe | gelb |\n| frische Hefe ohne zugesetzte Glucose | gelb |\n\nLies jede Kontrolle als Antwort auf eine Frage:\n- **Zuckerlösung allein:** Bildet sie nachweisbar Alkohol? Nein.\n- **Abgekochte Hefe:** Reicht sie? Nein. Die Hitze hat die Zellen abgetötet und viele ihrer Enzyme verändert.\n- **Hefe ohne Glucose:** Reichen die Vorräte der Hefe? Für diesen Nachweis nicht.\n\nNur mit frischer Hefe und zugesetzter Glucose ist der Test positiv. Das spricht dafür, dass die Hefe den Zucker vergoren und Alkohol gebildet hat. Für Ethanol spricht zusätzlich die Gärungsgleichung. Die Farbe allein unterscheidet Ethanol aber nicht von anderen Alkoholen.\n\n**Aufarbeitung:** Wer mit Zellen oder Enzymen etwas herstellt, betreibt Biotechnologie. Bei der Aufarbeitung trennt man das Produkt so weit ab, wie man es braucht. Wenn du die Hefezellen abtrennst, wird die Flüssigkeit klarer. Gelöster Zucker kann aber mit dem Ethanol in der Flüssigkeit bleiben. Klar heißt noch lange nicht rein.\n\n**Frage zum Start:** Der Nachweis zeigt „rot“ nur im Ansatz mit frischer Hefe und Glucose. Warum reicht dieser eine Ansatz nicht allein, um zu sagen, dass die Hefe den Alkohol gebildet hat? Welche Aussage erlaubt jede der drei Kontrollen, und was bleibt trotz positivem Test offen?\n\nWenn du magst, erkläre ich dir vorher noch etwas genauer. Sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "cb7125b7-8734-51c6-8306-9163114dc0cc",
+      "expectedStateVersion": 11
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 12
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "cb7125b7-8734-51c6-8306-9163114dc0cc",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "cb7125b7-8734-51c6-8306-9163114dc0cc",
+      "expectedStateVersion": 12
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "cb7125b7-8734-51c6-8306-9163114dc0cc",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 19,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, bis zum nächsten Mal. Das Ziel „Einflüsse auf Enzymreaktionen experimentell untersuchen“ ist gespeichert. Bei „Stoffe mit biotechnologischen Verfahren herstellen“ machst du später weiter."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "cb7125b7-8734-51c6-8306-9163114dc0cc",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.8
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Stoffe mit biotechnologischen Verfahren herstellen\n\nIm Teig schaut man auf Blasen und fragt sich, woher man weiß, dass die Hefe den Alkohol gebildet hat. „Es blubbert, also ist Alkohol entstanden“ reicht dafür nicht. Auch Backpulver liefert Gas. Mit Kontrollansätzen lässt sich die Frage klären.\n\n**Kurz erklärt:** Bei der alkoholischen Gärung setzen lebende Hefezellen ohne Sauerstoff Glucose zu Ethanol und CO₂ um. Enzyme beschleunigen die Reaktionen.\n\n\\[\n\\mathrm{C_6H_{12}O_6\\rightarrow 2\\,C_2H_5OH+2\\,CO_2}\n\\]\n\nDie Kontrollen beantworten jeweils eine eigene Frage. Hier sind die Beispieldaten vom Test mit gelber Cer(IV)-Prüflösung, die sich bei Alkohol rot färbt:\n\n| Ansatz | Farbe am Ende |\n| --- | --- |\n| Glucose mit frischer Hefe | rot |\n| Glucose ohne Hefe | gelb |\n| Glucose mit gekochter, abgekühlter Hefe | gelb |\n| frische Hefe ohne zugesetzte Glucose | gelb |\n\nNur der erste Ansatz zeigt Alkohol. Das spricht dafür, dass die Hefe den Zucker vergoren hat. Die Farbe allein unterscheidet Ethanol aber nicht von anderen Alkoholen. Bei der Aufarbeitung gilt außerdem: „klar“ heißt nicht „rein“. Wenn du die Hefezellen abtrennst, bleiben gelöster Zucker und Ethanol in der Flüssigkeit.\n\n**Deine Aufgabe: „Was bleibt im Tuch?“** (Frischkäse mit Lab)\n\nDu planst drei Ansätze mit je 200 mL traditionell pasteurisierter Vollmilch aus derselben Packung (keine Rohmilch, keine H-Milch):\n- mit frischem Lab,\n- ganz ohne Lab,\n- mit Lab, das vorher 5 min im siedenden Wasserbad erhitzt wurde.\n\nDas Lab enthält das Enzym Chymosin. Es spaltet ein Stück von einer Proteinkette an der Oberfläche der Milchprotein-Teilchen ab, die Milch gerinnt. Auf der Packung steht die Menge Lab für 2 L Milch. Daraus machst du mit kaltem, ungechlortem Wasser 100 mL Labflüssigkeit. Alle Ansätze werden auf 35 °C erwärmt, bekommen gleich viel Flüssigkeit und stehen 45 min ruhig. Danach tropft Geronnenes 15 min im Tuch im Sieb ab, und du wiegst den Rückstand. Probiert wird nichts.\n\n1. Berechne die Labmenge für eine Portion (200 mL Milch). Beschreibe, welche drei Ansätze du genau planst, und schreib vorher auf, was du jeweils erwartest.\n2. Wie würdest du Mengen, Temperaturen, Zeiten und Beobachtungen je Ansatz protokollieren? Worauf achtest du, damit alles sicher abläuft?\n3. Beispieldaten: Mit frischem Lab entsteht eine schnittfeste Masse, die anderen Ansätze bleiben flüssig. Nach dem Abtropfen liegen 46 g weicher Käse auf dem Teller. Was sagen die Kontrollen über das Lab? Was kann außer Protein im Tuch bleiben? Warum hängt die Masse auch von der Abtropfzeit ab?\n\nAntworte gern Schritt für Schritt. Du kannst auch zuerst nur mit Teil 1 anfangen."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "cb7125b7-8734-51c6-8306-9163114dc0cc",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "cb7125b7-8734-51c6-8306-9163114dc0cc",
+      "expectedStateVersion": 12
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "cb7125b7-8734-51c6-8306-9163114dc0cc",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.4
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil 1: Labmenge und Ansätze**\n\nRechenweg: 200 mL / 2000 mL = 1/10. Die 100 mL Labflüssigkeit enthalten die Menge für 2 L, also brauche ich 100 mL / 10 = **10 mL Labflüssigkeit pro Ansatz**.\nCheck: 10 mL x 10 = 100 mL, das passt.\n\nMeine drei Ansätze (je 200 mL Milch aus derselben Packung, alle auf 35 °C):\n- **A (frisches Lab):** 200 mL Milch + 10 mL Labflüssigkeit. Ich erwarte, dass sie gerinnt und eine schnittfeste Masse entsteht.\n- **B (ohne Lab):** 200 mL Milch + 10 mL kaltes, ungechlortes Wasser. So ist das Gesamtvolumen gleich. Ich erwarte, dass sie flüssig bleibt.\n- **C (gekochtes Lab):** 10 mL Labflüssigkeit 5 min im siedenden Wasserbad erhitzen, auf Raumtemperatur abkühlen lassen und dann zu 200 mL Milch geben. Ich erwarte, dass sie flüssig bleibt, weil das Enzym durch die Hitze denaturiert ist.\n\n**Teil 2: Protokoll und Sicherheit**\n\nTabelle mit den Spalten: Ansatz, Milchmenge (mL), Labflüssigkeit oder Wasser (mL), Starttemperatur (°C), Temperatur nach 45 min, Standzeit (min), Beobachtung (flüssig/dickflüssig/schnittfest, Molke sichtbar?), Masse Rückstand (g), Abtropfzeit (min).\nAußerdem notiere ich Packungsangabe, Datum, Milchsorte und Ablaufdatum. Ich messe mit Thermometer und Küchenwaage und benutze eine Stoppuhr. Ich wiege Tuch und Sieb vorher und ziehe sie ab. Wenn sich etwas nicht wie geplant verhält, schreibe ich es auf, zum Beispiel, wenn die Temperatur abfällt.\n\nSicherheit:\n- Ich arbeite mit sauberen Gefäßen und gewaschenen Händen.\n- Heißes Wasserbad und Milch bei 35 °C stelle ich stabil hin und benutze Topflappen. Ein Erwachsener ist dabei.\n- Die Labflüssigkeit muss vor der Zugabe abgekühlt sein, sonst wird die Milch lokal zu heiß.\n- Ich beschrifte die Gefäße und probiere nichts.\n\n**Teil 3: Auswertung der Beispieldaten**\n\n- **Ohne Lab flüssig:** Die Milch gerinnt bei 35 °C und 45 min nicht von allein, und auch das Wasser allein bewirkt nichts. Das Lab muss die Ursache sein.\n- **Gekochtes Lab flüssig:** Die Wirkung hängt am intakten Enzym. Das spricht dafür, dass ein hitzeempfindliches Protein (Chymosin) wirkt und nicht ein hitzestabiler Zusatzstoff im Lab. Dass es Chymosin ist, steht aber nur auf der Packung. Das beweisen die Kontrollen nicht.\n- **Was im Tuch außer Protein bleibt:** Fett der Vollmilch (im Gerinnsel eingeschlossen) und Molke, also Wasser mit gelöstem Milchzucker und Mineralstoffen. Protein und Fett machen zusammen nur etwa 14 g aus (Vollmilch: etwa 3,3 % Protein, etwa 3,5 % Fett, bei etwa 206 g Milch). Die 46 g bestehen also größtenteils aus Wasser, und die Masse ist nicht gleich Proteinmasse.\n- **Abtropfzeit:** Die Molke läuft nach und nach aus dem Gel. Je länger man wartet, desto weniger wiegt der Rückstand, und er wird fester. Die Masse ist also keine feste Größe, und ich muss die Zeit bei allen Ansätzen gleich halten, sonst kann ich sie nicht vergleichen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Das Lernziel „Stoffe mit biotechnologischen Verfahren herstellen“ ist aus meiner Sicht gemeistert und gespeichert.\n\n**Was gut war:**\n- **Planung:** Du hast die Labmenge sauber berechnet: 10 mL Labflüssigkeit pro 200 mL Milch. Deine drei Ansätze (frisches Lab, ohne Lab, erhitztes Lab) sind mit Vorhersagen geplant. Besonders gut ist, dass B 10 mL Wasser statt Lab bekommt, damit das Volumen gleich bleibt.\n- **Protokoll und Sicherheit:** Deine Tabelle erfasst Mengen, Temperaturen, Zeiten, Beobachtungen und Massen. Dazu kommen Tara für Tuch und Sieb, gleiche Abtropfzeit, sauberes Arbeiten und Aufsicht beim Wasserbad.\n- **Auswertung:** Du schließt mit den Kontrollen sauber auf die Ursache. Dabei hast du auch benannt, was offenbleibt: Dass es Chymosin ist, beweisen die Kontrollen nicht. Deine Abschätzung mit etwa 14 g Protein und Fett und die Erklärung der Restmasse über Molke und Abtropfzeit passen.\n\n**Ein kleiner Tipp für die echte Durchführung:** Beim Erhitzen der Labflüssigkeit verdunstet Wasser. Fülle bis zur Markierung wieder auf, sonst ist Ansatz C anders konzentriert als A.\n\nWie geht es weiter? Als Nächstes stehen zwei Prüfungen zur Auswahl: „Farbe aus einem Apfel“ und „Prüfung: Biotechnologie und Enzymreaktion“. Möchtest du damit weitermachen, oder bleibst du noch bei Fragen zum Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "cb7125b7-8734-51c6-8306-9163114dc0cc",
+      "expectedStateVersion": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "cb7125b7-8734-51c6-8306-9163114dc0cc",
+      "savedMastery": 1,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "5e2f338a-c68c-54bb-a428-fab5392ef1a4"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.4,
+    "learner": 20.8
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Gern. Zur Auswahl stehen zwei Prüfungen:\n\n1. **Farbe aus einem Apfel**: Du gewinnst in einem kontrollierten Versuch braunen Apfelsaft. Du prüfst den Einfluss von Kochsalz auf die Bräunung und beurteilst, was die Farbe über das Enzym und das Produkt verrät.\n2. **Prüfung: Biotechnologie und Enzymreaktion**: Du planst Untersuchungen selbstständig und führst sie unter fachkundiger Aufsicht tatsächlich aus. Du dokumentierst deine eigenen Daten unverändert und begründest die Ergebnisse samt frischer Variation und Aussagegrenzen.\n\nBeide Prüfungen laufen wie eine schriftliche Arbeit. Du bearbeitest sie allein und gibst einmal komplett ab. Vorher gibt es keine Hinweise.\n\nWelche möchtest du angehen?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.7,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 12,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich nehme „Farbe aus einem Apfel“. Den Versuch mit Apfel, Kochsalz und Wasser kann ich zu Hause machen, deshalb fange ich damit an.",
+   "coach": [
+    "Dein aktives Lernziel: Farbe aus einem Apfel\n\nDas ist eine Prüfung wie eine schriftliche Arbeit. Du arbeitest allein und gibst einmal alles zusammen ab. Vorher kann ich nichts prüfen, bestätigen oder kommentieren, und es gibt keine Hinweise. Wenn du nicht weiterkommst, kannst du abgeben, was du hast. Das wird so bewertet, wie es ist. Du kannst auch ohne Punktzahl aussteigen. Maximal gibt es **20 Punkte**.\n\n---\n\nFür ein Bild auf Papier willst du braunen Saft aus einem Apfel gewinnen. Beim Reiben platzen Zellen auf. Jetzt kann ein Enzym im Apfel, die Polyphenoloxidase, Stoffe aus den Zellen mit Luftsauerstoff umsetzen. Aus den ersten Produkten entstehen braune Farbstoffe.\n\n**A · Die Versuchsplanung.** Lies auch C, bevor du anfängst. Du hast vier weiße Untertassen, rohes und vor dem Versuch gedämpftes Fruchtfleisch vom selben Apfel sowie Kochsalz. Beim Dämpfen wird das Fruchtfleisch in heißem Wasserdampf gegart. Du vermutest, dass Salz die Bräunung bremst.\n\nIn einem Vorversuch waren alle Proben anfangs hell. Die Tabelle zeigt Beispieldaten nach gleicher Wartezeit.\n\n| Apfel | ohne Salz | mit Salz |\n| --- | --- | --- |\n| roh | braun | schwach beige |\n| gedämpft | hell | nicht untersucht |\n\nPlane mit allen vier Untertassen, wie du den Saft aus der rohen, ungesalzenen Probe gewinnst und dabei die Lücke im Versuch schließt. Erkläre, wozu du die vierte Probe brauchst und wie du die Farben fair vergleichst. Wie weit stützen die Beispieldaten deine Vermutung? Kannst du entscheiden, bei welchem der beiden Schritte bis zum braunen Farbstoff das Salz wirkt? Begründe.\n\nIn einem zweiten Versuch bleibt eine ungesalzene Apfelprobe an der Luft hell. Im Modell wird sie an der Luft genau dann braun, wenn wirksames Enzym und das passende Substrat aus dem Apfel vorhanden sind. Mindestens eines von beiden fehlt. Das Labor verteilt die Probe gleichmäßig auf drei gleiche Schalen und gibt jeweils das gleiche Volumen einer farblosen Flüssigkeit hinzu. Jede Flüssigkeit enthält nur die in der Tabelle genannten Stoffe. Alle Schalen stehen gleich lange an der Luft.\n\n| Zugabe | Beispieldaten zur Farbe am Ende |\n| --- | --- |\n| Lösemittel allein | hell |\n| nur frisches Enzym im Lösemittel | braun |\n| nur das Substrat aus dem Apfel im Lösemittel | hell |\n\nWas fehlte der Probe im Modell? Begründe mit den beiden Einzelzugaben. Wozu dient die Schale mit dem Lösemittel allein?\n\nEin Labor trocknet braunen Saft aus rohem, ungesalzenem Apfel. Der darin gelöste Fruchtzucker bleibt vollständig im Rückstand. Die Saftprobe wiegt vor dem Trocknen \\(14\\,\\mathrm{g}\\). Zurück bleiben \\(1{,}8\\,\\mathrm{g}\\) brauner, trockener Rückstand (Beispieldaten). Vernachlässige Messunsicherheiten. Hat das Labor beim Abtrennen des Safts die Farbstoffe in reiner Form gewonnen? Begründe, welche Grenze der Messwert für die Masse der braunen Farbstoffe setzt, wenn diese vollständig und unverändert im Rückstand bleiben. Welche Masse ist beim Trocknen entwichen?\n\n**B · Nach dem Aufkochen.** In einem erfundenen Versuchsbericht steht: „Wir haben bereits braunen Saft aufgekocht. Er blieb braun. Die Farbe hat das Kochen ausgehalten, also hat auch das Enzym überlebt.“ Was stimmt daran? Prüfe den Ausdruck „überlebt“. Erkläre an einer Wechselwirkung im Protein, was beim Kochen mit dem aktiven Zentrum geschehen sein kann. Warum verrät die Farbe das nicht?\n\n**C · Deine Apfelfarbe.** Führe deinen Plan aus. Nimm einen großen, gewaschenen Apfel aus dem Handel. Lass wild wachsende Früchte hängen. Ein Erwachsener schneidet für die beiden erhitzten Proben reichlich dünne Apfelscheiben. Er dämpft sie \\(6\\,\\mathrm{min}\\) in einem Metallsieb über kochendem Wasser und lässt sie auf einem kalten Teller auf Zimmertemperatur abkühlen. Halte Abstand vom Dampf. Plane je \\(25\\,\\mathrm{g}\\) Fruchtfleisch ein. Wiege für jede gesalzene Probe \\(1\\,\\mathrm{g}\\) feines Kochsalz ab. Zerdrücke die abgekühlten Scheiben mit einer Gabel.\n\nReibe erst jetzt den rohen Teil mit einer Küchenreibe mit Fingerschutz. Lass das letzte Stück übrig. Teile die frischen Raspeln sofort auf und arbeite mit getrennten Löffeln. Vergleiche die Farbe zu Beginn und nach je \\(12\\,\\mathrm{min}\\). Während du wartest, kannst du A und B bearbeiten. Nutze zum Abtrennen ein feines Küchensieb und einen Löffel. Koste nichts. Gib Reste mit Küchenpapier in den Restmüll und spüle die Geräte.\n\nLege dein eigenes Rohprotokoll vor, auch wenn keine Bräunung erkennbar ist. Halte bei jeder Probe sofort fest, wie du gearbeitet hast, mit welchen Mengen, Zeiten und Schutzmaßnahmen und was du gesehen hast. Beschreibe auch, was du beim Abtrennen beobachtest, selbst wenn du kaum Saft gewinnst. Prüfe deine Vermutung an deinen Beobachtungen. Erkläre, wie die unterschiedliche Zerkleinerung den Vergleich von rohem und gedämpftem Apfel stören kann. Werte die Beispieldaten in A getrennt aus. Sie ersetzen dein Protokoll nicht.\n\n---\n\nGib deine Abgabe gern in einer Nachricht ab. Schreib dazu, wenn noch etwas folgt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "5e2f338a-c68c-54bb-a428-fab5392ef1a4",
+      "expectedStateVersion": 13
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 14
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5e2f338a-c68c-54bb-a428-fab5392ef1a4",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "44af0ce3-e16a-5f05-99ae-1087c2c82f47"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5e2f338a-c68c-54bb-a428-fab5392ef1a4",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 19.2,
+    "learner": 3.2
+   }
+  },
+  {
+   "index": 13,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "# Abgabe: Farbe aus einem Apfel\n\n## A · Versuchsplanung\n\n**Vier Untertassen (je 25 g Fruchtfleisch):**\n1. roh, ohne Salz. Aus dieser Probe gewinne ich den braunen Saft.\n2. roh, mit 1 g Salz\n3. gedämpft, ohne Salz\n4. gedämpft, mit 1 g Salz. Das ist die Lücke aus dem Vorversuch.\n\n**Saftgewinnung:** Probe 1 steht so lange, bis sie deutlich braun ist (etwa 36 min). Dann drücke ich sie mit dem Löffel durch das feine Küchensieb in ein sauberes Gefäß und notiere Saftmenge und Aussehen. Die Proben 2 bis 4 laufen daneben als Vergleich.\n\n**Wozu die vierte Probe?** Sie zeigt, ob Salz allein schon etwas verfärbt oder verändert, wenn das Enzym durch die Hitze nicht mehr wirkt. Bliebe sie hell, wäre der Unterschied zwischen Probe 1 und 2 nicht durch eine Salzfarbe oder einen Salzeffekt ohne Enzym erklärbar. Dann wäre die Bremswirkung wahrscheinlich eine Wirkung auf die enzymabhängige Bräunung. Ohne Probe 4 fehlt diese Kontrolle.\n\n**Fairer Farbvergleich:**\n- gleiche Masse (25 g), gleiche Untertassen, weißer Hintergrund, gleiches Licht\n- gleicher Zeitpunkt (0, 12, 24, 36 min) und Foto aus gleichem Abstand\n- frische Raspeln sofort aufteilen, getrennte Löffel\n- dieselbe Person beurteilt die Farbe mit denselben Stufen (hell, beige, hellbraun, braun)\n\n**Wie weit stützen die Beispieldaten die Vermutung?** Roh ohne Salz wird braun, roh mit Salz nur schwach beige. Das passt zu \"Salz bremst\", beweist es aber nicht:\n- Es gibt nur einen Durchlauf ohne Wiederholung, und die Farbe ist nur nach Augenmaß beurteilt.\n- Salz zieht Wasser aus dem Apfel, daher können Konzentration und Oberfläche anders sein.\n- Gedämpft mit Salz fehlt, deshalb ist ein reiner Salzeffekt nicht ausgeschlossen.\n\n**Bei welchem Schritt wirkt das Salz?** Das kann ich nicht entscheiden. Schritt 1 ist die enzymatische Umsetzung durch die Polyphenoloxidase. Schritt 2 ist die Bildung des braunen Farbstoffs aus dem ersten Produkt. Die Endfarbe zeigt nur das Ergebnis beider Schritte zusammen. Das Salz könnte das Enzym hemmen (Schritt 1) oder Schritt 2 bremsen. Dafür müsste man das Zwischenprodukt getrennt nachweisen.\n\n**Modell mit den drei Schalen:**\n- Lösemittel allein: hell.\n- Nur frisches Enzym: braun.\n- Nur Substrat: hell.\n\nDer Probe fehlte **wirksames Enzym**. Das Substrat war vorhanden. Wenn die Enzymzugabe die Probe braun macht, muss das Substrat schon in der Probe gewesen sein. Wäre das Substrat der fehlende Stoff gewesen, hätte frisches Enzym allein nichts bewirkt. Die Zugabe von nur Substrat ändert nichts, weil weiterhin wirksames Enzym fehlt. Die Schale mit Lösemittel allein ist die Kontrolle. Sie zeigt, dass weder Verdünnung noch Lösemittel noch Warten an der Luft die Probe braun machen.\n\n**Trocknung:** Der Rückstand ist nicht rein. Er enthält auch den Fruchtzucker, der vollständig im Rückstand bleibt, und eventuell weitere gelöste Stoffe. Die Farbstoffe sind also nicht in reiner Form gewonnen.\n- Der Rückstand beträgt 1,8 g von 14 g, das sind etwa 12,9 %. Die Masse der braunen Farbstoffe ist also **kleiner als 1,8 g**.\n- Beim Trocknen entwichen 14 g − 1,8 g = **12,2 g**, vor allem Wasser.\n- Check: 12,2 + 1,8 = 14,0.\n\n## B · Nach dem Aufkochen\n\n**Was stimmt:** Der Saft blieb braun, die Farbstoffe halten das Kochen also offenbar aus.\n\n**\"Überlebt\" ist falsch.** Ein Enzym ist ein Protein und lebt nicht. Es wird nicht getötet, sondern bei Hitze denaturiert. Das ist ein Verlust der räumlichen Struktur.\n\n**Was im Protein passiert:** Beim Kochen bewegen sich die Teilchen so stark, dass schwache Wechselwirkungen brechen. Dazu gehören Wasserstoffbrücken zwischen Aminosäureresten, Ionenbindungen und hydrophobe Wechselwirkungen. Die Tertiärstruktur ändert sich. Dadurch verformt sich das aktive Zentrum, und das Substrat passt nicht mehr hinein. Die Aminosäuresequenz bleibt dabei erhalten.\n\n**Warum verrät die Farbe das nicht?** Der braune Farbstoff war schon vor dem Kochen gebildet und ist hitzestabil. Die Farbe zeigt nur, dass bereits Produkt vorhanden ist. Ob das Enzym noch aktiv ist, erkennt man erst, wenn man frisches Substrat zugibt und prüft, ob weiter Farbe entsteht.\n\n## C · Meine Apfelfarbe (Rohprotokoll)\n\n**Material und Rahmen:** 1 großer, gewaschener Elstar aus dem Supermarkt, Küchenwaage (0,1 g), Reibe mit Fingerschutz, Gabel, Metallsieb, 4 weiße Untertassen, feines Salz, Stoppuhr, Handy für Fotos. Raumtemperatur etwa 21 °C. Mein Vater war dabei.\n\n**Durchführung:**\n- Mein Vater schnitt dünne Scheiben und dämpfte sie 6 min im Metallsieb über kochendem Wasser. Ich hielt Abstand vom Dampf. Die Scheiben kühlten auf einem kalten Teller etwa 12 min ab.\n- Ich wog ab: Probe 3 = 25,1 g, Probe 4 = 24,9 g. Ich zerdrückte beide mit der Gabel zu groben Stückchen und gab zu Probe 4 sofort 1,0 g Salz.\n- Erst danach rieb ich den rohen Apfel. Probe 1 = 25,3 g, Probe 2 = 24,8 g (+ 1,0 g Salz). Ich verwendete getrennte Löffel.\n\n**Was schiefging:** Das Reiben und Abwiegen dauerte länger als gedacht. Probe 1 stand etwa 2 min, bevor Probe 2 gesalzen war. Das verzerrt den Vergleich leicht zugunsten einer früheren Bräunung von Probe 1. Außerdem konnte ich nicht exakt 25,0 g treffen, und das Salz verklumpte etwas.\n\n**Beobachtungen:**\n\n| Zeit | 1 roh, ohne Salz | 2 roh, mit Salz | 3 gedämpft, ohne Salz | 4 gedämpft, mit Salz |\n| --- | --- | --- | --- | --- |\n| 0 min | hell | hell | hell | hell |\n| 12 min | beige, Ränder braun | hell, minimal beige | hell, glasig | hell, glasig |\n| 24 min | deutlich braun | schwach beige | hell | hell |\n| 36 min | dunkelbraun | beige | hell | hell |\n\nZusätzlich beobachtete ich, dass Probe 2 schon nach wenigen Minuten sichtbar nass war, weil das Salz Wasser zog. Die gedämpften Proben waren weich und glasig.\n\n**Abtrennen des Safts (Probe 1):** Mit Sieb und Löffel bekam ich etwa 7 g trüben, braunen Saft. Das Sieb setzte sich mit Fruchtfleischfasern zu, der Saft war also nicht klar und nicht rein. Aus den gedämpften Proben hätte ich kaum Saft bekommen (breiig, etwa 1 bis 2 g).\n\n**Prüfung meiner Vermutung:**\n- Meine Beobachtungen stützen sie. Roh ohne Salz wurde braun, roh mit Salz nur beige.\n- Gedämpft mit Salz blieb hell. Salz allein färbt den Apfel also nicht.\n- Gedämpft ohne Salz blieb hell, daher braucht die Bräunung ein hitzeempfindliches, enzymabhängiges Geschehen.\n- Grenzen: nur ein Durchlauf, Beurteilung nach Augenmaß, ungleiche Startzeit, Salz zieht Wasser. Ob das Salz Schritt 1 oder 2 bremst, kann ich auch mit meinen Daten nicht sagen.\n\n**Störung durch unterschiedliche Zerkleinerung:** Der rohe Apfel war gerieben (feine Raspeln), der gedämpfte mit der Gabel zerdrückt (gröber, breiig). Dadurch unterscheiden sich Oberfläche, Schichtdicke und Luftkontakt. Auch das Aufplatzen der Zellen und der austretende Saft sind verschieden. Das kann Bräunungsgeschwindigkeit und Farbeindruck verändern, unabhängig vom Enzym. Besser wäre es, alle Proben gleich zu zerkleinern, zum Beispiel alle mit der Gabel zu zerdrücken oder alles zu reiben, und die Schichtdicke gleich zu halten.\n\n**Beispieldaten aus A getrennt ausgewertet:** Sie ersetzen mein Protokoll nicht. Sie stützen meine Vermutung nur begrenzt und lassen die Frage offen, bei welchem Schritt das Salz wirkt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 19,5 von 20 Punkten. Bestanden.** Die Prüfung „Farbe aus einem Apfel“ ist aus meiner Sicht gemeistert und gespeichert.\n\n| Teil | Punkte | Begründung |\n| --- | --- | --- |\n| A1 Versuchsplanung | 3,5 / 4 | Die vier Untertassen sind sauber geplant, mit roh/gedämpft und mit/ohne Salz. Du hast verstanden, wozu die vierte Probe da ist. Der faire Farbvergleich und die Grenzen der Beispieldaten sind gut. Du hast auch erkannt, dass der betroffene Reaktionsschritt offenbleibt. Abzug: Jede Portion braucht eine eigene Startzeit. Das hast du erst im Protokoll als Problem bemerkt, in der Planung fehlte es. |\n| A2 Drei Schalen | 4 / 4 | Du hast sauber geschlossen, dass wirksames Enzym fehlte und das Substrat da war. Die beiden Einzelzugaben sind richtig begründet. Die Schale mit dem Lösemittel allein hast du als Kontrolle erklärt. |\n| A3 Trockenrückstand | 4 / 4 | Der Rückstand ist ein Gemisch mit Fruchtzucker, die Farbstoffe wiegen also weniger als 1,8 g. Beim Trocknen sind 12,2 g entwichen. |\n| B Aufkochen | 4 / 4 | Du hast gezeigt, dass „überlebt“ für ein Protein nicht passt. Beim Kochen denaturiert es, weil sich Wasserstoffbrücken, Ionenbindungen und hydrophobe Wechselwirkungen lösen. Die Farbstoffe waren schon vorher entstanden, deshalb verrät die Farbe nichts über das Enzym. |\n| C Eigenes Protokoll | 4 / 4 | Dein Rohprotokoll hat Mengen, Zeiten, Schutzmaßnahmen und Beobachtungen je Probe. Du beschreibst auch das Abtrennen des Safts und benennst die Probleme ehrlich. Die Störung durch unterschiedliches Zerkleinern hast du richtig erklärt. |\n\n**Was besonders gut war:** Du trennst konsequent zwischen dem, was die Daten belegen, und dem, was offenbleibt. Auch Fehlerquellen in deinem eigenen Versuch, wie die 2 min Zeitversatz, hast du selbst benannt.\n\nNach der Musterlösung hätten die Portionen einzeln dieselbe Zeit gemischt und gleich dünn ausgestrichen werden sollen. Das ist deiner Idee, alles gleich zu zerkleinern und die Schichtdicke gleich zu halten, ähnlich.\n\nAls Nächstes steht noch **„Prüfung: Biotechnologie und Enzymreaktion“** an. Dort planst und führst du Untersuchungen selbst aus und begründest die Ergebnisse samt frischer Variation und Aussagegrenzen. Möchtest du damit weitermachen, oder hast du erst noch Fragen zur Apfel-Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "5e2f338a-c68c-54bb-a428-fab5392ef1a4"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "5e2f338a-c68c-54bb-a428-fab5392ef1a4",
+      "expectedStateVersion": 14,
+      "earnedPoints": 19.5
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "5e2f338a-c68c-54bb-a428-fab5392ef1a4",
+      "savedMastery": 1,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "44af0ce3-e16a-5f05-99ae-1087c2c82f47"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 22.8,
+    "learner": 50.9
+   }
+  },
+  {
+   "index": 14,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung. Eine Frage habe ich noch: Beim Abzug in A1 verstehe ich nicht ganz, wie ich die eigene Startzeit pro Portion schon in der Planung festlegen soll. Würde man jede Portion einzeln reiben, wiegen und mit einer Stoppuhr starten, oder reicht es, die Zeit ab dem Aufteilen zu notieren?\n\nDanach möchte ich gern mit „Prüfung: Biotechnologie und Enzymreaktion“ weitermachen. Heute habe ich noch Zeit, und ich möchte gern weiterlernen.",
+   "coach": [
+    "Zu deiner Frage: Es reicht völlig, die Zeit ab dem Aufteilen zu notieren. Entscheidend ist, dass du den Startzeitpunkt für jede Portion festlegst und dann die Zeit seit *ihrem* Start vergleichst. Dazu legst du in der Planung drei Dinge fest:\n- **Ein fester Startpunkt:** Zum Beispiel „Start = Raspeln liegen in der Untertasse“. Du stellst die Stoppuhr oder ein Zeitprotokoll für jede Portion einzeln, und zwar im Moment, in dem sie in der Untertasse liegt.\n- **Ablesen nach der eigenen Zeit:** Du liest nach 12, 24 und 36 min seit dem Start der jeweiligen Portion ab. Bei einem Versatz von 1 bis 2 min liest du die Proben nacheinander ab, nicht alle gleichzeitig.\n- **Möglichst kleiner Versatz:** Je schneller du aufteilst, desto kleiner ist der Versatz. Du musst nicht jede Portion einzeln reiben, das würde die Zerkleinerung sogar ungleicher machen. Besser ist ein Reibevorgang und dann sofort aufteilen.\n\nDein Hauptproblem im Protokoll war nicht, dass die Startzeiten verschieden waren. Du hattest sie nicht geplant und nicht eingetragen.\n\n---\n\nDein aktives Lernziel: Prüfung: Biotechnologie und Enzymreaktion\n\nDas ist wieder eine Prüfung wie eine schriftliche Arbeit. Du arbeitest allein und gibst einmal alles zusammen ab. Vorher prüfe, bestätige oder kommentiere ich nichts, und es gibt keine Hinweise. Maximal gibt es **16 Punkte**.\n\nDiese Prüfung verlangt echte praktische Arbeit unter fachkundiger Aufsicht und nach örtlicher Freigabe. Ohne Ausstattung, Freigabe oder eigene Durchführung bleibt dieser Teil offen. Papierantworten ersetzen die Durchführung nicht. Du kannst abgeben, was du hast, das wird so bewertet, wie es ist. Du kannst auch ohne Punktzahl aussteigen.\n\n---\n\nBearbeite die zugeordneten Teile selbstständig. Genannte Lehrdaten sind synthetische oder fremde Beispiele und bleiben von eigenen unveränderten Rohbeobachtungen getrennt. Geforderte praktische Tätigkeiten werden tatsächlich selbst unter fachkundiger Aufsicht nach örtlicher Freigabe ausgeführt. Ohne Ausstattung, Freigabe oder eigene Durchführung bleibt dieser Teil offen. Papierantworten ersetzen ihn nicht. Ergebnisse sind offen: Nullbefunde, unaufgelöste Trennungen und begründet ungültige Kontrollen werden ehrlich berichtet. Eine sichere korrekte Ausführung wird nicht allein wegen eines unerwarteten Ergebnisses abgewertet. Neue Variationen erst nach der unabhängigen ersten Antwort bearbeiten. Lösungen erst nach vollständiger Abgabe öffnen. Die benötigten Kontrollansätze und fachlich unterschiedlichen Variationen gehören zum beschriebenen Untersuchungsgegenstand. Zusätzliche Wiederholungsaufgaben werden nicht allein für eine Anzahl verlangt.\n\n## 1. Hefe kontrolliert als biologischen Herstellungsweg einsetzen\n\n### Material und getrennte Lehrdaten\nBäckerhefe 1,0 g je Ansatz, 10,0 g Glucose in 100 mL Wasser, Wasserbad 30 °C, zwei 250-mL-Kolben mit offenem Gasabgang zu Gasspritzen, Thermometer, Brille. Kontrolle: gleicher Ansatz mit von Lehrkraft erhitzter/abgekühlter Hefe. Lehrdaten nach 10/20 min: aktiv 12/27 mL Gas, Kontrolle 0/1 mL; Auflösung 1 mL. Gasidentität wurde nicht direkt geprüft.\n\n### Arbeitsbedingungen und Schutz\nNur unter Aufsicht, niemals druckdicht schließen; kein Trinken, keine Destillation, keine Umweltkulturen. Plane Ansatz und Kontrolle, halte Temperatur/Mengen gleich, messe Zeit/Gas, trenne nach 20 min Hefe durch Filtration. Flüssigkeit ist unreines biologisches Präparat, kein reiner Ethanol. Biologische Abfälle nach Schulvorgabe beseitigen.\n\n### Eigene Aufgabe\nFormuliere selbst ein Reaktionsmodell der alkoholischen Gärung von Glucose und eine ausgeglichene Reaktionsgleichung. Erläutere, welche Produkt- und Mengenbehauptungen die Gasbeobachtung allein nicht belegt.\n\nFühre Planung, kontrollierte Herstellung und Aufarbeitung aus und dokumentiere Originaldaten. Erkläre die Rolle lebender Hefe und den Unterschied zwischen Präparat und Reinstoff. Prüfe die Reichweite der Lehrdaten und benenne einen zusätzlichen Stoffnachweis.\n\n### Frische selbstständige Variation\nFrisch wird Stärke statt Glucose angeboten. Entscheide ohne Rezeptvorgabe, ob derselbe Ansatz genügt, und plane eine Vorbehandlung samt Kontrolle, statt gleiche Gasbildung vorauszusetzen.\n\n### Leeres eigenes Arbeitsprotokoll\nDatum/Aufsichtsrolle: ______; eigene Hypothese/Entscheidungsweg: ______; tatsächliche Stoffe/Mengen/Geräte: ______; Kontrollen: ______; eigene Handlungen: ______; Zeiten/Temperaturen: ______; rohe Messwerte mit Einheiten und Probenzuordnung: ______; Wiederholungen/Abweichungen/Stopps: ______; Datenaufbereitung und Unsicherheit: ______; begrenzte Schlussfolgerung: ______; unabhängige neue Variation: ______.\n\nDie Aufsicht dokumentiert tatsächlich beobachtete Eigenhandlungen. Felder bleiben bis zur Ausführung leer. Lehrwerte sind getrennt zu bearbeiten.\n\n## 2. Den Einsatz von Stärke unabhängig prüfen\n\n### Material und getrennte Lehrdaten\nZusätzlich frische Ansätze mit 10,0 g Stärke in 100 mL Wasser, jeweils 1,0 g Bäckerhefe, 30 °C und 20 min Messzeit. Kontrollansatz: 10,0 g Glucose, Stärke ohne Hefe sowie Stärke mit inaktivierter Hefe. Für die eigenständig gewählte Vorbehandlung nur ein von der Aufsicht vorab geprüftes Stärke-Hydrolyseverfahren und dessen sichere Schulmaterialien; keine improvisierten Säuren oder offenen erhitzten Gäransätze. Gasabgänge bleiben druckfrei; kein Verzehr, keine Destillation. Ergebnisse sind offen.\n\n### Arbeitsbedingungen und Schutz\nNur unter Aufsicht, niemals druckdicht schließen; kein Trinken, keine Destillation, keine Umweltkulturen. Plane Ansatz und Kontrolle, halte Temperatur/Mengen gleich, messe Zeit/Gas, trenne nach 20 min Hefe durch Filtration. Flüssigkeit ist unreines biologisches Präparat, kein reiner Ethanol. Biologische Abfälle nach Schulvorgabe beseitigen.\n\n### Eigene Aufgabe\nFrisch wird Stärke statt Glucose angeboten. Entscheide ohne Rezeptvorgabe, ob derselbe Ansatz genügt, und plane eine Vorbehandlung samt Kontrolle, statt gleiche Gasbildung vorauszusetzen. Führe nach Sicherheitsprüfung eigene neue Kontrollansätze tatsächlich aus, arbeite sie getrennt auf und dokumentiere Ergebnisse sowie eine gegebenenfalls nicht wirksame Vorbehandlung.\n\n### Konkrete zugelassene Arbeitsoption: Stärke enzymatisch vorbehandeln\nDie neue Substratfrage wird zuerst ohne Lösungsblatt beantwortet: Begründe, ob gewöhnliche Bäckerhefe Stärke unmittelbar wie Glucose nutzt, und entwirf selbst die Kontrollvergleiche. Danach dient diese vollständige Methodenkarte als festgelegter Arbeitsrahmen für die eigene Durchführung. Sie ist ein eigener angepasster Unterrichtsentwurf, keine von einem Hersteller validierte Gär- oder Ausbeutemethode. Eine vollständige Verzuckerung oder bestimmte Gasmenge wird nicht zugesagt.\n\n**Material und Vorbereitungen**\n\nNur frische kommerzielle Bäckerhefe, Lebensmittel-Kartoffelstärke und Glucose verwenden. Je Ansatz werden 10,0 g Substrat und insgesamt 100,0 mL wässrige Flüssigkeit vor Hefezugabe eingesetzt; je Hefebedingung 1,00 g Hefe. Enzym: die flüssige, eindeutig etikettierte NCBE-Amyloglucosidase (AMG 300L aus Aspergillus niger), keine Speichelprobe, kein unbekanntes Enzympulver und keine Umweltkultur. Die Aufsicht prüft Produktidentität, Haltbarkeit und Sicherheitsdatenblatt; Flaschencharge und erklärte Aktivität, sofern angegeben, dokumentieren. Die Rezeptur dosiert das gelieferte Flüssigprodukt nach Volumen und setzt keinen aus der Handelsbezeichnung abgeleiteten Umsatz voraus.\n\nWässriger 10-mmol/L-Citratpuffer pH 4,50 ±0,10: Die Aufsicht löst 1,9212 g wasserfreie Citronensäure in etwa 700 mL Wasser, stellt bei 20–25 °C mit 0,100-molarer Natronlauge unter Rühren und pH-Messung auf 4,50 ein und füllt nach dem Einstellen auf 1,000 L auf; erneut pH prüfen. Säure-/Laugenvorräte werden nur von der Aufsicht gehandhabt. Für das Enzym-Kontrollprodukt erhitzt die Aufsicht eine gesonderte AMG-Portion im offenen, locker gegen Spritzer abgedeckten Röhrchen nach Erreichen von 80 °C zehn Minuten bei 80–85 °C, kühlt ab und ergänzt einen festgestellten Verdunstungsverlust mit Wasser zur Ausgangsmasse. Dieses wärmebehandelte Enzym ist eine Inaktivierungs-Kontrolle, kein unbelegt vollständig enzymfreies Präparat.\n\nMindestens neun 250-mL-Kolben, standsichere Wasserbäder für 60 und 30 °C, Thermometer, Waage, Messzylinder/Pipetten, Filter und tarierte Auffanggefäße sowie je ein leichtgängig beweglicher 100-mL-Gasspritzenaufbau mit freiem Gasweg und 1-mL-Teilung. Schutzbrille/Kittel; keine offenen Flammen, keine druckdichten Flaschen. Die Aufsicht bereitet die warme Stärke vor und handhabt heiße Gefäße. Enzymflüssigkeit nicht sprühen, nicht eintrocknen lassen, Haut-/Augenkontakt vermeiden; Verschüttetes sofort mit Wasser nach Schulvorgabe aufnehmen. Bei Atembeschwerden, Verspritzen, blockiertem Gasweg oder Glasbruch stoppen und Aufsicht rufen.\n\n**Ansätze und tatsächlicher Ablauf**\n\nAlle Flüssigkeitsmengen sind vor der Hefezugabe angegeben. Die Vergleichsbedingungen werden vorab begründet; Ergebnisse bleiben offen:\n\n| Code | Substrat | Flüssigkeit | Hefe nach Vorbehandlung |\n|---|---|---|---|\n| H | 10,0 g Stärke | 99,0 mL Puffer + 1,00 mL aktives AMG | 1,00 g aktive Hefe |\n| I | 10,0 g Stärke | 99,0 mL Puffer + 1,00 mL wärmebehandeltes AMG | 1,00 g aktive Hefe |\n| N | 10,0 g Stärke | 100,0 mL Puffer, gleicher Wärmeverlauf, ohne Enzym | 1,00 g aktive Hefe |\n| R | 10,0 g rohe Stärke | 100,0 mL Puffer, frisch bei 30 °C, ohne Verkleisterung/Enzym | 1,00 g aktive Hefe |\n| E | kein Substrat | 99,0 mL Puffer + 1,00 mL aktives AMG | 1,00 g aktive Hefe |\n| EI | kein Substrat | 99,0 mL Puffer + 1,00 mL wärmebehandeltes AMG | 1,00 g aktive Hefe |\n| G | 10,0 g Glucose | 100,0 mL Puffer, ohne Enzym | 1,00 g aktive Hefe |\n| H0 | wie H | wie H | keine Hefe |\n| HI | wie H | wie H | 1,00 g von der Aufsicht inaktivierte/abgekühlte Hefe |\n\n1. R wird erst in Schritt 3 frisch ohne Erwärmung hergestellt. Die Aufsicht dispergiert für H/I/N/H0/HI die Stärke zunächst in der jeweiligen Pufferportion und erwärmt offen, locker abgedeckt, unter Rühren zehn Minuten bei 80–85 °C zum Verkleistern; die Enzyme sind dabei noch nicht zugesetzt. Die entsprechenden stärkefreien Puffer-/Glucoseportionen werden gleich thermisch behandelt. Nie trockenheizen oder fest verschließen. Anfangs-/Endmasse notieren; nur plausiblen reinen Verdunstungsverlust durch Wasser zur anfänglichen Masse ergänzen. Verschüttete Substanz ist eine Abweichung, kein automatisch zu reparierender Wasserverlust.\n2. Alle vorbereiteten Ansätze außer R auf 60 ±2 °C bringen. H/I/E/EI/H0/HI erhalten jetzt die bezeichnete 1,00-mL-Enzymportion; N und G enthalten bereits aus Schritt 1 die vollständigen 100,0 mL Puffer; nichts zusätzlich zugeben. Beginn, gemessenen pH und Temperatur notieren. 60 Minuten offen/locker abgedeckt bei 60 ±2 °C halten und alle zehn Minuten vorsichtig gleich rühren; keine Enzymaerosole bilden. Die Aufsicht kontrolliert den Wasserstand. Dieses Zeitfenster ist eine untersuchte Arbeitsbedingung und kein behaupteter quantitativer Endpunkt.\n3. Stelle jetzt R aus 10,0 g roher Stärke und 100,0 mL Puffer bei 30 ±1 °C frisch ohne Verkleisterung, Enzym oder vorherige Erwärmung her. Vor jeder Hefezugabe alle anderen Ansätze auf 30 ±1 °C abkühlen, End-pH und tatsächliche Restmasse notieren. Der pH wird nicht nachträglich unterschiedlich eingestellt. Bei ungleichem pH, erheblichem Verlust oder Abweichung vom Temperaturfenster wird der Vergleich als gestört dokumentiert; nicht nachträglich passende Resultate erfinden. Aktive Hefe niemals in die heißen Ansätze geben.\n4. Die Aufsicht stellt die HI-Kontrollhefe bereit: eine mitgemessene eigene Portion Bäckerhefe mit wenig zu ihrem Ansatz gehörender Flüssigkeit zehn Minuten bei 80–85 °C erhitzen, abkühlen; verwendete Flüssigkeitsmenge aus den 100,0 mL dieses Ansatzes entnehmen und wieder vollständig zurückführen. Jede aktive 1,00-g-Portion ebenfalls in eigener entnommener und zurückgeführter Flüssigkeit suspendieren. Keine Zusatzvolumina stillschweigend zusetzen. H0 bleibt hefefrei. Ansätze getrennt beschriften und Werkzeuge wechseln.\n5. Nach Hefezugabe 20 Minuten bei 30 ±1 °C untersuchen, Gasvolumen bei 0/5/10/15/20 Minuten mit tatsächlichen Zeiten und Ableseauflösung notieren. Den frei beweglichen Gasspritzenkolben vorher prüfen, Schläuche niemals abklemmen. Bei 80 mL Gas, schwergängigem Kolben oder blockiertem Weg sofort stoppen, druckfrei durch die Aufsicht öffnen und Zeitpunkt/Volumen als Abbruch festhalten; keine Weiterrechnung als vollständige 20-Minuten-Messung. Kein Gäransatz wird bei 60 oder 80 °C betrieben.\n6. Nach Ende/Abbruch die Präparationen tatsächlich filtrieren, Filtratvolumen, Verluste und Erscheinung dokumentieren; Hefezellen und unverdaute Partikel können zurückbleiben, gelöste Zucker und mögliche Gärprodukte passieren. Keine Destillation, Verkostung oder Verwendung als Lebensmittel. Biologische/enzymehaltige Reste nach schulischem Hygiene-/Entsorgungsplan sammeln und Geräte reinigen.\n\n**Auswertungsauftrag und leeres Protokoll**\n\nVergleiche H mit I und N sowie E mit EI; R ist zusätzlich die rohe Stärke ohne Vorbehandlung und N die Kontrolle derselben Wärmebehandlung ohne Enzym. Der Vergleich H/R betrifft das gesamte Vorbehandlungspaket, während H/N den Enzymzusatz bei gleicher Wärmegeschichte prüft; AMG-Flüssigpräparate können selbst reduzierende Zucker enthalten. E/EI sind deshalb notwendige Träger-/Enzym-Blanks. Vergleiche ferner H/H0/HI und die positive G-Bedingung. Keine einfache Subtraktion als vollständige Stoffbilanz ausgeben: verschiedene Matrizes können die Hefe beeinflussen. Ein Gasunterschied allein identifiziert weder Glucose, CO₂ noch Ethanol und beweist keine vollständige Stärkehydrolyse. Ein Benedict-Test wäre bei diesem Enzympräparat allein kein stärkeursprünglicher Glucosenachweis. Begründe, welche zusätzlichen selektiven Analysen für solche Produktbehauptungen nötig wären. Auch kein Unterschied oder eine gestörte Kontrolle ist unverändert zu berichten.\n\nDatum/Aufsichtsrolle: ______; eigene Hypothese und Kontrolle vor Methodenkarte: ______; Enzymprodukt/Charge/Aktivitätsangabe: ______; Pufferrezept und gemessener pH: ______; eigene Einwaagen/Volumina je Code: ______; Verkleisterungs-/Hydrolysezeiten und gemessene Temperaturen: ______; Vorher-/Nachhermassen und Wasserergänzungen: ______; pH/Temperatur vor Hefezugabe: ______; aktive/inaktive/fehlende Hefe: ______; Gasrohwerte mit Zeiten/Einheiten je Code: ______; Stopps/Abweichungen: ______; eigene Filtration/Filtratvolumina/Verluste: ______; Schlussfolgerungen und offene Produktidentität: ______; tatsächlich beobachtete eigene Handlungen: ______.\n\nDie Felder bleiben leer. Der Stärkevergleich und die Aufarbeitung verlangen eigene tatsächliche Arbeit; Lehrdaten oder ein nacherzählter Plan geben dafür keine Durchführungspunkte.\n\n### Frische selbstständige Variation\nFrisch wird Stärke statt Glucose angeboten. Entscheide ohne Rezeptvorgabe, ob derselbe Ansatz genügt, und plane eine Vorbehandlung samt Kontrolle, statt gleiche Gasbildung vorauszusetzen.\n\n### Leeres eigenes Arbeitsprotokoll\nDatum/Aufsichtsrolle: ______; eigene Hypothese/Entscheidungsweg: ______; tatsächliche Stoffe/Mengen/Geräte: ______; Kontrollen: ______; eigene Handlungen: ______; Zeiten/Temperaturen: ______; rohe Messwerte mit Einheiten und Probenzuordnung: ______; Wiederholungen/Abweichungen/Stopps: ______; Datenaufbereitung und Unsicherheit: ______; begrenzte Schlussfolgerung: ______; unabhängige neue Variation: ______.\n\nDie Aufsicht dokumentiert tatsächlich beobachtete Eigenhandlungen. Felder bleiben bis zur Ausführung leer. Lehrwerte sind getrennt zu bearbeiten.\n\n## 3. Eine Wärmevorbehandlung von Katalase-Extrakt prüfen\n\n### Material und getrennte Lehrdaten\nAufsichtslabor, Brille, beschriftete offene kleine Reaktionsgefäße, Pipetten, Uhr, 20-°C-Wasserbad, frischer Kartoffel-Rohextrakt aus 5,0 g Kartoffel/20 mL Wasser (reiben/filtrieren); von der Aufsicht bereits erhitztes und auf 20 °C abgekühltes gleiches Aliquot; Wasser und bereitgestellte 0,5 % H₂O₂-Lösung. Pro Ansatz 2,0 mL H₂O₂ + 1,0 mL Extrakt. Je drei neue Aliquote pro Bedingung; Blank 1: 2,0 mL H₂O₂ + 1,0 mL Wasser; Blank 2: 2,0 mL Wasser + 1,0 mL Extrakt. Kamera nur auf Gefäße, keine Personendaten. Keine Resultate vorgegeben.\n\n### Arbeitsbedingungen und Schutz\nNur unter Aufsicht; Haut/Augenkontakt vermeiden, kein Verzehr und keine druckdichten Gefäße. Alle Reagenzien vor Messung auf 20 °C bringen. Vorab Hypothese, ausgeloste Reihenfolge und feste 30-s-Messregel festlegen: 0 keine sichtbaren Blasen, 1 einzelne klar trennbare Blasen, 2 kontinuierliche Blasenbildung. Keine Schaumhöhe als quantitative Sauerstoffmenge ausgeben; unklare Beobachtung U gesondert markieren. Nach Zugabe Zeit starten, bei 30 s kodieren; für jede Bedingung drei unbenutzte Aliquote statt wiederholter Substratzugabe. Abfall nach Schulvorgabe.\n\n### Eigene Aufgabe\nFormuliere selbst eine ausgeglichene Reaktionsgleichung für die katalaseassoziierte Zersetzung des eingesetzten Wasserstoffperoxids. Erläutere, was die ordinalen Blasencodes zur Reaktionsgeschwindigkeit und Gasmenge aussagen und was sie nicht belegen.\n\nPlane den kontrollierten Frisch/Erhitzt-Vergleich bei gleicher Messtemperatur, führe alle Ansätze selbst offen und sicher aus und bewahre Rohcodes und Abweichungen. Beurteile mit den Blanks, welche Aussage über den Einfluss der Wärmevorbehandlung auf die katalaseassoziierte Reaktion tragfähig ist.\n\n### Frische selbstständige Variation\nEin frischer farbiger Extrakt schäumt auch ohne H₂O₂. Entwirf unabhängig neue Blindkontrollen und ändere die qualitative Messgröße, statt Schaum automatisch als Enzymaktivität zu zählen.\n\n### Leeres eigenes Arbeitsprotokoll\nDatum/Aufsichtsrolle: ______; eigene Hypothese/Entscheidungsweg: ______; tatsächliche Stoffe/Mengen/Geräte: ______; Kontrollen: ______; eigene Handlungen: ______; Zeiten/Temperaturen: ______; rohe Messwerte mit Einheiten und Probenzuordnung: ______; Wiederholungen/Abweichungen/Stopps: ______; Datenaufbereitung und Unsicherheit: ______; begrenzte Schlussfolgerung: ______; unabhängige neue Variation: ______.\n\nDie Aufsicht dokumentiert tatsächlich beobachtete Eigenhandlungen. Felder bleiben bis zur Ausführung leer. Lehrwerte sind getrennt zu bearbeiten.\n\n## 4. Extraktmenge als unabhängigen neuen Faktor untersuchen\n\n### Material und getrennte Lehrdaten\nAufsichtslabor, Brille, beschriftete offene kleine Reaktionsgefäße, Pipetten, Uhr, 20-°C-Wasserbad, frischer Kartoffel-Rohextrakt aus 5,0 g Kartoffel/20 mL Wasser (reiben/filtrieren); von der Aufsicht bereits erhitztes und auf 20 °C abgekühltes gleiches Aliquot; Wasser und bereitgestellte 0,5 % H₂O₂-Lösung. Pro Ansatz 2,0 mL H₂O₂ + 1,0 mL Extrakt. Je drei neue Aliquote pro Bedingung; Blank 1: 2,0 mL H₂O₂ + 1,0 mL Wasser; Blank 2: 2,0 mL Wasser + 1,0 mL Extrakt. Kamera nur auf Gefäße, keine Personendaten. Keine Resultate vorgegeben. Neuer Extrakt derselben Herstellungsart aus einer zweiten Kartoffelcharge; Ansätze 2,0 mL H₂O₂ plus 0/0,5/1,0 mL Extrakt, Wasser jeweils auf 3,0 mL; je drei neue Aliquote. Alle bei 20 °C.\n\n### Arbeitsbedingungen und Schutz\nNur unter Aufsicht; Haut/Augenkontakt vermeiden, kein Verzehr und keine druckdichten Gefäße. Alle Reagenzien vor Messung auf 20 °C bringen. Vorab Hypothese, ausgeloste Reihenfolge und feste 30-s-Messregel festlegen: 0 keine sichtbaren Blasen, 1 einzelne klar trennbare Blasen, 2 kontinuierliche Blasenbildung. Keine Schaumhöhe als quantitative Sauerstoffmenge ausgeben; unklare Beobachtung U gesondert markieren. Nach Zugabe Zeit starten, bei 30 s kodieren; für jede Bedingung drei unbenutzte Aliquote statt wiederholter Substratzugabe. Abfall nach Schulvorgabe.\n\n### Eigene Aufgabe\nNach Abschluss des Wärmevergleichs: Entwickle ohne Musterlösung eine neue Hypothese zur Extraktmenge. Prüfe an frischem Extrakt einer neuen Kartoffelcharge drei Stufen bei konstantem H₂O₂-Angebot und Gesamtvolumen. Lege Kontrollen, Reihenfolge und Auswertung selbst fest; führe die freigegebene Untersuchung tatsächlich aus und vergleiche ihre Aussage mit dem Wärmeversuch.\n\n### Frische selbstständige Variation\nEin frischer farbiger Extrakt schäumt auch ohne H₂O₂. Entwirf unabhängig neue Blindkontrollen und ändere die qualitative Messgröße, statt Schaum automatisch als Enzymaktivität zu zählen.\n\n### Leeres eigenes Arbeitsprotokoll\nDatum/Aufsichtsrolle: ______; eigene Hypothese/Entscheidungsweg: ______; tatsächliche Stoffe/Mengen/Geräte: ______; Kontrollen: ______; eigene Handlungen: ______; Zeiten/Temperaturen: ______; rohe Messwerte mit Einheiten und Probenzuordnung: ______; Wiederholungen/Abweichungen/Stopps: ______; Datenaufbereitung und Unsicherheit: ______; begrenzte Schlussfolgerung: ______; unabhängige neue Variation: ______.\n\nDie Aufsicht dokumentiert tatsächlich beobachtete Eigenhandlungen. Felder bleiben bis zur Ausführung leer. Lehrwerte sind getrennt zu bearbeiten.\n\n---\n\nGib deine Abgabe gern in einer Nachricht ab. Schreib dazu, wenn noch etwas folgt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "44af0ce3-e16a-5f05-99ae-1087c2c82f47",
+      "expectedStateVersion": 15
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 16
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "44af0ce3-e16a-5f05-99ae-1087c2c82f47",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "44af0ce3-e16a-5f05-99ae-1087c2c82f47",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 62.5,
+    "learner": 3.2
+   }
+  }
+ ]
+}

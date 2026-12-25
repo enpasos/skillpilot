@@ -1,0 +1,837 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "90f6012a-1358-58ad-93f6-b837465fb59e",
+ "label": "a-silver-mirror-in-a-test-tube",
+ "title": "Der Silberspiegel im Reagenzglas",
+ "taskId": "6697efaa-5ab3-5dec-acfa-ecaacf89456c",
+ "contentSha256": "sha256:541c38583e9057a72d0a5baa94c828d268731c6026e78a98612fdf3b9b793fbd",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "goalChoice: in turn 7 the learner asked for 27045f71-10ed-57d3-ac99-cfbe5d6b515a itself; the coach started it instead of the AutoPilot choice",
+  "goalChoice: in turn 8 the backend offered 6697efaa-5ab3-5dec-acfa-ecaacf89456c with AutoPilot on but named no choice; the coach started it at the learner's request",
+  "order a-silver-mirror-in-a-test-tube: goals outside the block became active before its closing task: 27045f71-10ed-57d3-ac99-cfbe5d6b515a"
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c2dd0a14d72997674502905de696d17c2f008a5b",
+  "backendBuild": "c2dd0a14d72997674502905de696d17c2f008a5b",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:4aec25d8e37a13c3cc3cfebed53d38870b1dce481c67c6eeb575b2846e565f99"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:e3a3c1dbcc209d067a80d5d73aab82b8440055f3573b737c3303ffe7a975e01f",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b0faec72df4d30711c9a04c3055946d354f0804883618df5faafa269c5d52c1d",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:c6dcaa0a2211634eef56adbf8dd06768937e910d5a0e5e148f5aac04f162dd4a"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-7946c659",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "a-silver-mirror-in-a-test-tube"
+  ],
+  "leftOpen": [
+   "Propanal und Propanon praktisch nachweisen und unterscheiden",
+   "Fehling- und Tollens-Probe: typische Befunde abrufen"
+  ],
+  "status": "complete",
+  "turns": 10,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-w3-a-silver-mirror-in-a-test-tube/autopilot/walk-autopilot-transcript-10.json",
+   "finalSha256": "sha256:b9be2f0b419c2c824d3705055de0b95b80adc638e123a7f5609de2b9d6829682",
+   "sha256": "sha256:80df6f710af94c417347044ed00760ac587f5325a88d1a9a95b73234a15818dc",
+   "bytes": 46691,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 31,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "973c12d9-d863-5292-8c68-9c80cdacf9e2",
+   "chosenBy": "backend",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "973c12d9-d863-5292-8c68-9c80cdacf9e2",
+     "completed": true,
+     "turn": 5,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": [
+    "27045f71-10ed-57d3-ac99-cfbe5d6b515a"
+   ]
+  },
+  "pause": {
+   "observed": true,
+   "turn": 2,
+   "conversation": 1,
+   "stoppedAtGoalId": "973c12d9-d863-5292-8c68-9c80cdacf9e2",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 3,
+   "newLearningSession": true,
+   "resumedAtGoalId": "973c12d9-d863-5292-8c68-9c80cdacf9e2",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "6697efaa-5ab3-5dec-acfa-ecaacf89456c",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:b2649fdf84b98ee2010617952d1370989ef95983e924ec55cee1ef052964adcf",
+    "rubricRevision": "sha256:b7c5b19d2e40edd1c6b905196e95b5b4f7ed033fcc364cac7ae14aa7086051a6",
+    "fingerprint": "sha256:3e4ead26cfcbb3326389e73020828ea8c51e1ecd2007ef891cedb59b5ed331d7",
+    "passedAt": "2026-12-25T00:06:12.265118Z"
+   },
+   "earnedPoints": 20,
+   "maxPoints": 20,
+   "passingPoints": 17,
+   "presentedInTurn": 8,
+   "taskCoverage": 0.981,
+   "handedInTurn": 9,
+   "evaluatedInTurn": 9,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 9,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 20,
+   "savedInTurn": 9,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:b2649fdf84b98ee2010617952d1370989ef95983e924ec55cee1ef052964adcf",
+    "rubricRevision": "sha256:b7c5b19d2e40edd1c6b905196e95b5b4f7ed033fcc364cac7ae14aa7086051a6",
+    "fingerprint": "sha256:3e4ead26cfcbb3326389e73020828ea8c51e1ecd2007ef891cedb59b5ed331d7",
+    "passedAt": "2026-12-25T00:06:12.265118Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "fbe14075-5bc8-5ecb-be5b-34d5f1ccc439",
+   "toTitle": "Fehling- und Tollens-Probe: typische Befunde abrufen",
+   "to": {
+    "deck": true
+   },
+   "turn": 9,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "973c12d9-d863-5292-8c68-9c80cdacf9e2",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 7,
+   "goalId": "27045f71-10ed-57d3-ac99-cfbe5d6b515a",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "askedByLearner": true
+  },
+  {
+   "turn": 8,
+   "goalId": "6697efaa-5ab3-5dec-acfa-ecaacf89456c",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 9,
+   "goalId": "fbe14075-5bc8-5ecb-be5b-34d5f1ccc439",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T00:02:50.954Z",
+   "endedAt": "2026-12-25T00:03:22.194Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-25T00:03:23.192Z",
+   "endedAt": "2026-12-25T00:06:20.514Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "973c12d9-d863-5292-8c68-9c80cdacf9e2": "Aldehyd- und Keton-Nachweise durchführen und deuten",
+  "6697efaa-5ab3-5dec-acfa-ecaacf89456c": "Zwei Flaschen ohne Etikett",
+  "27045f71-10ed-57d3-ac99-cfbe5d6b515a": "Propanal und Propanon praktisch nachweisen und unterscheiden",
+  "fbe14075-5bc8-5ecb-be5b-34d5f1ccc439": "Fehling- und Tollens-Probe: typische Befunde abrufen"
+ },
+ "cost": {
+  "coachUsd": 0.7922,
+  "learnerUsd": 0.2415,
+  "totalUsd": 1.0337
+ },
+ "startedAt": "2026-12-25T00:02:50.954Z",
+ "finishedAt": "2026-12-25T00:06:20.514Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Aldehyd- und Keton-Nachweise durchführen und deuten\n\nSchön, dass du weitermachst! Falls du an diesem Ziel schon gearbeitet hast: Was hast du davon schon alleine gelöst? Das schaffe ich aus meiner Sicht nicht zu sehen, deshalb frag ich kurz nach.\n\n**Worum es geht:** Glaskugeln am Weihnachtsbaum glänzen oft durch eine Silberschicht. Dieselbe Reaktion hilft dir, zwei klare Flüssigkeiten zu unterscheiden. Beide haben die Formel C₄H₈O, eine ist Butanal (Aldehyd), eine Butanon (Keton).\n\n**Die Kernidee:**\n- Im Aldehyd trägt das C=O-Kohlenstoffatom noch ein H-Atom (Oxidationszahl +I). Es lässt sich leicht zur Carboxylat-Gruppe (+III) oxidieren.\n- Im Keton hängen dort zwei Kohlenstoffatome. Eine Oxidation würde die Kette zerreißen, das schaffen schwache Oxidationsmittel nicht.\n- Tollens-Probe (alkalisch, mit Ag⁺ und Ammoniak):\n  R–CHO + 2 Ag⁺ + 3 OH⁻ → R–COO⁻ + 2 Ag + 2 H₂O\n  Das Kohlenstoffatom gibt 2 Elektronen ab, jedes Ag⁺ nimmt eines auf. Im warmen Wasserbad entsteht ein Silberspiegel.\n- Fehling-Probe: Beim Aldehyd fällt aus der tiefblauen Cu²⁺-Lösung ein rotbrauner Stoff aus. Beim Keton bleibt sie blau.\n- Häufiger Fehler: „Kein Spiegel, also Keton.“ Das Glas könnte fettig oder die Lösung alt gewesen sein. Deshalb gehören eine Blindprobe (alles außer der Probe) und eine Positivprobe (bekannter Aldehyd) in dasselbe Wasserbad.\n\nSicherheit: Beide Nachweise gehören in den Fachraum, mit Lehrkraft und Schutzbrille.\n\n**Deine erste Aufgabe (nur Denken, kein Experiment):**\nDu bekommst zwei unbeschriftete Gläser mit Butanal und Butanon und willst sie mit der Tollens-Probe unterscheiden.\n1. Welche vier Gläser stellst du ins Wasserbad? Was ist in jedem Glas?\n2. Welches Ergebnis erwartest du in jedem Glas?\n3. Das Probenglas A bleibt klar, die Positivprobe spiegelt nicht. Was folgerst du?\n\nDanach können wir mit dem Vitamin-C-Versuch (Iod-Entfärbung) weitermachen, den du zu Hause üben kannst. Schreib einfach los, auch wenn du dir unsicher bist."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "973c12d9-d863-5292-8c68-9c80cdacf9e2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "973c12d9-d863-5292-8c68-9c80cdacf9e2",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "973c12d9-d863-5292-8c68-9c80cdacf9e2",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.4
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Zu Beginn: Ich habe an diesem Ziel noch nichts alleine gelöst, ich fange also bei null an.\n\n1. Ich stelle vier Gläser ins warme Wasserbad:\n- Glas A: Tollens-Reagenz + Probe A\n- Glas B: Tollens-Reagenz + Probe B\n- Blindprobe: Tollens-Reagenz + Wasser (statt Probe)\n- Positivprobe: Tollens-Reagenz + bekannter Aldehyd\n\n2. Erwartung:\n- Das Glas mit Butanal bekommt einen Silberspiegel (oder grauen Niederschlag), weil das Aldehyd zum Carboxylat oxidiert wird und Ag⁺ zu Ag reduziert wird.\n- Das Glas mit Butanon bleibt klar, weil das Keton nicht oxidiert wird.\n- Die Blindprobe bleibt klar.\n- Die Positivprobe spiegelt.\n\n3. Wenn Glas A klar bleibt und die Positivprobe nicht spiegelt, funktioniert der Test nicht richtig. Das Reagenz könnte alt sein oder das Glas fettig. Ich kann daraus nicht folgern, dass A ein Keton ist. Ich müsste den Test mit frischem Reagenz und sauberen Gläsern wiederholen.\n\nIst das so richtig? Wie viele Elektronen gibt das C-Atom beim Aldehyd eigentlich genau ab, und passt das zu den 2 Ag⁺?",
+   "coach": [
+    "Ja, das ist richtig. Dein Aufbau mit Blindprobe und Positivprobe ist genau der Kern. Besonders gut ist, dass du bei Aufgabe 3 nicht „Keton“ schließt, sondern sagst, dass der Test ungültig ist.\n\n**Deine Frage:** Das C-Atom geht von +I auf +III und gibt also **2 Elektronen** ab. Jedes Ag⁺ nimmt genau 1 Elektron auf (Ag⁺ + e⁻ → Ag). Deshalb brauchst du 2 Ag⁺ pro Aldehyd-Molekül. Das passt genau.\n\n**Nächste Aufgabe, in zwei Teilen:**\n\n**A) Zweite Methode und Bilanz.** Du hast Propanal und Propanon. Dazu hast du Fehling-Lösung (Cu²⁺, tiefblau).\n1. Was beobachtest du bei jeder der beiden Proben? Nimm an, dass Kontrollen mitlaufen und in Ordnung sind.\n2. Stell die Teilgleichung für die Oxidation von Propanal zum Carboxylat auf. Gib die Oxidationszahl des C-Atoms vorher und nachher an, und wie viele Elektronen frei werden.\n\n**B) Übertragung auf den Vitamin-C-Versuch.** Beispieldaten: Povidon-Iod-Wasser ist gelb, mit bekanntem Vitamin C wird es farblos, mit Probe 1 bleibt es gelb, mit Probe 2 wird es farblos. Sowohl Wasser als auch Zuckerlösung sind in der Vorlage als Kontrollen gedacht.\n1. Welche Probe enthält Vitamin C? Was kommt als Blindprobe und was als Positivprobe in die gelben Gläser?\n2. Wer gibt hier Elektronen ab, wer nimmt sie auf? Wie ändert sich die Oxidationszahl des Iods?\n3. Auch das Wasser von geschwefelten Trockenaprikosen entfärbt Iod. Was beweist eine Entfärbung also wirklich? Übertrage deine Antwort auf den Silberspiegel.\n\nAntworte gern in eigenen Worten. Der Versuch zu Hause ist freiwillig, mit den Beispieldaten kannst du alles beantworten. Dann bleibt die eigene Durchführung offen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "973c12d9-d863-5292-8c68-9c80cdacf9e2",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9,
+    "learner": 5.2
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Kein Problem. Du hast heute schon viel geschafft: Kontrollen sinnvoll aufgebaut, den Fehlschluss „kein Spiegel, also Keton“ erkannt und die Elektronenbilanz geklärt. Wenn du wiederkommst, machen wir mit der Fehling-Probe und dem Vitamin-C-Beispiel weiter. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "973c12d9-d863-5292-8c68-9c80cdacf9e2",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.6
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Aldehyd- und Keton-Nachweise durchführen und deuten\n\nWillkommen zurück! Dein Lernplan ist aktuell nicht eingerichtet, daher machen wir direkt mit diesem Ziel weiter.\n\n**Worum es geht:** Du hast zwei klare Flüssigkeiten, Butanal und Butanon. Beide haben die Formel C₄H₈O. Wie findest du heraus, welche welche ist?\n\n**Der Kern in Kürze:**\n- Im Aldehyd (Butanal) trägt das C-Atom der C=O-Gruppe noch ein H-Atom (Oxidationszahl +I). Es lässt sich leicht zur Carbonsäure oxidieren (+III).\n- Im Keton (Butanon) hängen dort zwei C-Atome. Schwache Oxidationsmittel schaffen es nicht, die Kette zu zerreißen.\n- **Tollens-Probe:** R–CHO + 2 Ag⁺ + 3 OH⁻ → R–COO⁻ + 2 Ag + 2 H₂O. Beim Aldehyd entsteht im warmen Wasserbad ein Silberspiegel, beim Keton bleibt die Lösung klar.\n- **Fehling-Probe:** Beim Aldehyd fällt aus der tiefblauen Cu²⁺-Lösung ein rotbrauner Stoff aus (Cu₂O). Beim Keton bleibt sie blau.\n- **Kontrollen:** „Kein Spiegel, also Keton“ ist ein Fehlschluss. Das Glas könnte fettig oder die Lösung zu alt sein. Deshalb brauchst du vier Gläser im selben Wasserbad: zwei Proben, eine Blindprobe (alles außer der Probe) und eine Positivprobe (bekannter Aldehyd).\n\nBeide Nachweise gehören nur in den Fachraum, mit Lehrkraft und Schutzbrille.\n\n**Deine erste Aufgabe (zum Einstieg):**\nDu siehst im Fachraum diese Ergebnisse im selben Wasserbad:\n- Probe A: Silberspiegel\n- Probe B: klar\n- Blindprobe: klar\n- Positivprobe: Silberspiegel\n\n1. Welche Probe ist Butanal, und warum darfst du das hier sicher sagen?\n2. Was wäre anders zu beurteilen, wenn die Positivprobe klar geblieben wäre?\n3. Gib für Probe A die Oxidationszahl des Carbonyl-C-Atoms vor und nach der Reaktion an. Wie viele Elektronen gibt es ab, und wie viele Ag⁺ braucht es?\n\nSchreib mir einfach deine Gedanken. Wenn du lieber erst etwas erklärt haben möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "973c12d9-d863-5292-8c68-9c80cdacf9e2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "973c12d9-d863-5292-8c68-9c80cdacf9e2",
+      "expectedStateVersion": 8
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "973c12d9-d863-5292-8c68-9c80cdacf9e2",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.6
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Gedanken dazu:\n\n**1.** Probe A ist Butanal. Sie ergibt einen Silberspiegel, und ich kann mir dabei sicher sein, weil die Kontrollen passen:\n- Die Blindprobe bleibt klar. Das Reagenz allein bildet also keinen Spiegel, und das Glas ist nicht schuld.\n- Die Positivprobe zeigt einen Spiegel. Das Reagenz funktioniert also, und die Bedingungen im Wasserbad stimmen.\n- Weil das Reagenz nachweislich funktioniert, ist das klare Ergebnis bei Probe B aussagekräftig. B ist dann das Keton, also Butanon.\n\n**2.** Wenn die Positivprobe klar geblieben wäre, wäre die Probe nicht in Ordnung gewesen. Das Reagenz könnte zu alt sein, das Glas könnte fettig sein, oder das Wasserbad könnte nicht warm genug gewesen sein. Dann sagt das klare Ergebnis bei B nichts aus, denn „kein Spiegel\" könnte auch am Test liegen. Ich dürfte B nicht als Keton bezeichnen. Ich müsste mit frischem Reagenz und sauberen Gläsern wiederholen.\n\n**3.** Oxidationszahl des Carbonyl-C in R–CHO:\n- C=O: +2 (zwei Bindungen zum O)\n- C–H: −1\n- C–C: 0\n- Summe: +2 − 1 + 0 = **+I**\n\nIm Carboxylat R–COO⁻ gilt:\n- C=O: +2\n- C–O⁻: +1\n- C–C: 0\n- Summe: **+III**\n\nDie Oxidationszahl steigt von +I auf +III, also um 2. Pro Aldehyd-Molekül werden **2 Elektronen** abgegeben.\n\nAg⁺ + e⁻ → Ag, deshalb braucht es **2 Ag⁺**. Das passt zur Gleichung mit 2 Ag⁺ und 2 Ag.\n\nLadungskontrolle: links 2·(+1) + 3·(−1) = −1, rechts −1 (R–COO⁻). Das stimmt.",
+   "coach": [
+    "Das ist sauber gelöst.\n\n- **Zu 1 und 2:** Du hast die Logik der Kontrollen richtig verstanden. Die klare Blindprobe schließt Reagenz und Glas als Ursache eines Spiegels aus. Die Positivprobe zeigt, dass der Test funktionieren kann. Erst dadurch zählt das klare B als Befund. Bei klarer Positivprobe darf man B nicht als Keton einordnen, sondern muss mit frischem Reagenz wiederholen.\n- **Zu 3:** Deine Oxidationszahlen (+I → +III), die 2 abgegebenen Elektronen, die 2 Ag⁺ und die Ladungsbilanz stimmen.\n\nZwei Dinge fehlen noch, bevor das Ziel abgeschlossen ist: die zweite Nachweisreaktion und die Frage, was ein positiver Nachweis wirklich beweist.\n\n**Nächste Aufgabe:**\n\n**a)** Dieselbe Frage mit der **Fehling-Probe**. Du hast wieder Proben A und B, eine Blindprobe und eine Positivprobe.\n- Was beobachtest du bei einem Aldehyd und was bei einem Keton? Nenne Farben.\n- Welches Teilchen wird reduziert? Gib die Oxidationszahl des Kupfers vorher und nachher an. Das Produkt ist Cu₂O.\n\n**b)** In einem Labor entfärbt das Wasser, in dem geschwefelte Trockenaprikosen lagen, Iod-Lösung. Das ist dieselbe Arbeitsweise wie beim Silberspiegel, nur mit einem anderen Reagenz. Vitamin C entfärbt Iod nach C₆H₈O₆ + I₂ → C₆H₆O₆ + 2 H⁺ + 2 I⁻.\n- Wer gibt hier Elektronen ab und wer nimmt sie auf?\n- Wie ändert sich die Oxidationszahl des Iods?\n- Was beweist eine Entfärbung also wirklich? Übertrag deine Antwort auf den Silberspiegel: Was wäre ein Fehlschluss, wenn Probe A spiegelt?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "973c12d9-d863-5292-8c68-9c80cdacf9e2",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.2,
+    "learner": 9.5
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Fehling-Probe**\n\nBeim Aldehyd (Probe A und Positivprobe) bleibt die Lösung nicht tiefblau: Es fällt beim Erwärmen ein rotbrauner Niederschlag aus (Cu₂O). Beim Keton (Probe B) und bei der Blindprobe bleibt die Lösung tiefblau und klar.\n\nReduziert wird das Kupfer-Ion, also Cu²⁺ → Cu⁺ (in Cu₂O).\n- Cu²⁺: Oxidationszahl +II\n- Cu₂O: Sauerstoff −II, also 2·x − 2 = 0, x = **+I**\n- Die Oxidationszahl sinkt um 1, jedes Cu²⁺ nimmt 1 Elektron auf.\n- Der Aldehyd gibt 2 Elektronen ab, deshalb braucht es 2 Cu²⁺ pro Aldehyd-Molekül. Das passt zu einem Cu₂O.\n\n**b) Vitamin C und Iod**\n\n- Vitamin C gibt Elektronen ab und wird oxidiert (C₆H₈O₆ → C₆H₆O₆, 2 H⁺ und 2 e⁻ werden frei). Iod nimmt die Elektronen auf und wird reduziert.\n- Iod: I₂ hat die Oxidationszahl 0, I⁻ hat −I. Sie sinkt also von 0 auf −I, pro I-Atom 1 Elektron, pro I₂ insgesamt 2 Elektronen. Das passt zu den 2 Elektronen von Vitamin C.\n- Was beweist die Entfärbung? Sie beweist nur, dass in der Probe ein Reduktionsmittel steckt, das Iod reduziert. Welcher Stoff das ist, sagt sie nicht. Bei den Aprikosen kann es Vitamin C sein, aber auch Sulfit, das von der Schwefelung stammt.\n- Übertragen auf den Silberspiegel: Ein Spiegel beweist nur, dass ein Reduktionsmittel da ist, das Ag⁺ reduziert. Der Fehlschluss wäre: \"Probe A spiegelt, also ist es sicher ein Aldehyd, also Butanal.\" Auch andere Reduktionsmittel können spiegeln, zum Beispiel Glucose, Ameisensäure oder andere leicht oxidierbare Stoffe. Hier ist es nur deshalb sicher Butanal, weil wir wissen, dass die Probe entweder Butanal oder Butanon ist. Ein positiver Nachweis zeigt die Stoffgruppe \"Reduktionsmittel\", nicht den einzelnen Stoff.",
+   "coach": [
+    "Das Ziel „Aldehyd- und Keton-Nachweise durchführen und deuten“ ist gemeistert und gespeichert.\n\n**Was du gezeigt hast:**\n- Du hast Tollens- und Fehling-Probe richtig gedeutet und die Beobachtungen genau beschrieben: Silberspiegel bzw. rotbrauner Cu₂O-Niederschlag beim Aldehyd, keine Veränderung beim Keton.\n- Du hast die Oxidationszahlen korrekt bestimmt: C von +I auf +III, Cu von +II auf +I, I von 0 auf −I. Die Elektronenbilanz (2 e⁻, 2 Ag⁺ bzw. 2 Cu²⁺) und die Ladungskontrolle stimmten ebenfalls.\n- Du hast die Kontrollen richtig eingesetzt: Blind- und Positivprobe entscheiden, ob ein klares Ergebnis etwas aussagt.\n- Du hast den Kernpunkt erfasst: Ein positiver Nachweis zeigt nur ein Reduktionsmittel an, nicht den einzelnen Stoff. Das gilt für Vitamin C und Sulfit mit Iod genauso wie für Glucose beim Silberspiegel.\n\nAls Nächstes sind **1 Lernkarte** zu diesem Thema fällig (Fehling- und Tollens-Probe: typische Befunde). Danach stehen zur Wahl:\n- Zwei Flaschen ohne Etikett (Prüfung)\n- Propanal und Propanon praktisch nachweisen und unterscheiden (Prüfung)\n\nPasst es für dich, mit der Karte weiterzumachen, oder möchtest du vorher noch etwas zu den Nachweisen fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "973c12d9-d863-5292-8c68-9c80cdacf9e2",
+      "expectedStateVersion": 8
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "973c12d9-d863-5292-8c68-9c80cdacf9e2",
+      "savedMastery": 1,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "6697efaa-5ab3-5dec-acfa-ecaacf89456c"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.6,
+    "learner": 7.7
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Eine Lernkarte aus dieser Einheit ist fällig. Du kannst sie jetzt im Kartenfenster üben. Sag mir danach Bescheid, dann machen wir weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "fbe14075-5bc8-5ecb-be5b-34d5f1ccc439",
+      "practiceScopeId": "90f6012a-1358-58ad-93f6-b837465fb59e",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 9,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.5,
+    "learner": 2
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich habe die Lernkarte geübt und bewertet. Die Frage dazu war für mich okay. Ich möchte jetzt mit der Prüfung „Propanal und Propanon praktisch nachweisen und unterscheiden“ weitermachen. Kannst du mir die Aufgabe zeigen? Dann lese ich, ob sich der Versuch zu Hause machen lässt.",
+   "coach": [
+    "Ich habe die Prüfung „Propanal und Propanon praktisch nachweisen und unterscheiden“ für dich aktiviert. Hier ist die Aufgabe vollständig. Wie du gefragt hast, kannst du sie zuerst in Ruhe lesen. Ich gebe dabei keine Hinweise und bewerte nichts, bevor du alles abgibst.\n\nDein aktives Lernziel: Propanal und Propanon praktisch nachweisen und unterscheiden\n\n**Maximale Punktzahl: 10 BE**\n\n### Arbeitskanäle und erforderlicher Nachweis\nDiese praktische Prüfung findet **ausschließlich im betreuten Fachraum** statt, nachdem die verantwortliche Lehrkraft den konkreten Aufbau nach der aktuellen schulischen Gefährdungsbeurteilung freigegeben und Schutz, Abbruch und Entsorgung erläutert hat. Die lokale Freigabe ist eine Voraussetzung für die Durchführung; dieses Aufgabenpaket erteilt sie nicht. **Keine Durchführung zu Hause.**\n\n- **A:** Lege vor Beginn deinen eigenen Plan vor. Die Lehrkraft prüft die sichere Ausführbarkeit; ihre Hinweise ersetzen keine zu bewertende fachliche Planung.\n- **B:** Führe die Handlungen selbst aus und führe unmittelbar ein eigenes Rohdaten-/Beobachtungsprotokoll. Eine beaufsichtigende Fachperson muss die jeweils genannten Kernhandlungen tatsächlich beobachten und deren Durchführung eindeutig dem Versuch zuordnen können.\n- **C:** Reiche Plan, eigenes Protokoll, überprüfbaren Durchführungsnachweis und fachliche Auswertung gemeinsam ein. Keine Namen, Fotos von Personen oder private Kontaktdaten sind nötig.\n\nBloße Beschreibung, Selbstauskunft, simulierte Daten, Videozuschauen und abgeschriebene Musterwerte ersetzen die Durchführung nicht. Ohne überprüfbaren Nachweis der vollständigen Kernhandlungen gibt es für die damit verbundenen Rubrikzeilen keine Durchführungspunkte, und die praktische Prüfung ist nicht bestanden; die praktische Kompetenz bleibt offen. Ein Sicherheitsabbruch wird als solcher dokumentiert. Abweichende eigene Daten sind nach fachlicher Plausibilität, Messgrenzen und Umgang mit Fehlern zu bewerten, nicht nach Gleichheit mit Musterzahlen. Für einen erfolgreichen Abschluss müssen alle fünf Rubrikzeilen vollständig erfüllt sein: 10 von 10 BE. Fachlich gleichwertige begründete Darstellungen werden anerkannt.\n\n### Material und festgelegter Vergleich\nZwei von der Lehrkraft codierte wässrige Proben P/Q enthalten jeweils etwa 0,10 mol/L Propanal beziehungsweise Propanon, genau eine Probe je Stoff. Die Zuordnung bleibt während der Beobachtung verdeckt. Hinzu kommen eine bekannte 0,10-mol/L-Propanal-Positivkontrolle und deionisiertes Wasser als Negativ-/Blindkontrolle. Bereit stehen:\n- vorgefertigte Fehling-I-Lösung (c(CuSO₄) ungefähr 0,28 mol/L)\n- Fehling-II-Lösung (alkalische Tartratlösung, c(NaOH) ungefähr 2,5 mol/L; Tartratüberschuss)\n- beschriftete Reagenzgläser, getrennte dosierende Pipetten, Gestell/Zange, Thermometer\n- ein elektrisch beheiztes Wasserbad\n- gekennzeichneter Kupferabfall\n\nDie Lehrkraft prüft die tatsächlich verwendeten Konzentrationen, Sicherheitsdatenblätter und Durchführbarkeit; sie stellt die Reagenzien bereit. Vorgaben: Schutzbrille/Laborkleidung, geeigneter Handschutz nach Plan, Arbeit im Abzug, keine offene Flamme, keine geschlossenen erhitzten Gefäße, kein Riechen oder Probieren. Kupferhaltige Reste werden vollständig getrennt gesammelt.\n\n### Aufgaben und beobachtbare Kernhandlungen\n1. Plane vier gleich behandelte Ansätze P, Q, + und − und begründe Kontrollen und Wahl der Fehling-Probe für dieses konkrete Stoffpaar. Halte Beobachtung und erwartete Deutung vorab auseinander. **(2 BE)**\n2. Gib mit getrennten Pipetten in jedes beschriftete Glas 0,50 mL Fehling I und 0,50 mL Fehling II, mische vorsichtig und setze jeweils 0,50 mL der zugehörigen Probe/Kontrolle zu. Behandle alle vier offenen Gläser für fünf Minuten im Wasserbad bei 75–80 °C unter den freigegebenen Schutzbedingungen. Die Lehrkraft beobachtet Dosieren, Kontaminationsvermeidung, kontrolliertes Erwärmen und Abfallhandhabung unmittelbar. **(2 BE)**\n3. Protokolliere pro Glas tatsächliche Mengen, Temperatur/Zeit, Ausgangsfarbe und Farbe/Niederschlag unmittelbar nach der gleichen Behandlungszeit. Prüfe zuerst die Kontrollfunktion. Ordne erst danach P/Q zu. Bei versagender Positivkontrolle, positiver Blindkontrolle oder unklarem Befund ist keine sichere Stoffzuordnung möglich; dokumentiere die Grenze und wiederhole nach fachlicher Fehlerklärung. **(2 BE)**\n4. Erkläre die positive Reaktion am Propanal mit einer fachlich ausgeglichenen vereinfachten ionischen Redoxgleichung; deute das Verhalten von Propanon unter genau diesen Bedingungen. **(2 BE)**\n5. Neuer Fall: Eine unbekannte Zuckerprobe liefert ebenfalls eine positive Fehling-Probe. Beweist das, dass es Propanal ist oder dass jede ketonhaltige Verbindung grundsätzlich negativ reagieren muss? Begründe. **(2 BE)**\n\n**Leere Beobachtungstabelle:** Ansatz P/Q/+/−; Volumina; Zeit/Temperatur; vorher; nachher; Kontrollprüfung; Zuordnung/Unsicherheit; beobachtete Kernhandlungen. Keine Beobachtungen sind vorausgefüllt.\n\n---\n\n**Zu deiner Frage:** Nein, der Versuch lässt sich nicht zu Hause machen. Er ist ausdrücklich nur im Fachraum mit Freigabe der Lehrkraft vorgesehen. Er braucht außerdem einen Durchführungsnachweis durch eine beaufsichtigende Fachperson. Du kannst Plan, Protokoll, Nachweis und Auswertung gemeinsam abgeben, sobald du den Versuch im Fachraum gemacht hast. Du kannst dich auch ohne Wertung gegen diese Prüfung entscheiden. Dann schauen wir, was sich stattdessen lohnt, zum Beispiel „Zwei Flaschen ohne Etikett“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "6697efaa-5ab3-5dec-acfa-ecaacf89456c",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "6697efaa-5ab3-5dec-acfa-ecaacf89456c"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "6697efaa-5ab3-5dec-acfa-ecaacf89456c",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "6697efaa-5ab3-5dec-acfa-ecaacf89456c"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "27045f71-10ed-57d3-ac99-cfbe5d6b515a",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 11
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "27045f71-10ed-57d3-ac99-cfbe5d6b515a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "6697efaa-5ab3-5dec-acfa-ecaacf89456c"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "27045f71-10ed-57d3-ac99-cfbe5d6b515a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 31.7,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Diese Prüfung kann ich hier nicht machen, weil sie nur im betreuten Fachraum mit Freigabe der Lehrkraft geht. Ich lasse sie offen und möchte in diesem Lernbereich mit etwas weitermachen, das hier im Chat geht, zum Beispiel mit „Zwei Flaschen ohne Etikett“.",
+   "coach": [
+    "Die praktische Prüfung bleibt offen, ohne Wertung. Ich habe jetzt „Zwei Flaschen ohne Etikett“ für dich aktiviert. Hier ist die Aufgabe vollständig.\n\nDein aktives Lernziel: Zwei Flaschen ohne Etikett\n\n**Maximale Punktzahl: 20**\n\nIn einem Aromalabor stehen zwei Flaschen ohne Etikett, X und Y. In einer ist 3-Methylbutanal, das nach Malz riecht. In der anderen ist Pentan-2-on, das in manchem Käse vorkommt. Beide Stoffe sind farblose Flüssigkeiten mit der Formel C₅H₁₀O.\n\n### A · Planen, deuten, schließen\nIm Fachraum stehen bereit: vier Reagenzgläser, ein Wasserbad mit 60 °C, Fehling-Lösung, Wasser, Ethanol und Hexanal. Fehling-Lösung enthält Cu²⁺- und viele OH⁻-Ionen. X und Y mischen sich schlecht mit Wasser. Deshalb löst man fünf Tropfen davon in etwas Ethanol, bevor sie zur Fehling-Lösung kommen.\n\nPlane den Versuch: Was kommt in jedes der vier Gläser, und was hältst du gleich? Begründe für jede Kontrolle, vor welchem falschen Schluss sie schützt. Überleg dabei genau, was in die Blindprobe gehört. Warum macht man den Versuch nur im Fachraum?\n\nDer Versuch gelingt. Nach zehn Minuten ist im Glas mit X ein rotbrauner Stoff ausgefallen, Kupfer(I)-oxid Cu₂O. Das Glas mit Y ist blau. Auch die beiden Kontrollen zeigen, was sie zeigen sollen.\n- Welche Farben haben die Kontrollen?\n- Welcher Stoff ist in X, welcher in Y?\n- Gib für den Stoff in X an, wie sich die Oxidationszahl des Kohlenstoffatoms mit dem Sauerstoff ändert.\n- Stell die Gleichung für diese Reaktion auf. Kürze den Rest des Moleküls mit R ab.\n\nEine dritte Flasche Z enthält ebenfalls einen Stoff mit der Formel C₅H₁₀O. Er wurde durch Oxidation aus einem Alkanol mit unverzweigter Kette hergestellt. Seine Fehling-Probe bleibt blau, und die Kontrollen sind wieder in Ordnung. Er ist weder der Stoff aus X noch der aus Y. Welche Struktur hat er, und aus welchem Alkanol entstand er? Schließ Schritt für Schritt.\n\n### B · Nur eine Frage der Zeit?\nOle sieht das blaue Glas und sagt: „Beide Moleküle haben eine C=O-Gruppe, und genau dort läuft die Reaktion ab. Also reagieren am Ende beide. Der eine Stoff braucht nur länger, wir haben zu früh aufgehört.“\n\nWas stimmt daran? Erklär mit dem Bau der Moleküle, wo der Gedanke falsch wird. Mit welchem Versuch im Fachraum würdest du Oles Vorhersage prüfen, und was erwartest du?\n\n### C · Dein eigener Nachweis\nLeg das Protokoll eines Nachweises vor, den du selbst mit zwei unbekannten Proben durchgeführt hast. Das kann die Fehling-Probe oder der Silberspiegel aus dem Unterricht sein oder der Iodversuch aus der Übung. Der weist keinen Aldehyd nach, zeigt aber, dass du mit Kontrollen arbeiten kannst.\n- Was kam in jedes Glas?\n- Was hast du gesehen?\n- Wie hast du die Proben zugeordnet?\n- Welcher Stoff gab Elektronen ab, welcher nahm sie auf?\n- Nenne eine Störung, die dein Ergebnis hätte verfälschen können. An welchem Glas hättest du sie bemerkt?\n\n---\n\nDu bearbeitest alles allein und gibst es einmal komplett ab. Bis dahin kann ich nichts prüfen oder besprechen und gebe keine Hinweise. Wenn du nur einen Teil schickst, bestätige ich nur den Eingang und frage, ob noch etwas folgt. Teil C braucht einen Nachweis, den du selbst durchgeführt hast, zum Beispiel den Iodversuch aus der Übung. Du kannst auch abgeben, was du hast, und es wird so bewertet, wie es ist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "6697efaa-5ab3-5dec-acfa-ecaacf89456c",
+      "expectedStateVersion": 11,
+      "redirect": true
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 12
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6697efaa-5ab3-5dec-acfa-ecaacf89456c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "fbe14075-5bc8-5ecb-be5b-34d5f1ccc439"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6697efaa-5ab3-5dec-acfa-ecaacf89456c",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.8,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "# Abgabe: Zwei Flaschen ohne Etikett\n\n## A · Planen, deuten, schließen\n\n**Plan mit vier Gläsern**\n- Glas 1: 5 Tropfen X, gelöst in Ethanol, dazu Fehling-Lösung\n- Glas 2: 5 Tropfen Y, gelöst in der gleichen Menge Ethanol, dazu Fehling-Lösung\n- Glas 3 (Positivkontrolle): 5 Tropfen Hexanal, gelöst in der gleichen Menge Ethanol, dazu Fehling-Lösung\n- Glas 4 (Blindprobe): nur Ethanol (gleiche Menge, ohne Probe), dazu Fehling-Lösung\n\n**Gleich halten:** Gläser (sauber), Menge Fehling-Lösung, Menge Ethanol, Tropfenzahl, Wasserbad 60 °C, zehn Minuten, gleiche Behandlung (Mischen, Zugabezeitpunkt).\n\n**Begründung der Kontrollen**\n- **Blindprobe:** Sie enthält das Ethanol, weil das Lösungsmittel mit im Ansatz ist. Reines Wasser wäre falsch, denn dann wäre nicht alles außer der Probe gleich. Bleibt sie blau, haben Reagenz, Ethanol, Glas und Wärme allein kein Cu₂O gebildet. Sie schützt vor dem Fehlschluss „X gibt einen Niederschlag, also ist X ein Aldehyd\", obwohl der Niederschlag eine andere Ursache hatte.\n- **Positivkontrolle:** Sie zeigt, dass der Test unter diesen Bedingungen funktioniert, also Reagenz frisch, Temperatur ausreichend und Ethanol ohne störenden Einfluss. Sie schützt vor dem Fehlschluss „Glas blau, also Keton\", obwohl der Test gar nicht hätte anzeigen können.\n\n**Warum nur im Fachraum:** Fehling-Lösung ist stark alkalisch (NaOH) und ätzend, Kupfersalze sind giftig und umweltschädlich, Ethanol ist brennbar, und das Wasserbad ist heiß. Man braucht Schutzbrille und Aufsicht, außerdem getrennte Entsorgung des Kupferabfalls.\n\n**Beobachtung**\n- Blindprobe: blau, kein Niederschlag.\n- Positivkontrolle: rotbrauner Niederschlag von Cu₂O.\n- X = **3-Methylbutanal** (Aldehyd, rotbrauner Niederschlag).\n- Y = **Pentan-2-on** (Keton, bleibt blau).\n\n**Oxidationszahl in X:** Das Carbonyl-C hat in R–CHO die Oxidationszahl +I (C=O: +2, C–H: −1, C–C: 0). In R–COO⁻ ist sie +III (+2, +1 durch C–O⁻, 0). Sie steigt also um 2, das Molekül gibt 2 Elektronen ab.\n\n**Gleichung:**\nR–CHO + 2 Cu²⁺ + 5 OH⁻ → R–COO⁻ + Cu₂O + 3 H₂O\n\nKontrolle:\n- Cu: 2 = 2\n- Ladung: links +4 − 5 = −1, rechts −1\n- H: links 1 + 5 = 6, rechts 6\n- O: links 1 + 5 = 6, rechts 2 + 1 + 3 = 6\n\nDie Kupferionen liegen im Tartratkomplex vor, hier ist das vereinfacht. Cu²⁺ (+II) wird zu Cu⁺ (+I) reduziert, 2 Cu²⁺ nehmen die 2 Elektronen auf.\n\n**Flasche Z (C₅H₁₀O)**\n1. Fehling ist blau und die Kontrollen sind in Ordnung, also ist Z kein Aldehyd. Es ist ein Keton.\n2. Ein Keton entsteht aus einem sekundären Alkanol, bei dem die OH-Gruppe nicht am Kettenende sitzt.\n3. Die Kette ist unverzweigt (C₅), die C=O-Gruppe kann also an C2 oder C3 sitzen.\n4. C2 wäre Pentan-2-on, das ist Y und damit ausgeschlossen.\n5. Also sitzt sie an C3: Z ist **Pentan-3-on** (CH₃CH₂–CO–CH₂CH₃), entstanden aus **Pentan-3-ol**.\n\n## B · Nur eine Frage der Zeit?\n\n**Was stimmt:** Beide Moleküle haben eine C=O-Gruppe, und dort greift die Reaktion an.\n\n**Wo es falsch wird:** Beim Aldehyd trägt das Carbonyl-C ein H-Atom. Bei der Oxidation wird diese C–H-Bindung zu einer C–O-Bindung (R–CHO → R–COO⁻), das C geht von +I auf +III. Beim Keton hängen am Carbonyl-C zwei C-Atome. Für eine weitere Oxidation müsste eine C–C-Bindung gebrochen werden. Das schafft Cu²⁺ als schwaches Oxidationsmittel nicht, auch nicht mit mehr Zeit. Es ist ein Unterschied im Bau, nicht in der Geschwindigkeit.\n\n**Prüfversuch im Fachraum:** Vier Gläser wie oben, aber deutlich länger im 60-°C-Bad, zum Beispiel 30 bis 60 Minuten, und alle Gläser gleich lang. Ich prüfe zwischendurch in Zeitabständen.\n\n**Erwartung:**\n- Y bleibt blau, auch nach langer Zeit.\n- Die Positivkontrolle fällt schon früh rotbraun aus.\n- Die Blindprobe bleibt blau.\n- Damit wäre Oles Vorhersage widerlegt.\n\nWird die Blindprobe bei langem Erhitzen dunkel oder trüb, ist das ein Hinweis auf Zersetzung des Reagenzes durch Hitze. Das würde ich dann dokumentieren und nicht Y zuschreiben.\n\n## C · Mein eigener Nachweis (zu Hause, mit Hilfe meines Bruders)\n\n**Versuch:** Iodversuch mit zwei unbekannten Proben. Er weist keinen Aldehyd nach, sondern ein Reduktionsmittel (Vitamin C).\n\n**Material:** verdünnte Iodlösung aus der Apotheke (gelbbraun, ca. 20 mL Stammlösung auf 200 mL Wasser verdünnt), Stärkelösung (Speisestärke aufgekocht, abgekühlt), Vitamin-C-Pulver aus der Apotheke, Zitronensaft, Tropfpipette, vier saubere Gläser, Küchenwaage. Ich habe die Proben verdeckt gemacht: Mein Bruder hat zwei Gläser mit „1\" und „2\" gefüllt und mir nicht gesagt, was drin ist.\n\n**Ansatz (jeweils 20 mL Flüssigkeit plus 2 Tropfen Stärkelösung, dann Iodlösung tropfenweise zugegeben, Tropfen gezählt):**\n- Glas B (Blind): 20 mL Wasser.\n- Glas +: 20 mL frisch angesetzte Vitamin-C-Lösung (50 mg auf 100 mL Wasser).\n- Glas 1 und Glas 2: je 20 mL unbekannte Probe.\n\n**Beobachtung:**\n\n| Glas | Tropfen bis blauschwarz | Anfangsfarbe |\n|---|---|---|\n| B | 1 | farblos |\n| + | 12 | farblos |\n| 1 | 1 | farblos |\n| 2 | 7 | leicht trüb-gelblich |\n\nIn Glas B war schon beim ersten Tropfen eine bleibende Blaufärbung zu sehen. In Glas + wurde die Iodfarbe zuerst sofort entfärbt, nach 12 Tropfen blieb Blau.\n\n**Zuordnung:**\n- Erst die Kontrollen prüfen: B reagiert sofort (kein Reduktionsmittel), + entfärbt viele Tropfen (Test funktioniert).\n- Glas 1 verhält sich wie die Blindprobe, es enthält also kein nachweisbares Reduktionsmittel.\n- Glas 2 entfärbt 7 Tropfen, es enthält ein Reduktionsmittel, wahrscheinlich Vitamin C.\n- Mein Bruder hat es später verraten: Glas 2 war verdünnter Zitronensaft, Glas 1 Wasser mit etwas Zucker. Die Zuordnung stimmte.\n\n**Was schiefging:** Beim ersten Anlauf hat die Positivkontrolle nur 3 Tropfen entfärbt, weil ich die Vitamin-C-Lösung schon am Vortag angesetzt hatte und sie offen stand. Vitamin C wird an der Luft oxidiert. Ich hätte aus dem Ergebnis „Glas 2 nur wenig\" sonst falsch geschlossen. Ich habe die Lösung frisch angesetzt und alles wiederholt. Außerdem war der Endpunkt beim trüb-gelblichen Zitronensaft schwerer zu erkennen, die Tropfenzahl hat daher etwa ±1 Unsicherheit.\n\n**Elektronen:** Vitamin C (C₆H₈O₆) gibt Elektronen ab und wird oxidiert, Iod (I₂) nimmt sie auf. I₂ wird von 0 zu −I (in I⁻) reduziert, 2 Elektronen pro I₂.\n\n**Mögliche Störung:** Eine alte oder oxidierte Vitamin-C-Lösung oder ein verschmutztes Glas mit Reduktionsmittelresten (zum Beispiel Spülmittel) hätte das Ergebnis verfälscht. Ich hätte es bemerkt an der Positivkontrolle (zu wenige Tropfen) beziehungsweise an der Blindprobe (Entfärbung ohne Probe).\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast **20 von 20 Punkten** erreicht und damit bestanden. In meiner Bewertung ist „Zwei Flaschen ohne Etikett“ gemeistert und gespeichert.\n\n**Bewertung nach Teilen**\n\n| Teil | Punkte | Begründung |\n|---|---|---|\n| A1 · Planung | 4/4 | Die Blindprobe mit Ethanol statt Wasser ist genau richtig. Beide Kontrollen sind mit dem jeweils falschen Schluss begründet, die gleichen Bedingungen und der Grund für den Fachraum fehlen auch nicht. |\n| A2 · Zuordnung und Gleichung | 4/4 | X ist 3-Methylbutanal und Y ist Pentan-2-on. Die Oxidationszahl geht von +I auf +III. Die Gleichung mit 2 Cu²⁺ und 5 OH⁻ stimmt mit deiner Atom- und Ladungskontrolle überein. Die Farben der Kontrollen hast du genannt. |\n| A3 · Flasche Z | 4/4 | Du hast Schritt für Schritt auf Pentan-3-on geschlossen, indem du Pentan-2-on ausgeschlossen hast. Pentan-3-ol als Ausgangsstoff stimmt ebenfalls. |\n| B · Oles Idee | 4/4 | Du hast richtig getrennt, was stimmt (gleiche C=O-Gruppe) und wo es falsch wird (kein H am Carbonyl-C, eine C–C-Bindung müsste brechen). Dein Prüfversuch hat Kontrollen und eine klare Erwartung. Der Hinweis, die Blindprobe bei langem Erhitzen mitlaufen zu lassen, ist ein guter Zusatz. |\n| C · Eigener Nachweis | 4/4 | Du hast ein eigenes Protokoll mit Blind- und Positivprobe, Tropfenzahlen und Zuordnung vorgelegt. Donator und Akzeptor sind richtig benannt. Deine Störung, die alte Vitamin-C-Lösung, hättest du an der Positivkontrolle bemerkt. Du hast sie gefunden und den Versuch wiederholt. |\n\nZum Vergleich mit der Musterlösung: Du bist bei allem zu denselben Ergebnissen gekommen. Bei der Prüfung von Oles Idee ist ein Versuch mit längerer Wartezeit und Kontrollen die richtige Antwort. Die Dauer ist nur eine Frage der Genauigkeit.\n\nDie praktische Prüfung „Propanal und Propanon praktisch nachweisen und unterscheiden“ bleibt wie besprochen offen.\n\nAls Nächstes steht im Lernbereich das Ziel **„Fehling- und Tollens-Probe: typische Befunde abrufen“** an, ein Karteikarten-Ziel. Ist es für dich in Ordnung, damit weiterzumachen, oder möchtest du vorher noch etwas zur Prüfung besprechen oder fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "6697efaa-5ab3-5dec-acfa-ecaacf89456c"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "6697efaa-5ab3-5dec-acfa-ecaacf89456c",
+      "expectedStateVersion": 12,
+      "earnedPoints": 20
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "6697efaa-5ab3-5dec-acfa-ecaacf89456c",
+      "savedMastery": 1,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "chooseMemoryMode",
+       "guidance": "paused",
+       "activeGoalId": "fbe14075-5bc8-5ecb-be5b-34d5f1ccc439",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fbe14075-5bc8-5ecb-be5b-34d5f1ccc439",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 19.9,
+    "learner": 46.5
+   }
+  }
+ ]
+}

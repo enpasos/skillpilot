@@ -113,11 +113,11 @@ already holds such a goal keeps it (`former-preparations-20261217.json`). A clus
 or tasks run `npx tsx scripts/renewChemistryCourseBindings.ts --goal <id> --write` in `app/`. All 247 blocks
 are built since 24 December 2026: lessons, exercises, closing tasks and the readings of path, level and approval, with
 the prerequisites of every goal read and completed, new goal images where the old ones were wrong and seven card decks
-in both languages. The walk in chat has confirmed 204 blocks. They have M9 since 24 December 2026, the report names them and the
-others follow. An exam that needs a supervised experiment stands behind the closing task of its block
+in both languages. The walk in chat has confirmed every block, so all 247 have M9 since 25 December 2026. An exam that
+needs a supervised experiment stands behind the closing task of its block
 (`supervisedPracticeIds` in the course file), because AutoPilot would otherwise stop at it. When a learning area has no
 goal left to start, the Claude context tells the coach to offer the next area in chat. The Land views and their official
-rows follow after the walk.
+rows come next, with blocks of their own for topics that several Länder require and the course does not teach yet.
 
 **M8 for the map, M9 for the learning (Product Owner, 17 December 2026).**
 M0 to M7 check the parts of a subject, M8 and M9 the whole. M8 is awarded to
@@ -145,7 +145,7 @@ change the M7 and M8 fingerprints), the other criteria are records in
 report current (Linear Algebra has M9 since 22 December 2026: all 38 blocks
 and both walks of the whole path in chat). Linear Algebra
 is the lead course brought to M9 first; the dashboard
-(`?kurs=lineare-algebra`, for Chemistry `?kurs=chemie`) shows per block what is there and what is missing.
+(`?kurs=lineare-algebra`, for Chemistry `?kurs=chemie`, for Biology `?kurs=biologie`) shows per block what is there and what is missing.
 Earlier decisions that name M8 as the target
 for reviewed units mean M9. Sprint goals and the dashboard keep their measure until the Product Owner
 changes it. See the decision at the top of `AGENTS.md`.
