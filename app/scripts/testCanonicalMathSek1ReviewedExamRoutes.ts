@@ -1,4 +1,4 @@
-import { midpoint, midpointTask, nationalCoursePlacementIssues, nationalCourseTargets, nationalCourseViewIds, type NationalCourse } from './lib/nationalCourseEndpoints'
+import { midpoint, nationalCoursePlacementIssues, nationalCourseTargets, nationalCourseViewIds, withdrawnNationalTasks, type NationalCourse } from './lib/nationalCourseEndpoints'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
@@ -260,6 +260,8 @@ for (const key of ['gk', 'lk', 'sekii-gk', 'sekii-lk']) {
   earlier.push(removed)
   assert(check().some(detail => detail.includes('Expected ' + taskId + ' in E2')))
   // The older task of the Länder does not come back beside it.
+  const midpointTask = '5f6496ef-e4d2-5341-8a2c-3293b2e4e25a'
+  assert(withdrawnNationalTasks.has(midpointTask))
   earlier.push({ ...removed, goalId: midpointTask } as CompositionViewNode)
   assert(check().some(detail => detail.includes('Unexpected national target: ' + midpointTask)))
 }

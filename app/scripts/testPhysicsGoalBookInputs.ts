@@ -41,6 +41,7 @@ import {
   normalizeCompositionView,
   supportsCompositionLearningPlacements,
   type CompiledCompositionPreviewNode,
+  type CompositionView,
   type CompositionViewNode,
 } from '../src/utils/authoring/compositionViewAuthoring'
 import { buildApplicabilityCompilation } from './applicabilityCompiler'
@@ -57,6 +58,7 @@ import {
   type VerifiedPrerequisiteReductionContext,
 } from './prerequisiteReductionProof'
 import { HE_LK_ONLY_QUANTUM_GOAL_IDS, stripHeQuantumOverridesFromClonedView } from './lib/hePhysicsQuantumScope'
+import { isNationalCourseView, withdrawnNationalTasks } from './lib/nationalCourseEndpoints'
 
 type SemanticKind =
   | 'curricularAtomic'
@@ -5801,11 +5803,13 @@ let parentClosings = 0
 for (const row of motionBindings) {
   const raw = readFileSync(resolve(repoRoot, row.path), 'utf8')
   assert.equal(sha256(raw), row.sha256, row.path)
-  const authored = JSON.parse(raw) as { rootNodes: CompositionViewNode[] }
+  const authored = JSON.parse(raw) as CompositionView
   const { targetGoalIds, prerequisiteOnlyGoalIds } = collectCompositionProjectionRoleGoalIds(
     authored.rootNodes, physicsAndMathGoalById)
   const offered = motionSkillIds.every(id => targetGoalIds.has(id))
-  assert.equal(individualMotionTaskIds.every(id => targetGoalIds.has(id)), offered, row.path)
+  // Without a Land the four blocks close with tasks of their own, so the individual tasks are offered in the Länder only.
+  assert.deepEqual(individualMotionTaskIds.filter(id => targetGoalIds.has(id)),
+    offered && !isNationalCourseView(authored) ? individualMotionTaskIds : [], row.path)
   assert.equal(targetGoalIds.has(motionClosingId), offered, row.path)
   assert(!prerequisiteOnlyGoalIds.has(motionClosingId), row.path)
   // Keep the offer checks on the live course. Reverse the circuit changes before the camera entry.

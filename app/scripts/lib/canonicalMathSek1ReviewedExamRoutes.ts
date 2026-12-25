@@ -1,4 +1,4 @@
-import { midpoint, midpointTask } from './nationalCourseEndpoints'
+import { isNationalCourseView, midpoint, withdrawnNationalTasks } from './nationalCourseEndpoints'
 import type { CompiledCompositionPreviewNode, CompositionView, CompositionViewFinding, CompositionViewNode } from '../../src/utils/authoring/compositionViewAuthoring'
 import type { CanonicalAuthoringLandscape } from '../../src/utils/authoring/canonicalAuthoring'
 
@@ -64,7 +64,7 @@ export const collectCanonicalMathSek1AssessmentCollectionFindings = (
     const missingTasks = folder.contains.filter((id) => !visible.has(id))
       // Without a Land the midpoint belongs to E2 and its block closes with a task of its own. CQR-104 checks
       // that place in each full and isolated upper course. The complete J9 task stays in the Länder.
-      .filter(id => !(id === midpointTask && view.viewId.startsWith('de-de-gym-') && !view.scope.jurisdiction
+      .filter(id => !(withdrawnNationalTasks.has(id) && isNationalCourseView(view)
         && visible.has(midpoint) === (view.scope.stage !== 'SekI')
         && byId.get(id)?.requires.length === 1 && byId.get(id)?.requires[0] === midpoint))
       .filter((id) => !isAssessmentExplicitlyOutsideJurisdiction(byId.get(id), view.scope.jurisdiction))
