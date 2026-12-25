@@ -120,7 +120,7 @@ export function validateWalkthroughConfig(config) {
  * The configuration for a school course (`--course mathematik`): the same rules and personas, with the course and its
  * subject. A course may name a learner model of its own, what its learner is told besides the persona (`personaAddition`),
  * the goals whose work asks for own research on the web (`researchGoalIds`), the PDF files the task of such a goal links
- * (`linkedDocuments`), and under `levels` the view, learner and subject of a further level.
+ * (`linkedDocuments`), and under `levels` the view, learner and subject of a further level and what only its learner is told.
  */
 export function forCourse(config, subject, level = null) {
   if (!subject) return config
@@ -128,10 +128,11 @@ export function forCourse(config, subject, level = null) {
   assert.ok(entry, `Unknown course ${subject}; known: ${Object.keys(config.schoolCourses ?? {}).join(', ')}`)
   const { levels = {}, learnerModel = config.learnerModel, personaAddition, researchGoalIds = [], linkedDocuments = [], ...base } = entry
   assert.ok(!level || levels[level], `The course ${subject} has no view and learner for ${level}; add levels.${level} in ${WALKTHROUGH_CONFIG}`)
-  const course = { ...base, ...levels[level] }
+  const { personaAddition: levelAddition, ...own } = levels[level] ?? {}
+  const course = { ...base, ...own }
   const named = persona => {
     assert.ok(persona.includes('Lineare Algebra'), 'A persona does not name its course')
-    return [persona.replaceAll('Lineare Algebra', course.subject), personaAddition].filter(Boolean).join(' ')
+    return [persona.replaceAll('Lineare Algebra', course.subject), personaAddition, levelAddition].filter(Boolean).join(' ')
   }
   return validateWalkthroughConfig({ ...config, course, learnerModel, ...(config.research && { research: { ...config.research, goalIds: researchGoalIds, documents: linkedDocuments } }), persona: named(config.persona), walk: { ...config.walk, persona: named(config.walk.persona) } })
 }

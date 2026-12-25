@@ -1170,6 +1170,14 @@ test('a school course may name its learner model, a rule for its learner and, fo
   assert.equal(physics.learnerModel, config.learnerModel)
   // Both personas get the rule: the learner invents no experiment that needs a supervised laboratory.
   assert.deepEqual([basic.persona, basic.walk.persona], [physics.persona, physics.walk.persona].map(persona => `${persona} ${personaAddition}`))
+  // Drawing and measuring is told to the learners of grades 5 to 10 only.
+  for (const name of ['mathematik', 'physik']) {
+    const { personaAddition: always, levels: { SekI: { personaAddition: lowerOnly } } } = config.schoolCourses[name]
+    const [upper, younger] = [forCourse(config, name), forCourse(config, name, 'SekI')]
+    assert.ok(lowerOnly.includes('Geodreieck') && !upper.persona.includes(lowerOnly) && !forCourse(config, name, 'LK').persona.includes(lowerOnly))
+    for (const persona of [younger.persona, younger.walk.persona]) assert.ok(persona.endsWith(`${always} ${lowerOnly}`))
+    assert.ok(!('personaAddition' in younger.course))
+  }
   assert.throws(() => forCourse(other, 'physik', 'LK'), /The course physik has no view and learner for LK/u)
   assert.throws(() => forCourse(other, 'chemie'), /Unknown course chemie; known: physik/u)
   assert.equal(forCourse(config, null), config)

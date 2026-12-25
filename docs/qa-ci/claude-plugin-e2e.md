@@ -352,6 +352,10 @@ Every evidence file states that layer and
   `stallTurns` turns of the walk (`leaveText`). The evidence names these
   tasks under `leftOpen`. A task that says itself that the performance stays
   open and asks for planning, prediction or evaluation is worked on in full.
+  In grades 5 to 10 of Mathematics and Physics the learner also draws,
+  constructs and measures with paper, set square and compasses and describes
+  the drawing by its points, lengths and angles (`personaAddition` of the
+  level).
   An experiment that the task allows at home, with food, household goods,
   felt-tip pens or the phone as a light meter, is done there and reported with
   its readings, also when it is part of an exam. The same holds in every
