@@ -6,6 +6,8 @@ import static org.mockito.Mockito.mock;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import com.skillpilot.backend.SkillpilotApplication;
+import com.skillpilot.backend.api.BuildingBlockProgress;
+import com.skillpilot.backend.api.CourseQualityProfile;
 import com.skillpilot.backend.landscape.LandscapeService;
 import com.skillpilot.backend.landscape.SkillLandscape;
 import java.nio.file.Files;
@@ -94,17 +96,43 @@ class RepositoryLearningUnitQualityAwardsTest {
         mapper.writeValue(publication.toFile(), document(entry));
     }
 
+    private CourseQualityProfile publicProfile() {
+        var snapshot = provider.load();
+        return service.project(landscape, snapshot.standaloneOfferings().get("course"), snapshot.buildingBlocks().get("course"));
+    }
+
     private String publicStage() {
-        return service.project(landscape, provider.load().standaloneOfferings().get("course")).highestVerifiedLevel();
+        return publicProfile().highestVerifiedLevel();
+    }
+
+    /** The central M9 report of a course with {@code blocks} building blocks, computed from the published M8 status. */
+    private ObjectNode learningReport(String landscapeId, int blocks, int awarded) throws Exception {
+        var report = mapper.createObjectNode().put("landscapeId", landscapeId).put("awardedM8", true)
+                .put("awardedM9", awarded == blocks).put("blocks", blocks).put("awardedBlocks", awarded);
+        report.putObject("walk").put("met", true);
+        var rows = report.putArray("buildingBlocks");
+        for (int i = 0; i < blocks; i++) rows.addObject().put("unitId", "unit-" + i).put("awardedM9", i < awarded);
+        report.putObject("inputs").put("docs/qa-ci/status/learning-unit-quality-status.json",
+                "sha256:" + ChampionPracticeFingerprint.digest(Files.readString(publication)));
+        return report;
+    }
+
+    private void publishLearning(String name, ObjectNode... reports) throws Exception {
+        var document = mapper.createObjectNode().put("schemaVersion", 1).put("rulesVersion", RepositoryBuildingBlockProgress.RULES);
+        var courses = document.putArray("courses");
+        for (var report : reports) courses.add(report);
+        mapper.writeValue(publication.resolveSibling(name).toFile(), document);
     }
 
     @Test
     void authenticBytesOfferAndAuthorBaselineAreRequiredEvenAtSameSizeAndTimestamp() throws Exception {
         assertThat(publicStage()).isEqualTo("M7");
         publish(row);
-        var projected = service.project(landscape, provider.load().standaloneOfferings().get("course"));
+        var projected = publicProfile();
         assertThat(projected.highestVerifiedLevel()).isEqualTo("M8");
-        assertThat(projected.levels().getLast().evidence()).containsExactly(LearningUnitQualityAward.EVIDENCE_URL);
+        assertThat(projected.levels().get(7).evidence()).containsExactly(LearningUnitQualityAward.EVIDENCE_URL);
+        assertThat(projected.levels().getLast().status()).isEqualTo("planned");
+        assertThat(projected.buildingBlocks()).isNull();
         assertThat(projected.centralAward().offeringId()).isEqualTo("course");
         String revision = provider.revision();
         assertThat(new PackageCurriculumQualitySnapshotProvider().load().standaloneOfferings()).isEmpty();
@@ -122,7 +150,60 @@ class RepositoryLearningUnitQualityAwardsTest {
         ((ObjectNode) landscape.getCourseQualityProfile().path("levels").get(6)).put("status", "partial");
         assertThat(publicStage()).isEqualTo("M6");
         ((ObjectNode) landscape.getCourseQualityProfile().path("levels").get(7)).put("status", "verified");
-        assertThat(service.project(landscape, provider.load().standaloneOfferings().get("course"))).isNull();
+        assertThat(publicProfile()).isNull();
+    }
+
+    @Test
+    void m9NeedsAllBuildingBlocksTheWholeWalkAndTheMapItWasComputedFrom() throws Exception {
+        String courses = "building-block-quality-status.json";
+        publish(row);
+        String withoutReport = provider.revision();
+        publishLearning(courses, learningReport("course", 3, 3));
+        assertThat(publicStage()).isEqualTo("M9");
+        assertThat(publicProfile().levels().getLast().status()).isEqualTo("verified");
+        assertThat(publicProfile().levels().getLast().evidence()).containsExactly(RepositoryBuildingBlockProgress.EVIDENCE_URL);
+        assertThat(publicProfile().buildingBlocks()).isEqualTo(new BuildingBlockProgress(3, 3));
+        assertThat(provider.revision()).isNotEqualTo(withoutReport);
+
+        // On the way there the course keeps M8 and says how many building blocks have M9.
+        publishLearning(courses, learningReport("course", 3, 2));
+        assertThat(publicStage()).isEqualTo("M8");
+        assertThat(publicProfile().levels().getLast().status()).isEqualTo("partial");
+        assertThat(publicProfile().buildingBlocks()).isEqualTo(new BuildingBlockProgress(3, 2));
+
+        for (var mutation : List.<Consumer<ObjectNode>>of(
+                r -> r.put("awardedM9", false), r -> r.putObject("walk").put("met", false), r -> r.remove("walk"),
+                r -> r.putObject("inputs"), r -> r.put("awardedBlocks", 2), r -> r.put("blocks", 4),
+                r -> ((ObjectNode) r.path("buildingBlocks").get(0)).put("awardedM9", false),
+                r -> r.putArray("buildingBlocks"), r -> r.put("landscapeId", "another"))) {
+            var changed = learningReport("course", 3, 3);
+            mutation.accept(changed);
+            publishLearning(courses, changed);
+            assertThat(publicStage()).as("Modified report: %s", changed).isEqualTo("M8");
+        }
+
+        // A report computed from another M8 publication, and M9 without M8, stay without effect.
+        publishLearning(courses, learningReport("course", 3, 3));
+        row.put("mapSha256", "sha256:" + "2".repeat(64));
+        publish(row);
+        assertThat(publicStage()).isEqualTo("M8");
+        publishLearning(courses, learningReport("course", 3, 3));
+        assertThat(publicStage()).isEqualTo("M9");
+        Files.writeString(input, "{\"review\":\"B\"}");
+        assertThat(publicStage()).isEqualTo("M7");
+        assertThat(publicProfile().buildingBlocks()).isNull();
+    }
+
+    @Test
+    void schoolSubjectsCountTheirBuildingBlocksWithoutAnAwardOfTheWholeCourse() throws Exception {
+        publish(row);
+        var school = learningReport("subject", 5, 5);
+        school.remove(List.of("awardedM8", "awardedM9", "walk", "inputs"));
+        publishLearning("school-building-block-quality-status.json", school);
+        var subject = provider.load().buildingBlocks().get("subject");
+        assertThat(subject.progress()).isEqualTo(new BuildingBlockProgress(5, 5));
+        assertThat(subject.wholeCourse()).isFalse();
+        assertThat(new PackageCurriculumQualitySnapshotProvider().load().buildingBlocks()).isEmpty();
     }
 
     @Test

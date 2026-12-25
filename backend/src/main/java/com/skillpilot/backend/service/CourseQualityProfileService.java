@@ -6,6 +6,7 @@ import com.fasterxml.jackson.databind.node.ObjectNode;
 import com.skillpilot.backend.api.CourseQualityProfile;
 import com.skillpilot.backend.landscape.LandscapeService;
 import com.skillpilot.backend.landscape.SkillLandscape;
+import com.skillpilot.backend.service.CurriculumQualitySnapshotProvider.BuildingBlockQuality;
 import java.security.MessageDigest;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -44,15 +45,22 @@ public class CourseQualityProfileService {
         return result;
     }
 
-    public CourseQualityProfile project(SkillLandscape landscape, LearningUnitQualityAward award) {
+    /** Adds the centrally awarded M8 and, on top of it, what the building blocks of the course have reached of M9. */
+    public CourseQualityProfile project(SkillLandscape landscape, LearningUnitQualityAward award,
+            BuildingBlockQuality blocks) {
         var authored = project(landscape);
         if (award == null || authored == null || !"M7".equals(authored.highestVerifiedLevel())
                 || !"full".equals(authored.scope()) || !"current".equals(authored.bindingStatus())
                 || !award.matches(landscape, mapper)) return authored;
         var levels = new ArrayList<>(authored.levels());
         levels.set(7, new CourseQualityProfile.Level("M8", "verified", List.of(LearningUnitQualityAward.EVIDENCE_URL)));
-        return new CourseQualityProfile(authored.profileId(), authored.scope(), authored.bindingStatus(), "M8",
-                List.copyOf(levels), award.publicEvidence());
+        boolean whole = blocks != null && blocks.wholeCourse();
+        if (blocks != null && blocks.progress().awardedBlocks() > 0) {
+            levels.set(8, new CourseQualityProfile.Level("M9", whole ? "verified" : "partial",
+                    List.of(RepositoryBuildingBlockProgress.EVIDENCE_URL)));
+        }
+        return new CourseQualityProfile(authored.profileId(), authored.scope(), authored.bindingStatus(),
+                whole ? "M9" : "M8", List.copyOf(levels), award.publicEvidence(), blocks == null ? null : blocks.progress());
     }
 
     private CourseQualityProfile read(SkillLandscape landscape) {
@@ -88,6 +96,8 @@ public class CourseQualityProfileService {
             if (contiguous) highest = "M" + i;
             levels.add(new CourseQualityProfile.Level("M" + i, status, List.copyOf(evidence)));
         }
+        // M9 is never claimed by the course itself; it comes from the central report of its building blocks.
+        levels.add(new CourseQualityProfile.Level("M9", "planned", List.of()));
         return new CourseQualityProfile("unit-course-v1", full ? "full" : "partial", binding, highest,
                 List.copyOf(levels));
     }

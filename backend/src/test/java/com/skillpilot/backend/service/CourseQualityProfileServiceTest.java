@@ -82,7 +82,8 @@ class CourseQualityProfileServiceTest {
         assertThat(result.bindingStatus()).isEqualTo("current");
         assertThat(result.highestVerifiedLevel()).isEqualTo("M5");
         assertThat(result.levels()).extracting(level -> level.status())
-                .containsExactly("verified", "verified", "verified", "verified", "verified", "partial", "partial", "planned");
+                .containsExactly("verified", "verified", "verified", "verified", "verified", "partial", "partial", "planned",
+                        "planned");
         ((ObjectNode) course.getCourseQualityProfile().path("levels").get(1)).put("status", "partial");
         assertThat(service.project(course).highestVerifiedLevel()).isEqualTo("M1");
         assertThat(mapper.valueToTree(course).has("courseQualityProfile")).isFalse();
@@ -156,7 +157,8 @@ class CourseQualityProfileServiceTest {
                         + "courseQualityProfile.contentSha256; measured live digest is %s", current)
                 .isEqualTo(current);
         assertThat(actualService.project(actual).highestVerifiedLevel()).isEqualTo("M7");
-        assertThat(actualService.project(actual).levels().getLast().status()).isEqualTo("planned");
+        assertThat(actualService.project(actual).levels()).extracting(level -> level.status())
+                .endsWith("verified", "planned", "planned");
         var publication = new RepositoryCurriculumQualitySnapshotProvider(mapper);
         var curricula = new CurriculaService(live, mock(MasteryRepository.class), mock(LearnerRepository.class),
                 mock(CurriculumChampionRepository.class), mock(GitHubStatsService.class), mock(LearnerService.class),
@@ -170,12 +172,17 @@ class CourseQualityProfileServiceTest {
         int units = Math.toIntExact(goals.stream().filter(g -> g.getLearningUnit() != null).count());
         int understanding = Math.toIntExact(goals.stream().filter(g -> "curricularAtomic".equals(g.getSemanticKind())).count());
         int assessments = Math.toIntExact(goals.stream().filter(g -> g.getExamData() != null).count());
+        int blocks = mapper.readTree(root.resolve("docs/qa-ci/status/building-block-quality-status.json").toFile())
+                .path("courses").path(0).path("buildingBlocks").size();
         var observed = new java.util.ArrayList<com.fasterxml.jackson.databind.JsonNode>();
         for (String endpoint : List.of("/api/ui/curricula", "/api/ui/hall-of-fame")) {
             var result = mvc.perform(get(endpoint))
                     .andExpect(jsonPath("$.curricula[0].courseQualityProfile.bindingStatus").value("current"))
-                    .andExpect(jsonPath("$.curricula[0].courseQualityProfile.highestVerifiedLevel").value("M8"))
+                    .andExpect(jsonPath("$.curricula[0].courseQualityProfile.highestVerifiedLevel").value("M9"))
                     .andExpect(jsonPath("$.curricula[0].courseQualityProfile.levels[7].status").value("verified"))
+                    .andExpect(jsonPath("$.curricula[0].courseQualityProfile.levels[8].status").value("verified"))
+                    .andExpect(jsonPath("$.curricula[0].courseQualityProfile.buildingBlocks.blocks").value(blocks))
+                    .andExpect(jsonPath("$.curricula[0].courseQualityProfile.buildingBlocks.awardedBlocks").value(blocks))
                     .andExpect(jsonPath("$.curricula[0].courseQualityProfile.centralAward.offeringId").value(actual.getLandscapeId()))
                     .andExpect(jsonPath("$.curricula[0].courseQualityProfile.centralAward.units").value(units))
                     .andExpect(jsonPath("$.curricula[0].courseQualityProfile.centralAward.understandingGoals").value(understanding))

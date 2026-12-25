@@ -23,6 +23,7 @@ import com.skillpilot.backend.landscape.LandscapeSummary;
 import com.skillpilot.backend.repository.CurriculumChampionRepository;
 import com.skillpilot.backend.repository.LearnerRepository;
 import com.skillpilot.backend.repository.MasteryRepository;
+import com.skillpilot.backend.service.CurriculumQualitySnapshotProvider.BuildingBlockQuality;
 import com.skillpilot.backend.service.CurriculumQualitySnapshotProvider.CurriculumQualityEntry;
 import com.skillpilot.backend.service.CurriculumQualitySnapshotProvider.CurriculumQualitySnapshot;
 import com.skillpilot.backend.util.BundeslandCodeNormalizer;
@@ -234,7 +235,9 @@ public class CurriculaService {
                     CANONICAL_GYMNASIUM_ROOT_ID.equals(curriculumId) ? null : summarizeTrial(champions),
                     (int) subjectQuality.stream().filter(q -> q.humanTrial() != null
                             && !"not_started".equals(q.humanTrial().state())).count(),
-                    courseQualityProfileService == null ? null : courseQualityProfileService.project(landscape, qualitySnapshot.standaloneOfferings().get(curriculumId))));
+                    courseQualityProfileService == null ? null : courseQualityProfileService.project(landscape,
+                            qualitySnapshot.standaloneOfferings().get(curriculumId),
+                            qualitySnapshot.buildingBlocks().get(curriculumId))));
         }
 
         result.sort(Comparator.comparing(CurriculumOverview::title, String.CASE_INSENSITIVE_ORDER));
@@ -261,14 +264,15 @@ public class CurriculaService {
                     .filter(c -> entry.landscapeId().equals(c.topicId() == null ? c.curriculumId()
                             : landscapeService.getLandscapeIdForGoal(c.topicId())))
                     .toList();
-            qualities.add(toQualityOverview(entry, subjectChampions));
+            qualities.add(toQualityOverview(entry, subjectChampions,
+                    qualitySnapshot.buildingBlocks().get(entry.landscapeId())));
         }
 
         return qualities;
     }
 
     private CurriculumQualityOverview toQualityOverview(CurriculumQualityEntry entry,
-            List<CurriculumChampionProfile> champions) {
+            List<CurriculumChampionProfile> champions, BuildingBlockQuality blocks) {
         return new CurriculumQualityOverview(
                 entry.landscapeId(),
                 entry.subject(),
@@ -278,7 +282,8 @@ public class CurriculaService {
                 entry.warnings(),
                 entry.failures(),
                 qualityStatus(coreReady(entry), champions),
-                summarizeTrial(champions));
+                summarizeTrial(champions),
+                blocks == null ? null : blocks.progress());
     }
 
     private String normalizeSubject(String value) {

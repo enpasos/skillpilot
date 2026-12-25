@@ -1709,7 +1709,7 @@ assert.deepEqual(pilotPage.requires, [])
 assert.deepEqual(pilotPage.externalPrerequisites.map(({ goalId }) => goalId), [PILOT_PREREQUISITE_ID])
 assert.equal(
   pilotPage.visualization?.url,
-  `/assets/goal-visualizations/mathematik/${PILOT_GOAL_ID}/${PILOT_GOAL_ID}.jpg`,
+  `/assets/goal-visualizations/mathematik/${PILOT_GOAL_ID}/${PILOT_GOAL_ID}.m9-20261224.png`,
 )
 assert.equal(pilotPage.evidenceReview?.reviewId, 'canonical-math-representation-choice-pilot')
 assert.equal(pilotPage.evidenceReview?.status, 'needs_human_review')
@@ -1779,7 +1779,8 @@ const [legacyPilotPage] = legacyPilotBook.pages
 assert.equal(legacyPilotPage.goalId, PILOT_GOAL_ID)
 assert.equal(legacyPilotPage.goalFingerprint, pilotPage.goalFingerprint)
 assert.deepEqual(legacyPilotPage.externalPrerequisites.map(({ goalId }) => goalId), [LEGACY_PILOT_PREREQUISITE_ID])
-assert.equal(legacyPilotPage.visualization?.originalDigest, sekIPilotPage.visualization?.originalDigest)
+// The archived edition keeps the picture it was reviewed with; the course shows a newer one.
+assert.equal(legacyPilotPage.visualization?.originalDigest, 'sha256:c016cda41bb13375f1ec5eec23ca3fdace458322e4bd174ce9b7601e7fca5cd2')
 assert.equal(legacyPilotPage.evidenceReview, null)
 for (const [label, model] of [
   ['SekI', sekIBook],
