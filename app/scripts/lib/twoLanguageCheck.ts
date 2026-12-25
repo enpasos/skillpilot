@@ -94,6 +94,8 @@ export function formulaKey(formula: string): string {
   const decimal = formula.includes('{,}')
   const key = formula
     .replace(/\\text\s*\{([^{}]*)\}/gu, (_, content: string) => `\\text{${textContentKey(content)}}`)
+    // The astronomical unit has a symbol of its own in German.
+    .replace(/\\mathrm\s*\{AE\}/gu, '\\mathrm{AU}')
     .replace(/\\(?:quad|qquad)(?![A-Za-z])|\\[,;:! ]/gu, '')
     .replace(/\s+/gu, '')
     .replace(/(\d)\{,\}(?=\d)/gu, '$1.')

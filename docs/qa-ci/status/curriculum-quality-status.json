@@ -707,7 +707,7 @@
   },
   "schemaVersion": 1,
   "rulesVersion": "curriculum-quality-v6",
-  "generatedAt": "2026-12-25T10:49:06.157Z",
+  "generatedAt": "2026-12-25T12:18:52.564Z",
   "generatedBy": "app/scripts/generateCurriculumQualityStatus.ts",
   "sources": {
     "canonicalRoot": "curricula/DE/Gymnasium/canonical",
@@ -732,13 +732,13 @@
       "M3": 0,
       "M4": 0,
       "M5": 0,
-      "M6": 5,
-      "M7": 5
+      "M6": 6,
+      "M7": 4
     },
     "ruleStatus": {
-      "pass": 235,
+      "pass": 234,
       "warn": 18,
-      "fail": 4,
+      "fail": 5,
       "not_configured": 65
     }
   },
@@ -45463,7 +45463,7 @@
       "subject": "Physik",
       "frameworkId": "canonical-gymnasium-physics",
       "path": "curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_PHYSIK.de.json",
-      "maturity": "M7",
+      "maturity": "M6",
       "learningFlow": {
         "schemaVersion": 1,
         "inventoryComplete": false,
@@ -46039,7 +46039,7 @@
               {
                 "key": "de-de-gym-sekii-physics-gk:absent+basis+maximum",
                 "jurisdiction": "DE",
-                "accepted": false,
+                "accepted": true,
                 "offeringIds": [
                   "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a|DE-default|SekII|-|GK"
                 ],
@@ -46054,7 +46054,7 @@
               {
                 "key": "de-de-gym-sekii-physics-lk:absent+basis+maximum",
                 "jurisdiction": "DE",
-                "accepted": false,
+                "accepted": true,
                 "offeringIds": [
                   "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a|DE-default|SekII|-|LK"
                 ],
@@ -46070,7 +46070,7 @@
               {
                 "key": "de-de-gym-sekii-physics-gk+de-de-gym-sekii-physics-lk:absent+basis+maximum",
                 "jurisdiction": "DE",
-                "accepted": false,
+                "accepted": true,
                 "offeringIds": [
                   "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a|DE-default|SekII|-|GK+LK"
                 ],
@@ -46086,7 +46086,7 @@
               {
                 "key": "de-de-gym-physics-gk:absent+basis+maximum",
                 "jurisdiction": "DE",
-                "accepted": false,
+                "accepted": true,
                 "offeringIds": [
                   "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a|DE-default|CrossStage|-|GK"
                 ],
@@ -46101,7 +46101,7 @@
               {
                 "key": "de-de-gym-physics-lk:absent+basis+maximum",
                 "jurisdiction": "DE",
-                "accepted": false,
+                "accepted": true,
                 "offeringIds": [
                   "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a|DE-default|CrossStage|-|LK"
                 ],
@@ -46117,7 +46117,7 @@
               {
                 "key": "de-de-gym-physics-gk+de-de-gym-physics-lk:absent+basis+maximum",
                 "jurisdiction": "DE",
-                "accepted": false,
+                "accepted": true,
                 "offeringIds": [
                   "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a|DE-default|CrossStage|-|GK+LK"
                 ],
@@ -47193,15 +47193,8 @@
                 ]
               }
             ],
-            "blockers": [
-              "de-de-gym-sekii-physics-gk:absent+basis+maximum:building-blocks",
-              "de-de-gym-sekii-physics-lk:absent+basis+maximum:building-blocks",
-              "de-de-gym-sekii-physics-gk+de-de-gym-sekii-physics-lk:absent+basis+maximum:building-blocks",
-              "de-de-gym-physics-gk:absent+basis+maximum:building-blocks",
-              "de-de-gym-physics-lk:absent+basis+maximum:building-blocks",
-              "de-de-gym-physics-gk+de-de-gym-physics-lk:absent+basis+maximum:building-blocks"
-            ],
-            "accepted": false,
+            "blockers": [],
+            "accepted": true,
             "reviewedBlocks": [
               {
                 "goalId": "ce431132-dfc4-42c2-aff6-bd72035190f8",
@@ -52409,22 +52402,23 @@
         },
         {
           "id": "CQR-303",
-          "status": "pass",
-          "summary": "Deep curriculum QA is complete for all 510 current curricularAtomic goals.",
+          "status": "fail",
+          "summary": "Deep curriculum QA is incomplete: 0/unknown current curricularAtomic goals strictly complete.",
           "metrics": {
-            "expectedGoals": 510,
-            "remaining": 0,
-            "strictComplete": 510,
+            "strictComplete": 0,
             "currentDescriptionResolutions": 510,
             "currentPositiveEvidenceProfiles": 510,
             "currentSemanticAtomicityDecisions": 510,
             "currentMemoryReviewDecisions": 510,
             "currentVisualizationQaRecords": 510,
             "deferredVisualizations": 0,
-            "requiredChecksPassed": 6,
+            "requiredChecksPassed": 5,
             "requiredChecksTotal": 6,
-            "blockingIssues": 0
-          }
+            "blockingIssues": 1
+          },
+          "details": [
+            "physik: Directed quantity arrows: changed review source curricula/DE/Gymnasium/quality/learning-units/math-physics-learning-flow-20261216-path-a-v1/assessment.md"
+          ]
         },
         {
           "id": "CQR-401",

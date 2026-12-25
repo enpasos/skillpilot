@@ -3661,6 +3661,9 @@ class Normalizer:
         if missing:
             self.add_acquisition_places(view, only=missing)
             self.integrate_acquisition_contexts(view)
+            # A section added here belongs to its reviewed subject domain at once.
+            # Otherwise the view would change again on the next run.
+            self.group_reviewed_topic_hierarchy(view)
         # Inside a topic the entries have no separate childOrder. Show a
         # new preparation just before the first sibling that requires it,
         # preserving the relative order of every published entry.

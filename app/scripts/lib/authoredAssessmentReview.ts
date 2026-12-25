@@ -204,11 +204,19 @@ const arrowGoalId = 'b77a7e93-22f9-5722-a4cc-f18a149ab030'
 export const physicsBlockRecords = (root: string): BlockRecord[] =>
   JSON.parse(reader(root)(blockEvidence + 'review.json')).records
 
+/** Whether the review folder of a task was written for its present edition and for the present edition of its exercise. */
+export function reviewCoversEdition(read: ReturnType<typeof reader>, review: string, taskSha256: string, material: string) {
+  if (JSON.parse(read(review + 'assessments.actual.json'))[0].releasedSha256 !== taskSha256) return false
+  const { exerciseSha256 } = JSON.parse(read(review + 'review-bindings.actual.json'))
+  // Without a bound exercise the complete check reports the incomplete folder.
+  return typeof exerciseSha256 !== 'string' || exerciseSha256 === sha(read(material))
+}
+
 /**
  * The replay pins the complete raw edition, including the exact parts and passing mark. A task has its review in a
  * folder of its own or, since 22 December 2026, in the readings of its building block. A review folder proves only the
- * edition it was written for: once such a task is corrected, the readings of its block have to prove it. A task that a
- * new edition has replaced stays with its block as an exercise.
+ * edition it was written for: once such a task or its exercise is corrected, the readings of its block have to prove
+ * it. A task that a new edition has replaced stays with its block as an exercise.
  */
 export function checkPhysicsAssessmentReleases(root: string, physics: SkillLandscape, graph: UnitGraph,
   blocks: ReviewBlock[], releases: { goalId: string; releasedSha256: string }[], records = physicsBlockRecords(root)) {
@@ -231,10 +239,10 @@ export function checkPhysicsAssessmentReleases(root: string, physics: SkillLands
       source: 'assessments/physik/' + folder + '/author-assessment.json',
     }
     const review = 'quality/learning-units/physics-' + folder + '/'
+    const material = 'materials/physics/' + name + '.json'
     const ownReview = existsSync(resolve(root, base, review, 'assessment.md'))
-    if (ownReview && JSON.parse(reader(root)(review + 'assessments.actual.json'))[0].releasedSha256 === digest(task)) {
-      checkAuthoredAssessment(root, physics,
-        { ...edition, review, material: 'materials/physics/' + name + '.json' }, graph, exercises)
+    if (ownReview && reviewCoversEdition(reader(root), review, digest(task), material)) {
+      checkAuthoredAssessment(root, physics, { ...edition, review, material }, graph, exercises)
       continue
     }
     const preparations = task.requires.includes(arrowGoalId) && !block.goalIds.includes(arrowGoalId) ? [arrowGoalId] : []
