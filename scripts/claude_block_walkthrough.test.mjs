@@ -1,16 +1,17 @@
 import assert from 'node:assert/strict'
 import { createHmac } from 'node:crypto'
-import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { test } from 'node:test'
+import { fileURLToPath } from 'node:url'
 import { createEventCollector } from './claude_plugin_e2e.mjs'
 import {
   ChatDriver, PHASES, WALKTHROUGH_CONFIG, asksForGoal, backendLogErrors, blockLabel, coachTextFindings, compactTool, connectorErrors, courseFrom, evaluateWalkthrough,
   evidenceFileName, loadAllows, mathSnippets, namedGoalIds, openingGoalIds, planBatch, priorGoalIds, renderLearnerTranscript, scoreStated, seededGoalIds,
   signedResultsArchive, snippetShare, splitLearnerNote, statesScore, statesVerdict, textLanguage, textsBefore, turnSequence, unicodeMathTurns,
   usageMonitor, validateWalkthroughConfig, waitForLoad, writeBlockEvidence,
-  examSnippets, forCourse, programEnvironment, researchNote, withForeignGoals, wordGroups, wordShare,
+  DOCUMENTS_DIR, examSnippets, forCourse, programEnvironment, researchNote, withForeignGoals, wordGroups, wordShare,
 } from './claude_block_walkthrough.mjs'
 
 const PAUSE = 'Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.'
@@ -1148,7 +1149,7 @@ test('a school course may name its learner model, a rule for its learner and, fo
   const { learnerProfiles } = json('ai/claude/plugin-e2e/scenarios.json')
   for (const persona of [lower.persona, lower.walk.persona]) assert.ok(persona.includes('Chemie der Klassen 8 bis 10'))
   for (const { course } of [basic, elevated, lower]) assert.ok(learnerProfiles[course.learnerProfile] && !('levels' in course) && !('learnerModel' in course))
-  const { levels, learnerModel, personaAddition, researchGoalIds, ...plain } = config.schoolCourses.chemie
+  const { levels, learnerModel, personaAddition, researchGoalIds, linkedDocuments, ...plain } = config.schoolCourses.chemie
   const other = { ...config, schoolCourses: { physik: plain } }
   const physics = forCourse(other, 'physik')
   assert.equal(physics.learnerModel, config.learnerModel)
@@ -1207,8 +1208,51 @@ process.stdin.on('end', () => {
     assert.deepEqual(await reply(chemistry.research.goalIds[0]), { tools: 'WebSearch,WebFetch', told: true })
     assert.deepEqual(await reply('another-goal'), { tools: '', told: false })
   } finally { rmSync(workspace, { recursive: true, force: true }) }
-  assert.match(researchNote([{}, { learnerResearch: [{ tool: 'WebSearch', target: 'Raps', ok: true }] }]), /public web/u)
+  assert.match(researchNote([{}, { learnerResearch: [{ tool: 'WebSearch', target: 'Raps', ok: true }] }]), /public web without the pages of this project, and the turn/u)
+  assert.match(researchNote([{ learnerResearch: [{ tool: 'Document', target: 'https://example.org/a.pdf', ok: true }] }]), /whole text of the PDF files the task links/u)
   assert.equal(researchNote([{}]), '')
+})
+
+test('the learner reads the PDF files its task links as text, and only for that goal', async () => {
+  const config = JSON.parse(readFileSync(new URL(`../${WALKTHROUGH_CONFIG}`, import.meta.url), 'utf8'))
+  const chemistry = forCourse(config, 'chemie')
+  const { linkedDocuments } = config.schoolCourses.chemie
+  assert.ok(linkedDocuments.length && !('linkedDocuments' in chemistry.course))
+  assert.deepEqual([chemistry.research.documents, forCourse(config, 'mathematik').research.documents], [linkedDocuments, []])
+  const [goalId, other] = chemistry.research.goalIds
+  const withDocuments = documents => validateWalkthroughConfig({ ...chemistry, research: { ...chemistry.research, documents } })
+  const file = `test-${process.pid}.txt`
+  const entry = { goalId, url: 'https://example.org/a.pdf', file }
+  assert.throws(() => withDocuments([{ ...entry, goalId: 'other' }]), /belongs to a goal/u)
+  assert.throws(() => withDocuments([{ ...entry, url: 'http://example.org/a.html' }]), /address of its PDF file/u)
+  assert.throws(() => withDocuments([{ ...entry, file: '../a.txt' }]), /names a text file/u)
+  const folder = fileURLToPath(new URL(`../${DOCUMENTS_DIR}`, import.meta.url))
+  const workspace = mkdtempSync(join(tmpdir(), 'walk-documents-'))
+  try {
+    const path = join(workspace, 'learner')
+    writeFileSync(path, `#!/usr/bin/env node
+let input = ''
+process.stdin.on('data', chunk => { input += chunk })
+process.stdin.on('end', () => {
+  const text = JSON.stringify([input.includes('https://example.org/a.pdf'), input.includes('Talkum'), input.trim().endsWith('der lernenden Person.')])
+  for (const raw of [{ type: 'system', subtype: 'init', model: 'any' }, { type: 'assistant', message: { model: 'any', content: [{ type: 'text', text }] } },
+    { type: 'result', subtype: 'success', result: text, stop_reason: 'end_turn', modelUsage: { any: { outputTokens: 2 } } }]) process.stdout.write(JSON.stringify(raw) + '\\n')
+})
+`, { mode: 0o755 })
+    const walkthrough = withDocuments([entry])
+    const reply = async activeGoalId => {
+      const driver = new ChatDriver({ cli: { path }, learnerModel: 'any', walkthrough, sources: { config: { learnerTimeoutMs: 10_000 } }, secrets: [] })
+      driver.say = async (_, step, message) => ({ step, message, seconds: {} })
+      driver.turns.push({ after: { activeGoalId } })
+      const turn = await driver.simulated({ workspace, events: [] }, 'walk', { persona: 'Lernende Person' })
+      return { sees: JSON.parse(turn.message), research: turn.learnerResearch }
+    }
+    await assert.rejects(() => reply(goalId), /The text of https:\/\/example\.org\/a\.pdf is missing/u)
+    mkdirSync(folder, { recursive: true })
+    writeFileSync(join(folder, file), 'Sonstige Bestandteile: Talkum')
+    assert.deepEqual(await reply(goalId), { sees: [true, true, true], research: [{ tool: 'Document', target: 'https://example.org/a.pdf', ok: true }] })
+    assert.deepEqual(await reply(other), { sees: [false, false, true], research: undefined })
+  } finally { rmSync(workspace, { recursive: true, force: true }); rmSync(join(folder, file), { force: true }) }
 })
 
 test('prerequisites from another subject come from the catalogs beside the course', () => {
