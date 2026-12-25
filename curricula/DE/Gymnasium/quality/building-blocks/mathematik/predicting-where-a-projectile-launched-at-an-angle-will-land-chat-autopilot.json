@@ -1,0 +1,1302 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "d63a6c95-c719-555c-9c62-4929bbe7bafb",
+ "label": "predicting-where-a-projectile-launched-at-an-angle-will-land",
+ "title": "Der Landepunkt im Modell des schrägen Wurfs",
+ "taskId": "fcb5b090-acf6-516a-8aab-c9851bdca872",
+ "contentSha256": "sha256:6977ec1c38270121156d52f887d4838cd40f253e60957d9016ee6b4681778fd0",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "a075c9f309fadd099dd01de58a909753a86a5260",
+  "backendBuild": "a075c9f309fadd099dd01de58a909753a86a5260",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:557c69d1ef9bee0a4a0862eacacd4e06a99fa4e1971198dcbcdc33ef6400c24c"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:408d95fae903ba5900d90b177e741061f01f4400673c46b017c660b82d78ac24",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:62d010346880b413d2189fe993fc516b81c171cbc2d53c75dfaa0e31d936b667",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:27f8957756fd6a0b0a1993e65a905120451201a8657abc33dbac7c464539ea65",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "e1",
+  "focus": "E1 · Einführungsphase",
+  "blocks": 18,
+  "sequence": [
+   "average-and-instantaneous-rates-of-change",
+   "from-average-rate-of-change-to-the-derivative-function",
+   "net-change-in-water-volume-from-an-inflow-and-outflow-graph",
+   "domain-and-range-of-the-square-root-function",
+   "integer-powers-and-reciprocals",
+   "translating-stretching-and-reflecting-graphs-of-functions",
+   "the-degree-of-a-polynomial-and-the-shape-of-its-graph",
+   "proving-or-disproving-symmetry-in-a-polynomial-graph",
+   "checking-graphs-of-functions-using-graphing-software",
+   "finding-roots-and-their-multiplicities-by-factorising",
+   "modelling-circular-motion-with-sine-and-cosine",
+   "logarithms-and-doubling-times",
+   "predicting-where-a-projectile-launched-at-an-angle-will-land",
+   "working-with-sets-of-measurements-in-a-spreadsheet",
+   "the-spread-of-measurements",
+   "simulating-dice-rolls-on-a-computer",
+   "exponential-growth-with-a-fixed-base-amount"
+  ],
+  "leftOpen": [],
+  "status": "stalled",
+  "turns": 356,
+  "conversations": 38,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-e1/autopilot/walk-autopilot-transcript-356.json",
+   "finalSha256": "sha256:eb4df22466e6cf0aae96828646438693c3632cae882c443b2b3fa1db69558249",
+   "sha256": "sha256:5933b0c2f45ce88a6eb927d3d3d91c497159184d62d5f649afe8ee45a06e6294",
+   "bytes": 1004767,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 150,
+  "restoredOpenings": [
+   "71cec9fb-3751-4d61-8b34-c5adbbf6e5f2"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 210,
+   "firstGoalId": "0b23413e-a334-5dd3-98e5-de067208819e",
+   "chosenBy": "backend",
+   "startedInTurn": 209
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "0b23413e-a334-5dd3-98e5-de067208819e",
+     "completed": true,
+     "turn": 212,
+     "conversation": 25,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "c8698478-4662-5b52-a3e5-7994604ff0de",
+     "completed": true,
+     "turn": 214,
+     "conversation": 25,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "1b70498a-62a0-5a84-99dd-476b8af68da6",
+     "completed": true,
+     "turn": 217,
+     "conversation": 25,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "dd582580-5cd3-55b3-b05e-e1c102533737",
+     "completed": true,
+     "turn": 220,
+     "conversation": 26,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "e03eca28-9a57-5b24-877c-2e63fecee986",
+     "completed": true,
+     "turn": 222,
+     "conversation": 26,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "5836c821-d43b-5c02-9ee5-e86bb87bb054",
+     "completed": true,
+     "turn": 224,
+     "conversation": 26,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "fb4dcd2a-a6a9-5371-a2fc-95348ee130e0",
+     "completed": true,
+     "turn": 226,
+     "conversation": 26,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 7,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 218,
+   "conversation": 25,
+   "stoppedAtGoalId": "dd582580-5cd3-55b3-b05e-e1c102533737",
+   "masteredBlockGoals": 3,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 26,
+   "turn": 219,
+   "newLearningSession": true,
+   "resumedAtGoalId": "dd582580-5cd3-55b3-b05e-e1c102533737",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "fcb5b090-acf6-516a-8aab-c9851bdca872",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:fc3a2fa03270667b383fb61cab276d4dda213ca2d7ebca8fd8b8ad9fc57d844f",
+    "rubricRevision": "sha256:ebe7f957eeaad85062d44c71247d535ef744a594a28a24207608ff0afccb6347",
+    "fingerprint": "sha256:883f7131d399a96f99054ec6a75e2a0bc9253f959b582ca664ee8c0e0a11d7ea",
+    "passedAt": "2026-12-25T05:49:37.220011Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 227,
+   "taskCoverage": 0.963,
+   "handedInTurn": 228,
+   "evaluatedInTurn": 228,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 228,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 228,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:fc3a2fa03270667b383fb61cab276d4dda213ca2d7ebca8fd8b8ad9fc57d844f",
+    "rubricRevision": "sha256:ebe7f957eeaad85062d44c71247d535ef744a594a28a24207608ff0afccb6347",
+    "fingerprint": "sha256:883f7131d399a96f99054ec6a75e2a0bc9253f959b582ca664ee8c0e0a11d7ea",
+    "passedAt": "2026-12-25T05:49:37.220011Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "3095e125-fbb7-51c6-bf12-ffbb1735b9b7",
+   "toTitle": "Sachkontexte modellieren und Entscheidungen begründen",
+   "to": {
+    "outside": true
+   },
+   "turn": 228,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 209,
+   "goalId": "0b23413e-a334-5dd3-98e5-de067208819e",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 212,
+   "goalId": "c8698478-4662-5b52-a3e5-7994604ff0de",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 214,
+   "goalId": "1b70498a-62a0-5a84-99dd-476b8af68da6",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 217,
+   "goalId": "dd582580-5cd3-55b3-b05e-e1c102533737",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 220,
+   "goalId": "e03eca28-9a57-5b24-877c-2e63fecee986",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 222,
+   "goalId": "5836c821-d43b-5c02-9ee5-e86bb87bb054",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 224,
+   "goalId": "fb4dcd2a-a6a9-5371-a2fc-95348ee130e0",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 226,
+   "goalId": "fcb5b090-acf6-516a-8aab-c9851bdca872",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 228,
+   "goalId": "3095e125-fbb7-51c6-bf12-ffbb1735b9b7",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 25,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T05:45:26.418Z",
+   "endedAt": "2026-12-25T05:47:09.857Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 26,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T05:47:10.376Z",
+   "endedAt": "2026-12-25T05:49:44.139Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "0b23413e-a334-5dd3-98e5-de067208819e": "Achsenschnittpunkte und Schnittpunkte von Graphen bestimmen",
+  "c8698478-4662-5b52-a3e5-7994604ff0de": "Alternative Strategie vorschlagen",
+  "1b70498a-62a0-5a84-99dd-476b8af68da6": "Realsituationen mit linearen und quadratischen Funktionen modellieren",
+  "dd582580-5cd3-55b3-b05e-e1c102533737": "Ergebnisse zurückübersetzen",
+  "e03eca28-9a57-5b24-877c-2e63fecee986": "Plausibilität und Realisierbarkeit prüfen",
+  "5836c821-d43b-5c02-9ee5-e86bb87bb054": "Modellgrenzen benennen",
+  "fb4dcd2a-a6a9-5371-a2fc-95348ee130e0": "Modellverbesserungen vorschlagen",
+  "fcb5b090-acf6-516a-8aab-c9851bdca872": "Wo beginnt der Zielstreifen am Hang?",
+  "3095e125-fbb7-51c6-bf12-ffbb1735b9b7": "Sachkontexte modellieren und Entscheidungen begründen",
+  "839a0d75-ff37-5fa8-bbb9-5d24ea3c142a": "Die Zeitmarken im Festivalarchiv",
+  "f378917f-2ca7-4c68-bd66-3f9457095dd5": "Tupelsachverhalte in Tabellenkalkulation organisieren und Zellbezüge lesen"
+ },
+ "cost": {
+  "coachUsd": 1.1547,
+  "learnerUsd": 0.485,
+  "totalUsd": 1.6397
+ },
+ "startedAt": "2026-12-25T05:45:26.418Z",
+ "finishedAt": "2026-12-25T05:49:44.139Z",
+ "transcript": [
+  {
+   "index": 209,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Bestellregel**\n\nDer Speicher habe die Größe $S>0$. Bei der Bestellung sind $\\tfrac S2$ belegt, voll ist er, wenn\n\n$\\tfrac S2\\cdot 1{,}08^t=S \\quad\\Rightarrow\\quad 1{,}08^t=2 \\quad\\Rightarrow\\quad t=\\dfrac{\\lg 2}{\\lg 1{,}08}\\approx\\dfrac{0{,}301030}{0{,}033424}\\approx 9{,}01$\n\nEs bleiben nur etwa **9,01 Tage**. $S$ kürzt sich heraus, deshalb **reicht die Regel bei keiner Speichergröße**, wenn die Lieferung 10 Tage dauert.\n\nDie 12,5 Tage kommen aus der linearen Rechnung $100:8$. Dabei kämen jeden Tag nur 8 % des Anfangsvolumens dazu, tatsächlich sind es aber 8 % des jeweils aktuellen Volumens.\n\nKontrolle: $1{,}08^{10}\\approx 2{,}16$, nach 10 Tagen bräuchte man also etwa 108 % des Speichers.\n\n**B. Zeitmarke des alten Blatts**\n\n$84\\cdot 1{,}25^t=48 \\quad\\Rightarrow\\quad 1{,}25^t=\\tfrac47$\n\n$t=\\log_{1{,}25}\\left(\\tfrac47\\right)=\\dfrac{\\lg(4/7)}{\\lg 1{,}25}\\approx -2{,}51$\n\nDas Blatt stammt von **etwa 2,51 Tagen vor jetzt**. Das Vorzeichen ist negativ, weil das Volumen wächst (Faktor größer als 1) und 48 TB kleiner als 84 TB ist. Der Wert liegt also in der Vergangenheit.\n\nProbe: $84\\cdot 1{,}25^{\\log_{1{,}25}(4/7)}=84\\cdot\\tfrac47=48$. Passt.\n\n**C. Drei Fünftel**\n\nHat Bühne 1 den Anteil $\\tfrac35$, dann hat Bühne 2 den Anteil $\\tfrac25$, also ist das Verhältnis $\\tfrac32$:\n\n$\\dfrac{175\\cdot 1{,}43^t}{350\\cdot 1{,}10^t}=\\tfrac32 \\quad\\Rightarrow\\quad \\tfrac12\\cdot 1{,}3^t=\\tfrac32 \\quad\\Rightarrow\\quad 1{,}3^t=3$\n\n$t=\\dfrac{\\lg 3}{\\lg 1{,}3}\\approx 4{,}19$\n\nDer Anteil ist nach **etwa 4,19 Tagen** erreicht.\n\nAm Ende des vierten Tages wird er **noch nicht** erreicht: $1{,}3^4=2{,}8561<3$. Die Werte sind etwa 731,8 GB und 512,4 GB, der Anteil ist $\\tfrac{731{,}8}{1244{,}2}\\approx 58{,}8\\,\\%<60\\,\\%$. Weil $1{,}3^t$ ständig wächst, war er auch vorher nie erreicht.\n\n**D. Probelauf mit einem Ruhetag**\n\nUrsprünglich gilt für 7 Tage: $80\\cdot q^7=50$, also $q^7=\\tfrac58$.\n\nIm zweiten Durchlauf gibt es nur 6 aktive Tage, am Ruhetag ist der Faktor 1:\n\n$80\\cdot r^6=50 \\quad\\Rightarrow\\quad r=\\left(\\tfrac58\\right)^{1/6}\\approx 0{,}9247$\n\nEinstellen muss man den Restfaktor **0,9247**, also etwa 7,53 % Löschung je aktivem Tag. Ursprünglich waren es $q=\\left(\\tfrac58\\right)^{1/7}\\approx 0{,}9351$, also etwa 6,49 %. Es muss stärker gelöscht werden, weil ein Tag weniger zur Verfügung steht. Welcher Tag ruht, ist egal, weil man bei den Faktoren die Reihenfolge vertauschen kann.\n\nProbe: $80\\cdot r^6=80\\cdot\\tfrac58=50$.\n\nHalbwertszeit im Dauerbetrieb:\n\n$q^T=\\tfrac12 \\quad\\Rightarrow\\quad \\left(\\tfrac58\\right)^{T/7}=\\tfrac12 \\quad\\Rightarrow\\quad T=\\dfrac{7\\cdot\\lg 2}{\\lg 1{,}6}\\approx\\dfrac{7\\cdot 0{,}301030}{0{,}204120}\\approx 10{,}32$\n\nDie Halbwertszeit beträgt **etwa 10,32 Tage**.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# Bestanden: 12 von 12 Punkten\n\nDie Prüfung **„Die Zeitmarken im Festivalarchiv“** ist nach meiner Bewertung bestanden und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A · Bestellregel** | 3 / 3 | Du hast die Verdoppelungsdauer allgemein mit $S$ hergeleitet (≈ 9,01 Tage), die Regel für jede Speichergröße verworfen und den linearen Denkfehler hinter den 12,5 Tagen erklärt. |\n| **B · Zeitmarke** | 3 / 3 | $t=\\log_{1{,}25}\\left(\\tfrac47\\right)\\approx-2{,}51$ stimmt, das Vorzeichen ist gedeutet und die Marke exakt geprüft. |\n| **C · Drei Fünftel** | 3 / 3 | Du hast den Anteil korrekt in das Verhältnis $3:2$ übersetzt, $t\\approx4{,}19$ bestimmt und gezeigt, dass er an Tag 4 noch nicht erreicht ist. |\n| **D · Probelauf** | 3 / 3 | Der Restfaktor $\\left(\\tfrac58\\right)^{1/6}$ bei 6 aktiven Tagen und die Halbwertszeit von ≈ 10,32 Tagen sind richtig. |\n\n**Zum Lösungsweg:** Er entspricht in allen vier Teilen der Musterlösung. Zwei Dinge gehen sogar darüber hinaus:\n- In C hast du mit dem Wachstum von $1{,}3^t$ begründet, dass der Anteil auch **vor** Tag 4 nie erreicht war.\n- In D hast du erklärt, warum es egal ist, **welcher** Tag ruht.\n\nAls Nächstes ist **„Achsenschnittpunkte und Schnittpunkte von Graphen bestimmen“** dran. Ist es für dich okay, damit weiterzumachen, oder möchtest du noch Fragen zur Prüfung klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "839a0d75-ff37-5fa8-bbb9-5d24ea3c142a",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "839a0d75-ff37-5fa8-bbb9-5d24ea3c142a",
+      "expectedStateVersion": 86,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "839a0d75-ff37-5fa8-bbb9-5d24ea3c142a",
+      "savedMastery": 1,
+      "stateVersion": 87,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0b23413e-a334-5dd3-98e5-de067208819e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0b23413e-a334-5dd3-98e5-de067208819e",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.4,
+    "learner": 17.3
+   }
+  },
+  {
+   "index": 210,
+   "conversation": 25,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Achsenschnittpunkte und Schnittpunkte von Graphen bestimmen\n\nEs gehört zur Einheit **„Der Landepunkt im Modell des schrägen Wurfs“**: Wo landet ein Ball, wenn der Boden nicht eben ist, sondern ein Hang ansteigt?\n\n**Welche Linie trifft der Ball?**\n\nWaagerecht nach vorn misst $x$ die Entfernung ab Abwurf, senkrecht nach oben misst $y$ die Höhe über der Abwurfhöhe, beides in Metern. Gegeben sind die Flugbahn $y(x)=x-\\dfrac{x^2}{8}$ und der steigende Hang $g(x)=\\dfrac{x}{2}$.\n\n1. Beschreibe, was man beim Ablesen im Graphen für den Achsenschnitt und für den Landepunkt suchen müsste.\n2. Bestimme beide Schnittpunkte der Flugparabel mit der waagerechten Achse.\n3. Bestimme den Landepunkt und begründe, warum du genau diesen Punkt wählst.\n\nProbier es einfach mit deiner ersten Idee und schreib deinen Rechenweg dazu. Wenn dir das Thema noch neu ist oder du unsicher bist, erkläre ich es dir zuerst an einem Beispiel. Falls du an diesem Ziel schon früher gearbeitet hast: Was hast du dabei bereits gelöst?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 87,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0b23413e-a334-5dd3-98e5-de067208819e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "c8698478-4662-5b52-a3e5-7994604ff0de"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "0b23413e-a334-5dd3-98e5-de067208819e",
+      "expectedStateVersion": 87,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0b23413e-a334-5dd3-98e5-de067208819e",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.4
+   }
+  },
+  {
+   "index": 211,
+   "conversation": 25,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee:\n\n**1. Ablesen im Graphen:** Für die Achsenschnittpunkte suche ich, wo die Parabel die waagerechte Achse (y = 0) trifft. Für den Landepunkt suche ich, wo die Parabel die Hanglinie g schneidet, denn dort ist der Ball genauso hoch wie der Boden.\n\n**2. Schnittpunkte mit der waagerechten Achse:**\nx − x²/8 = 0\nx · (1 − x/8) = 0\nx = 0 oder x = 8\nAlso N₁(0|0) und N₂(8|0).\n\n**3. Landepunkt:**\nx − x²/8 = x/2 | − x/2\nx/2 − x²/8 = 0\nx · (1/2 − x/8) = 0\nx = 0 oder x = 4\ng(4) = 2, also sind die Schnittpunkte (0|0) und (4|2).\n\nProbe: y(4) = 4 − 16/8 = 2 ✓\n\nDer Landepunkt ist **(4|2)**. (0|0) ist zwar auch ein Schnittpunkt, aber das ist der Abwurf und nicht die Landung. (8|0) passt auch nicht: Dort wäre der Ball nur auf ebenem Boden gelandet. Hier ist er aber schon vorher bei x = 4 auf den Hang getroffen, also 4 m waagerecht entfernt und 2 m über der Abwurfhöhe.",
+   "coach": [
+    "Das ist alles richtig, sauber gerechnet und gut begründet. Du trennst klar zwischen der waagerechten Achse (Höhe null) und dem Hang (beide Höhen gleich). Auch deine Erklärung, warum (0|0) und (8|0) nicht der Landepunkt sind, passt genau.\n\nZwei Dinge fehlen noch: Du hast beschrieben, *wie* man abliest, aber noch nicht selbst an einer Zeichnung abgelesen. Und die Schnittpunkte mit der senkrechten Achse kamen noch nicht richtig vor.\n\n**Neue Aufgabe: erst zeichnen, dann prüfen**\n\nGegeben sind $f(x)=x^2-4x+3$ und $g(x)=-x+7$.\n\n1. Zeichne beide Graphen in ein Koordinatensystem, mit $x$ von $-2$ bis $7$ und $y$ von $-2$ bis $9$. Die Parabel muss nur so weit reichen, wie sie ins Bild passt.\n2. Lies **aus deiner Zeichnung** ab:\n   - die Schnittpunkte beider Graphen mit beiden Achsen,\n   - die Schnittpunkte der beiden Graphen miteinander.\n3. Bestätige die Schnittpunkte mit der **senkrechten** Achse rechnerisch und prüfe einen Schnittpunkt der beiden Graphen durch Einsetzen in beide Terme.\n\nSchick mir am besten ein Foto deiner Zeichnung und dazu deine abgelesenen Punkte."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0b23413e-a334-5dd3-98e5-de067208819e",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.8,
+    "learner": 4.8
+   }
+  },
+  {
+   "index": 212,
+   "conversation": 25,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ein Foto kann ich gerade nicht schicken, deshalb beschreibe ich dir meine Zeichnung.\n\n**1. Zeichnung**\n\nWertetabelle für f(x) = x² − 4x + 3:\n\n| x | −1 | 0 | 1 | 2 | 3 | 4 | 5 |\n|---|---|---|---|---|---|---|---|\n| f(x) | 8 | 3 | 0 | −1 | 0 | 3 | 8 |\n\nDie Punkte habe ich zu einer nach oben geöffneten Parabel mit Scheitel (2|−1) verbunden. g ist eine fallende Gerade durch (0|7) und (7|0).\n\n**2. Abgelesen**\n\n- Parabel mit der waagerechten Achse: (1|0) und (3|0)\n- Parabel mit der senkrechten Achse: (0|3)\n- Gerade mit der waagerechten Achse: (7|0)\n- Gerade mit der senkrechten Achse: (0|7)\n- Parabel mit der Geraden: (−1|8) und (4|3)\n\n**3. Prüfen**\n\nSenkrechte Achse (x = 0):\nf(0) = 0 − 0 + 3 = 3, also (0|3) ✓\ng(0) = −0 + 7 = 7, also (0|7) ✓\n\nSchnittpunkt (4|3):\nf(4) = 16 − 16 + 3 = 3\ng(4) = −4 + 7 = 3 ✓\n\nBeide Terme liefern 3, also liegt der Punkt auf beiden Graphen.",
+   "coach": [
+    "Alles richtig. **Das Lernziel „Achsenschnittpunkte und Schnittpunkte von Graphen bestimmen“ ist damit gemeistert und gespeichert.**\n\n- **Zeichnung:** Deine Wertetabelle, der Scheitel (2|−1) und die Gerade durch (0|7) und (7|0) passen zusammen, und alle abgelesenen Punkte stimmen.\n- **Beide Achsen:** Du hast sauber unterschieden. An der senkrechten Achse ist x = 0, an der waagerechten ist der Funktionswert null.\n- **Probe:** f(4) = g(4) = 3 zeigt, dass (4|3) auf beiden Graphen liegt. Auch (−1|8) stimmt, denn f(−1) = g(−1) = 8.\n\nEin Tipp für später: Abgelesene Werte können bei krummen Zahlen ungenau sein. Dann liefert erst die Rechnung den exakten Punkt.\n\nGenau daran knüpft das nächste Thema an: **„Alternative Strategie vorschlagen“**, also verschiedene Lösungswege vergleichen. Ist es okay, wenn wir damit weitermachen, oder hast du noch Fragen zum bisherigen Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "0b23413e-a334-5dd3-98e5-de067208819e",
+      "expectedStateVersion": 87,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "0b23413e-a334-5dd3-98e5-de067208819e",
+      "savedMastery": 1,
+      "stateVersion": 88,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c8698478-4662-5b52-a3e5-7994604ff0de",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c8698478-4662-5b52-a3e5-7994604ff0de",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8,
+    "learner": 5.5
+   }
+  },
+  {
+   "index": 213,
+   "conversation": 25,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Alternative Strategie vorschlagen\n\nWir bleiben beim Ball am Hang. Bisher hast du den Landepunkt durch Gleichsetzen gefunden. Jetzt geht es darum, welche anderen Wege es gibt und was jeder davon kann.\n\n**Zwei Wege zum Treffpunkt**\n\n$x$ misst waagerecht nach vorn ab Abwurf, Höhen zählen vom Boden am Abwurf nach oben, alles in Metern. Die Flugbahn lautet $y(x)=2+\\dfrac{x}{2}-\\dfrac{x^2}{8}$, der Hang $g(x)=\\dfrac{x}{2}$. Bei $x=3$ liegt die Bahn über dem Hang, bei $x=5$ darunter.\n\n1. Skizziere **zwei verschiedene Lösungsstrategien**, um die Landestelle zu finden. Eine davon sollte ohne Gleichsetzen auskommen. Führe beide so weit aus, dass man sieht, was sie liefern.\n2. Erkläre, was dir die Angaben zu $x=3$ und $x=5$ über die Landestelle verraten und was noch nicht.\n3. Bestimme die genaue Landestelle und begründe sie.\n4. Vergleiche kurz Vor- und Nachteile deiner beiden Wege. Wann würdest du welchen nehmen?\n\nStichpunkte reichen. Wenn du unsicher bist, was als „andere Strategie“ zählt, zeige ich es dir zuerst an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "c8698478-4662-5b52-a3e5-7994604ff0de",
+      "expectedStateVersion": 88,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c8698478-4662-5b52-a3e5-7994604ff0de",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.5,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 214,
+   "conversation": 25,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Zwei Strategien**\n\n**Weg A: Gleichsetzen (rechnerisch)**\n2 + x/2 − x²/8 = x/2 | − x/2\n2 − x²/8 = 0\nx² = 16, also x = 4 oder x = −4\nEr liefert die exakte Stelle. x = −4 liegt hinter dem Abwurf und fällt weg.\n\n**Weg B: Höhen vergleichen und das Intervall halbieren (ohne Gleichsetzen)**\nIch setze Werte ein und schaue, ob der Ball über oder unter dem Hang ist.\n\n| x | y(x) | g(x) | Ball ist |\n|---|---|---|---|\n| 3 | 2,375 | 1,5 | über dem Hang |\n| 5 | 1,375 | 2,5 | unter dem Hang |\n| 4 (Mitte) | 2 | 2 | genau auf dem Hang |\n\nHier trifft die Mitte sofort. Sonst würde ich mit der Hälfte weitermachen, in der „über“ zu „unter“ wechselt, bis es genau genug ist.\n\n**2. Was x = 3 und x = 5 verraten**\nBei x = 3 ist der Ball über dem Hang, bei x = 5 rechnerisch darunter. Beide Graphen verlaufen ohne Sprünge, also müssen sie sich dazwischen mindestens einmal schneiden.\nDie Angaben allein sagen aber noch nicht, wo genau das ist. Sie sagen auch nicht, ob der Ball nicht schon vor x = 3 den Hang getroffen hat.\n\n**3. Landestelle**\nDie Landestelle ist x = 4 mit g(4) = 2, also der Punkt **(4|2)**.\nProbe: y(4) = 2 + 2 − 2 = 2 ✓\nBegründung: Der Höhenunterschied y(x) − g(x) = 2 − x²/8 ist für 0 ≤ x < 4 positiv, der Ball ist also vorher noch in der Luft. Bei x = 4 ist der Unterschied zum ersten Mal null.\n\n**4. Vergleich**\n- **Gleichsetzen:** Es ist exakt, schnell und zeigt alle Schnittstellen. Dafür muss man die Gleichung lösen können.\n- **Intervallhalbierung:** Man muss nur einsetzen, und es klappt auch bei Gleichungen, die man nicht umstellen kann. Oft bekommt man aber nur einen Näherungswert, es kann mühsam sein, und weitere Schnittstellen kann man übersehen.\n\nIch würde Gleichsetzen nehmen, wenn die Gleichung wie hier einfach lösbar ist. Die Intervallhalbierung nehme ich, wenn sie das nicht ist oder eine Näherung reicht.",
+   "coach": [
+    "Sehr gut gelöst. **Das Lernziel „Alternative Strategie vorschlagen“ ist gemeistert und gespeichert.**\n\n- **Zwei echte Strategien:** Gleichsetzen liefert die Stelle exakt. Die Intervallhalbierung kommt allein durch Einsetzen ans Ziel, und du hast erklärt, wie es weiterginge, wenn die Mitte nicht sofort träfe.\n- **Kritisch gedacht:** Aus $x=3$ und $x=5$ folgt nur, dass dazwischen ein Treffpunkt liegt. Dass es davor schon einen geben könnte, hast du selbst bemerkt. Deine Begründung über $2-\\dfrac{x^2}{8}>0$ für $0\\le x<4$ schließt genau diese Lücke.\n- **Vergleich:** Du hast Vor- und Nachteile abgewogen und gesagt, wann du welchen Weg nimmst.\n\nAls Nächstes käme **„Realsituationen mit linearen und quadratischen Funktionen modellieren“**: Dort stellst du die Gleichungen für Flugbahn und Hang selbst auf. Ist es okay, wenn wir damit weitermachen, oder hast du noch Fragen zum bisherigen Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "c8698478-4662-5b52-a3e5-7994604ff0de",
+      "expectedStateVersion": 88,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "c8698478-4662-5b52-a3e5-7994604ff0de",
+      "savedMastery": 1,
+      "stateVersion": 89,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1b70498a-62a0-5a84-99dd-476b8af68da6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1b70498a-62a0-5a84-99dd-476b8af68da6",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.8,
+    "learner": 10.3
+   }
+  },
+  {
+   "index": 215,
+   "conversation": 25,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Realsituationen mit linearen und quadratischen Funktionen modellieren\n\nBisher waren Flugbahn und Hang vorgegeben. Jetzt baust du beide Modelle selbst aus den Messdaten.\n\n**Aus einem Vermessungsblatt**\n\nMiss $x$ waagerecht nach vorn ab Abwurf, die Höhe senkrecht nach oben ab der Bodenhöhe am Abwurf, beides in Metern.\n\n- Der gerade Hang erreicht bei $x=12$ die Höhe $3$.\n- Die Flugparabel hat den Scheitel $(6\\mid5)$ und beginnt in der Höhe $2$.\n\n1. Stelle das Modell $g(x)$ für den Hang auf und begründe die gewählte Funktionsart. Erkläre, was die Steigung hier bedeutet.\n2. Stelle das Modell $y(x)$ für die Flugbahn auf, begründe seine Form und bestimme alle Parameter.\n3. Prüfe mit deinem Modell den Abwurfpunkt.\n4. Deute den Scheitelpunkt und das Vorzeichen deines Öffnungsfaktors in der Situation.\n\nSchreib deinen Rechenweg dazu. Wenn du zuerst ein Beispiel zum Aufstellen solcher Modelle sehen möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "1b70498a-62a0-5a84-99dd-476b8af68da6",
+      "expectedStateVersion": 89,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1b70498a-62a0-5a84-99dd-476b8af68da6",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.5,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 216,
+   "conversation": 25,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Hang**\nDer Hang ist gerade, also nehme ich eine lineare Funktion g(x) = m·x + b.\n\n- Am Abwurf zähle ich die Höhe ab dem Boden, also g(0) = 0 und damit b = 0.\n- g(12) = 3, also m = 3/12 = 1/4.\n\n**g(x) = x/4**\n\nDie Steigung 1/4 bedeutet: Pro 1 m waagerecht nach vorn steigt der Hang um 0,25 m, also um 25 %.\n\n**2. Flugbahn**\nDie Flugbahn ist eine Parabel und der Scheitel ist bekannt, deshalb nehme ich die Scheitelpunktform:\n\ny(x) = a·(x − 6)² + 5\n\nDie Anfangshöhe ist 2, also y(0) = 2:\na·36 + 5 = 2\n36a = −3\na = −1/12\n\n**y(x) = −(x − 6)²/12 + 5**\nAusmultipliziert: y(x) = −x²/12 + x + 2\n\n**3. Abwurfpunkt prüfen**\ny(0) = −36/12 + 5 = −3 + 5 = 2 ✓\nDer Ball wird also bei (0|2) abgeworfen, 2 m über dem Boden (g(0) = 0).\n\n**4. Deutung**\n\n- Der Scheitel (6|5) ist der höchste Punkt der Flugbahn: 6 m waagerecht vom Abwurf entfernt ist der Ball 5 m über der Bodenhöhe am Abwurf. Über dem Hang selbst sind es dort nur 5 − g(6) = 5 − 1,5 = 3,5 m.\n- a = −1/12 ist negativ, die Parabel ist also nach unten geöffnet. Der Ball steigt erst und fällt dann wieder, weil die Schwerkraft ihn nach unten zieht.",
+   "coach": [
+    "Alles richtig: beide Modelle stimmen, die Parameter sind sauber hergeleitet. Stark ist dein Hinweis, dass der Ball am Scheitel zwar 5 m über der Abwurfbodenhöhe ist, aber nur 3,5 m über dem Hang.\n\nBevor das Ziel sitzt, fehlt noch die Gegenrichtung: ein Modell ohne Scheitelpunkt, und ein Hang, der zu einem gewünschten Landepunkt passen soll.\n\n**Zweites Vermessungsblatt**\n\nAchsen wie eben, alles in Metern. Diesmal ist der Scheitel unbekannt. Die Flugbahn hat die Form $y(x)=2+x+a x^2$ und geht durch den Punkt $(4\\mid4)$.\n\n1. Bestimme $a$.\n2. Ein gerader Hang beginnt am Boden beim Abwurf in $(0\\mid0)$. Der Ball soll genau bei $x=8$ auf ihm landen. Welche Steigung muss der Hang haben? Gib $g(x)$ an.\n3. Jemand sagt: „Für die Flugbahn reicht auch eine Gerade durch $(0\\mid2)$ und $(4\\mid4)$.“ Was meinst du dazu?\n4. Jemand anderes hat im Gelände nur den Start und den Landepunkt vermessen. Ist damit bewiesen, dass der Hang dazwischen gerade ist?\n\nBei 3 und 4 reichen ein bis zwei Sätze."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1b70498a-62a0-5a84-99dd-476b8af68da6",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.6,
+    "learner": 5.9
+   }
+  },
+  {
+   "index": 217,
+   "conversation": 25,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. a bestimmen**\n(4|4) einsetzen:\n2 + 4 + 16a = 4\n16a = −2\n**a = −1/8**, also y(x) = 2 + x − x²/8\nProbe: y(4) = 2 + 4 − 2 = 4 ✓\n\n**2. Hang**\nBei x = 8 ist der Ball in der Höhe y(8) = 2 + 8 − 8 = 2. Dort muss auch der Hang sein:\ng(8) = m · 8 = 2, also m = 1/4\n**g(x) = x/4**\n\nKontrolle, ob der Ball nicht schon vorher aufkommt:\ny(x) = g(x) führt auf x² − 6x − 16 = 0, also x = 8 oder x = −2. x = −2 liegt hinter dem Abwurf, deshalb ist x = 8 wirklich die erste Landung ✓\n\n**3. Gerade statt Parabel?**\nNein. Die Gerade y = x/2 + 2 geht zwar durch beide Punkte, steigt aber immer weiter, während der Ball wieder herunterfällt. Bei x = 8 läge sie z. B. bei 6 m statt bei 2 m.\n\n**4. Ist der Hang damit gerade?**\nNein. Durch Start und Landepunkt kann man auch viele krumme Linien legen, dazwischen könnten Buckel oder Mulden sein. Dafür müsste man weitere Punkte im Gelände vermessen, und dass der Hang gerade ist, bleibt sonst eine Modellannahme.",
+   "coach": [
+    "Alles richtig. **Das Lernziel „Realsituationen mit linearen und quadratischen Funktionen modellieren“ ist gemeistert und gespeichert.**\n\n- **Parameter bestimmen:** Du hast $a$ sowohl aus der Scheitelpunktform als auch aus der Form $2+x+ax^2$ sicher berechnet. Auch die Hangsteigung aus dem gewünschten Landepunkt stimmt.\n- **Selbst kontrolliert:** Du hast geprüft, dass der Ball nicht schon vor $x=8$ aufkommt. Das wird leicht vergessen.\n- **Modellwahl:** Du hast erklärt, warum eine Gerade für die Flugbahn nicht reicht, obwohl sie durch beide Punkte geht. Und du hast erkannt, dass der gerade Hang nur eine Annahme ist.\n\nAls Nächstes käme **„Ergebnisse zurückübersetzen“**: Dort geht es darum, was berechnete Lösungen in der Situation bedeuten und welche davon zählen. Ist es okay, wenn wir damit weitermachen, oder hast du noch Fragen zum bisherigen Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "1b70498a-62a0-5a84-99dd-476b8af68da6",
+      "expectedStateVersion": 89,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "1b70498a-62a0-5a84-99dd-476b8af68da6",
+      "savedMastery": 1,
+      "stateVersion": 90,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "dd582580-5cd3-55b3-b05e-e1c102533737",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "dd582580-5cd3-55b3-b05e-e1c102533737",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.1,
+    "learner": 5.8
+   }
+  },
+  {
+   "index": 218,
+   "conversation": 25,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. Wenn du weitermachen möchtest, starte einfach auf [skillpilot.com](https://skillpilot.com/) über „Lernen starten“. Bis dann und noch schöne Weihnachtstage! 🎄"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "dd582580-5cd3-55b3-b05e-e1c102533737",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.5
+   }
+  },
+  {
+   "index": 219,
+   "conversation": 26,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Ergebnisse zurückübersetzen**\n\nAusgerechnet ist beim schrägen Wurf schnell etwas. Aber was bedeutet das Ergebnis für jemanden, der unten am Hang steht und den Ball holen soll? Darum geht es jetzt.\n\n**Zwei richtige Lösungen**\n\nIn Metern misst $x$ waagerecht nach vorn ab dem Abwurf und $y$ senkrecht nach oben ab dem Boden am Abwurf. Ein Ball fliegt auf einer Parabel $y(x)$ über einen Hang mit $g(x) = -\\dfrac{x}{8}$. Der Höhenunterschied zwischen Ball und Hang ist\n\n$$y(x) - g(x) = \\frac{(x+1)(16-x)}{16}$$\n\n1. Gib beide Schnittpunkte von Flugparabel und Hang an.\n2. Formuliere die Landung für jemanden, der den Ball holen soll. Erkläre dabei, welchen Punkt du wählst und warum, und was seine beiden Zahlen bedeuten (Richtung und Bezugshöhe).\n\nSchreib einfach auf, wie weit du kommst. Wenn du lieber erst eine Erklärung an einem Beispiel möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 90,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "dd582580-5cd3-55b3-b05e-e1c102533737",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "f378917f-2ca7-4c68-bd66-3f9457095dd5"
+       ],
+       "offered": 18
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "dd582580-5cd3-55b3-b05e-e1c102533737",
+      "expectedStateVersion": 90,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "dd582580-5cd3-55b3-b05e-e1c102533737",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.1
+   }
+  },
+  {
+   "index": 220,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Schnittpunkte**\n\nBall und Hang treffen sich, wenn der Höhenunterschied null ist:\n\n$$\\frac{(x+1)(16-x)}{16} = 0 \\;\\Rightarrow\\; x = -1 \\text{ oder } x = 16$$\n\nDie y-Werte bekomme ich aus $g(x) = -\\frac{x}{8}$:\n\n- $g(-1) = \\frac{1}{8}$, also $S_1(-1 \\mid 0{,}125)$\n- $g(16) = -2$, also $S_2(16 \\mid -2)$\n\n**2. Landung**\n\nIch nehme $S_2$, weil der Ball nach vorn geworfen wird, also in Richtung positiver $x$-Werte. $S_1$ liegt 1 m *hinter* dem Abwurf. Dort schneidet zwar die verlängerte Parabel den Hang, aber der Ball war da nie.\n\nFür die Person, die den Ball holt: **„Der Ball landet, waagerecht gemessen, 16 m vor der Abwurfstelle, und die Stelle liegt 2 m tiefer als der Boden, auf dem abgeworfen wurde.“**\n\nDie 16 ist also die waagerechte Entfernung in Wurfrichtung, nicht die Strecke, die man den Hang entlang läuft. Die $-2$ bezieht sich auf den Boden am Abwurf, nicht auf die Hand. Das Minus heißt „darunter“.\n\nKurze Probe: Bei $x = 0$ ist der Höhenunterschied $\\frac{1 \\cdot 16}{16} = 1$. Der Ball wird also 1 m über dem Boden abgeworfen, das passt.",
+   "coach": [
+    "**Richtig gelöst.** Das Lernziel **„Ergebnisse zurückübersetzen“** ist damit nach meiner Einschätzung erreicht und gespeichert.\n\n- **Schnittpunkte:** $S_1(-1 \\mid 0{,}125)$ und $S_2(16 \\mid -2)$ stimmen.\n- **Auswahl:** Du hast $S_1$ begründet ausgeschlossen: Er liegt hinter dem Abwurf, dort ist der Ball nie geflogen.\n- **Bedeutung:** 16 m ist die waagerechte Entfernung, nicht der Weg am Hang. Die $-2$ m beziehen sich auf den Boden am Abwurf.\n- **Probe:** Mit $x = 0$ hast du zusätzlich gezeigt, dass der Ball 1 m über dem Boden startet.\n\nEine kleine Ergänzung: Dass $S_2$ wirklich die *erste* Berührung nach dem Abwurf ist, sieht man daran, dass der Höhenunterschied für $0 \\le x < 16$ positiv ist.\n\nAls Nächstes käme **„Plausibilität und Realisierbarkeit prüfen“**: Kann eine berechnete Landung von der Größenordnung her überhaupt stimmen, und kommt der Ball wirklich dort an?\n\nWollen wir damit weitermachen, oder hast du noch Fragen zur Landung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "dd582580-5cd3-55b3-b05e-e1c102533737",
+      "expectedStateVersion": 90,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "dd582580-5cd3-55b3-b05e-e1c102533737",
+      "savedMastery": 1,
+      "stateVersion": 91,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e03eca28-9a57-5b24-877c-2e63fecee986",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e03eca28-9a57-5b24-877c-2e63fecee986",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.2,
+    "learner": 5.9
+   }
+  },
+  {
+   "index": 221,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Plausibilität und Realisierbarkeit prüfen**\n\nEin Ergebnis kann ordentlich aussehen und trotzdem nicht stimmen. Deshalb prüfst du jetzt einen Bericht, bevor jemand losgeht, um den Ball zu suchen.\n\n**Stimmt der Fundbericht?**\n\nVom Abwurf aus misst $x$ waagerecht nach vorn in Metern, die Höhe zählt in Metern vom Boden am Start nach oben. Der Hang ist $g(x) = \\dfrac{x}{6}$. Der Höhenunterschied der Flugbahn zum Hang beträgt\n\n$$y(x) - g(x) = \\frac{(18-x)(x+2)}{18}$$\n\nIm Bericht steht: **„Landung nach 18 Sekunden auf 30 Metern Höhe.“**\n\nPrüfe den Bericht:\n\n1. **Einheit:** Passen die Angaben zu den Größen im Modell?\n2. **Größenordnung:** Kann die genannte Höhe stimmen? Prüfe sie unabhängig vom Bericht.\n3. **Erreichbarkeit:** Kommt der Ball im Modell vom Start aus wirklich bis zur Landestelle, ohne den Hang schon vorher zu berühren? Begründe.\n\nErkläre jeweils kurz, was eine Auffälligkeit im Sachzusammenhang bedeutet, und gib an, wie der Bericht richtig lauten müsste."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "e03eca28-9a57-5b24-877c-2e63fecee986",
+      "expectedStateVersion": 91,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e03eca28-9a57-5b24-877c-2e63fecee986",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.5,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 222,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Einheit**\n\n„18 Sekunden“ passt nicht. $x$ ist im Modell eine waagerechte Strecke in Metern, keine Zeit, und das Modell sagt nichts über die Flugdauer. Richtig ist: 18 m waagerecht vor der Abwurfstelle.\n\n**2. Größenordnung**\n\nDie Landung ist dort, wo der Höhenunterschied null ist:\n\n$$\\frac{(18-x)(x+2)}{18}=0 \\Rightarrow x=18 \\text{ oder } x=-2$$\n\n$x=-2$ liegt hinter dem Abwurf und fällt weg. Die Höhe der Landestelle ist $g(18)=\\frac{18}{6}=3$, also 3 m und nicht 30 m.\n\nZur Kontrolle habe ich die höchste Stelle der Flugbahn berechnet:\n\n$$y(x)=\\frac{(18-x)(x+2)}{18}+\\frac{x}{6}=-\\frac{1}{18}x^2+\\frac{19}{18}x+2$$\n\nDer Scheitel liegt bei $x=9{,}5$ mit $y(9{,}5)\\approx 7{,}0$. Der Ball kommt also nie höher als etwa 7 m, deshalb sind 30 m unmöglich. Vermutlich ist beim Bericht eine Null zu viel hineingeraten.\n\nProbe: $y(18)=-18+19+2=3$, das passt zu $g(18)$.\n\n**3. Erreichbarkeit**\n\nBeim Start ist der Höhenunterschied $y(0)-g(0)=\\frac{18\\cdot 2}{18}=2$, der Ball wird also 2 m über dem Boden abgeworfen. Für $0\\le x<18$ sind $18-x$ und $x+2$ beide positiv. Damit ist $y(x)-g(x)>0$, der Ball ist die ganze Zeit über dem Hang und berührt ihn erst bei $x=18$. Die Landestelle wird also wirklich erreicht (im Modell, ohne Hindernisse wie Bäume).\n\n**Richtiger Bericht:** „Der Ball landet, waagerecht gemessen, 18 m vor der Abwurfstelle am Hang, 3 m höher als der Boden am Start.“",
+   "coach": [
+    "**Sehr gründlich geprüft.** Das Lernziel **„Plausibilität und Realisierbarkeit prüfen“** ist damit nach meiner Einschätzung erreicht und gespeichert.\n\n- **Einheit:** Du hast erkannt, dass $x$ eine Strecke ist und das Modell keine Aussage über die Flugzeit macht.\n- **Größenordnung:** $g(18) = 3$ m widerlegt die 30 m. Mit dem Scheitel (etwa 7 m bei $x = 9{,}5$) hast du zusätzlich gezeigt, dass der Ball diese Höhe nirgends erreicht.\n- **Erreichbarkeit:** Du hast die Vorzeichen für den ganzen Bereich $0 \\le x < 18$ begründet, nicht nur Start und Ende geprüft.\n- **Bericht:** Deine Korrektur nennt Richtung, Entfernung und Bezugshöhe.\n\nNur eines ist nicht belegt: Dass bei den 30 m „eine Null zu viel“ steht, ist eine mögliche Erklärung, mehr nicht. Sicher ist nur, dass 30 m nicht zum Modell passen.\n\nDein Zusatz „ohne Hindernisse wie Bäume“ führt direkt zum nächsten Thema, **„Modellgrenzen benennen“**: Wie weit kann man einer sauber berechneten Landestelle draußen trauen?\n\nWollen wir damit weitermachen, oder hast du noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e03eca28-9a57-5b24-877c-2e63fecee986",
+      "expectedStateVersion": 91,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e03eca28-9a57-5b24-877c-2e63fecee986",
+      "savedMastery": 1,
+      "stateVersion": 92,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5836c821-d43b-5c02-9ee5-e86bb87bb054",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5836c821-d43b-5c02-9ee5-e86bb87bb054",
+    "masteredBlockGoals": 5,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.6,
+    "learner": 8.2
+   }
+  },
+  {
+   "index": 223,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Modellgrenzen benennen**\n\nEine Rechnung kann fehlerfrei sein und der Ball trotzdem woanders aufkommen. Entscheidend ist, was das Modell vereinfacht.\n\n**Wie genau ist die Marke?**\n\nDie Landemarke liegt laut Punktmodell 11 m waagerecht vor dem Abwurf. Höhen werden senkrecht ab der Bodenhöhe am Start gemessen. Auf den letzten Metern ist der Boden uneben, die Bahn der Ballmitte wurde als Parabel angesetzt.\n\n1. Nenne zwei konkrete Modellgrenzen. Welche Annahme steckt jeweils dahinter, und was bedeutet sie für die Marke?\n2. Schätze die Aussagekraft ein: Was darf man mit den 11 m behaupten und was nicht? Was bräuchte man, um es genauer sagen zu können?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "5836c821-d43b-5c02-9ee5-e86bb87bb054",
+      "expectedStateVersion": 92,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5836c821-d43b-5c02-9ee5-e86bb87bb054",
+    "masteredBlockGoals": 5,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.6,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 224,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Zwei Modellgrenzen**\n\n**a) Kein Luftwiderstand und kein Wind.** Die Annahme ist, dass nur die Schwerkraft wirkt, deshalb ist die Bahn eine Parabel. In Wirklichkeit bremst die Luft den Ball, er kommt dann eher **vor** den 11 m auf. Wind kann ihn auch weiter tragen oder zur Seite drücken. Eine seitliche Abweichung kommt im Modell gar nicht vor, weil es nur $x$ und $y$ gibt.\n\n**b) Der Boden wird als glatt angenommen.** Gerechnet wird mit einer einfachen Hanglinie, auf den letzten Metern ist der Boden aber uneben. Liegt dort ein Buckel, trifft der Ball früher auf (bei weniger als 11 m). Liegt dort eine Mulde, fliegt er weiter (mehr als 11 m). Wie viel das ausmacht, hängt davon ab, wie steil der Ball ankommt: Bei flacher Bahn verschiebt schon eine kleine Unebenheit die Stelle deutlich.\n\n(Dazu kommt noch, dass der Ball kein Punkt ist. Seine Unterseite berührt den Boden etwas früher, als die Ballmitte die Hanglinie erreichen würde. Das macht aber vermutlich nur wenige Zentimeter aus.)\n\n**2. Aussagekraft**\n\n**Behaupten darf man:** „Nach dem Modell kommt der Ball ungefähr 11 m waagerecht vor der Abwurfstelle zum ersten Mal auf. Dort sollte man anfangen zu suchen.“\n\n**Nicht behaupten darf man:**\n- dass er genau bei 11,00 m aufkommt,\n- dass er dort liegen bleibt, denn Springen und Rollen sind nicht im Modell,\n- wie groß der Fehler höchstens ist, denn dafür habe ich keine Daten.\n\n**Für eine genauere Aussage bräuchte man:**\n- das gemessene Bodenprofil rund um die Marke,\n- Angaben zu Wind, Luftwiderstand und Ballradius,\n- am besten Probewürfe oder ein Video, um die berechnete Bahn mit der echten zu vergleichen. Aus der Streuung könnte man dann einen Suchbereich angeben, etwa „11 m plus/minus so viel“.",
+   "coach": [
+    "**Richtig gut eingeschätzt.** Das Lernziel **„Modellgrenzen benennen“** ist damit nach meiner Einschätzung erreicht und gespeichert.\n\n- **Annahmen und Folgen:** Du hast Luft, Boden und Punktmodell jeweils mit einer Wirkung auf die Marke verbunden, bei Buckel und Mulde auch mit der Richtung.\n- **Aussagekraft:** Du trennst klar zwischen „laut Modell ungefähr 11 m, dort suchen“ und einer gemessenen Landung.\n- **Keine erfundene Genauigkeit:** Ohne Daten gibst du keine Fehlergrenze an und sagst, wie man eine bekäme.\n\nEine Präzisierung zum Ballradius: Dass der Effekt nur wenige Zentimeter ausmacht, ist eine Schätzung. Bei sehr flachem Auftreffen kann die waagerechte Verschiebung größer sein als der Radius selbst, aus demselben Grund, den du bei den Unebenheiten genannt hast.\n\nAls Nächstes käme **„Modellverbesserungen vorschlagen“**: Wie baut man so eine Grenze, etwa den unebenen Boden, ins Modell ein, und in welche Richtung ändert sich dann die Landestelle?\n\nWollen wir damit weitermachen, oder hast du noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "5836c821-d43b-5c02-9ee5-e86bb87bb054",
+      "expectedStateVersion": 92,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "5836c821-d43b-5c02-9ee5-e86bb87bb054",
+      "savedMastery": 1,
+      "stateVersion": 93,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "fb4dcd2a-a6a9-5371-a2fc-95348ee130e0",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fb4dcd2a-a6a9-5371-a2fc-95348ee130e0",
+    "masteredBlockGoals": 6,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.2,
+    "learner": 8.2
+   }
+  },
+  {
+   "index": 225,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Modellverbesserungen vorschlagen**\n\nEine Modellgrenze zu benennen ist der erste Schritt. Jetzt baust du eine ins Modell ein und sagst voraus, was sich dadurch ändert.\n\n**Eine abgesenkte Fläche**\n\n$x$ misst in Metern waagerecht nach vorn ab Abwurf, Höhen werden in Metern senkrecht ab dem Boden am Start gemessen. Der Ball war bis zur alten Landestelle über dem Gelände. Eine Vermessung zeigt nun im Landebereich eine Mulde. Dort liegt das Gelände überall unter der alten Geraden, auch an der alten Landestelle. Weiter vorn trifft die fortgesetzte Flugbahn wieder auf Gelände.\n\n1. Schlage eine Verbesserung des Modells vor: Welche Daten verwendest du, und wie beschreibst du damit das Gelände?\n2. In welche Richtung ändert sich die Landestelle? Begründe das.\n3. Wie kontrollierst du, ob die Verbesserung wirklich trägt?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "fb4dcd2a-a6a9-5371-a2fc-95348ee130e0",
+      "expectedStateVersion": 93,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fb4dcd2a-a6a9-5371-a2fc-95348ee130e0",
+    "masteredBlockGoals": 6,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.1,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 226,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Verbesserung des Modells**\n\nIch lasse die Flugparabel $y(x)$ wie bisher und ersetze nur das Gelände.\n\n- **Daten:** Entlang der Wurfrichtung messe ich im Landebereich mehrere Punkte $(x_i \\mid h_i)$, also die waagerechte Entfernung und die Höhe gegenüber dem Boden am Start. Besonders wichtig sind die Ränder, die tiefste Stelle und Knicke der Mulde.\n- **Gelände:** Ich verbinde benachbarte Punkte durch Geradenstücke und bekomme eine stückweise lineare Funktion $h(x)$. Außerhalb der Mulde bleibt die alte Gerade.\n- **Neue Landestelle:** Das ist die erste Stelle nach dem Abwurf mit $y(x) - h(x) = 0$.\n\n**2. Richtung**\n\nDie Landestelle rückt **weiter nach vorn**, also zu größerem $x$.\n\n- An der alten Stelle gilt $y(x_\\text{alt}) = g(x_\\text{alt})$. Jetzt ist dort $h(x_\\text{alt}) < g(x_\\text{alt})$, also $y(x_\\text{alt}) - h(x_\\text{alt}) > 0$. Der Ball ist dort noch in der Luft.\n- Vorher kann er auch nicht aufkommen: Bis $x_\\text{alt}$ war er über der alten Geraden, und das neue Gelände liegt höchstens so hoch wie diese.\n\nAlso ist $x_\\text{neu} > x_\\text{alt}$. Weil der Ball dort vermutlich schon fällt, liegt die neue Stelle auch tiefer als die alte. Wie viel weiter er fliegt, kann ich ohne Messwerte nicht sagen.\n\n**3. Kontrolle**\n\n- **Rechnerisch:** Ich setze $x_\\text{neu}$ ein und prüfe, ob $y = h$ ist und ob $x_\\text{neu}$ wirklich in dem Geradenstück liegt, mit dem ich gerechnet habe.\n- **Kein früherer Kontakt:** $y - h$ muss an allen Messpunkten davor positiv sein. Auf jedem Geradenstück ist $y - h$ eine nach unten geöffnete Parabel. Sind beide Enden positiv, ist sie also auch dazwischen positiv.\n- **Gelände:** Ich messe ein paar zusätzliche Punkte, die ich nicht benutzt habe, und vergleiche sie mit $h(x)$.\n- **Wirklichkeit:** Ich mache mehrere Probewürfe mit möglichst gleichem Abwurf und schaue, ob die ersten Auftreffpunkte näher an $x_\\text{neu}$ liegen als an $x_\\text{alt}$. Wenn nicht, ist vielleicht etwas anderes wichtiger, etwa der Luftwiderstand.",
+   "coach": [
+    "**Sehr gut, auch die Begründung sitzt.** Das Lernziel **„Modellverbesserungen vorschlagen“** ist damit nach meiner Einschätzung erreicht und gespeichert.\n\n- **Verbesserung:** Die Messdaten und das stückweise lineare Gelände sind konkret, die Flugbahn bleibt bewusst unverändert.\n- **Richtung:** Du hast beides gezeigt: An der alten Stelle ist der Ball noch in der Luft, und vorher kann er nicht aufkommen. Daraus folgt $x_\\text{neu} > x_\\text{alt}$.\n- **Kontrolle:** Dein Argument, dass zwei positive Enden bei einer nach unten geöffneten Parabel für das ganze Stück reichen, ist stark. Du trennst außerdem die Rechenprobe vom Vergleich mit neuen Messpunkten und Probewürfen.\n\nAls Nächstes käme die **Prüfungsaufgabe „Wo beginnt der Zielstreifen am Hang?“**. Sie läuft wie eine schriftliche Arbeit: Du bekommst alle Teile auf einmal, bearbeitest sie allein und gibst einmal ab. Maximal sind es 12 Punkte, und Hilfen oder Zwischenrückmeldungen gibt es erst nach der Abgabe.\n\nMöchtest du sie jetzt starten, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "fb4dcd2a-a6a9-5371-a2fc-95348ee130e0",
+      "expectedStateVersion": 93,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "fb4dcd2a-a6a9-5371-a2fc-95348ee130e0",
+      "savedMastery": 1,
+      "stateVersion": 94,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "fcb5b090-acf6-516a-8aab-c9851bdca872",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fcb5b090-acf6-516a-8aab-c9851bdca872",
+    "masteredBlockGoals": 7,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.6,
+    "learner": 11.1
+   }
+  },
+  {
+   "index": 227,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Wo beginnt der Zielstreifen am Hang?**\n\n**Prüfungsaufgabe (maximal 12 Punkte)**\n\n**A.** Für einen Wurfplatz misst $x$ waagerecht nach vorn ab Abwurf und $y$ senkrecht nach oben ab der Bodenhöhe am Abwurf. Beide Koordinaten sind Maßzahlen in Metern. Die Flugbahn bezeichnet die Bahn eines Punktes. Der Hang ist gerade, beginnt beim Bodenpunkt senkrecht unter dem Abwurf und liegt bei $x=16$ in der Höhe $2$. Für die Flugparabel ist $y(x)=2+25x/24+ax^2$ vorgegeben. Ein vermessener Bahnpunkt liegt bei $(6\\mid6{,}75)$. Gib die Höhengleichungen für Hang und Bahn an und leite ihre Parameter aus den Angaben her. Erkläre, was ihre Schnittpunkte mit der senkrechten Achse am Platz bedeuten.\n\n**B.** Der Zielstreifen soll am tatsächlichen ersten Bodenkontakt des Modells beginnen. Ermittle sämtliche Schnittpunkte der fortgesetzten Kurven. Begründe, welchen du für die Markierung verwendest und warum der Ball ihn ohne früheren Bodenkontakt erreicht. Beschreibe dem Platzwart Ort und Höhe der Marke mit Bezug und Einheit. Prüfe die Höhe zusätzlich anhand des vermessenen Hangpunkts.\n\n**C.** Ein zweiter gerader Hang soll durch denselben Bodenpunkt am Abwurf gehen. Bei unveränderter Flugbahn soll der Ball diesmal genau $21\\,\\mathrm m$ waagerecht voraus aufkommen. Wie steil muss der Hang sein? Deute die Steigung als Höhenzuwachs je waagerechtem Meter. Begründe, dass der neue Hang vorher frei überflogen wird. Skizziere für die Planung eine zweite Lösungsstrategie in Worten und vergleiche ihre Genauigkeit mit der deines ersten Wegs.\n\n**D.** Zurück am ersten Hang schlägt jemand vor, für einen echten Ball einfach den Kontakt seiner Mitte mit der Hanggeraden als ersten Bodenkontakt zu protokollieren. Für den letzten Flugabschnitt liefert eine Vermessung folgende genauere Beschreibung: Wenn die Oberfläche des Balls den geraden Hang zum ersten Mal berührt, liegt seine Mitte senkrecht gemessen $0{,}11\\,\\mathrm m$ über der Hanggeraden. Zu Beginn des Abschnitts ist der Abstand größer. Die bisherige Parabel beschreibe hier die Mitte. Beurteile den Vorschlag. Formuliere eine verbesserte Treffbedingung, begründe die Richtung der Änderung gegenüber der alten Marke und nenne eine weitere Annahme mit einer konkreten Kontrolle im Gelände.\n\nJeder Teil zählt 3 Punkte. Begründe deine Antworten. Du kannst alles als Text abgeben.\n\nBearbeite alles allein und gib **einmal vollständig** ab."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fcb5b090-acf6-516a-8aab-c9851bdca872",
+    "masteredBlockGoals": 7,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.6,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 228,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Gleichungen**\n\n*Hang:* Er ist gerade, geht durch $(0\\mid0)$ und hat bei $x=16$ die Höhe 2. Die Steigung ist $\\frac{2}{16}=\\frac18$, also $g(x)=\\frac{x}{8}$.\n\n*Bahn:* Ich setze $(6\\mid6{,}75)$ ein:\n$6{,}75 = 2+\\frac{25}{4}+36a \\Rightarrow 36a=-1{,}5 \\Rightarrow a=-\\frac1{24}$\n\nAlso $y(x)=-\\frac1{24}x^2+\\frac{25}{24}x+2$.\n\n*Senkrechte Achse:* $y(0)=2$ heißt, der Abwurfpunkt liegt 2 m über dem Boden. $g(0)=0$ ist der Bodenpunkt senkrecht darunter.\n\n**B. Zielstreifen**\n\n$$y(x)-g(x)=-\\frac1{24}(x^2-22x-48)=\\frac{(24-x)(x+2)}{24}$$\n\nDie Nullstellen sind $x=-2$ und $x=24$, die Schnittpunkte also $(-2\\mid-0{,}25)$ und $(24\\mid3)$.\n\nIch verwende $(24\\mid3)$, denn $x=-2$ liegt hinter dem Abwurf. Für $0\\le x<24$ sind beide Faktoren positiv, der Ball ist also vorher immer über dem Hang.\n\n**Für den Platzwart:** Die Marke liegt waagerecht gemessen 24 m vor dem Abwurf, am Hang 3 m höher als der Boden am Abwurf.\n\n*Probe:* Mit dem Hangpunkt $(16\\mid2)$ gilt $2\\cdot\\frac{24}{16}=3$. Auch $y(24)=-24+25+2=3$ passt. Vorausgesetzt ist, dass der Hang über $x=16$ hinaus gerade weitergeht.\n\n**C. Zweiter Hang**\n\nDer Hang ist $h(x)=mx$. Es muss $h(21)=y(21)$ gelten:\n$y(21)=-\\frac{441}{24}+\\frac{525}{24}+2=5{,}5$\n$m=\\frac{5{,}5}{21}=\\frac{11}{42}\\approx0{,}262$\n\nDer Hang steigt also je waagerechtem Meter um etwa 26 cm.\n\n*Vorher frei:*\n$$y(x)-h(x)=\\frac{(21-x)(7x+16)}{168}$$\nFür $0\\le x<21$ sind beide Faktoren positiv, der Ball berührt den Hang vorher nicht.\n\n*Zweite Strategie (zeichnerisch):* Ich zeichne die Parabel maßstäblich, markiere den Bahnpunkt bei $x=21$, lege eine Gerade vom Ursprung dorthin und lese die Steigung an einem Steigungsdreieck ab. Das ist nur so genau wie Zeichnung und Ablesen, zum Beispiel ergibt ein Höhenfehler von 0,2 m bei $x=21$ etwa 0,01 Fehler in der Steigung. Mein rechnerischer Weg liefert dagegen exakt $\\frac{11}{42}$ (im Rahmen des Modells).\n\n**D. Echter Ball**\n\nDer Vorschlag ist nicht richtig: Wenn die Mitte die Hanggerade erreicht, hätte die Oberfläche den Boden schon vorher berührt.\n\n*Verbesserte Treffbedingung:* der erste Punkt mit $y(x)-g(x)=0{,}11$.\n\n$$\\frac{(24-x)(x+2)}{24}=0{,}11 \\Rightarrow x^2-22x-45{,}36=0$$\n$$x=11+\\sqrt{166{,}36}\\approx23{,}90$$\n\n(Die andere Lösung ist negativ.)\n\n*Richtung:* Zu Beginn des Abschnitts ist der Abstand größer als 0,11, und im Endstück nimmt er ab (die Differenzparabel fällt ab $x=11$). Er erreicht also 0,11, bevor er 0 wird. Der Kontakt liegt etwa **10 cm früher**, also näher am Abwurf als die alte Marke.\n\n$x\\approx23{,}90$ ist die Lage der Ballmitte in diesem Moment. Der Hang ist dort etwa 2,99 m hoch. Weil er schräg ist, liegt der Berührpunkt nicht genau senkrecht unter der Mitte, sondern etwa 1 cm weiter vorn.\n\n*Weitere Annahme:* Der Hang ist bis zur Marke wirklich gerade und eben (vermessen ist nur der Punkt bei $x=16$).\n*Kontrolle:* Ich messe die Geländehöhe zum Beispiel bei $x=20,\\ 22,\\ 23,\\ 23{,}9$ und $24$ und vergleiche sie mit $\\frac{x}{8}$ (Sollwerte 2,50 m, 2,75 m, 2,875 m, 2,99 m, 3,00 m). Liegt der Boden höher, kommt der Ball früher auf, liegt er tiefer, später.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**12 von 12 Punkten, bestanden.** Die Aufgabe **„Wo beginnt der Zielstreifen am Hang?“** ist damit nach meiner Bewertung gemeistert und gespeichert.\n\n| Teil | Punkte | Was überzeugt |\n|---|---|---|\n| **A** Modelle | 3 / 3 | $g(x)=x/8$ und $a=-\\frac1{24}$ sauber hergeleitet, beide Achsenpunkte gedeutet (2 m Abwurfhöhe, Bodenpunkt darunter) |\n| **B** Zielstreifen | 3 / 3 | Beide Schnittpunkte, $x=-2$ begründet verworfen, freier Flug über die Vorzeichen der Faktoren, Marke mit Bezug und Einheit, unabhängige Probe |\n| **C** Zweiter Hang | 3 / 3 | $m=\\frac{11}{42}$ exakt, als Höhenzuwachs gedeutet, freier Flug für die ganze Strecke belegt, zweiter Weg mit Genauigkeitsvergleich |\n| **D** Echter Ball | 3 / 3 | Fehler des Punktmodells erklärt, Schwelle $0{,}11$ angesetzt, $x\\approx23{,}90$ mit begründeter Richtung, Geländekontrolle mit Sollwerten |\n\n**Vergleich mit der Musterlösung**\n- **B:** Dort wird die Höhe über das Verhältnis $24 = 1{,}5 \\cdot 16$ geprüft, also $3 = 1{,}5 \\cdot 2$. Dein $2 \\cdot \\frac{24}{16}$ ist genau dieser Gedanke.\n- **D:** Die Musterlösung verlangt keinen Zahlenwert. Du hast ihn berechnet und zusätzlich erklärt, warum der Berührpunkt etwa 1 cm vor der Mitte liegt.\n- **Ergänzung zu D:** Auch die Parabel selbst lässt sich prüfen, etwa durch gemessene Positionen der Ballmitte bei Wind.\n\nAls Nächstes käme eine weitere Prüfungsaufgabe, **„Sachkontexte modellieren und Entscheidungen begründen“**, mit maximal 20 Punkten.\n\nWollen wir damit weitermachen, oder möchtest du vorher noch etwas zur Zielstreifen-Aufgabe besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "fcb5b090-acf6-516a-8aab-c9851bdca872",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "fcb5b090-acf6-516a-8aab-c9851bdca872",
+      "expectedStateVersion": 94,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "fcb5b090-acf6-516a-8aab-c9851bdca872",
+      "savedMastery": 1,
+      "stateVersion": 95,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3095e125-fbb7-51c6-bf12-ffbb1735b9b7",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3095e125-fbb7-51c6-bf12-ffbb1735b9b7",
+    "masteredBlockGoals": 7,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.6,
+    "learner": 20.8
+   }
+  }
+ ]
+}
