@@ -262,11 +262,11 @@ for (const name of files) {
     const previous = collectCompositionProjectionRoleGoalIds(earlier.rootNodes, publishedMathGoalById)
     for (const id of tasks) assert(!previous.targetGoalIds.has(id), `${name}: unexpected historical assessment ${id}`)
 
-    // The national GK and LK cover the ten goals from E1 to Q1. Two assessments
-    // follow in Q1. The one of E2 left when its blocks closed with tasks of their
-    // own and stays in the Länder. Sek I alone offers none of them.
+    // The national GK and LK cover the ten goals from E1 to Q1. The three
+    // assessments left when the blocks closed with tasks of their own. They
+    // stay in the Länder.
     const upper = name !== 'de-de-seki.view.json'
-    assert.deepEqual(tasks.filter(id => withdrawnNationalTasks.has(id)), ['bbb340ed-1009-4966-ae96-bfea4437505a'])
+    assert(tasks.every(id => withdrawnNationalTasks.has(id)))
     for (const id of [...common, ...tasks]) {
       assert.equal(targetGoalIds.has(id), upper && !withdrawnNationalTasks.has(id), `${name}: unexpected national target role for ${id}`)
       assert(!prerequisiteOnlyGoalIds.has(id), `${name}: unexpected preparation for ${id}`)

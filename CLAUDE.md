@@ -103,9 +103,11 @@ task its complete route once it places it.
 **Older tasks leave the course without a Land (25 December 2026).** Once every block of a half-year closes
 with its own task, the older tasks that examine the same goals a second time leave the four upper secondary
 views without a Land. The Product Owner sees their list first. In the introductory phase these are 35
-Mathematics and 34 Physics tasks (`withdrawn-national-tasks-20261225.json`). They stay in the catalog, in the
-Länder and as stored results, and a stored plan is read without them. The learning flow of `S1.06` without a
-Land rests on the M9 of its four blocks since then (`nationalBlocks` in `app/scripts/lib/learningFlowInventory.ts`).
+Mathematics and 34 Physics tasks, from Q1 to Q3 another 45 and 36 (`withdrawn-national-tasks-20261225.json`).
+Seven older tasks of Q1 to Q3 remain, because they also examine goals that no closing task covers yet. The
+withdrawn tasks stay in the catalog, in the Länder and as stored results, and a stored plan is read without them.
+The learning flow of `S1.06` without a Land rests on the M9 of its four blocks since then (`nationalBlocks` in
+`app/scripts/lib/learningFlowInventory.ts`).
 
 **Chemistry up to M9 (23 December 2026).** Chemistry takes the same way, side by side with
 Mathematics and Physics and led by its own [working plan](docs/dev/m9-chemie.md). The canonical

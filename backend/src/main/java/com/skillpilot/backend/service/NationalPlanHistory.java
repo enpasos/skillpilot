@@ -38,8 +38,8 @@ final class NationalPlanHistory {
     }
 
     /**
-     * The older tasks of the introductory year that left the course without a Land on 25 December 2026, by subject, and
-     * the collections that held nothing else, by their address in each view of that course.
+     * The older tasks from E1 to Q3 that have left the course without a Land since 25 December 2026, by subject, and the
+     * collections that held nothing else, by their address in each view of that course.
      */
     private static final class WithdrawnTasks {
         private static final Map<String, Set<String>> BY_SUBJECT = readGoalIds("withdrawn-national-tasks-20261225");
