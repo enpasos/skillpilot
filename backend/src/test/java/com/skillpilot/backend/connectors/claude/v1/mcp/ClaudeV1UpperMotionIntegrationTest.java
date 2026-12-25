@@ -15,7 +15,7 @@ import org.junit.jupiter.params.provider.MethodSource;
 
 class ClaudeV1UpperMotionIntegrationTest extends ClaudeV1SectionWalkSupport {
     static Stream<Arguments> courses() {
-        return upperMotionCourses("ST", "BB", "DE");
+        return upperMotionCourses("ST", "BB");
     }
 
     @ParameterizedTest(name = "{0}, AutoPilot {1}")
@@ -23,6 +23,9 @@ class ClaudeV1UpperMotionIntegrationTest extends ClaudeV1SectionWalkSupport {
     void finishUpperCartAndFollowTangent(Walk walk, boolean autoPilot) throws Exception {
         walkUpperMotion(walk, autoPilot);
     }
+
+    /** The block on the accuracy of a prediction closes with its own task. */
+    private static final String PREDICTION_CLOSING = "c4b23663-92e2-5c2c-b33d-60a087f9a291";
 
     static Stream<Arguments> nationalMeasurements() {
         return Stream.of("SekII", "CrossStage").flatMap(stage -> motionWalks("DE", stage))
@@ -43,9 +46,12 @@ class ClaudeV1UpperMotionIntegrationTest extends ClaudeV1SectionWalkSupport {
         Object projection = projection();
         verifyCourses(walk, projection);
         PersonalCurriculumLearningScope scope = invoke(projection, "learningScope");
-        Set<String> own = Set.of(extension.goal(), extension.exam(), extension.deck());
+        String exam = prediction ? PREDICTION_CLOSING : extension.exam();
+        Set<String> own = Set.of(extension.goal(), exam, extension.deck());
         assertThat(scope.seedAtomicGoalIds()).containsAll(own);
-        assertThat(placedUnder(walk)).contains(extension.goal(), extension.exam());
+        assertThat(placedUnder(walk)).contains(extension.goal(), exam);
+        // The individual check on predictions belongs to three Länder. The block has its own task instead.
+        if (prediction) assertThat(scope.learningAtomicGoalIds()).doesNotContain(extension.exam());
         var path = chain(walk);
         if (prediction) assertThat(path).endsWith("physics-e1", section);
         else assertThat(path).contains("physics-extensions");
@@ -80,9 +86,16 @@ class ClaudeV1UpperMotionIntegrationTest extends ClaudeV1SectionWalkSupport {
                 }
             }
         }
+        if (prediction) {
+            learnMotionExtension(extension, autoPilot, section);
+            var offer = context();
+            assertThat(chooseGoal(offer, autoPilot)).isEqualTo(exam);
+            passBlockClosing(offer, exam);
+            return;
+        }
         finishMotionExtension(extension, autoPilot, section);
         var trace = VIEWS.resolveSibling("quality/learning-units/math-physics-learning-flow-20261215-measurement-uncertainty-v1")
-                .resolve(prediction ? "chat-de-prediction.json" : "chat-de-limits.json");
+                .resolve("chat-de-limits.json");
         assertThat(mapper.<JsonNode>valueToTree(motionTrace)).isEqualTo(mapper.readTree(trace.toFile()));
     }
 }

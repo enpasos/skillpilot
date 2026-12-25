@@ -1005,7 +1005,7 @@ function checkEarlyMotion(root: string, catalog: SkillLandscape[], graph: UnitGr
       const unit = projection.units.find(u => u.id === 'physics-motion-cart')!
       const regularIds = new Set(projection.units.flatMap(u => u.ownGoalIds.filter(id => !u.preparationGoalIds.includes(id))))
       assert.equal(regularIds.has(tangent.id), !preparation)
-      assert.equal(regularIds.has(tangentExam.id), !preparation)
+      assert.equal(regularIds.has(tangentExam.id), !preparation && land !== 'de')
       assert.equal(regularIds.has(closing.id), !preparation, label)
       // Preview the shared section on the leading profile with the union of targets.
       // The backend merges LK first, independent of the order in the report label.
@@ -1030,9 +1030,11 @@ function checkEarlyMotion(root: string, catalog: SkillLandscape[], graph: UnitGr
         assert(folder.endsWith(':' + unit.id), label)
         const boards = [measure, area, tangent].map(goal => home(goal.id))
         assert.deepEqual(map.entries[folder].children, [cart.id, ...boards, closing.id], label)
-        // Since 23 December 2026 each block ends with a closing task of its own; the earlier tasks stay as practice.
-        const contents = [[measure, task, uniform, uniformExam, find('4780423d')], [area, areaExam, find('5601b8ca')],
-          [tangent, tangentExam, find('d9b27c8f')]]
+        // Each block ends with a closing task of its own. The individual checks belong to the Länder.
+        const contents = [[measure, uniform, find('4780423d')], [area, find('5601b8ca')], [tangent, find('d9b27c8f')]]
+        for (const single of [task, uniformExam, areaExam, tangentExam]) {
+          assert(!reading.seeds.has(single.id) && !visibleGoalIds.has(single.id) && !trail.has(single.id), label)
+        }
         for (const [i, id] of blocks.entries()) {
           const block = projection.units.find(u => u.id === id)!
           assert.deepEqual(block.after, i ? [blocks[i - 1]] : [], label)
@@ -1056,7 +1058,7 @@ function checkEarlyMotion(root: string, catalog: SkillLandscape[], graph: UnitGr
         for (const i of [1, 2]) {
           assert(edges.some(e => e.unitOrder === 'declared' && e.source === boards[i - 1] && e.target === boards[i]), label)
         }
-        for (const [target, source] of [[tangentExam.id, tangent.id], [closing.id, boards[2]]]) {
+        for (const [target, source] of [[find('d9b27c8f').id, tangent.id], [closing.id, boards[2]]]) {
           assert(edges.some(e => e.source === source && e.target === target && e.provenance.some(f =>
             f.requiredGoalId === tangent.id && f.dependentGoalId === target && !f.inherited && !f.unresolved)), label)
         }
@@ -1079,7 +1081,10 @@ function checkEarlyMotion(root: string, catalog: SkillLandscape[], graph: UnitGr
         // Prediction follows the cart in E1. Limits belong to the separate LK extension.
         for (const ext of extensions) {
           const prediction = ext.name === 'prediction'
-          const ids = [ext.goal.id, ext.deck.id, ext.exam.id]
+          // The block on predictions closes with its own task. The individual check belongs to three Länder.
+          const exam = prediction ? find('c4b23663') : ext.exam
+          if (prediction) assert(!visibleGoalIds.has(ext.exam.id) && !trail.has(ext.exam.id), label)
+          const ids = [ext.goal.id, ext.deck.id, exam.id]
           if (!prediction && first.scope.courseProfile !== 'LK') {
             for (const id of ids) assert(!reading.seeds.has(id) && !visibleGoalIds.has(id) && !trail.has(id) && !map.entries[id], label)
             continue
@@ -1087,13 +1092,14 @@ function checkEarlyMotion(root: string, catalog: SkillLandscape[], graph: UnitGr
           for (const id of ids) regular(id)
           const board = home(ext.goal.id)
           assert(trail.get(ext.goal.id)!.some(s => s.endsWith(prediction ? ':physics-e1' : ':physics-extensions')), label)
-          assert.equal(home(ext.exam.id), board, label)
+          assert.equal(home(exam.id), board, label)
           assert.equal(map.entries[ext.goal.id].kind, 'goal')
           assert.equal(map.entries[ext.deck.id].kind, 'memory')
-          assert.equal(map.entries[ext.exam.id].kind, 'assessment')
+          assert.equal(map.entries[exam.id].kind, 'assessment')
           assert.deepEqual(map.entries[ext.goal.id].requires, [uniform.id, prediction ? rounding.id : uncertainty.id])
-          for (const id of [ext.exam.id, ext.deck.id]) assert.deepEqual(map.entries[id].requires, [ext.goal.id])
-          assert(positions.get(closing.id)! < positions.get(ext.goal.id)! && positions.get(ext.goal.id)! < positions.get(ext.exam.id)!, label)
+          assert.deepEqual(map.entries[ext.deck.id].requires, [ext.goal.id])
+          assert(map.entries[exam.id].requires.includes(ext.goal.id), label)
+          assert(positions.get(closing.id)! < positions.get(ext.goal.id)! && positions.get(ext.goal.id)! < positions.get(exam.id)!, label)
           checkExtensionCards(ext, reading, board)
         }
         continue
@@ -1398,8 +1404,11 @@ function checkEarlyMotion(root: string, catalog: SkillLandscape[], graph: UnitGr
     return upper.configurations.map(c => c.label)
   }
 
+  // The course without a Land needs no receipt here. The M9 evidence of its blocks replaces the individual checks.
+  for (const stage of ['sekii-', ''] as const) checkCourse('de', stage, [], {}, {})
+
   // One receipt per identical lesson and assessment, with the original learner choices as inputs.
-  const groups = { tacho: ['de', 'mv', 'sh', 'sl', 'sn'], acceleration: ['hh', 'rp', 'th', 'be', 'by', 'bw'] }
+  const groups = { tacho: ['mv', 'sh', 'sl', 'sn'], acceleration: ['hh', 'rp', 'th', 'be', 'by', 'bw'] }
   for (const land of ['bb', 'st', 'hb', 'ni', 'nw', 'tacho', 'acceleration']) {
     const preparation = land !== 'st' && land !== 'tacho'
     const activeExtensions = extensions.filter(ext => land === 'hb' || (ext.name === 'prediction' && ['ni', 'nw'].includes(land)))
@@ -1442,7 +1451,8 @@ function checkEarlyMotion(root: string, catalog: SkillLandscape[], graph: UnitGr
         findings: { criterion: string; outcome: string; blockers: string[]; chatRuns?: Run[] }[] } = JSON.parse(review)
       assert.equal(report.landscapeId, physics.landscapeId)
       assert.equal(report.id, 'S1.06')
-      assert.deepEqual(report.profiles.map(p => p.key).sort(), labels.toSorted(), land)
+      // The signed review also read the course without a Land in its earlier form.
+      assert.deepEqual(report.profiles.map(p => p.key).filter(key => !key.startsWith('de-de-')).sort(), labels.toSorted(), land)
       assert.deepEqual(report.findings.map(f => f.criterion).sort(), ['assessment', 'chat', 'path', 'promise'])
       assert(report.findings.every(f => f.outcome === 'passed' && f.blockers.length === 0), land)
       const runs = report.findings.find(f => f.criterion === 'chat')!.chatRuns!
@@ -1459,17 +1469,14 @@ function checkEarlyMotion(root: string, catalog: SkillLandscape[], graph: UnitGr
         ...(preparation ? [] : [[cards.id, ['physics_e1_secant_tangent']]]),
       ], land)
     }
-    // The historical tacho trace covers the shared cart only. Bind the national
-    // additions separately to their own reviewed tasks, practice and decks.
-    const additions = land === 'tacho' ? extensions : activeExtensions
-    if (additions.length) {
+    if (activeExtensions.length) {
       bindUpper(motion + '/measurement/gleichfoermig.json')
       type Binding = { path: string; sha256: string }
       const grading: { reviewAuthority: string; additions: { goalId: string; releasedGoalSha256: string
         sourceArtifact: Binding; exercise: Binding }[] } = JSON.parse(bindUpper(
           evidence + '/math-physics-learning-flow-20261215-measurement-uncertainty-v1/assessment/graded-additions.actual.json'))
       assert.equal(grading.reviewAuthority, 'independent-ai-review')
-      for (const ext of additions) {
+      for (const ext of activeExtensions) {
         const matches = grading.additions.filter(entry => entry.goalId === ext.exam.id)
         assert.equal(matches.length, 1, ext.name)
         const [row] = matches
@@ -1482,21 +1489,9 @@ function checkEarlyMotion(root: string, catalog: SkillLandscape[], graph: UnitGr
         for (const lang of ['de', 'en']) bindUpper(gym + '/memory-decks/de_gymnasium_physics_flashcards_motion_' + ext.name + '.' + lang + '.json')
       }
     }
-    if (land === 'tacho') for (const ext of additions) {
-      const file = evidence + '/math-physics-learning-flow-20261215-measurement-uncertainty-v1/chat-de-' + ext.name + '.json'
-      const steps: { step: string; goal?: string; deck?: string; checked?: string[]; acceptedPoints?: number }[] =
-        JSON.parse(bindUpper(file))
-      assert.equal(steps.filter(s => s.step === 'learning').at(-1)?.goal, ext.goal.id)
-      assert.deepEqual(steps.filter(s => s.step === 'cards').map(s => [s.deck, s.checked]), [
-        ...(ext.name === 'prediction' ? [[cards.id, ['physics_e1_uncertainty_notation', 'physics_e_cov_001']]] : []),
-        [ext.deck.id, [ext.card]],
-      ])
-      assert.deepEqual(steps.filter(s => s.step === 'assessment').map(s => [s.goal, s.acceptedPoints]),
-        [[ext.exam.id, ext.exam.examData!.scoring.passingPoints]])
-    }
     checkReceipt(root, catalog, graph, physics.landscapeId, evidence + '/applications/upper_' + land,
       [cart.id, task.id, uniformExam.id, areaExam.id, cards.id, accel.id, ...(preparation ? [] : [tangentExam.id]),
-        ...additions.flatMap(ext => [ext.exam.id, ext.deck.id])],
+        ...activeExtensions.flatMap(ext => [ext.exam.id, ext.deck.id])],
       upperFiles, upperOffers, write, goalExercises.map(path => path.slice('curricula/'.length)))
   }
 

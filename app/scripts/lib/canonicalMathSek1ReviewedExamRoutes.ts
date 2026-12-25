@@ -62,11 +62,10 @@ export const collectCanonicalMathSek1AssessmentCollectionFindings = (
       continue
     }
     const missingTasks = folder.contains.filter((id) => !visible.has(id))
-      // Only the isolated national lower stage ends before this complete J9 task.
-      // Both full courses retain the source collection and require the task.
-      // CQR-104 checks the E2 learning place in each full and isolated upper course.
-      .filter(id => !(id === midpointTask && view.viewId === 'de-de-gym-seki-math'
-        && !view.scope.jurisdiction && view.scope.stage === 'SekI' && !visible.has(midpoint)
+      // Without a Land the midpoint belongs to E2 and its block closes with a task of its own. CQR-104 checks
+      // that place in each full and isolated upper course. The complete J9 task stays in the Länder.
+      .filter(id => !(id === midpointTask && view.viewId.startsWith('de-de-gym-') && !view.scope.jurisdiction
+        && visible.has(midpoint) === (view.scope.stage !== 'SekI')
         && byId.get(id)?.requires.length === 1 && byId.get(id)?.requires[0] === midpoint))
       .filter((id) => !isAssessmentExplicitlyOutsideJurisdiction(byId.get(id), view.scope.jurisdiction))
       .filter((id) => !hasUnavailableCurricularAtomicAssessmentPrerequisite(byId.get(id), curricularAtoms, visible))

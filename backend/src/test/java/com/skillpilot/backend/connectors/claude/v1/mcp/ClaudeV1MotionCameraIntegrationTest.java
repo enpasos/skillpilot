@@ -166,59 +166,6 @@ class ClaudeV1MotionCameraIntegrationTest extends ClaudeV1SectionWalkSupport {
         assertThat(mapper.<JsonNode>valueToTree(observed)).isEqualTo(mapper.readTree(trace.toFile()));
     }
 
-    static Stream<Arguments> nationalCourses() {
-        return upperMotionCourses("DE");
-    }
-
-    @ParameterizedTest(name = "E1 camera, {0}, AutoPilot {1}")
-    @MethodSource("nationalCourses")
-    void applyBothMeasurements(Walk course, boolean autoPilot) throws Exception {
-        Walk practice = section(course, "physics-e1-practice", null);
-        createLearner(practice, autoPilot);
-        Object projection = projection();
-        verifyCourses(practice, projection);
-        PersonalCurriculumLearningScope scope = invoke(projection, "learningScope");
-        assertThat(scope.seedAtomicGoalIds()).contains(CAMERA, UNIFORM, BOUNDS);
-        assertThat(placedUnder(practice)).contains(CAMERA);
-        var path = chain(practice);
-        assertThat(path).endsWith("physics-e1", practice.node());
-        // The combined course offers a single upper stage between the root and the semester or extensions.
-        if ("CrossStage".equals(course.stage()) && "GK+LK".equals(course.course())) {
-            assertThat(path).startsWith("physics-root", "physics-sekii-gk");
-            path.set(1, "physics-sekii-gk-lk");
-        }
-        var graph = learnerService.getLearningPlanCompletionContext(learnerId).canonicalGoals();
-        assertThat(graph.get(CAMERA).getRequires()).containsExactlyInAnyOrder(UNIFORM, BOUNDS);
-        var supplied = creditExternalPrerequisites(practice, Set.of(), Set.of(CAMERA));
-        assertThat(supplied).contains(MEASURE, UNIFORM, ERRORS, BOUNDS).doesNotContain(AREA, TANGENT, CAMERA)
-                .allSatisfy(id -> assertThat(graph.get(id).getExamData()).isNull());
-        newChat();
-        assertThat(descend(path)).isTrue();
-        // Request this additional task explicitly, without giving credit for any other task in E1.
-        var offer = context();
-        if (!CAMERA.equals(activeId(offer))) {
-            assertThat(frontierIds(offer)).contains(CAMERA);
-            write(ClaudeV1Contract.TOOL_SET_ACTIVE_GOAL, offer,
-                    Map.of("goalId", CAMERA, "redirect", !activeId(offer).isBlank()));
-        }
-        var attempt = context();
-        assertThat(activeId(attempt)).isEqualTo(CAMERA);
-        assertThat(attempt.toString()).doesNotContain("solutionContent", "passingPoints", "evaluationCapability");
-        motionTrace.add(Map.of("step", "pause", "goal", CAMERA, "section", practice.node()));
-        newChat();
-        var resumed = context();
-        assertThat(activeId(resumed)).isEqualTo(CAMERA);
-        assertThat(resumed.at("/activeGoal/examData/task")).isEqualTo(attempt.at("/activeGoal/examData/task"));
-        motionTrace.add(Map.of("step", "resume", "goal", CAMERA));
-        assessCamera(resumed);
-        var earned = learnerService.getMastery(learnerId);
-        assertThat(earned).containsEntry(CAMERA, 1.0);
-        for (String id : CORE_EXAMS) assertThat(earned.getOrDefault(id, 0.0)).isZero();
-        assertThat(earned.getOrDefault(MOTION_CLOSING, 0.0)).isZero();
-        var trace = VIEWS.resolveSibling("quality/learning-units/applications/chat-de-camera.json");
-        assertThat(mapper.<JsonNode>valueToTree(motionTrace)).isEqualTo(mapper.readTree(trace.toFile()));
-    }
-
     private void learn(JsonNode active, String id, String opening) throws Exception {
         JsonNode exercise = active.at("/activeGoalContext/practiceExercise");
         if (id.equals(opening)) {

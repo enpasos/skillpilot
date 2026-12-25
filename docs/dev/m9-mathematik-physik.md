@@ -74,6 +74,8 @@ Höchstens fünf Bausteine sind zugleich in Arbeit. Schwere Läufe übernimmt di
 3. **Die Klassen 5 bis 10.**
 4. **Die Erweiterungen** zuletzt. GK und LK-Kern sind ohne sie abschließbar.
 
+**Ältere Aufgaben verlassen den Kurs ohne Land**, sobald jeder Baustein eines Halbjahrs seine eigene Abschlussaufgabe hat. Sonst prüft der Coach dieselben Ziele zweimal. Der Product Owner bekommt vorher die Liste. Im Katalog, in den Ländern und in den Lernständen bleiben die Aufgaben, und gespeicherte Pläne gelten ohne sie weiter. Die Einführungsphase hat den Anfang gemacht, mit 35 Aufgaben in Mathematik und 34 in Physik (25. Dezember 2026). Für ein weiteres Halbjahr nimmt man sie aus `scripts/config/canonical-course-<Fach>.json` (`practice` und `practiceIds`), trägt sie mit den Abschnitten, die dadurch leer werden, in eine Datei wie `withdrawn-national-tasks-20261225.json` im Backend ein und erzeugt die Sichten neu.
+
 Jede Lieferung endet mit Links zum Ansehen. Nach Q3 und nach der Klasse 10 folgen eine unabhängige Lesung des Kurses für M8 und vollständige Prüfungsaufgaben, in der Oberstufe auf Abiturniveau. Die Auswertung von M8 und M9 für einen ganzen Schulkurs bauen wir bis zum Ende von Q3.
 
 **Nach dem Probelauf entscheiden wir neu.** Braucht ein Baustein mehr als das Doppelte des geschätzten Aufwands, ändern wir das Verfahren, bevor wir es auf 499 Bausteine anwenden. Ein Datum nennen wir erst mit gemessenem Tempo.

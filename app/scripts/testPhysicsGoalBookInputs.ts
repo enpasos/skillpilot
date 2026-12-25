@@ -4310,16 +4310,17 @@ function reviewedPhysicsView(path: string) {
   return JSON.parse(path.includes('/de-de-gym-') ? physicsViewAtPathA(repoRoot, raw) : raw)
 }
 const physicsCourse = readJson<{
-  blocks: Array<{ id: string; level: string; term: string; goalIds: string[]; taskId?: string; plannedGoalIds?: string[]; practiceIds?: string[] }>
+  blocks: Array<{ id: string; level: string; term: string; goalIds: string[]; taskId?: string; plannedGoalIds?: string[]
+    practiceIds?: string[]; withdrawnPracticeIds?: string[] }>
   folders: Record<string, Array<{ id: string; openingId?: string; closingTaskId?: string }>>
   openingIds: Record<string, string>; decks: Record<string, string[]>
   practice: Array<{ profiles: string[]; taskIds: string[] }>
 }>('scripts/config/canonical-course-physik.json')
 const courseLevels: Record<string, string> = { seki: 'I', gk: 'IEG', lk: 'IEGLX', 'sekii-gk': 'EG', 'sekii-lk': 'EGLX' }
-// A task that a new edition has replaced stays with its block as an exercise.
-const addedCourseTasks = physicsCourse.blocks.flatMap(({ taskId, practiceIds, level }) =>
-  [...(taskId ? [taskId] : []), ...(practiceIds ?? [])]
-    .filter(id => COURSE_ASSESSMENT_IDS.has(id)).map(id => ({ taskId: id, level })))
+// A task that a new edition has replaced stays with its block as an exercise or leaves the course.
+const addedCourseTasks = physicsCourse.blocks.flatMap(({ taskId, practiceIds, withdrawnPracticeIds, level }) =>
+  [...(taskId ? [taskId] : []), ...(practiceIds ?? []), ...(withdrawnPracticeIds ?? [])]
+    .filter(id => COURSE_ASSESSMENT_IDS.has(id)).map(id => ({ taskId: id, level, offered: !withdrawnPracticeIds?.includes(id) })))
 assert.equal(addedCourseTasks.length, COURSE_ASSESSMENT_IDS.size)
 assert.deepEqual(new Set(addedCourseTasks.map(row => row.taskId)), COURSE_ASSESSMENT_IDS)
 const livePhysicsProfiles = new Set<string>()
@@ -6975,7 +6976,8 @@ function withMotionAndCircuits(rule: BellMvRouteRule): BellMvRouteRule {
 }
 // For each Land duration the lower-stage comparison starts with three national
 // views. Count the new tasks exposed there and absent from the Land view.
-const additionalExclusions = addedCourseTasks.reduce((count, { taskId, level }) => {
+const additionalExclusions = addedCourseTasks.reduce((count, { taskId, level, offered }) => {
+  if (!offered) return count
   const lands = physicsApplicabilityReport.goals.find(row => row.goalId === taskId)!.compiledApplicability.jurisdiction
   assert(lands?.length, taskId)
   const scopes = activeDurationPolicy.decisions.filter(row => row.jurisdiction && lands.includes(row.jurisdiction))

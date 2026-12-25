@@ -249,11 +249,17 @@ for (const key of ['gk', 'lk', 'sekii-gk', 'sekii-lk']) {
   assert.equal(direct.length, key.endsWith('lk') ? 1 : 0, view.viewId)
   assert.equal(collectCompositionProjectionRoleGoalIds(view.rootNodes, byId).targetGoalIds.has(complexDeck),
     key.endsWith('lk'), view.viewId)
-  const tasks = children(view.rootNodes, 'math-e2-practice')!
-  const index = tasks.findIndex(node => node.kind === 'goalEntry' && node.goalId === midpointTask)
-  assert(index >= 0)
-  const [removed] = tasks.splice(index, 1)
-  assert(check().some(detail => detail.includes('Missing national target: ' + midpointTask)))
-  children(view.rootNodes, 'math-e1')!.push(removed)
-  assert(check().some(detail => detail.includes('Expected ' + midpointTask + ' in E2')))
+  // The block of the spatial midpoint closes with a task of its own.
+  const { id: blockId, taskId } = plan.blocks.find(block => block.goalIds.includes(midpoint))!
+  const block = children(view.rootNodes, blockId)!
+  const index = block.findIndex(node => node.kind === 'goalEntry' && node.goalId === taskId)
+  assert(taskId && index >= 0)
+  const [removed] = block.splice(index, 1)
+  assert(check().some(detail => detail.includes('Missing national target: ' + taskId)))
+  const earlier = children(view.rootNodes, 'math-e1')!
+  earlier.push(removed)
+  assert(check().some(detail => detail.includes('Expected ' + taskId + ' in E2')))
+  // The older task of the Länder does not come back beside it.
+  earlier.push({ ...removed, goalId: midpointTask } as CompositionViewNode)
+  assert(check().some(detail => detail.includes('Unexpected national target: ' + midpointTask)))
 }

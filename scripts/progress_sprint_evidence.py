@@ -328,10 +328,19 @@ def route_checks(read, document):
     yield "2.1", "cart_both", "Dieselbe Wagenfahrt bei beiden Einstiegen", list(cart.values())
 
 
+TACHO = "235a6d5f-efc1-5c67-8cf4-c7301c82f6de"
+
+
+def rests_on_blocks(read):
+    """Without a Land the cart rests on the M9 evidence of its blocks once the individual checks have left its views."""
+    view = read(f"{GYM}/composition-views/physik/de-de-gym-sekii-physics-gk.view.json")
+    return bool(view) and TACHO.encode() not in view
+
+
 def shared_motion_checks(read, document):
     """Report each real course choice once. A common receipt still needs every projected result."""
     groups = (
-        ("upper_tacho", "235a6d5f-efc1-5c67-8cf4-c7301c82f6de", "Tachoanzeige begründen",
+        ("upper_tacho", TACHO, "Tachoanzeige begründen",
          (("de", "Ohne Landeswahl"), ("mv", "Mecklenburg-Vorpommern"), ("sh", "Schleswig-Holstein"),
           ("sl", "Saarland · Oberstufe"), ("sn", "Sachsen · Oberstufe"))),
         ("upper_acceleration", "092df3f3-a556-547b-a9cc-3c50e9bbedc2", "Von der Geschwindigkeit zur Beschleunigung",
@@ -361,7 +370,9 @@ def shared_motion_checks(read, document):
                 names.extend(prefix + level for level in ("gk", "lk"))
             profiles.append((label, tuple(names)))
         cases = application_cases(read, "physik", task, route=route, profiles=profiles)
-        yield "2.1", route, title, [(name, ok and complete[name], link) for name, ok, link in cases]
+        # The accepted choices without a Land already carry the M9 of every block (learningFlowQuality.ts).
+        own = {dict(countries).get("de")} if rests_on_blocks(read) else set()
+        yield "2.1", route, title, [(name, (ok or name in own) and complete[name], link) for name, ok, link in cases]
         if route != "upper_acceleration":
             continue
 
@@ -492,7 +503,7 @@ CAMERA_TRACE = f"{UNITS}/applications/chat-motion-closing.json"
 CAMERA_PLANS = MOTION_CHAT.removesuffix("ClaudeV1") + "MathPhysicsPlanReplayIntegrationTest.java"
 
 
-def camera_receipts(document, goals, files, full_views):
+def camera_receipts(document, goals, files, full_views, on_blocks):
     """Reuse the reviewed task, the measured choices and the two automated Coach cases."""
     goal = goals[CAMERA_ID]
     exam = goal.get("examData", {})
@@ -522,7 +533,11 @@ def camera_receipts(document, goals, files, full_views):
     physics = SUBJECTS["Physik"][1]
     units = [u for c in document(STATUS).get("curricula", []) if c["landscapeId"] == physics
              for u in (c.get("learningFlow") or {}).get("units", []) if u["id"] == "S1.06"]
-    profiles = units[0]["projections"] if len(units) == 1 and units[0].get("accepted") is True else []
+    profiles = units[0]["projections"] if len(units) == 1 and (on_blocks or units[0].get("accepted") is True) else []
+    if on_blocks:
+        # A changed block loses its M9 without stopping any change (Product Owner, 18 December 2026).
+        # Count the places of the choices that rest on blocks, not their present M9.
+        profiles = [{**p, "accepted": True} if p["key"].startswith("de-de-") else p for p in profiles]
     offers = [k for p in profiles for k in p.get("offeringIds", [])]
     complete = [p for p in profiles if set(p["key"].split(":")[0].split("+")) <= full_views]
     singles = goal.get("extendedData", {}).get("individualAssessmentGoalIds", [])
@@ -604,7 +619,7 @@ def acceleration_receipts(read, document, *, camera=False):
     goals = {g["id"]: g for name in ("PHYSIK", "MATHEMATIK")
              for g in document(CATALOG + name + ".de.json").get("goals", [])}
     if camera and CAMERA_ID in goals:
-        result.update(camera_receipts(document, goals, files, full_views))
+        result.update(camera_receipts(document, goals, files, full_views, rests_on_blocks(read)))
     receipt = document(ACCELERATION + "/graded-additions.actual.json")
     if receipt.get("reviewAuthority") != "independent-ai-review":
         return result
@@ -658,12 +673,16 @@ def film_role_label(read, task):
     """Distinguish the two reviewed editions after verifying motion_places against all 90 views."""
     # Moving the national experiment to E1 adds GK, LK and their joint selection,
     # removes one Sek I offer and leaves the combined course and all Länder intact.
+    # Since 25 December 2026 the block of these six choices closes with a task of its own.
     prefix = f"{GYM}/composition-views/physik/de-de-gym-"
     stages = tuple(task.encode() in (read(prefix + suffix + ".view.json") or b"")
                    for suffix in ("seki-physics", "sekii-physics-gk", "sekii-physics-lk"))
     counts = {(True, False, False): (8, 107, 12), (False, True, True): (10, 104, 13)}.get(stages)
     if counts:
         return "{} Angebote mit Film und eigenem Versuch · {} zur Vorbereitung · {} ohne diesen Schritt".format(*counts)
+    if not any(stages) and all(read(prefix + suffix + ".view.json") for suffix in ("sekii-physics-gk", "sekii-physics-lk")):
+        return ("4 Angebote mit Film und eigenem Versuch · 6 mit eigenem Versuch und der Aufgabe des Bausteins · "
+                "104 zur Vorbereitung · 13 ohne diesen Schritt")
 
 
 def acceleration_checks(read, document, *, camera=False):

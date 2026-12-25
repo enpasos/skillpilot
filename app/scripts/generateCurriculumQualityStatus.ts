@@ -2511,8 +2511,8 @@ function evaluateRouteEndpointCompositionVisibility(
         // An explicit prerequisite-only exam is support, not a route endpoint.
         // A wholly missing exam still fails unless CPV-211's exact prerequisite
         // condition makes it inapplicable in this target projection.
-        // The entire J9 midpoint task moves to E2 with its assessed skill.
-        // The independent national check above requires both in GK and LK.
+        // The J9 midpoint task stays in the Länder. Without a Land the independent
+        // national check above requires the skill and the closing task of its E2 block.
         .filter(goal => !(nationalSubject === 'mathematik' && !viewJurisdiction
           && nationalTargets.has(view.viewId) && goal.id === midpointTask))
         .filter((goal) => !mathSek1CurricularAtomicGoalIds

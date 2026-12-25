@@ -80,7 +80,8 @@ Alle beginnen mit derselben Messung, prüfen die Gleichförmigkeit und untersche
 
 | Wo die Fahrt beginnt | Was Lernende selbstständig zeigen müssen | Weitere Angebote |
 | --- | --- | ---: |
-| Mecklenburg-Vorpommern, Schleswig-Holstein und ohne Landeswahl bei beiden Einstiegen, Saarland und Sachsen beim Einstieg in die Oberstufe | Bei einer [neuen Fahrt](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/learning-units/applications/upper_tacho.md) die Anzeige aus der Tangente bestimmen und den Unterschied zum Mittelwert erklären. | 24 |
+| Mecklenburg-Vorpommern und Schleswig-Holstein bei beiden Einstiegen, Saarland und Sachsen beim Einstieg in die Oberstufe | Bei einer [neuen Fahrt](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/learning-units/applications/upper_tacho.md) die Anzeige aus der Tangente bestimmen und den Unterschied zum Mittelwert erklären. | 18 |
+| Ohne Landeswahl bei beiden Einstiegen | Mit der Aufgabe „Wie schnell steigt die Tiefensonde?“ den Baustein „Durchschnitts- und Momentangeschwindigkeit“ abschließen. Auch hier trennt die Lösung den Mittelwert vom Wert in einem Augenblick. | 6 |
 | Hamburg, Rheinland-Pfalz und Thüringen bei beiden Einstiegen | Die [Aufgabe zur Umkehr](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/learning-units/applications/upper_acceleration.md) verlangt Strecke und Ortsänderung. Die anschließende Tachoübung bereitet die Beschleunigung vor. Ob der Vergleich beim Bremsen gelingt, bleibt offen. | 18 |
 
 Die Fahrt ist jetzt bei der Bewegung zu finden. Wer direkt in die Oberstufe einsteigt, musste sie zuvor etwa in Sachsen unter Induktion suchen. Ohne Landeswahl beginnt die Fahrt jetzt auch im Gesamtkurs in der Einführungsphase vor der Kreisbewegung. Die ursprüngliche Abituraufgabe bleibt im Prüfungsteil.
