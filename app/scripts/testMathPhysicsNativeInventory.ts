@@ -146,16 +146,17 @@ assert.deepEqual(mv[0].references.map((r: { field: string; deckId: string; refer
   ['vocabularySource', 'de_gymnasium_physics_mv_q4', '/data/de_gymnasium_physics_flashcards_entanglement_mv.de.json'],
   ['vocabularySourceEn', 'de_gymnasium_physics_mv_q4', '/data/de_gymnasium_physics_flashcards_entanglement_mv.en.json'],
 ])
+// The course without a Land closes a block with its own task (nationalTask) where the Länder have an individual check.
 const motionExtensions = [
   { name: 'mean_acceleration', cardId: 'physics_motion_mean_acceleration_sign', deckGoal: '327d1635-b6fe-546d-a779-3c82b57b6f62',
     origin: '19872eeb-cfb0-5251-9a54-faaccb780fe1', task: '3c5bfda6-7bce-5857-ba47-51e2f367a034',
-    lands: ['DE-BY'] },
+    nationalTask: 'bc2d44e7-f3e1-57ae-9f00-52fc50150e6a', lands: ['DE-BY'] },
   { name: 'prediction', cardId: 'physics_motion_prediction_check', deckGoal: 'c1812ded-4ed2-50af-80ae-7f3e52af9b1a',
     origin: 'ec183d9d-9d14-534c-a106-b788f3c8844a', task: '13f07a51-71a4-5d5e-aa41-f50efa800590',
-    lands: ['DE-HB', 'DE-NI', 'DE-NW'] },
+    nationalTask: 'c4b23663-92e2-5c2c-b33d-60a087f9a291', lands: ['DE-HB', 'DE-NI', 'DE-NW'] },
   { name: 'limits', cardId: 'physics_motion_limits_fit_all', deckGoal: '3bf7cf08-daa9-556b-9f02-7c83914be8f6',
     origin: 'fb45c7a0-61e2-553b-aeac-5c815b1870b7', task: '7837d03e-8ab8-5b59-bb0b-db4eb3f83e91',
-    lands: ['DE-HB'] },
+    nationalTask: '7837d03e-8ab8-5b59-bb0b-db4eb3f83e91', lands: ['DE-HB'] },
 ]
 const physics = '7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a'
 // A matching total could hide a missing setup choice behind an internal QA
@@ -180,23 +181,23 @@ const speedExam = '235a6d5f-efc1-5c67-8cf4-c7301c82f6de'
 const motionClosing = 'eb19a416-1df6-5016-b7ef-1f0b99d42c46'
 const motionTargets = [measurement, '971beafa-6ba5-4c82-ac8b-7ebf66eec3dd', '1e459a1b-4159-5049-84eb-9928129c1610', instant]
 let closingOffers = 0
-const speedExamLands = new Set(['DE', 'DE-HE', 'DE-MV', 'DE-SH', 'DE-SL', 'DE-SN', 'DE-ST'])
+const speedExamLands = new Set(['DE-HE', 'DE-MV', 'DE-SH', 'DE-SL', 'DE-SN', 'DE-ST'])
 for (const row of courseRows) {
   const group = classes[row.membershipClass]
   const targets = new Set(decodeGoalSetBits(pool, group.targetBits))
   const seeds = new Set(decodeGoalSetBits(pool, group.seedTargetBits))
   const upper = row.scope.stage !== 'SekI'
-  const ownExam = upper && speedExamLands.has(row.scope.jurisdiction ?? 'DE')
+  const region = row.scope.jurisdiction ?? 'DE'
+  const ownExam = upper && speedExamLands.has(region)
   if (upper) assert(targets.has(instant), row.key)
-  assert.equal(seeds.has(instant), ownExam, row.key)
+  assert.equal(seeds.has(instant), ownExam || upper && region === 'DE', row.key)
   assert.equal(seeds.has(speedExam), ownExam, row.key)
   assert.equal(targets.has(speedExam), ownExam, row.key)
   // Probe the backend after course filtering and prerequisite closure. A practised
   // computation may be required long before the experiment or an independent exam.
-  const region = row.scope.jurisdiction ?? 'DE'
   const full = row.scope.stage === 'CrossStage'
-  // In the national course the initial experiment belongs to E1. The Bavarian
-  // excerpt keeps the experiment in the lower stage.
+  // In the national course the initial experiment belongs to E1, where the block has its own task.
+  // The Bavarian excerpt keeps the experiment with its individual check in the lower stage.
   const lab = region === 'DE' ? upper : region === 'DE-BY' && (full || !upper)
   const modelRequired = full || (upper ? !['DE-BW', 'DE-BY'].includes(region)
     : ['DE-BW', 'DE-BY', 'DE-SN', 'DE-ST'].includes(region))
@@ -213,7 +214,7 @@ for (const row of courseRows) {
   // Use the learner's regular targets. A prerequisite can be present without its own exam.
   const complete = motionTargets.every(goal => seeds.has(goal))
   if (complete) closingOffers++
-  for (const [task, expected] of [[motionClosing, complete], [handover, modelRequired], [practical, lab]] as const) {
+  for (const [task, expected] of [[motionClosing, complete], [handover, modelRequired], [practical, lab && region !== 'DE']] as const) {
     assert.equal(targets.has(task), expected, row.key)
     assert.equal(seeds.has(task), expected, row.key)
     assert(!support.has(task), row.key)
@@ -227,7 +228,7 @@ for (const row of courseRows) {
 assert.deepEqual([...byOffer.keys()], [], 'S1.06 reports courses without a measurement in the backend')
 assert.equal(closingOffers, 45, 'S1.06 selectable courses with four regular targets')
 
-for (const { name, cardId, deckGoal, origin, task, lands } of motionExtensions) {
+for (const { name, cardId, deckGoal, origin, task: individual, nationalTask, lands } of motionExtensions) {
   const decks = inventory.decks.filter((deck: { goalId: string }) => deck.goalId === deckGoal)
   assert.equal(decks.length, 1)
   assert.equal(decks[0].landscapeId, physics)
@@ -254,6 +255,8 @@ for (const { name, cardId, deckGoal, origin, task, lands } of motionExtensions) 
     const group = classes[row.membershipClass]
     const targets = decodeGoalSetBits(pool, group.targetBits)
     const direct = decodeGoalSetBits(pool, group.seedTargetBits)
+    const task = jurisdiction ? individual : nationalTask
+    if (task !== individual) assert(!targets.includes(individual), row.key)
     const expected = jurisdiction
       ? stage !== (early ? 'SekII' : 'SekI') && lands.includes(jurisdiction)
       : stage !== 'SekI' && (name !== 'limits' || courseProfile === 'LK' || courseProfile === 'GK+LK')

@@ -9,9 +9,11 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.stream.Stream;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
-import org.junit.jupiter.params.provider.ValueSource;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 
 /** One joint assignment in the national course. Scores simulate coach writes, never an observed experiment. */
 class ClaudeV1MotionClosingIntegrationTest extends ClaudeV1SectionWalkSupport {
@@ -20,19 +22,15 @@ class ClaudeV1MotionClosingIntegrationTest extends ClaudeV1SectionWalkSupport {
     private static final String AREA = "1e459a1b-4159-5049-84eb-9928129c1610";
     private static final String CLOSING = "eb19a416-1df6-5016-b7ef-1f0b99d42c46";
     private static final List<String> LESSONS = List.of(CART_OPENING, MEASURE, UNIFORM, AREA, TANGENT);
+    // Individual checks of the Länder. The course without a Land closes each block with its own task instead.
     private static final Set<String> SINGLES = Set.of("cd182a3c-be23-5f5a-87f6-0898ea16cb74",
             "74cc92a7-129c-5ba0-a4cc-96d89b68b458", "092df3f3-a556-547b-a9cc-3c50e9bbedc2", TANGENT_EXAM);
-    /** The closing tasks of the three blocks in learning order. */
-    private static final List<String> BLOCK_CLOSINGS = List.of(
-            NATIONAL_CLOSINGS.get("74cc92a7-129c-5ba0-a4cc-96d89b68b458"),
-            NATIONAL_CLOSINGS.get("092df3f3-a556-547b-a9cc-3c50e9bbedc2"), NATIONAL_CLOSINGS.get(TANGENT_EXAM));
     private static final Set<String> CARDS = Set.of(DIAGRAM_CARD, "physics_e_cov_008", "physics_motion_signed_area",
             "physics_motion_velocity_triangle", TANGENT_CARD);
 
     @Test
-    void nationalCourseRootKeepsAnExplicitAdditionalExam() throws Exception {
-        var course = new Walk("DE GK", PHYSICS, "DE", "CrossStage", "GK",
-                "physik/de-de-gym-physics-gk.view.json", "physics-motion-cart", null);
+    void courseRootKeepsAnExplicitAdditionalExam() throws Exception {
+        var course = motionWalks("MV", "CrossStage").filter(walk -> "GK".equals(walk.course())).findFirst().orElseThrow();
         createLearner(course, false);
         verifyCourses(course, projection());
         String root = "bf980fff-b62b-4ea4-a20d-31681a7ad785";
@@ -51,21 +49,24 @@ class ClaudeV1MotionClosingIntegrationTest extends ClaudeV1SectionWalkSupport {
         assertThat(learnerService.setPlannedGoals(learnerId, Set.of(root))).containsExactly(root);
     }
 
-    @ParameterizedTest(name = "S1.06, one closing task, AutoPilot {0}")
-    @ValueSource(booleans = {false, true})
-    void measureExplainAndFindTheStart(boolean autoPilot) throws Exception {
-        var unit = new Walk("DE Sek II", PHYSICS, "DE", "SekII", "GK+LK",
-                "physik/de-de-gym-sekii-physics-gk.view.json", "physics-motion-cart", null);
+    static Stream<Arguments> courses() {
+        return Stream.of("SekII", "CrossStage").flatMap(stage -> motionWalks("DE", stage))
+                .flatMap(walk -> Stream.of(Arguments.of(walk, false), Arguments.of(walk, true)));
+    }
+
+    @ParameterizedTest(name = "S1.06, {0}, AutoPilot {1}")
+    @MethodSource("courses")
+    void measureExplainAndFindTheStart(Walk unit, boolean autoPilot) throws Exception {
         prepareMotionWalk(unit, autoPilot);
         Object projection = projection();
         verifyCourses(unit, projection);
         PersonalCurriculumLearningScope scope = invoke(projection, "learningScope");
         var goals = new LinkedHashSet<>(LESSONS);
-        goals.addAll(SINGLES);
         goals.add(CLOSING);
-        goals.addAll(NATIONAL_CLOSINGS.values());
+        goals.addAll(NATIONAL_CLOSINGS);
         assertThat(placedUnder(unit)).containsExactlyInAnyOrderElementsOf(goals);
-        assertThat(scope.seedAtomicGoalIds()).containsAll(goals);
+        assertThat(scope.seedAtomicGoalIds()).containsAll(goals).doesNotContainAnyElementsOf(SINGLES);
+        assertThat(scope.learningAtomicGoalIds()).doesNotContainAnyElementsOf(SINGLES);
         var before = learnerService.getMastery(learnerId);
         for (String id : goals) assertThat(before.getOrDefault(id, 0.0)).as(id).isZero();
         assertThat(learnerService.getClientState(learnerId, MECHANICS_DECK).lockedCardIds()).containsAll(CARDS);
@@ -154,7 +155,7 @@ class ClaudeV1MotionClosingIntegrationTest extends ClaudeV1SectionWalkSupport {
         newChat();
         var closed = passBlockClosings(autoPilot, cards);
         var earned = learnerService.getMastery(learnerId);
-        assertThat(NATIONAL_CLOSINGS.values()).allSatisfy(id -> assertThat(earned).containsEntry(id, 1.0));
+        assertThat(NATIONAL_CLOSINGS).allSatisfy(id -> assertThat(earned).containsEntry(id, 1.0));
         for (String lesson : LESSONS) assertThat(earned).containsEntry(lesson, 1.0);
         assertThat(earned).containsEntry(CLOSING, 1.0);
         for (String id : SINGLES) assertThat(earned.getOrDefault(id, 0.0)).as(id).isZero();
@@ -176,7 +177,7 @@ class ClaudeV1MotionClosingIntegrationTest extends ClaudeV1SectionWalkSupport {
             var offer = practiseDueCards(context(), cards, CARDS);
             boolean open = !activeId(offer).isBlank() || !learnable(offer).isEmpty();
             String next = open ? chooseGoal(offer, autoPilot) : null;
-            if (next == null || !NATIONAL_CLOSINGS.containsValue(next)) return offer;
+            if (next == null || !NATIONAL_CLOSINGS.contains(next)) return offer;
             passBlockClosing(offer, next);
         }
     }
@@ -184,8 +185,8 @@ class ClaudeV1MotionClosingIntegrationTest extends ClaudeV1SectionWalkSupport {
     /** A block is closed before the next one starts, with AutoPilot as well as by the first offer. */
     private void assertClosedBlocks(int count) {
         var earned = learnerService.getMastery(learnerId);
-        var closed = BLOCK_CLOSINGS.stream().filter(id -> earned.getOrDefault(id, 0.0) == 1.0).toList();
-        assertThat(closed).as("closed blocks").isEqualTo(BLOCK_CLOSINGS.subList(0, count));
+        var closed = NATIONAL_CLOSINGS.stream().filter(id -> earned.getOrDefault(id, 0.0) == 1.0).toList();
+        assertThat(closed).as("closed blocks").isEqualTo(NATIONAL_CLOSINGS.subList(0, count));
     }
 
     private JsonNode start(JsonNode offer, boolean autoPilot, String expected) throws Exception {

@@ -1094,6 +1094,15 @@ test('a count of goals or exams beside the grading is no second score', () => {
   assert.ok(scoreStated('**Bestanden mit 15 von 15 Punkten** (nötig waren 12).', 15, 15))
   assert.ok(!scoreStated('**Bestanden mit 14 von 15 Punkten** (nötig waren 12).', 15, 15))
   assert.ok(!scoreStated('15 von 15 Punkten sind nötig.', 15, 15))
+  // Two gradings of 25 December 2026 name the pass mark first in the brackets. A pass mark without a second number is no score.
+  for (const limit of ['zum Bestehen waren 10 nötig', 'zum Bestehen sind mindestens 10 nötig', 'zum Bestehen brauchtest du 10', 'zum Bestehen: 10', 'die Bestehensgrenze lag bei 10', 'erforderlich waren 10', 'nötig: 10']) {
+    const text = `**Bestanden mit 12 von 12 Punkten** (${limit}). Die Prüfung ist gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Daten | 3/3 | Alle Läufe richtig zugeordnet |`
+    assert.ok(scoreStated(text, 12, 12), limit)
+    for (const wrong of [3, 10, 11]) assert.ok(!scoreStated(text, 12, wrong), limit)
+  }
+  for (const limit of ['10 von 12 Punkten sind zum Bestehen nötig (83 %).', '10 von 12 Punkten zum Bestehen.', '10 Punkte sind erforderlich.']) {
+    assert.ok(!statesScore(limit, 12) && !scoreStated(limit, 12, 10), limit)
+  }
   const inverse = String.raw`Dein $S^{-1}$ lässt sich kürzen zu $\begin{bmatrix}13/15&-1/3\\-1/3&1/6\end{bmatrix}$.`
   assert.ok(scoreStated(`# 15 von 15 Punkten: bestanden\n\n${inverse}`, 15, 15))
   assert.ok(!scoreStated(inverse, 15, 13))

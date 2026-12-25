@@ -4,8 +4,9 @@ import { resolve } from 'node:path'
 import type { SkillLandscape } from '../src/landscapeTypes'
 import { checkAuthoredAssessment, checkAuthoredBlocks } from './lib/authoredAssessmentReview'
 import { winningsAndSuccessCounts } from './lib/mathCourseTaskSeries'
-import { collectCompositionProjectionRoleGoalIds } from '../src/utils/authoring/compositionViewAuthoring'
+import { collectCompositionProjectionRoleGoalIds, type CompositionView } from '../src/utils/authoring/compositionViewAuthoring'
 import { loadGoalBookBuildInputs } from './goalBookModel'
+import { isNationalCourseView, withdrawnNationalTasks } from './lib/nationalCourseEndpoints'
 import { loadVerifiedPrerequisiteReductionContext } from './prerequisiteReductionProof'
 import { assertSupportedCompositionViewFormat } from '../src/utils/legacyCurriculumFormats'
 
@@ -109,6 +110,8 @@ for (const filename of readdirSync(viewDirectory).filter((name) => name.endsWith
   if (view.landscapeId !== landscapeId || !['SekII', 'CrossStage'].includes(view.scope.stage ?? '') || !['GK', 'LK'].includes(view.scope.courseProfile ?? '')) continue
   assertSupportedCompositionViewFormat(view, filename)
   viewCount++
+  // Without a Land every block closes with a task of its own. Older tasks that left that course stay in the Länder.
+  const national = isNationalCourseView(view as unknown as CompositionView)
   const { targetGoalIds, prerequisiteOnlyGoalIds } = collectCompositionProjectionRoleGoalIds(view.rootNodes, byId)
   for (const exam of exams) {
     const covered = exam.examData?.coveredGoalIds ?? []
@@ -121,7 +124,7 @@ for (const filename of readdirSync(viewDirectory).filter((name) => name.endsWith
       `${filename}: total-only scoring could pass without an assessed competency ${exam.id}`)
     assert.equal(exam.extendedData?.applicabilityFromRequires, true, `${filename}: assessment applicability does not follow its prerequisites ${exam.id}`)
     assert.equal(exam.extendedData?.applicabilityMappingInheritance, 'boundary', `${filename}: assessment inherits unrelated source evidence ${exam.id}`)
-    const shouldTarget = (exam.tags ?? []).includes(view.scope.courseProfile!) && covered.every((id) => targetGoalIds.has(id))
+    const shouldTarget = !(national && withdrawnNationalTasks.has(exam.id)) && (exam.tags ?? []).includes(view.scope.courseProfile!) && covered.every((id) => targetGoalIds.has(id))
     assert.equal(targetGoalIds.has(exam.id), shouldTarget, `${filename}: exam target role disagrees with covered target goals ${exam.id}`)
     if (shouldTarget) targetExamPairs++
   }

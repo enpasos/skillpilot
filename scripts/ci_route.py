@@ -29,7 +29,8 @@ FOCUS_PLATFORM = {
 AWARD_STATUS = "docs/qa-ci/status/learning-unit-quality-status.json"
 # M9 of the building blocks: a separate report with its own inputs, checked in the same job.
 BLOCK_STATUS = "docs/qa-ci/status/building-block-quality-status.json"
-# The Mathematics and Physics report names no inputs. Its evidence needs the report check only, as in Linear Algebra.
+# The Mathematics and Physics report names no inputs. Its evidence needs the report check and, because the learning flow
+# of the course without a Land reads the M9 of its blocks, the committed curriculum quality status.
 SCHOOL_BLOCK_STATUS = "docs/qa-ci/status/school-building-block-quality-status.json"
 SCHOOL_BLOCK_EVIDENCE = "curricula/DE/Gymnasium/quality/building-blocks/"
 AWARD_REPORTS = (AWARD_STATUS, BLOCK_STATUS)
@@ -63,7 +64,9 @@ def legacy_ci(path):
 
 def jobs_for(path):
     # The focus runs on every PR, also for the empty set of supplemental jobs.
-    if path in AWARD_REPORTS or path == SCHOOL_BLOCK_STATUS or path.startswith(SCHOOL_BLOCK_EVIDENCE):
+    if path == SCHOOL_BLOCK_STATUS or path.startswith(SCHOOL_BLOCK_EVIDENCE):
+        return {AWARD_PROOF, "graph-validation"}
+    if path in AWARD_REPORTS:
         return {AWARD_PROOF}
     if FOCUS_CATALOG.fullmatch(path):
         return {AWARD_PROOF}

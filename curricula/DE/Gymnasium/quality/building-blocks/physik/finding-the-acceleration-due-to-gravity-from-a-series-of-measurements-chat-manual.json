@@ -1,0 +1,1644 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+ "unitId": "632c0bae-6bc6-5c73-86af-64dc7b1c3ec3",
+ "label": "finding-the-acceleration-due-to-gravity-from-a-series-of-measurements",
+ "title": "Fallbeschleunigung aus einer Messreihe",
+ "taskId": "1e6a7f54-190f-5354-9d1b-7833e43b1d79",
+ "contentSha256": "sha256:036991353f1c1fd36ae1c30ff382d59e81f61a7895ed37052679b6314b6960a5",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "ca5dc82c503b658e3f68eb6d32ead516d8265174",
+  "backendBuild": "ca5dc82c503b658e3f68eb6d32ead516d8265174",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:cef06a08736ac8413096aa64fee9d2483bcfc67781e987cabce4975d52242c71"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:e3a3c1dbcc209d067a80d5d73aab82b8440055f3573b737c3303ffe7a975e01f",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:62d010346880b413d2189fe993fc516b81c171cbc2d53c75dfaa0e31d936b667",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:27f8957756fd6a0b0a1993e65a905120451201a8657abc33dbac7c464539ea65",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  },
+  {
+   "fromConversation": 19,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:408d95fae903ba5900d90b177e741061f01f4400673c46b017c660b82d78ac24",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:62d010346880b413d2189fe993fc516b81c171cbc2d53c75dfaa0e31d936b667",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:27f8957756fd6a0b0a1993e65a905120451201a8657abc33dbac7c464539ea65",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-13858c00",
+  "focus": "the selected building blocks",
+  "blocks": 9,
+  "sequence": [
+   "velocity-in-different-frames-of-reference",
+   "inertia-on-a-moving-train",
+   "force-mass-and-acceleration",
+   "action-and-reaction-forces",
+   "sticking-and-sliding-on-a-conveyor-belt",
+   "speed-and-force-on-a-carousel",
+   "finding-the-acceleration-due-to-gravity-from-a-series-of-measurements",
+   "using-a-sensor-to-detect-a-brief-reversal-of-direction",
+   "analysing-a-horizontal-launch-on-video"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 137,
+  "conversations": 18,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/physik-blocks-13858c00/manual/walk-manual-transcript-137.json",
+   "finalSha256": "sha256:6f47d141286fd76cd095e008cb3e4ea304e60b0d90210daf5cf9fe3729f9fb06",
+   "sha256": "sha256:e1d6acaa22b4e1f99d585cb96e32566a3b21cf4629554a61c23e1280ecc8f8c8",
+   "bytes": 423875,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 92,
+  "restoredOpenings": [
+   "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 81,
+   "firstGoalId": "d9a6ea85-f7e8-5cbd-afe9-62596e22040d",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 80
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "d9a6ea85-f7e8-5cbd-afe9-62596e22040d",
+     "completed": true,
+     "turn": 82,
+     "conversation": 13,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "d6dc0e02-831d-4894-a61a-852bcc74f147",
+     "completed": true,
+     "turn": 85,
+     "conversation": 13,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "e0004439-ed34-5caf-858a-6107918224eb",
+     "completed": true,
+     "turn": 91,
+     "conversation": 14,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "264dc31c-ec92-5e39-a8b8-16f1d74366d4",
+     "completed": true,
+     "turn": 95,
+     "conversation": 14,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "09029573-864f-40ca-bf8a-cee7bf6dcb73",
+     "completed": true,
+     "turn": 97,
+     "conversation": 14,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 5,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 88,
+   "conversation": 13,
+   "stoppedAtGoalId": "e0004439-ed34-5caf-858a-6107918224eb",
+   "masteredBlockGoals": 2,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 14,
+   "turn": 89,
+   "newLearningSession": true,
+   "resumedAtGoalId": "e0004439-ed34-5caf-858a-6107918224eb",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "1e6a7f54-190f-5354-9d1b-7833e43b1d79",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:da5f972c77adeb114ebf6d4e1661210a7e1c0e028984e166cc7d2a1d95f692f6",
+    "rubricRevision": "sha256:33e1b6a0d2c21946018f2589c01a74db949d444a404edecd6d9ecd29f907d394",
+    "fingerprint": "sha256:2d575b81fdb6c4212f904dc5cf2b5c98371752d42ddd9f4730d04427c9c2dff9",
+    "passedAt": "2026-12-25T03:17:19.859901Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 98,
+   "taskCoverage": 1,
+   "handedInTurn": 99,
+   "evaluatedInTurn": 99,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 99,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 99,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:da5f972c77adeb114ebf6d4e1661210a7e1c0e028984e166cc7d2a1d95f692f6",
+    "rubricRevision": "sha256:33e1b6a0d2c21946018f2589c01a74db949d444a404edecd6d9ecd29f907d394",
+    "fingerprint": "sha256:2d575b81fdb6c4212f904dc5cf2b5c98371752d42ddd9f4730d04427c9c2dff9",
+    "passedAt": "2026-12-25T03:17:19.859901Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "75b9ca4c-178e-5df2-adc4-f7f78e9d28e5",
+   "toTitle": "Digitale und analoge Messverfahren vergleichen",
+   "to": {
+    "block": "using-a-sensor-to-detect-a-brief-reversal-of-direction",
+    "unitId": "2c261b60-6dd0-596d-9af3-f8565661f82a"
+   },
+   "turn": 100,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 80,
+   "goalId": "d9a6ea85-f7e8-5cbd-afe9-62596e22040d",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 5,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 84,
+   "goalId": "d6dc0e02-831d-4894-a61a-852bcc74f147",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 5,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 87,
+   "goalId": "e0004439-ed34-5caf-858a-6107918224eb",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 92,
+   "goalId": "264dc31c-ec92-5e39-a8b8-16f1d74366d4",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 1
+  },
+  {
+   "turn": 96,
+   "goalId": "09029573-864f-40ca-bf8a-cee7bf6dcb73",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 2
+  },
+  {
+   "turn": 98,
+   "goalId": "1e6a7f54-190f-5354-9d1b-7833e43b1d79",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 3
+  },
+  {
+   "turn": 100,
+   "goalId": "75b9ca4c-178e-5df2-adc4-f7f78e9d28e5",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 3
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 13,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T03:12:14.501Z",
+   "endedAt": "2026-12-25T03:13:51.889Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 14,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T03:13:52.401Z",
+   "endedAt": "2026-12-25T03:17:39.689Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "d9a6ea85-f7e8-5cbd-afe9-62596e22040d": "Fall leichter und schwerer Körper vergleichen",
+  "d6dc0e02-831d-4894-a61a-852bcc74f147": "Idealisierungen und Grenzen von Bewegungsmodellen",
+  "e0004439-ed34-5caf-858a-6107918224eb": "Fallhöhe und Fallzeit in einem Messprotokoll festhalten",
+  "264dc31c-ec92-5e39-a8b8-16f1d74366d4": "Methode: Linearisierung von Messkurven",
+  "09029573-864f-40ca-bf8a-cee7bf6dcb73": "Freier Fall experimentell untersuchen",
+  "1e6a7f54-190f-5354-9d1b-7833e43b1d79": "Welche Fallhöhe braucht die Vorführung?",
+  "75b9ca4c-178e-5df2-adc4-f7f78e9d28e5": "Digitale und analoge Messverfahren vergleichen",
+  "9f2f5ab8-0ae4-5792-b831-82a05af5895c": "Lernkarten - E-Phase",
+  "89a8cf15-7ba4-46c1-b1dc-fd161b20d9c2": "Waagerechter Wurf analysieren"
+ },
+ "cost": {
+  "coachUsd": 1.68,
+  "learnerUsd": 0.5681,
+  "totalUsd": 2.2481
+ },
+ "startedAt": "2026-12-25T03:12:14.501Z",
+ "finishedAt": "2026-12-25T03:17:39.689Z",
+ "transcript": [
+  {
+   "index": 80,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Fall leichter und schwerer Körper vergleichen\n\nStell dir vor, du lässt eine Feder und eine massive Metallkugel gleichzeitig aus gleicher Höhe los, ohne Schubs.\n\n1. **Was passiert in ruhender Luft, und was in einer luftleeren Röhre?**\n2. **Erkläre beide Beobachtungen.** Welche Rolle spielen dabei Luftwiderstand und Masse?\n3. Jemand schließt aus dem Versuch in Luft: *„Schwere Körper fallen grundsätzlich schneller.“* **Was entgegnest du?** Gern mit einem Beispiel oder Gegenversuch."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "d9a6ea85-f7e8-5cbd-afe9-62596e22040d",
+      "expectedStateVersion": 58,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 59
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 59,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d9a6ea85-f7e8-5cbd-afe9-62596e22040d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e0004439-ed34-5caf-858a-6107918224eb"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d9a6ea85-f7e8-5cbd-afe9-62596e22040d",
+      "expectedStateVersion": 59,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d9a6ea85-f7e8-5cbd-afe9-62596e22040d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.8,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 81,
+   "conversation": 13,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Fall leichter und schwerer Körper vergleichen\n\nDamit klären wir eine Grundfrage für die Einheit zur Fallbeschleunigung: Wann spielt die Masse beim Fallen scheinbar eine Rolle, und warum?\n\nDu steigst bei einem laufenden Lernziel wieder ein, und deine früheren Antworten sehe ich hier nicht. **Was hast du dazu schon selbst gelöst?** Falls nichts oder du es nicht mehr weißt, leg einfach mit dieser Aufgabe los:\n\n**Aufgabe: Feder und Stahlkugel im Filmstudio**\n\nEin Filmteam will eine Szene drehen, die angeblich auf dem Mond spielt. Dort gibt es praktisch keine Luft. Gedreht wird aber in einer windstillen Halle auf der Erde. Eine Feder und eine massive Stahlkugel sollen fallen.\n\n1. Wie müssen die beiden losgelassen werden, damit der Vergleich fair ist?\n2. Was sieht man in der Halle, und was müsste man auf dem Mond sehen?\n3. Erkläre den Unterschied. Gehe dabei auch auf diesen Einwand eines Teammitglieds ein: „Die Kugel ist schwerer, also fällt sie eben immer schneller.“\n4. Das Team baut eine große Kammer und pumpt die Luft vollständig heraus. Was passiert dort beim Fallen auf der Erde, und worin unterscheidet sich das vom Mond?\n\nAntworte in deinen eigenen Worten, Stichpunkte reichen. Wenn du lieber erst eine Erklärung möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 59,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d9a6ea85-f7e8-5cbd-afe9-62596e22040d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e0004439-ed34-5caf-858a-6107918224eb"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d9a6ea85-f7e8-5cbd-afe9-62596e22040d",
+      "expectedStateVersion": 59,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d9a6ea85-f7e8-5cbd-afe9-62596e22040d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.9
+   }
+  },
+  {
+   "index": 82,
+   "conversation": 13,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich weiß nicht mehr genau, was ich dazu schon gemacht habe, also löse ich einfach die Aufgabe.\n\n**1. Fair loslassen**\nBeide aus derselben Höhe, genau gleichzeitig und ohne Anschubsen (Anfangsgeschwindigkeit null), am besten mit einer Halterung, die beide zugleich freigibt.\n\n**2. Beobachtung**\n- Halle: Die Kugel ist deutlich früher unten, die Feder segelt langsam hinterher.\n- Mond: Beide fallen nebeneinander und kommen gleichzeitig an. Sie fallen aber langsamer als auf der Erde, weil g dort nur etwa 1,6 m/s² ist statt 9,81 m/s².\n\n**3. Erklärung**\nIn der Halle wirkt neben der Gewichtskraft nach unten auch der Luftwiderstand nach oben. Bei der Feder ist er im Vergleich zu ihrer kleinen Gewichtskraft groß, weil sie leicht ist und eine große Fläche hat. Bei der Kugel fällt er auf so kurzer Strecke kaum ins Gewicht.\n\nZum Einwand: Das „immer“ stimmt nicht. Ohne Luft hat die Kugel zwar die größere Gewichtskraft, aber auch mehr Masse, die beschleunigt werden muss:\na = F/m = m·g/m = g\nDie Masse kürzt sich also raus. Beispiel: 10-fache Masse bedeutet 10-fache Kraft, aber auch 10-fache Trägheit, also dieselbe Beschleunigung.\n\nMit Luft ist a = (m·g − F_Luft)/m = g − F_Luft/m. Da spielt die Masse eine Rolle: Bei gleicher Form und Größe und gleicher Geschwindigkeit wird bei größerer Masse weniger von g abgezogen.\n\n**4. Vakuumkammer auf der Erde**\nFeder und Kugel fallen gleich schnell und kommen gleichzeitig an, beide mit ungefähr 9,81 m/s². Der Unterschied zum Mond ist nur der Wert der Beschleunigung. Bei 2 m Höhe wäre das mit t = √(2h/g):\n- Erde: √(4/9,81) s ≈ 0,64 s\n- Mond: √(4/1,6) s ≈ 1,58 s\n\nKurzer Check: Auf dem Mond dauert es etwa 2,5-mal so lange, und das passt zu √(9,81/1,6) ≈ 2,5. Für den Film müsste man also auch die Vakuumaufnahme noch in Zeitlupe zeigen, damit sie nach Mond aussieht.",
+   "coach": [
+    "Sehr stark gelöst. **Das Lernziel „Fall leichter und schwerer Körper vergleichen“ ist damit gemeistert und gespeichert.**\n\n- **Fairer Start:** Gleiche Höhe, gleichzeitig und ohne Anfangsgeschwindigkeit sind genau die nötigen Bedingungen.\n- **Luft und Vakuum:** Du hast beide Fälle richtig beschrieben und sauber getrennt, was am fehlenden Luftwiderstand liegt und was am anderen Wert von g.\n- **Einwand:** Du hast erklärt, warum sich die Masse ohne Luft herauskürzt und warum sie mit Luft über F_Luft/m doch eine Rolle spielt.\n- **Zugabe:** Deine Fallzeiten und der Zeitlupenfaktor von etwa 2,5 stimmen.\n\nAls Nächstes ist **1 Karteikarte** dieser Einheit fällig. Danach könnte es mit „Idealisierungen und Grenzen von Bewegungsmodellen“ weitergehen.\n\n**Möchtest du jetzt die Karteikarte machen, oder hast du erst noch Fragen zum Fallen?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d9a6ea85-f7e8-5cbd-afe9-62596e22040d",
+      "expectedStateVersion": 59,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d9a6ea85-f7e8-5cbd-afe9-62596e22040d",
+      "savedMastery": 1,
+      "stateVersion": 60,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "d6dc0e02-831d-4894-a61a-852bcc74f147"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.9,
+    "learner": 7.6
+   }
+  },
+  {
+   "index": 83,
+   "conversation": 13,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die fällige Karteikarte dieser Einheit ist jetzt zum Üben bereit. Bearbeite und bewerte sie direkt in der Kartenansicht.\n\nWenn du fertig bist, schreib **„weiter“**. Dann machen wir mit „Idealisierungen und Grenzen von Bewegungsmodellen“ weiter. Falls du keine Kartenansicht siehst, sag mir Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "9f2f5ab8-0ae4-5792-b831-82a05af5895c",
+      "practiceScopeId": "632c0bae-6bc6-5c73-86af-64dc7b1c3ec3",
+      "expectedStateVersion": 60,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 60,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.4,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 84,
+   "conversation": 13,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Idealisierungen und Grenzen von Bewegungsmodellen\n\nEin Modell lässt absichtlich Dinge weg. Beim Fall war das der Luftwiderstand. Jetzt geht es darum, **wann** so etwas erlaubt ist und wann die Vorhersage nicht mehr stimmt. Das brauchst du, um Messreihen wie die zur Fallbeschleunigung sinnvoll auszuwerten.\n\nZwei typische Idealisierungen:\n- **Massepunkt:** Der ausgedehnte Körper wird durch einen einzigen Punkt ersetzt.\n- **Reibungsfreiheit:** Bremsende Kräfte wie Reibung werden weggelassen.\n\nOb das passt, hängt nicht nur vom Körper ab, sondern auch von der Frage und der nötigen Genauigkeit.\n\n**Deine Aufgabe: der Eishockeypuck**\n\nEin Puck (Durchmesser 7,6 cm) gleitet geradlinig übers Eis und startet mit 8,0 m/s. Du modellierst ihn als reibungsfrei gleitenden Massepunkt. Gemessen wird der zurückgelegte Weg, jeweils auf ±0,2 m genau:\n\n| Zeit nach dem Start | gemessener Weg |\n|---|---|\n| 0,50 s | 4,0 m |\n| 4,0 s | 28,4 m |\n\n1. Berechne die Modellvorhersage für beide Zeiten und vergleiche sie mit den Messwerten. Wo trägt das Modell, wo stößt es an seine Grenze, und woran könnte das liegen?\n2. Begründe, warum es hier sinnvoll sein kann, die Reibung wegzulassen, und bis wann.\n3. Begründe, warum man den Puck für die Frage aus Teil 1 als Massepunkt behandeln darf.\n4. Nenne eine Frage zu diesem Puck, bei der der Massepunkt **nicht** mehr ausreicht, und erkläre warum.\n\nVersuch es einfach mit deinen ersten Ideen. Wenn du lieber zuerst ein vorgerechnetes Beispiel möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 61,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "d6dc0e02-831d-4894-a61a-852bcc74f147"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "d6dc0e02-831d-4894-a61a-852bcc74f147",
+      "expectedStateVersion": 61,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 62
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 62,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d6dc0e02-831d-4894-a61a-852bcc74f147",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "e0004439-ed34-5caf-858a-6107918224eb"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d6dc0e02-831d-4894-a61a-852bcc74f147",
+      "expectedStateVersion": 62,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d6dc0e02-831d-4894-a61a-852bcc74f147",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.9,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 85,
+   "conversation": 13,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Vorhersage und Vergleich**\nReibungsfrei heißt v bleibt konstant, also s = v·t:\n- t = 0,50 s: s = 8,0 · 0,50 = 4,0 m. Gemessen sind 4,0 m, das passt.\n- t = 4,0 s: s = 8,0 · 4,0 = 32,0 m. Gemessen sind 28,4 m, also 3,6 m weniger. Das ist viel mehr als ±0,2 m.\n\nKurz nach dem Start trägt das Modell, nach 4 s nicht mehr. Wahrscheinlich bremst die Reibung auf dem Eis (und ein bisschen die Luft) den Puck die ganze Zeit, und der Fehler wächst immer weiter an.\n\n**2. Warum und bis wann ohne Reibung?**\nAm Anfang ist der Effekt der Reibung kleiner als die Messungenauigkeit, man kann ihn also gar nicht sehen. Wenn ich die Verzögerung als konstant annehme:\ns = v₀·t − ½·a·t², also 3,6 m = ½·a·(4,0 s)², also a = 0,45 m/s².\n\nDas Modell reicht, solange ½·a·t² ≤ 0,2 m ist:\nt ≤ √(0,4 / 0,45) s ≈ 0,94 s, also bis etwa 1 s.\n\nCheck: Bei 0,50 s fehlen nur ca. 0,06 m, das liegt innerhalb von ±0,2 m. Die 0,94 s sind aber nur eine Schätzung, weil ich a aus einem einzigen Messpunkt bestimmt habe.\n\n**3. Warum Massepunkt?**\nEs geht nur darum, wie weit der Puck kommt. Die 7,6 cm sind klein gegen die Strecken von 4 bis 28 m und sogar kleiner als die Messungenauigkeit von 20 cm. Außerdem ist egal, ob er sich dabei dreht, solange man immer denselben Punkt misst, z. B. die Mitte.\n\n**4. Wo reicht der Massepunkt nicht?**\nZum Beispiel: „Geht der Puck am Pfosten vorbei ins Tor oder streift er ihn?“ Da kommt es auf ein paar Zentimeter an, also auf den Rand des Pucks. Ein Punkt hat keinen Rand. Auch wie schnell sich der Puck dreht, kann man damit nicht beschreiben, weil ein Punkt sich nicht um sich selbst drehen kann.",
+   "coach": [
+    "Ausgezeichnet, alles richtig. **Das Lernziel „Idealisierungen und Grenzen von Bewegungsmodellen“ ist damit gemeistert und gespeichert.**\n\n- **Vorhersage:** 4,0 m passt, 32,0 m statt gemessener 28,4 m liegt klar außerhalb von ±0,2 m.\n- **Reibungsfreiheit:** Du hast die Grenze sogar beziffert (etwa 1 s) und richtig eingeschränkt, dass a ≈ 0,45 m/s² nur auf einem Messpunkt und der Annahme konstanter Verzögerung beruht. Ein weiterer Messzeitpunkt, der nicht in die Bestimmung von a eingeht, könnte das prüfen.\n- **Massepunkt:** Du hast ihn über die Fragestellung und die Größenverhältnisse begründet, und dein Pfostenbeispiel zeigt genau, wo er versagt.\n\nJetzt ist **1 Karteikarte** dieser Einheit fällig. Danach könnte es mit „Fallhöhe und Fallzeit in einem Messprotokoll festhalten“ weitergehen.\n\n**Möchtest du mit der Karte weitermachen, oder hast du noch Fragen zu den Modellen?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d6dc0e02-831d-4894-a61a-852bcc74f147",
+      "expectedStateVersion": 62,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d6dc0e02-831d-4894-a61a-852bcc74f147",
+      "savedMastery": 1,
+      "stateVersion": 63,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "e0004439-ed34-5caf-858a-6107918224eb"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.9,
+    "learner": 8.7
+   }
+  },
+  {
+   "index": 86,
+   "conversation": 13,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die fällige Karteikarte ist jetzt zum Üben bereit. Bearbeite und bewerte sie direkt in der Kartenansicht.\n\nWenn du fertig bist, schreib wieder **„weiter“**. Dann geht es mit „Fallhöhe und Fallzeit in einem Messprotokoll festhalten“ weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "9f2f5ab8-0ae4-5792-b831-82a05af5895c",
+      "practiceScopeId": "632c0bae-6bc6-5c73-86af-64dc7b1c3ec3",
+      "expectedStateVersion": 63,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 63,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.3,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 87,
+   "conversation": 13,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Fallhöhe und Fallzeit in einem Messprotokoll festhalten\n\nWenn du aus Fallversuchen die Fallbeschleunigung bestimmen willst, muss dein Protokoll eindeutig sein: Andere sollten nachvollziehen können, **was** gemessen wurde, **von wo bis wo** und **woher** die Zahlen stammen.\n\n**Deine Aufgabe: aus Rohnotizen ein Protokoll machen**\n\nStell dir vor, das war dein eigener Versuch. Du hast eine Holzkugel (Durchmesser 4 cm) dreimal auf den Flurboden fallen lassen und jeden Abwurf mit dem Handy bei 240 Bildern pro Sekunde gefilmt. Die Videouhr läuft jeweils schon vor dem Loslassen. Auf deinem Schmierzettel steht:\n\n- **Wurf A:** Kugelmitte beim Loslassen 122 cm über dem Boden. Im Video: Loslassen bei 2,35 s, Aufprall bei 2,84 s.\n- **Wurf B:** Kugelunterkante 80 cm über dem Boden. Loslassen bei 0,60 s, Aufprall bei 1,01 s.\n- **Wurf C:** Kugelunterkante 180 cm über dem Boden. Loslassen bei 5,12 s, Aufprall bei 5,73 s.\n\nSchreib daraus ein vollständiges Messprotokoll:\n1. eine Tabelle mit den Messwerten aller drei Würfe,\n2. die Datenquelle,\n3. wie die Fallhöhe festgelegt ist (von wo bis wo),\n4. wann die Zeitmessung beginnt und endet.\n\nEine Tabelle in einfacher Textform reicht. Wenn du erst ein Beispiel sehen möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 64,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "e0004439-ed34-5caf-858a-6107918224eb"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "e0004439-ed34-5caf-858a-6107918224eb",
+      "expectedStateVersion": 64,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 65
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 65,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e0004439-ed34-5caf-858a-6107918224eb",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "264dc31c-ec92-5e39-a8b8-16f1d74366d4"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "e0004439-ed34-5caf-858a-6107918224eb",
+      "expectedStateVersion": 65,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e0004439-ed34-5caf-858a-6107918224eb",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.9,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 88,
+   "conversation": 13,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Pause. Die Protokollaufgabe ist noch offen; wenn du wieder da bist, wähl auf skillpilot.com „Lernen starten“, falls deine Sitzung dann abgelaufen ist. Schöne Feiertage!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e0004439-ed34-5caf-858a-6107918224eb",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.3
+   }
+  },
+  {
+   "index": 89,
+   "conversation": 14,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Fallhöhe und Fallzeit in einem Messprotokoll festhalten\n\nWenn du später aus Fallversuchen die Fallbeschleunigung bestimmst, taugen die Ergebnisse nur so viel wie dein Protokoll. Jemand anderes muss nachvollziehen können, **was** du gemessen hast, **von wo bis wo** und **womit**.\n\nProbier es zuerst mit deiner eigenen Idee:\n\n> Du lässt eine weiche Kugel aus der Hand auf eine dicke Matte fallen und filmst das mit dem Handy. Im Video läuft eine Stoppuhr mit, die du schon vor dem Loslassen gestartet hast.\n\n1. **Höhe:** Von welchem Punkt bis zu welchem Punkt misst du die Fallhöhe?\n2. **Zeit:** In welchem Moment beginnt die Fallzeit, in welchem endet sie, und wie bekommst du sie aus der Stoppuhr?\n\nAntworte einfach in deinen Worten, es muss noch nicht perfekt sein. Wenn dir das Thema neu ist, sag Bescheid, dann erkläre ich es dir erst an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 65,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e0004439-ed34-5caf-858a-6107918224eb",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "264dc31c-ec92-5e39-a8b8-16f1d74366d4"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "e0004439-ed34-5caf-858a-6107918224eb",
+      "expectedStateVersion": 65,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e0004439-ed34-5caf-858a-6107918224eb",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.3
+   }
+  },
+  {
+   "index": 90,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Idee:\n\n1. **Höhe:** Ich messe mit dem Maßband senkrecht von der Unterkante der Kugel (dort, wo ich sie vor dem Loslassen halte) bis zur Oberseite der Matte. Das ist die Strecke, die die Kugel wirklich fällt.\n2. **Zeit:** Die Fallzeit beginnt in dem Moment, in dem die Kugel meine Hand verlässt, und endet, wenn sie die Matte zum ersten Mal berührt. Im Video suche ich beide Bilder einzeln heraus, lese jeweils die Stoppuhr ab und ziehe den Startwert vom Endwert ab (Δt = t_Aufprall − t_Loslassen). Dass die Uhr schon vorher lief, ist dann egal.",
+   "coach": [
+    "Beides stimmt. Deine Bezugspunkte erfassen genau die freie Strecke. Und weil du die Differenz der beiden Ablesungen bildest, spielt es keine Rolle, wann die Uhr gestartet wurde.\n\nJetzt kommt das Protokoll selbst. Du hast den Versuch so durchgeführt, mit deiner Höhenmessung und deinem Handyvideo (30 Bilder pro Sekunde). Auf einem Schmierzettel steht:\n\n- Höhen mit dem Maßband in cm: erster Wurf 45, zweiter Wurf 80, dritter Wurf 60\n- Stoppuhr in Sekunden, beim Durchsehen der Videos notiert:\n  - dritter Wurf: los 1,67, Matte 2,02\n  - erster Wurf: los 2,41, Matte 2,71\n  - zweiter Wurf: los 5,08, Matte 5,48\n\n**Mach daraus ein Messprotokoll, mit dem auch jemand arbeiten kann, der nicht dabei war.** Schreib alles hinein, was diese Person dafür wissen muss, auch dazu, woher die Daten stammen und wie genau sie sind."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e0004439-ed34-5caf-858a-6107918224eb",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.1,
+    "learner": 3
+   }
+  },
+  {
+   "index": 91,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Messprotokoll: Fallhöhe und Fallzeit**\n\n**Versuch:** Eine weiche Kugel wird aus der Hand losgelassen (nicht geworfen oder angestoßen) und fällt auf eine dicke Matte.\n**Datum, Ort, durchgeführt von:** *(trage ich noch ein, steht nicht auf dem Zettel)*\n\n**Geräte**\n- Maßband (Höhe in cm)\n- Handyvideo mit 30 Bildern pro Sekunde, also ein Bild alle ca. 0,033 s\n- Stoppuhr, die im Video mitläuft und schon vor dem Loslassen gestartet wurde\n\n**Messvorschrift**\n- **Höhe h:** senkrecht von der Unterkante der gehaltenen Kugel bis zur Oberseite der Matte\n- **t₁:** Stoppuhranzeige im ersten Bild, in dem die Kugel die Hand verlassen hat\n- **t₂:** Stoppuhranzeige im ersten Bild, in dem die Kugel die Matte berührt\n- **Fallzeit:** Δt = t₂ − t₁ (nachträglich aus dem Video abgelesen)\n\n**Messwerte** (nach Wurfnummer sortiert, ausgewertet wurde in der Reihenfolge 3, 1, 2)\n\n| Wurf | h in m | t₁ in s | t₂ in s | Δt in s |\n|---|---|---|---|---|\n| 1 | 0,45 | 2,41 | 2,71 | 0,30 |\n| 2 | 0,80 | 5,08 | 5,48 | 0,40 |\n| 3 | 0,60 | 1,67 | 2,02 | 0,35 |\n\n**Genauigkeit (geschätzt)**\n- **Höhe:** etwa ±1 cm, weil man die Unterkante der Kugel in der Hand nicht ganz genau trifft.\n- **Zeit:** Das wahre Loslassen und der Aufprall liegen irgendwo zwischen zwei Bildern. Jeder Zeitpunkt ist also auf etwa ein Bild unsicher, und Δt damit auf etwa ±0,03 s. Obwohl die Stoppuhr Hundertstel anzeigt, ist die Messung nicht auf 0,01 s genau. Bei 0,30 s sind das ungefähr 10 %.\n- Jede Höhe wurde nur einmal gemessen, es gibt also keine Wiederholungen.\n\n**Kurze Kontrolle:** Die größere Höhe hat jeweils auch die längere Fallzeit (0,45 m → 0,30 s; 0,60 m → 0,35 s; 0,80 m → 0,40 s). Das passt.",
+   "coach": [
+    "Sehr gutes Protokoll. **Das Lernziel „Fallhöhe und Fallzeit in einem Messprotokoll festhalten“ hast du damit erreicht, und das ist gespeichert.**\n\n- **Zusammengehörige Paare:** Du hast die durcheinander notierten Zeiten den richtigen Höhen zugeordnet, mit Einheiten und korrekten Differenzen.\n- **Nachvollziehbarkeit:** Geräte, Bezugspunkte sowie Beginn und Ende der Zeitmessung sind klar beschrieben. Auch die fehlenden Angaben hast du offen markiert, statt sie zu erfinden.\n- **Genauigkeit:** Dass die Hundertstel der Stoppuhr mehr Genauigkeit vortäuschen, als 30 Bilder pro Sekunde hergeben, ist ein starker Punkt.\n\nEine kleine Ergänzung: Bei einer dicken Matte lohnt sich der Zusatz „Oberseite der *unbelasteten* Matte“.\n\nIn dieser Lerneinheit ist außerdem **1 Lernkarte fällig**. Möchtest du sie jetzt wiederholen, bevor es mit „Methode: Linearisierung von Messkurven“ weitergeht, oder hast du erst noch Fragen zum Protokoll?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e0004439-ed34-5caf-858a-6107918224eb",
+      "expectedStateVersion": 65,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e0004439-ed34-5caf-858a-6107918224eb",
+      "savedMastery": 1,
+      "stateVersion": 66,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "264dc31c-ec92-5e39-a8b8-16f1d74366d4"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9,
+    "learner": 7.9
+   }
+  },
+  {
+   "index": 92,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Methode: Linearisierung von Messkurven\n\nDein Protokoll zeigt: Zu größeren Fallhöhen gehören längere Fallzeiten. Aber **wie** hängen beide zusammen? Trägt man den Fallweg s über der Zeit t auf, erhält man eine gekrümmte Kurve. Ob eine Krümmung genau die richtige ist, lässt sich mit dem Auge kaum beurteilen. Ob Punkte auf einer **Geraden** liegen, siehst du dagegen sofort.\n\nProbier zuerst deine eigene Idee. Für eine Kugel, die aus der Ruhe fällt, gelte bei konstanter Beschleunigung a:\n\n$$s = \\tfrac{1}{2}\\,a\\,t^2$$\n\n1. **Was würdest du auf die waagerechte und was auf die senkrechte Achse auftragen**, damit eine Gerade entsteht? Warum wird es dann eine?\n2. **Was würde dir die Steigung** dieser Geraden physikalisch sagen?\n\nWenn dir das neu ist, sag Bescheid, dann erkläre ich es an einem Zahlenbeispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "264dc31c-ec92-5e39-a8b8-16f1d74366d4",
+      "expectedStateVersion": 66,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 67
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 67,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "264dc31c-ec92-5e39-a8b8-16f1d74366d4",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "09029573-864f-40ca-bf8a-cee7bf6dcb73"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "264dc31c-ec92-5e39-a8b8-16f1d74366d4",
+      "expectedStateVersion": 67,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "264dc31c-ec92-5e39-a8b8-16f1d74366d4",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.1,
+    "learner": 2
+   }
+  },
+  {
+   "index": 93,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich würde s auf die senkrechte und t² auf die waagerechte Achse auftragen: Weil s = (a/2)·t² die Form y = m·x mit x = t² hat, entsteht eine Gerade durch den Ursprung. Die Steigung ist dann a/2, die Beschleunigung also das Doppelte der Steigung (Einheit m/s²).",
+   "coach": [
+    "Genau richtig. Mit x = t² wird aus der Parabel eine Ursprungsgerade, und aus ihrer Steigung m folgt a = 2m.\n\nJetzt eine Situation, in der nicht alles so glatt vorgegeben ist:\n\n**Wo beginnt die Rampe?**\n\nEin Wagen startet aus der Ruhe auf einer gleichmäßig geneigten Schiene. Nach 0,40 s, 0,80 s und 1,20 s liest du auf der Schienenskala 0,18 m, 0,54 m und 1,14 m ab, auf Zentimeter gerundet. Die Uhr startet genau bei der Freigabe.\n\n1. Prüfe durch Linearisierung, ob eine konstante Beschleunigung zu den Daten passt. Gib an, was mit welcher Einheit auf den Achsen steht, und prüfe die Gerade an allen drei Punkten.\n2. Bestimme aus allen Punkten, an welchem Ort der Skala der Wagen bei der Freigabe stand und wie groß seine Beschleunigung entlang der Schiene ist. Erkläre, was Steigung und Achsenabschnitt hier bedeuten.\n\nDu brauchst keine Zeichnung abzugeben. Deine Rechnung mit kurzer Begründung genügt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "264dc31c-ec92-5e39-a8b8-16f1d74366d4",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.7,
+    "learner": 3.4
+   }
+  },
+  {
+   "index": 94,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Linearisierung**\n\nDer Wagen startet aus der Ruhe, aber die Skala muss am Startpunkt nicht bei null beginnen. Bei konstanter Beschleunigung gilt deshalb s = s₀ + ½·a·t².\n\nIch trage also **t² in s²** waagerecht und **den abgelesenen Ort s in m** senkrecht auf.\n\n| t in s | t² in s² | s in m |\n|---|---|---|\n| 0,40 | 0,16 | 0,18 |\n| 0,80 | 0,64 | 0,54 |\n| 1,20 | 1,44 | 1,14 |\n\nSteigungen zwischen den Punkten:\n- Punkt 1 zu 2: (0,54 − 0,18) m / (0,64 − 0,16) s² = 0,36 / 0,48 = 0,75 m/s²\n- Punkt 2 zu 3: (1,14 − 0,54) m / (1,44 − 0,64) s² = 0,60 / 0,80 = 0,75 m/s²\n\nDie Steigung ist gleich, also liegen alle drei Punkte auf einer Geraden. Die Daten passen zu einer konstanten Beschleunigung.\n\n**2. Startort und Beschleunigung**\n\nAchsenabschnitt: s₀ = 0,18 m − 0,75 m/s² · 0,16 s² = 0,06 m\n\nGerade: s = 0,06 m + 0,75 m/s² · t²\n\nProbe an allen Punkten:\n- 0,06 + 0,75·0,16 = 0,18 ✓\n- 0,06 + 0,75·0,64 = 0,54 ✓\n- 0,06 + 0,75·1,44 = 1,14 ✓\n\n- **Achsenabschnitt:** Das ist der Ort bei t = 0. Der Wagen stand bei der Freigabe also bei **0,06 m (6 cm)** auf der Skala.\n- **Steigung:** Sie ist a/2, also **a = 2 · 0,75 m/s² = 1,5 m/s²** entlang der Schiene.\n\nDie Orte sind nur auf Zentimeter gerundet (je ±0,5 cm). Dass die Punkte so exakt passen, heißt daher nicht, dass s₀ und a ganz genau sind. Drei Punkte zeigen auch nur, dass das Modell in diesem Zeitbereich passt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Alles richtig. Du hast an allen drei Punkten geprüft und s₀ sauber von der Beschleunigung getrennt. Auch deine Einschränkung zur Rundung trifft zu.\n\nDeine Punkte lagen allerdings exakt auf der Geraden. Echte Messwerte tun das selten, und manchmal entsteht gar keine Gerade. Darum geht es in der nächsten Aufgabe.\n\n**A) Streuende Messwerte**\n\nEine Kugel wird aus der Ruhe an der Marke „null“ einer Höhenskala losgelassen, die Uhr startet genau bei der Freigabe. Jeder abgelesene Fallweg ist auf ±0,02 m unsicher.\n\n| t in s | 0,20 | 0,30 | 0,40 | 0,50 |\n|---|---|---|---|---|\n| s in m | 0,24 | 0,46 | 0,82 | 1,25 |\n\n1. Linearisiere und lege eine Ausgleichsgerade an. Beschreibe, wie du sie gewählt hast und woran du erkennst, dass sie zu den Daten passt. Eine Skizze als Foto ist möglich, aber nicht nötig.\n2. Bestimme Steigung und Achsenabschnitt und deute beide physikalisch. Vergleiche auch mit dem, was du nach der Versuchsbeschreibung erwartest.\n\n**B) Eine andere Messreihe**\n\nBei einem zweiten Fallversuch wurde notiert:\n\n| angezeigte Zeit t in s | 0,10 | 0,20 | 0,30 |\n|---|---|---|---|\n| s in m | 0,45 | 0,80 | 1,25 |\n\nTrage auch hier s über t² auf (rechnerisch genügt). Was stellst du fest? Welche Ursachen könnten dahinterstecken, und lässt sich allein aus der Form entscheiden, welche es ist?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "264dc31c-ec92-5e39-a8b8-16f1d74366d4",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12,
+    "learner": 7.9
+   }
+  },
+  {
+   "index": 95,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A) Streuende Messwerte**\n\n**1. Linearisierung und Ausgleichsgerade**\n\nWaagerecht trage ich t² in s² auf, senkrecht s in m.\n\n| t² in s² | 0,04 | 0,09 | 0,16 | 0,25 |\n|---|---|---|---|---|\n| s in m | 0,24 | 0,46 | 0,82 | 1,25 |\n\nIch lege die Gerade durch den Schwerpunkt der Punkte, (0,135 s² | 0,69 m). Die Steigung wähle ich so, dass die Punkte möglichst gleichmäßig darüber und darunter liegen. Das ergibt **s = 0,04 m + 4,85 m/s² · t²**.\n\n| Gerade in m | 0,23 | 0,48 | 0,82 | 1,25 |\n|---|---|---|---|---|\n| Messwert − Gerade in m | +0,01 | −0,02 | 0,00 | 0,00 |\n\nAlle Abweichungen liegen innerhalb von ±0,02 m und zeigen keine klare Krümmung. Die Gerade passt also zu den Daten.\n\n**2. Deutung**\n\n- **Steigung:** m = a/2, also **a ≈ 9,7 m/s²**. Das passt gut zur Fallbeschleunigung 9,81 m/s².\n- **Achsenabschnitt:** etwa **0,04 m**. Das wäre der Fallweg bei t = 0. Nach der Beschreibung erwarte ich 0.\n- **Vergleich:** Eine Gerade, die ich durch den Ursprung zwinge (Steigung ca. 5,06 m/s²), liegt beim ersten Punkt um etwa 0,04 m daneben, also um mehr als die Unsicherheit. Ich würde den Achsenabschnitt deshalb nicht einfach wegstreichen. Möglich ist ein systematischer Fehler, z. B. ein falsch angesetzter Nullpunkt an der Kugel oder eine etwas verspätet gestartete Uhr. Bei nur vier Punkten ist das aber nicht sicher.\n\n**B) Andere Messreihe**\n\nt² = 0,01; 0,04; 0,09 s²\n\nSteigungen zwischen den Punkten:\n- (0,80 − 0,45) / 0,03 = 11,7 m/s²\n- (1,25 − 0,80) / 0,05 = 9,0 m/s²\n\nDie Steigung nimmt ab, es entsteht also **keine Gerade**, sondern eine nach unten gekrümmte Kurve.\n\nMögliche Ursachen:\n- **Zeitversatz:** Die Uhr wurde erst nach dem Loslassen gestartet. Ich habe √s geprüft: 0,671; 0,894; 1,118. Die Schritte sind gleich (0,224), also passt s = 5 m/s² · (t + 0,2 s)². Demnach wäre a = 10 m/s² und die Uhr 0,2 s zu spät.\n- **Anfangsgeschwindigkeit:** Die Kugel wurde nach unten angestoßen, und zu Beginn der Zeitmessung war schon ein Weg da: s = 0,2 m + 2 m/s · t + 5 m/s² · t². Das liefert genau dieselben Werte.\n- **Keine konstante Beschleunigung**, z. B. durch Luftwiderstand. Dann würde a mit der Zeit kleiner. Bei so kurzen Wegen und einer schweren Kugel halte ich das für unwahrscheinlich.\n\n**Aus der Form allein lässt sich das nicht entscheiden.** Die ersten beiden Erklärungen sind mathematisch sogar identisch, denn ausmultipliziert ergeben sie dieselbe Gleichung. Dafür bräuchte man Zusatzinformationen, z. B. ein Video, auf dem man sieht, wann und wie die Kugel losgelassen wurde und wann die Uhr startet.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Starke Abgabe. **Nach meiner Einschätzung beherrschst du die „Methode: Linearisierung von Messkurven“, und das ist jetzt gespeichert.**\n\n- **Ausgleichsgerade:** Du hast die Gerade durch den Schwerpunkt gelegt, die Abweichungen gegen die Unsicherheit geprüft und gezeigt, warum die Ursprungsgerade schlechter passt.\n- **Deutung:** Steigung und Achsenabschnitt hast du physikalisch eingeordnet, ohne aus vier Punkten zu viel zu folgern.\n- **Messreihe B:** Dass verspäteter Uhrenstart und Anstoßen dieselbe Gleichung liefern, hast du sauber nachgewiesen.\n\nZwei Feinheiten:\n- **Zu A:** Eine konstant verschobene Höhenskala verschiebt die ganze Gerade. Eine verspätete Uhr krümmt dagegen den Graphen, auch wenn das bei kleinem Versatz in der Streuung untergehen kann.\n- **Zu B:** Luftwiderstand allein scheidet hier sogar aus. Bei Start aus der Ruhe und richtigem Zeitnullpunkt kann die Kugel in 0,10 s höchstens etwa 0,05 m fallen, nicht 0,45 m.\n\nJetzt sind **2 Lernkarten** dieser Einheit fällig. Möchtest du sie wiederholen, bevor es mit „Freier Fall experimentell untersuchen“ weitergeht, oder hast du erst noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "264dc31c-ec92-5e39-a8b8-16f1d74366d4",
+      "expectedStateVersion": 67,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "264dc31c-ec92-5e39-a8b8-16f1d74366d4",
+      "savedMastery": 1,
+      "stateVersion": 68,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "09029573-864f-40ca-bf8a-cee7bf6dcb73"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.3,
+    "learner": 15.6
+   }
+  },
+  {
+   "index": 96,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Freier Fall experimentell untersuchen\n\nJetzt kommt zusammen, was du gerade geübt hast: messen, linearisieren und daraus die Fallbeschleunigung g bestimmen. Wenn du lieber erst ein Beispiel erklärt haben möchtest, sag Bescheid. Sonst probier es direkt:\n\n**1. Versuch planen**\nDu willst g mit einer Kugel und deiner Handykamera bestimmen. Wie baust du den Versuch auf, und worauf achtest du, damit die abgelesenen Werte brauchbar sind?\n\n**2. Kugel auswerten**\nDie Kugel wird aus der Ruhe losgelassen, ihre Unterkante ist dabei **1,50 m über dem Boden**. Bei der Freigabe ist t = 0. Aus dem Video liest du die Höhe y der Unterkante über dem Boden ab:\n\n| t in s | 0,10 | 0,20 | 0,30 | 0,40 | 0,50 |\n|---|---|---|---|---|---|\n| y in m | 1,452 | 1,303 | 1,060 | 0,715 | 0,277 |\n\nWerte die Daten **grafisch** aus, am besten mit einer Skizze auf Papier, die du fotografierst. Bestimme g und stelle das Zeit-Ort-Gesetz y(t) auf. Nenne dazu die Richtung der Achse und die Anfangsbedingungen.\n\n**3. Zweiter Körper**\nEin Papierförmchen wird genauso losgelassen:\n\n| t in s | 0,10 | 0,20 | 0,30 | 0,40 | 0,50 |\n|---|---|---|---|---|---|\n| y in m | 1,456 | 1,335 | 1,180 | 1,015 | 0,850 |\n\nKannst du auch aus diesen Daten g bestimmen? Begründe mit den Werten."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "09029573-864f-40ca-bf8a-cee7bf6dcb73",
+      "expectedStateVersion": 68,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 69
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 69,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "09029573-864f-40ca-bf8a-cee7bf6dcb73",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "75b9ca4c-178e-5df2-adc4-f7f78e9d28e5"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "09029573-864f-40ca-bf8a-cee7bf6dcb73",
+      "expectedStateVersion": 69,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "09029573-864f-40ca-bf8a-cee7bf6dcb73",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.4,
+    "learner": 1.4
+   }
+  },
+  {
+   "index": 97,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Versuchsplanung**\n\n- Ich nehme eine kleine, schwere Kugel (z. B. aus Metall), damit der Luftwiderstand kaum stört, und unten eine Matte.\n- Das Handy steht fest auf einem Stativ, etwa auf halber Fallhöhe, gerade auf die Fallstrecke gerichtet und einige Meter entfernt. So gibt es weniger Perspektivfehler.\n- Der Maßstab steht senkrecht in derselben Ebene, in der die Kugel fällt, mit null am Boden.\n- Ich sorge für viel Licht, damit die Kugel nicht verschwimmt, und lese immer die Unterkante ab.\n- Ich lasse die Kugel ohne Anstoßen los. Die Zeit zähle ich ab dem Loslassen über die Einzelbilder (oder mit mitlaufender Stoppuhr). Der Startzeitpunkt ist dabei auf etwa ein Bild unsicher.\n- Ich wiederhole den Fall mehrmals.\n\n**2. Kugel**\n\nIch rechne den Fallweg aus: s = 1,50 m − y. Dann trage ich s (senkrecht, in m) über t² (waagerecht, in s²) auf.\n\n| t² in s² | 0,01 | 0,04 | 0,09 | 0,16 | 0,25 |\n|---|---|---|---|---|---|\n| s in m | 0,048 | 0,197 | 0,440 | 0,785 | 1,223 |\n| 4,90·t² in m | 0,049 | 0,196 | 0,441 | 0,784 | 1,225 |\n\nEin Foto der Skizze schicke ich nicht mit, ich beschreibe den Graphen: Die Punkte liegen auf einer Ursprungsgeraden. Ich lege sie durch (0 | 0) und (0,20 s² | 0,98 m), die Steigung ist also m = 4,90 m/s². Die Abweichungen betragen höchstens 2 mm und zeigen keine Krümmung.\n\nMit s = ½·g·t² folgt **g = 2m ≈ 9,8 m/s²**.\n\n**Zeit-Ort-Gesetz:** Die y-Achse zeigt nach oben, der Nullpunkt liegt am Boden. Anfangsbedingungen: y(0) = 1,50 m, v(0) = 0, a = −g.\n\n**y(t) = 1,50 m − 4,9 m/s² · t²** (gültig bis zum Aufprall)\n\nProbe bei 0,50 s: 1,50 − 4,9·0,25 = 0,275 m, abgelesen 0,277 m ✓\n\n**3. Papierförmchen**\n\n| t in s | 0,10 | 0,20 | 0,30 | 0,40 | 0,50 |\n|---|---|---|---|---|---|\n| s in m | 0,044 | 0,165 | 0,320 | 0,485 | 0,650 |\n| s/t² in m/s² | 4,4 | 4,1 | 3,6 | 3,0 | 2,6 |\n\n**Nein, g kann ich daraus nicht bestimmen.** s/t² ist nicht konstant, also ergibt s über t² keine Gerade. Die Wege je 0,10 s sind 0,121; 0,155; 0,165; 0,165 m. Am Ende fällt das Förmchen also praktisch gleichförmig mit etwa 1,65 m/s. Der Luftwiderstand ist dann ungefähr so groß wie die Gewichtskraft, die Beschleunigung ist fast null. Das Modell des freien Falls passt hier nicht. Auch der erste Wert (2·4,4 = 8,8 m/s²) ist schon zu klein.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Sehr gut gelöst. **Nach meiner Einschätzung hast du das Ziel „Freier Fall experimentell untersuchen“ erreicht, und das ist gespeichert.**\n\n- **Planung:** Die wichtigen Fehlerquellen hast du bedacht: Perspektive, die Lage des Maßstabs, Bewegungsunschärfe und den Startzeitpunkt.\n- **Auswertung:** Die Umrechnung von der Höhe y in den Fallweg s war der entscheidende Schritt. g ≈ 9,8 m/s² stimmt.\n- **Zeit-Ort-Gesetz:** Achsenrichtung, Nullpunkt, Anfangsbedingungen und Gültigkeitsbereich sind vollständig.\n- **Papierförmchen:** Du hast mit den Werten begründet, warum das Modell hier versagt, und das fast gleichförmige Fallen am Ende erkannt.\n\nEin Tipp: Zeichne den Graphen trotzdem einmal von Hand, mit beschrifteten Achsen. In Prüfungen kann eine echte Zeichnung verlangt sein.\n\nJetzt sind **3 Lernkarten** dieser Einheit fällig. Möchtest du sie wiederholen, bevor die Prüfungsaufgabe „Welche Fallhöhe braucht die Vorführung?“ kommt, oder hast du erst noch Fragen? Die Aufgabe bearbeitest du wie eine Klassenarbeit, allein und in einer einzigen Abgabe."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "09029573-864f-40ca-bf8a-cee7bf6dcb73",
+      "expectedStateVersion": 69,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "09029573-864f-40ca-bf8a-cee7bf6dcb73",
+      "savedMastery": 1,
+      "stateVersion": 70,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 3,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "1e6a7f54-190f-5354-9d1b-7833e43b1d79"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 5,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.7,
+    "learner": 13
+   }
+  },
+  {
+   "index": 98,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Welche Fallhöhe braucht die Vorführung?\n\n**Prüfungsaufgabe, maximal 12 Punkte.** Bearbeite alle Teile allein und gib sie zusammen in einer Abgabe ab.\n\n---\n\nEin Museum plant eine Vorführung mit einer Kugel und einer Feder in einer senkrechten Röhre. Die folgenden nachgestellten Laborprotokolle geben die Höhen auf Millimeter und die Zeiten auf Millisekunden an. Alle Abwürfe erfolgen aus der Ruhe, nahe der Erdoberfläche. Als üblicher Vergleichswert gilt $g = 9{,}81\\,\\mathrm{m/s^2}$.\n\n**A.** Für die starre Kugel mit $22\\,\\mathrm{mm}$ Durchmesser in der evakuierten Röhre meldet die Uhr je einen Freigabe- und einen Kontaktzeitpunkt. Die Aufzeichnungen stehen hier als „Lauf, Abstand der Kugelmitte vom Boden vor Freigabe in Millimetern, Freigabe und erster Bodenkontakt in Millisekunden“:\n\n- Blau $(876 \\mid 931 \\mid 1351)$\n- Gold $(107 \\mid 117 \\mid 257)$\n- Rot $(396 \\mid 533 \\mid 813)$\n\nBereite die Daten für einen Kollegen als Tabelle aus getrennten Abwürfen in Metern und Sekunden auf. Dokumentiere Quelle, Höhenbezug, Start und Ende. Der Kollege will die protokollierten Höhen unverändert als Fallwege verwenden. Beurteile das und berücksichtige dein Urteil in der Tabelle.\n\n**B.** Wie hoch über dem Boden muss die Unterkante für eine Fallzeit von $0{,}370\\,\\mathrm{s}$ ungefähr freigegeben werden? Gewinne dafür aus den drei Läufen experimentell die Fallbeschleunigung. Belege die Auswertung durch ein im Chat rekonstruierbares Diagramm mit Achsen, Messpunkten und Anpassung. Gib dein Zeit-Ort-Gesetz mit Anfangsbedingungen an und begründe, welche Idealisierungen für diese Vorführung tragen.\n\n**C.** Bei gleicher lichter Höhe von $865\\,\\mathrm{mm}$ und gleichzeitigem Start zeigt ein Vergleich im Vakuum für die Kugel $420\\,\\mathrm{ms}$, für die Feder $421\\,\\mathrm{ms}$. In ruhender Luft sind es $421\\,\\mathrm{ms}$ und $864\\,\\mathrm{ms}$. Für jeden Kontaktzeitpunkt gilt hier eine Unsicherheit von $2\\,\\mathrm{ms}$, der Start ist gemeinsam. Die Feder ist in Luft nach $140$, $280$ und $420$ Millisekunden $78$, $223$ und $377$ Millimeter gefallen, jeweils auf $1\\,\\mathrm{mm}$ genau.\n\nBeurteile die Behauptung „Die leichtere Feder fällt grundsätzlich langsamer“. Was belegen die Fallzeiten, und passt der gesamte Verlauf der Feder in Luft zum gleichen Bewegungsgesetz wie im Vakuum? Begründe mit den Daten und der physikalischen Ursache.\n\n**D.** Ein weiterer Film zeigt die Kugel in der evakuierten Röhre. Bei angezeigten Zeiten von $0{,}110$, $0{,}220$ und $0{,}330$ Sekunden lauten die senkrechten Skalenwerte $86$, $264$ und $561$ Millimeter. Die Skala zählt nach unten. Die Zeitabstände stimmen, die Freigabe ist auf einem eigenen Bild erkennbar. Zwei Erklärungen stehen zur Wahl: Die Höhenskala zeigt an der Freigabestelle einen festen Wert ungleich null, oder nur die Uhr hat $20\\,\\mathrm{ms}$ zu spät begonnen. Welche Erklärung passt innerhalb der Millimeterablesung zum Verlauf? Prüfe beide an mehr als einem Punkt und nenne eine Kontrolle am Originalbild."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "1e6a7f54-190f-5354-9d1b-7833e43b1d79",
+      "expectedStateVersion": 70,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 71
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 71,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1e6a7f54-190f-5354-9d1b-7833e43b1d79",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "75b9ca4c-178e-5df2-adc4-f7f78e9d28e5"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1e6a7f54-190f-5354-9d1b-7833e43b1d79",
+    "masteredBlockGoals": 5,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.6,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 99,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "# Abgabe Prüfungsaufgabe\n\n## A. Datentabelle\n\n**Beurteilung der Höhen:** Sie dürfen nicht unverändert als Fallwege verwendet werden. Protokolliert ist der Abstand der **Kugelmitte** zum Boden. Beim ersten Bodenkontakt ist die Mitte noch 11 mm (Radius) über dem Boden. Also gilt s = h_Mitte − 0,011 m. Ohne Korrektur wäre der Fallweg bei Gold um gut 11 % zu groß.\n\n**Quelle:** nachgestellte Laborprotokolle; starre Kugel (d = 22 mm), evakuierte Röhre.\n**Start:** gemeldete Freigabe (aus der Ruhe). **Ende:** erster Bodenkontakt. Δt = t_Kontakt − t_Freigabe.\n\n| Lauf | h_Mitte in m | Fallweg s in m | t_Freigabe in s | t_Kontakt in s | Δt in s |\n|---|---|---|---|---|---|\n| Gold | 0,107 | 0,096 | 0,117 | 0,257 | 0,140 |\n| Rot | 0,396 | 0,385 | 0,533 | 0,813 | 0,280 |\n| Blau | 0,876 | 0,865 | 0,931 | 1,351 | 0,420 |\n\n## B. Fallbeschleunigung und Höhe\n\n| Δt² in s² | 0,0196 | 0,0784 | 0,1764 |\n|---|---|---|---|\n| s in m | 0,096 | 0,385 | 0,865 |\n\n```\ns in m\n0,9 |                                  ●\n0,8 |                              ·\n0,7 |                          ·\n0,6 |                     ·\n0,5 |                 ·\n0,4 |               ●\n0,3 |          ·\n0,2 |      ·\n0,1 |   ●\n0,0 +---------+---------+---------+---------  t² in s²\n    0       0,05      0,10      0,15     \n```\nMesspunkte (●): (0,0196 | 0,096), (0,0784 | 0,385), (0,1764 | 0,865). Anpassung: Ursprungsgerade s = 4,905 m/s² · t².\n\n**Anpassung:** Aus m = Σ(t²·s) / Σ(t⁴) = 0,18465 / 0,03765 folgt m = 4,905 m/s².\nDie Abweichungen (Messwert − Gerade) sind −0,1 mm, +0,5 mm und −0,2 mm. Die Steigungen zwischen den Punkten sind 4,92 und 4,90 m/s². Die Gerade passt also.\n\n**g = 2m ≈ 9,81 m/s²**, in Übereinstimmung mit dem Vergleichswert.\n\n**Höhe für 0,370 s:** s = 4,905 · 0,370² m = 0,671 m. Der Fallweg ist gleich der Höhe der Unterkante über dem Boden, also **h ≈ 0,67 m** (Kugelmitte dann bei ca. 0,68 m). Der Wert liegt innerhalb des gemessenen Bereichs.\n\n**Zeit-Ort-Gesetz** (y = Höhe der Unterkante, Achse nach oben, null am Boden):\ny(t) = 0,671 m − 4,905 m/s² · t², mit y(0) = 0,671 m, v(0) = 0, a = −g, gültig bis zum ersten Kontakt.\n\n**Idealisierungen:**\n- Kein Luftwiderstand und kein Auftrieb, weil die Röhre evakuiert ist.\n- g ist konstant, weil sich die Höhe um weniger als 1 m ändert.\n- Die Kugel ist starr, daher genügt es, einen Punkt zu verfolgen. Den Radius muss man nur beim Höhenbezug beachten.\n- Die Freigabe erfolgt ohne Anstoß, und die gemeldete Zeit ist der wirkliche Start. Das stützt die gute Ursprungsgerade.\n\n## C. Kugel und Feder\n\n**Fallzeiten:**\n- **Vakuum:** 420 ms und 421 ms. Der Unterschied von 1 ms liegt innerhalb der Unsicherheit (je 2 ms je Kontakt). Beide fallen im Rahmen der Messung gleich schnell.\n- **Luft:** 421 ms und 864 ms. Die Feder braucht hier deutlich länger.\n\nDie Behauptung ist **so falsch**. Die geringere Masse allein macht einen Körper nicht langsamer, das zeigt das Vakuum. Der Unterschied entsteht erst durch die Luft.\n\n**Verlauf der Feder in Luft:**\n\n| t in s | 0,14 | 0,28 | 0,42 |\n|---|---|---|---|\n| s gemessen in mm | 78 | 223 | 377 |\n| s nach Vakuumgesetz in mm | 96 | 385 | 865 |\n| s/t² in m/s² | 3,98 | 2,84 | 2,14 |\n\nDas Gesetz passt **nicht**: s/t² ist nicht konstant, und die Abweichungen sind viel größer als 1 mm. Die mittleren Geschwindigkeiten in den drei Abschnitten sind 0,56, 1,04 und 1,10 m/s. Die Geschwindigkeit nähert sich also einem fast konstanten Wert. Auch der Rest passt dazu: 488 mm in 444 ms sind 1,10 m/s.\n\n**Ursache:** Der Luftwiderstand wächst mit der Geschwindigkeit. Bei der Feder (wenig Gewichtskraft, große Angriffsfläche) ist er bald fast so groß wie die Gewichtskraft, sodass die Beschleunigung gegen null geht. Bei der Kugel spielt er auf dieser Strecke kaum eine Rolle.\n\n## D. Welche Erklärung passt?\n\n**1. Skala zeigt bei der Freigabe einen festen Wert s₀:** s = s₀ + 4,905 m/s² · t²\n\n| t in s | 0,110 | 0,220 | 0,330 |\n|---|---|---|---|\n| 4,905·t² in mm | 59,4 | 237,4 | 534,2 |\n| s₀ = Skalenwert − das in mm | 26,6 | 26,6 | 26,8 |\n\ns₀ ist konstant, etwa **27 mm**. Mit diesem Wert ergeben sich 86, 264 und 561 mm (auf Millimeter gerundet). Auch ohne g vorzugeben, sind die Steigungen über t² mit 4,90 und 4,91 m/s² gleich.\n\n**2. Uhr 20 ms zu spät:** Die wahren Zeiten wären 0,130, 0,240 und 0,350 s.\n\n| Vorhersage 4,905·t² in mm | 83 | 283 | 601 |\n|---|---|---|---|\n| Messwert − Vorhersage in mm | +3 | −19 | −40 |\n\nAuch mit frei gewähltem g passt es nicht: s/t² ergibt 5,09, 4,58 und 4,58 m/s².\n\n**Ergebnis:** Nur Erklärung 1 passt.\n\n**Kontrolle:** Im Einzelbild der Freigabe den Skalenwert am selben Punkt der Kugel ablesen, der auch sonst verwendet wurde. Er sollte etwa 27 mm sein.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "## Bestanden: 12 von 12 Punkten\n\nZum Bestehen waren 10 Punkte nötig. **Die Prüfung „Welche Fallhöhe braucht die Vorführung?“ ist damit nach meiner Bewertung bestanden und gespeichert.**\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Protokoll | 3 / 3 | Zuordnung und Zeitdifferenzen stimmen. Den Radius von 11 mm hast du abgezogen und begründet. Quelle, Einheiten, Start und Ende sind dokumentiert. |\n| **B** g und Höhe | 3 / 3 | Die Anpassung ist rechnerisch belegt, die Steigung richtig als g/2 gedeutet, h ≈ 0,67 m stimmt. Zeit-Ort-Gesetz und Idealisierungen sind vollständig. |\n| **C** Kugel und Feder | 3 / 3 | Vakuum und Luft sind verglichen, alle drei Federpunkte gegen das Gesetz geprüft, und der Luftwiderstand ist als Ursache im Verhältnis zur Gewichtskraft erklärt. |\n| **D** Zwei Erklärungen | 3 / 3 | Beide Hypothesen hast du an drei Punkten geprüft, sogar mit frei gewähltem g, und eine passende Kontrolle genannt. |\n\n**Vergleich mit der Musterlösung**\n- **A:** Man hätte auch von Mitte zu Mitte messen können, also vom Start bis zur Mittelpunktslage beim ersten Kontakt. Das ergibt denselben Fallweg.\n- **B:** Die Musterlösung lässt die Achse nach unten zeigen, mit s(t) = g·t²/2. Deine Achse nach oben ist gleichwertig.\n- **C:** In Luft kannst du die Bereiche ausdrücklich angeben: 419–423 ms und 862–866 ms überlappen nicht. Das macht den Vergleich noch klarer.\n- **D:** Eine Anfangsgeschwindigkeit könnte ebenfalls eine Krümmung erzeugen. Sie ist hier durch die Freigabe aus der Ruhe ausgeschlossen.\n\nJetzt sind **3 Lernkarten** fällig. Möchtest du sie wiederholen, bevor es mit „Digitale und analoge Messverfahren vergleichen“ weitergeht, oder hast du erst noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "1e6a7f54-190f-5354-9d1b-7833e43b1d79",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "1e6a7f54-190f-5354-9d1b-7833e43b1d79",
+      "expectedStateVersion": 71,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "1e6a7f54-190f-5354-9d1b-7833e43b1d79",
+      "savedMastery": 1,
+      "stateVersion": 72,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 3,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "75b9ca4c-178e-5df2-adc4-f7f78e9d28e5"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 5,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 20.9,
+    "learner": 27.5
+   }
+  },
+  {
+   "index": 100,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Digitale und analoge Messverfahren vergleichen\n\nBisher hast du Messwerte ausgewertet, jetzt geht es um das Messgerät selbst: **Kann es das, was dich interessiert, überhaupt erfassen?** Ein analoges Gerät zeichnet zum Beispiel durchgehend eine Spur, ein digitales speichert in festen Zeitabständen gerundete Zahlen. Beides hat seine Grenzen.\n\nProbier es an diesem Fall:\n\n**Zwei Spuren eines Tasters**\n\nEin Taster sinkt kurz ein und kommt zurück. Das dauert insgesamt etwa 35 ms, der Hub beträgt 3 mm.\n\n- Ein **digitaler** Schreiber speichert alle 90 ms auf 0,5 mm gerundet.\n- Ein **analoger** Schreiber zeichnet mit einer Spurbreite entsprechend 0,3 mm. Bei einem Testhub gleicher Dauer und Tiefe zeigt er wegen seiner Trägheit nur 1,2 mm Ausschlag.\n\n1. Welches Gerät eignet sich eher, um einen einzelnen solchen Hub überhaupt zu entdecken? Begründe mit den Zahlen.\n2. Kannst du seine Tiefe unmittelbar aus der analogen Spur ablesen?\n\nWenn dir das Thema noch neu ist, erkläre ich es dir auch erst."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "75b9ca4c-178e-5df2-adc4-f7f78e9d28e5",
+      "expectedStateVersion": 72,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 73
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 73,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "75b9ca4c-178e-5df2-adc4-f7f78e9d28e5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "89a8cf15-7ba4-46c1-b1dc-fd161b20d9c2"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "75b9ca4c-178e-5df2-adc4-f7f78e9d28e5",
+      "expectedStateVersion": 73,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "75b9ca4c-178e-5df2-adc4-f7f78e9d28e5",
+    "masteredBlockGoals": 5,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 10.5,
+    "learner": 1.8
+   }
+  }
+ ]
+}

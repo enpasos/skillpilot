@@ -57,10 +57,14 @@ export function schoolPackets(prefixes: string[], language: Language) {
         a.push('', `### ${position + 1}. ${text({ ...goal }, 'title')}`, '', text({ ...goal }, 'description'))
         for (const link of (goal.resourceLinks ?? []).filter(entry => entry.type === 'goal-visualization')) {
           const image = linkText(link, language)
-          a.push('', `Goal image “${image.title}”: ${image.altText}`)
+          const standard = `${language === 'en' ? 'Visualisation for the learning goal' : 'Visualisierung zum Lernziel'}: ${text({ ...goal }, 'title')}.`
+          const more = image.description.startsWith(standard) ? image.description.slice(standard.length).trim() : ''
+          a.push('', `Goal image “${image.title}”: ${image.altText}${more && `\n\nExplanation beside the image: ${more}`}`)
         }
         a.push(...comicLines(input.comics.get(id), language))
-        for (const exercise of input.exercises.filter(entry => entry.goalId === id).map(entry => entry[language] as Exercise)) {
+        // Two units can share one exercise. The learner meets it once.
+        const own = new Map(input.exercises.filter(entry => entry.goalId === id).map(entry => [JSON.stringify(entry[language]), entry[language] as Exercise]))
+        for (const exercise of own.values()) {
           a.push('', `#### Exercise “${exercise.title}”`, '', exercise.prompt, '', `Hint on request: ${exercise.hint}`, '',
             `Solution to compare afterwards: ${exercise.solution}`)
           if (exercise.evidenceCriteria?.length) a.push('', 'The coach judges by:', ...exercise.evidenceCriteria.map(line => `- ${line}`))

@@ -7,6 +7,7 @@ import { projectOutLearningUnits } from './learningUnitLayerProjection'
 import { replayMathCoursePrerequisites } from './mathDurationStagePlacementPolicy'
 import { fingerprintSemanticKindSourceGoal } from './goalBookModel'
 import { createRouteProfiles } from './generateCurriculumQualityStatus'
+import { withdrawnNationalTasks } from './lib/nationalCourseEndpoints'
 import { deriveSemanticRouteProfiles } from './lib/semanticRouteInventory'
 import { loadVerifiedPrerequisiteReductionContext, reviewBindingGoal } from './prerequisiteReductionProof'
 import { buildApplicabilityCompilation, intersectApplicabilityJurisdictions } from './applicabilityCompiler'
@@ -261,11 +262,13 @@ for (const name of files) {
     const previous = collectCompositionProjectionRoleGoalIds(earlier.rootNodes, publishedMathGoalById)
     for (const id of tasks) assert(!previous.targetGoalIds.has(id), `${name}: unexpected historical assessment ${id}`)
 
-    // The national GK and LK cover the ten goals from E1 to Q1. The
-    // assessments follow in E2 and Q1. Sek I alone offers none of them.
+    // The national GK and LK cover the ten goals from E1 to Q1. Two assessments
+    // follow in Q1. The one of E2 left when its blocks closed with tasks of their
+    // own and stays in the Länder. Sek I alone offers none of them.
     const upper = name !== 'de-de-seki.view.json'
+    assert.deepEqual(tasks.filter(id => withdrawnNationalTasks.has(id)), ['bbb340ed-1009-4966-ae96-bfea4437505a'])
     for (const id of [...common, ...tasks]) {
-      assert.equal(targetGoalIds.has(id), upper, `${name}: unexpected national target role for ${id}`)
+      assert.equal(targetGoalIds.has(id), upper && !withdrawnNationalTasks.has(id), `${name}: unexpected national target role for ${id}`)
       assert(!prerequisiteOnlyGoalIds.has(id), `${name}: unexpected preparation for ${id}`)
     }
     continue

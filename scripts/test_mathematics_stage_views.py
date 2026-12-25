@@ -389,6 +389,9 @@ class MathematicsStageViewsTest(unittest.TestCase):
         course = read(ROOT / 'scripts/config/canonical-course-mathematik.json')
         cls.advanced_tasks = {task for block in course['blocks'] if block['level'] == 'L'
                               for task in [block.get('taskId'), *block.get('practiceIds', [])] if task}
+        # Older tasks of the introductory phase left the course without a Land and stay in the Länder.
+        cls.withdrawn = {task for rows in read(ROOT / 'backend/src/main/resources/curriculum-compatibility/'
+                         'withdrawn-national-tasks-20261225.json').values() for task in rows}
 
     def test_land_replay_keeps_the_published_root_with_warm_live_caches(self):
         root = 'c01b1ce9-a667-4a46-b251-ec33ae602b15'
@@ -3314,14 +3317,16 @@ class MathematicsStageViewsTest(unittest.TestCase):
                 national_upper = path.name in ('de-de-lk.view.json', 'de-de-sekii-lk.view.json',
                                                'de-de-gk.view.json', 'de-de-sekii-gk.view.json')
                 for task in self.path_b_tasks | self.course_tasks:
-                    offered = harmonic if task in self.advanced_tasks else national_upper
+                    offered = harmonic if task in self.advanced_tasks else national_upper and task not in self.withdrawn
                     self.assertEqual(roles.get(task), 'target' if offered else None, task)
+                withdrawn = self.withdrawn if path.name.startswith('de-de-') else set()
+                self.assertTrue(withdrawn.isdisjoint(roles))
                 self.assertEqual(len(set(self.normalizer.path_closings)), 10)
                 for task in self.normalizer.path_closings:
                     covered = self.normalizer.goals[task]['examData']['coveredGoalIds']
                     self.assertTrue(covered)
-                    full = all(roles.get(g) == 'target' and self.normalizer.goal_applies(g, value['scope'])
-                               for g in covered)
+                    full = task not in withdrawn and all(
+                        roles.get(g) == 'target' and self.normalizer.goal_applies(g, value['scope']) for g in covered)
                     self.assertEqual(roles.get(task), 'target' if full else None, task)
         self.assertEqual(self.normalizer.learning_window_conflicts, [], 'Every selected preparation must fit its actual demand window')
         self.assertEqual(self.normalizer.order_conflicts, [], 'All 100 authored views must have learnable contiguous sibling units')

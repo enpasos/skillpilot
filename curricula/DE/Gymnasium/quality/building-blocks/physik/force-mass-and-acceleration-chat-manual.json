@@ -1,0 +1,1082 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+ "unitId": "b07b9201-5127-55eb-97a1-6e6c471044e5",
+ "label": "force-mass-and-acceleration",
+ "title": "Kraft, Masse und Beschleunigung",
+ "taskId": "07b7f4b3-49ed-5d06-b249-6516f517bb30",
+ "contentSha256": "sha256:1365eb2cedca98eaff332eb99b7dd2ac8eb97c955a89bf8b31c4b81455841a01",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "ca5dc82c503b658e3f68eb6d32ead516d8265174",
+  "backendBuild": "ca5dc82c503b658e3f68eb6d32ead516d8265174",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:cef06a08736ac8413096aa64fee9d2483bcfc67781e987cabce4975d52242c71"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:e3a3c1dbcc209d067a80d5d73aab82b8440055f3573b737c3303ffe7a975e01f",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:62d010346880b413d2189fe993fc516b81c171cbc2d53c75dfaa0e31d936b667",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:27f8957756fd6a0b0a1993e65a905120451201a8657abc33dbac7c464539ea65",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  },
+  {
+   "fromConversation": 19,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:408d95fae903ba5900d90b177e741061f01f4400673c46b017c660b82d78ac24",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:62d010346880b413d2189fe993fc516b81c171cbc2d53c75dfaa0e31d936b667",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:27f8957756fd6a0b0a1993e65a905120451201a8657abc33dbac7c464539ea65",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-13858c00",
+  "focus": "the selected building blocks",
+  "blocks": 9,
+  "sequence": [
+   "velocity-in-different-frames-of-reference",
+   "inertia-on-a-moving-train",
+   "force-mass-and-acceleration",
+   "action-and-reaction-forces",
+   "sticking-and-sliding-on-a-conveyor-belt",
+   "speed-and-force-on-a-carousel",
+   "finding-the-acceleration-due-to-gravity-from-a-series-of-measurements",
+   "using-a-sensor-to-detect-a-brief-reversal-of-direction",
+   "analysing-a-horizontal-launch-on-video"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 137,
+  "conversations": 18,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/physik-blocks-13858c00/manual/walk-manual-transcript-137.json",
+   "finalSha256": "sha256:6f47d141286fd76cd095e008cb3e4ea304e60b0d90210daf5cf9fe3729f9fb06",
+   "sha256": "sha256:e1d6acaa22b4e1f99d585cb96e32566a3b21cf4629554a61c23e1280ecc8f8c8",
+   "bytes": 423875,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 92,
+  "restoredOpenings": [
+   "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 29,
+   "firstGoalId": "a94cfe1c-6f87-47ff-b4f3-31a58d4c6c20",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 28
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "a94cfe1c-6f87-47ff-b4f3-31a58d4c6c20",
+     "completed": true,
+     "turn": 31,
+     "conversation": 5,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "5f289cdc-fda1-4058-b44f-041ba1398e79",
+     "completed": true,
+     "turn": 37,
+     "conversation": 6,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 34,
+   "conversation": 5,
+   "stoppedAtGoalId": "5f289cdc-fda1-4058-b44f-041ba1398e79",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 6,
+   "turn": 35,
+   "newLearningSession": true,
+   "resumedAtGoalId": "5f289cdc-fda1-4058-b44f-041ba1398e79",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "07b7f4b3-49ed-5d06-b249-6516f517bb30",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:029beb47dd2bd5d80e7b27585b054cd5717fc84794e618f24a1a1a82d83f1ad9",
+    "rubricRevision": "sha256:d9e8dff449df964b1e723070f19b846b194ec29f6d767d4268059782f418d216",
+    "fingerprint": "sha256:b0a13398cc85c25ac3d615e948f4724bae648c1e7339a1372c2ec2508cbe1dfa",
+    "passedAt": "2026-12-25T03:04:11.055182Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 38,
+   "taskCoverage": 1,
+   "handedInTurn": 39,
+   "evaluatedInTurn": 39,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 39,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 39,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:029beb47dd2bd5d80e7b27585b054cd5717fc84794e618f24a1a1a82d83f1ad9",
+    "rubricRevision": "sha256:d9e8dff449df964b1e723070f19b846b194ec29f6d767d4268059782f418d216",
+    "fingerprint": "sha256:b0a13398cc85c25ac3d615e948f4724bae648c1e7339a1372c2ec2508cbe1dfa",
+    "passedAt": "2026-12-25T03:04:11.055182Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "ad984bb6-e225-432a-952d-d83cda40b7f8",
+   "toTitle": "Newtons 3. Axiom (Wechselwirkungsprinzip)",
+   "to": {
+    "block": "action-and-reaction-forces",
+    "unitId": "fadac100-40dc-5dcf-b624-2ab85d1bca13"
+   },
+   "turn": 40,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 28,
+   "goalId": "a94cfe1c-6f87-47ff-b4f3-31a58d4c6c20",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 33,
+   "goalId": "5f289cdc-fda1-4058-b44f-041ba1398e79",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 8,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 38,
+   "goalId": "07b7f4b3-49ed-5d06-b249-6516f517bb30",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 9,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 1
+  },
+  {
+   "turn": 40,
+   "goalId": "ad984bb6-e225-432a-952d-d83cda40b7f8",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 8,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 1
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 5,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T03:02:02.876Z",
+   "endedAt": "2026-12-25T03:03:06.011Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 6,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T03:03:06.528Z",
+   "endedAt": "2026-12-25T03:04:27.500Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "a94cfe1c-6f87-47ff-b4f3-31a58d4c6c20": "Newtons 2. Axiom (Grundgleichung der Mechanik)",
+  "5f289cdc-fda1-4058-b44f-041ba1398e79": "Grundgleichung der Mechanik anwenden",
+  "07b7f4b3-49ed-5d06-b249-6516f517bb30": "Wie viel Zusatzmasse verträgt der Prüfstand?",
+  "ad984bb6-e225-432a-952d-d83cda40b7f8": "Newtons 3. Axiom (Wechselwirkungsprinzip)",
+  "ec7a0a68-730b-5c94-ac72-a937508f8303": "Bahn- und Winkelgeschwindigkeit",
+  "9f2f5ab8-0ae4-5792-b831-82a05af5895c": "Lernkarten - E-Phase",
+  "5fd45dbc-0eb1-591b-99a9-7386336f1456": "Reibungskräfte qualitativ verstehen"
+ },
+ "cost": {
+  "coachUsd": 0.9737,
+  "learnerUsd": 0.1747,
+  "totalUsd": 1.1484
+ },
+ "startedAt": "2026-12-25T03:02:02.876Z",
+ "finishedAt": "2026-12-25T03:04:27.500Z",
+ "transcript": [
+  {
+   "index": 28,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Newtons 2. Axiom (Grundgleichung der Mechanik)\n\nBisher war die resultierende Kraft null. Jetzt fragen wir: **Was passiert, wenn sie nicht null ist?**\n\nStell dir einen Wagen auf einer ebenen, geraden Bahn vor. Der Boden ist unser Inertialsystem, den Laufwiderstand vernachlässigen wir. Ein Seil zieht waagerecht nach rechts.\n\n- **Leer** hat der Wagen 10 kg.\n- **Beladen** hat er 25 kg.\n\nBeide Male soll er gleich anfahren: In jeder Sekunde soll er um 0,4 m/s schneller werden.\n\n**Wie stark muss das Seil jeweils ziehen? Und welchen allgemeinen Zusammenhang zwischen Kraft, Masse und Beschleunigung vermutest du dahinter?**\n\nEine erste Idee reicht. Wenn du lieber zuerst eine Erklärung möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "a94cfe1c-6f87-47ff-b4f3-31a58d4c6c20",
+      "expectedStateVersion": 26,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 27
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 27,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a94cfe1c-6f87-47ff-b4f3-31a58d4c6c20",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "ec7a0a68-730b-5c94-ac72-a937508f8303"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "a94cfe1c-6f87-47ff-b4f3-31a58d4c6c20",
+      "expectedStateVersion": 27,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a94cfe1c-6f87-47ff-b4f3-31a58d4c6c20",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.7,
+    "learner": 2
+   }
+  },
+  {
+   "index": 29,
+   "conversation": 5,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Newtons 2. Axiom (Grundgleichung der Mechanik)\n\nDie Frage dahinter: **Wie stark muss ein Seil ziehen, damit ein beladener Wagen genauso anfährt wie ein leerer?**\n\nStell dir einen Wagen auf einer ebenen, geraden Bahn vor, Reibung und Rollwiderstand vernachlässigen wir:\n\n- Leer hat er **10 kg**, beladen **25 kg**.\n- In beiden Fällen soll er nach rechts mit **0,4 m/s²** anfahren. Er wird also in jeder Sekunde um 0,4 m/s schneller.\n- Beim leeren Wagen zieht das Seil dafür waagerecht mit **4 N** nach rechts.\n\n**Was schätzt du: Mit welcher Kraft muss das Seil beim beladenen Wagen ziehen, und warum?**\n\nEine erste Vermutung reicht. Wenn dir das Thema noch neu ist, sag es einfach, dann erkläre ich es dir zuerst an diesem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 27,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a94cfe1c-6f87-47ff-b4f3-31a58d4c6c20",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "ec7a0a68-730b-5c94-ac72-a937508f8303"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "a94cfe1c-6f87-47ff-b4f3-31a58d4c6c20",
+      "expectedStateVersion": 27,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a94cfe1c-6f87-47ff-b4f3-31a58d4c6c20",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.9
+   }
+  },
+  {
+   "index": 30,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung ist, dass das Seil beim beladenen Wagen mit 10 N ziehen muss. Der Wagen hat die 2,5-fache Masse (25 kg statt 10 kg), und bei gleicher Beschleunigung braucht man dann wohl auch die 2,5-fache Kraft, also 2,5 · 4 N = 10 N.",
+   "coach": [
+    "**Richtig, 10 N, und deine Begründung stimmt.** Bei gleicher Beschleunigung wächst die nötige Kraft im gleichen Verhältnis wie die Masse.\n\nDas lässt sich auch direkt rechnen: 25 kg · 0,4 m/s² = 10 N (denn 1 N = 1 kg · m/s²). Dahinter steckt **F = m · a**. Dabei ist F die *resultierende* äußere Kraft, also alle Kräfte zusammen. Hier ist das allein die Seilkraft, weil wir die Reibung vernachlässigt haben.\n\nJetzt du, in einer neuen Situation:\n\n**Zwei Gleiter am Luftstrahl**\n\nEine feststehende Düse richtet einen Luftstrahl waagerecht nach Westen. In getrennten Versuchen übt die Luft auf zwei Gleiter jeweils dieselbe konstante Kraft von 6 N nach Westen aus. Weitere waagerechte Kräfte sind vernachlässigbar. Die Massen sind 3 kg und 6 kg.\n\n1. Erkläre das zugrunde liegende Gesetz mit seinen Bedingungen und vergleiche die Beschleunigungen nach Betrag und Richtung.\n2. Einer der Gleiter fährt anfangs nach **Osten**. Was ändert das an deiner Antwort und an seinem Tempo?\n\nSchreib ruhig in deinen eigenen Worten. Wenn du an einer Stelle hängst, frag einfach."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a94cfe1c-6f87-47ff-b4f3-31a58d4c6c20",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.1,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 31,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Gesetz und Bedingungen**\n\nDas ist Newtons 2. Axiom: F = m · a. F ist die resultierende äußere Kraft, und a zeigt in dieselbe Richtung wie F. Es gilt so, wenn die Masse konstant ist und man von einem ruhenden oder gleichförmig bewegten Bezugssystem aus schaut (Inertialsystem), hier also vom Labor mit der feststehenden Düse. Weil andere waagerechte Kräfte vernachlässigbar sind, ist die resultierende Kraft einfach die Luftkraft von 6 N nach Westen.\n\nUmgestellt ist a = F / m:\n- Gleiter mit 3 kg: a = 6 N / 3 kg = 2 m/s² nach Westen\n- Gleiter mit 6 kg: a = 6 N / 6 kg = 1 m/s² nach Westen\n\nBeide werden nach Westen beschleunigt, der leichtere doppelt so stark, weil er bei gleicher Kraft nur die halbe Masse hat.\n\nProbe: 3 kg · 2 m/s² = 6 N und 6 kg · 1 m/s² = 6 N. Passt.\n\n**2. Ein Gleiter fährt anfangs nach Osten**\n\nAn der Kraft und an der Beschleunigung ändert sich nichts, beide zeigen weiter nach Westen. Die Anfangsgeschwindigkeit kommt in a = F / m nicht vor.\n\nDas Tempo ändert sich aber anders: Der Gleiter fährt zuerst gegen die Beschleunigungsrichtung und wird deshalb langsamer (beim 3-kg-Gleiter um 2 m/s pro Sekunde, beim 6-kg-Gleiter um 1 m/s pro Sekunde). Dann steht er für einen Augenblick, kehrt um und wird nach Westen immer schneller. Das gilt, solange der Luftstrahl ihn weiter mit 6 N trifft.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Sehr gut gelöst.** Ich sehe das Lernziel damit als erreicht an, es ist jetzt **gespeichert**.\n\n- **Gesetz und Bedingungen:** Du hast die resultierende äußere Kraft, die konstante Masse, das Inertialsystem und die Richtung von a genannt.\n- **Vergleich:** 2 m/s² und 1 m/s², beide nach Westen, mit passender Begründung über die Masse.\n- **Anfangsbewegung nach Osten:** Du hast Beschleunigung und Geschwindigkeit sauber getrennt: erst langsamer, kurz in Ruhe, dann nach Westen schneller.\n\nEine kleine Präzisierung zum Inertialsystem: „Ruhend oder gleichförmig bewegt“ heißt genauer *gegenüber einem anderen Inertialsystem*. Man erkennt es daran, dass dort das Trägheitsprinzip gilt.\n\nIn dieser Einheit ist noch **1 Lernkarte fällig**. Ich würde sie zuerst machen, danach käme als nächstes Thema **„Grundgleichung der Mechanik anwenden“**.\n\n**Ist es okay, wenn wir so weitermachen, oder möchtest du noch bei Fragen zum 2. Axiom bleiben?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "a94cfe1c-6f87-47ff-b4f3-31a58d4c6c20",
+      "expectedStateVersion": 27,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "a94cfe1c-6f87-47ff-b4f3-31a58d4c6c20",
+      "savedMastery": 1,
+      "stateVersion": 28,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "5f289cdc-fda1-4058-b44f-041ba1398e79"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.6,
+    "learner": 6.9
+   }
+  },
+  {
+   "index": 32,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Gern, dann zuerst die Karte. Ich habe die Übung zur Einheit **„Kraft, Masse und Beschleunigung“** gestartet. Sie enthält **1 fällige Lernkarte**, die du direkt im Kartenfenster bearbeitest und bewertest.\n\nSag danach einfach **„weiter“**, dann geht es mit **„Grundgleichung der Mechanik anwenden“** los."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "9f2f5ab8-0ae4-5792-b831-82a05af5895c",
+      "practiceScopeId": "b07b9201-5127-55eb-97a1-6e6c471044e5",
+      "expectedStateVersion": 28,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 28,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.4,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 33,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Grundgleichung der Mechanik anwenden\n\nJetzt geht es darum, mit ΣF = m · a zu arbeiten, auch wenn mehrere Kräfte gleichzeitig ziehen. Spannend ist dabei der Unterschied: Wann halten sich die Kräfte die Waage, und wann ändert sich die Geschwindigkeit?\n\n**Der Schlitten für die Kamera**\n\nEin Kameraschlitten mit der Masse **8 kg** fährt im Studio **nach rechts**. Die Schiene übt über eine Bremse ständig **4 N nach links** auf ihn aus. Außerdem zieht waagerecht nur noch ein Seil.\n\n1. Zuerst soll der Schlitten **gleichförmig** laufen.\n2. Dann soll seine Geschwindigkeit in jeder Sekunde um **0,25 m/s nach rechts** zunehmen.\n\nWähle eine positive Richtung und begründe für beide Abschnitte, wie das Seil ziehen muss (Betrag und Richtung).\n\nWenn du irgendwo hängst oder lieber erst ein Beispiel sehen möchtest, sag es einfach."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 29,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "5f289cdc-fda1-4058-b44f-041ba1398e79"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "5f289cdc-fda1-4058-b44f-041ba1398e79",
+      "expectedStateVersion": 29,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 30
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 30,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5f289cdc-fda1-4058-b44f-041ba1398e79",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "ad984bb6-e225-432a-952d-d83cda40b7f8"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "5f289cdc-fda1-4058-b44f-041ba1398e79",
+      "expectedStateVersion": 30,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5f289cdc-fda1-4058-b44f-041ba1398e79",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.6,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 34,
+   "conversation": 5,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. Wenn du weitermachen möchtest, wähle auf [skillpilot.com](https://skillpilot.com/) wieder **„Lernen starten“**.\n\nSchöne Weihnachtstage und bis bald! 🎄"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5f289cdc-fda1-4058-b44f-041ba1398e79",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2
+   }
+  },
+  {
+   "index": 35,
+   "conversation": 6,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Grundgleichung der Mechanik anwenden\n\nStell dir einen Bühnenvorhang auf einer geraden, waagerechten Schiene vor. Mit seinen Rollen hat er eine Masse von 12 kg. Gerade fährt er **nach links**. Waagerecht wirken nur zwei Seile auf ihn:\n\n- ein Seil zieht mit **9 N nach rechts**,\n- das andere mit **3 N nach links**.\n\n**Was passiert als Nächstes mit der Bewegung des Vorhangs, und wie groß ist seine Beschleunigung?** Wähle dafür selbst eine positive Richtung und begründe kurz.\n\nEine erste Vermutung reicht völlig. Wenn du lieber zuerst eine Erklärung mit Beispiel möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 30,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5f289cdc-fda1-4058-b44f-041ba1398e79",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "ad984bb6-e225-432a-952d-d83cda40b7f8"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "5f289cdc-fda1-4058-b44f-041ba1398e79",
+      "expectedStateVersion": 30,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5f289cdc-fda1-4058-b44f-041ba1398e79",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.6
+   }
+  },
+  {
+   "index": 36,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Vermutung: Der Vorhang fährt nach links, wird aber langsamer, weil die resultierende Kraft nach rechts zeigt, also gegen die Bewegung.\n\nIch wähle rechts als positiv:\nF_res = 9 N − 3 N = +6 N\na = F_res / m = 6 N / 12 kg = +0,5 m/s²\n\nDie Beschleunigung ist also 0,5 m/s² nach rechts. Kurz geprüft: N/kg = m/s², das passt. Wenn die Kräfte so bleiben, müsste er irgendwann kurz stehen und dann nach rechts losfahren.",
+   "coach": [
+    "**Das stimmt vollständig.** Du hast die Richtung der Bewegung sauber von der Richtung der Beschleunigung getrennt: Der Vorhang fährt nach links, seine Geschwindigkeit ändert sich aber nach rechts. Auch dein Ausblick ist richtig: Bei gleichbleibenden Kräften wird er kurz stehen und dann nach rechts anfahren.\n\nJetzt gehst du den umgekehrten Weg, von der Bewegung zur Kraft.\n\n**Der Schlitten für die Kamera**\n\nEin Kameraschlitten mit der Masse 8 kg fährt im Studio nach rechts. Die Schiene übt über eine Bremse ständig 4 N nach links auf ihn aus. Nur ein Seil zieht außerdem waagerecht.\n\n1. Zuerst soll der Schlitten gleichförmig laufen.\n2. Dann soll seine Geschwindigkeit in jeder Sekunde um 0,25 m/s nach rechts zunehmen.\n\n**Wähle eine positive Richtung und begründe für beide Abschnitte, wie stark und in welche Richtung das Seil ziehen muss.**"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5f289cdc-fda1-4058-b44f-041ba1398e79",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.5,
+    "learner": 2.6
+   }
+  },
+  {
+   "index": 37,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich wähle rechts als positiv. Die Bremskraft ist dann F_B = −4 N, und für die resultierende Kraft gilt F_res = F_Seil + F_B = m · a.\n\n**1. Gleichförmig:**\nGleichförmig heißt a = 0, also muss F_res = 0 sein.\nF_Seil − 4 N = 0, also F_Seil = +4 N.\nDas Seil muss mit **4 N nach rechts** ziehen. Es gleicht nur die Bremse aus. Der Schlitten fährt dann mit konstanter Geschwindigkeit weiter, obwohl sich die Kräfte aufheben.\n\n**2. Schneller werden:**\n\"In jeder Sekunde 0,25 m/s mehr nach rechts\" heißt a = +0,25 m/s².\nF_res = 8 kg · 0,25 m/s² = +2 N\nF_Seil − 4 N = 2 N, also F_Seil = +6 N.\nDas Seil muss mit **6 N nach rechts** ziehen: 4 N gegen die Bremse und 2 N zum Beschleunigen.\n\nProbe: (6 N − 4 N) / 8 kg = 0,25 m/s², das passt.",
+   "coach": [
+    "**Beide Abschnitte sind richtig gelöst.** Du hast aus „gleichförmig“ auf eine Resultierende von null geschlossen und aus der Geschwindigkeitsänderung die nötige Seilkraft berechnet. Du hast auch klar gesagt, dass der Schlitten trotz Kräftegleichgewicht weiterfährt.\n\nDamit ist **„Grundgleichung der Mechanik anwenden“ gemeistert und gespeichert.** ✅\n\nZu dieser Lerneinheit ist gerade **1 Lernkarte** fällig. Danach käme die Prüfungsaufgabe **„Wie viel Zusatzmasse verträgt der Prüfstand?“**, die die Einheit abschließt.\n\n**Möchtest du jetzt die Lernkarte wiederholen?** Du kannst auch direkt zur Aufgabe weitergehen oder noch Fragen zum eben Gelernten stellen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "5f289cdc-fda1-4058-b44f-041ba1398e79",
+      "expectedStateVersion": 30,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "5f289cdc-fda1-4058-b44f-041ba1398e79",
+      "savedMastery": 1,
+      "stateVersion": 31,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "07b7f4b3-49ed-5d06-b249-6516f517bb30"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.7,
+    "learner": 3.8
+   }
+  },
+  {
+   "index": 38,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Wie viel Zusatzmasse verträgt der Prüfstand?\n\nDas ist eine **Prüfungsaufgabe mit maximal 12 Punkten**. Du bearbeitest sie allein und gibst **alle Teile einmal zusammen** ab. Bis dahin gebe ich keine Hinweise und prüfe keine Zwischenergebnisse.\n\n---\n\nEin Prüfstand bewegt einen Probenträger auf einer geraden, waagerechten Luftbahn. Ein rechtes Seil zieht den Träger mit einer einstellbaren Kraft nach rechts. Ein linkes Seil zieht ihn bei jeder Einstellung mit derselben unbekannten Kraft nach links. Beide Seile bleiben gespannt. Weitere waagerechte Kräfte sind vernachlässigbar. Das Labor gilt als Inertialsystem. Je Abschnitt sind Masse und Seilkräfte konstant. Alle Zahlen sind Sollwerte eines idealisierten Prüfprogramms. Lege für deine Auswertung eine positive Richtung fest und begründe deine Ergebnisse.\n\n**A · Die unbekannten Größen.** Ohne Zusatzmasse läuft der Träger bei $3\\,\\mathrm N$ am rechten Seil gleichförmig nach links. Bei $7\\,\\mathrm N$ am rechten Seil ändert sich seine Geschwindigkeit in zwei Sekunden von $1\\,\\mathrm{m/s}$ nach links auf $1\\,\\mathrm{m/s}$ nach rechts. Bestimme aus beiden Abschnitten die linke Seilkraft und die Masse des Trägers. Gib für den zweiten Abschnitt auch Richtung und Betrag der Beschleunigung an.\n\n**B · Beladungsgrenze.** Der Träger soll auch mit Ladung in zwei Sekunden von $1\\,\\mathrm{m/s}$ nach links auf $1\\,\\mathrm{m/s}$ nach rechts kommen. Das rechte Seil darf höchstens $10\\,\\mathrm N$ auf den Träger ausüben. Wie viel Masse darf zusätzlich auf den leeren Träger? Begründe, warum eine größere Ladung das Ziel verfehlt. Prüfe deinen Grenzfall.\n\n**C · Ein Schalter am Umkehrpunkt.** Im zweiten Abschnitt von A kann ein Schalter genau dann umlegen, wenn der Träger kurz ruht. Entweder bleiben die Seile wie eingestellt oder der Schalter stellt das rechte Seil auf $3\\,\\mathrm N$. Beschreibe für beide Fälle die Bewegung unmittelbar danach. Begründe den Unterschied und bestimme, wann nach Beginn dieses Abschnitts der Schalter umlegen müsste.\n\n**D · Die vorgeschlagene Reglerregel.** Bei einem anderen Lauf ist die rechte Seilkraft größer als die linke. Für die doppelte Gesamtmasse schlägt jemand vor, nur die rechte Seilkraft zu verdoppeln. „Damit bleibt die Beschleunigung gleich.“ Prüfe, wie sich die Beschleunigung mit dieser Regel ändert. Wie müsste man den rechten Zug wirklich ändern? Begründe deine Antwort allgemein in Worten oder mit Größen.\n\n---\n\nSchreib deine Lösung hier in den Chat, oder lade ein gut lesbares Foto davon hoch."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "07b7f4b3-49ed-5d06-b249-6516f517bb30",
+      "expectedStateVersion": 31,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 32
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 32,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "07b7f4b3-49ed-5d06-b249-6516f517bb30",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "ad984bb6-e225-432a-952d-d83cda40b7f8"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "07b7f4b3-49ed-5d06-b249-6516f517bb30",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.6,
+    "learner": 2
+   }
+  },
+  {
+   "index": 39,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Vorzeichen:** Rechts ist positiv. F_R ist der Betrag der rechten Seilkraft, F_L der Betrag der linken. Damit gilt F_res = F_R − F_L = m · a.\n\n**A · Unbekannte Größen**\n\n*Abschnitt 1:* Der Träger läuft gleichförmig, also ist a = 0 und damit F_res = 0, auch wenn er sich bewegt.\n3 N − F_L = 0, also **F_L = 3 N** (nach links).\n\n*Abschnitt 2:*\na = Δv/Δt = (+1 m/s − (−1 m/s)) / 2 s = **+1 m/s², also 1 m/s² nach rechts**\nF_res = 7 N − 3 N = +4 N\nm = F_res / a = 4 N / 1 m/s² = **4 kg**\n\n**B · Beladungsgrenze**\n\nDie geforderte Geschwindigkeitsänderung ist dieselbe wie in A, also braucht man a = 1 m/s².\nBei 10 N ist F_res höchstens 10 N − 3 N = 7 N.\nm_gesamt = 7 N / 1 m/s² = 7 kg\nZusatzmasse: 7 kg − 4 kg = **höchstens 3 kg**\n\n*Warum nicht mehr:* Bei mehr als 7 kg Gesamtmasse ist selbst mit 10 N a = 7 N / m < 1 m/s². Nach 2 s ist dann v = −1 m/s + a · 2 s < +1 m/s, das Ziel wird also verfehlt. Mit weniger als 10 N wäre a noch kleiner.\n\n*Probe Grenzfall:* a = (10 N − 3 N) / 7 kg = 1 m/s², und v(2 s) = −1 m/s + 1 m/s² · 2 s = +1 m/s. Das passt.\n\n**C · Schalter am Umkehrpunkt**\n\n*Zeitpunkt:* 0 = −1 m/s + 1 m/s² · t, also **t = 1 s** nach Beginn des Abschnitts.\n\n*Seile bleiben (7 N rechts, 3 N links):* F_res = 4 N nach rechts, a = 1 m/s². Der Träger ruht nur einen Augenblick und fährt dann nach rechts los und wird schneller.\n\n*Schalter auf 3 N:* F_res = 3 N − 3 N = 0, also a = 0. Weil er in diesem Moment v = 0 hat, **bleibt er in Ruhe**.\n\n*Begründung:* In beiden Fällen ist die Geschwindigkeit beim Umschalten null. Was danach passiert, hängt von der resultierenden Kraft ab: Nur wenn sie nicht null ist, ändert sich die Geschwindigkeit.\n\n**D · Reglerregel**\n\nVorher: a = (F_R − F_L) / m, mit F_R > F_L\nNach der Regel: a' = (2F_R − F_L) / (2m) = (F_R − F_L)/m + F_L/(2m) = a + F_L/(2m)\n\nDie Beschleunigung bleibt **nicht** gleich, sondern wird um F_L/(2m) größer, weil F_L nicht mitverdoppelt wird.\n\nRichtig: Bei doppelter Masse muss die **resultierende** Kraft doppelt so groß sein:\nF_R' − F_L = 2 · (F_R − F_L), also **F_R' = 2F_R − F_L**\nMan muss den rechten Zug also nur um F_R − F_L erhöhen, das ist die bisherige resultierende Kraft.\n\n*Probe mit den Werten aus A:* Bei 8 kg und F_R' = 11 N ist a = 8 N / 8 kg = 1 m/s², wie vorher. Mit 14 N wären es 11 N / 8 kg ≈ 1,38 m/s².\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# 12 von 12 Punkten: bestanden 🎉\n\nDie Prüfungsaufgabe **„Wie viel Zusatzmasse verträgt der Prüfstand?“** ist damit aus meiner Sicht gemeistert und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A · Unbekannte Größen** | 3 / 3 | F_L = 3 N aus der gleichförmigen Fahrt, a = 1 m/s² nach rechts mit richtigem Vorzeichen bei Δv, m = 4 kg |\n| **B · Beladungsgrenze** | 3 / 3 | höchstens 3 kg Zusatzmasse, Grenze für schwerere Ladung begründet, Grenzfall geprüft |\n| **C · Umkehrpunkt** | 3 / 3 | t = 1 s, augenblickliche Ruhe (a ≠ 0) und bleibende Ruhe (F_res = 0) klar unterschieden |\n| **D · Reglerregel** | 3 / 3 | Fehler allgemein nachgewiesen (a wird um F_L/(2m) größer), richtige Einstellung F_R' = 2F_R − F_L |\n\n**Vergleich mit der Musterlösung:** Dein Weg stimmt inhaltlich mit ihr überein. In D gehst du sogar etwas weiter, weil du die Abweichung der Beschleunigung als Formel angibst und mit den Werten aus A prüfst. Die Musterlösung argumentiert über die Kraft: Verdoppelt man nur rechts, ist die Resultierende 2F_R − F_L, also um F_L größer als die benötigten 2(F_R − F_L).\n\nZu dieser Lerneinheit ist noch **1 Lernkarte** fällig. Danach ginge es mit **„Newtons 3. Axiom (Wechselwirkungsprinzip)“** weiter.\n\n**Ist es für dich okay, so weiterzumachen (zuerst die Karte, wenn du magst), oder hast du noch Fragen zur Aufgabe?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "07b7f4b3-49ed-5d06-b249-6516f517bb30",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "07b7f4b3-49ed-5d06-b249-6516f517bb30",
+      "expectedStateVersion": 32,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "07b7f4b3-49ed-5d06-b249-6516f517bb30",
+      "savedMastery": 1,
+      "stateVersion": 33,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "ad984bb6-e225-432a-952d-d83cda40b7f8"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.4,
+    "learner": 12.4
+   }
+  },
+  {
+   "index": 40,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Newtons 3. Axiom (Wechselwirkungsprinzip)\n\nZwei Kinder sitzen einander auf leicht laufenden Rollbrettern gegenüber, beide ruhen. Das linke Kind legt die Hände an die Schultern des rechten und streckt die Arme. Das rechte Kind lässt die Arme unten, tut also selbst nichts. Trotzdem rollen **beide** auseinander.\n\n**Woher kommt die Kraft auf das linke Kind? Und was vermutest du: Wie groß ist sie im Vergleich zu der Kraft, die auf das rechte Kind wirkt?**\n\nEine erste Vermutung reicht. Wenn du lieber zuerst eine Erklärung möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "ad984bb6-e225-432a-952d-d83cda40b7f8",
+      "expectedStateVersion": 33,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 34
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 34,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ad984bb6-e225-432a-952d-d83cda40b7f8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "5fd45dbc-0eb1-591b-99a9-7386336f1456"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "ad984bb6-e225-432a-952d-d83cda40b7f8",
+      "expectedStateVersion": 34,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ad984bb6-e225-432a-952d-d83cda40b7f8",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 9,
+    "learner": 1.4
+   }
+  }
+ ]
+}
