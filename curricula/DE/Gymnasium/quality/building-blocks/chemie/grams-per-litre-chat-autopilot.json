@@ -1,0 +1,657 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "334d6c09-566b-517c-887a-4ca21018afd7",
+ "label": "grams-per-litre",
+ "title": "Gramm je Liter",
+ "taskId": "4de350d3-9df2-51eb-8087-42340875f2fc",
+ "contentSha256": "sha256:eb77c2a346309ae18710954c3c23d5eaf739364c678cc986736da65524a18033",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "pause Gramm je Liter: it fell at the closing task, because the goal was stored before the pause could fall"
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "8c2dae0751008b30c7038f98bb59de7234f6c836",
+  "backendBuild": "8c2dae0751008b30c7038f98bb59de7234f6c836",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:9d786ea723fce31f8f53fccf58efc6f7a6e26d6799d68ed09c9ae1b44f28db52"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-db3529a3",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "grams-per-litre"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 7,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-db3529a3/autopilot/walk-autopilot-transcript-7.json",
+   "finalSha256": "sha256:6d9e5f925e03cd0db2585d3996e45d23941297c196effab78508dd8de876e0a2",
+   "sha256": "sha256:a592962de51c20c910986f7a54b9cb9824d655c0ecc454e6b130f6a1265639eb",
+   "bytes": 21454,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 8,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "9ade36f2-a364-560c-a35f-c069aaf1fbd2",
+   "chosenBy": "backend",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "9ade36f2-a364-560c-a35f-c069aaf1fbd2",
+     "completed": true,
+     "turn": 1,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 2,
+   "conversation": 1,
+   "stoppedAtGoalId": "4de350d3-9df2-51eb-8087-42340875f2fc",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 3,
+   "newLearningSession": true,
+   "resumedAtGoalId": "4de350d3-9df2-51eb-8087-42340875f2fc",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "4de350d3-9df2-51eb-8087-42340875f2fc",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:eb2cda25088325b75e333b84d94c0a4a674e6c54bb45540ea36c61bb5b994be4",
+    "rubricRevision": "sha256:6df479c80ce9a075dd59cd974815b35ab1de5dd547b922e935be19a5459e6cff",
+    "fingerprint": "sha256:814759c2da0227c2c5acffad69ce7e773679e8a6a0b195382970bdfbe32e6ddd",
+    "passedAt": "2026-12-25T10:56:10.866779Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 3,
+   "taskCoverage": 1,
+   "handedInTurn": 4,
+   "evaluatedInTurn": 4,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 4,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 4,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:eb2cda25088325b75e333b84d94c0a4a674e6c54bb45540ea36c61bb5b994be4",
+    "rubricRevision": "sha256:6df479c80ce9a075dd59cd974815b35ab1de5dd547b922e935be19a5459e6cff",
+    "fingerprint": "sha256:814759c2da0227c2c5acffad69ce7e773679e8a6a0b195382970bdfbe32e6ddd",
+    "passedAt": "2026-12-25T10:56:10.866779Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "e81a4aed-9695-533e-8eb7-7a0c714346ea",
+   "toTitle": "Angeleitete chemische Untersuchungen sicher durchführen",
+   "to": {
+    "outside": true
+   },
+   "turn": 6,
+   "by": "coachFocus",
+   "chosenBy": "area by the learner in chat, goal by the backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "9ade36f2-a364-560c-a35f-c069aaf1fbd2",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 1,
+   "goalId": "4de350d3-9df2-51eb-8087-42340875f2fc",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 6,
+   "goalId": "e81a4aed-9695-533e-8eb7-7a0c714346ea",
+   "preparedStart": false,
+   "by": "coachFocus"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T10:55:16.130Z",
+   "endedAt": "2026-12-25T10:55:41.480Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-25T10:55:42.213Z",
+   "endedAt": "2026-12-25T10:56:41.299Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "9ade36f2-a364-560c-a35f-c069aaf1fbd2": "Massenkonzentrationen berechnen und deuten",
+  "4de350d3-9df2-51eb-8087-42340875f2fc": "Tinte für die Ausstellung",
+  "e81a4aed-9695-533e-8eb7-7a0c714346ea": "Angeleitete chemische Untersuchungen sicher durchführen",
+  "9e656697-fc05-5aa9-9aca-871af2e89eb7": "Gefahrstoffkennzeichnungen deuten",
+  "1e372b97-6f1c-596c-8a8b-fc03193d784a": "Lernkarten - Chemische Grundlagen"
+ },
+ "cost": {
+  "coachUsd": 0.4392,
+  "learnerUsd": 0.0691,
+  "totalUsd": 0.5083
+ },
+ "startedAt": "2026-12-25T10:55:16.130Z",
+ "finishedAt": "2026-12-25T10:56:41.299Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Massenkonzentrationen berechnen und deuten\n\nAuf deiner kleinen Wasserflasche steht „Calcium 50 mg/L“. Auf der großen Flasche steht dasselbe. Beide sind voll. Steckt in beiden gleich viel Calcium?\n\n**Die Idee in Kürze:**\nDie Massenkonzentration sagt dir, welche Masse eines Stoffs in einem bestimmten Volumen der *fertigen Lösung* gelöst ist. Du teilst die Masse durch das Volumen in Litern.\n\nEin Beispiel: In 250 mL Mineralwasser findet ein Labor 12,5 mg Calcium. 250 mL sind 0,25 L. Also gilt 12,5 mg ÷ 0,25 L = 50 mg/L. Weil 1 g = 1000 mg ist, entspricht das 0,05 g/L.\n\nDie große Flasche fasst 750 mL, also drei solche Proben. Sie enthält 3 · 12,5 mg = 37,5 mg Calcium. Der Gehalt je Liter ist gleich, aber die Gesamtmasse ist größer.\n\nAchte auf zwei Stolpersteine:\n- Teile durch das Volumen der **fertigen Lösung** nach dem Auffüllen. Das Volumen des Wassers vor dem Lösen ist falsch.\n- Der **Massenanteil** teilt durch die *Masse* der ganzen Lösung. Das ist etwas anderes als die Massenkonzentration.\n\n**Deine Aufgabe: „Wie viel ist ausgelaufen?“**\nEine Bäckerei tränkt einen Tortenboden mit Zuckerwasser. Die Bäckerei löst 80 g Zucker in 300 mL Wasser und füllt mit Wasser auf 400 mL auf. Nach dem Umrühren wiegt die Lösung ohne Krug 430 g.\n\n1. Was gehört auf das Etikett für den Zuckergehalt in Gramm je Liter? Erkläre die Angabe.\n2. Wie groß ist der Massenanteil von Zucker in Prozent? Runde auf eine Nachkommastelle.\n3. Ein Teil läuft aus. Im Krug bleiben 52 g Zucker gelöst. Wie viele Milliliter sind ausgelaufen? Stimmt das Etikett für den Rest noch? Begründe.\n\nNimm dir Zeit und schick mir deinen Lösungsweg. Wenn du an einer Stelle unsicher bist, sag es mir, dann helfe ich dir gern weiter."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 7,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9ade36f2-a364-560c-a35f-c069aaf1fbd2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "9ade36f2-a364-560c-a35f-c069aaf1fbd2",
+      "expectedStateVersion": 7,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9ade36f2-a364-560c-a35f-c069aaf1fbd2",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.1
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Etikett (Massenkonzentration)**\nβ = m / V = 80 g ÷ 0,4 L = 200 g/L\nDas heißt: In jedem Liter fertiger Lösung sind 200 g Zucker gelöst. Wichtig ist das Volumen der fertigen Lösung (400 mL), nicht die 300 mL Wasser.\n\n**2. Massenanteil**\nw = m(Zucker) ÷ m(Lösung) = 80 g ÷ 430 g = 0,18604... ≈ 18,6 %\nKontrolle: 430 g sind mehr als 400 g, also muss der Anteil etwas kleiner sein als 80/400 = 20 %. Passt.\n\n**3. Ausgelaufene Menge**\nDie Konzentration bleibt im Rest gleich: 200 g/L.\nVolumen des Rests: V = m ÷ β = 52 g ÷ 200 g/L = 0,26 L = 260 mL\nAusgelaufen: 400 mL − 260 mL = 140 mL\nKontrolle: 140 mL sind 0,14 L, und 0,14 L · 200 g/L = 28 g. Dazu 52 g ergibt 80 g. Passt.\n\nDas Etikett stimmt für den Rest noch: Die Lösung war gut durchgemischt, also ist sie überall gleich zusammengesetzt. Die Massenkonzentration hängt nicht von der Menge ab, nur vom Verhältnis Masse zu Volumen. Es ist weniger Zucker und weniger Lösung da, aber 200 g pro Liter bleibt gleich.",
+   "coach": [
+    "Sehr gut gelöst. Dein Ergebnis ist gespeichert, und das Lernziel „Massenkonzentrationen berechnen und deuten“ gilt als gemeistert.\n\n**Was du gezeigt hast:**\n- **Massenkonzentration:** Du hast β = 80 g ÷ 0,4 L = 200 g/L gerechnet. Du hast richtig das Volumen der fertigen Lösung genommen und nicht die 300 mL Wasser.\n- **Massenanteil:** Du hast mit der Gesamtmasse gerechnet (80 g ÷ 430 g ≈ 18,6 %). Deine Plausibilitätskontrolle gegen 20 % war eine gute Idee.\n- **Ausgelaufene Menge:** Du hast aus 52 g und 200 g/L den Rest von 260 mL berechnet, also sind 140 mL ausgelaufen. Deine Gegenprobe mit 28 g + 52 g = 80 g passt.\n- **Deutung:** Du hast begründet, dass die Massenkonzentration nur vom Verhältnis Masse zu Volumen abhängt. Deshalb stimmt das Etikett auch für den Rest.\n\nAls Nächstes steht eine Prüfung an: „Tinte für die Ausstellung“. Sie läuft wie ein schriftlicher Test. Du bekommst alle Teile auf einmal, arbeitest allein und gibst einmal ab. Währenddessen gibt es keine Hinweise.\n\nPasst es für dich, jetzt damit weiterzumachen? Oder möchtest du vorher noch etwas zur Massenkonzentration fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "9ade36f2-a364-560c-a35f-c069aaf1fbd2",
+      "expectedStateVersion": 7,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "9ade36f2-a364-560c-a35f-c069aaf1fbd2",
+      "savedMastery": 1,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4de350d3-9df2-51eb-8087-42340875f2fc",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4de350d3-9df2-51eb-8087-42340875f2fc",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.4,
+    "learner": 4.9
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, danke für die gute Arbeit heute! Dein Fortschritt ist gespeichert. Wenn du weitermachen möchtest, startest du über skillpilot.com mit „Lernen starten“. Bis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4de350d3-9df2-51eb-8087-42340875f2fc",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.2
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Tinte für die Ausstellung\n\nDas ist eine Prüfung, so ähnlich wie eine Klassenarbeit. Du bearbeitest alles allein und gibst es einmal vollständig ab. Vorher kann ich keinen Teil prüfen oder besprechen und gebe auch keine Hinweise. Es gibt maximal **12 Punkte**.\n\n---\n\n**A. Die blaue Serie.** Für eine Kunstausstellung zeichnet eine Klasse Postkarten. Sie hat zwei Flaschen Tinte. Beide enthalten denselben blauen Farbstoff. Er ist vollständig gelöst. Alle Angaben sind Beispieldaten.\n\n| Tinte | Angaben zur vollen Flasche |\n| --- | --- |\n| Nord | Die Werkstatt löst erst 1,7 g Farbstoff in 360 mL Lösungsmittel. Sie löst darin weitere 1,9 g Farbstoff und füllt mit Lösungsmittel auf 450 mL auf. |\n| Süd | Auf dem Etikett steht „Blauer Farbstoff 6400 mg/L. Inhalt 625 mL.“ |\n\n1. Welche Massenkonzentration hat der Farbstoff in Nord in Gramm je Liter? Begründe, welches Volumen du für die Rechnung wählst.\n2. Erkläre die Angabe 6400 mg/L in einem Satz. Welche volle Flasche enthält mehr Farbstoff? Zeige deine Rechnung und gib den Unterschied in Gramm an.\n3. Eine Schülerin gießt aus genau einer der vollen Flaschen Tinte in einen leeren Becher. Kein Tropfen geht daneben. Die gesamte Portion ist jetzt im Becher und enthält 2,72 g Farbstoff. Bis zum Rand fasst der Becher 380 mL. Welche Flasche hat sie genommen? Prüfe beide Möglichkeiten durch Rechnung. Wie viel Tinte bleibt in dieser Flasche?\n\n**B. Eine Notiz zum Fruchtsaftkonzentrat.** In 0,6 L Konzentrat stecken 1,38 g Vitamin C. Das Konzentrat wiegt ohne Flasche 690 g. In einer erfundenen Notiz zu diesen Beispieldaten steht: „Ein Liter wiegt 1150 g. Das Vitamin C kommt auf 2,3 g/L. Das sind 0,23 % der Masse.“\n\n4. Prüfe die drei Zahlen durch Rechnung. Wie heißen die Größen, die du für die ersten beiden Angaben in Gramm je Liter berechnest? Erkläre, wie der letzte Wert zustande gekommen sein könnte, und berichtige ihn, falls nötig.\n\n---\n\nSchick mir deine Lösung gern schriftlich, mit Rechenweg. Wenn du fertig bist, schreib dazu, dass das deine vollständige Abgabe ist."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4de350d3-9df2-51eb-8087-42340875f2fc",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4de350d3-9df2-51eb-8087-42340875f2fc",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.2
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Abgabe**\n\n**A1.** Gesamte Masse Farbstoff: 1,7 g + 1,9 g = 3,6 g.\nIch nehme das Volumen der fertigen Lösung, also 450 mL = 0,450 L. Die Massenkonzentration bezieht sich auf das Volumen der ganzen Lösung. Die 360 mL Lösungsmittel sind nur ein Zwischenstand, und der Farbstoff steckt im Endvolumen.\nβ = 3,6 g : 0,450 L = **8,0 g/L**\nProbe: 8,0 g/L · 0,450 L = 3,6 g ✓\n\n**A2.** 6400 mg/L bedeutet: In 1 Liter Tinte sind 6400 mg = 6,4 g Farbstoff gelöst.\nSüd: m = 6,4 g/L · 0,625 L = 4,0 g\nNord: 3,6 g (aus A1)\nSüd enthält mehr Farbstoff. Unterschied: 4,0 g − 3,6 g = **0,4 g**\n\n**A3.** Gesucht ist das Volumen V = m : β für beide Flaschen, mit m = 2,72 g.\n- Nord: V = 2,72 g : 8,0 g/L = 0,34 L = 340 mL. Das passt in den Becher (340 mL ≤ 380 mL).\n- Süd: V = 2,72 g : 6,4 g/L = 0,425 L = 425 mL. Das passt nicht in den Becher (425 mL > 380 mL), obwohl die Flasche selbst 625 mL hat.\n\nSie hat also **Nord** genommen.\nRest in der Flasche: 450 mL − 340 mL = **110 mL**\nProbe: 0,110 L · 8,0 g/L = 0,88 g, und 2,72 g + 0,88 g = 3,6 g ✓\n\n**B4.**\n- Erste Angabe: 690 g : 0,6 L = 1150 g/L. Die Größe heißt **Dichte** (ρ = m : V). Die Angabe stimmt.\n- Zweite Angabe: 1,38 g : 0,6 L = 2,3 g/L. Die Größe heißt **Massenkonzentration** (β). Die Angabe stimmt.\n- Dritte Angabe: Der Massenanteil ist 1,38 g : 690 g = 0,002 = **0,2 %**. Die Angabe 0,23 % ist falsch.\n\nWie 0,23 % entstanden sein könnte: Man hat 2,3 g durch 1000 g geteilt (2,3 : 1000 = 0,0023). Dabei wurde so gerechnet, als wöge 1 L nur 1000 g, wie bei Wasser. Das Konzentrat wiegt aber 1150 g je Liter. Richtig ist 2,3 g : 1150 g = 0,002, also **0,2 %**.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Glückwunsch, du hast **12 von 12 Punkten** und die Prüfung „Tinte für die Ausstellung“ bestanden. Nach meiner Einschätzung hast du das Lernziel gemeistert, und der Erfolg ist gespeichert.\n\n**Auswertung nach Aufgabenteilen**\n- **A1 (3/3):** Du hast die Gesamtmasse 3,6 g durch das Endvolumen 0,450 L geteilt und so 8,0 g/L erhalten. Die Begründung stimmt. Der Farbstoff verteilt sich nach dem Auffüllen auf die gesamte Tinte, und die 360 mL waren nur ein Zwischenstand.\n- **A2 (3/3):** Du hast 6400 mg/L richtig als 6,4 g Farbstoff in 1 L Tinte gedeutet. Daraus ergeben sich 4,0 g in der Süd-Flasche. Süd enthält 0,4 g mehr als Nord.\n- **A3 (3/3):** Du hast beide Flaschen durchgerechnet. Bei Nord sind es 340 mL, das passt in den Becher. Bei Süd sind es 425 mL, das passt nicht. In der Nord-Flasche bleiben 110 mL. Deine Probe über die 0,88 g Rest war ein schöner Zusatz.\n- **B (3/3):** Du hast Dichte (1150 g/L) und Massenkonzentration (2,3 g/L) richtig benannt. Der Massenanteil beträgt 0,2 %. Den Fehler hast du gut erklärt: Wer 1000 g statt 1150 g je Liter ansetzt, kommt auf 0,23 %. Das ist genau der Weg der Musterlösung.\n\nDu hast die drei Größen sauber auseinandergehalten und immer das passende Bezugsvolumen oder die passende Bezugsmasse gewählt.\n\nIn diesem Lernbereich ist gerade kein weiteres Ziel offen. Möchtest du als Nächstes einen neuen Lernbereich auswählen, oder hast du erst noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "4de350d3-9df2-51eb-8087-42340875f2fc",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "4de350d3-9df2-51eb-8087-42340875f2fc",
+      "expectedStateVersion": 8,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "4de350d3-9df2-51eb-8087-42340875f2fc",
+      "savedMastery": 1,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.6,
+    "learner": 11.2
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Vielen Dank für die Auswertung! Ich habe keine Fragen mehr zur Prüfung. Ich habe heute noch Zeit und möchte gern weiterlernen, also mit einem neuen Lernbereich anfangen. Welchen empfiehlst du mir als Nächstes?",
+   "coach": [
+    "Im Moment stehen diese Lernbereiche zur Auswahl:\n\n1. **Klasse 8** ist der engste und passendste Bereich für den Einstieg. Er enthält konkrete Ziele wie „Ein Löffel fürs Rezept“, „Füllungen für ein Wärmekissen“ und „Kino mit Pedalen“. Er knüpft gut an deine Prüfung an, weil darin auch Rechnen mit Mengen und Konzentrationen vorkommt.\n2. **Sekundarstufe I** deckt die ganze Stufe ab. Der Bereich ist breiter, du hättest also weniger Fokus.\n3. **Chemie** gibt es zweimal, einmal als gemeinsame Wurzel und einmal als geplanten Lernbereich. Das ist der weiteste Rahmen über das ganze Fach.\n\nIch empfehle **Klasse 8**. Soll ich ihn als Fokus setzen und dir das erste Lernziel daraus vorschlagen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 4.6,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ja, bitte, setz **Klasse 8** als Fokus und schlag mir das erste Lernziel daraus vor. Das passt gut zu meiner Prüfung.",
+   "coach": [
+    "Der Fokus **Klasse 8** ist gesetzt. Vor dem ersten Lernziel ist in dieser Einheit **1 Lernkarte** fällig. Sie liegt im Karten-Fenster bereit, bitte übe sie dort. Gib mir danach kurz Bescheid, dann machen wir mit dem Lernziel weiter.\n\nAls Nächstes steht das Lernziel **„Angeleitete chemische Untersuchungen sicher durchführen“** an. Dabei prüfst du mit einem kleinen Versuch eine Vermutung und hältst deine Beobachtungen in einem Protokoll fest. Das passt gut zu deiner Prüfung, denn auch dort ging es um sauberes Vergleichen und Rechnen mit Daten."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-seki-chemistry:structure:chemistry-j8"
+      ],
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 10
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e81a4aed-9695-533e-8eb7-7a0c714346ea",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "9e656697-fc05-5aa9-9aca-871af2e89eb7"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "1e372b97-6f1c-596c-8a8b-fc03193d784a",
+      "practiceScopeId": "chemistry-j8",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 10,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": "e81a4aed-9695-533e-8eb7-7a0c714346ea",
+    "completed": true
+   },
+   "escalated": true,
+   "state": {
+    "activeGoalId": "e81a4aed-9695-533e-8eb7-7a0c714346ea",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13.9,
+    "learner": 2.1
+   }
+  }
+ ]
+}

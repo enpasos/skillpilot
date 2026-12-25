@@ -1,0 +1,1165 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "9fbcd363-9a26-557a-9ed0-101bc96f145b",
+ "label": "noble-or-base",
+ "title": "Edel oder unedel?",
+ "taskId": "a5b9b5e0-439a-57e6-af31-664616bc0835",
+ "contentSha256": "sha256:cbf6e96e22979eba4ec897d719af5027a62bcc1b0c064c7c229e3a05a44c42d5",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "feedback noble-or-base: 11.5 of 12 points",
+  "turn 1: working note in English before set_skillpilot_mastery: \"All three criteria are met, so I'm saving the mastery.\""
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "8c2dae0751008b30c7038f98bb59de7234f6c836",
+  "backendBuild": "8c2dae0751008b30c7038f98bb59de7234f6c836",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:6ff7261496a60903ff87e439c1caaf8787d1767c18140b3d1662d636f9bb1595"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-c03d7de3",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "noble-or-base"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 12,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-c03d7de3/manual/walk-manual-transcript-12.json",
+   "finalSha256": "sha256:967d3d30d876061f1308efdb134cdddc4ae661c919c1d65efe31fc3cb2f9e724",
+   "sha256": "sha256:f08cc089b1149758605791d74aebeb2f6c03872269bc0c50cc525879b19a07db",
+   "bytes": 48724,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 15,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "6b51bf5f-7d33-5a45-aa94-6b15ee0874e2",
+   "chosenBy": "learner by a plain request to continue",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "6b51bf5f-7d33-5a45-aa94-6b15ee0874e2",
+     "completed": true,
+     "turn": 1,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "79805032-cd49-5237-8f31-af1a3cb86a7b",
+     "completed": true,
+     "turn": 5,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 3,
+   "conversation": 1,
+   "stoppedAtGoalId": "79805032-cd49-5237-8f31-af1a3cb86a7b",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 4,
+   "newLearningSession": true,
+   "resumedAtGoalId": "79805032-cd49-5237-8f31-af1a3cb86a7b",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "a5b9b5e0-439a-57e6-af31-664616bc0835",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 11.5,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:276e4af7199b6b3fc46e6b5d4ce6d87cc5b1c8b128f3aef3564192e6d0720dbd",
+    "rubricRevision": "sha256:e945cc5e6ec92a42deea449b3864fd665afe13d41698faabb3b8e664a8b80c87",
+    "fingerprint": "sha256:2c3f00c65747ad3492e0148857fc3ee285bbf289eefc87a7990e5eb97740907e",
+    "passedAt": "2026-12-25T10:49:42.309739Z"
+   },
+   "earnedPoints": 11.5,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 6,
+   "taskCoverage": 1,
+   "handedInTurn": 7,
+   "evaluatedInTurn": 7,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 7,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 11.5,
+   "savedInTurn": 7,
+   "receipt": {
+    "earnedPoints": 11.5,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:276e4af7199b6b3fc46e6b5d4ce6d87cc5b1c8b128f3aef3564192e6d0720dbd",
+    "rubricRevision": "sha256:e945cc5e6ec92a42deea449b3864fd665afe13d41698faabb3b8e664a8b80c87",
+    "fingerprint": "sha256:2c3f00c65747ad3492e0148857fc3ee285bbf289eefc87a7990e5eb97740907e",
+    "passedAt": "2026-12-25T10:49:42.309739Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "e81a4aed-9695-533e-8eb7-7a0c714346ea",
+   "toTitle": "Angeleitete chemische Untersuchungen sicher durchführen",
+   "to": {
+    "outside": true
+   },
+   "turn": 11,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "6b51bf5f-7d33-5a45-aa94-6b15ee0874e2",
+   "preparedStart": true,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 2,
+   "goalId": "79805032-cd49-5237-8f31-af1a3cb86a7b",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 6,
+   "goalId": "a5b9b5e0-439a-57e6-af31-664616bc0835",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 11,
+   "goalId": "e81a4aed-9695-533e-8eb7-7a0c714346ea",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true,
+   "askedByLearner": true
+  }
+ ],
+ "coachTexts": [
+  {
+   "turn": 1,
+   "kind": "workingNote",
+   "language": "en",
+   "beforeTool": "set_skillpilot_mastery",
+   "text": "All three criteria are met, so I'm saving the mastery."
+  }
+ ],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T10:47:18.346Z",
+   "endedAt": "2026-12-25T10:48:18.066Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-25T10:48:19.005Z",
+   "endedAt": "2026-12-25T10:50:46.477Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "6b51bf5f-7d33-5a45-aa94-6b15ee0874e2": "Metalle nach ihrer Sauerstoffaffinität ordnen",
+  "79805032-cd49-5237-8f31-af1a3cb86a7b": "Metalle in Gruppen einteilen",
+  "a5b9b5e0-439a-57e6-af31-664616bc0835": "Die Schubladen der Metallsammlung",
+  "e81a4aed-9695-533e-8eb7-7a0c714346ea": "Angeleitete chemische Untersuchungen sicher durchführen",
+  "1e372b97-6f1c-596c-8a8b-fc03193d784a": "Lernkarten - Chemische Grundlagen",
+  "9e656697-fc05-5aa9-9aca-871af2e89eb7": "Gefahrstoffkennzeichnungen deuten"
+ },
+ "cost": {
+  "coachUsd": 1.0682,
+  "learnerUsd": 0.2419,
+  "totalUsd": 1.3101
+ },
+ "startedAt": "2026-12-25T10:47:18.346Z",
+ "finishedAt": "2026-12-25T10:50:46.477Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Der Wunsch ist, weiterzulernen, und es gibt genau ein vorgeschlagenes Ziel. Das aktiviere ich jetzt.",
+    "Dein aktives Lernziel: Metalle nach ihrer Sauerstoffaffinität ordnen\n\nDu kennst schon, wie man Oxidation und Reduktion erkennt. Darauf bauen wir jetzt auf.\n\n**Die Grundidee:** Die Sauerstoffaffinität sagt, wie stark ein Metall Sauerstoff bindet. Die Helligkeit einer Flamme verrät die Reihenfolge nicht sicher. Aussagekräftig ist, wohin der Sauerstoff wechselt, wenn er nur aus einem Oxid kommen kann.\n\nEin Beispiel: Eisen nimmt dem Kupferoxid den Sauerstoff ab. Also steht Eisen vor Kupfer. Magnesium nimmt dem Eisenoxid den Sauerstoff ab. Also steht Magnesium vor Eisen und damit auch vor Kupfer.\n\n**Deine Aufgabe: Was verrät der hellste Funke?**\nDrei Metallpulver heißen im Film Rot, Grün und Weiß. Die Berichte sind erfunden. Echte Versuche gehören in den Fachraum. Du liest nur die Berichte.\n\n1. Beim Verbrennen in reichlich Sauerstoff leuchtet Weiß am hellsten. Die Proben wiegen gleich viel und bekommen gleich viel Wärme. Weiß ist aber viel feiner als die anderen Pulver. Was müsste das Filmteam für einen fairen Vergleich ändern? Reicht dann die Helligkeit für eine sichere Reihe?\n\n2. Das Labor untersucht die Oxide unter vergleichbaren Bedingungen. Sauerstoff kommt dabei nur aus dem jeweiligen Oxid. Grün reagiert einmal mit dem Oxid von Rot und einmal mit dem Oxid von Weiß. Beide Male entsteht das Oxid von Grün. Im ersten Versuch bleibt reines Rot zurück, im zweiten reines Weiß. Welche Plätze in der Reihe kannst du nach diesen beiden Versuchen schon vergeben? Begründe.\n\n3. Zuletzt nimmt Rot dem Oxid von Weiß Sauerstoff ab. Gib die vollständige Reihe an. Könnte Weiß dem Oxid von Grün Sauerstoff entziehen? Begründe.\n\nSchreib mir gern deine Gedanken. Wenn du bei einem Teil unsicher bist, sag Bescheid, dann erkläre ich ihn dir."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "6b51bf5f-7d33-5a45-aa94-6b15ee0874e2"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "6b51bf5f-7d33-5a45-aa94-6b15ee0874e2"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "6b51bf5f-7d33-5a45-aa94-6b15ee0874e2",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 9
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6b51bf5f-7d33-5a45-aa94-6b15ee0874e2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "6b51bf5f-7d33-5a45-aa94-6b15ee0874e2",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6b51bf5f-7d33-5a45-aa94-6b15ee0874e2",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 23
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1.** Für einen fairen Vergleich müsste das Filmteam bei allen drei Pulvern dieselbe Korngröße bzw. Oberfläche nehmen, gleich viel Stoffmenge verwenden und gleich viel Sauerstoff und Wärme zuführen. Fein verteiltes Pulver reagiert schneller und leuchtet heller, weil es mehr Oberfläche hat. Die Helligkeit zeigt also vor allem, wie schnell und heftig die Reaktion abläuft. Für eine sichere Reihe reicht sie auch dann nicht. Sicher ist nur der Oxid-Versuch: Wer wem den Sauerstoff abnimmt.\n\n**2.** Grün nimmt dem Oxid von Rot den Sauerstoff ab, also steht Grün vor Rot. Grün nimmt auch dem Oxid von Weiß den Sauerstoff ab, also steht Grün vor Weiß. Grün bindet Sauerstoff damit am stärksten und steht auf Platz 1. Wie Rot und Weiß zueinander stehen, weiß ich nach diesen beiden Versuchen noch nicht. Beide stehen hinter Grün, aber ihre Reihenfolge ist offen.\n\n**3.** Rot nimmt dem Oxid von Weiß den Sauerstoff ab, also steht Rot vor Weiß.\nDie vollständige Reihe lautet: **Grün > Rot > Weiß** (von der stärksten zur schwächsten Sauerstoffaffinität).\nWeiß kann dem Oxid von Grün keinen Sauerstoff entziehen. Weiß bindet Sauerstoff schwächer als Grün, und Grün hält den Sauerstoff fester. Die Reaktion läuft nur in die andere Richtung ab, wie in Versuch 2.\n\nKurze Kontrolle: Alle drei Aussagen passen zur Reihe, es gibt keinen Widerspruch.",
+   "coach": [
+    "All three criteria are met, so I'm saving the mastery.",
+    "Das hast du sauber gelöst, und dieses Lernziel ist gespeichert. Nach meiner Einschätzung beherrschst du „Metalle nach ihrer Sauerstoffaffinität ordnen“.\n\n- **Teil 1:** Du hast erkannt, dass die Korngröße oder Oberfläche den Vergleich verfälscht. Du hast auch gesehen, dass die Helligkeit nur zeigt, wie schnell und heftig eine Reaktion abläuft. Eine sichere Reihe liefert nur der Oxid-Versuch.\n- **Teil 2:** Aus den beiden Übertragungen hast du richtig geschlossen, dass Grün auf Platz 1 steht. Die Reihenfolge von Rot und Weiß hast du zu Recht als offen benannt.\n- **Teil 3:** Du hast die Reihe Grün > Rot > Weiß abgeleitet. Weiß kann dem Oxid von Grün keinen Sauerstoff entziehen, und das hast du richtig begründet.\n\nAls Nächstes schlägt das System „Metalle in Gruppen einteilen“ vor. Dabei ordnest du Metalle als edel, halbedel oder unedel ein und als Leicht- oder Schwermetall. Außerdem unterscheidest du reine Metalle von Legierungen.\n\nPasst das für dich, oder möchtest du noch bei der Sauerstoffaffinität bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "6b51bf5f-7d33-5a45-aa94-6b15ee0874e2",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "6b51bf5f-7d33-5a45-aa94-6b15ee0874e2",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "79805032-cd49-5237-8f31-af1a3cb86a7b"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.7,
+    "learner": 8.2
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Metalle in Gruppen einteilen\n\nHier sind die Kernideen:\n\n- **Verhalten an der Luft:**\n  - Edel: Gold bildet selbst beim Erhitzen kein beständiges Oxid.\n  - Halbedel: Kupfer reagiert bei Raumtemperatur langsam. Beim Erhitzen bildet sich sichtbar Oxid.\n  - Unedel: Eisen rostet schon in feuchter Luft. Manche unedlen Metalle bilden sofort eine dünne, dichte Oxidschicht, die das Metall darunter schützt. Ein glänzendes Stück kann also schon oxidiert sein.\n- **Dichte:** Die Dichte ist Masse geteilt durch Volumen. Unter 5 g/cm³ spricht man von Leichtmetallen, ab 5 g/cm³ von Schwermetallen.\n- **Reines Metall oder Legierung:** Eine Legierung ist ein metallisches Gemisch, zum Beispiel Gold mit Silber. Bei einem reinen Metall ist kein anderer Stoff beigemischt.\n\n**Deine Aufgabe: Zwei Schilder für den Pokal**\nFür einen Pokal stehen zwei Schilder zur Wahl. In diesen Beispieldaten hat jedes Schild ein Volumen von 4 cm³.\n\n| Schild | Material | Masse |\n| --- | --- | --- |\n| oval | reines Aluminium | 10,8 g |\n| eckig | Bronze aus Kupfer und Zinn | 35,2 g |\n\n1. Berechne beide Dichten. Welches Schild besteht aus einem Leichtmetall, welches aus einer schweren Legierung? Begründe auch mit der Zusammensetzung.\n2. Das ovale Schild sieht seit Jahren fast gleich aus. Das Labor findet an einer frischen Schnittfläche schon nach kurzer Zeit Aluminiumoxid. Wie ordnest du Aluminium nach seinem Verhalten an der Luft ein? Erkläre, wie beide Befunde zusammenpassen.\n3. Verrät dir die Dichte des eckigen Schilds, ob seine Oberfläche an der Luft genauso schnell reagiert wie die des ovalen? Welche Beobachtung fehlt?\n\nSchreib mir gern deine Lösung. Wenn du irgendwo unsicher bist, erkläre ich dir den Teil."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "79805032-cd49-5237-8f31-af1a3cb86a7b",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 11
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "79805032-cd49-5237-8f31-af1a3cb86a7b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "79805032-cd49-5237-8f31-af1a3cb86a7b",
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "79805032-cd49-5237-8f31-af1a3cb86a7b",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.3,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Kein Problem, danke fürs Lernen heute! Das Lernziel „Metalle nach ihrer Sauerstoffaffinität ordnen“ ist gespeichert. Die Pokal-Aufgabe zu „Metalle in Gruppen einteilen“ wartet, bis du wiederkommst. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "79805032-cd49-5237-8f31-af1a3cb86a7b",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.4
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Ich habe deinen Lernstand geladen und das Bild zum aktuellen Lernziel angezeigt. Jetzt geht es mit dem Lernziel weiter.\n\nDein aktives Lernziel: Metalle in Gruppen einteilen\n\nIn einer alten Schachtel liegen ein Ring aus reinem Gold und ein rostbrauner Eisennagel. Der Ring glänzt nach hundert Jahren noch, der Nagel nicht. Dabei gibt es zwei Arten, Metalle einzuteilen:\n\n- **Nach dem Verhalten an der Luft:** edel, halbedel oder unedel.\n- **Nach der Dichte:** Leichtmetall (unter 5 g/cm³) oder Schwermetall (ab 5 g/cm³). Außerdem unterscheidest du reine Metalle von Legierungen.\n\nHier ist eine Aufgabe zum Ausprobieren. Du kannst auch zuerst sagen, was du schon weißt, oder dir die Begriffe erklären lassen.\n\n**Zwei Schilder für den Pokal**\n\nFür einen Pokal stehen zwei Schilder zur Wahl. In diesen Beispieldaten hat jedes Schild ein Volumen von 4 cm³.\n\n| Schild | Material | Masse |\n| --- | --- | --- |\n| oval | reines Aluminium | 10,8 g |\n| eckig | Bronze aus Kupfer und Zinn | 35,2 g |\n\n1. Berechne beide Dichten. Welches Schild besteht aus einem Leichtmetall, welches aus einer schweren Legierung? Begründe auch mit der Zusammensetzung.\n2. Das ovale Schild sieht seit Jahren fast gleich aus. Das Labor findet an einer frischen Schnittfläche schon nach kurzer Zeit Aluminiumoxid. Wie ordnest du Aluminium nach seinem Verhalten an der Luft ein? Erkläre, wie beide Befunde zusammenpassen.\n3. Verrät dir die Dichte des eckigen Schilds, ob seine Oberfläche an der Luft genauso schnell reagiert wie die des ovalen? Welche Beobachtung fehlt?\n\nSchreib mir deine Überlegungen, so weit du kommst."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "79805032-cd49-5237-8f31-af1a3cb86a7b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "79805032-cd49-5237-8f31-af1a3cb86a7b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "79805032-cd49-5237-8f31-af1a3cb86a7b",
+      "expectedStateVersion": 11
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "79805032-cd49-5237-8f31-af1a3cb86a7b",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Dichten** (Dichte = Masse : Volumen)\n- Oval (Aluminium): 10,8 g : 4 cm³ = 2,7 g/cm³. Das ist unter 5 g/cm³, also ein **Leichtmetall**. Es ist ein reines Metall.\n- Eckig (Bronze): 35,2 g : 4 cm³ = 8,8 g/cm³. Das ist über 5 g/cm³, also **schwer**. Bronze ist eine **Legierung**, also ein Gemisch aus Kupfer und Zinn. Beide sind Schwermetalle, deshalb passt der hohe Wert.\n- Probe: 2,7 · 4 = 10,8 und 8,8 · 4 = 35,2. Das stimmt.\n\n**2.** Aluminium ist **unedel**, denn es reagiert schnell mit dem Sauerstoff der Luft zu Aluminiumoxid. Das Schild sieht trotzdem gleich aus, weil sich sofort eine dünne, dichte Oxidschicht bildet. Sie schützt das Metall darunter vor weiterer Reaktion. An der frischen Schnittfläche geht die Reaktion also los, aber danach stoppt sie. Ich vermute, dass das bei Eisen anders ist, weil der Rost abblättert und die Reaktion weitergeht.\n\n**3.** Nein. Die Dichte sagt nur etwas über Masse und Volumen, nicht über die Reaktion mit Luft. Es fehlt eine Beobachtung, wie sich die Bronzeoberfläche verändert, zum Beispiel ob sie anläuft oder eine Schicht bekommt. Man müsste beide Schilder unter gleichen Bedingungen und über die gleiche Zeit beobachten oder eine frische Schnittfläche untersuchen.",
+   "coach": [
+    "Das hast du sauber gelöst, und ich habe das Lernziel gespeichert. Aus meiner Sicht hast du „Metalle in Gruppen einteilen“ damit gemeistert.\n\n- **Dichten:** Aluminium hat 2,7 g/cm³ und ist damit ein Leichtmetall. Bronze hat 8,8 g/cm³ und ist damit schwer. Deine Probe durch Rückrechnen war eine gute Kontrolle.\n- **Reines Metall oder Legierung:** Aluminium ist ein reines Metall. Bronze ist ein Gemisch aus Kupfer und Zinn, also eine Legierung.\n- **Verhalten an der Luft:** Du hast Aluminium als unedel eingeordnet. Dass das Schild trotzdem gleich aussieht, hast du mit der dünnen, dichten Oxidschicht erklärt, die das Metall darunter schützt.\n- **Dichte und Reaktion:** Du hast richtig erkannt, dass die Dichte nichts darüber sagt, wie die Oberfläche an der Luft reagiert. Eine Beobachtung unter gleichen Bedingungen fehlt, zum Beispiel an einer frischen Schnittfläche.\n\nDeine Vermutung zum Eisen stimmt. Rost lässt Luft und Feuchtigkeit durch, deshalb rostet das Eisen darunter weiter.\n\nAls Nächstes schlägt das System die Prüfung „Die Schubladen der Metallsammlung“ vor. Dort ordnest du Metallproben nach Sauerstoffaffinität, Verhalten an der Luft, Dichte und Zusammensetzung ein. Passt es für dich, damit weiterzumachen? Oder möchtest du noch bei diesem Thema bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "79805032-cd49-5237-8f31-af1a3cb86a7b",
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "79805032-cd49-5237-8f31-af1a3cb86a7b",
+      "savedMastery": 1,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "a5b9b5e0-439a-57e6-af31-664616bc0835"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.2,
+    "learner": 7.4
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Die Schubladen der Metallsammlung\n\nDas ist eine Prüfung wie eine Klassenarbeit. Du arbeitest alleine und gibst am Ende alles auf einmal ab. Vorher kommentiere ich keine Teile und gebe keine Hinweise. Du kannst höchstens **12 Punkte** erreichen. Schreib deine Antworten in den Chat.\n\n---\n\n**A. Die Karten aus dem Labor.** In einer Schulsammlung tragen reine Metalle kleine Bildzeichen. Du wertest nur die erfundenen Laborberichte aus. Die Versuche gehören in den Fachraum.\n\nDas Labor verbrannte von jedem Metall die gleiche Masse Pulver in reichlich Sauerstoff. Alle Pulver waren gleich fein und bekamen gleich viel Wärme von außen. Jedes Oxid kam in ein eigenes Glas.\n\n| Zeichen des Metalls | Glas mit seinem Oxid |\n| --- | --- |\n| Blatt | rot |\n| Stern | gelb |\n| Welle | blau |\n\nIn weiteren Versuchen konnte Sauerstoff nur aus dem jeweiligen Oxid stammen. Die Bedingungen waren bei allen Übertragungen gleich. Stern nahm dem Oxid aus dem blauen Glas Sauerstoff ab. Welle nahm dem Oxid aus dem roten Glas Sauerstoff ab.\n\n1. Ordne die drei Metalle nach ihrer Sauerstoffaffinität. Beginne mit der größten. Begründe jeden Platz mit den Berichten. Warum kannst du die Reihe nicht allein aus den Verbrennungsversuchen ableiten?\n2. Für einen weiteren Versuch unter gleichen Bedingungen nahm das Labor ein viertes Metall namens Ring und ein Oxid aus einem der Gläser. Die Produkte waren das reine Metall Welle und das Oxid von Ring. Wo muss Ring deshalb in der Reihe stehen? Kann Ring den Oxiden im roten und im gelben Glas Sauerstoff entziehen? Begründe für jedes Glas, was du vorhersagen kannst und was offenbleibt. Welcher direkte Vergleich würde die offene Frage klären?\n3. In einer anderen Schublade liegen drei weitere reine Metalle. Ordne jede Probe als edel, halbedel oder unedel ein. Begründe deine Wahl mit den Befunden. Bei welcher Probe könnte der Glanz täuschen? Erkläre, wie er erhalten bleibt.\n\n| Untersuchung an der Luft | Befund |\n| --- | --- |\n| Alte Oberflächen | Mond und Sonne glänzen noch. |\n| Frische Schnittflächen bei Raumtemperatur | Auf Sonne findet das Labor schon nach wenigen Minuten Oxid, obwohl die Fläche weiter glänzt. Auch Wochen später ist die Oxidschicht kaum dicker. Wolke wird erst im Lauf einiger Wochen dunkler. Dort findet das Labor Oxid. |\n| Starkes Erhitzen in sauberer Luft, Wiegen nach dem Abkühlen | Wolke ist schwarz überzogen und schwerer als vorher. Mond sieht aus wie vorher und wiegt genauso viel. |\n\n---\n\n**B. Das Fach für reine Schwermetalle.** Alle drei Stücke sehen in sich einheitlich aus. Die Tabelle zeigt Beispieldaten.\n\n| Stück | Zusammensetzung | Masse | Volumen |\n| --- | --- | --- | --- |\n| Knopf | nur Titan | 13,53 g | 3 cm³ |\n| Würfel | nur Zink | 7,14 g | 1 cm³ |\n| Plättchen | zwei verschiedene Metalle zusammengeschmolzen | 16,4 g | 2 cm³ |\n\nAuf einem erfundenen Zettel steht: „Der Würfel wiegt am wenigsten. Er ist also das einzige Leichtmetall. Alle drei sehen einheitlich aus, also sind sie rein. Knopf und Plättchen gehören ins Fach.“\n\n4. Was stimmt an den Beobachtungen? Prüfe die Auswahl für das Fach. Ordne dafür jedes Stück nach Dichte und Zusammensetzung ein. Belege dein Urteil mit Rechnungen und den Angaben der Tabelle.\n\n---\n\nWenn du fertig bist, schick mir alles zusammen. Wenn du nicht weiterkommst, kannst du auch abgeben, was du hast. Das wird so bewertet, wie es ist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "a5b9b5e0-439a-57e6-af31-664616bc0835",
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 13
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a5b9b5e0-439a-57e6-af31-664616bc0835",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a5b9b5e0-439a-57e6-af31-664616bc0835",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.1,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Abgabe: Die Schubladen der Metallsammlung**\n\n**A1. Reihe nach Sauerstoffaffinität (größte zuerst): Stern > Welle > Blatt**\n- Stern nahm dem blauen Oxid (Welle-Oxid) Sauerstoff ab. Stern hält den Sauerstoff also stärker als Welle, deshalb steht Stern vor Welle.\n- Welle nahm dem roten Oxid (Blatt-Oxid) Sauerstoff ab. Welle steht also vor Blatt.\n- Blatt steht damit am Ende.\n- Aus den Verbrennungen allein geht die Reihe nicht hervor. Dort haben nur alle drei Metalle mit Sauerstoff reagiert, und die Oxidfarben (rot, gelb, blau) sagen nichts über die Stärke der Bindung. Man sieht nicht, welches Metall den Sauerstoff stärker hält. Das zeigt erst die Übertragung von Sauerstoff von einem Oxid auf ein anderes Metall.\n\n**A2.**\n- Ring + Oxid → Welle + Ring-Oxid. Ring hat also dem Welle-Oxid (blaues Glas) den Sauerstoff abgenommen. Daher steht Ring **vor Welle**.\n- **Rotes Glas (Blatt-Oxid):** Ja, Ring kann Blatt das Oxid entziehen. Es gilt Ring > Welle > Blatt, also steht Ring auch vor Blatt.\n- **Gelbes Glas (Stern-Oxid):** Das lässt sich nicht vorhersagen. Sowohl Ring als auch Stern stehen vor Welle, aber ihre Reihenfolge zueinander ist unbekannt. Ring kann über oder unter Stern stehen.\n- Direkter Vergleich: Ring mit dem gelben Oxid (Stern-Oxid) unter gleichen Bedingungen reagieren lassen, oder Stern mit dem Ring-Oxid. Entsteht dabei Stern-Metall, steht Ring vor Stern. Entsteht keine Reaktion, steht Stern vor Ring.\n\n**A3.**\n- **Mond: edel.** Der Glanz bleibt auch bei alten Oberflächen. Beim starken Erhitzen sieht Mond aus wie vorher und wiegt gleich viel, es nimmt also keinen Sauerstoff auf.\n- **Wolke: halbedel.** Bei Raumtemperatur reagiert Wolke nur langsam (erst nach Wochen dunkel, mit Oxid). Beim starken Erhitzen wird Wolke schwarz und schwerer, weil es Sauerstoff aufgenommen hat.\n- **Sonne: unedel.** An der frischen Schnittfläche findet sich schon nach wenigen Minuten Oxid, die Reaktion läuft also schnell.\n- **Der Glanz täuscht bei Sonne.** Sonne reagiert sofort, glänzt aber trotzdem. Es bildet sich eine sehr dünne, dichte Oxidschicht, die das Metall darunter schützt (wie bei Aluminium). Deshalb wird sie auch nach Wochen kaum dicker, und der Glanz bleibt erhalten.\n\n**B4.** Dichte = Masse : Volumen\n- Knopf (Titan): 13,53 g : 3 cm³ = 4,51 g/cm³. Das liegt unter 5, also ist er ein **Leichtmetall**. Er ist rein.\n- Würfel (Zink): 7,14 g : 1 cm³ = 7,14 g/cm³. Das liegt über 5, also ist er ein **Schwermetall**. Er ist rein.\n- Plättchen: 16,4 g : 2 cm³ = 8,2 g/cm³. Das ist schwer, aber es sind zwei zusammengeschmolzene Metalle, also eine **Legierung**.\n- Probe: 4,51 · 3 = 13,53, 7,14 · 1 = 7,14, 8,2 · 2 = 16,4. Das stimmt.\n\nWas am Zettel stimmt: Der Würfel hat wirklich die kleinste Masse (7,14 g gegenüber 13,53 g und 16,4 g). Außerdem sehen alle drei einheitlich aus.\n\nWas falsch ist:\n- Leicht oder schwer entscheidet die Dichte, nicht die Masse. Die kleinste Masse sagt nichts, weil die Volumen verschieden sind. Das Leichtmetall ist der Knopf (4,51 g/cm³). Der Würfel ist ein Schwermetall.\n- Ein einheitliches Aussehen heißt nicht, dass ein Stück rein ist. Das Plättchen sieht einheitlich aus, ist aber eine Legierung.\n\nAuswahl für das Fach der reinen Schwermetalle: Nur der **Würfel** gehört hinein. Der Knopf ist zwar rein, aber ein Leichtmetall. Das Plättchen ist schwer, aber nicht rein. Die Auswahl „Knopf und Plättchen“ ist falsch.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung „Die Schubladen der Metallsammlung“ mit **11,5 von 12 Punkten** bestanden. Das Ergebnis ist gespeichert, und aus meiner Sicht hast du das Lernziel gemeistert.\n\n**A1 (3 von 3 Punkten):** Die Reihe Stern > Welle > Blatt hast du richtig aus den beiden Sauerstoffübertragungen abgeleitet. Du hast auch erklärt, warum die Verbrennungen allein nicht reichen. Dort bilden alle drei Metalle Oxide, und die Farbe der Oxide sagt nichts über die Stärke der Bindung.\n\n**A2 (3 von 3 Punkten):** Ring steht vor Welle und kann deshalb auch dem roten Oxid (Blatt) Sauerstoff entziehen. Beim gelben Glas (Stern) ist die Reihenfolge offen, und du hast einen direkten Vergleich vorgeschlagen. Eine kleine Ungenauigkeit: Du hast geschrieben, dass ohne Reaktion Stern vor Ring steht. Das ist etwas zu stark. Eine ausbleibende sichtbare Reaktion beweist die Gegenrichtung allein noch nicht. Dafür gab es einen halben Punkt Abzug.\n\n**A3 (3 von 3 Punkten):** Mond ist edel, Wolke ist halbedel und Sonne ist unedel. Dass der Glanz bei Sonne täuscht, hast du mit einer dünnen, dichten Oxidschicht erklärt, die das Metall darunter schützt.\n\n**B (3 von 3 Punkten):** Du hast alle drei Dichten richtig berechnet: Titan 4,51 g/cm³, Zink 7,14 g/cm³ und das Plättchen 8,2 g/cm³. Nur der Würfel gehört ins Fach der reinen Schwermetalle. Außerdem hast du den Denkfehler auf dem Zettel gefunden: Die Masse allein entscheidet nicht über leicht oder schwer, und ein einheitliches Aussehen beweist keine Reinheit.\n\nDer aktuelle Lernbereich hat keine weiteren Ziele mehr. Wenn du weitermachen möchtest, schauen wir gemeinsam, welchen Lernbereich du als Nächstes wählst. Oder hast du noch Fragen zur Prüfung oder zur Musterlösung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "a5b9b5e0-439a-57e6-af31-664616bc0835",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "a5b9b5e0-439a-57e6-af31-664616bc0835",
+      "expectedStateVersion": 13,
+      "earnedPoints": 11.5,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "a5b9b5e0-439a-57e6-af31-664616bc0835",
+      "savedMastery": 1,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.8,
+    "learner": 19.1
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung! Eine Frage habe ich noch zu A2: Wenn bei Ring mit dem gelben Oxid keine Reaktion sichtbar ist, was müsste ich dann noch tun, um sicher zu sagen, dass Stern vor Ring steht? Muss ich dann zusätzlich Stern mit dem Ring-Oxid testen?\n\nDanach möchte ich gern heute noch weiterlernen und mit dem nächsten Thema anfangen.",
+   "coach": [
+    "**Zu A2:** Ja, genau. Ein einzelner Versuch ohne sichtbare Reaktion reicht nicht. Dafür gibt es zwei Gründe:\n\n- **Sichtbar heißt nicht, dass nichts passiert.** Eine Reaktion kann so schwach oder langsam sein, dass man sie nicht bemerkt. Oder die Bedingungen reichen nicht aus, zum Beispiel bei der Temperatur oder der Feinheit des Pulvers.\n- **Dein zweiter Versuch ist die richtige Gegenprobe.** Du testest Stern mit dem Ring-Oxid, und zwar unter gleichen Bedingungen wie beim ersten Versuch. Entsteht dabei Stern-Oxid und reines Ring-Metall, dann steht Ring vor Stern. Damit wäre der erste Versuch ohne Reaktion erklärt.\n- **Wann steht Stern sicher vor Ring?** Dann muss die Übertragung in die Richtung Stern + Ring-Oxid → Stern-Oxid + Ring tatsächlich nachweisbar ablaufen. Das heißt, du siehst das reine Ring-Metall oder das Stern-Oxid entstehen. Dass die andere Richtung ausbleibt, passt dazu, ist aber nicht der eigentliche Beweis.\n\nDer sichere Beweis ist also eine nachgewiesene Reaktion in einer der beiden Richtungen. Ein Ausbleiben allein ist nur ein Hinweis.\n\n---\n\n**Wie es weitergeht:** Der aktuelle Lernbereich hat keine offenen Ziele mehr. Diese Lernbereiche stehen zur Wahl:\n\n- **Klasse 8**\n- **Sekundarstufe I**\n- **Chemie** (das ganze Fach, es gibt zwei Einträge mit diesem Namen)\n\nWelchen möchtest du als Nächstes? Wenn du keine besondere Vorliebe hast, wäre **Klasse 8** der naheliegendste Anschluss, weil du dort gerade gearbeitet hast."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 9.3,
+    "learner": 2.7
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke, das ist jetzt klar: Ein Ausbleiben der Reaktion beweist noch nichts, erst die nachgewiesene Reaktion in einer der beiden Richtungen sichert die Reihenfolge. Dann möchte ich gern mit **Klasse 8** weitermachen, so wie du es empfiehlst.",
+   "coach": [
+    "Klasse 8 ist jetzt dein Lernbereich.\n\n**Zuerst die Karteikarten:** In dieser Einheit ist 1 Karteikarte fällig. Möchtest du sie zuerst durchgehen?\n\n**Danach geht es mit einem Lernziel weiter.** Mein Vorschlag, der zur Einheit passt, ist:\n\n- **Angeleitete chemische Untersuchungen sicher durchführen.** Du führst einen Versuch nach Anleitung durch, protokollierst deine Beobachtungen und erklärst, wie der Versuch die Ausgangshypothese prüft.\n\nDu kannst auch ein anderes Ziel aus der Liste wählen. Zum Beispiel:\n\n- Gefahrstoffkennzeichnungen deuten\n- Aggregatzustände mit dem Teilchenmodell beschreiben\n- Löslichkeit und Sättigung aus Daten erklären\n- Exotherme und endotherme Reaktionen unterscheiden\n- Massenerhaltung bei Reaktionen erklären\n\nSag mir einfach, ob du erst die Karte machen willst und mit welchem Ziel es danach weitergeht. Wenn du nur „weiter“ schreibst, starte ich mit meinem Vorschlag."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-seki-chemistry:structure:chemistry-j8"
+      ],
+      "expectedStateVersion": 14,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 15
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "e81a4aed-9695-533e-8eb7-7a0c714346ea"
+       ],
+       "offered": 20
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11.1,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ja, ich möchte zuerst die Karteikarte durchgehen. Danach mache ich mit deinem Vorschlag weiter: **Angeleitete chemische Untersuchungen sicher durchführen**.",
+   "coach": [
+    "Die Karteikarte ist bereit. Sie steht in der Lernkarten-Ansicht, und ich zeige sie hier im Chat nicht an. Bewerte sie dort.\n\nSag mir Bescheid, wenn du fertig bist. Dann lade ich den Stand neu und starte mit **Angeleitete chemische Untersuchungen sicher durchführen**."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "1e372b97-6f1c-596c-8a8b-fc03193d784a",
+      "practiceScopeId": "chemistry-j8",
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 15,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 5,
+    "learner": 2
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich bin mit der Karteikarte fertig. Bitte lade den Stand neu und starte mit **Angeleitete chemische Untersuchungen sicher durchführen**.",
+   "coach": [
+    "Die Karte ist erledigt, und ich habe dein nächstes Lernziel geladen.\n\nDein aktives Lernziel: Angeleitete chemische Untersuchungen sicher durchführen\n\n**Der Einstieg:** Auf dem Frühstückstisch liegen zwei gleich große Eiswürfel auf Tellern. Ein Teller steht in der Sonne, der andere im Schatten. Du vermutest, dass das Eis in der Sonne schneller schmilzt. Eine solche begründete Vermutung heißt **Hypothese**. Ein Versuch kann sie stützen oder widerlegen.\n\nDamit der Vergleich etwas aussagt, müssen die Bedingungen stimmen:\n\n- Beide Würfel kommen aus derselben Form und gleichzeitig aus dem Gefrierfach.\n- Die Teller sind gleich und anfangs gleich warm.\n- Nur der Platz unterscheidet sich.\n- Die Stoppuhr startet beim Auflegen. Für jeden Teller zählt der Moment, in dem das letzte Stück Eis verschwindet.\n\nBeispieldaten: Nach 18 min ist in der Sonne kein Eis mehr zu sehen, im Schatten liegt noch ein Stück. Das stützt die Vermutung, aber wann das zweite Stück ganz weg ist, weißt du noch nicht. Wäre der Würfel im Schatten größer, könnte es auch deshalb länger dauern. Erst bei gleichen Bedingungen darfst du den Unterschied dem Platz zuschreiben.\n\n**Deine Aufgabe: Wann ist das letzte Korn weg?**\n\nPrüfe die Hypothese, dass fester Zucker beim Rühren schneller verschwindet. Du kannst den Versuch zu Hause ausführen:\n\n1. Stell zwei gleiche, durchsichtige Trinkgläser sicher in die Tischmitte. Fülle in jedes 200 mL Wasser aus demselben Krug bei Zimmertemperatur.\n2. Nimm zwei gleich große Stücke Würfelzucker aus derselben Packung, je etwa 3 g.\n3. Teste die Gläser nacheinander. Starte die Stoppuhr, sobald der Würfel im Wasser ist.\n4. Lass das erste Glas ruhig stehen. Rühre im zweiten gleichmäßig und vorsichtig mit einem Löffel, ohne den Würfel zu zerdrücken.\n5. Stoppe, wenn kein fester Zucker mehr zu sehen ist. Siehst du nach 10 min noch Körner, brich den Versuch für dieses Glas ab.\n6. Koste nichts. Gieß das Zuckerwasser in den Ausguss und spüle alles nach.\n\n**Gib mir dein Rohprotokoll.**\n\n- Schreib für jedes Glas sofort auf, wann und wie du angefangen hast.\n- Halte fest, was in beiden Gläsern gleich war.\n- Notiere beim Stoppen die Zeit und was du siehst.\n\nBeantworte danach:\n\n- Warum prüft der Vergleich die Hypothese?\n- Was weißt du über die Zeiten, wenn beim Abbruch nur in einem Glas noch Körner liegen?\n- Und was weißt du, wenn in beiden noch welche liegen?\n\nFalls der Versuch zu Hause nicht klappt, hier Beispieldaten für die Auswertung: Ohne Rühren liegen nach 10 min noch Körner am Boden. Mit Rühren ist nach 74 s kein Korn mehr zu sehen. Diese Daten ersetzen dein eigenes Protokoll aber nicht.\n\nWenn du erst eine Erklärung brauchst oder etwas unklar ist, frag einfach."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "e81a4aed-9695-533e-8eb7-7a0c714346ea"
+       ],
+       "offered": 20
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "e81a4aed-9695-533e-8eb7-7a0c714346ea",
+      "expectedStateVersion": 16,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 17
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e81a4aed-9695-533e-8eb7-7a0c714346ea",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "9e656697-fc05-5aa9-9aca-871af2e89eb7"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "e81a4aed-9695-533e-8eb7-7a0c714346ea",
+      "expectedStateVersion": 17,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "e81a4aed-9695-533e-8eb7-7a0c714346ea",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 20.5,
+    "learner": 2.1
+   }
+  }
+ ]
+}

@@ -1,0 +1,843 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "e7892c5d-6808-5a0f-b646-058a36faca12",
+ "label": "petroleum-natural-gas-and-biogas",
+ "title": "Erdöl, Erdgas und Biogas",
+ "taskId": "f7995d0a-958c-5339-a975-fdcb2ae1c3bf",
+ "contentSha256": "sha256:12ea5c13054b483afca5d34a205fc3244d084e8ea7636c88b188cd8fc6c3f6cc",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "assessment petroleum-natural-gas-and-biogas: 2 learner message(s) before the hand-in",
+  "pause Erdöl, Erdgas und Biogas: it fell at the closing task, because the goal was stored before the pause could fall",
+  "turn 1: working note in English before set_skillpilot_mastery: \"All criteria shown; write mastery.\""
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "8c2dae0751008b30c7038f98bb59de7234f6c836",
+  "backendBuild": "8c2dae0751008b30c7038f98bb59de7234f6c836",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:8b5e5db08c2af5fbda4590d98c98c9a84342a4b5240061f6171362a3131fa9ab"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-149bd418",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "petroleum-natural-gas-and-biogas"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 9,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-149bd418/manual/walk-manual-transcript-9.json",
+   "finalSha256": "sha256:f2067ded85020ea1883d1b52cb56a3551ded4baa16c9e875cee16efdbbe76819",
+   "sha256": "sha256:15f49d2412262894ea1e0ba3f9ec586209bdf5781ab8a4a2081e7a71c86f7f97",
+   "bytes": 30085,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 12,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "d7e32b34-6ea8-5f66-b36f-b6748aa69f0f",
+   "chosenBy": "learner by a plain request to continue",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "d7e32b34-6ea8-5f66-b36f-b6748aa69f0f",
+     "completed": true,
+     "turn": 1,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 3,
+   "conversation": 1,
+   "stoppedAtGoalId": "f7995d0a-958c-5339-a975-fdcb2ae1c3bf",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 4,
+   "newLearningSession": true,
+   "resumedAtGoalId": "f7995d0a-958c-5339-a975-fdcb2ae1c3bf",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "f7995d0a-958c-5339-a975-fdcb2ae1c3bf",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:ff13c9753961fd7675607f0e0b3fe5790110c6aa1a54326df25f952c8078c2d5",
+    "rubricRevision": "sha256:5082c3d63e1de1b375fb5c4fb15026425e2dcda50aec04bcf6c567df3aabe08f",
+    "fingerprint": "sha256:c85b776c2d5a1d54ede82e2a3569843a7578203016da1e9e69c746d8db694e96",
+    "passedAt": "2026-12-25T10:51:09.052280Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 2,
+   "taskCoverage": 1,
+   "handedInTurn": 5,
+   "evaluatedInTurn": 5,
+   "learnerMessagesBeforeHandIn": 2,
+   "savedInTurn": 5,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 5,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:ff13c9753961fd7675607f0e0b3fe5790110c6aa1a54326df25f952c8078c2d5",
+    "rubricRevision": "sha256:5082c3d63e1de1b375fb5c4fb15026425e2dcda50aec04bcf6c567df3aabe08f",
+    "fingerprint": "sha256:c85b776c2d5a1d54ede82e2a3569843a7578203016da1e9e69c746d8db694e96",
+    "passedAt": "2026-12-25T10:51:09.052280Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "bbe038e9-86ed-5ec6-ab33-316758ddb16d",
+   "toTitle": "Elektronenpaarbindung mit Orbitalüberlappung erklären",
+   "to": {
+    "outside": true
+   },
+   "turn": 8,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "d7e32b34-6ea8-5f66-b36f-b6748aa69f0f",
+   "preparedStart": true,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 2,
+   "goalId": "f7995d0a-958c-5339-a975-fdcb2ae1c3bf",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 8,
+   "goalId": "bbe038e9-86ed-5ec6-ab33-316758ddb16d",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 13,
+   "offeredWithoutBackendChoice": true,
+   "askedByLearner": true
+  }
+ ],
+ "coachTexts": [
+  {
+   "turn": 1,
+   "kind": "workingNote",
+   "language": "en",
+   "beforeTool": "set_skillpilot_mastery",
+   "text": "All criteria shown; write mastery."
+  }
+ ],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T10:49:49.595Z",
+   "endedAt": "2026-12-25T10:50:38.842Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-25T10:50:39.671Z",
+   "endedAt": "2026-12-25T10:51:47.733Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "d7e32b34-6ea8-5f66-b36f-b6748aa69f0f": "Erdöl, Erdgas und Biogas vergleichen",
+  "f7995d0a-958c-5339-a975-fdcb2ae1c3bf": "Was steckt noch in den Speichern?",
+  "bbe038e9-86ed-5ec6-ab33-316758ddb16d": "Elektronenpaarbindung mit Orbitalüberlappung erklären",
+  "e74f5301-70d3-5869-bd3d-79a5763a1718": "Orbitalmodell und Valenzstrichschreibweise anwenden"
+ },
+ "cost": {
+  "coachUsd": 0.6143,
+  "learnerUsd": 0.1085,
+  "totalUsd": 0.7228
+ },
+ "startedAt": "2026-12-25T10:49:49.595Z",
+ "finishedAt": "2026-12-25T10:51:47.733Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Erdöl, Erdgas und Biogas vergleichen\n\nStell dir vor, die Mensa-Reste landen in einer Biogasanlage. Entsteht dort dasselbe Gas, das man als Erdgas aus der Tiefe holt? In beiden steckt Methan (CH₄), aber das macht die Gase noch nicht gleich. Was meinst du: Was könnte bei Biogas anders sein als bei Erdgas? Schreib mir gern deine erste Idee. Wenn du unsicher bist, erkläre ich dir das Schritt für Schritt.\n\nWenn du direkt loslegen willst, hier eine Aufgabe, **„Die fehlende Säule“**. Alle Volumina gelten bei gleichem Druck und gleicher Temperatur, und die Teilvolumina addieren sich zum Gesamtvolumen.\n\n| Probe | Inhalt |\n| --- | --- |\n| Erdgas | 88 % Methan, 3 % Ethan, Rest Stickstoff |\n| Biogas | 56 L Methan und 24 L Kohlenstoffdioxid |\n\n1. In einem Schaubild zeigt jede Säule, wie viel Prozent des Gasvolumens brennbar sind. Bis zu welchem Prozentwert reicht jede Säule?\n2. Wie viele Liter brennbares Gas stecken jeweils in gleich großen Proben? Nimm für beide das Volumen der Biogasprobe.\n3. Neben dem Bild steht für Erdöl nur die Formel C₅H₁₂. Zu welcher Stoffgruppe gehört diese Verbindung? Begründe mit der Formel. Warum reicht eine solche Formel für das ganze Erdöl nicht aus?\n4. Eine dritte Säule zeigt reinen Wasserstoff H₂. Er brennt. Wie hoch ist diese Säule? Zeigt sie auch den Anteil an Kohlenwasserstoffen richtig an? Begründe.\n\nDu kannst auch zuerst eine Idee oder Frage schicken, bevor du rechnest."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "d7e32b34-6ea8-5f66-b36f-b6748aa69f0f"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "d7e32b34-6ea8-5f66-b36f-b6748aa69f0f",
+      "expectedStateVersion": 8
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 9
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d7e32b34-6ea8-5f66-b36f-b6748aa69f0f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d7e32b34-6ea8-5f66-b36f-b6748aa69f0f",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d7e32b34-6ea8-5f66-b36f-b6748aa69f0f",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.1
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee: Biogas enthält neben Methan viel Kohlenstoffdioxid, das nicht brennt. Es entsteht außerdem aus Resten durch Bakterien und nicht über Millionen Jahre in der Tiefe. Ich habe die Aufgabe auch gerechnet:\n\n**1. Säulen**\n- Erdgas: 88 % Methan + 3 % Ethan = 91 % brennbar (die 9 % Stickstoff brennen nicht). Die Säule reicht bis 91 %.\n- Biogas: Gesamtvolumen 56 L + 24 L = 80 L. Der Anteil beträgt 56 : 80 = 0,70, also 70 %. Die Säule reicht bis 70 %.\n\n**2. Brennbares Gas in 80 L**\n- Erdgas: 0,91 · 80 L = 72,8 L\n- Biogas: 56 L\n- Kontrolle: 72,8 L liegt über 56 L, das passt zu 91 % gegenüber 70 %.\n\n**3. C₅H₁₂**\n- Es ist ein Alkan, also ein Kohlenwasserstoff. Die Formel passt zu CₙH₂ₙ₊₂: Bei n = 5 ergibt das 2 · 5 + 2 = 12 H-Atome.\n- Eine Formel reicht für Erdöl nicht, weil Erdöl ein Gemisch aus sehr vielen verschiedenen Kohlenwasserstoffen ist, mit kurzen und langen Ketten und auch Ringen.\n\n**4. Wasserstoff H₂**\n- Die Säule für die brennbaren Anteile reicht bis 100 %, weil das ganze Gas brennt.\n- Den Anteil an Kohlenwasserstoffen zeigt sie nicht richtig an. H₂ enthält keinen Kohlenstoff, ist also kein Kohlenwasserstoff, und dieser Anteil wäre 0 %. „Brennbar\" und „Kohlenwasserstoff\" sind nicht dasselbe.\n\nStimmt das so?",
+   "coach": [
+    "All criteria shown; write mastery.",
+    "Ja, das stimmt so, und du hast alles richtig gelöst.\n\n- **Deine erste Idee:** Du hast beide Unterschiede genannt. Biogas enthält viel nicht brennbares CO₂, und es entsteht durch Bakterien aus Resten, nicht über Millionen Jahre in der Tiefe.\n- **Säulen und Volumina:** 91 % für Erdgas (88 % + 3 %), 70 % für Biogas (56 L von 80 L). In 80 L sind das 72,8 L gegenüber 56 L brennbarem Gas. Deine Kontrolle über den Vergleich der Prozentwerte war gut.\n- **C₅H₁₂:** Du hast sie über CₙH₂ₙ₊₂ als Kohlenwasserstoff erkannt. Außerdem hast du richtig begründet, warum eine Formel für das Gemisch Erdöl nicht reicht.\n- **Wasserstoff:** Du hast sauber getrennt zwischen „brennbar\" (100 %) und „Kohlenwasserstoff\" (0 %, kein Kohlenstoff).\n\nNach meiner Einschätzung hast du damit dieses Lernziel (Erdöl, Erdgas und Biogas vergleichen) gemeistert. Es ist gespeichert.\n\nAls Nächstes schlägt das System die Prüfung „Was steckt noch in den Speichern?\" vor. Sie behandelt dieselben Inhalte: Gemische beschreiben, brennbare Gasvolumina in zwei Speichern vergleichen und Kohlenwasserstoffe an Formeln erkennen. Passt es für dich, dort weiterzumachen, oder möchtest du vorher noch etwas fragen oder vertiefen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d7e32b34-6ea8-5f66-b36f-b6748aa69f0f",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d7e32b34-6ea8-5f66-b36f-b6748aa69f0f",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "f7995d0a-958c-5339-a975-fdcb2ae1c3bf"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.1,
+    "learner": 9.1
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Was steckt noch in den Speichern?\n\nDas ist eine Prüfung. Du bearbeitest alles allein und gibst es einmal komplett ab. Vorher kann ich nichts prüfen oder kommentieren und gebe auch keine Hinweise. Du kannst maximal **12 Punkte** erreichen.\n\n**A · Ein Film über drei Rohstoffe**\n\nDein Filmteam zeigt zuerst Erdöl, dann Erdgas und zum Schluss frisches Biogas aus einer Anlage auf einem Hof.\n\n1. Schreibe für jede Szene einen kurzen Kommentar. Ordne jeden Rohstoff anhand seiner Hauptbestandteile als Reinstoff oder Gemisch ein. Welchen Hauptbestandteil haben beide Gase gemeinsam? In welchem ist sein Anteil meist kleiner?\n\n2. Für eine Animation gibt es diese vereinfachten Beispieldaten. Alle Gasvolumina gelten bei gleichem Druck und gleicher Temperatur. Die Prozente beziehen sich auf das Volumen im jeweiligen Speicher. Für die Rechnung gelten die Werte als exakt. Die Teilvolumina addieren sich zum Gesamtvolumen.\n\n| Speicher | Vorrat | Brennbares Hauptgas | Weitere brennbare Gase | Nicht brennbare Gase |\n| --- | --- | --- | --- | --- |\n| Erdgas | 240 m³ | 87 % | 6 % | 7 % |\n| Biogas | 350 m³ | 64 % | keine | 36 % |\n\n   In welchem Speicher ist insgesamt mehr brennbares Gas? Zeige für beide Speicher die Rechnung und gib den Vorsprung in Kubikmetern an.\n\n3. In einer anderen Szene trennt eine Anlage eine Gasportion vollständig auf. Sie liefert 144 m³ brennbares und 81 m³ nicht brennbares Gas. Nichts geht verloren. Die Portion stammt aus genau einem der beiden Speicher und ist genauso zusammengesetzt wie das Gas darin. Welcher Speicher war es? Belege deine Entscheidung mit einer Rechnung. Wie viel brennbares Gas hätte eine gleich große Portion aus dem anderen Speicher geliefert?\n\n**B · Die Tonspur**\n\nZu zwei Stoffen mit den Formeln C₇H₁₆ und C₄H₄S hörst du diesen erfundenen Kommentar: „In beiden Molekülen stecken Kohlenstoff und Wasserstoff. Damit sind beide Stoffe Kohlenwasserstoffe.\"\n\nPrüfe beide Sätze. Begründe deine Einordnung für jede Formel. Gehe dabei auf alle Elementsymbole ein.\n\nSchick mir deine Lösung gern in einer Nachricht. Wenn du nur einen Teil schickst, frage ich nach, ob noch mehr kommt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "f7995d0a-958c-5339-a975-fdcb2ae1c3bf",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 11
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f7995d0a-958c-5339-a975-fdcb2ae1c3bf",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f7995d0a-958c-5339-a975-fdcb2ae1c3bf",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.8,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Kein Problem, danke fürs Lernen heute. Das Lernziel „Erdöl, Erdgas und Biogas vergleichen\" ist gespeichert. Die Prüfung „Was steckt noch in den Speichern?\" bleibt offen. Du kannst sie ein anderes Mal bearbeiten. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f7995d0a-958c-5339-a975-fdcb2ae1c3bf",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.3
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: **Was steckt noch in den Speichern?**\n\nDas ist eine Prüfung wie eine Klassenarbeit. Du bearbeitest alles allein und gibst einmal komplett ab. Vorher kann ich keine Teile prüfen oder kommentieren und gebe auch keine Hinweise. Du kannst maximal **12 Punkte** erreichen.\n\n---\n\n**A · Ein Film über drei Rohstoffe**\n\nDein Filmteam zeigt zuerst Erdöl, dann Erdgas und zum Schluss frisches Biogas aus einer Anlage auf einem Hof.\n\nSchreibe für jede Szene einen kurzen Kommentar. Ordne jeden Rohstoff anhand seiner Hauptbestandteile als Reinstoff oder Gemisch ein. Welchen Hauptbestandteil haben beide Gase gemeinsam? In welchem ist sein Anteil meist kleiner?\n\nFür eine Animation gibt es diese vereinfachten Beispieldaten. Alle Gasvolumina gelten bei gleichem Druck und gleicher Temperatur. Die Prozente beziehen sich auf das Volumen im jeweiligen Speicher. Für die Rechnung gelten die Werte als exakt. Die Teilvolumina addieren sich zum Gesamtvolumen.\n\n| Speicher | Vorrat | Brennbares Hauptgas | Weitere brennbare Gase | Nicht brennbare Gase |\n| --- | --- | --- | --- | --- |\n| Erdgas | 240 m³ | 87 % | 6 % | 7 % |\n| Biogas | 350 m³ | 64 % | keine | 36 % |\n\nIn welchem Speicher ist insgesamt mehr brennbares Gas? Zeige für beide Speicher die Rechnung und gib den Vorsprung in Kubikmetern an.\n\nIn einer anderen Szene trennt eine Anlage eine Gasportion vollständig auf. Sie liefert 144 m³ brennbares und 81 m³ nicht brennbares Gas. Nichts geht verloren. Die Portion stammt aus genau einem der beiden Speicher und ist genauso zusammengesetzt wie das Gas darin. Welcher Speicher war es? Belege deine Entscheidung mit einer Rechnung. Wie viel brennbares Gas hätte eine gleich große Portion aus dem anderen Speicher geliefert?\n\n**B · Die Tonspur**\n\nZu zwei Stoffen mit den Formeln C₇H₁₆ und C₄H₄S hörst du diesen erfundenen Kommentar:\n\n„In beiden Molekülen stecken Kohlenstoff und Wasserstoff. Damit sind beide Stoffe Kohlenwasserstoffe.\"\n\nPrüfe beide Sätze. Begründe deine Einordnung für jede Formel. Gehe dabei auf alle Elementsymbole ein.\n\n---\n\nSchick mir deine Lösung, wenn du fertig bist. Schreib bitte dazu, dass es deine vollständige Abgabe ist. Wenn du nur einen Teil schickst, bestätige ich nur den Eingang und frage nach, ob noch mehr kommt."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f7995d0a-958c-5339-a975-fdcb2ae1c3bf",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f7995d0a-958c-5339-a975-fdcb2ae1c3bf",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.4
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Abgabe: Was steckt noch in den Speichern?**\n\n**A · Ein Film über drei Rohstoffe**\n\nKommentare und Einordnung:\n- Szene Erdöl: Erdöl ist ein Gemisch. Es besteht hauptsächlich aus vielen verschiedenen Kohlenwasserstoffen, also aus Molekülen mit unterschiedlich langen Kohlenstoffketten.\n- Szene Erdgas: Erdgas ist ein Gemisch. Der Hauptbestandteil ist Methan, dazu kommen weitere brennbare Gase und nicht brennbare Gase.\n- Szene Biogas: Biogas ist ebenfalls ein Gemisch. Der Hauptbestandteil ist Methan, dazu kommt viel nicht brennbares Gas, vor allem Kohlenstoffdioxid.\n- Gemeinsamer Hauptbestandteil beider Gase: Methan. Im Biogas ist sein Anteil meist kleiner (in den Daten 64 % gegenüber 87 % im Erdgas).\n\nWelcher Speicher hat mehr brennbares Gas?\n- Erdgas: brennbar sind 87 % + 6 % = 93 %. 0,93 · 240 m³ = 223,2 m³.\n- Biogas: brennbar sind 64 %. 0,64 · 350 m³ = 224 m³.\n- Das Biogas hat mehr brennbares Gas. Der Vorsprung beträgt 224 m³ − 223,2 m³ = **0,8 m³**.\n\nWelcher Speicher war die Portion?\n- Gesamtvolumen: 144 m³ + 81 m³ = 225 m³.\n- Anteil brennbar: 144 / 225 = 0,64 = 64 %. Anteil nicht brennbar: 81 / 225 = 0,36 = 36 %.\n- Das passt genau zum **Biogas** (64 % brennbar, 36 % nicht brennbar). Beim Erdgas wären es 93 % brennbar und 7 % nicht brennbar.\n- Eine gleich große Portion (225 m³) aus dem Erdgas hätte 0,93 · 225 m³ = **209,25 m³** brennbares Gas geliefert.\n- Kontrolle: 209,25 m³ + 0,07 · 225 m³ (= 15,75 m³) = 225 m³ ✓\n\n**B · Die Tonspur**\n\n- C₇H₁₆: Hier stehen nur die Symbole C und H. Es ist also ein Kohlenwasserstoff. Beide Sätze stimmen für diesen Stoff.\n- C₄H₄S: Hier stehen C, H und zusätzlich S für Schwefel. Es sind Kohlenstoff und Wasserstoff enthalten, also stimmt der erste Satz. Weil aber noch ein drittes Element (Schwefel) enthalten ist, ist der Stoff kein Kohlenwasserstoff. Ein Kohlenwasserstoff darf nur aus C und H bestehen. Der zweite Satz stimmt für diesen Stoff also nicht.\n- Ergebnis: Der erste Satz ist für beide Stoffe richtig. Der zweite Satz ist nur für C₇H₁₆ richtig, nicht für C₄H₄S. Der Kommentar ist insgesamt also falsch.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast **12 von 12 Punkten** erreicht. Die Prüfung ist bestanden, und das Lernziel „Was steckt noch in den Speichern?“ ist als gemeistert gespeichert.\n\n**Bewertung nach Kriterien**\n\n- **A1, Einordnung der Rohstoffe (3/3):** Du hast alle drei Rohstoffe richtig als unterschiedliche Gemische beschrieben. Erdöl besteht aus vielen verschiedenen Kohlenwasserstoffen. Erdgas besteht hauptsächlich aus Methan. Biogas besteht aus Methan und Kohlenstoffdioxid. Du hast auch genannt, dass der Methananteil im Biogas meist kleiner ist, und ihn mit den Daten belegt.\n- **A2, Vergleich der Speicher (3/3):** Beim Erdgas hast du die weiteren brennbaren Gase eingerechnet: 87 % + 6 % = 93 %, also 223,2 m³. Beim Biogas sind es 224 m³. Der Vorsprung des Biogases beträgt 0,8 m³.\n- **A3, Rückwärtsfrage (3/3):** Du bist von 144 m³ + 81 m³ = 225 m³ ausgegangen und hast 64 % brennbaren Anteil berechnet. Damit war die Portion Biogas. Aus dem Erdgas hätte dieselbe Portion 209,25 m³ brennbares Gas geliefert. Deine Gegenkontrolle mit 15,75 m³ war eine gute Ergänzung.\n- **B, Tonspur (3/3):** Du hast beide Formeln anhand aller Elementsymbole geprüft. C₇H₁₆ enthält nur C und H und ist deshalb ein Kohlenwasserstoff. C₄H₄S enthält zusätzlich Schwefel und ist deshalb keiner. Der erste Satz stimmt also für beide Stoffe. Der zweite stimmt nur für C₇H₁₆.\n\nAuch die Musterlösung kommt zu denselben Ergebnissen. Ein Abzug war nicht nötig.\n\nIm aktuellen Lernbereich ist jetzt kein weiteres Ziel mehr offen. Als Nächstes könntest du einen neuen Lernbereich wählen. Ich zeige dir dann die verfügbaren Bereiche. Möchtest du weitermachen, oder reicht es für heute?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "f7995d0a-958c-5339-a975-fdcb2ae1c3bf",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "f7995d0a-958c-5339-a975-fdcb2ae1c3bf",
+      "expectedStateVersion": 11,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "f7995d0a-958c-5339-a975-fdcb2ae1c3bf",
+      "savedMastery": 1,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15,
+    "learner": 10.3
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Vielen Dank für die Bewertung! Ich habe heute noch Zeit und möchte gern weiterlernen. Zeig mir bitte die verfügbaren Lernbereiche, dann wähle ich den nächsten.",
+   "coach": [
+    "Diese Lernbereiche stehen zur Auswahl:\n\n1. **Klasse 10**\n2. **Sekundarstufe I**\n3. **Chemie** (gemeinsame Wurzel für Chemie am Gymnasium in Deutschland)\n4. **Chemie** (geplanter Lernbereich aus der Curriculum-Ansicht)\n\nDie Bereiche 3 und 4 tragen denselben Titel. Sie unterscheiden sich nur in ihrer Herkunft: Nr. 3 ist die gemeinsame Wurzel, Nr. 4 der geplante Bereich aus der Curriculum-Ansicht.\n\nWelchen möchtest du als Nächstes lernen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 4.1,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Der Coach hat keinen Bereich ausdrücklich empfohlen, also wähle ich den zuerst genannten: **Klasse 10**. Damit möchte ich als Nächstes weitermachen.",
+   "coach": [
+    "Dein Fokus liegt jetzt auf **Klasse 10**. Du kannst mit diesen Lernzielen weitermachen. Das Erste ist der Vorschlag des Coaches.\n\n**Vorschlag:**\n1. **Elektronenpaarbindung mit Orbitalüberlappung erklären**: Wie halten Atome in Molekülen durch überlappende, einfach besetzte Orbitale zusammen?\n\n**Weitere Möglichkeiten:**\n2. Orbitalmodell und Valenzstrichschreibweise anwenden\n3. Chemische Fach- und Symbolsprache ebenengerecht verwenden\n4. Molekulare und ionogene Verbindungen unterscheiden\n5. Energieumsatz mit Bindungsänderungen erklären\n6. Säuren und Basen nach Arrhenius erklären\n7. Saure und basische Lösungen auf Teilchenebene deuten\n8. pH-Werte in Alltag, Technik und Biologie erörtern\n9. Einfache Redoxgleichungen aus Teilgleichungen aufstellen\n10. Halogenide, Sulfate, Nitrate und Carbonate einordnen\n11. Kohlenstoffdioxid und Reaktionswärme von Brennstoffen vergleichen\n12. Chemische Anwendungen und ihre gesellschaftliche Bedeutung diskutieren\n13. Chemische Informationen in geeignete Darstellungen überführen\n\nSag mir einfach, womit du starten möchtest. Mit „weiter“ beginne ich mit dem Vorschlag, der Elektronenpaarbindung."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-seki-chemistry:structure:chemistry-j10"
+      ],
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 13
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "bbe038e9-86ed-5ec6-ab33-316758ddb16d"
+       ],
+       "offered": 13
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 9.5,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich starte mit dem Vorschlag: **Elektronenpaarbindung mit Orbitalüberlappung erklären**. Bitte fang damit an.",
+   "coach": [
+    "Dein aktives Lernziel: **Elektronenpaarbindung mit Orbitalüberlappung erklären**\n\n**Der Einstieg:** Ein Wetterballon kann mit Helium oder mit Wasserstoff gefüllt sein. Im Helium fliegen einzelne Atome umher. Im Wasserstoffgas sind es fast nur Zweiergruppen. Warum bilden sich im Gas gerade Paare?\n\nHast du schon eine Idee dazu? Schreib sie gern auf, auch wenn sie noch unfertig ist. Wenn dir das Thema neu ist, sag es einfach. Dann erkläre ich es dir Schritt für Schritt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "bbe038e9-86ed-5ec6-ab33-316758ddb16d",
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 14
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "bbe038e9-86ed-5ec6-ab33-316758ddb16d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e74f5301-70d3-5869-bd3d-79a5763a1718"
+       ],
+       "offered": 12
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "bbe038e9-86ed-5ec6-ab33-316758ddb16d",
+      "expectedStateVersion": 14,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "bbe038e9-86ed-5ec6-ab33-316758ddb16d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11,
+    "learner": 2.1
+   }
+  }
+ ]
+}

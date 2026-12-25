@@ -1,0 +1,733 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "8f03def0-b400-5efc-b7ad-a2208ff388f1",
+ "label": "the-gas-burner-and-its-flame",
+ "title": "Der Gasbrenner und seine Flamme",
+ "taskId": "a6be77fd-6c0f-577e-b462-8436a1412519",
+ "contentSha256": "sha256:895779e1cde331ac17e1cf00419476ca0b210382717df0ddb972620bf4d7065c",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "8c2dae0751008b30c7038f98bb59de7234f6c836",
+  "backendBuild": "8c2dae0751008b30c7038f98bb59de7234f6c836",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:d35f2f2f64f3b25f4da6e150ee92eb82f074b1df4b434be012e7d42092bccda0"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-fc63dd50",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "the-gas-burner-and-its-flame"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 10,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-fc63dd50/autopilot/walk-autopilot-transcript-10.json",
+   "finalSha256": "sha256:ba981f39f6545191e89aa6aa05c4499eeb6377e7d417f11ffb9114f445ef9e29",
+   "sha256": "sha256:8493e0bb725eda44ab497142d919189c85ca26be44c8b174f1a89e5b427bcdb7",
+   "bytes": 32146,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 8,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "2193bc07-a0e3-5ea8-a9cc-064e7353aa39",
+   "chosenBy": "backend",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "2193bc07-a0e3-5ea8-a9cc-064e7353aa39",
+     "completed": true,
+     "turn": 5,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 2,
+   "conversation": 1,
+   "stoppedAtGoalId": "2193bc07-a0e3-5ea8-a9cc-064e7353aa39",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 3,
+   "newLearningSession": true,
+   "resumedAtGoalId": "2193bc07-a0e3-5ea8-a9cc-064e7353aa39",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "a6be77fd-6c0f-577e-b462-8436a1412519",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:29cf3e39b004b318c074e93214cffa44b6c0179cdf1f440086293d8bc600592e",
+    "rubricRevision": "sha256:03c2122db3b1221f378f460fabc857e8dfc45e78f14e8ceba0a2fecca8fc8f7a",
+    "fingerprint": "sha256:a19dd020d76cc9d6e7246cfae5befb74e35153b9e0f34f670fb79183a02584c7",
+    "passedAt": "2026-12-25T10:55:18.144151Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 6,
+   "taskCoverage": 1,
+   "handedInTurn": 7,
+   "evaluatedInTurn": 7,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 7,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 7,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:29cf3e39b004b318c074e93214cffa44b6c0179cdf1f440086293d8bc600592e",
+    "rubricRevision": "sha256:03c2122db3b1221f378f460fabc857e8dfc45e78f14e8ceba0a2fecca8fc8f7a",
+    "fingerprint": "sha256:a19dd020d76cc9d6e7246cfae5befb74e35153b9e0f34f670fb79183a02584c7",
+    "passedAt": "2026-12-25T10:55:18.144151Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "e81a4aed-9695-533e-8eb7-7a0c714346ea",
+   "toTitle": "Angeleitete chemische Untersuchungen sicher durchführen",
+   "to": {
+    "outside": true
+   },
+   "turn": 9,
+   "by": "coachFocus",
+   "chosenBy": "area by the learner in chat, goal by the backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "2193bc07-a0e3-5ea8-a9cc-064e7353aa39",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 5,
+   "goalId": "a6be77fd-6c0f-577e-b462-8436a1412519",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 9,
+   "goalId": "e81a4aed-9695-533e-8eb7-7a0c714346ea",
+   "preparedStart": false,
+   "by": "coachFocus"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T10:53:58.562Z",
+   "endedAt": "2026-12-25T10:54:18.042Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-25T10:54:18.768Z",
+   "endedAt": "2026-12-25T10:55:53.921Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "2193bc07-a0e3-5ea8-a9cc-064e7353aa39": "Brennerflammen erklären und auswählen",
+  "a6be77fd-6c0f-577e-b462-8436a1412519": "Was fehlt auf der Rückseite?",
+  "e81a4aed-9695-533e-8eb7-7a0c714346ea": "Angeleitete chemische Untersuchungen sicher durchführen",
+  "9e656697-fc05-5aa9-9aca-871af2e89eb7": "Gefahrstoffkennzeichnungen deuten"
+ },
+ "cost": {
+  "coachUsd": 0.5286,
+  "learnerUsd": 0.133,
+  "totalUsd": 0.6616
+ },
+ "startedAt": "2026-12-25T10:53:58.562Z",
+ "finishedAt": "2026-12-25T10:55:53.921Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Brennerflammen erklären und auswählen\n\nStell dir vor, du sitzt im Chemieraum in der letzten Reihe. Vorne siehst du eine gelbe Flamme. Kurz darauf hörst du ein Rauschen, und die Flamme ist kaum noch zu erkennen. Es ist derselbe Brenner. Wie kann er so verschiedene Flammen haben?\n\nDu hast schon gelernt, einfache Verbrennungsvorgänge chemisch zu deuten. Darauf baut dieses Ziel auf.\n\n**Aufbau:** Unten führt ein Schlauch das Brenngas zu einer engen Öffnung. Von dort strömt es durch das Brennerrohr nach oben. Erst am oberen Rohrende brennt es. Seitlich hat das Rohr unten eine Öffnung für Luft.\n\n**Kleine Aufgabe zum Einstieg:** Was glaubst du, was sich ändert, wenn die Luftöffnung zu ist und wenn sie weit offen ist? Überlege dazu:\n- Wo trifft das Gas jeweils auf Luft?\n- Welche Flamme erwartest du?\n\nSchreib einfach deine Idee auf, auch wenn du dir nicht sicher bist. Wenn dir etwas unklar ist, erkläre ich es dir gern an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 7,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2193bc07-a0e3-5ea8-a9cc-064e7353aa39",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "2193bc07-a0e3-5ea8-a9cc-064e7353aa39",
+      "expectedStateVersion": 7,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2193bc07-a0e3-5ea8-a9cc-064e7353aa39",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich glaube, bei geschlossener Luftöffnung trifft das Gas erst am oberen Rohrende auf Luft. Dann verbrennt es nur langsam, und die Flamme ist gelb und leuchtend. Bei weit offener Luftöffnung mischt sich das Gas schon im Rohr mit Luft. Dann brennt es besser, und ich erwarte eine fast blaue, kaum sichtbare Flamme mit Rauschen.",
+   "coach": [
+    "Das passt schon gut. Bei geschlossener Luftöffnung trifft das Gas erst oben auf Luft. Bei offener Luftöffnung mischt es sich schon im Rohr mit Luft, und du erwartest die rauschende, blaue Flamme.\n\nZwei Dinge fehlen noch:\n- **Warum ist die Flamme gelb?** „Langsam“ ist nicht der Grund. Überleg, was im Inneren der Flamme fehlt und was dadurch entsteht. Das Gelb ist dann das Leuchten von etwas Bestimmtem.\n- **Warum brennt es „besser“?** Sag genauer, was bei der offenen Luftöffnung anders ist.\n\n**Aufgabe: Ein Knick im Glasstab**\n\nEine Lehrkraft zeigt im Fachraum, wie sich ein dünner Glasstab biegen lässt. Das Glas soll in der Mitte rasch weich werden. Die Zeichnungen sind hier in Worten beschrieben.\n\nIn beiden Zeichnungen führt unten ein dünnes Röhrchen Brenngas in ein breites, senkrechtes Rohr. In Bild K liegen die seitlichen Luftöffnungen frei. In Bild L sind sie verschlossen. Die Gaszufuhr ist gleich.\n\n1. Verfolge in beiden Bildern den Weg des Gases. Wo kommt Luft dazu? Welche Flamme erwartest du jeweils?\n2. Welches Bild passt besser zum Biegen? Begründe deine Wahl.\n3. In der Zeichnung der rauschenden Flamme liegt Punkt M knapp über der Spitze des inneren Kegels und Punkt N an der Spitze der ganzen Flamme. Welchen Punkt wählst du für die Stabmitte und warum?\n4. Im Beispiel ist der Stab nach $35\\,\\mathrm{s}$ an der gewünschten Stelle weich. Ein dickerer Stab aus demselben Glas bleibt in derselben Zeit fest. Beide Stäbe waren anfangs gleich warm. Je mehr Glas erwärmt werden muss, desto mehr Energie braucht es bis zum Weichwerden. Beweist das Ergebnis, dass die Lehrkraft die Flamme gewechselt hat? Begründe.\n\nAntworte gern in eigenen Worten."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2193bc07-a0e3-5ea8-a9cc-064e7353aa39",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.9,
+    "learner": 2.6
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir hören hier auf. Wenn du weitermachst, steigst du bei diesem Lernziel wieder ein. Bis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2193bc07-a0e3-5ea8-a9cc-064e7353aa39",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.2
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Brennerflammen erklären und auswählen\n\nStell dir vor, du sitzt im Chemieraum in der letzten Reihe. Vorne brennt eine gelbe Flamme, die du gut siehst. Kurz darauf hörst du ein Rauschen, und die Flamme ist kaum noch zu erkennen. Es ist derselbe Brenner. Wie kann er so verschiedene Flammen erzeugen?\n\nZum Einstieg brauche ich nur deine erste Idee. Was könnte sich am Brenner verändert haben? Ein Tipp: Der Brenner hat unten seitlich eine Öffnung am Rohr. Wenn du unsicher bist, erkläre ich dir den Zusammenhang gern Schritt für Schritt."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 7,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2193bc07-a0e3-5ea8-a9cc-064e7353aa39",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "2193bc07-a0e3-5ea8-a9cc-064e7353aa39",
+      "expectedStateVersion": 7
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2193bc07-a0e3-5ea8-a9cc-064e7353aa39",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.8
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, dass man an der Öffnung unten am Rohr etwas verstellen kann, zum Beispiel die Luftzufuhr. Bei der gelben Flamme ist sie vielleicht zu, und bei der fast unsichtbaren Flamme ist sie offen, sodass mehr Luft mit dem Gas gemischt wird.",
+   "coach": [
+    "Genau, das ist der richtige Ansatz.\n\n**Luftöffnung zu (gelbe, leuchtende Flamme):**\n- Das Gas strömt durch die enge Öffnung unten und durch das Rohr nach oben. Erst am oberen Rohrende trifft es auf Luft.\n- Im Inneren der Flamme fehlt zunächst Sauerstoff. Ein Teil des Gases verbrennt unvollständig, und es entsteht feiner Ruß.\n- Dieser Ruß glüht gelb. Deshalb leuchtet die Flamme und ist gut zu sehen. Der Ruß kann sich auch an Gefäßen absetzen.\n\n**Luftöffnung offen (blaue, rauschende Flamme):**\n- Der Gasstrahl zieht viel Luft mit ins Rohr. Gas und Luft mischen sich schon im Rohr.\n- Am oberen Rohrende steht mehr Sauerstoff zur Verfügung. Das Gas verbrennt vollständiger und bildet kaum Ruß.\n- Die Flamme ist blau, hat einen kleinen Innenkegel und rauscht.\n\n**Temperatur:** Die rauschende Flamme ist heißer. Das helle Gelb kommt nur vom glühenden Ruß und zeigt keine höhere Temperatur an. Auch in der rauschenden Flamme ist es nicht überall gleich heiß. Knapp über der Spitze des inneren Kegels ist es am heißesten.\n\nJetzt bist du dran. Die Aufgabe heißt **„Ein Knick im Glasstab\"**.\n\nEine Lehrkraft will im Fachraum einen dünnen Glasstab biegen. Das Glas soll in der Mitte rasch weich werden. Die Zeichnungen sind hier in Worten beschrieben:\n\nIn beiden Zeichnungen führt unten ein dünnes Röhrchen Brenngas in ein breites, senkrechtes Rohr. In **Bild K** liegen die seitlichen Luftöffnungen frei. In **Bild L** sind sie verschlossen. Die Gaszufuhr ist gleich.\n\n1. Verfolge in beiden Bildern den Weg des Gases. Wo kommt Luft dazu? Welche Flamme erwartest du jeweils?\n2. Welches Bild passt besser zum Biegen? Begründe deine Wahl.\n3. In der Zeichnung der rauschenden Flamme liegt Punkt M knapp über der Spitze des inneren Kegels und Punkt N an der Spitze der ganzen Flamme. Welchen Punkt wählst du für die Stabmitte und warum?\n4. Der dünne Stab ist nach $35\\,\\mathrm{s}$ an der gewünschten Stelle weich. Ein dickerer Stab aus demselben Glas bleibt in derselben Zeit fest. Beide Stäbe waren anfangs gleich warm. Je mehr Glas erwärmt werden muss, desto mehr Energie braucht es bis zum Weichwerden. Beweist das Ergebnis, dass die Lehrkraft die Flamme gewechselt hat? Begründe.\n\nAntworte gern in eigenen Worten."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2193bc07-a0e3-5ea8-a9cc-064e7353aa39",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.5,
+    "learner": 2.7
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Weg des Gases**\n- Bild K (Luftöffnungen frei): Das Gas strömt aus dem dünnen Röhrchen ins breite Rohr und zieht dabei Luft durch die seitlichen Öffnungen mit. Gas und Luft mischen sich schon im Rohr. Ich erwarte eine blaue, rauschende Flamme mit innerem Kegel.\n- Bild L (Öffnungen verschlossen): Das Gas bekommt im Rohr keine Luft. Erst am oberen Rohrende trifft es auf Luft. Ich erwarte eine gelbe, leuchtende Flamme, die rußt.\n\n**2. Auswahl**\nBild K passt besser. Die rauschende Flamme ist heißer, weil das Gas vollständiger verbrennt, und das Glas soll rasch weich werden. Die gelbe Flamme ist kühler und setzt außerdem Ruß am Glas ab.\n\n**3. Punkt M oder N**\nIch wähle Punkt M. Knapp über der Spitze des inneren Kegels ist die Flamme am heißesten. An der Spitze der ganzen Flamme (N) ist es kühler, also würde das Glas dort langsamer weich.\n\n**4. Beweis für Flammenwechsel?**\nNein, das beweist es nicht. Der dickere Stab hat mehr Glas, das erwärmt werden muss, und braucht deshalb mehr Energie bis zum Weichwerden. Bei gleicher Flamme und gleicher Zeit kann er daher nach 35 s noch fest sein. Dass er fest bleibt, passt zu derselben Flamme genauso wie zu einer kühleren. Man könnte den Flammenwechsel nur beweisen, wenn beide Stäbe gleich dick wären. Das ist hier aber nicht der Fall.",
+   "coach": [
+    "Das war eine sehr gute Lösung. In meiner Einschätzung hast du das Lernziel „Brennerflammen erklären und auswählen“ gemeistert, und es ist gespeichert.\n\n- **Weg des Gases:** Du hast für beide Bilder erklärt, wo sich Gas und Luft mischen. Bei K mischen sie sich schon im Rohr, bei L erst am oberen Rohrende. Daraus hast du richtig die blaue, rauschende und die gelbe, rußende Flamme abgeleitet.\n- **Auswahl:** Du hast K gewählt, weil die rauschende Flamme heißer ist und kein Ruß am Glas entsteht. Auch den heißesten Punkt M knapp über dem inneren Kegel hast du richtig begründet.\n- **Transfer:** Du hast gesehen, dass die längere Heizzeit des dickeren Stabs auch an der größeren Glasmenge liegen kann. Sie beweist deshalb keinen Flammenwechsel.\n\nAls Nächstes steht eine Prüfung an: „Was fehlt auf der Rückseite?“. Sie arbeitet den ganzen Themenblock zusammen durch. Du bearbeitest sie allein und gibst sie einmal ab, ohne Hinweise vorher.\n\nMöchtest du direkt damit weitermachen, oder hast du vorher noch Fragen zum Brenner?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "2193bc07-a0e3-5ea8-a9cc-064e7353aa39",
+      "expectedStateVersion": 7,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "2193bc07-a0e3-5ea8-a9cc-064e7353aa39",
+      "savedMastery": 1,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a6be77fd-6c0f-577e-b462-8436a1412519",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a6be77fd-6c0f-577e-b462-8436a1412519",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.4,
+    "learner": 5.4
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dann los mit der Prüfung „Was fehlt auf der Rückseite?“. Du bearbeitest sie allein und gibst sie einmal komplett ab. Vorher gibt es keine Hinweise und keine Rückmeldung zu einzelnen Teilen. Du kannst höchstens **12 Punkte** erreichen.\n\n---\n\n**A. Ein Film für die Schulausstellung.**\nDu prüfst die Zeichnungen zu einem erfundenen Film aus dem Fachraum. Nur die Lehrkraft bedient den Gasbrenner. Du wertest den Film auf dem Papier aus.\n\nStell dir den Brenner der Länge nach aufgeschnitten vor. Von unten führt die Gasleitung zu einer engen Öffnung G. Sie zeigt nach oben in das lange Rohr R. Knapp über G liegt vorne in der Rohrwand ein Fenster V. Ein Schieber außen an der Vorderseite kann V verdecken.\n\n1. Im ersten Bild ist V frei. Beschreibe für den Film, wie G, V und R zusammenwirken. Wo treffen sich die beiden Ströme? Wo beginnt die Verbrennung?\n2. Im nächsten Bild verdeckt der Schieber V ganz. Die Gaszufuhr ist unverändert. Für die Rückseite gibt es zwei Entwürfe. Bei P ist die Wand geschlossen. Bei Q liegt hinten ein weiteres Fenster frei. Es ist groß genug für reichlich Luft. Weitere Öffnungen gibt es unten nicht.\n   - Welche Flamme erwartest du bei jedem Entwurf und warum?\n   - Im Film hörst du jetzt ein kräftiges Rauschen von der Flamme. Welcher Entwurf passt dazu? Welche Farbe müsste das Filmteam dazu zeichnen?\n3. Für das Schlussbild hat die Lehrkraft auf einer weißen Porzellanplatte mit der Flamme einen schwarzen Belag erzeugt. In den kalten Belag hat sie einen Stern gezeichnet.\n   - Welche der beiden Flammen würdest du für dieses Bild wählen? Begründe mit der Entstehung des Belags.\n   - Warum eignet sich die andere Flamme weniger? Gehe dabei auf die Mischung von Gas und Luft ein.\n\n**B. Zwei Messstellen.**\nAn einem anderen Brenner misst die Lehrkraft bei gleicher Gaszufuhr. Hier sind Beispieldaten:\n\n| Flamme | Ort des Messfühlers | Temperatur |\n| --- | --- | --- |\n| gelb | in der hellen Zone | 720 °C |\n| blau | tief im Inneren des kleinen Kegels | 410 °C |\n\nIn einem erfundenen Kommentar heißt es: „An unseren Messstellen liegt Gelb vorn. Die hellere Flamme erreicht also die höhere Spitzentemperatur.“\n\n1. Prüfe beide Sätze anhand der Messorte und Messwerte.\n2. Welche Flamme erreicht hier normalerweise die höhere Spitzentemperatur?\n3. Beschreibe, wie du die Messstellen für einen Vergleich der höchsten Temperaturen auswählen würdest. Wo würdest du bei Blau besonders genau suchen?\n\n---\n\nDu kannst schriftlich oder mündlich antworten. Schick mir gern alles in einer Nachricht. Wenn du nur einzelne Teile schickst, frage ich nach, ob noch mehr kommt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a6be77fd-6c0f-577e-b462-8436a1412519",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Ein Film für die Schulausstellung**\n\n**1. V frei**\nDas Gas strömt aus der engen Öffnung G nach oben ins Rohr R. Dabei zieht es durch das Fenster V Luft mit ins Rohr. Die beiden Ströme treffen sich also schon im Rohr R, knapp über G und V, und mischen sich auf dem Weg nach oben. Die Verbrennung beginnt erst am oberen Ende des Rohrs R, wo das Gemisch austritt und gezündet wird.\n\n**2. V verdeckt**\n- Entwurf P (Wand hinten geschlossen): Das Gas bekommt im Rohr keine Luft. Erst am oberen Rohrende trifft es auf Luft. Innen fehlt Sauerstoff, das Gas verbrennt teilweise unvollständig, und es entsteht Ruß. Ich erwarte eine gelbe, leuchtende Flamme.\n- Entwurf Q (hinten ein großes Fenster frei): Der Gasstrahl zieht durch das hintere Fenster reichlich Luft ins Rohr. Gas und Luft mischen sich schon im Rohr. Es steht viel Sauerstoff zur Verfügung, das Gas verbrennt vollständiger, und es entsteht kaum Ruß. Ich erwarte eine blaue, rauschende Flamme.\n- Das kräftige Rauschen passt zu Entwurf Q. Das Filmteam müsste die Flamme blau zeichnen, mit einem kleinen Innenkegel.\n\n**3. Schlussbild (Belag auf der Porzellanplatte)**\n- Ich wähle die gelbe Flamme (Entwurf P). Der schwarze Belag ist Ruß. Er entsteht, wenn das Gas unvollständig verbrennt, weil innen Sauerstoff fehlt. Die Platte ist kalt, deshalb setzt sich der Ruß dort ab. So kann man den Stern in den Belag zeichnen.\n- Die blaue Flamme eignet sich weniger. Gas und Luft sind schon im Rohr gut gemischt, deshalb verbrennt das Gas fast vollständig und es entsteht kaum Ruß. Es gäbe also keinen deutlichen schwarzen Belag.\n\n**B. Zwei Messstellen**\n\n**1. Prüfung der Sätze**\nDie Messwerte stimmen, aber der Schluss ist falsch. Bei Gelb wurde in der hellen Zone gemessen (720 °C). Bei Blau wurde tief im Inneren des kleinen Kegels gemessen (410 °C). Das ist dort die kühlere Stelle, nicht die heißeste. Man vergleicht also eine Stelle in der gelben Flamme mit einer kühlen Stelle der blauen Flamme. Das sagt nichts über die Spitzentemperaturen. Dass Gelb \"vorn liegt\", gilt nur für diese beiden Messorte. Die Helligkeit der gelben Flamme kommt außerdem vom glühenden Ruß und zeigt keine höhere Temperatur an.\n\n**2. Höhere Spitzentemperatur**\nNormalerweise erreicht die blaue, rauschende Flamme die höhere Spitzentemperatur, weil das Gas vollständiger verbrennt.\n\n**3. Auswahl der Messstellen**\nFür einen fairen Vergleich würde ich bei beiden Flammen die gleiche Gaszufuhr nehmen und bei jeder Flamme mehrere Stellen messen, um jeweils die heißeste zu finden, also nicht nur eine Stelle. Bei Blau würde ich besonders genau knapp über der Spitze des inneren Kegels suchen. Dort ist es am heißesten. Tief im Inneren des Kegels ist es dagegen deutlich kühler, wie der Messwert 410 °C zeigt. Dann vergleiche ich die jeweils höchsten Werte.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung „Was fehlt auf der Rückseite?“ mit **12 von 12 Punkten** bestanden. In meiner Einschätzung ist sie damit gemeistert und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| A1 | 3 von 3 | Das Gas aus G zieht durch V Luft mit. Beide Ströme mischen sich im Rohr R, und die Verbrennung beginnt am oberen Rohrende. |\n| A2 | 3 von 3 | Bei P bekommt das Gas im Rohr keine Luft, also brennt eine gelbe Flamme. Bei Q kommt Luft von hinten, also brennt eine blaue, rauschende Flamme. Das Rauschen passt zu Q. |\n| A3 | 3 von 3 | Du hast die gelbe Flamme gewählt, weil der Belag aus Ruß besteht und sich an der kalten Platte absetzt. Die blaue Flamme rußt kaum, weil Gas und Luft schon gut gemischt sind. |\n| B | 3 von 3 | Du hast erkannt, dass die Messorte nicht vergleichbar sind. In Blau wurde tief im Kegel gemessen, wo es kühl ist. Du hast mehrere Messstellen pro Flamme vorgeschlagen und bei Blau knapp über der Kegelspitze gesucht. |\n\nDeine Antworten decken sich mit der Musterlösung. Die Helligkeit der gelben Flamme hast du richtig vom glühenden Ruß abgeleitet und nicht als Temperaturzeichen gedeutet.\n\nIm aktuellen Lernbereich ist damit nichts mehr offen. Als Nächstes kannst du einen neuen Lernbereich wählen. Ich zeige dir dann die verfügbaren Bereiche. Möchtest du jetzt weitermachen oder lieber hier Schluss machen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "a6be77fd-6c0f-577e-b462-8436a1412519",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "a6be77fd-6c0f-577e-b462-8436a1412519",
+      "expectedStateVersion": 8,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "a6be77fd-6c0f-577e-b462-8436a1412519",
+      "savedMastery": 1,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14.1,
+    "learner": 9.6
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung! Ich habe noch Zeit und möchte gern weiterlernen. Bitte zeig mir die verfügbaren Lernbereiche, dann wähle ich den, den du als Nächstes empfiehlst.",
+   "coach": [
+    "Das sind die Lernbereiche, die gerade zur Auswahl stehen:\n\n1. **Klasse 8**: Das ist der engste Bereich. Er enthält die nächsten Themen aus dem Chemie-Lehrplan der Klasse 8.\n2. **Sekundarstufe I**: Dieser Bereich ist breiter und umfasst die ganze Sekundarstufe.\n3. **Chemie** (Gymnasium): Das ist die gemeinsame Wurzel für das gesamte Fach.\n4. **Chemie** (geplanter Lernbereich): Das ist die Gesamtansicht des Fachs aus deinem Curriculum.\n\n**Meine Empfehlung ist „Klasse 8“.** Dein Brenner-Thema gehörte schon zu diesem Bereich. Du bleibst damit in einem überschaubaren Stück, das direkt an das Gelernte anschließt. Die anderen Bereiche sind größer und eher eine Übersicht.\n\nSoll ich „Klasse 8“ für dich auswählen? Wenn du einen anderen Bereich willst, sag mir einfach, welchen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 8.2,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ja, bitte wähle „Klasse 8“ aus, wie du es empfohlen hast. Damit bleibe ich in dem Bereich, der direkt an den Brenner anschließt.",
+   "coach": [
+    "Ich habe „Klasse 8“ ausgewählt.\n\nDein aktives Lernziel: Angeleitete chemische Untersuchungen sicher durchführen\n\nAuf dem Frühstückstisch liegen zwei gleich große Eiswürfel auf gleichen Tellern. Ein Teller steht in der Sonne, der andere im Schatten. Wie kannst du prüfen, ob die Sonne das Schmelzen beschleunigt?\n\nEine **Hypothese** ist eine begründete Vermutung, die ein Versuch stützen oder widerlegen kann. Hier lautet sie: „Das Eis in der Sonne schmilzt schneller, weil die Sonne Teller und Eis erwärmt.\"\n\n**So sieht der Versuch aus:**\n- Beide Würfel stammen aus derselben Eisform und kommen gleichzeitig aus dem Gefrierfach.\n- Die Teller sind gleich und anfangs gleich warm. Sie stehen nebeneinander, nur der Platz ist verschieden.\n- Beim Auflegen startet die Stoppuhr. Für jeden Teller zählt der Moment, in dem das letzte Stück Eis verschwindet.\n\n**Beispieldaten:** Nach 18 min ist in der Sonne kein Eis mehr zu sehen. Im Schatten liegt noch ein Stück. Das stützt die Vermutung. Wann das zweite Stück ganz weg ist, weißt du aber noch nicht.\n\n**Warum gleiche Bedingungen wichtig sind:** Wäre der Würfel im Schatten größer, könnte das längere Schmelzen auch daran liegen. Ein schnelleres Ende allein reicht also nicht. Erst wenn alle anderen Bedingungen gleich sind, kannst du den Unterschied dem Platz zuschreiben. Wenn du den Vergleich wiederholst, siehst du außerdem, wie weit die Zeiten am selben Platz auseinanderliegen. Dafür ziehst du die kürzeste Zeit von der längsten ab.\n\nJetzt bist du dran, mit der Aufgabe **„Wann ist das letzte Korn weg?\"**.\n\nDu prüfst die Hypothese, dass fester Zucker beim Rühren schneller verschwindet. Beim Rühren kommt immer wieder anderes Wasser an den Zucker.\n\n**Versuch (zu Hause):**\n- Stell zwei gleiche, durchsichtige Trinkgläser sicher in die Tischmitte.\n- Fülle in jedes Glas 200 mL Wasser aus demselben Krug bei Zimmertemperatur.\n- Nimm zwei gleich große Stücke Würfelzucker aus derselben Packung, je etwa 3 g.\n- Teste die Gläser nacheinander. Starte die Stoppuhr, sobald der Würfel im Wasser ist.\n- Lass das erste Glas ruhig stehen. Rühre im zweiten gleichmäßig und vorsichtig mit einem Löffel, ohne den Würfel zu zerdrücken.\n- Stoppe, wenn kein fester Zucker mehr zu sehen ist. Siehst du nach 10 min noch Körner, brich den Versuch für dieses Glas ab.\n- Koste nichts. Gieß das Zuckerwasser in den Ausguss und spüle alles nach.\n\n**Gib dein Rohprotokoll ab:**\n1. Schreib für jedes Glas sofort auf, wann und wie du angefangen hast.\n2. Halte fest, was in beiden Gläsern gleich war.\n3. Notiere beim Stoppen die Zeit und was du siehst.\n4. Warum prüft der Vergleich die Hypothese?\n5. Was weißt du über die Zeiten, wenn beim Abbruch nur in einem Glas noch Körner liegen? Und was, wenn in beiden noch welche liegen?\n\n**Falls der Versuch nicht gelingt:** Ohne Rühren sind nach 10 min noch Körner am Boden. Mit Rühren ist nach 74 s kein Korn mehr zu sehen. Diese Daten ersetzen dein eigenes Protokoll aber nicht.\n\nStarte gern, wenn du bereit bist. Wenn du unterwegs Fragen hast, melde dich."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-seki-chemistry:structure:chemistry-j8"
+      ],
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 10
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e81a4aed-9695-533e-8eb7-7a0c714346ea",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "9e656697-fc05-5aa9-9aca-871af2e89eb7"
+       ],
+       "offered": 14
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "e81a4aed-9695-533e-8eb7-7a0c714346ea",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "e81a4aed-9695-533e-8eb7-7a0c714346ea",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 17.7,
+    "learner": 2.1
+   }
+  }
+ ]
+}

@@ -1,0 +1,1023 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "2a5811e0-c6ec-5b2a-bd17-0e143519a104",
+ "label": "complexes-in-nature-and-technology",
+ "title": "Komplexe in Natur und Technik",
+ "taskId": "587122b2-9918-51a4-a21c-e8a911ac83f1",
+ "contentSha256": "sha256:827b251b2f967528b539396b644add7cab50a7030a8d055d08eba3119b594da0",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "turn 0: working note in English before render_skillpilot_goal_visualization: \"Render must be the next SkillPilot tool.\"",
+  "turn 1: working note in English before set_skillpilot_mastery: \"All aspects shown; write mastery.\"",
+  "turn 5: working note in English before set_skillpilot_mastery: \"All aspects are shown, so I'm saving mastery now.\""
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "8c2dae0751008b30c7038f98bb59de7234f6c836",
+  "backendBuild": "8c2dae0751008b30c7038f98bb59de7234f6c836",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:9fbf17a89f5246f8db7420cda7cb2ebea875d79f71964c1cac984a2716d3f9df"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-753eca8f",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "complexes-in-nature-and-technology"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 11,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-753eca8f/manual/walk-manual-transcript-11.json",
+   "finalSha256": "sha256:222dc3f72e82e03edfd72b1c9511073b42913c46d41266b96b286e1f1ef6824f",
+   "sha256": "sha256:5d9dc2021fd4f7c8376b7aa321b538f9444b85dceca374c18dbdf8226d241252",
+   "bytes": 53095,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 55,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "b868953a-679d-5485-957f-aa0772d2e0b4",
+   "chosenBy": "learner by a plain request to continue",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "b868953a-679d-5485-957f-aa0772d2e0b4",
+     "completed": true,
+     "turn": 1,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "fb1c9785-6778-5511-a4fa-916450d3f879",
+     "completed": true,
+     "turn": 5,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 3,
+   "conversation": 1,
+   "stoppedAtGoalId": "fb1c9785-6778-5511-a4fa-916450d3f879",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 4,
+   "newLearningSession": true,
+   "resumedAtGoalId": "fb1c9785-6778-5511-a4fa-916450d3f879",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "587122b2-9918-51a4-a21c-e8a911ac83f1",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:d19a26f23eb40bc1ec65c171f5461b30ff2daff71f2329983d6bfd8b43330d0d",
+    "rubricRevision": "sha256:96f73b389b782a36db5da09853e2726c7ac5849b94f150a416cd83c863f7c948",
+    "fingerprint": "sha256:83ccff02d3e05cb4edca9b9e1d4a82953c5ce519ba88edd9662ac83118c47f8e",
+    "passedAt": "2026-12-25T10:54:59.540008Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 6,
+   "taskCoverage": 1,
+   "handedInTurn": 7,
+   "evaluatedInTurn": 7,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 7,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 7,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:d19a26f23eb40bc1ec65c171f5461b30ff2daff71f2329983d6bfd8b43330d0d",
+    "rubricRevision": "sha256:96f73b389b782a36db5da09853e2726c7ac5849b94f150a416cd83c863f7c948",
+    "fingerprint": "sha256:83ccff02d3e05cb4edca9b9e1d4a82953c5ce519ba88edd9662ac83118c47f8e",
+    "passedAt": "2026-12-25T10:54:59.540008Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "2924f784-5261-54e8-93ee-49ac3b3cd300",
+   "toTitle": "Molares Volumen von Gasen nutzen",
+   "to": {
+    "outside": true
+   },
+   "turn": 10,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "b868953a-679d-5485-957f-aa0772d2e0b4",
+   "preparedStart": true,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 2,
+   "goalId": "fb1c9785-6778-5511-a4fa-916450d3f879",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 6,
+   "goalId": "587122b2-9918-51a4-a21c-e8a911ac83f1",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 10,
+   "goalId": "2924f784-5261-54e8-93ee-49ac3b3cd300",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 20,
+   "askedByLearner": true
+  }
+ ],
+ "coachTexts": [
+  {
+   "turn": 0,
+   "kind": "workingNote",
+   "language": "en",
+   "beforeTool": "render_skillpilot_goal_visualization",
+   "text": "Render must be the next SkillPilot tool."
+  },
+  {
+   "turn": 1,
+   "kind": "workingNote",
+   "language": "en",
+   "beforeTool": "set_skillpilot_mastery",
+   "text": "All aspects shown; write mastery."
+  },
+  {
+   "turn": 5,
+   "kind": "workingNote",
+   "language": "en",
+   "beforeTool": "set_skillpilot_mastery",
+   "text": "All aspects are shown, so I'm saving mastery now."
+  }
+ ],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T10:52:01.670Z",
+   "endedAt": "2026-12-25T10:53:12.396Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-25T10:53:13.875Z",
+   "endedAt": "2026-12-25T10:55:50.160Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "b868953a-679d-5485-957f-aa0772d2e0b4": "Komplexe in Lebewesen deuten",
+  "fb1c9785-6778-5511-a4fa-916450d3f879": "Komplexbildung in der Technik beurteilen",
+  "587122b2-9918-51a4-a21c-e8a911ac83f1": "Die fehlenden Schilder im Mitmachmuseum",
+  "2924f784-5261-54e8-93ee-49ac3b3cd300": "Molares Volumen von Gasen nutzen",
+  "e45c0022-ac0d-5c83-b433-5f68655e382f": "Avogadro-Konstante als Teilchenzahlbezug nutzen"
+ },
+ "cost": {
+  "coachUsd": 0.9339,
+  "learnerUsd": 0.2949,
+  "totalUsd": 1.2288
+ },
+ "startedAt": "2026-12-25T10:52:01.670Z",
+ "finishedAt": "2026-12-25T10:55:50.160Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Render must be the next SkillPilot tool.",
+    "Dein aktives Lernziel: Komplexe in Lebewesen deuten\n\nBeim Radfahren versorgt dein Blut die Beine mit Sauerstoff. Warum nimmt das Blut in der Lunge Sauerstoff auf und gibt ihn ausgerechnet im arbeitenden Muskel wieder ab?\n\n**Die Grundidee**\n- Im Hämoglobin trägt jede der vier Häm-Gruppen ein Eisen(II)-Ion, Fe²⁺. Das Eisen-Ion ist das Zentralion.\n- Ein großer Porphyrinring hält das Fe²⁺ über vier Stickstoffatome fest. Der Ring zählt als **ein** Ligand.\n- Von einer Seite bindet zusätzlich ein Stickstoff aus Histidin. Auf der anderen Seite bleibt ein sechster Platz frei, an dem ein O₂ binden kann.\n- Als Gleichgewicht, mit E für die ganze Bindungsstelle: E + O₂ ⇌ E(O₂)\n- In der Lunge ist viel O₂ vorhanden, und das Gleichgewicht verschiebt sich zur Bindung hin. Im arbeitenden Muskel ist O₂ knapp, weil er es verbraucht. Die Rückreaktion liefert dann O₂ nach.\n- CO besetzt denselben Platz, bindet aber viel stärker. Bei gleichen Anteilen kämen im Gleichgewicht etwa 200 gebundene CO auf ein gebundenes O₂. Außerdem gibt das Hämoglobin den Sauerstoff an den übrigen Plätzen schwerer ab.\n- Chlorophyll hat einen ähnlichen Ring, aber mit Mg²⁺ als Zentralion. Es transportiert keinen Sauerstoff.\n\n**Deine Aufgabe: „Ein Fehler im Kartenspiel“**\n\nIn einem erfundenen Kartenspiel liegen neun Karten für Hämoglobin und sieben für Chlorophyll. Jede Karte steht für ein ganzes Molekül. Pro Chlorophyllmolekül gibt es einen Ring mit Zentralion. Auf jeder Ringzeichnung führen vier Linien von Stickstoffatomen zur Mitte. Ein Spieler will alle Linien einzeln mit Ligandenkarten belegen.\n\n1. Wie viele Metallplättchen welcher Art und wie viele Ringliganden braucht ihr jeweils? Erkläre den Fehler des Spielers. Welcher feste Bindungspartner fehlt noch an jeder Hämgruppe?\n2. Im Spiel soll ein Sauerstoffplättchen ein Sauerstoffmolekül zeigen. Wie viele davon kann der gesamte Kartensatz höchstens als Fracht tragen? Erkläre, wann du Plättchen anlegst und wann du welche abnimmst.\n3. Eine Ereigniskarte sperrt an jedem Hämoglobinmolekül einen Platz durch Kohlenstoffmonooxid. Wie viele Sauerstoffplättchen passen dann noch auf die Karten? Warum kann sich das Gas gegen Sauerstoff durchsetzen? Begründe, warum diese Sperre die Wirkung des Gases nur zum Teil abbildet.\n\nSchreib mir gern zuerst deine Ideen. Wenn du bei einem Teil unsicher bist, erkläre ich dir den fehlenden Schritt."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "b868953a-679d-5485-957f-aa0772d2e0b4"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "b868953a-679d-5485-957f-aa0772d2e0b4",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 10
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b868953a-679d-5485-957f-aa0772d2e0b4",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "fb1c9785-6778-5511-a4fa-916450d3f879"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "b868953a-679d-5485-957f-aa0772d2e0b4",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b868953a-679d-5485-957f-aa0772d2e0b4",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 20.4
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil 1**\nRechenweg: Jede Hämoglobinkarte ist ein ganzes Molekül mit 4 Häm-Gruppen, also 9 · 4 = 36 Häm-Gruppen. Jede Gruppe hat ein Fe²⁺ und einen Porphyrinring. Dazu kommen 7 Chlorophyllringe mit je einem Mg²⁺.\n- Du brauchst 36 Fe²⁺-Plättchen und 7 Mg²⁺-Plättchen.\n- Du brauchst 36 + 7 = 43 Ringliganden.\n\nDer Fehler des Spielers: Er zählt jede der vier N-Linien als eigenen Liganden. Der Porphyrinring hält das Zentralion aber über alle vier N-Atome und zählt deshalb nur als **ein** Ligand. Pro Ring gibt es also eine Ligandenkarte, nicht vier.\n\nAm Häm fehlt noch das N-Atom eines Histidins. Es bindet von der einen Seite fest ans Fe²⁺. Auf der anderen Seite bleibt der sechste Platz für O₂ frei.\n\n**Teil 2**\nJedes Fe²⁺ kann ein O₂ binden, also höchstens 36 Sauerstoffplättchen. Chlorophyll trägt keinen Sauerstoff, die 7 Mg²⁺ zählen nicht mit. Kontrolle: 9 · 4 = 36.\n\nAnlegen: In der Lunge ist viel O₂ vorhanden, das Gleichgewicht E + O₂ ⇌ E(O₂) liegt dort auf der Seite von E(O₂). Dort lege ich Plättchen an.\nAbnehmen: Im arbeitenden Muskel ist O₂ knapp, weil er es verbraucht. Das Gleichgewicht verschiebt sich zurück, E(O₂) zerfällt, und ich nehme Plättchen ab.\n\n**Teil 3**\nPro Hämoglobinmolekül ist ein Platz gesperrt, also 9 gesperrte Plätze. Es passen noch 36 − 9 = 27 Sauerstoffplättchen auf die Karten.\n\nCO besetzt denselben sechsten Platz wie O₂ und bindet viel stärker. Bei gleichen Anteilen kämen im Gleichgewicht etwa 200 E(CO) auf ein E(O₂). Das Gleichgewicht liegt also weit auf der CO-Seite, und das CO geht kaum wieder weg.\n\nDie Sperre bildet die Wirkung nur zum Teil ab, weil Hämoglobin den Sauerstoff an den übrigen Plätzen schwerer abgibt, wenn CO gebunden ist. Es sind also nicht nur 9 Plätze weg, auch die restlichen 27 liefern im Muskel weniger O₂. Im Spiel würden die 27 Plättchen sich normal abnehmen lassen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "All aspects shown; write mastery.",
+    "Das war eine saubere Abgabe, und nach meiner Einschätzung ist dieses Lernziel (Komplexe in Lebewesen deuten) gemeistert und gespeichert.\n\n**Was du gezeigt hast**\n- **Zählen:** Du hast 36 Fe²⁺ und 7 Mg²⁺ mit 43 Ringliganden angegeben. Du hast erkannt, dass der Porphyrinring trotz vier N-Bindungen nur **ein** Ligand ist. Das Histidin-N als fehlender fester Partner am Häm war ebenfalls richtig.\n- **Sauerstofftransport:** Du hast die Höchstzahl von 36 O₂ hergeleitet und Chlorophyll korrekt ausgeklammert. Dazu hast du die umkehrbare Bindung E + O₂ ⇌ E(O₂) mit dem Sauerstoffangebot in Lunge und Muskel verbunden.\n- **CO-Vergiftung:** Du kamst auf 27 verbleibende Plätze. Du hast die starke Konkurrenz um denselben Platz erklärt. Du hast auch gesehen, dass die Sperre nur einen Teil der Wirkung abbildet, weil das Hämoglobin den Sauerstoff an den übrigen Plätzen schwerer abgibt.\n\nAls Nächstes schlägt das System „Komplexbildung in der Technik beurteilen“ vor. Dabei geht es um die Cyanidlaugung von Gold und das Bayer-Verfahren und darum, Nutzen und Folgen abzuwägen.\n\nPasst es für dich, damit weiterzumachen, oder möchtest du noch bei den Komplexen in Lebewesen bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "b868953a-679d-5485-957f-aa0772d2e0b4",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "b868953a-679d-5485-957f-aa0772d2e0b4",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "fb1c9785-6778-5511-a4fa-916450d3f879"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.9,
+    "learner": 12.3
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Komplexbildung in der Technik beurteilen\n\nIm Handy steckt Gold in den elektrischen Kontakten, und das Gehäuse kann aus Aluminium sein. Wie kommen die beiden Metalle aus dem Gestein? Und was haben rotes Blut und Goldgewinnung gemeinsam?\n\n**Cyanidlaugung (Gold)**\n- 4 Au + 8 CN⁻ + O₂ + 2 H₂O → 4 [Au(CN)₂]⁻ + 4 OH⁻\n- Jedes Goldatom gibt ein Elektron ab, und Sauerstoff nimmt die Elektronen auf. Zwei CN⁻ binden als Liganden an das Gold-Ion. Die Ladung des Komplexes ist 1 − 2 = −1.\n- Der Komplex ist wasserlöslich. Das Gold folgt der Flüssigkeit und bleibt nicht im Gestein. Um Metall zu gewinnen, müssen die Gold-Ionen später wieder Elektronen aufnehmen.\n\n**Bayer-Verfahren (Aluminium)**\n- Im Bauxit liegt festes Al(OH)₃ neben Eisenoxid. In Natronlauge gilt: Al(OH)₃ + OH⁻ ⇌ [Al(OH)₄]⁻. Die Ladung des Komplexes ist 3 − 4 = −1.\n- Dieser Komplex geht in Lösung. Das Eisenoxid bleibt als Rotschlamm zurück.\n- Verschiebt sich das Gleichgewicht in der abgetrennten Lösung nach links, fällt festes Al(OH)₃ aus. Das Aluminium hat dabei weiter die Oxidationszahl +III. Das ist noch kein Aluminiumblech, denn das Metall entsteht erst in weiteren Schritten mit viel elektrischer Energie.\n\n**Die Gemeinsamkeit mit dem Blut:** Liganden binden ein Metall-Ion zu einem Komplex. Beim Gold und beim Aluminium wandert das Ion im Komplex aus dem Feststoff in die Lösung. Im Blut bleibt das Eisen im Häm und trägt einen wechselnden Liganden, den Sauerstoff.\n\n**Nutzen und Risiko:** Man gewinnt auch fein verteiltes Gold und trennt viel Eisenoxid ab. Dem stehen Risiken gegenüber. Freies Cyanid ist für Menschen und Fische hochgiftig. Stark alkalischer Rotschlamm kann Haut verätzen und Gewässer schädigen. Beide Verfahren gehören in Industrieanlagen und sind keine Schulversuche.\n\n**Deine Aufgabe: „Was steckt noch im Filterkuchen?“**\n\nZwei erfundene Werke untersuchen den feuchten Feststoff, der im Filter bleibt. Er heißt Filterkuchen. Zwischen seinen Körnern steckt noch etwas von der Lösung. Beim Goldwerk enthält diese außer dem Goldkomplex auch freies Cyanid. Im Bauxitwerk haftet stark alkalische Lösung am Rotschlamm.\n\n1. In welchem Teil des feuchten Filterkuchens erwartest du den gelösten Wertstoff? Gib für beide Werke die Formel des Komplexes an und erkläre, wie er aus dem jeweiligen Erzbestandteil entsteht. Warum wäre die Masse des feuchten Filterkuchens allein ein schlechtes Maß für die Menge an ungelöstem Gestein?\n2. Eine zusätzliche Presse gewinnt im Modell jeweils drei Viertel der anhaftenden Flüssigkeit zurück. Vorher enthielt diese Flüssigkeit im Goldwerk 44 g Gold und im Bauxitwerk 28 kg Aluminium, jeweils als Anteil im gelösten Komplex. Wie viel von jedem Element gelangt mit der abgepressten Flüssigkeit zurück ins Werk, und in welcher Form? Nimm eine gleichmäßige Verteilung an. Kein gelöster Stoff fällt aus.\n3. Eine geschlossene Presse braucht Strom, verringert aber die Flüssigkeitsmenge im Abfall. Beurteile ihren Einsatz in beiden Werken. Was spricht trotz des Pressens gegen eine ungesicherte Lagerung? Beziehe Menschen und Umwelt ein.\n\nSchreib mir gern zuerst deine Ideen. Wenn du bei einem Teil unsicher bist, erkläre ich dir den fehlenden Schritt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "fb1c9785-6778-5511-a4fa-916450d3f879",
+      "expectedStateVersion": 11
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 12
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "fb1c9785-6778-5511-a4fa-916450d3f879",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "fb1c9785-6778-5511-a4fa-916450d3f879",
+      "expectedStateVersion": 12
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fb1c9785-6778-5511-a4fa-916450d3f879",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 20.2,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. Dein Fortschritt bei „Komplexe in Lebewesen deuten“ ist gespeichert. Die Aufgabe zur Komplexbildung in der Technik bleibt offen, und du kannst sie beim nächsten Mal bearbeiten. Bis dahin, und schöne Feiertage!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fb1c9785-6778-5511-a4fa-916450d3f879",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.5
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Komplexbildung in der Technik beurteilen\n\nIm Handy steckt Gold in den Kontakten und oft Aluminium im Gehäuse. Beide Metalle muss man erst vom Gestein trennen. Dabei helfen lösliche Komplexe, und das Prinzip ist dasselbe wie beim Eisen im Häm des Bluts.\n\n**Goldlaugung:** Fein verteiltes Gold gibt Elektronen an Sauerstoff ab. Zwei Cyanid-Ionen binden als Liganden an das Gold-Ion:\n\n4 Au + 8 CN⁻ + O₂ + 2 H₂O → 4 [Au(CN)₂]⁻ + 4 OH⁻\n\nDer Komplex trägt die Ladung 1−2 = −1 und ist wasserlöslich. Das Gold folgt also der Flüssigkeit, das Gestein bleibt fest zurück.\n\n**Bayer-Verfahren:** Im Bauxit liegt festes Al(OH)₃ neben Eisenoxid. In Natronlauge entsteht Al(OH)₃ + OH⁻ ⇌ [Al(OH)₄]⁻. Dieser Komplex löst sich, das Eisenoxid bleibt als Rotschlamm im Rückstand. Verschiebt sich das Gleichgewicht nach links, fällt wieder festes Al(OH)₃ aus. Das ist noch kein Aluminiummetall, denn Aluminium hat weiter die Oxidationszahl +III.\n\n**Nutzen und Risiko:** Freies Cyanid ist für Menschen und Fische hochgiftig. Stark alkalischer Rotschlamm kann Haut verätzen und Gewässer schädigen. Beide Verfahren gehören deshalb nur in gesicherte Industrieanlagen.\n\n**Deine Aufgabe: „Was steckt noch im Filterkuchen?“**\n\nZwei erfundene Werke untersuchen den feuchten Feststoff, der im Filter bleibt, den Filterkuchen. Zwischen seinen Körnern steckt noch Lösung. Beim Goldwerk enthält sie außer dem Goldkomplex auch freies Cyanid. Im Bauxitwerk haftet stark alkalische Lösung am Rotschlamm.\n\n1. In welchem Teil des feuchten Filterkuchens erwartest du den gelösten Wertstoff? Gib für beide Werke die Formel des Komplexes an und erkläre, wie er aus dem jeweiligen Erzbestandteil entsteht. Warum wäre die Masse des feuchten Filterkuchens allein ein schlechtes Maß für die Menge an ungelöstem Gestein?\n2. Eine zusätzliche Presse gewinnt im Modell jeweils drei Viertel der anhaftenden Flüssigkeit zurück. Vorher enthielt diese Flüssigkeit im Goldwerk 44 g Gold und im Bauxitwerk 28 kg Aluminium, jeweils als Anteil im gelösten Komplex. Wie viel von jedem Element gelangt mit der abgepressten Flüssigkeit zurück ins Werk, und in welcher Form? Nimm eine gleichmäßige Verteilung an. Kein gelöster Stoff fällt aus.\n3. Die geschlossene Presse braucht Strom, verringert aber die Flüssigkeitsmenge im Abfall. Beurteile ihren Einsatz in beiden Werken. Was spricht trotz des Pressens gegen eine ungesicherte Lagerung? Beziehe Menschen und Umwelt ein.\n\nVersuch es zuerst allein. Wenn du bei einem Teil unsicher bist, sag es mir, dann erkläre ich dir genau diesen Teil."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "fb1c9785-6778-5511-a4fa-916450d3f879",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "fb1c9785-6778-5511-a4fa-916450d3f879",
+      "expectedStateVersion": 12
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fb1c9785-6778-5511-a4fa-916450d3f879",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.1
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Wo steckt der gelöste Wertstoff, und welche Komplexe entstehen?**\n\nDer gelöste Wertstoff steckt in der Flüssigkeit, die zwischen den Körnern haftet, nicht im festen Gestein.\n\n- Goldwerk: [Au(CN)₂]⁻. Gold gibt Elektronen an O₂ ab und wird zu Au⁺. Zwei CN⁻ binden als Liganden an das Au⁺. Ladung: +1 + 2·(−1) = −1. Der Komplex ist wasserlöslich.\n- Bauxitwerk: [Al(OH)₄]⁻. Festes Al(OH)₃ nimmt ein OH⁻ aus der Natronlauge auf: Al(OH)₃ + OH⁻ ⇌ [Al(OH)₄]⁻. Ladung: +3 + 4·(−1) = −1. Das Aluminium bleibt bei +III.\n\nDie Masse des feuchten Filterkuchens ist ein schlechtes Maß für das ungelöste Gestein, weil darin auch die Flüssigkeit steckt. Wie viel Flüssigkeit anhaftet, hängt davon ab, wie gut abgepresst oder abgesaugt wurde. Zwei Kuchen mit gleicher Gesteinsmasse können deshalb ganz unterschiedlich schwer sein.\n\n**2. Rückgewinnung durch die Presse**\n\nRechnung: 3/4 der Flüssigkeit werden zurückgewonnen, also auch 3/4 des gelösten Stoffs (gleichmäßige Verteilung).\n\n- Gold: 44 g · 3/4 = 33 g Gold. Probe: 44 : 4 = 11, und 11 · 3 = 33. Es bleiben 11 g im Kuchen.\n- Aluminium: 28 kg · 3/4 = 21 kg Aluminium. Probe: 28 : 4 = 7, und 7 · 3 = 21. Es bleiben 7 kg im Kuchen.\n\nForm: Das Gold kommt als gelöster Komplex [Au(CN)₂]⁻ zurück, zusammen mit freiem Cyanid. Das Aluminium kommt als gelöster Komplex [Al(OH)₄]⁻ in der Natronlauge zurück. Es ist kein Metall, sondern bleibt Al³⁺ im Komplex (Oxidationszahl +III).\n\n**3. Beurteilung der Presse und der Lagerung**\n\nFür die Presse spricht in beiden Werken:\n- Es geht weniger Wertstoff verloren (Gold ist teuer, Aluminium geht in großer Menge verloren).\n- Der Abfall enthält weniger Flüssigkeit, also weniger giftiges Cyanid bzw. weniger ätzende Lauge.\n- Der Stromverbrauch lohnt sich vermutlich, vor allem beim Gold, weil 33 g Gold viel wert sind. Beim Aluminium muss man den Strom gegen die 21 kg abwägen, aber es sind ebenfalls große Mengen, und die Lauge kann wiederverwendet werden.\n\nTrotzdem darf der Rückstand nicht ungesichert lagern, weil ein Viertel der Flüssigkeit im Kuchen bleibt:\n- Goldwerk: Im Rest steckt noch freies Cyanid. Es ist für Menschen und Fische hochgiftig. Regen kann es auswaschen, und es kann ins Grundwasser oder in Flüsse gelangen.\n- Bauxitwerk: Der Rotschlamm ist stark alkalisch. Er kann die Haut verätzen und Gewässer schädigen, weil der pH-Wert stark steigt. Auch Staub von getrocknetem Schlamm ist ein Risiko.\n- Außerdem gehen auch die restlichen 11 g Gold bzw. 7 kg Aluminium als gelöste Komplexe verloren, wenn sie ausgewaschen werden.\n\nMein Fazit: Die Presse ist in beiden Werken sinnvoll, ersetzt aber keine gesicherte Lagerung (dichte Becken, Auffangen von Sickerwasser, Kontrolle).\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "All aspects are shown, so I'm saving mastery now.",
+    "Das war eine sehr gute Abgabe. Nach meiner Einschätzung ist dieses Lernziel (Komplexbildung in der Technik beurteilen) damit gemeistert und gespeichert.\n\n**Was du gezeigt hast:**\n- **Komplexe und ihre Bildung:** Du hast beide Formeln richtig angegeben: [Au(CN)₂]⁻ und [Al(OH)₄]⁻. Du hast ihre Entstehung erklärt, also die Elektronenabgabe an O₂ mit zwei CN⁻-Liganden beim Gold und die OH⁻-Aufnahme beim Al(OH)₃. Auch die Ladungen und die Oxidationszahl +III stimmen.\n- **Filterkuchen:** Der Wertstoff steckt in der anhaftenden Flüssigkeit. Deshalb sagt die feuchte Masse wenig über das ungelöste Gestein aus, weil der Flüssigkeitsanteil schwankt.\n- **Rechnung:** 33 g Gold und 21 kg Aluminium kommen zurück, jeweils als gelöste Komplexe und nicht als Metall. Die Reste von 11 g und 7 kg hast du ebenfalls richtig genannt.\n- **Abwägung:** Du hast den Nutzen der Presse (weniger Verlust, weniger Flüssigkeit im Abfall) gegen den Stromverbrauch gestellt. Du hast außerdem begründet, warum die Lagerung trotzdem gesichert sein muss: Cyanid ist giftig, der Rotschlamm ist stark alkalisch und kann Haut und Gewässer schädigen. Dein Fazit, dass die Presse keine gesicherte Lagerung ersetzt, ist stimmig.\n\nAls Nächstes schlägt das System „Die fehlenden Schilder im Mitmachmuseum“ vor. Das ist eine Prüfung zu Komplexen in Farbstoffen und zur Gewinnung zweier Rohstoffe.\n\nMöchtest du damit weitermachen, oder bleibst du noch bei diesem Thema und stellst Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "fb1c9785-6778-5511-a4fa-916450d3f879",
+      "expectedStateVersion": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "fb1c9785-6778-5511-a4fa-916450d3f879",
+      "savedMastery": 1,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "587122b2-9918-51a4-a21c-e8a911ac83f1"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.9,
+    "learner": 10.5
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Die fehlenden Schilder im Mitmachmuseum\n\nDas ist eine Prüfung wie eine Klausur. Du bearbeitest alles allein und gibst einmal ab. Vorher prüfe oder bespreche ich keinen Teil und gebe keine Hinweise. Du kannst maximal **12 Punkte** erreichen. Antworten dürfen schriftlich oder gesprochen sein.\n\n---\n\n**Aufgabe**\n\nIn einem erfundenen Museum fehlen die Schilder zu einer Ausstellung über Metalle. Du hast die Daten für die Modelle und sollst erklären, was die Besucher daran erkennen können.\n\n**A. Vom Farbstoff zum Erz**\n\nDie Modelle P und Q zeigen Ausschnitte aus Hämoglobin und Chlorophyll. Die Zuordnung fehlt. In der Mitte eines Rings sitzt bei P ein Ion mit 26 Protonen und 24 Elektronen, bei Q eines mit 12 Protonen und 10 Elektronen. Die Ordnungszahlen sind 12 für Magnesium und 26 für Eisen.\n\nOrdne die Modelle zu und leite die Ionenladungen aus den Teilchenzahlen her. Gib beide Zentralionen an. Beschreibe für beide, wie der Ring an das Ion bindet. Welche Bindungspartner musst du beim Hämoglobin außerhalb des Rings ergänzen, um die Aufnahme und Abgabe von Sauerstoff zu zeigen? Was bleibt dabei am Zentralion gebunden?\n\nEine Anzeige zählt die am Hämoglobin gebundenen Sauerstoffmoleküle auf dem Weg von der Lunge zum Muskel. Beide Durchläufe haben gleich viele Bindungsplätze, dasselbe Sauerstoffangebot in der Lunge und denselben Bedarf im Muskel. Am Ausgang der Lunge sind im Modell alle Plätze besetzt. Die Durchläufe unterscheiden sich nur darin, dass in einem auch Kohlenstoffmonooxid vorhanden ist. Es bleibt auf dem ganzen Weg an denselben Plätzen gebunden. Andere Gase binden nicht. Jedes abgegebene Sauerstoffmolekül erreicht im Modell den Muskel.\n\n| Durchlauf | nach der Lunge | nach dem Muskel |\n| --- | --- | --- |\n| S | 168 | 112 |\n| T | 120 | 96 |\n\nWelcher Durchlauf zeigt die Störung und wie viele Plätze sind blockiert? Erkläre, weshalb schon wenig Fremdgas stören kann und wie Hämoglobin normalerweise Sauerstoff in der Lunge aufnimmt und im Muskel abgibt. Prüfe rechnerisch, ob die Blockade allein den Unterschied in der Abgabe erklärt. Bei reiner Blockade würde der Muskel in beiden Durchläufen denselben Anteil der in der Lunge gebundenen Sauerstoffmoleküle erhalten. Was lässt sich daraus über die Bindung des übrigen Sauerstoffs schließen?\n\nDie nächste Vitrine zeigt die beiden Verfahren aus der Lektion mit denselben Erzbestandteilen und Reaktionen. Zwei Zähler zeigen die Teilchenzahlen vor und nach der Trennung vom Gestein. Im ersten Modell stecken anfangs 150 Goldatome im Erz. In der abgetrennten Flüssigkeit sind 264 Cyanid-Ionen an Gold gebunden. Im zweiten stecken anfangs 190 Aluminium-Ionen im Bauxit. In der Flüssigkeit sind 608 Hydroxid-Ionen an Aluminium gebunden. Im Modell bildet jedes Metall nur eine Sorte von Komplexen. Das übrige Zielmetall bleibt im festen Rückstand.\n\nErkläre für beide Modelle die Trennung vom Gestein. Nenne jeweils das Verfahren, die Ausgangsform des Metalls und die Formel des gelösten Komplexes. Zeige an den Ladungen, bei welchem Metall eine Oxidation nötig ist. Welcher Stoff nimmt dabei die Elektronen auf? Welches Verfahren bringt in diesen Beispielen den größeren Anteil des jeweiligen Metalls in Lösung? Belege dein Urteil und gib die Zahl der Metallteilchen im jeweiligen Rückstand an.\n\n**B. Mehr Platz im Werk**\n\nFür beide Verfahren gibt es in einem Planspiel je ein Werk an einem Fluss. Beide wollen mehr Erz verarbeiten. Der unbehandelte Abfall hat jeweils dieselben gefährlichen Eigenschaften wie in der Lektion. Die Tabelle gilt für jedes Werk einzeln. Eine Ladung ist hier immer dasselbe Volumen des jeweiligen Abfalls. Was am Tagesende nicht behandelt ist, muss in einen gesicherten Speicher. Er ist zu Beginn leer und fasst 35 Ladungen. Es gibt keinen anderen Abtransport. Die Werke nutzen täglich die volle Behandlungskapazität.\n\n| Plan | gewonnener Rohstoff je Tag in Vergleichseinheiten | Abfall je Tag in Ladungen | davon täglich behandelbar |\n| --- | --- | --- | --- |\n| bisher | 80 | 45 | 45 |\n| Ausbau | 96 | 54 | 47 |\n\nIm erfundenen Gästebuch steht: „Der Ausbau liefert ein Fünftel mehr Rohstoff. Der Speicher fasst den täglichen Rest locker. Darum können beide Werke auf Dauer so arbeiten.\"\n\nPrüfe die Rechnung und den Schluss. Ab wann reicht der Speicher nicht mehr? Welcher gefährliche Abfall bleibt bei jedem Verfahren übrig? Wäge bei jedem Werk den Vorteil gegen mögliche Folgen für die Menschen und den Fluss ab. Begründe, welchen Plan du unter diesen Bedingungen wählen würdest und welche Änderung deine Wahl beeinflussen könnte.\n\n---\n\nGib deine Lösung gesammelt in einer Abgabe ab. Wenn du nur Teile schickst, bestätige ich nur den Eingang und frage, ob noch mehr kommt. Wenn du nicht weiterkommst, kannst du abgeben, was du hast, oder die Prüfung ohne Wertung verlassen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "587122b2-9918-51a4-a21c-e8a911ac83f1",
+      "expectedStateVersion": 13
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 14
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "587122b2-9918-51a4-a21c-e8a911ac83f1",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "587122b2-9918-51a4-a21c-e8a911ac83f1",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 18.8,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil A: Vom Farbstoff zum Erz**\n\n**Zuordnung und Ladungen**\n- P: 26 Protonen, 24 Elektronen. Ladung = 26 − 24 = +2, also Fe²⁺. Das ist Hämoglobin (Häm).\n- Q: 12 Protonen, 10 Elektronen. Ladung = 12 − 10 = +2, also Mg²⁺. Das ist Chlorophyll.\n\n**Bindung des Rings**\nBei beiden sitzt das Ion in der Mitte eines Rings (Porphyrin bzw. Chlorin). Vier Stickstoffatome des Rings haben freie Elektronenpaare. Sie binden als Liganden koordinativ an das Zentralion.\n\n**Ergänzungen beim Hämoglobin**\nIch ergänze unter dem Ring ein Stickstoffatom des Proteins (Histidin) als fünften Liganden. Auf der anderen Seite ist ein Platz frei, an dem O₂ als sechster Ligand locker bindet und wieder abgegeben wird. Am Fe²⁺ bleiben dabei der Ring (4 N) und das Histidin gebunden. Das Eisen bleibt Fe²⁺.\n\n**Anzeige S und T**\n- S: 168 gebunden, 112 nach dem Muskel, also 56 abgegeben.\n- T: 120 gebunden, 96 nach dem Muskel, also 24 abgegeben.\n\nOhne CO sind am Lungenausgang alle Plätze besetzt, also gilt N = Maximum. Wäre S der gestörte Durchlauf, hätte der ungestörte T mehr als 168 gebundene Moleküle. T zeigt aber nur 120, das geht also nicht. Also ist S ungestört (N = 168) und **T zeigt die Störung**. Blockierte Plätze: 168 − 120 = **48** (2/7, etwa 29 %).\n\n**Warum schon wenig Fremdgas stört**\nCO bindet viel fester an Fe²⁺ als O₂ und bleibt gebunden. Der Platz fällt dauerhaft aus, auch bei kleiner CO-Menge.\n\n**Normaler Ablauf**\nIn der Lunge ist das O₂-Angebot hoch, das Gleichgewicht liegt auf der Seite des gebundenen O₂. Im Muskel ist O₂ knapp, und es gibt mehr CO₂ und H⁺, deshalb wird O₂ abgegeben. Die Bindung ist reversibel.\n\n**Rechnerische Prüfung**\n- S gibt 56 von 168 ab, das sind 1/3 (33,3 %).\n- Bei reiner Blockade würde T ebenfalls 1/3 von 120 abgeben, also 40 Moleküle.\n- Tatsächlich sind es nur 24 (20 %), also 16 weniger.\n\nDie Blockade allein erklärt den Unterschied nicht. Der übrige Sauerstoff wird in T fester gebunden und schlechter abgegeben. Vermutlich verändert das gebundene CO das Hämoglobin so, dass die restlichen Plätze O₂ stärker halten.\n\n**Goldlaugung (Cyanid-Verfahren)**\n- Ausgangsform: metallisches Gold, Au (Oxidationszahl 0).\n- Komplex: [Au(CN)₂]⁻. Ladung: +1 + 2·(−1) = −1.\n- Rechnung: 264 CN⁻ : 2 = 132 Au gelöst. Rückstand: 150 − 132 = **18 Au**. Anteil: 132/150 = **88 %**.\n- Au wird von 0 nach +I oxidiert. Die Elektronen nimmt O₂ auf (mit H₂O entsteht OH⁻).\n\n**Bayer-Verfahren**\n- Ausgangsform: festes Al(OH)₃ im Bauxit, Al³⁺ (+III).\n- Komplex: [Al(OH)₄]⁻. Ladung: +3 + 4·(−1) = −1.\n- Rechnung: 608 OH⁻ : 4 = 152 Al gelöst. Rückstand: 190 − 152 = **38 Al**. Anteil: 152/190 = **80 %**.\n- Es ist keine Oxidation nötig, Al bleibt +III. Die Lösung entsteht nur durch Aufnahme von OH⁻ in Natronlauge. Das Eisenoxid bleibt als Rotschlamm zurück.\n\n**Urteil:** Das Goldverfahren bringt mit 88 % gegenüber 80 % den größeren Anteil in Lösung.\n\n---\n\n**Teil B: Mehr Platz im Werk**\n\n**Rohstoff:** 96 : 80 = 1,2. Das ist wirklich ein Fünftel mehr, dieser Teil stimmt.\n\n**Rest und Speicher**\n- Bisher: 45 − 45 = 0 Ladungen Rest pro Tag.\n- Ausbau: 54 − 47 = **7 Ladungen Rest pro Tag**.\n- Speicher: 35 : 7 = 5. Nach 5 Tagen ist er genau voll. **Ab Tag 6** (42 > 35) reicht er nicht mehr.\n\nDer Schluss im Gästebuch ist falsch. „Locker\" stimmt nur für fünf Tage, auf Dauer können die Werke so nicht arbeiten. Der Abfall je Rohstoffeinheit ist gleich (45/80 = 54/96 = 0,5625), nur ist die Behandlungskapazität zu klein.\n\n**Gefährlicher Abfall, der bleibt**\n- Goldwerk: cyanidhaltige Lösung und Rückstand. Freies Cyanid ist für Menschen und Fische hochgiftig, und Goldkomplexe können ausgewaschen werden.\n- Bauxitwerk: stark alkalischer Rotschlamm. Er kann Haut verätzen und den pH-Wert im Fluss stark erhöhen. Auch Staub ist ein Risiko.\n\n**Abwägung**\n- Vorteil des Ausbaus: 20 % mehr Rohstoff, bei Gold also mehr Wertstoff und mehr Einnahmen.\n- Nachteil: Täglich 7 Ladungen gehen unbehandelt in den Speicher. Bei Leck, Überlauf oder Hochwasser gelangt der Abfall in den Fluss. Dann drohen Fischsterben und Gefahr für Trinkwasser und Anwohner. Beim Gold ist das Gift gefährlicher, beim Bauxit sind die Menge und der pH-Wert das Problem.\n\n**Meine Wahl:** Ich wähle den Plan „bisher\". Dort wird alles behandelt, und der Speicher bleibt leer.\n\n**Was meine Wahl ändern könnte:**\n- Wenn die Behandlungskapazität auf mindestens 54 Ladungen pro Tag steigt, wähle ich den Ausbau, weil dann kein Rest bleibt.\n- Ein größerer Speicher würde das Problem nur verschieben. Bei 70 Ladungen wäre er nach 10 Tagen voll.\n- Eine Drosselung der Produktion nach 5 Tagen würde den Vorteil des Ausbaus aufheben.\n- Dichte Becken, Sickerwasserkontrolle und Abstand zum Fluss würden das Risiko senken.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung mit **12 von 12 Punkten** bestanden (Bestehensgrenze: 10). Nach meiner Einschätzung ist dieses Lernziel gemeistert und gespeichert.\n\n**Auswertung nach Kriterien**\n\n- **A1, Zuordnung und Bindung (3/3):** P ist Hämoglobin mit Fe²⁺, Q ist Chlorophyll mit Mg²⁺. Beide Ladungen hast du aus den Protonen- und Elektronenzahlen hergeleitet. Der Ring bindet über vier Stickstoffatome. Beim Häm ergänzt Histidin als fünfter Ligand, und O₂ bindet reversibel am sechsten Platz. Ring und Histidin bleiben dabei gebunden.\n- **A2, CO-Störung (3/3):** T ist der gestörte Durchlauf, mit 168 − 120 = 48 blockierten Plätzen. Die Blockade entsteht, weil CO stärker bindet und deshalb schon in kleinen Mengen stört. Die Rechnung stimmt: S gibt ein Drittel ab, T müsste bei reiner Blockade 40 abgeben, tatsächlich sind es 24. Daraus hast du richtig geschlossen, dass der übrige Sauerstoff fester gehalten wird.\n- **A3, Cyanidlaugung und Bayer-Verfahren (3/3):** Die Komplexe [Au(CN)₂]⁻ und [Al(OH)₄]⁻ sind richtig, ebenso die Rückstände von 18 Au und 38 Al. Der gelöste Anteil ist beim Gold mit 88 % gegenüber 80 % größer. Du hast sauber getrennt: Gold wird oxidiert (0 → +I) und O₂ nimmt die Elektronen auf. Aluminium bleibt bei +III.\n- **B, Planwahl (3/3):** Der Mehrertrag von 20 % stimmt. Der Rest von 7 Ladungen pro Tag füllt den Speicher nach 5 Tagen, ab Tag 6 fehlt Platz. Damit hast du den Gästebuch-Schluss widerlegt. Du hast die Abfälle (Cyanid bzw. alkalischer Rotschlamm) gegen den Nutzen abgewogen und den bisherigen Plan gewählt. Als Änderung hast du eine Behandlungskapazität von mindestens 54 Ladungen genannt.\n\nDas passt zur Musterlösung. Besonders stark fand ich, dass du die Gegenprobe zu S und T selbst gerechnet hast. Außerdem hast du erkannt, dass ein größerer Speicher das Problem nur verschiebt.\n\nDamit sind alle vier Ziele dieses Bereichs „Komplexe in Natur und Technik“ gemeistert. Als Nächstes könntest du ein neues Lernfeld wählen. Dann zeige ich dir die verfügbaren Bereiche zur Auswahl. Passt das für dich, oder möchtest du vorher noch etwas zur Prüfung besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "587122b2-9918-51a4-a21c-e8a911ac83f1"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "587122b2-9918-51a4-a21c-e8a911ac83f1",
+      "expectedStateVersion": 14,
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "587122b2-9918-51a4-a21c-e8a911ac83f1",
+      "savedMastery": 1,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 20.3,
+    "learner": 34.4
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung, die ist für mich klar. Ich habe heute noch Zeit und möchte gern mit dem nächsten Thema weiterlernen. Zeig mir bitte die verfügbaren Bereiche zur Auswahl.",
+   "coach": [
+    "Diese Lernbereiche stehen zur Auswahl:\n\n1. **Erweiterungen ohne festes Halbjahr:** Erweiterungsthemen, die keinem festen Halbjahr zugeordnet sind.\n2. **Sekundarstufe II:** der Lernbereich der gymnasialen Oberstufe im Leistungskurs.\n3. **Chemie** (gemeinsame Wurzel): der Einstieg für Chemie am Gymnasium in Deutschland.\n4. **Chemie** (Leistungskurs-Ansicht): der gesamte Lernbereich Chemie im Curriculum.\n\nAlle vier sind im Curriculum nur als „geplanter Lernbereich“ beschrieben. Genauere Inhalte kann ich dir hier nicht nennen.\n\nWelchen Bereich möchtest du? Wenn du keine besondere Vorliebe hast, wäre „Sekundarstufe II“ naheliegend, weil er zu deinem Kursprofil passt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 5.8,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich wähle „Sekundarstufe II“, weil du das als nächsten Schritt empfiehlst und der Bereich zu meinem Leistungskurs passt. Damit möchte ich gern weitermachen.",
+   "coach": [
+    "Der Fokus steht jetzt auf „Sekundarstufe II“.\n\n**Zuerst gibt es Karteikarten:** 20 Karteikarten dieser Einheit sind fällig. Wenn du möchtest, wiederholen wir sie, bevor wir ein neues Ziel beginnen.\n\n**Danach der Vorschlag für das nächste Ziel:** „Molares Volumen von Gasen nutzen“. Dabei beschreibst du das molare Volumen von Gasen bei festgelegten Bedingungen und nutzt es für einfache Bezüge zwischen Stoffmenge und Volumen.\n\nDu kannst auch ein anderes Ziel wählen, zum Beispiel:\n- Avogadro-Konstante als Teilchenzahlbezug nutzen\n- Atomare Masseneinheit und Grammbezug einordnen\n- Zweiatomigkeit gasförmiger Elementmoleküle begründen\n- Stoffumsätze einfacher Molekülreaktionen berechnen\n- Säure-Base-Paare vergleichen\n- Einfache Redoxreihen aufstellen\n\nEs gibt noch weitere Ziele und einige Prüfungen. Sag mir einfach, wenn du etwas Bestimmtes suchst.\n\nWas möchtest du: zuerst die Karteikarten, direkt das vorgeschlagene Ziel „Molares Volumen von Gasen nutzen“, oder ein anderes Ziel?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-sekii-chemistry-lk:structure:chemistry-sekii-lk"
+      ],
+      "expectedStateVersion": 15
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 16
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 20,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "e45c0022-ac0d-5c83-b433-5f68655e382f"
+       ],
+       "offered": 20
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11.9,
+    "learner": 2
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich möchte direkt mit dem vorgeschlagenen Ziel „Molares Volumen von Gasen nutzen“ weitermachen. Die Karteikarten können wir gern danach wiederholen.",
+   "coach": [
+    "Dein aktives Lernziel: Molares Volumen von Gasen nutzen\n\nEin Mol Eisen passt in einen Esslöffel, ein Mol Wasser in ein Schnapsglas. Ein Mol Sauerstoff braucht bei Zimmertemperatur rund 24 Liter, also etwa zwei große Eimer.\n\n**Die Kernidee:** Gleiche Volumina von Gasen enthalten bei gleichem Druck und gleicher Temperatur gleich viele Teilchen. Deshalb nimmt ein Mol jedes Gases nahezu denselben Raum ein. Das ist das molare Volumen:\n\nV_m = V / n\n\n- Bei 20 °C und normalem Luftdruck gilt V_m = 24 L/mol.\n- Bei 0 °C gilt V_m = 22,4 L/mol.\n\nDer Wert hat also nur zusammen mit den Bedingungen einen Sinn. Und er gilt nur für Gase. Bei Flüssigkeiten und Feststoffen liegen die Teilchen dicht an dicht, und ihre Größe zählt.\n\n**Beispiel 1, vom Volumen zur Stoffmenge:** Ein Atemzug hat etwa 0,5 L Luft.\nn = V / V_m = 0,5 L / 24 L/mol ≈ 0,02 mol. Das sind trotzdem rund 10²² Moleküle.\n\n**Beispiel 2, von der Masse zum Volumen:** Eine Patrone enthält 16 g CO₂ (44 g/mol).\nn = 16/44 mol ≈ 0,364 mol\nV = n · V_m = 0,364 mol · 24 L/mol ≈ 8,7 L\n\n**Zwei Kontrollen:** Weniger als 24 L bedeutet weniger als ein Mol. Und für den flüssigen Inhalt der Patrone oder für Wasser im Glas darfst du die 24 L/mol nicht verwenden.\n\n**Deine Aufgabe: „Ein Ballon voll Helium“**\n\nEin Ballon enthält 6,0 L Helium bei 20 °C und normalem Luftdruck.\n\n1. Welche Stoffmenge und welche Masse hat das Helium? Ein Mol Helium wiegt 4 g.\n2. Welche Masse hätten 6,0 L Luft, wenn ein Mol Luft im Mittel 29 g wiegt? Um wie viel Gramm ist das Helium leichter?\n3. Der Ballon wird in einen Raum mit 0 °C gebracht. Welches Volumen erwartest du jetzt? Welche Größen haben sich nicht geändert?\n\nRechne mit 24 L/mol bei 20 °C und 22,4 L/mol bei 0 °C.\n\nProbier es zuerst allein. Wenn du bei einem Teil unsicher bist, sag es mir, dann erkläre ich genau diesen Teil. Die Karteikarten heben wir uns danach auf."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "2924f784-5261-54e8-93ee-49ac3b3cd300",
+      "expectedStateVersion": 16
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 17
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2924f784-5261-54e8-93ee-49ac3b3cd300",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 20,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "e45c0022-ac0d-5c83-b433-5f68655e382f"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "2924f784-5261-54e8-93ee-49ac3b3cd300",
+      "expectedStateVersion": 17
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "2924f784-5261-54e8-93ee-49ac3b3cd300",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 17.2,
+    "learner": 2.1
+   }
+  }
+ ]
+}
