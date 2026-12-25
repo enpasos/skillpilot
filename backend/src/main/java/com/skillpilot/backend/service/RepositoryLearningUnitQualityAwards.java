@@ -35,7 +35,7 @@ final class RepositoryLearningUnitQualityAwards {
     // Mutable development files and a fixed checkout can both be served in repository mode. A Unix
     // change timestamp detects same-size writes even if the previous modification time was restored.
     // On filesystems without such a timestamp, fall back to reading and hashing the actual bytes.
-    private record Stamp(Path target, Object device, Object inode, FileTime changed) {
+    record Stamp(Path target, Object device, Object inode, FileTime changed) {
         static Stamp of(Path path) throws IOException {
             try {
                 var target = path.toRealPath();

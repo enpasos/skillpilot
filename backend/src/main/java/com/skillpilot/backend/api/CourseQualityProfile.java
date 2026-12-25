@@ -10,10 +10,11 @@ public record CourseQualityProfile(
         String bindingStatus,
         String highestVerifiedLevel,
         List<Level> levels,
-        @JsonInclude(JsonInclude.Include.NON_NULL) CentralAward centralAward) {
+        @JsonInclude(JsonInclude.Include.NON_NULL) CentralAward centralAward,
+        @JsonInclude(JsonInclude.Include.NON_NULL) BuildingBlockProgress buildingBlocks) {
     public CourseQualityProfile(String profileId, String scope, String bindingStatus, String highestVerifiedLevel,
             List<Level> levels) {
-        this(profileId, scope, bindingStatus, highestVerifiedLevel, levels, null);
+        this(profileId, scope, bindingStatus, highestVerifiedLevel, levels, null, null);
     }
 
     /** Attestation of the separately published, current standalone offering. */
