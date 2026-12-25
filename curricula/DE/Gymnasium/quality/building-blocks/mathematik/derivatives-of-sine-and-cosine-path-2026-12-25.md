@@ -1,31 +1,34 @@
 Verdict: confirmed
-Edition: sha256:bb1c8afd8839b6ad667793d34799445e016e8ae2fad53f397b3e648a702d3725
+Edition: sha256:1104fed1bf3694faabb9cc1af1797fa32a034ef193cf1ff4ebd5139c9a608501
+Comics: sha256:b38e13a56b6f9257b83c7da23a24b9e87372dd3f8c0277306d33bcd53d5dfe3c
+Prior knowledge: sha256:5f5c04083da54c554a08efc265a7c6fb0133b04c70430c59e4a5a9e92074adca
+
+Scope: lessons, exercises, prior knowledge, closing task and rubric are word for word those confirmed on 23 December 2026; read again as a whole in German and English together with the new idea comic of goal 2 (page texts and 2K pictures in both languages) and its package entry (`math-e2-kurv-05-sinus-kosinus`).
+
+Reviewed comic pictures:
+- `e2-kurv-05-sinus-kosinus.de.png`: `sha256:110fc60a274e78c411c188c12c2880cfdfa70813c1220b29ff3d451f81c0f804`
+- `e2-kurv-05-sinus-kosinus.en.png`: `sha256:607cf1efab088f3139a72f8aebbda5bd8838d05f83f6c31efd49d466c5bd4ed3`
 
 Path:
-- e28e906e: derives both rules from the motion on the unit circle in radians, with the chord-to-arc fact marked and the direction shown by an isosceles triangle; exercise correct.
-- 2411b2e9: reads slope graphs from sine and cosine and says that reading supports but does not prove; exercise correct.
-- f9fdb733: uses the derivatives at single angles and answers the big question; example and exercise correct.
-- 3401d95d: derivatives of a sin x + d and a cos x + d, forwards and backwards; example and exercise correct.
+- Goal 1: derives $(\cos x)'=-\sin x$ and $(\sin x)'=\cos x$ on the unit circle in radians using the explicitly stated chord-to-arc limit $1$ and the isosceles-triangle angle $(\pi-h)/2\to\pi/2$ (anticlockwise quarter turn $(\cos x,\sin x)\mapsto(-\sin x,\cos x)$, factor $\pi/180$ per degree); second-quadrant exercise $(-3/5,4/5)\mapsto(-4/5,-3/5)$ holds.
+- Goal 2: graphical differentiation of $\cos x$ into $-\sin x$ and $\sin x$ into $\cos x$ in radians across $[0,2\pi]$, explicitly noting that reading the graph supports the rule while exact extremal slopes $\pm 1$ come from the unit circle; exercise on $[5\pi/2,9\pi/2]$ (negative on $(5\pi/2,7\pi/2)$ with minimum at $3\pi$, positive on $(7\pi/2,9\pi/2)$ with maximum at $4\pi$, zeros at the three turning points) holds.
+- Goal 3: distinguishes height from slope at $x=\pi/3$ ($\sin(\pi/3)=\sqrt{3}/2$, $\cos(\pi/3)=1/2$, $-\sin(\pi/3)=-\sqrt{3}/2$) and answers the big question via $\cos x\le 1$ reaching $1$ at $x=2k\pi$; exercise comparing $x=\pi/4$ and $x=3\pi/4$ (equal heights $\sqrt{2}/2$, opposite slopes $\pm\sqrt{2}/2$) holds.
+- Goal 4: differentiates $a\sin(x)+d\to a\cos(x)$ and $a\cos(x)+d\to -a\sin(x)$ (vertical shift $d$ cancels in height differences) and recovers $a$ and $d$ backwards; worked example $-4\cos(x)+7$ at $\pi/6$ (slope $2$) and exercise $8\sin(x)-13$ at $2\pi/3$ (slope $-4\,\mathrm{mm/rad}$) hold.
+
+Comic & package entry (checked anew in DE & EN):
+- Worked example (`e2-kurv-05-sinus-kosinus`, goal `2411b2e9-75d7-5e8f-8eb4-f37c4ac555c2`): visualises goal 2's radian comparison of $\sin x$ (climbing from $0$ with slope $+1$, flat at $\pi/2\to +\cos x$) and $\cos x$ stacked directly above $-\sin x$ on $[0,2\pi]$, paired with the four-step cycle $\sin x\to\cos x\to -\sin x\to -\cos x\to\sin x$. On Panel 3 of both 2K PNGs, the vertical grid lines at $0,\pi/2,\pi,3\pi/2,2\pi$ align accurately between $f(x)=\cos x$ (tangents $0$ at $(0,1)$, $-1$ at $(\pi/2,0)$, $0$ at $(\pi,-1)$, $+1$ at $(3\pi/2,0)$, $0$ at $(2\pi,1)$) and $f'(x)=-\sin x$ (negative trough $-1$ at $\pi/2$ across $(0,\pi)$, positive peak $+1$ at $3\pi/2$ across $(\pi,2\pi)$), and the summary card explicitly credits the unit circle for exact peak slopes $\pm 1$.
+- Closing question & answer: for $f(x)=2\sin x+\cos x$ in radians, prior constant-multiple and sum rules with $(\sin x)'=\cos x$ and $(\cos x)'=-\sin x$ give $f'(x)=2\cos x-\sin x$, $f''(x)=-2\sin x-\cos x=-f(x)$ (two steps around the four-step cycle flip both signs), $f'(0)=2$ and $f'(\pi/2)=-1$.
+- Hypotheses & equivalence: radian measure and the boundary between graphical plausibility and unit-circle proof of $\pm 1$ are stated consistently in both languages. German and English lessons, comic texts, 2K pictures and `package.json` `sections[0]` sentences are mathematically and pedagogically equivalent.
+- Closing task untouched: no rotating fan blade, arrow inversion $(s,t)\mapsto(t,-s)$, shifted bottom-to-top sector, fourth-quadrant optimisation on $[5\pi/3,11\pi/6]$ for length $11\,\mathrm{cm}$, or parameter recovery at $x=7\pi/6$ (`A`–`D`) appears in the comic.
 
 Closing task:
-- A: e28e906e; transfer is inverting from the change arrow to the position, justified on the circle.
-- B: 2411b2e9; slope graph on a shifted section, little transfer.
-- C: f9fdb733 and 3401d95d; transfer is a maximum at the end of a range.
-- D: 3401d95d; transfer is recovering both settings and testing a claim about the shift.
+- A: goal 1; transfer is reversing the anticlockwise quarter turn from $(s,t)=(-\sin x,\cos x)$ to tip position $(t,-s)$ on the unit circle and scaling by $\pi/180$ per degree.
+- B: goal 2; transfer is reconstructing the slope graph ($1\to 0\to -1$) across the shifted bottom-right-top window and identifying its zero at the horizontal tangent of the coordinate maximum.
+- C: goals 3 and 4; transfer is justifying strict increase of $11\cos x$ across $5\pi/3\le x\le 11\pi/6$ so the unique maximum rate $11\sqrt{3}/2\,\mathrm{cm/rad}$ sits at the right endpoint $11\pi/6$.
+- D: goal 4; transfer is recovering $a=12$ and $d=23$ from $H(7\pi/6)=17$ and $H'(7\pi/6)=-6\sqrt{3}$ and refuting the designer's claim that raising $d$ steepens the curve.
 
 Must fix: none.
 
 Should improve:
-- C rubric: comparing only the two end values does not justify the maximum. (solved)
-- D core holds two parts. (solved)
-- Goal image e28e906e: the 3π/2 labels lack the denominator 2. (solved)
-
-Edition change of 23 December 2026: an independent reader (Claude Sonnet 5.6) who had no part in the block compared the former edition sha256:bd2da09a61509e5ad6c63eb0c77898812a14d6b8b9e3ea24b2cdd77dff988f8a with this one. Rubric steps C and D changed in German and English, and picture descriptions are new. D now matches the last reader's requested sentence (claiming the raised curve is steeper misses the core: 9 of 12, fail), with a=12 and d=23 recomputed from H(7π/6)=17 and slope -6√3; C rejects an endpoint-only comparison and the rate 11√3/2 is right; the e28e906e picture was opened and now shows 3π/2 correctly.
-
-Prior knowledge of 23 December 2026: the block is unchanged, goals before it in the course were reworded or gained prerequisites. An independent reader (Claude Sonnet 5.6) who had no part in the block checked the path against the changed prior knowledge. The only difference in prior knowledge is that the sine and cosine goal and its lesson now also name the period 2π; a word diff shows pure additions. The path through the circle derivation of both rules and the reading of slope graphs from sine and cosine loses nothing it used (amplitude, zeros, quarter-turn values).
-
-Prior knowledge of 2026-12-25: the block was unchanged at that check. Goals before it in the course were reworded, or gained or lost prerequisites. An independent reader (Claude Sonnet 5.6) who had no part in the block or the changes checked whether the path still holds. W17 is replaced by the current radian goal, W8, W9 and W11 by added successors; no quadratic equation (W5) occurs and square roots are still taught in de-prior.
-
-Last reading of 25 December 2026, edition sha256:368dbf1d921cefc8401b2b32e164d8f443871669ceea51ce2992cd3982ea370e: an independent reader (Claude Opus 5.6) who had no part in the block read it completely in German and English, with its pictures and the closing task. I read the four lessons, the four exercises, the three cards and the closing task in both languages and opened all four pictures. The quarter turn of (cos x|sin x) to (-sin x|cos x), the exercise arrow (-4/5|-3/5), the slope 2 of -4cos(x) + 7 at pi/6 and the slope -4 of 8sin(x) - 13 at 2pi/3 are correct. In the closing task the tip is at (t|-s), the slope graph in B falls from 1 through 0 to -1, the mark in C belongs at 11pi/6 with the rate 11*sqrt(3)/2, about 9.53 cm per radian, and D gives a = 12 and d = 23. Only the English texts of the four pictures are new and they agree with the pictures and the German texts. The closing task and the rubric are unchanged, an answer without one core reaches 9 of 12 against the pass mark 10, and the comparison with real tasks still fits, so all three records hold. One phrase of the English part B and the unexplained notation d/dx in the last picture can be made clearer.
-
-Edition sha256:bb1c8afd8839b6ad667793d34799445e016e8ae2fad53f397b3e648a702d3725: an editor decided about the findings of that reading (0 to be fixed, 2 suggestions) and of an earlier cross-check of the closing tasks, and corrected the texts. Another independent reader (Claude Opus 5.6) checked every changed passage. I opened the picture of the applied derivatives, which shows tangent slopes 1, 0 and −1 on the sine graph and a horizontal tangent at (0|1) on the cosine graph, and the added explanation of d/dx fits its boxes in both languages. I solved A and B: the arrow (−sin x|cos x) = (s|t) puts the tip at (t|−s) with the factor π/180 per degree, and the slope of the horizontal coordinate runs from 1 through 0 to −1 between the lowest and the highest position of the tip, which the new English sentence now describes clearly. The reason for the minus sign now speaks of a positive vertical component, as the English already did, and all English coordinates match the German. The records hold because the reworded questions ask for the same as before, and the rate 11√3/2 in C and the settings 12 and 23 in D are untouched.
+- Comic Panel 3 speech bubble ("fällt bis $\pi$. Darum liegt seine Steigung unter der Achse!" / "falls to $\pi$, so its slope sits below the axis!") leaves implicit that at the endpoints $0$ and $\pi$ the slope is $0$ on the axis while strictly negative on $(0,\pi)$ (shown explicitly on the aligned graphs, the comic page and `package.json`).
+- Translate the four German goal-visualisation descriptions in the English packet (`4ab786bc.en-a.md`).

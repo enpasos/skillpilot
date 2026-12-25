@@ -1,15 +1,20 @@
 Verdict: confirmed
-Edition: sha256:104381ad5fa14b9ad27dc651309e049fdc6ad0efb5aad8aeca0c2183443d8d36
-Remaining must fix: none.
+Edition: sha256:b64293b87a8c018b472db758ffa11dc32bbacfc4a166dcc50d146c458ff95282
+Comics: sha256:239ca55d475c15d2bafdb3289a499588a16957d5633a2c2299f9318eecee3414
+
+Task and rubric: unchanged from the edition confirmed on 23 December 2026 (`12` points, pass mark `10`, four steps of `3` points: `A`, `B`, `C`, `D`). Solved anew from Part A and the stated prior knowledge; model solution agrees in both languages.
+
+Comic & coach delivery review:
+- Idea comic `e2-kurv-01-globale-extrema` (goal `350fc8b1-ead0-4239-b28a-217cbd3bd1c3`) was checked in German and English across page texts, 2K pictures (`de.png` `sha256:1b150c2ca3d2bf9fe90751cd1593da5723edaee2aebcb3cb3079d67a506436e4`, `en.png` `sha256:115b877db07fd30890d3de127f642c5692f88fc10196f86f01911b68ed6520ce`) and `content/skillpilot-comics-mathematik/1.0.0/package.json` (`math-e2-kurv-01-globale-extrema`). All parabola coordinates, slopes, endpoint comparisons on $[0, 9]$ vs. $[0, 6]$ and closed-interval polynomial hypotheses are exact and free of false generalisations.
+- Level carry-over: the comic combines goal 1's wool-stock parabola with goal 2's track-cart example; it discloses none of the closing task's cubic ant model, parameter recovery, whole-second cut tie or velocity-parabola evaluation, so `extrema-from-the-first-derivative-level-2026-12-23.md` remains valid.
+- Coach & chat carry-over: by default the coach receives nothing from the comics. When a learner selects the optional package `"SkillPilot Ideen-Comics · Mathematik (Gymnasium)"`, the coach receives only the comic's title, public link and accurate `sections[0]` sentence for the active learning goal being taught—never for goals on offer and never during a closing task.
+
 Omission scripts:
-- reversals: 9/12, pass mark 10, fails.
-- recover-mark: 9/12, pass mark 10, fails.
-- new-endpoint: 9/12, pass mark 10, fails.
-- velocity-selection: 9/12, pass mark 10, fails.
-Fair pass: a correct solution by any valid method, with one small slip per step at most half a mark, passes, and the follow-through from a cut of one second is scored fairly in D.
+- `reversals`: 9/12, fails
+- `recover-mark`: 9/12, fails
+- `new-endpoint`: 9/12, fails
+- `velocity-selection`: 9/12, fails
 
-Edition change of 23 December 2026: an independent reader (Claude Sonnet 5.6) who had no part in the block compared the former edition sha256:45e95b46f4987a025e408e6af1b33c4126c2b39e0257d9acaa9741280dd3606d with this one. Only the description of the monotonicity picture changed. For f=−x²+4 on [−2,2] the signs of f′=−2x, the global maximum 4 at x=0 and the global minimum 0 at both ends are correct and agree with the goal and the records.
+Fair pass: 12/12 reachable from the path. A learner with small arithmetic, notation or unit slips passes, since each costs at most half a mark (`10/12` pass mark), and follow-through from a 1-second cut in `C` (`t = 4`, `36 mm/s`) earns full credit in `D`.
 
-Last reading of 25 December 2026, edition sha256:3ded4af5baa2bf33849de3759265041c74be93c886224d2a9c6f8101b5b88786: an independent reader (Claude Opus 5.6) who had no part in the block read it completely in German and English, with its pictures and the closing task. I read both lessons, both exercises, the closing task and the rubric in both languages and opened the two pictures. I recomputed the wool rate 15−2t with its zero at 7.5, the cart positions 16, 7, 11, the tank with 18 litres per minute at minute 6 and its sign change at minute 12, and the window values −8, 0, −8, 32. In the closing task the relative positions are 9, 16, −16, 65, so c = 25. A cut of one second ends at c+16, which ties with the first reversal. A cut of two seconds ends at c−9 and leaves the mark 41, with speeds of 15 mm/s at both ends of [−3, 3] and 36 mm/s at t = 4. The new English picture texts and the new explanation with −x²+4 on [−2; 2] match the pictures and the German. Each step scores nothing without its core, so one missing core leaves at most 9 of 12 against a pass mark of 10. The closing task is unchanged and the records hold, except for one cross-reference in the level record that names the wrong task.
-
-Edition sha256:104381ad5fa14b9ad27dc651309e049fdc6ad0efb5aad8aeca0c2183443d8d36: an editor decided about the findings of that reading (0 to be fixed, 1 suggestions) and of an earlier cross-check of the closing tasks, and corrected the texts. Another independent reader (Claude Opus 5.6) checked every changed passage. Only one English sentence of the first lesson changed, and it now says, like the German one, that the sign of f′ at a single point tells only whether the tangent rises or falls there. The closing task rests on this idea and was recomputed: sign changes of 3t² − 12 at −2 and 2, positions c + 9, c + 16, c − 16 and c + 65 with c = 25, the tie c + 16 at t = 4, c − 9 at t = 3 with the mark 41, and 15 mm/s at both ends of the shorter film. The records name exactly these steps and stay true with one exception. The level record says that ruling out an extremum is also tested in part D of the block on the second derivative, but the slope (7 − x)³(x + 1) there does change sign at 7, which is corrected below.
+Remaining must fix: none. Open notes: translate the German goal-visualisation alt-texts in the English packet.

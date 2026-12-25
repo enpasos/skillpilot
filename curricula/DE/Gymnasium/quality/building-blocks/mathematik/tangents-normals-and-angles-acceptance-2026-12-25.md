@@ -1,19 +1,20 @@
 Verdict: confirmed
-Edition: sha256:36e015fdc97593a5216c45d438c368cf9b1bdf04bc25c6c1e26abbdea9ce0f71
-Remaining must fix: none.
+Edition: sha256:7b5838f7d14ef48d8b24ed91a4af07e769b60000b590dd84d0bec94b62c6bf72
+Comics: sha256:66885b4259c5d0bbcdd2ebcb83e8376f716d133ac1270aeae80cdd8a141766f5
+
+Task and rubric: unchanged from the edition confirmed on 23 December 2026 (`12` points, pass mark `10`, four steps of `3` points: `A`, `B`, `C`, `D`). Solved anew from Part A and the stated prior knowledge; model solution agrees in both languages (secant slope $2$ vs. tangent slope $4$ at $(9\mid 14)$, turn $\approx 12.5^\circ$, normal angle $\approx -14.0^\circ$; border marks $30$ on tangent and $13$ on normal at $x=13$; stitch $(8\mid 21/2)$ from $f'(x)=3$ with tangent $y=21/2+3(x-8)$; right-angled crossing at $(7\mid 8)$ from $2\cdot(-1/2)=-1$ with $x=-3$ outside $[5,9]$).
+
+Comic & coach delivery review:
+- Idea comic `e2-kurv-06-tangente-normale` (goal `7c0dee9b-a827-456d-9f88-b196fc4e9a13`) was checked in German and English across page texts, 2K pictures (`de.png` `sha256:e5282c476c123161cdb8a5103a9963238e4719a93a08d0f6b9e97dbd23a0eb1f`, `en.png` `sha256:6e4e50766c29ae2a5f5969aa05aed56dd306770b7be8f57a3c58a41bacf10ba7`) and `content/skillpilot-comics-mathematik/1.0.0/package.json` (`math-e2-kurv-06-tangente-normale`). All $1\colon 1$ grid coordinates, rotated slope triangles $(1,2)\mapsto(-2,1)$, equal-scale and $m\neq 0$ hypotheses, vertical-normal special cases and slopes on $g(x)=x^2-2x+2$ are exact and free of false generalisations.
+- Level carry-over: the comic visualises goal 1's own lesson parabola $f(x)=\frac{1}{2}x^2$ at $P(2\mid 2)$ and adds a slope check on $g(x)=x^2-2x+2$ at $S(1\mid 1)$ and $A(3\mid 5)$; it discloses none of the closing task's embroidery curves, slope angles, border equations, inverse normal-stitch audit or two-curve intersection, so `tangents-normals-and-angles-level-2026-12-23.md` remains valid.
+- Coach & chat carry-over: by default the coach receives nothing from the comics. When a learner selects the optional package `"SkillPilot Ideen-Comics · Mathematik (Gymnasium)"`, the coach receives only the comic's title, public link and accurate `sections[0]` sentence for the active learning goal being taught—never for goals on offer and never during a closing task.
+
 Omission scripts:
-- compare-directions: 9 of 12, pass mark 10, fails.
-- mark-border: 9 of 12, pass mark 10, fails.
-- recover-stitch: 9 of 12, pass mark 10, fails.
-- test-crossing: 9 of 12, pass mark 10, fails.
-Fair pass: A learner who understands the four steps reaches the pass mark from the taught knowledge in about 20 minutes, and minor slips keep the cores.
+- `compare-directions`: 9/12, fails
+- `mark-border`: 9/12, fails
+- `recover-stitch`: 9/12, fails
+- `test-crossing`: 9/12, fails
 
-Edition change of 23 December 2026: an independent reader (Claude Sonnet 5.6) who had no part in the block compared the former edition sha256:67726aaa2996e8f54c5f00acf53ce6a50fc3f3350b983f68ad8aace4185dc32b with this one. The paragraph on the 0° to 180° angle convention was removed from lesson 3 in German and English, and six picture descriptions are new; the new slope-angle picture was opened and uses signed angles (26.6°, 63.4°, −26.6°), so the paragraph is no longer needed. The closing task measures angles to the right-pointing line, which the remaining lesson text covers.
+Fair pass: 12/12 reachable from the path. A learner who demonstrates all four core steps passes even with minor arithmetic, notation, rounding or unit slips (`10/12` pass mark), and equivalent valid methods count in full.
 
-Edition change of 23 December 2026: an independent reader (Claude Sonnet 5.6) who had no part in the block compared the former edition sha256:91729b59206fac21f8e19e9cac5875983d7b4089cd93ea05767718424020212a with this one. Goal 6 now asks to interpret the intersection angle as the angle between the tangents and to find it from their slopes. Lesson 6 defines it exactly so (arctan 4 = 76.0 deg against -45 deg gives 121.0, hence 59.0 deg), the exercise asks for that interpretation, and closing D proves the right angle from the local tangent slopes 2 and -1/2 at (7|8).
-
-Edition change of 2026-12-25: The closing task no longer names the goal on tangent equations directly, because the goal on the angle of intersection now requires it itself. Former edition sha256:7b5838f7d14ef48d8b24ed91a4af07e769b60000b590dd84d0bec94b62c6bf72. The reading packet (goals, lessons, exercises, closing task, rubric and prior knowledge) is otherwise byte for byte the same, compared by program, so the reading above applies unchanged.
-
-Last reading of 25 December 2026, edition sha256:439e16294ba329615368cd1d706163785580bdbd12f7b70d0c52150175a4aeac: an independent reader (Claude Opus 5.6) who had no part in the block read it completely in German and English, with its pictures and the closing task. I read the six lessons with their exercises, the closing task, the rubric and the English edition and recomputed all of them. In the closing task the thread has slope 2 and the curve slope 4 at (9|14), so the turn is 12.53 degrees and the normal has -14.04 degrees; the border marks are 30 and 13; the stitch is at (8|21/2) with the tangent slope 3, while the wrong approach leads to 14/3 outside the pattern; the crossing (7|8) comes from (x - 7)(x + 3) = 0 with the slopes 2 and -1/2. In the lessons the tangents through (0|-2) at u = 6 and u = -6, the normal hitting (14|6) and x = 26, and the angle of intersection of about 59.0 degrees are correct. Only the English texts of the six pictures are new, and I compared all six with the pictures: points, slopes, angles and equations agree. The closing task is unchanged and each answer without one core stays at 9 of 12 against the pass mark 10, so the verdicts of all three records hold. One sentence of the level record on cubic terms no longer fits the prior knowledge.
-
-Edition sha256:36e015fdc97593a5216c45d438c368cf9b1bdf04bc25c6c1e26abbdea9ce0f71: an editor decided about the findings of that reading and of an earlier cross-check of the closing tasks, and corrected the texts. Another independent reader (Claude Opus 5.6) checked every changed passage. Parts A and B were solved first: the thread has slope 2 (63.4°), the curve slope 4 (76.0°), the turn is 12.5°, and the two lines through (9|14) reach the heights 30 and 13 at x = 13. The task measures every angle to the rightward ray, so the normal has −14° or 346°, and it was right to drop the former 166°. Both equations now count in B because the task asks for them. All English points now carry the upright bar and agree with the German edition, among them (0|−2), (2|−2), (8|21/2) and (7|8), and with the cores unchanged each omitted ability still ends at 9 of 12, so path, acceptance and level hold.
+Remaining must fix: none. Open notes: add "ohne Steigungszahl" in the DE `package.json` one-liner to mirror EN's "with no numeric slope" for $m=0$, and translate the six German goal-visualisation descriptions in the English packet.
