@@ -551,7 +551,7 @@ class LearningPlanNationalCourseIntegrationTest {
                         "3c5bfda6-7bce-5857-ba47-51e2f367a034", "22561c66-3957-5d55-b07a-25de1f359930"),
                 new OlderTask("mathematik", "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced", "de-de-gym-math-gk",
                         "math-q2", "math-q2-practice", "85eda551-cfc1-52c6-a252-4c7394c1f7e6",
-                        "22842d80-de9d-5dad-9819-6ae6e9ca61be", "338135aa-d5bb-5b53-8413-90fa8f1e4fb6"),
+                        "22842d80-de9d-5dad-9819-6ae6e9ca61be", "9d59ab5b-3359-5ff6-8ece-c34c4869a608"),
                 new OlderTask("physik", "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a", "de-de-gym-physics-gk",
                         "physics-q2", "physics-q2-practice", "a522c8c0-f3a4-5568-acae-3010ed9feb87",
                         "e0932fef-9e1c-5c95-b00c-7589e76d0e83", "7e2017d0-e76e-559c-bace-d5d7809a241f"));
