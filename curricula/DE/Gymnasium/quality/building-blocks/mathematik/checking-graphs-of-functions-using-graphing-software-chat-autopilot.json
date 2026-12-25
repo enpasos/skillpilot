@@ -1,0 +1,1455 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "0f32634e-71d3-5aa7-b3ac-8374747495c4",
+ "label": "checking-graphs-of-functions-using-graphing-software",
+ "title": "Funktionsgraphen am Rechner überprüfen",
+ "taskId": "8dbb25ed-1d13-5751-a78c-0ced07778ba7",
+ "contentSha256": "sha256:f1e199814d9a3926536f6c3eb4a65d3764554b325b3e9b3b2d37d2bc14a0bf00",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "a075c9f309fadd099dd01de58a909753a86a5260",
+  "backendBuild": "a075c9f309fadd099dd01de58a909753a86a5260",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:557c69d1ef9bee0a4a0862eacacd4e06a99fa4e1971198dcbcdc33ef6400c24c"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:408d95fae903ba5900d90b177e741061f01f4400673c46b017c660b82d78ac24",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:62d010346880b413d2189fe993fc516b81c171cbc2d53c75dfaa0e31d936b667",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:27f8957756fd6a0b0a1993e65a905120451201a8657abc33dbac7c464539ea65",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "e1",
+  "focus": "E1 · Einführungsphase",
+  "blocks": 18,
+  "sequence": [
+   "average-and-instantaneous-rates-of-change",
+   "from-average-rate-of-change-to-the-derivative-function",
+   "net-change-in-water-volume-from-an-inflow-and-outflow-graph",
+   "domain-and-range-of-the-square-root-function",
+   "integer-powers-and-reciprocals",
+   "translating-stretching-and-reflecting-graphs-of-functions",
+   "the-degree-of-a-polynomial-and-the-shape-of-its-graph",
+   "proving-or-disproving-symmetry-in-a-polynomial-graph",
+   "checking-graphs-of-functions-using-graphing-software",
+   "finding-roots-and-their-multiplicities-by-factorising",
+   "modelling-circular-motion-with-sine-and-cosine",
+   "logarithms-and-doubling-times",
+   "predicting-where-a-projectile-launched-at-an-angle-will-land",
+   "working-with-sets-of-measurements-in-a-spreadsheet",
+   "the-spread-of-measurements",
+   "simulating-dice-rolls-on-a-computer",
+   "exponential-growth-with-a-fixed-base-amount"
+  ],
+  "leftOpen": [],
+  "status": "stalled",
+  "turns": 356,
+  "conversations": 38,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-e1/autopilot/walk-autopilot-transcript-356.json",
+   "finalSha256": "sha256:eb4df22466e6cf0aae96828646438693c3632cae882c443b2b3fa1db69558249",
+   "sha256": "sha256:5933b0c2f45ce88a6eb927d3d3d91c497159184d62d5f649afe8ee45a06e6294",
+   "bytes": 1004767,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 150,
+  "restoredOpenings": [
+   "71cec9fb-3751-4d61-8b34-c5adbbf6e5f2"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 119,
+   "firstGoalId": "89ca5089-7122-5a82-b21f-17d0bd46a3bd",
+   "chosenBy": "backend",
+   "startedInTurn": 118
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "89ca5089-7122-5a82-b21f-17d0bd46a3bd",
+     "completed": true,
+     "turn": 120,
+     "conversation": 17,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "1eb7b2ce-f9b1-52dc-aa66-5543c946454b",
+     "completed": true,
+     "turn": 122,
+     "conversation": 17,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "879f9c84-d6fb-58c3-b219-696e0070d67f",
+     "completed": true,
+     "turn": 124,
+     "conversation": 17,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "14af09c2-999f-52fa-8d42-1f2f6b23629b",
+     "completed": true,
+     "turn": 126,
+     "conversation": 17,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "7ac32297-023c-5914-9109-6285e4ce5846",
+     "completed": true,
+     "turn": 130,
+     "conversation": 18,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "56f9632d-37fe-5edf-a654-f53dbb373c91",
+     "completed": true,
+     "turn": 133,
+     "conversation": 18,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "b29a6ece-30f8-5ced-9782-4df1bcbad284",
+     "completed": true,
+     "turn": 136,
+     "conversation": 18,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "7c4e8d59-4acb-5f62-a387-c804c6fa23e0",
+     "completed": true,
+     "turn": 139,
+     "conversation": 18,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 8,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 127,
+   "conversation": 17,
+   "stoppedAtGoalId": "7ac32297-023c-5914-9109-6285e4ce5846",
+   "masteredBlockGoals": 4,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 18,
+   "turn": 128,
+   "newLearningSession": true,
+   "resumedAtGoalId": "7ac32297-023c-5914-9109-6285e4ce5846",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "8dbb25ed-1d13-5751-a78c-0ced07778ba7",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:c6966bb7fa1e06071b27096402ffd28e711ed0d37e3cde0f63b608ddc057b6c6",
+    "rubricRevision": "sha256:d667d203d7020fc225d2b070cf62117e3b8db983c72e4c7fe6d7858460d422d1",
+    "fingerprint": "sha256:5a4acd422d370051212ec92a894fb3067b5d87c23fd25c052cdc2f306595ef2e",
+    "passedAt": "2026-12-25T05:30:18.915180Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 140,
+   "taskCoverage": 0.981,
+   "handedInTurn": 141,
+   "evaluatedInTurn": 141,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 141,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 141,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:c6966bb7fa1e06071b27096402ffd28e711ed0d37e3cde0f63b608ddc057b6c6",
+    "rubricRevision": "sha256:d667d203d7020fc225d2b070cf62117e3b8db983c72e4c7fe6d7858460d422d1",
+    "fingerprint": "sha256:5a4acd422d370051212ec92a894fb3067b5d87c23fd25c052cdc2f306595ef2e",
+    "passedAt": "2026-12-25T05:30:18.915180Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "46166788-4a8f-53d5-9fe9-77b0a018d7ee",
+   "toTitle": "Polynomdivision zur Nullstellensuche anwenden",
+   "to": {
+    "block": "finding-roots-and-their-multiplicities-by-factorising",
+    "unitId": "3d865c99-3f0c-53a2-a4d6-66e2778152b0"
+   },
+   "turn": 141,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 118,
+   "goalId": "89ca5089-7122-5a82-b21f-17d0bd46a3bd",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 120,
+   "goalId": "1eb7b2ce-f9b1-52dc-aa66-5543c946454b",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 122,
+   "goalId": "879f9c84-d6fb-58c3-b219-696e0070d67f",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 124,
+   "goalId": "14af09c2-999f-52fa-8d42-1f2f6b23629b",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 126,
+   "goalId": "7ac32297-023c-5914-9109-6285e4ce5846",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 130,
+   "goalId": "56f9632d-37fe-5edf-a654-f53dbb373c91",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 133,
+   "goalId": "b29a6ece-30f8-5ced-9782-4df1bcbad284",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 136,
+   "goalId": "7c4e8d59-4acb-5f62-a387-c804c6fa23e0",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 139,
+   "goalId": "8dbb25ed-1d13-5751-a78c-0ced07778ba7",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 141,
+   "goalId": "46166788-4a8f-53d5-9fe9-77b0a018d7ee",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 17,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T05:25:46.469Z",
+   "endedAt": "2026-12-25T05:27:36.501Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 18,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T05:27:37.022Z",
+   "endedAt": "2026-12-25T05:30:24.292Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "89ca5089-7122-5a82-b21f-17d0bd46a3bd": "Funktionen digital darstellen und untersuchen",
+  "1eb7b2ce-f9b1-52dc-aa66-5543c946454b": "Digitale Werkzeuge zur Analyse von Funktionen nutzen",
+  "879f9c84-d6fb-58c3-b219-696e0070d67f": "Werkzeugeinstellungen zielgerichtet setzen",
+  "14af09c2-999f-52fa-8d42-1f2f6b23629b": "Digitale Werkzeuge korrekt einsetzen",
+  "7ac32297-023c-5914-9109-6285e4ce5846": "Tool-Ausgaben interpretieren",
+  "56f9632d-37fe-5edf-a654-f53dbb373c91": "Einstellungen dokumentieren und reproduzieren",
+  "b29a6ece-30f8-5ced-9782-4df1bcbad284": "Tool-Ergebnisse kritisch prüfen",
+  "7c4e8d59-4acb-5f62-a387-c804c6fa23e0": "Handrechnung mit digitaler Kontrolle kombinieren",
+  "8dbb25ed-1d13-5751-a78c-0ced07778ba7": "Wann ist der Ton eingeschaltet?",
+  "46166788-4a8f-53d5-9fe9-77b0a018d7ee": "Polynomdivision zur Nullstellensuche anwenden",
+  "3707ec9b-2ad7-5c6a-95d6-3e4253284614": "Die Freigabe für eine Spiegelschablone"
+ },
+ "cost": {
+  "coachUsd": 1.2838,
+  "learnerUsd": 0.6375,
+  "totalUsd": 1.9213
+ },
+ "startedAt": "2026-12-25T05:25:46.469Z",
+ "finishedAt": "2026-12-25T05:30:24.292Z",
+ "transcript": [
+  {
+   "index": 118,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil A**\n\n$f(x)=x^3(x^2-25)=x^5-25x^3$. Es gilt $f(-x)=-x^5+25x^3=-f(x)$. Die Formel passt also zur Drehung, aber auch der Definitionsbereich muss passen.\n\n- **Original $[-9;7]$, Drehung:** nein. Der Punkt bei $x=-9$, nämlich $(-9\\mid -40824)$, hätte den Drehpartner $(9\\mid 40824)$, und $9$ liegt nicht im Bereich.\n- **Größter Zuschnitt:** Für jedes $x$ im Intervall muss auch $-x$ darin liegen. Beide müssen in $[-9;7]$ sein, also ist $-7\\le x\\le 7$. Das größte Intervall ist $[-7;7]$. Dort gilt $f(-x)=-f(x)$ für alle $x$, also klappt die **Drehung**.\n- **Spiegelung an der $y$-Achse:** beim Original und beim Zuschnitt nein. $f(1)=-24$, aber $f(-1)=24$. Der Spiegelpunkt $(-1\\mid -24)$ von $(1\\mid -24)$ liegt nicht auf der Schablone, und $-1$ gehört zu beiden Bereichen.\n- **Kontrollpaar für die Drehung:** $(7\\mid 8232)$ und $(-7\\mid -8232)$.\n\n**Teil B**\n\n$p_k(x)-p_k(-x)=2(k-11)(x^3-49x)$, denn $2x^6$ und $17$ heben sich weg.\n\n- **Spiegelbedingung:** $\\forall x\\in\\mathbb{R}:\\ p_k(-x)=p_k(x)$\n- **Verneinung:** $\\exists x\\in\\mathbb{R}:\\ p_k(-x)\\neq p_k(x)$\n- **Notwendig:** Bei Symmetrie muss die Differenz auch bei $x=1$ null sein: $2(k-11)\\cdot(-48)=0$, also $k=11$.\n- **Hinreichend:** Für $k=11$ ist $p_{11}(x)=2x^6+17$, und $p_{11}(-x)=p_{11}(x)$ gilt für alle $x$.\n\nAlso ist die Spiegelung genau für $k=11$ möglich.\n\n**Das Paar $\\pm7$** entscheidet nichts. Wegen $7^3-49\\cdot 7=0$ sind die Höhen dort bei **jedem** $k$ gleich. Es belegt die Symmetrie nicht und widerlegt sie auch nicht.\n\n**Teil C**\n\n- **Aussage:** Wenn der Graph symmetrisch zur $y$-Achse ist, dann hat das Polynom geraden Grad.\n- **Umkehrung:** Wenn das Polynom geraden Grad hat, dann ist der Graph symmetrisch zur $y$-Achse.\n- **Kontraposition:** Wenn das Polynom keinen geraden (also einen ungeraden) Grad hat, dann ist der Graph nicht symmetrisch zur $y$-Achse.\n\n**Aussage: wahr.** Sei $p(x)=a_nx^n+\\dots+a_1x+a_0$ mit $a_n\\ne0$. In $p(x)-p(-x)$ fallen die geraden Potenzen weg, und es bleibt $2(a_1x+a_3x^3+\\dots)$. Bei Symmetrie ist das für alle $x$ null. Ein Polynom, das nicht das Nullpolynom ist, hat aber nur endlich viele Nullstellen. Also sind alle ungeraden Koeffizienten null. Wegen $a_n\\neq0$ ist $n$ gerade.\n\n**Kontraposition: wahr**, weil sie denselben Wahrheitswert wie die Aussage hat.\n\n**Umkehrung: falsch.** $p(x)=x^2+x$ hat Grad 2, aber $p(1)=2$ und $p(-1)=0$.\n\n**Äquivalenz: falsch**, weil die Umkehrung falsch ist.\n\n**Konstanten** $p(x)=c\\neq0$ haben Grad 0, also geraden Grad, und sind wegen $p(-x)=c=p(x)$ symmetrisch. Für sie stimmen beide Seiten.\n\n**Teil D**\n\nDrehpaar bedeutet $h_b(-x)=-h_b(x)$, also $h_b(x)+h_b(-x)=0$. Das ergibt $2(b+6)(x^2-36)=0$. Die Ausgangsgleichung der Notiz stimmt.\n\n**Fehler:** Durch $x^2-36$ darf man nur teilen, wenn $x\\neq\\pm6$ ist. Nach dem Nullproduktsatz gilt $b=-6$ **oder** $x=6$ **oder** $x=-6$. Verloren gingen also die Drehpaare bei $x=\\pm6$, die es für **jedes** $b$ gibt: $(6\\mid 7776)$ und $(-6\\mid -7776)$. Die Behauptung „kein einziges Drehpaar“ ist damit falsch.\n\n**Ganze Schablone:**\n- Notwendig: Die Bedingung muss für alle $x$ gelten, also auch für $x=0$: $2(b+6)(-36)=0$, somit $b=-6$.\n- Hinreichend: Für $b=-6$ ist $h_{-6}(x)=x^5$, und $(-x)^5=-x^5$ für alle $x$.\n\nDie Drehung klappt also genau für $b=-6$.\n\n**Spiegelung:** $h_b(x)-h_b(-x)=2x^5$. Bei $x=1$ ist $h_b(1)-h_b(-1)=2\\neq0$. Die Spiegelung scheitert also bei allen anderen Einstellungen (und auch bei $b=-6$).\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Aus meiner Sicht ist die Prüfung damit gemeistert, und das ist gespeichert. Zum Bestehen waren 10 Punkte nötig.\n\n| Teil | Punkte | Was gezählt hat |\n|---|---|---|\n| **A** | 3 / 3 | Zuschnitt $[-7;7]$ über die Gegenzahlen begründet, Drehung allgemein nachgewiesen, Spiegelung für Original und Zuschnitt widerlegt, Kontrollpaar angegeben |\n| **B** | 3 / 3 | $k=11$ als notwendig und hinreichend belegt, Bedingung und Verneinung korrekt, erklärt, warum $\\pm7$ für jedes $k$ passt |\n| **C** | 3 / 3 | Aussage und Kontraposition begründet, Umkehrung mit $x^2+x$ widerlegt, Konstanten eingeordnet |\n| **D** | 3 / 3 | Verlorene Fälle $x=\\pm6$ gefunden, einzelne Drehpaare von der ganzen Drehung getrennt, Spiegelung bei $x=1$ widerlegt |\n\n**Vergleich mit der Musterlösung**\n- **A:** Dort folgt schon aus dem fehlenden Partner von $-9$, dass beim Original **beide** Symmetrien scheitern. Du hast die Spiegelung stattdessen mit $f(\\pm1)$ widerlegt, was genauso gilt.\n- **C:** Die Musterlösung argumentiert, dass die höchste ungerade Potenz für große $x$ nicht von den kleineren aufgehoben werden kann. Dein Argument über die endlich vielen Nullstellen ist ebenso gültig.\n\nAls Nächstes käme **„Funktionen digital darstellen und untersuchen“**. Dort veränderst du Parameter in Funktionstermen und hältst fest, was mit den Graphen passiert.\n\nWollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "3707ec9b-2ad7-5c6a-95d6-3e4253284614",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "3707ec9b-2ad7-5c6a-95d6-3e4253284614",
+      "expectedStateVersion": 52,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "3707ec9b-2ad7-5c6a-95d6-3e4253284614",
+      "savedMastery": 1,
+      "stateVersion": 53,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "89ca5089-7122-5a82-b21f-17d0bd46a3bd",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "89ca5089-7122-5a82-b21f-17d0bd46a3bd",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.3,
+    "learner": 20
+   }
+  },
+  {
+   "index": 119,
+   "conversation": 17,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Funktionen digital darstellen und untersuchen\n\n**Worum geht's?** Du findest am Rechner heraus, was eine einzelne Zahl im Funktionsterm bewirkt. Diese veränderbare Zahl heißt **Parameter**.\n\n**So gehst du vor**, am Beispiel $y = a\\cdot x + 2$:\n\n1. **Eingeben:** Tippe den Term in GeoGebra, Desmos oder deinen grafikfähigen Rechner. Für $a$ legst du einen Schieberegler an.\n2. **Verändern:** Stelle $a$ erst auf $1$, dann auf $3$. Lass den Bildausschnitt dabei gleich.\n3. **Vergleichen und festhalten:** Bei $x=0$ liegen beide Geraden auf der Höhe $2$. Bei $x=2$ liegt die erste auf $4$, die zweite auf $8$. Die Gerade dreht sich also um den Punkt $(0\\,|\\,2)$ und wird steiler.\n\n**Jetzt du:** Untersuche $y = x^2 + c$.\n\n- Gib den Term ein und stelle $c$ nacheinander auf $-2$ und $3$.\n- Schreib mir auf, **was du eingegeben und eingestellt hast**, auch welchen Bildausschnitt.\n- Beschreibe, **was sich am Graphen ändert**, und belege es mit den Werten beider Einstellungen an mindestens einer gemeinsamen Stelle $x$.\n- Erkläre kurz am Term, **warum** das so ist.\n\nHast du gerade kein Werkzeug zur Hand oder weißt nicht, wie du den Regler anlegst? Dann sag Bescheid, und wir klären das zuerst. Falls du an diesem Ziel schon gearbeitet hast, schreib mir auch kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 53,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "89ca5089-7122-5a82-b21f-17d0bd46a3bd",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "1eb7b2ce-f9b1-52dc-aa66-5543c946454b"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "89ca5089-7122-5a82-b21f-17d0bd46a3bd",
+      "expectedStateVersion": 53,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "89ca5089-7122-5a82-b21f-17d0bd46a3bd",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.5
+   }
+  },
+  {
+   "index": 120,
+   "conversation": 17,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich habe in Desmos `y = x^2 + c` eingegeben und für c einen Schieberegler angelegt. Den Bildausschnitt habe ich auf x von -5 bis 5 und y von -5 bis 15 gestellt und bei beiden Einstellungen gleich gelassen. Dann habe ich c erst auf -2 und danach auf 3 gestellt.\n\n**Was sich ändert:** Die Parabel verschiebt sich nach oben, ihre Form und Öffnung bleiben gleich. Der Scheitelpunkt wandert von (0 | -2) nach (0 | 3).\n\n**Werte zum Vergleich:**\n\n| x | c = -2 | c = 3 | Unterschied |\n|---|---|---|---|\n| 0 | 0² - 2 = -2 | 0² + 3 = 3 | 5 |\n| 2 | 2² - 2 = 2 | 2² + 3 = 7 | 5 |\n\n**Warum:** x² ist bei beiden Einstellungen an derselben Stelle gleich groß, und c wird danach nur noch dazugezählt. Deshalb liegt jeder Punkt um 3 - (-2) = 5 höher, egal welches x man nimmt.\n\n**Kurze Probe** bei x = -2: Es kommt (-2)² - 2 = 2 und (-2)² + 3 = 7 heraus, also wieder 5 Unterschied.",
+   "coach": [
+    "Das ist vollständig richtig. **Das Ziel „Funktionen digital darstellen und untersuchen“ ist damit gemeistert und gespeichert.**\n\n- **Werkzeug und Regler:** Du hast den Graphen mit Parameter erzeugt und $c$ gezielt verändert.\n- **Dokumentation:** Term, beide Einstellungen und der gleiche Bildausschnitt sind festgehalten, dadurch ist der Vergleich nachvollziehbar.\n- **Beobachtung und Begründung:** Du hast die Verschiebung um $5$ mit Wertepaaren belegt und am Term erklärt, warum sie für jedes $x$ gilt. Die Probe bei $x=-2$ stimmt auch.\n\nAls Nächstes käme **„Digitale Werkzeuge zur Analyse von Funktionen nutzen“**. Dabei lässt du das Werkzeug Nullstellen und Extremstellen suchen und prüfst die Ergebnisse kritisch.\n\nIst es okay, damit weiterzumachen, oder möchtest du noch bei Fragen zum Parameter bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "89ca5089-7122-5a82-b21f-17d0bd46a3bd",
+      "expectedStateVersion": 53,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "89ca5089-7122-5a82-b21f-17d0bd46a3bd",
+      "savedMastery": 1,
+      "stateVersion": 54,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1eb7b2ce-f9b1-52dc-aa66-5543c946454b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1eb7b2ce-f9b1-52dc-aa66-5543c946454b",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.6,
+    "learner": 5.4
+   }
+  },
+  {
+   "index": 121,
+   "conversation": 17,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Digitale Werkzeuge zur Analyse von Funktionen nutzen\n\n**Zwei Begriffe:**\n- Eine **Nullstelle** ist ein $x$, bei dem der Funktionswert $0$ ist.\n- Eine **Extremstelle** ist ein $x$, an dem der Graph in seiner Umgebung am höchsten oder tiefsten liegt. Der Funktionswert dort ist der **Extremwert**.\n\n**Beispiel** $y=(x-2)^2-1$: In Desmos tippst du den Term ein und klickst den Graphen an. Dann erscheinen die besonderen Punkte: die Nullstellen bei $x=1$ und $x=3$ und der Tiefpunkt $(2\\,|\\,-1)$. Die Extremstelle ist also $2$, der Extremwert $-1$.\n\n**Nicht blind glauben:** Durch Einsetzen ergibt sich $(1-2)^2-1=0$, die Nullstelle $1$ stimmt also. Bei gerundeten Werten kommt nur *ungefähr* null heraus. Und ein Werkzeug zeigt dir nur, was im gewählten Bereich und Ausschnitt liegt.\n\n**Jetzt du:** Untersuche $y = x^3 - 4x + 1$.\n\n1. Erzeuge den Graphen und nenne deinen Bildausschnitt.\n2. Bestimme mit dem Werkzeug **alle Nullstellen** und **beide lokalen Extrempunkte**, auf zwei Nachkommastellen gerundet. Gib an, was jeweils Stelle und was Wert ist.\n3. **Prüfe kritisch:**\n   - Setze mindestens eine gerundete Nullstelle in den Term ein und deute das Ergebnis.\n   - Prüfe einen Extrempunkt mit Funktionswerten knapp links und rechts davon.\n   - Begründe, warum du sicher bist, keine Nullstelle übersehen zu haben."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "1eb7b2ce-f9b1-52dc-aa66-5543c946454b",
+      "expectedStateVersion": 54,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1eb7b2ce-f9b1-52dc-aa66-5543c946454b",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.5,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 122,
+   "conversation": 17,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich habe in Desmos `y = x^3 - 4x + 1` eingegeben, den Bildausschnitt auf x von -4 bis 4 und y von -6 bis 6 gestellt und den Graphen angeklickt, damit die besonderen Punkte erscheinen.\n\n**Nullstellen** (Stellen, der Funktionswert ist dort jeweils 0):\nx₁ ≈ -2,11, x₂ ≈ 0,25, x₃ ≈ 1,86\n\n**Lokale Extrempunkte:**\n\n| Art | Stelle x | Wert y |\n|---|---|---|\n| Hochpunkt | ≈ -1,15 | ≈ 4,08 |\n| Tiefpunkt | ≈ 1,15 | ≈ -2,08 |\n\n**Prüfung einer Nullstelle:**\nf(1,86) = 1,86³ - 4 · 1,86 + 1 ≈ 6,435 - 7,44 + 1 = -0,005\nEs kommt nicht genau 0 heraus, aber fast. Das liegt am Runden, die echte Nullstelle ist etwas größer als 1,86. Denn f(1,87) ≈ 6,539 - 7,48 + 1 = 0,059 ist schon positiv.\n\n**Prüfung des Hochpunkts:**\n- f(-1,25) ≈ 4,047\n- f(-1,15) ≈ 4,079\n- f(-1,05) ≈ 4,042\n\nLinks und rechts sind die Werte kleiner, also passt der Hochpunkt.\n\n**Warum keine Nullstelle fehlt:**\nEine Funktion 3. Grades hat höchstens drei Nullstellen, und ich habe drei gefunden. Also kann auch außerhalb meines Ausschnitts keine mehr liegen. Dazu passen die Vorzeichenwechsel:\n- f(-3) = -14 und f(0) = 1\n- f(0) = 1 und f(1) = -2\n- f(1) = -2 und f(2) = 1",
+   "coach": [
+    "Alles richtig. **Das Ziel „Digitale Werkzeuge zur Analyse von Funktionen nutzen“ ist gemeistert und gespeichert.**\n\n- **Ergebnisse:** Alle drei Nullstellen und beide Extrempunkte stimmen, und du hast Stelle und Wert sauber getrennt.\n- **Rundung:** Du hast $-0{,}005$ richtig gedeutet und mit dem Vorzeichenwechsel zwischen $1{,}86$ und $1{,}87$ belegt, dass die Nullstelle dazwischen liegt.\n- **Hochpunkt:** Die Werte links und rechts sind kleiner, das stützt das Ergebnis des Werkzeugs gut.\n- **Vollständigkeit:** Dein Argument trägt. Die drei Vorzeichenwechsel zeigen, dass es mindestens drei Nullstellen gibt, und bei Grad 3 können es höchstens drei sein.\n\nAls Nächstes käme **„Werkzeugeinstellungen zielgerichtet setzen“**. Dabei wählst du Fenster und Schrittweiten so, dass man im Bild genau das sieht, wonach man fragt.\n\nMöchtest du damit weitermachen oder erst noch Fragen zu diesem Thema klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "1eb7b2ce-f9b1-52dc-aa66-5543c946454b",
+      "expectedStateVersion": 54,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "1eb7b2ce-f9b1-52dc-aa66-5543c946454b",
+      "savedMastery": 1,
+      "stateVersion": 55,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "879f9c84-d6fb-58c3-b219-696e0070d67f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "879f9c84-d6fb-58c3-b219-696e0070d67f",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.3,
+    "learner": 8.1
+   }
+  },
+  {
+   "index": 123,
+   "conversation": 17,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Werkzeugeinstellungen zielgerichtet setzen\n\n**Die Leitfrage:** Was muss im Bild zu sehen sein, damit du deine Frage beantworten kannst? Danach richtest du Fenster (kleinster und größter Wert je Achse) und Gitterabstand ein.\n\n**Beispiel** $y=(x-8)^2+30$, gesucht ist der tiefste Punkt:\n- Im Fenster von $-5$ bis $5$ auf beiden Achsen sieht man **gar nichts**, denn der Graph liegt weit darüber.\n- Passend ist $x$ von $5$ bis $11$ und $y$ von $28$ bis $40$, mit Gitterabstand $1$. So sieht man den Tiefpunkt $(8\\,|\\,30)$ und beide Seiten.\n\nEinfach weit herauszuzoomen hilft oft nicht, weil kleine Unterschiede dann verschwinden.\n\n**Jetzt du:** Untersuche $f(x)=(x-20)\\cdot(x-20{,}4)$.\n\n1. **Graph:** Du willst **beide Nullstellen getrennt** und den **Tiefpunkt dazwischen** erkennen. Wähle die Grenzen beider Achsen und die Gitterabstände. Probiere es aus, sag, was du siehst, und begründe deine Wahl.\n2. **Tabelle:** Die gleiche Frage willst du mit einer Wertetabelle beantworten. Wähle Startwert, Endwert und Schrittweite, gib die Werte an und erkläre, warum diese Schrittweite passt.\n3. **Neue Frage:** Jetzt interessiert dich, wo der Graph die **$y$-Achse** schneidet. Was stellst du um, und warum taugt dein Fenster aus Teil 1 dafür nicht?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "879f9c84-d6fb-58c3-b219-696e0070d67f",
+      "expectedStateVersion": 55,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "879f9c84-d6fb-58c3-b219-696e0070d67f",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.1,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 124,
+   "conversation": 17,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Graph**\n\nIch habe `f(x) = (x-20)(x-20.4)` in Desmos eingegeben und so eingestellt:\n- x von 19,6 bis 20,8, Gitterabstand 0,1\n- y von -0,1 bis 0,4, Gitterabstand 0,05\n\n**Was ich sehe:** Die Parabel schneidet die x-Achse deutlich getrennt bei 20 und 20,4. Dazwischen liegt der Tiefpunkt (20,2 | -0,04) knapp unter der Achse.\n\n**Begründung:** Die Nullstellen kann man direkt an den Faktoren ablesen, sie liegen nur 0,4 auseinander. Der Tiefpunkt liegt in der Mitte, und dort ist f(20,2) = 0,2 · (-0,2) = -0,04. Deshalb müssen beide Achsen sehr fein sein. In einem Fenster wie -5 bis 5 sieht man nichts davon.\n\n**2. Tabelle**\n\nStart 19,8, Ende 20,6, Schrittweite 0,1:\n\n| x | 19,8 | 19,9 | 20,0 | 20,1 | 20,2 | 20,3 | 20,4 | 20,5 | 20,6 |\n|---|---|---|---|---|---|---|---|---|---|\n| f(x) | 0,12 | 0,05 | 0 | -0,03 | -0,04 | -0,03 | 0 | 0,05 | 0,12 |\n\n**Warum diese Schrittweite:** Damit werden 20, 20,2 und 20,4 genau getroffen. Außerdem sieht man, dass die Werte erst fallen und dann wieder steigen, symmetrisch um 20,2. Mit Schrittweite 1 ab 19 hätte ich nur 19, 20, 21 mit den Werten 1,4, 0 und 0,6. Dann würde ich die zweite Nullstelle und den Bereich unter der Achse übersehen.\n\n**3. y-Achse**\n\nDer Schnittpunkt mit der y-Achse liegt bei x = 0: f(0) = (-20) · (-20,4) = 408, also (0 | 408).\n\n**Neue Einstellung:**\n- x von -5 bis 25, Gitterabstand 5\n- y von -50 bis 450, Gitterabstand 50\n\nDas Fenster aus Teil 1 taugt dafür nicht, weil x = 0 gar nicht darin liegt und 408 weit über 0,4 ist. Im neuen Fenster sieht man dafür die beiden Nullstellen nicht mehr getrennt, und der Tiefpunkt sieht so aus, als würde er die x-Achse nur berühren.",
+   "coach": [
+    "Alles stimmt, auch die Tabellenwerte und $f(0)=408$. **Das Ziel „Werkzeugeinstellungen zielgerichtet setzen“ ist gemeistert und gespeichert.**\n\n- **Fenster:** Du hast die Grenzen aus der Lage der Nullstellen und der Tiefe $-0{,}04$ abgeleitet statt blind zu zoomen.\n- **Tabelle:** Deine Schrittweite trifft alle drei wichtigen Stellen, und dein Gegenbeispiel mit Schrittweite $1$ zeigt gut, was sonst verloren geht.\n- **Neue Frage:** Du hast erkannt, dass eine andere Frage ein anderes Fenster braucht, und auch benannt, was dabei unsichtbar wird.\n\nAls Nächstes käme **„Digitale Werkzeuge korrekt einsetzen“**. Dabei geht es darum, Eingaben richtig zu formulieren, vor allem mit Klammern, und die passende Werkzeugfunktion zu wählen, auch in CAS und Tabellenkalkulation.\n\nMöchtest du damit weitermachen oder erst noch Fragen klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "879f9c84-d6fb-58c3-b219-696e0070d67f",
+      "expectedStateVersion": 55,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "879f9c84-d6fb-58c3-b219-696e0070d67f",
+      "savedMastery": 1,
+      "stateVersion": 56,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "14af09c2-999f-52fa-8d42-1f2f6b23629b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "14af09c2-999f-52fa-8d42-1f2f6b23629b",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.4,
+    "learner": 9.1
+   }
+  },
+  {
+   "index": 125,
+   "conversation": 17,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Digitale Werkzeuge korrekt einsetzen\n\n**1. Eingaben eindeutig machen.** Ein Werkzeug rechnet genau das, was du tippst. Auf Papier zeigt der Bruchstrich, was zum Nenner gehört. In einer Zeile musst du das mit Klammern sagen:\n- $\\frac{6}{x+4}$ gibst du als `6/(x+4)` ein. Bei $x=2$ kommt $1$ heraus.\n- `6/x+4` liefert an derselben Stelle $7$.\n\nIn der Tabellenkalkulation steht statt $x$ die Zelle, etwa `=6/(A2+4)`.\n\n**2. Die passende Funktion wählen.**\n- **Wert berechnen:** Wie groß ist $y$ bei bekanntem $x$?\n- **Nullstellen suchen:** Für welches $x$ ist $y=0$?\n- **Gleichung lösen (CAS, Computeralgebrasystem):** Für welches $x$ gilt eine Gleichung?\n\n**Jetzt du:** Gegeben ist $g(x)=\\dfrac{(x-3)^2}{x+2}$.\n\n1. **Tabellenkalkulation:** Der $x$-Wert steht in A2. Welche Formel tippst du in B2? Probiere sie mit $x=8$ aus.\n2. **Probe:** Nenne eine typische falsche Eingabe, bei der Klammern fehlen. Zeige an einer leicht zu rechnenden Stelle, dass sie etwas anderes liefert als deine richtige Formel.\n3. **CAS:** Du willst wissen, für welche $x$ gilt: $g(x)=4$. Welchen Befehl gibst du ein (zum Beispiel in GeoGebra CAS), und was kommt heraus? Prüfe das Ergebnis.\n4. **Funktion wählen:** Welche Werkzeugfunktion nimmst du für „Wie groß ist $g(0)$?“ und welche für „Wo ist $g(x)=0$?“ Gib beide Ergebnisse an."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "14af09c2-999f-52fa-8d42-1f2f6b23629b",
+      "expectedStateVersion": 56,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "14af09c2-999f-52fa-8d42-1f2f6b23629b",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.5,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 126,
+   "conversation": 17,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Tabellenkalkulation**\n\nIn B2 tippe ich `=(A2-3)^2/(A2+2)`.\nMit A2 = 8 ergibt das (8-3)² / (8+2) = 25/10 = **2,5**.\n\n**2. Probe**\n\nEine falsche Eingabe wäre `=(A2-3)^2/A2+2`, also ohne Klammer um den Nenner.\nBei x = 3 liefert die richtige Formel 0/5 = **0**, die falsche 0/3 + 2 = **2**. Das Werkzeug teilt nämlich nur durch A2 und addiert die 2 erst danach.\n\n**3. CAS**\n\nIn GeoGebra CAS gebe ich `Löse((x-3)^2/(x+2)=4, x)` ein.\nEs kommt **x = 5 - 2√6 ≈ 0,10** und **x = 5 + 2√6 ≈ 9,90** heraus.\n\nVon Hand nachgerechnet (für x ≠ -2):\n(x-3)² = 4(x+2)\nx² - 6x + 9 = 4x + 8\nx² - 10x + 1 = 0\nx = 5 ± √24\n\nEinsetzen der gerundeten Werte:\n- g(0,10) = 8,41/2,10 ≈ 4,005\n- g(9,90) = 47,61/11,9 ≈ 4,001\n\nBeides ist ungefähr 4, die kleine Abweichung kommt vom Runden.\n\n**4. Funktion wählen**\n\n- **g(0):** Hier nehme ich \"Wert berechnen\", also `g(0)` eingeben. Ergebnis: 9/2 = **4,5**.\n- **g(x) = 0:** Hier suche ich die Nullstellen, im CAS mit `Löse(g(x)=0, x)`. Ergebnis: **x = 3**, denn der Zähler ist dort 0 und der Nenner 5.\n\nDabei ist mir aufgefallen, dass g bei x = 3 das Vorzeichen nicht wechselt, weil (x-3)² nie negativ ist. In einer Tabelle mit ungünstiger Schrittweite könnte man diese Nullstelle also leicht übersehen.",
+   "coach": [
+    "Alles richtig. **Das Ziel „Digitale Werkzeuge korrekt einsetzen“ ist gemeistert und gespeichert.**\n\n- **Eingaben:** Deine Formel stimmt, und dein Gegenbeispiel zeigt an $x=3$ klar den Unterschied ($0$ statt $2$).\n- **CAS:** Die Lösungen $5\\pm2\\sqrt6$ passen. Du hast sie von Hand bestätigt und die Rundungsabweichung richtig gedeutet.\n- **Funktionswahl:** Du hast „Wert an einer Stelle“ und „Stelle zu einem Wert“ sauber unterschieden.\n\nDeine Beobachtung zu $x=3$ ist stark. Dort berührt der Graph die $x$-Achse nur, deshalb würde eine Suche nach Vorzeichenwechseln diese Nullstelle nicht finden.\n\nAls Nächstes käme **„Tool-Ausgaben interpretieren“**. Dabei deutest du Werte aus Tabellen und Graphen im Sachzusammenhang und prüfst, ob sie dort überhaupt sinnvoll sind.\n\nMöchtest du damit weitermachen oder erst noch Fragen klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "14af09c2-999f-52fa-8d42-1f2f6b23629b",
+      "expectedStateVersion": 56,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "14af09c2-999f-52fa-8d42-1f2f6b23629b",
+      "savedMastery": 1,
+      "stateVersion": 57,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7ac32297-023c-5914-9109-6285e4ce5846",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7ac32297-023c-5914-9109-6285e4ce5846",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.8,
+    "learner": 8.2
+   }
+  },
+  {
+   "index": 127,
+   "conversation": 17,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. Deine gemeisterten Ziele sind gespeichert.\n\nZum Weitermachen wähle auf [skillpilot.com](https://skillpilot.com/) wieder **„Lernen starten“**, denn der aktuelle Start gilt nur 24 Stunden. Frohe Weihnachten und bis bald! 🎄"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7ac32297-023c-5914-9109-6285e4ce5846",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.7
+   }
+  },
+  {
+   "index": 128,
+   "conversation": 18,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Tool-Ausgaben interpretieren**\n\nEin Rechner rechnet auch dort weiter, wo die Situation längst nicht mehr passt. Deshalb fragst du bei jeder Ausgabe:\n\n1. **Was bedeutet sie?** Was ist Eingabe, was ist Ausgabe, und in welchen Einheiten?\n2. **Kann das sein?** Ist der Wert in der Situation überhaupt möglich?\n\n**Beispiel:** Ein Becken enthält 18 Liter und verliert jede Minute 4 Liter. Das Modell ist V(t) = 18 − 4t, mit t in Minuten.\n\n- Die Tabellenzeile (3 | 6) bedeutet: Nach 3 Minuten sind noch 6 Liter im Becken.\n- Die Zeile (5 | −2) ist zwar richtig gerechnet, aber ein Becken kann keine −2 Liter enthalten. Es ist schon nach 4,5 Minuten leer, danach gilt das Modell nicht mehr.\n\n**Jetzt du: Welche Zeile beschreibt eine Fahrt?**\n\nEin Tarif für eine Fahrt kostet 5 Euro Grundpreis und 2 Euro je gefahrenem Kilometer. Die Tabelle zum Gesamtpreis meldet die Paare (−1 | 3) und (3 | 11), mit den Kilometern zuerst.\n\n- Deute beide Zeilen.\n- Wie viel vom zweiten Preis entfällt auf die gefahrene Strecke?\n\nSchreib deine Überlegung in eigenen Worten auf. Wenn etwas unklar ist, frag einfach nach."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 57,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7ac32297-023c-5914-9109-6285e4ce5846",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "b29a6ece-30f8-5ced-9782-4df1bcbad284"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "7ac32297-023c-5914-9109-6285e4ce5846",
+      "expectedStateVersion": 57,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7ac32297-023c-5914-9109-6285e4ce5846",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11
+   }
+  },
+  {
+   "index": 129,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Modell:** P(k) = 5 + 2k, mit k in Kilometern (Eingabe) und P in Euro (Ausgabe).\n\n- **(−1 | 3):** Das hieße, bei −1 Kilometern kostet die Fahrt 3 Euro. Gerechnet stimmt es (5 + 2 · (−1) = 3), aber man kann keine negative Strecke fahren. Diese Zeile beschreibt also keine Fahrt. Das Modell gilt nur für k ≥ 0.\n- **(3 | 11):** Eine Fahrt von 3 Kilometern kostet 11 Euro (5 + 2 · 3 = 11). Das ist möglich und beschreibt eine echte Fahrt.\n\nAuf die gefahrene Strecke entfallen beim zweiten Preis 2 · 3 = **6 Euro**. Die restlichen 5 Euro sind der Grundpreis (Probe: 5 + 6 = 11).",
+   "coach": [
+    "**Alles richtig.** Du hast Eingabe und Ausgabe mit Einheiten benannt, die unmögliche Zeile über die negative Strecke ausgeschlossen und den Preis sauber in 6 Euro Fahrtkosten und 5 Euro Grundpreis getrennt.\n\nEine Tabelle hast du damit gedeutet. Jetzt fehlen noch **Graph und Zahlenwerte**.\n\n**Ballwurf vom Balkon**\n\nEin Ball wird von einem Balkon nach oben geworfen und fällt dann bis auf den Boden. Ein Tool zeichnet dazu h(t) = −5t² + 10t + 15, mit der Zeit t in Sekunden nach dem Abwurf und der Höhe h in Metern.\n\n**Der Graph:** Die waagerechte t-Achse reicht von −2 bis 4, die senkrechte h-Achse von −10 bis 25. Zu sehen ist eine nach unten geöffnete Parabel mit dem Hochpunkt (1 | 20). Sie schneidet die t-Achse bei (−1 | 0) und (3 | 0) und die h-Achse bei (0 | 15).\n\n**Zusätzlich meldet das Tool:** „h(t) = 10 für t ≈ −0,414 und t ≈ 2,414“\n\n1. Was bedeuten die Punkte (0 | 15), (1 | 20) und (3 | 0) für den Ball?\n2. Was sagt die Meldung zur Höhe von 10 Metern aus?\n3. Welche Teile des Graphen und welche Werte passen nicht zum Wurf, und warum?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7ac32297-023c-5914-9109-6285e4ce5846",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.2,
+    "learner": 3.9
+   }
+  },
+  {
+   "index": 130,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Die Punkte**\n- **(0 | 15):** Beim Abwurf (t = 0) ist der Ball 15 m hoch. Das ist also die Höhe des Balkons. Probe: h(0) = 15.\n- **(1 | 20):** Nach 1 Sekunde erreicht der Ball seine größte Höhe von 20 m. Probe: h(1) = −5 + 10 + 15 = 20.\n- **(3 | 0):** Nach 3 Sekunden kommt der Ball auf dem Boden auf. Probe: h(3) = −45 + 30 + 15 = 0.\n\n**2. Die Meldung zu 10 m**\n\nNachgerechnet: −5t² + 10t + 15 = 10 ergibt t² − 2t − 1 = 0, also t = 1 ± √2, das sind etwa −0,414 und 2,414.\n\nNur **t ≈ 2,414** passt zum Wurf: Nach etwa 2,4 Sekunden ist der Ball beim Herunterfallen 10 m hoch. Der Wert t ≈ −0,414 liegt vor dem Abwurf und zählt nicht. Beim Hochfliegen kommt der Ball also nie an 10 m vorbei, weil er schon auf 15 m startet.\n\n**3. Was nicht passt**\n- **t < 0:** Da war der Ball noch nicht geworfen. Deshalb gehören der Graphteil links der h-Achse, der Schnittpunkt (−1 | 0) und t ≈ −0,414 nicht zum Wurf.\n- **t > 3:** Der Ball ist schon am Boden, aber der Graph läuft ins Negative weiter, z. B. h(4) = −25. Unter den Boden kann er nicht fallen.\n\nDas Modell passt also nur für **0 ≤ t ≤ 3**, mit Höhen zwischen 0 m und 20 m.",
+   "coach": [
+    "**Sehr gut gelöst. „Tool-Ausgaben interpretieren“ ist damit gemeistert und gespeichert.**\n\n- Du hast die drei Punkte als Abwurfhöhe, höchsten Punkt und Aufprall gedeutet.\n- Von den beiden gemeldeten Zeiten hast du nur die passende behalten und die andere begründet verworfen.\n- Du hast den Gültigkeitsbereich 0 ≤ t ≤ 3 mit Höhen von 0 m bis 20 m selbst bestimmt.\n\nAls Nächstes folgt **„Einstellungen dokumentieren und reproduzieren“**: Wie hältst du fest, was du am Rechner eingestellt hast, damit jemand anderes dasselbe Ergebnis bekommt?\n\nWollen wir damit weitermachen, oder möchtest du vorher noch etwas zum Ballwurf fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "7ac32297-023c-5914-9109-6285e4ce5846",
+      "expectedStateVersion": 57,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "7ac32297-023c-5914-9109-6285e4ce5846",
+      "savedMastery": 1,
+      "stateVersion": 58,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "56f9632d-37fe-5edf-a654-f53dbb373c91",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "56f9632d-37fe-5edf-a654-f53dbb373c91",
+    "masteredBlockGoals": 5,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.7,
+    "learner": 6.2
+   }
+  },
+  {
+   "index": 131,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Einstellungen dokumentieren und reproduzieren**\n\nDie Leitfrage ist: Könnte jemand, der nur dein Protokoll liest, genau dieselbe Ausgabe erzeugen? Stehen im Heft nur die Ergebnisse 1, 2 und 5, weiß niemand, wie sie entstanden sind.\n\n**Ein vollständiger Eintrag für eine Tabelle:**\n\n- **Term:** y = x² + k\n- **Parameter:** k = 1\n- **Eingaben:** von x = 0 bis einschließlich x = 2\n- **Schrittweite:** 1\n- **Anzeige:** ganze Zahlen\n- **Kontrollwert:** (2 | 5)\n\nBei einem **Graphen** notierst du stattdessen die Grenzen und die Einteilung beider Achsen. Bei einer **Suche** (etwa nach Nullstellen) gehören die Suchart und der Suchbereich dazu.\n\n**Jetzt du: Eine Tabelle für die Vertretung**\n\nIm Heft steht: „y = kx − 1, letzte Zeile 5“. Der Lauf nutzte k = 3, Eingaben von 1 bis 2 in Schritten von 0,5 und eine Nachkommastelle in der Ausgabe.\n\n- Schreibe eine wiederholbare Anweisung mit allen Wertepaaren.\n- Warum genügt der Heftsatz allein nicht?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "56f9632d-37fe-5edf-a654-f53dbb373c91",
+      "expectedStateVersion": 58,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "56f9632d-37fe-5edf-a654-f53dbb373c91",
+    "masteredBlockGoals": 5,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.8,
+    "learner": 1.4
+   }
+  },
+  {
+   "index": 132,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Wiederholbare Anweisung**\n\n- **Term:** y = kx − 1\n- **Parameter:** k = 3, also y = 3x − 1\n- **Eingaben:** von x = 1 bis einschließlich x = 2\n- **Schrittweite:** 0,5\n- **Anzeige:** Ausgabe (y) mit einer Nachkommastelle\n- **Kontrollwert:** (2 | 5,0)\n\n**Rechnung und Wertepaare**\n\n- x = 1: 3 · 1 − 1 = 2, also (1 | 2,0)\n- x = 1,5: 3 · 1,5 − 1 = 3,5, also (1,5 | 3,5)\n- x = 2: 3 · 2 − 1 = 5, also (2 | 5,0)\n\nProbe: Wenn x um 0,5 wächst, wächst y immer um 3 · 0,5 = 1,5. Das passt.\n\n**Warum der Heftsatz nicht genügt**\n\nBei „y = kx − 1, letzte Zeile 5“ fehlen k, der Startwert, der Endwert, die Schrittweite und die Anzeige. Man weiß nicht einmal, zu welchem x die 5 gehört. Verschiedene Einstellungen können auf dieselbe letzte Zeile führen: Mit k = 2 und x = 3 kommt auch 2 · 3 − 1 = 5 heraus. Die Tabelle davor wäre dann aber eine andere.",
+   "coach": [
+    "**Das ist vollständig und richtig.** Deine Anweisung enthält alles, was man zum Nachmachen braucht, und alle drei Wertepaare stimmen. Mit dem Gegenbeispiel k = 2, x = 3 hast du gezeigt, warum die letzte Zeile allein nichts festlegt.\n\nFür Tabellen sitzt das. Jetzt fehlen noch **Graph und Suche**.\n\n**Noahs Nullstelle**\n\nNoah erzählt: „Ich habe y = x² − a mit a = 5 zeichnen lassen. Die Kurve war blau. Nach rechts und links ging das Fenster von −4 bis 4, mit einem Teilstrich bei jeder ganzen Zahl. Nach unten und oben ging es von −6 bis 12, mit Teilstrichen im Abstand 2. Dann habe ich die numerische Nullstellensuche zwischen 0 und 4 benutzt und auf zwei Nachkommastellen anzeigen lassen. Heraus kam x ≈ 2,24.“\n\n1. Schreibe daraus ein Protokoll, mit dem jemand Graph und Ergebnis genau wiederherstellen kann. Lass weg, was dafür nicht nötig ist.\n2. Lea sucht stattdessen zwischen −4 und 0. Was wird ihr Gerät melden, und was folgt daraus für dein Protokoll?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "56f9632d-37fe-5edf-a654-f53dbb373c91",
+    "masteredBlockGoals": 5,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.8,
+    "learner": 4.5
+   }
+  },
+  {
+   "index": 133,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Protokoll**\n\n- **Term:** y = x² − a\n- **Parameter:** a = 5, also y = x² − 5\n- **x-Achse:** von −4 bis 4, Teilstrich alle 1\n- **y-Achse:** von −6 bis 12, Teilstrich alle 2\n- **Suche:** numerische Nullstellensuche im Bereich 0 ≤ x ≤ 4\n- **Anzeige:** zwei Nachkommastellen\n- **Ergebnis zur Kontrolle:** x ≈ 2,24\n\nDie blaue Farbe habe ich weggelassen, weil sie weder die Form des Graphen noch das Ergebnis ändert.\n\nProbe: x² − 5 = 0 ergibt x = ±√5 ≈ ±2,236. Im Bereich von 0 bis 4 liegt nur +2,24.\n\n**2. Leas Suche**\n\nIhr Gerät wird **x ≈ −2,24** melden, weil zwischen −4 und 0 die andere Nullstelle −√5 liegt. Die Parabel ist symmetrisch zur y-Achse.\n\nFür das Protokoll heißt das: Der **Suchbereich muss unbedingt drinstehen**. Term, Parameter und Fenster sind bei Lea und Noah gleich, trotzdem kommt ein anderes Ergebnis heraus. „Nullstelle gesucht“ allein reicht also nicht. Außerdem ist x ≈ 2,24 nicht die einzige Nullstelle der Funktion, sondern nur die im Bereich von 0 bis 4.",
+   "coach": [
+    "**Richtig gelöst. „Einstellungen dokumentieren und reproduzieren“ ist damit gemeistert und gespeichert.**\n\n- Dein Protokoll enthält Term, Parameter, beide Achsen mit Einteilung, Suchart, Suchbereich und Anzeige. Die Farbe hast du begründet weggelassen.\n- Du hast Leas Ergebnis x ≈ −2,24 richtig vorhergesagt und daraus gefolgert, dass der Suchbereich ins Protokoll gehört.\n\nAls Nächstes folgt **„Tool-Ergebnisse kritisch prüfen“**: Warum kann ein Rechner etwas anzeigen, das so gar nicht stimmt, etwa durch Runden oder ein ungünstiges Fenster, und wie deckst du das auf?\n\nWollen wir damit weitermachen, oder möchtest du vorher noch etwas fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "56f9632d-37fe-5edf-a654-f53dbb373c91",
+      "expectedStateVersion": 58,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "56f9632d-37fe-5edf-a654-f53dbb373c91",
+      "savedMastery": 1,
+      "stateVersion": 59,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b29a6ece-30f8-5ced-9782-4df1bcbad284",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b29a6ece-30f8-5ced-9782-4df1bcbad284",
+    "masteredBlockGoals": 6,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.7,
+    "learner": 5.3
+   }
+  },
+  {
+   "index": 134,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Tool-Ergebnisse kritisch prüfen**\n\nEin Rechner kann dich täuschen, obwohl er richtig rechnet, weil er nur gerundet und nur einen Ausschnitt anzeigt.\n\n**Beispiel:** y = (x − 1,11) · (x − 1,14) hat zwei Nullstellen, 1,11 und 1,14.\n\n- **Rundung:** Zeigt das Gerät x nur auf Zehntel an, heißen beide „1,1“. Bei x = 1,1 ist aber y = 0,0004, also nicht null.\n- **Darstellung:** In einem großen Fenster liegen beide Stellen so dicht beieinander, dass sie wie eine aussehen können.\n- **Gegencheck:** Mehr Nachkommastellen anzeigen, enger zoomen oder selbst einsetzen. Bei x = 1,12 ist y = −0,0002, die Kurve liegt dazwischen also unter der Achse.\n\n**Jetzt du: Eine Null in der Wertespalte**\n\nZu y = x/80 zeigt die Wertespalte bei x = 1/4 die Ausgabe 0,00, gerundet auf zwei Nachkommastellen. Jemand meldet dort eine Nullstelle.\n\n- Prüfe diese Meldung.\n- Beschreibe eine zweite Ausgabe, die den Unterschied sichtbar macht."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "b29a6ece-30f8-5ced-9782-4df1bcbad284",
+      "expectedStateVersion": 59,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b29a6ece-30f8-5ced-9782-4df1bcbad284",
+    "masteredBlockGoals": 6,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.3,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 135,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Prüfung der Meldung**\n\nIch setze x = 1/4 selbst ein:\n\ny = (1/4) / 80 = 1/320 = 0,003125\n\nDas ist **nicht null**, also liegt bei x = 1/4 **keine Nullstelle**. Die Anzeige 0,00 entsteht nur durch das Runden auf zwei Nachkommastellen, denn 0,003125 liegt unter 0,005 und wird abgerundet.\n\nDie einzige Nullstelle ist x = 0: x/80 = 0 gilt nur, wenn x = 0 ist.\n\n**Zweite Ausgabe, die den Unterschied zeigt**\n\nIch stelle die Wertespalte auf **vier Nachkommastellen** und lasse zum Vergleich auch x = 0 anzeigen:\n\n| x | y (4 Nachkommastellen) |\n|---|---|\n| 0 | 0,0000 |\n| 0,25 | 0,0031 |\n\nJetzt sieht man, dass nur bei x = 0 eine Null steht und bei x = 0,25 ein kleiner positiver Wert.\n\nMehr Stellen allein beweisen aber noch nicht, dass etwas null ist, weil auch 0,0000 gerundet sein könnte. Sicher ist es erst durch das exakte Einsetzen: 0/80 = 0.",
+   "coach": [
+    "**Richtig.** Du hast die gerundete Null mit dem exakten Wert 1/320 widerlegt und eine Anzeige gewählt, die 0 und 0,0031 unterscheidet. Gut ist auch dein Hinweis, dass mehr Stellen allein noch kein Beweis sind.\n\nDen Rundungsfehler hast du erkannt. Jetzt fehlt noch ein **Darstellungsfehler** am Graphen.\n\n**Berührt oder schneidet die Kurve?**\n\nEin Tool zeichnet y = x² − 6x + 8,99 im Fenster −10 ≤ x ≤ 10 und −50 ≤ y ≤ 100. Zu sehen ist eine nach oben geöffnete Parabel, deren tiefster Punkt bei x = 3 genau auf der x-Achse zu liegen scheint. Die Achse schneidet sie bei (0 | 8,99), was wie etwa 9 aussieht.\n\nTim sagt: „Es gibt genau eine Nullstelle, nämlich x = 3.“\n\n1. Prüfe Tims Aussage mit einer Rechnung und bestimme, wie viele Nullstellen es wirklich gibt und wo sie liegen.\n2. Erkläre, warum das Bild täuscht.\n3. Gib ein Fenster an, in dem man den wahren Verlauf erkennt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b29a6ece-30f8-5ced-9782-4df1bcbad284",
+    "masteredBlockGoals": 6,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.8,
+    "learner": 4.7
+   }
+  },
+  {
+   "index": 136,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Prüfung von Tims Aussage**\n\nZuerst setze ich x = 3 ein:\n\ny = 9 − 18 + 8,99 = **−0,01**\n\nBei x = 3 ist y also nicht null, der tiefste Punkt liegt knapp **unter** der x-Achse.\n\nDann suche ich die Nullstellen:\n\nx² − 6x + 8,99 = 0\n(x − 3)² − 0,01 = 0\n(x − 3)² = 0,01\nx − 3 = ±0,1\n\nEs gibt also **zwei Nullstellen: x = 2,9 und x = 3,1**. Tim liegt falsch.\n\nProbe: 2,9² − 6 · 2,9 + 8,99 = 8,41 − 17,4 + 8,99 = 0, und 3,1² − 6 · 3,1 + 8,99 = 9,61 − 18,6 + 8,99 = 0.\n\n**2. Warum das Bild täuscht**\n\nDie y-Achse reicht von −50 bis 100, das sind 150 Einheiten. Die Kurve taucht aber nur 0,01 unter die Achse, und das ist viel dünner als der gezeichnete Strich. Auch die beiden Nullstellen liegen nur 0,2 auseinander, bei einer x-Achse, die 20 Einheiten breit ist. Deshalb sieht es so aus, als würde die Parabel die Achse nur berühren.\n\n**3. Besseres Fenster**\n\n**2,7 ≤ x ≤ 3,3** und **−0,02 ≤ y ≤ 0,09**\n\nDort sieht man, dass die Parabel die x-Achse bei 2,9 und 3,1 schneidet und ihr Scheitel (3 | −0,01) darunter liegt. An den Rändern ist y = 0,3² − 0,01 = 0,08, das passt also noch ins Fenster.",
+   "coach": [
+    "**Sehr stark. „Tool-Ergebnisse kritisch prüfen“ ist damit gemeistert und gespeichert.**\n\n- Du hast Tims Aussage durch Einsetzen widerlegt (y = −0,01) und beide Nullstellen 2,9 und 3,1 bestimmt und geprüft.\n- Du hast die Täuschung mit dem Maßstab erklärt: Ein Abstand von 0,01 verschwindet in einem 150 Einheiten hohen Fenster.\n- Dein neues Fenster macht den Verlauf sichtbar.\n\nAls Nächstes folgt **„Handrechnung mit digitaler Kontrolle kombinieren“**: Du rechnest selbst, prüfst mit dem Werkzeug und klärst, woher eine Abweichung kommt.\n\nWollen wir damit weitermachen, oder möchtest du vorher noch etwas fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "b29a6ece-30f8-5ced-9782-4df1bcbad284",
+      "expectedStateVersion": 59,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "b29a6ece-30f8-5ced-9782-4df1bcbad284",
+      "savedMastery": 1,
+      "stateVersion": 60,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7c4e8d59-4acb-5f62-a387-c804c6fa23e0",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7c4e8d59-4acb-5f62-a387-c804c6fa23e0",
+    "masteredBlockGoals": 7,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.6,
+    "learner": 5.7
+   }
+  },
+  {
+   "index": 137,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Handrechnung mit digitaler Kontrolle kombinieren**\n\nEine gute Kontrolle ist ein **zweiter Weg**: Du rechnest von Hand, das Werkzeug sucht zum Beispiel grafisch den Schnittpunkt. Weichen beide ab, ist die Frage, woran es liegt.\n\n**Beispiel:** Wo hat y = 3x − 2 die Höhe 5?\n\n- **Von Hand:** 3x = 7, also x = 7/3.\n- **Digital:** Der Schnitt mit der Geraden y = 5 wird als 2,33 angezeigt.\n- **Einordnen:** 3 · 2,33 − 2 = 4,99. Die kleine Lücke kommt vom Runden. Hätte das Gerät 3,33 gemeldet, ergäbe das 7,99. Das wäre keine Rundung, sondern ein Fehler in der Eingabe, der Bedienung oder der Rechnung.\n\n**Jetzt du: Wessen Vorzeichen stimmt?**\n\nFür den Schnitt von y = 2x + 7 und y = 1 − x steht im Heft x = 2. Eine digitale Schnittsuche meldet (−2 | 3).\n\n- Rekonstruiere die Handrechnung Schritt für Schritt.\n- Prüfe beide Stellen.\n- Erkläre die Abweichung."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "7c4e8d59-4acb-5f62-a387-c804c6fa23e0",
+      "expectedStateVersion": 60,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7c4e8d59-4acb-5f62-a387-c804c6fa23e0",
+    "masteredBlockGoals": 7,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.5,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 138,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Handrechnung Schritt für Schritt**\n\n2x + 7 = 1 − x  | + x\n3x + 7 = 1  | − 7\n3x = −6  | : 3\n**x = −2**\n\nDann y ausrechnen: y = 1 − (−2) = 3. Der Schnittpunkt ist also **(−2 | 3)**.\n\n**Beide Stellen prüfen**\n\n| Stelle | y = 2x + 7 | y = 1 − x | gleich? |\n|---|---|---|---|\n| x = 2 | 11 | −1 | nein |\n| x = −2 | 3 | 3 | ja |\n\nDie digitale Meldung stimmt, der Hefteintrag x = 2 ist falsch.\n\n**Abweichung erklären**\n\nMit Runden hat das nichts zu tun, denn 2 und −2 liegen 4 auseinander, und −2 ist ein exakter Wert. Es ist ein **Vorzeichenfehler** in der Handrechnung. Am wahrscheinlichsten wurde bei 1 − 7 statt −6 eine 6 geschrieben, dann kommt aus 3x = 6 genau x = 2 heraus. Sicher sagen kann ich das aber nicht, weil im Heft nur das Ergebnis steht und nicht der Rechenweg.",
+   "coach": [
+    "**Alles richtig.** Deine Umformung stimmt, du hast beide Stellen in beiden Termen geprüft und das Vorzeichen als Fehlerquelle erkannt. Deine Vermutung mit 6 statt −6 ist plausibel, und du hast sie zu Recht nur als Vermutung bezeichnet.\n\nDu hast einen echten Fehler aufgedeckt. Jetzt fehlt noch der andere Fall, in dem eine Abweichung genauer eingeordnet werden muss.\n\n**Hat das Werkzeug unrecht?**\n\nGesucht ist der Schnitt von y = 7x − 1 und y = x + 3. Das Werkzeug meldet auf zwei Nachkommastellen **x ≈ 0,67**.\n\nBen setzt 0,67 in beide Terme ein, bekommt zwei verschiedene Höhen und sagt: „Das Werkzeug rechnet falsch.“\n\nKontrolliere das mit deiner eigenen Handrechnung und beurteile Bens Aussage."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7c4e8d59-4acb-5f62-a387-c804c6fa23e0",
+    "masteredBlockGoals": 7,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.1,
+    "learner": 4.8
+   }
+  },
+  {
+   "index": 139,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Handrechnung**\n\n7x − 1 = x + 3  | − x\n6x − 1 = 3  | + 1\n6x = 4  | : 6\n**x = 2/3**\n\nDann y ausrechnen: y = 2/3 + 3 = 11/3. Probe im anderen Term: 7 · 2/3 − 1 = 14/3 − 3/3 = 11/3. Beide sind gleich, der Schnittpunkt ist also **(2/3 | 11/3)**.\n\n**Bens Einsetzen nachgerechnet**\n\n- 7 · 0,67 − 1 = 3,69\n- 0,67 + 3 = 3,67\n\nDie Höhen unterscheiden sich um 0,02.\n\n**Beurteilung**\n\nBen hat richtig beobachtet, aber falsch gefolgert. Das Werkzeug rechnet nicht falsch: 2/3 = 0,6666…, und auf zwei Nachkommastellen gerundet ist das genau 0,67. Die Anzeige ist also ein gerundeter Wert und nicht die exakte Schnittstelle.\n\nDass die Lücke 0,02 groß ist, passt dazu. x ist um 0,67 − 2/3 = 1/300 zu groß. Die erste Gerade hat die Steigung 7 und die zweite die Steigung 1, der Unterschied wächst also mit 6 je Einheit in x: 6 · 1/300 = 0,02. Die steile Gerade vergrößert den kleinen Rundungsfehler.\n\n**Kontrolle am Gerät:** Mit mehr Nachkommastellen (z. B. 0,6667) wird die Lücke viel kleiner: 7 · 0,6667 − 1 = 3,6669 und 0,6667 + 3 = 3,6667. Exakt null wird sie nur mit x = 2/3.",
+   "coach": [
+    "**Ausgezeichnet. „Handrechnung mit digitaler Kontrolle kombinieren“ ist damit gemeistert und gespeichert.**\n\n- Du hast den Schnittpunkt exakt als (2/3 | 11/3) bestimmt und in beiden Termen geprüft.\n- Du hast Bens Beobachtung von seiner Schlussfolgerung getrennt: Die Lücke von 0,02 kommt vom Runden und nicht von einem Rechenfehler des Geräts.\n- Besonders gut ist deine Begründung, warum aus dem Rundungsfehler 1/300 eine Lücke von 6 · 1/300 = 0,02 wird.\n\nAls Nächstes folgt die Prüfung **„Wann ist der Ton eingeschaltet?“** mit **12 Punkten**. Sie funktioniert wie eine Klassenarbeit: Du bekommst alle Teile auf einmal, bearbeitest sie allein ohne Hinweise und gibst einmal vollständig ab. Danach bewerte ich sie.\n\nMöchtest du jetzt mit der Prüfung weitermachen, oder vorher noch etwas fragen oder eine Pause einlegen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "7c4e8d59-4acb-5f62-a387-c804c6fa23e0",
+      "expectedStateVersion": 60,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "7c4e8d59-4acb-5f62-a387-c804c6fa23e0",
+      "savedMastery": 1,
+      "stateVersion": 61,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8dbb25ed-1d13-5751-a78c-0ced07778ba7",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8dbb25ed-1d13-5751-a78c-0ced07778ba7",
+    "masteredBlockGoals": 8,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.4,
+    "learner": 4.9
+   }
+  },
+  {
+   "index": 140,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Wann ist der Ton eingeschaltet?**\n\n**Prüfung, 12 Punkte.** Bearbeite alle Teile allein und gib sie zusammen in einer vollständigen Abgabe ab.\n\n---\n\n**A · Die Einstellung**\n\nEin Ton läuft, solange der Steuerwert H(t) = s² − (t − 6)² positiv ist. Die Zeit t zählt in Sekunden von 0 bis 12. Die einstellbare Zahl s ist positiv und kleiner als eins.\n\nStelle für einen Probelauf s = 0,1 und dann s = 0,2 ein oder verwende die folgenden Ausgaben. Bei t = 5,9 und t = 6 liefert der erste Lauf 0 und 0,01, der zweite 0,03 und 0,04.\n\nBeschreibe, wie du die Graphen erzeugst und vergleichst. Dokumentiere an beiden Läufen, was sich am Graphen ändert und was an derselben Stelle bleibt. Für die Aufführung soll der Ton insgesamt genau 0,06 Sekunden lang laufen. Bestimme und begründe die nötige Einstellung.\n\n---\n\n**B · Das Archiv**\n\nEin anderer Lauf verwendet s = 0,02. Das Bild zeigt eine einzige Marke auf der Zeitachse. In der Liste stehen zweimal 6,0 Sekunden. Für die Beschriftung wird auf Zehntel gerundet. Das Bild belegt waagerecht eine Spalte je Zehntelsekunde, jeweils zentriert auf der beschrifteten Zeit. Ein Auszug mit höherer Genauigkeit nennt diese Werte:\n\n| Zeit t | 5,97 | 5,98 | 6,00 | 6,02 | 6,03 |\n|---|---|---|---|---|---|\n| Steuerwert | −0,0005 | 0 | 0,0004 | 0 | −0,0005 |\n\nWann beginnt und wann endet der Ton, und ist er genau an diesen beiden Zeitpunkten zu hören? Wie groß ist der höchste Steuerwert und wann tritt er auf? Begründe beide Antworten am Term.\n\nSchreibe ein kurzes Protokoll, mit dem jemand die zwei Schaltzeiten und den höchsten Punkt selbst findet und die Schaltzeiten getrennt sichtbar macht. Gib die Eingabe so an, wie du sie eintippst, und zu jeder gesuchten Stelle die Werkzeugfunktion mit ihrem Bereich. Wenn du lieber eine Tabelle auswertest, nenne Grenzen, Schrittweite und die Regel, nach der du die Zeilen liest. Halte auch fest, wie viele Nachkommastellen angezeigt werden, und gib einen Kontrollwert zwischen den Schaltzeiten an. Erkläre an den Zahlen, wie die einzelne Marke und die zwei gleichen Zeitangaben zustande kommen.\n\n---\n\n**C · Eine getrennte Tonprobe**\n\nZwei Signale haben von Sekunde null bis Sekunde eins die Pegel U(t) = 1 + 5t und V(t) = 4 − 2t in derselben Einheit. Ein Techniker sucht den Zeitpunkt gleicher Pegel. Seine Tabelle mit Zeitschritt 0,1 meldet, dass bei t = 0,4 die Differenz der Pegel unter allen Tabellenzeilen dem Wert null am nächsten kommt. Er trägt 0,4 als exakten Zeitpunkt ein.\n\nPrüfe den Eintrag mit einer eigenen Rechnung. Nenne für eine digitale Gegenprobe die Werkzeugfunktion und den Bereich, den du einstellst. Vergleiche deine Rechnung auch mit diesem Auszug: Bei t = 0,4 sind die Pegel 3,0 und 3,2, bei t = 0,5 sind sie 3,5 und 3,0. Erkläre die Ursache der Abweichung, beziffere sie in Sekunden und sage, ob der Eintrag zu früh oder zu spät liegt.\n\n---\n\nSchick mir deine Lösung, wenn du mit allen Teilen fertig bist."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8dbb25ed-1d13-5751-a78c-0ced07778ba7",
+    "masteredBlockGoals": 8,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.9,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 141,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Die Einstellung**\n\n**Erzeugen und vergleichen:** Ich gebe `y = 0.1^2 − (x − 6)^2` und `y = 0.2^2 − (x − 6)^2` ins selbe Koordinatensystem ein (x ist die Zeit t). Das Fenster ist 5,7 ≤ x ≤ 6,3 und −0,05 ≤ y ≤ 0,05, mit Teilstrichen auf x alle 0,1 und auf y alle 0,01.\n\n| | s = 0,1 | s = 0,2 |\n|---|---|---|\n| H(5,9) | 0 | 0,03 |\n| H(6) | 0,01 | 0,04 |\n| Nullstellen | 5,9 und 6,1 | 5,8 und 6,2 |\n| Tondauer | 0,2 s | 0,4 s |\n\n- **Es ändert sich:** Die Parabel liegt bei s = 0,2 überall um 0,04 − 0,01 = 0,03 höher. Dadurch rücken die Nullstellen auseinander und der Ton läuft länger.\n- **Es bleibt:** Der Scheitel liegt an derselben Stelle t = 6, die Form und die Öffnung nach unten sind gleich.\n\n**Einstellung für 0,06 s:** H(t) > 0 heißt (t − 6)² < s², also 6 − s < t < 6 + s (da s > 0). Die Dauer ist 2s. Aus 2s = 0,06 folgt **s = 0,03**. Der Ton läuft dann von 5,97 s bis 6,03 s.\n\n**B · Das Archiv**\n\n**Schaltzeiten:** 0,02² − (t − 6)² = 0 ergibt t − 6 = ±0,02. Der Ton **beginnt bei 5,98 s und endet bei 6,02 s**. Genau an diesen beiden Zeitpunkten ist er **nicht** zu hören, denn dort ist H = 0 und damit nicht positiv. Er läuft für 5,98 < t < 6,02.\n\n**Höchster Wert:** (t − 6)² ist nie negativ und nur bei t = 6 null. Also ist H(t) ≤ 0,0004, und der höchste Steuerwert ist **0,0004 bei t = 6 s**.\n\n**Protokoll**\n- Eingabe: `y = 0.02^2 − (x − 6)^2`\n- Fenster: 5,95 ≤ x ≤ 6,05 (Teilstriche alle 0,01), −0,001 ≤ y ≤ 0,0006 (Teilstriche alle 0,0002)\n- Einschaltzeit: Nullstellensuche im Bereich 5,95 ≤ x ≤ 6,00, Ergebnis 5,98\n- Ausschaltzeit: Nullstellensuche im Bereich 6,00 ≤ x ≤ 6,05, Ergebnis 6,02\n- Höchster Punkt: Maximumsuche im Bereich 5,95 ≤ x ≤ 6,05, Ergebnis (6 | 0,0004)\n- Anzeige: x mit zwei, y mit vier Nachkommastellen\n- Kontrollwert: H(5,99) = 0,0004 − 0,0001 = 0,0003\n\n**Eine Marke, zwei gleiche Zeiten:** Auf Zehntel gerundet werden sowohl 5,98 als auch 6,02 zu 6,0. Deshalb steht zweimal 6,0 in der Liste. Im Bild reicht die Spalte bei 6,0 von etwa 5,95 bis 6,05. Beide Schaltzeiten liegen darin, weil sie nur 0,04 s auseinander sind, und erscheinen als eine einzige Marke.\n\n**C · Die Tonprobe**\n\n**Eigene Rechnung:** 1 + 5t = 4 − 2t, also 7t = 3 und **t = 3/7 ≈ 0,4286 s**.\nProbe: U = 1 + 15/7 = 22/7 und V = 4 − 6/7 = 22/7.\n\n**Digitale Gegenprobe:** `y = 1 + 5x` und `y = 4 − 2x` eingeben und die Schnittpunktsuche im Bereich 0 ≤ x ≤ 1 verwenden. Erwartet wird etwa (0,4286 | 3,1429).\n\n**Vergleich mit dem Auszug:**\n- Bei t = 0,4 ist U − V = 3,0 − 3,2 = −0,2.\n- Bei t = 0,5 ist U − V = 3,5 − 3,0 = 0,5.\n\nDas Vorzeichen wechselt, also liegt die Gleichheit zwischen 0,4 und 0,5. Bei 0,4 sind die Pegel noch nicht gleich.\n\n**Ursache:** Die Tabelle rechnet nur in Schritten von 0,1, und 3/7 kommt darin nicht vor. Sie zeigt nur die Zeile, die am nächsten dran ist, nicht den exakten Zeitpunkt.\n\n**Abweichung:** 3/7 − 0,4 = 1/35 ≈ **0,029 s**. Der Eintrag 0,4 liegt **zu früh**.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten** (nötig waren 10). Die Prüfung **„Wann ist der Ton eingeschaltet?“** ist damit gemeistert und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A · Einstellung** | 3 / 3 | Gemeinsames Fenster genannt, Verschiebung um 0,03 nach oben beziffert, Scheitel bleibt bei t = 6, s = 0,03 aus der Dauer 2s hergeleitet |\n| **B · Zeiten und Höchstwert** | 3 / 3 | 5,98 s und 6,02 s bestimmt, Ton an den Grenzen aus, Höchstwert 0,0004 bei t = 6 am Term begründet |\n| **B · Protokoll und Bild** | 3 / 3 | Eingabe mit Klammern, trennende Suchbereiche, Anzeigegenauigkeit, Kontrollwert, eine Bildspalte und zweimal 6,0 erklärt |\n| **C · Tonprobe** | 3 / 3 | t = 3/7 hergeleitet und geprüft, Tabellenschritt als Ursache erkannt, 1/35 s ≈ 0,029 s zu früh |\n\n**Zum Vergleich mit der Musterlösung:** Du kommst auf dieselben Ergebnisse. Die Musterlösung wählt teils engere Suchbereiche, etwa 5,97 bis 5,99 für die Einschaltzeit und 0,4 bis 0,5 für den Schnitt in C. Deine Bereiche trennen die gesuchten Stellen aber genauso eindeutig. Sie nennt außerdem eine Tabelle mit Schrittweite 0,01 als gleichwertigen Weg in B.\n\nAls Nächstes folgt **„Polynomdivision zur Nullstellensuche anwenden“**: Aus einer bekannten Nullstelle findest du die übrigen.\n\nWollen wir damit weitermachen, oder möchtest du vorher noch etwas zur Prüfung besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "8dbb25ed-1d13-5751-a78c-0ced07778ba7",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "8dbb25ed-1d13-5751-a78c-0ced07778ba7",
+      "expectedStateVersion": 61,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "8dbb25ed-1d13-5751-a78c-0ced07778ba7",
+      "savedMastery": 1,
+      "stateVersion": 62,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "46166788-4a8f-53d5-9fe9-77b0a018d7ee",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "46166788-4a8f-53d5-9fe9-77b0a018d7ee",
+    "masteredBlockGoals": 8,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.3,
+    "learner": 16.7
+   }
+  }
+ ]
+}

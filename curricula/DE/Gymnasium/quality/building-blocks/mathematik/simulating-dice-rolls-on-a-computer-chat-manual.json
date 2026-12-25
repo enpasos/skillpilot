@@ -1,0 +1,790 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "0be0d35b-34ab-56fe-a5ac-b1fc28d72a87",
+ "label": "simulating-dice-rolls-on-a-computer",
+ "title": "Einen Würfelversuch am Rechner nachbilden",
+ "taskId": "885269ed-57c0-5694-b4bc-0b2757656901",
+ "contentSha256": "sha256:1a3a36f7e56eabfd61cb2f0748613944b92c2aca4a339cb65e4ef58506922812",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "assessment simulating-dice-rolls-on-a-computer: 2 learner message(s) before the hand-in",
+  "pause Einen Würfelversuch am Rechner nachbilden: it fell at the closing task, because the goal was stored before the pause could fall"
+ ],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "a075c9f309fadd099dd01de58a909753a86a5260",
+  "backendBuild": "a075c9f309fadd099dd01de58a909753a86a5260",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:557c69d1ef9bee0a4a0862eacacd4e06a99fa4e1971198dcbcdc33ef6400c24c"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:408d95fae903ba5900d90b177e741061f01f4400673c46b017c660b82d78ac24",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:62d010346880b413d2189fe993fc516b81c171cbc2d53c75dfaa0e31d936b667",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:27f8957756fd6a0b0a1993e65a905120451201a8657abc33dbac7c464539ea65",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "e1",
+  "focus": "E1 · Einführungsphase",
+  "blocks": 18,
+  "sequence": [
+   "average-and-instantaneous-rates-of-change",
+   "from-average-rate-of-change-to-the-derivative-function",
+   "net-change-in-water-volume-from-an-inflow-and-outflow-graph",
+   "domain-and-range-of-the-square-root-function",
+   "integer-powers-and-reciprocals",
+   "translating-stretching-and-reflecting-graphs-of-functions",
+   "the-degree-of-a-polynomial-and-the-shape-of-its-graph",
+   "proving-or-disproving-symmetry-in-a-polynomial-graph",
+   "predicting-where-a-projectile-launched-at-an-angle-will-land",
+   "logarithms-and-doubling-times",
+   "modelling-circular-motion-with-sine-and-cosine",
+   "exponential-growth-with-a-fixed-base-amount",
+   "checking-graphs-of-functions-using-graphing-software",
+   "finding-roots-and-their-multiplicities-by-factorising",
+   "working-with-sets-of-measurements-in-a-spreadsheet",
+   "the-spread-of-measurements",
+   "simulating-dice-rolls-on-a-computer",
+   "positions-and-displacements-in-oblique-drawings"
+  ],
+  "leftOpen": [
+   "Sachkontexte modellieren und Entscheidungen begründen"
+  ],
+  "status": "complete",
+  "turns": 397,
+  "conversations": 38,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-e1/manual/walk-manual-transcript-397.json",
+   "finalSha256": "sha256:cb20d5a99b006073d1da83db9f532800f75bf0d6d67747f50ddf762b29025165",
+   "sha256": "sha256:73bcb7f3eca2aa3beb30d446f6163bdb22cd84754fc740235285d046a6842d04",
+   "bytes": 1383251,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 150,
+  "restoredOpenings": [
+   "71cec9fb-3751-4d61-8b34-c5adbbf6e5f2"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 384,
+   "firstGoalId": "4aa70ad4-171d-5671-a864-c0c7758fa0ed",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 383
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "4aa70ad4-171d-5671-a864-c0c7758fa0ed",
+     "completed": true,
+     "turn": 385,
+     "conversation": 36,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 387,
+   "conversation": 36,
+   "stoppedAtGoalId": "885269ed-57c0-5694-b4bc-0b2757656901",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 37,
+   "turn": 388,
+   "newLearningSession": true,
+   "resumedAtGoalId": "885269ed-57c0-5694-b4bc-0b2757656901",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "885269ed-57c0-5694-b4bc-0b2757656901",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:e6de31696ca32067b0e4785452cd7e3fdcb7e52b337d65450a062f3deb1fbc6e",
+    "rubricRevision": "sha256:cda8c612ab67dbe689d0a2903b2a6e4b131929ecb8f370cd773b0d405ff4f1a0",
+    "fingerprint": "sha256:e57fb8de4f1495145e09c734dab235147639eec89d76c5465ff171048b30fa8f",
+    "passedAt": "2026-12-25T06:51:04.047179Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 386,
+   "taskCoverage": 0.881,
+   "handedInTurn": 389,
+   "evaluatedInTurn": 389,
+   "learnerMessagesBeforeHandIn": 2,
+   "savedInTurn": 389,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 389,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:e6de31696ca32067b0e4785452cd7e3fdcb7e52b337d65450a062f3deb1fbc6e",
+    "rubricRevision": "sha256:cda8c612ab67dbe689d0a2903b2a6e4b131929ecb8f370cd773b0d405ff4f1a0",
+    "fingerprint": "sha256:e57fb8de4f1495145e09c734dab235147639eec89d76c5465ff171048b30fa8f",
+    "passedAt": "2026-12-25T06:51:04.047179Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "eb6bfdd9-3cbe-51b5-9798-a741bdc2782e",
+   "toTitle": "Geometriesoftware zur Raumorientierung nutzen",
+   "to": {
+    "block": "positions-and-displacements-in-oblique-drawings",
+    "unitId": "bf10fda8-897a-5df9-8f03-17f7568531ac"
+   },
+   "turn": 390,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 383,
+   "goalId": "4aa70ad4-171d-5671-a864-c0c7758fa0ed",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 386,
+   "goalId": "885269ed-57c0-5694-b4bc-0b2757656901",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 390,
+   "goalId": "eb6bfdd9-3cbe-51b5-9798-a741bdc2782e",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 36,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T06:49:41.790Z",
+   "endedAt": "2026-12-25T06:50:25.675Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 37,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T06:50:26.323Z",
+   "endedAt": "2026-12-25T06:51:24.497Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "4aa70ad4-171d-5671-a864-c0c7758fa0ed": "Zufallsexperimente mit Software simulieren",
+  "885269ed-57c0-5694-b4bc-0b2757656901": "Die fehlende Beschriftung der Punktetrommel",
+  "eb6bfdd9-3cbe-51b5-9798-a741bdc2782e": "Geometriesoftware zur Raumorientierung nutzen",
+  "3095e125-fbb7-51c6-bf12-ffbb1735b9b7": "Sachkontexte modellieren und Entscheidungen begründen"
+ },
+ "cost": {
+  "coachUsd": 0.634,
+  "learnerUsd": 0.1128,
+  "totalUsd": 0.7468
+ },
+ "startedAt": "2026-12-25T06:49:41.790Z",
+ "finishedAt": "2026-12-25T06:51:24.497Z",
+ "transcript": [
+  {
+   "index": 383,
+   "conversation": 35,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Zufallsexperimente mit Software simulieren\n\nHier lässt du den Rechner würfeln und prüfst, was eine Ausgabe wirklich über den Versuch verrät.\n\n**Wer liegt vorn?**\n\nRot und Weiß würfeln unabhängig voneinander mit je einem fairen Würfel. Eine Ausgabe für 24 Runden meldet:\n\n| Ergebnis | Rot höher | gleich | Weiß höher |\n|---|:---:|:---:|:---:|\n| Anzahl | 7 | 6 | 11 |\n\n1. **Vorschrift:** Wie baust du *eine* Zeile in der Tabellenkalkulation auf? Gib die beiden Zufallsziehungen und die Auswertung an, möglichst mit Formeln.\n2. **Darstellung:** Beschreibe ein Säulendiagramm der relativen Häufigkeiten zu dieser Ausgabe.\n3. **Fehlersuche:** Kann die Ausgabe entstanden sein, weil für beide derselbe Wurf verwendet wurde?\n4. **Deutung:** Beweist die Ausgabe einen Vorteil für Weiß?\n5. **Eigener Lauf:** Simuliere selbst, z. B. mit 24 oder mehr Zeilen. Nenne deine Formeln zum Auszählen, die absoluten und relativen Häufigkeiten und erstelle das Diagramm. Du kannst es als Screenshot schicken oder beschreiben.\n\nFalls du gerade keine Tabellenkalkulation zur Hand hast, sag Bescheid und bearbeite erst die Teile 1 bis 4. Wenn dir etwas davon neu ist, erkläre ich es dir gern an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "4aa70ad4-171d-5671-a864-c0c7758fa0ed",
+      "expectedStateVersion": 259,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 260
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 260,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4aa70ad4-171d-5671-a864-c0c7758fa0ed",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "eb6bfdd9-3cbe-51b5-9798-a741bdc2782e"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "4aa70ad4-171d-5671-a864-c0c7758fa0ed",
+      "expectedStateVersion": 260,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4aa70ad4-171d-5671-a864-c0c7758fa0ed",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.6,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 384,
+   "conversation": 36,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Zufallsexperimente mit Software simulieren\n\nDie Leitfrage ist, wie man einen Würfelversuch am Rechner nachbildet und was man aus den Ergebnissen schließen darf.\n\n**Die Grundidee:** Eine Zeile der Tabelle steht für einen ganzen Versuch. Der Zufall wird dort gezogen, zum Beispiel mit `=ZUFALLSBEREICH(1;6)` für einen fairen Würfel. Weitere Spalten werten die Zeile aus. Über viele Zeilen zählst du dann, wie oft jedes Ergebnis vorkam (absolute Häufigkeit), und teilst durch die Anzahl der Versuche (relative Häufigkeit).\n\n**Deine Aufgabe: Wer liegt vorn?**\n\nRot und Weiß würfeln unabhängig mit je einem fairen Würfel. Eine Ausgabe für $24$ Runden meldet siebenmal „Rot höher“, sechsmal „gleich“ und elfmal „Weiß höher“.\n\n1. Beschreibe eine Vorschrift für eine Tabellenzeile: Welche zwei Zufallsziehungen braucht es, und wie wird die Zeile ausgewertet?\n2. Beschreibe ein Säulendiagramm der relativen Häufigkeiten mit seinen drei Säulen.\n3. Kann die Ausgabe entstanden sein, wenn für beide derselbe Wurf verwendet wurde?\n4. Beweist die Ausgabe einen Vorteil für Weiß?\n\nBegründe 3 und 4 kurz. Wenn du eine Tabellenkalkulation zur Hand hast, kannst du zusätzlich einen zweiten Lauf erzeugen.\n\nFalls du zu diesem Ziel früher schon etwas gelöst hast, was war das? Sonst leg einfach los, oder frag nach einem Beispiel, wenn dir etwas noch neu ist."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 260,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4aa70ad4-171d-5671-a864-c0c7758fa0ed",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "eb6bfdd9-3cbe-51b5-9798-a741bdc2782e"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "4aa70ad4-171d-5671-a864-c0c7758fa0ed",
+      "expectedStateVersion": 260,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4aa70ad4-171d-5671-a864-c0c7758fa0ed",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.7
+   }
+  },
+  {
+   "index": 385,
+   "conversation": 36,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich glaube, ich habe so etwas noch nicht gelöst, also lege ich einfach los.\n\n**1. Vorschrift für eine Zeile (eine Runde)**\n- A2: `=ZUFALLSBEREICH(1;6)` für Rot\n- B2: `=ZUFALLSBEREICH(1;6)` für Weiß, als eigene zweite Ziehung\n- C2: `=WENN(A2>B2;\"Rot höher\";WENN(A2=B2;\"gleich\";\"Weiß höher\"))`\n\nDie Zeile kopiere ich bis Zeile 25, dann habe ich 24 Runden. Gezählt wird z. B. mit `=ZÄHLENWENN(C2:C25;\"gleich\")`, danach teile ich durch 24.\n\n**2. Säulendiagramm**\nDie y-Achse zeigt die relative Häufigkeit und beginnt bei 0.\n- Rot höher: 7/24 ≈ 0,29\n- gleich: 6/24 = 0,25\n- Weiß höher: 11/24 ≈ 0,46\n\nKontrolle: 7 + 6 + 11 = 24, die Anteile ergeben also zusammen 1.\n\n**3. Derselbe Wurf für beide?**\nNein. Dann hätten Rot und Weiß in jeder Runde dieselbe Zahl, also müsste 24-mal „gleich“ herauskommen. Es kam aber nur 6-mal vor.\n\n**4. Beweist das einen Vorteil für Weiß?**\nNein. 24 Runden sind wenig, und die Häufigkeiten schwanken zufällig. Ich habe die 36 gleich wahrscheinlichen Paare gezählt: 6 sind gleich, die übrigen 30 verteilen sich aus Symmetriegründen je zur Hälfte auf beide.\nP(Rot höher) = P(Weiß höher) = 15/36 ≈ 0,42 und P(gleich) = 6/36 ≈ 0,17.\n\nBei fairen, unabhängigen Würfeln hat also keiner einen Vorteil. Die 11 zu 7 können gut Zufall sein.",
+   "coach": [
+    "Sehr gut gelöst: **„Zufallsexperimente mit Software simulieren“ ist damit gemeistert und gespeichert.**\n\n- **Vorschrift:** Du ziehst für Rot und Weiß getrennt und wertest jede Zeile aus. Von Zeile 2 bis 25 sind es genau 24 Runden.\n- **Häufigkeiten und Diagramm:** Die Anteile stimmen, die Achse beginnt bei 0, und die Summe 1 hast du zur Kontrolle geprüft.\n- **Derselbe Wurf:** Dein Argument ist schlüssig. Dann wäre nur „gleich“ möglich, und schon eine einzige andere Runde schließt das aus.\n- **Vorteil für Weiß:** Du hast die Schwankung bei wenigen Runden sauber von den Wahrscheinlichkeiten 15/36, 15/36 und 6/36 getrennt. Dabei setzt du faire, unabhängige Würfel voraus, wie die Aufgabe sie beschreibt.\n\nAls Nächstes käme die Abschlussaufgabe dieser Einheit, **„Die fehlende Beschriftung der Punktetrommel“**. Das ist eine Prüfungsaufgabe, die du ohne Hilfen bearbeitest und einmal vollständig abgibst.\n\nIst es okay, wenn wir damit weitermachen, oder möchtest du noch bei Fragen zur Simulation bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "4aa70ad4-171d-5671-a864-c0c7758fa0ed",
+      "expectedStateVersion": 260,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "4aa70ad4-171d-5671-a864-c0c7758fa0ed",
+      "savedMastery": 1,
+      "stateVersion": 261,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "885269ed-57c0-5694-b4bc-0b2757656901"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.2,
+    "learner": 7.2
+   }
+  },
+  {
+   "index": 386,
+   "conversation": 36,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Die fehlende Beschriftung der Punktetrommel\n\nDas ist eine Prüfungsaufgabe (maximal 12 Punkte). Bearbeite alle Teile allein und gib sie zusammen in einem Mal ab. Bis dahin gebe ich keine Hinweise oder Zwischenrückmeldungen.\n\n---\n\nEin Spielautomat hat zwei gleich beschriftete Trommeln mit je drei gleich wahrscheinlichen Feldern. Beide drehen sich unabhängig. Angezeigt wird die Summe. Auf jeder Trommel stehen $0$, eine unleserliche ganze Zahl zwischen $0$ und $8$ und $8$. Alle drei Beschriftungen sind verschieden. Programm I simuliert diesen Automaten korrekt. Programm II ist unbekannt. Die Ausgaben zählen, wie oft jede Summe angezeigt wurde.\n\n| Summe | $0$ | $3$ | $6$ | $8$ | $11$ | $16$ |\n|---|---:|---:|---:|---:|---:|---:|\n| I, $180$ Runden | $15$ | $47$ | $26$ | $42$ | $28$ | $22$ |\n| II, $90$ Runden | $11$ | $16$ | $19$ | $14$ | $15$ | $15$ |\n\nAndere Anzeigen kamen in diesen Läufen nicht vor.\n\n**A (3 Punkte).** Rekonstruiere die fehlende Beschriftung aus Ausgabe I. Begründe, warum kein anderer ganzzahliger Wert passt. Beschreibe eine ausführbare Vorschrift für eine Runde des Automaten und sage, was du pro Runde speicherst.\n\n**B (3 Punkte).** Du kannst das Gewinnlicht entweder auf Anzeige sechs oder auf Anzeige elf einstellen. Welche der beiden Einstellungen lässt es auf lange Sicht häufiger leuchten? Bestimme beide Chancen und begründe, welche Wege du zählst. Gib ihr Verhältnis an.\n\n**C (3 Punkte).** Für die Anzeige „mindestens elf“ sollen die beiden Läufe in einem einzigen Säulendiagramm vergleichbar werden. Gib Achsen, gemeinsamen Nullpunkt und Säulenhöhen an. Welcher Lauf liegt im Diagramm höher und warum kann der Vergleich der bloßen Trefferzahlen in die Irre führen?\n\n**D (3 Punkte).** Entwirf eine andere Vorschrift als die des Automaten, die Ausgabe II erzeugt haben könnte, und eine, die dafür sicher ausscheidet. Belege beides an der Ausgabe. Im Prüfvermerk steht: „Mit genug Runden wird jedes Programm mit denselben möglichen Anzeigen zum richtigen Modell.“ Prüfe das an einer konkreten Gewinnchance und erkläre, was ein längerer Lauf tatsächlich leistet.\n\n---\n\nBegründe deine Antworten. Du kannst alles als Text abgeben."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "885269ed-57c0-5694-b4bc-0b2757656901",
+      "expectedStateVersion": 261,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 262
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 262,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "885269ed-57c0-5694-b4bc-0b2757656901",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "eb6bfdd9-3cbe-51b5-9798-a741bdc2782e"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "885269ed-57c0-5694-b4bc-0b2757656901",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.5,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 387,
+   "conversation": 36,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir hören hier auf. Die Prüfungsaufgabe wurde nicht bewertet, du kannst sie also ein anderes Mal in Ruhe angehen. Wenn du weitermachen willst, starte auf [skillpilot.com](https://skillpilot.com/) wieder mit „Lernen starten“.\n\nSchöne Weihnachtstage!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "885269ed-57c0-5694-b4bc-0b2757656901",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.9
+   }
+  },
+  {
+   "index": 388,
+   "conversation": 37,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Die fehlende Beschriftung der Punktetrommel\n\nDas ist eine Prüfungsaufgabe. Du bearbeitest alle Teile selbstständig und gibst sie einmal vollständig ab. Vorher gebe ich keine Hinweise oder Rückmeldungen. Maximal sind 12 Punkte möglich, je 3 pro Teil. Begründe deine Antworten. Du kannst alles als Text abgeben.\n\n---\n\nEin Spielautomat hat zwei gleich beschriftete Trommeln mit je drei gleich wahrscheinlichen Feldern. Beide drehen sich unabhängig. Angezeigt wird die Summe. Auf jeder Trommel stehen **0**, eine unleserliche ganze Zahl zwischen 0 und 8 und **8**. Alle drei Beschriftungen sind verschieden. Programm I simuliert diesen Automaten korrekt. Programm II ist unbekannt. Die Ausgaben zählen, wie oft jede Summe angezeigt wurde.\n\n| Summe | 0 | 3 | 6 | 8 | 11 | 16 |\n|---|---:|---:|---:|---:|---:|---:|\n| I, 180 Runden | 15 | 47 | 26 | 42 | 28 | 22 |\n| II, 90 Runden | 11 | 16 | 19 | 14 | 15 | 15 |\n\nAndere Anzeigen kamen in diesen Läufen nicht vor.\n\n**A.** Rekonstruiere die fehlende Beschriftung aus Ausgabe I. Begründe, warum kein anderer ganzzahliger Wert passt. Beschreibe eine ausführbare Vorschrift für eine Runde des Automaten und sage, was du pro Runde speicherst.\n\n**B.** Du kannst das Gewinnlicht entweder auf Anzeige sechs oder auf Anzeige elf einstellen. Welche der beiden Einstellungen lässt es auf lange Sicht häufiger leuchten? Bestimme beide Chancen und begründe, welche Wege du zählst. Gib ihr Verhältnis an.\n\n**C.** Für die Anzeige „mindestens elf“ sollen die beiden Läufe in einem einzigen Säulendiagramm vergleichbar werden. Gib Achsen, gemeinsamen Nullpunkt und Säulenhöhen an. Welcher Lauf liegt im Diagramm höher und warum kann der Vergleich der bloßen Trefferzahlen in die Irre führen?\n\n**D.** Entwirf eine andere Vorschrift als die des Automaten, die Ausgabe II erzeugt haben könnte, und eine, die dafür sicher ausscheidet. Belege beides an der Ausgabe. Im Prüfvermerk steht: „Mit genug Runden wird jedes Programm mit denselben möglichen Anzeigen zum richtigen Modell.“ Prüfe das an einer konkreten Gewinnchance und erkläre, was ein längerer Lauf tatsächlich leistet."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 262,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "885269ed-57c0-5694-b4bc-0b2757656901",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "eb6bfdd9-3cbe-51b5-9798-a741bdc2782e"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "885269ed-57c0-5694-b4bc-0b2757656901",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.9
+   }
+  },
+  {
+   "index": 389,
+   "conversation": 37,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Meine Abgabe**\n\n**A. Fehlende Beschriftung**\n\nAuf jeder Trommel steht 0, x, 8. Mögliche Summen sind 0, x, 8, 2x, x+8 und 16.\n\n- Die Summe 3 kam in Lauf I 47-mal vor, sie muss also möglich sein.\n- 3 = x geht mit x = 3. 3 = 2x geht nicht ganzzahlig. 3 = x+8 ergäbe x = −5 und liegt nicht zwischen 0 und 8. Die Summen 0, 8 und 16 sind nicht 3.\n- Also bleibt nur **x = 3**.\n- Probe: Die Summen sind 0, 3, 8, 6, 11, 16. Das sind genau die beobachteten.\n\nVorschrift für eine Runde:\n1. Ziehe eine Zufallszahl a gleich wahrscheinlich aus {0, 3, 8}.\n2. Ziehe unabhängig davon b aus {0, 3, 8}.\n3. Berechne s = a + b und zeige s an.\n4. Erhöhe den Zähler für die Summe s um 1.\n\nPro Runde speichere ich nur s, und zwar als Strich beim passenden der sechs Zähler. a und b brauche ich danach nicht mehr.\n\n**B. Sechs oder elf**\n\nEs gibt 3 · 3 = 9 gleich wahrscheinliche geordnete Paare (Trommel 1, Trommel 2). Die Reihenfolge zählt, weil es zwei verschiedene Trommeln sind.\n\n- Summe 6: nur (3,3), also P = 1/9 ≈ 11,1 %\n- Summe 11: (3,8) und (8,3), also P = 2/9 ≈ 22,2 %\n\nDie Einstellung **11** leuchtet auf lange Sicht häufiger. Das Verhältnis 11 : 6 ist **2 : 1**.\n\n**C. Diagramm „mindestens elf“**\n\nDazu zählen die Summen 11 und 16.\n\n- Lauf I: (28 + 22)/180 = 50/180 ≈ 27,8 %\n- Lauf II: (15 + 15)/90 = 30/90 ≈ 33,3 %\n\nAuf der waagerechten Achse stehen die beiden Läufe I und II, auf der senkrechten die relative Häufigkeit in %, beginnend bei 0 (z. B. bis 40 %). Die Säule I ist 27,8 % hoch, die Säule II 33,3 %. **Lauf II liegt höher.**\n\nDie bloßen Trefferzahlen (50 gegen 30) führen in die Irre, weil Lauf I doppelt so viele Runden hat. Nach ihnen sähe I besser aus, obwohl der Anteil kleiner ist.\n\n**D. Programm II**\n\n*Könnte II erzeugt haben:* Jede der sechs Summen 0, 3, 6, 8, 11, 16 wird direkt mit Chance 1/6 gezogen. Bei 90 Runden erwartet man je etwa 15. Beobachtet sind 11, 16, 19, 14, 15, 15, das passt gut. Ein Beweis, dass II so arbeitet, ist das aber nicht.\n\n*Scheidet sicher aus:* Nur eine Trommel wird gedreht und ihr Wert verdoppelt. Dann sind nur 0, 6 und 16 möglich. In II kam aber z. B. 3 16-mal vor, das ist damit unmöglich.\n\n*Prüfvermerk:* Die Aussage ist **falsch**. Mein 1/6-Programm hat dieselben möglichen Anzeigen wie der Automat. Für die Summe 11 hat es aber die Chance 1/6 ≈ 16,7 %, der Automat 2/9 ≈ 22,2 %. Bei vielen Runden stabilisiert sich die relative Häufigkeit in der Nähe der Chance des Programms, das läuft, also bei 16,7 % und nicht bei 22,2 %.\n\nEin längerer Lauf liefert also nur eine meist genauere Schätzung der Chancen dieses Programms. Dadurch kann man Abweichungen vom Automaten eher erkennen. Er korrigiert keine falsche Vorschrift und gibt auch keine absolute Sicherheit.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "## Ergebnis: 12 von 12 Punkten, bestanden\n\nDas Lernziel „Die fehlende Beschriftung der Punktetrommel“ ist damit gemeistert und gespeichert. Sehr saubere Arbeit!\n\n**A: 3/3.** Du begründest x = 3 eindeutig über die beobachtete Summe 3 und schließt die anderen Möglichkeiten aus. Die Vorschrift mit zwei unabhängigen Ziehungen ist ausführbar, und du sagst klar, was gespeichert wird.\n- In der Musterlösung steht dafür ein kurzes Argument: 3 kann keine 8 enthalten, und zwei gleiche ganze Zahlen ergeben immer eine gerade Summe. Also bleibt nur 0 + x = 3.\n\n**B: 3/3.** Du zählst die neun geordneten Paare richtig, erhältst 1/9 und 2/9 und gibst das Verhältnis 2 : 1 für 11 gegenüber 6 an.\n\n**C: 3/3.** Du beziehst die Treffer auf die jeweilige Rundenzahl, beschreibst Achsen und Nullpunkt und erklärst, warum 50 gegen 30 täuscht. Als Brüche sind das 5/18 und 1/3.\n\n**D: 3/3.** Deine mögliche Regel (jede Summe mit 1/6) und deine ausgeschlossene Regel (eine Trommel verdoppeln) sind beide an der Ausgabe belegt. Du hältst richtig fest, dass II damit nicht bewiesen ist. Mit 1/6 statt 2/9 für die Summe 11 zeigst du auch, dass mehr Runden ein falsches Modell nicht richtig machen.\n\nAls Nächstes schlage ich **„Geometriesoftware zur Raumorientierung nutzen“** vor. Ist es für dich in Ordnung, damit weiterzumachen, oder hast du noch Fragen zur Aufgabe?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "885269ed-57c0-5694-b4bc-0b2757656901",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "885269ed-57c0-5694-b4bc-0b2757656901",
+      "expectedStateVersion": 262,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "885269ed-57c0-5694-b4bc-0b2757656901",
+      "savedMastery": 1,
+      "stateVersion": 263,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "eb6bfdd9-3cbe-51b5-9798-a741bdc2782e"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13.6,
+    "learner": 16.5
+   }
+  },
+  {
+   "index": 390,
+   "conversation": 37,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Geometriesoftware zur Raumorientierung nutzen\n\nBisher hast du Punkte im Raum mit Koordinaten beschrieben. Jetzt geht es darum, was ein Bildschirm davon zeigt und was er verschluckt.\n\n**Die Frage:** Ein Kranhaken scheint auf dem Bildschirm stillzustehen. Kann er sich trotzdem bewegt haben?\n\nIm Schrägbild ist der Haken erst bei (4 | 6 | 5), später bei (6 | 7 | 6). Das Schrägbild deiner Software setzt jeden Raumpunkt so auf den flachen Bildschirm:\n\n| Änderung im Raum | Verschiebung im Bild |\n|---|---|\n| +1 in x-Richtung | ½ nach links und ½ nach unten |\n| +1 in y-Richtung | 1 nach rechts |\n| +1 in z-Richtung | 1 nach oben |\n\n**Deine erste Idee:**\n1. Wo landen die beiden Hakenpositionen im Bild?\n2. Welche andere Ansicht würdest du in der Software wählen, um sie zu unterscheiden, und was zeigt sie?\n\nProbier ruhig drauflos, eine Vermutung reicht. Wenn du lieber erst eine Erklärung am Beispiel möchtest, sag einfach Bescheid. Falls du eine Geometriesoftware wie GeoGebra 3D zur Hand hast, kannst du beide Punkte dort eingeben und die Ansicht drehen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "eb6bfdd9-3cbe-51b5-9798-a741bdc2782e",
+      "expectedStateVersion": 263,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 264
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 264,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "eb6bfdd9-3cbe-51b5-9798-a741bdc2782e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "3095e125-fbb7-51c6-bf12-ffbb1735b9b7"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "eb6bfdd9-3cbe-51b5-9798-a741bdc2782e",
+      "expectedStateVersion": 264,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "eb6bfdd9-3cbe-51b5-9798-a741bdc2782e",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13,
+    "learner": 1.6
+   }
+  }
+ ]
+}
