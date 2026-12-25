@@ -1363,6 +1363,12 @@ export const routeProfileDefinitions: RouteProfile[] = [
     label: 'Sekundarstufe II',
     motivationAnchorGoalIds: [CANONICAL_GYM_BIOLOGY_MOTIVATION_GOAL_ID],
     terminalAutonomyClusterIds: CANONICAL_GYM_BIOLOGY_SEK2_PRACTICE_CLUSTER_IDS,
+    // Cutting DNA at a sequence and the fission of bacteria end in the closing task of their block,
+    // which stands beside its goals in the subject catalog.
+    terminalAutonomyGoalIds: [
+      '4b407d23-5cc9-5351-ba96-5c35bbb05ed3',
+      'e5dac9b7-1635-5049-942b-6acb89468229',
+    ],
     goalSelector: (goal) => isAtomicGoal(goal)
       && isCanonicalGymBiologySek2Goal(goal)
       && !isMemoryGoal(goal)
