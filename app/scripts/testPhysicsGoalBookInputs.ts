@@ -726,6 +726,7 @@ const EXPECTED_COUNTS: SemanticKindLedger['counts'] = {
 // current source views. It remains an ordinary curricular goal in the ledger.
 const ATLAS_PREPARATION_ONLY_GOAL_ID = '13b338eb-f761-5817-9058-11043b9cb253'
 const EXPECTED_ATLAS_TARGET_COUNT = 502
+const AIR_RESISTANCE_GOAL_ID = 'de332859-9dbb-5f0f-87ec-f9e1dc174332'
 // Goals of the national course that no Land places yet: they stand in the
 // national views only and therefore have no page in the nationwide atlas.
 const NATIONAL_COURSE_ONLY_GOAL_IDS = [
@@ -735,7 +736,7 @@ const NATIONAL_COURSE_ONLY_GOAL_IDS = [
   'e5843313-d5b4-590c-95c0-e770c7d8ad67',
   'e8a2f235-3702-573a-a305-d13231acc501',
   '73d52175-f28e-5046-8193-9212da8d0ce9',
-  'de332859-9dbb-5f0f-87ec-f9e1dc174332',
+  AIR_RESISTANCE_GOAL_ID,
 ]
 const RESISTANCE_ATLAS_TARGET = '14fc5a25-0c9b-510f-8bdc-b3ec14704d07'
 const DISCHARGE_ATLAS_TARGET = '6d9cfc4f-2464-5ca6-9e50-361fa4cf658e'
@@ -2494,8 +2495,12 @@ assert.deepEqual(currentPreparationPins.map(({ goalId, rawSha256, normalizedSha2
 })), 'the frozen W1 index holds exactly the 224 chained preparation pins')
 // The lower secondary course of 25 Dec 2026 corrects prerequisites of grades 5 to 10. For every closure pinned
 // below this record names exactly the goals that entered and left; a further change of a closure fails.
-const lowerCourseClosureChanges = new Map(readJson<{ closures: Array<{ goalId: string; added: string[]; removed: string[] }> }>(
-  'app/scripts/config/lower-secondary-preparation-closures-20261225.json').closures.map(row => [row.goalId, row]))
+const lowerCourseChanges = readJson<{
+  closures: Array<{ goalId: string; added: string[]; removed: string[] }>
+  contexts: Array<{ projectionScope: string; added: string[]; removed: string[] }>
+  supportViews: Array<{ viewIds: string[]; added: string[] }>
+}>('app/scripts/config/lower-secondary-preparation-closures-20261225.json')
+const lowerCourseClosureChanges = new Map(lowerCourseChanges.closures.map(row => [row.goalId, row]))
 function lowerCourseClosureIds(goalId: string, earlierIds: string[]): string[] {
   const change = lowerCourseClosureChanges.get(goalId)
   if (!change) return earlierIds
@@ -5078,7 +5083,8 @@ sourceManifest.sourcePaths.forEach((sourcePath) => {
         required.add(id)
         pending.push(...(physicsAndMathGoalById.get(id)?.requires ?? []).map(normalizeGoalRef))
       }
-      assert(![naturalPowers, negativePowers, scientificNotation].some(id => required.has(id)), view.viewId)
+      // Sizes in the atom need powers of ten, so the lower stage requires them itself.
+      assert([naturalPowers, negativePowers, scientificNotation].every(id => required.has(id)), view.viewId)
       assert(sourceRoles.targetGoalIds.has(vectorE2ExamId) && !sourceTargetIds.has(vectorE2ExamId), view.viewId)
       const explicitStageSupport = new Set(ownAtoms(stageRoles.prerequisiteOnlyGoalIds))
       const expectedSupport = new Set(ownAtoms(sourceRoles.prerequisiteOnlyGoalIds)
@@ -6303,6 +6309,10 @@ function checkW1AtlasView(row: W1AtlasViewRow, viewSource: unknown,
     assert(!roles.prerequisiteOnlyGoalIds.has(id), `H1 preparation still present: ${row.viewId} ${id}`)
     roles.prerequisiteOnlyGoalIds.add(id)
   }
+  // The lower secondary course gave these Länder further preparations of grades 5 to 10.
+  for (const { viewIds, added } of lowerCourseChanges.supportViews.filter(({ viewIds }) => viewIds.includes(row.viewId))) {
+    for (const id of added) assert(roles.prerequisiteOnlyGoalIds.delete(id), `${viewIds.length} views, ${row.viewId}: ${id}`)
+  }
   assert.equal(roles.targetGoalIds.size, row.priorTargetCount, row.viewId)
   assert.equal(sha256(JSON.stringify([...roles.targetGoalIds].sort(compareCodePoints))), row.targetIdsSha256, row.viewId)
   const newerSupport = [...row.addedSupport, ...row.addedByContainment]
@@ -7082,9 +7092,21 @@ assert.equal(extensionExclusions, 1)
 const nationalGoalExclusions = NATIONAL_COURSE_ONLY_GOAL_IDS.reduce((count, goalId) => {
   const level = physicsCourse.blocks.find(({ goalIds }) => goalIds.includes(goalId))?.level
   assert(level, goalId)
-  return count + lowerAuthorities.length * ['seki', 'gk', 'lk'].filter(profile => courseLevels[profile].includes(level)).length
+  // Bavaria does not apply the goal on air resistance, so its projections never contain it.
+  const authorities = lowerAuthorities.length - (goalId === AIR_RESISTANCE_GOAL_ID ? 1 : 0)
+  return count + authorities * ['seki', 'gk', 'lk'].filter(profile => courseLevels[profile].includes(level)).length
 }, 0)
-assert.equal(nationalGoalExclusions, 153)
+assert.equal(nationalGoalExclusions, 201)
+assert(!rawGoalById.get(AIR_RESISTANCE_GOAL_ID)?.applicability?.jurisdiction?.includes('DE-BY'))
+// Bavaria now holds measuring mass and the magnetic poles as preparations of its lower stage.
+// Its authority therefore leaves them out of the three national views. The older task on
+// lines of action no longer applies there and needs no exclusion.
+const bavarianPreparations = ['af0e2efb-f634-5f2d-abea-b2e1a67a2894', 'f778a659-1467-4aa7-97b2-bed78c530634']
+const bavarianFormerTask = '449d9732-a869-5126-8879-564da5c3d263'
+for (const goalId of [...bavarianPreparations, bavarianFormerTask]) {
+  assert(!rawGoalById.get(goalId)?.applicability?.jurisdiction?.includes('DE-BY'), goalId)
+}
+const lowerCourseExclusions = 3 * bavarianPreparations.length
 // The harmonic pendulum needs the graphical resolution of a weight. That goal therefore
 // also applies in the Länder that do not name it: the three national views expose it
 // there, and the stage authority of each of these Länder leaves it out.
@@ -7111,10 +7133,13 @@ function withPhysicsCourse(rule: BellMvRouteRule, control?: 'noMv' | 'interferen
   const extraExclusions = control === 'noMv' ? 3 : control === 'both' ? 16 : 0
   return { status: tagControl ? 'fail' : rule.status, metrics: { ...metrics,
     [excluded]: metrics[excluded] - 1266 - extraExclusions + additionalExclusions + nationalGoalExclusions + widenedExclusions
+      + lowerCourseExclusions - 3
       - lowerAuthorities.length * movedToAdvancedBlocks.length - (control === 'noMv' ? 0 : extensionExclusions),
-    [selected]: metrics[selected] + 945 + widenedExclusions,
+    [selected]: metrics[selected] + 945 + widenedExclusions + 3 * (lowerAuthorities.length - 1) + lowerCourseExclusions,
     [imported]: metrics[imported] + 53,
-    [preparations]: metrics[preparations] + 26,
+    // In five Länder the lower stage swaps mathematical preparations: proportional and linear functions
+    // go, the rectangle formula, quadrilaterals and the circle come. Together that is one less.
+    [preparations]: metrics[preparations] + 26 - 1,
     nationalProjectionScopesWithInvalidExposureFamily: tagControl ? 2 : 0,
     visibleSelectedAtomicGoalOccurrences: metrics.visibleSelectedAtomicGoalOccurrences + SHARED_SEKI_ALL,
     visibleProfileSelectedAtomicGoalOccurrences: metrics.visibleProfileSelectedAtomicGoalOccurrences + SHARED_SEKI_SELECTED,
@@ -7186,6 +7211,11 @@ for (const { projectionScope, activeTargetIds, testedGoalIds, removedIds, prereq
   // In both measured contexts S1.07 replaces function evaluation with mean acceleration.
   // Reverse just this exchange to check the original digest. Compare the live sets below.
   const frozen = new Set(prior)
+  // The lower secondary course of 25 Dec 2026 is named goal by goal and taken back first.
+  const lowerCourse = lowerCourseChanges.contexts.find(change => change.projectionScope === projectionScope)
+  assert(lowerCourse, projectionScope)
+  for (const id of lowerCourse.added) assert(frozen.delete(id), `${projectionScope}: ${id}`)
+  for (const id of lowerCourse.removed) { assert(!frozen.has(id), `${projectionScope}: ${id}`); frozen.add(id) }
   // Both historical lower stages reached negative powers before the common maths course.
   assert(!frozen.has(negativePowers), projectionScope)
   frozen.add(negativePowers)
@@ -7334,7 +7364,8 @@ const legacySelectedGoalIds = currentPhysics.goals.filter(legacyRouteProfile.goa
 const currentSelectedGoalIds = currentPhysics.goals.filter(currentRouteProfile.goalSelector).map(goal => goal.id)
 assert(legacySelectedGoalIds.includes(film.skillGoalId))
 assert(legacySelectedGoalIds.includes(RESISTANCE_ATLAS_TARGET))
-assert.equal(legacySelectedGoalIds.filter(id => id !== film.skillGoalId && id !== RESISTANCE_ATLAS_TARGET).length, 102)
+assert.equal(legacySelectedGoalIds.filter(id => id !== film.skillGoalId && id !== RESISTANCE_ATLAS_TARGET).length, 103)
+assert(legacySelectedGoalIds.includes(AIR_RESISTANCE_GOAL_ID))
 assert(legacySelectedGoalIds.includes(DIRECTED_QUANTITY_GOAL_ID))
 for (const id of W1_ADDED_ATLAS_TARGET_IDS) assert(legacySelectedGoalIds.includes(id))
 // The seven measurement methods move together to E1. Preserve their
