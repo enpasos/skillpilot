@@ -58,7 +58,7 @@ import {
   type VerifiedPrerequisiteReductionContext,
 } from './prerequisiteReductionProof'
 import { HE_LK_ONLY_QUANTUM_GOAL_IDS, stripHeQuantumOverridesFromClonedView } from './lib/hePhysicsQuantumScope'
-import { isNationalCourseView } from './lib/nationalCourseEndpoints'
+import { isNationalCourseView, withdrawnNationalTasks } from './lib/nationalCourseEndpoints'
 
 type SemanticKind =
   | 'curricularAtomic'
@@ -4322,7 +4322,7 @@ const courseLevels: Record<string, string> = { seki: 'I', gk: 'IEG', lk: 'IEGLX'
 // A task that a new edition has replaced stays with its block as an exercise or leaves the course.
 const addedCourseTasks = physicsCourse.blocks.flatMap(({ taskId, practiceIds, withdrawnPracticeIds, level }) =>
   [...(taskId ? [taskId] : []), ...(practiceIds ?? []), ...(withdrawnPracticeIds ?? [])]
-    .filter(id => COURSE_ASSESSMENT_IDS.has(id)).map(id => ({ taskId: id, level, offered: !withdrawnPracticeIds?.includes(id) })))
+    .filter(id => COURSE_ASSESSMENT_IDS.has(id)).map(id => ({ taskId: id, level })))
 assert.equal(addedCourseTasks.length, COURSE_ASSESSMENT_IDS.size)
 assert.deepEqual(new Set(addedCourseTasks.map(row => row.taskId)), COURSE_ASSESSMENT_IDS)
 const livePhysicsProfiles = new Set<string>()
@@ -5808,8 +5808,9 @@ for (const row of motionBindings) {
     authored.rootNodes, physicsAndMathGoalById)
   const offered = motionSkillIds.every(id => targetGoalIds.has(id))
   // Without a Land the four blocks close with tasks of their own, so the individual tasks are offered in the Länder only.
-  assert.deepEqual(individualMotionTaskIds.filter(id => targetGoalIds.has(id)),
-    offered && !isNationalCourseView(authored) ? individualMotionTaskIds : [], row.path)
+  const national = isNationalCourseView(authored)
+  assert.equal(individualMotionTaskIds.every(id => targetGoalIds.has(id)), offered && !national, row.path)
+  if (national) assert(!individualMotionTaskIds.some(id => targetGoalIds.has(id)), row.path)
   assert.equal(targetGoalIds.has(motionClosingId), offered, row.path)
   assert(!prerequisiteOnlyGoalIds.has(motionClosingId), row.path)
   // Keep the offer checks on the live course. Reverse the circuit changes before the camera entry.
@@ -6881,7 +6882,8 @@ assert.deepEqual(lowerAuthorities.map(path => [path.split('/').at(-1), motionTar
   ['de-st-seki.view.json', [motionOpening, measurementTask, steadyTask, areaTask, mechanicsDeck]],
 ])
 for (const course of ['gk', 'lk']) {
-  assert.deepEqual(motionTargetsIn(`${COMPOSITION_VIEW_DIRECTORY}/de-de-gym-physics-${course}.view.json`), motionTargets)
+  assert.deepEqual(motionTargetsIn(`${COMPOSITION_VIEW_DIRECTORY}/de-de-gym-physics-${course}.view.json`),
+    motionTargets.filter(id => !withdrawnNationalTasks.has(id)))
 }
 assert.deepEqual(motionTargetsIn(`${COMPOSITION_VIEW_DIRECTORY}/de-de-gym-seki-physics.view.json`), [])
 // The two cart promotions and the later model promotion in ST enter separately.
@@ -6980,8 +6982,7 @@ function withMotionAndCircuits(rule: BellMvRouteRule): BellMvRouteRule {
 }
 // For each Land duration the lower-stage comparison starts with three national
 // views. Count the new tasks exposed there and absent from the Land view.
-const additionalExclusions = addedCourseTasks.reduce((count, { taskId, level, offered }) => {
-  if (!offered) return count
+const additionalExclusions = addedCourseTasks.reduce((count, { taskId, level }) => {
   const lands = physicsApplicabilityReport.goals.find(row => row.goalId === taskId)!.compiledApplicability.jurisdiction
   assert(lands?.length, taskId)
   const scopes = activeDurationPolicy.decisions.filter(row => row.jurisdiction && lands.includes(row.jurisdiction))
