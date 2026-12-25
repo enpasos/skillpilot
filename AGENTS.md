@@ -38,11 +38,18 @@ digest of its block.
 `app/` writes the packets for an independent reader.
 
 Grades 5 to 10 and the upper secondary from E1 to Q3 are built since 25 December 2026: 394 blocks with
-lessons, exercises, closing tasks and the readings of path, level and approval. All but five still need
+lessons, exercises, closing tasks and the readings of path, level and approval. All but 15 still need
 the walk in chat, and the 107 extensions follow. The new closing tasks of grades 5 to 10 and eight new goals
 stand in the views without a Land first. The quality status requires every closing task of the
 course there (`courseTaskGoalIds` in `generateCurriculumQualityStatus.ts`). A Land view owes such a
 task its complete route once it places it.
+
+**Older tasks leave the course without a Land (25 December 2026).** Once every block of a half-year closes
+with its own task, the older tasks that examine the same goals a second time leave the four upper secondary
+views without a Land. The Product Owner sees their list first. In the introductory phase these are 35
+Mathematics and 34 Physics tasks (`withdrawn-national-tasks-20261225.json`). They stay in the catalog, in the
+Länder and as stored results, and a stored plan is read without them. The learning flow of `S1.06` without a
+Land rests on the M9 of its four blocks since then (`nationalBlocks` in `app/scripts/lib/learningFlowInventory.ts`).
 
 ## Work order of 23 December 2026 · Chemistry up to M9
 

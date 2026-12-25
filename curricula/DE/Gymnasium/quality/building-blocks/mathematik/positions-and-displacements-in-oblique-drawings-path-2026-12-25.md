@@ -1,6 +1,6 @@
 Verdict: confirmed
 
-Edition: sha256:4220c02f6fff1761623abc92bd856b53521a5ab30bde21c9fe77313512014eeb
+Edition: sha256:5a3f7b4e5d41c9e2b53124d2c069f28014680498e7ed6de5b84e66e415b73f83
 
 Path:
 - 1 Vector tuples: clear and correct.
@@ -36,4 +36,6 @@ Read on 2026-12-24 in 4 rounds. The reader of the first round had the complete b
 
 Round 1 did not confirm the path. The introduction of the closing task said that all measurements start at the marked corner, which steers the origin there, although part A needs an origin chosen by the learner. The next edition says that the corner is only the reference of the measurements and asks for an own origin and own axes. Rounds 2 to 4 confirmed.
 
-Prior knowledge of 2026-12-25: the block is unchanged. Goals before it in the course were reworded, or gained or lost prerequisites. An independent reader (Claude Sonnet 5.6) who had no part in the block or the changes checked whether the path still holds. W9 is replaced by the added goal on points, segments and lines in the coordinate system; the spatial oblique view is taught by the block itself.
+Edition change of 25 December 2026: A first reading earlier that day found no error, and single passages it had named were then made clearer. An independent reader (Claude Sonnet 5.6) who had no part in the block had the three reports, every changed passage, the goal pictures and the complete new edition in both languages, and compared it with the former edition sha256:4220c02f6fff1761623abc92bd856b53521a5ab30bde21c9fe77313512014eeb. The rewritten passages in goals 5, 6 and 7 are correct and break no link in the sequence or to the closing task. Changed passages: I compared all changed German and English passages; content matches and the wording is clear enough, with the reservation on goal 6 below. I recomputed x=2 for both centred origins, the images of F=(6|2|0) and L as (−1|−3) and (−1|4), and the pyramid's three hidden edges using viewing direction (2,1,1). No picture text changed, and reading all pictures against their descriptions and closing tasks A to D against the model solution showed no error.
+
+Prior knowledge of 2026-12-25: read with the former edition sha256:4220c02f6fff1761623abc92bd856b53521a5ab30bde21c9fe77313512014eeb. The later edition changes wording inside the block and leaves this finding untouched. Goals before it in the course were reworded, or gained or lost prerequisites. An independent reader (Claude Sonnet 5.6) who had no part in the block or the changes checked whether the path still holds. W9 is replaced by the added goal on points, segments and lines in the coordinate system; the spatial oblique view is taught by the block itself.

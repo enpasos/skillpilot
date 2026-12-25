@@ -190,6 +190,10 @@ def replay_hessen_relocation(receipt_path, predecessor_path, current_bytes, expe
     return reconstructed
 
 
+# Older tasks and sections of the introductory phase that left the course without a Land.
+WITHDRAWN = {identifier for rows in json.loads((authoring.ROOT / (
+    "backend/src/main/resources/curriculum-compatibility/withdrawn-national-tasks-20261225.json"
+)).read_text()).values() for identifier in rows}
 MOTION_TASKS = {
     "971beafa-6ba5-4c82-ac8b-7ebf66eec3dd": "74cc92a7-129c-5ba0-a4cc-96d89b68b458",
     "1e459a1b-4159-5049-84eb-9928129c1610": "092df3f3-a556-547b-a9cc-3c50e9bbedc2",
@@ -2019,11 +2023,15 @@ class PhysicsStageAuthoring(unittest.TestCase):
                     authoring.graph.motion_generation_input(view)
 
     def test_upper_cart_replay_rejects_replaced_or_swapped_tasks(self):
-        # The same two tasks are direct children in the old cart and belong
-        # to separate blocks under that folder in the national course.
-        task_ids = [MOTION_TASKS[goal] for goal in authoring.graph.MOTION_CORE[1:]]
+        # The two tasks are direct children in the old cart. In the national course
+        # two separate blocks under that folder close with tasks of their own.
+        old = [MOTION_TASKS[goal] for goal in authoring.graph.MOTION_CORE[1:]]
+        course = json.loads((authoring.ROOT / "scripts/config/canonical-course-physik.json").read_text())
+        closings = [row["taskId"] for goal in authoring.graph.MOTION_CORE[1:] for row in course["blocks"] if goal in row["goalIds"]]
+        self.assertEqual(len(set(closings)), 2)
+        self.assertLessEqual(set(old), WITHDRAWN)
 
-        def altered(original, change):
+        def altered(original, change, task_ids):
             view = copy.deepcopy(original)
             cart = view_sections(view)["physics-motion-cart"]
             tasks = [node for node in authoring.graph.walk(cart["children"]) if node.get("goalId") in task_ids]
@@ -2041,12 +2049,12 @@ class PhysicsStageAuthoring(unittest.TestCase):
             published = physics_view_before_physics_course(live)
             for change in ("replace", "swap"):
                 with self.subTest(view=filename, change=change, replay="motion"):
-                    view = altered(published, change)
+                    view = altered(published, change, old)
                     with self.assertRaisesRegex(ValueError, "Unexpected upper motion section"):
                         authoring.graph.motion_generation_input(view)
                 if not live["scope"].get("jurisdiction"):
                     with self.subTest(view=filename, change=change, replay="national"):
-                        view = altered(live, change)
+                        view = altered(live, change, closings)
                         with self.assertRaisesRegex(ValueError, "Invalid circuit edition in " + live["viewId"]):
                             CIRCUITS.source(view)
 
@@ -2376,14 +2384,18 @@ class PhysicsStageAuthoring(unittest.TestCase):
                         pairs.add((view["viewId"], task))
         self.assertEqual(len(pairs), selection["expectedActualOfferCount"])
 
-        self.assert_national_practice_after_block(
+        self.assert_national_block_without_older_tasks(
             "physics-e2", "322e61ce-a7b7-50a8-926a-4905481d9350",
             skills={"53afbda1-5776-502b-8867-471975d7b766", "ecbaa101-cb10-5da3-9368-ae40ff587d74"},
             tasks=approved,
         )
 
-    def assert_national_practice_after_block(self, term, block, skills, tasks):
-        # Pin the five live views independently of the course generator.
+    def assert_national_block_without_older_tasks(self, term, block, skills, tasks):
+        # Pin the five live views independently of the course generator. Without a Land the older tasks have left
+        # the course, because each block closes with a task of its own. The section they stood in went with them.
+        self.assertLessEqual(tasks, WITHDRAWN)
+        course = json.loads((authoring.ROOT / "scripts/config/canonical-course-physik.json").read_text())
+        closing = next(row["taskId"] for row in course["blocks"] if row["id"] == block)
         national = {
             "de-de-gym-seki-physics": ("SekI", None),
             "de-de-gym-sekii-physics-gk": ("SekII", "GK"),
@@ -2393,25 +2405,21 @@ class PhysicsStageAuthoring(unittest.TestCase):
         }
         live = [view for view in self.views.values() if not view["scope"].get("jurisdiction")]
         self.assertCountEqual([view["viewId"] for view in live], national.keys())
-        practice = term + "-practice"
-        tracked = tasks | skills
+        offered = skills | {closing}
         for view in live:
             with self.subTest(view=view["viewId"], term=term):
                 stage, profile = national[view["viewId"]]
                 self.assertEqual((view["scope"]["stage"], view["scope"].get("courseProfile")), (stage, profile))
                 roles = authoring.graph.role_atoms(view)
-                self.assertEqual(roles["target"] & tracked, set() if stage == "SekI" else tracked)
-                self.assertFalse(roles["prerequisiteOnly"] & tracked)
+                self.assertEqual(roles["target"] & (offered | tasks), set() if stage == "SekI" else offered)
+                self.assertFalse(roles["prerequisiteOnly"] & (offered | tasks))
+                self.assertNotIn(term + "-practice", view_sections(view))
+                section = f"composition:{view['viewId']}:structure:{term}-practice"
+                self.assertEqual(section in WITHDRAWN, stage != "SekI")
                 places = [(row["reference"]["goalId"], row["path"]) for row in ordered_reference_places(view)
-                          if row["reference"].get("goalId") in tracked]
-                if stage == "SekI":
-                    self.assertEqual(places, [])
-                    continue
-                path = ("physics-root", "physics-sekii-" + profile.lower(), term)
-                self.assertCountEqual(places, [(goal, (*path, block)) for goal in skills]
-                                      + [(task, (*path, practice)) for task in tasks])
-                order = view_sections(view)[term]["childOrder"]["after"]
-                self.assertIn(block, ancestors(practice, {(edge["unit"], edge["after"]) for edge in order}))
+                          if row["reference"].get("goalId") in offered | tasks]
+                path = () if stage == "SekI" else ("physics-root", "physics-sekii-" + profile.lower(), term, block)
+                self.assertCountEqual(places, [(goal, path) for goal in offered] if path else [])
 
     @preceding_source_plan
     def test_lower_momentum_closures_add_no_missing_preparation(self):
@@ -2952,7 +2960,7 @@ class PhysicsStageAuthoring(unittest.TestCase):
                 expected = measurement_delta(view, roles)
                 pairs.update((view["viewId"], goal) for goal in expected)
         self.assertEqual(len(pairs), 16)
-        self.assert_national_practice_after_block(
+        self.assert_national_block_without_older_tasks(
             "physics-e1", "632c0bae-6bc6-5c73-86af-64dc7b1c3ec3",
             skills={"e0004439-ed34-5caf-858a-6107918224eb"},
             tasks={"c6e2942d-1ff4-5e86-a52a-4ca4c8568291"},

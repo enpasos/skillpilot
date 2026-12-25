@@ -1,0 +1,898 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+ "unitId": "39b220ba-4935-54d9-8490-eef0bd3e8271",
+ "label": "velocity-in-different-frames-of-reference",
+ "title": "Geschwindigkeit in verschiedenen Bezugssystemen",
+ "taskId": "1efd90d0-96a1-5e28-a426-1138048ae951",
+ "contentSha256": "sha256:61b523daf046fc6e275fab7e3abcbbbce9e705c98d1afeec0ffae379d28451cf",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "ca5dc82c503b658e3f68eb6d32ead516d8265174",
+  "backendBuild": "ca5dc82c503b658e3f68eb6d32ead516d8265174",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:cef06a08736ac8413096aa64fee9d2483bcfc67781e987cabce4975d52242c71"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:e3a3c1dbcc209d067a80d5d73aab82b8440055f3573b737c3303ffe7a975e01f",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:62d010346880b413d2189fe993fc516b81c171cbc2d53c75dfaa0e31d936b667",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:27f8957756fd6a0b0a1993e65a905120451201a8657abc33dbac7c464539ea65",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  },
+  {
+   "fromConversation": 19,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:408d95fae903ba5900d90b177e741061f01f4400673c46b017c660b82d78ac24",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:62d010346880b413d2189fe993fc516b81c171cbc2d53c75dfaa0e31d936b667",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:27f8957756fd6a0b0a1993e65a905120451201a8657abc33dbac7c464539ea65",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-13858c00",
+  "focus": "the selected building blocks",
+  "blocks": 9,
+  "sequence": [
+   "velocity-in-different-frames-of-reference",
+   "inertia-on-a-moving-train",
+   "force-mass-and-acceleration",
+   "action-and-reaction-forces",
+   "sticking-and-sliding-on-a-conveyor-belt",
+   "speed-and-force-on-a-carousel",
+   "finding-the-acceleration-due-to-gravity-from-a-series-of-measurements",
+   "using-a-sensor-to-detect-a-brief-reversal-of-direction",
+   "analysing-a-horizontal-launch-on-video"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 124,
+  "conversations": 18,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/physik-blocks-13858c00/autopilot/walk-autopilot-transcript-124.json",
+   "finalSha256": "sha256:e278c7a3ebd5d8ada19b103f8014004d20198feaca0adb58cf067ba1a150558a",
+   "sha256": "sha256:4e3c03797484f4bcef2b8e00bffb785478d10eabe0fe5187e022235b4b7f9477",
+   "bytes": 373430,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 92,
+  "restoredOpenings": [
+   "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "68c90ba6-c438-463c-9a53-cf61062d416a",
+   "chosenBy": "backend",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "68c90ba6-c438-463c-9a53-cf61062d416a",
+     "completed": true,
+     "turn": 7,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 3,
+   "conversation": 1,
+   "stoppedAtGoalId": "68c90ba6-c438-463c-9a53-cf61062d416a",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 4,
+   "newLearningSession": true,
+   "resumedAtGoalId": "68c90ba6-c438-463c-9a53-cf61062d416a",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "1efd90d0-96a1-5e28-a426-1138048ae951",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:3c68b08e6316d60e45bb0156295c6207ae40052e2778dcf39242a481f9c480a1",
+    "rubricRevision": "sha256:50ffe85d6c723cc75f15c92c0ee8b81fdc91f55e4113d114a16b47bbccea563c",
+    "fingerprint": "sha256:8d5aa2e495d2ed555146b690b9a3f20f2ef8616c7887cf0d27e80674fc102798",
+    "passedAt": "2026-12-25T02:58:26.371650Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 9,
+   "taskCoverage": 1,
+   "handedInTurn": 10,
+   "evaluatedInTurn": 10,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 10,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 10,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:3c68b08e6316d60e45bb0156295c6207ae40052e2778dcf39242a481f9c480a1",
+    "rubricRevision": "sha256:50ffe85d6c723cc75f15c92c0ee8b81fdc91f55e4113d114a16b47bbccea563c",
+    "fingerprint": "sha256:8d5aa2e495d2ed555146b690b9a3f20f2ef8616c7887cf0d27e80674fc102798",
+    "passedAt": "2026-12-25T02:58:26.371650Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "31a2ef52-114b-4d2c-a720-6ef5a390b6dc",
+   "toTitle": "Newtons 1. Axiom (Trägheitsprinzip)",
+   "to": {
+    "block": "inertia-on-a-moving-train",
+    "unitId": "6742c8d6-522a-5f18-9d3d-0e6b8317ef7c"
+   },
+   "turn": 10,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "68c90ba6-c438-463c-9a53-cf61062d416a",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 9,
+   "goalId": "1efd90d0-96a1-5e28-a426-1138048ae951",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": true,
+   "offered": 8
+  },
+  {
+   "turn": 10,
+   "goalId": "31a2ef52-114b-4d2c-a720-6ef5a390b6dc",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T02:56:14.000Z",
+   "endedAt": "2026-12-25T02:56:42.964Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T02:56:43.667Z",
+   "endedAt": "2026-12-25T02:58:32.646Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "68c90ba6-c438-463c-9a53-cf61062d416a": "Bezugssysteme und Geschwindigkeitsüberlagerung",
+  "1efd90d0-96a1-5e28-a426-1138048ae951": "Trifft das Luftschiff das Aufnahmefenster?",
+  "31a2ef52-114b-4d2c-a720-6ef5a390b6dc": "Newtons 1. Axiom (Trägheitsprinzip)",
+  "9f2f5ab8-0ae4-5792-b831-82a05af5895c": "Lernkarten - E-Phase"
+ },
+ "cost": {
+  "coachUsd": 0.7678,
+  "learnerUsd": 0.1329,
+  "totalUsd": 0.9007
+ },
+ "startedAt": "2026-12-25T02:56:14.000Z",
+ "finishedAt": "2026-12-25T02:58:32.646Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Für diese Einheit ist **1 Lernkarte** fällig. Übe sie in der Kartenansicht und schreib mir danach „weiter“."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "68c90ba6-c438-463c-9a53-cf61062d416a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "31a2ef52-114b-4d2c-a720-6ef5a390b6dc"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "9f2f5ab8-0ae4-5792-b831-82a05af5895c",
+      "practiceScopeId": "39b220ba-4935-54d9-8490-eef0bd3e8271",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 9,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": "68c90ba6-c438-463c-9a53-cf61062d416a",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "68c90ba6-c438-463c-9a53-cf61062d416a",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.3
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Bezugssysteme und Geschwindigkeitsüberlagerung**\n\nEin Boot will über einen Fluss und genau gegenüber anlegen:\n\n- Der Zielpunkt liegt vom Start aus genau im **Norden**, am anderen Ufer.\n- Das Wasser strömt relativ zum Ufer überall gleichmäßig mit **1,5 m/s nach Osten**.\n- Das Boot fährt relativ zum Wasser mit **2,5 m/s**.\n\n**Was meinst du: In welche Richtung muss das Boot steuern, und warum?**\n\nEine erste Vermutung in eigenen Worten reicht. Hilfreich ist dabei die Vorstellung eines Farbkleckses, der neben dem Boot auf dem Wasser treibt: Wie bewegt er sich vom Ufer aus gesehen, und wie bewegt sich das Boot von ihm aus gesehen?\n\nWenn dir das Thema noch neu ist, sag Bescheid, dann erkläre ich es dir zuerst an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "68c90ba6-c438-463c-9a53-cf61062d416a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "31a2ef52-114b-4d2c-a720-6ef5a390b6dc"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "68c90ba6-c438-463c-9a53-cf61062d416a",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "68c90ba6-c438-463c-9a53-cf61062d416a",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.5,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: Das Boot muss schräg gegen die Strömung steuern, also nach Nordwesten, weil das Wasser es sonst nach Osten abtreibt. Der westliche Anteil seiner Geschwindigkeit relativ zum Wasser muss genau die 1,5 m/s nach Osten ausgleichen, sodass vom Ufer aus nur noch die Bewegung nach Norden übrig bleibt.",
+   "coach": [
+    "Ja, deine Vermutung stimmt, und die Begründung trifft den Kern: Der westliche Anteil hebt die Strömung genau auf, sodass vom Ufer aus nur die Bewegung nach Norden bleibt.\n\nJetzt machen wir daraus Zahlen und Pfeile, für dasselbe Boot (Wasser 1,5 m/s nach Osten, Boot 2,5 m/s relativ zum Wasser):\n\n1. **Verkettung:** Schreib auf, wie die drei Geschwindigkeiten zusammenhängen. Benenne bei jeder, *was* sich *relativ wozu* bewegt.\n2. **Konstruktion:** Zeichne die Pfeile maßstäblich, getrennt von einer Flussskizze. Schick ein Foto oder beschreibe die Schritte: Maßstab, wo jeder Pfeil beginnt und endet, und wie du den Steuerkurs findest.\n3. **Ergebnis:** Wie schnell ist das Boot relativ zum Ufer, und um wie viel Grad westlich von Nord muss es steuern?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "68c90ba6-c438-463c-9a53-cf61062d416a",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.4,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Pause. Starte beim nächsten Mal auf [skillpilot.com](https://skillpilot.com/) wieder mit „Lernen starten“, denn die aktuelle Sitzung gilt nur 24 Stunden. Bis dann und schöne Weihnachtstage!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "68c90ba6-c438-463c-9a53-cf61062d416a",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.6
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Bezugssysteme und Geschwindigkeitsüberlagerung**\n\nDie Leitfrage: **Wie muss ein Boot steuern, um genau gegenüber anzulegen?**\n\n- Der Fluss ist 32 m breit, das Ziel liegt vom Start aus genau im Norden.\n- Das Wasser strömt relativ zum Ufer überall gleichmäßig mit 1,5 m/s nach Osten.\n- Das Boot schafft relativ zum Wasser 2,5 m/s.\n\nDer Schlüssel ist die Frage, **relativ wozu** eine Geschwindigkeit gemessen wird. Stell dir einen Farbklecks auf dem Wasser vor, der beim Start direkt am Boot ist. Er treibt mit der Strömung, während sich das Boot von ihm wegbewegt.\n\n**Was meinst du: In welche Richtung muss der Bug zeigen, damit das Boot genau im Norden ankommt, und warum?** Eine grobe Idee reicht. Wenn du magst, skizziere dazu die Geschwindigkeitspfeile. Falls dir das Thema noch neu ist, sag einfach „erklär's mir“, dann gehen wir es zusammen durch."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "68c90ba6-c438-463c-9a53-cf61062d416a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "31a2ef52-114b-4d2c-a720-6ef5a390b6dc"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "68c90ba6-c438-463c-9a53-cf61062d416a",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "68c90ba6-c438-463c-9a53-cf61062d416a",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.5
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee: Der Bug muss schräg nach Nordwesten zeigen, also gegen die Strömung, damit der westliche Anteil der Bootsgeschwindigkeit die 1,5 m/s nach Osten genau aufhebt. Dann bleibt relativ zum Ufer nur noch eine Geschwindigkeit nach Norden übrig.",
+   "coach": [
+    "Ja, das stimmt. Dein westlicher Anteil hebt die Drift auf, und übrig bleibt eine Bewegung genau nach Norden.\n\nJetzt machen wir daraus Zahlen. Zeichne eine **eigene Pfeilkonstruktion, getrennt von der Flussskizze**, im Maßstab 1 cm ≙ 1 m/s, und beschreibe oder fotografiere sie:\n\n1. Welche Pfeile setzt du wie aneinander? Schreib zu jedem dazu, **wer sich relativ wozu** bewegt.\n2. Wie groß ist die Geschwindigkeit des Boots relativ zum Ufer, und wie viele Grad westlich von Nord muss der Bug zeigen?\n3. Wie lange dauert die Überfahrt?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "68c90ba6-c438-463c-9a53-cf61062d416a",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.4,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Pfeilkonstruktion** (1 cm ≙ 1 m/s, getrennt vom Fluss):\n- Zuerst **Wasser relativ zum Ufer**: 1,5 cm nach Osten.\n- An dessen Spitze setze ich **Boot relativ zum Wasser**: 2,5 cm lang, schräg nach Nordwesten.\n- Der Pfeil vom Anfang des ersten bis zur Spitze des zweiten ist **Boot relativ zum Ufer**. Er soll genau nach Norden zeigen.\n\nAlso: v(Boot/Ufer) = v(Boot/Wasser) + v(Wasser/Ufer). Konstruiert habe ich so: erst die 1,5 cm nach Osten, dann eine senkrechte Linie nach Norden durch den Startpunkt. Von der Spitze des Ostpfeils habe ich mit dem Zirkel 2,5 cm abgetragen, bis ich die Linie treffe. Das Dreieck hat dann am Startpunkt einen rechten Winkel.\n\n**2. Betrag und Winkel**\nDie 2,5 m/s sind die Hypotenuse:\nv = √(2,5² − 1,5²) m/s = √(6,25 − 2,25) m/s = **2,0 m/s**\n\nsin α = 1,5 / 2,5 = 0,6, also **α ≈ 37° westlich von Nord**\n\n**3. Zeit**\nt = 32 m / 2,0 m/s = **16 s**\n\nKurze Probe: In 16 s fährt das Boot relativ zum Wasser 40 m weit, davon 40 m · 0,6 = 24 m nach Westen. Das Wasser treibt es in der Zeit 1,5 m/s · 16 s = 24 m nach Osten. Das hebt sich auf.",
+   "coach": [
+    "Alles richtig: Konstruktion, Zuordnung der Pfeile, 2,0 m/s, rund 37° westlich von Nord und 16 s. Auch deine Probe über die Wege passt: 24 m Drift und 24 m Vorhalten heben sich auf.\n\nEin Punkt fehlt noch: **selbst entscheiden, von wo aus man eine Bewegung am besten betrachtet.** Dazu eine neue Situation:\n\nIm selben Fluss (1,5 m/s nach Osten) treibt ein Floß antriebslos mit dem Wasser. Beim Start liegt es **30 m genau nördlich** vom Boot. Das Boot schafft wieder 2,5 m/s relativ zum Wasser und soll das Floß **so schnell wie möglich** erreichen.\n\n1. Welches Bezugssystem wählst du, um den Kurs zu finden, und warum ist es hier günstig?\n2. Wohin muss der Bug zeigen, und wie lange dauert es?\n3. Wie bewegt sich das Boot dabei **relativ zum Ufer** (Betrag und Richtung), und wo findet das Treffen vom Ufer aus gesehen statt?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "68c90ba6-c438-463c-9a53-cf61062d416a",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.8,
+    "learner": 5.7
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "**1. Bezugssystem**\nIch wähle das **Wasser** als Bezugssystem, also so, als säße ich auf dem Farbklecks. Von dort aus ruht das Floß, weil es nur mittreibt, und das Ufer bewegt sich nach Westen. Das Boot muss also nur zu einem ruhenden Ziel, und dafür ist der gerade Weg der schnellste. Die Strömung trifft Boot und Floß gleich und spielt für den Kurs keine Rolle.\n\n**2. Kurs und Zeit**\nDer Bug zeigt **genau nach Norden**, ohne Vorhalten.\nt = 30 m / 2,5 m/s = **12 s**\n\n**3. Vom Ufer aus gesehen**\nv(Boot/Ufer) = v(Boot/Wasser) + v(Wasser/Ufer): 2,5 m/s nach Norden und 1,5 m/s nach Osten, rechtwinklig zueinander.\n\nv = √(2,5² + 1,5²) m/s = √8,5 m/s ≈ **2,9 m/s**\ntan β = 1,5 / 2,5 = 0,6, also **β ≈ 31° östlich von Nord**\n\nTreffpunkt: Das Floß treibt in 12 s um 1,5 m/s · 12 s = 18 m nach Osten. Das Treffen ist also **30 m nördlich und 18 m östlich** vom Startpunkt des Boots.\n\nProbe: √(30² + 18²) m ≈ 35,0 m, und 2,9 m/s · 12 s ≈ 35 m. Das passt.",
+   "coach": [
+    "Stark gelöst: **„Bezugssysteme und Geschwindigkeitsüberlagerung“ ist aus meiner Sicht gemeistert und gespeichert.**\n\n- **Bezugssystem gewählt:** Im Wassersystem ruht das Floß, deshalb ist der Kurs direkt nach Norden.\n- **Geschwindigkeiten verkettet:** Du hast bei beiden Aufgaben klar benannt, was sich relativ wozu bewegt, mit dem Wasser als Zwischenbezugssystem.\n- **Ergebnisse:** 12 s, etwa 2,9 m/s unter 31° östlich von Nord und der Treffpunkt 18 m östlich und 30 m nördlich stimmen.\n\nDer Vergleich lohnt sich: Für ein **Ziel am Ufer** musst du gegen die Strömung vorhalten, für ein **mittreibendes Ziel** nicht.\n\nAls Nächstes steht **1 fällige Lernkarte** aus dieser Einheit an, danach geht es mit einem neuen Thema weiter. **Ist es okay, wenn wir weitermachen, oder hast du noch Fragen?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "68c90ba6-c438-463c-9a53-cf61062d416a",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "68c90ba6-c438-463c-9a53-cf61062d416a",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "1efd90d0-96a1-5e28-a426-1138048ae951"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.1,
+    "learner": 5.3
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**1 Lernkarte** aus dieser Einheit ist fällig. Übe sie in der Kartenansicht und schreib mir danach „weiter“, dann geht es mit dem nächsten Thema weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "9f2f5ab8-0ae4-5792-b831-82a05af5895c",
+      "practiceScopeId": "39b220ba-4935-54d9-8490-eef0bd3e8271",
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 11,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.5,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Ich habe das nächste Ziel gestartet, es ist eine Prüfung. Hier ist die Aufgabe.\n\n**Dein aktives Lernziel: Trifft das Luftschiff das Aufnahmefenster?**\n\nDu kannst maximal **12 Punkte** erreichen. Bearbeite alle Teile selbstständig und gib sie **zusammen in einer Abgabe** ab. Rückmeldung gibt es erst danach.\n\n---\n\nEin Modellluftschiff fliegt über einer ebenen Wiese in gleichbleibender Höhe. Sein Antrieb erlaubt jedes Tempo bis 8,4 m/s relativ zur Luft. Der Wind ist über der Wiese während eines Laufs gleichförmig. Nord und Ost liegen waagerecht. Verwende die angegebenen Modellwerte. Zeichnungen kannst du im Chat durch Anfang, Richtung, Länge und Maßstab beschreiben.\n\n**A.** Ein frei mit der Luft treibender Ballon wandert in 14 s relativ zur Wiese 49 m nach Osten. Das Luftschiff soll zwei feste Bodenmarken überfliegen. Welches Bezugssystem brauchst du für den Überflug, was verrät der Ballon und wie hängen die drei beteiligten Geschwindigkeiten zusammen? Begründe die Beziehung über das, was während derselben Zeit geschieht.\n\n**B.** Die zweite Marke liegt genau 168 m nördlich der ersten. An jeder Marke steht eine Kamera. Zwischen beiden soll das Luftschiff genau 24 s brauchen. Gib einen durchgehend gleichen Steuerkurs und ein Tempo am Antrieb an. Belege die Lösung mit einer getrennten maßstäblichen Pfeilkonstruktion und beschreibe den Geschwindigkeitspfeil relativ zur Wiese am Luftschiff. Reicht der Antrieb?\n\n**C.** Die zweite Kamera fährt nun auf einem Wagen. Beim Überflug der ersten Marke steht der Wagen an der zweiten und fährt ab dann relativ zur Wiese mit dem Wind nach Osten, ebenso schnell wie der Ballon. Der Pilot will für die früheste Begegnung wieder denselben Steuerkurs wie in B nehmen. Prüfe den Vorschlag. Gib den Steuerkurs für die früheste Begegnung, die Zeit und die Lage des Wagens beim Treffen an.\n\n**D.** Bei einem anderen Lauf steht die zweite Kamera wieder fest genau nördlich der ersten. Das Luftschiff startet bei der ersten Kamera. Der Wind weht genau nach Osten. Für welche Windgeschwindigkeiten kann das Luftschiff sie bei beliebig langer verfügbarer Zeit überhaupt erreichen? Begründe auch den Grenzfall. Ein Team meint, bei gleicher Wind- und Höchstgeschwindigkeit reiche es, länger zu warten."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "1efd90d0-96a1-5e28-a426-1138048ae951",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "1efd90d0-96a1-5e28-a426-1138048ae951"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "1efd90d0-96a1-5e28-a426-1138048ae951",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "1efd90d0-96a1-5e28-a426-1138048ae951"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "1efd90d0-96a1-5e28-a426-1138048ae951",
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 13
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1efd90d0-96a1-5e28-a426-1138048ae951",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "31a2ef52-114b-4d2c-a720-6ef5a390b6dc"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1efd90d0-96a1-5e28-a426-1138048ae951",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.3,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Bezugssystem und Zusammenhang**\n\nDie Marken stehen fest auf der Wiese. Ob ich sie überfliege, entscheidet sich also im **Bezugssystem Wiese**.\n\nDer Ballon treibt mit der Luft und zeigt deshalb, wie sich die Luft relativ zur Wiese bewegt:\nv(Luft/Wiese) = 49 m / 14 s = **3,5 m/s nach Osten**\n\nBegründung der Beziehung: In derselben Zeit Δt verschiebt sich das Luftschiff relativ zur Luft um s(Schiff/Luft). Gleichzeitig wird dieses Stück Luft relativ zur Wiese um s(Luft/Wiese) verschoben. Beide Verschiebungen aneinandergehängt ergeben die Verschiebung relativ zur Wiese. Teilt man durch Δt, folgt als Vektorgleichung:\n\n**v(Schiff/Wiese) = v(Schiff/Luft) + v(Luft/Wiese)**\n\n**B. Feste Kamera, 24 s**\n\nNötig ist v(Schiff/Wiese) = 168 m / 24 s = 7,0 m/s nach Norden.\n\nPfeilkonstruktion (1 cm ≙ 1 m/s, getrennt von der Wiese):\n- Vom Punkt P aus 3,5 cm nach Osten: Luft relativ zur Wiese.\n- Vom selben Punkt P aus 7,0 cm nach Norden: Schiff relativ zur Wiese (das Ziel).\n- Von der Spitze des Windpfeils zur Spitze des Nordpfeils: Schiff relativ zur Luft. Er ist etwa 7,8 cm lang und zeigt nach Nordwesten.\n\nRechnung:\n- Tempo: √(7² + 3,5²) m/s = √61,25 m/s ≈ **7,83 m/s**\n- Kurs: tan α = 3,5 / 7 = 0,5, also α ≈ **26,6° westlich von Nord**\n\n**Der Antrieb reicht**, denn 7,83 m/s < 8,4 m/s.\n\nDer Pfeil relativ zur Wiese, am Luftschiff angesetzt, zeigt genau nach Norden und ist 7,0 cm lang (7,0 m/s). Der Bug zeigt dabei schräg nach Nordwesten.\n\nProbe: In 24 s treibt der Wind das Schiff 84 m nach Osten, und das Vorhalten bringt es 3,5 m/s · 24 s = 84 m nach Westen.\n\n**C. Fahrende Kamera**\n\nDer Wagen fährt genauso wie die Luft. **Im Bezugssystem Luft ruht er** daher 168 m nördlich vom Schiff.\n\nDer Vorschlag des Piloten ist **falsch**. Mit 26,6° westlich von Nord bewegt sich das Schiff relativ zur Luft, und damit relativ zum Wagen, auch nach Westen. Relativ zur Wiese fliegt es bei dem Tempo aus B genau nach Norden, während der Wagen nach Osten wegfährt. Bei anderem Tempo mit diesem Kurs bleibt der westliche Anteil relativ zum Wagen, es trifft ihn also nie.\n\nRichtig ist: **Bug genau nach Norden mit vollem Tempo 8,4 m/s.** Das ist der gerade Weg zum ruhenden Ziel mit der größten Geschwindigkeit, also der früheste Zeitpunkt.\n\n- Zeit: t = 168 m / 8,4 m/s = **20 s**\n- Wagen beim Treffen: 3,5 m/s · 20 s = 70 m, also **70 m östlich und 168 m nördlich der ersten Marke**\n\nKontrolle von der Wiese aus: Das Schiff fliegt mit √(8,4² + 3,5²) m/s = 9,1 m/s unter etwa 22,6° östlich von Nord. 9,1 m/s · 20 s = 182 m, und √(70² + 168²) m = 182 m. Passt.\n\n**D. Welche Windgeschwindigkeiten gehen?**\n\nSei w die Windgeschwindigkeit und T die Flugzeit. Relativ zur Wiese soll das Schiff 168 m nach Norden kommen. Relativ zur Luft muss es dann 168 m nach Norden und w·T nach Westen schaffen. Höchstens kann es 8,4 m/s · T zurücklegen:\n\n168² + (w·T)² ≤ (8,4·T)², also 168² ≤ (8,4² − w²)·T²\n\n(Einheiten: m und s.) Das lässt sich nur erfüllen, wenn 8,4² − w² > 0 ist. **Erreichbar ist die Kamera also genau für w < 8,4 m/s.** Dann braucht man mindestens T = 168 m / √((8,4 m/s)² − w²).\n\n**Grenzfall w = 8,4 m/s:** Die Bedingung lautet 168² ≤ 0, das ist unmöglich. Anschaulich: Um die Drift ganz aufzuheben, muss der Bug genau nach Westen zeigen, und dann bleibt nichts für den Weg nach Norden. Bei jedem anderen Kurs ist der westliche Anteil kleiner als 8,4 m/s, und das Schiff wird nach Osten versetzt. Diesen Versatz kann es nie zurückholen, weil es relativ zur Wiese nie nach Westen kommt.\n\n**Das Team hat also unrecht**, längeres Warten hilft nicht. Mit fast westlichem Kurs und sehr langer Zeit kommt man der Kamera zwar beliebig nahe, erreicht sie aber nicht exakt. Für w > 8,4 m/s geht es erst recht nicht, weil das Schiff dann immer nach Osten abgetrieben wird.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**12 von 12 Punkten, die Prüfung ist bestanden.** „Trifft das Luftschiff das Aufnahmefenster?“ ist aus meiner Sicht gemeistert und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** | 3 / 3 | Wiese als Bezugssystem, Luftbewegung 3,5 m/s nach Osten aus dem Ballon, Verkettung über zwei Verschiebungen in derselben Zeit begründet |\n| **B** | 3 / 3 | Maßstäbliches Dreieck getrennt von der Wiese, etwa 7,83 m/s bei 26,6° westlich von Nord, Vergleich mit der Antriebsgrenze, Ergebnispfeil am Luftschiff |\n| **C** | 3 / 3 | Wagen ruht im Luftsystem, alter Kurs führt vorbei, Kurs Nord mit vollem Tempo, 20 s, Wagen 70 m östlich der zweiten Marke |\n| **D** | 3 / 3 | Erreichbar nur für w < 8,4 m/s, Grenzfall und stärkerer Wind sauber begründet, Irrtum des Teams widerlegt |\n\n**Zur Lösung:** Sie stimmt in allen Ergebnissen mit deiner überein. Besonders gut ist deine Bemerkung zum Grenzfall: Man kommt der Kamera tatsächlich beliebig nahe, erreicht sie aber nie genau. Das geht über das Geforderte hinaus.\n\nAls nächstes Thema steht **Newtons 1. Axiom (Trägheitsprinzip)** an. **Ist es okay, wenn wir damit weitermachen, oder hast du noch Fragen zur Prüfung?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "1efd90d0-96a1-5e28-a426-1138048ae951",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "1efd90d0-96a1-5e28-a426-1138048ae951",
+      "expectedStateVersion": 13,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "1efd90d0-96a1-5e28-a426-1138048ae951",
+      "savedMastery": 1,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "31a2ef52-114b-4d2c-a720-6ef5a390b6dc",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "31a2ef52-114b-4d2c-a720-6ef5a390b6dc",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 17,
+    "learner": 22.4
+   }
+  }
+ ]
+}

@@ -26,7 +26,7 @@ import {
   type TaskUnitTreeOptions,
 } from '../src/utils/taskUnitPlacement'
 import { buildDirectChildrenMap } from '../src/utils/treeProjectionRuntime'
-import { blockHoldsTask } from './lib/courseBlockTasks'
+import { blockHoldsTask, type BlockTasks } from './lib/courseBlockTasks'
 import { UnitGraph, type UnitGraphLandscape } from './lib/learningUnitContracts'
 import { readUnitMapMaterials } from './lib/unitLearningMaterialCatalog'
 import {
@@ -483,7 +483,7 @@ function checkPublishedPhysics(pathAMath: UnitGraphLandscape) {
 // Grades 5 to 10 name further prerequisites since 24 December 2026.
 checkCurveInputs(catalog, 83)
 const physicsBlocks = read('scripts/config/canonical-course-physik.json').blocks as
-  { id: string; level: 'I' | 'E' | 'G' | 'L' | 'X'; taskId?: string; practiceIds?: string[] }[]
+  (BlockTasks & { id: string; level: 'I' | 'E' | 'G' | 'L' | 'X' })[]
 for (const [suffix, levels] of [
   ['seki-physics', 'I'], ['sekii-physics-gk', 'EG'], ['sekii-physics-lk', 'EGLX'],
   ['physics-gk', 'IEG'], ['physics-lk', 'IEGLX'],
@@ -516,25 +516,23 @@ for (const [suffix, levels] of [
   }
   check(conductivity, 'I', 'physics-j9-practice', 'closesUnitAbove', 'physics-seki')
   check(electricalSafety, 'I', 'physics-j9-practice', 'closesUnitAbove', 'physics-seki')
-  check(video, 'E', 'physics-e1-practice', 'closesUnitAbove', 'physics-e1')
-  check(airResistance, 'E', '41af4dd0-9a2c-566a-acd9-6dfea010c874', 'stays')
-  check(energy, 'E', 'physics-e2-practice', 'closesUnitAbove', levels.includes('I') ? 'physics-root' : 'physics-e2')
+  // The blocks of the introductory phase close with tasks of their own. These four stay in the Länder (25 December 2026).
+  for (const id of [video, airResistance, energy, curve]) absent(id)
   const fieldBlock = '23a1820e-1e4e-5b41-8df5-6e821ba6b171'
   if (levels.includes('I')) check(magneticField, 'L', 'physics-q1-practice', 'closesUnitAbove', 'physics-root')
   else check(magneticField, 'L', 'physics-q1-practice', 'moves', fieldBlock)
 
-  // Circular motion is now taught in E1. The curve follows that regular target.
+  // Circular motion is taught in E1.
   const circularMotion = '2bc4e833-480f-59f4-a845-ba1d472af754'
-  check(curve, 'E', 'physics-e1-practice', 'moves', circularMotion)
   if (levels.includes('E')) {
-    assert.deepEqual(placements.get(curve)!.examinedGoalIds, [centripetal])
     assert.deepEqual(owners(learner, centripetal).map(row => row.id), [circularMotion])
     assert(!learner.units.some(unit => unit.preparationGoalIds.includes(centripetal)))
   }
   for (const { goalId } of physicsHistory.assessments) {
     const matches = physicsBlocks.filter(block => blockHoldsTask(block, goalId))
     assert.equal(matches.length, 1, goalId)
-    check(goalId, matches[0].level, matches[0].id, 'stays')
+    if (matches[0].withdrawnPracticeIds?.includes(goalId)) absent(goalId)
+    else check(goalId, matches[0].level, matches[0].id, 'stays')
   }
 }
 

@@ -7,12 +7,12 @@ import type { LearningGoal, SkillLandscape } from '../../src/landscapeTypes'
 import { findUnitPracticeExercise } from '../../src/utils/unitLearningMaterial'
 import { concreteExamReadinessIssues } from './concreteExamReadiness'
 import { assessmentReviewRevisions, UnitGraph } from './learningUnitContracts'
-import { blockHoldsTask } from './courseBlockTasks'
+import { blockHoldsTask, type BlockTasks } from './courseBlockTasks'
 import { checkTwoLanguages } from './twoLanguageCheck'
 import { readGoalExercises } from './unitLearningMaterialCatalog'
 import { w1Digest as sha } from './w1GoalScopedIndex'
 
-type ReviewBlock = { id: string; title: string; titleEn: string; goalIds: string[]; taskId?: string; practiceIds?: string[] }
+type ReviewBlock = BlockTasks & { id: string; title: string; titleEn: string; goalIds: string[] }
 type Marking = { steps: [string, number][]; passingPoints: number }
 type Edition = { goalId: string; parentId: string; source: string }
   & ({ block: ReviewBlock } | ({ skillId: string } & Marking))

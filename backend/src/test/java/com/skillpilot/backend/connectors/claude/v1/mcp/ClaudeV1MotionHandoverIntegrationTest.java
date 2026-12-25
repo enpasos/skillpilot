@@ -43,13 +43,14 @@ class ClaudeV1MotionHandoverIntegrationTest extends ClaudeV1SectionWalkSupport {
         Walk fall = section(walk, "physics-e1-accelerated-and-free-fall");
         Walk lesson = hessen ? fall : motion;
         Walk exam = hessen ? section(walk, "physics-e-phase") : motion;
-        String protocol = hessen ? "f13ca187-b680-5f47-b4ad-76bd474bd8a2" : "a8dc0290-9f80-5763-8943-e16b8d2aa860";
+        // Passing the handover says nothing about the other task on accelerated motion.
+        String other = hessen ? "f13ca187-b680-5f47-b4ad-76bd474bd8a2" : "bc2d44e7-f3e1-57ae-9f00-52fc50150e6a";
 
         createLearner(walk, autoPilot);
         Object projection = projection();
         verifyCourses(walk, projection);
         PersonalCurriculumLearningScope scope = invoke(projection, "learningScope");
-        assertThat(scope.seedAtomicGoalIds()).contains(LAWS, HANDOVER, protocol);
+        assertThat(scope.seedAtomicGoalIds()).contains(LAWS, HANDOVER, other);
         assertThat(placedUnder(lesson)).contains(LAWS);
         assertThat(placedUnder(exam)).contains(HANDOVER);
         assertThat(placedUnder(motion).contains(HANDOVER)).isEqualTo(!hessen);
@@ -127,7 +128,7 @@ class ClaudeV1MotionHandoverIntegrationTest extends ClaudeV1SectionWalkSupport {
         newChat();
         var earned = learnerService.getMastery(learnerId);
         assertThat(earned).containsEntry(LAWS, 1.0).containsEntry(HANDOVER, 1.0);
-        assertThat(earned.getOrDefault(protocol, 0.0)).isZero();
+        assertThat(earned.getOrDefault(other, 0.0)).isZero();
         if (!hessen) {
             // The national block ends at the handover. Continue in its semester via chat.
             var path = chain(exam);

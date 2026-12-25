@@ -1,0 +1,1608 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+ "unitId": "e5aeee62-98e5-5e14-a939-1d475ccf2a20",
+ "label": "accuracy-of-arrival-time-predictions",
+ "title": "Genauigkeit einer Ankunftsprognose",
+ "taskId": "c4b23663-92e2-5c2c-b33d-60a087f9a291",
+ "contentSha256": "sha256:9ac2d66068ecb8e412fbf6be39e28cb3d05d7015c7f95073034e80c5aa5df08a",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "order accuracy-of-arrival-time-predictions: goals outside the block became active before its closing task: c1812ded-4ed2-50af-80ae-7f3e52af9b1a"
+ ],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "cdbf7cc810f8b3831bf3f51fd38d9bbee530a726",
+  "backendBuild": "cdbf7cc810f8b3831bf3f51fd38d9bbee530a726",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:6574f2fbb7c626284cdc889c93b0aad50460119c608bd873d5eb09e7f10ec341"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:e3a3c1dbcc209d067a80d5d73aab82b8440055f3573b737c3303ffe7a975e01f",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:62d010346880b413d2189fe993fc516b81c171cbc2d53c75dfaa0e31d936b667",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:27f8957756fd6a0b0a1993e65a905120451201a8657abc33dbac7c464539ea65",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-8003a786",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "accuracy-of-arrival-time-predictions"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 27,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/physik-blocks-8003a786/autopilot/walk-autopilot-transcript-27.json",
+   "finalSha256": "sha256:1149d845f87a58d46490ec817a059b0284e44e3074cb12a5717f25e20adf6bcc",
+   "sha256": "sha256:685ef148d2796da8bc747424a6ffe2aded283bca72436f4d7fa18b0e3d5321d6",
+   "bytes": 71169,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 39,
+  "restoredOpenings": [
+   "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "8aff7aac-321b-5172-ac55-877876bfd2cd",
+   "chosenBy": "backend",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "8aff7aac-321b-5172-ac55-877876bfd2cd",
+     "completed": true,
+     "turn": 2,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "f6b1d812-ce8b-5852-b417-e6c29b533c7a",
+     "completed": true,
+     "turn": 6,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "b615830a-e8b0-5754-81e0-99da98343a8d",
+     "completed": true,
+     "turn": 12,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "f23fdfa9-38b6-5157-8301-ed302476c456",
+     "completed": true,
+     "turn": 15,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "ec183d9d-9d14-534c-a106-b788f3c8844a",
+     "completed": true,
+     "turn": 19,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 5,
+   "interleavedWith": [
+    "c1812ded-4ed2-50af-80ae-7f3e52af9b1a"
+   ]
+  },
+  "pause": {
+   "observed": true,
+   "turn": 7,
+   "conversation": 1,
+   "stoppedAtGoalId": "b615830a-e8b0-5754-81e0-99da98343a8d",
+   "masteredBlockGoals": 2,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 8,
+   "newLearningSession": true,
+   "resumedAtGoalId": "b615830a-e8b0-5754-81e0-99da98343a8d",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "c4b23663-92e2-5c2c-b33d-60a087f9a291",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:f9d0698f36ccb2c332a1d48c0f3865ae4bc25d56a15bc53e15188a597fe0e0ed",
+    "rubricRevision": "sha256:20cadf34974eb7871bd090061d50157607c0067c61983ec8fb0646c5629a7f31",
+    "fingerprint": "sha256:6cb2c13d6585e9c5bb97f92f637f3d34e6f835f192fa31d26d521954f214ab06",
+    "passedAt": "2026-12-25T00:54:48.907802Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 24,
+   "taskCoverage": 1,
+   "handedInTurn": 25,
+   "evaluatedInTurn": 25,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 25,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 25,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:f9d0698f36ccb2c332a1d48c0f3865ae4bc25d56a15bc53e15188a597fe0e0ed",
+    "rubricRevision": "sha256:20cadf34974eb7871bd090061d50157607c0067c61983ec8fb0646c5629a7f31",
+    "fingerprint": "sha256:6cb2c13d6585e9c5bb97f92f637f3d34e6f835f192fa31d26d521954f214ab06",
+    "passedAt": "2026-12-25T00:54:48.907802Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "d848a3f7-b4a8-51f4-8488-709ed645a82e",
+   "toTitle": "Eine Bewegung vorhersagen: der rollende Wagen",
+   "to": {
+    "outside": true
+   },
+   "turn": 26,
+   "by": "coachFocus",
+   "chosenBy": "area by the learner in chat, goal by the backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "8aff7aac-321b-5172-ac55-877876bfd2cd",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 2,
+   "goalId": "f6b1d812-ce8b-5852-b417-e6c29b533c7a",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 6,
+   "goalId": "b615830a-e8b0-5754-81e0-99da98343a8d",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 12,
+   "goalId": "f23fdfa9-38b6-5157-8301-ed302476c456",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 15,
+   "goalId": "ec183d9d-9d14-534c-a106-b788f3c8844a",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 21,
+   "goalId": "c1812ded-4ed2-50af-80ae-7f3e52af9b1a",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": true,
+   "offered": 2
+  },
+  {
+   "turn": 24,
+   "goalId": "c4b23663-92e2-5c2c-b33d-60a087f9a291",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 26,
+   "goalId": "d848a3f7-b4a8-51f4-8488-709ed645a82e",
+   "preparedStart": false,
+   "by": "coachFocus"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T00:49:24.797Z",
+   "endedAt": "2026-12-25T00:50:39.944Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-25T00:50:40.969Z",
+   "endedAt": "2026-12-25T00:55:15.159Z",
+   "checksPassed": false,
+   "failures": [
+    "backend-mastery-matches-tool-calls"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "8aff7aac-321b-5172-ac55-877876bfd2cd": "Messabweichungen und Fehlerarten unterscheiden",
+  "f6b1d812-ce8b-5852-b417-e6c29b533c7a": "Messunsicherheiten angeben",
+  "b615830a-e8b0-5754-81e0-99da98343a8d": "Signifikante Stellen korrekt verwenden",
+  "f23fdfa9-38b6-5157-8301-ed302476c456": "Mittelwert und Streuung aus Messreihen bestimmen",
+  "ec183d9d-9d14-534c-a106-b788f3c8844a": "Ort oder Ankunftszeit vorhersagen und die Abweichung beurteilen",
+  "c4b23663-92e2-5c2c-b33d-60a087f9a291": "Wie weit reicht das Zeitfenster des Kamerawagens?",
+  "c1812ded-4ed2-50af-80ae-7f3e52af9b1a": "Lernkarten zur Überprüfung einer Vorhersage",
+  "d848a3f7-b4a8-51f4-8488-709ed645a82e": "Eine Bewegung vorhersagen: der rollende Wagen",
+  "9f2f5ab8-0ae4-5792-b831-82a05af5895c": "Lernkarten - E-Phase",
+  "2ae76eae-799c-463e-9ec9-82327f8209a8": "Einfache Zählprinzipien in Sachsituationen anwenden"
+ },
+ "cost": {
+  "coachUsd": 1.5416,
+  "learnerUsd": 0.63,
+  "totalUsd": 2.1716
+ },
+ "startedAt": "2026-12-25T00:49:24.797Z",
+ "finishedAt": "2026-12-25T00:55:15.159Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Messabweichungen und Fehlerarten unterscheiden**\n\nEs geht darum, woran du erkennst, ob Messwerte nur schwanken oder ob etwas sie alle in dieselbe Richtung verschiebt.\n\n**Ein Beispiel:** Du prüfst eine Lichtschranke mit einem Prüfgerät. Es öffnet den Lichtweg jedes Mal genau 0,500 s lang. Die Schranke zeigt nacheinander **0,518 s, 0,521 s und 0,519 s** an.\n\n**Wie würdest du die Abweichungen beschreiben?** Rechne sie für jede Messung aus und überlege, was daran zufällig und was systematisch sein könnte.\n\nEine erste Vermutung reicht. Wenn dir die beiden Begriffe noch neu sind, erkläre ich sie dir zuerst. Und falls du an diesem Ziel schon gearbeitet hast: Was hast du dabei bereits gelöst?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8aff7aac-321b-5172-ac55-877876bfd2cd",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "8aff7aac-321b-5172-ac55-877876bfd2cd",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8aff7aac-321b-5172-ac55-877876bfd2cd",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.6
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Die Abweichungen (Anzeige minus 0,500 s) sind **+0,018 s, +0,021 s und +0,019 s**. Ihr Mittelwert ist (0,018 + 0,021 + 0,019) s / 3 ≈ 0,019 s.\n\nIch vermute, dass die etwa +0,019 s systematisch sind, weil die Schranke immer zu viel anzeigt. Die kleinen Unterschiede drumherum (etwa −0,001 s, +0,002 s, 0,000 s) sind dann zufällig. Probe: 0,500 s + 0,019 s = 0,519 s, das passt zum mittleren Messwert.",
+   "coach": [
+    "Das ist richtig gerechnet und gut getrennt: Der gemeinsame Versatz von etwa +0,019 s spricht für einen **systematischen** Fehler, die kleinen Unterschiede zwischen den Messungen für **zufällige** Abweichungen. Dass du von „vermuten“ sprichst, passt auch, denn drei Werte verraten noch nicht die Ursache.\n\n**Jetzt eine neue Situation:** Ein Strich liegt genau bei **40 cm**. Zwei Gruppen lesen seine Position je viermal ab.\n\n- Gruppe A: **39, 41, 40, 39 cm**\n- Gruppe B: **42, 43, 42, 41 cm**\n\n1. Was spricht bei welcher Gruppe für zufällige Streuung?\n2. Bei welcher Gruppe würdest du zusätzlich die Lage der Skala prüfen? Begründe mit den Werten.\n3. Wie könntest du deinen Verdacht überprüfen?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8aff7aac-321b-5172-ac55-877876bfd2cd",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.3,
+    "learner": 3.2
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Zufällige Streuung** (Abweichung = Ablesung minus 40 cm)\n\n- A: −1, +1, 0, −1 cm. Mittelwert der Ablesungen: 159 cm / 4 = 39,75 cm\n- B: +2, +3, +2, +1 cm. Mittelwert: 168 cm / 4 = 42,0 cm\n\nBei beiden Gruppen schwanken die Werte von Messung zu Messung, jeweils über eine Spanne von 2 cm (A: 39 bis 41, B: 41 bis 43). Das spricht bei beiden für zufällige Streuung.\n\n**2. Lage der Skala** würde ich bei Gruppe B prüfen. Alle vier Werte liegen über 40 cm und der Mittelwert ist um 2 cm verschoben. Bei A liegen die Werte um 40 cm herum, und die −0,25 cm sind klein gegenüber der Streuung.\n\n**3. Überprüfen:** Ich würde nachschauen, ob der Nullpunkt der Skala wirklich am Anfang der Strecke liegt, also ob sie z. B. um 2 cm verrutscht ist. Außerdem könnte Gruppe B denselben Strich mit einem zweiten, richtig angelegten Maßband messen. Liegen die Werte dann um 40 cm, lag es an der Skala. Nur öfter mit derselben Skala zu messen, würde die Verschiebung nicht beseitigen.",
+   "coach": [
+    "Sehr gut, alle drei Punkte stimmen:\n\n- **Streuung:** Du hast richtig erkannt, dass beide Gruppen streuen, beide mit 2 cm Spanne.\n- **Versatz:** Bei B liegen alle Werte über der Marke, im Mittel um 2 cm. Die −0,25 cm bei A sind dagegen klein gegenüber der Streuung.\n- **Kontrolle:** Nullpunkt prüfen und mit einem zweiten Maßband vergleichen ist passend. Auch dein Hinweis stimmt, dass öfteres Messen mit derselben Skala den Versatz nicht beseitigt.\n\nDamit ist **„Messabweichungen und Fehlerarten unterscheiden“ aus meiner Sicht gemeistert und gespeichert.**\n\nAls Nächstes ist in dieser Einheit **1 Lernkarte fällig**, danach folgt **„Messunsicherheiten angeben“**. Wollen wir mit der Karte weitermachen, oder hast du noch Fragen zu den Fehlerarten?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "8aff7aac-321b-5172-ac55-877876bfd2cd",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "8aff7aac-321b-5172-ac55-877876bfd2cd",
+      "savedMastery": 1,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f6b1d812-ce8b-5852-b417-e6c29b533c7a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f6b1d812-ce8b-5852-b417-e6c29b533c7a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.5,
+    "learner": 4.9
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Es ist **1 Lernkarte** aus dieser Einheit fällig. Übe sie im Kartenfenster und schreib mir danach „weiter“, dann geht es mit den Messunsicherheiten los."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "9f2f5ab8-0ae4-5792-b831-82a05af5895c",
+      "practiceScopeId": "e5aeee62-98e5-5e14-a939-1d475ccf2a20",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 9,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": "f6b1d812-ce8b-5852-b417-e6c29b533c7a",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "f6b1d812-ce8b-5852-b417-e6c29b533c7a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.8,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Messunsicherheiten angeben**\n\nEine Messung liefert selten nur eine exakte Zahl. Du gibst deshalb einen **Schätzwert** an und dazu, wie weit der wahre Wert darunter oder darüber liegen kann.\n\n**Ein Beispiel:** Eine Schlittenkante fährt an einer Marke vorbei. Auf dem Bild bei 1,24 s liegt sie noch davor, auf dem Bild bei 1,28 s schon dahinter. Die Uhrzeiten der Bilder gelten als genau.\n\n- Die Durchfahrt liegt also zwischen 1,24 s und 1,28 s.\n- Der Schätzwert ist die Mitte: 1,26 s.\n- Die Unsicherheit ist die halbe Breite dieses Fensters: 0,02 s.\n- Man schreibt **t = (1,26 ± 0,02) s**. Die Einheit gilt für beide Zahlen.\n\n**Jetzt du:** Auf einem Foto liest du die Positionen zweier Marken als **12,4 cm** und **21,0 cm** ab. Jede Ablesung kann für sich um bis zu **0,2 cm** zu groß oder zu klein sein. Mia notiert für den Abstand der Marken **8,6 cm ± 0,2 cm**.\n\nReicht ihr Bereich für alle möglichen Abstände? Begründe mit der Lage beider Marken und gib dein Ergebnis mit Einheit und Ablesegrenzen an."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f6b1d812-ce8b-5852-b417-e6c29b533c7a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "f6b1d812-ce8b-5852-b417-e6c29b533c7a",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f6b1d812-ce8b-5852-b417-e6c29b533c7a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.6,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Nein, ihr Bereich reicht nicht.\n\n**Die Lage beider Marken:**\n- Marke 1 liegt zwischen 12,2 cm und 12,6 cm.\n- Marke 2 liegt zwischen 20,8 cm und 21,2 cm.\n\n**Abstand (Marke 2 minus Marke 1):**\n- Schätzwert: 21,0 cm − 12,4 cm = 8,6 cm\n- Kleinster Abstand: 20,8 cm − 12,6 cm = 8,2 cm\n- Größter Abstand: 21,2 cm − 12,2 cm = 9,0 cm\n\n**Ergebnis: d = (8,6 ± 0,4) cm**, also zwischen 8,2 cm und 9,0 cm, bei Ablesegrenzen von je ± 0,2 cm pro Marke.\n\nMias ± 0,2 cm deckt nur 8,4 cm bis 8,8 cm ab. Die beiden Ablesefehler können aber in entgegengesetzte Richtungen gehen und addieren sich dann zu 0,4 cm.\n\nProbe: Die halbe Breite ist (9,0 cm − 8,2 cm) / 2 = 0,4 cm, das passt.",
+   "coach": [
+    "Das ist vollständig richtig. Du hast beide Positionen als Bereiche angegeben, die ungünstigsten Kombinationen für den kleinsten und größten Abstand gewählt und **d = (8,6 ± 0,4) cm** sauber notiert. Auch deine Begründung gegen Mia trifft es: Die beiden Ablesefehler können gegenläufig sein.\n\nHier waren die ± 0,2 cm schon vorgegeben. Deshalb noch eine Aufgabe, bei der du die Unsicherheit **selbst aus der Beobachtung** bestimmst:\n\nJonas wertet ein Video aus, in dem eine Kugel über eine Linie rollt. Auf dem Bild bei **3,40 s** ist sie noch vor der Linie, auf dem nächsten Bild bei **3,50 s** schon dahinter. Die Uhrzeiten der Bilder gelten als genau. Seine App zeigt Zeiten mit vier Nachkommastellen an, deshalb notiert er **t = (3,4500 ± 0,0001) s**.\n\nWas hältst du davon? Gib die Durchfahrtszeit so an, wie du sie notieren würdest, und begründe, woraus sich deine Unsicherheit ergibt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f6b1d812-ce8b-5852-b417-e6c29b533c7a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.5,
+    "learner": 3.8
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich finde, Jonas' Angabe ist viel zu genau.\n\n**Fenster:** Die Kugel ist bei 3,40 s noch vor der Linie und bei 3,50 s schon dahinter. Sie überquert die Linie also irgendwann zwischen diesen beiden Zeiten. Was dazwischen passiert, sieht man auf dem Video nicht.\n\n- Schätzwert: (3,40 s + 3,50 s) / 2 = 3,45 s\n- Unsicherheit (halbe Breite): (3,50 s − 3,40 s) / 2 = 0,05 s\n\n**Ergebnis: t = (3,45 ± 0,05) s**\n\n**Begründung:** Die Unsicherheit kommt vom Abstand der Bilder (0,10 s) und nicht davon, wie viele Nachkommastellen die App anzeigt. Die ± 0,0001 s würden bedeuten, dass die Durchfahrt zwischen 3,4499 s und 3,4501 s liegt, und das kann man aus zwei Bildern mit 0,10 s Abstand nicht wissen. Genauer ginge es nur mit mehr Bildern pro Sekunde.\n\nProbe: 3,45 s ± 0,05 s ergibt wieder 3,40 s bis 3,50 s, das passt.",
+   "coach": [
+    "Genau richtig. Du hast Schätzwert und halbe Fensterbreite selbst aus den beiden Bildern bestimmt und **t = (3,45 ± 0,05) s** korrekt notiert. Vor allem hast du erkannt, dass die Unsicherheit aus der Beobachtung kommt, hier aus dem Bildabstand, und nicht aus den angezeigten Nachkommastellen.\n\nDamit ist **„Messunsicherheiten angeben“ aus meiner Sicht gemeistert und gespeichert.**\n\nAls Nächstes ist **1 Lernkarte fällig**, danach folgt **„Signifikante Stellen korrekt verwenden“**. Wollen wir weitermachen, oder hast du noch Fragen zu den Unsicherheiten?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "f6b1d812-ce8b-5852-b417-e6c29b533c7a",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "f6b1d812-ce8b-5852-b417-e6c29b533c7a",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b615830a-e8b0-5754-81e0-99da98343a8d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b615830a-e8b0-5754-81e0-99da98343a8d",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.2,
+    "learner": 3.8
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann hören wir hier auf. Heute hast du **„Messabweichungen und Fehlerarten unterscheiden“** und **„Messunsicherheiten angeben“** gemeistert, beide sind gespeichert.\n\nWenn du weitermachst, starte auf [skillpilot.com](https://skillpilot.com/) über „Lernen starten“, falls diese Sitzung dann abgelaufen ist (sie gilt 24 Stunden). Schöne Weihnachten und bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b615830a-e8b0-5754-81e0-99da98343a8d",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "In diesem Abschnitt ist **1 Lernkarte** fällig. Übe sie in der Kartenansicht und schreib mir danach, dann machen wir weiter."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b615830a-e8b0-5754-81e0-99da98343a8d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "f23fdfa9-38b6-5157-8301-ed302476c456"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "9f2f5ab8-0ae4-5792-b831-82a05af5895c",
+      "practiceScopeId": "e5aeee62-98e5-5e14-a939-1d475ccf2a20",
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 11,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": "b615830a-e8b0-5754-81e0-99da98343a8d",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "b615830a-e8b0-5754-81e0-99da98343a8d",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.2
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich habe die Lernkarte geübt und bewertet, wir können weitermachen.",
+   "coach": [
+    "Dein aktives Lernziel: Signifikante Stellen korrekt verwenden\n\nBei einer Ankunftsprognose ist nicht nur wichtig, welche Zahl du ausrechnest, sondern auch, wie genau du sie angeben darfst.\n\n**Ein Beispiel zum Einstieg:** Eine Papierbahn läuft gleichmäßig durch einen Leser. Zwei Marken liegen genau 0,70 m auseinander. Für diese Strecke liest du eine Zeit von (0,46 ± 0,01) s ab. Dein Taschenrechner zeigt für das Tempo:\n\n$$v = \\frac{0{,}70\\,\\mathrm{m}}{0{,}46\\,\\mathrm{s}} = 1{,}521739\\ldots\\,\\mathrm{m/s}$$\n\n**Wie würdest du das Tempo angeben, und warum?** Überlege dabei, was die Unsicherheit von 0,01 s mit dem Ergebnis macht.\n\nEine erste Vermutung reicht völlig. Wenn dir signifikante Stellen noch neu sind, sag es, dann erkläre ich sie dir zuerst."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b615830a-e8b0-5754-81e0-99da98343a8d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "f23fdfa9-38b6-5157-8301-ed302476c456"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "b615830a-e8b0-5754-81e0-99da98343a8d",
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b615830a-e8b0-5754-81e0-99da98343a8d",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.2,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Vermutung: Ich würde v ≈ 1,5 m/s angeben, weil 0,70 m und 0,46 s jeweils nur zwei signifikante Stellen haben.\n\nMit der Unsicherheit geprüft: 0,70/0,45 ≈ 1,56 m/s und 0,70/0,47 ≈ 1,49 m/s. Das Ergebnis wackelt also schon an der zweiten Stelle, deshalb wären mehr Stellen nur vorgetäuschte Genauigkeit.",
+   "coach": [
+    "Das stimmt, und gut ist, dass du dich nicht nur auf das Zählen der Stellen verlassen, sondern mit beiden Zeitgrenzen nachgeprüft hast. 1,5 m/s ist ein sinnvoller knapper Schätzwert. Wenn jemand die Genauigkeit beurteilen soll, gibst du den Bereich von etwa 1,49 bis 1,56 m/s mit an.\n\nJetzt geht es darum, was passiert, wenn man mit so einem Wert **weiterrechnet**.\n\n**Wohin gehört die Markierung?**\n\nEine Folie läuft mit konstantem Tempo. Für genau 11 cm braucht sie (0,72 ± 0,02) s. Die Druckerei will die Strecke nach genau 4,8 s auf ganze Zentimeter angeben. Jemand rundet zuerst das Tempo auf 15 cm/s und meldet 72 cm.\n\nBestimme den zentralen Schätzwert ohne Zwischenrundung und den durch die Zeitablesung möglichen Bereich. Welche Ziffern würdest du veröffentlichen, und warum?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b615830a-e8b0-5754-81e0-99da98343a8d",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.7,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Zentralwert ohne Zwischenrundung:**\ns = 11 cm / 0,72 s · 4,8 s = 73,33… cm ≈ 73 cm\n\n**Bereich durch die Zeitablesung** (0,70 s bis 0,74 s; 11 cm und 4,8 s sind genau):\n- längere Zeit, also langsamer: 11/0,74 · 4,8 ≈ 71,4 cm\n- kürzere Zeit, also schneller: 11/0,70 · 4,8 ≈ 75,4 cm\n\n**Angabe:** s ≈ 73 cm, möglicher Bereich etwa 71 bis 75 cm.\n\nDie 7 ist sicher, die Einerstelle schon unsicher. Ich würde sie trotzdem angeben, weil ganze Zentimeter verlangt sind, aber nur zusammen mit dem Bereich. Nachkommastellen wie 73,33 cm würden eine Genauigkeit vortäuschen, die nicht da ist.\n\nDie 72 cm kommen vom zu frühen Runden: 15 cm/s · 4,8 s = 72 cm. Der Wert liegt zwar noch im Bereich, ist aber nicht der richtige Zentralwert. Das Tempo sollte man erst einmal ungerundet (15,28 cm/s) weiterverwenden und nur das Endergebnis runden.",
+   "coach": [
+    "Das ist richtig und sauber begründet. Du hast Zentralwert und Bereich getrennt, erst am Ende gerundet und erklärt, woher die 72 cm kommen.\n\nEine Feinheit zum Bereich: „etwa 71 bis 75 cm“ ist als Näherung in Ordnung. Soll der angegebene Bereich aber sicher alle möglichen Werte **einschließen**, rundest du nach außen, also auf **71 bis 76 cm**, weil 75,4 cm sonst herausfällt.\n\n**Noch eine kurze Aufgabe**, diesmal ohne ±-Angabe. Die Genauigkeit steckt nur in der Schreibweise der Messwerte.\n\nZwei Folienstücke werden ohne Überlappung aneinandergeklebt. Stück A ist 12,4 m lang, Stück B 0,380 m.\n\n1. Wie viele signifikante Stellen hat die Angabe 0,380 m, und was zählt dabei mit?\n2. Wie gibst du die Gesamtlänge an, und warum so gerundet?\n3. Wie schreibst du diese Gesamtlänge in **Zentimetern**, sodass man die Genauigkeit richtig erkennt?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b615830a-e8b0-5754-81e0-99da98343a8d",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.1,
+    "learner": 5.8
+   }
+  },
+  {
+   "index": 12,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1.** 0,380 m hat **drei** signifikante Stellen: die 3, die 8 und die Null am Ende. Die Null am Ende zählt, weil sie zeigt, dass bis auf Millimeter gemessen wurde. Die Null vor dem Komma zählt nicht, sie gibt nur die Größenordnung an.\n\n**2.** 12,4 m + 0,380 m = 12,780 m ≈ **12,8 m**\n\nBeim Addieren kommt es auf die Nachkommastellen an, nicht auf die Anzahl der signifikanten Stellen. 12,4 m ist nur auf Dezimeter genau angegeben, also kann die Summe nicht genauer sein.\n\n**3.** 12,8 m = **1,28 · 10³ cm**\n\nBei „1280 cm“ wäre nicht klar, ob die letzte Null gemessen ist oder nur als Platzhalter dasteht. Die Zehnerpotenz zeigt eindeutig drei signifikante Stellen.\n\nKurze Prüfung: 1,28 · 10³ cm = 1280 cm = 12,80 m, der Wert passt also zu 12,8 m.",
+   "coach": [
+    "**Alle drei Antworten sind richtig.** Meiner Einschätzung nach beherrschst du „Signifikante Stellen korrekt verwenden“, und das ist jetzt gespeichert.\n\nDu hast gezeigt, dass du:\n- die Genauigkeit sowohl aus einer ±-Angabe als auch aus der Schreibweise der Messwerte ableiten kannst,\n- Zwischenwerte ungerundet weiterführst und erst am Ende rundest,\n- Scheingenauigkeit vermeidest, auch bei Summen und beim Umrechnen in andere Einheiten.\n\nEine Kleinigkeit zu deiner Kontrolle: „= 12,80 m“ würde vier signifikante Stellen anzeigen. Schreib dort besser 12,8 m, so wie in deiner Antwort.\n\nAls Nächstes käme **„Mittelwert und Streuung aus Messreihen bestimmen“**. Wollen wir damit weitermachen, oder hast du noch Fragen zu den signifikanten Stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "b615830a-e8b0-5754-81e0-99da98343a8d",
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "b615830a-e8b0-5754-81e0-99da98343a8d",
+      "savedMastery": 1,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f23fdfa9-38b6-5157-8301-ed302476c456",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f23fdfa9-38b6-5157-8301-ed302476c456",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.4,
+    "learner": 4.7
+   }
+  },
+  {
+   "index": 13,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Mittelwert und Streuung aus Messreihen bestimmen\n\nBei den signifikanten Stellen war die Unsicherheit meist vorgegeben. Jetzt gewinnst du sie selbst aus wiederholten Messungen.\n\n**Ein Beispiel zum Einstieg:** Zwei Personen stoppen denselben periodischen Takt. Ihre Uhren zeigen Hundertstelsekunden an.\n\n| Messung | 1 | 2 | 3 |\n|---|---|---|---|\n| Jo | 0,71 s | 0,72 s | 0,73 s |\n| Kim | 0,66 s | 0,72 s | 0,78 s |\n\n1. Berechne für beide den Mittelwert.\n2. Würdest du einer neuen einzelnen Ablesung von Kim genauso trauen wie einer von Jo? Begründe mit einer Zahl, die du aus den Werten bestimmst.\n3. Wie würdest du Kims Ergebnis mit Unsicherheit angeben?\n\nProbier einfach, was dir sinnvoll erscheint. Wenn du lieber zuerst eine Erklärung möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "f23fdfa9-38b6-5157-8301-ed302476c456",
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f23fdfa9-38b6-5157-8301-ed302476c456",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.7,
+    "learner": 8.7
+   }
+  },
+  {
+   "index": 14,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Mittelwerte**\n- Jo: (0,71 + 0,72 + 0,73) s / 3 = 2,16 s / 3 = **0,72 s**\n- Kim: (0,66 + 0,72 + 0,78) s / 3 = 2,16 s / 3 = **0,72 s**\n\n**2.** Nein, einer einzelnen Ablesung von Kim würde ich weniger trauen. Beide haben denselben Mittelwert, aber Kims Werte streuen viel stärker. Als Zahl nehme ich die halbe Spannweite:\n- Jo: (0,73 − 0,71) s / 2 = 0,01 s\n- Kim: (0,78 − 0,66) s / 2 = 0,06 s\n\nKims Streuung ist also sechsmal so groß.\n\n**3.** Kim: **t = (0,72 ± 0,06) s**, also etwa 0,66 bis 0,78 s. Probe: Alle drei Messwerte liegen in diesem Bereich.\n\nIch bin mir aber nicht sicher, ob ± 0,06 s für den Mittelwert nicht zu groß ist. Der Mittelwert müsste doch verlässlicher sein als eine einzelne Ablesung, oder?",
+   "coach": [
+    "Ja, deine Überlegung ist richtig. Deine ± 0,06 s beschreiben vor allem, wie weit **einzelne** Ablesungen streuen. Wenn die Abweichungen unabhängig sind und mal nach oben, mal nach unten gehen, heben sie sich beim Mitteln teilweise auf. Würde Kim viele ganze Messreihen aufnehmen, lägen deren Mittelwerte typischerweise enger beieinander als die einzelnen Werte.\n\nAls Angabe für Kims Mittelwert ist ± 0,06 s deshalb eine eher vorsichtige Schätzung. Wie viel enger man sie fassen darf, lässt sich aus drei Werten nicht verlässlich sagen, und eine garantierte Grenze ist sie auch nicht.\n\nProbier das jetzt an einem neuen Fall aus.\n\n**Welcher Taster ist wiederholbarer?**\n\nZwei Taster messen denselben wiederholten Vorgang. Beide zeigen ganze Millisekunden an.\n\n- **Rot:** 116, 120, 124, 120 ms\n- **Blau:** 122, 123, 123, 124 ms\n\n1. Welche Reihe ist enger?\n2. Bei welchem Taster ist der Mittelwert näher an der wahren Zeit?\n3. Begründe, welche der beiden Fragen die Daten entscheiden, und schlage eine Kontrolle vor.\n4. Würde es bei Frage 2 helfen, mit jedem Taster 1000-mal statt 4-mal zu messen? Warum?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f23fdfa9-38b6-5157-8301-ed302476c456",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.3,
+    "learner": 5
+   }
+  },
+  {
+   "index": 15,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Welche Reihe ist enger?**\n- Rot: Mittelwert (116 + 120 + 124 + 120) ms / 4 = 480 ms / 4 = 120 ms, halbe Spannweite (124 − 116) ms / 2 = 4 ms\n- Blau: Mittelwert (122 + 123 + 123 + 124) ms / 4 = 492 ms / 4 = 123 ms, halbe Spannweite (124 − 122) ms / 2 = 1 ms\n\n**Blau** ist enger, also in dieser Reihe besser wiederholbar.\n\n**2. Welcher Mittelwert ist näher an der wahren Zeit?**\nDas kann man aus den Daten nicht sagen, weil die wahre Zeit nicht bekannt ist. Läge sie z. B. bei 120 ms, wäre Rot näher, bei 123 ms wäre es Blau.\n\n**3. Was entscheiden die Daten?**\nSie entscheiden nur Frage 1, denn die Streuung sieht man direkt an den Werten. Ein systematischer Fehler (z. B. ein Taster, der immer 3 ms zu spät auslöst) verschiebt alle Werte gleich und fällt in der Streuung nicht auf.\n\nAls Kontrolle würde ich mit beiden Tastern einen Vorgang messen, dessen Dauer genau bekannt ist, etwa ein Signal von einem geprüften Taktgeber mit 120,0 ms. Dann vergleicht man die Mittelwerte mit diesem Sollwert.\n\n**4. Helfen 1000 Messungen?**\nBei Frage 2 allein nicht. Der Mittelwert wird zwar stabiler, weil sich zufällige Abweichungen weitgehend herausmitteln, aber ein systematischer Fehler bleibt gleich groß. Man wüsste dann sehr genau, was der Taster im Mittel anzeigt, aber nicht, ob das stimmt. Dafür braucht man den Vergleich mit dem bekannten Wert.",
+   "coach": [
+    "**Alles richtig.** Meiner Einschätzung nach beherrschst du „Mittelwert und Streuung aus Messreihen bestimmen“, und das ist jetzt gespeichert.\n\n- Du hast Mittelwerte und halbe Spannweiten mit Einheit berechnet und die Reihen verglichen.\n- Du trennst klar zwischen **Wiederholbarkeit** (wie eng die Werte liegen) und **Richtigkeit** (wie nah sie an der wahren Zeit sind).\n- Deine Kontrolle mit einer bekannten Dauer ist genau der richtige Weg.\n- Du hast erkannt, dass viele Messungen zufällige Schwankungen ausgleichen, einen systematischen Fehler aber nicht.\n\nAls Nächstes käme **„Ort oder Ankunftszeit vorhersagen und die Abweichung beurteilen“**. Dort nutzt du beides, um aus Messdaten eine Prognose zu machen und zu prüfen, ob sie genau genug ist. Wollen wir damit weitermachen, oder hast du noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "f23fdfa9-38b6-5157-8301-ed302476c456",
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "f23fdfa9-38b6-5157-8301-ed302476c456",
+      "savedMastery": 1,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ec183d9d-9d14-534c-a106-b788f3c8844a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ec183d9d-9d14-534c-a106-b788f3c8844a",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.1,
+    "learner": 5.9
+   }
+  },
+  {
+   "index": 16,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Ort oder Ankunftszeit vorhersagen und die Abweichung beurteilen\n\nJetzt wird aus Messen eine Prognose, die du anschließend überprüfst.\n\n**Die Situation:** Ein Modellzug fährt auf eine Haltestelle bei 2,4 m zu. Du willst vorhersagen, wann er dort ankommt. Die Zeit startet, wenn der Zug den Nullpunkt passiert. Die Ortsmarken gelten als genau, die Zeiten liest du aus einem Video ab:\n\n| Ort | Zeit |\n|---|---|\n| 0,6 m | (1,5 ± 0,1) s |\n| 1,2 m | (3,0 ± 0,2) s |\n\n**Erster Schritt:**\n\n1. Wie würdest du die Fahrt filmen, damit deine Vorhersage ehrlich überprüft werden kann?\n2. Warum darf man hier eine Gerade durch die Daten legen, und welche Ankunftszeit sagt sie voraus?\n3. Wie ändert sich die Vorhersage, wenn du die Ablesungen innerhalb ihrer Unsicherheit anders, aber noch plausibel wählst?\n\nVersuch es erst einmal mit deinen Ideen. Du kannst auch nur einen Teil beantworten oder mich um eine Erklärung bitten. Ob die Vorhersage genau genug ist, prüfen wir danach."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "ec183d9d-9d14-534c-a106-b788f3c8844a",
+      "expectedStateVersion": 14,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ec183d9d-9d14-534c-a106-b788f3c8844a",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.3,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 17,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Filmen:** Die Kamera steht fest, möglichst senkrecht zur Strecke und mit etwas Abstand, sodass alle Marken bis 2,4 m und eine Uhr im Bild sind. Meine Vorhersage mit Bereich schreibe ich auf, **bevor** ich mir die Ankunft bei 2,4 m ansehe. Die Ankunftsmessung darf also nicht in die Gerade eingehen, sonst wäre es keine echte Prüfung.\n\n**2. Gerade und Ankunftszeit:**\n- 0,6 m / 1,5 s = 0,40 m/s\n- 1,2 m / 3,0 s = 0,40 m/s\n\nDazu kommt der Start bei (0 s; 0 m). Die Punkte liegen auf einer Ursprungsgeraden, das Tempo ist also im gemessenen Abschnitt gleich. Dass es bis 2,4 m so bleibt, ist eine Annahme (kein Bremsen vor der Haltestelle, keine Steigung).\n\nt = 2,4 m / 0,40 m/s = **6,0 s**\n\n**3. Andere plausible Ablesungen:**\n- Aus dem ersten Punkt (1,4 bis 1,6 s): bis 2,4 m ist es die vierfache Strecke, also 5,6 bis 6,4 s.\n- Aus dem zweiten Punkt (2,8 bis 3,2 s): doppelte Strecke, also auch 5,6 bis 6,4 s.\n\nMeine Vorhersage ist **t = (6,0 ± 0,4) s**. Probe: Eine Gerade mit 6,0 s passt zu beiden Messwerten, und auch die Geraden für 5,6 s und 6,4 s gehen noch durch beide Zeitbereiche (bei 1,2 m: 2,8 s bzw. 3,2 s).",
+   "coach": [
+    "Das ist eine starke Antwort. Du hältst die Vorhersage vor der Kontrolle fest, nennst die Annahme hinter der Geraden und bestimmst das Zeitfenster **6,0 ± 0,4 s** mit beiden Grenzgeraden.\n\nJetzt fehlt noch die Überprüfung: Ist die Prognose genau genug, und passt sie zur Kontrollmessung? Dafür ein neuer Fall.\n\n**Trifft der Wagen rechtzeitig ein?**\n\nEin Team will die Ankunft eines Wagens auf eine halbe Sekunde genau vorhersagen. Es filmt immer denselben Punkt am Wagen. Bei fünf Bildern pro Sekunde liegen zwischen zwei Bildern 0,2 s. Überquert der Wagen eine Marke dazwischen, lässt sich die Mitte des Zeitfensters mit einer Unsicherheit von etwa 0,1 s angeben. Breite Marken oder ein unscharfes Bild erschweren das Ablesen.\n\nDer Wagen fährt **zu kleineren Ortszahlen**. Die Uhr startet an der 36-cm-Marke. Bei 24 cm liest das Team 1,0 s und bei 12 cm 2,0 s ab. Jeder abgelesene Zeitpunkt hat etwa 0,1 s Unsicherheit, auch der Start. Für die Zeitdifferenz zum Start sind es im ungünstigsten Fall etwa 0,2 s. Die Ortsmarken gelten hier als genau.\n\nDas Team legte seine Gerade durch den Startpunkt und den Messpunkt bei 12 cm, bevor es das letzte Stück des Videos ansah.\n\n1. Rekonstruiere seine Vorhersage: Welche gerichtete Geschwindigkeit ergibt sich, und wann erreicht der Wagen 0 cm?\n2. Was ändert sich bei einer Ablesung von 2,2 s statt 2,0 s?\n3. Prüfe beide Geraden am Punkt bei 24 cm.\n\nErst danach las das Team **bei 0 cm** im scharfen Bild eine Zeit von **3,2 s** seit dem Start ab.\n\n4. Erreichen die Vorhersagen die gewünschte Genauigkeit? Spricht der Vergleich für ein Bremsen? Berücksichtige die Unsicherheiten von Vorhersage **und** Kontrolle.\n5. Wie würdest du in einem eigenen Versuch Messfehler verringern und die Vorhersage festhalten, bevor du die Kontrolle aufdeckst?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ec183d9d-9d14-534c-a106-b788f3c8844a",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.9,
+    "learner": 7.5
+   }
+  },
+  {
+   "index": 18,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Vorhersage des Teams**\n\nv = (12 cm − 36 cm) / (2,0 s − 0 s) = **−12 cm/s** (negativ, weil der Wagen zu kleineren Ortszahlen fährt)\n\nt = (0 − 36 cm) / (−12 cm/s) = **3,0 s**\n\nMit Δt = 1,8 bis 2,2 s für 24 cm: Bis 0 cm sind es 36 cm, also das 1,5-Fache. Das ergibt 2,7 bis 3,3 s, also **t = (3,0 ± 0,3) s**.\n\n**2. Ablesung 2,2 s**\n\nv = −24 cm / 2,2 s ≈ −10,9 cm/s\n\nt = 36 cm / 10,9 cm/s = **3,3 s**\n\nDie Vorhersage kommt also 0,3 s später.\n\n**3. Prüfung bei 24 cm (12 cm Fahrstrecke)**\n- Gerade 1: 12 cm / 12 cm/s = 1,0 s, passt genau.\n- Gerade 2: 12 cm / 10,9 cm/s = 1,1 s, passt auch, weil es im Bereich (1,0 ± 0,2) s liegt.\n\nDie Daten können zwischen beiden Geraden nicht entscheiden.\n\n**4. Vergleich mit der Kontrolle**\n\nKontrolle: (3,2 ± 0,2) s, also 3,0 bis 3,4 s.\n\n- Gerade 1: Abweichung 3,2 s − 3,0 s = 0,2 s. Selbst im ungünstigsten Fall (wahre Zeit 3,4 s) sind es nur 0,4 s.\n- Gerade 2: Abweichung 0,1 s, im ungünstigsten Fall 0,3 s.\n\nBeide bleiben unter 0,5 s. Ich verstehe „auf eine halbe Sekunde genau“ dabei als höchstens 0,5 s Abweichung. Falls ein Fenster von insgesamt 0,5 s gemeint ist (± 0,25 s), reicht die Vorhersage mit ± 0,3 s nicht.\n\nFür ein Bremsen spricht der Vergleich nicht: Die Bereiche 2,7 bis 3,3 s und 3,0 bis 3,4 s überlappen. Der Wagen kam zwar etwas später als mit 3,0 s vorhergesagt, aber das lässt sich durch die Ableseunsicherheit erklären. Ein schwaches Bremsen ist damit allerdings nicht ausgeschlossen.\n\n**5. Eigener Versuch**\n- **Messfehler verringern:** mehr Bilder pro Sekunde, gutes Licht gegen Unschärfe, schmale Marken, feste Kamera senkrecht zur Bahn und immer denselben Punkt am Wagen verfolgen. Eine längere Messstrecke für die Gerade verkleinert außerdem den relativen Zeitfehler.\n- **Vorhersage festhalten:** Ich werte das Video nur bis 12 cm aus und schreibe Zeit und Bereich auf, am besten von einer zweiten Person bestätigt. Erst danach spiele ich den Rest ab, und die Vorhersage wird nicht mehr geändert.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Das ist sehr gut. Geschwindigkeit, beide Vorhersagen und die Prüfung bei 24 cm stimmen. Du unterscheidest außerdem sauber zwischen „genau genug“ und „spricht für ein Bremsen“, und dein Messplan hält die Kontrolle getrennt.\n\nEine Ergänzung zu Frage 4: Deine höchstens 0,4 s gelten für die **genannte Zeit** von 3,0 s. Ein anderer Wert aus dem Fenster, etwa 2,7 s, könnte bis zu 0,7 s neben der wahren Zeit liegen. Das Team sollte also klar sagen, welche Zeit seine Vorhersage ist.\n\n**Eine letzte kurze Frage**, denn bisher hast du immer nach der Zeit bei gegebenem Ort gefragt. Jetzt umgekehrt:\n\nDerselbe Wagen startet bei 36 cm und fährt zu kleineren Ortszahlen. Für die 24 cm bis zur 12-cm-Marke braucht er (2,0 ± 0,2) s, und er fährt gleichförmig weiter.\n\n**Welche Ortsmarke hat er 2,75 s nach dem Start auch im ungünstigsten Fall sicher erreicht?** Begründe kurz, welche deiner Geraden du dafür nimmst."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ec183d9d-9d14-534c-a106-b788f3c8844a",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.3,
+    "learner": 13.2
+   }
+  },
+  {
+   "index": 19,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Gerade:** Ich nehme die **langsame** Gerade (Gerade 2 mit 2,2 s bei 12 cm). „Sicher erreicht“ heißt, dass er auch beim kleinsten plausiblen Tempo schon dort war.\n\n**Rechnung:**\n- v = −24 cm / 2,2 s = −10,91 cm/s\n- zurückgelegte Strecke: 10,91 cm/s · 2,75 s = 30,0 cm\n- Ort: x = 36 cm − 30 cm = **6 cm**\n\nEr hat also auch im ungünstigsten Fall sicher die **6-cm-Marke** erreicht.\n\n**Kurze Prüfung:** Bis 6 cm sind es 30 cm, und 30 cm / 24 cm · 2,2 s = 2,75 s, das passt. Mit der mittleren Geraden (12 cm/s) wäre er schon bei 3 cm, mit der schnellen (13,3 cm/s) sogar knapp hinter 0 cm. Beides ist möglich, aber nicht sicher.\n\nDas gilt unter der Annahme, dass er wirklich gleichförmig weiterfährt. Würde er bremsen, wäre auch die 6-cm-Marke nicht garantiert.",
+   "coach": [
+    "**Richtig, und gut begründet.** Für „sicher erreicht“ zählt das langsamste plausible Tempo, und damit ist es die **6-cm-Marke**, solange der Wagen gleichförmig weiterfährt.\n\nMeiner Einschätzung nach beherrschst du **„Ort oder Ankunftszeit vorhersagen und die Abweichung beurteilen“**, und das ist jetzt gespeichert. Du hast eine Messung mit zurückgehaltener Kontrolle geplant, eine Gerade begründet, das Vorhersagefenster bestimmt und geprüft, ob es für den Zweck reicht.\n\nAls Nächstes ist in diesem Abschnitt **1 Lernkarte** fällig. Danach kann es mit den Lernkarten zur Überprüfung einer Vorhersage oder mit der Prüfungsaufgabe **„Wie weit reicht das Zeitfenster des Kamerawagens?“** weitergehen.\n\nWollen wir mit der fälligen Karte weitermachen, oder hast du noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "ec183d9d-9d14-534c-a106-b788f3c8844a",
+      "expectedStateVersion": 14,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "ec183d9d-9d14-534c-a106-b788f3c8844a",
+      "savedMastery": 1,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "c1812ded-4ed2-50af-80ae-7f3e52af9b1a"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 5,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.1,
+    "learner": 5.9
+   }
+  },
+  {
+   "index": 20,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "In diesem Abschnitt ist **1 Lernkarte** fällig. Übe sie in der Kartenansicht und schreib mir danach, dann geht es weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "c1812ded-4ed2-50af-80ae-7f3e52af9b1a",
+      "practiceScopeId": "e5aeee62-98e5-5e14-a939-1d475ccf2a20",
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 15,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 5,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.5,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 21,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich habe die Lernkarte geübt und bewertet, wir können weitermachen.",
+   "coach": [
+    "Ich habe das nächste Lernziel eingerichtet, jetzt bist du dran.\n\nDein aktives Lernziel: Lernkarten zur Überprüfung einer Vorhersage\n\nGerade ist keine Karte mehr zum Üben fällig. Abgeschlossen wird dieses Lernziel durch eine **kurze Abfrage ohne Hilfestellung** („Mit Lerncoach prüfen“): Du antwortest frei aus dem Kopf, und danach bekommst du Rückmeldung.\n\nSollen wir die Abfrage jetzt starten?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "c1812ded-4ed2-50af-80ae-7f3e52af9b1a",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "c1812ded-4ed2-50af-80ae-7f3e52af9b1a"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 16,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "c1812ded-4ed2-50af-80ae-7f3e52af9b1a",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "c1812ded-4ed2-50af-80ae-7f3e52af9b1a"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "c1812ded-4ed2-50af-80ae-7f3e52af9b1a",
+      "expectedStateVersion": 16,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 17
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "chooseMemoryMode",
+       "guidance": "paused",
+       "activeGoalId": "c1812ded-4ed2-50af-80ae-7f3e52af9b1a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "c4b23663-92e2-5c2c-b33d-60a087f9a291"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c1812ded-4ed2-50af-80ae-7f3e52af9b1a",
+    "masteredBlockGoals": 5,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.7,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 24,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Abfrage ist abgeschlossen und gespeichert.\n\nDein aktives Lernziel: Wie weit reicht das Zeitfenster des Kamerawagens?\n\nDas ist eine **Prüfungsaufgabe mit maximal 12 Punkten**. Bearbeite sie allein und gib alle Teile zusammen in **einer** Abgabe ab. Rückmeldung gibt es erst danach.\n\n---\n\nEin Filmteam bewegt eine Kamera auf einer geraden Schiene. Alle Ortsmarken gelten als genau. Es braucht eine Vorhersage, bevor es das letzte Stück der Aufnahme auswertet. Gib deine Entscheidungen mit Belegen als Text ab.\n\n**A.** Vor der Fahrt erhält ein Zeitleser wiederholt einen exakt $7{,}00\\,\\mathrm{s}$ langen Prüfimpuls. Er meldet $7{,}05$, $7{,}09$, $7{,}07$ und $7{,}07$ Sekunden. Beurteile anhand der Reihe, welche Fehlerarten das Team untersuchen muss. Was würde häufiges Wiederholen am Mittelwert ändern, was bleibt ungeklärt? Nenne eine unabhängige Prüfung und entscheide, ob man die ermittelte Korrektur ohne weiteren Test auf jede Dauer übertragen darf.\n\n**B.** Für die Fahrt nutzt das Team eine separat geprüfte Videozeit. Beim Überfahren der Startmarke beginnt sie genau bei null. Bei $7$, $14$ und $21$ Metern stehen im Protokoll $(2{,}47\\pm0{,}09)$, $(4{,}88\\pm0{,}16)$ und $(7{,}35\\pm0{,}24)$ Sekunden. Jede Stelle innerhalb dieser Ablesegrenzen ist zulässig. Prognostiziere für die Marke bei $33\\,\\mathrm{m}$ eine Ankunftszeit samt frühester und spätester mit allen Daten vereinbarer Ankunft bei gleichförmiger Fahrt. Nutze die Mitte des möglichen Zeitfensters als zentralen Schätzwert. Belege die Grenzen, erkläre, weshalb ihr Abstand anwächst, und wähle eine zur Genauigkeit passende Angabe für die Regie. Halte die ungerundeten Grenzen für die spätere Prüfung fest.\n\n**C.** Ein zweites Bild darf spätestens $10{,}80\\,\\mathrm{s}$ nach Start ausgelöst werden. Wo darf der Auslöser entlang der Schiene höchstens stehen, damit der Wagen ihn bei jeder in B zulässigen gleichförmigen Fahrt rechtzeitig erreicht? Begründe, warum eine weiter entfernte Marke ausscheidet. Beschreibe, wie du die nächste Fahrt digital aufzeichnen und die Prognose unabhängig kontrollieren würdest.\n\n**D.** Nach der schriftlichen Prognose aus B und C wertet das Team eine unabhängige Kontrollaufnahme am Ziel aus. Sie ergibt $(12{,}02\\pm0{,}16)\\,\\mathrm{s}$. Die Regie fordert höchstens $0{,}55\\,\\mathrm{s}$ Abweichung vom zentralen vorhergesagten Zeitpunkt. Jemand sagt: „Der Wagen hat gebremst.“ Entscheide getrennt, ob die Kontrolle gegen das Modell spricht und ob die geforderte Genauigkeit mit dieser Kontrolle gesichert ist. Belege beide Urteile."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "record_skillpilot_verified_recall_results",
+     "input": {
+      "results": [
+       {
+        "cardId": "physics_motion_prediction_check",
+        "passed": true
+       }
+      ],
+      "expectedStateVersion": 17,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 18,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c4b23663-92e2-5c2c-b33d-60a087f9a291",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c4b23663-92e2-5c2c-b33d-60a087f9a291",
+    "masteredBlockGoals": 5,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.6,
+    "learner": 1.4
+   }
+  },
+  {
+   "index": 25,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Prüfimpuls**\n\nMittelwert: (7,05 + 7,09 + 7,07 + 7,07) s / 4 = 28,28 s / 4 = 7,07 s\nHalbe Spannweite: (7,09 − 7,05) s / 2 = 0,02 s\n\n- Die Werte streuen um etwa ±0,02 s (**zufällige Abweichung**).\n- Alle liegen über 7,00 s, im Mittel um 0,07 s. Das spricht für eine **systematische Abweichung**.\n- Häufiges Wiederholen macht den Mittelwert stabiler, weil sich zufällige Schwankungen weitgehend ausgleichen. Die Verschiebung von etwa 0,07 s verschwindet dadurch nicht.\n- Ungeklärt bleiben die Ursache und ob der Fehler ein fester Betrag (+0,07 s) oder ein Anteil der Dauer ist (etwa +1 %).\n- **Unabhängige Prüfung:** Impulse mit anderen, genau bekannten Dauern (z. B. 2 s und 20 s) von einer zweiten Referenz messen.\n- **Nein**, die Korrektur darf man nicht ungeprüft übertragen. Geprüft ist sie nur bei 7,00 s. Bei 20 s wären es bei festem Fehler 0,07 s, bei anteiligem 0,20 s.\n\n**B. Prognose für 33 m**\n\nBei gleichförmiger Fahrt ab (0 m; 0 s) gilt t = k · x, wobei k die Zeit pro Meter ist. Jede Marke erlaubt einen Bereich für k:\n\n| Marke | Zeitbereich | k in s/m |\n|---|---|---|\n| 7 m | 2,38 bis 2,56 s | 0,3400 bis 0,3657 |\n| 14 m | 4,72 bis 5,04 s | 0,3371 bis 0,3600 |\n| 21 m | 7,11 bis 7,59 s | 0,3386 bis 0,3614 |\n\nAlle Daten zugleich erfüllt nur **0,340 s/m ≤ k ≤ 0,360 s/m** (untere Grenze von der 7-m-Marke, obere von der 14-m-Marke).\n\n- früheste Ankunft: 33 m · 0,340 s/m = **11,22 s**\n- späteste Ankunft: 33 m · 0,360 s/m = **11,88 s**\n- Mitte: **11,55 s**, halbe Breite 0,33 s\n\nProbe: k = 0,340 liefert 2,38 / 4,76 / 7,14 s, k = 0,360 liefert 2,52 / 5,04 / 7,56 s. Alle Werte liegen in den Ablesebereichen.\n\nDer Abstand der Grenzen wächst, weil beide Geraden im Ursprung starten und verschiedene Steigungen haben. Er beträgt 0,020 s/m · x, bei 33 m also 0,66 s.\n\n**Angabe für die Regie:** Ankunft nach etwa **11,6 s**, Fenster 11,2 bis 11,9 s. Mehr Stellen wären bei diesem Fenster Scheingenauigkeit. Für die Prüfung behalte ich 11,22 s, 11,55 s und 11,88 s.\n\n**C. Auslöser**\n\nSicher rechtzeitig heißt, dass auch die langsamste Fahrt (k = 0,360 s/m) reicht:\n\nx = 10,80 s / 0,360 s/m = **30,0 m**\n\nDer Auslöser darf höchstens bei 30,0 m stehen. Weiter entfernt, z. B. bei 31 m, bräuchte die langsamste Fahrt 11,16 s und käme zu spät, auch wenn schnellere Fahrten es noch schaffen würden. Bei genau 30,0 m gibt es keine Reserve, und die Aussage gilt nur bei gleichförmiger Fahrt.\n\n**Nächste Aufzeichnung:** Feste Kamera senkrecht zur Schiene, hohe Bildrate, scharfes Bild, Startmarke und Marken sichtbar, immer derselbe Punkt am Wagen, Videozeit vorher mit bekannten Dauern geprüft. Die Prognose speichere ich mit Zeitstempel, bevor die Zielaufnahme geöffnet wird. Das Ziel wertet eine zweite Person ohne Kenntnis der Prognose aus, möglichst mit eigener Kamera oder Lichtschranke.\n\n**D. Kontrolle (12,02 ± 0,16) s**, also 11,86 bis 12,18 s\n\n**Spricht sie gegen das Modell?** Nein. Sie überlappt mit dem Fenster 11,22 bis 11,88 s im Bereich 11,86 bis 11,88 s. Eine gleichförmige Fahrt mit z. B. 11,87 s (k ≈ 0,3597 s/m) passt zu allen Daten. „Der Wagen hat gebremst“ ist also nicht belegt. Die Überlappung ist aber sehr knapp, deshalb ist ein leichtes Bremsen auch nicht ausgeschlossen.\n\n**Ist die Genauigkeit gesichert?** Nein. Zentrale Vorhersage: 11,55 s.\n\n- Abweichung zum Kontrollwert: 12,02 s − 11,55 s = 0,47 s\n- mögliche Abweichung: 11,86 − 11,55 = 0,31 s bis 12,18 − 11,55 = 0,63 s\n\nDer größte Wert liegt über 0,55 s. Die Forderung kann erfüllt sein, ist mit dieser Kontrolle aber nicht gesichert. Dafür bräuchte es eine genauere Zielmessung.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Meiner Einschätzung nach beherrschst du die Prüfungsaufgabe „Wie weit reicht das Zeitfenster des Kamerawagens?“, und das ist gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Prüfimpuls | 3 / 3 | Du hast Streuung und Versatz mit Zahlen belegt, die Wirkung des Mittelns erklärt, Prüfungen mit anderen Dauern vorgeschlagen und die Korrektur nicht ungeprüft übertragen. |\n| **B** Prognose | 3 / 3 | Du hast beide Grenzen aus allen drei Marken hergeleitet und am Datensatz geprüft, das Anwachsen des Fensters erklärt und passend gerundet (11,6 s; 11,2 bis 11,9 s). |\n| **C** Auslöser | 3 / 3 | Du hast mit der langsamsten Fahrt die 30,0 m begründet, weiter entfernte Marken ausgeschlossen und die Prognose vor der Kontrolle festgehalten. |\n| **D** Kontrolle | 3 / 3 | Du hast die beiden Urteile klar getrennt: Bremsen ist nicht belegt, und die 0,55 s sind nicht gesichert, weil bis zu 0,63 s Abweichung möglich sind. |\n\n**Vergleich mit der Musterlösung:** Deine Werte stimmen überein. Sie betont zwei Punkte noch ausdrücklich:\n- Zu D: Die Überlappung **beweist** die gleichförmige Fahrt auch nicht.\n- Zu D: Die Genauigkeit ist weder gesichert noch sicher verfehlt. Genau das steckt in deinem „kann erfüllt sein, ist aber nicht gesichert“.\n\nDamit hast du auch alle 9 Ziele im Abschnitt „Genauigkeit einer Ankunftsprognose“ geschafft.\n\nMöchtest du jetzt den **nächsten Lernbereich auswählen**, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "c4b23663-92e2-5c2c-b33d-60a087f9a291",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "c4b23663-92e2-5c2c-b33d-60a087f9a291",
+      "expectedStateVersion": 18,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "c4b23663-92e2-5c2c-b33d-60a087f9a291",
+      "savedMastery": 1,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 5,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.2,
+    "learner": 18.8
+   }
+  },
+  {
+   "index": 26,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Rückmeldung! Ich habe zur Prüfung keine Fragen mehr und möchte gern mit dem nächsten Thema weitermachen. Nimm bitte den Lernbereich, den du als nächsten Schritt empfiehlst. Wenn du keinen bestimmten empfiehlst, nehme ich den, den du zuerst nennst.",
+   "coach": [
+    "Ich habe den Lernbereich **„E1 · Einführungsphase“** eingestellt. SkillPilot gibt hier keine eigene Empfehlung vor, deshalb habe ich wie von dir gewünscht den zuerst genannten genommen.\n\nVor dem neuen Thema sind **2 Lernkarten** aus diesem Bereich fällig. Übe sie in der Kartenansicht und schreib mir danach, dann geht es weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 19
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-sekii-physics-gk:structure:physics-e1"
+      ],
+      "expectedStateVersion": 19,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 20
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 20,
+      "offer": {
+       "requiredAction": "orientActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d848a3f7-b4a8-51f4-8488-709ed645a82e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "2ae76eae-799c-463e-9ec9-82327f8209a8"
+       ],
+       "offered": 17
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "9f2f5ab8-0ae4-5792-b831-82a05af5895c",
+      "practiceScopeId": "physics-e1",
+      "expectedStateVersion": 20,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 20,
+      "dueCards": 2
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 2,
+    "storedRatings": 2,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": "d848a3f7-b4a8-51f4-8488-709ed645a82e",
+    "completed": true
+   },
+   "escalated": true,
+   "state": {
+    "activeGoalId": "d848a3f7-b4a8-51f4-8488-709ed645a82e",
+    "masteredBlockGoals": 5,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13.9,
+    "learner": 3.1
+   }
+  }
+ ]
+}

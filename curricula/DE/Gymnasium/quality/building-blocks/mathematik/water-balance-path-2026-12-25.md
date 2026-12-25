@@ -1,5 +1,5 @@
 Verdict: confirmed
-Edition: sha256:070037bf11c6e9577683cb0a71b49118a661961a7a8397739e4cc2931cfc0f66
+Edition: sha256:e192f8715236d3789f785217b82e9a33c582fe1342d30eb63d8fc75de25c77fa
 Prior knowledge: sha256:b570785838665ab1bef30320fe6c8ca883048fd8bbd2ff8b941b67535428b050
 
 Path:
@@ -24,4 +24,6 @@ Should improve:
 - English edition: the goal-visualization alt-text remains German.
 - Minor visual notes on the comic: DE panel 1 labels `Dauer · Rate` inside the inset diagram while EN panel 1 omits that caption (speech bubble and panel 3 give the products in both); EN panel 3 draws an open circle at the right endpoint (5, −3) versus a solid dot in DE (area unaffected); in DE panel 3 the tick `3` sits close to `−1`.
 
-Prior knowledge of 2026-12-25: the block is unchanged. Goals before it in the course were reworded, or gained or lost prerequisites. An independent reader (Claude Sonnet 5.6) who had no part in the block or the changes checked whether the path still holds. The dropped W1 and W8-W14 (angles, coordinates, counting, divisibility, heuristics) are not needed to sum signed areas under a rate graph; percent and multiplicative equations are still covered by the priors.
+Edition change of 25 December 2026: One goal picture received English texts. A first reading earlier that day found no error, and single passages it had named were then made clearer. An independent reader (Claude Sonnet 5.6) who had no part in the block had the three reports, every changed passage, the goal pictures and the complete new edition in both languages, and compared it with the former edition sha256:070037bf11c6e9577683cb0a71b49118a661961a7a8397739e4cc2931cfc0f66. Only an English gloss and the English alt text changed, which resolves the report's note about German alt text, and the lesson, exercise and closing-task values still recompute. Changed passages: "(or oriented areas)" is correct, matches "orientierte Flächen" and links the lesson's "signed areas" to the goal title. The English alt text matches the German one and the picture: rectangles over 0–2, 2–5 and 5–6 min give 2·3 = +6, 3·(−1) = −3 and 1·2 = +2 litres, a total of +5 litres. Its wording is clear for a 16 year old.
+
+Prior knowledge of 2026-12-25: read with the former edition sha256:070037bf11c6e9577683cb0a71b49118a661961a7a8397739e4cc2931cfc0f66. The later edition changes wording inside the block and leaves this finding untouched. Goals before it in the course were reworded, or gained or lost prerequisites. An independent reader (Claude Sonnet 5.6) who had no part in the block or the changes checked whether the path still holds. The dropped W1 and W8-W14 (angles, coordinates, counting, divisibility, heuristics) are not needed to sum signed areas under a rate graph; percent and multiplicative equations are still covered by the priors.

@@ -1,5 +1,5 @@
 Verdict: confirmed
-Edition: sha256:edde4b884c847aa87d8dc50c7b52635be03882901470c7ef5e799cef6920a617
+Edition: sha256:4022fa631c82cc2bdae47d0d20944c9a653963ba8202fe7c56dc2b70f2c4d4dd
 Comics: sha256:adbfa6accb858ffa74e1a5d253c8aef7cce135d891c55e1329ed97fec731101e
 Prior knowledge: sha256:917971fb72e18547c1856b10465e85b279b9177ab97eba7383b35911d5aa53ed
 
@@ -32,4 +32,6 @@ Should improve:
 - Comic Panel 4 speech bubble omits the word "glatt" / "smoothly" for the balloon that the page's `openQuestion` text states explicitly.
 - Former wishes on the unchanged block remain: add "möglichst nahe" / "as close as possible" in A3; align Exercise 1 prompt with "zwei Möglichkeiten"; revisit the block's tank question; translate the German goal-visualisation alt-texts in the English packet.
 
-Prior knowledge of 2026-12-25: the block is unchanged. Goals before it in the course were reworded, or gained or lost prerequisites. An independent reader (Claude Sonnet 5.6) who had no part in the block or the changes checked whether the path still holds. Only the successor-principle goal (W1) dropped, which a tank-rate argument does not use; the function, graph-reading and equation goals (T16-T22) are unchanged in substance.
+Edition change of 25 December 2026: 2 goal pictures received English texts. A first reading earlier that day found no error, and single passages it had named were then made clearer. An independent reader (Claude Sonnet 5.6) who had no part in the block had the three reports, every changed passage, the goal pictures and the complete new edition in both languages, and compared it with the former edition sha256:edde4b884c847aa87d8dc50c7b52635be03882901470c7ef5e799cef6920a617. The changes add a term and make two prompts and several English wordings more precise, and the sequence from secant to tangent still prepares every scored step. Changed passages: All agree between German and English and are clear; I recomputed the nearest-reading slopes (−2.9 at 3.9 s and −3.2 at 4.2 s), 8 m in 3 s from 4 s to 7 s, and the bottle figures (at least 18 sold; 22 if 4 were added in the first interval). The added term "secant" is correct, and both translated picture descriptions match their pictures, including 130 km / 2 h = 65 km/h and Q approaching the fixed point P from the right.
+
+Prior knowledge of 2026-12-25: read with the former edition sha256:edde4b884c847aa87d8dc50c7b52635be03882901470c7ef5e799cef6920a617. The later edition changes wording inside the block and leaves this finding untouched. Goals before it in the course were reworded, or gained or lost prerequisites. An independent reader (Claude Sonnet 5.6) who had no part in the block or the changes checked whether the path still holds. Only the successor-principle goal (W1) dropped, which a tank-rate argument does not use; the function, graph-reading and equation goals (T16-T22) are unchanged in substance.

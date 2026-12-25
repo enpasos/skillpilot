@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
+import withdrawnTasks from '../../../backend/src/main/resources/curriculum-compatibility/withdrawn-national-tasks-20261225.json'
 import type { CompositionView, CompositionViewNode } from '../../src/utils/authoring/compositionViewAuthoring'
 
 export type NationalSubject = 'mathematik' | 'physik' | 'chemie'
@@ -16,8 +17,15 @@ const levels: Record<string, string[]> = {
   gk: ['I', 'E', 'G'], lk: ['I', 'E', 'G', 'L', 'X'],
 }
 
-export const midpointTask = '5f6496ef-e4d2-5341-8a2c-3293b2e4e25a'
 export const midpoint = 'bea0e5a0-4833-5337-b6f1-7251b8cf8089'
+
+/** Older tasks that left the course without a Land on 25 December 2026, because every block of the introductory
+ * phase closes with a task of its own. They stay in the catalog and in the Länder. The backend reads stored plans
+ * without them from the same list, which also names the three sections that went with them. */
+export const withdrawnNationalTasks: ReadonlySet<string> = new Set(Object.values(withdrawnTasks).flat())
+
+export const isNationalCourseView = (view: Pick<CompositionView, 'viewId' | 'scope'>): boolean =>
+  view.viewId.startsWith('de-de-gym-') && !view.scope.jurisdiction
 
 /** Independently derive each national offer from the course plan. No other view
  * can replace a task, a target or a learning place required by this course. */
@@ -97,10 +105,13 @@ export function nationalCoursePlacementIssues(view: CompositionView, profile: st
   for (const id of allScheduledIds) {
     if (!targets.has(id) && (places.has(id) || rendered.has(id))) errors.push(`Unexpected national target: ${id}`)
   }
-  // The spatial midpoint and the entire Baden-Württemberg task first belong
-  // together in E2. Their old catalog source remains the J9 exam collection.
-  if (name === 'math') for (const id of [midpoint, midpointTask]) {
-    if (stage === 'SekI' ? targets.has(id) : targets.get(id) !== 'E2') errors.push(`Invalid E2 assignment: ${id}`)
+  for (const id of withdrawnNationalTasks) {
+    if (places.has(id) || rendered.has(id)) errors.push(`Unexpected national target: ${id}`)
+  }
+  // The spatial midpoint belongs to E2, where its block closes with a task of its own.
+  // The older Baden-Württemberg task stays in the J9 exam collection of the Länder.
+  if (name === 'math' && (stage === 'SekI' ? targets.has(midpoint) : targets.get(midpoint) !== 'E2')) {
+    errors.push(`Invalid E2 assignment: ${midpoint}`)
   }
   return errors.map(error => `${view.viewId}: ${error}`)
 }

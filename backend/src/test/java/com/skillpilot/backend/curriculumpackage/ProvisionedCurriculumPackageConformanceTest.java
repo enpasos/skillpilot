@@ -63,7 +63,7 @@ class ProvisionedCurriculumPackageConformanceTest {
                 throw new AssertionError("real package deck is not readable JSON", error);
             }
         }).sum();
-        // Path B adds three probability cards in each language, grades 5 to 10 add 179.
+        // The renewal script counts the cards of both languages.
         assertThat(cardCount).isEqualTo(510);
         assertThat(snapshot.resourcesById().values())
                 .filteredOn(resource -> resource.delivery().equals("embedded"))

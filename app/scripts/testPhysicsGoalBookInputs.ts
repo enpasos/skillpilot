@@ -41,6 +41,7 @@ import {
   normalizeCompositionView,
   supportsCompositionLearningPlacements,
   type CompiledCompositionPreviewNode,
+  type CompositionView,
   type CompositionViewNode,
 } from '../src/utils/authoring/compositionViewAuthoring'
 import { buildApplicabilityCompilation } from './applicabilityCompiler'
@@ -57,6 +58,7 @@ import {
   type VerifiedPrerequisiteReductionContext,
 } from './prerequisiteReductionProof'
 import { HE_LK_ONLY_QUANTUM_GOAL_IDS, stripHeQuantumOverridesFromClonedView } from './lib/hePhysicsQuantumScope'
+import { isNationalCourseView, withdrawnNationalTasks } from './lib/nationalCourseEndpoints'
 
 type SemanticKind =
   | 'curricularAtomic'
@@ -4384,15 +4386,16 @@ function reviewedPhysicsView(path: string) {
   return JSON.parse(path.includes('/de-de-gym-') ? physicsViewAtPathA(repoRoot, raw) : raw)
 }
 const physicsCourse = readJson<{
-  blocks: Array<{ id: string; level: string; term: string; goalIds: string[]; taskId?: string; plannedGoalIds?: string[]; practiceIds?: string[] }>
+  blocks: Array<{ id: string; level: string; term: string; goalIds: string[]; taskId?: string; plannedGoalIds?: string[]
+    practiceIds?: string[]; withdrawnPracticeIds?: string[] }>
   folders: Record<string, Array<{ id: string; openingId?: string; closingTaskId?: string }>>
   openingIds: Record<string, string>; decks: Record<string, string[]>
   practice: Array<{ profiles: string[]; taskIds: string[] }>
 }>('scripts/config/canonical-course-physik.json')
 const courseLevels: Record<string, string> = { seki: 'I', gk: 'IEG', lk: 'IEGLX', 'sekii-gk': 'EG', 'sekii-lk': 'EGLX' }
-// A task that a new edition has replaced stays with its block as an exercise.
-const addedCourseTasks = physicsCourse.blocks.flatMap(({ taskId, practiceIds, level }) =>
-  [...(taskId ? [taskId] : []), ...(practiceIds ?? [])]
+// A task that a new edition has replaced stays with its block as an exercise or leaves the course.
+const addedCourseTasks = physicsCourse.blocks.flatMap(({ taskId, practiceIds, withdrawnPracticeIds, level }) =>
+  [...(taskId ? [taskId] : []), ...(practiceIds ?? []), ...(withdrawnPracticeIds ?? [])]
     .filter(id => COURSE_ASSESSMENT_IDS.has(id)).map(id => ({ taskId: id, level })))
 assert.equal(addedCourseTasks.length, COURSE_ASSESSMENT_IDS.size)
 assert.deepEqual(new Set(addedCourseTasks.map(row => row.taskId)), COURSE_ASSESSMENT_IDS)
@@ -5883,11 +5886,14 @@ let parentClosings = 0
 for (const row of motionBindings) {
   const raw = readFileSync(resolve(repoRoot, row.path), 'utf8')
   assert.equal(sha256(raw), row.sha256, row.path)
-  const authored = JSON.parse(raw) as { rootNodes: CompositionViewNode[] }
+  const authored = JSON.parse(raw) as CompositionView
   const { targetGoalIds, prerequisiteOnlyGoalIds } = collectCompositionProjectionRoleGoalIds(
     authored.rootNodes, physicsAndMathGoalById)
   const offered = motionSkillIds.every(id => targetGoalIds.has(id))
-  assert.equal(individualMotionTaskIds.every(id => targetGoalIds.has(id)), offered, row.path)
+  // Without a Land the four blocks close with tasks of their own, so the individual tasks are offered in the Länder only.
+  const national = isNationalCourseView(authored)
+  assert.equal(individualMotionTaskIds.every(id => targetGoalIds.has(id)), offered && !national, row.path)
+  if (national) assert(!individualMotionTaskIds.some(id => targetGoalIds.has(id)), row.path)
   assert.equal(targetGoalIds.has(motionClosingId), offered, row.path)
   assert(!prerequisiteOnlyGoalIds.has(motionClosingId), row.path)
   // Keep the offer checks on the live course. Reverse the circuit changes before the camera entry.
@@ -6963,7 +6969,8 @@ assert.deepEqual(lowerAuthorities.map(path => [path.split('/').at(-1), motionTar
   ['de-st-seki.view.json', [motionOpening, measurementTask, steadyTask, areaTask, mechanicsDeck]],
 ])
 for (const course of ['gk', 'lk']) {
-  assert.deepEqual(motionTargetsIn(`${COMPOSITION_VIEW_DIRECTORY}/de-de-gym-physics-${course}.view.json`), motionTargets)
+  assert.deepEqual(motionTargetsIn(`${COMPOSITION_VIEW_DIRECTORY}/de-de-gym-physics-${course}.view.json`),
+    motionTargets.filter(id => !withdrawnNationalTasks.has(id)))
 }
 assert.deepEqual(motionTargetsIn(`${COMPOSITION_VIEW_DIRECTORY}/de-de-gym-seki-physics.view.json`), [])
 // The two cart promotions and the later model promotion in ST enter separately.
@@ -7117,6 +7124,22 @@ assert(landsNamingGraphicalWeight?.length === 5)
 const widenedExclusions = 3 * activeDurationPolicy.decisions
   .filter(row => row.jurisdiction && !landsNamingGraphicalWeight.includes(row.jurisdiction)).length
 assert.equal(widenedExclusions, 36)
+// The older tasks of the introductory phase left the national GK and LK, and the Länder keep them. A lower stage
+// that holds one now takes it from the full exposure. The others no longer have to leave it out.
+const withdrawnInCourses = [['GK', 'LK'], ['LK', 'GK']].flatMap(([course, other]) => [...withdrawnNationalTasks].filter(id => {
+  const task = goalById.get(id)
+  return task && (task.tags?.includes(course) || !task.tags?.includes(other))
+}))
+const withdrawnOccurrences = { held: 0, leftOut: 0 }
+for (const path of lowerAuthorities) {
+  const view = normalizeCompositionView(readJson(path))
+  const { targetGoalIds } = collectCompositionProjectionRoleGoalIds(view.rootNodes, physicsAndMathGoalById)
+  for (const id of withdrawnInCourses) {
+    const lands = physicsApplicabilityReport.goals.find(row => row.goalId === id)!.compiledApplicability.jurisdiction
+    if (lands?.includes(view.scope.jurisdiction!)) withdrawnOccurrences[targetGoalIds.has(id) ? 'held' : 'leftOut'] += 1
+  }
+}
+assert.deepEqual(withdrawnOccurrences, { held: 92, leftOut: 760 })
 // Sek I has no upper-course choice. The three national views now expose
 // the whole lower stage of each Land. Bind the measured changes separately
 // from the earlier editions and keep every other metric exactly as before.
@@ -7134,9 +7157,10 @@ function withPhysicsCourse(rule: BellMvRouteRule, control?: 'noMv' | 'interferen
   return { status: tagControl ? 'fail' : rule.status, metrics: { ...metrics,
     [excluded]: metrics[excluded] - 1266 - extraExclusions + additionalExclusions + nationalGoalExclusions + widenedExclusions
       + lowerCourseExclusions - 3
-      - lowerAuthorities.length * movedToAdvancedBlocks.length - (control === 'noMv' ? 0 : extensionExclusions),
+      - lowerAuthorities.length * movedToAdvancedBlocks.length - (control === 'noMv' ? 0 : extensionExclusions)
+      - withdrawnOccurrences.leftOut,
     [selected]: metrics[selected] + 945 + widenedExclusions + 3 * (lowerAuthorities.length - 1) + lowerCourseExclusions,
-    [imported]: metrics[imported] + 53,
+    [imported]: metrics[imported] + 53 + withdrawnOccurrences.held,
     // In five Länder the lower stage swaps mathematical preparations: proportional and linear functions
     // go, the rectangle formula, quadrilaterals and the circle come. Together that is one less.
     [preparations]: metrics[preparations] + 26 - 1,
