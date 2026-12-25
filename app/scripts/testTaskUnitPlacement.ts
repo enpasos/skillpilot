@@ -438,11 +438,11 @@ const centripetal = 'accb1d9e-cd48-5983-bcef-9b9bca4a9114'
 const nationalPhysics = (suffix: string) => readFileSync(resolve(root,
   'curricula/DE/Gymnasium/composition-views/physik/de-de-gym-' + suffix + '.view.json'), 'utf8')
 const physicsHistory = physicsBeforeCourse(root, physics)
-function checkCurveInputs(graph: UnitGraph) {
+function checkCurveInputs(graph: UnitGraph, prerequisites: number) {
   const key = graph.resolve(curve, physics.landscapeId)
   assert.deepEqual(graph.directAtomicRequires(key), [graph.resolve(centripetal, physics.landscapeId)])
   assert(graph.reach(key).has(graph.resolve('b77a7e93-22f9-5722-a4cc-f18a149ab030', physics.landscapeId)))
-  assert.equal(graph.reach(key).size, 69)
+  assert.equal(graph.reach(key).size, prerequisites)
 }
 
 // Saved plans still use these sections. Replay both subject catalogs and the signed Path A views.
@@ -451,7 +451,7 @@ function checkPublishedPhysics(pathAMath: UnitGraphLandscape) {
   const graph = new UnitGraph(landscapes.map(item => item === physics
     ? { landscapeId: prior.landscapeId, goals: prior.goals }
     : item.landscapeId === pathAMath.landscapeId ? pathAMath : item))
-  checkCurveInputs(graph)
+  checkCurveInputs(graph, 69)
   for (const profile of ['gk', 'lk']) {
     const view = JSON.parse(physicsViewAtPathA(root, nationalPhysics('physics-' + profile))) as View
     const { learner } = projectSourceViewUnitsBoth(prior, view, { graph, materials })
@@ -480,7 +480,8 @@ function checkPublishedPhysics(pathAMath: UnitGraphLandscape) {
   }
 }
 
-checkCurveInputs(catalog)
+// Grades 5 to 10 name further prerequisites since 24 December 2026.
+checkCurveInputs(catalog, 83)
 const physicsBlocks = read('scripts/config/canonical-course-physik.json').blocks as
   { id: string; level: 'I' | 'E' | 'G' | 'L' | 'X'; taskId?: string; practiceIds?: string[] }[]
 for (const [suffix, levels] of [
@@ -727,10 +728,11 @@ for (const stem of ['gk', 'lk', 'gk-g9', 'lk-g9', 'seki-g9']) {
   const placement = projected.learner.taskPlacement!
   const year7 = 'physics-he-seki-practice-0', year8 = 'physics-he-seki-practice-1'
   const psMoved: Record<string, [string, string[]]> = {
-    'physics-he-seki-light': [year7, ['35dd0a33-e5d5-53b9-8438-3d339173db1b', '5353aabf-68c9-5788-8c25-8ed7e3ea42f3']],
+    'physics-he-seki-light': [year7, ['35dd0a33-e5d5-53b9-8438-3d339173db1b']],
     'physics-he-seki-light-rays': [year7, ['1a0dd12c-f30f-5e62-860b-93e393db9ce8']],
     'physics-he-seki-light-reflection-refraction': [year7, ['899481ae-2917-5fb0-805e-29e7c3c051be', 'a6f40821-695f-5c38-a572-3bc912e3d8e7']],
-    'physics-he-seki-light-lenses-eye': [year7, ['2437c7ee-3d59-544a-b9a0-8c5de0af54ad']],
+    // Vision defects need refraction since 24 December 2026, so the task on both names the safety goal alone.
+    'physics-he-seki-light-lenses-eye': [year7, ['2437c7ee-3d59-544a-b9a0-8c5de0af54ad', '5353aabf-68c9-5788-8c25-8ed7e3ea42f3']],
     'physics-he-seki-mechanics': [year7, []],
     'physics-he-seki-mechanics-bodies': [year7, ['d304cfd0-f87c-51f7-8dee-f5f405da4b3d']],
     'physics-he-seki-mechanics-motion': [year7, []],
@@ -1184,7 +1186,8 @@ for (const [folder, pattern] of [['physik', /^de-he-/], ['mathematik', /^de-he-/
       const moves = (sectionId: string, unitId: string) => ['moves', sectionId, unitId]
       const stays = (sectionId: string) => ['stays', sectionId, sectionId]
       assert.deepEqual(seki('c82e4a0a-0af8-54a3-99f1-2789ec4dc3ea'),
-        g9 ? moves('he-lower-7-exercises', 'he-lower-5-g9-5-1-data-statistics') : stays('he-assessment-part-j7'), view.viewId)
+        // Data from secondary sources have a child of their own since 24 December 2026.
+        g9 ? moves('he-lower-7-exercises', 'he-lower-5-g9-5-1') : stays('he-assessment-part-j7'), view.viewId)
       // Tasks that examine goals of several children close their section.
       assert.deepEqual(seki('311ab2f2-3364-5166-ac22-3ef01419fee4'),
         moves(g9 ? 'he-lower-5-exercises' : 'he-assessment-part-j5', 'he-lower-5-g9-5-1'), view.viewId)

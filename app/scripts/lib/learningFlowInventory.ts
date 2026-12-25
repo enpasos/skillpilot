@@ -816,6 +816,8 @@ type MotionCourse = {
   // Index identical previous rows. Only changed placements need their former context.
   contexts: { ancestry: string[]; after: object[] }[]
   previousPlaces: Record<string, (number | { context: number; node: number | object })[]>
+  // Revision of a shared exercise file, mapped to the one the path was signed with.
+  previousExercises?: Record<string, string>
 }
 
 function motionCourse(root: string, inputs: VerificationInputReader, subject: string, pin: string, unit = 'wagenfahrt') {
@@ -837,7 +839,7 @@ type CourseRevision = NonNullable<ReturnType<typeof motionCourse>>
 // pins every current placement, including the edges to the neighbouring sections.
 function previousCoursePath(observed: Review, course: CourseRevision): Review | undefined {
   if (observed.row.criterion !== 'path') return observed
-  const row = observed.row as ReviewRow & { mathPlaces: { viewId: string; places: { node: object }[] }[] }
+  const row = observed.row as ReviewRow & { mathPlaces: { viewId: string; places: { node: object }[] }[]; exerciseRevisions?: string[] }
   const mathPlaces = []
   for (const view of row.mathPlaces) {
     const order = course.previousPlaces[view.viewId]
@@ -858,7 +860,9 @@ function previousCoursePath(observed: Review, course: CourseRevision): Review | 
     }
     mathPlaces.push({ ...view, places })
   }
-  const prior = { ...row, mathPlaces }
+  const { previousExercises: exercises } = course
+  const prior = { ...row, mathPlaces, ...(exercises && row.exerciseRevisions && {
+    exerciseRevisions: row.exerciseRevisions.map(revision => exercises[revision] ?? revision) }) }
   return { ...observed, row: prior }
 }
 
@@ -932,8 +936,12 @@ export function motionReviews(root: string, unit: UnitInput, inputs: Verificatio
   const reading = motionCourse(root, inputs, 'physik', '684d0133d800d24a8435b09d652160d0ba3f9d41cdee6078e74f8d8d6cddac51', 'wagenfahrt-karte')
   // Corrected pictures of goals around the unit, one exercise text and the punctuation of one goal.
   const pictures = motionCourse(root, inputs, 'physik', 'bab2e6538a972fde59f985ba1b1121e402144051fce228bb9ff59c8439dd5faf', 'wagenfahrt-bilder')
-  if (!math || !physics || !reading || !pictures) return []
-  return individualReviews(root, unit, inputs).flatMap(newest => {
+  // Reworked goals, prerequisites, pictures and two exercises of grades 5 to 10 that prepare the unit.
+  const classes = motionCourse(root, inputs, 'physik', 'ee800e98f59c297ea39d52aca8cd581db92ebc100700a74646c0c7f03331971f', 'wagenfahrt-klassen')
+  if (!math || !physics || !reading || !pictures || !classes) return []
+  return individualReviews(root, unit, inputs).flatMap(today => {
+    const newest = previousCoursePath(today, classes)
+    if (!newest) return []
     // Every earlier edition is replayed with the neighbours it was signed with.
     const latest = previousCoursePath(newest, pictures)
     if (!latest) return []
@@ -984,11 +992,13 @@ export function motionReviews(root: string, unit: UnitInput, inputs: Verificatio
       const placed = courseReview(extended, observed, decks)
       const answered = placed && courseReview(placed, latest, reading)
       const drawn = answered && courseReview(answered, newest, pictures)
-      return drawn ? [drawn] : []
+      const prepared = drawn && courseReview(drawn, today, classes)
+      return prepared ? [prepared] : []
     }
     const answered = courseReview(currentReview, latest, reading)
     const drawn = answered && courseReview(answered, newest, pictures)
-    return drawn ? [drawn] : []
+    const prepared = drawn && courseReview(drawn, today, classes)
+    return prepared ? [prepared] : []
   })
 }
 

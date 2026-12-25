@@ -849,6 +849,8 @@ for (const [target, previous, current] of [
 }
 // Direct edges that a certified two-edge path replaced: target, intermediary, prerequisite.
 const hesseLkReplacedDirectEdges = [
+  // Factorising undoes expanding, so expanding comes first (24 December 2026).
+  ['2e40a879-b62e-5dbf-aa45-020c0625a902', '96c55cb6-d2c7-5145-8567-b5f570f55a8a', '74dc4b0d-a167-564c-bdc1-5cf510aee280'],
   // Atomic tail[521].
   ['508292f2-671b-4fd3-acbf-53d705e44693', 'efc3506a-5f35-4d77-9498-d70a091a470b', '4ac925cf-3862-4810-be2a-d92efff7d735'],
   // The distance of two lines first asks for their relative position (24 December 2026).
