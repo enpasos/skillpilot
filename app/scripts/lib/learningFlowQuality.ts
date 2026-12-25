@@ -12,6 +12,8 @@ export interface ExpectedProjection {
   requiredGoalIds: string[]
   /** Additional assessed applications with no whole-goal credit. Each still needs its own scoring probes. */
   applicationTaskIds?: string[]
+  /** The building blocks that teach this offer. Their M9 stands in for the four reviews of the unit. */
+  blockIds?: string[]
 }
 export interface ExpectedUnit {
   id: string
@@ -114,6 +116,8 @@ export interface LearningFlowInput {
   expected: { unitsComplete: boolean; pathsComplete: boolean; units: ExpectedUnit[]; paths: ExpectedPath[] }
   actual: { units: UnitInput[]; paths: PathInput[] }
   reviews: Review[]
+  /** Building blocks with M9 in the central report. Only an offer that names its blocks rests on them. */
+  awardedBlockIds?: string[]
 }
 interface Verdict { accepted: boolean; blockers: string[] }
 export interface LearningFlowQuality {
@@ -333,6 +337,11 @@ export function evaluateLearningFlowQuality(input: LearningFlowInput): LearningF
             : !same(scope.applicationTaskIds, p.applicationTaskIds ?? []))) {
         blockers.add(key + ':inventory')
         matched = false
+      } else if (scope.blockIds) {
+        // Each block has its own closing task, independent readings and both walks in chat.
+        accepted = text(unit.promise) && clear(p.blockers) && ids(scope.blockIds)
+          && scope.blockIds.every(id => input.awardedBlockIds?.includes(id))
+        if (!accepted) blockers.add(key + ':building-blocks')
       } else if (!text(unit.promise) || !usable(unit, p)) {
         blockers.add(key + ':inputs')
       } else {

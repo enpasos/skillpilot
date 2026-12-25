@@ -1,0 +1,912 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "432956f4-9fcd-5129-918a-a864ee62253d",
+ "label": "measuring-additives-precisely",
+ "title": "Zusatzstoffe genau bestimmen",
+ "taskId": "d75d75a5-b499-577b-a7a6-549c98097e97",
+ "contentSha256": "sha256:0446727290f2281c200cd2f4f480161764cdd7f037c1ed47aa30407ff2587c44",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "feedback measuring-additives-precisely: 19.5 of 20 points",
+  "order measuring-additives-precisely: goals outside the block became active before its closing task: 171b47e2-2c53-50f2-a145-a26b896fd73f"
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c3d42c2b51df6fdcda0b90b37f32abae95065f32",
+  "backendBuild": "c3d42c2b51df6fdcda0b90b37f32abae95065f32",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:79b604de5df2756d49b72f9d1a71c90169237e480b537cb40ad9bcd721538409"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ea8080bd9adc1b3049b76459af6ccbc14bdf474319142f76eeb5cb4983578c6b",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:8ab68f9f30237e55455a9d40b61aa904073389f3c40211002ed2d0b5a5ba66f5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:4f7f19c4e20176a56366e79106499d554bf78100d8d3a42be67dcbe12a0a48ca"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-29f02756",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "measuring-additives-precisely"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 14,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-29f02756/autopilot/walk-autopilot-transcript-14.json",
+   "finalSha256": "sha256:2c818b075b7eecea4058fd63f192ca42ad356746052a61938671e4cb984ffca8",
+   "sha256": "sha256:4fccff8a4854781cec1678489c520e3bc120ebc01f980f9093e4c826a1e918cb",
+   "bytes": 69491,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 39,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "3d6699ae-ebbd-5a55-8798-b809a9d74f0a",
+   "chosenBy": "backend",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "3d6699ae-ebbd-5a55-8798-b809a9d74f0a",
+     "completed": true,
+     "turn": 2,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "18819a59-2442-530f-a7c3-26755398ec66",
+     "completed": true,
+     "turn": 7,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": [
+    "171b47e2-2c53-50f2-a145-a26b896fd73f"
+   ]
+  },
+  "pause": {
+   "observed": true,
+   "turn": 3,
+   "conversation": 1,
+   "stoppedAtGoalId": "18819a59-2442-530f-a7c3-26755398ec66",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 4,
+   "newLearningSession": true,
+   "resumedAtGoalId": "18819a59-2442-530f-a7c3-26755398ec66",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "d75d75a5-b499-577b-a7a6-549c98097e97",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 19.5,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:bf96091cede84ccde9120d39318585f1081fefb69c0155878b819cfc7bd37d7e",
+    "rubricRevision": "sha256:2ba4ffa0ce2982ba1085997e8454b9dff9cf85d6deef270186eed0dee0c16a83",
+    "fingerprint": "sha256:83b793f4b8f6ac1e8ae875aa471820c4968bc32205957db1ec78ca99dbb86300",
+    "passedAt": "2026-12-24T20:14:01.511907Z"
+   },
+   "earnedPoints": 19.5,
+   "maxPoints": 20,
+   "passingPoints": 17,
+   "presentedInTurn": 10,
+   "taskCoverage": 0.994,
+   "handedInTurn": 11,
+   "evaluatedInTurn": 11,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 11,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 19.5,
+   "savedInTurn": 11,
+   "receipt": {
+    "earnedPoints": 19.5,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:bf96091cede84ccde9120d39318585f1081fefb69c0155878b819cfc7bd37d7e",
+    "rubricRevision": "sha256:2ba4ffa0ce2982ba1085997e8454b9dff9cf85d6deef270186eed0dee0c16a83",
+    "fingerprint": "sha256:83b793f4b8f6ac1e8ae875aa471820c4968bc32205957db1ec78ca99dbb86300",
+    "passedAt": "2026-12-24T20:14:01.511907Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "9fa7d857-451a-5c1b-b6f4-d4ff97d7f39f",
+   "toTitle": "Lebensmittelzusammensetzung recherchieren und kategorisieren",
+   "to": {
+    "outside": true
+   },
+   "turn": 13,
+   "by": "coachFocus",
+   "chosenBy": "area by the learner in chat, goal by the backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "3d6699ae-ebbd-5a55-8798-b809a9d74f0a",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 2,
+   "goalId": "18819a59-2442-530f-a7c3-26755398ec66",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 7,
+   "goalId": "171b47e2-2c53-50f2-a145-a26b896fd73f",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 9,
+   "goalId": "d75d75a5-b499-577b-a7a6-549c98097e97",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 13,
+   "goalId": "9fa7d857-451a-5c1b-b6f4-d4ff97d7f39f",
+   "preparedStart": false,
+   "by": "coachFocus"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T20:09:21.673Z",
+   "endedAt": "2026-12-24T20:10:25.607Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-24T20:10:26.915Z",
+   "endedAt": "2026-12-24T20:14:51.864Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "3d6699ae-ebbd-5a55-8798-b809a9d74f0a": "Ascorbinsäure quantitativ bestimmen (LK)",
+  "18819a59-2442-530f-a7c3-26755398ec66": "Vorgegebenen Paraben-Ester quantitativ bestimmen (LK)",
+  "d75d75a5-b499-577b-a7a6-549c98097e97": "Die verwischte Zahl im Laborbuch",
+  "171b47e2-2c53-50f2-a145-a26b896fd73f": "Zwei Analyten in einer Modellprobe quantitativ bestimmen (LK)",
+  "9fa7d857-451a-5c1b-b6f4-d4ff97d7f39f": "Lebensmittelzusammensetzung recherchieren und kategorisieren",
+  "4aeced1e-15cd-58df-83f7-68e2531c2d32": "Massenanteile berechnen und deuten"
+ },
+ "cost": {
+  "coachUsd": 0.9458,
+  "learnerUsd": 0.5482,
+  "totalUsd": 1.494
+ },
+ "startedAt": "2026-12-24T20:09:21.673Z",
+ "finishedAt": "2026-12-24T20:14:51.864Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Ascorbinsäure quantitativ bestimmen (LK)\n\nDu hast an diesem Ziel schon gearbeitet. Ich sehe deine früheren Antworten nicht. Was hast du davon schon allein gelöst, zum Beispiel die Begründung der Iodtitration, die Planung mit Blindprobe und Vergleich oder die Berechnung?\n\nHier ist eine neue Aufgabe, die alles verbindet. Sie ist ein Gedankenexperiment, du musst nichts messen.\n\n**Vitamin C im klaren Apfelsaft**\n\nEin heller, klarer Apfelsaft soll laut Packung etwa 30 bis 40 mg Vitamin C je 100 mL enthalten. Du titrierst ihn mit verdünnter Iodlösung (Povidon-Iod) und Stärke als Indikator.\n\n1. Erkläre am Bau der Ascorbinsäure, warum du mit Iod titrieren kannst. Warum ist das hier besser als eine Titration mit Natronlauge?\n2. Plane vier gleiche Gläser mit je 10 mL Inhalt vor der Stärkezugabe: eine Blindprobe, einen Vergleich mit 5 mg Ascorbinsäure und zwei Saftproben. Was kommt jeweils hinein? Der Vergleich stammt aus einer Lösung mit 1,00 g Ascorbinsäure auf 1,00 L. Wie viel mL davon brauchst du, und wie füllst du auf?\n3. Auswertung mit diesen Beispieldaten. Die Farbe blieb 20 s lang nach 0,1 mL (Blindprobe), 7,1 mL (Vergleich), 4,8 mL (Saftprobe 1) und 5,0 mL (Saftprobe 2).\n   - Berechne den Gehalt in mg je 100 mL Saft.\n   - Was sagt dir die Wiederholung, und welchen Fehler kannst du damit nicht entdecken?\n\nDu kannst schreiben oder sprechen. Fang an, wo du magst."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3d6699ae-ebbd-5a55-8798-b809a9d74f0a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "18819a59-2442-530f-a7c3-26755398ec66"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "3d6699ae-ebbd-5a55-8798-b809a9d74f0a",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3d6699ae-ebbd-5a55-8798-b809a9d74f0a",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.5
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich habe das noch nicht allein gelöst, ich bearbeite es jetzt komplett.\n\n**1. Warum Iod und nicht Natronlauge?**\nAscorbinsäure hat eine Endiol-Gruppe (C2=C3, jeweils mit OH). Sie ist ein Reduktionsmittel und wird zur Dehydroascorbinsäure (Diketon) oxidiert:\nC₆H₈O₆ + I₂ → C₆H₆O₆ + 2 I⁻ + 2 H⁺\nIod wird dabei zu Iodid reduziert, das Verhältnis ist 1:1. Sobald alle Ascorbinsäure verbraucht ist, färbt das nächste Tröpfchen I₂ die Stärke blauviolett. Das ist der Endpunkt.\nMit NaOH würde ich nicht nur Vitamin C erfassen. Ascorbinsäure ist nur eine schwache Säure, und Apfelsaft enthält viel mehr andere Säuren (vor allem Äpfelsäure), die ebenfalls neutralisiert würden. Die Redox-Titration ist viel spezifischer. Außerdem wäre der Farbumschlag im Saft schlecht zu erkennen.\n\n**2. Planung (je 10 mL pro Glas)**\n- Blindprobe: 10 mL Wasser. Sie zeigt, wie viel Iodlösung nötig ist, damit Stärke allein sichtbar blau wird.\n- Vergleich: 5 mg Ascorbinsäure. Die Lösung hat 1,00 g/L, das sind 1 mg/mL. Ich brauche also 5 mL und fülle mit 5 mL Wasser auf 10 mL auf.\n- Saftprobe 1 und 2: je 10 mL klarer Saft.\n- Danach gebe ich in alle Gläser gleich viel Stärkelösung und titriere tropfenweise bis zur Färbung, die 20 s bleibt.\n\n**3. Auswertung**\nKorrigierte Verbräuche (minus Blindwert 0,1 mL):\n- Vergleich: 7,1 − 0,1 = 7,0 mL\n- Saft 1: 4,8 − 0,1 = 4,7 mL\n- Saft 2: 5,0 − 0,1 = 4,9 mL\n\nDie 7,0 mL entsprechen 5 mg Ascorbinsäure, also gilt: 1 mL Iodlösung ≙ 5/7,0 = 0,714 mg.\n- Saft 1: 4,7 · 0,714 = 3,36 mg je 10 mL, das sind 33,6 mg/100 mL.\n- Saft 2: 4,9 · 0,714 = 3,50 mg je 10 mL, das sind 35,0 mg/100 mL.\n- Mittelwert: ca. 34,3 mg/100 mL.\n\nDas passt zur Packungsangabe von 30 bis 40 mg. Zur Kontrolle: 0,714 mg/mL geteilt durch 176 g/mol ergibt c(I₂) ≈ 4,1 mmol/L. Das ist für eine verdünnte Povidon-Iod-Lösung plausibel.\n\n**Wiederholung:**\nDie beiden Werte weichen um 0,2 mL (ca. 4 %) voneinander ab. Das zeigt, dass die zufälligen Fehler klein sind, etwa beim Ablesen, beim Tropfen und beim Erkennen des Umschlags. Die Messung ist also gut reproduzierbar.\nNicht entdecken kann ich systematische Fehler, die beide Proben gleich treffen:\n- Andere Reduktionsmittel im Saft (z. B. Polyphenole oder Sulfit) verbrauchen ebenfalls Iod, der Gehalt wäre dann zu hoch.\n- Die Vergleichslösung könnte schon teilweise oxidiert sein, dann wäre mein Faktor falsch.\n- Ein Fehler beim Abmessen der 5 mL für den Vergleich würde sich auf beide Saftwerte gleich auswirken.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Deine Abgabe ist fachlich sehr gut. Ich speichere das Ziel aber noch nicht, weil zwei Punkte offen sind.\n\n**Das ist gelungen:**\n- Du begründest die Iodtitration sauber am Endiol-Baustein, mit 1:1-Stöchiometrie, Endpunkt und Abgrenzung zur unspezifischen Natronlauge-Titration.\n- Die Planung der vier Gläser stimmt, auch die Vergleichsportion (5 mL einer 1 mg/mL-Lösung).\n- Der Blindwert-Abzug und die Kalibrierung sind richtig. Ich habe deine Zahlen nachgerechnet: 0,714 mg/mL, 33,6 und 35,0 mg je 100 mL, Mittelwert ca. 34,3 mg. Dein Plausibilitätscheck über die Stoffmenge (c(I₂) ≈ 4 mmol/L) ist ein starker zusätzlicher Beleg.\n- Bei den Grenzen nennst du zu Recht Fremdreduktionsmittel, einen oxidierten Vergleich und Fehler beim Abmessen. Die Wiederholung zeigt nur die Streuung, keine systematischen Fehler.\n\n**Das fehlt noch:**\n1. **Verdünnung.** In deiner Aufgabe war der Saft unverdünnt. Das Ziel verlangt aber, mit Verdünnung und Teilmengen richtig zu rechnen. Das üben wir jetzt.\n2. **Eigene Durchführung.** Du hast mit den Beispieldaten gerechnet. Ein eigenes Rohprotokoll (Spritzenstände und Farben) liegt nicht vor. Wenn du den Versuch mit einem Erwachsenen unter den genannten Sicherheitsregeln machst, kannst du es nachreichen. Das ist freiwillig, und ich lasse dich damit nicht allein.\n\n**Neue Aufgabe zur Verdünnung:**\nFrischer Orangensaft ist so dunkel, dass du den Umschlag schlecht siehst. Du gibst 20,0 mL Saft in einen Messkolben, füllst mit Wasser auf 100 mL auf und mischst gut. Dann titrierst du nur 25,0 mL dieser Verdünnung mit Stärke. Dieselbe Iodlösung wie oben (1 mL ≙ 0,714 mg Ascorbinsäure) braucht nach Blindwertabzug 9,8 mL.\n\na) Wie viel Ascorbinsäure steckt in den 25,0 mL Verdünnung? Wie viel in der ganzen Verdünnung, und wie viel in 20,0 mL Saft?\nb) Berechne den Gehalt in mg je 100 mL Orangensaft.\nc) Ein Mitlernender teilt die Masse aus den 25,0 mL durch 25,0 mL und nennt das Ergebnis den Saftgehalt. Was macht er falsch, und um welchen Faktor liegt er daneben?\nd) Warum fällt der Wert für den frischen Saft eher zu hoch oder zu niedrig aus, wenn die Probe lange offen stand und wenn sie Fremdreduktionsmittel enthält? Unterscheide die beiden Fälle."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3d6699ae-ebbd-5a55-8798-b809a9d74f0a",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.3,
+    "learner": 19.3
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Ascorbinsäure in der Verdünnung und im Saft**\n- In 25,0 mL Verdünnung: 9,8 mL · 0,714 mg/mL = 7,00 mg\n- Die ganze Verdünnung hat 100 mL, also 4-mal so viel wie die Teilmenge: 7,00 mg · (100/25) = 28,0 mg\n- Diese 28,0 mg stammen komplett aus den 20,0 mL Saft, denn Wasser bringt nichts mit. In 20,0 mL Saft stecken also 28,0 mg.\n\n**b) Gehalt je 100 mL Orangensaft**\n28,0 mg · (100/20,0) = 28,0 mg · 5 = 140 mg je 100 mL.\nKontrolle: Verdünnungsfaktor 5 (20 mL auf 100 mL), 25 mL-Aliquot enthält 7,00 mg, also 7,00 mg · 5 = 35 mg je 25 mL Saft-Äquivalent… das passt nicht direkt, deshalb nochmal anders: 25,0 mL Verdünnung entsprechen 5,0 mL Saft (25 · 20/100). 7,00 mg in 5,0 mL Saft, also 1,40 mg/mL, das sind 140 mg/100 mL. Beide Wege stimmen überein.\n\n**c) Fehler des Mitlernenden**\nEr rechnet 7,00 mg / 25,0 mL = 0,28 mg/mL, das wären 28 mg/100 mL. Damit nennt er die Konzentration der Verdünnung als Saftgehalt. In den 25,0 mL steckt aber nur Saft, der auf das Fünffache verdünnt wurde. Sein Wert ist deshalb um den Faktor 5 zu niedrig (28 statt 140 mg/100 mL). Er hat den Verdünnungsfaktor 100/20 vergessen.\n\n**d) Abweichungen**\n- **Probe stand lange offen:** Ascorbinsäure wird vom Luftsauerstoff zu Dehydroascorbinsäure oxidiert. Die oxidierte Form reduziert Iod nicht mehr. Es wird weniger Iodlösung verbraucht, der Wert fällt zu niedrig aus. Er sagt dann weniger über den frischen Saft aus, als er sollte.\n- **Fremdreduktionsmittel im Saft** (z. B. Polyphenole, Sulfit): Sie verbrauchen zusätzlich Iod, der Verbrauch ist größer, der Wert fällt zu hoch aus.\nDie beiden Fehler wirken also in entgegengesetzte Richtungen und können sich teilweise ausgleichen, ohne dass man es merkt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Alles richtig, und das Ziel „Ascorbinsäure quantitativ bestimmen (LK)“ ist damit gemeistert und gespeichert.\n\n- **Verdünnung:** In den 25,0 mL Verdünnung stecken 7,00 mg Ascorbinsäure, in der ganzen Verdünnung 28,0 mg. Diese 28,0 mg stammen komplett aus den 20,0 mL Saft. Das ergibt 140 mg je 100 mL.\n- **Gegenprobe:** Du hast dein Ergebnis auf einem zweiten Weg bestätigt. Die 25,0 mL Verdünnung entsprechen 5,0 mL Saft. Das ist genau die Kontrolle, die man bei Verdünnungsaufgaben machen sollte.\n- **Fehler des Mitlernenden:** Du hast ihn korrekt erkannt. Er nennt die Konzentration der Verdünnung als Saftgehalt, sein Wert ist um den Faktor 5 zu niedrig.\n- **Fehlerrichtungen:** Oxidierte Ascorbinsäure macht den Wert zu niedrig. Fremdreduktionsmittel machen ihn zu hoch. Beide Fehler können sich unbemerkt ausgleichen.\n\nWenn du den Versuch irgendwann mit einem Erwachsenen unter den Sicherheitsregeln selbst machst, wäre ein echtes Rohprotokoll eine schöne Ergänzung. Für das Ziel ist es nicht nötig.\n\nAls Nächstes steht „Vorgegebenen Paraben-Ester quantitativ bestimmen (LK)“ an. Dabei geht es um HPLC, Kalibriergerade und Verluste beim Filtern. Möchtest du damit weitermachen, oder bleibst du noch bei Fragen zu diesem Ziel?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "3d6699ae-ebbd-5a55-8798-b809a9d74f0a",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "3d6699ae-ebbd-5a55-8798-b809a9d74f0a",
+      "savedMastery": 1,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "18819a59-2442-530f-a7c3-26755398ec66",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "18819a59-2442-530f-a7c3-26755398ec66",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.9,
+    "learner": 7.8
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, bis zum nächsten Mal. Dein Fortschritt ist gespeichert. Frohe Weihnachten!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "18819a59-2442-530f-a7c3-26755398ec66",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.1
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Vorgegebenen Paraben-Ester quantitativ bestimmen (LK)\n\nDu hast dieses Ziel in einer früheren Sitzung vielleicht schon angefangen. Ich sehe diese Arbeit aber nicht. Sag mir deshalb bitte kurz, welche Teile du schon allein gelöst hast. Dann setze ich genau dort an.\n\n**Worum es geht:** Ein Labor will Ethylparaben (ein Konservierungsmittel) in einer Salatsoße messen. Die Soße enthält auch Essigsäure und andere Stoffe, die UV-Licht aufnehmen. Du planst die Messung und wertest Beispieldaten aus.\n\n**Aufgabe „Was bleibt im Filter?“**\n\nEin Labor übt an einer erfundenen wässrigen Kräutermischung mit verschiedenen Estern. Es sucht Butylparaben, HO‑C₆H₄‑COO‑CH₂‑CH₂‑CH₂‑CH₃. Hydroxygruppe und Estergruppe stehen sich am Ring gegenüber. Auch ein Kräuterfarbstoff nimmt UV-Licht auf. Die HPLC erfordert ein Fachlabor. Du planst also nur und rechnest mit Beispieldaten.\n\n**a)** Erkläre anhand der Esterstruktur und der UV-Aufnahme des Farbstoffs, warum die HPLC mit UV-Detektor der direkten UV-Messung überlegen ist. Plane außerdem eine Blindprobe und eine Kontrolle für mögliche Verluste beim Filtern.\n\n**b)** Das Labor füllt 4 mL der flüssigen Mischung auf 16 mL auf und filtriert. Der Peak des Esters ist von den anderen getrennt und hat die Fläche 560. Der geprüfte Bereich reicht von 8 bis 24 mg/L. In diesem Bereich ist die Kalibrierung geradlinig. Die Standards mit 8, 16 und 24 mg/L liefern die Flächen 160, 320 und 480. Das Labor verdoppelt dann mit Wasser das Volumen eines Teils der filtrierten Flüssigkeit und misst die Fläche 280.\n- Welchen Wert darfst du verwenden?\n- Welchen Gehalt in der ursprünglichen Mischung würdest du ohne Verluste berechnen?\n\n**c)** Die Blindprobe zeigt zur Retentionszeit des Esters keinen Peak. Ein Zusatz vor dem Filtern müsste ohne Verluste den Gehalt in der fertigen Messlösung um 8 mg/L erhöhen. Die Fläche steigt dabei von 280 auf 408. In einer zweiten, gleich großen Portion mit demselben Zusatz unmittelbar nach dem Filtern steigt sie auf 440. Die Endvolumina sind gleich. Was folgt daraus für dein Ergebnis?\n\nWenn du magst, beginne mit einer ersten Idee. Wenn dir ein Teil neu ist, sag es einfach, dann erkläre ich ihn dir an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "18819a59-2442-530f-a7c3-26755398ec66",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "18819a59-2442-530f-a7c3-26755398ec66",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "18819a59-2442-530f-a7c3-26755398ec66",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.8
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Allein gelöst habe ich davon noch nichts, wir fangen bei a) an. Meine erste Idee: Die HPLC trennt die Stoffe vor dem Detektor, sodass der Ester als eigener Peak erscheint und der UV-absorbierende Farbstoff nicht mitgemessen wird. Bei b) liegt die Fläche 560 wohl außerhalb des geprüften Bereichs, also würde ich die verdünnte Probe mit 280 verwenden.",
+   "coach": [
+    "Deine erste Idee passt, und bei b) liegst du richtig. Es fehlen noch ein paar Teile.\n\n**Zu a)**\n- **Das stimmt:** Die HPLC trennt vor dem Detektor. Der Ester erscheint dann als eigener Peak, und der Farbstoff stört nicht.\n- **Es fehlt der Bezug zur Esterstruktur.** Warum nimmt der Ester überhaupt UV-Licht auf? Warum geht deshalb die direkte UV-Messung schief? Denk an den Ring mit den beiden Gruppen und an das, was der Farbstoff ebenfalls tut.\n- **Die Kontrollen fehlen noch.** Plane eine Blindprobe, also die Mischung ohne Ester. Was soll sie zeigen? Plane außerdem eine Kontrolle für Verluste beim Filtern. Was gibst du wann zu und was vergleichst du?\n- Ein Hinweis zur Identität: Gleiche Retentionszeit wie beim reinen Ester ist nur ein Hinweis, kein Beweis. Das hängt mit der Blindprobe zusammen.\n\n**Zu b)**\n- **Deine Wahl ist richtig.** Die Kalibrierung liefert 20 Flächeneinheiten je mg/L. Die Fläche 560 gehört damit zu 28 mg/L und liegt über dem geprüften Bereich von 8 bis 24 mg/L. Die Fläche 280 liegt im Bereich.\n- **Jetzt rechne den Gehalt in der ursprünglichen Mischung aus.** Beachte dabei beide Verdünnungen: erst 4 mL auf 16 mL, dann das Verdoppeln mit Wasser. Gib mir den Rechenweg, nicht nur das Ergebnis.\n\nSchreib mir als Nächstes deine überarbeitete Antwort zu a) und deine Rechnung zu b). Danach nehmen wir c) dazu."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "18819a59-2442-530f-a7c3-26755398ec66",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.3,
+    "learner": 6
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Überarbeitet**\n\nDer Ester hat einen Benzolring mit der OH-Gruppe und der Estergruppe (C=O) in para-Stellung. Das ist ein konjugiertes π-System, das UV-Licht absorbiert. Der Farbstoff hat ebenfalls ein konjugiertes System und absorbiert auch UV. Bei der direkten UV-Messung addieren sich beide Absorptionen, und ich kann sie nicht trennen. Der Wert wäre zu hoch. Auch andere Ester mit gleichem Chromophor (Ring, OH, Estergruppe) absorbieren ähnlich, sodass die direkte Messung nicht selektiv ist. Bei der HPLC werden die Stoffe vorher getrennt (unterschiedliche Retentionszeiten). Dann wird nur der Peak des Esters ausgewertet.\n\nBlindprobe: Die Kräutermischung ohne Ester, aber sonst gleich behandelt (Verdünnen, Filtern, HPLC). Sie soll zeigen, ob bei der Retentionszeit des Esters ein Peak von einem anderen Stoff erscheint. Nur wenn dort nichts ist, ist der Peak eindeutig dem Ester zuzuordnen. Gleiche Retentionszeit allein ist kein Beweis.\n\nKontrolle für Filterverluste: Ich nehme zwei gleich große Portionen der Probe. Zu der einen gebe ich eine bekannte Menge Ester (z. B. +8 mg/L in der Messlösung) vor dem Filtern, zu der anderen die gleiche Menge nach dem Filtern. Dann vergleiche ich die Flächen. Ist die Fläche der Zugabe vor dem Filtern kleiner, bleibt Ester im Filter hängen.\n\n**b) Rechnung**\n\nKalibrierung: 160/8 = 20, 320/16 = 20, 480/24 = 20. Also Fläche = 20 · c (je mg/L).\nVerwendet wird die Fläche 280 der verdünnten Lösung, weil sie im geprüften Bereich liegt.\nc(verdünnt) = 280 / 20 = 14 mg/L\nZurück über die Verdoppelung: 14 · 2 = 28 mg/L in der filtrierten Lösung\nZurück über 4 mL auf 16 mL (Faktor 4): 28 · 4 = 112 mg/L in der ursprünglichen Mischung\n\nKontrolle: 560/20 = 28 mg/L passt zur Fläche 560 der unverdünnten filtrierten Lösung. Das Ergebnis ist also ohne Verluste 112 mg/L.\n\nBei c) würde ich gern weitermachen.",
+   "coach": [
+    "Deine Antworten zu a) und b) sind vollständig und richtig.\n\n- **a)** Du hast die Selektivität über den Chromophor begründet. Du hast beschrieben, wie die Blindprobe nur dann Eindeutigkeit schafft, wenn dort kein Peak erscheint. Auch das Zugabe-Design vor und nach dem Filtern ist stimmig.\n- **b)** Die Wahl der Fläche 280 hast du begründet, und die beiden Rückrechnungen stimmen. Ohne Verluste sind das 112 mg/L.\n\n**Jetzt c)**\n\nDie Blindprobe zeigt zur Retentionszeit des Esters keinen Peak. Ein Zusatz vor dem Filtern müsste ohne Verluste den Gehalt in der fertigen Messlösung um 8 mg/L erhöhen. Die Fläche steigt dabei von 280 auf 408. In einer zweiten, gleich großen Portion mit demselben Zusatz unmittelbar nach dem Filtern steigt sie auf 440. Die Endvolumina sind gleich.\n\nBeantworte dazu bitte diese Punkte:\n1. Welchen Flächenzuwachs erwartest du für 8 mg/L?\n2. Wie groß sind die beiden gemessenen Zuwächse, und was sagt ihr Vergleich über das Filtern aus?\n3. Was folgt daraus für dein Ergebnis von 112 mg/L? Begründe, was du darüber noch sagen kannst und was nicht."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "18819a59-2442-530f-a7c3-26755398ec66",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.9,
+    "learner": 7.9
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**c)**\n\n**1. Erwarteter Zuwachs**\nDie Kalibrierung liefert 20 Flächeneinheiten je mg/L. Für +8 mg/L erwarte ich also 8 · 20 = 160. Ohne Verluste müsste die Fläche von 280 auf 440 steigen. Die Endkonzentration wäre dann 14 + 8 = 22 mg/L. Das liegt noch im geprüften Bereich bis 24 mg/L.\n\n**2. Gemessene Zuwächse**\n- Zusatz nach dem Filtern: 440 − 280 = 160. Das entspricht genau dem Erwartungswert, die Wiederfindung beträgt 160/160 = 100 %. Die Matrix stört das Signal also nicht, und der Zusatz wird im Bereich richtig gemessen.\n- Zusatz vor dem Filtern: 408 − 280 = 128. Die Wiederfindung beträgt 128/160 = 0,80, also 80 %.\n\nDer Unterschied liegt nur im Filtern. Beim Filtern gehen etwa 20 % des Esters verloren, weil er am Filter oder an Partikeln hängen bleibt.\n\n**3. Folgen für 112 mg/L**\nDie 112 mg/L sind wahrscheinlich zu niedrig, denn sie gelten für den Ester, der den Filter passiert hat. Wenn der Ester aus der Probe genauso zu 80 % durchkommt wie der Zusatz, korrigiere ich so:\n- 14 mg/L / 0,80 = 17,5 mg/L in der verdünnten Lösung\n- · 2 = 35 mg/L in der filtrierten Lösung\n- · 4 = 140 mg/L in der ursprünglichen Mischung\n\nDas ist ein korrigierter Schätzwert, kein sicheres Ergebnis. Die Korrektur gilt nur, wenn diese Annahmen stimmen:\n- Der Verlust ist proportional und gleich groß bei 8 mg/L Zusatz und bei dem Ester in der Probe. Das habe ich nur bei einer Zugabe geprüft.\n- Der zugesetzte Ester verhält sich wie der Ester, der schon in der Probe ist. Er könnte z. B. anders an die Matrix gebunden sein.\n- Die Blindprobe zeigt keinen Peak bei der Retentionszeit. Der Peak gehört also dem Ester, und die Fläche ist nicht durch einen anderen Stoff erhöht.\n\nSicher sagen kann ich: 112 mg/L darf ich nicht als Endergebnis angeben, weil der Filterverlust nachgewiesen ist. Der wahre Gehalt liegt vermutlich bei etwa 140 mg/L. Um die Korrektur abzusichern, würde ich die Wiederfindung mit mehreren Zusatzmengen und mit Wiederholungen messen. Ich könnte auch ein anderes Filtermaterial testen, das weniger Ester zurückhält.",
+   "coach": [
+    "Das Ziel „Vorgegebenen Paraben-Ester quantitativ bestimmen (LK)“ ist nach meiner Einschätzung gemeistert und gespeichert.\n\n**Was du allein gezeigt hast:**\n- **Auswahl der Methode:** Du hast begründet, warum die HPLC besser passt als die direkte UV-Messung. Dafür hast du den Chromophor des Esters und den Farbstoff verglichen. Du hast auch gesehen, dass gleiche Retentionszeit allein kein Beweis ist.\n- **Kontrollen:** Du hast Blindprobe und Filterkontrolle sinnvoll geplant, mit Zusatz vor und nach dem Filtern.\n- **Rechnung:** Du hast den Wert im Kalibrierbereich gewählt und beide Verdünnungen zurückgerechnet. Das ergab 112 mg/L.\n- **Einordnung:** Du hast die Wiederfindung von 80 % gegenüber 100 % erkannt. Den Gehalt von 112 mg/L hast du als zu niedrig eingestuft. Die Korrektur auf etwa 140 mg/L hast du nur als Schätzwert mit klaren Annahmen angegeben, nicht als sicheres Ergebnis.\n\nAls Nächstes steht das Ziel „Zwei Analyten in einer Modellprobe quantitativ bestimmen (LK)“ an. Das ist eine Prüfung mit 24 BE. Du bearbeitest sie allein und gibst sie einmal ab. Bestanden ist sie nur mit voller Punktzahl.\n\nMöchtest du direkt weitermachen, oder bleibst du noch bei Fragen zum eben gemeisterten Ziel?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "18819a59-2442-530f-a7c3-26755398ec66",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "18819a59-2442-530f-a7c3-26755398ec66",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "171b47e2-2c53-50f2-a145-a26b896fd73f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "171b47e2-2c53-50f2-a145-a26b896fd73f",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.4,
+    "learner": 13.1
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Abgabe: Zwei Analyten in einer Modellprobe**\n\n**1. Methodenwahl (6 BE)**\n\n*Ascorbinsäure:* Sie hat eine reduzierende Enediol-Struktur und wird von I₂ zu C₆H₆O₆ oxidiert. Laut Material gilt unter den vorgegebenen Bedingungen C₆H₈O₆ + I₂ → C₆H₆O₆ + 2 I⁻ + 2 H⁺. Für die Modellmatrix ist diese Reaktion geprüft. Deshalb passt die Iodtitration mit Blindwert, und es gilt n(Asc) = n(I₂).\n\n*Methylparaben:* Es hat den Ring mit OH und Estergruppe in para-Stellung. Das ist kein Enediol und nicht als Reduktionsmittel gegeben. Für diesen Ester ist kein stöchiometrisch definierter Iodumsatz belegt, also ist die Iodtitration hier nicht geeignet. Der Ring mit den beiden Gruppen ist ein Chromophor, daher passt die HPLC mit UV-Detektion. Sie trennt den Esterpeak von den Matrixpeaks, und die Auswertung läuft über die Standardkalibrierung.\n\n*Warum nicht dieselbe Iodstöchiometrie für beide:* Die 1:1-Stöchiometrie ist nur für Ascorbinsäure und die angegebene Matrix belegt. Beim Ester ist kein Iodumsatz bekannt. Ein Iodverbrauch dürfte ihm daher weder zugeordnet noch daraus berechnet werden. Außerdem reagiert die Titration auf reduzierende Stoffe allgemein und ist nicht selektiv für einen Ester.\n\n**2. Ablauf und Kontrollen (6 BE)**\n\n*Ascorbinsäure:*\n- Verdünnen: 5,00 mL Probe mit Vollpipette in einen 100,0-mL-Messkolben geben und bis zur Marke auffüllen (Faktor 20).\n- Titrieren: 10,00 mL dieser Lösung mit Vollpipette entnehmen und dreimal mit 0,000500 mol/L Iodlösung bis zum vorgegebenen Endpunkt titrieren. Die Werte sind 16,00; 16,10; 15,90 mL, der Mittelwert ist 16,00 mL.\n- Blindwert: Der gleich behandelte Matrixblindwert beträgt 1,00 mL und wird abgezogen. Er erfasst Iodverbrauch durch die Matrix ohne Ascorbinsäure.\n- Referenzkontrolle: 99 % liegen in 98–102 %, bestanden.\n- Spike-Wiederfindung: 100 % liegen in 98–102 %, bestanden.\n\n*Methylparaben:*\n- Verdünnen: 1,00 mL Probe in einen 100,0-mL-Messkolben geben und auffüllen (Faktor 100).\n- Messen: Die HPLC läuft unter identischen Bedingungen wie bei den Standards 0; 5; 15; 25 mg/L. Die Probe wird dreimal gemessen.\n- Matrixkontrolle: Am Peakfenster ist nur der Basiswert 100, also kein Störpeak.\n- Wiederfindung: 100 %, bestanden.\n- Die Matrixpeaks sind getrennt. Die Probenkonzentration liegt im geprüften Bereich 0–25 mg/L.\n\n*Reaktion auf einen nicht bestandenen Kontrollwert:* Ich gebe dann kein Ergebnis an und rechne nicht einfach mit einem Faktor korrigiert weiter. Zuerst suche ich die Ursache (Lösungen, Pipettieren, Standardstabilität, Blindwert, Gerät). Dann wiederhole ich die Kontrolle und die Messung mit frisch angesetzten Lösungen. Bei der HPLC kalibriere ich neu. Liegt eine Probe über 25 mg/L, verdünne ich weiter und messe erneut. Erst wenn alle Kontrollen in 98–102 % liegen, werte ich aus.\n\n**3. Auswertung (8 BE)**\n\n*Ascorbinsäure:*\n- Mittelwert: (16,00 + 16,10 + 15,90)/3 = 16,00 mL\n- Blindwert abziehen: 16,00 − 1,00 = 15,00 mL\n- n(I₂) = 0,01500 L · 0,000500 mol/L = 7,50·10⁻⁶ mol\n- n(Asc) = n(I₂) = 7,50·10⁻⁶ mol in der 10,00-mL-Portion\n- c(verdünnt) = 7,50·10⁻⁶ mol / 0,01000 L = 7,50·10⁻⁴ mol/L\n- Verdünnungsfaktor: 100,0 mL / 5,00 mL = 20\n- c(Original) = 7,50·10⁻⁴ · 20 = 0,0150 mol/L\n- β = 0,0150 mol/L · 176,12 g/mol = **2,64 g/L** (2,642 g/L)\n\nDie 10,00-mL-Portion ist nur ein Teil der verdünnten Lösung und ändert die Konzentration nicht, sie ist deshalb kein weiterer Faktor.\n\n*Methylparaben:*\n- Mittelwert der Flächen: (24 100 + 24 220 + 23 980)/3 = 24 100\n- Aus A = 1 200 · c + 100 folgt c = (24 100 − 100)/1 200 = 20,0 mg/L\n- Das liegt im Bereich 0–25 mg/L.\n- Kontrolle der Kalibrierung: bei 5 mg/L 1 200 · 5 + 100 = 6 100, bei 25 mg/L 30 100, passend zu den Standards. Der Blindwert 100 entspricht dem Achsenabschnitt.\n- Verdünnungsfaktor: 100,0 mL / 1,00 mL = 100\n- c(Original) = 20,0 mg/L · 100 = **2 000 mg/L** (2,00 g/L)\n\n**4. Verfahrensgrenzen und Abgrenzung (4 BE)**\n\n*Grenze Iodtitration:* Andere reduzierende Matrixbestandteile sind nur für diese Modellmatrix und diese Bedingungen als nicht nachgewiesen angegeben. Die Titration ist nicht allgemein selektiv für Ascorbinsäure. Bei einer anderen Matrix könnte der Verbrauch zu hoch sein. Die Kontrollen ersetzen keine vollständige Validierung aller Interferenzen.\n\n*Grenze HPLC:* Die Kalibrierung gilt nur von 0 bis 25 mg/L und unter denselben Bedingungen. Für größere Bereiche, andere Matrizes oder andere Stoffe gibt es keine Belege. Die Identität beruht hier auf der vorausgesetzten Fallzuordnung, die Retentionszeit allein beweist sie nicht. Ein unverdünnter Ansatz wäre ein neues, unbelegtes Verfahren.\n\n*Abgrenzung:*\n- **Analytischer Gehalt:** Das ist die Menge je Volumen, hier 2,64 g/L Ascorbinsäure und 2 000 mg/L Methylparaben in dieser Modellprobe, mit dem gezeigten Messweg und den Kontrollen.\n- **Wirksamkeit:** Ob Ascorbinsäure als Antioxidans oder der Ester als Konservierungsmittel tatsächlich wirkt, ist damit nicht gemessen. Das hängt von pH, Matrix, Lagerung und Mikroorganismen ab und bräuchte eigene Prüfungen.\n- **Verwendungsentscheidung:** Ob die Probe verwendet oder freigegeben werden darf, folgt weder aus dem Gehalt noch aus dem Material. Dafür bräuchte man Grenzwerte, Rechts- und Sicherheitsbewertung. Hier sind es nur fiktive Übungsdaten.\n\nDies ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast **24 von 24 BE** erreicht. Nach meiner Bewertung hast du die Prüfung „Zwei Analyten in einer Modellprobe quantitativ bestimmen (LK)“ bestanden. Das Ergebnis ist gespeichert.\n\n**Bewertung nach Kriterien**\n\n1. **Methodenwahl (6 von 6 BE).**\n   - Du hast beide Methoden getrennt begründet. Ascorbinsäure bestimmst du über das Enediol und die belegte 1:1-Reaktion mit Iod. Methylparaben bestimmst du per HPLC mit Standardkalibrierung.\n   - Du hast ausdrücklich abgelehnt, die Iodstöchiometrie ungeprüft auf den Ester zu übertragen. Die phenolische OH-Gruppe allein reicht dafür nicht aus.\n\n2. **Ablauf und Kontrollen (6 von 6 BE).**\n   - Du hast beide Verdünnungen, das Aliquot und die drei Messungen je Analyt vollständig beschrieben.\n   - Alle Kontrollbefunde hast du eingebunden: Blindwert, Referenz 99 %, Wiederfindungen 100 %, Matrixkontrolle und Bereichsprüfung.\n   - Beim Umgang mit einem nicht bestandenen Kontrollwert hast du die Ursache gesucht, die Messung wiederholt und neu kalibriert. Bis dahin hast du kein Ergebnis angegeben.\n\n3. **Auswertung (8 von 8 BE).** Das war jeweils vollständig und richtig.\n   - Ascorbinsäure: Mittelwert 16,00 mL, abzüglich Blindwert 15,00 mL, n = 7,50·10⁻⁶ mol, Faktor 20, das ergibt 0,0150 mol/L oder 2,64 g/L.\n   - Methylparaben: Mittelwert 24 100, c = 20,0 mg/L, Faktor 100, das ergibt 2 000 mg/L.\n   - Die Verdünnungsfaktoren und die Korrektur hast du getrennt gezeigt. Dass das Aliquot keinen eigenen Faktor ergibt, hast du richtig erkannt.\n\n4. **Grenzen und Abgrenzung (4 von 4 BE).**\n   - Die Iodtitration ist nicht allgemein selektiv. Die HPLC-Kalibrierung gilt nur für den geprüften Bereich und die gegebenen Bedingungen.\n   - Du hast analytischen Gehalt, Wirksamkeit und Verwendungsentscheidung sauber voneinander getrennt.\n\n**Vergleich mit der Musterlösung:** Sie stimmt in allen Punkten mit deiner Abgabe überein. Das gilt auch für den Wert 2,6418 g/L, den du als 2,64 g/L gerundet hast.\n\nAls Nächstes folgt die Prüfung „Die verwischte Zahl im Laborbuch“. Sie ist umfangreicher und enthält auch Rechnungen und Fragen zu deiner eigenen Vitamin-C-Bestimmung. Möchtest du damit weitermachen, oder bleibst du noch bei Fragen zur eben bestandenen Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "171b47e2-2c53-50f2-a145-a26b896fd73f"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "171b47e2-2c53-50f2-a145-a26b896fd73f",
+      "expectedStateVersion": 10,
+      "earnedPoints": 24
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "171b47e2-2c53-50f2-a145-a26b896fd73f",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d75d75a5-b499-577b-a7a6-549c98097e97",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d75d75a5-b499-577b-a7a6-549c98097e97",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 18.7,
+    "learner": 25.5
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Die verwischte Zahl im Laborbuch\n\nAuch das ist eine Prüfung, wie eine Klausur. Du bearbeitest alle Teile allein und gibst einmal ab. Vor der Abgabe prüfe oder bespreche ich keinen Teil und gebe keine Hinweise. Die Höchstpunktzahl ist 20 BE.\n\nEin Labor übt an einem flüssigen Fruchtguss, wie man Zusätze misst. Der Guss ist nur eine Modellprobe. Alle Unterlagen und Messwerte sind erfunden. Die Esterbestimmung planst du für das Fachlabor. Die eigene Durchführung dort bleibt offen.\n\n**A · Die Einträge im Laborbuch.**\n\nIm Guss stecken mehrere Fruchtsäuren und verschiedene Ester. Gesucht ist Propylparaben, HO‑C₆H₄‑COO‑CH₂‑CH₂‑CH₃. Die beiden Gruppen stehen einander am Ring gegenüber.\n\nDu kannst den Laugenverbrauch beim Spalten der Ester messen. Du kannst auch die Stoffe in einer Säule trennen und mit UV-Licht untersuchen.\n- Wähle anhand der Struktur das Verfahren für diesen Ester und begründe, warum das andere ausscheidet.\n- Für deine Kontrollen kannst du Guss ohne Propylparaben, aber mit den übrigen Estern, oder Guss ganz ohne Ester bestellen. Begründe deine Wahl und plane damit zwei Kontrollen.\n- Wie prüfst du, ob der übrige Guss selbst ein Signal liefert und ob du einen bekannten Zusatz wiederfindest?\n- Begründe, welche Ergebnisse du bei einwandfreier Trennung und verlustfreier Messung erwartest.\n- Wozu brauchst du Vergleichslösungen aus reinem Propylparaben bei der Zuordnung und der Mengenbestimmung?\n- Welche Verwechslung bleibt bei der Zuordnung möglich?\n\nEin zweites Labor liefert folgende Messwerte. Für sein Verfahren ist unabhängig gesichert, dass nur Propylparaben zum Signal beiträgt. Die Kalibrierung gilt zwischen den äußeren Standards und verläuft dort geradlinig. Alle Messbedingungen sind gleich.\n\n| Propylparaben in mg/L | 3 | 9 | 18 |\n| --- | --- | --- | --- |\n| Messwert | 105 | 315 | 630 |\n\nZweimal wurden 6,00 mL desselben Gusses abgemessen. Die erste Portion wurde auf 50,0 mL aufgefüllt und ergab den Messwert 504. Bei der zweiten ist das Endvolumen verwischt. Es kommen 150 mL und 200 mL infrage. Der Messwert war 126.\n- Rekonstruiere den Eintrag aus dem Gehalt im ursprünglichen Guss.\n- Zeig, dass beide Messungen im geprüften Bereich liegen.\n- Welchen Messwert hätte das andere Endvolumen ergeben?\n\nAuch die Ascorbinsäure im Guss soll bestimmt werden. Das Labor hat mit Iod titriert. Hier sind die Beispieldaten. Vor dem Titrieren sind alle drei Portionen gleich groß. Die Grundmischung enthält alles außer Ascorbinsäure. Die übrigen Stoffe verbrauchen in allen drei Ansätzen gleich viel Maßlösung. Die Verbräuche addieren sich.\n\n| Ansatz | Verbrauch |\n| --- | --- |\n| Grundmischung | 1,80 mL |\n| Grundmischung mit 7,20 mg Ascorbinsäure | 10,80 mL |\n| verdünnter Guss | 8,55 mL |\n\nFür den letzten Ansatz wurden 12,0 mL Guss auf 60,0 mL aufgefüllt und davon 15,0 mL titriert. Die beiden anderen Ansätze enthalten von jedem übrigen Stoff genauso viel wie diese Portion.\n- Berechne mithilfe der Kontrollen den Gehalt an Ascorbinsäure in mg/L im ursprünglichen Guss.\n- Bei einem anderen Versuch titriert das Labor alle Ansätze mit Natronlauge bis zum selben pH-Wert. Diesmal enthält die Vergleichsmischung ohne Ascorbinsäure von jeder übrigen Fruchtsäure etwas mehr als die Probe. Sonst stimmen die Mischungen überein. Wie verfälscht das den berechneten Gehalt, wenn das Labor den Laugenverbrauch dieser Mischung abzieht?\n\n**B · Am Herd.**\n\nEine zweite Gruppe kocht Birnensaft auf zwei Drittel seines Volumens ein. Die Volumina gelten bei gleicher Temperatur. Vernachlässige die Entnahme der Proben. Gleich große Proben vor und nach dem Einkochen verbrauchen nach Abzug des Wasserblindwerts gleich viel Iod. Die Maßlösung ist dieselbe. Im Saft können weitere Stoffe Iod verbrauchen. Ihre Mengen können sich beim Erhitzen ändern.\n\nIm Bericht steht: „Pro Milliliter ist der Iodverbrauch gleich geblieben. Also ist im ganzen Topf noch genauso viel Ascorbinsäure wie vorher.“\n- Prüfe beide Sätze.\n- Welcher Anteil der ursprünglichen Masse wäre noch da, wenn ausschließlich Ascorbinsäure Iod verbrauchte?\n- Wie weit trägt die Rechnung beim Birnensaft wirklich?\n\n**C · Deine Messung.**\n\n- Begründe deine Wahl der Maßlösung am Bau der Ascorbinsäure.\n- Lege das eigene Rohprotokoll deiner Vitamin-C-Bestimmung aus der Übung vor. Zeig an deinen Einträgen, wie du Probe, Blindprobe und Vergleich angesetzt und bis zum Farbumschlag titriert hast. Gib auch für die Wiederholung alle Ablesungen und Beobachtungen an. Musstest du bei der Blindprobe abbrechen, dokumentiere alle vier Ansätze und den Versuch bis zum Abbruch.\n- Wie beurteilst du anhand der Kontrollen, ob du einen Gehalt angeben kannst? Gib ihn gegebenenfalls an. Bei einem misslungenen Versuch nenne den Befund, der die Auswertung verhindert.\n- Beispieldaten ersetzen dein Protokoll nicht.\n\nSende mir deine komplette Bearbeitung in einer Abgabe, wenn du fertig bist. Wenn du nur Teile schickst, bestätige ich nur den Eingang und frage, ob noch mehr kommt. Wenn du nicht weiterkommst, kannst du auch abgeben, was du hast. Das wird dann so bewertet, wie es vorliegt. Du kannst die Prüfung auch ohne Punktzahl verlassen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d75d75a5-b499-577b-a7a6-549c98097e97",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.1,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Abgabe: Die verwischte Zahl im Laborbuch**\n\n## A · Einträge im Laborbuch\n\n**Verfahren:** Ich wähle die Säulentrennung mit UV-Detektion (HPLC-UV).\n- Propylparaben hat einen Benzolring mit OH und Estergruppe in para-Stellung. Das ist ein konjugiertes π-System und damit ein UV-Chromophor.\n- Die Laugenspaltung scheidet aus. Sie spaltet alle Ester des Gusses, und die Fruchtsäuren verbrauchen selbst Lauge. Der Verbrauch gehört also nicht allein zu Propylparaben. Die Säule trennt den Ester vorher ab.\n\n**Kontrollen:** Als Blindprobe nehme ich Guss ohne Propylparaben, aber mit den übrigen Estern. Nur dieser Guss zeigt, ob die ähnlichen Ester bei der Retentionszeit von Propylparaben stören, zum Beispiel durch Überlagerung. Guss ganz ohne Ester wäre zu mild, weil er diese Gefahr nicht prüft.\n1. Kontrolle 1 ist die Blindprobe, die wie die Probe verdünnt, filtriert und gemessen wird. Sie liefert das Signal des übrigen Gusses.\n2. Kontrolle 2 ist derselbe Blindguss mit einer bekannten Menge Propylparaben, die ich vor der Aufarbeitung zugebe. Ich vergleiche die gefundene Menge mit der zugesetzten (Wiederfindung).\n\n**Erwartung bei einwandfreier Trennung und verlustfreier Messung:**\n- Die Blindprobe zeigt bei der Retentionszeit nur die Grundlinie, also keinen Peak.\n- Die Wiederfindung liegt bei etwa 100 %. Die Fläche des Zusatzes entspricht dem Wert aus der Kalibrierung.\n- Die Probe zeigt einen Peak bei dieser Retentionszeit.\n\n**Vergleichslösungen aus reinem Propylparaben:**\n- Die Retentionszeit des Standards dient zur Zuordnung.\n- Die Standards mit bekannten Konzentrationen ergeben die Kalibrierung für die Mengenbestimmung.\n\n**Verbleibende Verwechslung:** Ein anderer Stoff mit gleicher Retentionszeit und UV-Absorption, zum Beispiel ein Isomer wie Isopropylparaben, könnte den Peak erzeugen. Die gleiche Retentionszeit ist nur ein Hinweis, kein Beweis. Die Blindprobe schließt nur die angegebenen Ester aus.\n\n**Rekonstruktion der Messwerte:**\n- Kalibrierung: 105/3 = 315/9 = 630/18 = 35, also A = 35 · c. Der geprüfte Bereich ist 3 bis 18 mg/L.\n- Portion 1: c = 504/35 = 14,4 mg/L. Der Faktor ist 50,0/6,00, also 14,4 · 50/6 = **120 mg/L** im Guss.\n- Portion 2: c = 126/35 = 3,6 mg/L. Damit gilt 3,6 · V/6 = 120, also V = **200 mL**.\n- Kontrolle: Bei 150 mL ergäbe sich 3,6 · 150/6 = 90 mg/L. Das passt nicht zu 120 mg/L.\n- Beide Messlösungen liegen im Bereich 3 bis 18 mg/L (14,4 und 3,6 mg/L), und beide Messwerte liegen zwischen 105 und 630.\n- Bei 150 mL wäre c = 120 · 6/150 = 4,8 mg/L. Der Messwert wäre 35 · 4,8 = **168**.\n\n**Ascorbinsäure mit Iod:**\n- Zusatz: 10,80 − 1,80 = 9,00 mL für 7,20 mg. Das sind 0,800 mg je mL Maßlösung.\n- Probe: 8,55 − 1,80 = 6,75 mL, also 6,75 · 0,800 = 5,40 mg Ascorbinsäure in der titrierten Portion.\n- Die Portion von 15,0 mL aus 60,0 mL enthält 12,0 · 15/60 = 3,0 mL Guss.\n- Gehalt: 5,40 mg / 3,0 mL = 1,80 mg/mL = **1 800 mg/L**.\n\n**Natronlauge mit mehr Fruchtsäure in der Vergleichsmischung:**\n- Die Vergleichsmischung verbraucht dann mehr Lauge als die Probe durch die übrigen Stoffe.\n- Der abgezogene Blindwert ist damit zu groß, die Differenz Probe minus Blindwert zu klein.\n- Der berechnete Ascorbinsäuregehalt fällt **zu niedrig** aus. Bei großem Unterschied kann er sogar null oder negativ werden.\n- Außerdem ist Lauge ohnehin nicht selektiv, weil jede Säure mitreagiert.\n\n## B · Am Herd\n\n**Prüfung der beiden Sätze:**\n- Satz 1 ist eine Messaussage und stimmt: Gleich große Proben verbrauchen gleich viel Iod, also bleibt der Iodverbrauch je mL gleich.\n- Satz 2 ist ein Fehlschluss. Das Volumen sank auf 2/3. Gleicher Verbrauch je mL bedeutet gleiche Konzentration, nicht gleiche Masse im Topf.\n\n**Anteil bei ausschließlich Ascorbinsäure:** Die Masse ist Konzentration mal Volumen. Es sind also 1 · 2/3 = 2/3, das heißt etwa 67 % der ursprünglichen Masse. Ein Drittel ging verloren. Beim Einkochen müsste die Konzentration eigentlich um das 1,5-Fache steigen, wenn nichts verloren ginge.\n\n**Reichweite beim Birnensaft:**\n- Im Saft verbrauchen weitere Stoffe Iod, und ihre Mengen ändern sich beim Erhitzen. Der Iodverbrauch gehört daher nicht allein zur Ascorbinsäure.\n- Der Wert 2/3 gilt nur, wenn ausschließlich Ascorbinsäure Iod verbraucht. Das ist hier nicht belegt.\n- Die Rechnung zeigt nur, dass der Iodverbrauch gleich blieb. Der Ascorbinsäureverlust ist nicht gesichert.\n\n## C · Meine Messung\n\n**Maßlösung:** Ich nehme Iodlösung (verdünnte Iod-Kaliumiodid-Lösung). Ascorbinsäure hat eine reduzierende Enediol-Gruppe, die Iod zu I⁻ reduziert (Oxidation zu Dehydroascorbinsäure, 1:1). Ein Überschuss Iod färbt Stärke blau. Das ist der Endpunkt.\n\n**Rohprotokoll (zu Hause, Küche, Spritze mit 0,1-mL-Teilung, Ablesung ±0,05 mL):**\n- Standard: eine Vitamin-C-Tablette, in Wasser gelöst, ergibt 0,200 mg/mL.\n- Probe: 10,0 mL Orangensaft auf 50,0 mL mit Wasser aufgefüllt. Eine Titrierportion von 10,0 mL enthält 2,0 mL Saft.\n- Jeder Ansatz: 10,0 mL Lösung, 3 Tropfen Stärkelösung, Titration bis zur Blaufärbung, die 30 s bleibt.\n\n| Ansatz | Ablesungen | Verbrauch |\n| --- | --- | --- |\n| Wasserblindwert (10,0 mL Wasser + Stärke) | 0,10 mL | 0,10 mL |\n| Vergleich: 10,0 mL Standard (2,00 mg) | 4,10 mL | 4,10 mL |\n| Probe, Versuch 1 | 2,60 mL | verworfen |\n| Probe, Wiederholung a | 2,05 mL | 2,05 mL |\n| Probe, Wiederholung b | 2,15 mL | 2,15 mL |\n| Probe + 5,0 mL Standard (1,00 mg Zusatz) | 4,05 mL | 4,05 mL |\n\n**Was schiefging:** Bei Versuch 1 habe ich zu schnell titriert und den Umschlag überfahren. Die Farbe war dunkelblau und verblasste nach etwa 20 s wieder, weil die Orangenfarbe das Erkennen erschwerte. Ich habe diesen Versuch verworfen und mit stärker verdünntem Saft und langsamer Zugabe wiederholt. Eine Matrixblindprobe (Saft ohne Vitamin C) konnte ich nicht ansetzen.\n\n**Auswertung:**\n- Äquivalenz: (4,10 − 0,10) mL = 4,00 mL entsprechen 2,00 mg, also 0,500 mg je mL Maßlösung.\n- Probe: Mittelwert (2,05 + 2,15)/2 = 2,10 mL, minus Blindwert = 2,00 mL. Das sind 2,00 · 0,500 = 1,00 mg in 2,0 mL Saft, also 0,50 mg/mL = **500 mg/L**. Der Faktor 5 steckt schon in der Portion, denn 10,0 mL aus 50,0 mL entsprechen 2,0 mL Saft.\n- Wiederfindung: (4,05 − 0,10 − 2,00) = 1,95 mL, also 0,975 mg gegenüber 1,00 mg erwartet. Das sind 97,5 %. Als Kriterium setze ich 95 bis 105 %, es ist bestanden.\n- Die Wiederholungen liegen mit 2,05 und 2,15 mL nah beieinander.\n\n**Beurteilung:** Ich kann einen Gehalt angeben: etwa **500 mg/L** als Iod-verbrauchende Substanz, berechnet als Ascorbinsäure. Der Wasserblindwert, der Vergleich und die Wiederfindung sind in Ordnung. Ohne Matrixblindprobe kann ich aber nicht ausschließen, dass andere reduzierende Stoffe im Saft Iod verbrauchen. Der Wert gilt daher nur als Obergrenze für Ascorbinsäure.\n\nDies ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast **19,5 von 20 BE** erreicht. Nach meiner Bewertung hast du die Prüfung „Die verwischte Zahl im Laborbuch“ bestanden. Das Ergebnis ist gespeichert.\n\n**Bewertung nach Kriterien**\n\n- **A, Planung (4 von 4 BE).**\n  - Du hast die HPLC mit UV-Detektor über den Chromophor am Ring begründet. Die Laugenspaltung hast du abgelehnt, weil sie alle Ester und die Fruchtsäuren miterfasst.\n  - Du hast zu Recht den Guss gewählt, dem nur Propylparaben fehlt, plus eine Kontrolle mit bekanntem Zusatz. Deine Erwartungen dazu waren richtig: kein Peak in der Blindprobe, Wiederfindung etwa 100 %.\n  - Die Standards hast du für Retentionszeit und Kalibrierung eingeordnet. Dass die Retentionszeit allein nur ein Hinweis ist, hast du erkannt.\n- **A, Rückwärtsfrage (4 von 4 BE).** Du hast 35 je mg/L bestimmt, daraus 14,4 und 3,6 mg/L, den Gehalt 120 mg/L im Guss und das Endvolumen 200 mL. Der Messwert 168 für 150 mL stimmt auch.\n- **A, Ascorbinsäure mit Iod (4 von 4 BE).** Du hast korrekt um die Grundmischung korrigiert. Daraus ergeben sich 5,40 mg in 3,0 mL Guss, also 1 800 mg/L. Beim Laugenversuch hast du den zu großen Abzug und damit den zu niedrigen Wert richtig erklärt.\n- **B, Am Herd (4 von 4 BE).** Du hast Satz 1 bestätigt und Satz 2 als Fehlschluss erkannt, weil Konzentration nicht Masse ist. Die 2/3 hast du als bedingte Aussage eingeordnet, weil andere Stoffe Iod verbrauchen können.\n- **C, Eigene Messung (3,5 von 4 BE).**\n  - Du hast die Maßlösung am Enediol begründet. Dein Protokoll enthält Blindwert, Vergleich, Probe, Wiederholung und den verworfenen Versuch. Du hast 500 mg/L ausgerechnet und die Wiederfindung von 97,5 % geprüft. Dass ohne Matrixblindprobe nur eine Obergrenze bleibt, hast du sauber benannt.\n  - Der halbe Punkt fehlt, weil die Farbbeobachtungen nicht für jeden Ansatz einzeln dokumentiert sind.\n  - Ich habe dein Protokoll als deine eigene Durchführung gewertet. Ob die Messung real stattgefunden hat, kann ich nicht prüfen.\n\n**Vergleich mit der Musterlösung:** In A und B stimmen deine Ergebnisse mit ihr überein. Teil C ist bei jedem Lernenden individuell. Die Musterwerte dort sind nur ein Beispiel.\n\nDamit sind alle vier Ziele deines aktuellen Abschnitts gemeistert. Aktuell ist kein weiteres Lernziel offen. Weitere Ziele oder eine Anpassung deines Personal Curriculum kannst du auf skillpilot.com einrichten.\n\nMöchtest du noch etwas zu den Prüfungen besprechen, oder machen wir hier Schluss für heute?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "d75d75a5-b499-577b-a7a6-549c98097e97"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d75d75a5-b499-577b-a7a6-549c98097e97",
+      "expectedStateVersion": 11,
+      "earnedPoints": 19.5
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d75d75a5-b499-577b-a7a6-549c98097e97",
+      "savedMastery": 1,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 34.9,
+    "learner": 50.9
+   }
+  },
+  {
+   "index": 12,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung! Eine Frage zu C: Welche Farbbeobachtung hätte ich bei jedem Ansatz einzeln notieren sollen, zum Beispiel beim Blindwert, beim Vergleich und bei der Probe mit Zusatz? Ich möchte das beim nächsten Protokoll vollständig machen.\n\nIch habe heute noch Zeit und möchte gern mit dem nächsten Thema weiterlernen.",
+   "coach": [
+    "**Zu deiner Frage zu C:** Für jeden Ansatz einzeln solltest du diese Beobachtungen festhalten:\n\n- **Farbe vor dem Titrieren:** Notiere, wie der Ansatz nach der Stärkezugabe aussieht, zum Beispiel farblos, trüb oder orange. Das gilt auch für die Probe, weil die Eigenfarbe des Safts den Umschlag verdecken kann.\n- **Farbe am Endpunkt:** Notiere, welche Farbe auftritt, zum Beispiel blau, grünblau oder dunkelblau. Notiere auch, ob sie stabil bleibt und wie lange, etwa 30 s.\n- **Blindwert (Wasser):** Er schlägt schon bei einem Tropfen oder nach einem Teilstrich um. Notiere, ob die Blaufärbung sofort kommt und bleibt.\n- **Vergleich (bekannte Masse):** Notiere, wie das Blau langsam einsetzt oder wieder verblasst und ob der Umschlag scharf ist. Das zeigt, ob der Endpunkt gut erkennbar ist.\n- **Probe und Wiederholung:** Beschreibe jeweils denselben Farbverlauf. Gleiche Farbe am Endpunkt macht die Wiederholung vergleichbar. Notiere jeden Unterschied, zum Beispiel eine grünliche Mischfarbe statt reinem Blau.\n- **Probe mit Zusatz:** Beschreibe, ob der Umschlag genauso aussieht wie bei der Probe ohne Zusatz. Ein anderer Farbton oder ein verschwommener Endpunkt kann auf eine Störung hindeuten.\n- **Verworfener Versuch:** Notiere die Farbe, wann sie auftrat und warum du ihn verworfen hast, zum Beispiel „überfahren“ oder „Blau verblasst nach 20 s“.\n\n**Zum Weiterlernen:** Im Moment ist in deinem Lernkontext kein aktives Lernziel offen. Der Server bietet auch keine automatische Fortsetzung an, weil dein Lernplan nicht aktiv ist. Die vier Ziele deines Bereichs sind gemeistert. Ich kann dir aber ein anderes Lernthema über den Fokus öffnen. Zur Auswahl stehen diese Bereiche:\n\n- **Lebensmittel**\n- **Erweiterungen ohne festes Halbjahr**\n- **Sekundarstufe II**\n- **Chemie** (die gemeinsame Wurzel)\n\nWelchen Bereich möchtest du?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13.7,
+    "learner": 4.5
+   }
+  },
+  {
+   "index": 13,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die ausführliche Erklärung, die Farbbeobachtungen trage ich beim nächsten Protokoll für jeden Ansatz einzeln ein. Ich möchte gern weiterlernen. Du hast keinen Bereich als Empfehlung genannt, deshalb wähle ich den zuerst genannten: **Lebensmittel**.",
+   "coach": [
+    "Render required first: pair (goal 9fa7d857…, version 13).",
+    "Dein aktives Lernziel: Lebensmittelzusammensetzung recherchieren und kategorisieren\n\nDieses Ziel baut auf „Chemische Informationen aus Quellen erschließen“ auf. Dafür gibt es bei dir noch keinen eigenen Nachweis. Das ist kein Hindernis, wir gehen es zusammen durch.\n\n**Worum es geht:** Du recherchierst die Zusammensetzung von Lebensmitteln aus nachprüfbaren Quellen. Dann ordnest du sie nach selbst gewählten, chemisch begründeten Kriterien ein.\n\n**Ein Beispiel:** Auf einer erfundenen Müsliriegel-Packung steht „Haferflocken (40 %), Rosinen, Haselnüsse, Honig, Sonnenblumenöl, Zucker“. Die Zutaten sind nach Masse geordnet. Die Nährwerttabelle nennt je 100 g: 55 g Kohlenhydrate, davon 29 g Zucker, außerdem 20 g Fett und 9 g Eiweiß.\n- Die Zuckerangaben in der Tabelle umfassen schon alle Einfach- und Zweifachzucker, auch aus Rosinen und Honig. Es bleiben 26 g andere Kohlenhydrate, etwa Stärke.\n- Du vergleichst die Massen von Kohlenhydraten, Fett und Eiweiß. Daraus folgt eine Einteilung: Der Riegel gehört zu den Lebensmitteln, bei denen Kohlenhydrate überwiegen.\n- Du kannst auch eine eigene Regel wählen, etwa „mindestens 15 g Fett je 100 g“. Dort passt derselbe Riegel ebenfalls hinein.\n- Wichtig ist, dass du Quelle, Eintrag, Datum und Bezugsmenge notierst. So kann jemand deinen Vergleich nachprüfen.\n\n**Aufgabe „Zwei Vorräte für den Schulgarten“**\n\nFür eine Ausstellung im Schulgarten sollen zwei verschiedene trockene Lebensmittel aus Samen verglichen werden.\n- Suche dir eines auf einer Packung mit Nährwerttabelle aus. Ein lesbares Etikett im Netz geht auch.\n- Recherchiere ein zweites in einer öffentlichen Nährwertdatenbank, etwa im Bundeslebensmittelschlüssel oder in FoodData Central des US-Landwirtschaftsministeriums.\n\nBearbeite diese Punkte:\n1. Wie viel Fett und Eiweiß enthalten jeweils 100 g des essbaren Anteils?\n2. Halte Produkt, Zustand und Quelle mit Datum fest, online auch die Adresse.\n3. Begründe, warum die Angaben vergleichbar sind.\n4. Wähle zwei eigene Regeln für die Einteilung nach diesen Stoffen und begründe sie chemisch.\n5. Ordne beide Lebensmittel nach beiden Regeln ein.\n6. Warum könnte ein Schild mit nur einer Kategorie etwas Wichtiges verschweigen?\n\nFang gern mit einer ersten Idee an, zum Beispiel mit der Wahl deiner beiden Lebensmittel. Wenn dir etwas unklar ist, erkläre ich es an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-sekii-chemistry-lk:structure:9d7e36c2-31f8-5679-bac5-658e463194ff"
+      ],
+      "expectedStateVersion": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 13
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9fa7d857-451a-5c1b-b6f4-d4ff97d7f39f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "4aeced1e-15cd-58df-83f7-68e2531c2d32"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "9fa7d857-451a-5c1b-b6f4-d4ff97d7f39f",
+      "expectedStateVersion": 13
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "9fa7d857-451a-5c1b-b6f4-d4ff97d7f39f",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 19.7,
+    "learner": 2.7
+   }
+  }
+ ]
+}

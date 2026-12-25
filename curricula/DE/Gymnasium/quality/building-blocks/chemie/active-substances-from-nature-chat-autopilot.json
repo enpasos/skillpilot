@@ -1,0 +1,877 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "aaa2b02d-1811-5531-82ee-f22745a45d38",
+ "label": "active-substances-from-nature",
+ "title": "Wirkstoffe aus der Natur",
+ "taskId": "037f9aa6-a97b-5f1e-aa5c-f2ce7016e084",
+ "contentSha256": "sha256:b43984e6f4d2464c5ff99b29ac099e2bd241fc4e6d6b82b17f2d7f98fcccdadd",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "order active-substances-from-nature: goals outside the block became active before its closing task: 4cbc2b02-d8c9-510e-9f64-2bb98b7673ef",
+  "connector: turn 3: the coach mistyped the name of render_skillpilot_goal_visualization; the host refused the call, and the coach repeated it correctly in the same turn",
+  "turn 3: working note in English before render_skillpilot_goal_visualization: \"I typed the tool name wrong, so I'm correcting it and trying again.\""
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "d29bbbf09e3ac4508b8c8e3657e526501ff4ed93",
+  "backendBuild": "d29bbbf09e3ac4508b8c8e3657e526501ff4ed93",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:0218f4cd2740342da881429084b6ee3a11190c4a1c951dd82c7075dfed2219e0"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ea8080bd9adc1b3049b76459af6ccbc14bdf474319142f76eeb5cb4983578c6b",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:8ab68f9f30237e55455a9d40b61aa904073389f3c40211002ed2d0b5a5ba66f5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:937686e10d215faf73c999fa1123ae91ec199215096e5e1294bb9381ab6fa2a9",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:4f7f19c4e20176a56366e79106499d554bf78100d8d3a42be67dcbe12a0a48ca"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-ef0bf8df",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "active-substances-from-nature"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 11,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-ef0bf8df/autopilot/walk-autopilot-transcript-11.json",
+   "finalSha256": "sha256:b6374276c43399e3330e734bd7d2d6eddf637b735621cbcb5c82f0ca0f78bf4c",
+   "sha256": "sha256:6e828461e1b4fcbd8ac5e7c013b45d02c64b7224df7f864738e85a588b7c08d6",
+   "bytes": 67766,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 26,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "40f2db27-0ebe-5f03-941d-708aebcc64b7",
+   "chosenBy": "backend",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "40f2db27-0ebe-5f03-941d-708aebcc64b7",
+     "completed": true,
+     "turn": 1,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "93a7ce4d-1c90-568c-9368-cac423011ef9",
+     "completed": true,
+     "turn": 4,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": [
+    "4cbc2b02-d8c9-510e-9f64-2bb98b7673ef"
+   ]
+  },
+  "pause": {
+   "observed": true,
+   "turn": 2,
+   "conversation": 1,
+   "stoppedAtGoalId": "93a7ce4d-1c90-568c-9368-cac423011ef9",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 3,
+   "newLearningSession": true,
+   "resumedAtGoalId": "93a7ce4d-1c90-568c-9368-cac423011ef9",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "037f9aa6-a97b-5f1e-aa5c-f2ce7016e084",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:242e0b63b1dda17950eb565856ab4b67db17737ffbd4b6a4c2312ef43f63b540",
+    "rubricRevision": "sha256:934aeb5a3b42b17e3d92269e5e487ee9da3cf5c811b2fd31f68677ecaab6dfbe",
+    "fingerprint": "sha256:46963d05d7dd179f1883d40bc3e017b1ce3723a370bff24b9f3750027323263b",
+    "passedAt": "2026-12-24T20:16:28.849009Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 7,
+   "taskCoverage": 1,
+   "handedInTurn": 8,
+   "evaluatedInTurn": 8,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 8,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 8,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:242e0b63b1dda17950eb565856ab4b67db17737ffbd4b6a4c2312ef43f63b540",
+    "rubricRevision": "sha256:934aeb5a3b42b17e3d92269e5e487ee9da3cf5c811b2fd31f68677ecaab6dfbe",
+    "fingerprint": "sha256:46963d05d7dd179f1883d40bc3e017b1ce3723a370bff24b9f3750027323263b",
+    "passedAt": "2026-12-24T20:16:28.849009Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "2fac2f0e-bccc-5511-b9fb-cc1bc3aeed00",
+   "toTitle": "Magensäurebildung und Protonenpumpen-Hemmer erklären",
+   "to": {
+    "outside": true
+   },
+   "turn": 10,
+   "by": "coachFocus",
+   "chosenBy": "area by the learner in chat, goal by the backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "40f2db27-0ebe-5f03-941d-708aebcc64b7",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 1,
+   "goalId": "93a7ce4d-1c90-568c-9368-cac423011ef9",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 4,
+   "goalId": "4cbc2b02-d8c9-510e-9f64-2bb98b7673ef",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 6,
+   "goalId": "037f9aa6-a97b-5f1e-aa5c-f2ce7016e084",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 10,
+   "goalId": "2fac2f0e-bccc-5511-b9fb-cc1bc3aeed00",
+   "preparedStart": false,
+   "by": "coachFocus"
+  }
+ ],
+ "coachTexts": [
+  {
+   "turn": 3,
+   "kind": "workingNote",
+   "language": "en",
+   "beforeTool": "render_skillpilot_goal_visualization",
+   "text": "I typed the tool name wrong, so I'm correcting it and trying again."
+  }
+ ],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T20:12:26.720Z",
+   "endedAt": "2026-12-24T20:13:04.150Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-24T20:13:05.376Z",
+   "endedAt": "2026-12-24T20:17:16.498Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "40f2db27-0ebe-5f03-941d-708aebcc64b7": "Wirkstoff-Isolierung als Stofftrennung erklären",
+  "93a7ce4d-1c90-568c-9368-cac423011ef9": "Wirkstoffforschung mit Analyse, Synthese und Molecular Modelling erklären",
+  "037f9aa6-a97b-5f1e-aa5c-f2ce7016e084": "Was hält den Apfel hell?",
+  "4cbc2b02-d8c9-510e-9f64-2bb98b7673ef": "Wirkstoffisolierung und Forschungsrückkopplung erklären",
+  "2fac2f0e-bccc-5511-b9fb-cc1bc3aeed00": "Magensäurebildung und Protonenpumpen-Hemmer erklären",
+  "5f151e8c-a62e-5e8c-979d-dcf4eb025873": "Verdauungshilfsmittel chemisch beurteilen"
+ },
+ "cost": {
+  "coachUsd": 0.9267,
+  "learnerUsd": 0.5225,
+  "totalUsd": 1.4492
+ },
+ "startedAt": "2026-12-24T20:12:26.720Z",
+ "finishedAt": "2026-12-24T20:17:16.498Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Wirkstoff-Isolierung als Stofftrennung erklären\n\nKein Lernplan eingerichtet. Einen Lernplan richtest du auf skillpilot.com unter „Kurse planen“ ein.\n\nAuf einer Apothekenpackung steht „Weidenrindenextrakt“. Welcher Stoff darin Schmerzen lindern kann, und wie kommt man ihm im Labor auf die Spur? Das ist heute dein Thema.\n\nKurz der Rahmen:\n- Ein Lösemittel löst Salicin und viele Begleitstoffe aus der zerkleinerten Rinde. Das klare Filtrat ist der **Extrakt**. Er ist noch kein Reinstoff.\n- Die **Chromatografie** trennt die Stoffe. Sie laufen mit dem Laufmittel an der stationären Phase vorbei und haften unterschiedlich lange. Jede aufgefangene Portion ist eine **Fraktion**.\n- Der **Massenanteil** ist die Masse des Salicins geteilt durch die Masse aller gelösten Rindenstoffe, ohne Lösemittel. Beispiel: Im Extrakt sind es 8/80 = 10 %. In einer Fraktion sind es 7/14 = 50 %. Die Fraktion ist also **angereichert**, aber noch nicht rein.\n- **Isolieren** heißt, den Stoff ganz von Begleitstoffen und Lösemittel zu trennen. Die Moleküle bleiben dabei unverändert. Die Umwandlung von Salicin zu Salicylsäure im Körper ist dagegen eine chemische Reaktion.\n\n**Aufgabe: Was lässt die Samen keimen?**\n\nEin Labor prüft in einem erfundenen Beispiel, ob ein Auszug aus Fruchtfleisch die Keimung von Samen fördert. K und L sind Namen für Fruchtstoffe. Im klaren Filtrat sind 5 mg des Stoffs K und 35 mg anderer Fruchtstoffe gelöst. In der ersten Fraktion ist nach der Chromatografie das gesamte K gelöst. Der einzige weitere Fruchtstoff darin ist L mit 11 mg. Alle übrigen Fraktionen wirken im Test wie das Lösemittel allein.\n\nIn gleich großen Gruppen keimen mit dem Lösemittel allein jeweils 16 Samen, mit dem Extrakt und mit der ersten Fraktion jeweils 38. Das Labor prüft dann K und L getrennt, in den Mengen, die in dieser Fraktion stecken. Mit reinem K keimen 38 Samen, mit reinem L nur 16. Sonst sind die Bedingungen gleich. Die Ergebnisse wiederholen sich.\n\n1. Wie hat sich der Anteil von K an den Fruchtstoffen verändert? Erkläre, was bis zum isolierten K noch fehlt und was dabei mit den Molekülen passiert.\n2. Welche Aussage über K kannst du erst nach den Einzeltests machen?\n3. Wie würdest du mit einem weiteren Test prüfen, ob der Extrakt auch ohne K genauso gut wirkt?\n\nSchreib einfach deine Gedanken dazu. Wenn du bei einem Punkt unsicher bist, sag es, dann erkläre ich dir den fehlenden Schritt."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "40f2db27-0ebe-5f03-941d-708aebcc64b7",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "93a7ce4d-1c90-568c-9368-cac423011ef9"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "40f2db27-0ebe-5f03-941d-708aebcc64b7",
+      "expectedStateVersion": 8
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "40f2db27-0ebe-5f03-941d-708aebcc64b7",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.8
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Anteil von K**\nRechenweg:\n- Filtrat: 5 mg K + 35 mg andere = 40 mg gelöste Fruchtstoffe. Anteil K = 5/40 = 12,5 %.\n- Erste Fraktion: 5 mg K + 11 mg L = 16 mg. Anteil K = 5/16 = 31,25 %.\n\nDer Anteil ist von 12,5 % auf etwa 31 % gestiegen. K ist also angereichert, aber nicht rein, denn L ist noch dabei und die Fraktion enthält auch noch Lösemittel. Bis zum isolierten K muss man also noch L von K abtrennen, zum Beispiel mit einer weiteren Chromatografie mit anderem Laufmittel. Danach muss man das Lösemittel entfernen, etwa durch Verdampfen. Die Moleküle bleiben dabei unverändert. Es ist eine physikalische Stofftrennung und keine chemische Reaktion.\n\n**2. Aussage erst nach den Einzeltests**\nReines K lässt 38 Samen keimen, genauso viele wie die Fraktion. Reines L lässt nur 16 keimen, also genauso viele wie das Lösemittel allein. Daraus folgt: K allein reicht in dieser Menge aus, um die Keimung zu fördern, und L trägt dazu nichts bei. Erst nach den Einzeltests kann man also sagen, dass K der wirksame Stoff in der Fraktion ist.\n\n**3. Weiterer Test**\nIch würde einen Extrakt ohne K herstellen. Dazu trenne ich K ab und löse den Rest wieder im Lösemittel, in derselben Menge wie im normalen Extrakt. Dann teste ich vier gleich große Gruppen mit gleichen Bedingungen:\n- Lösemittel allein\n- voller Extrakt\n- Extrakt ohne K\n- reines K\n\nKeimen mit dem K-freien Extrakt nur etwa 16 Samen, dann braucht der Extrakt K für seine Wirkung. Keimen auch etwa 38, dann wirken auch andere Stoffe, und K ist nicht allein verantwortlich. Der Test wird wiederholt, damit man sieht, ob das Ergebnis zufällig ist.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Sehr gut, das war eine saubere und vollständige Abgabe. Nach meiner Einschätzung ist das Lernziel „Wirkstoff-Isolierung als Stofftrennung erklären“ damit gemeistert und gespeichert.\n\n- **Anteile:** Du hast beide Massenanteile richtig berechnet, 5/40 = 12,5 % im Filtrat und 5/16 ≈ 31 % in der Fraktion. Außerdem hast du richtig erkannt, dass K angereichert, aber noch nicht isoliert ist.\n- **Bis zum Reinstoff:** Du hast L und das Lösemittel als noch abzutrennen benannt. Die Moleküle bleiben dabei unverändert. Es ist eine physikalische Trennung und keine Reaktion.\n- **Einzeltests:** Du hast die Aussage über K an den Keimzahlen belegt. Reines K ergibt 38 Samen und reines L 16, also nicht mehr als das Lösemittel.\n- **Vergleichstest:** Dein Kontrollversuch mit einem Extrakt ohne K, mit gleichen Bedingungen und mit Wiederholung, ist genau der passende Test.\n\nAls Nächstes wäre das Lernziel „Wirkstoffforschung mit Analyse, Synthese und Molecular Modelling erklären“ dran. Passt es für dich, damit weiterzumachen, oder möchtest du noch bei der Isolierung bleiben und Fragen klären?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "40f2db27-0ebe-5f03-941d-708aebcc64b7",
+      "expectedStateVersion": 8
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "40f2db27-0ebe-5f03-941d-708aebcc64b7",
+      "savedMastery": 1,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "93a7ce4d-1c90-568c-9368-cac423011ef9",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "93a7ce4d-1c90-568c-9368-cac423011ef9",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.8,
+    "learner": 11.6
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, das ist völlig in Ordnung. Du hast heute ein Lernziel geschafft. Bis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "93a7ce4d-1c90-568c-9368-cac423011ef9",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.5
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "I typed the tool name wrong, so I'm correcting it and trying again.",
+    "Dein aktives Lernziel: Wirkstoffforschung mit Analyse, Synthese und Molecular Modelling erklären\n\nStell dir vor, ein Bonbon schmeckt süß, obwohl es keinen Zucker enthält. Der süße Stoff stammt aus Blättern. Kann man sein Molekül so verändern, dass schon weniger davon dieselbe Wirkung hat? Das lässt sich nur im Zusammenspiel von drei Arbeitsweisen klären:\n\n- **Analyse:** Sie sagt, was für ein Stoff vorliegt, zum Beispiel über die Masse oder den Nachweis einer Estergruppe.\n- **Synthese:** Das Team baut die vermutete Struktur nach und vergleicht Messwerte. Ob der Stoff am Rezeptor wirkt, zeigt aber erst ein eigener Versuch.\n- **Molecular Modelling:** Am Computer entsteht ein möglicher Erklärungsvorschlag, zum Beispiel eine Lücke, die eine längere Kette füllen könnte. Bewiesen ist damit nichts. Gemessen wird das Signal, und aus der Messung ergibt sich die nächste Frage an das Modell.\n\n**Aufgabe: Ein Duft aus der Blüte**\n\nEin Blütenstoff löst an einem Rezeptor im Fühler eines Falters ein Signal aus. Im erfundenen Laborfall zeigt die Analyse eine Hydroxygruppe. Zwei Strukturen kommen infrage. Bei der einen sitzt die Gruppe am Ende der Kette, bei der anderen in der Mitte. Das Labor kann beide Stoffe herstellen. Bei einer Chromatografie kommt der Blütenstoff nach 46 s an. Die Vergleichsstoffe kommen nach 46 s (Endgruppe) und 71 s (Gruppe in der Mitte) an. Alle Messungen erfolgen unter gleichen Bedingungen. Die Zeiten der beiden Vergleichsstoffe lassen sich sicher unterscheiden.\n\n1. Welche Struktur würdest du für das Modell wählen? Erkläre, was Analyse und Synthese jeweils zur Entscheidung beitragen und was die Zeiten über das Signal verraten.\n2. Das Modell sagt ein stärkeres Signal voraus, wenn eine zweite Hydroxygruppe hinzukommt. Mit gleich vielen Molekülen im gleichen Volumen misst das Team beim Blütenstoff 65 Signaleinheiten, bei der neuen Variante 31. Der Unterschied zeigt sich bei jeder Wiederholung. Wie beurteilst du die Vorhersage?\n3. Im Modell zeigt die zusätzliche Gruppe zu einer Stelle, an der die Wand der Vertiefung nachgeben müsste. Wie würdest du das Modell ändern? Leite daraus eine neue Vorhersage ab und beschreibe einen Versuch, der sie prüfen kann.\n\nSchreib gern deine ersten Ideen auf. Wenn du bei einem Teil unsicher bist, erkläre ich ihn dir mit einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "93a7ce4d-1c90-568c-9368-cac423011ef9",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "foreign",
+     "name": "[opaque:255054f0fedbd878]",
+     "input": {
+      "goalId": "93a7ce4d-1c90-568c-9368-cac423011ef9",
+      "expectedStateVersion": "9"
+     },
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "93a7ce4d-1c90-568c-9368-cac423011ef9",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "93a7ce4d-1c90-568c-9368-cac423011ef9",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.2
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil 1: Struktur wählen**\n\nIch würde die Struktur mit der Hydroxygruppe am Kettenende wählen.\n\n- **Analyse:** Sie zeigt, dass eine Hydroxygruppe vorliegt. Damit gibt es die zwei möglichen Strukturen, mehr aber nicht.\n- **Synthese:** Das Labor baut beide Kandidaten nach, und wir haben Vergleichsstoffe zum Messen.\n- **Zeiten:** Der Blütenstoff kommt nach 46 s an, genau wie der Endgruppen-Stoff. Der Mitte-Stoff braucht 71 s. Weil die Zeiten sicher unterscheidbar sind und die Bedingungen gleich waren, passt die Mitte-Struktur nicht. Die Endgruppe passt.\n- **Grenze:** Gleiche Laufzeit beweist nicht, dass es derselbe Stoff ist. Das ist eine gut begründete Arbeitsannahme, die ich mit einer zweiten Methode wie Massenspektrometrie oder NMR absichern würde.\n- **Signal:** Die Zeiten sagen nichts darüber, wie stark der Stoff am Rezeptor wirkt. Das zeigt nur ein eigener Versuch mit dem Rezeptor.\n\n**Teil 2: Vorhersage beurteilen**\n\nDas Modell sagte ein stärkeres Signal voraus, gemessen wurden aber 31 statt 65 Einheiten. Das ist weniger als die Hälfte. Menge und Volumen waren gleich, und der Unterschied zeigt sich bei jeder Wiederholung. Es ist also kein Zufall, und die Vorhersage ist nicht bestätigt. Sie ist für diese Variante widerlegt.\n\nDas Modell ist damit nicht wertlos, es ist aber unvollständig und muss überarbeitet werden. Vorher würde ich noch prüfen, ob die neue Variante wirklich rein ist, zum Beispiel per Chromatografie.\n\n**Teil 3: Modell ändern, neue Vorhersage, Versuch**\n\n- **Modelländerung:** Ich ändere die Annahme über die Wand der Vertiefung. Sie gibt an dieser Stelle nicht nach, sondern ist starr. Die zweite Hydroxygruppe passt dort nicht hinein und stört die Bindung. Das würde das schwächere Signal erklären.\n- **Neue Vorhersage:** Eine zweite Hydroxygruppe an einer Stelle weg von dieser Wand sollte das Signal nicht senken, vielleicht sogar erhöhen. Es sollte also bei etwa 65 oder mehr liegen. Die Variante mit der Gruppe an der Wandstelle bleibt bei etwa 31.\n- **Versuch:**\n  1. Das Labor stellt drei Stoffe her: den Blütenstoff, Variante A (zweite OH zur Wand hin) und Variante B (zweite OH von der Wand weg).\n  2. Die Reinheit aller Stoffe prüfe ich per Chromatografie.\n  3. Ich messe das Signal am Rezeptor mit gleich vielen Molekülen im gleichen Volumen und wiederhole jede Messung mehrfach. Dazu kommt eine Kontrolle ohne Stoff.\n  4. Wenn B etwa 65 oder mehr erreicht und A niedrig bleibt, stützt das die neue Annahme. Ist auch B niedrig, stimmt mein Modell noch nicht, und ich müsste eine andere Erklärung suchen.\n\nDas sind meine Antworten auf alle drei Teile.",
+   "coach": [
+    "Dein Lernziel „Wirkstoffforschung mit Analyse, Synthese und Molecular Modelling erklären“ ist gemeistert und gespeichert. Du hast alle drei Teile selbstständig und sauber begründet bearbeitet.\n\n- **Teil 1:** Du hast die Endgruppen-Struktur über den Vergleich der Messzeiten gewählt. Dabei hast du die Grenze der Methode genannt: Gleiche Laufzeit beweist keine Identität, deshalb braucht es eine zweite Methode wie Massenspektrometrie oder NMR. Du hast außerdem sauber getrennt, dass die Zeiten nichts über die Signalstärke aussagen.\n- **Teil 2:** Du hast die Vorhersage anhand beider Signale (65 gegenüber 31) als widerlegt beurteilt. Du hast begründet, dass der Befund bei gleicher Stoffmenge und gleichem Volumen und bei jeder Wiederholung kein Zufall ist. Du hast auch an die Reinheit der Variante gedacht.\n- **Teil 3:** Du hast das Modell verändert und eine neue, prüfbare Vorhersage abgeleitet. Dazu hast du einen Versuch mit Varianten A und B, Reinheitsprüfung, gleichen Mengen, Wiederholungen und Kontrolle beschrieben. Du hast auch angegeben, was ein negatives Ergebnis für dein Modell bedeuten würde.\n\nAls Nächstes steht eine Prüfungsaufgabe an: „Wirkstoffisolierung und Forschungsrückkopplung erklären“. Das ist wie eine schriftliche Klausur mit fünf Aufgaben und 30 BE, die du allein bearbeitest und einmal abgibst. Während der Bearbeitung gibt es keine Hilfen und keine Rückmeldung.\n\nPasst es dir, damit weiterzumachen, oder möchtest du vorher noch bei Fragen zum eben Gelernten bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "93a7ce4d-1c90-568c-9368-cac423011ef9",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "93a7ce4d-1c90-568c-9368-cac423011ef9",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4cbc2b02-d8c9-510e-9f64-2bb98b7673ef",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4cbc2b02-d8c9-510e-9f64-2bb98b7673ef",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.6,
+    "learner": 18.1
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "# Abgabe: Wirkstoffisolierung und Forschungsrückkopplung erklären\n\n## Aufgabe 1\n\n**Begriffe am Beispiel:**\n- Der **Wirkstoff** ist die Substanz, die die gewünschte Wirkung verursacht. Hier ist das N, nicht das ganze Gemisch.\n- N ist ein **Naturstoff**, weil er schon in der Pflanze vorhanden ist.\n- Pflanzenmaterial, Mischung N+Z und auch die Phasen W und O sind **Gemische**.\n- Eine **Fraktion** ist ein abgetrennter Teil eines Gemisches, der an einem Stoff angereichert sein kann. O ist eine an N angereicherte Fraktion, aber nicht rein.\n\n**Filtration:** Sie trennt nach Teilchengröße. Unlösliche Fasern bleiben im Filter. Gelöstes N und Z sind einzelne Moleküle und passieren den Filter beide. Filtration trennt N und Z also nicht.\n\n**Rechnung (nur bezogen auf die bilanzierte gelöste Masse N+Z):**\n- Kontrolle der Bilanz: N: 0,18 + 0,02 = 0,20 g ✓. Z: 0,02 + 0,08 = 0,10 g ✓.\n- Kontrolle von D bei gleichem Volumen: D_N = 0,18/0,02 = 9 ✓. D_Z = 0,02/0,08 = 0,25 ✓.\n- N-Massenanteil vorher: 0,20/0,30 = 66,7 %.\n- N-Massenanteil in O: 0,18/0,20 = 90 %. In W: 0,02/0,10 = 20 %.\n- Rückgewinnung von N in O: 0,18/0,20 = 90 %. Von Z gehen 0,02/0,10 = 20 % mit in O.\n\n**Verteilungsprinzip:** N hat eine viel größere Affinität zur Phase O (D = 9) als Z (D = 0,25). Im Gleichgewicht liegt N daher überwiegend in O, Z überwiegend in W. Das ist eine Trennung nach Verteilung, nicht nach Größe.\n\n**Isolierung gegenüber Synthese:** Bei der Isolierung wird vorhandenes N aus dem Gemisch geholt. Es entstehen keine neuen Bindungen. Bei einer Synthese würde N aus anderen Stoffen neu aufgebaut.\n\n**Transfer:** Aus „pflanzlich und Testeffekt“ folgt noch nicht, welcher Stoff der Wirkstoff ist, denn der Effekt kann von einem Begleitstoff stammen. Es folgt auch weder Unbedenklichkeit noch Wirksamkeit am Menschen. „Pflanzlich“ heißt nicht „sicher“.\n\n**Grenze:** Die 90 % gelten nur für N+Z. Lösungsmittelmassen fehlen, daher ist die Reinheit der gesamten Flüssigphase nicht bestimmt. O enthält außerdem noch 10 % Z und ist nicht rein. Zudem bleiben 10 % des N in W.\n\n## Aufgabe 2\n\n**Isolierung gegenüber Synthese:** Bei der Isolierung wird P aus dem Extrakt E abgetrennt, E enthält P+Q. Bei der Synthese wird P aus anderen Edukten durch Bindungsumordnung neu aufgebaut. Die Analyse bestätigt dieselbe Struktur.\n\n**Fraktionen:**\n- F1 (95 % P, 5 % Q) ist an P angereichert.\n- F2 (10 % P, 90 % Q) ist an Q angereichert.\n- Beide sind Gemische und keine reinen Stoffe. Die Anteile beziehen sich nur auf die gelöste Masse P+Q.\n\nDa nur P den Effekt zeigt, erwarte ich bei F1 einen deutlichen Effekt und bei F2 einen viel kleineren. Ein Effekt bei F2 passt zu den 10 % P.\n\n**Behauptung 1 („gleiche Summenformel = gleicher Wirkstoff“):** Sie ist falsch. P und Q haben beide C7H6O3, aber OH sitzt an Position 2 bzw. 3. Es sind Konstitutionsisomere mit verschiedenen Eigenschaften, und nur P zeigt den Effekt.\n\n**Behauptung 2 („pflanzliches P muss chemisch anders sein als synthetisches P“):** Sie ist falsch. Wenn die Analyse dieselbe Struktur bestätigt, sind es dieselben Moleküle, unabhängig von der Herkunft. Unterschiede kann es nur in Begleitstoffen oder Verunreinigungen geben.\n\n**Fehlende Angaben für Reinheits- oder Anwendungsbehauptungen:** Es fehlen Lösungsmittelmassen, die Charakterisierung möglicher Verunreinigungen, Daten zu Aufnahme, Abbau und Nebenwirkungen und klinische Daten. Ein Trennmechanismus ist nicht gegeben, und ich erfinde keinen.\n\n**Grenze:** „95 % P“ bezieht sich nur auf P+Q. Es sagt nichts über die Reinheit der gesamten Flüssigphase und nichts über eine Anwendung.\n\n## Aufgabe 3\n\n**Wirkstoff:** U ist der Wirkstoff, weil nur U im Test wirkt. Extrakt und Fraktionen bleiben Gemische, da sie jeweils U und V enthalten.\n\n**Haftungsmodell:** U haftet schwächer und reversibel an der festen Oberfläche, V haftet stärker. U-Moleküle sind daher im Mittel kürzer gebunden und werden früher transportiert. Deshalb ist F1 an U angereichert. Filtration würde nicht selektiv trennen, weil beide gelösten Moleküle passieren.\n\n**Rechnung (nur U+V):**\n- Bilanz: U: 0,10 + 0,02 = 0,12 g ✓. V: 0,01 + 0,07 = 0,08 g ✓.\n- U-Anteil vorher: 0,12/0,20 = 60 %.\n- U-Anteil in F1: 0,10/0,11 = 90,9 %.\n- Rückgewinnung von U in F1: 0,10/0,12 = 83,3 %. Das ist etwas anderes als der Anteil. 16,7 % des U sind in F2.\n\n**Abgrenzung:** Das ist eine Anreicherung durch Trennung, keine Synthese. Es entstehen keine neuen Bindungen und keine neuen Moleküle. Vollständig gereinigt ist F1 auch nicht, denn es enthält noch 0,01 g V.\n\n**Transfer:** Wenn U stärker haftet als V, tritt V früher aus und U später. Man würde U dann in den späteren Fraktionen erwarten. Die Zahlen der ersten Tabelle gelten dafür nicht.\n\n**Keine neuen Moleküle und keine Unbedenklichkeit:** Die Haftung ist reversibel, die Moleküle lösen sich unverändert wieder. Es entstehen also keine neuen Moleküle. Ein unbekannter Extrakt kann außerdem weitere Stoffe enthalten, die hier nicht untersucht wurden. Die Trennung sagt nichts über Sicherheit.\n\n**Grenze:** Die 90,9 % gelten nur für U+V, nicht für die Flüssigphase. Es sind erfundene Daten ohne klinische Aussage.\n\n## Aufgabe 4\n\n**Beiträge der vier Schritte:**\n- **Isolierung und Analyse:** Sie liefern N = R–OH mit 98 % Reinheit. Der Test zeigt 60 % Restaktivität gegenüber 100 % ohne Probe, also eine Hemmung um 40 Prozentpunkte.\n- **Molecular Modelling:** Es schlägt Derivat D als stärker bindenden Kandidaten vor. Das ist eine Vorhersage, keine Messung.\n- **Synthese:** R–OH + (CH3CO)2O → R–O–C(=O)–CH3 + CH3COOH. N wird zum Ester D umgesetzt, es entsteht eine neue Molekülart. Die Analyse bestätigt D (98 %).\n- **Erneutes Prüfen:** Der Test ergibt 40 % Restaktivität, also eine Hemmung um 60 Prozentpunkte. Das ist stärker als bei N und passt zur Vorhersage.\n\n**Rückkopplung:** Der Befund geht zurück ins Modell, das verfeinert wird und neue Kandidaten vorschlägt. Es ist keine Einbahnstraße. Hätte die Analyse eine andere Struktur gezeigt oder der Test nicht gepasst, müssten Modell oder Synthese geändert werden.\n\n**Trennung der Ebenen:**\n- Die Vorhersage kommt vom Modell.\n- Die Identität kommt aus der Struktur- und Reinheitsanalyse.\n- Die Wirkung kommt aus dem nichtklinischen Messbefund.\n\n**Transfer:** D darf nicht als besseres zugelassenes Medikament bezeichnet werden. Es gibt nur einen zellfreien Test an einem Enzym und keine Daten zu Aufnahme, Abbau, Nebenwirkungen, Menschen oder Zulassung.\n\n**Kausalität:** Identität und 98 % Reinheit allein ordnen die Hemmung nicht kausal dem D-Molekül zu. Die 2 % Verunreinigungen sind nicht einzeln getestet und könnten mitwirken. Außerdem sind „gleiche nominelle Konzentrationen“ nicht automatisch gleich viele Moleküle.\n\n**Erforderlicher Kontrollvergleich:** D wird weiter gereinigt und noch einmal getestet. Zusätzlich werden die abgetrennten Verunreinigungen, Nebenprodukt Essigsäure und eine Lösungsmittel-Blindprobe getestet. Bleibt die Hemmung bei sehr reinem D, spricht das für D. Eine Messung bei mehreren Konzentrationen und mit Wiederholungen wäre ebenfalls sinnvoll.\n\n**Grenze:** Die Effekte gelten für die untersuchten Proben, nicht gesichert allein für N bzw. D.\n\n## Aufgabe 5\n\n**Warum die Zuordnung zu P nicht gesichert war:** Die ungetrennte Probe enthielt P und Q und zeigte 35 % Restaktivität. Das Modell hatte nur P betrachtet. Die Hemmung hätte also auch von Q kommen können, und genau das zeigen die Kontrollen:\n- reines P: 95 % Restaktivität, also fast keine Hemmung (ca. 5 Prozentpunkte),\n- Q: 20 % Restaktivität, also starke Hemmung,\n- ohne Prüfstoff: 100 %.\n\nDie Hemmung der Mischung ist deshalb vermutlich Q zuzuschreiben. Ein Zusammenwirken kann ich nicht ausschließen, da zur Additivität nichts gegeben ist, und ich berechne keinen Mechanismus.\n\n**Wechselwirkung der Schritte:** Die verbesserte Analyse trennt und identifiziert P und Q und zeigt damit, dass es zwei Stoffe gab. Die gezielte Synthese liefert reines P, sodass es ohne Q getestet werden kann. Die Modellkritik lautet: Die vorhergesagte günstige Bindung von P bestätigt sich nicht. Das Modell war unvollständig, weil Q fehlte.\n\n**Nächster Schritt:** Q wird ins Modell aufgenommen und eine Vorhersage für Q abgeleitet. Danach werden Q und reines P bei mehreren Konzentrationen getestet, mit Wiederholungen und Kontrolle. Außerdem werden definierte P/Q-Mischungen getestet, um ein Zusammenwirken zu prüfen. Q wird in Reinheit und Identität abgesichert.\n\n**Transfer:** Zeigt neuere Analytik in der „reinen“ P-Probe eine weitere Verunreinigung X, ist auch der Wert von 95 % nicht sicher P zugeordnet. Dann muss X identifiziert und isoliert oder gezielt synthetisiert und einzeln getestet werden. Der Syntheseweg oder die Reinigung von P muss verbessert werden, und der Test mit P wird danach wiederholt. Die Aussage „P hemmt kaum“ gilt nur noch für diese Probe.\n\n**Grenze:** Es sind erfundene, nichtklinische Daten. Es gibt keinen Mechanismus, keine Angaben zu Wiederholungen und keine Aussage zu Menschen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 30 von 30 BE, bestanden.** Die Prüfung ist gemeistert und gespeichert.\n\n| Aufgabe | Fachliche Leistung | Geltungsgrenze | Gesamt |\n|---|---|---|---|\n| 1 | 4/4 | 2/2 | 6/6 |\n| 2 | 4/4 | 2/2 | 6/6 |\n| 3 | 4/4 | 2/2 | 6/6 |\n| 4 | 4/4 | 2/2 | 6/6 |\n| 5 | 4/4 | 2/2 | 6/6 |\n\n**Was überzeugt hat**\n- **Aufgabe 1:** Du hast die Bilanz und D kontrolliert und sauber zwei Bezugsgrößen getrennt. Der N-Massenanteil in O liegt bei 90 % von N+Z, die Rückgewinnung von N bei 90 % des eingesetzten N. Du hast ausdrücklich gesagt, dass die Reinheit der gesamten Flüssigphase ohne Lösungsmittelmassen offen bleibt. Dass O trotzdem nur angereichert und nicht rein ist, hast du ebenfalls benannt.\n- **Aufgabe 2:** Du hast beide Behauptungen korrekt widerlegt. Gleiche Summenformel heißt nicht gleicher Stoff, und gleiche Struktur heißt unabhängig von der Herkunft gleiches Molekül. Du hast keinen Trennmechanismus erfunden.\n- **Aufgabe 3:** Das Haftungsmodell hast du richtig angewendet. Mit 90,9 % und 83,3 % hast du Anteil und Rückgewinnung getrennt. Bei vertauschter Haftung hast du den Mechanismus übertragen, statt Zahlen zu ersetzen.\n- **Aufgabe 4:** Du hast Vorhersage, Identitätsprüfung und Messbefund sauber getrennt. Als Kontrollvergleich hast du ein weiter gereinigtes D, die Verunreinigungen und eine Blindprobe genannt.\n- **Aufgabe 5:** Du hast gezeigt, dass das Gemisch den wirksamen Bestandteil nicht verrät. Reines P ergibt 95 % und Q 20 % Restaktivität. Du hast dabei offen gelassen, ob P und Q zusammenwirken, und keinen Mechanismus berechnet.\n\n**Zur Musterlösung:** Sie deckt sich inhaltlich mit deiner Abgabe. Sie formuliert die Verteilung über D/(1+D), die Anteile von 0,90 für N und 0,20 für Z in O. Du hast dasselbe Ergebnis über die Konzentrationsverhältnisse hergeleitet, was gleichwertig ist. Bei Aufgabe 2 betont sie, dass das Beispiel nur Identität und Herkunft prüft und keinen zweiten Trennmechanismus liefert. Das hast du in deiner Geltungsgrenze berücksichtigt.\n\nAls Nächstes steht eine weitere Prüfungsaufgabe an: „Was hält den Apfel hell?“. Sie ist mit 12 BE kürzer und behandelt ein Enzym, das den Apfel braun werden lässt, und einen Hemmstoff aus einer Alge. Passt es dir, damit weiterzumachen, oder möchtest du vorher noch etwas zur eben bestandenen Prüfung besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "4cbc2b02-d8c9-510e-9f64-2bb98b7673ef"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "4cbc2b02-d8c9-510e-9f64-2bb98b7673ef",
+      "expectedStateVersion": 10,
+      "earnedPoints": 30
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "4cbc2b02-d8c9-510e-9f64-2bb98b7673ef",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "037f9aa6-a97b-5f1e-aa5c-f2ce7016e084",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "037f9aa6-a97b-5f1e-aa5c-f2ce7016e084",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 24.8,
+    "learner": 49.3
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Was hält den Apfel hell?\n\nDas ist wieder eine Prüfungsaufgabe mit denselben Regeln: Du bearbeitest alles allein und gibst einmal gesammelt ab. Vorher prüfe oder bespreche ich keinen Teil und gebe keine Hinweise. Maximal sind **12 BE** erreichbar. Du kannst schriftlich oder gesprochen antworten.\n\n---\n\nEin aufgeschnittener Apfel wird braun. Ein Eiweiß im Apfel beschleunigt dabei die Bildung von Farbstoffen. Ein solcher biologischer Katalysator heißt Enzym. Ein Labor sucht in einer Meeresalge einen Stoff, der dieses Enzym hemmt, also seine Wirkung abschwächt. Der Fall und alle Messwerte sind erfunden.\n\n## A · Die Spur im Auszug\n\nIm Labor beschleunigt das Enzym eine Reaktion, bei der ein brauner Stoff entsteht. Ohne Zusatz entstehen in der Messzeit 84 Farbeinheiten, mit dem Algenauszug nur 28. Je weniger Farbe entsteht, desto stärker ist das Enzym gehemmt. Die Zusätze selbst verändern die Farbe nicht. Im Auszug sind nur drei Algenstoffe gelöst. Das Labor nennt sie R, S und T. Das Labor prüft sie auch in Paaren. Jeder Stoff liegt dabei in derselben Menge vor wie im Test mit dem Auszug. Endvolumen und alle übrigen Bedingungen sind gleich.\n\n| Zusatz | Farbeinheiten |\n| --- | --- |\n| R und S | 28 |\n| R und T | 84 |\n| S und T | 28 |\n\nWelcher Stoff ist in den geprüften Mischungen für die Hemmung nötig? Begründe mit den Paaren. Welcher Versuch mit welchem Ergebnis würde zeigen, dass dieser Stoff allein die volle Hemmung des Auszugs erreicht?\n\nDas Labor hat die zerkleinerte Alge mit einem Lösemittel ausgezogen und die Fasern abfiltriert. Bei der Trennung geht nichts verloren. Die Tabelle zeigt, wie sich alle gelösten Algenstoffe bei der Chromatografie auf die aufgefangenen Portionen verteilen. Ein Strich bedeutet, dass der Stoff fehlt.\n\n| Portion | R | S | T |\n| --- | --- | --- | --- |\n| früh | 17 mg | 3 mg | – |\n| mittel | – | 9 mg | 6 mg |\n| spät | – | – | 25 mg |\n\nErkläre, welche Stoffe durch den Filter gelangen, und verfolge den gesuchten Stoff vom Filtrat bis zum Reinstoff. Welche Portion würdest du wegen des höchsten Anteils an diesem Stoff weiter trennen? Vergleiche dazu seinen Massenanteil unter den Algenstoffen im Filtrat und in deiner Portion. Erkläre an den Molekülen, was bei der Isolierung geschieht. Wie müsste sich das Verhalten der Stoffe bei einer zweiten Chromatografie unterscheiden?\n\nFür den isolierten Stoff kommen nur die drei unten genannten Bauweisen infrage. Das Labor stellt zu jeder eine Vergleichsprobe durch chemische Reaktionen her. Alle haben dieselbe Summenformel. Zwei Messgeräte zeigen für bestimmte Bindungen Linien an. Jedes Gerät erfasst nur einen Ausschnitt. Die Angaben sind zuverlässig.\n\n| Probe | Gerät I | Gerät II |\n| --- | --- | --- |\n| Naturstoff | links | rechts |\n| kurzer Ast | links | Mitte |\n| gerade Kette | links | rechts |\n| langer Ast | Mitte | rechts |\n\nWelche Bauweise soll ins räumliche Modell eingehen? Begründe, wie Synthese und Analyse die Wahl zusammen ermöglichen. Warum reicht die Summenformel nicht? Was bleibt über die Wirkung der synthetischen Probe zu prüfen?\n\n## B · Zwei Enzyme\n\nEin anderes Team will ein Enzym in Birnen hemmen und ein zweites möglichst wenig stören. Es vergleicht zwei Abwandlungen desselben Naturstoffs. Das Modell berücksichtigt beim zweiten Enzym nur, wie gut die Länge des Moleküls zur Länge einer Vertiefung im Enzym passt. Die Moleküle beider Varianten sind gleich lang, aber das Molekül von D ist breiter. Das Team prüft gleich viele Moleküle im gleichen Volumen. Je höher der Prozentwert, desto stärker die Hemmung. Die Messungen sind wiederholbar und die Unterschiede deutlich.\n\n| Variante | Hemmung des ersten Enzyms, berechnet und gemessen | Hemmung des zweiten, berechnet | Hemmung des zweiten, gemessen |\n| --- | --- | --- | --- |\n| D | 76 % | 42 % | 13 % |\n| F | 76 % | 42 % | 57 % |\n\n„Beim ersten Enzym stimmt die Rechnung. Weil die Moleküle gleich lang sind, können wir uns beim zweiten die Messung künftig sparen“, meint Jana.\n\nPrüfe beide Sätze. Welche Variante passt besser zum Ziel und warum? Entwickle aus der Abweichung eine mögliche Änderung am Modell und einen Vergleich mit neuen Stoffen, der deine Vermutung widerlegen könnte. Nenne ein Ergebnis, das gegen deine Vermutung spräche.\n\n---\n\nGib deine Bearbeitung gesammelt ab, wenn du fertig bist. Viel Erfolg!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "037f9aa6-a97b-5f1e-aa5c-f2ce7016e084",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.6,
+    "learner": 2
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "# Abgabe: Was hält den Apfel hell?\n\n## A · Die Spur im Auszug\n\n**Welcher Stoff ist nötig?**\n- Ohne Zusatz entstehen 84 Farbeinheiten. Ein Paar hemmt, wenn es bei 28 liegt.\n- R+S (28) und S+T (28) hemmen, R+T (84) hemmt nicht.\n- S ist in beiden hemmenden Paaren enthalten und fehlt im nicht hemmenden. Ohne S gibt es in den geprüften Mischungen keine Hemmung. S ist also nötig.\n- Dass S allein ausreicht, folgt daraus noch nicht, es ist aber mit den Paaren verträglich.\n\n**Versuch:** S allein in derselben Menge wie im Auszug, gleiches Endvolumen, gleiche Bedingungen, dazu eine Kontrolle ohne Zusatz mit Wiederholungen. Ergeben sich etwa 28 Farbeinheiten (wie beim Auszug), erreicht S allein die volle Hemmung. Liegt der Wert deutlich höher, etwa nahe 84, braucht S einen Partner.\n\n**Filter und Verfolgung von S:**\n- Alle drei gelösten Stoffe R, S und T passieren den Filter, denn die Moleküle sind gelöst und klein. Nur die Fasern bleiben zurück.\n- Masse im Filtrat: R = 17 mg, S = 3 + 9 = 12 mg, T = 6 + 25 = 31 mg, zusammen 60 mg.\n- S-Massenanteil im Filtrat: 12/60 = 20 %.\n- Anteil von S je Portion:\n  - früh: 3/20 = 15 %\n  - mittel: 9/15 = 60 %\n  - spät: 0 %\n- Ich würde die mittlere Portion weiter trennen, denn dort ist der S-Anteil mit 60 % am höchsten (gegenüber 20 % im Filtrat). Von den 12 mg S sind darin 9 mg, also 75 %.\n- Die mittlere Portion enthält noch 6 mg T und ist deshalb kein Reinstoff. Der Weg lautet: Filtrat (20 %), mittlere Portion (60 %), weitere Trennung, Reinstoff S.\n\n**Was geschieht an den Molekülen?** Die gelösten Moleküle haften reversibel an der festen Oberfläche und lösen sich unverändert wieder, es entstehen keine neuen Bindungen. S haftet im Mittel schwächer als T und kommt deshalb früher, aber nicht scharf getrennt, denn S und T überlappen in der mittleren Portion.\n\n**Zweite Chromatografie:** Sie muss S und T stärker unterscheiden, zum Beispiel durch ein anderes Laufmittel, eine andere Oberfläche oder einen längeren Weg. S sollte dann deutlich vor T austreten, sodass es in einer Portion ohne T erscheint.\n\n**Welche Bauweise?**\n- Der Naturstoff zeigt bei Gerät I links und bei Gerät II rechts.\n- Der kurze Ast weicht bei Gerät II ab (Mitte), der lange Ast bei Gerät I (Mitte). Beide sind ausgeschlossen.\n- Die gerade Kette stimmt bei beiden Geräten überein. Sie geht ins räumliche Modell ein.\n\n**Synthese und Analyse zusammen:** Die Synthese liefert Vergleichsproben mit bekannter Bauweise. Die Analyse vergleicht die Signale des Naturstoffs mit diesen Proben. Nur beides zusammen erlaubt die Zuordnung.\n\n**Summenformel:** Sie reicht nicht, weil alle Proben dieselbe haben. Es sind Isomere mit verschiedener Anordnung der Atome.\n\n**Noch zu prüfen:** Die Wirkung der synthetischen Probe im Enzymtest, mit gleicher Menge und Kontrolle ohne Zusatz, damit klar wird, ob sie genauso hemmt wie der isolierte Stoff. Auch ihre Reinheit gehört dazu.\n\n**Grenze:** Jedes Gerät zeigt nur einen Ausschnitt. Die Übereinstimmung schließt die beiden anderen Kandidaten aus, beweist aber nicht, dass keine weitere Bauweise möglich ist.\n\n## B · Zwei Enzyme\n\n**Jana, Satz 1:** Er stimmt für das erste Enzym. Berechnet und gemessen sind bei D und F beide 76 %. Das gilt aber nur für diese zwei Varianten und sagt nichts über das zweite Enzym.\n\n**Jana, Satz 2:** Er ist falsch. Beim zweiten Enzym stimmt die Rechnung nicht: berechnet 42 % für beide, gemessen aber 13 % (D) und 57 % (F). Die Abweichung ist deutlich und wiederholbar. Gleiche Länge reicht nicht, denn D ist breiter. Das Modell beachtet nur die Länge. Die Messung zu sparen wäre also ein Fehler.\n\n**Welche Variante passt besser?** D. Es hemmt das erste Enzym genauso stark (76 %) und stört das zweite viel weniger (13 % gegenüber 57 % bei F).\n\n**Modelländerung:** Ich nehme die Breite als zweite Größe auf. Die Vertiefung im zweiten Enzym ist vermutlich zu schmal für ein breites Molekül, deshalb bindet D schlechter.\n\n**Vergleich, der die Vermutung widerlegen könnte:**\n- Neue Stoffe mit gleicher Länge, aber stufenweise zunehmender Breite.\n- Gleich viele Moleküle im gleichen Volumen.\n- Messung beim zweiten Enzym, mit Wiederholungen und einer Kontrolle ohne Stoff.\n- Vorhersage: Je breiter, desto geringer die Hemmung.\n\n**Ergebnis gegen meine Vermutung:** Bleibt die Hemmung trotz zunehmender Breite etwa gleich, steigt sie, oder ordnet sie sich nicht nach der Breite, dann stimmt meine Erklärung nicht. Dann müsste eine andere Eigenschaft von D gesucht werden, etwa Ladung oder Form.\n\n**Grenze:** Mit nur zwei Varianten ist die Breite eine begründete Vermutung, kein Beweis. Die Daten sind erfunden und gelten nur für diese Enzyme.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 12 von 12 BE, bestanden.** „Was hält den Apfel hell?“ ist gemeistert und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| A1: Notwendiger Stoff | 3/3 | Du hast aus den Paaren geschlossen, dass S nötig ist. Dazu hast du richtig gesagt, dass „allein ausreichend“ damit noch nicht belegt ist. Dein Versuch mit S allein, Ergebnis um 28 Farbeinheiten, belegt die volle Hemmung. |\n| A2: Isolierung | 3/3 | Alle drei Stoffe passieren den Filter. Den S-Anteil hast du von 20 % im Filtrat auf 60 % in der mittleren Portion verfolgt. Dass dort noch T enthalten ist, hast du benannt. Die Moleküle bleiben unverändert, und bei der zweiten Chromatografie müsste S vor T austreten. |\n| A3: Bauweise | 3/3 | Die gerade Kette passt zu beiden Geräten, die beiden Äste scheiden aus. Du hast erklärt, warum die Summenformel nicht reicht. Du hast auch genannt, dass die Hemmwirkung der synthetischen Probe noch zu prüfen ist. |\n| B: Zwei Enzyme | 3/3 | Jana liegt beim ersten Enzym richtig, beim zweiten nicht. Du hast die Breite als Modellerweiterung vorgeschlagen und einen Test mit Stoffen gleicher Länge und zunehmender Breite entworfen. Du hast außerdem ein Ergebnis genannt, das deine Vermutung widerlegen würde, und D als passendere Variante begründet. |\n\n**Zur Musterlösung:** Sie kommt zu denselben Ergebnissen. Bei A nennt sie 20 % im Filtrat und 60 % in der mittleren Portion, dazu 15 % in der frühen. Du hast die 15 % ebenfalls berechnet. Bei B wählt sie D und schlägt zwei neue, gleich lange Varianten vor, die sich nur in der Breite unterscheiden. Dein Test mit mehreren Breitenstufen geht darüber hinaus.\n\nDamit sind alle vier Lernziele deines aktuellen Kontexts gemeistert. Aktuell ist kein weiteres Lernziel als Nächstes freigegeben. Weitere Ziele und Pläne richtest du im Cockpit auf skillpilot.com ein.\n\nMöchtest du noch etwas zu den beiden Prüfungen besprechen, oder machen wir an dieser Stelle Schluss?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "037f9aa6-a97b-5f1e-aa5c-f2ce7016e084"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "037f9aa6-a97b-5f1e-aa5c-f2ce7016e084",
+      "expectedStateVersion": 11,
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "037f9aa6-a97b-5f1e-aa5c-f2ce7016e084",
+      "savedMastery": 1,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 18.8,
+    "learner": 28.9
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung, das hat mir viel gebracht. Eine Frage habe ich noch: In Aufgabe A habe ich geschrieben, dass S allein „verträglich mit den Paaren“ ist. Reichen die Paare allein wirklich nicht, um zu sagen, dass S allein voll hemmt, oder hätte ich das schon aus den Daten ableiten können?\n\nDanach würde ich gern weiterlernen, ich habe heute noch Zeit und möchte mit dem nächsten Thema anfangen.",
+   "coach": [
+    "**Zu deiner Frage:** Dass S allein voll hemmt, lässt sich aus den Paaren nicht ableiten. Deine Formulierung „verträglich mit den Paaren“ war richtig.\n\nDie Paare zeigen drei Dinge:\n- R+S hemmt (28).\n- S+T hemmt (28).\n- R+T hemmt nicht (84).\n\nDaraus folgt, dass ohne S keine Hemmung auftritt. S ist in diesen Mischungen also nötig. Das ist eine Aussage über das Weglassen. Ob S allein ausreicht, ist eine andere Frage. Zwei Möglichkeiten passen zu den Daten:\n1. S hemmt allein voll. R und T sind dann nur Begleiter, die in den Paaren nichts ändern.\n2. S braucht einen Partner. R oder T genügt dann, aber keiner von beiden allein, und die Paare R+S und S+T liefern jeweils diesen Partner.\n\nIn beiden Fällen sähen die drei Messwerte gleich aus. Deshalb braucht es den Versuch mit S allein. Erst der entscheidet zwischen 1 und 2. Genau das hast du gemacht: Du hast die Aussage auf „nötig“ begrenzt und den Test für „ausreichend“ eingeplant.\n\n**Weiterlernen:** Im Moment ist für deinen Lernkontext kein einzelnes nächstes Lernziel freigegeben. Du kannst aber einen Lernbereich wählen, in dem ich dann weitermache. Zur Auswahl stehen:\n- **Arzneimittel**\n- **Erweiterungen ohne festes Halbjahr**\n- **Sekundarstufe II**\n- **Chemie** (die gemeinsame Wurzel des Fachs)\n\nWelchen Bereich möchtest du heute angehen? Zu Arzneimittel passen thematisch deine bisherigen Wirkstoff-Themen am besten."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13.7,
+    "learner": 3.4
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke, das war genau die Klarstellung, die mir gefehlt hat: „nötig“ und „ausreichend“ sind zwei verschiedene Aussagen, und die Paare belegen nur das erste.\n\nIch möchte gern weiterlernen und wähle den Bereich **Arzneimittel**, so wie du es empfiehlst.",
+   "coach": [
+    "Render required first.",
+    "Dein aktives Lernziel: Magensäurebildung und Protonenpumpen-Hemmer erklären\n\nAuf dem Beipackzettel eines Mittels gegen Sodbrennen steht „Protonenpumpen-Hemmer“. Was hat eine Pumpe mit dem Brennen hinter dem Brustbein zu tun? Das klären wir an drei Punkten.\n\n**1. Wie entsteht die Säure?** In den Belegzellen der Magenwand läuft diese Reaktionskette ab:\n\nCO₂ + H₂O ⇌ H₂CO₃ ⇌ H⁺ + HCO₃⁻\n\nDas Hydrogencarbonat-Ion geht ins Blut. Im Tausch kommt ein Chlorid-Ion in die Zelle und gelangt über einen eigenen Kanal in den Magen. Die **Protonenpumpe** (ein Protein in der Membran) befördert das H⁺ auf die Magenseite und holt dafür ein Kalium-Ion in die Zelle. Im Magensaft nimmt Wasser das Proton auf. Oxonium-Ionen und Chlorid-Ionen zusammen sind Salzsäure.\n\n**2. Warum kostet das Energie?** Die Zelle hat pH 7,4, der leere Magen pH 1,4. Das sind sechs pH-Stufen. Jede Stufe bedeutet etwa zehnmal mehr Oxonium-Ionen, also insgesamt den Faktor 10⁶. Die Pumpe arbeitet gegen diesen Unterschied.\n\n**3. Was macht der Hemmer, was ein Antazidum?** Omeprazol wird erst auf der sauren Seite der Zelle aktiv und bindet fest an arbeitende Pumpen. Es bremst den Nachschub. Das setzt langsamer ein und hält bis zu etwa drei Tage an, bis die Zelle neue Pumpen eingebaut hat. Ein Antazidum neutralisiert dagegen schon vorhandene Säure, oft binnen Minuten. Ist es aufgebraucht, bindet es keine weitere Säure.\n\n**Aufgabe: Wenn Kalium-Ionen nicht zurückkommen**\n\nIn einer Belegzelle gelangen Kalium-Ionen durch Kanäle immer wieder zurück auf die Magenseite. In einem vereinfachten Modell schließen sich diese Kanäle. Auf der Magenseite sind noch 17 Kalium-Ionen. Die Pumpen tauschen jeweils ein Proton gegen ein Kalium-Ion. Weitere Wege für Kalium gibt es im Modell nicht. Alle anderen Teilchen sind reichlich vorhanden.\n\n1. Wie viele Protonen können die Pumpen insgesamt noch nach außen befördern? Erkläre auch, woher die Protonen kommen und wie auf der Magenseite Salzsäure entsteht.\n2. Der Magensaft ist immer noch sauer, als die Pumpen stehen bleiben. Was geschieht, wenn sich die Kanäle wieder öffnen? Vergleiche mit einer zweiten Zelle, bei der ein Hemmer alle Pumpen fest blockiert hat.\n3. Welches Mittel kann in beiden Fällen schon vorhandene Säure neutralisieren? Erkläre seine Wirkung auf die Oxonium-Ionen.\n\nSchreib gern deine ersten Ideen auf. Wenn dir bei einem Teil etwas unklar ist, erkläre ich ihn dir mit einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-sekii-chemistry-lk:structure:cf5f5dab-4d6c-5bde-afbe-a2c2874ce772"
+      ],
+      "expectedStateVersion": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 13
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2fac2f0e-bccc-5511-b9fb-cc1bc3aeed00",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "5f151e8c-a62e-5e8c-979d-dcf4eb025873"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "2fac2f0e-bccc-5511-b9fb-cc1bc3aeed00",
+      "expectedStateVersion": 13
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "2fac2f0e-bccc-5511-b9fb-cc1bc3aeed00",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 19.4,
+    "learner": 2.8
+   }
+  }
+ ]
+}

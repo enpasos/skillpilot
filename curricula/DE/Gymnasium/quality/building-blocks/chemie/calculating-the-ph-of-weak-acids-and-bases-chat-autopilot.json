@@ -1,0 +1,762 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "284338e7-0198-55fe-a7a8-7669f82f5708",
+ "label": "calculating-the-ph-of-weak-acids-and-bases",
+ "title": "Den pH-Wert schwacher Säuren und Basen berechnen",
+ "taskId": "6fc9a54e-9b1d-5959-9c84-987ddb9c5c53",
+ "contentSha256": "sha256:4abb92d97b3f19a451d1705e2e61e503867c23fc479795c961c793f4ff0370b7",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c3d42c2b51df6fdcda0b90b37f32abae95065f32",
+  "backendBuild": "c3d42c2b51df6fdcda0b90b37f32abae95065f32",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:2ae317e989dcfcca9b96bd69e7eef47e578e13593bd7928b1fa1d39de9417533"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:5f6a1fb31dfe3372380c89e36b5c4d2cb9db9866ed578841832bd2edb47f8bbb",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:3a0c1b8482aa64735efb06b63b6bea4d6d251d080cf8536dc69aabd0636e8257",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:4f7f19c4e20176a56366e79106499d554bf78100d8d3a42be67dcbe12a0a48ca"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-d8f08b73",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "calculating-the-ph-of-weak-acids-and-bases"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 9,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-d8f08b73/autopilot/walk-autopilot-transcript-9.json",
+   "finalSha256": "sha256:6a5de0efcdbf7e50bfb5fd5b693cfea7e1b6860d04cfdeb94b63e781a7ffa7fc",
+   "sha256": "sha256:e3df352ca72dfaa68f009e19699d686681147799f26e320ba2517b73d491aa1f",
+   "bytes": 36894,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 31,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "acdfc7d7-6d6b-5a1f-837c-79449c29a305",
+   "chosenBy": "backend",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "acdfc7d7-6d6b-5a1f-837c-79449c29a305",
+     "completed": true,
+     "turn": 1,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "edcfc5f0-900d-5819-830f-3b14af2bc369",
+     "completed": true,
+     "turn": 4,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 2,
+   "conversation": 1,
+   "stoppedAtGoalId": "edcfc5f0-900d-5819-830f-3b14af2bc369",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 3,
+   "newLearningSession": true,
+   "resumedAtGoalId": "edcfc5f0-900d-5819-830f-3b14af2bc369",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "6fc9a54e-9b1d-5959-9c84-987ddb9c5c53",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:e6758c364bc69d5ea01cd3d14da4c392ea5619dbc8d55838bc62be79d353694a",
+    "rubricRevision": "sha256:ef3cb3ec90860b36e17f93f29d1470f17bf6e350fab04cd39379ee1fd9e0ce8d",
+    "fingerprint": "sha256:a5d598d2fcaf48cf3295148a6ca4a52f2d4676b3ff99536f2c6e656ed66be645",
+    "passedAt": "2026-12-24T19:18:44.450498Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 5,
+   "taskCoverage": 1,
+   "handedInTurn": 6,
+   "evaluatedInTurn": 6,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 6,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 6,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:e6758c364bc69d5ea01cd3d14da4c392ea5619dbc8d55838bc62be79d353694a",
+    "rubricRevision": "sha256:ef3cb3ec90860b36e17f93f29d1470f17bf6e350fab04cd39379ee1fd9e0ce8d",
+    "fingerprint": "sha256:a5d598d2fcaf48cf3295148a6ca4a52f2d4676b3ff99536f2c6e656ed66be645",
+    "passedAt": "2026-12-24T19:18:44.450498Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "28c90c6a-3020-5c51-ac40-d802f3f12d2d",
+   "toTitle": "Titrationskurven datengestützt deuten",
+   "to": {
+    "outside": true
+   },
+   "turn": 8,
+   "by": "coachFocus",
+   "chosenBy": "area by the learner in chat, goal by the backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "acdfc7d7-6d6b-5a1f-837c-79449c29a305",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 1,
+   "goalId": "edcfc5f0-900d-5819-830f-3b14af2bc369",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 4,
+   "goalId": "6fc9a54e-9b1d-5959-9c84-987ddb9c5c53",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 8,
+   "goalId": "28c90c6a-3020-5c51-ac40-d802f3f12d2d",
+   "preparedStart": false,
+   "by": "coachFocus"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T19:16:42.969Z",
+   "endedAt": "2026-12-24T19:17:22.608Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-24T19:17:23.889Z",
+   "endedAt": "2026-12-24T19:19:31.435Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "acdfc7d7-6d6b-5a1f-837c-79449c29a305": "pH-Werte starker und schwacher einprotoniger Säuren berechnen",
+  "edcfc5f0-900d-5819-830f-3b14af2bc369": "pH-Werte starker und schwacher einprotoniger Basen berechnen",
+  "6fc9a54e-9b1d-5959-9c84-987ddb9c5c53": "Nachts in der Molkerei",
+  "28c90c6a-3020-5c51-ac40-d802f3f12d2d": "Titrationskurven datengestützt deuten",
+  "25729c34-33d5-553a-a723-046113a7da47": "Säure-Base-Puffer erklären, auswählen und bewerten"
+ },
+ "cost": {
+  "coachUsd": 0.6609,
+  "learnerUsd": 0.2058,
+  "totalUsd": 0.8667
+ },
+ "startedAt": "2026-12-24T19:16:42.969Z",
+ "finishedAt": "2026-12-24T19:19:31.435Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: pH-Werte starker und schwacher einprotoniger Säuren berechnen\n\nIch beginne mit einer Frage aus dem Alltag. Küchenessig hat pH 2,4. Du verdünnst 10 mL davon auf einen Liter. Bei Salzsäure mit pH 2,4 würde der pH-Wert um 2 steigen, beim Essig steigt er nur um etwa 1. Hast du eine Idee, woran das liegt? Falls dir das Thema neu ist, erkläre ich es dir gern Schritt für Schritt mit dem Massenwirkungsgesetz.\n\nWenn du gleich in die Rechenaufgabe einsteigen möchtest, ist hier die Aufgabe **Benzoesäure in Preiselbeeren**:\n\nPreiselbeeren enthalten von Natur aus Benzoesäure, C₆H₅–COOH. Das ist eine schwache Säure mit pKₛ = 4,20. Vor allem die ungeladenen Moleküle können das Wachstum von Schimmelpilzen bremsen. Die Benzoat-Ionen, C₆H₅–COO⁻, gelangen schlechter in die Zellen der Pilze. Du untersuchst reine Lösungen von Benzoesäure in Wasser.\n\n1. Die erste Lösung ist mit c₀ = 0,0050 mol/L angesetzt. Berechne ihren pH-Wert. Leite den Weg aus Kₛ her und prüfe, ob du vereinfachen darfst.\n2. Nun wird sie auf das Zehnfache verdünnt. Welcher Anteil der Benzoesäure liegt vorher als Molekül vor, welcher nachher? Bleibt von den schützenden Molekülen je Liter ein Zehntel übrig, mehr oder weniger?\n3. Eine dritte Lösung von Benzoesäure hat den pH-Wert 3,0. Mit welchem c₀ wurde sie angesetzt? Vergleiche c₀ mit dem Wert für eine starke Säure bei gleichem pH-Wert. Nimm an, dass jedes Molekül der starken Säure ein Proton abgibt. Erkläre den Unterschied.\n\nSchreib mir ruhig deine Gedanken und Rechenschritte. Ich helfe, wenn du an einer Stelle hängst."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "acdfc7d7-6d6b-5a1f-837c-79449c29a305",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "edcfc5f0-900d-5819-830f-3b14af2bc369"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "acdfc7d7-6d6b-5a1f-837c-79449c29a305",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.6
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Zur Essig-Frage: Ich vermute, dass beim Verdünnen immer mehr Säuremoleküle dissoziieren und so Protonen nachliefern. Deshalb steigt der pH-Wert weniger stark als bei Salzsäure.\n\n**Aufgabe 1**\nKₛ = 10^(−4,20) = 6,31·10⁻⁵ mol/L.\nEs gilt Kₛ = x²/(c₀ − x) mit x = c(H₃O⁺) = c(C₆H₅COO⁻).\n\nVereinfachung (c₀ − x ≈ c₀): x² = 6,31·10⁻⁵ · 0,0050 = 3,16·10⁻⁷, also x = 5,6·10⁻⁴ mol/L und pH = 3,25.\nPrüfung: x/c₀ = 11 %. Das liegt über 5 %, also darf ich nicht vereinfachen.\n\nExakt: x² + Kₛ·x − Kₛ·c₀ = 0\nx = (−6,31·10⁻⁵ + √(3,98·10⁻⁹ + 1,262·10⁻⁶))/2 = (−6,31·10⁻⁵ + 1,125·10⁻³)/2 = 5,31·10⁻⁴ mol/L\n**pH ≈ 3,27**\n\nProbe: (5,31·10⁻⁴)²/(0,0050 − 0,000531) = 2,82·10⁻⁷/0,004469 = 6,3·10⁻⁵ ✓\n\n**Aufgabe 2**\nVorher: α = 5,31·10⁻⁴/0,0050 = 10,6 %. Es liegen also etwa **89 %** als Moleküle vor.\nc(HA) = 0,004469 mol/L.\n\nNachher: c₀ = 5,0·10⁻⁴ mol/L.\nx² + Kₛ·x − 3,16·10⁻⁸ = 0\nx = (−6,31·10⁻⁵ + √(3,98·10⁻⁹ + 1,262·10⁻⁷))/2 = (−6,31·10⁻⁵ + 3,608·10⁻⁴)/2 = 1,49·10⁻⁴ mol/L\nα = 29,8 %, also liegen etwa **70 %** als Moleküle vor.\nc(HA) = 5,0·10⁻⁴ − 1,49·10⁻⁴ = 3,51·10⁻⁴ mol/L\n\nEin Zehntel von vorher wären 4,47·10⁻⁴ mol/L. Es bleibt also **weniger** als ein Zehntel übrig, nämlich nur etwa 7,9 %. Der Grund ist, dass beim Verdünnen mehr Moleküle dissoziieren.\n\n**Aufgabe 3**\npH 3,0 ergibt x = 1,0·10⁻³ mol/L.\nAus Kₛ = x²/(c₀ − x) folgt c₀ = x²/Kₛ + x = (1,0·10⁻⁶)/(6,31·10⁻⁵) + 1,0·10⁻³ = 0,0158 + 0,0010 = **0,017 mol/L**.\n\nProbe: (1,0·10⁻³)²/(0,0169 − 0,001) = 1,0·10⁻⁶/0,0159 = 6,3·10⁻⁵ ✓\n\nBei einer starken Säure ist c₀ = c(H₃O⁺) = 1,0·10⁻³ mol/L. Die Benzoesäure braucht also etwa das 17-Fache.\n\nErklärung: Die Benzoesäure dissoziiert nur zu etwa 6 % (1,0·10⁻³/0,0169). Die übrigen etwa 94 % bleiben als Moleküle in der Lösung und tragen nicht zum pH-Wert bei. Die starke Säure dissoziiert praktisch vollständig, deshalb reicht dort schon 1,0·10⁻³ mol/L.\n\nStimmt das so, vor allem die Entscheidung gegen die Vereinfachung in Aufgabe 1?",
+   "coach": [
+    "Ja, das stimmt, und deine Entscheidung in Aufgabe 1 war richtig. Bei 11 % Dissoziation liegt die Näherung über der 5-%-Grenze. Ohne sie hast du die quadratische Gleichung hergeleitet und kommst auf pH 3,27. Die Probe passt.\n\n- **Zur Essig-Frage:** Deine Idee trifft es. Beim Verdünnen sinkt der Quotient aus dem Massenwirkungsgesetz unter Kₛ. Deshalb dissoziieren weitere Moleküle, bis Kₛ wieder erreicht ist.\n- **Aufgabe 2:** Du hast die Anteile von 89 % und 70 % Molekülen berechnet. Daraus folgt, dass nach dem Verdünnen weniger als ein Zehntel der schützenden Moleküle je Liter übrig bleibt, nämlich etwa 7,9 %.\n- **Aufgabe 3:** Du hast c₀ = 0,017 mol/L gefunden. Die Erklärung zur starken Säure passt: Etwa 94 % der Benzoesäure bleiben als Moleküle in der Lösung und tragen nicht zum pH-Wert bei.\n\nNach meiner Einschätzung hast du dieses Lernziel gemeistert, und es ist gespeichert.\n\nAls Nächstes steht **„pH-Werte starker und schwacher einprotoniger Basen berechnen“** an. Dort geht es um pOH, das Ionenprodukt und die Temperaturabhängigkeit. Möchtest du damit weitermachen, oder bleibst du noch bei der Säure-Rechnung, falls du Fragen hast?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "acdfc7d7-6d6b-5a1f-837c-79449c29a305",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "acdfc7d7-6d6b-5a1f-837c-79449c29a305",
+      "savedMastery": 1,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "edcfc5f0-900d-5819-830f-3b14af2bc369",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "edcfc5f0-900d-5819-830f-3b14af2bc369",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.9,
+    "learner": 16.1
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, danke für die gute Arbeit heute! Dein Fortschritt ist gespeichert. Beim nächsten Mal machst du mit den Basen weiter. Bis bald und schöne Feiertage!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "edcfc5f0-900d-5819-830f-3b14af2bc369",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.3
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: pH-Werte starker und schwacher einprotoniger Basen berechnen\n\nDu hast an diesem Ziel vielleicht schon gearbeitet. Was hast du dazu schon selbst gelöst?\n\nZum Einstieg ein Gedanke: Eine Trimethylamin-Lösung (schwache Base, c₀ = 0,050 mol/L) riecht nach Fisch, obwohl die Ionen nicht verdampfen. Der Grund ist, dass über 96 % der Base als Moleküle vorliegen. Kalilauge mit derselben Konzentration liefert dagegen 28-mal so viele OH⁻-Ionen. Eine Falle dabei: −lg c(OH⁻) ergibt zuerst den **pOH**, nicht den pH. Zum pH kommst du über pH + pOH = pKW. Dieses pKW hängt von der Temperatur ab.\n\nHier ist eine Aufgabe zum Selbstrechnen:\n\n**Zwei Backofenreiniger**\nReiniger N enthält Natriumhydroxid (NaOH). Reiniger E enthält Ethanolamin, HO–CH₂–CH₂–NH₂, eine schwache Base mit pK_B = 4,50 bei 25 °C. Beide sind mit 0,50 mol/L ihrer Base angesetzt.\n\n| Temperatur | 25 °C | 50 °C |\n| --- | --- | --- |\n| pK_W | 14,00 | 13,26 |\n\n1. Wie groß sind bei 25 °C die Hydroxid-Ionenkonzentration und der pH-Wert von N und von E? Leite den Weg für E aus K_B her und prüfe deine Näherung.\n2. Für N ergibt die Rechnung bei 50 °C und gleicher Konzentration nur noch pH 12,96. Jemand sagt: „In der Wärme wird die Base schwächer.“ Stimmt das? Begründe.\n3. Das Wischwasser ist verdünntes N bei 50 °C mit pH 10,5. Wie viel Gramm NaOH (M = 40 g/mol) stecken in einem Liter? Welche Konzentration käme heraus, wenn du mit 14 statt pK_W rechnest?\n\nWenn du lieber erst eine Erklärung hören möchtest, etwa zur Herleitung der Näherung für schwache Basen, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "edcfc5f0-900d-5819-830f-3b14af2bc369",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "edcfc5f0-900d-5819-830f-3b14af2bc369",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.4
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Aufgabe 1 (25 °C)**\n\nReiniger N (NaOH, starke Base): Sie dissoziiert vollständig, also c(OH⁻) = 0,50 mol/L.\npOH = −lg 0,50 = 0,30, pH = 14,00 − 0,30 = **13,70**.\n\nReiniger E (Ethanolamin, B + H₂O ⇌ BH⁺ + OH⁻):\nK_B = 10^(−4,50) = 3,16·10⁻⁵\nK_B = c(BH⁺)·c(OH⁻) / c(B) = x² / (0,50 − x)\n\nNäherung: x ≪ 0,50, also c(B) ≈ c₀ = 0,50 mol/L.\nx² = K_B · c₀ = 3,16·10⁻⁵ · 0,50 = 1,58·10⁻⁵\nx = c(OH⁻) ≈ **4,0·10⁻³ mol/L**\npOH = ½ (pK_B − lg c₀) = ½ (4,50 + 0,30) = 2,40\npH = 14,00 − 2,40 = **11,60**\n\nPrüfung der Näherung: x/c₀ = 0,004/0,50 = 0,8 %. Das liegt deutlich unter 5 %, die Näherung ist also in Ordnung.\n\n**Aufgabe 2**\n\nNein, die Aussage stimmt nicht. NaOH ist eine starke Base und dissoziiert vollständig. Bei 50 °C ist c(OH⁻) daher weiterhin 0,50 mol/L, also pOH = 0,30. Die Base wird nicht schwächer.\nDer pH sinkt nur, weil sich pK_W ändert: pH = 13,26 − 0,30 = 12,96. Bei 50 °C ist die Autoprotolyse des Wassers stärker, pK_W also kleiner. Damit verschiebt sich die ganze pH-Skala nach unten (neutral liegt dann bei pH 6,63). Der pH ist hier kein Maß für die Basenstärke.\n\n**Aufgabe 3**\n\npH = 10,5 bei 50 °C:\npOH = 13,26 − 10,5 = 2,76\nc(OH⁻) = 10^(−2,76) = 1,74·10⁻³ mol/L = c(NaOH)\nm = c · M · V = 1,74·10⁻³ mol/L · 40 g/mol · 1 L ≈ **0,070 g** NaOH pro Liter\n\nMit 14 statt 13,26 gerechnet:\npOH = 14 − 10,5 = 3,5\nc(OH⁻) = 10^(−3,5) = 3,16·10⁻⁴ mol/L\nm = 3,16·10⁻⁴ · 40 ≈ **0,013 g** pro Liter\n\nDas ist etwa 5,5-mal weniger (10^0,74), die Rechnung mit 14 würde die NaOH-Menge also deutlich unterschätzen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Sehr stark, deine Abgabe ist vollständig richtig. In meiner Einschätzung ist das Ziel „pH-Werte starker und schwacher einprotoniger Basen berechnen“ damit gemeistert und gespeichert.\n\n- **Aufgabe 1:**\n  - **N (NaOH):** c(OH⁻) = 0,50 mol/L und pH 13,70 stimmen.\n  - **E (Ethanolamin):** Du hast die Näherung sauber aus K_B hergeleitet (x ≈ 4,0·10⁻³ mol/L, pH 11,60). Du hast sie auch geprüft: 0,8 % liegen unter der 5-%-Grenze.\n- **Aufgabe 2:** Du hast richtig begründet, dass sich c(OH⁻) nicht ändert und nur pK_W sinkt. Der pH ist hier also kein Maß für die Basenstärke.\n- **Aufgabe 3:** Mit pK_W = 13,26 kommst du auf ≈ 0,07 g NaOH pro Liter. Mit 14 statt 13,26 ergibt sich ≈ 0,013 g pro Liter. Dieser Fehler macht den Faktor von etwa 5,5 aus.\n\nAls Nächstes steht die Prüfung „Nachts in der Molkerei“ an. Sie wirkt wie eine schriftliche Klausur: Du bearbeitest alle Teile allein und gibst einmal ab. Vorher gibt es keine Hinweise.\n\nPasst es für dich, direkt damit weiterzumachen, oder möchtest du vorher noch etwas zu den Basenrechnungen fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "edcfc5f0-900d-5819-830f-3b14af2bc369",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "edcfc5f0-900d-5819-830f-3b14af2bc369",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6fc9a54e-9b1d-5959-9c84-987ddb9c5c53",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6fc9a54e-9b1d-5959-9c84-987ddb9c5c53",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.2,
+    "learner": 11.2
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Nachts in der Molkerei\n\nDas ist eine Prüfung mit maximal **12 Punkten**. Bearbeite alle Teile allein und gib sie einmal komplett ab. Vorher kann ich keinen Teil prüfen oder besprechen und gebe auch keine Hinweise.\n\n**Aufgabe**\n\nNachts spült eine erfundene Molkerei ihre Rohre mit Säure. Zwei Reiniger stehen bereit, beide sind Lösungen in reinem Wasser. Beide Säuren sind hier einprotonig. Pro Molekül kann ein Proton auf Wasser übergehen. Alle pH-Angaben sind Beispielwerte für die Rechnung mit Konzentrationen.\n\n| | Reiniger 1 | Reiniger 2 |\n| --- | --- | --- |\n| Säure | Salpetersäure, HNO₃ | Milchsäure, CH₃–CH(OH)–COOH |\n| Stärke bei 25 °C | stark | pK_S = 3,86 |\n| Masse in einem Liter | 0,63 g | 65 g |\n| molare Masse | 63 g/mol | 90 g/mol |\n\nFür die schwache Base Ammoniak, NH₃, gilt bei 5 °C der Wert pK_B = 4,83, für Wasser pK_W = 14,73.\n\nRechne mit ungerundeten Zwischenwerten. Leite für Milchsäure und Ammoniak die Wurzelnäherung aus K_S bzw. K_B her. Prüfe bei beiden Stoffen vor und nach dem Verdünnen, ob sie zulässig ist.\n\n**A · Zwei Reiniger und ein Leck.**\nBerechne die Oxonium-Ionenkonzentration und den pH-Wert beider Reiniger bei 25 °C. In Reiniger 2 steckt viel mehr Säure als in Reiniger 1. Wie passt das zu deinen pH-Werten?\n\nBetrachte jeden Reiniger in einem eigenen Spülgang. In den Rohren bleibt jeweils ein Rest. Reines Wasser von 25 °C spült ihn heraus und verdünnt ihn dabei immer weiter. Sobald der pH-Wert auf 4,1 gestiegen ist, leitet ein Ventil das Spülwasser in einen Tank, aus dem es wiederverwendet wird. Auf das Wievielfache ist der Rest von Reiniger 1 dann verdünnt, auf das Wievielfache der Rest von Reiniger 2?\n\nZum Kühlen der Milch laufen 20 000 L reines Kühlwasser von 5 °C im Kreis. In dieser Nacht dringt Ammoniak aus der Kälteanlage hinein. Das gesamte Ammoniak bleibt gelöst und verteilt sich gleichmäßig. Das Volumen bleibt gleich. Die Sonde im Kühlwasser zeigt pH 11,3. Wie viel Ammoniak ist insgesamt eingedrungen? Gib seine Konzentration c₀ und seine Masse an (M = 17 g/mol).\n\n**B · Frisches Wasser.**\nNach der Reparatur lässt die Nachtschicht sieben Achtel des Kühlwassers ab und füllt mit reinem Wasser von 5 °C auf. Unter pH 10,9 verstummt der Alarm. Tarek sagt: „Nur ein Achtel des Ammoniaks bleibt im Kreislauf. Also sinkt auch die Konzentration der Hydroxid-Ionen auf ein Achtel und der Alarm verstummt.“\n\nPrüfe Tareks Schluss. Vergleiche dazu die pH-Werte nach dem Auffüllen für Ammoniak und für eine Lösung der starken Base Lithiumhydroxid, LiOH, mit demselben Ausgangs-pH. Erkläre den Unterschied auf Teilchenebene und entscheide für beide Fälle, ob der Alarm verstummt.\n\nDu kannst in Sprache oder Text antworten. Gib alles zusammen ab, wenn du fertig bist. Wenn du nicht weiterkommst, kannst du auch abgeben, was du hast, oder die Prüfung ohne Wertung verlassen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6fc9a54e-9b1d-5959-9c84-987ddb9c5c53",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Prüfungsabgabe: Nachts in der Molkerei**\n\n**A · Zwei Reiniger und ein Leck**\n\n**Reiniger 1 (HNO₃, stark, 25 °C)**\nc₀ = n/V = (0,63 g / 63 g/mol) / 1 L = 0,010 mol/L\nDie Säure protolysiert vollständig, also c(H₃O⁺) = 0,010 mol/L und **pH = 2,00**.\n\n**Reiniger 2 (Milchsäure, 25 °C)**\nc₀ = (65 g / 90 g/mol) / 1 L = 0,7222 mol/L\nHA + H₂O ⇌ A⁻ + H₃O⁺, K_S = 10^(−3,86) = 1,380·10⁻⁴\nHerleitung: K_S = x² / (c₀ − x). Für x ≪ c₀ gilt c(HA) ≈ c₀, also x² = K_S·c₀ und pH = ½ (pK_S − lg c₀).\nx = √(1,380·10⁻⁴ · 0,7222) = 9,99·10⁻³ mol/L\npH = ½ (3,86 + 0,1413) = **2,00**\nPrüfung: x/c₀ = 1,4 % < 5 %, die Näherung ist zulässig.\n\n**Zusammenhang:** Beide Reiniger haben praktisch denselben pH-Wert. Der pH misst nur die freien H₃O⁺-Ionen, nicht die gesamte Säuremenge. Die Milchsäure ist nur zu etwa 1,4 % protolysiert, der Rest liegt als Moleküle vor. Deshalb steckt in Reiniger 2 viel mehr Säure (0,72 statt 0,010 mol/L), obwohl der pH gleich ist.\n\n**Verdünnen bis pH 4,1**\nc(H₃O⁺) = 10^(−4,1) = 7,943·10⁻⁵ mol/L\nDie Autoprotolyse des Wassers (10⁻⁷ mol/L) kann ich hier vernachlässigen.\n\n- **Reiniger 1:** Die Säure ist stark, also ist c₀' = 7,943·10⁻⁵ mol/L. Verdünnungsfaktor = 0,010 / 7,943·10⁻⁵ ≈ **126**.\n- **Reiniger 2:** Hier gilt die Wurzelnäherung nicht mehr, ich nutze die exakte Beziehung. Aus K_S = x²/(c₀' − x) folgt c₀' = x + x²/K_S = 7,943·10⁻⁵ + (6,310·10⁻⁹ / 1,380·10⁻⁴) = 7,943·10⁻⁵ + 4,571·10⁻⁵ = 1,251·10⁻⁴ mol/L.\n Prüfung: x/c₀' = 63 % > 5 %, die Näherung wäre unzulässig. Verdünnungsfaktor = 0,7222 / 1,251·10⁻⁴ ≈ **5,8·10³** (etwa 5770).\n\nDie schwache Säure muss viel stärker verdünnt werden. Beim Verdünnen protolysiert sie zunehmend, es werden also weitere H₃O⁺ nachgebildet.\n\n**Ammoniak im Kühlwasser (5 °C)**\npH = 11,3 → pOH = 14,73 − 11,3 = 3,43\nc(OH⁻) = x = 10^(−3,43) = 3,715·10⁻⁴ mol/L\nK_B = 10^(−4,83) = 1,479·10⁻⁵\nHerleitung: NH₃ + H₂O ⇌ NH₄⁺ + OH⁻, K_B = x² / (c₀ − x). Für x ≪ c₀ folgt x² = K_B·c₀ und pOH = ½ (pK_B − lg c₀).\nExakt: c₀ = x + x²/K_B = 3,715·10⁻⁴ + 1,380·10⁻⁷ / 1,479·10⁻⁵ = 3,715·10⁻⁴ + 9,33·10⁻³ = **9,70·10⁻³ mol/L**\nPrüfung: x/c₀ = 3,8 % < 5 %, die Wurzelnäherung ist zulässig. Sie liefert c₀ ≈ 9,33·10⁻³ mol/L, also etwa 4 % weniger.\nn = 9,70·10⁻³ mol/L · 20 000 L ≈ 194 mol\nm = 194 mol · 17 g/mol ≈ **3,3 kg** NH₃ (mit der Näherung etwa 3,2 kg)\n\n**B · Frisches Wasser**\nNach dem Auffüllen bleibt ein Achtel: c₀' = 9,70·10⁻³ / 8 = 1,213·10⁻³ mol/L.\n\n**Ammoniak**\nPrüfung der Näherung: x ≈ 1,34·10⁻⁴ mol/L, x/c₀' ≈ 11 % > 5 %. Die Wurzelnäherung ist jetzt unzulässig, ich rechne exakt.\nx² + K_B·x − K_B·c₀' = 0 mit K_B·c₀' = 1,794·10⁻⁸\nx = [−1,479·10⁻⁵ + √(2,19·10⁻¹⁰ + 7,176·10⁻⁸)] / 2 = (−1,479·10⁻⁵ + 2,683·10⁻⁴) / 2 = 1,267·10⁻⁴ mol/L\npOH = 3,897, **pH = 14,73 − 3,897 = 10,83**\nDas ist unter 10,9, der Alarm verstummt.\n\n**LiOH (gleicher Ausgangs-pH 11,3)**\nDie starke Base ist vollständig dissoziiert, also c(OH⁻) = 3,715·10⁻⁴ mol/L.\nNach dem Verdünnen: c(OH⁻) = 3,715·10⁻⁴ / 8 = 4,64·10⁻⁵ mol/L\npOH = 4,333, **pH = 14,73 − 4,333 = 10,40**\nDas ist ebenfalls unter 10,9, der Alarm verstummt.\n\n**Prüfung von Tareks Schluss:** Für Ammoniak ist die Aussage falsch. c(OH⁻) sinkt nicht auf ein Achtel, sondern nur von 3,715·10⁻⁴ auf 1,267·10⁻⁴ mol/L, also auf etwa ein Drittel (Faktor 2,9). Der pH fällt nur um 0,47 Einheiten. Bei einem Achtel hätte er 10,40 betragen, wie bei LiOH. Dass der Alarm verstummt, stimmt trotzdem, aber die Begründung ist nur bei LiOH richtig.\n\n**Teilchenebene:** Bei LiOH liegen alle Base-Teilchen schon als Ionen vor. Verdünnen verteilt sie nur auf mehr Volumen, daher sinkt c(OH⁻) im selben Verhältnis wie die Gesamtkonzentration. Bei NH₃ liegt die Base überwiegend als Molekül vor. Verdünnen verschiebt das Gleichgewicht NH₃ + H₂O ⇌ NH₄⁺ + OH⁻ nach rechts, weil die Ionen sich weniger oft treffen. Es entstehen also neue OH⁻-Ionen nach, der Protolysegrad steigt von etwa 3,8 % auf etwa 10 %. Deshalb sinkt c(OH⁻) weniger stark als die Gesamtkonzentration.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung „Nachts in der Molkerei“ mit **12 von 12 Punkten** bestanden. Das Ergebnis ist gespeichert.\n\n**Bewertung nach Kriterien**\n- **A1 (3/3):** Du hast c(H₃O⁺) ≈ 0,010 mol/L und pH 2,00 für beide Reiniger. Die Wurzelnäherung für Milchsäure hast du aus K_S hergeleitet und mit 1,4 % Umsatz geprüft. Deine Erklärung stimmt: Der pH misst nur die freien H₃O⁺-Ionen, nicht die Gesamtmenge an Säure.\n- **A2 (3/3):** Für Reiniger 1 kommst du auf den Faktor 126. Für Reiniger 2 hast du richtig exakt gerechnet (c₀ = x + x²/K_S) und kommst auf etwa 5800. Du hast die Wurzelnäherung bei 63 % Umsatz verworfen.\n- **A3 (3/3):** Du hast pOH mit pK_W = 14,73 bestimmt und c₀ ≈ 9,7·10⁻³ mol/L erhalten. Die Näherung hast du hergeleitet und mit 3,8 % geprüft. Du kommst auf etwa 194 mol, also rund 3,3 kg NH₃. Mit der Näherung wären es etwa 3,2 kg.\n- **B (3/3):** Du hast Tareks Schluss richtig widerlegt. Bei NH₃ gibt die quadratische Gleichung pH 10,83, bei LiOH ergibt sich pH 10,40. Der Alarm verstummt in beiden Fällen. Deine Erklärung auf Teilchenebene stimmt: Beim Verdünnen steigt der Protolysegrad von etwa 3,8 % auf etwa 10 %.\n\nDie Musterlösung deckt sich mit deinem Weg. Besonders gut war, dass du bei jeder Näherung zuerst die Gültigkeit geprüft und sie bei Bedarf verworfen hast.\n\nIn meiner Einschätzung sind damit alle drei Ziele dieses Abschnitts gemeistert und gespeichert. Aktuell ist kein weiteres Lernziel zur Auswahl veröffentlicht. Möchtest du hier abschließen oder noch Fragen zu den Aufgaben besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "6fc9a54e-9b1d-5959-9c84-987ddb9c5c53",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "6fc9a54e-9b1d-5959-9c84-987ddb9c5c53",
+      "expectedStateVersion": 10,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "6fc9a54e-9b1d-5959-9c84-987ddb9c5c53",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.1,
+    "learner": 29.3
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung! Eine Frage habe ich noch: Bei A3 hast du geschrieben, dass die Näherung zulässig ist, obwohl sie c₀ um etwa 4 % zu klein ergibt. Ab wann würdest du in einer Klausur trotzdem exakt rechnen, wenn die 5-%-Grenze nur knapp unterschritten ist?\n\nDanach würde ich heute gern noch weiterlernen und mit dem nächsten Thema anfangen.",
+   "coach": [
+    "Zu deiner Frage: Dein Wert „etwa 4 % zu klein“ in A3 stimmt. Die Näherung gibt 9,33·10⁻³ statt 9,70·10⁻³ mol/L. Die Prüfgröße x/c₀ ist 3,8 %. Der Fehler in c₀ liegt etwas höher als x/c₀, weil c₀ = x + x²/K_B gilt. Die Näherung lässt das x weg.\n\nDie 5-%-Grenze ist nur eine Faustregel. Sie sagt aus, dass der Fehler im pH oder pOH dann kleiner als etwa 0,01 bis 0,02 Einheiten bleibt. In einer Klausur würde ich so entscheiden:\n\n1. **Rechne exakt, wenn der Aufwand klein ist.** Die quadratische Gleichung x² + K·x − K·c₀ = 0 ist mit dem Taschenrechner schnell gelöst. Dann brauchst du keine Gültigkeitsdiskussion.\n2. **Rechne exakt, wenn x gegeben ist und c₀ gesucht wird.** So war es in A3. c₀ = x + x²/K ist hier sogar einfacher als die Näherung.\n3. **Rechne exakt, wenn das Ergebnis eine Konzentration oder Masse ist.** Denn der Fehler geht 1:1 in die Zahl ein. Bei pH-Werten ist er durch den Logarithmus viel kleiner.\n4. **Rechne exakt, wenn eine Schwelle entscheidend ist.** Beispiele sind „Alarm unter pH 10,9“ oder pH-Grenzwerte. Liegt der Näherungswert nahe an der Schwelle, kann die Entscheidung kippen.\n5. **Nähere nur, wenn die Aufgabe es verlangt oder x/c₀ deutlich unter 5 % liegt.** Zeige dann die Prüfung. Das ist auch der Weg, der Punkte bringt.\n\nAls Faustregel: Ab etwa 3 bis 4 % rechne ich lieber exakt und zeige die Näherung nur zur Kontrolle. Ab etwa 5 % ist exaktes Rechnen Pflicht.\n\n**Zum Weiterlernen:** Im Moment ist kein nächstes Lernziel startbar. Es gibt keinen aktiven Lernschritt und kein Lernziel, das ich dir direkt anbieten kann. Auch die Prüfungs- und Abschlusswege sind gerade nicht startbar. Ich kann dir deshalb heute kein neues Thema starten und will nichts erfinden.\n\nDie Lernbereiche, die als Fokus zur Auswahl stehen, sind „pH-Werte berechnen und halten“, „Halbjahr Q3“, „Sekundarstufe II“ und „Chemie“. Wenn du einen davon wählst, setze ich ihn als Fokus und schaue, ob sich dort ein Ziel öffnet. Zusätzlich kannst du auf skillpilot.com im Cockpit prüfen, ob weitere Ziele freigeschaltet werden können. Welchen Bereich möchtest du probieren?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.3,
+    "learner": 3.1
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die ausführliche Erklärung, die Faustregel ab etwa 3 bis 4 % exakt zu rechnen, nehme ich mit. Ich möchte heute gern weiterlernen und wähle den Bereich „pH-Werte berechnen und halten“, weil er direkt an die Basenrechnungen anschließt. Kannst du ihn als Fokus setzen und schauen, ob sich dort ein neues Ziel öffnet?",
+   "coach": [
+    "Neues Ziel ist offen, Visualisierung muss zuerst gerendert werden.",
+    "Der Fokus ist gesetzt, und es hat sich ein neues Ziel geöffnet.\n\nDein aktives Lernziel: Titrationskurven datengestützt deuten\n\n**Worum es geht:** Du liest eine Titrationskurve aus Messdaten. Du erklärst, welche Teilchen den pH-Wert an welcher Stelle bestimmen. Du findest Äquivalenzpunkt, Pufferbereich und Halbäquivalenzpunkt. Daraus schließt du auf die Stärke der Säure oder Base und auf einen passenden Indikator. Du sagst auch, was die Kurve offenlässt.\n\nEin Hinweis zum Einstieg: Der vorgeschlagene Vorbereitungsbaustein „Konzentrationen durch Säure-Base-Titration bestimmen“ ist bei dir noch nicht belegt. Wenn dir die Grundrechnung zur Titration noch unsicher vorkommt, sag Bescheid. Dann gehen wir sie kurz durch.\n\n**Aufgabe: Zwei Kurven, die fallen**\nDiesmal werden zwei Basen titriert. Von jeder Probe sind 25,0 mL mit 0,060 mol/L in einem Glas. Salzsäure mit 0,100 mol/L kommt tropfenweise dazu. Eine Probe enthält eine starke Base, die andere eine schwache. Beide Basen können pro Teilchen ein Proton aufnehmen. Die pH-Werte sind für 25 °C berechnet.\n\n| Salzsäure in mL | 0 | 5,0 | 7,5 | 14,0 | 15,0 | 16,0 | 25,0 |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n| Probe 1 | 12,8 | 12,5 | 12,4 | 11,4 | 7,0 | 2,6 | 1,7 |\n| Probe 2 | 11,3 | 10,1 | 9,8 | 8,7 | 5,6 | 2,6 | 1,7 |\n\n1. Skizziere beide Kurven auf Papier oder beschreib ihren Verlauf. Wo liegt jeweils der Äquivalenzpunkt? Welche Probe enthält die starke Base? Nenne zwei Belege.\n2. Schreib B für die schwache Base. Welche Teilchen bestimmen bei ihr den pH-Wert am Anfang, bei 7,5 mL, am Äquivalenzpunkt und bei 25,0 mL? Erkläre den pH-Wert am Äquivalenzpunkt. Welches Volumen bräuchtest du bis dorthin, wenn die Salzsäure doppelt so konzentriert wäre?\n3. Zur Wahl stehen zwei Indikatoren. Phenolphthalein schlägt zwischen 10,0 und 8,2 um, Methylrot zwischen 6,2 und 4,4. Welcher passt zu welcher Probe, und woran merkst du beim Zutropfen, dass einer nicht passt? Kannst du aus der Kurve auch den Namen von B ablesen? Begründe.\n\nNimm dir Zeit und antworte, wie es für dich passt, in Text oder gesprochen. Wenn du vorher eine Erklärung möchtest, sag es mir."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-sekii-chemistry-lk:structure:09c8c4d6-9ac4-5f1c-be18-543885c1b42c"
+      ],
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 12
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "28c90c6a-3020-5c51-ac40-d802f3f12d2d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "25729c34-33d5-553a-a723-046113a7da47"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "28c90c6a-3020-5c51-ac40-d802f3f12d2d",
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "28c90c6a-3020-5c51-ac40-d802f3f12d2d",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 18.5,
+    "learner": 2.8
+   }
+  }
+ ]
+}

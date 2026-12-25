@@ -6,7 +6,7 @@ Der [kanonische Kurs](kanonischer-kurs-konzept.md) legt Aufbau und Kursgrenzen f
 
 ## 1. Wo wir stehen
 
-Der Zuschnitt ist da: 283 Bausteine in Mathematik, 216 in Physik. Die ersten fünf haben M9, die Bausteine zur Bewegung in der Physik (24. Dezember 2026). Den aktuellen Stand je Baustein berechnet der [Bericht](https://github.com/enpasos/skillpilot/blob/main/docs/qa-ci/status/school-building-block-quality-status.json).
+Der Zuschnitt ist da: 283 Bausteine in Mathematik, 216 in Physik. Alle 15 Physikbausteine der Einführungsphase E1 haben M9 (25. Dezember 2026). Den 18 Mathematikbausteinen des Halbjahrs fehlt nur noch der Durchgang im Chat. Den aktuellen Stand je Baustein berechnet der [Bericht](https://github.com/enpasos/skillpilot/blob/main/docs/qa-ci/status/school-building-block-quality-status.json).
 
 Das lokale Dashboard zeigt auf der Startseite, was bis M9 fehlt, woran wir gerade arbeiten und wann ein Ziel bei gleichbleibendem Tempo erreicht wäre. Gestartet wird es mit `python3 scripts/progress_dashboard.py`. Die Reihenfolge der Pakete steht in `scripts/config/school-m9-packages.json`. Ein Datum erscheint erst, wenn mindestens fünf Bausteine an mindestens drei Tagen geprüft sind. Es reicht höchstens zehnmal so weit wie das bisher Geschaffte.
 
@@ -41,7 +41,7 @@ Die letzten fünf Bausteine von Weg B brachten einen Pull Request mit 488 Dateie
 | Jedes Land einzeln | Zuerst der Kurs ohne Land. Die Länder folgen gesammelt und automatisch geprüft |
 | Fehler fallen im Chat auf | Erst die kostenlosen Rechenprüfungen, dann die Lesung, zuletzt der Chat |
 
-**Der durchgehende Lernweg spart am meisten.** In der Linearen Algebra kosteten beide Durchläufe des ganzen Kurses zusammen rund 113 US-Dollar Listenpreis für 157 Ziele, ein einzelner Baustein-Chat rund 3,50. Hochgerechnet auf beide Fächer sind das etwa 1.300 statt 3.500 US-Dollar. Die ersten fünf Bausteine der Physik bestätigen das: 13 Ziele kosteten mit und ohne AutoPilot zusammen 13,35 US-Dollar, mit Sonnet 5.6 als Coach. Mit Opus 5.5 kostete schon ein Durchlauf 13,77 US-Dollar. Der Coach läuft deshalb weiter mit Sonnet 5.6 (`--model claude-sonnet-5-6`). Bei der Linearen Algebra entsprachen 28 US-Dollar etwa einem Prozentpunkt des Wochenlimits. Dieselben Durchläufe belegen dann den Baustein und den Weg.
+**Der durchgehende Lernweg spart am meisten.** In der Linearen Algebra kosteten beide Durchläufe des ganzen Kurses zusammen rund 113 US-Dollar Listenpreis für 157 Ziele, ein einzelner Baustein-Chat rund 3,50. Hochgerechnet auf beide Fächer sind das etwa 1.300 statt 3.500 US-Dollar. Die ersten fünf Bausteine der Physik bestätigen das: 13 Ziele kosteten mit und ohne AutoPilot zusammen 13,35 US-Dollar, mit Sonnet 5.6 als Coach. Mit Opus 5.5 kostete schon ein Durchlauf 13,77 US-Dollar. Der Coach läuft deshalb weiter mit Sonnet 5.6 (`--model claude-sonnet-5-6`). Die nächsten neun Bausteine mit 23 Zielen kosteten 22,95 US-Dollar. Bei der Linearen Algebra entsprachen 28 US-Dollar etwa einem Prozentpunkt des Wochenlimits, Ende Dezember schon rund 7. Dieselben Durchläufe belegen dann den Baustein und den Weg.
 
 **Jeder prüft einmal.** Eine Lesung je Fassung, eine Korrekturrunde, danach eine gezielte Rückfrage. Eine kleine Textkorrektur löst keine neue Lesereihe aus.
 
@@ -73,6 +73,8 @@ Höchstens fünf Bausteine sind zugleich in Arbeit. Schwere Läufe übernimmt di
    So liegt die Mathematik bereit, wenn die Physik sie braucht, etwa die Ableitung zur Momentangeschwindigkeit. Jedes Halbjahr endet mit dem durchgehenden Lernweg im Chat. In der Qualifikationsphase bauen wir zuerst den Grundkurs, dann den Leistungskurs desselben Halbjahrs. Fehlt eine Grundlage aus der Sek I, bauen wir diesen Baustein sofort mit.
 3. **Die Klassen 5 bis 10.**
 4. **Die Erweiterungen** zuletzt. GK und LK-Kern sind ohne sie abschließbar.
+
+**Ältere Aufgaben verlassen den Kurs ohne Land**, sobald jeder Baustein eines Halbjahrs seine eigene Abschlussaufgabe hat. Sonst prüft der Coach dieselben Ziele zweimal. Der Product Owner bekommt vorher die Liste. Im Katalog, in den Ländern und in den Lernständen bleiben die Aufgaben, und gespeicherte Pläne gelten ohne sie weiter. Die Einführungsphase hat den Anfang gemacht, mit 35 Aufgaben in Mathematik und 34 in Physik (25. Dezember 2026). Für ein weiteres Halbjahr nimmt man sie aus `scripts/config/canonical-course-<Fach>.json` (`practice` und `practiceIds`), trägt sie mit den Abschnitten, die dadurch leer werden, in eine Datei wie `withdrawn-national-tasks-20261225.json` im Backend ein und erzeugt die Sichten neu.
 
 Jede Lieferung endet mit Links zum Ansehen. Nach Q3 und nach der Klasse 10 folgen eine unabhängige Lesung des Kurses für M8 und vollständige Prüfungsaufgaben, in der Oberstufe auf Abiturniveau. Die Auswertung von M8 und M9 für einen ganzen Schulkurs bauen wir bis zum Ende von Q3.
 
@@ -118,7 +120,7 @@ scripts/renew_math_package_digest.sh                                 # etwa fün
 
 ## 6. Offen
 
-- **Vergleichsmaßstab in der Sek I.** Kriterium 3 nennt nur das Abitur. Vorschlag: die Bildungsstandards für den Mittleren Schulabschluss und veröffentlichte zentrale Prüfungen der Klasse 10.
-- **Neun Ziele** des Kurses stehen noch nicht im Katalog, eines in Mathematik und acht in Physik.
-- **Lernkarte `math_seki_c13` (Binomialformel).** Die Lesung vom 22. Dezember verlangt eine Frage ohne die nie eingeführte Schreibweise $B(n;p)$: „$X$ zählt die Treffer in einer Bernoulli-Kette mit $n$ Versuchen und der Trefferwahrscheinlichkeit $p$. Wie groß ist $P(X=k)$?“ Die Kartenprüfung ist an das Mathematikpaket gebunden. Die Änderung kommt deshalb mit dem nächsten Kartenpaket und einem eigenen Nachfolgenachweis. Bis dahin gelten die Lesungen des Bausteins „Von Trefferfolgen zur Binomialformel“ nicht.
+- **Länder für sieben neue Ziele.** Die Bausteine der Qualifikationsphase brauchten sieben Ziele, die im Katalog fehlten. Sie stehen im Kurs ohne Landesbezug. In die Ansichten der Länder kommen sie in einem eigenen Schritt, jeweils mit der amtlichen Fundstelle. Bis dahin sehen Lernende mit einem Land sie nicht.
+- **Ein Ziel fehlt noch** im Katalog: Reibung und Luftwiderstand beim Rodeln (Physik, Klasse 8).
+- **Zwei Lücken in Klasse 5.** Das Distributivgesetz mit Zahlen und das Umrechnen von Flächeneinheiten stehen in keinem Zieltext. Vorerst lehren es die Lektionen zu Rechenausdrücken und zum Rechteck.
 - **23 vorhandene Abschlussaufgaben** verlangen mehr als 85 Prozent der Punkte. Sie bekommen beim Bau eine neue Ausgabe.

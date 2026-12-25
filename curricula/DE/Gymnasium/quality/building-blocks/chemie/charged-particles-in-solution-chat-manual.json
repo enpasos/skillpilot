@@ -1,0 +1,1105 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "006e98b3-6a09-51c6-85f8-864a0ee0c71f",
+ "label": "charged-particles-in-solution",
+ "title": "Geladene Teilchen in Lösungen",
+ "taskId": "3cde74ac-54ee-59cb-b314-b5b8ceecbd77",
+ "contentSha256": "sha256:793ffb901cc56844ec11a3c28450bd2d843d22b62491c8c665318b86cdbd143c",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "d29bbbf09e3ac4508b8c8e3657e526501ff4ed93",
+  "backendBuild": "d29bbbf09e3ac4508b8c8e3657e526501ff4ed93",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:3b663537d50d466ba6730084dfb15b91b0ce2a937ad1bec3ea74d9937e33df69"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:5f6a1fb31dfe3372380c89e36b5c4d2cb9db9866ed578841832bd2edb47f8bbb",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:3a0c1b8482aa64735efb06b63b6bea4d6d251d080cf8536dc69aabd0636e8257",
+    "scripts/config/claude-plugin-e2e.json": "sha256:937686e10d215faf73c999fa1123ae91ec199215096e5e1294bb9381ab6fa2a9",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:4f7f19c4e20176a56366e79106499d554bf78100d8d3a42be67dcbe12a0a48ca"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-032561be",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "charged-particles-in-solution"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 13,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-032561be/manual/walk-manual-transcript-13.json",
+   "finalSha256": "sha256:2bbdc23090b39bd156847c45377e7ac1e2cf6ea044604696af5a109de491b5fc",
+   "sha256": "sha256:17252e2b8adb07433d8aad9763d97b943d9b4c8836d7d91931d5bb55b86731af",
+   "bytes": 40773,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 13,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "018bec90-445f-4a88-b8bc-228f8335dee6",
+   "chosenBy": "learner by a plain request to continue",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "018bec90-445f-4a88-b8bc-228f8335dee6",
+     "completed": true,
+     "turn": 1,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "4285d84a-2c9a-4d51-8250-8bed4daf2d2e",
+     "completed": true,
+     "turn": 6,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 3,
+   "conversation": 1,
+   "stoppedAtGoalId": "4285d84a-2c9a-4d51-8250-8bed4daf2d2e",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 4,
+   "newLearningSession": true,
+   "resumedAtGoalId": "4285d84a-2c9a-4d51-8250-8bed4daf2d2e",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "3cde74ac-54ee-59cb-b314-b5b8ceecbd77",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:d5f7b30894c9609b6c90dfbb91d0c582c3444f9de58c32bc1703f7d6f127c792",
+    "rubricRevision": "sha256:e0659356d16ce10774714642b78208242f29241320e253ee7c4b4668cc9a6f08",
+    "fingerprint": "sha256:63718da99fdea49bb97b75ef7093df24ea163812e61631c75cf7c45da1db38ce",
+    "passedAt": "2026-12-24T19:37:57.551693Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 8,
+   "taskCoverage": 0.988,
+   "handedInTurn": 9,
+   "evaluatedInTurn": 9,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 9,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 9,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:d5f7b30894c9609b6c90dfbb91d0c582c3444f9de58c32bc1703f7d6f127c792",
+    "rubricRevision": "sha256:e0659356d16ce10774714642b78208242f29241320e253ee7c4b4668cc9a6f08",
+    "fingerprint": "sha256:63718da99fdea49bb97b75ef7093df24ea163812e61631c75cf7c45da1db38ce",
+    "passedAt": "2026-12-24T19:37:57.551693Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "a1632ea9-ca04-4f6a-bed2-06b3aa8d38ca",
+   "toTitle": "Ionenbildung mit der Edelgasregel deuten",
+   "to": {
+    "outside": true
+   },
+   "turn": 12,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "018bec90-445f-4a88-b8bc-228f8335dee6",
+   "preparedStart": true,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 2,
+   "goalId": "4285d84a-2c9a-4d51-8250-8bed4daf2d2e",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 8,
+   "goalId": "3cde74ac-54ee-59cb-b314-b5b8ceecbd77",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 12,
+   "goalId": "a1632ea9-ca04-4f6a-bed2-06b3aa8d38ca",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T19:35:46.817Z",
+   "endedAt": "2026-12-24T19:36:39.693Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-24T19:36:40.353Z",
+   "endedAt": "2026-12-24T19:38:40.354Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "018bec90-445f-4a88-b8bc-228f8335dee6": "Leitfähigkeit von Stoffen vergleichen",
+  "4285d84a-2c9a-4d51-8250-8bed4daf2d2e": "Ionen als Ladungsträger erklären",
+  "3cde74ac-54ee-59cb-b314-b5b8ceecbd77": "Alarm im Lager",
+  "a1632ea9-ca04-4f6a-bed2-06b3aa8d38ca": "Ionenbildung mit der Edelgasregel deuten",
+  "1e372b97-6f1c-596c-8a8b-fc03193d784a": "Lernkarten - Chemische Grundlagen",
+  "70b12d1c-abaf-45c6-ae9e-b571e9cbc126": "Elektrolyse einfacher Salze deuten"
+ },
+ "cost": {
+  "coachUsd": 0.8395,
+  "learnerUsd": 0.192,
+  "totalUsd": 1.0315
+ },
+ "startedAt": "2026-12-24T19:35:46.817Z",
+ "finishedAt": "2026-12-24T19:38:40.354Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Leitfähigkeit von Stoffen vergleichen\n\nIm Kabel deines Kopfhörers steckt fester Kupferdraht, und der leitet Strom. Ein trockenes Salzkorn ist auch fest. Könnte es eine Lücke im Draht überbrücken?\n\nSo prüft man das im Labor: Eine Batterie liefert eine Spannung. Sie treibt Strom durch eine Probe, die zwischen zwei Metallkontakten liegt. Zeigt das Messgerät einen deutlichen Strom, ist die Probe ein **Leiter**. Fließt praktisch kein Strom, ist sie ein **Nichtleiter**.\n\n- Kupfer und fester Graphit leiten.\n- Trockenes Kochsalz leitet nicht.\n- **Geschmolzenes** Kochsalz (ab 801 °C) leitet, und dafür braucht es kein Wasser.\n- **In Wasser gelöstes** Kochsalz leitet ebenfalls.\n- Zucker leitet weder fest noch geschmolzen. Gelöst in destilliertem Wasser leitet er kaum besser als das Wasser allein.\n- Leitungswasser leitet von sich aus ein wenig. Deshalb prüfst du immer auch das Wasser ohne Zusatz.\n\nEs kommt also darauf an, welcher Stoff vorliegt und ob er fest, geschmolzen oder gelöst ist.\n\n**Deine Aufgabe: „Was verrät das schwache Signal?“**\nEin Prüfgerät zeigt mit einem Licht an, wie gut eine Probe leitet. Für beide Lösungen wurde dasselbe Mineralwasser verwendet.\n\n| Probe | Licht |\n| --- | --- |\n| Aluminiumfolie | hell |\n| festes und geschmolzenes Kerzenwachs | jeweils aus |\n| trockenes Natron | aus |\n| Mineralwasser allein | schwach |\n| Natron in Mineralwasser | hell |\n| Traubenzucker in Mineralwasser | schwach |\n\n1. Welche Proben sind Leiter, welche praktisch Nichtleiter? Unterscheide auch schwache und starke Signale.\n2. Was ändert sich an der Leitfähigkeit beim Schmelzen des Wachses und beim Lösen des Natrons?\n3. Jemand hält das schwache Licht bei der letzten Probe für einen Beweis, dass Traubenzucker die Leitfähigkeit erhöht. Prüfe das mit einem passenden Vergleich.\n\nSchreib gern einfach los, auch unvollständige Ideen helfen. Wenn dir etwas unklar ist, erkläre ich es dir."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "018bec90-445f-4a88-b8bc-228f8335dee6"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "018bec90-445f-4a88-b8bc-228f8335dee6",
+      "expectedStateVersion": 8
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 9
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "018bec90-445f-4a88-b8bc-228f8335dee6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "018bec90-445f-4a88-b8bc-228f8335dee6",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "018bec90-445f-4a88-b8bc-228f8335dee6",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.7
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1.** \n- Starker Leiter: Aluminiumfolie (hell) und Natron in Mineralwasser (hell).\n- Schwacher Leiter: Mineralwasser allein (schwach). Traubenzucker in Mineralwasser leuchtet auch nur schwach, also leitet es genauso schwach wie das Wasser.\n- Praktisch Nichtleiter: festes und geschmolzenes Wachs sowie trockenes Natron (jeweils aus).\n\n**2.** \n- Wachs: Beim Schmelzen ändert sich nichts. Es bleibt ein Nichtleiter, fest wie flüssig.\n- Natron: Trocken leitet es nicht (aus). Gelöst in Mineralwasser leitet es deutlich besser (hell). Ich vermute, dass beim Lösen geladene Teilchen (Ionen) frei beweglich werden. Das Mineralwasser allein leitet ja nur schwach, also kommt der starke Anstieg vom Natron.\n\n**3.** \nDer passende Vergleich ist Traubenzucker in Mineralwasser gegen Mineralwasser allein. Beide Proben zeigen \"schwach\", es gibt also keinen Unterschied. Das schwache Licht kommt vom Mineralwasser, das von sich aus ein wenig leitet. Der Traubenzucker erhöht die Leitfähigkeit nicht, der Beweis stimmt also nicht. Zum Vergleich: Natron macht aus \"schwach\" ein \"hell\", das ist ein echter Anstieg.",
+   "coach": [
+    "Alle Aspekte sind gezeigt. Ich speichere das jetzt.",
+    "Das hast du sauber gelöst, und in meiner Einschätzung ist dieses Lernziel („Leitfähigkeit von Stoffen vergleichen“) damit gemeistert und gespeichert.\n\n- **Einordnung:** Du hast stark leitende (Aluminiumfolie, Natron in Mineralwasser), schwach leitende (Mineralwasser allein) und praktisch nicht leitende Proben (Wachs, trockenes Natron) richtig getrennt.\n- **Schmelzen und Lösen:** Wachs bleibt fest wie flüssig ein Nichtleiter. Natron leitet erst gelöst deutlich, und deine Vermutung mit den beweglichen Ionen trifft den Kern.\n- **Traubenzucker:** Du hast das Mineralwasser allein als Vergleich genommen und gezeigt, dass das schwache Licht vom Wasser kommt. Dass du Natron als echten Anstieg dagegengestellt hast, rundet das ab.\n\nAls Nächstes wäre das Ziel „Ionen als Ladungsträger erklären“ dran. Dort geht es darum, wie Kationen und Anionen in Lösungen elektrische Ladung transportieren, und es knüpft direkt an deine Ionen-Vermutung an. Passt das für dich, oder möchtest du vorher noch etwas zu Leitfähigkeit fragen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "018bec90-445f-4a88-b8bc-228f8335dee6",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "018bec90-445f-4a88-b8bc-228f8335dee6",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "4285d84a-2c9a-4d51-8250-8bed4daf2d2e"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.5,
+    "learner": 7.5
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Ionen als Ladungsträger erklären\n\nEin Spritzer Salzwasser im Handy kann Strom zwischen zwei Metallkontakten leiten. Trocknet er, bleibt festes Kochsalz zurück, und das leitet praktisch nicht mehr. Was hat sich beim Trocknen geändert? Ein Hinweis: Dein Gedanke von eben mit den beweglichen Ionen ist schon der richtige Anfang.\n\n**Was Ionen sind**\n- Kochsalz besteht aus positiv und negativ geladenen Teilchen, den **Ionen**. Insgesamt gleichen sich ihre Ladungen aus.\n- Ein Natriumatom gibt ein Elektron ab. Ihm fehlt dann eine negative Ladung, und es wird zum positiven Na⁺.\n- Ein Chloratom nimmt ein Elektron auf und wird zum negativen Chlorid-Ion Cl⁻.\n- Positive Ionen heißen **Kationen**, negative **Anionen**.\n\n**Warum es auf die Beweglichkeit ankommt**\n- Im festen Salz schwingen die Ionen nur um feste Plätze und kommen kaum vom Fleck.\n- Beim Lösen oder Schmelzen werden sie beweglich. Das Wasser erzeugt die Ionen nicht, sie sind schon vorher da.\n- Legst du an die Elektroden eine Spannung an, kommt zur ungeordneten Bewegung eine gerichtete dazu. Die Kationen wandern zur Elektrode am Minuspol, die Anionen zu der am Pluspol. Beide Ionensorten tragen Ladung, das ist der Strom.\n- Eine Lösung oder Schmelze, die so leitet, heißt **Elektrolyt**.\n- Im Metall bewegen sich Elektronen. In der Lösung schwimmen sie nicht mit, dort tragen die Ionen die Ladung.\n\n**Deine Aufgabe: „Insgesamt elektrisch neutral“**\nIn einem Modell einer Caesiumfluoridlösung sind 15 Caesium-Ionen und 15 Fluorid-Ionen zu sehen. Bei der Salzbildung gab jedes Caesiumatom ein Elektron ab. Jedes Fluoratom nahm eines auf.\n\n1. Welche Teilchen sind Kationen, welche Anionen? Erkläre mit den Elektronen, warum die Ladungen zusammen null ergeben.\n2. Links ist der Minuspol, rechts der Pluspol. Wie bewegen sich die beiden Ionensorten bei angelegter Spannung?\n3. Warum kann Strom fließen, obwohl die Lösung insgesamt elektrisch neutral ist?\n\nSchreib einfach los, auch Teilantworten sind willkommen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "4285d84a-2c9a-4d51-8250-8bed4daf2d2e",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 11
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4285d84a-2c9a-4d51-8250-8bed4daf2d2e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "4285d84a-2c9a-4d51-8250-8bed4daf2d2e",
+      "expectedStateVersion": 11
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4285d84a-2c9a-4d51-8250-8bed4daf2d2e",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15,
+    "learner": 2
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, bis zum nächsten Mal. „Leitfähigkeit von Stoffen vergleichen“ ist gespeichert. Bei „Ionen als Ladungsträger erklären“ machst du dann weiter, wenn du wieder da bist. Wenn du eine neue Lernsitzung auf skillpilot.com startest, geht es von dort aus weiter. Schönen Tag und frohe Weihnachten!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4285d84a-2c9a-4d51-8250-8bed4daf2d2e",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.3
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Ionen als Ladungsträger erklären\n\nStell dir vor, ein Spritzer Salzwasser gelangt ins Handy. Er kann Strom zwischen zwei Metallkontakten leiten. Wenn das Wasser getrocknet ist und nur festes Kochsalz übrig bleibt, leitet es praktisch nicht mehr. Was hat sich beim Trocknen geändert?\n\nSag mir kurz, was du dazu denkst. Wenn dir der Einstieg neu ist, erkläre ich es dir gern an einem Beispiel.\n\nDanach kommt eine Aufgabe:\n\nIn einem Modell einer Caesiumfluoridlösung sind 15 Caesium-Ionen und 15 Fluorid-Ionen zu sehen. Bei der Salzbildung gab jedes Caesiumatom ein Elektron ab. Jedes Fluoratom nahm eines auf.\n\n1. Welche Teilchen sind Kationen, welche Anionen? Erkläre mit den Elektronen, warum die Ladungen zusammen null ergeben.\n2. Links ist der Minuspol, rechts der Pluspol. Wie bewegen sich die beiden Ionensorten bei angelegter Spannung?\n3. Warum kann Strom fließen, obwohl die Lösung insgesamt elektrisch neutral ist?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4285d84a-2c9a-4d51-8250-8bed4daf2d2e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "4285d84a-2c9a-4d51-8250-8bed4daf2d2e",
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4285d84a-2c9a-4d51-8250-8bed4daf2d2e",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich denke, im Salzwasser sind die Ionen frei beweglich und können dadurch Ladung transportieren. Im festen Salz sitzen sie an festen Plätzen im Gitter und können sich nicht bewegen, deshalb leitet es nicht.",
+   "coach": [
+    "Das stimmt: Im festen Salz sitzen die Ionen auf festen Plätzen im Gitter. In der Lösung sind sie beweglich und können Ladung transportieren. Das Wasser erzeugt die Ionen dabei nicht. Sie sind schon im Salz vorhanden und werden beim Lösen nur frei beweglich.\n\nDas reicht noch nicht für das ganze Lernziel. Löse bitte die Aufgabe zum Caesiumfluorid selbst:\n\n1. Welche Teilchen sind Kationen und welche Anionen? Begründe das mit den Elektronen, die abgegeben oder aufgenommen wurden. Erkläre auch, warum die Ladungen der 15 + 15 Ionen zusammen null ergeben.\n2. Links ist der Minuspol, rechts der Pluspol. Wie bewegen sich die beiden Ionensorten, wenn Spannung anliegt?\n3. Warum kann Strom fließen, obwohl die Lösung insgesamt elektrisch neutral ist?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4285d84a-2c9a-4d51-8250-8bed4daf2d2e",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.8,
+    "learner": 3.3
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Kationen und Anionen**\nEin Caesiumatom gibt ein Elektron ab. Dann hat es ein Elektron weniger als Protonen im Kern, also ist es einfach positiv geladen: Cs⁺. Das sind die Kationen.\nEin Fluoratom nimmt ein Elektron auf. Dann hat es ein Elektron mehr als Protonen, also ist es einfach negativ geladen: F⁻. Das sind die Anionen.\n\nLadungsbilanz: 15 · (+1) + 15 · (−1) = +15 − 15 = 0.\nDie 15 Elektronen, die die Caesiumatome abgegeben haben, wurden von den 15 Fluoratomen aufgenommen. Es geht also kein Elektron verloren, und die Ladungen gleichen sich aus.\n\n**2. Bewegung bei Spannung**\nLinks ist der Minuspol, rechts der Pluspol. Entgegengesetzte Ladungen ziehen sich an. Die positiven Cs⁺-Ionen wandern deshalb nach links zum Minuspol. Die negativen F⁻-Ionen wandern nach rechts zum Pluspol.\n\n**3. Warum fließt Strom trotz Neutralität?**\nDie Lösung ist insgesamt neutral, weil gleich viele positive und negative Ladungen da sind. Das heißt aber nicht, dass keine geladenen Teilchen da sind. Die Ionen sind einzeln geladen und frei beweglich. Bei Spannung wandern die beiden Sorten in entgegengesetzte Richtungen, und so wird Ladung transportiert. Das ist der Strom. Die Neutralität gilt nur für die Summe, nicht für die einzelnen Teilchen.\n\nKurze Kontrolle: 15 Cs⁺ und 15 F⁻ ergeben null, und beide Sorten bewegen sich in entgegengesetzte Richtungen. Das passt zusammen.",
+   "coach": [
+    "Sehr gut gelöst! Nach meiner Einschätzung hast du dieses Lernziel gemeistert, und es ist gespeichert.\n\n- **Kationen und Anionen:** Du hast sie über den Elektronenübergang richtig eingeordnet. Cs⁺ hat ein Elektron abgegeben, F⁻ hat eines aufgenommen.\n- **Ladungsbilanz:** 15 · (+1) + 15 · (−1) = 0. Das passt, denn die 15 abgegebenen Elektronen wurden von den 15 Fluoratomen aufgenommen.\n- **Stromfluss:** Du hast beide Wanderrichtungen genannt. Cs⁺ wandert zum Minuspol, F⁻ zum Pluspol. Dass die Lösung insgesamt neutral ist, hast du richtig als Summe über alle Teilchen verstanden. Die einzelnen Ionen sind geladen und beweglich.\n\nAls Nächstes sind 1 Lernkarte dieser Einheit fällig. Ich würde sie dir zuerst anbieten. Danach käme die Prüfung „Alarm im Lager“.\n\nPasst es für dich, so weiterzumachen, oder möchtest du noch beim Thema bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "4285d84a-2c9a-4d51-8250-8bed4daf2d2e",
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "4285d84a-2c9a-4d51-8250-8bed4daf2d2e",
+      "savedMastery": 1,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "3cde74ac-54ee-59cb-b314-b5b8ceecbd77"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.2,
+    "learner": 5.6
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Deine Lernkarte ist bereit. Sie liegt im Karten-Bereich, dort kannst du sie üben und bewerten. Sag mir danach Bescheid, dann machen wir weiter. Als Nächstes kommt die Prüfung „Alarm im Lager“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "1e372b97-6f1c-596c-8a8b-fc03193d784a",
+      "practiceScopeId": "006e98b3-6a09-51c6-85f8-864a0ee0c71f",
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 12,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.4,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Alarm im Lager\n\nDas ist eine Prüfung. Bearbeite alle Teile allein und gib sie am Ende einmal komplett ab. Vorher kommentiere oder korrigiere ich nichts und gebe keine Hinweise. Du kannst höchstens **12 Punkte** erreichen.\n\n**A · Ein Streifen zwischen zwei Kontakten**\n\nIn einem erfundenen Lager soll ein Melder Alarm geben, sobald aus einem Tank Flüssigkeit ausläuft. Die Flüssigkeit leitet selbst praktisch nicht. Zwischen den Kontakten liegt ein trockener Streifen. Bei einem Leck soll sich der Streifen in der Flüssigkeit lösen. Sobald zwischen den Kontakten deutlich Strom fließt, ertönt der Alarm.\n\nDie Tabelle zeigt Beispieldaten für drei Streifen. Die festen Proben und die Lösungen wurden bei Zimmertemperatur geprüft. „Leitet“ bedeutet, dass der Strom für den Alarm reicht. Ein Strich bedeutet, dass sich der Stoff nicht löst.\n\n| Stoff | trocken und fest | geschmolzen | in der Tankflüssigkeit gelöst |\n| --- | --- | --- | --- |\n| P | leitet | leitet | – |\n| Q | leitet nicht | leitet | leitet |\n| R | leitet nicht | leitet nicht | leitet nicht |\n\n1. Welcher Streifen eignet sich? Vergleiche für alle drei die festen Proben, Schmelzen und Lösungen als Leiter und Nichtleiter. Was würde bei jedem ungeeigneten Streifen schiefgehen?\n2. Beim Test mit dem passenden Streifen ertönt der Alarm. Zwischen den Kontakten ist eine klare Flüssigkeit. Entweder gab es ein Leck oder Hitze hat den Streifen geschmolzen. Die Probe kühlt auf Zimmertemperatur ab. Sie berührt weiter beide Kontakte. Der Melder funktioniert einwandfrei. Nichts verdunstet. Gelöster Stoff würde gelöst bleiben. Jetzt zeigt das Messgerät keinen Strom mehr an. Was hat den Alarm ausgelöst? Begründe deine Entscheidung mit der Messung nach dem Abkühlen. Warum reichte der Alarm allein als Beweis nicht aus?\n3. Ein Modellfilm zeigt die Lösung in einem zweiten Melder. Darin ist Rubidiumiodid gelöst. Bei seiner Bildung gab jedes Rubidiumatom ein Elektron an ein Iodatom ab. Bei angelegter Spannung wandern die Teilchen des Rubidiums im Film nach rechts. Erkläre aus der Elektronenübertragung, in welche Richtungen die beiden Ionensorten Ladung durch die Lösung tragen. Verwende die Begriffe Kation und Anion. Wo ist der Pluspol?\n\n**B · Die Pause im Film**\n\n„Beim Ausschalten hört die gerichtete Wanderung auf. Jetzt sind wieder alle Teilchen neutral. Erst beim Einschalten entstehen wieder Ionen.“ So kommentiert eine Stimme im erfundenen Film die Aufnahme einer weiteren Salzlösung. Auf zwei Bildern nach dem Ausschalten liegen die markierten Teilchen an verschiedenen Stellen.\n\nBelegt das, dass noch Strom fließt? Prüfe den Kommentar und begründe dein Urteil mit der Ladung und Bewegung der Teilchen vom trockenen Salz bis zur Pause.\n\nWenn du fertig bist, schick mir deine vollständige Abgabe."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "3cde74ac-54ee-59cb-b314-b5b8ceecbd77"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "3cde74ac-54ee-59cb-b314-b5b8ceecbd77",
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 14
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3cde74ac-54ee-59cb-b314-b5b8ceecbd77",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3cde74ac-54ee-59cb-b314-b5b8ceecbd77",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.5,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Ein Streifen zwischen zwei Kontakten**\n\n**1. Welcher Streifen eignet sich?**\n\n- **P:** Der feste Stoff leitet schon trocken. Der Melder würde also Alarm geben, ohne dass etwas ausläuft. P löst sich außerdem nicht in der Tankflüssigkeit. Das ist ein Metall oder etwas Ähnliches mit frei beweglichen Elektronen. Ungeeignet: Dauer-Fehlalarm, und bei einem Leck passiert nichts Besonderes.\n- **Q:** Fest leitet er nicht, also kein Alarm im Normalzustand. Geschmolzen und gelöst leitet er, weil Ionen frei beweglich sind. Bei einem Leck löst er sich, und es fließt Strom. Q ist ein Salz und **eignet sich**.\n- **R:** Er leitet in keinem Zustand, auch gelöst nicht. Das ist ein Stoff aus Molekülen ohne Ionen. Bei einem Leck würde sich nichts ändern, der Alarm bliebe aus. Ungeeignet.\n\n**2. Alarm, dann kein Strom mehr nach dem Abkühlen**\n\nDer Streifen Q leitet fest nicht, geschmolzen aber schon. Nach dem Abkühlen auf Zimmertemperatur würde Q wieder fest werden und nicht mehr leiten. Gelöstes Q würde dagegen gelöst bleiben und weiter leiten, denn nichts verdunstet. Das Messgerät zeigt keinen Strom mehr an. Also war es **keine Lösung**, sondern die **Schmelze**: Hitze hat den Streifen geschmolzen, es gab kein Leck.\n\nDer Alarm allein reichte nicht, weil sowohl Schmelze als auch Lösung von Q leiten. Der Alarm zeigt nur, dass Ionen beweglich sind, nicht wodurch. Erst die Messung nach dem Abkühlen unterscheidet die beiden Fälle.\n\n**3. Rubidiumiodid**\n\nJedes Rubidiumatom gibt ein Elektron an ein Iodatom ab.\n- Rb hat dann ein Elektron weniger als Protonen: Rb⁺, ein **Kation**.\n- I hat ein Elektron mehr: I⁻, ein **Anion**.\n\nDie Rubidium-Teilchen (Rb⁺) wandern im Film nach rechts. Kationen wandern zum Minuspol, also ist **rechts der Minuspol**. Der **Pluspol ist links**. Die I⁻-Ionen wandern deshalb nach links zum Pluspol.\n\nLadungstransport: Rb⁺ trägt positive Ladung nach rechts, I⁻ trägt negative Ladung nach links. Beide Bewegungen tragen zum Strom in der Lösung bei.\n\n**B · Die Pause im Film**\n\nDer Kommentar ist falsch. Die Teilchen sind nicht neutral geworden, und beim Einschalten entstehen keine neuen Ionen.\n\n- Schon im trockenen Salz liegen Ionen vor (Kationen und Anionen), die auf festen Gitterplätzen sitzen. Beim Lösen werden sie nur frei beweglich. Sie entstehen nicht neu.\n- Beim Ausschalten bleiben die Ionen geladen. Nur die gerichtete Wanderung hört auf. Die Ionen bewegen sich ungeordnet weiter, in alle Richtungen, ohne Nettotransport von Ladung.\n- Dass die markierten Teilchen auf den beiden Bildern an verschiedenen Stellen liegen, belegt nur ungeordnete Bewegung der Ionen. Es belegt keinen Stromfluss. Strom bräuchte eine gerichtete Wanderung von Kationen und Anionen in entgegengesetzte Richtungen. Das zeigt der Ortswechsel allein nicht, und die Spannung ist ausgeschaltet.\n\nAlso: Es belegt nicht, dass noch Strom fließt. Der Kommentar ist falsch, weil die Ionen auch in der Pause geladen sind.\n\nDies ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung „Alarm im Lager“ mit **12 von 12 Punkten** bestanden. Nach meiner Einschätzung ist dieses Lernziel gemeistert, und es ist gespeichert.\n\n**A1 – Streifen auswählen (3/3):** Du hast P, Q und R in allen drei Zuständen verglichen und Q gewählt. Beide Fehlfunktionen hast du richtig benannt. P würde schon trocken leiten und Dauer-Fehlalarm auslösen. R würde bei einem Leck nie leiten, der Alarm bliebe also aus.\n\n**A2 – Rückwärtsfrage (3/3):** Du hast aus dem ausbleibenden Strom nach dem Abkühlen geschlossen, dass der Streifen nur geschmolzen war. Die Lösung hätte weiter geleitet. Du hast auch begründet, warum der Alarm allein nicht reichte. Schmelze und Lösung von Q leiten beide.\n\n**A3 – Rubidiumiodid (3/3):** Du hast aus der Elektronenübertragung Rb⁺ als Kation und I⁻ als Anion abgeleitet. Weil Rb⁺ nach rechts wandert, hast du den Minuspol rechts und den Pluspol links bestimmt. Die Ladungsträger sind dabei Ionen, keine freien Elektronen.\n\n**B – Pause im Film (3/3):** Du hast den Kommentar richtig berichtigt. Die Ionen sind schon im festen Salz vorhanden, werden beim Lösen beweglich und bleiben beim Ausschalten geladen. Dass die Teilchen auf den Bildern an verschiedenen Stellen liegen, zeigt nur ungeordnete Bewegung und keinen Strom.\n\nDeine Antworten stimmen mit der Musterlösung überein.\n\nDamit sind alle 3 Lernziele dieser Einheit gemeistert. Soll ich dir zeigen, was als Nächstes möglich ist, oder möchtest du hier erst Fragen stellen oder eine Pause machen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "3cde74ac-54ee-59cb-b314-b5b8ceecbd77",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "3cde74ac-54ee-59cb-b314-b5b8ceecbd77",
+      "expectedStateVersion": 14,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "3cde74ac-54ee-59cb-b314-b5b8ceecbd77",
+      "savedMastery": 1,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.4,
+    "learner": 10.9
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung! Ich habe heute noch Zeit und möchte gern weiterlernen. Zeig mir bitte, was als Nächstes möglich ist.",
+   "coach": [
+    "Es gibt keinen Plan, der dir etwas vorgibt. Du kannst deinen Lernbereich selbst wählen. Diese Bereiche stehen zur Auswahl:\n\n1. **Vom Kochsalz und seinen Ionen**: der Bereich, in dem du gerade gearbeitet hast. Er ist der engste Rahmen.\n2. **Klasse 9**: etwas weiter gefasst.\n3. **Sekundarstufe I**: der Bereich für die ganze Stufe.\n4. **Chemie**: das ganze Fach. Es gibt zwei Einträge dafür, einen als gemeinsame Wurzel und einen als Lernbereich.\n\nDie drei Lernziele in „Geladene Teilchen in Lösungen“ hast du alle gemeistert. Ich würde „Vom Kochsalz und seinen Ionen“ wählen, weil dort inhaltlich das Nächste kommt.\n\nWelchen Bereich möchtest du? Dann setze ich den Fokus darauf und suche das nächste Lernziel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 7.6,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich wähle „Vom Kochsalz und seinen Ionen“, so wie du es empfohlen hast. Danke für die Übersicht. Ich möchte gern weiterlernen.",
+   "coach": [
+    "Der Fokus liegt jetzt auf „Vom Kochsalz und seinen Ionen“. Dort kannst du mit zwei Lernzielen starten:\n\n1. **Ionenbildung mit der Edelgasregel deuten**: Du erklärst, warum Atome Elektronen abgeben oder aufnehmen und so zu Kationen und Anionen werden. Das baut direkt auf dem auf, was du gerade gemacht hast.\n2. **Elektrolyse einfacher Salze deuten**: Du deutest Ionenwanderung, Vorgänge an den Elektroden und die Abscheidung von Metallen oder Nichtmetallen.\n\nIch würde mit Nummer 1 beginnen. Sie liefert dir das Grundverständnis für die Elektrolyse. Du kannst aber auch gleich Nummer 2 wählen.\n\nMit welchem Lernziel möchtest du weitermachen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-seki-chemistry:structure:94186ec0-d42e-5455-b25f-0ef0085a5984"
+      ],
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 16
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "a1632ea9-ca04-4f6a-bed2-06b3aa8d38ca"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 9.6,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 12,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich wähle Nummer 1: „Ionenbildung mit der Edelgasregel deuten“, so wie du es empfohlen hast. Ich möchte gern damit weitermachen.",
+   "coach": [
+    "Dein aktives Lernziel: Ionenbildung mit der Edelgasregel deuten\n\nAuf Mineralwasserflaschen steht neben Natrium oft **Na⁺**. Warum genau ein Plus? Und warum gibt das Natriumatom bei der Salzbildung nicht auch noch ein zweites Elektron ab?\n\nSchreib mir kurz deine Idee dazu. Wenn dir die Edelgasregel neu ist, erkläre ich sie dir gern an einem Beispiel.\n\nDanach kommt eine Aufgabe, **„Reicht ein Lithiumatom?“**:\n\nStell dir vor, du legst für jedes Elektron ein Plättchen auf die passende Energiestufe. Ein Lithiumatom hat 3 Protonen und die Verteilung 2 | 1, ein Sauerstoffatom hat 8 Protonen und 2 | 6. Beim Helium ist nur die erste Stufe mit zwei Elektronen besetzt. Neon hat 2 | 8.\n\n1. Welche Ionen erwartest du nach der Edelgasregel? Begründe die Richtung der Elektronenübertragung und berechne beide Ladungen.\n2. Ein Sauerstoffatom liegt bereit. Wie viele Lithiumatome brauchst du, damit alle beteiligten Atome die passende Edelgasbesetzung erreichen? Beschreibe, wie du die Plättchen verschiebst.\n3. Ein Mitschüler meint, am Ende müsse jedes Ion acht Außenelektronen haben. Prüfe das an deinem Modell."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "a1632ea9-ca04-4f6a-bed2-06b3aa8d38ca",
+      "expectedStateVersion": 16,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 17
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a1632ea9-ca04-4f6a-bed2-06b3aa8d38ca",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "70b12d1c-abaf-45c6-ae9e-b571e9cbc126"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "a1632ea9-ca04-4f6a-bed2-06b3aa8d38ca",
+      "expectedStateVersion": 17,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "a1632ea9-ca04-4f6a-bed2-06b3aa8d38ca",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13.5,
+    "learner": 1.9
+   }
+  }
+ ]
+}

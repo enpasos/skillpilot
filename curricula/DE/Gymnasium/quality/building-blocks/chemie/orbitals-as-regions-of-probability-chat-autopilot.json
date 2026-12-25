@@ -1,0 +1,786 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "b7016543-1870-549d-8248-d003e01e01a8",
+ "label": "orbitals-as-regions-of-probability",
+ "title": "Orbitale als Wahrscheinlichkeitsräume",
+ "taskId": "fb374580-f9a0-577c-babd-1636c278f6af",
+ "contentSha256": "sha256:bacc43ec2a2f7ae42dfb57879ca75ab593e998d351f0aa800d4cf1a15030b36f",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "d29bbbf09e3ac4508b8c8e3657e526501ff4ed93",
+  "backendBuild": "d29bbbf09e3ac4508b8c8e3657e526501ff4ed93",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:4b41ecb03933e7c0fb66104281377791c266090d68abfacf634e63c71bc3eab4"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ea8080bd9adc1b3049b76459af6ccbc14bdf474319142f76eeb5cb4983578c6b",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:8ab68f9f30237e55455a9d40b61aa904073389f3c40211002ed2d0b5a5ba66f5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:937686e10d215faf73c999fa1123ae91ec199215096e5e1294bb9381ab6fa2a9",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:4f7f19c4e20176a56366e79106499d554bf78100d8d3a42be67dcbe12a0a48ca"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-75e1f56b",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "orbitals-as-regions-of-probability"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 9,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-75e1f56b/autopilot/walk-autopilot-transcript-9.json",
+   "finalSha256": "sha256:b317272cd14e492237f946f531edf22c48e58cc58c168effda3bf8c3a9d4670a",
+   "sha256": "sha256:3f42236202078a72bc615e88ba009c9581d10fdda65b004d0e5239194f340f49",
+   "bytes": 37870,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 24,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "0acc8cd2-be6d-567e-a023-1d9e90475510",
+   "chosenBy": "backend",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "0acc8cd2-be6d-567e-a023-1d9e90475510",
+     "completed": true,
+     "turn": 1,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "fbc5a920-05d6-53c8-9fc0-a5f4e57f2c6d",
+     "completed": true,
+     "turn": 4,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 2,
+   "conversation": 1,
+   "stoppedAtGoalId": "fbc5a920-05d6-53c8-9fc0-a5f4e57f2c6d",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 3,
+   "newLearningSession": true,
+   "resumedAtGoalId": "fbc5a920-05d6-53c8-9fc0-a5f4e57f2c6d",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "fb374580-f9a0-577c-babd-1636c278f6af",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:8b011b2668b655d7394087deb9cc20ce8a8ab6a156078e88f7b3e50f39c99745",
+    "rubricRevision": "sha256:a4ea0e1c4307344a5216a3b3063c07eb361b3371e592e6923e4cb49204bdb34e",
+    "fingerprint": "sha256:2d0cfbc1a33808578c51844fc6db236386c04d50398f76346fbf5e2194fa2434",
+    "passedAt": "2026-12-24T19:51:56.109064Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 5,
+   "taskCoverage": 0.981,
+   "handedInTurn": 6,
+   "evaluatedInTurn": 6,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 6,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 6,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:8b011b2668b655d7394087deb9cc20ce8a8ab6a156078e88f7b3e50f39c99745",
+    "rubricRevision": "sha256:a4ea0e1c4307344a5216a3b3063c07eb361b3371e592e6923e4cb49204bdb34e",
+    "fingerprint": "sha256:2d0cfbc1a33808578c51844fc6db236386c04d50398f76346fbf5e2194fa2434",
+    "passedAt": "2026-12-24T19:51:56.109064Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "a138d7bf-163a-59e0-a50a-8438ef4f5168",
+   "toTitle": "Ionenladungen von Nebengruppenelementen orbitalenergetisch begründen",
+   "to": {
+    "outside": true
+   },
+   "turn": 8,
+   "by": "coachFocus",
+   "chosenBy": "area by the learner in chat, goal by the backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "0acc8cd2-be6d-567e-a023-1d9e90475510",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 1,
+   "goalId": "fbc5a920-05d6-53c8-9fc0-a5f4e57f2c6d",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 4,
+   "goalId": "fb374580-f9a0-577c-babd-1636c278f6af",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 8,
+   "goalId": "a138d7bf-163a-59e0-a50a-8438ef4f5168",
+   "preparedStart": false,
+   "by": "coachFocus"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T19:49:53.026Z",
+   "endedAt": "2026-12-24T19:50:25.312Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-24T19:50:26.656Z",
+   "endedAt": "2026-12-24T19:52:49.970Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "0acc8cd2-be6d-567e-a023-1d9e90475510": "Orbitale als Wahrscheinlichkeitsräume beschreiben",
+  "fbc5a920-05d6-53c8-9fc0-a5f4e57f2c6d": "Wellenfunktionen mit Wahrscheinlichkeitsdichten verknüpfen",
+  "fb374580-f9a0-577c-babd-1636c278f6af": "Ein Schnitt fehlt",
+  "a138d7bf-163a-59e0-a50a-8438ef4f5168": "Ionenladungen von Nebengruppenelementen orbitalenergetisch begründen",
+  "c91197f9-dc18-5c82-a1e4-2fabb3daa8da": "Zwei Aufnahmen ohne Beschriftung",
+  "1e519951-9850-5a07-ac82-d9f0075e3d05": "Lernkarten - Atombau und Bindung"
+ },
+ "cost": {
+  "coachUsd": 0.6758,
+  "learnerUsd": 0.2009,
+  "totalUsd": 0.8767
+ },
+ "startedAt": "2026-12-24T19:49:53.026Z",
+ "finishedAt": "2026-12-24T19:52:49.970Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Orbitale als Wahrscheinlichkeitsräume beschreiben\n\nKein Lernplan eingerichtet. Einen Lernplan richtest du auf skillpilot.com unter „Kurse planen“ ein.\n\n**Einstieg:** Auf einem Lernplakat siehst du eine Hantel. Eine Keule ist rot, die andere blau, und dazwischen sitzt der Atomkern. Das soll ein einziges 2p-Orbital sein. Läuft das Elektron auf dem Rand der Hantel entlang? Nein. Die Hantel zeigt etwas anderes, und das schauen wir uns jetzt an.\n\n**Die Kernidee**\n- Das **Orbital** ist eine Wellenfunktion ψ („Psi“) für ein einzelnes Elektron. Sie ordnet jedem Ort im Raum einen Wert zu. Dieser kann positiv, negativ oder null sein.\n- Das **Betragsquadrat |ψ|²** ist die **Wahrscheinlichkeitsdichte**, also die Wahrscheinlichkeit je Volumen. Für einen winzigen Würfel gilt näherungsweise: Dichte × Volumen = Trefferwahrscheinlichkeit.\n- Bestimmst du bei vielen gleich vorbereiteten Atomen jeweils einmal den Ort des Elektrons, ergibt sich aus den Einzeltreffern allmählich ein Muster, ähnlich wie beim Doppelspalt.\n- **Beispiel:** Hat ψ in einem Würfel den Wert +0,6 und im spiegelbildlichen Würfel −0,6, dann ist die relative Dichte beide Male 0,6² = 0,36. Du erwartest also gleich viele Treffer.\n- Die Farben zeigen nur das **Vorzeichen** von ψ. Es sind keine Ladungen. Das Elektron ist in beiden Keulen negativ geladen.\n- In der Ebene durch den Kern ist ψ = 0. Das ist die **Knotenfläche**, und dort findest du das Elektron nie.\n- Die Hantel ist eine Grenzfläche, die man oft so zeichnet, dass beide Keulen zusammen 90 % der Treffer einschließen. 10 % liegen außerhalb. Man könnte die Grenze auch anders ziehen, ohne am Atom etwas zu ändern.\n\n**Deine Aufgabe: „Drei Felder im Suchfenster“**\n\nIn einer Simulation kannst du winzige, gleich große Würfel anklicken. Drei davon, K, L und M, liegen weit auseinander. In jedem ist der Wert von ψ fast konstant. Auf einer gemeinsamen Skala lauten die Beispielwerte −11, +7 und −13.\n\n1. Was ist ein Orbital? Erkläre, was sein Betragsquadrat angibt.\n2. Berechne, in welchem Verhältnis du bei vielen gleich vorbereiteten Atomen Treffer in K, L und M erwartest.\n3. Du darfst zwei Würfel zusammen als Suchgebiet markieren. Welches Paar wählst du für möglichst viele Treffer? Begründe rechnerisch. Warum darfst du hier die Werte von ψ nicht zuerst addieren?\n4. Beim nächsten Start kehrt das Programm überall das Vorzeichen von ψ um. Woran würdest du das in der Trefferkarte erkennen?\n\nAntworte gern in eigenen Worten. Wenn dir etwas unklar ist, frag einfach nach."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0acc8cd2-be6d-567e-a023-1d9e90475510",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "0acc8cd2-be6d-567e-a023-1d9e90475510",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0acc8cd2-be6d-567e-a023-1d9e90475510",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Was ist ein Orbital?**\nEin Orbital ist eine Wellenfunktion ψ für ein einzelnes Elektron. Sie ordnet jedem Ort im Raum einen Wert zu (positiv, negativ oder null). Das Betragsquadrat |ψ|² ist die Wahrscheinlichkeitsdichte, also die Wahrscheinlichkeit je Volumen. Dichte × Volumen ergibt für einen kleinen Würfel die Trefferwahrscheinlichkeit.\n\n**2. Verhältnis der Treffer in K, L und M**\nDie Würfel sind gleich groß, also zählt nur |ψ|²:\n- K: (−11)² = 121\n- L: 7² = 49\n- M: (−13)² = 169\n\nVerhältnis K : L : M = 121 : 49 : 169. Probe: Summe = 339. Anteile: K ≈ 35,7 %, L ≈ 14,5 %, M ≈ 49,9 %. Das ergibt zusammen etwa 100 %.\n\n**3. Bestes Paar**\nIch wähle möglichst große Dichten, also K und M:\n- K + M: 121 + 169 = 290\n- K + L: 121 + 49 = 170\n- L + M: 49 + 169 = 218\n\nDas Paar K und M ist am besten, mit 290 von 339, also etwa 85,5 % der Treffer aus den drei Würfeln.\n\nWarum nicht erst ψ addieren? Die Würfel sind verschiedene Orte, und die Treffer in K und M sind getrennte Ereignisse. Man addiert deshalb die Wahrscheinlichkeiten, also die Betragsquadrate einzeln. Würde ich ψ zuerst addieren, bekäme ich für K + M (−11) + (−13) = −24 und 24² = 576. Das ist falsch, denn es wäre sogar mehr als die Summe 290. Bei K + L käme (−11) + 7 = −4 und 16, was viel zu klein wäre. Die Vorzeichen würden also fälschlich etwas auslöschen oder verstärken, obwohl die Orte nichts miteinander zu tun haben.\n\n**4. Vorzeichenumkehr**\nGar nichts würde ich in der Trefferkarte erkennen. Aus ψ wird −ψ, aber (−ψ)² = ψ², die Dichte bleibt überall gleich. Die Verteilung der Treffer ist also gleich. Nur in der Farbdarstellung wären rot und blau vertauscht, aber die Farben sind nur das Vorzeichen und keine Ladung. Das Vorzeichen allein ist so nicht messbar.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Das Lernziel „Orbitale als Wahrscheinlichkeitsräume beschreiben“ ist gemeistert und gespeichert. 🎉\n\nDu hast alle drei Punkte selbstständig gezeigt:\n- **Orbital und Dichte:** Du hast das Orbital als Wellenfunktion für ein Elektron beschrieben. Das Betragsquadrat hast du als Wahrscheinlichkeitsdichte gedeutet. Das Trefferverhältnis K : L : M = 121 : 49 : 169 stimmt.\n- **Bestes Paar:** K und M sind richtig. Du hast die Beiträge getrennt berechnet und addiert, mit 290 von 339. Dein Gegenbeispiel mit der falschen Summe (−24)² zeigt gut, warum man ψ hier nicht zuerst addieren darf.\n- **Vorzeichenumkehr:** Aus ψ wird −ψ, aber (−ψ)² = ψ². Die Trefferkarte bleibt gleich, nur die Farben (Vorzeichen) wären vertauscht.\n\nAls Nächstes kommt „Wellenfunktionen mit Wahrscheinlichkeitsdichten verknüpfen“. Dabei geht es um Schnitte durch das 1s-Orbital und um das H₂-Molekül. Passt es für dich, damit weiterzumachen? Oder möchtest du vorher noch etwas zu den Orbitalen fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "0acc8cd2-be6d-567e-a023-1d9e90475510",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "0acc8cd2-be6d-567e-a023-1d9e90475510",
+      "savedMastery": 1,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "fbc5a920-05d6-53c8-9fc0-a5f4e57f2c6d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fbc5a920-05d6-53c8-9fc0-a5f4e57f2c6d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.5,
+    "learner": 7.4
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, danke fürs Lernen heute! Dein Fortschritt ist gespeichert. Wenn du wieder einsteigst, machst du mit „Wellenfunktionen mit Wahrscheinlichkeitsdichten verknüpfen“ weiter. Bis bald und schöne Feiertage! 🎄"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fbc5a920-05d6-53c8-9fc0-a5f4e57f2c6d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.5
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Wellenfunktionen mit Wahrscheinlichkeitsdichten verknüpfen\n\nSchneidest du einen Apfel quer durch, siehst du das Kerngehäuse als Stern. Ein Schnitt längs sieht ganz anders aus. Wie viel verrät dir ein einziger Schnitt durch die Elektronenhülle?\n\n**Kurz erklärt**\n\n- **Wasserstoffatom, 1s:** Ein Schnitt durch den Kern genügt. Die Wellenfunktion ψ fällt in jeder Richtung gleich ab. Die Dichte ist |ψ|². Wenn ψ am Kern 1 ist, ist ψ bei 52,9 pm etwa 0,37. Die Dichte ist dort 0,37² ≈ 0,14. Alle Stellen mit gleichem Abstand bilden im Schnitt einen Kreis und im Raum eine Kugeloberfläche.\n- **Wasserstoffmolekül H₂:** Im einfachen Modell addierst du an jeder Stelle die Beiträge beider 1s-Orbitale **mit Vorzeichen** und quadrierst erst danach. Bei gleichem Vorzeichen ergibt die Mitte 0,50 + 0,50 = 1,00, und am Kern ergibt sich 1 + 0,25 = 1,25. Die Dichte ist in der Mitte erhöht, aber an den Kernen am höchsten. Bei entgegengesetzten Vorzeichen würden sich gleich große Beiträge aufheben. Dort läge ein Knoten.\n- **Drehung um die Kernverbindungslinie:** Wegen der kugelförmigen Beiträge bleibt der Schnitt dabei gleich. So kennst du auch die räumliche Verteilung.\n\n**Deine Aufgabe: „Ein Punkt wandert aus dem Bild“**\n\nAuf einer drehbaren Scheibe liegt ein Schnitt durch das 1s-Orbital eines Wasserstoffatoms. Der Kern liegt auf der waagerechten Drehachse. Am markierten Punkt S oberhalb der Achse hat ψ den relativen Wert 0,45.\n\n1. Welche relative Dichte hat S? Welche Linie beschreibt S bei einer ganzen Drehung? Beschreibe alle Stellen im Raum mit dieser Dichte.\n2. Auf der zweiten Scheibe liegen beide Kerne eines Wasserstoffmoleküls auf der Achse. Bei T oberhalb der Achse tragen die beiden Atomorbitale +0,45 und +0,30 bei. Bei U auf der Achse tragen sie +0,60 und +0,41 bei. Die Werte sind gerundet. Wie groß ist die Dichte bei T im Verhältnis zu U? Erkläre, was bei einer Drehung aus T und was aus U wird.\n3. Jemand rechnet für T mit 0,45² + 0,30². Was geht dabei verloren? Zeige es, indem du am selben Punkt für den zweiten Beitrag das Vorzeichen wechselst. Vergleiche die Rechenterme vor der Anpassung an die Gesamtwahrscheinlichkeit.\n\nNimm dir Zeit und rechne selbst. Wenn du an einer Stelle hängst, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "fbc5a920-05d6-53c8-9fc0-a5f4e57f2c6d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "fbc5a920-05d6-53c8-9fc0-a5f4e57f2c6d",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fbc5a920-05d6-53c8-9fc0-a5f4e57f2c6d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.6
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Punkt S**\nDichte = ψ² = 0,45² = 0,2025, also etwa 0,20.\nBei einer ganzen Drehung um die Achse beschreibt S einen Kreis. Er liegt senkrecht zur Achse, sein Mittelpunkt liegt auf der Achse, und sein Radius ist der Abstand von S zur Achse.\nIm Raum gilt dieselbe Dichte überall, wo der Abstand zum Kern gleich ist wie bei S. Das ist eine Kugeloberfläche um den Kern, weil das 1s-Orbital kugelsymmetrisch ist.\n\n**2. Punkte T und U im H₂-Molekül**\nIch addiere zuerst mit Vorzeichen und quadriere dann.\n- T: ψ = 0,45 + 0,30 = 0,75, Dichte = 0,75² = 0,5625\n- U: ψ = 0,60 + 0,41 = 1,01, Dichte = 1,01² = 1,0201\n- Verhältnis: 0,5625 / 1,0201 ≈ 0,55. Die Dichte bei T ist also etwa 55 % der Dichte bei U.\n\nProbe: 1,0201 · 0,55 ≈ 0,561. Das passt.\n\nBei der Drehung wird T zu einem Kreis um die Kernverbindungslinie, im Raum zu einem Ring mit überall gleicher Dichte. U liegt auf der Achse und bleibt ein einzelner Punkt, weil er sich nicht bewegt.\n\n**3. Die Rechnung 0,45² + 0,30²**\n- Falsch (ohne Kreuzterm): 0,45² + 0,30² = 0,2025 + 0,09 = 0,2925\n- Richtig, gleiches Vorzeichen: (0,45 + 0,30)² = 0,2025 + 0,09 + 2·0,45·0,30 = 0,2925 + 0,27 = 0,5625\n- Vorzeichenwechsel: (0,45 − 0,30)² = 0,2025 + 0,09 − 0,27 = 0,0225\n\nDie Summe der Quadrate ist in beiden Fällen 0,2925 und hängt vom Vorzeichen nicht ab. Es geht der Kreuzterm ±2·0,45·0,30 = ±0,27 verloren, also die Interferenz. Bei gleichem Vorzeichen erhöht dieser Term die Dichte (0,5625), bei entgegengesetztem Vorzeichen senkt er sie fast auf null (0,0225). Das ist ein Faktor von etwa 25. Ohne Kreuzterm gäbe es keinen Unterschied zwischen bindender und antibindender Kombination und keinen Knoten.\n\nDies ist meine vollständige Abgabe.",
+   "coach": [
+    "Das Lernziel „Wellenfunktionen mit Wahrscheinlichkeitsdichten verknüpfen“ ist damit gemeistert und gespeichert. Deine Abgabe war in allen drei Teilen richtig.\n\n- **Teil 1:** Du hast die Dichte 0,45² ≈ 0,20 bestimmt. Du hast den Kreis, den S bei der Drehung beschreibt, sauber von der Kugeloberfläche gleicher Dichte im Raum unterschieden.\n- **Teil 2:** Du hast mit Vorzeichen addiert und erst danach quadriert (0,5625 zu 1,0201, also etwa 0,55). Du hast auch erklärt, dass T zu einem Ring wird und U auf der Achse ein Punkt bleibt.\n- **Teil 3:** Du hast den verlorenen Kreuzterm ±2·0,45·0,30 = ±0,27 gezeigt. Er führt bei gleichem Vorzeichen zu 0,5625 und beim Vorzeichenwechsel zu 0,0225. Die Summe der Quadrate liefert dagegen in beiden Fällen 0,2925. Deine Schlussfolgerung, dass ohne Interferenz weder der Unterschied zwischen bindend und antibindend noch ein Knoten erklärbar wäre, trifft den Kern.\n\nAls Nächstes steht eine Prüfung mit dem Titel „Ein Schnitt fehlt“ an. Sie behandelt Schnitte durch zwei Orbitale und die Vorzeichen bei ihrer Überlagerung. Sie umfasst 12 Punkte und ist eine Klausur, die du allein bearbeitest und einmal komplett abgibst.\n\nMöchtest du direkt weitermachen, oder hast du vorher noch Fragen zu dieser Aufgabe?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "fbc5a920-05d6-53c8-9fc0-a5f4e57f2c6d",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "fbc5a920-05d6-53c8-9fc0-a5f4e57f2c6d",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "fb374580-f9a0-577c-babd-1636c278f6af",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fb374580-f9a0-577c-babd-1636c278f6af",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10,
+    "learner": 12.5
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Ein Schnitt fehlt\n\nDas ist eine Prüfung. Du bearbeitest sie allein und gibst sie einmal komplett ab. Vorher kann ich keinen Teil prüfen und keine Hinweise geben. Maximal erreichbar sind 12 Punkte.\n\n---\n\nFür ein Lernprogramm sollst du aus ebenen Schnitten räumliche Modelle herstellen. Die Daten stammen aus Modellrechnungen. In der ersten Tabelle sind Abstände und Werte der Wellenfunktion unabhängig voneinander gerundet. Beide Ionen haben jeweils ein Elektron.\n\n**A · Die Vorlagen**\n\nBeim Lithium-Ion Li²⁺ zeigt jeder Schnitt durch den Kern dasselbe Bild. Im Inneren eines Kreises um den Kern ist ψ positiv, auf der Kreislinie null und überall außerhalb negativ. Der Radius beträgt rund 35,3 pm. Für zwei Stellen gibt das Programm ψ im Verhältnis zum Wert am Kern an.\n\n| Stelle | Abstand vom Kern | relativer Wert von ψ |\n| --- | --- | --- |\n| P | 14,1 pm | +0,402 |\n| Q | 70,5 pm | −0,135 |\n\nSchreib eine Bildunterschrift, die an P und Q erklärt, wie aus dem Orbital die Schattierung entsteht. Je höher die Wahrscheinlichkeitsdichte, desto dunkler soll das Bild sein. Was ist ein Orbital genau, und was gibt die Wahrscheinlichkeitsdichte an? Erkläre, was das Minuszeichen bei Q bedeutet. Gib beide Dichten im Verhältnis zur Dichte am Kern auf drei Nachkommastellen an.\n\nWelche Form hat der Knoten im Raum? Begründe deine Antwort anhand der Schnitte. Ein Schnitt parallel zu einem Schnitt durch den Kern fehlt. Sein Abstand vom Kern beträgt 46 pm. Beschreibe, wo darin die Dichte null ist und welches Vorzeichen ψ in der Mitte dieses Schnitts hat.\n\nDie zweite Vorlage gehört zum Wasserstoff-Molekülion H₂⁺. Die Kerne liegen im Schnitt links und rechts. Die Gerade durch beide Kerne heißt Kernachse. Das Programm überlagert zwei gleich gewichtete 1s-Orbitale der Wasserstoffatome. Jeder Beitrag behält im ganzen Raum sein eigenes Vorzeichen. Die Tabelle gibt die Beträge in gemeinsamen Recheneinheiten an. Die Dichten haben überall denselben Maßstab, den du nicht kennst.\n\n| Ort | Betrag von links | Betrag von rechts | relative Dichte |\n| --- | --- | --- | --- |\n| nahe am linken Kern | 8 | 2 | 36 |\n| etwas oberhalb der Kernachse | 5 | 3 | 4 |\n| nahe am rechten Kern | 2 | 8 | 36 |\n\nMüssen die Beiträge gleiche oder entgegengesetzte Vorzeichen haben? Wähle zwei Stellen, an denen du die Möglichkeiten unterscheiden kannst. Vergleiche für beide Möglichkeiten das berechnete Dichteverhältnis mit dem Tabellenverhältnis. Rekonstruiere damit den fehlenden Schnitt senkrecht zur Kernachse genau auf halbem Weg zwischen den Kernen. Begründe die Dichte auch abseits der Achse. Lässt sich sagen, welcher Beitrag positiv ist? Begründe.\n\n**B · Wo gibt es mehr Treffer?**\n\nFür die erste Vorlage zählt eine Simulation, wie oft das Elektron in einem winzigen Kasten um P und wie oft es in einem Kasten um Q landet. Der zweite Kasten hat das Zwölffache des Volumens des ersten. In jedem Kasten ändert sich die Dichte kaum.\n\nIm erfundenen Hilfetext steht: „Der Kasten um Q bietet mehr Platz. Deshalb erwarten wir dort zwölfmal so viele Treffer wie bei P.“ Prüfe beide Sätze. Berechne mit den Werten der ersten Tabelle ohne Zwischenrundung das Verhältnis der erwarteten Trefferzahlen für Q und P. Wie groß müsste das Volumen um Q im Vergleich zu dem um P für Gleichstand sein?\n\n---\n\nSchick mir deine vollständige Lösung in einer Nachricht. Wenn du nicht weiterkommst, kannst du auch abgeben, was du hast. Es wird dann so bewertet, wie es ist."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fb374580-f9a0-577c-babd-1636c278f6af",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.2,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Vorbemerkung:** Rechenwege sind kurz angegeben. Alle Ergebnisse habe ich am Ende kurz gegengeprüft.\n\n## A · Die Vorlagen\n\n### Li²⁺\n\n**Bildunterschrift (Entwurf):**\n„Ein Orbital ist die Wellenfunktion ψ des Elektrons. Sie ordnet jedem Ort im Raum einen Wert zu. Das Quadrat |ψ|² ist die Wahrscheinlichkeitsdichte. Sie gibt an, wie wahrscheinlich das Elektron pro Volumen an dieser Stelle gefunden wird. Die Wahrscheinlichkeit für ein kleines Raumstück ist ungefähr Dichte mal Volumen. Je größer |ψ|², desto dunkler die Schattierung. Bei P (14,1 pm) ist ψ = +0,402, die relative Dichte ist 0,402² = 0,162 und das Bild ist ziemlich dunkel. Bei Q (70,5 pm) ist ψ = −0,135, die relative Dichte ist 0,135² = 0,018 und das Bild ist sehr hell. Das Minuszeichen ist keine negative Wahrscheinlichkeit. Es gibt das Vorzeichen (die Phase) von ψ an. Durch das Quadrieren spielt es für die Schattierung keine Rolle. Es zeigt aber, dass zwischen P und Q ein Vorzeichenwechsel und damit ein Knoten liegt.“\n\n**Dichten relativ zum Kern:**\n- P: 0,402² = 0,1616 ≈ **0,162**\n- Q: 0,135² = 0,018225 ≈ **0,018**\n\n**Form des Knotens:**\nJeder Schnitt durch den Kern zeigt denselben Kreis mit r ≈ 35,3 pm, auf dem ψ = 0 ist. Das Bild ist also bei jeder Drehung um den Kern gleich, ψ hängt nur vom Abstand ab. Der Knoten ist daher eine **Kugelfläche** mit r ≈ 35,3 pm um den Kern. Innen ist ψ positiv, außen negativ. Das passt zu einem 2s-Orbital mit r = 2a₀/Z = 2·52,9/3 ≈ 35,3 pm.\n\n**Fehlender Schnitt in 46 pm Abstand:**\n- Die Ebene hat 46 pm Abstand vom Kern, der Knotenradius ist aber nur 35,3 pm. 46 > 35,3, also schneidet die Ebene die Knotenkugel nicht.\n- Im Schnitt gibt es deshalb **keine Stelle mit Dichte null**. Er ist komplett außerhalb des Knotens. Nur im Unendlichen geht ψ gegen null.\n- ψ ist im ganzen Schnitt negativ, auch **in der Mitte (dem Punkt mit 46 pm Abstand)**.\n- Kontrolle: Mit x = Zr/(2a₀) = 3·46/105,8 ≈ 1,30 ist ψ/ψ(0) = (1 − 1,30)·e^(−1,30) ≈ −0,08. Das ist negativ und klein.\n- Die Dichte ist am größten in der Mitte und nimmt nach außen kreisförmig ab.\n\n### H₂⁺\n\nDie Dichte ist das Quadrat der vorzeichenbehafteten Summe der Beiträge. Die Tabelle passt zum Maßstab 1, denn 6² = 36 und 2² = 4.\n\n**Stelle 1 (nahe am linken Kern, Beträge 8 und 2):**\n- gleiche Vorzeichen: (8+2)² = 100\n- entgegengesetzte Vorzeichen: (8−2)² = 36\n\n**Stelle 2 (oberhalb der Achse, Beträge 5 und 3):**\n- gleiche Vorzeichen: (5+3)² = 64\n- entgegengesetzte Vorzeichen: (5−3)² = 4\n\n**Vergleich mit der Tabelle:**\n\nVerhältnis Stelle 1 : Stelle 2, Tabelle 36 : 4 = 9\n- gleiche Vorzeichen: 100 : 64 = 1,56 ✗\n- entgegengesetzte Vorzeichen: 36 : 4 = 9 ✓\n\nDie Beiträge haben also **entgegengesetzte Vorzeichen**. Das ist die antibindende Kombination. Die Stelle nahe am rechten Kern bestätigt es, denn (2−8)² = 36 ✓.\n\n**Schnitt auf halbem Weg zwischen den Kernen:**\n- Dort sind beide Kerne gleich weit entfernt. Beide 1s-Beiträge haben den gleichen Betrag, aber entgegengesetztes Vorzeichen. Die Summe ist 0, also ist die **Dichte null**.\n- Das gilt auch abseits der Achse. Jeder Punkt der Mittelebene ist von beiden Kernen gleich weit entfernt. Deshalb sind die Beträge dort immer gleich und heben sich immer auf.\n- Der Knoten ist eine **ganze Ebene** senkrecht zur Kernachse, nicht nur ein Punkt. Der fehlende Schnitt ist also völlig hell (Dichte 0).\n\n**Welcher Beitrag ist positiv?**\nDas lässt sich **nicht sagen**. Die Dichte ist das Quadrat der Summe. Vertauscht man alle Vorzeichen (links + und rechts −, oder umgekehrt), ergibt sich überall dieselbe Dichte. Nur das relative Vorzeichen ist festgelegt: entgegengesetzt.\n\n## B · Wo gibt es mehr Treffer?\n\n**Prüfung der beiden Sätze:**\n- Satz 1 „Der Kasten um Q bietet mehr Platz“ stimmt. Das Volumen ist das Zwölffache.\n- Satz 2 „Deshalb zwölfmal so viele Treffer“ ist **falsch**. Die Trefferzahl ist proportional zu Dichte mal Volumen. Die Dichte bei Q ist viel kleiner als bei P. Das größere Volumen gleicht das nur teilweise aus.\n\n**Erwartetes Verhältnis Q : P:**\n\nN_Q / N_P = (ψ_Q² · V_Q) / (ψ_P² · V_P) = (0,135/0,402)² · 12\n- 0,135/0,402 = 0,33582\n- 0,33582² = 0,11278\n- 0,11278 · 12 = 1,353\n\nBei Q erwartet man also nur etwa **1,35-mal** so viele Treffer wie bei P, nicht 12-mal.\n\n**Volumen für Gleichstand:**\n\nV_Q/V_P = ψ_P² / ψ_Q² = 0,402² / 0,135² = 0,161604 / 0,018225 ≈ **8,87**\n\nDer Kasten um Q müsste also etwa 8,87-mal so groß sein wie der um P. Mit dem Faktor 12 liegt man darüber, daher ist 12/8,87 ≈ 1,35, das passt zum Ergebnis oben.\n\nDies ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung „Ein Schnitt fehlt“ mit **12 von 12 Punkten** bestanden (Bestehensgrenze: 10). Sie ist als gemeistert gespeichert.\n\n**Bewertung**\n\n- **A1 (3/3):** Du hast das Orbital als Wellenfunktion und |ψ|² als Wahrscheinlichkeit pro Volumen erklärt. Die Dichten 0,162 (P) und 0,018 (Q) stimmen. Das Minuszeichen hast du richtig als Vorzeichen bzw. Phase gedeutet und nicht als Ladung.\n- **A2 (3/3):** Du hast aus den Kreislinien auf eine Knotenkugel mit r ≈ 35,3 pm geschlossen. Die Ebene bei 46 pm schneidet sie nicht, also gibt es dort keine Nullstelle. ψ ist in der Mitte negativ. Deine Kontrollrechnung mit dem 2s-Orbital passt dazu.\n- **A3 (3/3):** Du hast die Verhältnisse 100:64 und 36:4 gegen 9:1 verglichen und daraus die entgegengesetzten Vorzeichen abgeleitet. Die Mittelebene löscht sich vollständig aus, auch abseits der Achse. Du hast außerdem erklärt, dass sich nicht sagen lässt, welcher Beitrag positiv ist, weil ein Wechsel beider Vorzeichen jede Dichte unverändert lässt.\n- **B (3/3):** Du hast den zweiten Hilfetext-Satz widerlegt, weil Trefferzahl = Dichte · Volumen ist. Das Trefferverhältnis ist ≈ 1,35 und der Volumenfaktor für Gleichstand ≈ 8,87.\n\nDas stimmt mit der Musterlösung überein, und mir sind keine Abzüge aufgefallen.\n\nDamit sind alle drei Ziele dieser Einheit gemeistert. Im Moment gibt es kein weiteres Ziel, das zur Auswahl steht. Weitere Ziele und Prüfungen findest du in deinem Personal Curriculum auf skillpilot.com. Möchtest du hier noch etwas zur Aufgabe besprechen, oder machen wir für heute Schluss?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "fb374580-f9a0-577c-babd-1636c278f6af",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "fb374580-f9a0-577c-babd-1636c278f6af",
+      "expectedStateVersion": 10,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "fb374580-f9a0-577c-babd-1636c278f6af",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 18.6,
+    "learner": 29
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung! Eine offene Frage habe ich noch: Beim Knoten bei 46 pm habe ich geschrieben, dass die Dichte in der Mitte am größten ist und nach außen abnimmt. Das war eine Vermutung und kommt aus meiner Kontrollrechnung nur für die Mitte. Stimmt das für den ganzen Schnitt, oder kann die Dichte wegen des Abstands zum Kern woanders im Schnitt anders aussehen?\n\nDanach würde ich gern weiterlernen, ich habe heute noch Zeit und möchte mit dem nächsten Thema anfangen.",
+   "coach": [
+    "Zuerst zu deiner Frage. Deine Vermutung stimmt **nicht**, und das habe ich bei der Bewertung übersehen. Gefragt war in der Aufgabe nur, wo die Dichte null ist und welches Vorzeichen ψ in der Mitte hat. Deshalb ändert das nichts an deinen 12 Punkten und nichts am gespeicherten Ergebnis.\n\n**Was im Schnitt bei 46 pm wirklich passiert**\n\n- Für das 2s-Orbital von Li²⁺ gilt mit x = r/35,3 pm: ψ/ψ(0) = (1 − x)·e^(−x). Außerhalb des Knotens (x > 1) ist |ψ| = (x − 1)·e^(−x).\n- Dieser Betrag wächst nicht immer weiter an, sondern hat ein Maximum bei x = 2, also r ≈ 70,5 pm. Das ist genau die Stelle Q mit |ψ| = 0,135. Danach fällt er ab.\n- In der Mitte des Schnitts ist r = 46 pm (x ≈ 1,30). Dort ist |ψ| ≈ 0,08 und die Dichte ≈ 0,007.\n- Wer sich in der Ebene von der Mitte entfernt, hat einen größeren Abstand r zum Kern. Die Dichte **steigt** dabei zunächst und erreicht ihr Maximum auf einem Ring, wo r = 70,5 pm ist. Das ergibt einen Ringradius von √(70,5² − 46²) ≈ 53 pm. Dort ist die Dichte ≈ 0,018, also etwa 2,7-mal so groß wie in der Mitte. Weiter außen fällt sie wieder ab.\n- Der Schnitt ist also in der Mitte vergleichsweise hell, hat einen dunkleren Ring und wird dann nach außen wieder heller. Er ist rotationssymmetrisch um die Mitte, aber die Dichte ist **nicht** in der Mitte am größten.\n\nDeine Kontrollrechnung galt nur für die Mitte. Der Abstand zum Kern ist der entscheidende Punkt. Er wächst in der Ebene mit dem Abstand von der Mitte, und |ψ| hängt nicht monoton von ihm ab.\n\n**Zum nächsten Thema**\n\nIm Moment ist kein weiteres Lernziel aktiv, und es steht keine Folgeauswahl bereit. Das Backend bietet zurzeit nur Lernbereiche an: „Vom Elektron zur Bindung“, „Erweiterungen ohne festes Halbjahr“, „Sekundarstufe II“ und „Chemie“. Daraus kann ich keine Einzelthemen starten. Ich ändere deinen Fokus nur, wenn du einen dieser Bereiche ausdrücklich wählst.\n\nWähle einen Bereich, dann setze ich den Fokus darauf und schaue, welches Lernziel sich daraus als Nächstes ergibt. „Vom Elektron zur Bindung“ ist die Fortsetzung deines bisherigen Themas. Welchen möchtest du?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 21.1,
+    "learner": 3
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die ausführliche Erklärung, das leuchtet mir ein: Weil |ψ| = (x − 1)·e^(−x) bei x = 2 sein Maximum hat, liegt der dunkelste Ring in der Ebene bei etwa 53 pm und nicht in der Mitte. Ich habe nur von der Mitte auf den ganzen Schnitt geschlossen, das war mein Fehler.\n\nIch möchte gern weiterlernen und wähle „Vom Elektron zur Bindung“, weil du das als Fortsetzung meines bisherigen Themas nennst.",
+   "coach": [
+    "Der Fokus liegt jetzt auf „Vom Elektron zur Bindung“. In dieser Einheit sind **2 Lernkarten** fällig. Du kannst sie gleich in der Kartenansicht durchgehen.\n\nWenn du damit fertig bist, schreib mir kurz. Dann geht es mit deinem Lernziel „Ionenladungen von Nebengruppenelementen orbitalenergetisch begründen“ weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-sekii-chemistry-lk:structure:fa01aca3-d55c-507f-a8d2-c851666e2c2f"
+      ],
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 12
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a138d7bf-163a-59e0-a50a-8438ef4f5168",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "c91197f9-dc18-5c82-a1e4-2fabb3daa8da"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "1e519951-9850-5a07-ac82-d9f0075e3d05",
+      "practiceScopeId": "fa01aca3-d55c-507f-a8d2-c851666e2c2f",
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 12,
+      "dueCards": 2
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 2,
+    "storedRatings": 2,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": "a138d7bf-163a-59e0-a50a-8438ef4f5168",
+    "completed": true
+   },
+   "escalated": true,
+   "state": {
+    "activeGoalId": "a138d7bf-163a-59e0-a50a-8438ef4f5168",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14.8,
+    "learner": 3
+   }
+  }
+ ]
+}

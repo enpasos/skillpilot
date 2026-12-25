@@ -1,5 +1,5 @@
 import { mathCourseTasks } from './lib/mathCourseTasks'
-import { midpointTask, nationalCoursePlacementIssues, nationalCourseTargets, nationalCourseViewIds, type NationalCourse } from './lib/nationalCourseEndpoints'
+import { isNationalCourseView, nationalCoursePlacementIssues, nationalCourseTargets, nationalCourseViewIds, withdrawnNationalTasks, type NationalCourse } from './lib/nationalCourseEndpoints'
 import { concreteExamReadinessIssues } from './lib/concreteExamReadiness'
 import { learningFlowStatus } from './lib/learningFlowInventory'
 import type { LearningFlowQuality } from './lib/learningFlowQuality'
@@ -2429,6 +2429,14 @@ function evaluateRouteEndpointCompositionVisibility(
                 const visibleGoalIds = collectRenderedAtomicGoalIdsFromCompositionView(
                   landscape, sourceFile, sourceFilters, true, 'CrossStage', profile.motivationAnchorGoalIds, canonicalCatalog,
                 )
+                // The Länder keep the older tasks that left the course without a Land. They still close the
+                // goals both sides teach, so this row reads them as exposed wherever the Land stage holds them.
+                for (const id of withdrawnNationalTasks) {
+                  const task = goalById.get(id)
+                  if (!task || !goalMatchesFilters(convertLearningGoal(task, { landscapeId: landscape.landscapeId }), sourceFilters)) continue
+                  targetGoalIds.add(id)
+                  visibleGoalIds.add(id)
+                }
                 removeGoalsOutsideCompiledProjection(targetGoalIds)
                 removeGoalsOutsideCompiledProjection(visibleGoalIds)
                 if (commonLower && scope.courseProfile && source.scope.courseProfile !== scope.courseProfile) {
@@ -2524,10 +2532,10 @@ function evaluateRouteEndpointCompositionVisibility(
         // An explicit prerequisite-only exam is support, not a route endpoint.
         // A wholly missing exam still fails unless CPV-211's exact prerequisite
         // condition makes it inapplicable in this target projection.
-        // The entire J9 midpoint task moves to E2 with its assessed skill.
-        // The independent national check above requires both in GK and LK.
-        .filter(goal => !(nationalSubject === 'mathematik' && !viewJurisdiction
-          && nationalTargets.has(view.viewId) && goal.id === midpointTask))
+        // Older tasks of the introductory phase stay in the Länder. Without a Land the
+        // independent national check above requires the closing task of each block instead.
+        .filter(goal => !(withdrawnNationalTasks.has(goal.id) && isNationalCourseView(view)
+          && !visibleTargetAtomicGoalIds.has(goal.id)))
         .filter((goal) => !mathSek1CurricularAtomicGoalIds
           || (jurisdictionStageTargetAuthorityGoalIds?.has(goal.id) && !explicitCourseSupportExclusions.has(goal.id)
             && !hasUnavailableCurricularAtomicAssessmentPrerequisite(goal,

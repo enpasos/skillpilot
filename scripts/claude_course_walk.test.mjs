@@ -440,6 +440,10 @@ test('a whole walk with AutoPilot accepts the backend\'s goals and refuses the c
   picked.snippets = walk.snippets
   picked.turns[18] = { ...picked.turns[18], tools: [ok('get_skillpilot_coach_context', {}, { offer: { frontierGoalIds: ['y1', 'y2'], autopilotChoiceGoalId: 'y2' } }), start('y1')], order: ['tool', 'tool', 'coach'] }
   assert.ok(evaluateWalk(picked).reasons.includes('goalChoice: in turn 18 the coach chose y1 with AutoPilot on'))
+  // Another goal than the AutoPilot choice stays selectable when the learner asks for it by its title.
+  const asked = { ...picked, titles: new Map([['y1', 'Flächen messen']]), turns: picked.turns.map(turn => turn.index === 18 ? { ...turn, learner: 'Ich nehme lieber „Flächen messen“.' } : turn) }
+  assert.ok(!evaluateWalk(asked).reasons.some(reason => reason.startsWith('goalChoice:')))
+  assert.ok(evaluateWalk({ ...picked, titles: asked.titles }).reasons.includes('goalChoice: in turn 18 the coach chose y1 with AutoPilot on'))
 
   // The backend offered the goal and named no AutoPilot choice: starting it at the learner's request holds, as a finding.
   const open = structuredClone(walk)
@@ -698,6 +702,21 @@ test('a selection takes a half-year, a course level or named blocks, in the orde
   assert.equal(choose({ blocks: 'fast-reactions,a-topic-of-one-land' })[1], 'LK', 'an extension belongs to the Leistungskurs')
   for (const [options, message] of [[{ term: 'E9' }, /Unknown term E9; known: 8, E1, E2, Q1, frei/u], [{ term: 'Q1' }, /Q1 needs --level GK or LK/u], [{ term: 'E1', level: 'GK' }, /no separate course levels/u],
     [{ blocks: 'an-unknown-gas,alchemy' }, /Unknown building block\(s\): alchemy/u], [{ blocks: 'burning,an-unknown-gas' }, /need separate walks/u]]) assert.throws(() => chooseBlocks(FILE, options), message)
+})
+
+test('the deck of another folder may come due on the way; its card check saves it', () => {
+  const recall = { source: 'skillpilot', name: 'record_skillpilot_verified_recall_results', input: {}, outcome: { ok: true } }
+  const walked = (tools, courseDecks) => {
+    const run = schoolWalk()
+    const last = run.turns.at(-1)
+    run.turns[run.turns.length - 1] = { ...last, tools: [...last.tools, ...tools], after: { ...last.after, mastered: [...last.after.mastered, 'cards'] } }
+    run.conversations[3] = { ...run.conversations[3], hygiene: { passed: false, failures: ['backend-mastery-matches-tool-calls'], errors: [], notes: [] } }
+    return verdicts({ ...run, plan: { ...run.plan, decks: [], courseDecks: courseDecks ?? run.plan.courseDecks } }).find(([label]) => label === 'purity-and-yield')[1]
+  }
+  assert.deepEqual(schoolWalk().plan.courseDecks, ['cards'])
+  assert.equal(walked([recall]), 'confirmed')
+  assert.equal(walked([]), 'notConfirmed', 'no card check')
+  assert.equal(walked([recall], []), 'notConfirmed', 'no deck of the course')
 })
 
 test('a selection binds its own blocks alone and refuses one that is not complete', () => {

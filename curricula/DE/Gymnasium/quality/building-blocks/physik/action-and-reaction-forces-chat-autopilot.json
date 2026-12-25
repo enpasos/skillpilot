@@ -1,0 +1,989 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+ "unitId": "fadac100-40dc-5dcf-b624-2ab85d1bca13",
+ "label": "action-and-reaction-forces",
+ "title": "Kraft und Gegenkraft",
+ "taskId": "fc381c27-f765-586e-8deb-6808b715cf03",
+ "contentSha256": "sha256:f7880205d9c43c78c6fff57ec0a734a33e6610d3661acf64a38875a1397be85a",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "ca5dc82c503b658e3f68eb6d32ead516d8265174",
+  "backendBuild": "ca5dc82c503b658e3f68eb6d32ead516d8265174",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:cef06a08736ac8413096aa64fee9d2483bcfc67781e987cabce4975d52242c71"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:e3a3c1dbcc209d067a80d5d73aab82b8440055f3573b737c3303ffe7a975e01f",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:62d010346880b413d2189fe993fc516b81c171cbc2d53c75dfaa0e31d936b667",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:27f8957756fd6a0b0a1993e65a905120451201a8657abc33dbac7c464539ea65",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  },
+  {
+   "fromConversation": 19,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:408d95fae903ba5900d90b177e741061f01f4400673c46b017c660b82d78ac24",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:62d010346880b413d2189fe993fc516b81c171cbc2d53c75dfaa0e31d936b667",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:27f8957756fd6a0b0a1993e65a905120451201a8657abc33dbac7c464539ea65",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-13858c00",
+  "focus": "the selected building blocks",
+  "blocks": 9,
+  "sequence": [
+   "velocity-in-different-frames-of-reference",
+   "inertia-on-a-moving-train",
+   "force-mass-and-acceleration",
+   "action-and-reaction-forces",
+   "sticking-and-sliding-on-a-conveyor-belt",
+   "speed-and-force-on-a-carousel",
+   "finding-the-acceleration-due-to-gravity-from-a-series-of-measurements",
+   "using-a-sensor-to-detect-a-brief-reversal-of-direction",
+   "analysing-a-horizontal-launch-on-video"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 124,
+  "conversations": 18,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/physik-blocks-13858c00/autopilot/walk-autopilot-transcript-124.json",
+   "finalSha256": "sha256:e278c7a3ebd5d8ada19b103f8014004d20198feaca0adb58cf067ba1a150558a",
+   "sha256": "sha256:4e3c03797484f4bcef2b8e00bffb785478d10eabe0fe5187e022235b4b7f9477",
+   "bytes": 373430,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 92,
+  "restoredOpenings": [
+   "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 37,
+   "firstGoalId": "ad984bb6-e225-432a-952d-d83cda40b7f8",
+   "chosenBy": "backend",
+   "startedInTurn": 36
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "ad984bb6-e225-432a-952d-d83cda40b7f8",
+     "completed": true,
+     "turn": 39,
+     "conversation": 7,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "a0aaedcb-41f8-4891-af77-a69a76b8c10d",
+     "completed": true,
+     "turn": 43,
+     "conversation": 8,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 40,
+   "conversation": 7,
+   "stoppedAtGoalId": "a0aaedcb-41f8-4891-af77-a69a76b8c10d",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 8,
+   "turn": 41,
+   "newLearningSession": true,
+   "resumedAtGoalId": "a0aaedcb-41f8-4891-af77-a69a76b8c10d",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "fc381c27-f765-586e-8deb-6808b715cf03",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:1b43b9cb62b67f81293d2b0e81f4680fa6fced22256020ef03a894768822be12",
+    "rubricRevision": "sha256:0279ad9f09fdac967d16af1bd0e22dfd1b2b4418f63877a53b7fee699e71d281",
+    "fingerprint": "sha256:9579f2c075e3cc72b6e94b14b3039939fe5dc7089a42b1e5c4b642b41096c6f5",
+    "passedAt": "2026-12-25T03:05:38.087683Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 45,
+   "taskCoverage": 1,
+   "handedInTurn": 46,
+   "evaluatedInTurn": 46,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 46,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 46,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:1b43b9cb62b67f81293d2b0e81f4680fa6fced22256020ef03a894768822be12",
+    "rubricRevision": "sha256:0279ad9f09fdac967d16af1bd0e22dfd1b2b4418f63877a53b7fee699e71d281",
+    "fingerprint": "sha256:9579f2c075e3cc72b6e94b14b3039939fe5dc7089a42b1e5c4b642b41096c6f5",
+    "passedAt": "2026-12-25T03:05:38.087683Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "5fd45dbc-0eb1-591b-99a9-7386336f1456",
+   "toTitle": "Reibungskräfte qualitativ verstehen",
+   "to": {
+    "block": "sticking-and-sliding-on-a-conveyor-belt",
+    "unitId": "388dc9c9-4ff5-5a4d-8c23-2336da31938b"
+   },
+   "turn": 46,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 36,
+   "goalId": "ad984bb6-e225-432a-952d-d83cda40b7f8",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 39,
+   "goalId": "a0aaedcb-41f8-4891-af77-a69a76b8c10d",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 45,
+   "goalId": "fc381c27-f765-586e-8deb-6808b715cf03",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": true,
+   "offered": 8
+  },
+  {
+   "turn": 46,
+   "goalId": "5fd45dbc-0eb1-591b-99a9-7386336f1456",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 7,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T03:03:40.443Z",
+   "endedAt": "2026-12-25T03:04:10.075Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 8,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T03:04:10.600Z",
+   "endedAt": "2026-12-25T03:05:44.522Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "ad984bb6-e225-432a-952d-d83cda40b7f8": "Newtons 3. Axiom (Wechselwirkungsprinzip)",
+  "a0aaedcb-41f8-4891-af77-a69a76b8c10d": "Newtons 3. Axiom anwenden",
+  "fc381c27-f765-586e-8deb-6808b715cf03": "Was verrät die Kontaktkraft zwischen zwei Pontons?",
+  "5fd45dbc-0eb1-591b-99a9-7386336f1456": "Reibungskräfte qualitativ verstehen",
+  "07b7f4b3-49ed-5d06-b249-6516f517bb30": "Wie viel Zusatzmasse verträgt der Prüfstand?",
+  "9f2f5ab8-0ae4-5792-b831-82a05af5895c": "Lernkarten - E-Phase"
+ },
+ "cost": {
+  "coachUsd": 0.9336,
+  "learnerUsd": 0.1268,
+  "totalUsd": 1.0604
+ },
+ "startedAt": "2026-12-25T03:03:40.443Z",
+ "finishedAt": "2026-12-25T03:05:44.522Z",
+ "transcript": [
+  {
+   "index": 36,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Richtung:** Rechts ist positiv. L ist der Betrag der linken Seilkraft, m die Masse des leeren Trägers. Damit gilt immer F_rechts − L = m_gesamt · a.\n\n**A · Die unbekannten Größen**\n\n*Abschnitt 1:* Der Träger läuft gleichförmig, also ist a = 0 und die Kraftsumme null. Dass er dabei nach links fährt, spielt keine Rolle.\n3 N − L = 0, also **L = 3 N** (nach links)\n\n*Abschnitt 2:* v ändert sich von −1 m/s auf +1 m/s.\na = (1 m/s − (−1 m/s)) / 2 s = **+1 m/s², also 1 m/s² nach rechts**\n7 N − 3 N = m · 1 m/s², also **m = 4 kg**\n\n**B · Beladungsgrenze**\n\nFür dieselbe Geschwindigkeitsänderung in 2 s braucht man wieder a = 1 m/s². Die größte Kraftsumme ist 10 N − 3 N = 7 N.\nm_gesamt = 7 N / 1 m/s² = 7 kg\n**Höchstens 3 kg Zusatzmasse**\n\n*Größere Ladung:* Selbst mit 10 N ist dann a = 7 N / m_gesamt kleiner als 1 m/s². Nach 2 s ist v = −1 m/s + a · 2 s kleiner als +1 m/s, das Ziel wird also verfehlt.\n\n*Probe im Grenzfall:* a = 7 N / 7 kg = 1 m/s², v(2 s) = −1 m/s + 1 m/s² · 2 s = +1 m/s. Passt.\n\n**C · Schalter am Umkehrpunkt** (leerer Träger, 4 kg)\n\n*Zeitpunkt:* 0 = −1 m/s + 1 m/s² · t, also **t = 1 s** nach Beginn des Abschnitts.\n\n*Seile bleiben (7 N):* Die Kraftsumme ist weiter 4 N nach rechts, also a = 1 m/s². Der Träger ruht nur für einen Augenblick, fährt dann nach rechts los und wird immer schneller.\n\n*Umschalten auf 3 N:* Die Kraftsumme ist 3 N − 3 N = 0, also a = 0. Der Träger hat in diesem Moment v = 0 und **bleibt in Ruhe**.\n\n*Unterschied:* In beiden Fällen ist v im Schaltmoment null. Was danach passiert, hängt davon ab, ob die Kraftsumme die Geschwindigkeit noch ändert.\n\n**D · Reglerregel**\n\nVorher: a = (F − L) / M, mit F > L und M als Gesamtmasse.\nMit der Regel: a_neu = (2F − L) / (2M) = (F − L) / M + L / (2M)\n\nDie Behauptung ist also **falsch**: Die Beschleunigung wird um L / (2M) größer. Das liegt daran, dass die linke Kraft nicht mitverdoppelt wird.\n\n*Richtig:* Bei doppelter Masse muss sich die **Kraftsumme** verdoppeln:\nF_neu − L = 2 · (F − L), also **F_neu = 2F − L**\nMan muss den rechten Zug demnach um F − L erhöhen, das ist der bisherige Überschuss über die linke Kraft.\n\n*Probe mit Zahlen:* Bei F = 7 N, L = 3 N und M = 4 kg ist a = 1 m/s². Mit der vorgeschlagenen Regel wären es (14 N − 3 N) / 8 kg ≈ 1,38 m/s². Mit F_neu = 11 N sind es 8 N / 8 kg = 1 m/s².\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten** (zum Bestehen waren 10 nötig). Die Prüfung „Wie viel Zusatzmasse verträgt der Prüfstand?“ ist damit nach meiner Bewertung geschafft und gespeichert. 🎉\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** Unbekannte Größen | 3 / 3 | Aus der gleichförmigen Fahrt L = 3 N bestimmt, a = 1 m/s² nach rechts aus der gerichteten Geschwindigkeitsänderung, daraus m = 4 kg. |\n| **B** Beladungsgrenze | 3 / 3 | Größte Kraftsumme 7 N, also höchstens 3 kg Zusatzmasse. Die Grenze begründet und den Grenzfall geprüft. |\n| **C** Schalter | 3 / 3 | Kurze Ruhe (a ≠ 0) sauber von bleibender Ruhe (a = 0) unterschieden, Schaltzeitpunkt t = 1 s. |\n| **D** Reglerregel | 3 / 3 | Die Regel allgemein widerlegt, die Abweichung L/(2M) angegeben und F_neu = 2F − L hergeleitet. |\n\n**Vergleich mit der Musterlösung:** Deine Ergebnisse stimmen in allen Teilen überein. In D vergleicht sie die Kraftsummen: Die vorgeschlagene Regel liefert 2F − L statt 2(F − L), also um L zu viel. Du hast direkt die Beschleunigungen verglichen. Teilst du den Überschuss L durch die neue Masse 2M, kommst du genau auf dein L/(2M).\n\nAls Nächstes steht **Newtons 3. Axiom (Wechselwirkungsprinzip)** an. Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "07b7f4b3-49ed-5d06-b249-6516f517bb30",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "07b7f4b3-49ed-5d06-b249-6516f517bb30",
+      "expectedStateVersion": 27,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "07b7f4b3-49ed-5d06-b249-6516f517bb30",
+      "savedMastery": 1,
+      "stateVersion": 28,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ad984bb6-e225-432a-952d-d83cda40b7f8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ad984bb6-e225-432a-952d-d83cda40b7f8",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.4,
+    "learner": 11.8
+   }
+  },
+  {
+   "index": 37,
+   "conversation": 7,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Newtons 3. Axiom (Wechselwirkungsprinzip)**\n\nDu hast Newtons 2. Axiom schon nachgewiesen. Jetzt geht es darum, was passiert, wenn zwei Körper aufeinander wirken.\n\n**Stell dir vor:** Zwei Kinder sitzen sich auf leicht laufenden Rollbrettern gegenüber, beide in Ruhe. Das linke Kind legt die Hände an die Schultern des rechten und streckt die Arme. Das rechte Kind lässt die Arme unten und tut nichts. Trotzdem rollen **beide** auseinander.\n\n**Was meinst du:** Warum setzt sich auch das linke Kind in Bewegung? Welche Kraft wirkt auf es, und woher kommt sie?\n\nEine erste Vermutung in eigenen Worten reicht. Wenn dir das Thema noch neu ist, sag Bescheid, dann erkläre ich es dir zuerst."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 28,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ad984bb6-e225-432a-952d-d83cda40b7f8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "5fd45dbc-0eb1-591b-99a9-7386336f1456"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "ad984bb6-e225-432a-952d-d83cda40b7f8",
+      "expectedStateVersion": 28,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ad984bb6-e225-432a-952d-d83cda40b7f8",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10
+   }
+  },
+  {
+   "index": 38,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich glaube, weil das linke Kind beim Drücken selbst eine Gegenkraft vom rechten Kind spürt: Es schiebt die Schulter, und die Schulter „drückt“ genauso stark zurück, in die entgegengesetzte Richtung, auch wenn das rechte Kind gar nichts tut. Diese Kraft auf das linke Kind beschleunigt es dann nach hinten.",
+   "coach": [
+    "Genau, das stimmt. Du hast den Kern getroffen: Die Schulter drückt mit gleich großem Betrag in die Gegenrichtung zurück, auch ohne dass das rechte Kind etwas tut. Und diese Kraft beschleunigt das linke Kind.\n\nJetzt ein neuer Fall, den du allein durchdenkst:\n\n**Ein Ball trifft einen Vorhang.** Ein Ball fliegt nach rechts gegen einen locker hängenden Vorhang. In einem Augenblick drückt der Ball mit 7 N nach rechts auf den Stoff.\n\n1. Welche zweite Kraft gehört zwingend dazu? Wer übt sie auf wen aus, wie groß ist sie, wohin zeigt sie, und wann wirkt sie?\n2. Muss der Stoff dafür zuerst nach rechts ausschlagen?\n3. Was weißt du über diese Kraft, nachdem sich Ball und Stoff wieder getrennt haben?\n4. Formuliere zum Schluss Newtons 3. Axiom allgemein in ein bis zwei Sätzen, ohne Ball und Vorhang."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ad984bb6-e225-432a-952d-d83cda40b7f8",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.3,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 39,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Zur Kraft des Balls gehört die Kraft, die der Vorhang auf den Ball ausübt: Sie ist auch 7 N groß, zeigt nach links und wirkt genau gleichzeitig mit der 7-N-Kraft auf den Stoff. Sie greift am Ball an, nicht am Stoff.\n\n2. Nein, der Stoff muss nicht erst ausschlagen. Die Gegenkraft entsteht im selben Augenblick wie der Druck. Sie ist keine Reaktion, die später kommt, auch wenn sich der Vorhang erst danach sichtbar bewegt.\n\n3. Nach der Trennung berühren sich Ball und Stoff nicht mehr, also gibt es diese Kontaktkraft nicht mehr. Beide Kräfte sind gleichzeitig null. Der Ball nimmt auch keine „gespeicherte“ Kraft mit.\n\n4. Übt ein Körper A auf einen Körper B eine Kraft aus, dann übt B gleichzeitig auf A eine gleich große, entgegengesetzt gerichtete Kraft aus (F_AB = −F_BA). Die beiden Kräfte greifen an verschiedenen Körpern an und heben sich deshalb nicht gegenseitig auf.",
+   "coach": [
+    "**Newtons 3. Axiom (Wechselwirkungsprinzip) hast du nach meiner Einschätzung sicher drauf. Das ist jetzt gespeichert.**\n\n- **Kräftepaar:** Du hast Partner, Betrag (7 N), Richtung und Angriffspunkt richtig benannt.\n- **Zeitpunkt:** Beide Kräfte entstehen gleichzeitig, ohne dass der Stoff erst ausschlagen muss.\n- **Trennung:** Endet der Kontakt, sind beide Kräfte null, und der Ball nimmt keine Kraft mit.\n- **Formulierung:** Dein Satz ist vollständig. Besonders wichtig ist dein Zusatz, dass die Kräfte an verschiedenen Körpern angreifen und sich deshalb nicht aufheben.\n\nAls Nächstes sind **2 Lernkarten** dieser Einheit fällig. Danach geht es mit „Newtons 3. Axiom anwenden“ weiter.\n\nWollen wir mit den Karten weitermachen, oder hast du noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "ad984bb6-e225-432a-952d-d83cda40b7f8",
+      "expectedStateVersion": 28,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "ad984bb6-e225-432a-952d-d83cda40b7f8",
+      "savedMastery": 1,
+      "stateVersion": 29,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a0aaedcb-41f8-4891-af77-a69a76b8c10d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a0aaedcb-41f8-4891-af77-a69a76b8c10d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7,
+    "learner": 3.9
+   }
+  },
+  {
+   "index": 40,
+   "conversation": 7,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann hören wir hier auf. Dein Erfolg bei Newtons 3. Axiom ist gespeichert.\n\nWenn du weitermachen möchtest, warten die 2 Lernkarten und danach „Newtons 3. Axiom anwenden“. Ist dein Lernzugang dann abgelaufen, wähle auf [skillpilot.com](https://skillpilot.com/) einfach erneut „Lernen starten“.\n\nSchöne Feiertage und bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a0aaedcb-41f8-4891-af77-a69a76b8c10d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.6
+   }
+  },
+  {
+   "index": 41,
+   "conversation": 8,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Bevor es weitergeht: **2 Lernkarten** aus dieser Einheit sind fällig. Übe sie in der Kartenansicht.\n\nSag danach Bescheid, dann machen wir mit deinem Lernziel weiter."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 29,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a0aaedcb-41f8-4891-af77-a69a76b8c10d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "5fd45dbc-0eb1-591b-99a9-7386336f1456"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "9f2f5ab8-0ae4-5792-b831-82a05af5895c",
+      "practiceScopeId": "fadac100-40dc-5dcf-b624-2ab85d1bca13",
+      "expectedStateVersion": 29,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 29,
+      "dueCards": 2
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 2,
+    "storedRatings": 2,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": "a0aaedcb-41f8-4891-af77-a69a76b8c10d",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "a0aaedcb-41f8-4891-af77-a69a76b8c10d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.6
+   }
+  },
+  {
+   "index": 42,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich habe die zwei Lernkarten geübt und bewertet. Wir können mit dem Lernziel weitermachen.",
+   "coach": [
+    "Dein aktives Lernziel: Newtons 3. Axiom anwenden\n\nDie Kernfrage dabei: **Wenn sich zwei gleich große Kräfte entgegenwirken, sind sie dann automatisch Kraft und Gegenkraft?** Probier es an diesem Fall aus:\n\n> **Eine Lampe hängt am Kabel**\n> Eine Lampe hängt ruhig an einem senkrechten Kabel. Die Erde zieht die Lampe mit 15 N nach unten.\n>\n> 1. Welche Kräfte erklären, dass die Lampe in Ruhe bleibt?\n> 2. Eine Schülerin bezeichnet diese Kräfte als Wechselwirkungspaar. Stimmt das? Begründe.\n> 3. Gib zu jeder der beiden Kräfte ihren Partner an: Wer wirkt auf wen, in welche Richtung, wie stark und wann?\n\nSchreib ruhig erst eine Vermutung auf, auch wenn du noch unsicher bist. Wenn du lieber zuerst eine Erklärung an einem anderen Beispiel möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 31,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a0aaedcb-41f8-4891-af77-a69a76b8c10d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "5fd45dbc-0eb1-591b-99a9-7386336f1456"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "a0aaedcb-41f8-4891-af77-a69a76b8c10d",
+      "expectedStateVersion": 31,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a0aaedcb-41f8-4891-af77-a69a76b8c10d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.9,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 43,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee: Nein, das ist kein Wechselwirkungspaar, obwohl beide gleich groß und entgegengesetzt sind, weil beide an der Lampe angreifen.\n\n1. **Kräfte auf die Lampe:** Die Erde zieht mit 15 N nach unten, das Kabel zieht nach oben. Die Lampe ruht, also ist a = 0 und damit F_res = m·a = 0. Die Kabelkraft ist deshalb 15 N nach oben (15 N − 15 N = 0). Das folgt aus dem 1. bzw. 2. Axiom, nicht aus dem 3.\n\n2. **Wechselwirkungspaar?** Nein. Bei einem Paar aus dem 3. Axiom wirken die Kräfte auf zwei verschiedene Körper, die sich gegenseitig beeinflussen. Hier wirken beide auf denselben Körper (die Lampe) und kommen von zwei verschiedenen Körpern (Erde und Kabel). Außerdem sind es verschiedene Kraftarten.\n\n3. **Partner:**\n- Zu „Erde zieht Lampe, 15 N nach unten“: Die Lampe zieht die Erde mit 15 N nach oben (Gravitation), zur selben Zeit.\n- Zu „Kabel zieht Lampe, 15 N nach oben“: Die Lampe zieht am Kabel mit 15 N nach unten, ebenfalls zur selben Zeit.\n\nKurze Kontrolle: Jedes Paar vertauscht nur „wer“ und „auf wen“, ist gleich groß und entgegengesetzt gerichtet. Die Partner stören das Kräftegleichgewicht an der Lampe nicht, weil sie an der Erde bzw. am Kabel angreifen.",
+   "coach": [
+    "**Sehr gut gelöst, deine erste Idee stimmt.** Ich werte das Lernziel als erreicht, und es ist gespeichert.\n\n- **Kräftebilanz:** Du hast aus der Ruhe auf F_res = 0 geschlossen und so die 15 N Kabelkraft nach oben begründet. Du hast auch richtig erkannt, dass dafür nicht das 3. Axiom zuständig ist.\n- **Kein Wechselwirkungspaar:** Beide Kräfte wirken auf die Lampe. Gleich groß und entgegengesetzt reicht also nicht. Dein Zusatz zu den verschiedenen Kraftarten ist ein gutes zweites Erkennungszeichen.\n- **Partner:** Beide sind richtig, mit Absender, Empfänger, Richtung, Betrag und Gleichzeitigkeit.\n\nIn dieser Einheit ist jetzt **1 Lernkarte** fällig, die wäre als Nächstes dran. Danach könnte es mit **„Reibungskräfte qualitativ verstehen“** weitergehen.\n\nIst es für dich okay, so weiterzumachen, oder hast du noch eine Frage zur Lampe?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "a0aaedcb-41f8-4891-af77-a69a76b8c10d",
+      "expectedStateVersion": 31,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "a0aaedcb-41f8-4891-af77-a69a76b8c10d",
+      "savedMastery": 1,
+      "stateVersion": 32,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "fc381c27-f765-586e-8deb-6808b715cf03"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.1,
+    "learner": 5
+   }
+  },
+  {
+   "index": 44,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Zuerst ist **1 Lernkarte** aus dieser Einheit fällig. Übe sie in der Kartenansicht.\n\nSag danach Bescheid, dann geht es mit dem nächsten Lernziel weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "9f2f5ab8-0ae4-5792-b831-82a05af5895c",
+      "practiceScopeId": "fadac100-40dc-5dcf-b624-2ab85d1bca13",
+      "expectedStateVersion": 32,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 32,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.6,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 45,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich habe die Lernkarte geübt und bewertet. Wir können mit dem nächsten Lernziel weitermachen.",
+   "coach": [
+    "Die Karte ist erledigt, und ich habe den nächsten Schritt gestartet. Anders als vorhin angekündigt ist das nicht „Reibungskräfte“: Der AutoPilot hat eine Prüfung ausgewählt. Wenn du lieber zuerst die Reibungskräfte lernen möchtest, sag einfach Bescheid.\n\nDein aktives Lernziel: Was verrät die Kontaktkraft zwischen zwei Pontons?\n\n**Prüfung · maximal 12 Punkte**\n\nIn einem ruhigen Becken liegen zwei Modellpontons nebeneinander. Links liegt L, rechts R. Ein Stempel gehört fest zur Baugruppe L. Seine beweglichen Teile haben vernachlässigbare Masse. Er kann sich nach rechts ausfahren und R drücken. Betrachte die kurze Druckphase vom Beckenrand aus. Vernachlässige Wasserwiderstand und Wind. Auftrieb des Wassers und Anziehung der Erde gleichen sich an jedem Ponton senkrecht aus. In A und B schwimmen die Pontons anfangs frei und ruhen. Rechne mit den angegebenen Modellwerten.\n\n**A · Nur ein Motor läuft.** Im ersten Lauf ist nur der Motor des Stempels auf L eingeschaltet. Beschreibe und erkläre, was mit beiden Pontons während des Drückens geschieht und wie sie nach dem Ende des Kontakts weiterfahren. Formuliere das Gesetz, mit dem du die beiden Kontaktkräfte vergleichst. Sollte eine Zeitlupe einen zeitlichen Vorsprung einer Kraft zeigen?\n\n**B · Fehlender Kontaktwert.** Beim zweiten Lauf hat R die Masse 6 kg, L mit Stempel die Masse 9 kg. In einem Augenblick beschleunigt R mit 0,30 m/s² nach rechts. Was müsste ein Sensor für die Kontaktkraft von R auf L in diesem Augenblick melden? Welche Beschleunigung folgt für L? Erkläre, weshalb die verschiedenen Massen bei den beiden Antworten unterschiedlich eingehen.\n\n**C · L bleibt am Platz.** Nun hält ein fester Anschlag links von L dessen Rumpf am Platz. Der Stempel von L drückt R in diesem Augenblick mit 2 N nach rechts. R ist frei. Welche waagerechte Kraft muss der Anschlag auf L ausüben und was geschieht mit R? Erkläre, weshalb der festgehaltene Ponton die Bewegung des anderen zulässt.\n\n**D · Zwei gleiche Anzeigen.** Für eine Standprobe hält ein zweiter Anschlag R von rechts fest. Beide Pontons ruhen unter Druck. In jedem Anschlag misst ein Sensor die Kraft auf den Ponton. Beide zeigen denselben Betrag. Jemand paart die Kraft des linken Anschlags auf L mit der Kraft des rechten Anschlags auf R. „Gleich groß, entgegengesetzt und an verschiedenen Pontons. Das muss Kraft und Gegenkraft sein.“ Prüfe die Zuordnung. Benenne zu beiden angeführten Kräften die tatsächlichen Partner und erkläre die gleichen Anzeigen.\n\n---\n\nBearbeite alle vier Teile selbstständig und gib sie **einmal vollständig** ab. Vorher gebe ich keine Hinweise und bewerte nichts."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 33,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "fc381c27-f765-586e-8deb-6808b715cf03",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "fc381c27-f765-586e-8deb-6808b715cf03"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 33,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 33,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "fc381c27-f765-586e-8deb-6808b715cf03",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "fc381c27-f765-586e-8deb-6808b715cf03"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "fc381c27-f765-586e-8deb-6808b715cf03",
+      "expectedStateVersion": 33,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 34
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 34,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "fc381c27-f765-586e-8deb-6808b715cf03",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "5fd45dbc-0eb1-591b-99a9-7386336f1456"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fc381c27-f765-586e-8deb-6808b715cf03",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 22.7,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 46,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Nur der Motor auf L läuft**\n\n- **Während des Drückens:** Der Stempel (Teil von L) drückt R nach rechts. Gleichzeitig drückt R mit gleich großer Kraft auf L nach links. Waagerecht wirkt auf jeden Ponton nur diese eine Kraft, also wird R nach rechts und L nach links beschleunigt. Dass nur L einen Motor hat, ändert daran nichts.\n- **Nach dem Kontaktende:** Die Kontaktkräfte sind weg, und waagerecht wirkt nichts mehr. Nach dem 1. Axiom fahren beide mit der erreichten Geschwindigkeit geradlinig gleichförmig weiter, L nach links und R nach rechts.\n- **3. Axiom:** Wirkt Körper 1 auf Körper 2 mit einer Kraft, so wirkt Körper 2 gleichzeitig auf Körper 1 mit einer gleich großen, entgegengesetzt gerichteten Kraft: F(1 auf 2) = −F(2 auf 1).\n- **Zeitlupe:** Sie sollte keinen Vorsprung zeigen. Beide Kräfte gehören zur selben Wechselwirkung, sie beginnen und enden gleichzeitig. Keine ist zuerst da als „Ursache“ der anderen.\n\n**B · Fehlender Kontaktwert**\n\n- Auf R wirkt waagerecht nur die Kontaktkraft: F = m_R · a_R = 6 kg · 0,30 m/s² = 1,8 N nach rechts.\n- Der Sensor für die Kraft von R auf L müsste also **1,8 N nach links** melden (3. Axiom).\n- a_L = F / m_L = 1,8 N / 9 kg = **0,20 m/s² nach links**.\n- **Massen:** Die beiden Kontaktkräfte sind unabhängig vom Massenverhältnis immer gleich groß. Bei der Beschleunigung teilt man aber durch die eigene Masse (2. Axiom), deshalb wird der schwerere Ponton L weniger beschleunigt.\n- Kontrolle: 6 · 0,30 = 9 · 0,20 = 1,8 ✓\n\n**C · L bleibt am Platz**\n\n- L drückt R mit 2 N nach rechts, also drückt R auf L mit 2 N nach links.\n- L ruht, also ist F_res = 0. Der Anschlag muss mit **2 N nach rechts** auf L wirken.\n- R ist frei, auf R wirken waagerecht nur die 2 N nach rechts. R wird nach rechts beschleunigt. Falls R wie in B 6 kg hat: a = 2 N / 6 kg ≈ 0,33 m/s².\n- **Warum das geht:** Der Anschlag wirkt nur auf L und gleicht dort die Kraft von R aus. Auf R wirkt er nicht. Die 2 N auf R haben also keine Gegenkraft, die ebenfalls an R angreift, und können sich dort nicht aufheben.\n\n**D · Zwei gleiche Anzeigen**\n\nDie Zuordnung ist **falsch**. Gleich groß, entgegengesetzt und an verschiedenen Körpern reicht nicht. Die Partnerkraft muss vom Empfänger der ersten Kraft auf deren Absender wirken.\n\n- Linker Anschlag drückt L nach rechts. Partner: **L drückt den linken Anschlag nach links**, gleich groß und gleichzeitig.\n- Rechter Anschlag drückt R nach links. Partner: **R drückt den rechten Anschlag nach rechts**, gleich groß und gleichzeitig.\n\n**Gleiche Anzeigen:**\n1. L ruht: F(linker Anschlag auf L) = F(R auf L), dem Betrag nach.\n2. R ruht: F(rechter Anschlag auf R) = F(L auf R).\n3. 3. Axiom zwischen den Pontons: F(R auf L) = F(L auf R).\n\nDaraus folgt, dass beide Anschlagkräfte gleich groß sind. Das ergibt sich aus zwei Kräftegleichgewichten und einem Wechselwirkungspaar, nicht daraus, dass die Anschlagkräfte selbst ein Paar wären.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Damit werte ich die Prüfung als erreicht, und sie ist gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A · Ein Motor** | 3 / 3 | Gleich große, entgegengesetzte und gleichzeitige Kräfte auf verschiedene Pontons, deshalb genügt ein Motor, und keine Kraft hat Vorsprung. Nach dem Kontakt gleiten beide gleichförmig weiter. |\n| **B · Kontaktwert** | 3 / 3 | 1,8 N nach links und 0,20 m/s² nach links. Du hast sauber getrennt: Die Partnerkräfte sind gleich groß, die Beschleunigung hängt von der eigenen Masse ab. |\n| **C · L bleibt am Platz** | 3 / 3 | Der Anschlag wirkt mit 2 N nach rechts auf L. R wird nach rechts beschleunigt, weil der Anschlag nicht an R angreift. |\n| **D · Gleiche Anzeigen** | 3 / 3 | Beide echten Partner richtig benannt und die gleichen Anzeigen aus zwei Gleichgewichten und einem Wechselwirkungspaar hergeleitet. |\n\n**Vergleich mit der Musterlösung:** Dein Weg stimmt inhaltlich mit ihr überein. Zwei Kleinigkeiten ohne Punktabzug:\n- **C:** Die 2 N auf R haben durchaus eine Gegenkraft, sie greift nur an L an. Am klarsten sagst du: „An R gibt es keine Kraft, die die 2 N ausgleicht.“\n- **C:** Die Masse von R aus Teil B brauchtest du nicht. „R wird nach rechts beschleunigt“ genügt, und du hast deine Annahme offen gekennzeichnet.\n\nAls Nächstes steht **„Reibungskräfte qualitativ verstehen“** an. Ist es für dich okay, damit weiterzumachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "fc381c27-f765-586e-8deb-6808b715cf03",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "fc381c27-f765-586e-8deb-6808b715cf03",
+      "expectedStateVersion": 34,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "fc381c27-f765-586e-8deb-6808b715cf03",
+      "savedMastery": 1,
+      "stateVersion": 35,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5fd45dbc-0eb1-591b-99a9-7386336f1456",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5fd45dbc-0eb1-591b-99a9-7386336f1456",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14,
+    "learner": 14.7
+   }
+  }
+ ]
+}

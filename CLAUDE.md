@@ -86,11 +86,19 @@ Lessons are built: `goalLessons` in `curricula/unit-learning-materials.json`
 names the files (`materials/<subject>/lessons/`), each lesson with `de` and
 `en`. The coach gets the lesson appended to the description of the goal being
 taught (`CoachStateProjection`), never for goals on offer or an assessment.
-The Cockpit loads it when a goal is opened (`/api/ui/goal-lessons/{goalId}`),
-so lessons never enter the application bundle. A changed lesson changes the
+The Cockpit loads it when a goal is opened (`/api/ui/goal-lessons/{goalId}`)
+together with the shared exercise (`/api/ui/goal-exercises/{landscapeId}/{goalId}`),
+so neither enters the application bundle. A changed lesson changes the
 digest of its block.
 `npx tsx scripts/schoolBuildingBlockPacket.ts --out <dir> --block <id>` in
 `app/` writes the packets for an independent reader.
+
+**Older tasks leave the course without a Land (25 December 2026).** Once every block of a half-year closes
+with its own task, the older tasks that examine the same goals a second time leave the four upper secondary
+views without a Land. The Product Owner sees their list first. In the introductory phase these are 35
+Mathematics and 34 Physics tasks (`withdrawn-national-tasks-20261225.json`). They stay in the catalog, in the
+Länder and as stored results, and a stored plan is read without them. The learning flow of `S1.06` without a
+Land rests on the M9 of its four blocks since then (`nationalBlocks` in `app/scripts/lib/learningFlowInventory.ts`).
 
 **Chemistry up to M9 (23 December 2026).** Chemistry takes the same way, side by side with
 Mathematics and Physics and led by its own [working plan](docs/dev/m9-chemie.md). The canonical
@@ -105,8 +113,11 @@ already holds such a goal keeps it (`former-preparations-20261217.json`). A clus
 or tasks run `npx tsx scripts/renewChemistryCourseBindings.ts --goal <id> --write` in `app/`. All 247 blocks
 are built since 24 December 2026: lessons, exercises, closing tasks and the readings of path, level and approval, with
 the prerequisites of every goal read and completed, new goal images where the old ones were wrong and seven card decks
-in both languages. The walk in chat is under way. The first 47 blocks have M9, and the report names them. The Land
-views and their official rows follow after it.
+in both languages. The walk in chat has confirmed 204 blocks. They have M9 since 24 December 2026, the report names them and the
+others follow. An exam that needs a supervised experiment stands behind the closing task of its block
+(`supervisedPracticeIds` in the course file), because AutoPilot would otherwise stop at it. When a learning area has no
+goal left to start, the Claude context tells the coach to offer the next area in chat. The Land views and their official
+rows follow after the walk.
 
 **M8 for the map, M9 for the learning (Product Owner, 17 December 2026).**
 M0 to M7 check the parts of a subject, M8 and M9 the whole. M8 is awarded to
@@ -134,7 +145,7 @@ change the M7 and M8 fingerprints), the other criteria are records in
 report current (Linear Algebra has M9 since 22 December 2026: all 38 blocks
 and both walks of the whole path in chat). Linear Algebra
 is the lead course brought to M9 first; the dashboard
-(`?kurs=lineare-algebra`) shows per block what is there and what is missing.
+(`?kurs=lineare-algebra`, for Chemistry `?kurs=chemie`) shows per block what is there and what is missing.
 Earlier decisions that name M8 as the target
 for reviewed units mean M9. Sprint goals and the dashboard keep their measure until the Product Owner
 changes it. See the decision at the top of `AGENTS.md`.
@@ -305,6 +316,9 @@ its cards. The backend sets the card step in coach chat and decides release;
 neither the coach nor the Cockpit does. Card state is one row per learner,
 deck goal and card (`learner_card_state`). See the product decision on card
 memorization at the top of `AGENTS.md`, §7.2 and §13.
+In Mathematics and Physics a card whose origins all lie outside the
+learner's curriculum is neither offered nor counted (24 December 2026,
+`SrsCardScope.withinCurriculum`).
 
 **Current execution mandate (15 November 2026; steering updated 12–13 December
 2026):** subject and unit work now follows the confirmed weekly sprint goals in

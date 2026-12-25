@@ -1,0 +1,1261 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "69fc7971-a4ba-52fb-99d1-0a8b1e651f4d",
+ "label": "what-is-in-our-food",
+ "title": "Was in Lebensmitteln steckt",
+ "taskId": "12641fdb-1786-5a32-92f7-0165ef06666c",
+ "contentSha256": "sha256:905f86c7ec082ed03c8bf953d4858691187f3cb282c0dd075148296a42d42cb5",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "feedback what-is-in-our-food: 11.5 of 12 points"
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "d29bbbf09e3ac4508b8c8e3657e526501ff4ed93",
+  "backendBuild": "d29bbbf09e3ac4508b8c8e3657e526501ff4ed93",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:1c90f5578345b88dcae4da4bbabf7ef533bbfb7370d1a94da2a904ba60dcca3b"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ea8080bd9adc1b3049b76459af6ccbc14bdf474319142f76eeb5cb4983578c6b",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:8ab68f9f30237e55455a9d40b61aa904073389f3c40211002ed2d0b5a5ba66f5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:937686e10d215faf73c999fa1123ae91ec199215096e5e1294bb9381ab6fa2a9",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:4f7f19c4e20176a56366e79106499d554bf78100d8d3a42be67dcbe12a0a48ca"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-9c20a72e",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "what-is-in-our-food"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 16,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-9c20a72e/manual/walk-manual-transcript-16.json",
+   "finalSha256": "sha256:2e8da2071b08b24a40dc6b3a9d950c07b8997316962c85aaa9e08bace1010302",
+   "sha256": "sha256:df8e052b505f5350391a73594a0c2ccb466e06e2e2aade0974f3ab427260c541",
+   "bytes": 73385,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 41,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog; where its task asks for research of its own, it searched and read the public web without the pages of this project, and the turn lists each look-up",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "9fa7d857-451a-5c1b-b6f4-d4ff97d7f39f",
+   "chosenBy": "learner by a plain request to continue",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "9fa7d857-451a-5c1b-b6f4-d4ff97d7f39f",
+     "completed": true,
+     "turn": 2,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "360fccb9-896d-5e67-bf5d-5732621604c9",
+     "completed": true,
+     "turn": 7,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "47582f06-d724-5da9-acc6-16c91ab94f67",
+     "completed": true,
+     "turn": 10,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 4,
+   "conversation": 1,
+   "stoppedAtGoalId": "360fccb9-896d-5e67-bf5d-5732621604c9",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 5,
+   "newLearningSession": true,
+   "resumedAtGoalId": "360fccb9-896d-5e67-bf5d-5732621604c9",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "12641fdb-1786-5a32-92f7-0165ef06666c",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 11.5,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:127a26b8c70f0ada75befeec2d6d4c8e034338449a03a9d91ef45309e92d7e8f",
+    "rubricRevision": "sha256:2c9627630f9f980db4fb914df418bcfb5fa3397076c0e083129a7a0e5945d254",
+    "fingerprint": "sha256:dfbe4ceb143d26697203c122bf1724720efa9d8b7f2cf0cf8fce024e789e3ae1",
+    "passedAt": "2026-12-24T20:10:50.641696Z"
+   },
+   "earnedPoints": 11.5,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 11,
+   "taskCoverage": 0.981,
+   "handedInTurn": 12,
+   "evaluatedInTurn": 12,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 12,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 11.5,
+   "savedInTurn": 12,
+   "receipt": {
+    "earnedPoints": 11.5,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:127a26b8c70f0ada75befeec2d6d4c8e034338449a03a9d91ef45309e92d7e8f",
+    "rubricRevision": "sha256:2c9627630f9f980db4fb914df418bcfb5fa3397076c0e083129a7a0e5945d254",
+    "fingerprint": "sha256:dfbe4ceb143d26697203c122bf1724720efa9d8b7f2cf0cf8fce024e789e3ae1",
+    "passedAt": "2026-12-24T20:10:50.641696Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "8fe39739-2938-5e2c-8db2-08572b44569a",
+   "toTitle": "Lebensmittelinhaltsstoffe experimentell nachweisen",
+   "to": {
+    "outside": true
+   },
+   "turn": 15,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "9fa7d857-451a-5c1b-b6f4-d4ff97d7f39f",
+   "preparedStart": true,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 3,
+   "goalId": "360fccb9-896d-5e67-bf5d-5732621604c9",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 8,
+   "goalId": "47582f06-d724-5da9-acc6-16c91ab94f67",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 11,
+   "goalId": "12641fdb-1786-5a32-92f7-0165ef06666c",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 15,
+   "goalId": "8fe39739-2938-5e2c-8db2-08572b44569a",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 8,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T20:05:54.021Z",
+   "endedAt": "2026-12-24T20:07:46.700Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-24T20:07:48.000Z",
+   "endedAt": "2026-12-24T20:11:55.065Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "9fa7d857-451a-5c1b-b6f4-d4ff97d7f39f": "Lebensmittelzusammensetzung recherchieren und kategorisieren",
+  "360fccb9-896d-5e67-bf5d-5732621604c9": "Nahrungsmittelinhaltsstoffe strukturbezogen einordnen",
+  "47582f06-d724-5da9-acc6-16c91ab94f67": "Lebensmittelauswahl chemisch und nachhaltig bewerten",
+  "12641fdb-1786-5a32-92f7-0165ef06666c": "Abendessen auf der Berghütte",
+  "8fe39739-2938-5e2c-8db2-08572b44569a": "Lebensmittelinhaltsstoffe experimentell nachweisen",
+  "4aeced1e-15cd-58df-83f7-68e2531c2d32": "Massenanteile berechnen und deuten"
+ },
+ "cost": {
+  "coachUsd": 1.2279,
+  "learnerUsd": 0.6101,
+  "totalUsd": 1.838
+ },
+ "startedAt": "2026-12-24T20:05:54.021Z",
+ "finishedAt": "2026-12-24T20:11:55.065Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Lebensmittelzusammensetzung recherchieren und kategorisieren\n\nWir bleiben bei Chemie (Leistungskurs). Es geht darum, die Zusammensetzung von Lebensmitteln aus guten Quellen herauszusuchen und sie nach chemisch begründeten Kriterien einzuordnen.\n\n**Ein Beispiel zum Einstieg:** Auf einem Müsliriegel steht „Haferflocken (40 %), Rosinen, Haselnüsse, Honig, Sonnenblumenöl, Zucker“. Die Nährwerttabelle nennt je 100 g: 55 g Kohlenhydrate (davon 29 g Zucker), 20 g Fett und 9 g Eiweiß.\n\n- Die Zutatenliste ist nach Masse geordnet. Sie sagt dir also etwas über die Reihenfolge der Mengen, aber nicht über Gramm.\n- Die Zuckerangabe zählt alle Einfach- und Zweifachzucker. Sie steckt schon in den 55 g Kohlenhydraten. Es bleiben 26 g andere Kohlenhydrate, zum Beispiel Stärke.\n- Du wählst die Regel für die Einteilung selbst. „Überwiegt ein Nährstoff?“ ordnet den Riegel bei den Kohlenhydraten ein. „Mindestens 15 g Fett je 100 g?“ ordnet ihn zusätzlich bei den fettreichen Lebensmitteln ein.\n- Zu einem nachprüfbaren Vergleich gehören Quelle, Eintrag, Datum und eine einheitliche Bezugsmenge.\n\n**Deine Aufgabe: „Zwei Vorräte für den Schulgarten“**\n\nFür eine Ausstellung sollen zwei verschiedene trockene Lebensmittel aus Samen verglichen werden.\n\n1. Suche dir ein Lebensmittel von einer Packung mit Nährwerttabelle aus. Ein lesbares Etikett im Netz geht auch.\n2. Recherchiere ein zweites in einer öffentlichen Datenbank, zum Beispiel im Bundeslebensmittelschlüssel oder in FoodData Central.\n3. Nenne für beide Fett und Eiweiß je 100 g des essbaren Anteils. Gib Produkt, Zustand und Quelle mit Datum an, online auch die Adresse. Begründe, warum die Angaben vergleichbar sind.\n4. Wähle zwei eigene Regeln für die Einteilung nach diesen Stoffen und begründe sie chemisch. Ordne beide Lebensmittel nach beiden Regeln ein.\n5. Warum könnte ein Schild mit nur einer Kategorie etwas Wichtiges verschweigen?\n\nWenn du magst, erzähl mir zuerst, welche beiden Lebensmittel du nehmen willst. Wenn du unsicher bist, wie du die Recherche angehst, erkläre ich dir das gern."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "9fa7d857-451a-5c1b-b6f4-d4ff97d7f39f"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "9fa7d857-451a-5c1b-b6f4-d4ff97d7f39f",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 10
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9fa7d857-451a-5c1b-b6f4-d4ff97d7f39f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "9fa7d857-451a-5c1b-b6f4-d4ff97d7f39f",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9fa7d857-451a-5c1b-b6f4-d4ff97d7f39f",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 18.9
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich würde Sonnenblumenkerne von einer Packung nehmen, weil ich die Nährwerttabelle da gut ablesen kann. Als Zweites nehme ich Kichererbsen (trocken, roh) aus FoodData Central, damit ich einen Samen mit viel Fett und einen mit mehr Eiweiß und Stärke vergleichen kann. Passt das so?",
+   "coach": [
+    "Ja, das passt gut. Sonnenblumenkerne und trockene, rohe Kichererbsen sind beides Samen und trotzdem chemisch deutlich verschieden. Du bekommst dadurch zwei Lebensmittel, bei denen die Regeln zur Einteilung zu unterschiedlichen Ergebnissen führen können.\n\nAchte beim Vergleich auf diese Punkte:\n\n- **Zustand:** Sind die Sonnenblumenkerne geschält oder ungeschält, geröstet oder roh? Die Kichererbsen sind trocken und roh. Die Angaben gelten nur für das, was auch wirklich so beschrieben ist.\n- **Bezugsmenge:** Beide Werte brauchst du je 100 g des essbaren Anteils. Bei einer Datenbank musst du den passenden Eintrag auswählen und prüfen, worauf sich die Zahlen beziehen.\n- **Nachprüfbarkeit:** Notiere für die Packung Produkt, Zustand und Datum. Für FoodData Central brauchst du den Eintrag, die Adresse und das Datum.\n\nJetzt bist du dran. Such die Werte für Fett und Eiweiß heraus und schreib mir:\n\n1. Deine Fundstellen mit Zustand, Quelle und Datum.\n2. Die Werte je 100 g für beide Lebensmittel und warum sie vergleichbar sind.\n3. Deine zwei Regeln zur Einteilung mit chemischer Begründung und die Einordnung beider Lebensmittel nach beiden Regeln.\n4. Deine Antwort auf die Frage, warum ein Schild mit nur einer Kategorie etwas verschweigen könnte.\n\nDu kannst auch zuerst nur die Fundstellen und Werte schicken. Dann gehen wir den Rest Schritt für Schritt durch."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9fa7d857-451a-5c1b-b6f4-d4ff97d7f39f",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.1,
+    "learner": 3.7
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Hallo, ich habe gesucht und die Seiten gelesen, die ich unten nenne. Hier sind meine Fundstellen, Werte, Regeln und Antworten.\n\n**1. Fundstellen**\n\na) Sonnenblumenkerne, geschält, Edeka (EAN 4311501646816)\n- Quelle: Wikifit, Kalorientabelle, Eintrag „Sonnenblumenkerne, geschält“ (Sonstiges). Die Seite gibt die Nährwerttabelle der Packung wieder. Die Adresse ist https://www.wikifit.de/kalorientabelle/sonstiges/sonnenblumenkerne-geschaelt-4\n- Abgerufen am 24.12.2026.\n- Urheber und Datum des Eintrags stehen nicht auf der Seite. Im Fuß steht nur ein Copyright 2026.\n- Zustand: geschält. Ob die Kerne roh oder geröstet sind, steht nicht auf der Seite. Das ist eine Schwäche. Ich nehme „geschält, vermutlich ungeröstet“ an, weil Salz mit 0,01 g praktisch fehlt. Das ist aber nur eine Vermutung.\n- Ich wollte die Herstellerseite bei REWE (Minderleinsmühle, geschält, 500 g) lesen. Die Seite war nicht abrufbar (Fehler 403). Deshalb nenne ich ihre Werte nicht als gelesen.\n- Ich habe also keine Packung selbst gesehen. Das ist ein lesbares Etikett im Netz, aber über eine Zweitseite.\n\nb) Kichererbsen, trocken, roh\n- Quelle: FoodData Central (USDA), SR-Legacy-Eintrag „Chickpeas (garbanzo beans, bengal gram), mature seeds, raw“, FDC-ID 173756.\n- Die FDC-Seite selbst konnte ich nicht öffnen (Fehler 404). Gelesen habe ich die Seite getfoodfacts.com, die diesen USDA-Eintrag wiedergibt. Die Adresse ist https://getfoodfacts.com/food/[opaque:1f46810d63ce1cb2]\n- Abgerufen am 24.12.2026. Urheber ist die Seite getfoodfacts.com. Ein Datum der Seite steht dort nicht.\n- Die Werte sind also eine Abschrift. Für die Ausstellung müsste ich sie noch direkt bei fdc.nal.usda.gov unter ID 173756 prüfen.\n\n**2. Werte je 100 g und Vergleichbarkeit**\n\n| | Fett | Eiweiß | Kohlenhydrate |\n|---|---|---|---|\n| Sonnenblumenkerne, geschält | 49,0 g | 22,4 g | 12,3 g (davon Ballaststoffe 6,3 g) |\n| Kichererbsen, roh, trocken | 6 g | 20,5 g | 63 g (davon Ballaststoffe 12,2 g) |\n\nVergleichbar sind die Werte aus diesen Gründen:\n- Beide beziehen sich auf 100 g.\n- Beide Lebensmittel sind trockene Samen. Die Kichererbsen sind roh und ungekocht. Die Sonnenblumenkerne sind geschält, also der essbare Anteil ohne Schale.\n- Bei den Kichererbsen ist die Bezugsmenge sicher. Eine Angabe für 1 Tasse (200 g) gab es auch, und ich habe sie nicht verwendet. Eine Quelle nannte 38,6 g Eiweiß. Das ist ein Wert für 1 Tasse und passt nicht zu 100 g.\n\nEinschränkungen:\n- Die Quellen sind verschieden. Eine ist ein Packungsetikett, die andere ein Laborwert aus einer Datenbank. Die Messmethoden können abweichen.\n- Packungswerte streuen. Für geschälte Sonnenblumenkerne fand ich in der Suche etwa 49 bis 56 g Fett und 22 bis 27 g Eiweiß je 100 g bei verschiedenen Marken. Ich habe diese anderen Seiten aber nicht gelesen. Die Fettwerte sind also ungefähre Angaben.\n\n**3. Meine zwei Regeln**\n\nRegel A: fettreich, wenn ein Lebensmittel mindestens 15 g Fett je 100 g hat.\n- Chemische Begründung: Fette sind Triglyceride, also Ester aus Glycerin und langen unpolaren Fettsäuren. Sie haben viel Energie, nämlich etwa 37 kJ/g. Das liegt an den vielen C–H-Bindungen und dem niedrigen Oxidationszustand des Kohlenstoffs.\n- Die Grenze von 15 g habe ich selbst gewählt.\n- Einordnung: Sonnenblumenkerne haben 49 g und sind fettreich. Kichererbsen haben 6 g und sind nicht fettreich.\n\nRegel B: eiweißreich, wenn ein Lebensmittel mindestens 20 g Eiweiß je 100 g hat.\n- Chemische Begründung: Proteine bestehen aus Aminosäuren, die über Peptidbindungen verknüpft sind. Sie enthalten Stickstoff und liefern dem Körper Aminosäuren, die er nicht selbst herstellen kann.\n- Einordnung: Sonnenblumenkerne haben 22,4 g und sind eiweißreich. Kichererbsen haben 20,5 g und sind knapp eiweißreich.\n\nDas Ergebnis hängt stark von der Grenze ab. Die Kichererbsen liegen nur 0,5 g über 20 g. Schon eine andere Quelle oder eine andere Messmethode könnte sie knapp darunter schieben. Bei 25 g wären beide nicht eiweißreich.\n\nBeide Lebensmittel sind eiweißreich nach Regel B. Beim Fett unterscheiden sie sich klar. Die Kichererbsen bestehen vor allem aus Kohlenhydraten (63 g). Das ist Stärke, also Polysaccharid aus Glucose, dazu Ballaststoffe. Das sagt keine meiner beiden Regeln. Ich merke an, dass ich eine dritte Regel für Kohlenhydrate bräuchte, um das zu zeigen.\n\n**4. Warum ein Schild mit nur einer Kategorie etwas verschweigen kann**\n\n- Bei nur „eiweißreich“ sähen beide gleich aus. Das verschweigt, dass die Sonnenblumenkerne etwa 8-mal so viel Fett haben und die Kichererbsen viel mehr Kohlenhydrate. Der Energiegehalt (592 gegenüber 378 kcal je 100 g) und die Funktion im Körper unterscheiden sich deutlich.\n- Bei nur „fettreich“ wären die Kichererbsen leer ausgegangen, obwohl sie viel Eiweiß haben.\n- Ein Lebensmittel kann zu mehreren Kategorien gehören, weil es aus mehreren Stoffgruppen besteht. Die Einteilung hängt von der gewählten Grenze ab, und knappe Fälle wie die Kichererbsen könnten durch die Messung kippen.\n\nIch bin unsicher, ob ich bei den Sonnenblumenkernen die Packung selbst hätte lesen müssen. Reicht für die Ausstellung die Wiedergabe auf Wikifit, oder muss ich ein Etikett direkt nachschauen?",
+   "coach": [
+    "Das war eine sehr gründliche Arbeit. Nach meiner Einschätzung hast du dieses Lernziel gemeistert, und es ist gespeichert.\n\n**Was du gezeigt hast:**\n- **Recherche:** Du hast zwei Fundstellen mit Adresse, Eintrag, Zustand und Abrufdatum angegeben. Du hast auch offen benannt, was fehlt. Das sind der unklare Röstzustand, die Zweitseiten statt Packung und Original sowie der gesperrte Zugriff auf REWE und den USDA-Eintrag.\n- **Vergleichbarkeit:** Du hast alles auf 100 g des essbaren Anteils bezogen. Den 1-Tassen-Wert hast du bewusst aussortiert. Außerdem hast du die Streuung der Packungswerte genannt.\n- **Zwei Regeln:** Beide Regeln haben eine chemische Begründung, nämlich Triglyceride und Peptidbindungen. Du hast beide Lebensmittel nach beiden Regeln eingeordnet. Dabei ist dir selbst aufgefallen, dass der Grenzfall bei den Kichererbsen (20,5 g gegenüber 20 g) von der gewählten Grenze abhängt.\n- **Schild mit einer Kategorie:** Du hast gezeigt, dass eine einzelne Kategorie zwei verschiedene Lebensmittel gleich aussehen lässt. Dein Hinweis auf eine dritte Regel für Kohlenhydrate war genau richtig.\n\n**Deine Frage:** Für die Ausstellung reicht die Wiedergabe auf Wikifit besser nicht. Sie ist eine Abschrift ohne Urheber und Datum, und das Etikett kannst du selbst nicht sehen. Halte die Packung der Sonnenblumenkerne in der Hand, oder lies die Herstellerseite direkt. Bei den Kichererbsen schaust du den Eintrag mit der ID 173756 direkt bei FoodData Central nach. Wenn du im Moment nur eine Zweitseite hast, kennzeichne sie als solche, so wie du es hier getan hast. Das ist ehrlich und nachprüfbar.\n\nAls Nächstes steht das Lernziel „Nahrungsmittelinhaltsstoffe strukturbezogen einordnen“ an. Dabei vergleichst du Inhaltsstoffe anhand ihres Baus, ordnest sie Makro- und Mikronährstoffen zu und beschreibst ihre Bedeutung für den Körper. Passt es für dich, damit weiterzumachen, oder möchtest du noch bei Fragen zu diesem Ziel bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "9fa7d857-451a-5c1b-b6f4-d4ff97d7f39f",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "9fa7d857-451a-5c1b-b6f4-d4ff97d7f39f",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "360fccb9-896d-5e67-bf5d-5732621604c9"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "learnerResearch": [
+    {
+     "tool": "WebSearch",
+     "target": "FoodData Central chickpeas mature seeds raw fat protein per 100 g",
+     "ok": true
+    },
+    {
+     "tool": "WebSearch",
+     "target": "Sonnenblumenkerne geschält Nährwerte pro 100 g Fett Eiweiß Packung",
+     "ok": true
+    },
+    {
+     "tool": "WebFetch",
+     "target": "https://www.rewe.de/shop/p/minderleinsmuehle-sonnenblumenkerne-geschaelt-500g/466283",
+     "ok": true
+    },
+    {
+     "tool": "WebFetch",
+     "target": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/173756/nutrients",
+     "ok": true
+    },
+    {
+     "tool": "WebFetch",
+     "target": "https://getfoodfacts.com/food/[opaque:1f46810d63ce1cb2]",
+     "ok": true
+    },
+    {
+     "tool": "WebFetch",
+     "target": "https://www.wikifit.de/kalorientabelle/sonstiges/sonnenblumenkerne-geschaelt-4",
+     "ok": true
+    }
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.4,
+    "learner": 40.8
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Nahrungsmittelinhaltsstoffe strukturbezogen einordnen\n\nHier geht es darum, Inhaltsstoffe von Lebensmitteln anhand ihres Baus zu vergleichen. Du ordnest sie den Makro- und Mikronährstoffen zu und beschreibst, was sie im Körper tun. Dazu rechnest du auch einen Brennwert aus.\n\n**Zwei Scheiben Knäckebrot** wiegen gleich viel. Eine enthält mehr Fett, die andere mehr Stärke. Warum verändert der Austausch den Brennwert so stark?\n\n- **Fett:** Drei lange Fettsäurereste hängen am Glycerin. Die Ketten bestehen aus viel Kohlenstoff und Wasserstoff und enthalten wenig Sauerstoff. Beim Abbau zu CO₂ und Wasser wird je Gramm viel Energie frei.\n- **Stärke:** Sie enthält schon viel Sauerstoff. Bei der Verdauung entsteht daraus Glucose.\n- **Eiweiß:** Es besteht aus Ketten von Aminosäuren. Der Körper baut daraus eigene Proteine auf, zum Beispiel für Muskeln.\n- **Mikronährstoffe** wie Vitamin C oder Mg²⁺ brauchst du nur in kleinen Mengen. Sie liefern keine Energie, haben aber wichtige Aufgaben.\n\nFür den Brennwert gelten diese EU-Faktoren: Fett 37 kJ/g, Stärke, Zucker und Eiweiß je 17 kJ/g, Ballaststoffe 8 kJ/g. Ein Beispiel mit 100 g Saatenknäckebrot aus 16 g Fett, 60 g verwertbaren Kohlenhydraten, 8 g Ballaststoffen und 6 g Eiweiß:\n\n16·37 + 60·17 + 8·8 + 6·17 = 1778 kJ\n\n**Deine Aufgabe: „Was steckt im Topf mit Erbsensuppe?“**\n\nDie Küche verteilt eine gut durchgerührte Erbsensuppe gleichmäßig auf vier Schalen. Laut erfundenem Rezept enthält der ganze Topf:\n\n- 12 g Fett\n- 84 g verwertbare Kohlenhydrate, davon 16 g Zucker\n- 40 g Eiweiß\n- 28 g Ballaststoffe\n\nDie Kohlenhydrate sind hier Stärke und Zucker. Dazu kommen Wasser und der Mineralstoff Kalium als K⁺-Ionen. Laut DGE (Fragen und Antworten zu Kalium) wirken sie bei der Weiterleitung von Nervensignalen mit.\n\n1. Vergleiche Stärke, Eiweiß und Kalium-Ionen nach Teilchenbau und Aufgabe im Körper. Welche zählen zu den Makro- und welche zu den Mikronährstoffen?\n2. Wie hoch ist der Brennwert einer Schale nach den EU-Faktoren? Zeige, wie du mit der Angabe zum Zucker umgehst.\n3. Die Küche verteilt denselben Topfinhalt nach Zugabe von Wasser auf fünf gleich große Schalen. Wie ändert sich der Brennwert je Schale und für den ganzen Topf? Begründe und rechne nach.\n\nSchreib mir gern zuerst deine Idee zu Teil 1. Wenn du bei einem Teil nicht weiterkommst, erkläre ich dir den fehlenden Zusammenhang."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "360fccb9-896d-5e67-bf5d-5732621604c9",
+      "expectedStateVersion": 11
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 12
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "360fccb9-896d-5e67-bf5d-5732621604c9",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "360fccb9-896d-5e67-bf5d-5732621604c9",
+      "expectedStateVersion": 12
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "360fccb9-896d-5e67-bf5d-5732621604c9",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 18.3,
+    "learner": 6.9
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Kein Problem, danke für die Arbeit heute. Das Lernziel „Lebensmittelzusammensetzung recherchieren und kategorisieren“ ist gespeichert. Bei „Nahrungsmittelinhaltsstoffe strukturbezogen einordnen“ machst du beim nächsten Mal weiter. Frohe Weihnachten!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "360fccb9-896d-5e67-bf5d-5732621604c9",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.3
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Nahrungsmittelinhaltsstoffe strukturbezogen einordnen\n\nDu machst hier weiter, wo dein Curriculum steht. Vier Voraussetzungen hast du schon, darunter Fette und Kohlenhydratklassen. Jetzt geht es darum, Inhaltsstoffe nach ihrem Bau einzuordnen und den Brennwert zu berechnen.\n\n**Einstiegsfrage:** Zwei Scheiben Knäckebrot wiegen gleich viel. Eine enthält mehr Fett, die andere mehr Stärke. Warum macht es für den Brennwert so viel aus, welche Zutat man gegen welche tauscht? Schreib einfach auf, was du schon vermutest. Wenn du magst, erkläre ich es dir auch zuerst an einem Beispiel.\n\n**Aufgabe: Was steckt im Topf mit Erbsensuppe?**\n\nDie Küche verteilt gut durchgerührte Erbsensuppe gleichmäßig auf vier Schalen. Laut erfundenem Rezept enthält der ganze Topf 12 g Fett, 84 g verwertbare Kohlenhydrate (davon 16 g Zucker), 40 g Eiweiß und 28 g Ballaststoffe. Die Kohlenhydrate sind hier Stärke und Zucker. Dazu kommen Wasser und der Mineralstoff Kalium als K⁺-Ionen. Laut DGE wirken sie bei der Weiterleitung von Nervensignalen mit.\n\n1. Vergleiche Stärke, Eiweiß und Kalium-Ionen nach Teilchenbau und Aufgabe im Körper. Welche zählen zu den Makro-, welche zu den Mikronährstoffen?\n2. Wie hoch ist der Brennwert einer Schale nach den EU-Faktoren? Zeige, wie du mit der Angabe zum Zucker umgehst.\n3. Die Küche verteilt denselben Topfinhalt nach Zugabe von Wasser auf fünf gleich große Schalen. Wie ändert sich der Brennwert je Schale und für den ganzen Topf? Begründe und rechne nach.\n\nDie EU-Faktoren je Gramm sind: Fett 37 kJ, Stärke, Zucker und Eiweiß je 17 kJ, Ballaststoffe 8 kJ. Teil 1 kannst du schon beantworten, bevor du rechnest."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "360fccb9-896d-5e67-bf5d-5732621604c9",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "360fccb9-896d-5e67-bf5d-5732621604c9",
+      "expectedStateVersion": 12
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "360fccb9-896d-5e67-bf5d-5732621604c9",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.5
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, dass Fett pro Gramm mehr als doppelt so viel Energie liefert wie Stärke (37 zu 17 kJ). Fettmoleküle haben viele C-H-Bindungen und wenig Sauerstoff, deshalb wird bei ihrem Abbau wohl mehr Energie frei. Ob ich Fett also gegen Stärke tausche, verändert den Brennwert deutlich, auch wenn die Scheiben gleich schwer bleiben.",
+   "coach": [
+    "Das stimmt, und deine Begründung trägt.\n\n- **Zahlen:** 37 zu 17 kJ je Gramm ist etwas mehr als das Doppelte. Jedes Gramm Fett statt Stärke bringt also 20 kJ mehr.\n- **Bau:** In den langen Fettsäureresten steckt viel Kohlenstoff und Wasserstoff, aber wenig Sauerstoff. Das sind stark „reduzierte“ Ketten. Beim Abbau mit Sauerstoff zu CO₂ und Wasser wird deshalb viel Energie frei. Stärke enthält schon viel Sauerstoff und liefert weniger.\n\nDamit ist deine Einstiegsidee geklärt. Für das Lernziel fehlen noch die drei Teile der Erbsensuppen-Aufgabe:\n\n1. **Vergleich:** Stärke, Eiweiß und Kalium-Ionen nach Teilchenbau und Aufgabe im Körper. Welche sind Makro-, welche Mikronährstoffe?\n2. **Brennwert einer Schale:** Rechne ihn mit den EU-Faktoren aus. Zeige dabei, wie du mit den 16 g Zucker umgehst.\n3. **Fünf statt vier Schalen:** Wie ändert sich der Brennwert je Schale und für den ganzen Topf? Begründe und rechne nach.\n\nFang gern mit dem Teil an, der dir am leichtesten fällt. Du kannst mir auch alles zusammen schicken."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "360fccb9-896d-5e67-bf5d-5732621604c9",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.1,
+    "learner": 4.6
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil 1: Vergleich**\n\n- **Stärke:** Das Teilchen ist ein Polysaccharid, ein Makromolekül aus vielen α-Glucose-Einheiten, die glykosidisch verknüpft sind. Im Körper dient sie als Energielieferant (Glucose) und in der Pflanze als Speicherstoff. Sie gehört zu den **Makronährstoffen**.\n- **Eiweiß:** Das Teilchen ist ein Polypeptid aus Aminosäuren, die über Peptidbindungen verknüpft sind. Im Körper ist es Baustoff (z. B. Muskeln) und Funktionsstoff (z. B. Enzyme) und kann auch Energie liefern. Es gehört zu den **Makronährstoffen**.\n- **Kalium-Ionen (K⁺):** Das sind einatomige Kationen, keine Moleküle. Sie wirken bei der Nervensignalweiterleitung mit und liefern keine Energie. Sie gehören zu den **Mikronährstoffen** (Mineralstoffe). Dass Kalium in größeren Mengen als andere Spurenelemente nötig ist, ändert daran nichts, weil es kein Energie- oder Baustoff im Makro-Sinn ist. Ich bin mir bei dieser Einordnung nicht ganz sicher.\n\n**Teil 2: Brennwert einer Schale**\n\nDie 16 g Zucker sind schon in den 84 g verwertbaren Kohlenhydraten enthalten. Ich rechne sie also nicht zusätzlich. Stärke und Zucker haben beide 17 kJ/g, deshalb ist die Aufteilung für den Brennwert egal (68 g Stärke + 16 g Zucker = 84 g).\n\nGanzer Topf:\n- Fett: 12 g · 37 kJ/g = 444 kJ\n- Kohlenhydrate: 84 g · 17 kJ/g = 1428 kJ\n- Eiweiß: 40 g · 17 kJ/g = 680 kJ\n- Ballaststoffe: 28 g · 8 kJ/g = 224 kJ\n- Summe: 444 + 1428 + 680 + 224 = 2776 kJ\n\nJe Schale (vier Schalen): 2776 kJ : 4 = **694 kJ**\n\nProbe: 694 · 4 = 2776 kJ ✓\n\n**Teil 3: Fünf statt vier Schalen**\n\nWasser liefert keine Energie, der Brennwert des ganzen Topfes bleibt also **2776 kJ**. Nur die Verteilung ändert sich: 2776 kJ : 5 = **555,2 kJ je Schale**. Das sind etwa 139 kJ weniger je Schale.\n\nProbe: 555,2 · 5 = 2776 kJ ✓. Außerdem 694 · 4/5 = 555,2 kJ ✓.\n\nDie Schale wird also weniger energiereich, weil dieselbe Energiemenge auf mehr Portionen verteilt wird. Die Gesamtenergie bleibt gleich.",
+   "coach": [
+    "Das Lernziel „Nahrungsmittelinhaltsstoffe strukturbezogen einordnen“ ist nach meiner Einschätzung gemeistert und gespeichert.\n\n- **Vergleich:** Du hast Stärke (Polysaccharid aus α-Glucose), Eiweiß (Polypeptid aus Aminosäuren) und K⁺ (einatomiges Ion) richtig nach Bau und Aufgabe eingeordnet. Stärke und Eiweiß zählst du zu den Makronährstoffen, Kalium zu den Mikronährstoffen. Das passt, auch wenn du dir unsicher warst. Mineralstoffe zählen hier zu den Mikronährstoffen, weil sie keine Energie liefern. Die Menge allein entscheidet das nicht.\n- **Brennwert:** Du hast den Zucker nicht doppelt gezählt, weil er schon in den 84 g Kohlenhydraten steckt. Die Ballaststoffe hast du mit 8 kJ/g gerechnet. Das ergibt 2776 kJ für den Topf und 694 kJ je Schale.\n- **Verdünnen:** Wasser liefert keine Energie, der Topf bleibt also bei 2776 kJ. Je Schale sind es bei fünf Schalen 555,2 kJ. Deine Proben zeigen, dass du die Rechnung kontrolliert hast.\n\nAls Nächstes steht „Lebensmittelauswahl chemisch und nachhaltig bewerten“ an. Dabei vergleichst du Lebensmittel nach Zusammensetzung, Ausgewogenheit, Nachhaltigkeit und Klimawirkung. Außerdem prüfst du, wie gut Erkenntnisse, überliefertes Wissen und Trends belegt sind.\n\nMöchtest du damit weitermachen, oder hast du erst noch Fragen zu diesem Ziel?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "360fccb9-896d-5e67-bf5d-5732621604c9",
+      "expectedStateVersion": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "360fccb9-896d-5e67-bf5d-5732621604c9",
+      "savedMastery": 1,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "47582f06-d724-5da9-acc6-16c91ab94f67"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.6,
+    "learner": 12.9
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Lebensmittelauswahl chemisch und nachhaltig bewerten\n\n**Einstieg:** Auf dem Speiseplan stehen Reis und Erbsen. Dazu gibt es eine Rinderfrikadelle, Hähnchenbrust oder einen Sojabratling. Jemand schlägt vor, einfach das Gericht mit dem meisten Eiweiß zu wählen. Reicht das für eine gute Entscheidung? Was liegt schon auf dem Teller, und was würdest du zusätzlich beachten?\n\nLaut ifeu (2020) entstehen je Portion mit Rind 2,0 kg CO₂-Äquivalente, mit Hähnchen 1,3 kg und mit Soja 1,0 kg. Das ist eine Orientierung für deine Überlegung. Schreib mir gern, was dir dazu einfällt. Wenn du magst, erkläre ich es dir auch zuerst an einem Beispiel.\n\n**Aufgabe: Erdbeeren für die Winterküche**\n\nEine Küche braucht 24 Portionen Obst für Hirsebrei. In der Region ist Winter. Die Daten sind erfunden. Die Klimawerte umfassen Anbau, Transport und Lagerung bis zur Küche.\n\n| Angebot | Vitamin C je Portion | Liefermenge | CO₂-Äquivalente je gelieferter Portion |\n| --- | --- | --- | --- |\n| frische Erdbeeren aus einem beheizten Gewächshaus in der Nähe | 45 mg | 24 Portionen | 0,32 kg |\n| ungesüßte tiefgekühlte Erdbeeren aus der Sommerernte eines Nachbarlandes | 38 mg | 30 Portionen | 0,18 kg |\n\nDie Küche kann die übrigen Portionen diesmal nicht aufbewahren.\n\n1. Berechne die Klimawerte beider Lieferungen und die Reste.\n2. Wähle eine Lieferung. Begründe, wie du die Ergänzung zum stärkereichen Brei, das Klima und die Verschwendung gewichtest.\n3. Im erfundenen Küchengespräch sagt eine Köchin: „Wir machen die Sommerernte seit jeher für den Winter haltbar. So haben wir auch im Winter noch Obst mit Vitamin C.“ Ein Beitrag im Netz behauptet, frische Ware aus der Nähe sei immer die beste Wahl fürs Klima. Prüfe beides an den Daten.\n4. Was würde sich an deinem Urteil ändern, wenn die Küche genau die benötigte Menge tiefgekühlt kaufen könnte?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "47582f06-d724-5da9-acc6-16c91ab94f67",
+      "expectedStateVersion": 13
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 14
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "47582f06-d724-5da9-acc6-16c91ab94f67",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "47582f06-d724-5da9-acc6-16c91ab94f67",
+      "expectedStateVersion": 14
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "47582f06-d724-5da9-acc6-16c91ab94f67",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.4,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Nein, nur das Eiweiß zu vergleichen reicht nicht. Auf dem Teller liegen mit Reis und Erbsen schon Stärke und etwas Eiweiß, deshalb würde ich zusätzlich Vitamine und Mineralstoffe, Fett, Ballaststoffe und die CO₂-Bilanz beachten, also auch Soja mit 1,0 kg gegen Rind mit 2,0 kg.",
+   "coach": [
+    "Gut gedacht. Du betrachtest die ganze Mahlzeit und nicht nur ein Nährstoffziel. Reis und Erbsen bringen schon Stärke und Eiweiß mit. Es ist auch ein Gewinn, dass du die Klimawirkung einbeziehst und die Zahlen nebeneinanderlegst. Soja hat in diesem Vergleich halb so viel CO₂-Äquivalente wie Rind.\n\nEin Punkt kann deine Abwägung noch schärfen. Erbsen und Reis ergänzen sich bei den Aminosäuren, weil Hülsenfrucht- und Getreideeiweiß von manchen Aminosäuren unterschiedlich viel enthalten. In vielen Küchen wird diese Kombination seit Langem genutzt. Dass sie sich ergänzen, begründen Untersuchungen der Aminosäuren. Das ist eine andere Art von Beleg als Küchenerfahrung oder ein Trend wie „extra viel Protein“.\n\nJetzt zur Erdbeeraufgabe. Zeig mir bitte, wie du rechnest und abwägst:\n\n1. Klimawerte beider Lieferungen und die Reste\n2. Deine Wahl und wie du Vitamin C, Klima und Verschwendung gewichtest\n3. Die Prüfung der Aussage der Köchin und des Netzbeitrags an den Daten\n4. Dein Urteil, wenn die Küche genau 24 Portionen tiefgekühlt kaufen könnte\n\nDu kannst alles zusammen schicken oder Schritt für Schritt vorgehen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "47582f06-d724-5da9-acc6-16c91ab94f67",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.4,
+    "learner": 3.9
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Klimawerte und Reste**\n\n- Frische Erdbeeren: 24 Portionen · 0,32 kg = 7,68 kg CO₂-Äquivalente. Reste: 24 − 24 = 0 Portionen.\n- Tiefgekühlte Erdbeeren: 30 Portionen · 0,18 kg = 5,4 kg CO₂-Äquivalente. Reste: 30 − 24 = 6 Portionen, die weggeworfen werden.\n\nDa die Werte je gelieferter Portion gelten, zählen die 6 Reste mit. Für die 24 genutzten Portionen sind das 5,4 kg : 24 = 0,225 kg je gegessener Portion. Die frischen haben 0,32 kg je gegessener Portion.\nProbe: 0,225 · 24 = 5,4 ✓\n\n**2. Meine Wahl**\n\nIch wähle die tiefgekühlten Erdbeeren. \n\n- Vitamin C: Der Hirsebrei liefert vor allem Stärke, Vitamin C kommt nur aus dem Obst. 38 mg gegenüber 45 mg ist ein kleiner Unterschied (7 mg weniger, etwa 16 %), also kein starkes Argument für frisch.\n- Klima: Selbst mit den 6 weggeworfenen Portionen sind es 5,4 kg gegenüber 7,68 kg, also 2,28 kg weniger (etwa 30 % weniger).\n- Verschwendung: Sie spricht gegen die Tiefkühlware, weil 6 von 30 Portionen (20 %) ungenutzt bleiben. Das ist aber ein Nachteil mit wenig Gewicht, weil das Klima trotzdem besser abschneidet.\n\nMein Gewicht: Klima zuerst, Vitamin C als Bedingung (beide liefern genug), Verschwendung als Abzug. Ich bin mir nicht sicher, ob man die Verschwendung ethisch höher gewichten müsste. Die Daten sagen nur, dass sie die Klimabilanz nicht kippt.\n\n**3. Prüfung der Aussagen**\n\n- Köchin: Die Aussage ist durch die Daten gestützt. Die Sommerernte ist eingefroren, und im Winter liefert sie noch 38 mg Vitamin C je Portion. Allerdings ist das ein Erfahrungswert aus der Küche. Die Daten zeigen nur, dass dieses Beispiel funktioniert. Ob Haltbarmachen immer besser ist, beweisen sie nicht.\n- Netzbeitrag: „Frisch aus der Nähe ist immer die beste Wahl fürs Klima“ ist hier widerlegt. Das beheizte Gewächshaus hat 0,32 kg je Portion und damit mehr als die Tiefkühlware mit 0,18 kg, obwohl der Weg kurz ist. Die Heizung im Winter fällt offenbar stärker ins Gewicht als der Transport. Ein einzelnes Gegenbeispiel genügt, um „immer“ zu widerlegen.\n\n**4. Genau 24 Portionen tiefgekühlt**\n\nDann gibt es keine Reste. Der Klimawert wäre 24 · 0,18 kg = 4,32 kg gegenüber 7,68 kg bei frisch, also 3,36 kg weniger (etwa 44 % weniger). Der Nachteil der Verschwendung fällt weg, mein Urteil für Tiefkühlware wird also noch eindeutiger. Das Vitamin C bleibt bei 38 mg, der kleine Unterschied bleibt.\nProbe: 4,32 + 3,36 = 7,68 ✓",
+   "coach": [
+    "Das Lernziel „Lebensmittelauswahl chemisch und nachhaltig bewerten“ ist nach meiner Einschätzung gemeistert und gespeichert.\n\n- **Rechnung:** Die Werte stimmen. Frisch sind es 7,68 kg CO₂-Äquivalente ohne Reste, tiefgekühlt 5,4 kg mit 6 Resten. Dass die Reste mitzählen, weil die Werte je gelieferter Portion gelten, hast du richtig erkannt. Auch deine Probe war sauber.\n- **Gewichtung:** Du hast Vitamin C (nur 7 mg Unterschied), Klima (etwa 30 % weniger) und Verschwendung (20 % Reste) getrennt betrachtet und offen begründet, was du wie stark gewichtest.\n- **Aussagen prüfen:** Du hast gesehen, dass die Köchin zwar durch die Daten gestützt wird, ein einzelnes Beispiel aber nichts über „immer“ beweist. Der Netzbeitrag ist mit einem Gegenbeispiel widerlegt. Die Heizung im Winter wiegt hier schwerer als der kurze Weg.\n- **Geänderte Liefermenge:** Bei genau 24 tiefgekühlten Portionen sind es 4,32 kg statt 7,68 kg. Das Urteil für Tiefkühlware wird dann klarer, weil die Reste wegfallen.\n\nAls Nächstes steht die Prüfung „Abendessen auf der Berghütte“ an. Dort bearbeitest du eine Aufgabe zu Nährwerten, Nährstoffen, dem Abwägen von zwei Angeboten und der Frage, wie gut Aussagen belegt sind. Du bearbeitest sie allein und gibst am Ende einmal ab.\n\nMöchtest du damit weitermachen, oder hast du erst noch Fragen zu diesem Ziel?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "47582f06-d724-5da9-acc6-16c91ab94f67",
+      "expectedStateVersion": 14
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "47582f06-d724-5da9-acc6-16c91ab94f67",
+      "savedMastery": 1,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "12641fdb-1786-5a32-92f7-0165ef06666c"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.9,
+    "learner": 9.7
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Abendessen auf der Berghütte\n\nDas ist eine Prüfung. Sie läuft wie eine Klausur: Du bearbeitest alles allein und gibst am Ende einmal ab. Vorher kann ich keinen Teil prüfen, bestätigen oder besprechen und gebe auch keine Hinweise. Maximal sind **12 Punkte** erreichbar. Wenn du nur einen Teil schickst, bestätige ich den Eingang und frage, ob noch mehr kommt. Wenn du nicht weiterkommst, kannst du abgeben, was du hast, oder die Prüfung ohne Wertung verlassen.\n\n---\n\nEine Hütte bietet zum Abendessen Vollkornfladen mit Gurke und einer Füllung an. Das Angebot, die Unterlagen und das Gespräch sind erfunden. Die Hütte rechnet mit gleich großen Portionen. Jeder Gast bekommt einen Fladen.\n\n**A · Die Bestellung.** Ermittle aus den Unterlagen für beide fertigen Füllungen die Mengen an Eiweiß, Fett und Ballaststoffen je Portion. Zu jedem Fladen gehören 100 g rohe Gurke mit Schale. Recherchiere selbst in einer öffentlichen Nährwertdatenbank, wie viel Eiweiß, Fett und Ballaststoffe sie enthalten. Nenne Datenbank, Eintrag, Datum des Abrufs und Adresse. Wähle selbst zwei Kriterien für die Einteilung. Lege für jedes eine Regel fest, begründe sie chemisch und wende sie auf beide Füllungen und die Gurke an. Belege die Zuordnungen mit Werten und Quellen. Warum eignet sich eine der Quellen trotz passenden Namens schlecht?\n\n- Küchenbuch, Rezept „Weiße Bohne“. Ein Topf für sechs Fladen enthält insgesamt 42 g Eiweiß, 33 g Fett und 36 g Ballaststoffe.\n- Vorratsliste, Eintrag „Weiße Bohne“. Eine Packung mit trockenen Bohnen enthält 48 g Eiweiß, 3 g Fett und 32 g Ballaststoffe.\n- Etikett „Kürbis mit Schafskäse“. Die Schale für vier Fladen enthält 36 g Eiweiß, 44 g Fett und 11 g Ballaststoffe.\n\nZum Schafskäse gibt es ein loses Blatt mit Werten für ein Stück Käse. Zwei Namen sind verwischt. Zieht man alle anderen Beiträge zum Brennwert ab, bleiben für 14 g von X genau 518 kJ. Y liefert keine Energie. In Wasser liegt der gelöste Anteil von Y als Ion mit 20 Protonen und 18 Elektronen vor. Zur Auswahl stehen zwei Mineralstoffe. Laut DGE ist Magnesium (Ordnungszahl 12) an der Muskelarbeit beteiligt und Calcium (Ordnungszahl 20) trägt zur Festigkeit der Knochen bei. Für X kommen Fett, Eiweiß, Stärke und Ballaststoffe infrage. Rechne je Gramm mit 37 kJ für Fett, 17 kJ für Eiweiß und Stärke und 8 kJ für Ballaststoffe.\n\nWelche beiden Stoffe passen zu den Befunden? Vergleiche den Bau ihrer Teilchen. Begründe damit und mit den Befunden, welcher Stoff ein Makronährstoff ist und welcher ein Mikronährstoff. Nenne für beide eine Aufgabe im Körper. Zeige auch, wie du die Ladung ermittelst.\n\nFür 18 Gäste kann die Hütte nur ganze Töpfe oder Schalen bestellen. Reste werden hier weggeworfen. Von der Erzeugung bis zur Ausgabe verursacht ein Topf Bohnenfüllung 2,4 kg, eine Schale Kürbisfüllung 1,8 kg an CO₂-Äquivalenten. Fladen und Gurken sind bei beiden Angeboten gleich. Die Küche möchte die Getreidemahlzeit sinnvoll ergänzen, wenig wegwerfen und das Klima schonen.\n\nVergleiche zwei Bestellungen, jeweils mit einer einzigen Füllung für alle. Welche würdest du wählen? Wäge die Nährstoffe in der Mahlzeit, die Reste und die Klimabilanz der ganzen Bestellung gegeneinander ab. Laut DGE zeigen Untersuchungen der Aminosäuren, dass sich die Proteine aus Getreide und Hülsenfrüchten ergänzen. Nutze dabei diesen Befund. Zeige deine Rechnung. Begründe, was für dich am meisten zählt. Nenne eine Grenze deines Urteils über die Ausgewogenheit.\n\n**B · Der Nachtisch.** Beide Birnencremes haben gleich große Portionen. Nach dem alten Hüttenrezept süßt man mit reifen Birnen. Die Portion enthält insgesamt 13 g Zucker. Die neue Creme folgt dem Trend, mit Sirup zu süßen. In einer Blindverkostung ohne Angaben zur Rezeptur beurteilt eine Testgruppe beide Cremes als gleich süß. In der Zutatenliste der neuen Creme stehen nach eingesetzter Masse absteigend Birnen, Quark, Dattelsirup, Sahne und Zucker. Die Tabelle nennt für einen Becher mit zwei Portionen 43 g Zucker.\n\nEin Gast sagt: „Bei der neuen Creme wiegt keine Zutat weniger als der Haushaltszucker. Und beide schmecken gleich süß. Also klappt der Trick mit dem Sirup. Eine Portion enthält weniger Zucker als früher.“\n\nPrüfe die Aussagen an Zutatenliste, Verkostung und Tabelle.\n- Was verrät der Geschmackstest über die beiden Arten zu süßen?\n- Nenne neben Haushaltszucker eine weitere Zuckerquelle in der neuen Creme.\n- Welche Angabe entscheidet den Vergleich der Zuckermengen?\n- Lässt sich daraus auch die Masse des zugesetzten Haushaltszuckers ermitteln?\n- Gib auch den Unterschied je Portion an.\n\nVergleiche zum Schluss, wie gut drei Aussagen belegt sind:\n1. Nach dem alten Rezept süßen reife Birnen.\n2. Nach dem Trend spart Sirup Zucker.\n3. Laut DGE ergänzen sich die Proteine aus Getreide und Hülsenfrüchten.\n\n---\n\nSchick deine Abgabe gern in einer oder mehreren Nachrichten. Sag mir dann bitte, wenn alles drin ist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "12641fdb-1786-5a32-92f7-0165ef06666c",
+      "expectedStateVersion": 15
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 16
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "12641fdb-1786-5a32-92f7-0165ef06666c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "12641fdb-1786-5a32-92f7-0165ef06666c",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 19.1,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 12,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Abgabe Berghütte**\n\n**A · Die Bestellung**\n\n**Mengen je Portion (ein Fladen)**\n- Weiße Bohne (Küchenbuch, 6 Fladen je Topf):\n  - Eiweiß 42 g : 6 = 7 g\n  - Fett 33 g : 6 = 5,5 g\n  - Ballaststoffe 36 g : 6 = 6 g\n- Kürbis mit Schafskäse (Etikett, 4 Fladen je Schale):\n  - Eiweiß 36 g : 4 = 9 g\n  - Fett 44 g : 4 = 11 g\n  - Ballaststoffe 11 g : 4 = 2,75 g\n- Gurke, 100 g roh mit Schale (Recherche): Eiweiß 0,62 g, Fett 0,18 g, Ballaststoffe 0,50 g.\n\n**Quelle zur Gurke**\n- Datenbank: TriageMethod, „Human Nutrition Explorer“. Die Seite nennt als Datenquelle USDA FoodData Central (CC0).\n- Eintrag: „Cucumber, with peel, raw: Nutrition Facts per 100g“. Autor: Paddy Farrell (TriageMethod).\n- Datum: Auf der Seite steht „aktualisiert am 24. Dezember 2026“. Abgerufen habe ich sie am 24.12.2026.\n- Adresse: https://triagemethod.com/tools/human-nutrition-explorer/food/cucumber-with-peel-raw.html\n- Einschränkung: Die USDA-Seite selbst habe ich nicht gelesen. Die Werte stammen von der Zweitseite, die USDA als Quelle nennt.\n- Zur Kontrolle fand ich bei einer anderen Suche für Fett 0,11 g und Eiweiß 0,65 g. Die Werte weichen also leicht ab. Für die Einteilung spielt das keine Rolle.\n\n**Zwei Kriterien und Regeln**\n1. **Eiweißreich:** ab 6 g Eiweiß je Portion.\n   - Chemisch bestehen Proteine aus Aminosäuren, die über Peptidbindungen verknüpft sind. Sie sind Baustoff und Funktionsstoff.\n   - Bohne 7 g: ja. Kürbis 9 g: ja. Gurke 0,62 g: nein.\n2. **Ballaststoffreich:** ab 3 g Ballaststoffe je Portion.\n   - Chemisch sind Ballaststoffe überwiegend Polysaccharide wie Cellulose. Sie sind nicht verdaulich, weil die menschlichen Enzyme ihre Bindungen nicht spalten. Deshalb liefern sie nur wenig Energie (8 kJ/g).\n   - Bohne 6 g: ja. Kürbis 2,75 g: nein, aber knapp. Gurke 0,5 g: nein.\n   - Die Grenzen 6 g und 3 g habe ich selbst festgelegt. Sie sind keine amtlichen Werte.\n\n**Quelle, die trotz passendem Namen schlecht passt**\nDie Vorratsliste „Weiße Bohne“ beschreibt trockene, rohe Bohnen in einer Packung. Sie beschreibt nicht die fertige Füllung. Die Packung wird nicht je Fladen portioniert, und beim Kochen kommen Wasser und Zutaten dazu. Mit 3 g Fett passt sie auch nicht zu den 33 g im Rezept. Ich verwende deshalb das Küchenbuch.\n\n**Das lose Blatt**\n- **X:** 518 kJ : 14 g = 37 kJ/g. Das ist der Faktor von **Fett**.\n- **Y:** Das Ion hat 20 Protonen und 18 Elektronen. Die Ladung ist +20 − 18 = **+2**. Mit der Ordnungszahl 20 ist Y **Ca²⁺**. Bei Mg²⁺ wären es 12 Protonen und 10 Elektronen.\n- **Fett (X)** ist ein Makronährstoff.\n  - Der Bau: ein Triglycerid, also Glycerin mit drei Fettsäuren, die über Esterbindungen verknüpft sind. Es ist ein großes Molekül mit langen C-H-Ketten.\n  - Es liefert viel Energie (37 kJ/g) und dient als Speicherstoff.\n- **Calcium (Y)** ist ein Mikronährstoff (Mineralstoff).\n  - Der Bau: ein einatomiges Kation ohne Bindungen und ohne Kohlenstoffkette.\n  - Es liefert keine Energie. Seine Aufgabe ist die Festigkeit der Knochen.\n- Der Unterschied: Fett wird in Gramm gebraucht und liefert Energie. Calcium wird nur in kleinen Mengen gebraucht und liefert keine Energie.\n\n**Bestellung für 18 Gäste**\n- **Bohne:** 18 : 6 = 3 Töpfe, also 18 Portionen und 0 Reste.\n  - Klima: 3 · 2,4 kg = **7,2 kg**. Das sind 0,40 kg je Gast.\n- **Kürbis:** 18 : 4 = 4,5, also 5 Schalen mit 20 Portionen und **2 Resten**.\n  - Klima: 5 · 1,8 kg = **9,0 kg**. Das sind 0,50 kg je Gast.\n- Probe: 9,0 − 7,2 = 1,8 kg mehr bei Kürbis. Das sind 25 % mehr.\n\n**Nährstoffe in der Mahlzeit (Füllung plus 100 g Gurke)**\n\n| | Eiweiß | Fett | Ballaststoffe |\n| --- | --- | --- | --- |\n| Bohne | 7,62 g | 5,68 g | 6,5 g |\n| Kürbis | 9,62 g | 11,18 g | 3,25 g |\n\n**Meine Wahl: Bohnenfüllung**\n- **Aminosäuren:** Laut DGE ergänzen sich die Proteine aus Getreide und Hülsenfrüchten. Der Fladen ist Getreide und die weiße Bohne eine Hülsenfrucht. Das ist genau die Kombination, die der Befund stützt. Beim Kürbis mit Schafskäse trifft das nicht zu.\n- **Ballaststoffe:** Die Bohnenmahlzeit hat etwa doppelt so viele.\n- **Eiweiß und Fett:** Die Kürbisfüllung hat zwar 2 g mehr Eiweiß. Sie hat aber doppelt so viel Fett.\n- **Reste und Klima:** Bohne erzeugt keinen Rest. Sie verursacht auch 1,8 kg weniger CO₂-Äquivalente.\n- **Was für mich am meisten zählt:** Klima und Reste, weil sie eindeutig gerechnet sind. Danach kommt die Ergänzung von Getreide und Hülsenfrucht.\n\n**Grenze meines Urteils über die Ausgewogenheit**\n- Ich kenne nur Eiweiß, Fett und Ballaststoffe, aber keine Vitamine, Mineralstoffe, Kohlenhydrate oder Gesamtenergie.\n- Der Aminosäurebefund gilt für Getreide plus Hülsenfrüchte allgemein. Für diese Füllung kenne ich das Aminosäureprofil nicht.\n- Der Kürbis mit Schafskäse liefert Calcium. Das kann ich nicht dagegen aufrechnen, weil für die Bohne keine Werte vorliegen.\n- Ich nehme an, dass alle Portionen gleich groß sind.\n\n**B · Der Nachtisch**\n\n**Zahlen**\n- Alte Creme: 13 g Zucker je Portion.\n- Neue Creme: 43 g je Becher mit zwei Portionen, also 43 : 2 = **21,5 g je Portion**.\n- Unterschied: 21,5 − 13 = **8,5 g mehr Zucker je Portion**. Das sind etwa 65 % mehr.\n- Probe: 13 + 8,5 = 21,5 ✓\n\n**Prüfung der Aussage des Gastes**\n- **Geschmackstest:** Er zeigt nur, dass beide Cremes gleich süß wirken. Er sagt nichts über die Zuckermenge. Sirup und Zucker süßen beide, und Dattelsirup besteht selbst überwiegend aus Zucker. Der Test zeigt also nicht, dass „der Trick klappt“.\n- **Weitere Zuckerquelle:** Dattelsirup. Auch die Birnen enthalten Fruchtzucker. Quark und Sahne enthalten Milchzucker.\n- **Entscheidende Angabe:** Die Tabelle mit 43 g Zucker je Becher. Sie zählt den gesamten Zucker aus allen Zutaten.\n- **Masse des Haushaltszuckers:** Sie lässt sich daraus **nicht** ermitteln. Die 43 g sind eine Summe aus Birnen, Sirup, Milchzucker und Haushaltszucker. Die Zutatenliste gibt nur die Reihenfolge der Massen an, keine Gramm.\n- **Der Satz des Gastes:** „Keine Zutat wiegt weniger als der Haushaltszucker“ stimmt nach der Liste, weil er zuletzt steht. Daraus folgt aber nichts über die Gesamtmenge an Zucker. Die Aussage „weniger Zucker als früher“ ist **falsch**, denn es sind 8,5 g mehr je Portion.\n\n**Wie gut sind die drei Aussagen belegt?**\n1. **„Nach dem alten Rezept süßen reife Birnen“:** Teilweise belegt. Dass Birnen Zucker enthalten, passt chemisch, und die 13 g Zucker stehen in der Tabelle. Dass das Rezept „alt“ ist, stützt sich nur auf Überlieferung und nicht auf Messdaten.\n2. **„Nach dem Trend spart Sirup Zucker“:** Schlecht belegt. Es ist ein Trend ohne Messung. Die Tabelle widerspricht ihm, denn es sind 21,5 g statt 13 g. Auch der Geschmackstest belegt nichts.\n3. **„Laut DGE ergänzen sich die Proteine aus Getreide und Hülsenfrüchten“:** Am besten belegt. Die Grundlage sind Untersuchungen der Aminosäuren, und eine Fachgesellschaft vertritt die Aussage. Sie gilt allerdings allgemein und nicht für ein einzelnes Gericht.\n\nRangfolge der Belege: 3 vor 1 vor 2.\n\nDies ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 11,5 von 12 Punkten. Die Prüfung „Abendessen auf der Berghütte“ ist bestanden und gespeichert.**\n\n**A1 · Einteilung und Quellen: 3 von 3**\n- Du hast zwei eigene Kriterien (eiweißreich ab 6 g, ballaststoffreich ab 3 g) mit chemischer Begründung gewählt. Dazu kommen Regeln, Werte und Quellen für beide Füllungen und die Gurke.\n- Du hast die Portionswerte richtig aus dem Küchenbuch und dem Etikett berechnet.\n- Du hast erkannt, dass die Vorratsliste trockene Bohnen beschreibt und nicht die fertige Füllung.\n- Du hast offen gesagt, dass die Gurkenwerte von einer Zweitseite stammen. Die Musterlösung nennt als Primärquelle den USDA-Eintrag 168409 (FoodData Central). Das Ziel bleibt, die Primärquelle selbst zu lesen.\n\n**A2 · Rückwärtsfrage: 3 von 3**\n- X = Fett: 518 kJ : 14 g = 37 kJ/g.\n- Y = Ca²⁺: 20 − 18 = +2.\n- Dein Vergleich von Triglycerid und einatomigem Ion, Energie und Mineralstoff passt, ebenso die Aufgaben im Körper.\n\n**A3 · Wahl der Füllung: 2,5 von 3**\n- Deine Rechnung stimmt: 3 Töpfe mit 7,2 kg und ohne Reste gegen 5 Schalen mit 9,0 kg und 2 Resten.\n- Deine Gewichtung (Klima und Reste vor der Ergänzung durch den Aminosäurebefund) ist klar begründet. Die Grenze deines Urteils hast du ebenfalls genannt.\n- Ein halber Punkt Abzug: „Beim Kürbis mit Schafskäse trifft das nicht zu“ geht zu weit. Die Eiweißmengen allein zeigen nicht, ob die Bohnen das Getreide besser ergänzen als der Käse.\n\n**B · Nachtisch: 3 von 3**\n- Du hast 21,5 g gegen 13 g gerechnet, also 8,5 g mehr je Portion.\n- Du hast Dattelsirup, Birnen und Milchzucker als weitere Zuckerquellen genannt.\n- Du hast erklärt, dass sich die Masse des Haushaltszuckers nicht bestimmen lässt.\n- Du hast gezeigt, dass der Geschmackstest nichts über die Zuckermenge sagt, und die drei Aussagen sinnvoll nach ihrer Belegung geordnet.\n\nDamit sind alle vier Ziele dieses Abschnitts abgeschlossen. Aktuell gibt es keinen weiteren Vorschlag für ein nächstes Ziel. Weitere Ziele kannst du auf skillpilot.com im Cockpit auswählen oder dort deinen Lernplan anpassen.\n\nMöchtest du noch etwas zur Prüfung besprechen, zum Beispiel die Musterlösung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "12641fdb-1786-5a32-92f7-0165ef06666c"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "12641fdb-1786-5a32-92f7-0165ef06666c",
+      "expectedStateVersion": 16,
+      "earnedPoints": 11.5
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "12641fdb-1786-5a32-92f7-0165ef06666c",
+      "savedMastery": 1,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "learnerResearch": [
+    {
+     "tool": "WebSearch",
+     "target": "USDA FoodData Central Cucumber, with peel, raw protein fat fiber per 100 g",
+     "ok": true
+    },
+    {
+     "tool": "WebFetch",
+     "target": "https://triagemethod.com/tools/human-nutrition-explorer/food/cucumber-with-peel-raw.html",
+     "ok": true
+    }
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 22.7,
+    "learner": 49.8
+   }
+  },
+  {
+   "index": 13,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung. Eine Frage habe ich noch zu A3: Du hast geschrieben, dass meine Aussage zum Kürbis mit Schafskäse zu weit geht. Woran könnte ich in den Daten erkennen, ob die Bohne das Getreide wirklich besser ergänzt als der Käse, oder lässt sich das mit den gegebenen Angaben gar nicht entscheiden?\n\nDanach würde ich heute gern mit dem nächsten Thema weiterlernen, ich habe noch Zeit.",
+   "coach": [
+    "**Zu A3:** Mit den gegebenen Angaben lässt sich das nicht entscheiden. Das Etikett und das Küchenbuch nennen nur Gramm Eiweiß, Fett und Ballaststoffe. Welche Aminosäuren im Eiweiß stecken, steht nirgends.\n\nErgänzen heißt hier: Eine Zutat liefert von den Aminosäuren, die der Körper nicht selbst bilden kann, mehr, wo die andere wenig hat. Das kann man nur am Aminosäureprofil erkennen. Du bräuchtest dafür zwei Dinge:\n\n1. **Das Profil des Fladens** (Getreide). Getreideeiweiß hat meist wenig Lysin.\n2. **Das Profil der Füllung.** Laut DGE enthält Hülsenfruchteiweiß meist mehr Lysin. Bei Schafskäse müsstest du das Milcheiweiß prüfen. Wie gut es zu Getreide passt, kannst du erst beurteilen, wenn du seine Werte kennst.\n\nDie Daten könntest du in einer Nährwertdatenbank oder bei der DGE zu Protein nachschlagen. Dann vergleichst du, welche Füllung bei den Aminosäuren, die beim Getreide knapp sind, mehr beiträgt.\n\nDein Urteil „Bohne passt besser“ war als begründete Annahme in Ordnung, denn es stützt sich auf den DGE-Befund zu Getreide und Hülsenfrüchten. Als belegte Aussage über diese beiden Füllungen reicht es aber nicht aus.\n\n**Zum Weiterlernen:** Aktuell ist kein Lernziel aktiv, und es gibt auch keinen Vorschlag, der automatisch folgt. Wähle deshalb bitte einen Lernbereich aus, in dem ich weitermachen soll:\n\n- Lebensmittel\n- Erweiterungen ohne festes Halbjahr\n- Sekundarstufe II\n- Chemie (gesamter Bereich)\n\nSag mir, welcher es sein soll. Danach schaue ich, was dort als Nächstes möglich ist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 17
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14.7,
+    "learner": 2.8
+   }
+  },
+  {
+   "index": 14,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke, das hilft mir: Ohne Aminosäureprofile lässt sich das mit den gegebenen Angaben nicht entscheiden, und mein Urteil war nur eine begründete Annahme. Ich möchte gern weiterlernen und wähle den Lernbereich „Lebensmittel“, weil du keinen davon besonders empfohlen hast und er zuerst genannt ist.",
+   "coach": [
+    "Der Lernbereich „Lebensmittel“ ist gesetzt. Dort sind 4 von 29 Zielen gemeistert. Diese acht Ziele kannst du jetzt direkt beginnen:\n\n1. **Lebensmittelinhaltsstoffe experimentell nachweisen**: Lebensmittel mit Nachweisreaktionen auf Makronährstoffe und weitere Bestandteile untersuchen. Mit Kontrollproben begründest du, was die Beobachtungen zeigen und was nicht.\n2. **Massenanteile berechnen und deuten**: Den Massenanteil eines Stoffes aus den Massen der Bestandteile berechnen und als Anteil am Gemisch deuten. Das ist eine Vorbereitung auf das Kursziel „Stoffgemische qualitativ und quantitativ analysieren“.\n3. **Nahrungsbestandteile nach Polarität und Resorption einordnen**: Bestandteile nach Teilchenbau als hydrophil, lipophil oder amphiphil einordnen. Damit begründest du Lösemittel, Resorption von Vitaminen und Verbleib im Körper.\n4. **Neutralisation auf Teilchenebene erklären**: Neutralisationen auf der Teilchenebene beschreiben, etwa bei Antazida oder der Entsorgung saurer und basischer Lösungen. Das bereitet das Kursziel „Verdauungssäfte chemisch erklären“ vor.\n5. **Proteinquellen nachhaltig und quellenkritisch bewerten**: Tierische und pflanzliche Proteinquellen mit selbst recherchierten Informationen vergleichen. Du prüfst die Informationen auf Richtigkeit, Vertrauenswürdigkeit und Intention. Das knüpft gut an unser Thema Aminosäureprofile an.\n6. **Konservierungsmethoden vergleichen**: Historische und moderne Verfahren nach ihren Wirkprinzipien vergleichen und Risiken benennen.\n7. **Ascorbinsäure nachweisen**: Einen qualitativen Nachweis durchführen. Du erklärst die Farbänderung und die antioxidative Wirkung damit, dass Ascorbinsäure Elektronen abgibt.\n8. **Vorgegebenen Paraben-Ester quantitativ bestimmen (LK)**: Ein Verfahren aus der Molekülstruktur auswählen, Kontrollproben planen und den Gehalt aus Messdaten bestimmen.\n\nEine feste Empfehlung gebe ich nicht, denn alle acht sind offen und gleichwertig freigeschaltet. Welches möchtest du jetzt beginnen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-sekii-chemistry-lk:structure:9d7e36c2-31f8-5679-bac5-658e463194ff"
+      ],
+      "expectedStateVersion": 17
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 18
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 18,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "8fe39739-2938-5e2c-8db2-08572b44569a"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14.2,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 15,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich beginne mit dem ersten Ziel, **Lebensmittelinhaltsstoffe experimentell nachweisen**, weil du keines besonders empfohlen hast und es zuerst genannt ist.",
+   "coach": [
+    "Dein aktives Lernziel: Lebensmittelinhaltsstoffe experimentell nachweisen\n\nEine Voraussetzung ist bei uns noch nicht belegt: „Angeleitete chemische Untersuchungen sicher durchführen“. Wir gehen das Thema deshalb mit einer Denkaufgabe an, bevor es ans Experimentieren geht.\n\n**Einstieg:** Das Wasser vom Reiskochen ist trüb. Ist da Stärke aus den Körnern ins Wasser gelangt? Auch winzige Teilchen anderer Stoffe könnten es trüb machen. Wie würdest du herausfinden, ob Stärke dabei ist? Schreib mir gern deine Idee, auch wenn du nicht sicher bist. Wenn du magst, erkläre ich dir den Nachweis auch zuerst an einem Beispiel.\n\n**Aufgabe: Was steckt im Kürbiskern?**\n\nEin ganzer, geschälter Kürbiskern fühlt sich trocken an. Du untersuchst, ob sich Fett besser nachweisen lässt, wenn du den Kern zerdrückst. Bei einer Allergie gegen eine Zutat lässt du den Versuch aus.\n\n*Durchführung:*\n1. Markiere vier Stellen auf einem Blatt unbeschichtetem Schreibpapier und lege es auf einen Teller.\n2. Gib auf die erste Stelle einen kleinen Tropfen Wasser, auf die zweite einen kleinen Tropfen Sonnenblumenöl.\n3. Nimm zwei ähnlich große, geschälte, ungeröstete Kürbiskerne. Zerdrücke einen auf einem zweiten Teller mit dem Löffelrücken.\n4. Lege die Stücke und den ganzen Kern getrennt auf die beiden freien Stellen.\n5. Drücke beide mit je einem sauberen Löffel gleich sanft für 15 s an. Entferne alle Krümel. Koste nichts.\n6. Halte das Blatt sofort und noch einmal nach dem Verschwinden des Wasserflecks gegen das Licht.\n7. Wirf danach Kerne und Papier in den Restmüll und spüle das Geschirr.\n\n*Protokoll:* Notiere beim Arbeiten Mengen, Arbeitsschritte, Zeiten und Beobachtungen an allen vier Stellen. Gib dieses Rohprotokoll ab.\n\n*Fragen:*\n1. Was zeigen dir die Kontrollen? Was bleibt offen, wenn sie nicht wie erwartet ausfallen?\n2. Was kannst du über das Fett in den Kernen sagen?\n3. Erkläre, weshalb selbst ein deutlicher Unterschied zwischen den Flecken keinen sicheren Vergleich der Fettgehalte erlaubt.\n\n*Falls du den Versuch nicht durchführen kannst:* Beispieldaten nur zum Auswerten. Anfangs scheinen die Stellen mit Wasser, Öl und den Stücken deutlich durch, die Stelle mit dem ganzen Kern kaum. Nach 12 min scheinen nur noch der Ölfleck und die Stelle mit den Stücken deutlich durch. Ohne eigenes Protokoll bleibt die Durchführung offen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "8fe39739-2938-5e2c-8db2-08572b44569a",
+      "expectedStateVersion": 18
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 19
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8fe39739-2938-5e2c-8db2-08572b44569a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "4aeced1e-15cd-58df-83f7-68e2531c2d32"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "8fe39739-2938-5e2c-8db2-08572b44569a",
+      "expectedStateVersion": 19
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "8fe39739-2938-5e2c-8db2-08572b44569a",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 17.1,
+    "learner": 3.7
+   }
+  }
+ ]
+}

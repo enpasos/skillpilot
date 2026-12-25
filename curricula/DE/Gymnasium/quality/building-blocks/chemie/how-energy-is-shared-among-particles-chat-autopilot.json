@@ -1,0 +1,774 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "8ce4d64a-7b55-5b74-ae27-a231892b435c",
+ "label": "how-energy-is-shared-among-particles",
+ "title": "Wie sich Energie auf Teilchen verteilt",
+ "taskId": "d3ac98a0-e8f2-5bba-81b5-4fab03ac0d8a",
+ "contentSha256": "sha256:fa11c43e4656c9e1b8feb581a63e01288bb1a62e542ce61daa1a23425178f15c",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "order how-energy-is-shared-among-particles: goals outside the block became active before its closing task: 479e4194-b5a8-56a1-b95a-829a3057cf25",
+  "pause Wie sich Energie auf Teilchen verteilt: it fell at the closing task, because the goal was stored before the pause could fall",
+  "connector: turn 0: the coach mistyped the name of render_skillpilot_goal_visualization; the host refused the call, and the coach repeated it correctly in the same turn"
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "48e2259ec6e8a48a2e8cc14bf20b965030582f73",
+  "backendBuild": "48e2259ec6e8a48a2e8cc14bf20b965030582f73",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:1b6221a727e7e67e9c5c7b186335c3dbc4091a61d804542beeb4fe73e6b899e8"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:27ea952915763f44d653927185359b85a5360e724a8e75b69e789634bd88f792",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:060d53e71543b1f7fdc13af68db267b60d86530d50f4e21d224b550307a1ee14",
+    "scripts/config/claude-plugin-e2e.json": "sha256:b35c2bc41c76ef8b8c8cf26c8c97e66fea5d03286e0a82a679e49019e2e06284",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:aa0fd1a787be457938b1f7cdd576c5e75a35748c59237db4a8aa9d0ef3a7eb44"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-379f75d1",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "how-energy-is-shared-among-particles"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 9,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-379f75d1/autopilot/walk-autopilot-transcript-9.json",
+   "finalSha256": "sha256:865f69036cf972a39de4da25c4d41f9fb2a0c438be6c671de5ddd75f88655b22",
+   "sha256": "sha256:697065e77ff59cbab230b05de4983a318e7adf93f4fd7b1d536d2bac32aa7768",
+   "bytes": 43274,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 34,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "d4720a9a-65e2-5661-aaaa-c393d144419a",
+   "chosenBy": "backend",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "d4720a9a-65e2-5661-aaaa-c393d144419a",
+     "completed": true,
+     "turn": 1,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": [
+    "479e4194-b5a8-56a1-b95a-829a3057cf25"
+   ]
+  },
+  "pause": {
+   "observed": true,
+   "turn": 4,
+   "conversation": 1,
+   "stoppedAtGoalId": "d3ac98a0-e8f2-5bba-81b5-4fab03ac0d8a",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 5,
+   "newLearningSession": true,
+   "resumedAtGoalId": "d3ac98a0-e8f2-5bba-81b5-4fab03ac0d8a",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "d3ac98a0-e8f2-5bba-81b5-4fab03ac0d8a",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:481f581666475327f19932a48a1971f1be50ad6adb67c2fe08721951fec7564d",
+    "rubricRevision": "sha256:01647ca3b54da454f61c0528da30771086f543c51dbdf4b7f9db79fffc8692d0",
+    "fingerprint": "sha256:f02d3ecc5fcfd83a251ea482e2bbc46b0bd664fa4881e5159a02aa77216cff16",
+    "passedAt": "2026-12-24T20:26:26.751464Z"
+   },
+   "earnedPoints": 20,
+   "maxPoints": 20,
+   "passingPoints": 17,
+   "presentedInTurn": 5,
+   "taskCoverage": 0.991,
+   "handedInTurn": 6,
+   "evaluatedInTurn": 6,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 6,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 20,
+   "savedInTurn": 6,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:481f581666475327f19932a48a1971f1be50ad6adb67c2fe08721951fec7564d",
+    "rubricRevision": "sha256:01647ca3b54da454f61c0528da30771086f543c51dbdf4b7f9db79fffc8692d0",
+    "fingerprint": "sha256:f02d3ecc5fcfd83a251ea482e2bbc46b0bd664fa4881e5159a02aa77216cff16",
+    "passedAt": "2026-12-24T20:26:26.751464Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "e62c6c58-b688-59c3-8ac5-2cfc26ac22d7",
+   "toTitle": "Arrhenius-Beziehung anwenden",
+   "to": {
+    "outside": true
+   },
+   "turn": 8,
+   "by": "coachFocus",
+   "chosenBy": "area by the learner in chat, goal by the backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "d4720a9a-65e2-5661-aaaa-c393d144419a",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 1,
+   "goalId": "479e4194-b5a8-56a1-b95a-829a3057cf25",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 3,
+   "goalId": "d3ac98a0-e8f2-5bba-81b5-4fab03ac0d8a",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 8,
+   "goalId": "e62c6c58-b688-59c3-8ac5-2cfc26ac22d7",
+   "preparedStart": false,
+   "by": "coachFocus"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T20:24:03.724Z",
+   "endedAt": "2026-12-24T20:25:32.462Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-24T20:25:34.047Z",
+   "endedAt": "2026-12-24T20:27:19.426Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "d4720a9a-65e2-5661-aaaa-c393d144419a": "Boltzmann-Verteilung deuten",
+  "d3ac98a0-e8f2-5bba-81b5-4fab03ac0d8a": "Das fehlende Etikett am Gasfilter",
+  "479e4194-b5a8-56a1-b95a-829a3057cf25": "Prüfung: Boltzmann/Statistik",
+  "e62c6c58-b688-59c3-8ac5-2cfc26ac22d7": "Arrhenius-Beziehung anwenden",
+  "13838147-c26d-54ca-b9be-5f2f0b8e9de5": "Kinetische Mechanismen deuten"
+ },
+ "cost": {
+  "coachUsd": 0.6924,
+  "learnerUsd": 0.1772,
+  "totalUsd": 0.8696
+ },
+ "startedAt": "2026-12-24T20:24:03.724Z",
+ "finishedAt": "2026-12-24T20:27:19.426Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Boltzmann-Verteilung deuten\n\nEin Knicklicht leuchtet im warmen Zimmer heller als draußen in der Kälte. Bei vielen Reaktionen verdoppelt sich die Geschwindigkeit schon bei etwa 10 °C mehr. Das passt nicht dazu, dass die mittlere Teilchenenergie dabei nur um etwa 3,4 % wächst. Die Erklärung liefert die Maxwell-Boltzmann-Verteilung.\n\n**Kurz erklärt:**\n- Die Kurve zeigt, wie sich die Bewegungsenergie auf die Teilchen verteilt. Die Fläche darunter entspricht immer 100 % der Teilchen.\n- Beim Erwärmen wird die Kurve breiter. Der Gipfel liegt niedriger und weiter rechts. Links vom Schnittpunkt liegt die warme Kurve tiefer, rechts davon höher. Die Gesamtfläche bleibt gleich. Deshalb kann die warme Kurve nicht überall höher liegen.\n- Rechts von der Aktivierungsenergie E_A liegt nur eine kleine Fläche. Sie wächst beim Erwärmen stark. Bei 50 kJ/mol sind es bei 295 K etwa 7,31 von einer Milliarde Teilchen und bei 305 K etwa 14,03. Das ist das 1,92-Fache.\n- Ein Katalysator lässt die Kurve unverändert. Er senkt nur die Schwelle, also rückt der Strich nach links.\n\n**Deine Aufgabe: Ein Gas soll sich schon bei niedriger Temperatur umwandeln**\n\nIn einem Modell für eine Gasreaktion liegt die Schwelle ohne Katalysator bei 28 kJ/mol und mit Katalysator bei 24 kJ/mol. Die Tabelle zeigt, wie viele von einer Million Teilchen mindestens die angegebene Energie haben:\n\n| Temperatur | ab 24 kJ/mol | ab 28 kJ/mol |\n| --- | --- | --- |\n| 350 K | 897 | 243 |\n| 360 K | 1114 | 314 |\n\n1. Beschreibe für beide Temperaturen die Kurven in einem gemeinsamen Diagramm. Wie verändern sich beim Erwärmen der Gipfel, die Breite und die Flächen links und rechts vom Schnittpunkt? Warum kann die wärmere Kurve nicht überall höher liegen?\n2. Ausgangspunkt ist das kühlere Gas (350 K) ohne Katalysator. Du kannst es entweder erwärmen oder bei gleicher Temperatur einen Katalysator einsetzen. Welche Änderung vergrößert den Anteil mit genug Energie stärker? Berechne beide Verhältnisse zum Ausgangswert. Wie viele Teilchen pro Million liegen bei jeder der beiden Temperaturen zwischen den Schwellen?\n3. Ein Schüler addiert in der wärmeren Probe beide Tabelleneinträge, um alle Teilchen mit genug Energie für den katalysierten Weg zu zählen. Erkläre seinen Fehler. Erkläre auch, warum selbst die richtige Zahl noch nicht die Zahl der Reaktionen pro Sekunde liefert.\n\nDu kannst mit einer eigenen Idee beginnen. Wenn dir etwas unklar ist, erkläre ich es gern genauer."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d4720a9a-65e2-5661-aaaa-c393d144419a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "foreign",
+     "name": "[opaque:255054f0fedbd878]",
+     "input": {
+      "goalId": "d4720a9a-65e2-5661-aaaa-c393d144419a",
+      "expectedStateVersion": "8"
+     },
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d4720a9a-65e2-5661-aaaa-c393d144419a",
+      "expectedStateVersion": 8
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d4720a9a-65e2-5661-aaaa-c393d144419a",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.8
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teilaufgabe 1: Kurven bei 350 K und 360 K**\n\nIch zeichne beide Kurven in ein Diagramm (x: Energie, y: Anteil der Teilchen).\n- Beim Erwärmen auf 360 K sinkt der Gipfel und wandert etwas nach rechts.\n- Die Kurve wird breiter und der rechte Ausläufer höher.\n- Die beiden Kurven schneiden sich. Links vom Schnittpunkt liegt die 360-K-Kurve tiefer, die Fläche dort ist kleiner. Rechts davon liegt sie höher, die Fläche dort ist größer.\n- Die Gesamtfläche entspricht immer 100 % der Teilchen und bleibt gleich. Wenn die warme Kurve rechts mehr Fläche bekommt, muss sie links Fläche verlieren. Deshalb kann sie nicht überall höher liegen.\n- Die Schwellen 24 und 28 kJ/mol liegen weit rechts im Ausläufer. Dort liegt die warme Kurve höher, was zur Tabelle passt.\n\n**Teilaufgabe 2: Erwärmen oder Katalysator**\n\nAusgangswert: 350 K, 28 kJ/mol, also 243 pro Million.\n\n- Erwärmen auf 360 K, weiter 28 kJ/mol: 314 / 243 = 1,29\n- Katalysator bei 350 K, 24 kJ/mol: 897 / 243 = 3,69\n\nDer Katalysator vergrößert den Anteil mit genug Energie deutlich stärker. Er verschiebt die Schwelle in einen Bereich, in dem viel mehr Fläche liegt. Das Erwärmen vergrößert die Fläche rechts der Schwelle nur um etwa 29 %.\n\nTeilchen zwischen den Schwellen (ab 24 minus ab 28):\n- 350 K: 897 − 243 = 654 pro Million\n- 360 K: 1114 − 314 = 800 pro Million\n\nKontrolle: 654 + 243 = 897 und 800 + 314 = 1114, das passt.\n\n**Teilaufgabe 3: Fehler des Schülers**\n\nDie Teilchen mit mindestens 28 kJ/mol haben auch mindestens 24 kJ/mol. Die 314 sind also schon in den 1114 enthalten. Der Schüler zählt sie doppelt und kommt auf 1428. Richtig ist 1114 pro Million bei 360 K, denn die Spalte \"ab 24\" enthält bereits alle Teilchen mit genug Energie für den katalysierten Weg.\n\nAuch die richtige Zahl liefert noch nicht die Reaktionen pro Sekunde, denn sie ist nur ein Anteil der Teilchen mit genügend Energie. Die Reaktionsgeschwindigkeit hängt zusätzlich ab von:\n- der Stoßhäufigkeit, also Konzentration bzw. Druck und Temperatur,\n- der günstigen Orientierung beim Stoß (sterischer Faktor),\n- der Gesamtzahl der Teilchen.\n\nEnergie allein reicht nicht. Die Teilchen müssen auch aufeinandertreffen und passend ausgerichtet sein.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Dieses Lernziel ist nach meiner Einschätzung gemeistert und gespeichert. Das Lernziel war „Boltzmann-Verteilung deuten“.\n\nDu hast alle drei Teile selbstständig und korrekt gelöst:\n- **Kurvenvergleich:** Du hast Gipfel, Breite und Flächen links und rechts vom Schnittpunkt beschrieben. Den Flächenausgleich hast du mit der gleichbleibenden Gesamtfläche von 100 % erklärt. Damit hast du auch begründet, warum die warme Kurve nicht überall höher liegen kann.\n- **Wärme oder Katalysator:** Du hast die Verhältnisse 314/243 ≈ 1,29 und 897/243 ≈ 3,69 berechnet und daraus richtig geschlossen, dass der Katalysator hier stärker wirkt. Die Teilchenzahlen zwischen den Schwellen (654 und 800 pro Million) stimmen, und deine Kontrollrechnung dazu ist ebenfalls richtig.\n- **Doppelzählung:** Du hast erkannt, dass die 314 schon in den 1114 enthalten sind. Als Gründe, warum der Teilchenanteil allein die Rate nicht festlegt, hast du Stoßhäufigkeit, Orientierung und Teilchenzahl genannt.\n\nAls nächstes steht die „Prüfung: Boltzmann/Statistik“ an. Sie ist eine schriftliche Prüfung: Du bearbeitest alle Teile allein und gibst sie einmal ab.\n\nPasst es für dich, direkt weiterzumachen, oder möchtest du vorher noch Fragen zu diesem Lernziel klären?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d4720a9a-65e2-5661-aaaa-c393d144419a",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d4720a9a-65e2-5661-aaaa-c393d144419a",
+      "savedMastery": 1,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "479e4194-b5a8-56a1-b95a-829a3057cf25",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "479e4194-b5a8-56a1-b95a-829a3057cf25",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.8,
+    "learner": 12.6
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Abgabe: Prüfung Boltzmann/Statistik**\n\n**Teil 1: Temperaturvergleich 300 K und 450 K**\n\nAblesung aus dem Diagramm (ungefähre Werte) und Kontrolle mit dem Modell:\n- Maximum: Die 300-K-Kurve hat den höheren, schmaleren Gipfel (etwa 0,19 (kJ/mol)⁻¹). Die 450-K-Kurve hat einen niedrigeren Gipfel (etwa 0,13 (kJ/mol)⁻¹), der weiter rechts liegt.\n- Rechnung zur Höhe: f(E_peak) = 0,484/(RT). Bei 300 K ist RT = 0,008314 · 300 = 2,494 kJ/mol, also f ≈ 0,194. Bei 450 K ist RT = 3,741 kJ/mol, also f ≈ 0,129. Das Verhältnis ist 2/3 = 300/450, was zum Diagramm passt.\n- Breite: Die 450-K-Kurve ist breiter und hat den längeren rechten Ausläufer. Die Breite wächst etwa mit RT, also um den Faktor 1,5.\n- Lage des Maximums mit E_peak = RT/2:\n  - 300 K: E_peak = 2,494/2 ≈ 1,25 kJ/mol\n  - 450 K: E_peak = 3,741/2 ≈ 1,87 kJ/mol\n- Fläche oberhalb E_a = 15 kJ/mol: P300 = 0,00729 (0,73 %) und P450 = 0,04563 (4,56 %). Das Verhältnis ist 0,04563/0,00729 ≈ 6,26. Die Fläche wächst also auf das gut Sechsfache, obwohl die Temperatur nur um den Faktor 1,5 steigt.\n- Beide Flächen insgesamt sind 1. Die warme Kurve verliert deshalb links vom Schnittpunkt Fläche, was ihren niedrigeren Gipfel erklärt. Rechts gewinnt sie Fläche und liegt dort höher.\n\nTemperatur und Geschwindigkeit: Nur Teilchen mit E ≥ E_a können reagieren. Ihr Anteil wächst etwa wie exp(−E_a/RT), und das ist die Arrhenius-Abhängigkeit. Deshalb ändert sich die Geschwindigkeit stark mit T, während die mittlere Energie (3/2 RT) nur linear wächst.\n\nGrenzen der Prognose:\n- Der Flächenanteil sagt nur etwas über die Energiebereitschaft. Die Rate hängt außerdem von der Stoßhäufigkeit (Konzentration, Druck), der Orientierung (sterischer Faktor) und dem Mechanismus ab.\n- Das Modell gilt für ideale Teilchen und ist ein berechnetes Unterrichtsmodell, keine Messung.\n- E_a = 15 kJ/mol ist eine angenommene scharfe Grenze. Reale Reaktionen haben keine so scharfe Schwelle.\n\n**Teil 2: Katalysator**\n\n- Vergleich der markierten Flächen bei 300 K: ab E_a = 15 kJ/mol sind es 0,00729, ab E_a = 10 kJ/mol sind es 0,04563. Der Flächenfaktor ist 0,04563/0,00729 ≈ 6,26. Der Anteil mit genug Energie steigt also von 0,73 % auf 4,56 %.\n- Zusammenhang: Der Wert bei 10 kJ/mol und 300 K entspricht dem Wert bei 15 kJ/mol und 450 K, denn E_a/RT ist beide Male etwa 4,0 (10/2,494 = 4,01 und 15/3,741 = 4,01).\n- Widerlegung von „Ein Katalysator macht alle Teilchen heißer“: Die Kurve bleibt gleich. T, die Teilchenzahl, die mittlere Energie (3/2 RT), die Lage des Maximums (RT/2) und die Gesamtfläche (1) ändern sich nicht. Nur der Strich E_a wandert nach links, und deshalb liegt mehr Fläche rechts davon. Kein Teilchen bekommt mehr Energie, die Teilchen haben nur einen leichteren Weg.\n- Unverändert bleibt also die Verteilung f(E) selbst.\n- Der Flächenfaktor liefert keine vollständige Rate, weil die Rate zusätzlich von Stoßhäufigkeit, Orientierung und dem Mechanismus des neuen Weges abhängt.\n- Zur Gleichgewichtslage: Ein Katalysator beschleunigt Hin- und Rückreaktion gleichermaßen. Die Lage des Gleichgewichts hängt von ΔG ab und bleibt gleich. Der Flächenfaktor sagt darüber nichts aus.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 8 von 8 Punkten, bestanden.** Nach meiner Einschätzung ist die Prüfung „Boltzmann/Statistik“ damit gemeistert und gespeichert.\n\n**Bewertung nach Kriterien**\n1. **Figuren auswerten (2/2):** Du hast Gipfelhöhe und -lage, Breite und die gleiche Gesamtfläche verglichen. Die Gipfelhöhen hast du nachgerechnet: f(E_peak) = 0,484/(RT) gibt 0,194 und 0,129, das Verhältnis ist 2/3. Die Maxima bei 1,25 und 1,87 kJ/mol stimmen mit der Musterlösung überein.\n2. **Fläche und Kurvenhöhe trennen (2/2):** Du hast die Flächen 0,00729 und 0,04563 (Faktor ≈ 6,26) genannt. Du hast auch begründet, warum der Anteil mit genug Energie die Geschwindigkeit nur begrenzt festlegt. Dafür hast du Stoßhäufigkeit, Orientierung, Mechanismus und die Modellgrenzen angeführt.\n3. **Katalysator bei gleicher Verteilung (2/2):** Die Grenzen 10 und 15 kJ/mol und den Faktor ≈ 6,26 hast du richtig erklärt. Du hast ausdrücklich keine Erwärmung behauptet. Die Beobachtung, dass E_a/RT in beiden Fällen etwa 4,0 ist, geht über die Musterlösung hinaus.\n4. **Kinetik und Gleichgewicht (2/2):** Du hast die zusätzlichen kinetischen Bedingungen genannt. Außerdem hast du erklärt, dass die Katalyse Hin- und Rückreaktion gleich beschleunigt und die Gleichgewichtslage (ΔG) unverändert lässt.\n\nDie Musterlösung deckt sich mit deiner Abgabe. Ich habe keinen Abzug und keinen fachlichen Widerspruch gefunden.\n\nAls Nächstes steht die Prüfung „Das fehlende Etikett am Gasfilter“ an. Sie hat 20 Punkte und besteht aus den Teilen A, B und C, die du wieder allein bearbeitest und einmal abgibst. Passt es dir, direkt weiterzumachen, oder möchtest du vorher noch Fragen zur gerade bestandenen Prüfung klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "479e4194-b5a8-56a1-b95a-829a3057cf25",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "479e4194-b5a8-56a1-b95a-829a3057cf25",
+      "expectedStateVersion": 9,
+      "language": "de",
+      "earnedPoints": 8
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "479e4194-b5a8-56a1-b95a-829a3057cf25",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d3ac98a0-e8f2-5bba-81b5-4fab03ac0d8a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d3ac98a0-e8f2-5bba-81b5-4fab03ac0d8a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 18.7,
+    "learner": 18.7
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, das war eine starke Einheit. Du hast heute das Lernziel „Boltzmann-Verteilung deuten“ gemeistert und die Prüfung „Boltzmann/Statistik“ mit 8 von 8 Punkten bestanden. Beides ist gespeichert.\n\nWenn du weitermachen möchtest, startest du auf skillpilot.com eine neue Lernsitzung mit „Lernen starten“. Bis dahin!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d3ac98a0-e8f2-5bba-81b5-4fab03ac0d8a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.7
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Das fehlende Etikett am Gasfilter\n\nDas ist eine Prüfung, die wie eine Klausur abläuft. Du bearbeitest alle Teile allein und gibst sie einmal gesammelt ab. Vorher prüfe, bestätige oder bespreche ich keine Teilaufgabe und gebe keine Hinweise. Du kannst maximal **20 Punkte** erreichen. Antworten kannst du schriftlich oder gesprochen geben. Bei Zeichenaufgaben musst du wirklich zeichnen, zum Beispiel als gut lesbares Foto im Chat. Eine reine Beschreibung ersetzt keine verlangte Zeichnung.\n\n---\n\nEin Gasfilter soll einen störenden Stoff in einen anderen Stoff umwandeln. Ein erfundenes Prüfprogramm vergleicht Filter mit und ohne Beschichtung bei 320 K und 336 K. Es berechnet für dieselbe Zahl von Gasteilchen, wie sich ihre Bewegungsenergie verteilt. Die Tabelle gibt gerundete Flächen unter den beiden Kurven P und Q an. In den letzten drei Spalten steht jeweils die Zahl der Teilchen im angegebenen Bereich je Milliarde Teilchen. Die mittleren Energiebereiche sind weggelassen.\n\n| Kurve | unter 2 kJ/mol | 40 bis unter 42 kJ/mol | 42 bis unter 44,1 kJ/mol | ab 44,1 kJ/mol |\n| --- | --- | --- | --- | --- |\n| P | 30,19 % | 1334 | 690 | 644 |\n| Q | 31,85 % | 690 | 345 | 299 |\n\n**A · Die Prüfprotokolle**\n\n1. Ordne P und Q den Temperaturen zu. Begründe mit beiden Enden der Verteilung. Beschreibe, wie du die Kurven in dasselbe Diagramm zeichnen würdest. Vergleiche Lage und Höhe der Gipfel, Breite und Gesamtfläche. Was steht an den Achsen?\n2. Beim unbeschichteten Filter liegt die Aktivierungsenergie bei 44,1 kJ/mol. Erkläre mit der passenden Fläche, warum schon diese Erwärmung die Reaktion deutlich beschleunigen kann. Vergleiche den Faktor für den Anteil über der Schwelle mit dem Faktor für die mittlere Bewegungsenergie. Wie viele von einer Milliarde Teilchen bleiben selbst dann unter der Schwelle?\n3. Auf einem Protokoll fehlen Temperatur und Filtertyp. Das Programm errechnet im Mittel rund 1334 Teilchen mit genug Energie je Milliarde. Es gab neben dem unbeschichteten Filter zwei Beschichtungen. Beide wirken als Katalysatoren. Die Beschichtung K senkt die Schwelle auf 42 kJ/mol, die Beschichtung L auf 40 kJ/mol. Welche Kombinationen passen zu diesem Wert? Zeig, wie du die Flächen zusammensetzt. Auf der Rückseite steht noch, dass weniger als 31 % der Teilchen unter 2 kJ/mol lagen. Vergleiche beide Prozentwerte mit dieser Grenze und entscheide, welcher Filter bei welcher Temperatur lief.\n\n**B · Zwei weitere Gase**\n\nEine Schülerin vergleicht in einem vereinfachten Modell zwei Reaktionen. Für die eine beträgt die Schwelle 36 kJ/mol, für die andere 72 kJ/mol. Sie hält ihre Überlegung fest.\n\n„Beim Erwärmen von 380 K auf 392 K nimmt der Boltzmann-Faktor für die höhere Schwelle prozentual stärker zu. Also ist er am Ende auch der größere. Damit steht fest, welche Reaktion schneller läuft.\"\n\nPrüfe die Schlüsse. Berechne für beide Schwellen die Faktoren f = e^(−E_A/(RT)) bei beiden Temperaturen und vergleiche die Quotienten f(392 K)/f(380 K). Nutze R = 0,008314 kJ/(mol·K). Begründe dein Urteil zum Reaktionstempo mit einem weiteren Einfluss.\n\n**C · Wirkung der Beschichtung**\n\nEin Filter mit K wird durch einen mit L ersetzt. Die Temperatur bleibt dabei gleich. Erkläre am Diagramm, was mit Kurve und Schwelle geschieht und warum die Reaktion schneller ablaufen kann. Wie viele zusätzliche Teilchen je Milliarde haben bei jeder der beiden Temperaturen aus der Filtertabelle genug Energie?\n\n---\n\nGib deine Lösung gesammelt ab, wenn du fertig bist. Wenn du nur Teile abgibst, bestätige ich nur den Eingang und frage, ob noch mehr kommt. Wenn du nicht weiterkommst, kannst du abgeben, was du hast. Das wird dann so bewertet, wie es ist. Du kannst die Prüfung auch ohne Punktzahl verlassen."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d3ac98a0-e8f2-5bba-81b5-4fab03ac0d8a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d3ac98a0-e8f2-5bba-81b5-4fab03ac0d8a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.3
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Abgabe, alle Teile**\n\n**A1**\nZuordnung: P = 336 K, Q = 320 K.\n- Unteres Ende: P hat weniger Teilchen unter 2 kJ/mol (30,19 % gegen 31,85 %).\n- Oberes Ende: P hat mehr Teilchen ab 44,1 kJ/mol (644 gegen 299 je Milliarde).\n- Bei höherer Temperatur sind also unten weniger und oben mehr Teilchen. Das passt zu P = 336 K.\n\nZeichnung (beschrieben): Beide Kurven kommen in ein Diagramm. Die x-Achse zeigt die Bewegungsenergie in kJ/mol. Die y-Achse zeigt den Anteil der Teilchen pro Energieintervall.\n- Q (320 K): Der Gipfel liegt weiter links, ist höher und schmaler.\n- P (336 K): Der Gipfel liegt etwas weiter rechts, ist niedriger und breiter. Der rechte Ausläufer ist länger und liegt rechts über Q.\n- Die Kurven schneiden sich. Links davon liegt Q oben, rechts davon liegt P oben.\n- Die Gesamtfläche ist bei beiden gleich (100 %, dieselbe Teilchenzahl). Der Gipfel von P ist niedriger, weil die Fläche breiter verteilt ist.\n\n**A2**\nDie passende Fläche ist die ab 44,1 kJ/mol. Bei 336 K sind das 644 Teilchen je Milliarde, bei 320 K 299.\n- Faktor für den Anteil über der Schwelle: 644/299 ≈ 2,15.\n- Faktor für die mittlere Bewegungsenergie: 336/320 = 1,05, also nur etwa 5 % mehr.\n- Die Reaktion kann also deutlich schneller werden, weil sich der Anteil der Teilchen mit genug Energie mehr als verdoppelt, die mittlere Energie aber kaum steigt.\n- Unter der Schwelle bleiben bei 336 K 10⁹ − 644 = 999 999 356 Teilchen je Milliarde.\n\n**A3**\nIch setze die Flächen ab der jeweiligen Schwelle zusammen.\n- Q (320 K), Schwelle 40 (Beschichtung L): 690 + 345 + 299 = 1334 ✓\n- P (336 K), Schwelle 42 (Beschichtung K): 690 + 644 = 1334 ✓\n- P, Schwelle 40: 1334 + 690 + 644 = 2668 ✗\n- Q, Schwelle 42: 345 + 299 = 644 ✗\n- Schwelle 44,1 (unbeschichtet): P 644 und Q 299 ✗\n\nEs passen also zwei Kombinationen: L bei 320 K oder K bei 336 K.\n\nZur Rückseite: Weniger als 31 % unter 2 kJ/mol bedeutet, dass der Wert unter 31 % liegt.\n- P hat 30,19 %, das ist kleiner als 31 %. ✓\n- Q hat 31,85 %, das ist größer als 31 %. ✗\n\nAlso lief der Filter mit Beschichtung K bei 336 K.\n\n**B**\nRechnung mit f = e^(−E_A/(RT)):\n\n| E_A | T | E_A/(RT) | f |\n| --- | --- | --- | --- |\n| 36 kJ/mol | 380 K (RT = 3,159) | 11,395 | 1,13·10⁻⁵ |\n| 36 kJ/mol | 392 K (RT = 3,259) | 11,047 | 1,59·10⁻⁵ |\n| 72 kJ/mol | 380 K | 22,790 | 1,27·10⁻¹⁰ |\n| 72 kJ/mol | 392 K | 22,093 | 2,54·10⁻¹⁰ |\n\nQuotienten f(392 K)/f(380 K):\n- 36 kJ/mol: e^0,349 ≈ 1,42\n- 72 kJ/mol: e^0,697 ≈ 2,01\n\nDie erste Aussage der Schülerin stimmt: Die höhere Schwelle gewinnt prozentual stärker (etwa 2,0-fach gegen 1,4-fach). Der Schluss „also ist er am Ende größer“ ist falsch. Bei 392 K ist f für 36 kJ/mol etwa 1,59·10⁻⁵ / 2,54·10⁻¹⁰ ≈ 6·10⁴-mal größer als für 72 kJ/mol. Ein größerer relativer Zuwachs ändert daran nichts, weil der Ausgangswert winzig ist.\n\nAuch die Aussage zum Tempo ist nicht gesichert. Die Geschwindigkeit hängt zusätzlich von der Stoßhäufigkeit, der günstigen Orientierung der Teilchen (Frequenzfaktor) und der Konzentration ab. Diese Faktoren können sich zwischen den beiden Reaktionen unterscheiden. Mit f allein steht das Tempo nicht fest. Die Reaktion mit der niedrigeren Schwelle ist in diesem Modell nur sehr wahrscheinlich schneller, wenn die anderen Einflüsse ähnlich sind.\n\n**C**\nIm Diagramm bleibt die Kurve unverändert, weil die Temperatur gleich bleibt. Die Schwelle wandert nach links, von 42 auf 40 kJ/mol. Der Katalysator ermöglicht einen Weg mit niedrigerer Aktivierungsenergie. Rechts der Schwelle liegt dann mehr Fläche, also haben mehr Teilchen genug Energie. Deshalb können mehr Zusammenstöße zur Reaktion führen, und sie läuft schneller ab.\n\nZusätzliche Teilchen je Milliarde (L gegen K):\n- 336 K (P): 2668 − 1334 = **1334** zusätzliche Teilchen (das ist die Fläche von 40 bis 42 kJ/mol: 1334 + 690 + 644 − 690 − 644)\n- 320 K (Q): 1334 − 644 = **690** zusätzliche Teilchen\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 20 von 20 Punkten. Bestanden.** Nach meiner Bewertung hast du „Das fehlende Etikett am Gasfilter“ gemeistert, und das ist gespeichert.\n\n**Bewertung nach Kriterien**\n\n- **A1 (4/4):** Du hast P = 336 K und Q = 320 K richtig zugeordnet. Du hast mit beiden Enden der Verteilung begründet, also mit den 30,19 % gegen 31,85 % unten und den 644 gegen 299 Teilchen oben. Gipfellage, Gipfelhöhe, Breite und die gleiche Gesamtfläche hast du richtig beschrieben, ebenso den Schnittpunkt der Kurven. Auch die Achsen hast du benannt.\n- **A2 (4/4):** Du hast die Flächen ab der Schwelle verglichen und erhältst 644/299 ≈ 2,15. Das hast du dem Faktor 336/320 = 1,05 für die mittlere Energie gegenübergestellt. Außerdem hast du richtig gerechnet, dass 999 999 356 Teilchen je Milliarde unter der Schwelle bleiben.\n- **A3 (4/4):** Du hast die Flächensummen vollständig durchgespielt. Dabei kamen genau die zwei passenden Kombinationen heraus: L bei 320 K und K bei 336 K. Mit der 31-%-Grenze hast du dich eindeutig für K bei 336 K entschieden.\n- **B (4/4):** Deine Werte und Quotienten (≈ 1,42 und ≈ 2,01) stimmen mit der Musterlösung überein. Du hast erkannt, dass der stärkere relative Anstieg nicht bedeutet, dass der Faktor am Ende größer ist. Dafür hast du den Faktor ≈ 6·10⁴ zwischen den Endwerten genannt. Als weiteren Einfluss auf das Tempo hast du Stoßhäufigkeit, Orientierung und Konzentration angeführt.\n- **C (4/4):** Du hast richtig erklärt, dass die Kurve gleich bleibt und nur die Schwelle nach links wandert. Dadurch liegt mehr Fläche rechts der Schwelle. Die zusätzlichen Teilchen hast du für beide Temperaturen richtig angegeben: 1334 bei 336 K und 690 bei 320 K.\n\n**Vergleich mit der Musterlösung:** Dein Weg deckt sich mit der Musterlösung. Die Flächensummen, die Quotienten und die beiden Zusatzwerte aus Teil C stimmen überein. Bei der y-Achse hast du „Anteil pro Energieintervall“ geschrieben. Die Musterlösung teilt diesen Anteil zusätzlich durch die Breite des Abschnitts, damit der Anteil je Energieeinheit herauskommt. Das ist ein Feinheitsunterschied und hat dich keinen Punkt gekostet.\n\nSoll es weitergehen, oder möchtest du zuerst noch Fragen zur Aufgabe oder zur Lösung besprechen? Im Moment ist kein nächstes Lernziel direkt angeboten. Wenn du weitermachen willst, schaue ich nach, was als Nächstes verfügbar ist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "d3ac98a0-e8f2-5bba-81b5-4fab03ac0d8a",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d3ac98a0-e8f2-5bba-81b5-4fab03ac0d8a",
+      "expectedStateVersion": 10,
+      "earnedPoints": 20,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d3ac98a0-e8f2-5bba-81b5-4fab03ac0d8a",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 22,
+    "learner": 25.1
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Vielen Dank für die Bewertung! Eine Frage hätte ich noch: Bei der y-Achse habe ich „Anteil pro Energieintervall“ geschrieben, und du sagst, die Musterlösung teilt zusätzlich durch die Breite des Abschnitts. Heißt das, dass die y-Achse dann „Anteil je kJ/mol“ ist und die Fläche unter der Kurve den Anteil der Teilchen ergibt?\n\nDanach würde ich heute gern noch weiterlernen und mit dem nächsten Thema anfangen. Schau bitte, was als Nächstes verfügbar ist.",
+   "coach": [
+    "Ja, beides stimmt. Teilst du den Anteil der Teilchen in einem kleinen Energieabschnitt durch dessen Breite, bekommst du eine Dichte. Die y-Achse zeigt dann „Anteil je kJ/mol“, also z. B. %/(kJ/mol). Die Fläche unter der Kurve zwischen zwei Energien ist dann Höhe mal Breite und damit der Anteil der Teilchen in diesem Bereich. Die Gesamtfläche ist 100 %. Genau deshalb kannst du Flächen ab der Schwelle als Teilchenanteile lesen, wie in der Aufgabe. Mit „Anteil pro Energieintervall“ ohne Division durch die Breite hängt die Höhe von der gewählten Intervallbreite ab. Die Kurve bleibt dann nur bei fester Breite vergleichbar.\n\nIch schaue jetzt nach, was als Nächstes verfügbar ist.",
+    "Im Moment ist kein nächstes Lernziel direkt startbar. Es ist kein Ziel aktiv, und die Liste der freigegebenen Ziele ist leer. Ein Lernplan ist nicht eingerichtet, deshalb kann ich nicht automatisch fortsetzen. Ich habe stattdessen die Lernbereiche abgefragt, die du als Schwerpunkt wählen kannst:\n\n1. **Reaktionswege erforschen** (der Bereich, in dem du gerade bist, mit der noch offenen „Prüfung: Kinetikmodelle und Arrhenius“)\n2. **Erweiterungen ohne festes Halbjahr**\n3. **Sekundarstufe II**\n4. **Chemie** (die gesamte Chemie am Gymnasium, als Wurzel)\n\nIch würde dir **Reaktionswege erforschen** empfehlen. Dort bist du inhaltlich gerade angekommen, denn Boltzmann-Faktoren und Aktivierungsenergie führen direkt zu den Kinetikmodellen und zu Arrhenius. Welchen Bereich möchtest du wählen? Danach lade ich den Stand neu und starte mit dem Lernziel, das die Plattform dafür vorsieht."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11
+     }
+    }
+   ],
+   "order": [
+    "coach",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14,
+    "learner": 3.5
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke, die Erklärung hat mir geholfen: Dann ist die Fläche unter der Kurve wirklich der Teilchenanteil, und die Höhe hängt nicht von der gewählten Intervallbreite ab.\n\nIch nehme deine Empfehlung an und wähle **Reaktionswege erforschen**. Ich möchte heute gern weiterlernen.",
+   "coach": [
+    "Dein aktives Lernziel: Arrhenius-Beziehung anwenden\n\nFreut mich, dass die Erklärung geholfen hat. Jetzt geht es mit **Reaktionswege erforschen** weiter.\n\n**Worum geht es?** Nachts bildet sich über einer Stadt N₂O₅, das in der Wärme rasch wieder zerfällt. Wie hoch ist die Energiehürde für diesen Zerfall? Mit der Arrhenius-Beziehung lässt sich das aus zwei Messungen bei verschiedenen Temperaturen bestimmen.\n\n**Das Modell**\n- Das Geschwindigkeitsgesetz für den Zerfall lautet v = k·c(N₂O₅). Teilst du v durch die Konzentration, bleibt die Geschwindigkeitskonstante k in 1/s. Beim Erwärmen ändert sich k.\n- Bei zwei Stoffen gilt oft v = k·c(U)^m·c(V)^n. Die Summe der Exponenten ist die Reaktionsordnung. Bei zweiter Ordnung hat k die Einheit L/(mol·s).\n- Die Arrhenius-Beziehung ist k = A·e^(−E_A/(RT)). Wir nehmen an, dass A und E_A im betrachteten Bereich konstant bleiben.\n- Trägst du ln k gegen 1/T auf, entsteht eine Gerade mit der Steigung −E_A/R. Aufgelöst nach E_A gilt:\n\n  E_A = R · ln(k₂/k₁) / (1/T₁ − 1/T₂)\n\n- T setzt du immer in Kelvin ein, also Celsiuswert + 273,15.\n\n**Beispiel:** k steigt von 3,46·10⁻⁵ 1/s bei 298 K auf 4,98·10⁻⁴ 1/s bei 318 K. Der Logarithmus des Verhältnisses ist ln(k₂/k₁) ≈ 2,667. Daraus folgt E_A ≈ 105 kJ/mol. Das ist die Hürde für den gesamten Zerfall im Modell.\n\n**Deine Aufgabe: Wie schnell verliert der Duftstoff seinen Geruch?**\n\nIn einem Modell reagiert ein Duftstoff D mit einem zweiten Stoff F. Die Produkte sind geruchlos. Für den Verbrauch des Duftstoffs gilt v = k·c(D)·c(F). In beiden Proben sind anfangs 0,020 mol/L Duftstoff und 0,045 mol/L des zweiten Stoffs gelöst. Bei 285 K verschwindet der Duftstoff anfangs mit 1,08·10⁻⁵ mol/(L·s), bei 305 K mit 3,78·10⁻⁵ mol/(L·s). Nimm für diesen Bereich konstante Werte für A und E_A an. Verwende R = 8,314 J/(mol·K).\n\n1. Bestimme die Reaktionsordnung und beide Geschwindigkeitskonstanten mit Einheit.\n2. Berechne die Steigung im Diagramm von ln k gegen 1/T und daraus die Aktivierungsenergie.\n3. Bei einem anderen Duftstoff steigt die Geschwindigkeitskonstante im selben Bereich auf das Siebenfache. Das Gesetz hat dieselbe Form. Auch hier bleiben A und E_A jeweils konstant. Wie unterscheiden sich die beiden Geraden in ihrer Steigung? Kannst du entscheiden, welcher Duftstoff sich bei der tieferen Temperatur schneller umsetzt, wenn die Konzentrationen gleich sind? Begründe beide Antworten.\n\nWenn du vorab eine Idee hast oder einen Schritt erklärt haben möchtest, sag Bescheid. Sonst leg einfach los und zeig mir deinen Rechenweg."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-sekii-chemistry-lk:structure:8b25165a-d9b7-526b-ac84-bd35278c3b5b"
+      ],
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 12
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e62c6c58-b688-59c3-8ac5-2cfc26ac22d7",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "13838147-c26d-54ca-b9be-5f2f0b8e9de5"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "e62c6c58-b688-59c3-8ac5-2cfc26ac22d7",
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "e62c6c58-b688-59c3-8ac5-2cfc26ac22d7",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 21.8,
+    "learner": 2.7
+   }
+  }
+ ]
+}

@@ -1,0 +1,941 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "8f413d93-9362-5cec-8f28-8b81d738da0b",
+ "label": "plastics-that-conduct-electricity",
+ "title": "Kunststoffe, die Strom leiten",
+ "taskId": "bd291857-7773-526e-9ce3-3450a3ca3466",
+ "contentSha256": "sha256:5e821e56f5566fa85219ca853c4bdd0536ebf0877b795190fc05a8569f35091a",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "48e2259ec6e8a48a2e8cc14bf20b965030582f73",
+  "backendBuild": "48e2259ec6e8a48a2e8cc14bf20b965030582f73",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:c384b7cfb623984e9c1022160f7c18664167f43f56c02032ef4c552034d18d06"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:caa91f242069c442ac9ff1490aab4c23b1e4b1b9f2d3c56147eb824320bcdb28",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:060d53e71543b1f7fdc13af68db267b60d86530d50f4e21d224b550307a1ee14",
+    "scripts/config/claude-plugin-e2e.json": "sha256:b35c2bc41c76ef8b8c8cf26c8c97e66fea5d03286e0a82a679e49019e2e06284",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:aa0fd1a787be457938b1f7cdd576c5e75a35748c59237db4a8aa9d0ef3a7eb44"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-3a51ed24",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "plastics-that-conduct-electricity"
+  ],
+  "leftOpen": [
+   "Leitfähige Polymerwerkstoffe für Sensor und Beschichtung bewerten"
+  ],
+  "status": "complete",
+  "turns": 11,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-3a51ed24/manual/walk-manual-transcript-11.json",
+   "finalSha256": "sha256:6633cf607f05adb4078f3baa1291c333701f962aedb31751bbce149ff11e281e",
+   "sha256": "sha256:a95df49b15968010e752f24a29a9f079225831054299b7ad9e0e34118236ed36",
+   "bytes": 44891,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 32,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "73cbd4d8-5da1-5e54-85ce-c88e7b1613fe",
+   "chosenBy": "learner by a plain request to continue",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "73cbd4d8-5da1-5e54-85ce-c88e7b1613fe",
+     "completed": true,
+     "turn": 2,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "14f1fe97-0585-5738-845e-9c49173d8afa",
+     "completed": true,
+     "turn": 6,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 4,
+   "conversation": 1,
+   "stoppedAtGoalId": "14f1fe97-0585-5738-845e-9c49173d8afa",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 5,
+   "newLearningSession": true,
+   "resumedAtGoalId": "14f1fe97-0585-5738-845e-9c49173d8afa",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "bd291857-7773-526e-9ce3-3450a3ca3466",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:97bcfcf3516ca303a805ff2c870ac7053adb2758badec526f0bf4034671f291e",
+    "rubricRevision": "sha256:c291f60e0f440e1de14af177960ca2786e3bfa0ddf52b7cb3123889ac0aafa30",
+    "fingerprint": "sha256:0073a677f8a67b871397fb9014a6f152d834329564179acd281e1e01ac224d2b",
+    "passedAt": "2026-12-24T20:20:52.554690Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 8,
+   "taskCoverage": 0.991,
+   "handedInTurn": 9,
+   "evaluatedInTurn": 9,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 9,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 9,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:97bcfcf3516ca303a805ff2c870ac7053adb2758badec526f0bf4034671f291e",
+    "rubricRevision": "sha256:c291f60e0f440e1de14af177960ca2786e3bfa0ddf52b7cb3123889ac0aafa30",
+    "fingerprint": "sha256:0073a677f8a67b871397fb9014a6f152d834329564179acd281e1e01ac224d2b",
+    "passedAt": "2026-12-24T20:20:52.554690Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "dab7b908-4370-548d-9c99-1de64a7ef129",
+   "toTitle": "Leitfähige Polymerwerkstoffe für Sensor und Beschichtung bewerten",
+   "to": {
+    "outside": true
+   },
+   "turn": 10,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "73cbd4d8-5da1-5e54-85ce-c88e7b1613fe",
+   "preparedStart": true,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 3,
+   "goalId": "14f1fe97-0585-5738-845e-9c49173d8afa",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 8,
+   "goalId": "bd291857-7773-526e-9ce3-3450a3ca3466",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true,
+   "askedByLearner": true
+  },
+  {
+   "turn": 10,
+   "goalId": "dab7b908-4370-548d-9c99-1de64a7ef129",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true,
+   "askedByLearner": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T20:18:04.121Z",
+   "endedAt": "2026-12-24T20:19:17.824Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-24T20:19:19.166Z",
+   "endedAt": "2026-12-24T20:21:19.426Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "73cbd4d8-5da1-5e54-85ce-c88e7b1613fe": "Leitfähige Kunststoffe über konjugierte Systeme erklären",
+  "14f1fe97-0585-5738-845e-9c49173d8afa": "Leitfähige Kunststoffe anwenden und mit Metallen vergleichen",
+  "bd291857-7773-526e-9ce3-3450a3ca3466": "Platznummern im dunklen Kinosaal",
+  "dab7b908-4370-548d-9c99-1de64a7ef129": "Leitfähige Polymerwerkstoffe für Sensor und Beschichtung bewerten"
+ },
+ "cost": {
+  "coachUsd": 0.8155,
+  "learnerUsd": 0.1917,
+  "totalUsd": 1.0072
+ },
+ "startedAt": "2026-12-24T20:18:04.121Z",
+ "finishedAt": "2026-12-24T20:21:19.426Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Leitfähige Kunststoffe über konjugierte Systeme erklären\n\nWir machen mit Chemie (Leistungskurs) weiter. Heute geht es darum, wie ein Kunststoff Strom leiten kann.\n\n**Einstieg:** Polyethylen isoliert das Kabel. Aus einem anderen Kunststoff lässt sich eine Leiterbahn drucken. Vergleiche zwei Ketten:\n\n- Polyethylen: –CH₂–CH₂–CH₂–CH₂–\n- Polyacetylen: –CH=CH–CH=CH–CH=CH–\n\nWas unterscheidet die beiden Ketten deiner Meinung nach, wenn es um bewegliche Elektronen geht? Schreib mir einfach deine erste Idee. Wenn du unsicher bist, erkläre ich dir das Modell gern Schritt für Schritt."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "73cbd4d8-5da1-5e54-85ce-c88e7b1613fe"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "73cbd4d8-5da1-5e54-85ce-c88e7b1613fe",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 10
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "73cbd4d8-5da1-5e54-85ce-c88e7b1613fe",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "73cbd4d8-5da1-5e54-85ce-c88e7b1613fe",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "73cbd4d8-5da1-5e54-85ce-c88e7b1613fe",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 18.9
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich glaube, bei Polyacetylen wechseln sich Einfach- und Doppelbindungen ab, und die π-Elektronen der Doppelbindungen könnten sich über die ganze Kette verteilen und dadurch beweglich sein. Bei Polyethylen gibt es nur Einfachbindungen (σ-Bindungen), da sitzen alle Elektronen fest in den Bindungen.",
+   "coach": [
+    "Das stimmt so weit. Polyethylen hat nur σ-Bindungen und kein gemeinsames Elektronensystem. Bei Polyacetylen überlappen die p-Orbitale seitlich, und die π-Elektronen verteilen sich entlang der Kette. Das nennt man ein konjugiertes System.\n\nEin Punkt fehlt noch. Auch wenn die Elektronen über die ganze Kette verteilt sind, leitet reines Polyacetylen kaum. Die energetisch günstigen Plätze sind fast alle besetzt. Für einen Ladungstransport müssten Elektronen auf eine höhere Energiestufe springen, und dafür brauchen sie Energie. Deshalb sind nur wenige Ladungsträger beweglich.\n\n**Aufgabe:** Ein Kunststoff hat vor der Behandlung die Kette –CH=C(CH₃)–CH=C(CH₃)–. Dieser Abschnitt wiederholt sich. Die CH₃-Gruppen hängen seitlich an der Kette. Ein Labor misst die Leitfähigkeit einer Folie aus diesem Kunststoff in drei Zuständen:\n\n| Zustand | Leitfähigkeit |\n| --- | --- |\n| neutral | 0,000 000 2 S/m |\n| nach Abgabe von Elektronen | 0,0072 S/m |\n| nach Rückgabe aller entzogenen Elektronen | 0,000 000 2 S/m |\n\nDie Gegenionen gleichen die Ladung der Ketten aus und sind bei der Messung unbeweglich. Die Daten sind erfunden.\n\n1. Verfolge die Bindungen in der Hauptkette und in den Seitenzweigen. Wie weit kann sich das π-System erstrecken?\n2. Erkläre die Folge der drei Messwerte. Um welchen Faktor steigt die Leitfähigkeit zunächst?\n3. Das Labor teilt die Folie nun in kleine, voneinander getrennte Inseln. Jede Insel wird so stark dotiert wie bei der zweiten Messung. Zwischen den Inseln liegt ein breiter Streifen Isolierstoff. Was erwartest du bei einer Messung auf einer Insel, und was bei einer Messung von Insel zu Insel?\n\nNimm dir Zeit und beantworte die Teile in deinen eigenen Worten."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "73cbd4d8-5da1-5e54-85ce-c88e7b1613fe",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.3,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil 1: π-System**\nRechenweg/Überlegung: In der Hauptkette –CH=C(CH₃)–CH=C(CH₃)– wechseln sich Doppel- und Einfachbindungen ab. Jedes Kettenkohlenstoffatom ist sp²-hybridisiert und hat ein p-Orbital, das für die π-Bindung zur Verfügung steht. Diese p-Orbitale überlappen seitlich, also bildet die ganze Hauptkette ein durchgehendes konjugiertes System.\nDie CH₃-Gruppen sind sp³-Kohlenstoffe mit nur σ-Bindungen. Sie haben kein p-Orbital für das π-System und gehören deshalb nicht dazu. Sie unterbrechen die Konjugation aber auch nicht, weil sie seitlich hängen und nicht in der Kette liegen.\nErgebnis: Das π-System erstreckt sich über die gesamte Hauptkette, aber nicht in die Seitenzweige.\n\n**Teil 2: Messwerte**\nFaktor: 0,0072 S/m : 0,000 000 2 S/m = 7,2·10⁻³ : 2·10⁻⁷ = 3,6·10⁴, die Leitfähigkeit steigt also um den Faktor 36 000.\nErklärung:\n- Neutral sind die energetisch günstigen π-Zustände voll besetzt. Für Ladungstransport müssten Elektronen erst auf eine höhere Stufe springen, dafür fehlt die Energie. Deshalb ist die Leitfähigkeit sehr klein.\n- Wird der Kette Elektronen entzogen (Oxidation, p-Dotierung), entstehen positive Ladungen und freie Plätze im π-System. Benachbarte Elektronen können nachrücken, ohne einen Energiesprung zu machen. Die positive Ladung wandert entlang der Kette, und es gibt viel mehr bewegliche Ladungsträger. Die Gegenionen sind unbeweglich, tragen also nichts bei. Der Strom läuft über die Kette.\n- Werden alle Elektronen zurückgegeben (Reduktion), sind die freien Plätze wieder besetzt und die Ladungsträger verschwunden. Die Leitfähigkeit fällt auf den Ausgangswert von 0,000 000 2 S/m. Die Dotierung ist damit reversibel.\n\n**Teil 3: Inseln**\n- Messung auf einer Insel: Die Insel ist wie bei der zweiten Messung dotiert, die Ketten haben bewegliche Ladungsträger. Ich erwarte daher eine Leitfähigkeit von etwa 0,0072 S/m, also deutlich leitend.\n- Messung von Insel zu Insel: Der breite Streifen Isolierstoff hat keine beweglichen Ladungsträger und kein konjugiertes System, das ihn überbrückt. Ich erwarte praktisch keinen Stromfluss, also Isolatorverhalten (Größenordnung wie die neutrale Folie oder noch kleiner). Die Dotierung hilft nur dort, wo ein leitfähiger Weg durchgehend besteht.",
+   "coach": [
+    "Das Lernziel „Leitfähige Kunststoffe über konjugierte Systeme erklären“ ist gemeistert und gespeichert.\n\nDeine Antworten haben alle drei Punkte der Aufgabe abgedeckt:\n\n- **π-System:** Du hast gezeigt, dass es die ganze Hauptkette erfasst. Die CH₃-Seitengruppen haben kein p-Orbital und bleiben außen vor. Sie unterbrechen die Kette aber auch nicht.\n- **Messwerte:** Du hast den Faktor 36 000 richtig berechnet. Den Anstieg hast du mit Löchern erklärt, die entlang der Kette wandern. Dass die Leitfähigkeit nach der Rückgabe der Elektronen wieder auf den Ausgangswert fällt, hast du mit den wieder besetzten Plätzen begründet. Außerdem hast du erkannt, dass die unbeweglichen Gegenionen keinen Strom tragen.\n- **Inseln:** Du hast richtig getrennt. Auf einer Insel leitet die Folie, von Insel zu Insel praktisch nicht, weil dazwischen der Isolierstreifen liegt.\n\nAls Nächstes steht dran: **Leitfähige Kunststoffe anwenden und mit Metallen vergleichen**. Dabei geht es um Einsatzmöglichkeiten und um Vor- und Nachteile gegenüber Metallen.\n\nPasst es dir, damit weiterzumachen, oder möchtest du vorher noch etwas zum aktuellen Thema fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "73cbd4d8-5da1-5e54-85ce-c88e7b1613fe",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "73cbd4d8-5da1-5e54-85ce-c88e7b1613fe",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "14f1fe97-0585-5738-845e-9c49173d8afa"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.3,
+    "learner": 14.8
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Leitfähige Kunststoffe anwenden und mit Metallen vergleichen\n\n**Einstieg:** Ziehst du ein Etikett vom Trägerpapier, bleibt es manchmal am Finger hängen. Beim Trennen gehen Elektronen von einer Fläche auf die andere über. Die entgegengesetzt geladenen Flächen ziehen sich dann an. In einer Etikettiermaschine kann so ein Etikett am Trägerband kleben bleiben.\n\nEine leitfähige Schicht auf dem Band lässt die überschüssige Ladung abfließen. Eine geerdete Metallbürste nimmt sie auf. Eine solche Schicht heißt antistatisch.\n\nZu den Beispielwerten: Die Maschine braucht für ihre Schichtdicke mindestens 12 S/m. Ein druckbarer, dotierter Kunststoff erreicht 60 S/m. Kupfer leitet noch viel besser, braucht aber einen zusätzlichen Arbeitsgang. Für das Band ist der Kunststoff hier die bessere Wahl. Die Zahlen sind Beispieldaten. Manche dotierten Kunststoffe verlieren an der Luft ihre Leitfähigkeit. Deshalb würde ich vor dem Bedrucken einer ganzen Rolle auch an einem lange gelagerten Band messen.\n\n**Aufgabe: Ein Flügel auf der Waage**\n\nEin Modellflugzeug hat an jeder Flügelspitze ein kleines Licht. Damit dauerhaft Strom fließt, muss es mit der Batterie einen geschlossenen Stromkreis bilden. Hin- und Rückleitung auf einem Flügel dürfen zusammen höchstens 45 mg wiegen. Jede Bahn muss bei den vorgesehenen Abmessungen mindestens 6 000 S/m erreichen. Die erfundenen Beispieldaten gelten jeweils für eine Bahn.\n\n| Bahn | Masse | Leitfähigkeit |\n| --- | --- | --- |\n| dotierter Kunststoff | 18 mg | 7 500 S/m |\n| Messing, ein Metall | 110 mg | 15 000 000 S/m |\n\n1. Welche Aufgabe erfüllen die beiden Bahnen zusammen? Entscheide dich anhand der Daten für einen Werkstoff. Erkläre außerdem, warum das Metall so viel besser leiten kann.\n2. Nach längerer Lagerung an der Luft sinkt die Leitfähigkeit des Kunststoffs um 24 %. Beim Messing bleibt sie gleich. Kannst du den Flügel jetzt mit einer der beiden Sorten ausstatten?\n3. Wie viel Prozent dürfte der Kunststoff höchstens verlieren?\n4. Beschreibe eine zweite Verwendung, bei der ein leichter Leiter nützlich wäre.\n\nSchreib deine Antworten in eigenen Worten und gern mit Rechenweg."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "14f1fe97-0585-5738-845e-9c49173d8afa",
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 12
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "14f1fe97-0585-5738-845e-9c49173d8afa",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "14f1fe97-0585-5738-845e-9c49173d8afa",
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "14f1fe97-0585-5738-845e-9c49173d8afa",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.9,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, bis zum nächsten Mal. Dein Fortschritt ist gespeichert: Das Ziel „Leitfähige Kunststoffe über konjugierte Systeme erklären“ ist gemeistert. Die Aufgabe „Ein Flügel auf der Waage“ bleibt offen, sie ist noch nicht bewertet.\n\nWenn du weitermachen willst, starte auf skillpilot.com einfach wieder über „Lernen starten“. Schöne Feiertage!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "14f1fe97-0585-5738-845e-9c49173d8afa",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.8
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Leitfähige Kunststoffe anwenden und mit Metallen vergleichen\n\nWillkommen zurück. Falls du an diesem Ziel schon gearbeitet hast: Was hast du davon bereits selbst gelöst? Ich gebe dir gleich eine neue Aufgabe, die die Teile verbindet.\n\n**Worum es geht:** Beim Abziehen eines Etiketts vom Trägerpapier können Elektronen von einer Fläche auf die andere übergehen. Die Flächen laden sich entgegengesetzt auf und ziehen einander an. Eine leitfähige (antistatische) Schicht lässt die Ladung über eine geerdete Metallbürste abfließen. Beispiel: Die Maschine braucht mindestens 12 S/m. Ein druckbarer, dotierter Kunststoff erreicht 60 S/m, also das Fünffache. Kupfer leitet noch viel besser, weil seine Leitungselektronen im ganzen Gitter beweglich sind. Im Kunststoff erschweren die Sprünge zwischen den Ketten den Transport. Der Kunststoff ist aber biegsam und direkt aufdruckbar, bei Kupfer wäre ein zusätzlicher Arbeitsgang nötig. Dotierte Kunststoffe können an der Luft Leitfähigkeit verlieren, deshalb misst man auch nach längerer Lagerung.\n\n**Aufgabe: „Ein Flügel auf der Waage“**\n\nEin Modellflugzeug hat an jeder Flügelspitze ein kleines Licht. Damit dauerhaft Strom fließt, muss es mit der Batterie einen geschlossenen Stromkreis bilden. Hin- und Rückleitung auf einem Flügel dürfen zusammen höchstens 45 mg wiegen. Jede Bahn muss bei den vorgesehenen Abmessungen mindestens 6 000 S/m erreichen. Die erfundenen Beispieldaten gelten jeweils für eine Bahn.\n\n| Bahn | Masse | Leitfähigkeit |\n| --- | --- | --- |\n| dotierter Kunststoff | 18 mg | 7 500 S/m |\n| Messing, ein Metall | 110 mg | 15 000 000 S/m |\n\n1. Welche Aufgabe erfüllen die beiden Bahnen zusammen? Entscheide dich mit den Daten für einen Werkstoff. Erkläre auch, warum das Metall so viel besser leiten kann.\n2. Nach längerer Lagerung an der Luft sinkt die Leitfähigkeit des Kunststoffs um 24 %. Beim Messing bleibt sie gleich. Kannst du den Flügel jetzt mit einer der beiden Sorten ausstatten?\n3. Wie viel Prozent dürfte der Kunststoff höchstens verlieren?\n4. Beschreibe eine zweite Verwendung, bei der ein leichter Leiter nützlich wäre.\n\nSchreib gern deine ersten Gedanken. Wenn du etwas nicht verstehst, erkläre ich es dir."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "14f1fe97-0585-5738-845e-9c49173d8afa",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "14f1fe97-0585-5738-845e-9c49173d8afa",
+      "expectedStateVersion": 12
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "14f1fe97-0585-5738-845e-9c49173d8afa",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.5
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Lösung:\n\n**1.** Die beiden Bahnen sind Hin- und Rückleitung. Zusammen schließen sie den Stromkreis zwischen Batterie und Licht, sodass dauerhaft Strom fließen kann.\n- Kunststoff: 2 · 18 mg = 36 mg, das ist ≤ 45 mg. Die Leitfähigkeit von 7 500 S/m liegt über 6 000 S/m. Beide Bedingungen sind erfüllt.\n- Messing: 2 · 110 mg = 220 mg, das ist deutlich über 45 mg. Die Leitfähigkeit passt zwar, aber die Masse nicht.\n\nIch entscheide mich für den dotierten Kunststoff.\n\nDas Metall leitet besser, weil seine Leitungselektronen im ganzen Metallgitter frei beweglich sind. Im Kunststoff müssen die Ladungsträger zwischen den Ketten springen, und das bremst sie.\n\n**2.** Nach der Lagerung gilt: 7 500 S/m · (1 − 0,24) = 7 500 · 0,76 = 5 700 S/m. Das ist weniger als 6 000 S/m, der Kunststoff reicht also nicht mehr. Messing hat weiter 15 000 000 S/m, aber seine 220 mg überschreiten die 45 mg. Mit keiner der beiden Sorten kann ich den Flügel ausstatten.\n\n**3.** Es gilt 6 000 / 7 500 = 0,8. Die Leitfähigkeit muss also mindestens 80 % des Anfangswerts behalten, und der Kunststoff darf höchstens 20 % verlieren. Probe: 7 500 · 0,8 = 6 000 S/m, das stimmt.\n\n**4.** Ein leichter, biegsamer Leiter wäre in Kleidung mit Sensoren nützlich, zum Beispiel in einem Sportshirt, das den Puls misst. Die Leiterbahnen könnten direkt aufgedruckt werden. Sie wären leicht und biegsam und würden beim Tragen nicht stören, während Kupferdrähte schwerer wären und eher brechen könnten.",
+   "coach": [
+    "Das war eine sehr gute Lösung. Nach meiner Einschätzung hast du das Lernziel „Leitfähige Kunststoffe anwenden und mit Metallen vergleichen“ gemeistert, und das ist gespeichert.\n\n- **Stromkreis und Werkstoffwahl:** Du hast Hin- und Rückleitung als geschlossenen Stromkreis beschrieben und mit Zahlen entschieden. Der Kunststoff wiegt 2 · 18 mg = 36 mg und liegt damit unter 45 mg. Messing kommt auf 220 mg. Beide Werkstoffe erreichen die geforderte Leitfähigkeit, die Masse entscheidet.\n- **Erklärung des Unterschieds:** Im Metall sind die Leitungselektronen im ganzen Gitter beweglich. Im Kunststoff müssen die Ladungsträger zwischen den Ketten springen, und das bremst sie.\n- **Lagerung:** Du hast 7 500 · 0,76 = 5 700 S/m berechnet. Das liegt unter 6 000 S/m. Messing scheidet wegen der Masse weiter aus.\n- **Grenze:** Du hast die 20 % über 6 000 / 7 500 = 0,8 hergeleitet und mit einer Probe bestätigt.\n- **Zweite Anwendung:** Dein Beispiel mit aufgedruckten Leiterbahnen im Sportshirt passt gut, weil sie leicht, biegsam und druckbar sind.\n\nWie geht es weiter? Als Nächstes stehen zwei abschließende Aufgaben zur Wahl: „Leitfähige Polymerwerkstoffe für Sensor und Beschichtung bewerten“ und „Platznummern im dunklen Kinosaal“. Ist es für dich okay, damit weiterzumachen, oder möchtest du noch bei diesem Thema bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "14f1fe97-0585-5738-845e-9c49173d8afa",
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "14f1fe97-0585-5738-845e-9c49173d8afa",
+      "savedMastery": 1,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "dab7b908-4370-548d-9c99-1de64a7ef129"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.6,
+    "learner": 9.1
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Zur Auswahl stehen zwei Prüfungsaufgaben. Beide sind eigenständige, materialgestützte Abschlussaufgaben, bei denen du allein arbeitest und am Ende einmal abgibst.\n\n1. **Leitfähige Polymerwerkstoffe für Sensor und Beschichtung bewerten.** Du bearbeitest die Abschlussaufgabe zu leitfähigen Kunststoffen und Metallen selbstständig. Dabei ziehst du begründete Schlussfolgerungen und nennst Geltungsgrenzen.\n2. **Platznummern im dunklen Kinosaal.** Du erschließt den Bau einer leitenden Folie, erklärst ihre Messwerte und wägst für eine Leuchtanzeige Kunststoff und Metall gegeneinander ab.\n\nWelche möchtest du angehen?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.1,
+    "learner": 2
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich nehme die zweite: „Platznummern im dunklen Kinosaal“. Die Aufgabe scheint sich im Chat bearbeiten zu lassen, ohne dass ich einen Versuch im Labor brauche.",
+   "coach": [
+    "Dein aktives Lernziel: Platznummern im dunklen Kinosaal\n\nDas ist eine Prüfungsaufgabe, die du im Chat bearbeiten kannst, ohne einen Laborversuch. Sie hat 12 Punkte. Du arbeitest allein und gibst einmal komplett ab. Vorher prüfe oder bespreche ich keinen Teil und gebe auch keine Hinweise. Wenn du nur einen Teil schickst, bestätige ich den Eingang und frage, ob noch mehr kommt.\n\n---\n\n**Platznummern im dunklen Kinosaal**\n\nIm Kino soll die Platznummer an der Armlehne leuchten. Vor der leuchtenden Ziffer liegt eine dünne Folie. Sie verteilt den Strom vom Rand aus über die Ziffer. Das Licht muss durch sie hindurch. Ein schmaler Streifen führt den Strom vom Anschluss über die ganze Länge des linken Rands zur Folie. Alle Angaben zum Entwurf sind erfundene Beispieldaten.\n\n**A · Die Folie.** Ein Labor untersucht einen Kunststoff für die Anzeige. Seine Ketten enthalten Benzolringe. An zwei gegenüberliegenden Stellen ist jeder Ring über kurze Brücken mit seinen Nachbarn verbunden. Alle Brücken sind gleich. Infrage kommen diese drei:\n\n| Brücke | Bau zwischen den Ringen |\n| --- | --- |\n| P | −CH₂−CH₂− |\n| Q | −CH=CH− |\n| R | −CH₂−CH=CH−CH₂− |\n\nDie Untersuchung zeigt, dass sich ein gemeinsames π-System entlang der Kette über mehrere Ringe erstreckt. Welche Brücke muss die Folie haben? Verfolge die Bindungen von einem Ring durch die Brücke bis in den nächsten. An welchen Kohlenstoffatomen scheitert das bei den beiden anderen Brücken und warum?\n\nDie Ketten liegen fast alle parallel und dicht beieinander. Keine reicht von Rand zu Rand. Ein Stoff entzieht den Ketten Elektronen, ohne sie zu zerlegen. Die Gegenionen bleiben bei der Messung an ihrem Platz. Das Labor misst die Leitfähigkeit zwischen gegenüberliegenden Rändern derselben Folie. Vor der Behandlung liegen beide Werte unter der Messgrenze.\n\n| Messrichtung | vorher | nachher |\n| --- | --- | --- |\n| längs der Ketten | < 0,0001 S/m | 4 800 S/m |\n| quer dazu | < 0,0001 S/m | 160 S/m |\n\nErkläre mit einem Modell für den Weg der Ladung, wie der Anstieg in beiden Richtungen und der Unterschied danach zusammenpassen. Gib auch an, um welchen Faktor sich die beiden Endwerte unterscheiden.\n\nFür die Ziffer muss die Folie von links nach rechts mindestens 3 500 S/m erreichen und mindestens 82 % des roten Lichts durchlassen. Die behandelte Folie lässt 89 % durch. Als Alternative gibt es eine Aluminiumfolie mit 32 000 000 S/m in jeder Richtung. Sie lässt weniger als 1 % durch. Am verdeckten Rand braucht der Streifen mindestens 90 000 S/m. Du kannst die Kunststofffolie so zuschneiden, dass die Ketten längs oder quer zur Stromrichtung liegen. Entwirf aus den beiden Folien eine Anordnung für die Anzeige. Beschreibe, wo und wie du den Kunststoff einsetzt. Wäge seinen Vorteil und seinen Nachteil gegenüber dem Metall für die beiden Aufgaben ab. Wie viel Spielraum bleibt bei der Lichtdurchlässigkeit in Prozentpunkten?\n\n**B · Die Taste am Sitz.** Unter einer Taste sitzt ein schwarzes Plättchen. Es besteht aus Polystyrol mit Ruß. Die Rußteilchen leiten und berühren sich durch das ganze Plättchen hindurch. Das reine Polystyrol leitet kaum. Ein Stück seiner Kette ist −CH₂−CH(C₆H₅)−CH₂−CH(C₆H₅)−. Jede Klammer enthält einen seitlich gebundenen Benzolring.\n\nIm erfundenen Prüfbericht steht: „In jedem Ring sind Elektronen delokalisiert. Dass das Plättchen leitet, beweist, dass der Ruß das Polystyrol dotiert hat.“ Prüfe beide Sätze am Bau des Plättchens. Wie weit reicht die Delokalisierung im Polystyrol? Begründe das an der Hauptkette. Gib einen möglichen Stromweg an und sag, welchen Vorgang man für die behauptete Dotierung nachweisen müsste.\n\n---\n\nSchick deine Bearbeitung gern in einer oder mehreren Nachrichten. Sag mir am Ende, dass du fertig bist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "bd291857-7773-526e-9ce3-3450a3ca3466",
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 14
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "bd291857-7773-526e-9ce3-3450a3ca3466",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "dab7b908-4370-548d-9c99-1de64a7ef129"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bd291857-7773-526e-9ce3-3450a3ca3466",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.3,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Abgabe: Platznummern im dunklen Kinosaal**\n\n**A · Die Folie**\n\n**Brücke:** Die Folie muss Brücke **Q** (−CH=CH−) haben.\n- Bei Q geht es von Ring-C (sp², Teil des Rings) zu CH= (sp²), dann =CH (sp²) und weiter zum Ring-C des nächsten Rings. Die Kette ist lückenlos sp²-hybridisiert, die p-Orbitale überlappen durchgehend. Einfach- und Doppelbindungen wechseln sich ab, das π-System läuft also über mehrere Ringe.\n- Bei P sind beide Brücken-Kohlenstoffe CH₂ (sp³). Das erste CH₂ direkt am Ring hat kein p-Orbital für ein π-System und unterbricht es. Die π-Systeme bleiben auf die einzelnen Ringe beschränkt.\n- Bei R sind das erste und das letzte Brücken-C ebenfalls CH₂ (sp³), jeweils direkt am Ring. Die C=C in der Mitte liegt isoliert, weil sie durch sp³-Atome von beiden Ringen getrennt ist. Auch hier ist die Konjugation unterbrochen.\n\n**Modell für den Ladungsweg:**\n- Vorher gibt es kaum bewegliche Ladungsträger, deshalb liegen beide Werte unter der Messgrenze.\n- Der Stoff entzieht den Ketten Elektronen (Oxidation, Dotierung). Dadurch entstehen positive Ladungsträger (Elektronenlücken) im konjugierten π-System. Die Gegenionen bleiben fest, die Ladungsträger auf der Kette sind beweglich. Deshalb steigt die Leitfähigkeit in beiden Richtungen stark an.\n- Längs der Ketten wandert die Ladung leicht entlang des durchgehenden π-Systems. Keine Kette reicht von Rand zu Rand, deshalb muss sie zwischendurch auch von Kette zu Kette springen. Das passiert aber nur an den Kettenenden.\n- Quer dazu kann die Ladung nur über Sprünge zwischen den dicht benachbarten Ketten laufen. Diese Sprünge sind der bremsende Schritt, deshalb ist der Wert viel kleiner.\n- Faktor: 4 800 / 160 = **30**. Längs leitet die Folie 30-mal besser als quer.\n\n**Anordnung:**\n- Der Kunststoff wird als Folie direkt vor der leuchtenden Ziffer eingesetzt, und zwar so zugeschnitten, dass die Ketten **längs der Stromrichtung (links → rechts)** liegen. Dann gilt 4 800 S/m ≥ 3 500 S/m. Quer läge sie mit 160 S/m deutlich unter der Anforderung.\n- Der Aluminiumstreifen kommt an den verdeckten linken Rand. Er hat 32 000 000 S/m ≥ 90 000 S/m, und dass er kein Licht durchlässt, stört dort nicht. Er führt den Strom vom Anschluss über die ganze Länge zur Folie.\n- **Vorteil des Kunststoffs:** Er lässt 89 % des roten Lichts durch (Anforderung mind. 82 %). Aluminium lässt unter 1 % durch und wäre vor der Ziffer unbrauchbar. Dieser Vorteil zählt für die Folie vor der Ziffer.\n- **Nachteil des Kunststoffs:** Seine Leitfähigkeit ist viel kleiner. 32 000 000 / 4 800 ≈ 6 700, Aluminium leitet also etwa 6 700-mal besser. Der Kunststoff erreicht die 90 000 S/m für den Streifen nicht. Dieser Nachteil zählt für den Streifen.\n- **Spielraum bei der Lichtdurchlässigkeit:** 89 % − 82 % = **7 Prozentpunkte**. (Bei der Leitfähigkeit sind es 4 800 − 3 500 = 1 300 S/m.)\n\n**B · Die Taste am Sitz**\n\n**Erster Satz** („In jedem Ring sind Elektronen delokalisiert“): Das stimmt, aber nur für jeden Ring einzeln. Jeder Benzolring hat sein eigenes aromatisches π-System mit 6 Elektronen.\n\n**Reichweite der Delokalisierung:** Die Hauptkette −CH₂−CH−CH₂−CH− besteht nur aus sp³-Kohlenstoffen mit Einfachbindungen. Sie hat keine Doppelbindungen und kein durchgehendes π-System. Die Ringe hängen seitlich an der Kette und sind durch sp³-Atome voneinander getrennt. Die Delokalisierung endet daher an jedem Ring. Es gibt kein π-System entlang der Kette und keine Leitung entlang der Kette.\n\n**Zweiter Satz** („Dass das Plättchen leitet, beweist, dass der Ruß das Polystyrol dotiert hat“): Der Schluss ist nicht belegt. Das Plättchen leitet auch ohne Dotierung, weil der Ruß selbst leitet und seine Teilchen sich durch das ganze Plättchen berühren. Das Polystyrol ist nur der isolierende Träger.\n\n**Möglicher Stromweg:** Kontakt unter der Taste → Rußteilchen → berührendes Rußteilchen → … → Rußteilchen am anderen Kontakt. Der Strom läuft also durch das Netz berührender Rußteilchen und nicht durch das Polymer.\n\n**Nachweis für Dotierung:** Man müsste zeigen, dass der Ruß dem Polystyrol Elektronen entzieht (Oxidation). Dabei müssten auf den Ketten bewegliche positive Ladungsträger entstehen, mit Gegenionen, die an ihrem Platz bleiben. Das kann man messen, etwa an einer Leitfähigkeit des Polymers ohne durchgehendes Rußnetz. Bei einer Kette ohne konjugiertes π-System ist so ein Vorgang sehr unwahrscheinlich.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung „Platznummern im dunklen Kinosaal“ mit **12 von 12 Punkten** bestanden. Nach meiner Einschätzung ist das Lernziel gemeistert, und das Ergebnis ist gespeichert. Zum Bestehen waren 10 Punkte nötig.\n\n**A1: Brücke (3/3).** Du hast Q richtig hergeleitet, weil dort die sp²-Kette von Ring zu Ring durchgehend ist. Bei P hast du beide CH₂-Gruppen als Unterbrechung genannt. Bei R hast du das erste und das letzte Brücken-C genannt und erkannt, dass die mittlere C=C-Bindung isoliert bleibt.\n\n**A2: Ladungsweg (3/3).** Dein Modell stimmt: Der Stoff entzieht den Ketten Elektronen, dadurch entstehen bewegliche positive Ladungsträger, und die Gegenionen bleiben fest. Längs ist der Transport leicht. Quer bremsen die Sprünge zwischen den Ketten. Auch längs braucht es solche Sprünge, weil keine Kette von Rand zu Rand reicht. Den Faktor 4 800 / 160 = 30 hast du richtig angegeben.\n\n**A3: Anordnung (3/3).** Du schneidest den Kunststoff mit den Ketten längs zur Stromrichtung zu und setzt ihn vor die Ziffer: 4 800 ≥ 3 500 S/m und 89 % ≥ 82 %. Aluminium kommt an den verdeckten Rand, denn nur dort erreicht man die 90 000 S/m. Der Spielraum von 7 Prozentpunkten stimmt. Dein Vergleich der Leitfähigkeit (etwa 6 700-mal besser bei Aluminium) macht den Nachteil des Kunststoffs konkret.\n\n**B: Prüfbericht (3/3).** Du hast die Delokalisierung auf den einzelnen Ring begrenzt und das mit der reinen sp³-Hauptkette begründet. Dein Stromweg läuft über das Rußnetz. Für die Dotierung hast du den Elektronenübergang zwischen Ruß und Polymer als nötigen Nachweis genannt. Das entspricht der Musterlösung.\n\nDamit sind jetzt drei der vier Ziele dieses Abschnitts gemeistert. Offen ist noch „Leitfähige Polymerwerkstoffe für Sensor und Beschichtung bewerten“, ebenfalls eine Prüfungsaufgabe. Ist es für dich okay, damit weiterzumachen, oder möchtest du vorher noch etwas zur Aufgabe oder zur Musterlösung besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "bd291857-7773-526e-9ce3-3450a3ca3466",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "bd291857-7773-526e-9ce3-3450a3ca3466",
+      "expectedStateVersion": 14,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "bd291857-7773-526e-9ce3-3450a3ca3466",
+      "savedMastery": 1,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "dab7b908-4370-548d-9c99-1de64a7ef129"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 19.4,
+    "learner": 24.5
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung! Eine Frage habe ich noch: Beim Faktor 6 700 für den Vergleich mit Aluminium hatte ich gerundet. Ist es okay, dass ich dort „etwa“ geschrieben habe, oder würde man den genauen Wert 6 666,7 angeben?\n\nDanach würde ich gern weitermachen und heute noch mit dem nächsten Thema anfangen: „Leitfähige Polymerwerkstoffe für Sensor und Beschichtung bewerten“.",
+   "coach": [
+    "Zu deiner Frage: Das „etwa“ ist völlig in Ordnung. 32 000 000 / 4 800 = 6 666,7, und „etwa 6 700“ ist eine sinnvolle Rundung. Die Ausgangsdaten sind erfundene Beispielwerte, deshalb wäre die Angabe auf viele Stellen nur scheinbar genau. Wichtig ist die Größenordnung, nämlich dass Aluminium um mehr als drei Zehnerpotenzen besser leitet. Hinweis für Prüfungen: Schreib das „etwa“ oder „≈“ dazu, wie du es getan hast. Gib bei Bedarf auch die ungerundete Zahl an, dann ist deine Rundung nachvollziehbar.\n\nDein aktives Lernziel: Leitfähige Polymerwerkstoffe für Sensor und Beschichtung bewerten\n\nDas ist wieder eine Prüfung mit 12 Punkten. Du arbeitest allein und gibst einmal komplett ab. Vorher bespreche ich keinen Teil und gebe keine Hinweise.\n\n---\n\n# Leitfähige Polymerwerkstoffe für Sensor und Beschichtung bewerten\n\nBearbeite die Aufgaben selbstständig. Alle als Modell gekennzeichneten Daten sind Unterrichtsannahmen. Insgesamt 12 BE. Bestanden bei 12/12 BE: Alle dargestellten wesentlichen Aspekte müssen gezeigt werden. Für die fachliche Leistung je Aufgabe gibt es 4 BE nur bei vollständiger stimmiger Bearbeitung (0–3 BE bei Lücken), für die begründete Geltungsgrenze 2 BE (0–1 BE bei Lücken). Fehlende praktische Durchführung oder echte Gesprächsbeiträge können nicht durch Papierleistungen ausgeglichen werden.\n\n### Vollständige gebundene Materialkarte\nR = L/(σA), L = 0,10 m, A = 1,0·10⁻⁶ m². Polymer: σ = 10³ S/m, Dichte 1000 kg/m³. Metall: σ = 5·10⁷ S/m, Dichte 8000 kg/m³. Der Sensor erlaubt R ≤ 150 Ω und braucht häufige Biegung. Das Leistungskabel erlaubt R ≤ 0,01 Ω.\n\n### Aufgabe 1 (6 BE)\nBerechne R und Masse. Wähle für beide Aufgaben, erkläre Vorteil/Nachteil und nenne eine fehlende praktische Prüfung.\nBegründe die fachlichen Aussagen und nenne eine konkrete Grenze der Schlussfolgerung.\n\n### Vollständige gebundene Materialkarte\nAntistatische flexible Beschichtung: zulässiger Flächenwiderstand ≤ 10⁶ Ω/□. Polymerfolie: anfangs 10⁴ Ω/□, nach Feuchte/1000 Biegezyklen 2·10⁶ Ω/□. Dünne Metallfolie: anfangs 1 Ω/□, danach durch Risse 10⁷ Ω/□. Separate Feuchte- und Biegekontrollen fehlen.\n\n### Aufgabe 2 (6 BE)\nVergleiche Anfangs- und Endzustand. Erkläre mögliche Polymer- und Metallgrenzen und entscheide, ob eines bereits geeignet ist. Entwirf eine Kontrolle und eine weitere mögliche Anwendung.\nBegründe die fachlichen Aussagen und nenne eine konkrete Grenze der Schlussfolgerung.\n\n---\n\nSchick deine Bearbeitung gern in einer oder mehreren Nachrichten und sag mir am Ende, dass du fertig bist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "dab7b908-4370-548d-9c99-1de64a7ef129",
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 16
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "dab7b908-4370-548d-9c99-1de64a7ef129",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "dab7b908-4370-548d-9c99-1de64a7ef129",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.7,
+    "learner": 3.2
+   }
+  }
+ ]
+}

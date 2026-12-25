@@ -1,0 +1,874 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "d29b16a7-b920-54ef-b416-1bc44a3dac0e",
+ "label": "vitamin-c-protects-against-oxygen",
+ "title": "Vitamin C schützt vor Sauerstoff",
+ "taskId": "a74a98be-dc67-5f46-a473-413cf58ead72",
+ "contentSha256": "sha256:304407b6bf821a812112d72a3726e7ff4608e8a61272b96065a7ae7d6dacf0de",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c3d42c2b51df6fdcda0b90b37f32abae95065f32",
+  "backendBuild": "c3d42c2b51df6fdcda0b90b37f32abae95065f32",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:9cb3e486e45e07784edd2f2967c5897084815b44d2cd0f043f2c6aaae0e79e12"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ea8080bd9adc1b3049b76459af6ccbc14bdf474319142f76eeb5cb4983578c6b",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:8ab68f9f30237e55455a9d40b61aa904073389f3c40211002ed2d0b5a5ba66f5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:4f7f19c4e20176a56366e79106499d554bf78100d8d3a42be67dcbe12a0a48ca"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-d9e2658b",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "vitamin-c-protects-against-oxygen"
+  ],
+  "leftOpen": [
+   "Ascorbinsäure in zwei kontrollierten Nachweisen praktisch untersuchen"
+  ],
+  "status": "complete",
+  "turns": 10,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-d9e2658b/manual/walk-manual-transcript-10.json",
+   "finalSha256": "sha256:daf743f31514703dfa1b9fb2b5e643aa6fef6d6bcc7c94e0684d098d10f74885",
+   "sha256": "sha256:e653076c053d5cb63ce70154198ec960935b78975a9f53bf4af4f6e06cec7d16",
+   "bytes": 47836,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 31,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "db66635f-f1d1-5f70-bcc0-fed1ae424e52",
+   "chosenBy": "learner by a plain request to continue",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "db66635f-f1d1-5f70-bcc0-fed1ae424e52",
+     "completed": true,
+     "turn": 2,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "10f657bc-6044-5fbb-ba8e-6e5ba55d2bc5",
+     "completed": true,
+     "turn": 6,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 4,
+   "conversation": 1,
+   "stoppedAtGoalId": "10f657bc-6044-5fbb-ba8e-6e5ba55d2bc5",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 5,
+   "newLearningSession": true,
+   "resumedAtGoalId": "10f657bc-6044-5fbb-ba8e-6e5ba55d2bc5",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "a74a98be-dc67-5f46-a473-413cf58ead72",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:54d577ca9c59552bec5b7e90d8b39cbbb12905d7f36714b2a1b99be44021645a",
+    "rubricRevision": "sha256:ea69b40f363e431f8044f6f9320e7df346808c4cda68ffceedf4e512362e58a5",
+    "fingerprint": "sha256:f8bcf89267dbac63873f5e8bc1ffc11b89531cf422ecbf14dda18c453865079e",
+    "passedAt": "2026-12-24T20:11:35.491652Z"
+   },
+   "earnedPoints": 20,
+   "maxPoints": 20,
+   "passingPoints": 17,
+   "presentedInTurn": 7,
+   "taskCoverage": 0.979,
+   "handedInTurn": 8,
+   "evaluatedInTurn": 8,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 8,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 20,
+   "savedInTurn": 8,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:54d577ca9c59552bec5b7e90d8b39cbbb12905d7f36714b2a1b99be44021645a",
+    "rubricRevision": "sha256:ea69b40f363e431f8044f6f9320e7df346808c4cda68ffceedf4e512362e58a5",
+    "fingerprint": "sha256:f8bcf89267dbac63873f5e8bc1ffc11b89531cf422ecbf14dda18c453865079e",
+    "passedAt": "2026-12-24T20:11:35.491652Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "e195b2b3-339c-563c-8b01-ce6d313c41af",
+   "toTitle": "Ascorbinsäure in zwei kontrollierten Nachweisen praktisch untersuchen",
+   "to": {
+    "outside": true
+   },
+   "turn": 9,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "db66635f-f1d1-5f70-bcc0-fed1ae424e52",
+   "preparedStart": true,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 3,
+   "goalId": "10f657bc-6044-5fbb-ba8e-6e5ba55d2bc5",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 7,
+   "goalId": "a74a98be-dc67-5f46-a473-413cf58ead72",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 9,
+   "goalId": "e195b2b3-339c-563c-8b01-ce6d313c41af",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T20:08:47.880Z",
+   "endedAt": "2026-12-24T20:09:45.448Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-24T20:09:46.749Z",
+   "endedAt": "2026-12-24T20:12:13.621Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "db66635f-f1d1-5f70-bcc0-fed1ae424e52": "Ascorbinsäure nachweisen",
+  "10f657bc-6044-5fbb-ba8e-6e5ba55d2bc5": "Redoxbasierte Konservierung",
+  "a74a98be-dc67-5f46-a473-413cf58ead72": "Zwei Schalen Birnenspalten",
+  "e195b2b3-339c-563c-8b01-ce6d313c41af": "Ascorbinsäure in zwei kontrollierten Nachweisen praktisch untersuchen"
+ },
+ "cost": {
+  "coachUsd": 0.8082,
+  "learnerUsd": 0.1942,
+  "totalUsd": 1.0024
+ },
+ "startedAt": "2026-12-24T20:08:47.880Z",
+ "finishedAt": "2026-12-24T20:12:13.621Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Ascorbinsäure nachweisen\n\nLos geht's mit einer Situation, die du aus dem Alltag kennst. Auf einer Flasche steht „mit Vitamin C“, auf einer zweiten nur „mit Zitronensäure“. Beide Getränke sind klar und sauer.\n\n**Meine Frage an dich:** Vitamin C (Ascorbinsäure) ist ein Reduktionsmittel und kann Elektronen an Iod abgeben. Wie könntest du mit gelbbrauner Iodlösung herausfinden, welche Flasche Vitamin C enthält? Welche Vergleichsproben würdest du zusätzlich ansetzen, und warum?\n\nSchreib mir einfach deine erste Idee. Wenn du unsicher bist, erkläre ich dir die Reaktion gern an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "db66635f-f1d1-5f70-bcc0-fed1ae424e52"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "db66635f-f1d1-5f70-bcc0-fed1ae424e52",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 10
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "db66635f-f1d1-5f70-bcc0-fed1ae424e52",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "db66635f-f1d1-5f70-bcc0-fed1ae424e52",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "db66635f-f1d1-5f70-bcc0-fed1ae424e52",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.4
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich würde zu beiden Getränken jeweils ein paar Tropfen Iodlösung geben. Bei der Flasche mit Vitamin C sollte sich die gelbbraune Farbe entfärben, weil Ascorbinsäure das Iod zu Iodid reduziert, bei der Zitronensäure bleibt die Farbe bestehen. Als Vergleichsproben würde ich destilliertes Wasser als Blindprobe und eine Ascorbinsäurelösung als Positivprobe nehmen, damit ich sehe, wie die Entfärbung aussieht und ob die Säure allein schon etwas verändert.",
+   "coach": [
+    "Das ist ein guter Versuchsaufbau. Du hast die Entfärbung mit der Elektronenabgabe begründet. Dazu hast du Blindprobe und Positivprobe eingeplant. Ein Punkt stimmt noch nicht ganz: Das Wasser zeigt vor allem, dass Verdünnen allein die Farbe nicht wegnimmt. Die Frage, ob die Säure allein etwas verändert, beantwortet eher ein Vergleich mit Zitronensäure bei gleichem pH-Wert.\n\nEin paar Aspekte fehlen noch. Hier ist die nächste Aufgabe, in drei Teilen:\n\n1. **Gleichungen:** Gib die Teilgleichung für die Oxidation der Ascorbinsäure an (Summenformeln genügen, Dehydroascorbinsäure ist das Produkt). Gib die Teilgleichung für die Reduktion von Iod an. Fasse beide zur Gesamtgleichung zusammen.\n2. **Antioxidative Wirkung:** Erkläre damit, warum Vitamin C in Lebensmitteln „vor Sauerstoff schützt“.\n3. **Grenzen:** Du testest einen Apfelsaft mit unbekannten Zutaten, und die Iodlösung entfärbt sich. Darfst du daraus schließen, dass Vitamin C enthalten ist? Und was sagt dir der Test nicht?\n\nSchreib deine Antworten in eigenen Worten. Es muss nicht perfekt sein."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "db66635f-f1d1-5f70-bcc0-fed1ae424e52",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.3,
+    "learner": 3
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Gleichungen**\n\nOxidation: C₆H₈O₆ → C₆H₆O₆ + 2 H⁺ + 2 e⁻\nReduktion: I₂ + 2 e⁻ → 2 I⁻\nGesamt: C₆H₈O₆ + I₂ → C₆H₆O₆ + 2 H⁺ + 2 I⁻\n\nCheck: Auf jeder Seite stehen 6 C, 8 H, 6 O, 2 I. Die Ladung ist links 0 und rechts +2 − 2 = 0. Beide Teilgleichungen geben 2 e⁻, also muss ich nicht ausgleichen.\n\n**2. Antioxidative Wirkung**\n\nAscorbinsäure gibt Elektronen leichter ab als viele andere Stoffe im Lebensmittel. Sauerstoff und andere Oxidationsmittel nehmen die Elektronen dann von der Ascorbinsäure auf und nicht von empfindlichen Inhaltsstoffen wie Farbstoffen oder Fetten. Vitamin C wird dabei selbst oxidiert, also zu Dehydroascorbinsäure, und schützt so die anderen Stoffe. Es wird dabei aber verbraucht.\n\n**3. Grenzen**\n\nEine Entfärbung allein reicht nicht für den Schluss, dass Vitamin C enthalten ist. Der Test zeigt nur, dass ein Reduktionsmittel in der Probe ist. Auch andere Stoffe können Iod reduzieren, zum Beispiel Sulfit, das als Konservierungsstoff in Säften oder Trockenfrüchten vorkommt, oder Thiosulfat. Außerdem können Farbstoffe im Saft die Beobachtung stören. Ich würde mit der Positivprobe vergleichen und den Saft zusätzlich mit einer anderen Methode prüfen, etwa mit einem Vitamin-C-Teststreifen.\n\nDer Test sagt mir auch nicht, wie viel Vitamin C enthalten ist. Dafür müsste ich titrieren und den Iodverbrauch messen. Er zeigt auch nicht, ob es sich genau um Ascorbinsäure handelt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Das Lernziel „Ascorbinsäure nachweisen“ ist gemeistert und gespeichert.\n\n**Was du gezeigt hast:**\n- **Versuchsplanung:** Du hast die Entfärbung der Iodlösung als Nachweis genutzt. Dazu hast du Blindprobe und Positivprobe eingeplant.\n- **Gleichungen:** Beide Teilgleichungen und die Gesamtgleichung stimmten. Deine Kontrolle von Atomen und Ladung war sauber.\n- **Antioxidative Wirkung:** Du hast sie richtig mit der Elektronenabgabe erklärt. Dass Vitamin C dabei verbraucht wird, hast du auch genannt.\n- **Grenzen:** Der Test ist qualitativ. Sulfit und andere Reduktionsmittel können ihn stören, und Farbstoffe im Saft auch. Deshalb hast du eine zweite Methode vorgeschlagen.\n\nAls Nächstes kommt „Redoxbasierte Konservierung“. Dabei bewertest du anhand von Daten, wie antioxidative Wirkung und antimikrobielle Konservierung sich unterscheiden.\n\nPasst es für dich, damit weiterzumachen? Oder möchtest du vorher noch etwas zu diesem Thema fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "db66635f-f1d1-5f70-bcc0-fed1ae424e52",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "db66635f-f1d1-5f70-bcc0-fed1ae424e52",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "e195b2b3-339c-563c-8b01-ce6d313c41af"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.5,
+    "learner": 6.2
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Redoxbasierte Konservierung\n\nBeim Apfel hast du das Prinzip schon: Ascorbinsäure gibt Elektronen ab, und die Zwischenprodukte werden zu den farblosen Ausgangsstoffen zurückreduziert. Ein Enzym arbeitet immer wieder, die Ascorbinsäure wird dagegen verbraucht. Ein heller Apfel ist außerdem nicht automatisch länger haltbar. Dafür braucht man eigene Belege gegen Mikroorganismen (antimikrobielle Wirkung).\n\n**Aufgabe: Ein Bad für Kartoffelraspel**\n\nEine Küche will verhindern, dass frische Kartoffelraspel grau werden. Auch hier oxidiert ein Enzym mit Luftsauerstoff farblose Stoffe. Aus den Zwischenprodukten entsteht die graue Farbe. Die Küche vergleicht drei Bäder. In Bad S steckt eine Säure, die diese Zwischenprodukte nicht reduziert. Bad V enthält Ascorbinsäure. Nur die Bäder unterscheiden sich.\n\nDie Tabelle zeigt erfundene Beispieldaten nach 90 min. Zu Beginn waren es überall 120 lebende Bakterien pro Gramm. Bei Unterschieden bis zu 38 Bakterien pro Gramm ist die Messung zu ungenau, um einen echten Unterschied zu erkennen.\n\n| Bad | pH-Wert | Farbe | Bakterien pro Gramm |\n| --- | --- | --- | --- |\n| Wasser | 7 | dunkelgrau | 178 |\n| S | 4 | hellgrau | 152 |\n| V | 4 | weiß | 140 |\n\n1. Welcher Vergleich spricht für einen Schutz über die Wirkung des pH-Werts hinaus? Erkläre ihn mit der Reaktion der Ascorbinsäure.\n2. Nachdem die Raspeln herausgenommen wurden, bestimmt das Labor die gesamte Masse der Ascorbinsäure im restlichen Bad V. Sie ist kleiner als vor dem Eintauchen. Ein Teil der Lösung haftet noch an den Raspeln. Was müsstest du zusätzlich untersuchen, bevor du den ganzen Verlust der Oxidation zuschreibst?\n3. Die Küche will die Farbe erhalten und die Vermehrung von Bakterien nachweisbar bremsen. Für welches Ziel würdest du Bad V nach diesen Daten wählen? Begründe.\n\nSchreib deine Antworten in eigenen Worten. Es muss nicht perfekt sein."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "10f657bc-6044-5fbb-ba8e-6e5ba55d2bc5",
+      "expectedStateVersion": 11
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 12
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "10f657bc-6044-5fbb-ba8e-6e5ba55d2bc5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e195b2b3-339c-563c-8b01-ce6d313c41af"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "10f657bc-6044-5fbb-ba8e-6e5ba55d2bc5",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.9,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, das ist kein Problem. Heute hast du „Ascorbinsäure nachweisen“ gemeistert. Bis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "10f657bc-6044-5fbb-ba8e-6e5ba55d2bc5",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.1
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Redoxbasierte Konservierung\n\nBeim Apfel mit Zitronensaft hängen zwei Dinge zusammen. Ascorbinsäure gibt leicht Elektronen ab und reduziert die Zwischenprodukte zurück zu farblosen Stoffen. Außerdem bremst der niedrige pH-Wert das Enzym. Hell heißt aber nicht automatisch länger haltbar. Ob Mikroorganismen gehemmt werden, zeigen nur eigene Belege dafür.\n\nWir üben das an einer Aufgabe.\n\n**Ein Bad für Kartoffelraspel**\n\nEine Küche will verhindern, dass frische Kartoffelraspel grau werden. Auch hier oxidiert ein Enzym mit Luftsauerstoff farblose Stoffe. Aus den Zwischenprodukten entsteht die graue Farbe. Die Küche vergleicht drei Bäder. In Bad S steckt eine Säure, die diese Zwischenprodukte nicht reduziert. Bad V enthält Ascorbinsäure. Nur die Bäder unterscheiden sich.\n\nDie Tabelle zeigt erfundene Beispieldaten nach 90 min. Ein Labor hat auch die Anzahl lebender Bakterien pro Gramm bestimmt. Zu Beginn waren es überall 120. Bei Unterschieden bis zu 38 Bakterien pro Gramm ist die Messung zu ungenau, um einen echten Unterschied zu erkennen.\n\n| Bad | pH-Wert | Farbe | Bakterien pro Gramm |\n| --- | --- | --- | --- |\n| Wasser | 7 | dunkelgrau | 178 |\n| S | 4 | hellgrau | 152 |\n| V | 4 | weiß | 140 |\n\n1. Welcher Vergleich spricht für einen Schutz über die Wirkung des pH-Werts hinaus? Erkläre ihn mit der Reaktion der Ascorbinsäure.\n2. Nachdem die Raspeln herausgenommen wurden, bestimmt das Labor die gesamte Masse der Ascorbinsäure im restlichen Bad V. Sie ist kleiner als vor dem Eintauchen. Ein Teil der Lösung haftet noch an den Raspeln. Was müsstest du zusätzlich untersuchen, bevor du den ganzen Verlust der Oxidation zuschreibst?\n3. Die Küche will die Farbe erhalten und die Vermehrung von Bakterien nachweisbar bremsen. Für welches Ziel würdest du Bad V nach diesen Daten wählen? Begründe.\n\nVersuch es gern zuerst in eigenen Worten. Wenn du bei einem Teil unsicher bist, sag Bescheid. Dann erkläre ich dir den fehlenden Zusammenhang."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "10f657bc-6044-5fbb-ba8e-6e5ba55d2bc5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e195b2b3-339c-563c-8b01-ce6d313c41af"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "10f657bc-6044-5fbb-ba8e-6e5ba55d2bc5",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.2
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Vergleich für Schutz über den pH hinaus:**\nS und V haben beide pH 4, aber V ist weiß und S nur hellgrau. Da der pH gleich ist, kann der Unterschied nicht am pH liegen. Er passt zur Ascorbinsäure: Sie gibt Elektronen ab (wird oxidiert, z. B. zu Dehydroascorbinsäure) und reduziert dadurch die oxidierten Zwischenprodukte zurück zu farblosen Stoffen. So entsteht weniger graues Endprodukt. Bad S senkt nur den pH und bremst damit das Enzym, reduziert aber nichts zurück.\n\n**2. Zusätzlich untersuchen:**\nIch müsste messen, wie viel Ascorbinsäure am Raspelgut haftet bzw. in den Raspeln steckt, also die Ascorbinsäure in den herausgenommenen Raspeln bestimmen (oder die Menge der anhaftenden Lösung). Außerdem bräuchte ich eine Kontrolle: ein Bad V ohne Raspeln, das gleich lange steht, um zu sehen, ob Ascorbinsäure auch allein durch Luftsauerstoff verbraucht wird. Erst wenn Anhaftung und Luftoxidation berücksichtigt sind, kann ich den Rest des Verlusts der Reaktion mit den Zwischenprodukten zuschreiben. Zusätzlich wäre nützlich, die oxidierte Form (Dehydroascorbinsäure) nachzuweisen.\n\n**3. Wahl von Bad V:**\n- Ziel Farbe erhalten: Ja, V ist nach den Daten die beste Wahl (weiß statt hellgrau oder dunkelgrau).\n- Ziel Bakterienvermehrung nachweisbar bremsen: Nach diesen Daten nicht belegt. Die Bakterien steigen von 120 auf 140 (V), auf 152 (S) und auf 178 (Wasser). Der Unterschied zwischen V und S beträgt nur 12, das liegt unter 38 und ist damit nicht von der Messungenauigkeit zu unterscheiden. Auch V gegen Wasser sind 38, das ist nicht mehr als die Ungenauigkeit. Der Unterschied S gegen Wasser ist 26, ebenfalls zu klein. Die Anstiege gegenüber dem Start (V: 20, S: 32) liegen auch unter 38. Nur Wasser mit 58 Zunahme liegt darüber.\n\nAlso würde ich V für die Farbe wählen, aber für eine nachweisbare Hemmung der Bakterien reichen die Daten nicht aus.",
+   "coach": [
+    "Das ist dir gut gelungen. Aus meiner Einschätzung ist das Lernziel „Redoxbasierte Konservierung“ damit gemeistert und gespeichert.\n\n- **Teil 1:** Du hast S und V bei gleichem pH 4 verglichen. Daraus folgt, dass der Farbunterschied nicht am pH liegt. Du hast ihn mit der Reaktion der Ascorbinsäure erklärt. Sie gibt Elektronen ab und reduziert die Zwischenprodukte zurück zu farblosen Stoffen. S bremst nur das Enzym.\n- **Teil 2:** Du hast die anhaftende Lösung als Fehlerquelle berücksichtigt. Dein Vorschlag, die Ascorbinsäure in den Raspeln zu bestimmen und ein Bad V ohne Raspeln als Kontrolle mitlaufen zu lassen, trennt Anhaftung und Luftoxidation sauber von der Reaktion mit den Zwischenprodukten.\n- **Teil 3:** Du hast Bad V für die Farbe gewählt. Bei den Bakterien hast du die Unterschiede mit der Messungenauigkeit von 38 verglichen und zu Recht geschlossen, dass die Daten keine nachweisbare Hemmung belegen.\n\nAls Nächstes stehen zwei Prüfungen an: „Zwei Schalen Birnenspalten“ und „Ascorbinsäure in zwei kontrollierten Nachweisen praktisch untersuchen“. Die Birnenspalten-Prüfung knüpft inhaltlich direkt an dieses Thema an. Möchtest du damit weitermachen, oder bleibst du noch bei diesem Thema, etwa für Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "10f657bc-6044-5fbb-ba8e-6e5ba55d2bc5",
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "10f657bc-6044-5fbb-ba8e-6e5ba55d2bc5",
+      "savedMastery": 1,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "e195b2b3-339c-563c-8b01-ce6d313c41af"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.1,
+    "learner": 8.1
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Zwei Schalen Birnenspalten\n\nDas ist eine Prüfung wie eine schriftliche Klausur. Du bearbeitest alles allein und gibst einmal ab. Vor der Abgabe kann ich keinen Teil prüfen, bestätigen oder kommentieren und gebe auch keine Hinweise. Du kannst höchstens 20 Punkte erreichen. Alle Daten sind erfundene Beispieldaten.\n\n---\n\n**A · Vor dem Öffnen und danach.**\n\nFür Birnenspalten setzt eine Küche ein frisches Tauchbad aus Wasser und reiner Ascorbinsäure an. Das Labor prüft eine kleine Portion davon mit Fe³⁺-Ionen. Ein weiterer Stoff färbt die Lösung nur mit Fe²⁺-Ionen orangerot. Zu Beginn sind keine solchen Ionen da. Mit dem Bad entsteht die Farbe, mit Wasser allein nicht. Der Stoff für den Farbtest überträgt selbst keine Elektronen. Der Versuch bleibt im Labor.\n\nErkläre die Farbe anhand einer ausgeglichenen Gesamtgleichung für den Elektronenübergang. Wie viele Eisen-Ionen reagieren je Molekül Ascorbinsäure? Wie schützt dieselbe Eigenschaft der Ascorbinsäure die Birnen vor dem Bräunen?\n\nZwei Schalen mit gleich behandelten Birnen enthalten anfangs gleich viel Ascorbinsäure. Ein Deckel lässt viel Sauerstoff durch, der andere kaum welchen. Sonst ist alles gleich. Beim Bräunen der Birnen entstehen zuerst Zwischenprodukte, aus denen sich braune Farbstoffe bilden. Im Modell entstehen mit mehr Sauerstoff in derselben Zeit mehr Zwischenprodukte. Ascorbinsäure reagiert hier nur mit diesen Vorstufen der braunen Farbstoffe. Das Labor bestimmt die übrige Ascorbinsäure getrennt von anderen Stoffen.\n\n| Schale | Farbe nach 9 h | Rest der Ascorbinsäure nach 9 h | nach dem Öffnen an der Luft |\n| --- | --- | --- | --- |\n| P | hell | 85 % | noch lange hell |\n| Q | hell | 15 % | bald braun |\n\nWelcher Deckel saß auf Q? Leite deine Antwort aus der Reaktion an den Birnen und beiden Messwerten ab. Weshalb konntest du den Deckel vor dem Öffnen nicht an der Farbe erkennen? Erkläre auch den Unterschied danach.\n\nFür eine längere Lieferung vergleicht die Küche drei Verfahren mit demselben Deckel. Der pH-Wert ist bei allen drei Verfahren gleich. Alle Portionen starten hell mit je 40 Hefezellen pro Gramm. Nach der Fahrt sollen die Birnen hell sein und höchstens 80 Hefezellen pro Gramm enthalten. Beide Ziele sind gleich wichtig. Das sind Vorgaben für diesen Vergleich, keine Grenzwerte für den Verzehr.\n\n| Verfahren | Farbe am Ziel | Hefezellen pro Gramm am Ziel |\n| --- | --- | --- |\n| gekühlt, ohne Zusatz | braun | 60 |\n| gekühlt, mit Ascorbinsäure | hell | 60 |\n| ungekühlt, mit Ascorbinsäure | hell | 960 |\n\nWelches Verfahren wählst du? Begründe deine Wahl mit passenden Paaren aus der Tabelle. Welchen Einfluss auf Farbe und Hefezahl kannst du jeweils für die Ascorbinsäure und für die Kühlung erkennen? Welche zusätzliche Zeile bräuchtest du, um die Wirkung des Zusatzes auch ohne Kühlung zu beurteilen?\n\n---\n\n**B · Was bleibt nach der Behandlung?**\n\nIn einem Modellversuch wird ein roter Farbstoff bei der Aufnahme von Elektronen farblos. Das geschieht sowohl mit einem hellen Kräuterauszug als auch mit reiner Ascorbinsäure in Wasser. Mit Wasser allein bleibt die Lösung rot. Der Auszug enthält mehrere Stoffe, deren Wirkung auf den Farbstoff einzeln nicht geprüft wurde. Bei einer Vorbehandlung oxidiert ein Enzym im Modell die gesamte Ascorbinsäure, falls welche vorhanden ist. Die Produkte reagieren nicht mit dem Farbstoff. Sonst verändert die Behandlung nichts. Im erfundenen Versuchsbericht steht: „Der Auszug reduziert den Farbstoff. Wenn er das nach der Enzymbehandlung immer noch tut, war von Anfang an keine Ascorbinsäure darin.“\n\nPrüfe diese Folgerung für eine Mischung. Was stimmt an dem Bericht? Wie prüfst du die Wirkung des Enzyms an einer bekannten Probe? Nenne die erwarteten Farben mit und ohne Vorbehandlung.\n\n---\n\n**C · Ein Rest im Messbecher.**\n\nKann ein Rest Vitamin-C-Wasser einen Nachweis in frischem Wasser vortäuschen? Prüfe das selbst. Verwende gelbe Vitamin-C-Teststreifen für Lebensmittel, die bei der Reduktion grün bis blau werden. Wähle Streifen, deren erste Farbstufe über null bei 50 mg/L liegt. Prüfe vorab, ob die Zeiten unten zur Packungsanleitung passen. Befolge die Anleitung. Berühre die Testfelder nicht. Koste nichts.\n\nVerwende eine Feinwaage oder eine vorab abgewogene Portion. Löse 0,50 g reine Ascorbinsäure in Lebensmittelqualität in 500 mL stillem Wasser. Stelle drei saubere schmale Gläser bereit. Beschrifte die Gläser. Fülle eines mit 25 mL frischem Wasser, eines mit 25 mL der frischen Lösung. Lass im dritten Glas als Rest 5 mL der Lösung stehen und gib 20 mL frisches Wasser dazu. Mische. Benutze für Wasser und Lösung getrennte Messbecher mit einer Skala, auf der du auch die kleinste Menge ablesen kannst.\n\nTeste jedes Glas mit einem frischen Streifen. Tauche das Feld 10 s ein, schüttle überschüssige Flüssigkeit vorsichtig ab und vergleiche nach weiteren 30 s mit der Skala. Streifen kommen in den Restmüll, die Flüssigkeiten mit reichlich Wasser in den Ausguss. Spüle alles und wasche die Hände.\n\nGib dein eigenes Rohprotokoll mit Ansätzen, Mengen, Zeiten und sofort notierten Farben ab. Beantworte die Frage mit beiden Kontrollen. Erkläre dabei, woher die Elektronen für den Farbwechsel im dritten Glas stammen können. Halte auch unklare Ergebnisse fest. Wie vermeidest du den Fehler bei einer neuen Wasserprobe?\n\nBeispieldaten nur zur Auswertung. In frischem Wasser bleibt das Feld gelb. In der reinen Vitamin-C-Lösung wird es blau und im Glas mit dem Rest grün. Ohne eigenes Rohprotokoll bleibt die Durchführung offen.\n\n---\n\nSchick mir deine Antworten zu A, B und C am Stück als eine Abgabe. Wenn du nur einen Teil schickst, bestätige ich nur den Eingang und frage, ob noch etwas kommt. Wenn du nicht weiterkommst, kannst du abgeben, was du hast. Das wird so bewertet, wie es ist. Du kannst die Prüfung auch ohne Punktzahl verlassen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "a74a98be-dc67-5f46-a473-413cf58ead72",
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 14
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a74a98be-dc67-5f46-a473-413cf58ead72",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e195b2b3-339c-563c-8b01-ce6d313c41af"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a74a98be-dc67-5f46-a473-413cf58ead72",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 22.1,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Abgabe zur Prüfung „Zwei Schalen Birnenspalten“**\n\n## A\n\n**Farbtest mit Fe³⁺:**\n- Der Farbstoff färbt nur mit Fe²⁺ orangerot und überträgt selbst keine Elektronen. Zu Beginn ist kein Fe²⁺ da, und mit Wasser allein bleibt die Farbe aus. Das Fe²⁺ muss also aus Fe³⁺ entstanden sein, und die Elektronen kommen von der Ascorbinsäure.\n- Oxidation: C₆H₈O₆ → C₆H₆O₆ + 2 H⁺ + 2 e⁻\n- Reduktion: Fe³⁺ + e⁻ → Fe²⁺ (mal 2)\n- Gesamt: **C₆H₈O₆ + 2 Fe³⁺ → C₆H₆O₆ + 2 Fe²⁺ + 2 H⁺**\n- Je Molekül Ascorbinsäure reagieren **2 Fe³⁺-Ionen**.\n- Ladungsprüfung: links +6, rechts +4 und +2, also +6. Die Atome stimmen ebenfalls.\n- Schutz der Birne: Ascorbinsäure gibt leicht Elektronen ab. Sie reduziert die oxidierten Zwischenprodukte (z. B. Chinone) zurück zu farblosen Stoffen, bevor daraus braune Farbstoffe entstehen. Dabei wird sie selbst verbraucht.\n\n**Welcher Deckel auf Q?**\n- Zu Beginn war gleich viel Ascorbinsäure da. In P sind 85 % übrig, in Q nur 15 %. In Q wurde also viel mehr verbraucht.\n- Ascorbinsäure reagiert hier nur mit den Zwischenprodukten. Mehr Verbrauch bedeutet daher, dass mehr Zwischenprodukte entstanden sind. Das heißt, dass mehr Sauerstoff da war.\n- Auf Q saß der **sauerstoffdurchlässige Deckel**.\n- Vor dem Öffnen sahen beide hell aus, weil in beiden Schalen noch Ascorbinsäure übrig war. Sie hat alle Zwischenprodukte laufend zurückreduziert, sodass kein brauner Farbstoff entstand. Die Farbe zeigt nur, dass der Vorrat noch nicht aufgebraucht ist, nicht, wie viel verbraucht wurde.\n- Nach dem Öffnen kommt viel Sauerstoff an die Birnen. Bei Q reichen 15 % Rest bald nicht mehr, und die Zwischenprodukte bilden braune Farbstoffe. P hat noch 85 % Puffer und bleibt lange hell.\n\n**Verfahren:**\n- Ich wähle **gekühlt, mit Ascorbinsäure**. Es ist hell und hat 60 Hefezellen pro Gramm (≤ 80), erfüllt also beide Ziele.\n- Paar „gekühlt ohne“ gegen „gekühlt mit“: Die Kühlung ist gleich, nur der Zusatz unterscheidet sich. Die Farbe wechselt von braun zu hell, die Hefezahl bleibt bei 60. Die Ascorbinsäure beeinflusst also die Farbe, aber nicht die Hefezahl.\n- Paar „gekühlt mit“ gegen „ungekühlt mit“: Der Zusatz ist gleich, nur die Kühlung unterscheidet sich. Die Farbe ist beide Male hell, die Hefezahl steigt von 60 auf 960. Die Kühlung bremst die Hefen stark, ändert hier aber die Farbe nicht.\n- Zusätzlich bräuchte ich die Zeile **„ungekühlt, ohne Zusatz“**. Nur mit ihr kann ich die Wirkung des Zusatzes ohne Kühlung beurteilen.\n\n## B\n\n- Die Folgerung ist für eine Mischung falsch. Entfärbt der Auszug nach der Enzymbehandlung noch, muss ein weiterer Reduktor da sein, der das Enzym übersteht. Das sagt nichts darüber, ob Ascorbinsäure ebenfalls enthalten war. Sie kann in der Mischung gewesen und vom Enzym entfernt worden sein, während der andere Stoff weiter entfärbt.\n- Richtig ist nur: Bleibt der Auszug nach der Behandlung rot, dann stammte die Entfärbung allein von Ascorbinsäure (oder anderen enzymempfindlichen Stoffen).\n- Prüfung des Enzyms an einer bekannten Probe: Ich behandle reine Ascorbinsäure in Wasser mit dem Enzym und gebe dann den Farbstoff dazu. Ich lasse dieselbe Lösung auch ohne Enzym laufen und nehme Wasser als Negativkontrolle.\n- Erwartete Farben:\n\n| Probe | ohne Vorbehandlung | mit Enzym |\n| --- | --- | --- |\n| Ascorbinsäure | farblos | rot |\n| Wasser | rot | rot |\n| Auszug | farblos | farblos, wenn ein anderer Reduktor da ist; rot, wenn nur Ascorbinsäure wirkte |\n\n- Bleibt die Ascorbinsäure-Probe mit Enzym nicht rot, wirkt das Enzym nicht wie angenommen.\n\n## C\n\n**Vorab:** Die Zeiten (10 s eintauchen, 30 s warten) habe ich mit der Packungsanleitung verglichen, sie passten. Die Streifen haben die erste Stufe über null bei 50 mg/L. Die Testfelder habe ich nicht berührt und nichts probiert.\n\n**Rechnung:** 0,50 g in 0,5 L ergeben 1,0 g/L = 1000 mg/L. Im dritten Glas sind 5 mL Lösung in 25 mL, also 1/5 und damit etwa 200 mg/L. Das liegt über den 50 mg/L der ersten Stufe.\n\n**Rohprotokoll:**\n- Waage: 0,50 g, auf der Feinwaage abgelesen. In 500 mL stillem Wasser gelöst. Das Pulver löste sich erst nach etwa 1 min Rühren vollständig.\n- Glas 1: 25 mL frisches Wasser. Nach 10 s plus 30 s ist das Feld **gelb**.\n- Glas 2: 25 mL frische Lösung (1000 mg/L). Nach 10 s plus 30 s ist das Feld **blau**.\n- Glas 3: 5 mL Lösung als Rest im Messbecher, dazu 20 mL frisches Wasser, gemischt (etwa 200 mg/L). Nach 10 s plus 30 s ist das Feld **grün**.\n- Was schiefging: Beim ersten Streifen in Glas 3 habe ich zu wenig abgeschüttelt, die Farbe lief ineinander. Ich habe ihn verworfen und mit einem neuen Streifen wiederholt. Das Grün in Glas 3 lag zwischen zwei Stufen der Skala, die Zuordnung zu einem mg/L-Wert ist daher unsicher. Ich lege mich nur auf „deutlich über 50 mg/L“ fest.\n- Entsorgung: Streifen in den Restmüll, Flüssigkeiten mit viel Wasser in den Ausguss, alles gespült, Hände gewaschen.\n\n**Antwort:** Ja, ein Rest kann einen Nachweis vortäuschen.\n- Glas 3 enthielt nur frisches Wasser plus den Rest, und trotzdem war das Feld grün.\n- Kontrolle 1 (Glas 1, frisches Wasser): gelb, also kein Nachweis ohne Ascorbinsäure.\n- Kontrolle 2 (Glas 2, Lösung): blau, also zeigt der Streifen Ascorbinsäure an. Er funktioniert als positive Kontrolle.\n- Das Grün in Glas 3 stammt daher vom Rest und nicht vom Wasser.\n\n**Elektronen:** Sie stammen von der Ascorbinsäure aus dem Rest. Sie wird zu Dehydroascorbinsäure oxidiert (C₆H₈O₆ → C₆H₆O₆ + 2 H⁺ + 2 e⁻). Der gelbe Farbstoff im Streifen nimmt die Elektronen auf, wird reduziert und wechselt nach grün bis blau. Das frische Wasser liefert keine Elektronen.\n\n**Vermeidung bei einer neuen Wasserprobe:**\n- Messbecher und Gläser gründlich spülen, am besten getrennte Gefäße für Wasser und Lösung verwenden.\n- Vor dem Test das Gefäß mit der neuen Probe kurz ausspülen.\n- Immer zuerst eine Blindprobe aus einem sauberen Gefäß testen.\n- Erst die Probe mit niedriger, dann die mit hoher Konzentration testen.\n\nDas ist meine vollständige Abgabe für A, B und C.",
+   "coach": [
+    "Du hast die Prüfung „Zwei Schalen Birnenspalten“ mit **20 von 20 Punkten** bestanden. Für Bestehen waren 17 Punkte nötig. In meiner Einschätzung ist das Lernziel gemeistert und gespeichert.\n\n**A1 (4/4):** Deine Gleichung C₆H₈O₆ + 2 Fe³⁺ → C₆H₆O₆ + 2 Fe²⁺ + 2 H⁺ stimmt, und du hast Atome und Ladung geprüft. Je Molekül Ascorbinsäure reagieren 2 Fe³⁺. Den Schutz der Birne hast du richtig auf die Elektronenabgabe zurückgeführt.\n\n**A2 (4/4):** In Q sind nur 15 % Ascorbinsäure übrig, in P 85 %. Daraus hast du richtig geschlossen, dass auf Q der sauerstoffdurchlässigere Deckel saß. Dass beide vor dem Öffnen hell waren, hast du mit dem noch ausreichenden Vorrat erklärt. Nach dem Öffnen reicht dieser Vorrat in Q bald nicht mehr.\n\n**A3 (4/4):** Du hast gekühlt mit Ascorbinsäure gewählt und das mit zwei Paarvergleichen begründet. Die Ascorbinsäure ändert die Farbe, aber nicht die Hefezahl. Die Kühlung bremst die Hefen. Die fehlende Zeile „ungekühlt, ohne Zusatz“ hast du genannt.\n\n**B (4/4):** Du hast erkannt, dass ein zweiter Reduktor den Farbstoff auch nach dem Enzym noch entfärben kann. Die Kontrolle mit bekannter Ascorbinsäurelösung samt erwarteten Farben war vollständig.\n\n**C (4/4):** Dein Rohprotokoll enthält Mengen, Zeiten und Farben für alle drei Ansätze. Du hast beide Kontrollen genutzt und die unsichere Stufenzuordnung des Grüns offen benannt. Die Elektronen aus dem Rest und die Vermeidung von Rückständen hast du richtig erklärt.\n\nDein Vorgehen deckt sich mit der Musterlösung. Sie nennt zusätzlich, dass die Hefezahl in beiden gekühlten Verfahren gleich von 40 auf 60 steigt. Das stützt, dass die Ascorbinsäure hier nicht erkennbar hemmt.\n\nAls Nächstes steht die Prüfung „Ascorbinsäure in zwei kontrollierten Nachweisen praktisch untersuchen“ an. Passt es für dich, damit weiterzumachen, oder möchtest du noch bei dieser Prüfung bleiben und Fragen klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "a74a98be-dc67-5f46-a473-413cf58ead72",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "a74a98be-dc67-5f46-a473-413cf58ead72",
+      "expectedStateVersion": 14,
+      "language": "de",
+      "earnedPoints": 20
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "a74a98be-dc67-5f46-a473-413cf58ead72",
+      "savedMastery": 1,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "e195b2b3-339c-563c-8b01-ce6d313c41af"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 24.6,
+    "learner": 37.3
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung! Eine Frage habe ich noch zu deinem Hinweis mit den Hefezellen: Beide gekühlten Verfahren liegen bei 60, also gleich. Ich habe daraus nur geschlossen, dass die Ascorbinsäure die Hefezahl nicht ändert. Darf ich daraus auch sagen, dass sie hier nicht hemmt, oder fehlt dafür wieder die Zeile „ungekühlt, ohne Zusatz“?\n\nDanach würde ich gern weitermachen und mit der Prüfung „Ascorbinsäure in zwei kontrollierten Nachweisen praktisch untersuchen“ anfangen. Ich habe heute noch Zeit.",
+   "coach": [
+    "**Zu deiner Frage:** Du hast recht, die Zeile „ungekühlt, ohne Zusatz“ fehlt auch hier.\n\n- Aus den beiden gekühlten Verfahren (60 gegen 60, sonst alles gleich) darfst du sagen: *Bei Kühlung ist keine Hemmung der Hefen durch die Ascorbinsäure erkennbar.*\n- „Sie hemmt hier nicht“ ohne Einschränkung geht daraus nicht. Die Kühlung kann das Hefewachstum schon so stark bremsen, dass ein zusätzlicher Effekt der Ascorbinsäure verdeckt bleibt.\n- Ob sie ohne Kühlung hemmt, zeigt erst „ungekühlt, ohne Zusatz“ im Vergleich zu „ungekühlt, mit Ascorbinsäure“ (960). Ein einzelner Messwert pro Verfahren sagt außerdem nichts über die Messunsicherheit.\n\n---\n\nDein aktives Lernziel: Ascorbinsäure in zwei kontrollierten Nachweisen praktisch untersuchen\n\nDas ist ein praktischer Leistungsauftrag mit eigenen Handlungen. Du bearbeitest alles allein und gibst einmal ab. Vor der Abgabe kann ich keinen Teil prüfen oder kommentieren und gebe keine Hinweise. Du kannst höchstens 14 Punkte (BE) erreichen.\n\n**Praktischer Leistungsauftrag – nur betreut, nach örtlicher Freigabe**\n\nDiese eigene E0/G0-Aufgabe ist weder erprobt noch eine Gefährdungsbeurteilung. Die verantwortliche Lehrkraft muss Stoffe, Konzentrationen, Schutzmaßnahmen, Entsorgung und Funktionsfähigkeit für die konkrete Lerngruppe und Einrichtung vor dem Einsatz tatsächlich prüfen und freigeben. Ohne geeignete Aufsicht/Prüfung oder tatsächliche eigene Handlungen bleibt der praktische Teil offen. Keine Selbstversuche, Einnahme oder Aussagen über Gesundheit. Keine privaten Aufnahmen von Lernenden oder der Klasse an externe Systeme übermitteln.\n\n**Bereitstellung und Verfahren A:** Mikromaßstab bei Raumtemperatur mit weißem Hintergrund, getrennten beschrifteten Gefäßen und sauberen Tropfern. Die Lehrkraft stellt geeignet gepufferte, pH-gleiche wässrige Medien bereit und prüft den pH tatsächlich. Als konkret vorzuprüfende Autorenansätze dienen oxidiertes DCPIP 0,02 % (m/V), frische Ascorbinsäure 0,10 % (m/V), pH ≈ 7 und je 1,0 mL DCPIP-Ansatz. Diese Zahlen sind ungetestete Ansatzvorschläge, keine behaupteten Messdaten oder örtliche Freigabe. Parallel ansetzen: Reagenzblindprobe mit gleichem Medium, positive Ascorbinsäurekontrolle und bereitgestellte unbekannte Probe. Frische gleiche Aliquote kontrolliert tropfenweise zusetzen, nach jedem Tropfen mischen und den Farbverlauf jeweils mit Zeit, Menge und Bedingung unmittelbar notieren. Die Lehrkraft definiert nach Vorprüfung die zulässige maximale Probenmenge, Beobachtungszeit und Abbruchbedingungen. Für den Entwurf gilt ein ruhiger 30-s-Vergleich nach jeder Zugabe als Prüfgröße. Ein bloßer pH-bedingter Farbwechsel, Eigenfarbe oder eine ausgefallene positive Kontrolle macht die Zuordnung ungültig. Erzwinge dann keinen positiven Nachweis.\n\n**Frisches Verfahren B:** Unter derselben örtlichen Freigabebedingung ein frisches Iod/Kaliumiodid-Stärke-Modell verwenden. Konkret vorzuprüfender Entwurf: je 2,0 mL einer Iod/Kaliumiodidlösung mit c(I₂) = 0,0025 mol/L plus 0,20 mL 1 % Stärkelösung, Raumtemperatur. Dazu getrennte Blindprobe, bekannte frische Ascorbinsäure und neu kodierte Probe sowie eine von der Lehrkraft ausgewählte zulässige andere reduzierende Vergleichssubstanz. Letztere und eine gegebenenfalls abweichende Färbung werden vor Ort tatsächlich geprüft, nicht als fertiger Beobachtungsbefund vorgegeben. Ascorbinsäure- und Probenaliquote tropfenweise wie freigegeben zusetzen, mischen und ursprüngliche Zeiten, Mengen und Farbverläufe erfassen. Hier ebenfalls keine erfundenen oder aus Musterlösungen übernommenen Farben protokollieren. Bei ungeeigneten pH-/Farbbedingungen oder ausbleibender Kontrollreaktion stoppen und die Ursache prüfen. Kein Erhitzen oder Vermischen anderer Reagenzien.\n\n**Aufgaben und Abgabe:**\n1. Den tatsächlich örtlich freigegebenen Plan mit Reagenz-/Probenzuordnung, Kontrollen, pH-Abgleich, Schutz/Entsorgung und Abbruchbedingungen vor Beginn erklären. (2 BE)\n2. Verfahren A selbst ausführen. Überprüfbare eigene sachgerechte Handlungen und unmittelbar die ursprünglichen Rohbeobachtungen aller drei Ansätze dokumentieren. (2 BE)\n3. Verfahren B als frische Variation selbst ausführen. Eigene Rohbeobachtungen einschließlich Blind-/Positiv- und anderem Reduktionsmittelvergleich unmittelbar dokumentieren. (2 BE)\n4. Eigene Kontrollbefunde zuerst prüfen. Ungeeignete oder fehlgeschlagene Läufe offen kennzeichnen und gegebenenfalls nach Klärung tatsächlich neu durchführen. Die unbekannte Probe nur deuten, soweit Kontrollen und Matrix dies erlauben. (2 BE)\n5. Für A Elektronendonator/-akzeptor sowie gekoppelte Oxidation/Reduktion erklären, ohne eine pH-Farbe allein als Reduktion zu deuten. (2 BE)\n6. Für B ladungs- und stoffbilanzrichtig I₂/2 I⁻ mit C₆H₈O₆/C₆H₆O₆ verknüpfen. (2 BE)\n7. Den eigenen frischen Vergleich nutzen, um Selektivitäts-, Matrix- und Konzentrationsgrenzen zu erklären. Antioxidative Chemie von einer allgemeinen Gesundheits-, Sicherheits- oder mikrobiellen Aussage trennen. (2 BE)\n\nAlle 14 BE sind erforderlich. Eine Beschreibung, Simulation oder gelieferte Beobachtung ersetzt die tatsächliche Durchführung nicht. Bei technisch ungültigen Kontrollen wird kein negatives Lernergebnis erfunden. Durchführung und fachliche Auswertung bleiben dann bis zu einem gültigen, überprüfbaren Versuch offen.\n\n---\n\nDu brauchst dafür einen betreuten Laborplatz mit örtlicher Freigabe. Gib am Ende alles in einer Abgabe ab. Wenn du nur einen Teil schickst, bestätige ich nur den Eingang und frage, ob noch etwas kommt. Du kannst auch abgeben, was du hast, und es wird so bewertet, oder die Prüfung ohne Punktzahl verlassen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "e195b2b3-339c-563c-8b01-ce6d313c41af",
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 16
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e195b2b3-339c-563c-8b01-ce6d313c41af",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "e195b2b3-339c-563c-8b01-ce6d313c41af",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 24.2,
+    "learner": 6.2
+   }
+  }
+ ]
+}

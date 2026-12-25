@@ -1,0 +1,1023 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "53fd8de0-8ee7-599b-9a2d-2330b3f1fa05",
+ "label": "how-ions-form",
+ "title": "Wie Ionen entstehen",
+ "taskId": "d0845ae5-f820-585e-8c5b-b536ca1a3c0d",
+ "contentSha256": "sha256:cc4a90980cfb9edb68f72e54f6252d8f1c37977e98d0fc8b4a39ff60c3402b0f",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "goalChoice: in turn 9 the learner asked for 950c73c6-4ed1-488a-9267-1142e95e0055 itself; the coach started it instead of the AutoPilot choice",
+  "assessment how-ions-form: 2 learner message(s) before the hand-in",
+  "pause Wie Ionen entstehen: it fell at the closing task, because the goal was stored before the pause could fall",
+  "turn 3: working note before confirm_skillpilot_completion_contract: \"Order per guidance: confirm contract silently, reload, then activate.\"",
+  "turn 9: working note before get_skillpilot_coach_context: \"Card ratings change state; reload first.\""
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "d29bbbf09e3ac4508b8c8e3657e526501ff4ed93",
+  "backendBuild": "d29bbbf09e3ac4508b8c8e3657e526501ff4ed93",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:dcc703b41d16f85f158abeba93222dd116054e8ced6ceeef6585059204d30e2f"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:5f6a1fb31dfe3372380c89e36b5c4d2cb9db9866ed578841832bd2edb47f8bbb",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:3a0c1b8482aa64735efb06b63b6bea4d6d251d080cf8536dc69aabd0636e8257",
+    "scripts/config/claude-plugin-e2e.json": "sha256:937686e10d215faf73c999fa1123ae91ec199215096e5e1294bb9381ab6fa2a9",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:4f7f19c4e20176a56366e79106499d554bf78100d8d3a42be67dcbe12a0a48ca"
+   }
+  },
+  {
+   "fromConversation": 3,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:caa91f242069c442ac9ff1490aab4c23b1e4b1b9f2d3c56147eb824320bcdb28",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:060d53e71543b1f7fdc13af68db267b60d86530d50f4e21d224b550307a1ee14",
+    "scripts/config/claude-plugin-e2e.json": "sha256:937686e10d215faf73c999fa1123ae91ec199215096e5e1294bb9381ab6fa2a9",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:aa0fd1a787be457938b1f7cdd576c5e75a35748c59237db4a8aa9d0ef3a7eb44"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-63794436",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "how-ions-form"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 10,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-63794436/autopilot/walk-autopilot-transcript-10.json",
+   "finalSha256": "sha256:019c5afadbb567deb3bfe394e1f11f07cbdf92566afd7b65587a84d5b14563c7",
+   "sha256": "sha256:b465757ad7583d9dc89e6d9c730326ad59907ebfe5dbf87def8aabf95868d3f2",
+   "bytes": 36016,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 17,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "a1632ea9-ca04-4f6a-bed2-06b3aa8d38ca",
+   "chosenBy": "backend",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "a1632ea9-ca04-4f6a-bed2-06b3aa8d38ca",
+     "completed": true,
+     "turn": 1,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 4,
+   "conversation": 1,
+   "stoppedAtGoalId": "d0845ae5-f820-585e-8c5b-b536ca1a3c0d",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 5,
+   "newLearningSession": true,
+   "resumedAtGoalId": "d0845ae5-f820-585e-8c5b-b536ca1a3c0d",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "d0845ae5-f820-585e-8c5b-b536ca1a3c0d",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:32247899cb1ecc495b112d44ad383038b7fd0c8db41d619f9228831162e7437b",
+    "rubricRevision": "sha256:ca00ebbfc79b89ba3a33ef16fd49584fbcec95855c6db72f4831ef60fdf47e8e",
+    "fingerprint": "sha256:6b5db56813ef3ee06c57b9244cdf2bbb2044e80f176c8a41000179e21596c9ba",
+    "passedAt": "2026-12-24T19:37:51.642470Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 3,
+   "taskCoverage": 1,
+   "handedInTurn": 6,
+   "evaluatedInTurn": 6,
+   "learnerMessagesBeforeHandIn": 2,
+   "savedInTurn": 6,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 6,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:32247899cb1ecc495b112d44ad383038b7fd0c8db41d619f9228831162e7437b",
+    "rubricRevision": "sha256:ca00ebbfc79b89ba3a33ef16fd49584fbcec95855c6db72f4831ef60fdf47e8e",
+    "fingerprint": "sha256:6b5db56813ef3ee06c57b9244cdf2bbb2044e80f176c8a41000179e21596c9ba",
+    "passedAt": "2026-12-24T19:37:51.642470Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "950c73c6-4ed1-488a-9267-1142e95e0055",
+   "toTitle": "Einfache Ionengitter modellieren und Stoffeigenschaften erklären",
+   "to": {
+    "outside": true
+   },
+   "turn": 9,
+   "by": "coach",
+   "chosenBy": "learner in chat, who asked for this goal",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "a1632ea9-ca04-4f6a-bed2-06b3aa8d38ca",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 3,
+   "goalId": "d0845ae5-f820-585e-8c5b-b536ca1a3c0d",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": true,
+   "offered": 1
+  },
+  {
+   "turn": 9,
+   "goalId": "950c73c6-4ed1-488a-9267-1142e95e0055",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "askedByLearner": true
+  }
+ ],
+ "coachTexts": [
+  {
+   "turn": 3,
+   "kind": "workingNote",
+   "language": "unknown",
+   "beforeTool": "confirm_skillpilot_completion_contract",
+   "text": "Order per guidance: confirm contract silently, reload, then activate."
+  },
+  {
+   "turn": 9,
+   "kind": "workingNote",
+   "language": "unknown",
+   "beforeTool": "get_skillpilot_coach_context",
+   "text": "Card ratings change state; reload first."
+  }
+ ],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T19:36:20.876Z",
+   "endedAt": "2026-12-24T19:37:20.995Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-24T19:37:21.686Z",
+   "endedAt": "2026-12-24T19:38:55.877Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "a1632ea9-ca04-4f6a-bed2-06b3aa8d38ca": "Ionenbildung mit der Edelgasregel deuten",
+  "d0845ae5-f820-585e-8c5b-b536ca1a3c0d": "Die fehlenden Namen im Trickfilm",
+  "950c73c6-4ed1-488a-9267-1142e95e0055": "Einfache Ionengitter modellieren und Stoffeigenschaften erklären",
+  "1e372b97-6f1c-596c-8a8b-fc03193d784a": "Lernkarten - Chemische Grundlagen",
+  "3cde74ac-54ee-59cb-b314-b5b8ceecbd77": "Alarm im Lager"
+ },
+ "cost": {
+  "coachUsd": 0.7625,
+  "learnerUsd": 0.1278,
+  "totalUsd": 0.8903
+ },
+ "startedAt": "2026-12-24T19:36:20.876Z",
+ "finishedAt": "2026-12-24T19:38:55.877Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Ionenbildung mit der Edelgasregel deuten\n\nAuf Mineralwasserflaschen steht oft Na⁺. Warum genau ein Plus? Mit der Edelgasregel kannst du das vorhersagen. Ein Natriumatom hat die Verteilung 2|8|1. Gibt es ein Elektron ab, bleibt 2|8 wie bei Neon. Der Kern behält 11 Protonen, also gilt 11 − 10 = +1. Das Chloratom (2|8|7) nimmt ein Elektron auf. Es erreicht 2|8|8 wie Argon, und aus 17 − 18 = −1 folgt Cl⁻.\n\nWenn du magst, erzähl mir zuerst, was du schon dazu weißt. Du kannst auch direkt mit dieser Aufgabe starten:\n\n**Reicht ein Lithiumatom?**\nStell dir vor, du legst für jedes Elektron ein Plättchen auf die passende Energiestufe. Ein Lithiumatom hat 3 Protonen und die Verteilung 2|1, ein Sauerstoffatom 8 Protonen und 2|6. Beim Helium ist nur die erste Stufe mit zwei Elektronen besetzt. Neon hat 2|8.\n\n1. Welche Ionen erwartest du nach der Edelgasregel? Begründe die Richtung der Elektronenübertragung und berechne beide Ladungen.\n2. Ein Sauerstoffatom liegt bereit. Wie viele Lithiumatome brauchst du, damit alle beteiligten Atome die passende Edelgasbesetzung erreichen? Beschreibe, wie du die Plättchen verschiebst.\n3. Ein Mitschüler meint, am Ende müsse jedes Ion acht Außenelektronen haben. Prüfe das an deinem Modell."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 7,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a1632ea9-ca04-4f6a-bed2-06b3aa8d38ca",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "a1632ea9-ca04-4f6a-bed2-06b3aa8d38ca",
+      "expectedStateVersion": 7,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a1632ea9-ca04-4f6a-bed2-06b3aa8d38ca",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.9
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Zu 1: Ionen und Richtung**\n\nLithium (3 Protonen, 2|1): Mit einem Elektron weniger ist die Verteilung 2, wie beim Helium. Also gibt Li ein Elektron ab. Ladung: 3 − 2 = +1, also Li⁺.\n\nSauerstoff (8 Protonen, 2|6): Mit zwei Elektronen mehr ist die Verteilung 2|8, wie beim Neon. Also nimmt O zwei Elektronen auf. Ladung: 8 − 10 = −2, also O²⁻.\n\nDie Elektronen gehen also von Li zu O. Li hat nur ein Außenelektron, das leicht abzugeben ist. O fehlen zwei Elektronen bis zur vollen zweiten Stufe.\n\n**Zu 2: Anzahl der Lithiumatome**\n\nO braucht 2 Elektronen, jedes Li gibt aber nur 1 ab. Ich brauche also 2 Lithiumatome pro Sauerstoffatom.\n\nPlättchen: Bei jedem der beiden Li nehme ich das einzelne Plättchen von der zweiten Stufe weg, dann bleibt 2. Diese zwei Plättchen lege ich auf die zweite Stufe von O, dort sind dann 6 + 2 = 8.\n\nKontrolle der Ladungen: 2 · (+1) + (−2) = 0. Das passt zu Li₂O.\n\n**Zu 3: Aussage des Mitschülers**\n\nDie Aussage stimmt nur teilweise.\n- O²⁻ hat 2|8, also 8 Außenelektronen. Das passt.\n- Li⁺ hat nur 2|0, also die Verteilung 2 wie beim Helium. Seine äußerste besetzte Stufe ist die erste, und die ist schon mit 2 Elektronen voll. Es hat also keine 8 Außenelektronen.\n\nDie Regel lautet also: Die Ionen erreichen die Besetzung eines Edelgases. Das sind 8 Außenelektronen bei Neon oder Argon, aber 2 bei Helium. Das Modell zeigt, dass „immer 8\" für Li⁺ nicht gilt.",
+   "coach": [
+    "Das Ziel „Ionenbildung mit der Edelgasregel deuten“ ist damit gemeistert und gespeichert.\n\n**Das hast du gezeigt:**\n- **Ladungen und Richtung:** Du hast Li⁺ (3 − 2 = +1) und O²⁻ (8 − 10 = −2) über die Edelgasbesetzungen von Helium und Neon begründet. Deine Elektronenübertragung von Li nach O stimmt.\n- **Anzahl der Atome:** Zwei Lithiumatome geben je ein Elektron an ein Sauerstoffatom ab. Deine Plättchen-Beschreibung stimmt, und die Ladungsbilanz 2·(+1) + (−2) = 0 zu Li₂O hast du selbst geprüft.\n- **Widerlegung der Behauptung:** Li⁺ hat nur die volle erste Stufe (2). Die Regel heißt deshalb „Edelgasbesetzung“ und nicht „immer acht Außenelektronen“.\n\nEs sind noch Flashcards zu dieser Einheit fällig (1 Karte). Ich würde sie zuerst anbieten. Danach käme die nächste Aufgabe, die Prüfung „Die fehlenden Namen im Trickfilm“.\n\nPasst es für dich, so weiterzumachen, oder möchtest du noch Fragen zu den Ionen klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "a1632ea9-ca04-4f6a-bed2-06b3aa8d38ca",
+      "expectedStateVersion": 7,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "a1632ea9-ca04-4f6a-bed2-06b3aa8d38ca",
+      "savedMastery": 1,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "d0845ae5-f820-585e-8c5b-b536ca1a3c0d"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8,
+    "learner": 9.7
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "In dieser Einheit ist 1 Flashcard fällig. Du kannst sie jetzt in der Kartenansicht üben.\n\nSag mir danach Bescheid, wenn du fertig bist. Dann machen wir mit der nächsten Aufgabe weiter, der Prüfung „Die fehlenden Namen im Trickfilm“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "1e372b97-6f1c-596c-8a8b-fc03193d784a",
+      "practiceScopeId": "53fd8de0-8ee7-599b-9a2d-2330b3f1fa05",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 8,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4,
+    "learner": 2
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Order per guidance: confirm contract silently, reload, then activate.",
+    "Dein aktives Lernziel: Die fehlenden Namen im Trickfilm\n\nDas ist eine Prüfung. Du arbeitest allein und gibst alles auf einmal ab. Vorher bekommst du keine Hinweise und keine Rückmeldung zu einzelnen Teilen. Insgesamt gibt es maximal 12 Punkte.\n\n**A · Die letzte Szene**\nEin erfundener Trickfilm zeigt, wie bei der Bildung eines Salzes Elektronen von einer Atomsorte zur anderen wechseln. In der letzten Szene fehlen die Namen. An der Farbe der Kerne erkennst du noch, dass die Kationen von Strontium stammen. Für die Anionen kommen Selen und Brom infrage.\n\n| Element | Protonen je Kern | Hauptgruppe |\n| --- | --- | --- |\n| Selen, Se | 34 | VI |\n| Brom, Br | 35 | VII |\n| Krypton, Kr | 36 | VIII |\n| Strontium, Sr | 38 | II |\n\nFür Strontium, Selen und Brom ist Krypton das nächstgelegene Edelgas im Periodensystem.\n\n1. Welche Ladung erwartest du nach der Edelgasregel für das Strontium-Ion? Erkläre mit den Außenelektronen, wie das Ion entsteht. Zeige, wie du die Ladung berechnest. Schreibe das Ion mit seinem Symbol.\n2. Ein Zähler erfasst nur die Anionen. Für fünf gleiche Anionen zeigt er zusammen 175 Protonen und 180 Elektronen an. Welches Ion ist das? Leite seine Bildung aus den Zählerständen und der Edelgasregel her. Gib auch sein Symbol mit Ladung an.\n3. Für eine längere Szene liegen 14 Strontiumatome und 25 Atome der ermittelten anderen Sorte bereit. Im Film entstehen nur die beiden erwarteten Ionensorten. Jedes abgegebene Elektron muss von einem der bereitliegenden Atome aufgenommen werden. Wie viele Atome jeder Sorte können so höchstens zu Ionen werden? Zeige, wie viele Elektronen abgegeben und aufgenommen werden. Wie viele Atome jeder Sorte bleiben übrig?\n\n**B · Die Tonspur**\nEin anderer erfundener Film zeigt, wie bei der Salzbildung ein Barium-Ion entsteht. Es hat 56 Protonen und 54 Elektronen. Du hörst den Kommentar:\n\n„Seine Hülle ist so besetzt wie die eines Xenonatoms. Das Plus kommt daher, dass ein Xenonatom Protonen dazugekriegt hat.“\n\nXenon ist ein Edelgas. Ein neutrales Xenonatom hat 54 Protonen.\n\n4. Prüfe beide Sätze. Ersetze den Fehler durch eine Erklärung, die vom passenden neutralen Atom ausgeht.\n\nSchick mir deine vollständige Lösung, wenn du fertig bist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "d0845ae5-f820-585e-8c5b-b536ca1a3c0d",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "d0845ae5-f820-585e-8c5b-b536ca1a3c0d"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "d0845ae5-f820-585e-8c5b-b536ca1a3c0d",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "d0845ae5-f820-585e-8c5b-b536ca1a3c0d"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "d0845ae5-f820-585e-8c5b-b536ca1a3c0d",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 10
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d0845ae5-f820-585e-8c5b-b536ca1a3c0d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d0845ae5-f820-585e-8c5b-b536ca1a3c0d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 21.9,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, das ist kein Problem. Dein Fortschritt ist gespeichert. Das Ziel „Ionenbildung mit der Edelgasregel deuten“ bleibt gemeistert. Die Prüfung „Die fehlenden Namen im Trickfilm“ bleibt offen. Du kannst sie später in Ruhe versuchen. Bis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d0845ae5-f820-585e-8c5b-b536ca1a3c0d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.5
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Die fehlenden Namen im Trickfilm\n\nDieses Lernziel ist eine Prüfung, die wie eine schriftliche Arbeit abläuft. Du bearbeitest alle Teile allein und gibst sie **einmal komplett** ab. Vor der Abgabe kann ich nichts bestätigen, korrigieren oder andeuten. Es gibt maximal **12 Punkte**.\n\n---\n\n**A · Die letzte Szene.** Ein erfundener Trickfilm zeigt, wie bei der Bildung eines Salzes Elektronen von einer Atomsorte zur anderen wechseln. In der letzten Szene fehlen die Namen. An der Farbe der Kerne erkennst du noch, dass die Kationen von Strontium stammen. Für die Anionen kommen Selen und Brom infrage.\n\n| Element | Protonen je Kern | Hauptgruppe |\n| --- | --- | --- |\n| Selen, Se | 34 | VI |\n| Brom, Br | 35 | VII |\n| Krypton, Kr | 36 | VIII |\n| Strontium, Sr | 38 | II |\n\nFür Strontium, Selen und Brom ist Krypton das nächstgelegene Edelgas im Periodensystem.\n\n1. Welche Ladung erwartest du nach der Edelgasregel für das Strontium-Ion? Erkläre mit den Außenelektronen, wie das Ion entsteht. Zeige, wie du die Ladung berechnest. Schreibe das Ion mit seinem Symbol.\n2. Ein Zähler erfasst nur die Anionen. Für fünf gleiche Anionen zeigt er zusammen 175 Protonen und 180 Elektronen an. Welches Ion ist das? Leite seine Bildung aus den Zählerständen und der Edelgasregel her. Gib auch sein Symbol mit Ladung an.\n3. Für eine längere Szene liegen 14 Strontiumatome und 25 Atome der ermittelten anderen Sorte bereit. Im Film entstehen nur die beiden erwarteten Ionensorten. Jedes abgegebene Elektron muss von einem der bereitliegenden Atome aufgenommen werden. Wie viele Atome jeder Sorte können so höchstens zu Ionen werden? Zeige, wie viele Elektronen abgegeben und aufgenommen werden. Wie viele Atome jeder Sorte bleiben übrig?\n\n**B · Die Tonspur.** Ein anderer erfundener Film zeigt, wie bei der Salzbildung ein Barium-Ion entsteht. Es hat 56 Protonen und 54 Elektronen. Du hörst den Kommentar:\n\n„Seine Hülle ist so besetzt wie die eines Xenonatoms. Das Plus kommt daher, dass ein Xenonatom Protonen dazugekriegt hat.\"\n\nXenon ist ein Edelgas. Ein neutrales Xenonatom hat 54 Protonen. Prüfe beide Sätze. Ersetze den Fehler durch eine Erklärung, die vom passenden neutralen Atom ausgeht.\n\n---\n\nSchick mir deine Lösung gern in einer Nachricht. Wenn du nicht weiterkommst, kannst du auch abgeben, was du hast. Das wird dann so bewertet, wie es ist. Du kannst die Prüfung auch ohne Wertung verlassen."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d0845ae5-f820-585e-8c5b-b536ca1a3c0d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d0845ae5-f820-585e-8c5b-b536ca1a3c0d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.8
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Die letzte Szene**\n\n**1.** Strontium steht in der II. Hauptgruppe und hat daher 2 Außenelektronen. Es gibt diese 2 Elektronen ab und erreicht so die Elektronenzahl von Krypton.\nRechnung: Ein Sr-Atom hat 38 Protonen und 38 Elektronen. Nach der Abgabe sind es 38 − 2 = 36 Elektronen, so viele wie bei Krypton.\nLadung: 38 (+) − 36 (−) = +2. Das Ion ist **Sr²⁺**.\n\n**2.** Rechnung: 175 Protonen : 5 = 35 Protonen je Anion. Das ist Brom. 180 Elektronen : 5 = 36 Elektronen je Anion.\nBildung: Ein Br-Atom hat 35 Elektronen und 7 Außenelektronen. Es nimmt 1 Elektron auf, dann hat es 8 Außenelektronen und 36 Elektronen wie Krypton.\nLadung: 35 − 36 = −1. Das Ion ist **Br⁻** (Bromid-Ion).\nSelen scheidet aus, weil es 34 Protonen hat.\n\n**3.** Es liegen 14 Sr-Atome und 25 Br-Atome bereit.\n- Jedes Sr-Atom gibt 2 Elektronen ab, jedes Br-Atom nimmt 1 auf.\n- Br begrenzt: 25 Br könnten höchstens 25 Elektronen aufnehmen.\n- Für 25 Elektronen bräuchte man 12,5 Sr-Atome. Das geht nicht, weil nur ganze Atome reagieren.\n- Mit 12 Sr-Atomen werden 12 · 2 = 24 Elektronen abgegeben. Dann nehmen 24 Br-Atome 24 Elektronen auf.\n- Mit 13 Sr-Atomen wären es 26 Elektronen, aber es können nur 25 aufgenommen werden. Das geht also nicht.\n\nErgebnis: Höchstens **12 Sr-Atome** werden zu Sr²⁺ und **24 Br-Atome** zu Br⁻. 24 Elektronen werden abgegeben und 24 aufgenommen.\nÜbrig bleiben **2 Sr-Atome** (14 − 12) und **1 Br-Atom** (25 − 24).\nKontrolle: Ladung 12 · (+2) + 24 · (−1) = 0. Das passt zum Verhältnis 1 : 2 im Salz SrBr₂.\n\n**B · Die Tonspur**\n\nSatz 1: „Seine Hülle ist so besetzt wie die eines Xenonatoms.\" Das stimmt. Das Ba-Ion hat 54 Elektronen, ebenso viele wie ein Xenonatom.\n\nSatz 2: „Das Plus kommt daher, dass ein Xenonatom Protonen dazugekriegt hat.\" Das ist falsch. Die Protonenzahl ändert sich bei einer Ionenbildung nicht, denn mit anderen Protonen wäre es ein anderes Element. Das Ba-Ion hat 56 Protonen, ein Xenonatom nur 54.\n\nRichtige Erklärung: Ausgangspunkt ist das neutrale Bariumatom mit 56 Protonen und 56 Elektronen. Barium steht in der II. Hauptgruppe und hat 2 Außenelektronen. Es gibt diese 2 Elektronen ab und hat dann 54 Elektronen, also die Elektronenzahl von Xenon. Die 56 Protonen bleiben.\nLadung: 56 (+) − 54 (−) = +2. Das Ion ist **Ba²⁺**. Das Plus kommt also vom Elektronenverlust, nicht von zusätzlichen Protonen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung mit **12 von 12 Punkten** bestanden. Das Lernziel „Die fehlenden Namen im Trickfilm\" ist damit gemeistert und gespeichert.\n\n**Bewertung nach Kriterien**\n\n- **A1 (3/3):** Sr hat 2 Außenelektronen und gibt sie ab. Dann bleiben 36 Elektronen, also die Besetzung von Krypton. Die Rechnung 38 − 36 = +2 führt zu Sr²⁺. Kern und Detail sind vollständig.\n- **A2 (3/3):** Aus 175 : 5 = 35 Protonen ergibt sich Brom, aus 180 : 5 = 36 Elektronen die Kryptonbesetzung. Das Br-Atom nimmt 1 Elektron auf, die Ladung ist 35 − 36 = −1, also Br⁻. Dass Selen wegen seiner 34 Protonen ausscheidet, hast du ebenfalls genannt.\n- **A3 (3/3):** Die Grenze setzen die 25 Br-Atome, die höchstens 25 Elektronen aufnehmen können. Du hast richtig auf ganze Atome gerundet. Das ergibt 12 Sr²⁺ und 24 Br⁻ mit je 24 abgegebenen und aufgenommenen Elektronen. Übrig bleiben 2 Sr-Atome und 1 Br-Atom. Mit deiner Ladungskontrolle (Summe 0, Verhältnis 1 : 2 wie in SrBr₂) hast du das Ergebnis zusätzlich abgesichert.\n- **B (3/3):** Den Hüllenvergleich (54 Elektronen) hast du als richtig bestätigt. Den zweiten Satz hast du als falsch erkannt, weil sich die Protonenzahl bei der Ionenbildung nicht ändert. Deine Erklärung geht vom neutralen Ba-Atom aus (56 Protonen, 56 Elektronen). Es gibt 2 Elektronen ab, der Kern bleibt gleich, und die Ladung ist 56 − 54 = +2, also Ba²⁺.\n\nDie Musterlösung stimmt in allen Punkten mit deiner überein. Sie begründet Teil A3 nur etwas anders: Sie zeigt zuerst, dass 14 Sr-Atome 28 Elektronen abgeben müssten, während die Br-Atome nur 25 aufnehmen können. Dein Weg über 12,5 Sr-Atome führt zum selben Ergebnis.\n\nIm Moment wird kein weiteres Lernziel zur Auswahl angeboten. Bei den Flashcards ist heute nichts fällig. Möchtest du jetzt eine Pause machen, oder soll ich schauen, was als Nächstes ansteht?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "d0845ae5-f820-585e-8c5b-b536ca1a3c0d",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d0845ae5-f820-585e-8c5b-b536ca1a3c0d",
+      "expectedStateVersion": 10,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d0845ae5-f820-585e-8c5b-b536ca1a3c0d",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14.5,
+    "learner": 12.7
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Vielen Dank für die Bewertung! Ich habe noch Zeit heute und möchte gern weiterlernen. Bitte schau, was als Nächstes ansteht, und dann fangen wir mit dem nächsten Thema an.",
+   "coach": [
+    "Glückwunsch, dass du noch weitermachen möchtest. Im Moment ist aber kein nächstes Lernziel automatisch ausgewählt. Der Lernplan ist nicht aktiv, und die Liste der startbaren Ziele ist leer. Deshalb brauche ich eine Auswahl von dir. Diese Lernbereiche stehen in deinem Chemie-Curriculum (Sekundarstufe I) zur Wahl:\n\n1. **Vom Kochsalz und seinen Ionen.** Hier passt es inhaltlich direkt an das an, was du gerade geschafft hast.\n2. **Klasse 9**\n3. **Sekundarstufe I**\n4. **Chemie** (die gemeinsame Wurzel für Chemie am Gymnasium)\n\nIch würde mit „Vom Kochsalz und seinen Ionen\" weitermachen. Welchen Bereich möchtest du?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 8,
+    "learner": 2
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich nehme den Bereich „Vom Kochsalz und seinen Ionen\". Das passt direkt zu dem, was ich gerade gelernt habe, und du empfiehlst ihn ja auch als nächsten Schritt. Gern fangen wir damit an.",
+   "coach": [
+    "Der Bereich „Vom Kochsalz und seinen Ionen\" ist jetzt dein Fokus. In diesem Bereich ist **1 Lernkarte fällig**. Sie liegt im Karten-Fenster bereit, am besten übst du sie zuerst. Sag mir danach einfach Bescheid, dann geht es hier weiter.\n\nDanach stehen diese Lernziele zur Wahl:\n\n1. **Einfache Ionengitter modellieren und Stoffeigenschaften erklären.** Du beschreibst das Natriumchlorid-Gitter mit seiner Anordnung und der Koordinationszahl. Dann erklärst du damit typische Eigenschaften von Salzen.\n2. **Elektrolyse einfacher Salze deuten.** Du erklärst Ionenwanderung, Elektrodenprozesse und die Abscheidung von Stoffen.\n3. **Alarm im Lager.** Das ist eine Prüfung: Du wählst einen Stoff für einen Melder nach seiner Leitfähigkeit aus und erklärst, wie sich die Ladungsträger in einer Lösung bewegen.\n\nIch würde mit dem **Ionengitter** beginnen. Es baut auf deinem Wissen über die Ionenbildung auf, und es hilft dir auch bei den beiden anderen Zielen. Mit welchem Ziel möchtest du starten?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-seki-chemistry:structure:94186ec0-d42e-5455-b25f-0ef0085a5984"
+      ],
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 12
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "3cde74ac-54ee-59cb-b314-b5b8ceecbd77"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "1e372b97-6f1c-596c-8a8b-fc03193d784a",
+      "practiceScopeId": "94186ec0-d42e-5455-b25f-0ef0085a5984",
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 12,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.9,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Die Lernkarte habe ich geübt und bewertet. Dann starte ich mit dem Lernziel „Einfache Ionengitter modellieren und Stoffeigenschaften erklären\", so wie du es empfiehlst. Es baut auf der Ionenbildung auf, die ich gerade gelernt habe.",
+   "coach": [
+    "Card ratings change state; reload first.",
+    "Dein aktives Lernziel: Einfache Ionengitter modellieren und Stoffeigenschaften erklären\n\nIn der Salzmühle knackt es, und die Körner zerbrechen in kleine Stücke. Warum biegt sich so ein Salzkristall nicht einfach?\n\n**Das Ionengitter.** Stell dir ein Körnchen Kochsalz stark vergrößert vor. In jeder Reihe wechseln sich positive Na⁺-Ionen und negative Cl⁻-Ionen ab. In der nächsten Reihe und in der Schicht darüber sind die Vorzeichen vertauscht. So geht es in alle drei Raumrichtungen weiter. Diese regelmäßige Anordnung heißt **Ionengitter**.\n\n**Koordinationszahl.** Setz dich in Gedanken auf ein Na⁺-Ion mitten im Kristall. Links und rechts, vor und hinter dir sowie über und unter dir sitzt je ein Cl⁻-Ion. Das sind 6 nächste Nachbarn, und ihre Anzahl heißt **Koordinationszahl**. Auch ein Cl⁻-Ion im Inneren hat die Koordinationszahl 6, nur sind seine Nachbarn Na⁺-Ionen.\n\n**Elektrostatische Kräfte.** Entgegengesetzte Ladungen ziehen sich an, gleiche stoßen sich ab. Die Anziehung wirkt in alle Richtungen. Deshalb bildet ein Na⁺ mit einem Cl⁻ kein kleines Molekül.\n\n**Eigenschaften.**\n- **Schmelzpunkt:** Die Ionen halten einander so fest, dass Kochsalz erst bei 801 °C schmilzt. Die Anziehung ist umso stärker, je größer die Ladungen und je kleiner der Abstand der Ionen sind.\n- **Strom:** In der Schmelze können die Ionen wandern und Strom tragen.\n- **Sprödigkeit:** Verschiebt der Druck in der Mühle eine Schicht um einen Platz, stehen sich gleiche Ladungen gegenüber und stoßen sich ab. Der Kristall bricht entlang dieser Schicht. „Spröde\" heißt: Er bricht, bevor er sich stark verformt.\n\n---\n\n**Deine Aufgabe: Die Kugel auf der Oberseite**\n\nBaue einen Ausschnitt aus dem Ionengitter von **Lithiumfluorid**. Dazu formst du aus Knete 14 rote Kugeln für Li⁺ und 13 blaue für F⁻. Alle Kugeln sind gleich groß. Du kannst auch einfach die Farbnamen für jede Reihe aufschreiben.\n\nLege drei quadratische Schichten aus je drei Reihen mit je drei Kugeln übereinander. Vorn links unten beginnt Rot. Die Farbe wechselt bei jedem Schritt nach rechts, nach hinten und nach oben.\n\n1. Wie sehen die drei Schichten aus? Gib für die Kugel genau in der Mitte die Farbe und die Zahl ihrer nächsten Nachbarn an.\n2. Oben in der Mitte zählt jemand weniger Nachbarn. Welche Zahl findest du dort? Begründe, welche Koordinationszahl du für das Innere eines großen Kristalls angeben würdest.\n3. Warum kann eine feste Probe trotz der Ladungen praktisch keinen Strom leiten? Beschreibe, was sich beim Schmelzen ändert.\n\nSchreib einfach, was dir dazu einfällt. Wenn du an einer Stelle unsicher bist, sag es gern, dann gehen wir sie gemeinsam durch."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "3cde74ac-54ee-59cb-b314-b5b8ceecbd77",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "3cde74ac-54ee-59cb-b314-b5b8ceecbd77"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "950c73c6-4ed1-488a-9267-1142e95e0055",
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 14
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "950c73c6-4ed1-488a-9267-1142e95e0055",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "3cde74ac-54ee-59cb-b314-b5b8ceecbd77"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "950c73c6-4ed1-488a-9267-1142e95e0055",
+      "expectedStateVersion": 14,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "coach",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "950c73c6-4ed1-488a-9267-1142e95e0055",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 24.4,
+    "learner": 2.3
+   }
+  }
+ ]
+}

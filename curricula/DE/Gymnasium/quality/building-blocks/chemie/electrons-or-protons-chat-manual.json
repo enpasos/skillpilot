@@ -1,0 +1,1154 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "94c2ffd6-9dda-51c9-8f31-6cc43dd0e38d",
+ "label": "electrons-or-protons",
+ "title": "Elektronen oder Protonen?",
+ "taskId": "7745a2cf-8077-5ef6-b2e1-27f10bdc81c4",
+ "contentSha256": "sha256:ecd4e31d7686ff5813d881bacd7a57bad5e9fc07eb233f887e2a4781d64413d1",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "48e2259ec6e8a48a2e8cc14bf20b965030582f73",
+  "backendBuild": "48e2259ec6e8a48a2e8cc14bf20b965030582f73",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:379dcae415b5cbad7c958ddee1df483e3f79842dad73f95640df280889dabed6"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:5f6a1fb31dfe3372380c89e36b5c4d2cb9db9866ed578841832bd2edb47f8bbb",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:3a0c1b8482aa64735efb06b63b6bea4d6d251d080cf8536dc69aabd0636e8257",
+    "scripts/config/claude-plugin-e2e.json": "sha256:b35c2bc41c76ef8b8c8cf26c8c97e66fea5d03286e0a82a679e49019e2e06284",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:4f7f19c4e20176a56366e79106499d554bf78100d8d3a42be67dcbe12a0a48ca"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-4bc90d82",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "electrons-or-protons"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 14,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-4bc90d82/manual/walk-manual-transcript-14.json",
+   "finalSha256": "sha256:a9c27a7ae274d2cc97c065579b30eed31e5ebda7ff592b2a79464d2a30aa65e7",
+   "sha256": "sha256:c1225b4a827195d462608b72a63d1c8f033d5d82312f613535b90028cfbe1748",
+   "bytes": 45495,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 28,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "1f30d81c-8a26-5675-8c0a-1cb82e96d3ba",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 2
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "22133f29-ef02-4408-8f8d-2bbea3275d91",
+     "completed": true,
+     "turn": 7,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "1f30d81c-8a26-5675-8c0a-1cb82e96d3ba",
+     "completed": true,
+     "turn": 3,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 5,
+   "conversation": 1,
+   "stoppedAtGoalId": "22133f29-ef02-4408-8f8d-2bbea3275d91",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 6,
+   "newLearningSession": true,
+   "resumedAtGoalId": "22133f29-ef02-4408-8f8d-2bbea3275d91",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "7745a2cf-8077-5ef6-b2e1-27f10bdc81c4",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:58ab94167ee1cff3f385c9b765ccbcd3d12381de8beb2c3440d19233e8445d16",
+    "rubricRevision": "sha256:14ee110723bbb0c1d86c9a57040833d01408fcc8ffddfba9653eff47ec2c1142",
+    "fingerprint": "sha256:73d85f5a7eb262840b1a12dab19c1a882f3cba8329e34d1db7ea88dbc4e615d7",
+    "passedAt": "2026-12-24T19:30:44.883554Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 8,
+   "taskCoverage": 0.943,
+   "handedInTurn": 9,
+   "evaluatedInTurn": 9,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 9,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 9,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:58ab94167ee1cff3f385c9b765ccbcd3d12381de8beb2c3440d19233e8445d16",
+    "rubricRevision": "sha256:14ee110723bbb0c1d86c9a57040833d01408fcc8ffddfba9653eff47ec2c1142",
+    "fingerprint": "sha256:73d85f5a7eb262840b1a12dab19c1a882f3cba8329e34d1db7ea88dbc4e615d7",
+    "passedAt": "2026-12-24T19:30:44.883554Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "28bb9d15-f865-5843-a035-6066580fea64",
+   "toTitle": "Säuren und Basen nach Arrhenius erklären",
+   "to": {
+    "outside": true
+   },
+   "turn": 13,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 2,
+   "goalId": "1f30d81c-8a26-5675-8c0a-1cb82e96d3ba",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 4,
+   "goalId": "22133f29-ef02-4408-8f8d-2bbea3275d91",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 8,
+   "goalId": "7745a2cf-8077-5ef6-b2e1-27f10bdc81c4",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 13,
+   "goalId": "28bb9d15-f865-5843-a035-6066580fea64",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 14,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T19:28:37.119Z",
+   "endedAt": "2026-12-24T19:29:46.199Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-24T19:29:46.868Z",
+   "endedAt": "2026-12-24T19:31:45.003Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "22133f29-ef02-4408-8f8d-2bbea3275d91": "Einfache Redoxgleichungen aus Teilgleichungen aufstellen",
+  "1f30d81c-8a26-5675-8c0a-1cb82e96d3ba": "Redox- und Säure-Base-Reaktionen unterscheiden",
+  "7745a2cf-8077-5ef6-b2e1-27f10bdc81c4": "Die Lücke im Laborheft",
+  "28bb9d15-f865-5843-a035-6066580fea64": "Säuren und Basen nach Arrhenius erklären",
+  "bbe038e9-86ed-5ec6-ab33-316758ddb16d": "Elektronenpaarbindung mit Orbitalüberlappung erklären",
+  "1e372b97-6f1c-596c-8a8b-fc03193d784a": "Lernkarten - Chemische Grundlagen"
+ },
+ "cost": {
+  "coachUsd": 0.9729,
+  "learnerUsd": 0.2069,
+  "totalUsd": 1.1798
+ },
+ "startedAt": "2026-12-24T19:28:37.119Z",
+ "finishedAt": "2026-12-24T19:31:45.003Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Willkommen zurück! Du lernst Chemie (Sekundarstufe I) und hast bisher 28 von 173 Lernzielen mit eigenen Nachweisen belegt. Im Moment ist noch kein Lernziel aktiv. Zur Auswahl stehen diese beiden:\n\n1. **Einfache Redoxgleichungen aus Teilgleichungen aufstellen**: Du formulierst für einfache Redoxreaktionen in wässrigen Lösungen die Teilgleichungen von Oxidation und Reduktion. Dann fasst du sie zu einer Gesamtgleichung zusammen, in der gleich viele Elektronen abgegeben wie aufgenommen werden.\n2. **Redox- und Säure-Base-Reaktionen unterscheiden**: Du grenzt beide Reaktionstypen gegeneinander ab. Dazu vergleichst du Elektronen- und Protonenübertragungen an Beispielen wie unedlen Metallen oder Carbonaten in sauren Lösungen.\n\nMit welchem möchtest du weitermachen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "22133f29-ef02-4408-8f8d-2bbea3275d91"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "22133f29-ef02-4408-8f8d-2bbea3275d91"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.3
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Redox- und Säure-Base-Reaktionen unterscheiden\n\nStell dir Salzsäure vor, in die du zwei Dinge gibst: ein Stück Magnesium und ein Stück Kalkstein. Beide sprudeln. Ist es dasselbe Gas, und läuft auch dieselbe Art von Reaktion ab?\n\n- **Magnesium:** Mg gibt zwei Elektronen ab (Mg → Mg²⁺ + 2 e⁻). Oxonium-Ionen nehmen sie auf, und es entsteht Wasserstoff: Mg + 2 H₃O⁺ → Mg²⁺ + H₂ + 2 H₂O. Hier werden **Elektronen** übertragen. Das ist eine **Redoxreaktion**.\n- **Kalkstein:** Das Carbonat-Ion nimmt von Oxonium-Ionen **Protonen** auf. Dabei entsteht über Hydrogencarbonat Kohlensäure, die in Wasser und CO₂ zerfällt: CO₃²⁻ + 2 H₃O⁺ → CO₂ + 3 H₂O. Das ist eine **Säure-Base-Reaktion**.\n\nDie Blasen verraten dir also weder die Gasart noch die Reaktionsart. Auch die Säure allein entscheidet das nicht. Entscheidend ist, was übertragen wird.\n\n**Aufgabe:** Eine Klasse vergleicht Ethylamin und Natrium mit Wasser. In beiden Fällen wird die Lösung alkalisch. Beide Versuche bleiben im Fachraum, denn Natrium reagiert heftig mit Wasser.\n\nCH₃CH₂NH₂ + H₂O → CH₃CH₂NH₃⁺ + OH⁻\n2 Na + 2 H₂O → 2 Na⁺ + H₂ + 2 OH⁻\n\n1. Warum werden beide Lösungen alkalisch?\n2. Ordne jede Reaktion ein (Redox oder Säure-Base). Was gibt Wasser dabei jeweils ab oder nimmt es auf? Nenne auch den Reaktionspartner.\n3. In beiden Gleichungen steht rechts ein einfach positives Ion. Erkläre an den Formeln, wie es jeweils zu dieser Ladung kommt.\n\nSchreib einfach auf, was du dazu denkst. Wenn dir etwas unklar ist, erkläre ich es dir gern genauer."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "1f30d81c-8a26-5675-8c0a-1cb82e96d3ba",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 9
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1f30d81c-8a26-5675-8c0a-1cb82e96d3ba",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "22133f29-ef02-4408-8f8d-2bbea3275d91"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "1f30d81c-8a26-5675-8c0a-1cb82e96d3ba",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1f30d81c-8a26-5675-8c0a-1cb82e96d3ba",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.3,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Warum alkalisch?**\nIn beiden Fällen entstehen OH⁻-Ionen. Mehr OH⁻ als H₃O⁺ in der Lösung heißt alkalisch.\n\n**2. Einordnung**\n- Ethylamin + Wasser: Säure-Base-Reaktion. Wasser gibt ein Proton (H⁺) ab und ist hier die Säure. Das Ethylamin nimmt es auf und ist die Base. Dabei bleibt ein OH⁻ übrig.\n- Natrium + Wasser: Redoxreaktion. Natrium gibt je Atom ein Elektron ab (Na → Na⁺ + e⁻), es wird oxidiert. Wasser nimmt Elektronen auf und wird reduziert: 2 H₂O + 2 e⁻ → H₂ + 2 OH⁻. Wasser ist hier das Oxidationsmittel, Natrium das Reduktionsmittel.\n\n**3. Ladung des Ions**\n- CH₃CH₂NH₂ ist ungeladen. Es nimmt ein H⁺ auf und wird zu CH₃CH₂NH₃⁺. Ein Proton bringt eine positive Ladung mit, also ist das Ion einfach positiv.\n- Na hat 11 Elektronen. Es gibt eines ab und hat dann 11 Protonen, aber nur 10 Elektronen. Das ergibt Na⁺.\n\nKontrolle: Bei der Natrium-Gleichung ist links alles ungeladen und rechts 2 Na⁺ + 2 OH⁻, also 2+ und 2−. Das passt.",
+   "coach": [
+    "Das war sauber gelöst. In meiner Einschätzung hast du das Lernziel „Redox- und Säure-Base-Reaktionen unterscheiden“ gemeistert, und es ist gespeichert.\n\nDas hast du gezeigt:\n- **Alkalische Wirkung:** Du hast sie in beiden Fällen mit den entstehenden OH⁻-Ionen erklärt.\n- **Ethylamin und Wasser:** Du hast die Reaktion als Säure-Base-Reaktion erkannt. Wasser gibt ein Proton ab und ist die Säure, Ethylamin nimmt es auf und ist die Base.\n- **Natrium und Wasser:** Du hast die Reaktion als Redoxreaktion erkannt. Na wird oxidiert und ist das Reduktionsmittel. Wasser wird reduziert und ist das Oxidationsmittel (2 H₂O + 2 e⁻ → H₂ + 2 OH⁻).\n- **Ladung der Ionen:** Du hast sie jeweils richtig begründet. Das Ethylammonium-Ion ist positiv, weil es ein Proton aufnimmt. Na⁺ ist positiv, weil Natrium ein Elektron abgibt.\n- **Ladungsbilanz:** Mit der Kontrolle der Natrium-Gleichung (2+ und 2− rechts) hast du von dir aus noch eine Probe gemacht.\n\nAls Nächstes steht **Einfache Redoxgleichungen aus Teilgleichungen aufstellen** an. Dort formulierst du Oxidation und Reduktion getrennt und fasst sie so zusammen, dass die Elektronenzahl stimmt. Dafür hast du jetzt die richtige Grundlage.\n\nPasst es für dich, damit weiterzumachen, oder möchtest du vorher noch bei diesem Thema bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "1f30d81c-8a26-5675-8c0a-1cb82e96d3ba",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "1f30d81c-8a26-5675-8c0a-1cb82e96d3ba",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "22133f29-ef02-4408-8f8d-2bbea3275d91"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.2,
+    "learner": 5
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Einfache Redoxgleichungen aus Teilgleichungen aufstellen\n\nIn jedem Handy verbinden schmale Kupferbahnen die Bauteile. Zwischen den Bahnen wird das überschüssige Kupfer weggeätzt, und zwar mit einer Lösung, die Fe³⁺-Ionen enthält. Die Fe³⁺-Ionen nehmen Elektronen vom Kupfer auf. Dabei entstehen Fe²⁺ und Cu²⁺. Wie viele Eisen-Ionen braucht man für ein Kupferatom?\n\n**Die Methode:** Du schreibst Oxidation und Reduktion getrennt auf.\n\n- Oxidation: Cu → Cu²⁺ + 2 e⁻\n- Reduktion: Fe³⁺ + e⁻ → Fe²⁺\n\nEin Kupferatom gibt zwei Elektronen ab, ein Eisen-Ion nimmt aber nur eines auf. Deshalb verdoppelst du die Reduktion: 2 Fe³⁺ + 2 e⁻ → 2 Fe²⁺. Jetzt passen die Elektronenzahlen. Du addierst beide Seiten und streichst die Elektronen:\n\nCu + 2 Fe³⁺ → Cu²⁺ + 2 Fe²⁺\n\nZur Kontrolle prüfst du die Ladung: links 2 · (+3) = +6, rechts (+2) + 2 · (+2) = +6. Beim Ausgleichen änderst du nur die Zahl vor der Formel, nie die Ladung eines Ions.\n\n**Deine Aufgabe:** Ein Teilchenmodell zeigt, wie gelöstes Chlor mit Eisen-Ionen in Wasser reagiert. Aus Fe²⁺ wird Fe³⁺. Aus einem Chlormolekül Cl₂ entstehen zwei Chlorid-Ionen Cl⁻.\n\n1. Schreibe die Teilgleichungen für Oxidation und Reduktion.\n2. Fasse sie zu einer Redoxgleichung zusammen und prüfe die Ladungen.\n3. Im Modell zählst du 18 neu entstandene Fe³⁺-Ionen. Wie viele Chlormoleküle haben in diesem Schritt reagiert? Zeige den Weg über die Elektronen.\n\nSchreib auf, wie du es lösen würdest. Wenn du irgendwo hängst, helfe ich dir gern."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "22133f29-ef02-4408-8f8d-2bbea3275d91",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 11
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "22133f29-ef02-4408-8f8d-2bbea3275d91",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "22133f29-ef02-4408-8f8d-2bbea3275d91",
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "22133f29-ef02-4408-8f8d-2bbea3275d91",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.7,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. Das Ziel „Redox- und Säure-Base-Reaktionen unterscheiden“ ist gespeichert. Bei den Redoxgleichungen geht es beim nächsten Mal weiter. Bis dahin alles Gute und frohe Weihnachten!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "22133f29-ef02-4408-8f8d-2bbea3275d91",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.6
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Einfache Redoxgleichungen aus Teilgleichungen aufstellen\n\nSchön, dass du weitermachst! Du kennst schon die Redoxbegriffe. Jetzt geht es darum, die Elektronen so abzustimmen, dass beide Teilgleichungen zusammenpassen.\n\n**Ausgangsfrage:** Beim Ätzen einer Handy-Leiterplatte gibt Kupfer Elektronen ab. Eisen-Ionen nehmen sie auf. Wie viele Eisen-Ionen braucht man für ein Kupferatom?\n\n- Oxidation: Cu → Cu²⁺ + 2 e⁻\n- Reduktion: Fe³⁺ + e⁻ → Fe²⁺\n\nEin Eisen-Ion nimmt nur ein Elektron auf, das Kupfer gibt aber zwei ab. Deshalb verdoppelst du die Reduktion: 2 Fe³⁺ + 2 e⁻ → 2 Fe²⁺. Dann addierst du beide Teilgleichungen und streichst die Elektronen:\n\nCu + 2 Fe³⁺ → Cu²⁺ + 2 Fe²⁺\n\nZur Kontrolle prüfst du die Ladung. Links steht 2 · (+3) = +6, rechts +2 + 2 · (+2) = +6. Das passt. Wichtig: Beim Ausgleichen änderst du nur die Zahl der Teilchen vor den Formeln, nie die Ladung der Ionen.\n\n**Jetzt bist du dran:**\n\nEin Teilchenmodell zeigt, wie gelöstes Chlor mit Eisen-Ionen in Wasser reagiert. Aus Fe²⁺ wird Fe³⁺. Aus einem Chlormolekül Cl₂ entstehen zwei Chlorid-Ionen Cl⁻.\n\n1. Schreibe die Teilgleichungen für Oxidation und Reduktion.\n2. Fasse sie zu einer Redoxgleichung zusammen und prüfe die Ladungen.\n3. Im Modell zählst du 18 neu entstandene Fe³⁺-Ionen. Wie viele Chlormoleküle haben in diesem Schritt reagiert? Zeige den Weg über die Elektronen.\n\nWenn du an einer Stelle unsicher bist, sag Bescheid. Dann erkläre ich es dir gern noch einmal anders."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "22133f29-ef02-4408-8f8d-2bbea3275d91",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "22133f29-ef02-4408-8f8d-2bbea3275d91",
+      "expectedStateVersion": 11
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "22133f29-ef02-4408-8f8d-2bbea3275d91",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.3
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Teilgleichungen**\n- Oxidation: Fe²⁺ → Fe³⁺ + e⁻\n- Reduktion: Cl₂ + 2 e⁻ → 2 Cl⁻\n\n**2. Redoxgleichung**\nDas Chlor nimmt 2 Elektronen auf, ein Eisen-Ion gibt aber nur 1 ab. Also verdoppele ich die Oxidation:\n2 Fe²⁺ → 2 Fe³⁺ + 2 e⁻\n\nAddieren und die 2 e⁻ streichen:\n2 Fe²⁺ + Cl₂ → 2 Fe³⁺ + 2 Cl⁻\n\nLadungskontrolle:\nlinks 2 · (+2) + 0 = +4\nrechts 2 · (+3) + 2 · (−1) = +6 − 2 = +4\nDas passt.\n\n**3. 18 neue Fe³⁺-Ionen**\nJedes Fe²⁺ gibt 1 e⁻ ab, also werden 18 Elektronen abgegeben.\nJedes Cl₂ nimmt 2 e⁻ auf, also 18 : 2 = 9 Chlormoleküle.\nKontrolle mit der Gleichung: 2 Fe³⁺ entstehen pro 1 Cl₂, also 18 : 2 = 9. Das stimmt.\n\nEs haben 9 Chlormoleküle reagiert.",
+   "coach": [
+    "Das hast du sauber gelöst, und ich habe es gespeichert. Nach meiner Einschätzung hast du dieses Lernziel gemeistert.\n\n- **Teilgleichungen:** Du hast Oxidation (Fe²⁺ → Fe³⁺ + e⁻) und Reduktion (Cl₂ + 2 e⁻ → 2 Cl⁻) richtig aufgestellt.\n- **Elektronen abgestimmt:** Du hast erkannt, dass Chlor zwei Elektronen aufnimmt, ein Eisen-Ion aber nur eins abgibt. Deshalb hast du die Oxidation verdoppelt. Die Gesamtgleichung 2 Fe²⁺ + Cl₂ → 2 Fe³⁺ + 2 Cl⁻ stimmt.\n- **Ladungskontrolle:** Du hast beide Seiten geprüft (+4 gleich +4).\n- **Transfer:** 18 Fe³⁺ bedeuten 18 abgegebene Elektronen. Jedes Cl₂ nimmt 2 auf, also reagieren 9 Chlormoleküle. Das hast du auch über das Verhältnis in der Gleichung kontrolliert.\n\nAls Nächstes steht eine Prüfung an: „Die Lücke im Laborheft“. Dabei erschließt du eine Ionenladung aus der Wasserstoffbildung, stellst eine Redoxgleichung aus Teilgleichungen auf und vergleichst den Vorgang mit der Reaktion eines Metalloxids in Säure.\n\nPasst es für dich, damit weiterzumachen? Oder möchtest du vorher noch etwas zu Redoxgleichungen fragen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "22133f29-ef02-4408-8f8d-2bbea3275d91",
+      "expectedStateVersion": 11
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "22133f29-ef02-4408-8f8d-2bbea3275d91",
+      "savedMastery": 1,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "7745a2cf-8077-5ef6-b2e1-27f10bdc81c4"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.7,
+    "learner": 4.5
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Die Lücke im Laborheft\n\nDas ist eine Prüfung. Du arbeitest allein daran und gibst sie am Ende einmal komplett ab. Vorher bespreche ich keine Teile und gebe keine Hinweise. Du kannst höchstens **12 Punkte** erreichen.\n\n---\n\nIn einem erfundenen Laborheft fehlt die Ladung eines Metall-Ions. Der Buchstabe M steht für das unbekannte Metall. Du wertest nur den Bericht aus.\n\n**A · Die Gasprobe**\n\nIn einer sauren Lösung reagieren Metallatome mit Oxonium-Ionen. Es entstehen nur gleich geladene Metall-Ionen, Wasserstoff und Wasser. Wenn im Modell acht Metallatome reagieren, entstehen zwölf Wasserstoffmoleküle. Es läuft keine weitere Reaktion ab.\n\n1. Welche Ladung trägt ein Metall-Ion? Leite sie aus der Gasbildung her. Zeige dabei, wie viele Elektronen für die zwölf Moleküle nötig sind.\n2. Schreibe beide Teilgleichungen auf. Gehe bei der Bildung von Wasserstoff von Oxonium-Ionen aus. Beschrifte sie mit Oxidation und Reduktion.\n3. Setze die Teilgleichungen zur Gesamtgleichung mit den kleinsten ganzen Zahlen zusammen. Zeige den Elektronenausgleich und prüfe die Gesamtladung auf jeder Seite.\n\n**B · Die zweite Seite**\n\nIn einer anderen Probe reagiert Zinkoxid mit einer sauren Lösung. Im festen Zinkoxid liegen bereits Zink-Ionen, Zn²⁺, und Oxid-Ionen, O²⁻, vor.\n\nZnO + 2 H₃O⁺ → Zn²⁺ + 3 H₂O\n\nAm Rand liest du die Notiz: „In beiden Lösungen findet man nachher positive Metall-Ionen. Also wurden in beiden Reaktionen Elektronen abgegeben.“\n\n1. Was stimmt an der Notiz?\n2. Was nehmen die Oxonium-Ionen in jeder Probe auf oder was geben sie ab? Nenne den jeweiligen Partner und ordne damit beide Reaktionen ein.\n3. Erkläre, woher die drei Wassermoleküle in der zweiten Probe kommen.\n\n---\n\nSchreib deine Lösung in den Chat und schick sie als Ganzes ab. Wenn du nicht weiterkommst, kannst du auch abgeben, was du hast. Das wird dann so bewertet."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "7745a2cf-8077-5ef6-b2e1-27f10bdc81c4",
+      "expectedStateVersion": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 13
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7745a2cf-8077-5ef6-b2e1-27f10bdc81c4",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7745a2cf-8077-5ef6-b2e1-27f10bdc81c4",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil A · Die Gasprobe**\n\n**1. Ladung des Metall-Ions**\nEin H₂-Molekül braucht 2 Elektronen: 2 H₃O⁺ + 2 e⁻ → H₂ + 2 H₂O.\nFür 12 H₂ sind das 12 · 2 = 24 Elektronen.\nDiese 24 Elektronen geben die 8 Metallatome ab. Pro Atom sind das 24 : 8 = 3 Elektronen.\nJedes Atom gibt also 3 e⁻ ab. Das Metall-Ion ist **M³⁺**.\nKontrolle: 8 · 3 = 24 abgegebene Elektronen und 12 · 2 = 24 aufgenommene Elektronen. Das passt.\n\n**2. Teilgleichungen**\n- Oxidation: M → M³⁺ + 3 e⁻\n- Reduktion: 2 H₃O⁺ + 2 e⁻ → H₂ + 2 H₂O\n\n**3. Gesamtgleichung**\nDas kleinste gemeinsame Vielfache von 3 und 2 ist 6. Ich multipliziere die Oxidation mit 2 und die Reduktion mit 3:\n- 2 M → 2 M³⁺ + 6 e⁻\n- 6 H₃O⁺ + 6 e⁻ → 3 H₂ + 6 H₂O\n\nIch addiere beide Gleichungen und streiche die 6 e⁻:\n**2 M + 6 H₃O⁺ → 2 M³⁺ + 3 H₂ + 6 H₂O**\n\nLadungskontrolle:\n- links: 0 + 6 · (+1) = +6\n- rechts: 2 · (+3) + 0 + 0 = +6\n\nDas passt. Mit 8 M (Faktor 4) entstehen 12 H₂, wie im Modell.\n\n**Teil B · Die zweite Seite**\n\n**1. Was stimmt an der Notiz?**\nRichtig ist, dass nachher in beiden Lösungen positive Metall-Ionen vorliegen. Falsch ist der Schluss, dass in beiden Reaktionen Elektronen abgegeben wurden. Im Zinkoxid liegen schon Zn²⁺-Ionen vor, und sie bleiben Zn²⁺. Die Ladung ändert sich nicht, also gibt es keine Elektronenabgabe. Dass positive Ionen vorhanden sind, beweist keine Oxidation.\n\n**2. Was machen die Oxonium-Ionen?**\n- Probe A (Metall): Oxonium-Ionen **nehmen Elektronen auf** und werden zu H₂ (Reduktion). Der Partner ist das Metall, das Elektronen abgibt (Oxidation). Das ist eine **Redoxreaktion**.\n- Probe B (ZnO): Oxonium-Ionen **geben H⁺ (Protonen) ab**. Der Partner ist das Oxid-Ion O²⁻, das die Protonen aufnimmt. Es werden keine Elektronen übertragen. Das ist eine **Protonenübertragung (Säure-Base-Reaktion)**, keine Redoxreaktion.\n\n**3. Woher kommen die drei Wassermoleküle?**\n- Das Oxid-Ion O²⁻ nimmt 2 H⁺ auf und wird zu 1 H₂O.\n- Die beiden H₃O⁺ haben je ein H⁺ abgegeben und werden dadurch zu 2 H₂O.\n\nZusammen sind das 1 + 2 = 3 H₂O. Kontrolle der Ladung: links +2 (aus 2 H₃O⁺) und 0 (aus ZnO), rechts +2 (aus Zn²⁺). Das passt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung „Die Lücke im Laborheft“ mit **12 von 12 Punkten** bestanden. Nach meiner Einschätzung ist das Lernziel gemeistert, und ich habe es gespeichert.\n\n**Bewertung nach Kriterien**\n\n- **A1, Ladung herleiten (3/3):** Du hast gezeigt, dass für 12 H₂ genau 24 Elektronen nötig sind. Diese 24 stammen von 8 Metallatomen, jedes gibt also 3 ab. Das Ion ist M³⁺. Deine Gegenprobe (8 · 3 = 24 = 12 · 2) war sauber.\n- **A2, Teilgleichungen (3/3):** M → M³⁺ + 3 e⁻ und 2 H₃O⁺ + 2 e⁻ → H₂ + 2 H₂O sind atom- und ladungsmäßig ausgeglichen. Die Beschriftung mit Oxidation und Reduktion stimmt.\n- **A3, Gesamtgleichung (3/3):** Du hast über das kleinste gemeinsame Vielfache 6 ausgeglichen. 2 M + 6 H₃O⁺ → 2 M³⁺ + 3 H₂ + 6 H₂O stimmt mit der Musterlösung überein. Die Ladung hast du auf beiden Seiten mit +6 geprüft.\n- **B, Redox oder Säure-Base (3/3):** Du hast die Notiz richtig eingeordnet. Positive Metall-Ionen sind in beiden Lösungen vorhanden. Daraus folgt aber keine Elektronenabgabe, denn Zn²⁺ ist schon im Oxid vorhanden und bleibt unverändert. Bei der ersten Probe nehmen die Oxonium-Ionen Elektronen vom Metall auf (Redoxreaktion). Bei ZnO geben sie Protonen an O²⁻ ab (Säure-Base-Reaktion). Auch die drei Wassermoleküle hast du richtig erklärt: 1 aus O²⁻ + 2 H⁺ und 2 aus den beiden H₃O⁺.\n\nIm Vergleich mit der Musterlösung fehlt nichts. Besonders gut finde ich, dass du die Ladungsänderung als Kriterium für die Elektronenübertragung genutzt hast.\n\nIm Moment gibt es keinen weiteren Lernschritt, den ich dir direkt vorschlagen kann. Der nächste Schritt hängt davon ab, wie dein Curriculum weitergeht. Möchtest du jetzt weitermachen, damit ich nachsehe, was als Nächstes ansteht? Oder möchtest du hier erst einmal Schluss machen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "7745a2cf-8077-5ef6-b2e1-27f10bdc81c4"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "7745a2cf-8077-5ef6-b2e1-27f10bdc81c4",
+      "expectedStateVersion": 13,
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "7745a2cf-8077-5ef6-b2e1-27f10bdc81c4",
+      "savedMastery": 1,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.3,
+    "learner": 12.3
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Vielen Dank für die Bewertung! Ich habe heute noch Zeit und möchte gern weiterlernen. Bitte schau nach, was als Nächstes ansteht, dann mache ich damit weiter.",
+   "coach": [
+    "Ich habe nachgesehen. Zurzeit gibt es kein einzelnes Lernziel, das ich dir direkt vorschlagen oder starten kann. Der Abschnitt „Elektronen oder Protonen?“ ist damit abgeschlossen: Alle 3 Lernziele sind gemeistert, die Prüfung eingeschlossen. Einen Lernplan gibt es nicht, deshalb wird auch nichts automatisch ausgewählt.\n\nDu kannst den Fokus aber auf einen größeren Lernbereich legen. Dort sucht das System dir dann die nächsten passenden Ziele heraus. Zur Wahl stehen:\n\n- **Klasse 10**\n- **Sekundarstufe I**\n- **Chemie** (gesamtes Fach)\n\nWenn du an Klasse 10 weiterarbeiten willst, passt das am besten. Dort liegen die Aufgaben nach den Redoxreaktionen, zum Beispiel „Zwei Beutel fürs Aquarium“ oder „Farbe für die Bühne“.\n\nWelchen Bereich möchtest du? Dann setze ich den Fokus und sehe nach, was als Nächstes freigeschaltet ist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 8.8,
+    "learner": 2
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich möchte gern mit **Klasse 10** weitermachen, so wie du es empfiehlst. Dort kommen die Aufgaben nach den Redoxreaktionen, zum Beispiel „Zwei Beutel fürs Aquarium“ oder „Farbe für die Bühne“. Bitte setze den Fokus darauf und sieh nach, was als Nächstes freigeschaltet ist.",
+   "coach": [
+    "Der Fokus liegt jetzt auf **Klasse 10**. Du hast dort 5 von 59 Zielen gemeistert.\n\n**Zuerst die Karteikarten:** In dieser Einheit ist 1 Karteikarte fällig. Du kannst sie zuerst durchgehen, wenn du möchtest.\n\n**Danach stehen diese Lernziele zur Wahl:**\n\n*Bindung und Teilchenmodelle*\n1. Elektronenpaarbindung mit Orbitalüberlappung erklären\n2. Orbitalmodell und Valenzstrichschreibweise anwenden\n3. Molekulare und ionogene Verbindungen unterscheiden\n4. Chemische Fach- und Symbolsprache ebenengerecht verwenden\n\n*Energie*\n\n5. Energieumsatz mit Bindungsänderungen erklären\n6. Kohlenstoffdioxid und Reaktionswärme von Brennstoffen vergleichen\n\n*Säuren, Basen und Salze*\n\n7. Säuren und Basen nach Arrhenius erklären\n8. Reversibilität von Protonenübergängen ableiten\n9. Neutralisation auf Teilchenebene erklären\n10. pH-Werte in Alltag, Technik und Biologie erörtern\n11. Halogenide, Sulfate, Nitrate und Carbonate einordnen\n12. Ionen nachweisen und Salzzusammensetzung bestimmen\n\n*Anwendung und Darstellung*\n\n13. Chemische Anwendungen und ihre gesellschaftliche Bedeutung diskutieren\n14. Chemische Informationen in geeignete Darstellungen überführen\n\nDie Prüfungen „Zwei Beutel fürs Aquarium“ und „Farbe für die Bühne“ sind noch nicht startbar. Dafür fehlen noch Vorbereitungsziele aus dieser Liste.\n\nNach deinem Redox-Thema würde ich **„Säuren und Basen nach Arrhenius erklären“** (Nr. 7) empfehlen. Es knüpft an die Oxonium-Ionen aus deiner Prüfung an.\n\nWomit möchtest du anfangen: mit der Karteikarte oder direkt mit einem Lernziel? Sag mir einfach die Nummer."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-seki-chemistry:structure:chemistry-j10"
+      ],
+      "expectedStateVersion": 14
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 15
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "bbe038e9-86ed-5ec6-ab33-316758ddb16d"
+       ],
+       "offered": 14
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 12,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich möchte zuerst die Karteikarte durchgehen und danach mit dem Lernziel **„Säuren und Basen nach Arrhenius erklären“** (Nr. 7) weitermachen, so wie du es empfiehlst.",
+   "coach": [
+    "Die Karteikarte ist bereit. Du siehst sie im Kartenfenster. Bewerte sie dort. Den Inhalt zeige ich hier nicht im Chat.\n\nSag mir danach einfach Bescheid, dass du fertig bist. Dann lade ich den aktuellen Stand neu und starte mit dir „Säuren und Basen nach Arrhenius erklären“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "1e372b97-6f1c-596c-8a8b-fc03193d784a",
+      "practiceScopeId": "chemistry-j10",
+      "expectedStateVersion": 15
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 15,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 4.6,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 13,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich bin mit der Karteikarte fertig. Bitte starte jetzt mit dem Lernziel **„Säuren und Basen nach Arrhenius erklären“** (Nr. 7).",
+   "coach": [
+    "Dein aktives Lernziel: Säuren und Basen nach Arrhenius erklären\n\nGut, dass die Karteikarte erledigt ist. Du kennst schon Oxonium-Ionen aus der Prüfung, jetzt schauen wir uns an, wo sie herkommen.\n\n**Ist das Gas HCl schon Salzsäure?** Nein. Chlorwasserstoff besteht aus Molekülen. Erst die Lösung in Wasser heißt Salzsäure. Nach Arrhenius gibt eine Säure in Wasser H⁺ ab. Das bleibt aber nicht frei, sondern bindet sich sofort an ein Wassermolekül:\n\nHCl + H₂O → H₃O⁺ + Cl⁻\n\nZwei der drei H-Atome im Oxonium-Ion bringt das Wasser mit, eines kommt vom HCl. Die zusätzlichen H₃O⁺ machen die Lösung sauer.\n\n**Basen** erhöhen in Wasser die Zahl der Hydroxid-Ionen. Bei NaOH liegen Na⁺ und OH⁻ schon im festen Gitter. Wasser trennt sie nur, sodass sie beweglich werden:\n\nNaOH → Na⁺ + OH⁻\n\nDas ergibt Natronlauge. Aus KOH wird Kalilauge.\n\n**Namen und Formeln, die du immer wieder brauchst:**\n- Salpetersäure HNO₃ (Rest: Nitrat-Ion NO₃⁻)\n- Schwefelsäure H₂SO₄\n- Phosphorsäure H₃PO₄\n- Kohlensäure H₂CO₃ (zerfällt in Wasser und CO₂)\n- Bariumhydroxid Ba(OH)₂ (Lösung: Barytwasser)\n\nEin H in der Formel macht noch keine Säure. Bei NaOH bleibt das H Teil des Hydroxid-Ions.\n\n**Jetzt bist du dran:**\n\n1. Schwefelsäure H₂SO₄ gibt im ersten Schritt ein H⁺ an Wasser ab. Das zurückbleibende Ion heißt Hydrogensulfat-Ion. Welche Formel hat es? Schreibe die Gleichung für diesen Schritt und erkläre, warum die Lösung sauer wird.\n2. Die klare Lösung von Calciumhydroxid Ca(OH)₂ heißt Kalkwasser. Wie viele Hydroxid-Ionen kommen auf ein Calcium-Ion? Leite daraus die Ladung des Calcium-Ions ab. Schreibe die Gleichung für den Teil, der sich löst. Warum ist Kalkwasser alkalisch?\n3. Vergleiche die Rolle des Wassers in beiden Gleichungen. Warum steht es nur bei einer links?\n\nWenn dir etwas unklar ist, frag einfach nach. Dann erkläre ich es dir gern noch einmal anders."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "bbe038e9-86ed-5ec6-ab33-316758ddb16d"
+       ],
+       "offered": 14
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "28bb9d15-f865-5843-a035-6066580fea64",
+      "expectedStateVersion": 16
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 17
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "28bb9d15-f865-5843-a035-6066580fea64",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "bbe038e9-86ed-5ec6-ab33-316758ddb16d"
+       ],
+       "offered": 13
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "28bb9d15-f865-5843-a035-6066580fea64",
+      "expectedStateVersion": 17
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "28bb9d15-f865-5843-a035-6066580fea64",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 18.3,
+    "learner": 2
+   }
+  }
+ ]
+}

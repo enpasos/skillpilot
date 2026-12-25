@@ -1,0 +1,1056 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "e216e891-a025-536e-9c39-bae8bb0c5d4a",
+ "label": "fuel-from-the-field",
+ "title": "Kraftstoff vom Acker",
+ "taskId": "3a28a6e6-bf49-5520-b610-410701bb44ed",
+ "contentSha256": "sha256:2b11fbdc0c5119dc3251d871b1d688d26387a96f6446c4a508e1234b5dc803e1",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "d29bbbf09e3ac4508b8c8e3657e526501ff4ed93",
+  "backendBuild": "d29bbbf09e3ac4508b8c8e3657e526501ff4ed93",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:6da9a8c633bc92088c056501015c71eb6dbbe654fec36cc89783baa4061767cc"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:5f6a1fb31dfe3372380c89e36b5c4d2cb9db9866ed578841832bd2edb47f8bbb",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:3a0c1b8482aa64735efb06b63b6bea4d6d251d080cf8536dc69aabd0636e8257",
+    "scripts/config/claude-plugin-e2e.json": "sha256:937686e10d215faf73c999fa1123ae91ec199215096e5e1294bb9381ab6fa2a9",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:4f7f19c4e20176a56366e79106499d554bf78100d8d3a42be67dcbe12a0a48ca"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-e4a1aa75",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "fuel-from-the-field"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 12,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-e4a1aa75/manual/walk-manual-transcript-12.json",
+   "finalSha256": "sha256:882ea9aa301084ac1ccdf52fb54d114c29c11fec1fcbaf0f49254e7e32df54d4",
+   "sha256": "sha256:cf8ed85359a5e067a247708477ae8edf7c0b6d4951d8b6b81c3a322f7d1dc2f4",
+   "bytes": 54447,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 22,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "223e33a4-5545-5332-ac4e-7d7a6cbc587c",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 1
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "223e33a4-5545-5332-ac4e-7d7a6cbc587c",
+     "completed": true,
+     "turn": 2,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "a76ab487-4663-5005-8454-cb3196f3773b",
+     "completed": true,
+     "turn": 6,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 4,
+   "conversation": 1,
+   "stoppedAtGoalId": "a76ab487-4663-5005-8454-cb3196f3773b",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 5,
+   "newLearningSession": true,
+   "resumedAtGoalId": "a76ab487-4663-5005-8454-cb3196f3773b",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "3a28a6e6-bf49-5520-b610-410701bb44ed",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:2a3526f39f62b2e4c299c1732d67f58d2041f6ee1fa21881d6819ab675573a3b",
+    "rubricRevision": "sha256:79897dfbb8ce9bae92593f8dbe724787eff333b7017a5711b64b3dc57a8396da",
+    "fingerprint": "sha256:c10983f25ac0dc11ba9104c5bc8a133575cd1cc8e9d3c88c3f8c51453f08fc51",
+    "passedAt": "2026-12-24T19:13:20.678927Z"
+   },
+   "earnedPoints": 20,
+   "maxPoints": 20,
+   "passingPoints": 17,
+   "presentedInTurn": 7,
+   "taskCoverage": 1,
+   "handedInTurn": 8,
+   "evaluatedInTurn": 8,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 8,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 20,
+   "savedInTurn": 8,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:2a3526f39f62b2e4c299c1732d67f58d2041f6ee1fa21881d6819ab675573a3b",
+    "rubricRevision": "sha256:79897dfbb8ce9bae92593f8dbe724787eff333b7017a5711b64b3dc57a8396da",
+    "fingerprint": "sha256:c10983f25ac0dc11ba9104c5bc8a133575cd1cc8e9d3c88c3f8c51453f08fc51",
+    "passedAt": "2026-12-24T19:13:20.678927Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "8ceb1749-fce0-584f-a2b8-0a309282329a",
+   "toTitle": "Fraktionierung und Cracken erklären",
+   "to": {
+    "outside": true
+   },
+   "turn": 11,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 1,
+   "goalId": "223e33a4-5545-5332-ac4e-7d7a6cbc587c",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 3,
+   "goalId": "a76ab487-4663-5005-8454-cb3196f3773b",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 7,
+   "goalId": "3a28a6e6-bf49-5520-b610-410701bb44ed",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 11,
+   "goalId": "8ceb1749-fce0-584f-a2b8-0a309282329a",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 6,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T19:10:33.094Z",
+   "endedAt": "2026-12-24T19:11:39.694Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-24T19:11:40.495Z",
+   "endedAt": "2026-12-24T19:14:21.409Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "223e33a4-5545-5332-ac4e-7d7a6cbc587c": "Biotreibstoffe nach Rohstoff und Herstellungsweg unterscheiden",
+  "a76ab487-4663-5005-8454-cb3196f3773b": "Bioethanolproduktion erklären",
+  "3a28a6e6-bf49-5520-b610-410701bb44ed": "Altes Brot im Tank",
+  "8ceb1749-fce0-584f-a2b8-0a309282329a": "Fraktionierung und Cracken erklären",
+  "2be9e61a-88ea-56fe-8294-ee46e3c9a8ef": "Rohstoffvorkommen reflektieren"
+ },
+ "cost": {
+  "coachUsd": 0.9736,
+  "learnerUsd": 0.2936,
+  "totalUsd": 1.2672
+ },
+ "startedAt": "2026-12-24T19:10:33.094Z",
+ "finishedAt": "2026-12-24T19:14:21.409Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Du kannst gerade mit zwei Lernzielen in Chemie (Grundkurs, Oberstufe) weitermachen:\n\n1. **Biotreibstoffe nach Rohstoff und Herstellungsweg unterscheiden.** Du unterscheidest Pflanzenöl, Biodiesel und Bioethanol nach Rohstoff, Stoffklasse und Herstellungsweg. Du erklärst, was dabei physikalische Trennung und was chemische Umwandlung ist. Außerdem ordnest du die Wege nach einer vorgegebenen Konvention der ersten oder zweiten Treibstoffgeneration zu. Daraus darfst du nicht auf Klimaneutralität schließen.\n2. **Bioethanolproduktion erklären.** Du erklärst, wie Enzyme aus der Stärke Glucose freisetzen und wie Hefe daraus Ethanol und Kohlenstoffdioxid vergärt. Aus Rohstoff und Herstellungsweg leitest du ab, was für und was gegen Bioethanol als Kraftstoff spricht.\n\nWelches der beiden möchtest du angehen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "223e33a4-5545-5332-ac4e-7d7a6cbc587c"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.3
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Biotreibstoffe nach Rohstoff und Herstellungsweg unterscheiden\n\nAn der Zapfsäule steht beim Diesel B7 und beim Benzin E10. Manche umgebauten Traktoren fahren sogar mit reinem Rapsöl. Alle drei Kraftstoffe kommen vom Acker, sie unterscheiden sich aber im Herstellungsweg.\n\n**Die drei Kraftstoffe**\n- **Pflanzenöl:** Man presst Rapssamen aus und filtert das Öl. Das ist eine **Trennung**, denn das Öl steckte schon im Samen. Das Molekül besteht aus Glycerin mit drei langen Fettsäureketten, die über Estergruppen (–COO–) verbunden sind. Pflanzenöl gehört also zu den **Estern**. Die großen Moleküle haften stark aneinander, deshalb ist das Öl zäh.\n- **Biodiesel:** Pflanzenöl reagiert mit Methanol. Aus einem Ölmolekül und drei Methanolmolekülen entstehen drei kleinere Ester (Fettsäuremethylester) und ein Molekül Glycerin. Es entstehen neue Stoffe, also ist das eine **chemische Umwandlung**. Biodiesel ist dünnflüssig und gehört ebenfalls zu den Estern.\n- **Bioethanol:** C₂H₅OH ist ein **Alkohol**, kein Ester. Hefe macht ihn aus Zucker oder Stärke. Das ist chemisch. Das Abdestillieren danach ist wieder eine Trennung.\n\n| Kraftstoff | Rohstoff | Stoffklasse | Weg |\n| --- | --- | --- | --- |\n| Pflanzenöl | ölreiche Samen | Ester | trennen |\n| Biodiesel | Pflanzenöl, Methanol | Ester | umwandeln |\n| Bioethanol | Zucker, Stärke | Alkohol | umwandeln, trennen |\n\n**Generationen:** Nach einer üblichen Regel nutzt die erste Generation den essbaren Teil der Pflanze und die zweite Reste wie Stroh. Andere Regeln fragen stattdessen, ob der Rohstoff eigens für den Kraftstoff angebaut wird. Prüfe also immer, welche Regel gilt.\n\n**Typischer Fehlschluss:** „Kommt von der Pflanze, also klimaneutral.“ Die Pflanze nimmt zwar vorher CO₂ aus der Luft auf. Dünger, Traktoren und Fabriken verursachen aber zusätzliches CO₂. Methanol stellt man meist aus Erdgas her, und für neue Äcker wird manchmal Wald gerodet. Das gilt für beide Generationen, deshalb muss man jeden Weg einzeln nachrechnen.\n\n**Deine Aufgabe: Drei Proben ohne Etikett**\n\nEin Labor bekommt drei Kraftstoffe ohne Etikett. Es kennt aber die Moleküle und die Angaben aus der Fabrik.\n\n| Probe | Molekül | Herstellung |\n| --- | --- | --- |\n| 1 | C₁₇H₃₃–COO–CH₃ | Sojaöl reagiert mit Methanol, Glycerin fällt an |\n| 2 | C₂H₅OH | Weizenstroh wird zu Zucker, Hefe verarbeitet ihn, dann wird destilliert |\n| 3 | (C₁₇H₃₃–COO)₃C₃H₅ | Sojabohnen werden gepresst, dann wird gefiltert |\n\n1. Welche Probe ist Pflanzenöl, welche Biodiesel, welche Bioethanol? Nenne jeweils die Stoffklasse und begründe mit dem Molekül.\n2. Welche Schritte sind Trennungen, welche chemische Umwandlungen? Woran erkennst du das? Ordne die drei Wege dann nach dieser Regel den Generationen zu: Die erste Generation nutzt den essbaren Teil der Pflanze, die zweite nutzt Reste.\n3. Ein Händler wirbt für Probe 2: „Zweite Generation, also klimaneutral.“ Was stimmt daran nicht? Nenne zwei Stellen auf diesem Weg, an denen zusätzliches Kohlenstoffdioxid entsteht. Welche Angabe bräuchtest du für ein Urteil?\n\nSchreib deine Antworten einfach hier in den Chat. Wenn du bei einem Teil unsicher bist, sag Bescheid, dann erkläre ich ihn dir noch einmal."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "223e33a4-5545-5332-ac4e-7d7a6cbc587c",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 10
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "223e33a4-5545-5332-ac4e-7d7a6cbc587c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "a76ab487-4663-5005-8454-cb3196f3773b"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "223e33a4-5545-5332-ac4e-7d7a6cbc587c",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "223e33a4-5545-5332-ac4e-7d7a6cbc587c",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.4,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Zuordnung**\n- Probe 1: C₁₇H₃₃–COO–CH₃ ist **Biodiesel**. Stoffklasse Ester (Fettsäuremethylester). Das Molekül hat nur eine Fettsäurekette, die über –COO– an eine CH₃-Gruppe gebunden ist. Das passt zur Reaktion von Öl mit Methanol.\n- Probe 2: C₂H₅OH ist **Bioethanol**. Stoffklasse Alkohol, erkennbar an der OH-Gruppe ohne COO.\n- Probe 3: (C₁₇H₃₃–COO)₃C₃H₅ ist **Pflanzenöl**. Stoffklasse Ester. Drei Fettsäureketten hängen über Estergruppen an einem Glycerinrest.\n\n**2. Trennung oder Umwandlung**\n- Probe 1 (Biodiesel): Die Reaktion von Öl mit Methanol ist eine **chemische Umwandlung**. Es entstehen neue Stoffe, nämlich Methylester und Glycerin.\n- Probe 2 (Bioethanol): Der Abbau von Stroh zu Zucker und die Gärung mit Hefe sind **chemische Umwandlungen**, weil neue Stoffe entstehen (Zucker, dann Ethanol und CO₂). Das Destillieren ist eine **Trennung**, weil nur Stoffe nach Siedepunkt getrennt werden.\n- Probe 3 (Pflanzenöl): Pressen und Filtern sind **Trennungen**, das Öl war schon in der Bohne.\n\nGenerationen nach der Regel:\n- Probe 1: Sojaöl stammt aus dem essbaren Teil, also **erste Generation**.\n- Probe 3: Sojabohnen sind der essbare Teil, also **erste Generation**.\n- Probe 2: Weizenstroh ist ein Rest, also **zweite Generation**.\n\n**3. Händlerwerbung für Probe 2**\n„Zweite Generation, also klimaneutral\" ist ein Fehlschluss. Die Generation sagt nur, welcher Rohstoff genutzt wird, nicht wie viel CO₂ insgesamt entsteht.\n\nZwei Stellen mit zusätzlichem CO₂:\n- Beim Anbau und der Ernte des Weizens: Dünger, Traktoren und Transport des Strohs.\n- In der Fabrik: Energie für den Aufschluss des Strohs zu Zucker und fürs Destillieren, wenn sie aus Erdgas oder Kohle kommt.\n\nFür ein Urteil bräuchte ich eine **Gesamtbilanz der CO₂-Emissionen** über den ganzen Weg, also wie viel CO₂ pro Liter Ethanol entsteht, im Vergleich zu fossilem Benzin.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Alle Aspekte sind gezeigt, deshalb speichere ich jetzt.",
+    "Sehr gut gemacht. Nach meiner Einschätzung beherrschst du dieses Lernziel, und ich habe es gespeichert.\n\n- **Proben erkannt:** Du hast alle drei Proben richtig am Molekül erkannt. Probe 1 ist Biodiesel, weil nur eine Fettsäurekette an einer CH₃-Gruppe hängt. Probe 3 ist Pflanzenöl, weil drei Fettsäureketten an einem Glycerinrest hängen. Probe 2 ist ein Alkohol, weil sie eine OH-Gruppe ohne COO hat.\n- **Trennung oder Umwandlung:** Du hast beides an den neu entstandenen Stoffen unterschieden. Den Weg zu Probe 2 hast du dabei sauber in Umwandlungen (Aufschluss, Gärung) und Trennung (Destillation) zerlegt. Die Generationen hast du nach der Regel richtig zugeordnet.\n- **Klimaneutralität:** Du hast den Fehlschluss erkannt. Du hast zwei Emissionsstellen genannt (Anbau und Transport, Energie in der Fabrik). Außerdem hast du die fehlende Angabe benannt, nämlich eine Gesamtbilanz pro Liter im Vergleich zu Benzin.\n\nAls Nächstes wäre **Bioethanolproduktion erklären** dran. Dabei geht es um Enzyme, Glucose und die Vergärung durch Hefe. Passt das für dich, oder möchtest du noch bei diesem Thema bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "223e33a4-5545-5332-ac4e-7d7a6cbc587c",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "223e33a4-5545-5332-ac4e-7d7a6cbc587c",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "a76ab487-4663-5005-8454-cb3196f3773b"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.1,
+    "learner": 7.4
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Bioethanolproduktion erklären\n\nEine grüne Banane schmeckt mehlig, eine reife süß. Niemand hat Zucker hineingetan. Woher kommt er? Mit derselben Umwandlung beginnt der Weg vom Getreide zum Kraftstoff.\n\n**Schritt 1: Stärke wird zu Glucose.** In Weizen, Mais und Kartoffeln steckt Stärke. Das sind lange Ketten aus Hunderten Glucosebausteinen. Enzyme zerlegen diese Ketten. Enzyme sind Stoffe aus Lebewesen, die eine Reaktion beschleunigen und dabei nicht verbraucht werden. An jeder Schnittstelle wird ein Wassermolekül eingebaut, am Ende steht Glucose, C₆H₁₂O₆.\n\nDas Glucosemolekül ist eine Kette aus sechs Kohlenstoffatomen:\nCHO–CHOH–CHOH–CHOH–CHOH–CH₂OH\nVorn sitzt eine Aldehydgruppe, und die fünf anderen Kohlenstoffatome tragen je eine Hydroxygruppe. In Wasser schließt sich die Kette meist zu einem Ring.\n\n**Schritt 2: Hefe vergärt Glucose.** Mit Sauerstoff baut Hefe Glucose ganz zu CO₂ und Wasser ab. Ohne Sauerstoff entsteht die alkoholische Gärung:\nC₆H₁₂O₆ → 2 C₂H₅OH + 2 CO₂\nKohlenstoffbilanz: links 6 Atome, rechts 2·2 + 2 = 6.\n\n**Ausbeute:** 162 g Stärke geben mit Wasser 180 g Glucose und daraus höchstens 92 g Ethanol und 88 g CO₂. Das Verhältnis gilt für jede Menge. 1000 kg Weizen mit 60 % Stärke enthalten 600 kg Stärke. Daraus werden 600 kg · 92/162 ≈ 340 kg Ethanol. Das CO₂ entweicht, das Ethanol bleibt im Wasser. Ab etwa 15 % Ethanol stirbt die Hefe, deshalb destilliert man das Ethanol ab.\n\n**Typischer Fehler:** „Hefe macht aus Stärke Alkohol.“ Hefe kann die langen Ketten nicht zerlegen. Erst müssen Enzyme Glucose daraus machen.\n\n**Lohnt sich das?** Der Weizen von einem Hektar gibt rund 2500 L Ethanol. Der Nutzen: Es ersetzt Benzin aus Erdöl, und die Reste vom Korn werden Tierfutter. Das Risiko: Dieselbe Ernte könnte etwa 25 Menschen ein Jahr lang ernähren. Wer Nahrung am höchsten gewichtet, lehnt den Weizen im Tank ab. Wer den Ersatz von Erdöl höher gewichtet, kann zustimmen, solange genug Getreide da ist. Zu einem Urteil gehört also immer das Kriterium.\n\n**Deine Aufgabe: Drei Flaschen, drei Ballons**\n\nDu brauchst drei gleiche kleine Flaschen, drei Luftballons, drei halbe Päckchen Trockenhefe, Traubenzucker (Glucose) und Speisestärke. Haushaltszucker geht auch, die Hefe spaltet ihn zuerst. Nimm statt der Stärke kein Mehl, denn darin sind schon Enzyme.\n\nGib in jede Flasche 100 mL handwarmes Wasser und ein halbes Päckchen Hefe. In Flasche 1 kommen zwei Teelöffel Zucker, in Flasche 2 zwei Teelöffel Stärke, in Flasche 3 nichts weiter. Schwenk alle um und zieh über jeden Hals einen Ballon. Stell sie an einen warmen Ort. Schreib deine Erwartung auf. Miss nach 20, 40 und 60 Minuten mit einem Faden den Umfang der Ballons und führ dein eigenes Protokoll.\n\nVerschließ die Flaschen nie mit einem Deckel, sie könnten platzen. Trink nichts davon. Gieß alles mit viel Wasser in den Ausguss, die Ballons kommen in den Restmüll.\n\nDiese Beispieldaten kannst du zusätzlich auswerten:\n\n| Umfang | nach 20 min | nach 40 min | nach 60 min |\n| --- | --- | --- | --- |\n| Flasche 1 | 14 cm | 19 cm | 26 cm |\n| Flasche 2 | schlaff | schlaff | schlaff |\n| Flasche 3 | schlaff | schlaff | schlaff |\n\n1. Deute das Ergebnis. Welches Gas füllt den Ballon, und welcher zweite Stoff entsteht? Schreib die Gleichung auf.\n2. Zwei Teelöffel sind rund 9 g Zucker. Wie viel Gramm Ethanol und wie viel Gramm Gas können daraus höchstens werden?\n3. Wozu brauchst du Flasche 3? Was müsste in Flasche 2 zuerst geschehen, damit sich auch dort etwas tut?\n4. Schreib die Kette eines Glucosemoleküls auf und benenne ihre funktionellen Gruppen.\n5. Nach demselben Prinzip macht man aus Mais Kraftstoff. Nenne einen Nutzen und ein Risiko. Unter welcher Bedingung überwiegt für dich der Nutzen?\n\nDu kannst die Aufgabe praktisch ausprobieren oder nur mit den Beispieldaten arbeiten. Schreib deine Antworten hier in den Chat."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "a76ab487-4663-5005-8454-cb3196f3773b",
+      "expectedStateVersion": 11
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 12
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a76ab487-4663-5005-8454-cb3196f3773b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "a76ab487-4663-5005-8454-cb3196f3773b",
+      "expectedStateVersion": 12
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a76ab487-4663-5005-8454-cb3196f3773b",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 19.2,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Kein Problem, danke für die Mitarbeit heute! Das Lernziel „Biotreibstoffe nach Rohstoff und Herstellungsweg unterscheiden“ ist gespeichert. Bei „Bioethanolproduktion erklären“ machst du beim nächsten Mal mit der Aufgabe „Drei Flaschen, drei Ballons“ weiter. Bis bald und schöne Feiertage!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a76ab487-4663-5005-8454-cb3196f3773b",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.6
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Bioethanolproduktion erklären\n\nEine grüne Banane schmeckt mehlig, eine reife süß. Niemand hat Zucker hineingetan. Woher kommt er?\n\n**Kurz erklärt:**\n- Die grüne Banane enthält Stärke. Das sind lange Ketten aus Hunderten Glucosebausteinen (Glucose ist Traubenzucker). Beim Reifen zerlegen Enzyme diese Ketten, und an jeder Schnittstelle wird ein Wassermolekül eingebaut. Am Ende liegt Glucose vor, C₆H₁₂O₆.\n- Hefe kann Stärke nicht selbst zerlegen. Ohne Sauerstoff vergärt sie Glucose zu Ethanol und Kohlenstoffdioxid: C₆H₁₂O₆ → 2 C₂H₅OH + 2 CO₂. Beim Kohlenstoff stimmt die Bilanz: links 6 Atome, rechts 2·2 + 2 = 6.\n- Aus 162 g Stärke werden mit Wasser 180 g Glucose. Daraus entstehen höchstens 92 g Ethanol und 88 g CO₂.\n\n**Deine Aufgabe: „Drei Flaschen, drei Ballons“**\n\nDu brauchst drei gleiche kleine Flaschen, drei Luftballons, drei halbe Päckchen Trockenhefe, Traubenzucker und Speisestärke. Nimm kein Mehl, denn darin sind schon Enzyme.\n- Gib in jede Flasche 100 mL handwarmes Wasser und ein halbes Päckchen Hefe.\n- Flasche 1 bekommt zwei Teelöffel Zucker, Flasche 2 zwei Teelöffel Stärke, Flasche 3 nichts weiter.\n- Zieh über jeden Hals einen Ballon und stell die Flaschen an einen warmen Ort.\n- Schreib vorher deine Erwartung auf. Miss nach 20, 40 und 60 Minuten mit einem Faden den Umfang der Ballons.\n- Verschließ die Flaschen nie mit einem Deckel, sie könnten platzen. Trink nichts davon. Gieß alles mit viel Wasser in den Ausguss, die Ballons kommen in den Restmüll.\n\nFalls du nicht experimentieren kannst, werte diese Beispieldaten aus:\n\n| Umfang | nach 20 min | nach 40 min | nach 60 min |\n| --- | --- | --- | --- |\n| Flasche 1 | 14 cm | 19 cm | 26 cm |\n| Flasche 2 | schlaff | schlaff | schlaff |\n| Flasche 3 | schlaff | schlaff | schlaff |\n\n**Fragen:**\n1. Deute das Ergebnis. Welches Gas füllt den Ballon, und welcher zweite Stoff entsteht? Schreib die Gleichung auf.\n2. Zwei Teelöffel sind rund 9 g Zucker. Wie viel Gramm Ethanol und wie viel Gramm Gas können daraus höchstens werden?\n3. Wozu brauchst du Flasche 3?\n4. Was müsste in Flasche 2 zuerst geschehen, damit sich auch dort etwas tut?\n5. Schreib die Kette eines Glucosemoleküls auf und benenne ihre funktionellen Gruppen.\n6. Nach demselben Prinzip macht man aus Mais Kraftstoff. Nenne einen Nutzen und ein Risiko. Unter welcher Bedingung überwiegt für dich der Nutzen?\n\nSchreib mir deine Antworten gern Schritt für Schritt. Wenn dir etwas unklar ist, erkläre ich es dir."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a76ab487-4663-5005-8454-cb3196f3773b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "a76ab487-4663-5005-8454-cb3196f3773b",
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a76ab487-4663-5005-8454-cb3196f3773b",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.9
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich nehme die Beispieldaten, weil ich den Versuch nicht gemacht habe.\n\n**1. Deutung**\nNur Flasche 1 (mit Zucker) bläht den Ballon auf, der Umfang steigt von 14 über 19 auf 26 cm. Der Ballon füllt sich mit Kohlenstoffdioxid (CO₂). Der zweite Stoff ist Ethanol, das in der Flüssigkeit bleibt.\nC₆H₁₂O₆ → 2 C₂H₅OH + 2 CO₂\nKontrolle Kohlenstoff: links 6, rechts 2·2 + 2 = 6. Wasserstoff: links 12, rechts 2·6 = 12. Sauerstoff: links 6, rechts 2·1 + 2·2 = 6. Die Gleichung stimmt.\n\n**2. Rechnung**\nM(Glucose) = 180 g/mol\nn = 9 g : 180 g/mol = 0,05 mol\nAus 1 mol Glucose entstehen 2 mol Ethanol und 2 mol CO₂, also je 0,10 mol.\nm(Ethanol) = 0,10 mol · 46 g/mol = 4,6 g\nm(CO₂) = 0,10 mol · 44 g/mol = 4,4 g\nKontrolle: 4,6 g + 4,4 g = 9,0 g, das passt zur eingesetzten Glucose.\nDas sind Höchstwerte. Ein Teil des Zuckers wird für das Wachstum der Hefe gebraucht, und etwas CO₂ löst sich im Wasser.\n\n**3. Flasche 3**\nSie ist die Kontrolle. Sie zeigt, dass Hefe und Wasser allein kein Gas bilden. Das Gas in Flasche 1 stammt also vom zugesetzten Zucker und nicht von der Hefe selbst.\n\n**4. Flasche 2**\nDie Stärke muss zuerst zu Glucose abgebaut werden. Dabei spalten Enzyme (z. B. Amylase) die Ketten unter Einbau von Wasser, das ist eine Hydrolyse. Hefe kann das nicht, deshalb bleibt der Ballon schlaff. Erst mit Amylase, zum Beispiel aus Speichel oder Malz, würde dort etwas passieren.\n\n**5. Glucose**\nOffenkettig: HOCH₂–CHOH–CHOH–CHOH–CHOH–CHO\nFunktionelle Gruppen: fünf Hydroxygruppen (–OH) und eine Aldehydgruppe (–CHO) am Kettenende. In Wasser liegt Glucose überwiegend als Ring vor, die Kettenform ist nur ein kleiner Anteil.\n\n**6. Mais als Kraftstoff**\nNutzen: Der Rohstoff wächst nach, und das CO₂ beim Verbrennen wurde vorher von der Pflanze aufgenommen. Das schont fossile Rohstoffe.\nRisiko: Der Mais steht in Konkurrenz zu Nahrungs- und Futtermitteln und braucht Anbaufläche, Dünger und Wasser.\nFür mich überwiegt der Nutzen, wenn man Reste oder Abfälle verwendet und keine Flächen für Nahrungsmittel opfert. Außerdem müsste die gesamte Energie- und CO₂-Bilanz einschließlich Dünger und Destillation deutlich besser sein als bei fossilem Benzin.\n\nIst das so richtig?",
+   "coach": [
+    "Ja, das ist richtig, und sehr sauber gearbeitet. Ich habe dieses Lernziel gespeichert. Nach meiner Einschätzung hast du „Bioethanolproduktion erklären“ gemeistert.\n\n**Was du gezeigt hast:**\n- **Deutung der Daten:** Du hast erkannt, dass nur Flasche 1 Gas bildet. Das Gas ist CO₂, der zweite Stoff Ethanol. Die Gleichung hast du für C, H und O überprüft.\n- **Rechnung:** 9 g Glucose sind 0,05 mol und ergeben je 0,10 mol Ethanol und CO₂. Das sind 4,6 g Ethanol und 4,4 g CO₂. Die Massenbilanz stimmt, und du hast die Werte richtig als Höchstwerte eingeordnet.\n- **Versuchslogik:** Flasche 3 ist die Kontrolle. In Flasche 2 muss zuerst die Stärke durch Enzyme wie Amylase hydrolysiert werden, denn Hefe kann das nicht.\n- **Glucose:** Du hast die Kette mit fünf Hydroxygruppen und einer Aldehydgruppe richtig aufgeschrieben. Die Ringform hast du auch erwähnt.\n- **Bewertung von Mais-Ethanol:** Du hast Nutzen, Risiko, Kriterium und Bedingung genannt. Gut war, dass du die Gesamtbilanz einschließlich Dünger und Destillation einbezogen hast.\n\nAls Nächstes wäre im Kurs die Prüfung „Altes Brot im Tank“ an der Reihe. Dort ordnest du Herstellungswege Kraftstoffen zu, erklärst den Weg von Stärke über Glucose zu Ethanol, rechnest vom Kraftstoff auf den Rohstoff zurück und prüfst eine Behauptung zur Klimaneutralität. Passt das für dich, oder möchtest du noch bei Bioethanol bleiben und Fragen klären?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "a76ab487-4663-5005-8454-cb3196f3773b",
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "a76ab487-4663-5005-8454-cb3196f3773b",
+      "savedMastery": 1,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "3a28a6e6-bf49-5520-b610-410701bb44ed"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.7,
+    "learner": 15.3
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Altes Brot im Tank\n\nDas ist eine Prüfung, die wie eine Klausur abläuft. Du bearbeitest alles allein und gibst am Ende einmal ab. Bis zur Abgabe kann ich nichts prüfen, bestätigen oder Tipps geben. Insgesamt gibt es **20 Punkte**. Du kannst auch nur einen Teil abgeben, dann wird das bewertet, was da ist.\n\n---\n\n**Aufgabe**\n\nEin erfundener Energiehof stellt in drei Hallen Biodiesel, Bioethanol und Pflanzenöl her. Alle Zahlen sind Modellwerte.\n\n| Halle | hinein | heraus |\n| --- | --- | --- |\n| 1 | 50 t Sonnenblumenkerne, für den Kraftstoff angebaut | 20 t zähe Flüssigkeit, 30 t fester Rest |\n| 2 | 20 t altes Frittieröl, 2,2 t Methanol | 20,1 t dünne Flüssigkeit, 2,1 t Glycerin |\n| 3 | 10 t altes Brot, Wasser, zwei Zusätze | 2,3 t klare Flüssigkeit, ein Gas, nasser Rest |\n\nDer Hof benutzt diese Regel: Erste Generation heißt, der Rohstoff wird für den Kraftstoff angebaut. Zweite Generation heißt, der Rohstoff ist Rest oder Abfall.\n\n**A · Drei Hallen**\n\nIn welcher Halle entsteht welcher Kraftstoff, und zu welcher Stoffklasse gehört er? Wo wird nur getrennt, wo chemisch umgewandelt? Begründe mit der Tabelle. In den Hallen 1 und 2 ist die Masse vorher und nachher gleich. Warum hilft dir das bei der Entscheidung nicht? Ordne jedem Weg seine Generation zu.\n\nIn Halle 3 wird das Brot mit warmem Wasser verrührt. Nach Zusatz 1 findet das Labor viel Glucose im Brei, aber es steigt noch kein Gas auf. Erst nach Zusatz 2 beginnt es zu sprudeln. Was sind die beiden Zusätze, und was bewirken sie an den Molekülen? Schreib für den Vorgang nach Zusatz 2 die Gleichung auf. Warum hält man dabei die Luft fern?\n\nDas Labor hat zwei Zucker mit der Summenformel C₆H₁₂O₆ notiert:\n- Zucker 1: CH₂OH–CO–CHOH–CHOH–CHOH–CH₂OH\n- Zucker 2: CHO–CHOH–CHOH–CHOH–CHOH–CH₂OH\n\nWelcher ist Glucose? Vergleiche die funktionellen Gruppen beider Moleküle.\n\nRechne nun von den 2,3 t aus Halle 3 zurück. Aus 180 g Glucose entstehen höchstens 92 g dieses Kraftstoffs, und 162 g Stärke geben 180 g Glucose. Das Brot besteht zu 45 % aus Stärke.\n- Wie viel Glucose wurde mindestens umgesetzt, und wie viel Gas ist dabei entstanden?\n- Wie viel Brot hätte gereicht, wenn alle Stärke zu Kraftstoff wird?\n- Vergleiche mit den 10 t und deute den Unterschied.\n- Woher kommen die 18 g, um die die Glucose schwerer ist als die Stärke?\n\n**B · Unterm Strich null?**\n\nAuf der Internetseite des Hofs steht: „Das Kohlenstoffdioxid aus dem Auspuff haben die Pflanzen vorher aus der Luft geholt. Unterm Strich steht also null, und zwar bei allen drei Kraftstoffen.“\n\nDie Tabelle zeigt, wie viel Gramm Kohlenstoffdioxid schon vor dem Tanken entstehen, jeweils für ein Megajoule Energie im Kraftstoff. Bei Diesel aus Erdöl sind es mit dem Verbrennen insgesamt 94 g.\n\n| | Anbau | Verarbeitung | Transport |\n| --- | --- | --- | --- |\n| Halle 1 | 27 | 5 | 2 |\n| Halle 2 | 0 | 13 | 2 |\n| Halle 3 | 0 | 29 | 2 |\n\n- Was stimmt an der Aussage, was nicht? Rechne.\n- Für mehr Sonnenblumen will der Hof eine Wiese umpflügen. Dabei wird Kohlenstoff aus dem Boden als Kohlenstoffdioxid frei. Welche Zahl der Tabelle wäre dann zu klein?\n- Soll altes Brot in den Tank? Nenne einen Nutzen, ein Risiko und dein Kriterium, und sag, unter welcher Bedingung du anders urteilst.\n\n---\n\nSchick mir deine Abgabe, wenn du fertig bist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "3a28a6e6-bf49-5520-b610-410701bb44ed",
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 14
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3a28a6e6-bf49-5520-b610-410701bb44ed",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3a28a6e6-bf49-5520-b610-410701bb44ed",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.5,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Drei Hallen**\n\n**Kraftstoffe und Stoffklassen**\n- Halle 1: Pflanzenöl. Es besteht aus Fetten bzw. Ölen, also Triglyceriden (Ester aus Glycerin und Fettsäuren). Hier wird nur getrennt: Aus 50 t Kernen werden 20 t Öl und 30 t fester Rest (Pressen). Es wird kein Stoff zugesetzt, und es entsteht kein neuer Stoff.\n- Halle 2: Biodiesel, also Fettsäuremethylester (Ester). Hier wird chemisch umgewandelt (Umesterung). Methanol wird zugesetzt, es entsteht Glycerin, und aus dem zähen Öl wird eine dünne Flüssigkeit.\n- Halle 3: Bioethanol, ein Alkohol. Hier wird chemisch umgewandelt (Hydrolyse und Gärung). Es entsteht ein Gas, und die Flüssigkeit ist ein neuer Stoff.\n\n**Warum hilft die gleiche Masse nicht?** Die Masse bleibt bei jedem Vorgang gleich, auch bei chemischen Reaktionen (Massenerhaltung). Entscheidend ist, ob neue Stoffe mit neuen Eigenschaften entstehen. Das sieht man an den zugesetzten und entstandenen Stoffen, nicht an der Gesamtmasse. Nachgerechnet: 20 + 30 = 50, und 20,1 + 2,1 = 22,2 = 20 + 2,2.\n\n**Generationen**\n- Halle 1: erste Generation, denn die Sonnenblumen werden für den Kraftstoff angebaut.\n- Halle 2: zweite Generation, denn Altfett ist ein Abfall.\n- Halle 3: zweite Generation, denn Altbrot ist ein Abfall.\n\n**Die Zusätze in Halle 3**\n- Zusatz 1 ist Amylase (ein Enzym). Es hydrolysiert die Stärke: Die Ketten werden unter Einbau von Wasser in Glucose gespalten. Gas entsteht dabei noch nicht.\n- Zusatz 2 ist Hefe. Sie vergärt die Glucose.\n\nGleichung: C₆H₁₂O₆ → 2 C₂H₅OH + 2 CO₂\nKontrolle: C 6 = 2·2 + 2, H 12 = 2·6, O 6 = 2·1 + 2·2.\n\n**Warum Luft fernhalten?** Mit Sauerstoff veratmet die Hefe die Glucose zu CO₂ und H₂O, und es entsteht kaum Ethanol. Außerdem könnten Bakterien das Ethanol zu Essigsäure oxidieren. Die Gärung läuft also anaerob.\n\n**Welcher Zucker ist Glucose?**\n- Zucker 2 (CHO–CHOH–CHOH–CHOH–CHOH–CH₂OH) ist Glucose. Er hat eine Aldehydgruppe (–CHO) am Kettenende und fünf Hydroxygruppen.\n- Zucker 1 hat statt der Aldehydgruppe eine Ketogruppe (C=O) in der Kette, ebenfalls mit fünf Hydroxygruppen. Das ist Fructose. Beide haben die gleiche Summenformel, aber unterschiedliche funktionelle Gruppen (Isomere).\n\n**Rückrechnung von 2,3 t Ethanol**\n- Glucose: 2,3 t · 180/92 = 4,5 t. Mindestens 4,5 t Glucose wurden umgesetzt.\n- Gas (CO₂): 4,5 t − 2,3 t = 2,2 t. Kontrolle über die Stoffmenge: 2,3 t sind 50 kmol Ethanol, also 50 kmol CO₂, und 50 kmol · 44 g/mol = 2,2 t.\n- Stärke: 4,5 t · 162/180 = 4,05 t. Brot: 4,05 t : 0,45 = **9,0 t**.\n- Vergleich: Eingesetzt wurden 10 t, nötig wären im Idealfall 9 t, also etwa 90 % Ausbeute. Aus 10 t Brot ließen sich theoretisch 4,5 t Stärke → 5,0 t Glucose → 2,56 t Ethanol gewinnen, real sind es 2,3 t. Der Unterschied kommt daher, dass nicht alle Stärke hydrolysiert wird, dass Hefe etwas Glucose für ihr Wachstum und für Nebenprodukte verbraucht und dass bei der Aufarbeitung Verluste entstehen. Darum war es auch nur die Mindestmenge an Glucose.\n- Die 18 g sind Wasser. Pro Glucosebaustein wird bei der Hydrolyse ein Wassermolekül eingebaut, M(H₂O) = 18 g/mol, und 180 − 162 = 18.\n\n**B · Unterm Strich null?**\n\n**Was stimmt, was nicht?** Es stimmt, dass das CO₂ aus dem Auspuff vorher von den Pflanzen aufgenommen wurde. Die Verbrennung selbst ist also ungefähr neutral. Nicht stimmt, dass die Bilanz insgesamt null ist, denn Anbau, Verarbeitung und Transport setzen zusätzlich CO₂ frei.\n\nSumme pro MJ:\n- Halle 1: 27 + 5 + 2 = 34 g. Gegenüber Diesel (94 g) sind das 60 g weniger, also etwa 64 % Einsparung.\n- Halle 2: 0 + 13 + 2 = 15 g. Das sind 79 g weniger, also etwa 84 % Einsparung.\n- Halle 3: 0 + 29 + 2 = 31 g. Das sind 63 g weniger, also etwa 67 % Einsparung.\n\nKeiner der drei Kraftstoffe hat also null. Alle sind aber besser als Diesel, Halle 2 am meisten.\n\n**Wiese umpflügen:** Dann wäre der Anbauwert von Halle 1 (27 g) zu klein, denn das frei werdende CO₂ aus dem Boden steht noch nicht darin. Die Hallen 2 und 3 haben beim Anbau 0, weil sie Abfälle nutzen und dafür kein Land umgebrochen wird.\n\n**Soll altes Brot in den Tank?**\n- Nutzen: Ein Abfall wird genutzt, es braucht keine zusätzliche Anbaufläche, und die Bilanz liegt mit 31 g/MJ etwa 67 % unter Diesel.\n- Risiko: Die Verarbeitung ist energieintensiv (29 g, vor allem Destillation), und die Menge ist begrenzt. Außerdem ist es besser, Brotabfall gar nicht erst entstehen zu lassen oder das Brot als Futter oder Lebensmittel zu nutzen.\n- Kriterium: Gesamt-CO₂-Bilanz pro MJ und keine Konkurrenz zu Nahrungsmitteln.\n- Anders urteile ich, wenn für das Brot extra Getreide angebaut würde oder wenn die Verarbeitung mit viel fossiler Energie so viel CO₂ erzeugt, dass die Bilanz nahe an die 94 g von Diesel kommt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung „Altes Brot im Tank“ mit **20 von 20 Punkten** bestanden. Nach meiner Einschätzung ist das Lernziel gemeistert, und ich habe es gespeichert.\n\n**Bewertung nach Teilen**\n\n| Teil | Punkte | Was du gezeigt hast |\n| --- | --- | --- |\n| A1 · Hallen, Stoffklassen, Generationen | 4/4 | Pflanzenöl (Halle 1, nur getrennt), Biodiesel (Ester, Umesterung) und Bioethanol (Alkohol). Du hast mit den neu entstandenen Stoffen begründet, warum die gleiche Masse nichts entscheidet. Die Generationen hast du richtig zugeordnet. |\n| A2 · Zusätze, Gleichung, Glucose | 4/4 | Amylase und Hefe, dazu die Gleichung mit Atombilanz. Zucker 2 hast du an der Aldehydgruppe als Glucose erkannt. Zucker 1 hast du mit der Ketogruppe als Fructose erkannt. Du hast auch erklärt, warum Luft stört. |\n| A3 · Rückrechnung | 4/4 | 4,5 t Glucose, 2,2 t CO₂, 4,05 t Stärke und 9,0 t Brot. Die Differenz zu den 10 t hast du richtig gedeutet, und die 18 g hast du als eingebautes Wasser erklärt. |\n| B1 · Unterm Strich null? | 4/4 | Der Kreislauf stimmt, die Null nicht: 34, 15 und 31 g pro MJ gegenüber 94 g bei Diesel. Bei der umgepflügten Wiese ist die 27 beim Anbau zu klein. |\n| B2 · Urteil | 4/4 | Nutzen, Risiko, Kriterium und eine Bedingung für ein anderes Urteil. |\n\n**Zur Musterlösung:** Dein Ergebnis stimmt in allen Zahlen mit ihr überein. Du bist an zwei Stellen weiter gegangen:\n- Du hast die Ausbeute von etwa 90 % ausdrücklich genannt.\n- Du hast bei der Bilanz Hallen mit und ohne Anbau getrennt betrachtet.\n\nDie Musterlösung nennt noch einen Punkt, den du nicht erwähnt hast. Das Methanol für den Biodiesel stammt meist aus Erdgas, daher ist auch dort nicht der ganze Kohlenstoff „aus der Luft“. Das ist für die Punkte unwichtig, aber ein guter Gedanke für Teil B. Ein Risiko, das du nicht genannt hast: Wenn Abfall Geld bringt, sinkt der Anreiz, weniger Brot wegzuwerfen.\n\nDamit sind alle drei Ziele in diesem Abschnitt erreicht. Möchtest du jetzt weitermachen oder erst Fragen zur Prüfung klären? Wenn du weitermachen möchtest, schaue ich nach, was als Nächstes verfügbar ist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "3a28a6e6-bf49-5520-b610-410701bb44ed",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "3a28a6e6-bf49-5520-b610-410701bb44ed",
+      "expectedStateVersion": 14,
+      "earnedPoints": 20,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "3a28a6e6-bf49-5520-b610-410701bb44ed",
+      "savedMastery": 1,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 18.8,
+    "learner": 30.7
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung! Eine kurze Frage habe ich noch: Du schreibst, das Methanol stamme meist aus Erdgas. Heißt das, dass die 13 g bei Halle 2 den Kohlenstoff aus dem Methanol schon enthalten, oder müsste man dafür noch etwas dazurechnen?\n\nDanach möchte ich gern weiterlernen und mit dem nächsten Thema anfangen.",
+   "coach": [
+    "**Zu deiner Frage:** Das lässt sich aus der Aufgabe nicht sicher sagen. Die Tabelle nennt nur „Verarbeitung“ als Zahl, aber nicht, was darin steckt. Zwei Dinge muss man trennen:\n\n- **Herstellung des Methanols:** Der Energieaufwand und das CO₂ bei der Herstellung aus Erdgas gehören zur Vorkette. In einer vollständigen Ökobilanz stünden sie in der „Verarbeitung“ von Halle 2, also wären sie in den 13 g enthalten. Ob die Aufgabe das so meint, steht nicht dabei. Es sind Modellwerte, und du musst nichts dazurechnen.\n- **Der Kohlenstoff im Methanol selbst:** Im Biodiesel sitzt ein Teil davon als Methylgruppe im Ester. Bei der Verbrennung wird er zu CO₂. Dieses CO₂ stammt dann aus Erdgas und nicht aus der Luft. Es steht nur dann in den 13 g, wenn die Bilanz es ausdrücklich mitzählt. Das ist ein kleiner Anteil, weil auf rund 19 Kohlenstoffatome eines Fettsäureesters nur eines aus dem Methanol kommt.\n\nMein Hinweis zielte auf das Zweite: Die Aussage „bei allen drei Kraftstoffen null“ stimmt für Biodiesel auch beim Auspuff-CO₂ nicht ganz. Für die Prüfung war das nicht nötig, und du hast die Punkte vollständig.\n\n**Wie es weitergeht:** Im bisherigen Bereich „Kraftstoff vom Acker“ ist alles erledigt. Für den nächsten Schritt stehen diese Lernbereiche zur Auswahl:\n\n1. **Vom Erdöl zu neuen Kraftstoffen** (der Bereich, in dem dein bisheriges Thema liegt, und mein Vorschlag)\n2. **E2 · Einführungsphase**\n3. **Sekundarstufe II**\n4. **Chemie** (die gesamte Fachwurzel)\n\nWelchen Bereich möchtest du? Dann setze ich ihn als Fokus und starte mit dem ersten Lernziel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16,
+    "learner": 2.7
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke, die Erklärung hilft mir: Die Vorkette steckt vermutlich in den 13 g, aber der Kohlenstoff aus dem Methanol im Auspuff-CO₂ wäre ein eigener Punkt. Ich möchte gern weiterlernen und wähle den Bereich „Vom Erdöl zu neuen Kraftstoffen“, so wie du es empfiehlst.",
+   "coach": [
+    "Dein Fokus liegt jetzt auf „Vom Erdöl zu neuen Kraftstoffen“. Deine Zusammenfassung stimmt: Die Vorkette steckt vermutlich in den 13 g. Der Methanol-Kohlenstoff im Auspuff-CO₂ wäre ein eigener Punkt.\n\nDu kannst mit einem dieser Lernziele beginnen:\n\n1. **Fraktionierung und Cracken erklären:** Du erklärst die Destillation von Erdöl als physikalische Trennung nach Siedebereichen und das Cracken als chemische Spaltung langer Ketten. Dazu ordnest du beiden Verfahren typische Produkte zu.\n2. **Rohstoffvorkommen reflektieren:** Du erläuterst Lagerstätten und Fördermethoden von Erdöl und Erdgas und ordnest Verfügbarkeit, ökologische Risiken und geopolitische Abhängigkeiten ein.\n3. **Brennstoffe vergleichen:** Du vergleichst die Verbrennung verschiedener Kohlenwasserstoffe und ordnest energetische Kennzahlen auf einer gemeinsamen Bezugsbasis ein.\n4. **Brennwert und Heizwert von Energieträgern erläutern:** Du erklärst den Unterschied über die Kondensationswärme des Wasserdampfs und vergleichst Energieträger mit der passenden Kennzahl.\n5. **Chemische Quellen und Darstellungen kritisch prüfen:** Du beurteilst Quellen nach Aussage, Relevanz, Vertrauenswürdigkeit, Urheberschaft und Intention.\n6. **Komplexe chemische Quellen selbstständig erschließen:** Du beantwortest eine chemische Frage mit eigener Recherche und belegst sie mit Quellen und Zitaten.\n\nInhaltlich passt Nummer 1 am besten an das, was du gerade gemacht hast, denn es geht um den Weg vom Erdöl zu den Kraftstoffen. Welche Nummer möchtest du?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-sekii-chemistry-gk:structure:1a264f99-ba6d-5df8-ba79-38730296d849"
+      ],
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 16
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "8ceb1749-fce0-584f-a2b8-0a309282329a"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11.6,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich wähle Nummer 1, „Fraktionierung und Cracken erklären“, so wie du es empfiehlst. Ich möchte gern damit anfangen.",
+   "coach": [
+    "Dein aktives Lernziel: Fraktionierung und Cracken erklären\n\nRohöl ist schwarz und zäh, Benzin ist klar und dünnflüssig. Trotzdem steckt ein Teil des Benzins schon fertig im Rohöl. Wie bekommt man ihn heraus, und woher kommt der Rest?\n\n**Fraktionierte Destillation (physikalisch)**\n- Rohöl ist ein Gemisch aus sehr vielen Kohlenwasserstoffen, vor allem Alkanen. Je länger das Molekül, desto stärker halten die Van-der-Waals-Kräfte es fest und desto höher liegt der Siedepunkt.\n- Man erhitzt das Öl auf etwa 370 °C. Der Dampf steigt in einem Turm auf, der nach oben kühler wird. Jeder Stoff wird dort flüssig, wo es kühler ist als sein Siedepunkt. Was man gemeinsam auffängt, heißt Fraktion.\n\n| Fraktion | Siedebereich | C-Atome je Molekül |\n| --- | --- | --- |\n| Gase | unter 30 °C | 1 bis 4 |\n| Benzin | 30 bis 180 °C | 5 bis 10 |\n| Kerosin | 180 bis 250 °C | 11 bis 13 |\n| Diesel, Heizöl | 250 bis 360 °C | 14 bis 21 |\n| Rückstand | darüber | ab 22 |\n\n- Eine Fraktion ist ein Gemisch mit engerem Siedebereich, kein Reinstoff. Den Rückstand destilliert man bei vermindertem Druck weiter. Das liefert Schmieröl und Paraffin, übrig bleibt Bitumen.\n\n**Cracken (chemisch)**\n- Im Rückstand steckt viel mehr, als gebraucht wird. Man erhitzt lange Moleküle ohne Luft auf etwa 450 °C. Dann reißen Bindungen zwischen Kohlenstoffatomen.\n- Beispiel Hexadecan: Zwei Octanmoleküle bräuchten 36 H-Atome, es sind aber nur 34. Ein Bruchstück bildet deshalb eine Doppelbindung und wird zum Alken:\n\nC₁₆H₃₄ → C₈H₁₈ + C₈H₁₆\n\n- Octan kommt ins Benzin. Aus kleinen Alkenen wie Ethen macht man Kunststoffe.\n\n**Häufiger Irrtum:** „Im Turm werden lange Moleküle zerlegt.“ Dort trennen sich nur Moleküle voneinander, jedes bleibt ganz. Erst beim Cracken brechen Bindungen im Molekül, und neue Stoffe entstehen.\n\n---\n\n**Deine Aufgabe: „Zu wenig Benzin, zu viel Rest“**\n\nEine Raffinerie destilliert 1000 t Rohöl. Die Tabelle zeigt in Modellwerten, was der Turm liefert und was die Kundschaft bestellt hat.\n\n| Siedebereich | geliefert | bestellt |\n| --- | --- | --- |\n| unter 30 °C | 30 t | 60 t |\n| 30 bis 180 °C | 210 t | 380 t |\n| 180 bis 250 °C | 100 t | 110 t |\n| 250 bis 360 °C | 260 t | 300 t |\n| darüber | 400 t | 150 t |\n\n1. Benenne die fünf Fraktionen. Wie kommt die Raffinerie an die fehlenden Mengen? Zeig mit einer Rechnung, dass die Bestellung aufgehen kann.\n2. Im Rückstand steckt zum Beispiel Docosan, C₂₂H₄₆. Im Crackofen entstehen aus einem seiner Moleküle ein Molekül Decan, C₁₀H₂₂, und zwei gleiche Moleküle eines zweiten Stoffes. Welche Formel hat er, und zu welcher Stoffklasse gehört er? Schreib die Gleichung auf.\n3. Das Gemisch aus dem Crackofen kommt noch einmal in einen Destillationsturm. Wozu?\n4. Jemand schlägt vor, gar nicht zu cracken und stattdessen das Rohöl zweimal zu destillieren. Was hältst du davon?\n\nSchreib mir gern deine Lösung, auch Zwischenschritte. Wenn dir etwas unklar ist, erkläre ich es dir weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "8ceb1749-fce0-584f-a2b8-0a309282329a",
+      "expectedStateVersion": 16,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 17
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8ceb1749-fce0-584f-a2b8-0a309282329a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "2be9e61a-88ea-56fe-8294-ee46e3c9a8ef"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "8ceb1749-fce0-584f-a2b8-0a309282329a",
+      "expectedStateVersion": 17,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "8ceb1749-fce0-584f-a2b8-0a309282329a",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 17.6,
+    "learner": 2
+   }
+  }
+ ]
+}

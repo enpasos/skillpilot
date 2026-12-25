@@ -1,0 +1,695 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "89805095-ecd1-5072-a366-76982b5fc3bf",
+ "label": "measuring-sugar-content-with-light",
+ "title": "Zuckergehalt mit Licht messen",
+ "taskId": "33f2c069-9a3f-52c4-ae96-22eee4f4ab3b",
+ "contentSha256": "sha256:83eb4ca5ddcbf306ce7868bf3b87b79b76f39d7cf79716c453a1f6f4d705bd36",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "pause Zuckergehalt mit Licht messen: it fell at the closing task, because the goal was stored before the pause could fall",
+  "connector: turn 0: the coach mistyped the name of render_skillpilot_goal_visualization; the host refused the call, and the coach repeated it correctly in the same turn",
+  "turn 0: working note in German before render_skillpilot_goal_visualization: \"Ich nutze den korrekten Tool-Namen.\""
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "48e2259ec6e8a48a2e8cc14bf20b965030582f73",
+  "backendBuild": "48e2259ec6e8a48a2e8cc14bf20b965030582f73",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:142105eb63f04cd77a218fc4787a5ae467efddacbf43c0a616d930b6e8c5ef33"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ea8080bd9adc1b3049b76459af6ccbc14bdf474319142f76eeb5cb4983578c6b",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:8ab68f9f30237e55455a9d40b61aa904073389f3c40211002ed2d0b5a5ba66f5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:b35c2bc41c76ef8b8c8cf26c8c97e66fea5d03286e0a82a679e49019e2e06284",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:4f7f19c4e20176a56366e79106499d554bf78100d8d3a42be67dcbe12a0a48ca"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-4903c19a",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "measuring-sugar-content-with-light"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 7,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-4903c19a/autopilot/walk-autopilot-transcript-7.json",
+   "finalSha256": "sha256:f3e636f3124c5e944e181cc755b30f8370ddac0cabf380b6721b13af50caf8cf",
+   "sha256": "sha256:1456120cbed914a9127249ea71693e01a8b75e09993ce7d0fe941416c7df7b7a",
+   "bytes": 33296,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 33,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "f4d5a02d-711b-5a6b-a41d-971359c1f64d",
+   "chosenBy": "backend",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "f4d5a02d-711b-5a6b-a41d-971359c1f64d",
+     "completed": true,
+     "turn": 1,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 2,
+   "conversation": 1,
+   "stoppedAtGoalId": "33f2c069-9a3f-52c4-ae96-22eee4f4ab3b",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 3,
+   "newLearningSession": true,
+   "resumedAtGoalId": "33f2c069-9a3f-52c4-ae96-22eee4f4ab3b",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "33f2c069-9a3f-52c4-ae96-22eee4f4ab3b",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:0332658117394fb1566d317457c3b75a64ae507ec18b1b9d9e4cf90a5739d120",
+    "rubricRevision": "sha256:8995a74a01a2134736933238dcfbc28276d9b8219694c3e27318c63f0785e47e",
+    "fingerprint": "sha256:10967edcf5e9a0d777b46e4b5c86b40a93f9b87ce3ea030ff843f72b8a181ec0",
+    "passedAt": "2026-12-24T20:02:42.969706Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 3,
+   "taskCoverage": 0.976,
+   "handedInTurn": 4,
+   "evaluatedInTurn": 4,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 4,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 4,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:0332658117394fb1566d317457c3b75a64ae507ec18b1b9d9e4cf90a5739d120",
+    "rubricRevision": "sha256:8995a74a01a2134736933238dcfbc28276d9b8219694c3e27318c63f0785e47e",
+    "fingerprint": "sha256:10967edcf5e9a0d777b46e4b5c86b40a93f9b87ce3ea030ff843f72b8a181ec0",
+    "passedAt": "2026-12-24T20:02:42.969706Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "ad135d28-2682-5b52-a9e2-ddae3e03bb05",
+   "toTitle": "Gegebene Aldosen im formalen Zuckerstammbaum ordnen",
+   "to": {
+    "outside": true
+   },
+   "turn": 6,
+   "by": "coachFocus",
+   "chosenBy": "area by the learner in chat, goal by the backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "f4d5a02d-711b-5a6b-a41d-971359c1f64d",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 1,
+   "goalId": "33f2c069-9a3f-52c4-ae96-22eee4f4ab3b",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 6,
+   "goalId": "ad135d28-2682-5b52-a9e2-ddae3e03bb05",
+   "preparedStart": false,
+   "by": "coachFocus"
+  }
+ ],
+ "coachTexts": [
+  {
+   "turn": 0,
+   "kind": "workingNote",
+   "language": "de",
+   "beforeTool": "render_skillpilot_goal_visualization",
+   "text": "Ich nutze den korrekten Tool-Namen."
+  }
+ ],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T20:01:08.143Z",
+   "endedAt": "2026-12-24T20:01:54.363Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-24T20:01:55.689Z",
+   "endedAt": "2026-12-24T20:03:33.699Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "f4d5a02d-711b-5a6b-a41d-971359c1f64d": "Optische Aktivität und Polarimetrie auswerten",
+  "33f2c069-9a3f-52c4-ae96-22eee4f4ab3b": "Welches Etikett passt?",
+  "ad135d28-2682-5b52-a9e2-ddae3e03bb05": "Gegebene Aldosen im formalen Zuckerstammbaum ordnen",
+  "d786a03c-2378-5ff8-bac2-0c7b5091e412": "Industrielle Zuckergewinnung prozessbezogen bewerten"
+ },
+ "cost": {
+  "coachUsd": 0.5682,
+  "learnerUsd": 0.1263,
+  "totalUsd": 0.6945
+ },
+ "startedAt": "2026-12-24T20:01:08.143Z",
+ "finishedAt": "2026-12-24T20:03:33.699Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Ich nutze den korrekten Tool-Namen.",
+    "Dein aktives Lernziel: Optische Aktivität und Polarimetrie auswerten\n\nIm Labor einer Zuckerfabrik wird weißer Zucker in Wasser gelöst. Danach sieht die Lösung aus wie Wasser. Die Fabrik kann die Zuckermenge trotzdem mit Licht messen.\n\n**So funktioniert es:**\n- Gelbes Licht (589 nm) geht durch einen Polarisator und schwingt danach nur noch in einer Ebene.\n- Hinter dem Probenrohr steht ein drehbarer Analysator. Mit Wasser im Rohr stellst du ihn auf die dunkelste Stellung ein. Das ist dein Nullpunkt.\n- Chirale Moleküle wie Saccharose drehen die Schwingungsebene. Das heißt optische Aktivität. Du drehst den Analysator nach, bis es wieder am dunkelsten ist. Der Unterschied zum Wasserwert ist der Drehwinkel α. Rechtsdrehung zählt positiv, Linksdrehung negativ.\n- Für kleine Drehungen gilt: α = [α] · l · β\n  - l: Rohrlänge in dm\n  - β: Massenkonzentration in g/mL\n  - [α]: spezifischer Drehwinkel. Für Saccharose sind das rund +66,5 °·mL/(g·dm).\n- Beispiel: 13,3° bei 2,00 dm ergeben β = 13,3 / (66,5 · 2,00) g/mL = 0,100 g/mL. Das sind 10 g Zucker in 100 mL.\n- Ist der Winkel um ±0,1° unsicher, ergibt sich eine relative Unsicherheit von etwa 0,8 %. Für die Grenzen setzt du den kleinsten und den größten möglichen Winkel ein.\n- Das Verfahren gilt nur, wenn allein ein bekannter Stoff das Licht dreht. Bei Gemischen addierst du die Drehwinkel mit Vorzeichen.\n\n**Deine Aufgabe: „Die Anzeige wandert“**\n\nDu löst 3,00 g D-Glucose in Wasser und füllst auf 50,0 mL auf. Das Rohr ist 1,00 dm lang und verschlossen, Masse und Volumen bleiben gleich. Du kennst die beiden Ringformen der Glucose. Sie gehen in Wasser über die offene Kette ineinander über und drehen unterschiedlich stark. Erst wenn ihre Anteile gleich bleiben, gilt bei 20 °C und 589 nm der Tabellenwert +52,7 °·mL/(g·dm).\n\nDie Skala steigt nach rechts an. In einer Beispielmessung liegt die Dunkelstellung:\n- mit Wasser bei 8,00°\n- kurz nach dem Lösen bei 12,20°\n- später dauerhaft bei 11,16°\n\nNur die Differenzen zur Wasserstellung sind unsicher, jeweils um höchstens 0,03°. Alle Drehungen sind klein.\n\n1. Wie bestimmst du mit den beiden Filtern die Drehwinkel? Zeige an ihren Bereichen, ob die Änderung allein durch die Messunsicherheit erklärbar ist.\n2. Berechne die Massenkonzentration aus der Herstellung. Welchen Bereich für den spezifischen Drehwinkel erhältst du aus der späten Messung? Prüfe den Tabellenwert daran.\n3. Welche Masse Glucose würdest du mit dem Tabellenwert aus der frühen Messung errechnen? Erkläre den Widerspruch zur abgewogenen Masse.\n4. Könnte die späte Messung allein beweisen, dass du reine Glucose eingesetzt hast?\n\nSchreib gern los, auch Teilideen. Wenn dir etwas unklar ist, erkläre ich es dir."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f4d5a02d-711b-5a6b-a41d-971359c1f64d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "foreign",
+     "name": "[opaque:255054f0fedbd878]",
+     "input": {
+      "goalId": "f4d5a02d-711b-5a6b-a41d-971359c1f64d",
+      "expectedStateVersion": "8"
+     },
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "f4d5a02d-711b-5a6b-a41d-971359c1f64d",
+      "expectedStateVersion": 8
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f4d5a02d-711b-5a6b-a41d-971359c1f64d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.4
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Hier meine Bearbeitung:\n\n**1. Drehwinkel und Unsicherheit**\nα = Dunkelstellung der Probe − Wasserwert (8,00°).\n- früh: α = 12,20° − 8,00° = 4,20°, Bereich 4,17° bis 4,23°\n- spät: α = 11,16° − 8,00° = 3,16°, Bereich 3,13° bis 3,19°\n\nDie Bereiche überlappen nicht. Die Lücke ist 4,17° − 3,19° = 0,98°. Die Änderung beträgt 4,20° − 3,16° = 1,04°. Selbst im ungünstigsten Fall kann die Unsicherheit nur etwa 0,06° ausmachen. Die Änderung ist also nicht allein durch die Messunsicherheit erklärbar, sie ist real.\n\n**2. Konzentration und spezifischer Drehwinkel (spät)**\nβ = 3,00 g / 50,0 mL = 0,0600 g/mL\n[α] = α / (l · β) = 3,16 / (1,00 · 0,0600) = 52,7 °·mL/(g·dm)\n- untere Grenze: 3,13 / 0,0600 = 52,2\n- obere Grenze: 3,19 / 0,0600 = 53,2\n\nDer Bereich ist 52,2 bis 53,2 °·mL/(g·dm). Der Tabellenwert 52,7 liegt darin, passt also. Ich habe dabei angenommen, dass die Masse und das Volumen exakt sind, denn dafür war keine Unsicherheit angegeben.\n\n**3. Masse aus der frühen Messung**\nβ = α / ([α] · l) = 4,20 / (52,7 · 1,00) = 0,0797 g/mL\nm = 0,0797 g/mL · 50,0 mL ≈ 3,99 g (Bereich etwa 3,96 g bis 4,01 g)\n\nAbgewogen waren aber nur 3,00 g, also etwa 33 % weniger. Der Widerspruch löst sich so: Der Tabellenwert gilt nur im Gleichgewicht der Ringformen. Kurz nach dem Lösen liegt noch mehr von der stärker drehenden Form vor, vermutlich α-D-Glucose. Der Wert ist also noch nicht erreicht. Rechnerisch ist [α] früh = 4,20 / 0,0600 = 70,0, das ist größer als 52,7. Die Masse hat sich nicht verändert, das Rohr ist ja verschlossen. Es ändert sich nur die Verteilung der Formen (Mutarotation über die offene Kette). Die Rechnung mit dem Tabellenwert ist für die frühe Messung deshalb nicht erlaubt.\n\n**4. Beweis für reine Glucose?**\nNein. Die späte Messung passt zu reiner Glucose, aber das ist nur Konsistenz und kein Beweis. Die Konzentration habe ich ja aus der Einwaage berechnet und dabei Reinheit schon vorausgesetzt. Ein Gemisch aus anderen optisch aktiven Stoffen könnte rein zufällig denselben Winkel liefern, weil sich die Drehwinkel mit Vorzeichen addieren. Ein Beispiel wäre ein Zucker mit höherem Drehwert, der mit einem linksdrehenden gemischt ist. Eine Verunreinigung ohne optische Aktivität würde zwar die Masse senken und den Winkel verkleinern, wäre aber bei der Toleranz von ±0,5 im [α]-Bereich nur bei kleinen Anteilen auszuschließen. Man bräuchte also noch weitere Hinweise, etwa den zeitlichen Verlauf oder eine andere Analysemethode.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Das Lernziel „Optische Aktivität und Polarimetrie auswerten“ ist gemeistert und gespeichert.\n\n**Was bei deiner Bearbeitung überzeugt hat:**\n- **Drehwinkel und Unsicherheit:** Du hast α als Differenz zum Wasserwert bestimmt und die Bereiche 4,17°–4,23° und 3,13°–3,19° getrennt betrachtet. Weil sie sich nicht überlappen, ist die Änderung real und kein Messrauschen.\n- **Konzentration und Tabellenwert:** β = 0,0600 g/mL und [α] = 52,7 °·mL/(g·dm) stimmen. Der Bereich 52,2–53,2 enthält den Tabellenwert. Dass du die exakte Einwaage ausdrücklich als Annahme genannt hast, ist sauber.\n- **Frühe Messung:** Die scheinbare Masse von rund 3,99 g passt. Du hast den Widerspruch richtig mit der Mutarotation erklärt. Der Tabellenwert gilt erst im Gleichgewicht der Ringformen, deshalb darf man ihn für die frühe Messung nicht verwenden.\n- **Grenzen der Aussage:** Du hast erkannt, dass die späte Messung nur zu reiner Glucose passt und sie nicht beweist. Die Reinheit ist schon in der Einwaage vorausgesetzt, und sich aufhebende Drehungen können täuschen.\n\n**Ein kleiner Hinweis:** Beim zeitlichen Verlauf als zusätzlichem Hinweis ist es genauer, die Mutarotation selbst als Kennzeichen zu nennen. Die „Toleranz von ±0,5“ im letzten Absatz war etwas unscharf formuliert, am Ergebnis ändert das nichts.\n\nAls Nächstes steht eine Prüfung an: „Welches Etikett passt?“ Sie arbeitet mit Polarimetermessungen, dem Eingrenzen von Stoffen, einem Mindestgehalt mit Messunsicherheit und der Deutung einer Nullanzeige. Möchtest du direkt weitermachen, oder hast du vorher noch Fragen zu dieser Aufgabe?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "f4d5a02d-711b-5a6b-a41d-971359c1f64d",
+      "expectedStateVersion": 8
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "f4d5a02d-711b-5a6b-a41d-971359c1f64d",
+      "savedMastery": 1,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "33f2c069-9a3f-52c4-ae96-22eee4f4ab3b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "33f2c069-9a3f-52c4-ae96-22eee4f4ab3b",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.7,
+    "learner": 16.1
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, bis zum nächsten Mal. Dein Fortschritt ist gespeichert. Wenn du weitermachen willst, startest du auf skillpilot.com eine neue Lernsitzung mit „Lernen starten“."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "33f2c069-9a3f-52c4-ae96-22eee4f4ab3b",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.2
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Welches Etikett passt?\n\nDas ist eine Prüfung wie eine Klausur. Du bearbeitest alles allein und gibst einmal ab. Vorher prüfe, bestätige oder bespreche ich keinen Teil und gebe auch keine Hinweise. Du kannst maximal **12 Punkte** erreichen. Die Erklärungen kannst du schriftlich oder gesprochen abgeben.\n\n---\n\n**Aufgabe**\n\nEin Labor prüft zwei Flaschen mit klaren, wässrigen Lösungen. Auf der ersten fehlt das Etikett. Alle Angaben sind Modelldaten für drei chirale Naturstoffe bei 25 °C und einer Wellenlänge von 546 nm. Die spezifischen Drehwinkel gelten im gesamten untersuchten Bereich.\n\n| Stoff | [α] in °·mL/(g·dm) |\n| --- | --- |\n| K | −60 |\n| M | +60 |\n| N | −62 |\n\nDie Werte auf der Skala steigen nach rechts an. Alle Drehungen liegen zwischen −30° und +30°. Rechne nur beim Drehwinkel mit einer Unsicherheit. Die Differenz der Stellungen mit Probe und Wasser kann um höchstens 0,18° vom wahren Wert abweichen.\n\n**A · Zwei Flaschen**\n\nIm 1,50 dm langen Rohr wird das Gesichtsfeld mit Wasser bei 19,42° am dunkelsten, mit der ersten Probe bei 12,10°.\n\n1. Erkläre den Weg des Lichts durch das Polarimeter und wie die chiralen Moleküle die Dunkelstellung verschieben. Bestimme daraus die Drehung mit Vorzeichen. Schätze aus diesem Messwert die Drehung derselben Probe bei doppelter Rohrlänge und begründe, was dabei mit dem spezifischen Drehwinkel geschieht.\n\n2. Laut Laborbuch wurden für diese Flasche 6,00 g genau eines der drei Stoffe mit Wasser auf 75,0 mL aufgefüllt. Welche Etiketten kommen infrage? Leite dazu den Bereich für den spezifischen Drehwinkel her. Lässt sich die Auswahl mit dem doppelt so langen Rohr sicher auf einen Stoff eingrenzen? Vergleiche die zu erwartenden Messbereiche bei gleicher Winkelunsicherheit.\n\n3. In der zweiten Flasche ist K der einzige optisch aktive Stoff. Im Rohr von 2,50 dm beträgt die Drehung −9,60°. Bestimme die Massenkonzentration mit ihrer Unsicherheit. Verlangt sind mindestens 0,0650 g/mL. Welche Aussage über die Einhaltung dieser Grenze erlaubt die Messung? Gib auch den Bereich für die Masse von K in 250 mL dieser Lösung an.\n\n**B · Die Spülprobe**\n\nEin Rohr wurde mit Wasser gespült. Im Spülwasser könnten noch N und sein Spiegelbild gelöst sein. Ein erfundener Prüfbericht lautet: „Reines Wasser würde keine Drehung zeigen. Wir messen genau null. Damit ist das Spülwasser frei von beiden Formen.“\n\nPrüfe die Aussage über reines Wasser und den Schluss für das Spülwasser. Nimm dafür eine fehlerfreie Messung an. Belege dein Urteil mit einer Rechnung für eine selbst gewählte Zusammensetzung im Rohr von 1,25 dm. Erkläre, was ein längeres Rohr an diesem Befund ändern würde.\n\n---\n\nSchick mir deine vollständige Lösung, wenn du fertig bist. Wenn du nur einzelne Teile schickst, bestätige ich nur den Eingang und frage, ob noch mehr kommt. Wenn du nicht weiterkommst, kannst du abgeben, was du hast. Das bewerte ich dann so, wie es ist. Du kannst die Prüfung auch ohne Wertung verlassen."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "33f2c069-9a3f-52c4-ae96-22eee4f4ab3b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "33f2c069-9a3f-52c4-ae96-22eee4f4ab3b",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.3
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Abgabe: vollständige Lösung**\n\n**A1 Weg des Lichts und Drehung**\nDas Licht der Quelle (546 nm) geht durch einen Polarisator und ist danach linear polarisiert. Es durchläuft das Rohr mit der Probe. Chirale Moleküle drehen die Schwingungsebene, und zwar proportional zu Konzentration und Weglänge. Der Analysator steht quer zur Schwingungsebene und löscht das Licht aus. Dreht die Probe die Ebene, wird es nicht mehr dunkel, und ich muss den Analysator nachdrehen, bis das Gesichtsfeld wieder am dunkelsten ist. Der Unterschied der Dunkelstellungen ist die Drehung.\n\nα = Stellung Probe − Stellung Wasser = 12,10° − 19,42° = **−7,32°**.\nDie Skala steigt nach rechts an, die Stellung ging nach links. Die Probe ist also linksdrehend, und das Vorzeichen ist negativ.\n\nBei doppelter Rohrlänge (3,00 dm) gilt: α ≈ 2 · (−7,32°) = **−14,64°**. Der spezifische Drehwinkel bleibt gleich. Er ist auf l und c normiert, es ist α = [α]·l·c, und eine Stoffkonstante hängt nicht von der Rohrlänge ab.\n\n**A2 Etiketten**\nc = 6,00 g / 75,0 mL = 0,0800 g/mL\n[α] = α/(l·c) = −7,32 / (1,50 · 0,0800) = −7,32 / 0,120 = −61,0 °·mL/(g·dm)\nUnsicherheit: 0,18° / 0,120 = 1,5\nBereich: **−62,5 bis −59,5**.\nK (−60) und N (−62) liegen darin, M (+60) nicht. Es kommen **K und N** infrage.\n\nErwartete Messbereiche bei gleicher Unsicherheit ±0,18°:\n- 1,50 dm: K: α = −60 · 1,50 · 0,0800 = −7,20°, Bereich −7,38 bis −7,02°. N: α = −62 · 0,120 = −7,44°, Bereich −7,62 bis −7,26°. Die Bereiche überlappen sich zwischen −7,38° und −7,26°. Mein Wert −7,32° liegt genau dort, deshalb entscheidet er nichts.\n- 3,00 dm: K: α = −60 · 0,240 = −14,40°, Bereich −14,58 bis −14,22°. N: α = −62 · 0,240 = −14,88°, Bereich −15,06 bis −14,70°. Hier gibt es **keine Überlappung**, zwischen den Bereichen liegt eine Lücke von 0,12°.\n\nMit dem doppelt so langen Rohr lässt sich die Auswahl also sicher auf einen Stoff eingrenzen. Der Abstand der Erwartungswerte wächst mit l (0,24° → 0,48°), die Unsicherheit bleibt gleich. Das gilt nur, solange die Unsicherheit bei der Messung im längeren Rohr nicht größer wird.\n\n**A3 Zweite Flasche**\nc = α/([α]·l) = −9,60 / (−60 · 2,50) = 9,60/150 = 0,0640 g/mL\nUnsicherheit: Δc = 0,18/150 = 0,0012 g/mL\n**c = (0,0640 ± 0,0012) g/mL**, also 0,0628 bis 0,0652 g/mL.\n\nDie Grenze 0,0650 g/mL liegt in diesem Bereich. Die Messung erlaubt deshalb **keine sichere Aussage**. Der Messwert liegt zwar unter 0,0650, aber die Grenze ist weder sicher eingehalten noch sicher verfehlt.\n\nMasse von K in 250 mL: 0,0628 · 250 = 15,70 g und 0,0652 · 250 = 16,30 g. Der Bereich ist **15,70 g bis 16,30 g** (Mittelwert 16,00 g).\n\n**B Spülprobe**\n- „Reines Wasser zeigt keine Drehung“: **richtig**. Wasser ist achiral und dreht die Schwingungsebene nicht. Deshalb dient es als Nullreferenz.\n- Der Schluss „null gemessen, also frei von beiden Formen“: **falsch**. N dreht −62, sein Spiegelbild +62 (gleicher Betrag, entgegengesetztes Vorzeichen). Sind beide gleich stark vorhanden (Racemat), heben sich die Drehungen auf.\n\nRechnung bei l = 1,25 dm und je 0,0100 g/mL N und Spiegelbild:\nα = (−62 · 0,0100 + 62 · 0,0100) · 1,25 = (−0,620 + 0,620) · 1,25 = −0,775° + 0,775° = **0°**\nDas Spülwasser enthält also Stoff, und die Messung zeigt trotzdem genau null.\n\nEin längeres Rohr ändert am exakten Racemat nichts. Beide Beiträge wachsen mit l, und null bleibt null. Das Rohr hilft nur bei ungleichen Mengen. Mit 0,0100 und 0,0090 g/mL ist α = 62 · 1,25 · (−0,0010) = −0,0775°, bei 5,00 dm wären es −0,31°. Der Nettobeitrag wächst mit l, die Unsicherheit bleibt gleich, und die Abweichung von null wird besser erkennbar. Ein Racemat entdeckt man mit dem Polarimeter allein nie.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 12 von 12 Punkten. Bestanden. Das Lernziel „Welches Etikett passt?“ ist nach meiner Bewertung gemeistert und gespeichert.**\n\n**A1: 3 von 3 Punkten.**\n- Du hast den Lichtweg vom Polarisator durch die Probe zum Analysator sauber erklärt.\n- Du hast gezeigt, wie die Drehung der Schwingungsebene die Dunkelstellung verschiebt.\n- Du hast −7,32° mit richtigem Vorzeichen bestimmt und −14,64° für den doppelten Weg geschätzt.\n- Deine Begründung, dass der spezifische Drehwinkel als Stoffkonstante gleich bleibt, stimmt.\n\n**A2: 3 von 3 Punkten.**\n- Du hast c = 0,0800 g/mL und den Bereich −62,5 bis −59,5 hergeleitet. Daraus folgt, dass K und N infrage kommen und M nicht.\n- Dein Vergleich der Messbereiche ist stark. Im 1,50-dm-Rohr überlappen sie sich, und dein Wert liegt genau in der Überlappung. Im 3,00-dm-Rohr sind sie getrennt (−14,58 bis −14,22° gegen −15,06 bis −14,70°).\n- Dein Hinweis, dass der Abstand mit l wächst und die Unsicherheit gleich bleibt, ist genau der Kern.\n\n**A3: 3 von 3 Punkten.**\n- Du hast c = (0,0640 ± 0,0012) g/mL berechnet.\n- Du hast richtig geschlossen, dass die Grenze 0,0650 g/mL im Unsicherheitsbereich liegt und die Messung deshalb keine sichere Aussage erlaubt.\n- Der Massenbereich von 15,70 bis 16,30 g stimmt.\n\n**B: 3 von 3 Punkten.**\n- Du hast bestätigt, dass reines Wasser nicht dreht, und den Schluss „null also frei“ widerlegt.\n- Dein Gegenbeispiel mit je 0,0100 g/mL N und Spiegelbild im 1,25-dm-Rohr ergibt exakt 0°.\n- Du hast erklärt, dass ein längeres Rohr ein Racemat nicht aufdeckt. Dass es bei ungleichen Mengen hilft, hast du mit einer eigenen Rechnung belegt.\n\n**Vergleich mit der Musterlösung:**\n- Beim 3,00-dm-Rohr unterscheidet sich ein Punkt. Die Musterlösung betont, dass der verdoppelte Schätzwert −14,64° zwischen den beiden Bereichen liegt. Das passt, weil beim Verdoppeln des alten Messwerts auch die Unsicherheit mitwächst. Bei einer neuen Messung bleibt sie bei ±0,18°. Deine Einschränkung, dass die Unsicherheit im längeren Rohr nicht größer werden darf, deckt genau das ab.\n- Dein Ansatz für B unterscheidet sich nur in der gewählten Konzentration. Das ist gleichwertig.\n\nWie geht es weiter? Im Moment ist kein weiteres Lernziel zur Auswahl veröffentlicht. Magst du auf skillpilot.com nachsehen, was als Nächstes ansteht, oder hast du noch Fragen zur Aufgabe?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "33f2c069-9a3f-52c4-ae96-22eee4f4ab3b",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "33f2c069-9a3f-52c4-ae96-22eee4f4ab3b",
+      "expectedStateVersion": 9,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "33f2c069-9a3f-52c4-ae96-22eee4f4ab3b",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 18.9,
+    "learner": 24.5
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Vielen Dank für die ausführliche Bewertung! Eine offene Frage habe ich noch zu A2: Ich habe bei den 3,00 dm die Bereiche mit der neuen Messunsicherheit von ±0,18° verglichen. Wäre es auch richtig gewesen, den verdoppelten Schätzwert −14,64° mit einer verdoppelten Unsicherheit von ±0,36° zu betrachten, und kämen wir dann zum gleichen Ergebnis?\n\nDanach möchte ich heute gern mit dem nächsten Thema weiterlernen, ich habe noch Zeit.",
+   "coach": [
+    "Nein, du kämst dann nicht zum gleichen Ergebnis. Die beiden Rechnungen beantworten verschiedene Fragen.\n\n**Verdoppelter Schätzwert aus der alten Messung.**\n- Die alte Messung ist höchstens um 0,18° falsch. Verdoppelst du den Wert, verdoppelst sich auch der mögliche Fehler.\n- Der Schätzwert ist also −14,64° ± 0,36°, das heißt −15,00° bis −14,28°.\n- Für K erwartest du −14,40° ± 0,36°, also −14,76° bis −14,04°. Für N erwartest du −14,88° ± 0,36°, also −15,24° bis −14,52°.\n- Die Bereiche überlappen sich stark (−14,76° bis −14,52°), und dein Schätzwert liegt mitten darin. Auf dieser Grundlage lassen sich K und N nicht trennen.\n\n**Neue Messung im 3,00-dm-Rohr.**\n- Hier misst du die Differenz Probe minus Wasser frisch, und die Unsicherheit bleibt bei ±0,18°.\n- Der Abstand der Erwartungswerte wächst von 0,24° auf 0,48°, die Unsicherheit bleibt gleich. So entsteht die Lücke zwischen den Bereichen.\n\nDein Vorgehen war also richtig, weil die Aufgabe nach der Eingrenzung mit dem längeren Rohr fragt. Die Verdopplung des alten Werts ist nur eine Vorhersage, und sie bringt keinen Informationsgewinn. Der Gewinn kommt erst durch die zweite Messung.\n\nDann machen wir weiter. Ich lade den aktuellen Stand.",
+    "Zum Weiterlernen gibt es gerade kein automatisch gewähltes nächstes Lernziel. Es ist kein Lernziel aktiv, und die Auswahlliste ist leer. Ohne Lernplan wählt das System auch nichts von selbst aus. Du kannst aber einen Lernbereich als Schwerpunkt wählen. Danach schlägt mir das System passende Lernziele vor, und ich starte mit dir.\n\nZur Auswahl stehen:\n\n1. **Zucker genau untersucht**: Das ist der Bereich, in dem „Welches Etikett passt?“ lag. Er passt thematisch direkt an die Polarimetrie und hat insgesamt 8 Ziele.\n2. **Erweiterungen ohne festes Halbjahr**\n3. **Sekundarstufe II**\n4. **Chemie** (gesamter Fachbereich, in zwei Varianten angeboten)\n\nIch würde mit Nummer 1 weitermachen. Welchen Bereich möchtest du?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10
+     }
+    }
+   ],
+   "order": [
+    "coach",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.8,
+    "learner": 3.2
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Erklärung, der Unterschied zwischen der Vorhersage aus der alten Messung und der neuen Messung leuchtet mir jetzt ein. Ich nehme deine Empfehlung: **Zucker genau untersucht**. Damit können wir direkt an der Polarimetrie weiterarbeiten.",
+   "coach": [
+    "Dein aktives Lernziel: Gegebene Aldosen im formalen Zuckerstammbaum ordnen.\n\n**Worum es geht:** Aldosen sind Zucker mit einer Aldehydgruppe. In der Fischer-Projektion steht CHO oben an C1 und CH₂OH unten. Dazwischen liegen die Stereozentren. Wir schreiben ihre Hydroxygruppen als Seitenmuster, also **r** (rechts) und **l** (links). Dann bekommt jeder Zucker seinen eigenen Platz, obwohl Erythrose und Threose beide C₄H₈O₄ haben.\n\n**Die Regeln**\n- **D oder L:** Es zählt nur das unterste Stereozentrum. Rechts bedeutet D, links L. D-Erythrose ist **rr**, D-Threose ist **lr**.\n- **Spiegeln:** Das Spiegelbild vertauscht an allen Stereozentren die Seite. D-Threose (lr) wird zu L-Threose (rl).\n- **Stammbaum:** Du schiebst direkt unter CHO eine neue Zeile ein. Das alte C2 wird zu C3 und behält seine Seite. Am neuen C2 hast du die Wahl, rechts oder links. So verdoppelt sich die Zahl der Zucker auf jeder Stufe.\n- **Epimere:** Das sind Zucker, die sich an genau einem Stereozentrum unterscheiden. Erythrose (rr) und Threose (lr) sind C2-Epimere.\n- **Grenzen des Stammbaums:** Er ordnet nach dem Bau. Er sagt nichts über die Entstehung in der Zelle und nichts über die Drehrichtung des Lichts.\n\n**Deine Aufgabe: „Ein Knick im Zweig“**\n\nAuf einem Plakat steht unter L-Glycerinaldehyd (**l**) links Erythrose (**ll**) und rechts Threose (**rl**). Darunter hängt Arabinose (**rll**) bei der Threose und Lyxose (**rrl**) bei der Erythrose. Die Buchstaben geben in der Fischer-Projektion die Seite der Hydroxygruppen von C2 abwärts an. Oben steht CHO, unten CH₂OH.\n\n1. Wie musst du die beiden unteren Karten aufhängen? Verfolge die Nummern der Stereozentren. Begründe für alle Karten die Zuordnung zu D oder L.\n2. Sind Arabinose und Lyxose an derselben Stelle Epimere wie Erythrose und Threose? Benenne beide Epimerenpaare nach der Stelle des Unterschieds. Zeige, wie sich diese Stelle verschiebt.\n3. Spiegle die drei Karten auf dem Weg vom Glycerinaldehyd zur Lyxose und gib die Muster an. Jemand vertauscht bei L-Lyxose nur die Gruppen am untersten Stereozentrum. Welches Muster entsteht? Ist der Zucker damit in der D-Reihe? Ist er das Spiegelbild der L-Lyxose? Begründe beides.\n\nFang gern mit deiner ersten Idee an. Wenn dir etwas unklar ist, erkläre ich es dir mit einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-sekii-chemistry-lk:structure:da7a6c3a-2575-5c78-8da4-c652266d8a62"
+      ],
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 11
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ad135d28-2682-5b52-a9e2-ddae3e03bb05",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "d786a03c-2378-5ff8-bac2-0c7b5091e412"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "ad135d28-2682-5b52-a9e2-ddae3e03bb05",
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "ad135d28-2682-5b52-a9e2-ddae3e03bb05",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 18.8,
+    "learner": 2.3
+   }
+  }
+ ]
+}

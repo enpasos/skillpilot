@@ -1,0 +1,941 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "c478d1dc-4ee8-59e0-a8b0-96f7e299ba5f",
+ "label": "ions-in-mineral-water",
+ "title": "Ionen im Mineralwasser",
+ "taskId": "9cbf0488-c5c0-56c3-8ddc-b81db80b9812",
+ "contentSha256": "sha256:8a18e34f307c16f88cd814a18cf8540577903cf21840d243bcbf5612efae6673",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c3d42c2b51df6fdcda0b90b37f32abae95065f32",
+  "backendBuild": "c3d42c2b51df6fdcda0b90b37f32abae95065f32",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:5f8d5b1bda3860af5a280cbb2aef923378b4f5ad7492d97cbb1bbd143de1d709"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:5f6a1fb31dfe3372380c89e36b5c4d2cb9db9866ed578841832bd2edb47f8bbb",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:3a0c1b8482aa64735efb06b63b6bea4d6d251d080cf8536dc69aabd0636e8257",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:4f7f19c4e20176a56366e79106499d554bf78100d8d3a42be67dcbe12a0a48ca"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-f7f85543",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "ions-in-mineral-water"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 12,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-f7f85543/manual/walk-manual-transcript-12.json",
+   "finalSha256": "sha256:056cac0a0f68acd4db8b595ad70be8dd6f5adec2d8ff8eeabe28bae7377e2c0d",
+   "sha256": "sha256:8b7907b0861ef4cfc8d9f3f1adf46522f0fd565ebc02c7f318edac05af504164",
+   "bytes": 37992,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 24,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "a44af1fa-5988-5b7d-b206-691c6bbf7dd4",
+   "chosenBy": "learner by a plain request to continue",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "a44af1fa-5988-5b7d-b206-691c6bbf7dd4",
+     "completed": true,
+     "turn": 6,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 2,
+   "conversation": 1,
+   "stoppedAtGoalId": "a44af1fa-5988-5b7d-b206-691c6bbf7dd4",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 3,
+   "newLearningSession": true,
+   "resumedAtGoalId": "a44af1fa-5988-5b7d-b206-691c6bbf7dd4",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "9cbf0488-c5c0-56c3-8ddc-b81db80b9812",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:15d730dffb304a2c71860fbceafea743dd76c7f4cf8654776b6b85129502f613",
+    "rubricRevision": "sha256:04af3522b479e565b7215dd5dd9ee370f48768b7fe2faf538ca8ab8da038b003",
+    "fingerprint": "sha256:6e4cbcd0da79a159d2b9c8f668a287ee991f6de9ba48c5d0cc5b1c060748e0fd",
+    "passedAt": "2026-12-24T19:31:59.773476Z"
+   },
+   "earnedPoints": 20,
+   "maxPoints": 20,
+   "passingPoints": 17,
+   "presentedInTurn": 7,
+   "taskCoverage": 0.925,
+   "handedInTurn": 8,
+   "evaluatedInTurn": 8,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 8,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 20,
+   "savedInTurn": 8,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:15d730dffb304a2c71860fbceafea743dd76c7f4cf8654776b6b85129502f613",
+    "rubricRevision": "sha256:04af3522b479e565b7215dd5dd9ee370f48768b7fe2faf538ca8ab8da038b003",
+    "fingerprint": "sha256:6e4cbcd0da79a159d2b9c8f668a287ee991f6de9ba48c5d0cc5b1c060748e0fd",
+    "passedAt": "2026-12-24T19:31:59.773476Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "b5086548-169e-5d63-a14a-dabf631fa013",
+   "toTitle": "Halogenide, Sulfate, Nitrate und Carbonate einordnen",
+   "to": {
+    "outside": true
+   },
+   "turn": 11,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "a44af1fa-5988-5b7d-b206-691c6bbf7dd4",
+   "preparedStart": true,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 7,
+   "goalId": "9cbf0488-c5c0-56c3-8ddc-b81db80b9812",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 11,
+   "goalId": "b5086548-169e-5d63-a14a-dabf631fa013",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T19:29:57.555Z",
+   "endedAt": "2026-12-24T19:30:25.912Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-24T19:30:26.585Z",
+   "endedAt": "2026-12-24T19:32:43.499Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "a44af1fa-5988-5b7d-b206-691c6bbf7dd4": "Ionen nachweisen und Salzzusammensetzung bestimmen",
+  "9cbf0488-c5c0-56c3-8ddc-b81db80b9812": "Zwei Beutel fürs Aquarium",
+  "b5086548-169e-5d63-a14a-dabf631fa013": "Halogenide, Sulfate, Nitrate und Carbonate einordnen"
+ },
+ "cost": {
+  "coachUsd": 0.7264,
+  "learnerUsd": 0.2402,
+  "totalUsd": 0.9666
+ },
+ "startedAt": "2026-12-24T19:29:57.555Z",
+ "finishedAt": "2026-12-24T19:32:43.499Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Ich habe dein Lernziel aktiviert und lade jetzt den aktuellen Stand, damit wir gleich starten können.",
+    "Dein aktives Lernziel: Ionen nachweisen und Salzzusammensetzung bestimmen\n\nEin erfundenes Mineralwasseretikett nennt 35 mg/L Chlorid. Stimmt das? Mit den Nachweisreaktionen, die du schon kennst, kannst du das prüfen. Dabei geht es um drei Dinge: Fällungen (Chlorid, Sulfat), die Flammenprobe und den Indikator für saure und alkalische Lösungen.\n\nZum Einstieg habe ich eine Frage, bei der du erst einmal deine eigene Idee einbringen kannst:\n\n**Die Lehrkraft gibt Bariumchlorid direkt zu einer Wasserprobe, und es entsteht ein weißer Niederschlag. Belegt das schon Sulfat? Was könnte die Aussage stören, und wie würdest du den Befund an einer frischen Probe prüfen? Was erwartest du bei genügend Sulfat?**\n\nSchreib einfach, was dir dazu einfällt. Wenn du unsicher bist, erkläre ich dir die Zusammenhänge an einem Beispiel, und wir gehen es Schritt für Schritt durch."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "a44af1fa-5988-5b7d-b206-691c6bbf7dd4"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "a44af1fa-5988-5b7d-b206-691c6bbf7dd4"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "a44af1fa-5988-5b7d-b206-691c6bbf7dd4",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 9
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a44af1fa-5988-5b7d-b206-691c6bbf7dd4",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a44af1fa-5988-5b7d-b206-691c6bbf7dd4",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.6
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich glaube nicht, dass das allein Sulfat belegt, weil Bariumchlorid auch mit anderen Ionen wie Carbonat einen weißen Niederschlag bilden kann. Ich würde die frische Probe zuerst mit verdünnter Salzsäure ansäuern und dann Bariumchlorid zugeben. Bei genügend Sulfat bleibt der weiße Niederschlag (Bariumsulfat) bestehen, ein Carbonat-Niederschlag würde sich dagegen auflösen.",
+   "coach": [
+    "Das passt gut. Bariumchlorid allein belegt Sulfat nicht, weil Carbonat ebenfalls weiß ausfällt. Die Reihenfolge mit frischer Probe, Salzsäure und danach Bariumchlorid stimmt. Eine kleine Präzisierung: Die Säure entfernt das Carbonat schon vorher als Kohlenstoffdioxid. Es entsteht also gar kein störender Carbonat-Niederschlag, der sich später auflösen müsste. Bleibt dann beim Bariumchlorid ein weißer Niederschlag, spricht das für Sulfat. Bei zu wenig Sulfat bleibt die Probe klar.\n\nDamit ist ein Teil des Lernziels abgedeckt. Als Nächstes geht es um Chlorid, die Flammenprobe und die Grenzen der Aussagen.\n\n**Aufgabe:** Für eine erfundene Mineralwasserprobe liegen diese Befunde vor:\n- Die Flammenprobe ist gelb.\n- Nach Salpetersäure und Silbernitrat entsteht ein weißer Niederschlag.\n- Mit Rotkohlsaft wird die Probe blau bis grün.\n\n1. Welche Ionen lassen sich daraus jeweils begründet nachweisen? Warum nimmt man bei der Chloridprobe Salpetersäure und nicht Salzsäure?\n2. Welche Aussage über die Probe ist nicht möglich? Denk zum Beispiel an die ursprünglichen Salze oder die Chloridmenge, also an die 35 mg/L vom Etikett.\n3. Was verrät dir der Rotkohlsaft über die gelösten Ionen und was nicht?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a44af1fa-5988-5b7d-b206-691c6bbf7dd4",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.9,
+    "learner": 2.7
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, bis zum nächsten Mal. Beim Weitermachen steigen wir wieder bei der Aufgabe mit den Befunden zu Chlorid, Flammenprobe und Rotkohlsaft ein."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a44af1fa-5988-5b7d-b206-691c6bbf7dd4",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.3
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Ionen nachweisen und Salzzusammensetzung bestimmen\n\nStell dir ein erfundenes Mineralwasseretikett vor. Darauf stehen **35 mg/L Chlorid**. Stimmt das?\n\nIm Fachraum geben wir dazu erst Salpetersäure und dann Silbernitrat in die Probe. Es entsteht ein weißer Niederschlag. Das ist Silberchlorid.\n\nEin paar Fragen für den Einstieg. Antworte so, wie du es gerade denkst. Falsch liegen ist hier völlig in Ordnung.\n\n1. Warum gibt man **erst Säure** dazu und nicht gleich das Silbernitrat? Was könnte sonst stören?\n2. Sagen wir, die Probe zeigt außerdem eine **gelbe Flamme**. Welche Ionen sind dann nachgewiesen? Und was verraten die beiden Befunde *nicht*?\n\nWenn dir das Thema noch neu ist, schreib mir das einfach kurz. Dann erkläre ich dir die Idee zuerst an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a44af1fa-5988-5b7d-b206-691c6bbf7dd4",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a44af1fa-5988-5b7d-b206-691c6bbf7dd4",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.4
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Ich glaube, die Säure ist dafür da, dass andere Ionen nicht stören, zum Beispiel Carbonat. Das würde mit Silbernitrat ja auch einen weißen Niederschlag geben (Silbercarbonat), und dann könnte man es mit Chlorid verwechseln. Mit Säure wird das Carbonat wohl zerstört, es entsteht CO₂.\n\n2. Gelbe Flamme heißt Natrium-Ionen (Na⁺), und der weiße Niederschlag heißt Chlorid-Ionen (Cl⁻). Es könnte also Natriumchlorid sein. Aber ganz sicher ist das nicht, denn die Befunde zeigen nicht, wie viel davon da ist, und ob noch andere Ionen in der Probe sind, die man mit diesen Tests nicht sieht. Außerdem weiß ich nicht genau, ob beide Ionen wirklich zum selben Salz gehören, sie könnten auch aus verschiedenen Salzen stammen.",
+   "coach": [
+    "Das ist stark. Du hast zwei Dinge richtig erkannt:\n\n- Die Säure entfernt Carbonat als CO₂. Sonst könnte Silbercarbonat mit Silberchlorid verwechselt werden.\n- Gelbe Flamme und weißer Niederschlag zeigen Na⁺ und Cl⁻. Sie verraten weder die Menge noch die ursprünglichen Salze. Kochsalz mit Kaliumnitrat und Kaliumchlorid mit Natriumnitrat geben dieselben vier Ionensorten.\n\nZwei Teile fehlen noch: der Sulfatnachweis und die sauren und basischen Lösungen.\n\n**Aufgabe A (Sulfat):** Im Fachraum gibt die Lehrkraft Bariumchlorid direkt zu einer Probe. Es entsteht ein weißer Niederschlag.\n- Belegt das schon Sulfat, wenn auch Carbonat in der Probe sein kann?\n- Wie prüft die Lehrkraft den Befund an einer frischen Probe? Was erwartest du, wenn genug Sulfat da ist, und was, wenn kaum Sulfat da ist?\n\n**Aufgabe B (Indikator):** Eine Lösung wird mit Rotkohlsaft rot bis rosa.\n- Welche Ionen überwiegen dann?\n- Sind die anderen Ionen (OH⁻) dann ganz weg?\n- Was sagt dir der Indikator *nicht* über die Lösung?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a44af1fa-5988-5b7d-b206-691c6bbf7dd4",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.7,
+    "learner": 4.1
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Aufgabe A (Sulfat):**\n- Nein, das belegt Sulfat noch nicht. Bariumcarbonat ist auch weiß und schwer löslich, genau wie Bariumsulfat. Der weiße Niederschlag könnte also von Carbonat kommen.\n- Die Lehrkraft nimmt eine frische Probe, gibt erst verdünnte Salzsäure dazu und danach Bariumchlorid. Die Säure zerstört das Carbonat (es entsteht CO₂). Ist genug Sulfat da, entsteht trotzdem ein weißer Niederschlag, denn Bariumsulfat löst sich in Säure nicht. Ist kaum Sulfat da, bleibt die Probe klar oder wird nur ganz leicht trüb. Dann war der erste Niederschlag wohl vor allem Bariumcarbonat.\n\n**Aufgabe B (Indikator):**\n- Bei rot bis rosa überwiegen H⁺-Ionen (genauer H₃O⁺). Die Lösung ist sauer.\n- Nein, OH⁻ ist dann nicht ganz weg. In jeder wässrigen Lösung gibt es beide Ionen, nur in sehr unterschiedlicher Menge. Bei saurer Lösung sind H⁺ deutlich in der Überzahl und OH⁻ sind nur noch sehr wenige da.\n- Der Indikator sagt mir nicht den genauen pH-Wert und nicht, welche Säure es ist. Auch die Konzentration kenne ich nicht, und ich weiß nicht, ob die Säure stark oder schwach ist. Er zeigt nur grob, dass die Lösung sauer ist.",
+   "coach": [
+    "Auch das stimmt. Der Sulfatnachweis mit Säure vor dem Bariumchlorid ist richtig begründet. Beim Indikator hast du sauber getrennt, was er zeigt und was nicht. Es fehlen noch zwei Dinge, die zum Ziel gehören.\n\n**Aufgabe C (Flammenprobe im Gemisch):** Eine Salzprobe enthält Natrium und Kalium. Die Flamme sieht nur gelb aus.\n- Warum kannst du damit Kalium nicht ausschließen?\n- Wie kann man Kalium trotzdem erkennen? Was erwartest du dann zu sehen?\n- Welche Flammenfarbe passt zu Calcium? Welche passt oft zu Kupfer?\n\n**Aufgabe D (Hydrogencarbonat):** Im Mineralwasser steht Hydrogencarbonat (HCO₃⁻). Du gibst Säure zur Probe, und es steigen Bläschen auf.\n- Wie prüfst du, ob das Gas wirklich CO₂ ist?\n- Warum ist Salzsäure für den Chloridnachweis die falsche Säure, für den Sulfatnachweis aber passend?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a44af1fa-5988-5b7d-b206-691c6bbf7dd4",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.4,
+    "learner": 4.9
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Aufgabe C (Flammenprobe im Gemisch):**\n- Natrium färbt die Flamme sehr intensiv gelb. Diese Farbe überdeckt die schwache Kaliumfarbe, deshalb sehe ich Kalium nicht, obwohl es da sein kann.\n- Man schaut durch ein Kobaltglas (blaues Glas). Es filtert das gelbe Licht heraus. Wenn Kalium da ist, erwarte ich eine violette bis rötlich-violette Flamme.\n- Calcium gibt eine ziegelrote (orangerote) Flamme. Kupfer gibt oft eine grüne bis blaugrüne Flamme.\n\n**Aufgabe D (Hydrogencarbonat):**\n- Ich leite das Gas in Kalkwasser (Calciumhydroxid-Lösung). Wird es weiß trüb, ist es CO₂, weil Calciumcarbonat ausfällt. Bläschen allein reichen nicht, denn auch andere Gase könnten aufsteigen.\n- Salzsäure bringt selbst Chlorid-Ionen (Cl⁻) in die Probe. Beim Chloridnachweis würde dann mit Silbernitrat immer Silberchlorid ausfallen, auch wenn in der Probe gar kein Chlorid war. Darum nimmt man dort Salpetersäure. Beim Sulfatnachweis stören die Chlorid-Ionen nicht, denn Bariumchlorid gibt mit Chlorid keinen Niederschlag. Außerdem löst sich Bariumsulfat in der Säure nicht, und Carbonat wird zerstört. Deshalb passt Salzsäure dort.",
+   "coach": [
+    "Das Lernziel „Ionen nachweisen und Salzzusammensetzung bestimmen“ ist als gemeistert gespeichert. Du hast es ohne Hilfe gezeigt:\n\n- **Chlorid:** Du weißt, warum Salpetersäure vor das Silbernitrat gehört und Salzsäure nicht.\n- **Sulfat:** Du kennst die Störung durch Carbonat und die Lösung, Säure vor dem Bariumchlorid.\n- **Flammenprobe:** Du kannst Kalium neben Natrium mit Cobaltglas erkennen und kennst die Farben von Calcium und Kupfer.\n- **CO₂:** Du prüfst das Gas mit Kalkwasser und verlässt dich nicht auf Bläschen.\n- **Indikator:** Du weißt, dass bei sauren Lösungen H₃O⁺ überwiegt, OH⁻ aber nicht fehlt. Du weißt auch, was der Indikator nicht verrät.\n- **Grenzen der Befunde:** Menge und ursprüngliche Salze lassen sich daraus nicht bestimmen.\n\nAls Nächstes steht die Prüfung „Zwei Beutel fürs Aquarium“ an. Dort bestimmst du Ionen aus Laborbefunden, prüfst eine Angabe zu einem Salzgemisch und weist mit einem Indikator Ionen in einer sauren und einer alkalischen Lösung nach. Passt es dir, damit weiterzumachen? Oder möchtest du vorher noch etwas zum eben Gelernten fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "a44af1fa-5988-5b7d-b206-691c6bbf7dd4",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "a44af1fa-5988-5b7d-b206-691c6bbf7dd4",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "9cbf0488-c5c0-56c3-8ddc-b81db80b9812"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.5,
+    "learner": 5.4
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Zwei Beutel fürs Aquarium\n\nDas ist eine Prüfung, so ähnlich wie eine Klassenarbeit. Du bearbeitest alles allein und gibst am Ende einmal ab. Vorher kann ich nichts prüfen oder kommentieren und gebe auch keine Tipps. Du kannst maximal **20 Punkte** erreichen.\n\n---\n\n**Aufgabe**\n\nMit Salzen lässt sich die Zusammensetzung von Aquarienwasser verändern. Im Fachraum wurden zwei Produkte getrennt in destilliertem Wasser gelöst. Im Wasser allein fiel kein Test positiv aus. Hier sind erfundene Befunde. Für jeden Test wurde eine frische Teilprobe verwendet. Andere Ionen stören die Tests hier nicht.\n\n| Test | P, ein reines, wasserfreies Salz | Q, zwei Salze |\n| --- | --- | --- |\n| Flamme | ziegelrot | violett durch blaues Cobaltglas |\n| Salpetersäure, dann Silbernitrat | weißer Niederschlag | weißer Niederschlag |\n| Salzsäure, dann Bariumchlorid | klar | weißer Niederschlag |\n\n**A · Die Beutel**\n\nP besteht aus genau einer Sorte Kationen und einer Sorte Anionen. Welches Salz ist P? Leite die Formel aus den Beobachtungen und Ladungen ab.\n\nIn Q hat das Labor zusätzlich Magnesium-Ionen nachgewiesen. Welche vier Ionen aus den Salzen sind damit insgesamt belegt? Nenne jeweils den Befund. Warum brauchte das Labor für die beiden letzten Zeilen getrennte Proben, wenn es mit dem Bariumtest anfing?\n\nAuf Q steht „Das Magnesiumsalz enthält Sauerstoff.“ Prüfe, ob das möglich und ob es bewiesen ist. Versuche dazu, je eine Mischung mit und ohne Sauerstoff im Magnesiumsalz zu finden. Gib die Salzformeln an. Betrachte nur Salze ohne eingebautes Wasser. Sie lösen sich hier vollständig.\n\n**B · Nach dem Wasserwechsel**\n\nEin Labor hat im gut durchmischten Aquarium ein Ion durch Fällung sicher nachgewiesen. Fast das ganze Wasser wird durch Wasser ohne dieses Ion ersetzt. Beim Mischen läuft keine chemische Reaktion ab. Nach dem Durchmischen bleibt eine gleich große Probe beim selben Test klar. Im erfundenen Protokoll steht: „Der Test weist das Ion jetzt nicht mehr nach. Also ist es ganz verschwunden.“ Was stimmt daran? Erkläre anhand des Wasserwechsels, warum der Schluss falsch ist.\n\n**C · Dein eigener Farbtest**\n\nPrüfe zu Hause, welche Ionen in den beiden Gläsern mit Zusätzen überwiegen, Oxonium-Ionen oder Hydroxid-Ionen.\n\n1. Zupfe ein dunkles Rotkohlblatt klein.\n2. Zerdrücke die Stücke mit einem Löffel ein paar Minuten in wenig kaltem Wasser.\n3. Gieße den kräftig gefärbten Saft ab.\n4. Gib in drei offene Gläser je zwei Esslöffel Wasser.\n5. Rühre in eines einen Teelöffel hellen Speiseessig, in ein anderes eine kleine Prise Natron. Lass das dritte zum Vergleich unverändert.\n6. Gib mit einem sauberen Löffel in jedes Glas einen Teelöffel Saft.\n\nKoste nichts. Gib die Flüssigkeiten mit Wasser in den Ausguss und die Blattreste in den Biomüll.\n\nLege dein eigenes Rohprotokoll mit den Zugaben und den sofort beobachteten Farben vor. Deute die Unterschiede zum Wasserglas mit den Ionen. Fehlt die jeweils andere Ionensorte ganz? Rot bis Rosa zeigt sauer an, Blau bis Grün alkalisch.\n\nWerte bei unklaren Farben diese Beispieldaten aus: Die Wasserprobe war violett, die Probe mit Speiseessig rosa und die mit Natron blau. Auch ohne Versuch kannst du die Beispieldaten deuten. Ohne eigenes Protokoll bleibt die Durchführung offen.\n\n---\n\nSchick mir alle Teile gesammelt, wenn du fertig bist. Wenn du nicht weiterkommst, kannst du auch abgeben, was du hast. Das wird dann so bewertet, wie es ist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "9cbf0488-c5c0-56c3-8ddc-b81db80b9812",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 11
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9cbf0488-c5c0-56c3-8ddc-b81db80b9812",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9cbf0488-c5c0-56c3-8ddc-b81db80b9812",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.1,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Aufgabe A · Die Beutel**\n\n**P:**\n- Ziegelrote Flamme: Ca²⁺.\n- Weißer Niederschlag mit Salpetersäure und Silbernitrat: Cl⁻ (AgCl).\n- Mit Salzsäure und Bariumchlorid bleibt P klar, also ist kein Sulfat da. Laut Aufgabe besteht P nur aus einer Kationen- und einer Anionensorte, also Ca²⁺ und Cl⁻.\n- Ladungen: Ca²⁺ hat 2+, Cl⁻ hat 1−. Man braucht 2 Cl⁻ pro Ca²⁺, damit die Summe 0 ist.\n- **P = CaCl₂** (Calciumchlorid, wasserfrei).\n\n**Q, die vier belegten Ionen:**\n- K⁺: violette Flamme durch Cobaltglas.\n- Mg²⁺: vom Labor zusätzlich nachgewiesen.\n- Cl⁻: weißer Niederschlag mit Salpetersäure und Silbernitrat.\n- SO₄²⁻: weißer Niederschlag mit Salzsäure und Bariumchlorid. Die Säure zerstört vorher Carbonat, also ist es Bariumsulfat.\n\n**Warum getrennte Proben?** Salzsäure und Bariumchlorid bringen selbst Cl⁻ in die Probe. Würde man danach mit Silbernitrat prüfen, fiele immer AgCl aus, auch ohne Chlorid in Q. Der Chloridtest wäre dann wertlos. Deshalb braucht jeder Test eine frische Teilprobe.\n\n**„Das Magnesiumsalz enthält Sauerstoff“:**\nQ besteht aus zwei Salzen mit den Ionen K⁺, Mg²⁺, Cl⁻ und SO₄²⁻. Es gibt zwei mögliche Aufteilungen:\n- **MgSO₄ + KCl**: Das Magnesiumsalz enthält Sauerstoff (im Sulfat).\n- **MgCl₂ + K₂SO₄**: Das Magnesiumsalz enthält keinen Sauerstoff, der Sauerstoff steckt im Kaliumsalz.\n\nBeide Mischungen geben dieselben Befunde. Die Aussage ist also möglich, aber nicht bewiesen. Die Tests zeigen nur die Ionen, nicht, welches Kation mit welchem Anion zusammengehört.\n\n**Aufgabe B · Nach dem Wasserwechsel**\n\nRichtig ist: Der Test zeigt jetzt kein Ion mehr an, die Probe bleibt klar. Falsch ist der Schluss, das Ion sei ganz verschwunden.\n\nBeim Wasserwechsel wird nicht alles Wasser ersetzt, ein Rest des alten Wassers bleibt im Becken. Es läuft keine Reaktion ab, die das Ion zerstört. Das Ion wird nur verdünnt: Ersetzt man z. B. 95 % des Wassers, bleiben etwa 5 % der alten Menge, verteilt im ganzen Becken. Die Konzentration ist dann klein, aber nicht null.\n\nEine Fällung zeigt sich erst ab einer gewissen Konzentration (Nachweisgrenze). Darunter fällt kein sichtbarer Niederschlag aus. Ein negativer Test heißt also nur „unter der Nachweisgrenze“, nicht „nicht mehr vorhanden“.\n\n**Aufgabe C · Mein Farbtest**\n\n**Rohprotokoll (zu Hause gemacht):**\n- Ich habe ein dunkles Rotkohlblatt zerkleinert, in kaltem Wasser zerdrückt und den Saft abgegossen.\n- Beim ersten Versuch war der Saft zu blass, weil ich zu wenig Blatt und zu viel Wasser genommen hatte. Die Farben waren kaum zu unterscheiden. Ich habe ihn mit mehr Kohl neu gemacht, dann war er kräftig violett.\n- Drei Gläser mit je 2 Esslöffeln Wasser:\n  - Glas 1: nur Wasser.\n  - Glas 2: 1 TL Speiseessig.\n  - Glas 3: 1 kleine Prise Natron. Es löste sich erst nach kräftigem Rühren ganz auf, ein paar Körnchen lagen zuerst am Boden.\n- In jedes Glas kam 1 TL Saft. Sofort beobachtet:\n  - Glas 1 (Wasser): violett.\n  - Glas 2 (Essig): rosa.\n  - Glas 3 (Natron): blau, am Rand etwas grünlich.\n\n**Deutung:**\n- **Wasser (violett):** Es ist etwa neutral, H₃O⁺ und OH⁻ sind in gleicher Menge vorhanden. Es ist die Vergleichsfarbe.\n- **Essig (rosa):** Es überwiegen Oxonium-Ionen (H₃O⁺). Die Lösung ist sauer.\n- **Natron (blau, grünlich):** Es überwiegen Hydroxid-Ionen (OH⁻). Die Lösung ist schwach alkalisch.\n- **Fehlt die andere Ionensorte ganz?** Nein. In jeder wässrigen Lösung gibt es beide Ionensorten, nur das Mengenverhältnis ist verschieden. Im Essigglas sind OH⁻ nur sehr wenige, im Natronglas H₃O⁺.\n- **Grenze des Tests:** Der Rotkohlsaft zeigt nur grob sauer oder alkalisch. Er verrät weder den genauen pH-Wert noch die Konzentration oder die Stoffart.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung „Zwei Beutel fürs Aquarium“ mit **20 von 20 Punkten** bestanden. Die Bestehensgrenze lag bei 17 Punkten. In meiner Bewertung ist die Prüfung bestanden, und das Ergebnis ist gespeichert.\n\n**Bewertung der Teile**\n\n- **A1, Salz P (4/4):** Ziegelrote Flamme ergibt Ca²⁺, der Silbertest Cl⁻. Das Ladungsverhältnis 1 : 2 führt zu CaCl₂. Das entspricht der Musterlösung.\n- **A2, Ionen in Q (4/4):** K⁺ (Flamme), Mg²⁺ (Laborbefund), Cl⁻ (Silbertest) und SO₄²⁻ (Bariumtest) hast du richtig zugeordnet. Auch die Begründung für getrennte Proben stimmt: Salzsäure und Bariumchlorid bringen selbst Chlorid mit und würden den Silbertest verfälschen.\n- **A3, „enthält Sauerstoff“ (4/4):** Mit MgSO₄ + KCl und MgCl₂ + K₂SO₄ gibst du zwei Mischungen mit denselben vier Ionen an. Daraus schließt du richtig, dass die Angabe möglich, aber nicht bewiesen ist.\n- **B, Wasserwechsel (4/4):** Du erkennst, dass der Test nur nichts mehr nachweist. Das Restwasser enthält das Ion weiter, es ist nur verdünnt, und die Nachweisgrenze wird unterschritten.\n- **C, Farbtest (4/4):** Dein Rohprotokoll nennt die Zugaben und die sofort beobachteten Farben. Du vergleichst Essig (H₃O⁺ überwiegt) und Natron (OH⁻ überwiegt) mit dem Wasserglas. Du sagst klar, dass die jeweils andere Ionensorte nicht fehlt.\n\nDu brauchst für die nächsten Schritte nichts nachzuarbeiten.\n\nAktuell ist kein weiteres Lernziel zur Auswahl veröffentlicht. Möchtest du für heute hier aufhören? Oder soll ich schauen, wie es weitergeht, zum Beispiel mit einer anderen Prüfung oder einem anderen Bereich? Wenn du noch Fragen zur Aufgabe oder zur Musterlösung hast, beantworte ich sie gern."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "9cbf0488-c5c0-56c3-8ddc-b81db80b9812",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "9cbf0488-c5c0-56c3-8ddc-b81db80b9812",
+      "expectedStateVersion": 11,
+      "language": "de",
+      "earnedPoints": 20
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "9cbf0488-c5c0-56c3-8ddc-b81db80b9812",
+      "savedMastery": 1,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 17,
+    "learner": 26.6
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung, das freut mich! Eine Frage habe ich noch nicht, alles ist für mich klar. Ich habe heute noch Zeit und möchte gern weiterlernen. Bitte schau, wie es weitergeht, zum Beispiel mit einer anderen Prüfung oder einem anderen Bereich.",
+   "coach": [
+    "Gern, du hast aktuell vier Bereiche zur Auswahl. Das Lernziel im Bereich „Ionen im Mineralwasser“ ist erledigt. Im Moment ist weder ein weiteres Lernziel noch eine weitere Prüfung direkt startbar. Du musst zuerst festlegen, in welchem Bereich du weiterlernen möchtest.\n\n- **Salze in Haus und Boden:** der engste Bereich. Er liegt direkt an dem, was du gerade gemacht hast.\n- **Klasse 10:** der größere Bereich um das Thema Salze und Ionen herum.\n- **Sekundarstufe I:** das ganze Fach Chemie der Sekundarstufe I.\n- **Chemie:** das gesamte Fach.\n\nIch würde mit **Salze in Haus und Boden** anfangen, weil du da gerade im Thema bist. Welchen Bereich möchtest du?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 7.6,
+    "learner": 2.6
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich nehme **Salze in Haus und Boden**, so wie du es empfiehlst. Da bin ich gerade im Thema. Bitte starte dort mit dem nächsten Schritt.",
+   "coach": [
+    "Fokus gesetzt. Der nächste Schritt im Bereich „Salze in Haus und Boden“ ist: **Halogenide, Sulfate, Nitrate und Carbonate einordnen**. Dabei ordnest du Salze nach ihren Anionen Salzklassen zu, zum Beispiel Halogeniden, Sulfaten, Nitraten und Carbonaten. Das knüpft direkt an deine Nachweise an.\n\nSoll ich dieses Lernziel jetzt starten?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-seki-chemistry:structure:d29b1e0b-8293-5269-a53a-92a8152879d2"
+      ],
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 13
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "b5086548-169e-5d63-a14a-dabf631fa013"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 8.4,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ja, gern, bitte starte das Lernziel „Halogenide, Sulfate, Nitrate und Carbonate einordnen“. Ich bin bereit.",
+   "coach": [
+    "Dein aktives Lernziel: Halogenide, Sulfate, Nitrate und Carbonate einordnen\n\nTafelkreide, Gipsverband und Blumendünger enthalten alle Salze. Chemiker sortieren Salze nach dem **Anion**, also dem negativen Ion. Das Kation ist dafür egal.\n\n- Kalk, CaCO₃, enthält CO₃²⁻ und ist ein **Carbonat**.\n- Gips, CaSO₄, enthält SO₄²⁻ und ist ein **Sulfat**. Er hat zwar auch Calcium, gehört aber trotzdem nicht zu den Carbonaten.\n- Kaliumnitrat, KNO₃, enthält NO₃⁻ und ist ein **Nitrat**.\n- Kochsalz, NaCl, enthält Cl⁻ und ist ein **Halogenid**. Zu dieser Klasse gehören die einatomigen Anionen der Halogene Fluor, Chlor, Brom und Iod.\n\n**Aufgabe: Fünf Karten für vier Fächer**\n\nDu sortierst Karten mit den Formeln NaBr, K₂SO₄, Na₂CO₃, NaNO₃ und KF. Es gibt je ein Fach für Halogenide, Sulfate, Carbonate und Nitrate.\n\n1. Wie verteilst du die Karten? Schreib zu jeder Karte das Anion mit seiner Ladung dazu.\n2. Warum gehören zwei Karten zusammen, obwohl sie kein einziges Elementsymbol gemeinsam haben?\n3. Eine weitere Karte zeigt Natriumsulfid, Na₂S. Darf sie zu NaBr? Begründe."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "b5086548-169e-5d63-a14a-dabf631fa013",
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 14
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b5086548-169e-5d63-a14a-dabf631fa013",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "b5086548-169e-5d63-a14a-dabf631fa013",
+      "expectedStateVersion": 14,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "b5086548-169e-5d63-a14a-dabf631fa013",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13.1,
+    "learner": 2.3
+   }
+  }
+ ]
+}

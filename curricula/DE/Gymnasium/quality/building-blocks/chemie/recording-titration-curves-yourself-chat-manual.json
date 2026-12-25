@@ -1,0 +1,1052 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "bb3b89e9-787f-5d73-a87f-2fb924b3c4dc",
+ "label": "recording-titration-curves-yourself",
+ "title": "Titrationskurven selbst aufnehmen",
+ "taskId": "f8b49d7a-5e81-5272-a58f-73871889827e",
+ "contentSha256": "sha256:b8515307694276fee782d6acf4f1d7e6f65943535106bc0b205216850b78a6d2",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "connector: turn 1: the coach mistyped the name of get_skillpilot_coach_context; the host refused the call, and the coach repeated it correctly in the same turn",
+  "connector: turn 5: the coach mistyped the name of render_skillpilot_goal_visualization; the host refused the call, and the coach repeated it correctly in the same turn",
+  "turn 5: working note in German before render_skillpilot_goal_visualization: \"Der Tool-Name war falsch; ich nutze den registrierten.\""
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "48e2259ec6e8a48a2e8cc14bf20b965030582f73",
+  "backendBuild": "48e2259ec6e8a48a2e8cc14bf20b965030582f73",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:8ff51a05f015ed8faf2edff00e2c4d564aa8787f0f57b4fd24609fffb90a9941"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:19a6f486bfd4e3383b3f4896184d5ef3d3263c4e0f01b8b1faad3b90ce855563",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:060d53e71543b1f7fdc13af68db267b60d86530d50f4e21d224b550307a1ee14",
+    "scripts/config/claude-plugin-e2e.json": "sha256:b35c2bc41c76ef8b8c8cf26c8c97e66fea5d03286e0a82a679e49019e2e06284",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:b9405ba8f1a73439a0d3ef961976724a7c65479a0c22b378d52c1965fd56aa83"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-320f9123",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "recording-titration-curves-yourself"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 12,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-320f9123/manual/walk-manual-transcript-12.json",
+   "finalSha256": "sha256:8be5eac2631fe3aab2c2a970f5ee3962c34abd10a02b30782674f8c637c5709f",
+   "sha256": "sha256:d5b0186b12ebd0467a81aa9964854fa43bc6adcdb693467a03f3363a48878f18",
+   "bytes": 59545,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 33,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "e0944fbb-0761-5f9c-afaa-3d4713ed1bed",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 1
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "e0944fbb-0761-5f9c-afaa-3d4713ed1bed",
+     "completed": true,
+     "turn": 2,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "4bd54a18-8dd2-59db-bddf-b4c34a10ba79",
+     "completed": true,
+     "turn": 6,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 4,
+   "conversation": 1,
+   "stoppedAtGoalId": "4bd54a18-8dd2-59db-bddf-b4c34a10ba79",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 5,
+   "newLearningSession": true,
+   "resumedAtGoalId": "4bd54a18-8dd2-59db-bddf-b4c34a10ba79",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "f8b49d7a-5e81-5272-a58f-73871889827e",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:c3ad13ea27c550bfb46b2c26708211a517b7439ae8c721a689dee436e5c0ddf9",
+    "rubricRevision": "sha256:8970f9639da2af8e02534d5ea2827b68483b25f338e311c76b8981e0a651a8c0",
+    "fingerprint": "sha256:5f123f880373ef8ee4a694cafc1a3f01b82afae712b3c8b4da26a2f5eaab82c1",
+    "passedAt": "2026-12-24T20:31:44.381697Z"
+   },
+   "earnedPoints": 20,
+   "maxPoints": 20,
+   "passingPoints": 17,
+   "presentedInTurn": 7,
+   "taskCoverage": 0.962,
+   "handedInTurn": 8,
+   "evaluatedInTurn": 8,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 8,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 20,
+   "savedInTurn": 8,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:c3ad13ea27c550bfb46b2c26708211a517b7439ae8c721a689dee436e5c0ddf9",
+    "rubricRevision": "sha256:8970f9639da2af8e02534d5ea2827b68483b25f338e311c76b8981e0a651a8c0",
+    "fingerprint": "sha256:5f123f880373ef8ee4a694cafc1a3f01b82afae712b3c8b4da26a2f5eaab82c1",
+    "passedAt": "2026-12-24T20:31:44.381697Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "f4d5a02d-711b-5a6b-a41d-971359c1f64d",
+   "toTitle": "Optische Aktivität und Polarimetrie auswerten",
+   "to": {
+    "outside": true
+   },
+   "turn": 11,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 1,
+   "goalId": "e0944fbb-0761-5f9c-afaa-3d4713ed1bed",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 3,
+   "goalId": "4bd54a18-8dd2-59db-bddf-b4c34a10ba79",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 7,
+   "goalId": "f8b49d7a-5e81-5272-a58f-73871889827e",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true,
+   "askedByLearner": true
+  },
+  {
+   "turn": 11,
+   "goalId": "f4d5a02d-711b-5a6b-a41d-971359c1f64d",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true,
+   "askedByLearner": true
+  }
+ ],
+ "coachTexts": [
+  {
+   "turn": 5,
+   "kind": "workingNote",
+   "language": "de",
+   "beforeTool": "render_skillpilot_goal_visualization",
+   "text": "Der Tool-Name war falsch; ich nutze den registrierten."
+  }
+ ],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T20:27:45.619Z",
+   "endedAt": "2026-12-24T20:29:17.524Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-24T20:29:18.966Z",
+   "endedAt": "2026-12-24T20:32:45.078Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "e0944fbb-0761-5f9c-afaa-3d4713ed1bed": "pH-Titrationskurven experimentell aufnehmen und darstellen",
+  "4bd54a18-8dd2-59db-bddf-b4c34a10ba79": "Starke Säuren mittels eigener digitaler pH-Titration bestimmen",
+  "f8b49d7a-5e81-5272-a58f-73871889827e": "Reicht die Messreihe für eine Entscheidung?",
+  "f4d5a02d-711b-5a6b-a41d-971359c1f64d": "Optische Aktivität und Polarimetrie auswerten",
+  "4216a708-d9c4-5582-ad7c-65d81643f0d3": "Prüfung: pH-Titrationskurven experimentell aufnehmen und darstellen",
+  "73547696-e225-5f14-839b-c77f54c32bae": "Antreffwahrscheinlichkeit mit Unbestimmtheit begründen"
+ },
+ "cost": {
+  "coachUsd": 1.054,
+  "learnerUsd": 0.3926,
+  "totalUsd": 1.4466
+ },
+ "startedAt": "2026-12-24T20:27:45.619Z",
+ "finishedAt": "2026-12-24T20:32:45.078Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Willkommen zurück! Du lernst Chemie im Leistungskurs der Oberstufe. Aktuell stehen dir zwei Lernziele zur Auswahl. Beide drehen sich um das Aufnehmen eigener Titrationskurven:\n\n1. **pH-Titrationskurven experimentell aufnehmen und darstellen**\n   Du nimmst unter Aufsicht mit einem kalibrierten pH-Meter Titrationskurven starker und schwacher einprotoniger Säuren auf. Dabei protokollierst du Messbedingungen und Zugabevolumina und stellst die Messwerte als beschriftete Kurven dar. Aus der kurve der schwachen Säure bestimmst du den Halbäquivalenzpunkt und begründest die Unsicherheit.\n\n2. **Starke Säuren mittels eigener digitaler pH-Titration bestimmen**\n   Du planst eine quantitative Titration einer starken einprotonigen Säure mit begründeter Maßlösung und führst sie unter Aufsicht selbst durch. Du dokumentierst Volumen- und pH-Werte und stellst sie digital als XY-Titrationskurve dar. Daraus bestimmst du die Probenkonzentration. Außerdem unterscheidest du Endpunktbeobachtung, Äquivalenzbereich und Messunsicherheit.\n\nWelches möchtest du angehen? Ziel 1 ist ein guter Einstieg, weil du dabei die Grundlagen der Messung und Darstellung übst. Du kannst aber auch direkt mit Ziel 2 starten."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e0944fbb-0761-5f9c-afaa-3d4713ed1bed"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.3
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Render first.",
+    "Dein aktives Lernziel: pH-Titrationskurven experimentell aufnehmen und darstellen\n\nBeim Salat reicht ein Schuss Essig. Im Labor willst du es genauer wissen: Wann ist die Hälfte der Essigsäure mit Lauge umgesetzt? Genau diesen Punkt, den Halbäquivalenzpunkt, ermittelst du aus eigenen Messwerten. Eine starke Säure dient als Vergleich.\n\n**Aufgabe: Die Lücke in der Kurve**\n\nEine Gruppe hat je 25,0 mL Salzsäure und Ameisensäure mit Natronlauge (0,150 mol/L) titriert. Beide Säuren sind einprotonig und gleich konzentriert. Ameisensäure ist schwach. Gemessen wird nur im Fachraum mit Lehrkraft und Schutzbrille, und Reste sammelst du nach Anweisung. Deine eigene Durchführung bleibt hier offen.\n\nHier ist ein Ausschnitt aus gerechneten Beispieldaten:\n\n| Zugabe in mL | pH Salzsäure | pH Ameisensäure |\n| --- | --- | --- |\n| 0 | 1,08 | 2,42 |\n| 3,5 | 1,26 | 3,29 |\n| 6,5 | 1,45 | 3,69 |\n| 7,5 | 1,52 | 3,82 |\n| 10,5 | 1,83 | 4,23 |\n| 13,7 | 2,93 | 5,41 |\n| 13,9 | 3,41 | 5,89 |\n| 14,1 | 10,58 | 10,58 |\n| 14,3 | 11,06 | 11,06 |\n| 16 | 11,86 | 11,86 |\n\n1. **Planung:** Plane eine Wiederholung mit groben und feinen Schritten. Wie kalibrierst du, und welche Messbedingungen und Messpaare protokollierst du? Sage vorher begründet, ob die schwache Säure weniger Lauge braucht.\n2. **Darstellung:** Zeichne beide Kurven mit beschrifteten Achsen und vergrößere die Sprünge. Du kannst auch Skalen, Verlauf und Lage der Punkte beschreiben.\n3. **Auswertung:** Schätze für die Ameisensäure den Halbäquivalenzpunkt, also Volumen und pH. Nimm für das Gerät eine Unsicherheit von ±0,05 im pH-Wert an. Welche Spannen ergeben sich aus dem Messabstand und aus der Geräteunsicherheit? Wo würdest du nachmessen?\n\nFang einfach an, wo du magst. Wenn du bei einem Teil unsicher bist, erkläre ich dir gern zuerst etwas dazu."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "e0944fbb-0761-5f9c-afaa-3d4713ed1bed",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 10
+     }
+    },
+    {
+     "source": "foreign",
+     "name": "[opaque:a97eea92b6dac41c]",
+     "input": {},
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e0944fbb-0761-5f9c-afaa-3d4713ed1bed",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "4bd54a18-8dd2-59db-bddf-b4c34a10ba79"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "e0944fbb-0761-5f9c-afaa-3d4713ed1bed",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e0944fbb-0761-5f9c-afaa-3d4713ed1bed",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 18.8,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Zu 1: Planung**\n\n*Kalibrierung und Bedingungen:* Ich kalibriere das pH-Meter mit zwei Pufferlösungen (pH 4 und pH 7, bei Bedarf pH 10), spüle die Elektrode zwischendurch mit demselben Wasser und tupfe sie ab. Ins Protokoll kommen: Temperatur, Konzentration und Charge der Natronlauge, 25,0 mL Vorlage mit Vollpipette, Bürettenablesung auf 0,05 mL, Rührgeschwindigkeit und Wartezeit bis zum stabilen pH-Wert. Dazu kommen Schutzbrille und die Entsorgung der Reste nach Anweisung.\n\n*Messpaare (V / pH):*\n- Grob: 0 bis ca. 12 mL in 2-mL-Schritten.\n- Fein: ab ca. 12 mL in 0,5-mL-Schritten, im Sprung zwischen 13,5 und 14,5 mL in 0,1-mL-Schritten, danach wieder gröber bis 16 mL.\n- Zusätzlich um 7 mL in 0,2-mL-Schritten, weil dort der Halbäquivalenzpunkt liegt.\n\n*Vorhersage:* Die schwache Säure braucht **nicht** weniger Lauge. Beide Säuren sind einprotonig und gleich konzentriert, also ist n(Säure) gleich. Die Lauge reagiert mit der Säure 1:1. Auch die noch nicht dissoziierten HA-Moleküle werden nach und nach neutralisiert. Beide Äquivalenzpunkte liegen deshalb bei etwa dem gleichen Volumen. Unterschiede erwarte ich bei:\n- Start-pH: bei der Ameisensäure höher.\n- Anstieg am Anfang: bei der Ameisensäure steiler, danach ein Pufferbereich.\n- Äquivalenz-pH: bei HCl etwa 7, bei der Ameisensäure über 7, weil Formiat basisch reagiert.\n\n*Prüfung mit den Daten:* Der Sprung liegt bei beiden zwischen 13,9 und 14,1 mL, also V(eq) ≈ 14,0 mL.\nn(NaOH) = 0,150 mol/L · 0,0140 L = 2,10 mmol\nc(Säure) = 2,10 mmol / 25,0 mL = 0,084 mol/L\nDas passt zu pH 1,08 bei HCl: 10^(–1,08) ≈ 0,083 mol/L.\n\n**Zu 2: Darstellung**\n\n- x-Achse: V(NaOH) in mL, 0 bis 16 mL (1 mL ≙ 1 cm).\n- y-Achse: pH, 0 bis 14.\n- Zwei Kurven mit Legende: HCl (z. B. Kreuze) und Ameisensäure (Kreise).\n- Verlauf HCl: von 1,08 flach ansteigend auf etwa 1,8 bei 10,5 mL, dann steiler und senkrechter Sprung bei 14 mL auf 10,6, danach flach bei etwa 11,9.\n- Verlauf Ameisensäure: von 2,42 schneller auf 3,3 bei 3,5 mL, dann flacher Pufferbereich bis etwa 4,2 bei 10,5 mL, Sprung bei 14 mL von 5,9 auf 10,6, danach identisch mit HCl, weil überschüssige OH⁻-Ionen den pH bestimmen.\n- Zusätzlich ein Ausschnitt von 13,5 bis 14,5 mL, mit pH-Achse von 3 bis 12, damit der Sprung gut zu erkennen ist.\n\n**Zu 3: Auswertung**\n\nDer Halbäquivalenzpunkt liegt bei V = ½ · 14,0 mL = 7,0 mL. Dort ist [HA] = [A⁻], also pH = pKs.\n\nDie Messwerte um 7 mL: 6,5 mL → 3,69 und 7,5 mL → 3,82. Lineare Interpolation für 7,0 mL: (3,69 + 3,82)/2 ≈ 3,755, also **pH ≈ 3,76 bei 7,0 mL**. Daraus folgt pKs ≈ 3,76 (Literatur: 3,75).\n\n*Spannen:*\n- Messabstand: Der Wert liegt zwischen 3,69 und 3,82, das sind 0,13 pH-Einheiten. Beim Volumen ist V(eq) nur auf 13,9 bis 14,1 mL eingegrenzt, also V(½) = 6,95 bis 7,05 mL.\n- Geräteunsicherheit ±0,05: pH = 3,76 ± 0,05, also 3,71 bis 3,81.\n- Zusammengenommen sage ich pKs ≈ 3,76 mit einer Unsicherheit von etwa ±0,07. Das ist eine grobe Abschätzung, die beide Anteile quadratisch addiert.\n\n*Nachmessen:*\n- Im Sprung zwischen 13,9 und 14,1 mL in 0,05-mL-Schritten, um V(eq) genauer zu bestimmen.\n- Um 7 mL in 0,1-mL-Schritten, also von 6,8 bis 7,2 mL.\n- Der Halbäquivalenzpunkt hängt von V(eq) ab, deshalb zuerst V(eq) bestimmen und dann bei der Hälfte nachmessen.\n\nDas ist meine vollständige Abgabe zu allen drei Teilaufgaben.",
+   "coach": [
+    "Sehr stark gelöst, [name]. Aus meiner Sicht hast du das Lernziel **„pH-Titrationskurven experimentell aufnehmen und darstellen“ gemeistert**, und es ist gespeichert.\n\nDas hat überzeugt:\n- **Planung:** Du hast die Kalibrierung mit Puffern und das Protokoll vollständig beschrieben. Dazu gehören Temperatur, Laugenkonzentration, Vollpipette, Wartezeit bis zum stabilen pH-Wert und die Sicherheitsmaßnahmen. Deine Messschritte sind sinnvoll gestaffelt: grob, fein im Sprung und zusätzlich um den Halbpunkt.\n- **Vorhersage:** Du hast richtig begründet, dass die schwache Säure nicht weniger Lauge braucht, weil n(Säure) gleich ist und die Reaktion 1:1 läuft. Die Unterschiede in Start-pH, Pufferbereich und Äquivalenz-pH hast du ebenfalls korrekt benannt. Mit c ≈ 0,084 mol/L hast du die Rechnung gegen den Start-pH der Salzsäure geprüft.\n- **Darstellung:** Du hast Achsen, Skalen und Verlauf beider Kurven klar beschrieben. Den vergrößerten Ausschnitt am Sprung hast du eingeplant.\n- **Auswertung:** V(eq) ≈ 14,0 mL, also Halbpunkt bei 7,0 mL mit pH ≈ 3,76. Du hast pKs ≈ 3,76 ± 0,07 angegeben und die Unsicherheit aus Messabstand und Gerät begründet. Dazu kam eine sinnvolle Nachmessstrategie.\n\nEine Kleinigkeit zum Mitnehmen: Die Elektrode spülst du zwischen den Lösungen mit destilliertem Wasser.\n\nAls Nächstes stehen diese Ziele zur Auswahl:\n- **Starke Säuren mittels eigener digitaler pH-Titration bestimmen**. Das ist die direkte Fortsetzung: Du bestimmst eine Probenkonzentration aus einer digital dargestellten XY-Kurve.\n- **Prüfung: pH-Titrationskurven experimentell aufnehmen und darstellen**.\n- **Prüfung: pH-Titrationskurven experimentell aufnehmen und darstellen (HB: eigene digitale Auswertung)**.\n\nMöchtest du weitermachen, am besten mit dem ersten Ziel, oder hast du vorher noch Fragen zu dieser Aufgabe?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e0944fbb-0761-5f9c-afaa-3d4713ed1bed",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e0944fbb-0761-5f9c-afaa-3d4713ed1bed",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "4216a708-d9c4-5582-ad7c-65d81643f0d3"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.1,
+    "learner": 22
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Starke Säuren mittels eigener digitaler pH-Titration bestimmen\n\nAuf einer Flasche im Schulschrank ist die letzte Ziffer der Konzentration verwischt. Kannst du sie mit einem pH-Meter auf zwei Nachkommastellen wiederfinden? Hier bestimmst du aus einer digitalen Titrationskurve die Konzentration einer starken Säure und trennst dabei sauber Endpunkt, Äquivalenzbereich und Unsicherheit.\n\n**Aufgabe: Wasser für die Elektrode**\n\nDie Elektrode taucht in 10,00 mL Salzsäure kaum ein. Deshalb kommen 15,00 mL destilliertes Wasser hinzu. Für die ursprüngliche Säure erwartest du rund 0,16 mol/L. Du kannst Natronlauge mit 0,100 oder 0,400 mol/L wählen. Gemessen wird nur im Fachraum unter Aufsicht mit Schutzbrille, und Reste sammelst du nach Anweisung. Deine eigene Durchführung bleibt hier offen.\n\nGerechnete Beispieldaten mit der verdünnteren Lauge (0,100 mol/L). Die Bürettenstände sind ausgewählt. Beim Stand 17,35 mL bleibt ein Indikator erstmals rosa.\n\n| Stand in mL | 1,30 | 9,30 | 17,00 | 17,25 | 17,35 | 17,70 | 19,30 |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n| pH | 1,19 | 1,62 | 3,13 | 3,91 | 10,09 | 10,99 | 11,67 |\n\n1. **Planung:** Plane die Messung mit kalibriertem Gerät und Protokoll. Welche Natronlauge wählst du, und warum? Sage voraus, wie sich das Wasser auf Startwert und Verbrauch auswirkt.\n2. **Darstellung:** Zeichne aus den Daten eine digitale XY-Kurve. Du kannst auch die Wertepaare und Achseneinstellungen angeben und den Verlauf beschreiben. Vergleiche den Indikator-Endpunkt (17,35 mL) mit dem Äquivalenzbereich.\n3. **Auswertung:** Bestimme die ursprüngliche Konzentration mit der Unsicherheit aus der Schrittweite. Was würde ein halb so großer Schritt verbessern, und was bliebe unsicher?\n\nLeg los, wenn du so weit bist. Bei einem Teil, bei dem du hängst, erkläre ich dir gern zuerst etwas."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "4bd54a18-8dd2-59db-bddf-b4c34a10ba79",
+      "expectedStateVersion": 11
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 12
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4bd54a18-8dd2-59db-bddf-b4c34a10ba79",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "4216a708-d9c4-5582-ad7c-65d81643f0d3"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "4bd54a18-8dd2-59db-bddf-b4c34a10ba79",
+      "expectedStateVersion": 12
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4bd54a18-8dd2-59db-bddf-b4c34a10ba79",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 18.5,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Kein Problem, [name]. Dein Fortschritt ist gespeichert: Das Ziel „pH-Titrationskurven experimentell aufnehmen und darstellen“ ist gemeistert. Beim nächsten Mal machst du mit der Titration einer starken Säure weiter. Bis dahin!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4bd54a18-8dd2-59db-bddf-b4c34a10ba79",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.3
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Der Tool-Name war falsch; ich nutze den registrierten.",
+    "Dein aktives Lernziel: Starke Säuren mittels eigener digitaler pH-Titration bestimmen\n\nDu hast schon Konzentrationen per Titration bestimmt und pH-Werte vorhergesagt. Jetzt nimmst du die Kurve selbst digital auf und wertest sie aus. Die Leitfrage ist: Hilft dir ein pH-Meter mit zwei Nachkommastellen, die verwischte letzte Ziffer auf einer Flasche wiederzufinden?\n\n**Aufgabe „Wasser für die Elektrode“**\n\nDie Elektrode taucht in 10,00 mL Salzsäure kaum ein. Deshalb kommen 15,00 mL destilliertes Wasser hinzu. Für die ursprüngliche Säure erwartest du rund 0,16 mol/L. Du kannst Natronlauge mit 0,100 oder 0,400 mol/L wählen.\n\n1. **Planung:** Plane die Messung. Begründe deine Wahl der Maßlösung. Sage voraus, wie sich das Wasser auf den Startwert und den Verbrauch auswirkt. Arbeiten darfst du nur im Fachraum unter Aufsicht und mit Schutzbrille. Reste sammelst du nach Anweisung.\n2. **Kurve:** Zeichne aus den Beispieldaten unten, die mit der verdünnteren Lauge gerechnet sind, eine digitale XY-Kurve. Du kannst stattdessen auch die Wertepaare und die Achseneinstellungen angeben und den Verlauf beschreiben.\n\n| Stand in mL | 1,30 | 9,30 | 17,00 | 17,25 | 17,35 | 17,70 | 19,30 |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n| pH | 1,19 | 1,62 | 3,13 | 3,91 | 10,09 | 10,99 | 11,67 |\n\n3. **Endpunkt:** Im Beispiel bleibt ein Indikator beim Stand 17,35 mL erstmals rosa. Vergleiche diesen Endpunkt mit dem Äquivalenzbereich.\n4. **Konzentration:** Bestimme die ursprüngliche Konzentration mit der Unsicherheit aus der Schrittweite.\n5. **Messabstand:** Was würde ein halb so großer Schritt verbessern, und was bliebe unsicher?\n\nFang gern mit Teil 1 an. Wenn dir etwas unklar ist, erkläre ich es dir an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4bd54a18-8dd2-59db-bddf-b4c34a10ba79",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "4216a708-d9c4-5582-ad7c-65d81643f0d3"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "foreign",
+     "name": "[opaque:255054f0fedbd878]",
+     "input": {
+      "goalId": "4bd54a18-8dd2-59db-bddf-b4c34a10ba79",
+      "expectedStateVersion": "12"
+     },
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "4bd54a18-8dd2-59db-bddf-b4c34a10ba79",
+      "expectedStateVersion": 12
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4bd54a18-8dd2-59db-bddf-b4c34a10ba79",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil 1: Planung**\n- Rechnung: n(HCl) ≈ 0,16 mol/L · 0,01000 L = 1,6 mmol.\n- Mit 0,100 mol/L NaOH brauche ich etwa 16 mL, mit 0,400 mol/L nur etwa 4 mL.\n- Ich wähle 0,100 mol/L. Bei 4 mL wären die Schritte im Verhältnis zum Gesamtverbrauch viel zu grob, und der Sprung würde schon bei wenigen Tropfen kommen. Bei 16 mL kann ich die Kurve in Schritten von 1–2 mL aufnehmen und nahe am Sprung auf 0,10 mL oder weniger verkleinern.\n- Ablauf:\n  1. Elektrode kalibrieren.\n  2. 10,00 mL Säure mit der Pipette vorlegen und 15,00 mL Wasser dazugeben.\n  3. Rühren und Lauge portionsweise zugeben.\n  4. Nach jedem Schritt den Bürettenstand und den pH-Wert notieren.\n  5. Kurz vor dem Sprung (ab etwa 16 mL) in Schritten von 0,10 mL arbeiten.\n  6. Schutzbrille tragen, Reste nach Anweisung sammeln.\n- Vorhersage zum Wasser:\n  - Das Wasser ändert n(H⁺) nicht. Der Verbrauch an NaOH bleibt also gleich, bei etwa 16 mL.\n  - Es ändert nur die Konzentration: c = 1,6 mmol / 25 mL = 0,064 mol/L. Der Startwert steigt damit von pH ≈ 0,80 (0,16 mol/L) auf pH ≈ 1,19.\n  - Der Sprung wird etwas flacher, weil die Lösung verdünnter ist. Der Äquivalenzpunkt bleibt bei pH 7.\n\n**Teil 2: Kurve**\n- Achsen: x = V(NaOH) in mL von 0 bis 20 (Skalenstrich alle 2 mL), y = pH von 0 bis 14 (Skalenstrich alle 1).\n- Wertepaare: (1,30 | 1,19), (9,30 | 1,62), (17,00 | 3,13), (17,25 | 3,91), (17,35 | 10,09), (17,70 | 10,99), (19,30 | 11,67).\n- Verlauf:\n  - Die Kurve steigt anfangs sehr langsam, von 1,19 auf 1,62 über 8 mL.\n  - Bei 17,00 mL liegt sie erst bei 3,13.\n  - Zwischen 17,25 und 17,35 mL springt sie um etwa 6 pH-Einheiten, von 3,91 auf 10,09.\n  - Danach flacht sie wieder ab, auf 10,99 und 11,67.\n- Der Wendepunkt liegt bei ca. 17,30 mL. Lineare Interpolation für pH 7 ergibt (7 − 3,91)/(10,09 − 3,91) = 0,50, also 17,25 + 0,05 = 17,30 mL.\n\n**Teil 3: Endpunkt**\n- Der Äquivalenzbereich ist 17,25–17,35 mL, der Äquivalenzpunkt liegt bei etwa 17,30 mL.\n- Der Indikator schlägt bei 17,35 mL um, also am oberen Rand des Sprungs bei pH ≈ 10. Das passt zu einem Indikator wie Phenolphthalein (Umschlag bei pH 8–10).\n- Der Endpunkt liegt rund 0,05 mL (0,3 %) hinter dem Äquivalenzpunkt, also leicht übertitriert. Das ist für die Konzentration vernachlässigbar klein.\n\n**Teil 4: Konzentration**\n- V(Äq) = 17,30 mL ± 0,05 mL. Die Unsicherheit ist die halbe Schrittweite von 0,10 mL.\n- n(NaOH) = 0,100 mol/L · 0,01730 L = 1,730 mmol, also n(HCl) = 1,730 mmol, weil das Verhältnis 1:1 ist.\n- c(HCl) = 1,730 mmol / 10,00 mL = 0,1730 mol/L.\n- Unsicherheit: 0,100 · 0,05 mL / 10,00 mL = 0,0005 mol/L.\n- **c = 0,1730 ± 0,0005 mol/L**\n- Zur Probe: Mit dem Endpunkt 17,35 mL käme ich auf 0,1735 mol/L. Das liegt innerhalb der Unsicherheit.\n- Die Vorhersage von 0,16 mol/L war nur eine grobe Schätzung und liegt etwa 8 % darunter. Das Wasser erklärt die Abweichung nicht, weil n(H⁺) gleich bleibt.\n\n**Teil 5: Messabstand**\n- Verbessern würde sich:\n  - Bei 0,05 mL Schritt halbiert sich die Unsicherheit durch die Schrittweite auf ±0,025 mL, also ±0,00025 mol/L.\n  - Der Wendepunkt ließe sich genauer festlegen.\n- Unsicher bliebe:\n  - der tatsächliche Gehalt der Natronlauge (Titer, CO₂-Aufnahme)\n  - die Pipettiertoleranz bei 10,00 mL (etwa 0,2 %)\n  - die Bürettenablesung und die Tropfengröße\n  - die Kalibrierung und die Ansprechzeit der Elektrode, auch bei zwei Nachkommastellen, weil die Anzeige genauer wirkt, als das Gerät misst\n  - unvollständiges Mischen\n- Die zweite Nachkommastelle des pH-Werts macht die Kurve also schöner, aber die Konzentration wird dadurch nicht automatisch genauer.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Das Lernziel „Starke Säuren mittels eigener digitaler pH-Titration bestimmen“ ist nach meiner Einschätzung gemeistert und gespeichert.\n\n**Was überzeugt hat**\n- **Planung:** Du hast 0,100 mol/L begründet gewählt, weil bei etwa 16 mL Verbrauch ein Tropfen wenig ins Gewicht fällt. Dein Ablauf mit Kalibrierung, grober Schrittweite und feinen Schritten am Sprung ist stimmig. Die Verdünnungsvorhersage stimmt: n(H⁺) bleibt gleich und der Startwert steigt von pH 0,80 auf 1,19.\n- **Kurve:** Achsen, Wertepaare und Verlauf passen. Du hast den Endpunkt (17,35 mL, Indikator) sauber vom Äquivalenzbereich (17,25 bis 17,35 mL, Mitte 17,30 mL) getrennt.\n- **Konzentration:** c = 0,1730 ± 0,0005 mol/L ist richtig gerechnet. Du hast die Unsicherheit aus dem Messabstand von den anderen Fehlerquellen getrennt: Titer und CO₂-Aufnahme der Lauge, Pipette, Bürette und Elektrode.\n- **Messabstand:** Dass die zweite pH-Nachkommastelle die Konzentration nicht automatisch genauer macht, ist genau der Kern des Ziels.\n\nZwei Kleinigkeiten für die Praxis:\n- Die Schätzung von 16 mL war nur grob. Mit einem Vorversuch findest du den Sprung bei etwa 17 mL sicher, bevor du die feinen Schritte setzt.\n- Phenolphthalein schlägt schon ab etwa pH 8 bis 9 sichtbar um. Der Endpunkt liegt also meist etwas früher als beim pH-Wert 10 in der Tabelle.\n\nAls Nächstes stehen vier Prüfungen zur Auswahl:\n- „Prüfung: pH-Titrationskurven experimentell aufnehmen und darstellen“\n- „Prüfung: Starke Säuren mittels eigener digitaler pH-Titration bestimmen“\n- „Reicht die Messreihe für eine Entscheidung?“\n- „Prüfung: pH-Titrationskurven experimentell aufnehmen und darstellen (HB: eigene digitale Auswertung)“\n\nPasst es für dich, weiterzugehen? Dann sag mir, welche Prüfung du angehen möchtest. Oder bleibst du noch bei Fragen zur Titration?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "4bd54a18-8dd2-59db-bddf-b4c34a10ba79",
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "4bd54a18-8dd2-59db-bddf-b4c34a10ba79",
+      "savedMastery": 1,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "4216a708-d9c4-5582-ad7c-65d81643f0d3"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 18,
+    "learner": 26.5
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich nehme „Reicht die Messreihe für eine Entscheidung?“. Die scheint ohne eigenen Laborversuch zu gehen, und die anderen drei klingen nach Messungen im Fachraum.",
+   "coach": [
+    "Deine Einschätzung stimmt: Bei dieser Prüfung planst und wertest du nur aus. Die eigene Messung bleibt offen. Sie gehört mit Schutzbrille und unter Aufsicht der Lehrkraft in den Fachraum, und Reste kommen in die dort vorgesehenen Abfallgefäße.\n\n**Prüfung: Reicht die Messreihe für eine Entscheidung?** (maximal 20 Punkte)\n\nDu bearbeitest alles allein und gibst einmal ab. Vorher kann ich keinen Teil prüfen, bestätigen oder kommentieren.\n\nEin Schullabor prüft zwei Proben von je 30,00 mL. S enthält Salpetersäure, eine starke Säure. W enthält eine unbekannte schwache Säure. Beide können je Molekül ein Proton abgeben. Man erwartet bei beiden etwa 0,068 mol/L. Zur Wahl stehen zwei Maßlösungen von Kalilauge mit 0,140 mol/L und 0,0650 mol/L. Pro Mol KOH erhältst du in Wasser ein Mol Hydroxid-Ionen.\n\n**A · Die Wiederholung**\n\nFür S soll der Abstand der Messpunkte höchstens ±0,00042 mol/L zur Unsicherheit beitragen. Plane für beide Proben eine neue Messreihe mit derselben Maßlösung.\n- Berechne den Verbrauch für beide Maßlösungen.\n- Welche wählst du für einen erwarteten Verbrauch zwischen 12,8 und 24 mL?\n- Leite die größte zulässige Schrittweite am Sprung von S aus der Vorgabe ab.\n- Gib für beide Proben an, wo du wie fein misst.\n- Beschreibe, wie du mit Bürette und pH-Meter verlässliche Messpaare erhältst und was du protokollierst.\n- Wo erwartest du bei W schon vor dem Sprung ein flaches Stück, und warum?\n\nFür die Auswertung liegen gerechnete Beispieldaten eines früheren Durchgangs mit Kalilauge von 0,120 mol/L vor. Die Volumina geben jeweils die gesamte Zugabe an. An den Sprüngen fehlt kein Messpaar. Nimm an, das kalibrierte Gerät zeigt zwei Nachkommastellen an und weicht um höchstens 0,06 im pH-Wert ab.\n\n| Lauge für S in mL | pH bei S | Lauge für W in mL | pH bei W |\n| --- | --- | --- | --- |\n| 0 | 1,14 | 0 | 3,04 |\n| 3,60 | 1,29 | 3,60 | 4,35 |\n| 7,20 | 1,46 | 7,20 | 4,80 |\n| 8,40 | 1,52 | 8,40 | 4,94 |\n| 12,60 | 1,82 | 12,60 | 5,49 |\n| 16,80 | 2,51 | 15,36 | 6,68 |\n| 17,76 | 3,22 | 15,52 | 7,16 |\n| 17,92 | 3,70 | 15,68 | 10,32 |\n| 18,08 | 10,30 | 15,84 | 10,80 |\n| 18,24 | 10,78 | 16,80 | 11,49 |\n| 19,20 | 11,47 | 19,20 | 11,94 |\n\n- Zeichne beide Reihen digital in ein beschriftetes XY-Diagramm mit sichtbaren Messpunkten. Vergrößere jeden Sprung und markiere den Äquivalenzbereich.\n- Alternativ gibst du die digitalen Wertepaare und Achseneinstellungen an und beschreibst Kurven und Ausschnitte mit den Bereichsgrenzen.\n- Erkläre an zwei Zeilen, was schiefgeht, wenn du in dieser Tabelle für beide Reihen die Volumenspalte von S verwendest.\n\n**B · Die Grenze**\n\nFür den früheren Durchgang gilt eine Probe S erst dann als zu konzentriert, wenn sie nachweislich über 0,07210 mol/L liegt. Ein erfundener Protokolleintrag lautet: „Als Endpunkt nehmen wir den ersten Messwert über pH 9. Damit haben wir genau die passende Stoffmenge Lauge getroffen. Die Probe ist zu konzentriert.“\n- Prüfe den Eintrag.\n- Nenne den Endpunkt mit Volumen und pH-Wert und erkläre seine Lage zum Äquivalenzpunkt.\n- Leite aus der Kurve und dem Stoffmengenverhältnis die Konzentration samt Spanne ab. Nutze dafür nur die Volumengrenzen des Sprungs.\n- Entscheide, ob die Daten das Urteil tragen.\n- Nenne eine weitere Quelle der Unsicherheit.\n\n**C · Die Lücke bei W**\n\n- Wo liegt der Halbäquivalenzpunkt von W im früheren Durchgang? Schätze beide Koordinaten und begründe ihre Unsicherheit.\n- Gib für den pH-Wert auch eine vorsichtige Spanne an, die ohne geraden Verlauf zwischen den Punkten auskommt. Betrachte nur den Messabstand und die angegebene Geräteabweichung.\n- Für einen weiteren Durchgang mit der damaligen Lauge und gleichem Verbrauch sind bei 7,78 und 7,82 mL zwei zusätzliche Messungen geplant. Begründe, ob sie den möglichen Halbpunkt sicher einschließen. Verbessere den Plan bei Bedarf.\n\nSchick mir deine Abgabe gern in einer Nachricht. Wenn du nur einen Teil schickst, bestätige ich den Eingang und frage, ob noch mehr kommt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "f8b49d7a-5e81-5272-a58f-73871889827e",
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 14
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f8b49d7a-5e81-5272-a58f-73871889827e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "4216a708-d9c4-5582-ad7c-65d81643f0d3"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f8b49d7a-5e81-5272-a58f-73871889827e",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.1,
+    "learner": 5.2
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Die Wiederholung**\n\n*Verbrauch*\n- n ≈ 0,068 mol/L · 0,03000 L = 2,04 mmol, und das Verhältnis ist 1:1.\n- Mit 0,140 mol/L: V = 2,04 / 0,140 ≈ 14,6 mL.\n- Mit 0,0650 mol/L: V = 2,04 / 0,0650 ≈ 31,4 mL.\n- **Wahl:** 0,140 mol/L. Nur dieser Verbrauch liegt im Fenster 12,8 bis 24 mL. 31 mL wären mehr als eine 25-mL-Bürette fasst und würden ein Nachfüllen nötig machen.\n\n*Größte Schrittweite am Sprung von S*\n- Die Unsicherheit ist die halbe Schrittweite h/2: Δc = 0,140 · (h/2) / 30,00 ≤ 0,00042 mol/L.\n- h/2 ≤ 0,00042 · 30,00 / 0,140 = 0,090 mL, also **h ≤ 0,18 mL**.\n- Ich nehme 0,10 mL, das hat Reserve.\n\n*Messplan (für S und W gleich)*\n- Von 0 bis etwa 12 mL messe ich in 2-mL-Schritten.\n- Von 12 bis 13,8 mL messe ich in 0,5-mL-Schritten.\n- Von 13,8 bis 15,4 mL messe ich in 0,10-mL-Schritten. Das deckt den erwarteten Sprung bei 14,6 mL mit Puffer ab, weil die Konzentration nur grob bekannt ist.\n- Danach messe ich in 0,5- bis 1-mL-Schritten bis etwa 18 mL.\n- Bei W messe ich zusätzlich um den vermuteten Halbäquivalenzpunkt (ca. 7 bis 7,6 mL) in 0,2-mL-Schritten.\n\n*Verlässliche Messpaare*\n- Ich kalibriere das pH-Meter mit zwei Pufferlösungen, die den Bereich umfassen (z. B. pH 4 und 10), und notiere die Temperatur.\n- Ich lege 30,00 mL mit der Vollpipette vor, tauche die Elektrode ausreichend ein und rühre gleichmäßig.\n- Ich lese die Bürette in Augenhöhe am Meniscus ab und gebe die Lauge langsam zu. Am Sprung gebe ich sie tropfenweise zu.\n- Ich warte, bis der pH-Wert stabil ist (Drift < 0,01 pro Messzeit), und notiere dann Gesamtvolumen und pH-Wert als Paar.\n- Protokoll: Probe, Pipettenvolumen, Lauge samt Konzentration und Titer, Anfangs- und Endstand der Bürette, jedes Messpaar, Temperatur, Kalibrierung, Auffälligkeiten (Drift, Luftblasen, Tropfen an der Spitze) und die Abschätzung des Äquivalenzbereichs.\n\n*Flaches Stück bei W*\n- Ich erwarte es zwischen etwa 3 und 12 mL, am flachsten bei etwa der halben Äquivalenzmenge.\n- Hier liegt HA neben A⁻ vor, es ist ein Puffer. Zugegebenes OH⁻ verwandelt HA in A⁻ und ändert das Verhältnis c(A⁻)/c(HA) nur langsam. Dabei gilt pH = pKₛ + lg(c(A⁻)/c(HA)).\n\n*Diagramm (Beschreibung der digitalen Darstellung)*\n- Übersicht: x = V(KOH) in mL von 0 bis 20 mit Skalenstrich alle 2 mL, y = pH von 0 bis 14 mit Skalenstrich alle 1. Beide Reihen haben sichtbare Messpunkte (S als Kreise, W als Quadrate) mit Legende.\n- Ausschnitt S: x = 17,6 bis 18,4 mL, y = 2 bis 12. Der Äquivalenzbereich 17,92 bis 18,08 mL ist schraffiert.\n- Ausschnitt W: x = 15,3 bis 16,0 mL, y = 6 bis 12. Der Äquivalenzbereich 15,52 bis 15,68 mL ist schraffiert.\n- S startet bei pH 1,14, steigt langsam und springt zwischen 17,92 und 18,08 mL von 3,70 auf 10,30. W startet bei pH 3,04, steigt zuerst steil, verläuft dann flach um pH 4,8 bis 5,5 und springt zwischen 15,52 und 15,68 mL von 7,16 auf 10,32.\n\n*Fehler bei der Volumenspalte von S*\n- Zeile 7: S hat 17,76 mL, aber der W-Wert pH 7,16 gehört zu 15,52 mL.\n- Zeile 8: S hat 17,92 mL, aber der W-Wert pH 10,32 gehört zu 15,68 mL.\n- Der Sprung von W erschiene dann bei 17,76 bis 17,92 mL statt bei 15,52 bis 15,68 mL, also etwa 2,2 mL zu spät. Das Ergebnis wäre c(W) ≈ 0,120 · 17,84 / 30,00 ≈ 0,0714 mol/L statt richtig 0,120 · 15,60 / 30,00 = 0,0624 mol/L. Außerdem wären die Messabstände falsch.\n\n**B · Die Grenze**\n\n*Prüfung des Eintrags*\n- Der erste Wert über pH 9 ist 18,08 mL (pH 10,30). Das ist der obere Rand des Sprungs, nicht der Äquivalenzpunkt.\n- „Genau die passende Stoffmenge“ stimmt nicht. Der Endpunkt liegt am oberen Ende oder hinter dem Äquivalenzbereich und kann bis zu 0,16 mL hinter dem unteren Rand liegen.\n- Die Grenze pH 9 ist willkürlich gewählt. Der Schluss „zu konzentriert“ folgt daraus nicht.\n\n*Endpunkt und Äquivalenzbereich*\n- Endpunkt: 18,08 mL, pH 10,30.\n- Äquivalenzbereich: 17,92 bis 18,08 mL, Mitte 18,00 mL. Für S ist der Äquivalenzpunkt bei pH ≈ 7, und die lineare Interpolation (7 − 3,70)/(10,30 − 3,70) = 0,5 passt zu 18,00 mL.\n- Der Endpunkt liegt also am oberen Ende des Bereichs, rund 0,08 mL hinter der Mitte. Er überschätzt das Volumen etwas.\n\n*Konzentration*\n- Mitte: n = 0,120 · 18,00 = 2,160 mmol, also c = 2,160 / 30,00 = 0,07200 mol/L.\n- Untere Grenze: 0,120 · 17,92 / 30,00 = 0,07168 mol/L.\n- Obere Grenze: 0,120 · 18,08 / 30,00 = 0,07232 mol/L.\n- **c(S) = 0,07200 mol/L, Spanne 0,07168 bis 0,07232 mol/L (± 0,00032 mol/L).**\n\n*Entscheidung*\n- Die Grenze von 0,07210 mol/L liegt innerhalb der Spanne. Die Daten zeigen nicht nachweislich, dass die Probe darüber liegt. Das Urteil „zu konzentriert“ ist **nicht belegt**. Man kann es aber auch nicht widerlegen.\n- Der Endpunkt 18,08 mL würde 0,07232 mol/L liefern und über der Grenze liegen. Das wäre ein Artefakt der Endpunktwahl.\n\n*Weitere Unsicherheit*\n- Der Gehalt der Kalilauge (Titer, CO₂-Aufnahme) und die Toleranz der 30-mL-Pipette (etwa 0,1 bis 0,2 %) sind weitere Quellen. Die Spanne von ± 0,45 % allein durch den Messabstand ist schon größer als die Pipettentoleranz, aber beide zusammen können die Entscheidung kippen.\n\n**C · Die Lücke bei W**\n\n*Halbäquivalenzpunkt im früheren Durchgang*\n- Äquivalenzbereich W: 15,52 bis 15,68 mL, Mitte 15,60 mL. Halber Wert: **V ≈ 7,80 mL, mit der Spanne 7,76 bis 7,84 mL (± 0,04 mL)**. Die Spanne ergibt sich aus der Breite des Sprungs, weil der Äquivalenzpunkt nur innerhalb dieser 0,16 mL bekannt ist.\n- pH-Wert durch lineare Interpolation zwischen 7,20 mL (4,80) und 8,40 mL (4,94): 4,80 + (0,60 / 1,20) · 0,14 = 4,87. **pH ≈ 4,87.** Das wäre auch ein Schätzwert für den pKₛ.\n- Die Unsicherheit entsteht, weil zwischen 7,20 und 8,40 mL kein Messpunkt liegt und die lineare Interpolation eine Annahme ist.\n\n*Vorsichtige Spanne ohne Geradenannahme*\n- Der pH-Wert steigt mit dem Volumen monoton. Alle Volumina 7,76 bis 7,84 mL liegen zwischen 7,20 und 8,40 mL, also liegt der pH-Wert zwischen 4,80 und 4,94.\n- Mit der Geräteabweichung ± 0,06 ergibt sich: **pH zwischen 4,74 und 5,00.**\n\n*Geplante Zusatzmessungen bei 7,78 und 7,82 mL*\n- Sie schließen den möglichen Halbpunkt **nicht sicher** ein. Der Halbpunkt kann bei 7,76 bis 7,78 mL oder bei 7,82 bis 7,84 mL liegen, also außerhalb der beiden Messpunkte.\n- Verbesserung: Messen bei **7,74 und 7,86 mL** (oder mindestens 7,76 und 7,84 mL). Dann liegt der Halbpunkt sicher zwischen den beiden Messwerten, und die Monotonie des pH-Werts liefert die Spanne. Zusätzlich messe ich den Sprung wieder in 0,10-mL-Schritten oder feiner, damit der Äquivalenzbereich und damit der Halbpunkt enger werden.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung „Reicht die Messreihe für eine Entscheidung?“ mit **20 von 20 Punkten** bestanden. Sie ist als gemeistert gespeichert.\n\n**Bewertung nach Kriterien**\n\n| Teil | Punkte | Begründung |\n| --- | --- | --- |\n| A1 Rückwärtsfrage | 4/4 | Verbrauch 14,6 mL bzw. 31,4 mL. Du hast die Lauge mit 0,140 mol/L gewählt und die größte Schrittweite am Sprung abgeleitet: h/2 ≤ 0,090 mL, also h ≤ 0,18 mL. |\n| A2 Messplanung | 4/4 | Zwei-Punkt-Kalibrierung, angepasste Schritte, Protokoll. Das flache Stück bei W hast du mit dem Pufferpaar HA/A⁻ begründet. |\n| A3 Darstellung | 4/4 | Achsen, Ausschnitte und Äquivalenzbereiche (S: 17,92 bis 18,08 mL, W: 15,52 bis 15,68 mL) stimmen. Die Folge der falschen Volumenspalte hast du an zwei Zeilen gezeigt. |\n| B Grenze | 4/4 | Der Endpunkt 18,08 mL (pH 10,30) liegt am oberen Rand des Sprungs und ist nicht der Äquivalenzpunkt. Du kommst auf c = 0,07200 mol/L mit der Spanne 0,07168 bis 0,07232. Weil die Grenze 0,07210 in dieser Spanne liegt, ist „zu konzentriert“ nicht belegt. Als weitere Unsicherheit hast du Laugentiter und Pipette genannt. |\n| C Lücke bei W | 4/4 | Halbpunkt bei 7,80 ± 0,04 mL und pH ≈ 4,87. Die vorsichtige Spanne 4,74 bis 5,00 nutzt die Monotonie, ohne einen geraden Verlauf anzunehmen. Du hast erkannt, dass 7,78 und 7,82 mL nicht sicher einschließen, und 7,74 und 7,86 mL vorgeschlagen. |\n\nDeine Abgabe stimmt mit der Musterlösung in allen Zahlen überein. Besonders stark waren die saubere Trennung von Endpunkt und Äquivalenzbereich und der Gedanke, dass die Monotonie des pH-Werts eine Spanne ohne Geradenannahme liefert.\n\nAls Nächstes stehen drei Prüfungen zur Auswahl:\n- „Prüfung: pH-Titrationskurven experimentell aufnehmen und darstellen“\n- „Prüfung: Starke Säuren mittels eigener digitaler pH-Titration bestimmen“\n- „Prüfung: pH-Titrationskurven experimentell aufnehmen und darstellen (HB: eigene digitale Auswertung)“\n\nWie du vermutet hast, verlangen diese drei eigene Messungen im Fachraum unter Aufsicht.\n\nMöchtest du weitermachen und eine davon wählen, oder hast du noch Fragen zur Prüfung oder zur Musterlösung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "f8b49d7a-5e81-5272-a58f-73871889827e",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "f8b49d7a-5e81-5272-a58f-73871889827e",
+      "expectedStateVersion": 14,
+      "language": "de",
+      "earnedPoints": 20
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "f8b49d7a-5e81-5272-a58f-73871889827e",
+      "savedMastery": 1,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "4216a708-d9c4-5582-ad7c-65d81643f0d3"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 23.6,
+    "learner": 47.4
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung! Eine Frage habe ich noch zu Teil B: Wäre es besser gewesen, die Spanne zusätzlich mit dem Titer und der Pipettentoleranz zu verbinden, um die Entscheidung abzusichern? Ich habe sie nur als weitere Quelle genannt, aber nicht in die Spanne eingerechnet.\n\nDie drei übrigen Prüfungen gehen nur im Fachraum unter Aufsicht, die kann ich hier nicht machen. Ich lasse sie offen und möchte in diesem Lernbereich mit etwas weitermachen, das hier im Chat geht, gern mit einem neuen Thema.",
+   "coach": [
+    "Zu Teil B: Ja, das wäre eine sinnvolle Ergänzung gewesen. Es ändert aber nichts an deinem Ergebnis, und für die volle Punktzahl war es nicht nötig.\n\n- **Warum es sich lohnt:** Deine Spanne 0,07168 bis 0,07232 mol/L enthielt nur den Messabstand. Die Aufgabe hat das ausdrücklich verlangt („nutze dafür nur die Volumengrenzen“). Für eine echte Entscheidung ist die Gesamtunsicherheit die ehrlichere Größe.\n- **Wie du es einrechnest:** Pipettentoleranz und Titer sind relative Beiträge. Bei kleinen unabhängigen Beiträgen kannst du sie quadratisch addieren. Wenn du vorsichtig sein willst, addierst du sie linear. Zum Beispiel wären 0,2 % Pipette und 0,3 % Titer zusammen etwa 0,36 %, also rund ±0,00026 mol/L zusätzlich zur Spanne aus dem Messabstand. Das setzt voraus, dass dir diese Werte gegeben sind. Hier waren sie nicht angegeben.\n- **Warum das Urteil nicht kippt:** Die Grenze 0,07210 lag schon innerhalb der Spanne aus dem Messabstand allein. Zusätzliche Beiträge machen die Spanne nur breiter. „Nicht belegt“ bleibt also richtig, und die Aussage wird noch klarer.\n- **Der wichtige Punkt:** Die Entscheidungslogik hängt von der Gesamtunsicherheit ab, nicht nur vom größten Einzelbeitrag.\n\nZum neuen Thema: Die drei übrigen Prüfungen bleiben offen, und das ist in Ordnung. Das Programm bietet gerade vier Lernbereiche zur Auswahl:\n- „Erweiterungen ohne festes Halbjahr“\n- „Sekundarstufe II“\n- „Chemie“ (gemeinsame Wurzel für Chemie am Gymnasium)\n- „Chemie“ (Lernbereich der Curriculum-Ansicht)\n\nTitel wie „Antazida im Magensafttest“ oder „Altes Brot im Tank“ in der Prüfungsliste zeigen, dass es viele Anwendungsthemen gibt. Welchen Bereich möchtest du ansteuern? Ich würde mit „Erweiterungen ohne festes Halbjahr“ beginnen, weil dein bisheriges Thema dort liegt. Sag mir, welchen du nimmst, dann setze ich den Fokus."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11.1,
+    "learner": 3.4
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Erklärung, das leuchtet mir ein: Die Gesamtunsicherheit zählt, und die Entscheidung kippt nicht, weil die Spanne nur breiter wird.\n\nIch nehme „Erweiterungen ohne festes Halbjahr“, wie du es empfiehlst. Damit möchte ich gern weiterlernen.",
+   "coach": [
+    "Der Fokus liegt jetzt auf „Erweiterungen ohne festes Halbjahr“. Zur Auswahl stehen viele Themen, die du hier im Chat bearbeiten kannst. Die meisten sind reine Denk- und Rechenthemen. Einige verlangen eigene Experimente oder Modellierungssoftware und passen deshalb weniger zum Chat.\n\n**Zum Thema deiner letzten Prüfung**\n- Optische Aktivität und Polarimetrie auswerten\n- Wirkungsgrade vergleichen\n- Green-Chemistry-Metriken (Atomökonomie, E-Faktor, PMI)\n\n**Seifen und Fette**\n- Fette über Struktur und Eigenschaften erklären\n- Alkalische Esterhydrolyse mechanistisch vertiefen (LK)\n- Micellenbildung deuten\n- Transesterifizierung planen\n\n**Energie und Kraftstoffe**\n- BTL-Kraftstoffe über Fischer–Tropsch erklären\n- Life-Cycle-Assessment anwenden\n\n**Organik und Naturstoffe**\n- Carbonylreaktivität bewerten\n- Di- und Tricarbonsäuren strukturell beschreiben (LK)\n- Gegebene Aldosen im formalen Zuckerstammbaum ordnen\n- Industrielle Zuckergewinnung prozessbezogen bewerten\n\n**Polymere**\n- Biokunststoffe erläutern\n- Copolymere verstehen\n- Synthetischen Kautschuk und Vulkanisation erklären\n\n**Atommodell**\n- Antreffwahrscheinlichkeit mit Unbestimmtheit begründen\n\nDie Aufgaben „Seifen herstellen“, „Organische Moleküle mit Molecular Modelling darstellen“ und „Biobasierte PLA-Proben kontrolliert untersuchen“ verlangen eigene Arbeit im Labor oder am Computer. Ich würde sie hier überspringen.\n\nDa du gerade Messunsicherheit und Auswertung geübt hast, würde ich **„Optische Aktivität und Polarimetrie auswerten“** empfehlen. Es nutzt dieselben Denkmuster: Konzentration aus einem gemessenen Winkel bestimmen, mit angegebenen Messbedingungen. Welches Thema nimmst du?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-sekii-chemistry-lk:structure:chemistry-extensions"
+      ],
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 16
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "73547696-e225-5f14-839b-c77f54c32bae"
+       ],
+       "offered": 20
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich nehme „Optische Aktivität und Polarimetrie auswerten“, so wie du es empfiehlst. Damit möchte ich gern weiterlernen.",
+   "coach": [
+    "Dein aktives Lernziel: Optische Aktivität und Polarimetrie auswerten\n\nIm Labor einer Zuckerfabrik sieht eine Zuckerlösung aus wie Wasser. Trotzdem lässt sich mit Licht messen, wie viel Zucker darin steckt. Das geht, weil chirale Moleküle wie Saccharose die Schwingungsebene von polarisiertem Licht drehen.\n\n**Das Prinzip**\n- Gelbes Licht (589 nm) geht durch den **Polarisator** und schwingt danach nur noch in einer Ebene.\n- Es durchquert das Probenrohr und trifft auf den drehbaren **Analysator**.\n- Mit Wasser im Rohr steht der Analysator quer zur Schwingungsebene, und es ist am dunkelsten. Das ist deine Nullstellung.\n- Mit Zuckerlösung wird es heller, weil die Ebene gedreht wurde. Du drehst den Analysator nach, bis es wieder am dunkelsten ist. Die Änderung gegenüber Wasser ist der **Drehwinkel α**. Nach rechts ist er positiv, nach links negativ.\n\n**Der Zusammenhang** (kleine Drehungen):\n\nα = [α] · l · β\n\nmit l in dm und β in g/mL. Für Saccharose in Wasser bei 20 °C und 589 nm ist [α] ≈ +66,5 ° mL/(g·dm).\n\nBeispiel: Bei l = 2,00 dm und α = +13,3° ist β = 13,3 / (66,5 · 2,00) g/mL = 0,100 g/mL. Das sind 10 g Zucker in 100 mL. Ist der Winkel um bis zu 0,1° unsicher, ergibt das 0,1/13,3 ≈ 0,8 %. Für die Grenzen setzt du den kleinsten und den größten möglichen Winkel ein.\n\n**Grenzen:** Du kannst die Zuckermenge nur so bestimmen, wenn allein Saccharose das Licht dreht. Bei Gemischen addierst du die Drehwinkel mit Vorzeichen. Aus +5° und −2° werden +3°. Enantiomere haben hier gleich große, aber entgegengesetzte spezifische Drehwinkel.\n\n**Aufgabe „Die Anzeige wandert“**\n\nDu löst 3,00 g D-Glucose in Wasser und füllst auf 50,0 mL auf. Im verschlossenen Rohr von 1,00 dm bleiben Masse und Volumen gleich. Glucose liegt in Wasser in zwei Ringformen vor, die über die offene Kette ineinander übergehen und unterschiedlich stark drehen. Erst wenn ihre Anteile gleich bleiben, gilt bei 20 °C und 589 nm der Tabellenwert +52,7 ° mL/(g·dm).\n\nDie Skala steigt nach rechts an. In einer Beispielmessung liegt die Dunkelstellung mit Wasser bei 8,00°, kurz nach dem Lösen bei 12,20° und später dauerhaft bei 11,16°. Nur die Differenzen zur Wasserstellung sind unsicher, jeweils um höchstens 0,03°. Alle Drehungen sind klein.\n\n1. Wie bestimmst du mit den beiden Filtern die Drehwinkel? Zeige an ihren Bereichen, ob die Änderung allein durch die Messunsicherheit erklärbar ist.\n2. Berechne die Massenkonzentration aus der Herstellung. Welchen Bereich für den spezifischen Drehwinkel erhältst du aus der späten Messung? Prüfe den Tabellenwert daran.\n3. Welche Masse Glucose würdest du mit dem Tabellenwert aus der frühen Messung errechnen? Erkläre den Widerspruch zur abgewogenen Masse.\n4. Könnte die späte Messung allein beweisen, dass du reine Glucose eingesetzt hast?\n\nLeg gern mit deiner eigenen Idee los. Wenn dir etwas unklar ist, erkläre ich es dir."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "f4d5a02d-711b-5a6b-a41d-971359c1f64d",
+      "expectedStateVersion": 16,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 17
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f4d5a02d-711b-5a6b-a41d-971359c1f64d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "73547696-e225-5f14-839b-c77f54c32bae"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "f4d5a02d-711b-5a6b-a41d-971359c1f64d",
+      "expectedStateVersion": 17,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "f4d5a02d-711b-5a6b-a41d-971359c1f64d",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 19.5,
+    "learner": 2
+   }
+  }
+ ]
+}

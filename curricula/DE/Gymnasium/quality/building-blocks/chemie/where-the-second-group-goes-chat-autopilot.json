@@ -1,0 +1,927 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "7c19e6e9-e6ef-5a86-98af-87a28f51c198",
+ "label": "where-the-second-group-goes",
+ "title": "Wohin die zweite Gruppe geht",
+ "taskId": "fbce7307-9f96-5435-906c-a08c1df2b775",
+ "contentSha256": "sha256:175e4531c1b87b00ffe4860e03918a6fa5fcb2a4c2b4088bae2f6768bda45634",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "order where-the-second-group-goes: goals outside the block became active before its closing task: b0ebce3a-eeed-5bf6-ae5e-e0cba5628e43",
+  "connector: turn 0: the coach mistyped the name of render_skillpilot_goal_visualization; the host refused the call, and the coach repeated it correctly in the same turn",
+  "connector: turn 11: the coach mistyped the name of get_skillpilot_coach_context; the host refused the call, and the coach repeated it correctly in the same turn",
+  "connector: turn 11: the coach mistyped the name of get_skillpilot_navigation_options; the host refused the call, and the coach repeated it correctly in the same turn"
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "48e2259ec6e8a48a2e8cc14bf20b965030582f73",
+  "backendBuild": "48e2259ec6e8a48a2e8cc14bf20b965030582f73",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:3a60a32783fdffa36929a70833d01218f722470ced8cd502cdda5ee2352b0e3f"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ea8080bd9adc1b3049b76459af6ccbc14bdf474319142f76eeb5cb4983578c6b",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:8ab68f9f30237e55455a9d40b61aa904073389f3c40211002ed2d0b5a5ba66f5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:b35c2bc41c76ef8b8c8cf26c8c97e66fea5d03286e0a82a679e49019e2e06284",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:4f7f19c4e20176a56366e79106499d554bf78100d8d3a42be67dcbe12a0a48ca"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-70fbae30",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "where-the-second-group-goes"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 13,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-70fbae30/autopilot/walk-autopilot-transcript-13.json",
+   "finalSha256": "sha256:80740327630eec985496fbc2284368a22b7bac976e23fd070319226559b79d9e",
+   "sha256": "sha256:53a05df25bd11b3280b2819eefa0072e63ae6dff64a3215956f442008a772a4f",
+   "bytes": 59178,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 39,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "d61ce84f-1d0d-555f-be05-aedb589225ce",
+   "chosenBy": "backend",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "d61ce84f-1d0d-555f-be05-aedb589225ce",
+     "completed": true,
+     "turn": 3,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "b7b5df21-78f3-5408-89f1-36deed450695",
+     "completed": true,
+     "turn": 6,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": [
+    "b0ebce3a-eeed-5bf6-ae5e-e0cba5628e43"
+   ]
+  },
+  "pause": {
+   "observed": true,
+   "turn": 4,
+   "conversation": 1,
+   "stoppedAtGoalId": "b7b5df21-78f3-5408-89f1-36deed450695",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 5,
+   "newLearningSession": true,
+   "resumedAtGoalId": "b7b5df21-78f3-5408-89f1-36deed450695",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "fbce7307-9f96-5435-906c-a08c1df2b775",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:22b8de29e02f13f795b2a4dd7cfa7dba42c6c93db7d10a21078dd15e4d000ed0",
+    "rubricRevision": "sha256:53724301e30240acdf94624da26a53f8049581b67bab10b6637ae92b8b1ceb9c",
+    "fingerprint": "sha256:c69bb28449e54f4d285dcb31fede45872d09597c2063cef3ee4cabfcc740965d",
+    "passedAt": "2026-12-24T20:18:00.486988Z"
+   },
+   "earnedPoints": 20,
+   "maxPoints": 20,
+   "passingPoints": 17,
+   "presentedInTurn": 9,
+   "taskCoverage": 1,
+   "handedInTurn": 10,
+   "evaluatedInTurn": 10,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 10,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 20,
+   "savedInTurn": 10,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:22b8de29e02f13f795b2a4dd7cfa7dba42c6c93db7d10a21078dd15e4d000ed0",
+    "rubricRevision": "sha256:53724301e30240acdf94624da26a53f8049581b67bab10b6637ae92b8b1ceb9c",
+    "fingerprint": "sha256:c69bb28449e54f4d285dcb31fede45872d09597c2063cef3ee4cabfcc740965d",
+    "passedAt": "2026-12-24T20:18:00.486988Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "e96771d3-fd72-59e6-8f4c-573ef8cbde0a",
+   "toTitle": "Aromatische Verbindungen in Alltag, Industrie und Gesundheit bewerten",
+   "to": {
+    "outside": true
+   },
+   "turn": 12,
+   "by": "coachFocus",
+   "chosenBy": "area by the learner in chat, goal by the backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "d61ce84f-1d0d-555f-be05-aedb589225ce",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 3,
+   "goalId": "b7b5df21-78f3-5408-89f1-36deed450695",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 6,
+   "goalId": "b0ebce3a-eeed-5bf6-ae5e-e0cba5628e43",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 8,
+   "goalId": "fbce7307-9f96-5435-906c-a08c1df2b775",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 12,
+   "goalId": "e96771d3-fd72-59e6-8f4c-573ef8cbde0a",
+   "preparedStart": false,
+   "by": "coachFocus"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T20:14:23.699Z",
+   "endedAt": "2026-12-24T20:15:19.619Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-24T20:15:20.926Z",
+   "endedAt": "2026-12-24T20:18:47.786Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "d61ce84f-1d0d-555f-be05-aedb589225ce": "Dirigierende Effekte analysieren (LK)",
+  "b7b5df21-78f3-5408-89f1-36deed450695": "Friedel-Crafts-Reaktionen",
+  "fbce7307-9f96-5435-906c-a08c1df2b775": "Zwei Reihenfolgen für ein Keton",
+  "b0ebce3a-eeed-5bf6-ae5e-e0cba5628e43": "Aromatische Seitenketten durch Routenvergleich planen",
+  "e96771d3-fd72-59e6-8f4c-573ef8cbde0a": "Aromatische Verbindungen in Alltag, Industrie und Gesundheit bewerten"
+ },
+ "cost": {
+  "coachUsd": 0.8609,
+  "learnerUsd": 0.4173,
+  "totalUsd": 1.2782
+ },
+ "startedAt": "2026-12-24T20:14:23.699Z",
+ "finishedAt": "2026-12-24T20:18:47.786Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Dirigierende Effekte analysieren (LK)\n\nWeiter geht es mit den dirigierenden Effekten bei der elektrophilen Zweitsubstitution. Du kennst schon den σ-Komplex-Mechanismus und die induktiven und mesomeren Effekte. Darauf bauen wir jetzt auf.\n\n**Der Einstieg:** In manchen Lacken steckt Toluol, \\(\\mathrm{C_6H_5{-}CH_3}\\), als Lösemittel. Beim Nitrieren landet der zweite Rest meist ortho (ca. 60 %) oder para (ca. 36 %) zur Methylgruppe. Meta bekommt nur etwa 4 %. Bei gleicher Wahrscheinlichkeit aller Plätze wären es 40 % ortho, 40 % meta und 20 % para.\n\n**Deine erste Aufgabe:** Warum bevorzugt die Methylgruppe ortho und para? Schreib mir deine Idee dazu, auch wenn sie noch unfertig ist. Du kannst dich an diesen Fragen orientieren:\n\n- An welchen Ringplätzen kann beim Angriff an 2 (ortho), 3 (meta) oder 4 (para) das Plus im σ-Komplex stehen? Welcher dieser Plätze ist Platz 1, an dem die Methylgruppe sitzt?\n- Was bewirkt der +I-Effekt der Methylgruppe, wenn das Plus genau dort steht?\n\nWenn du lieber erst eine Erklärung mit Beispiel hören möchtest, sag einfach Bescheid. Danach nehmen wir Phenol, Anilin und Nitrobenzol dazu."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d61ce84f-1d0d-555f-be05-aedb589225ce",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "foreign",
+     "name": "[opaque:255054f0fedbd878]",
+     "input": {
+      "goalId": "d61ce84f-1d0d-555f-be05-aedb589225ce",
+      "expectedStateVersion": "8"
+     },
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d61ce84f-1d0d-555f-be05-aedb589225ce",
+      "expectedStateVersion": 8
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d61ce84f-1d0d-555f-be05-aedb589225ce",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.4
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Wenn das Elektrophil an einer Position angreift, steht das Plus im σ-Komplex an den Positionen 1, 3 und 5 relativ zur Angriffsstelle, also direkt neben dem Angriffsplatz (ortho zu ihm) und gegenüber (para zu ihm). Bei ortho- und para-Angriff ist Platz 1 (mit der CH₃-Gruppe) einer dieser Plätze. Dort sitzt das Plus dann direkt am Kohlenstoff mit der Methylgruppe, und der +I-Effekt der CH₃-Gruppe schiebt Elektronendichte dorthin und stabilisiert das Carbenium-Ion. Bei meta-Angriff steht das Plus nie an Platz 1, deshalb gibt es diese Stabilisierung nicht. Der Übergangszustand ist dann energiereicher, und es entsteht weniger meta-Produkt.",
+   "coach": [
+    "Das passt. Du hast den Kern richtig erklärt:\n\n- Das Plus steht beim ortho- und para-Angriff an Platz 1, beim meta-Angriff nie.\n- Dort stabilisiert die Methylgruppe über +I.\n- Deshalb entsteht beim meta-Angriff die energiereichere Zwischenstufe und weniger meta-Produkt.\n\nEine Feinheit: Bei Toluol wirkt die Methylgruppe nur über +I und die Elektronen ihrer C–H-Bindungen. Ein freies Elektronenpaar hat sie nicht. Das kommt jetzt ins Spiel.\n\n**Nächste Aufgabe: Phenol und Anilin.** Beide Gruppen, \\(\\mathrm{{-}OH}\\) und \\(\\mathrm{{-}NH_2}\\), haben am Ringatom ein freies Paar. Beide Stoffe reagieren am Ring schneller als Benzol.\n\n1. Vergleiche den Angriff an 2, 3 und 4. Bei welchen Angriffsorten lässt sich eine zusätzliche Grenzstruktur schreiben? Beschreibe die neue Bindung und wo die positive Ladung dann sitzt.\n2. Was folgt daraus für die bevorzugten Plätze?\n3. O und N ziehen über die Einfachbindung Elektronendichte an (−I). Wie passt das dazu, dass die Ringe schneller reagieren als Benzol?\n\nAnilinium und Nitrobenzol kommen danach dran."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d61ce84f-1d0d-555f-be05-aedb589225ce",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.1,
+    "learner": 4.1
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Grenzstrukturen:** Beim Angriff an ortho (2) und para (4) steht das Plus im σ-Komplex an dem Ringkohlenstoff, der die OH- bzw. NH₂-Gruppe trägt (Platz 1). Dort kann das freie Elektronenpaar von O bzw. N eine zusätzliche π-Bindung zum Ring-C ausbilden (C=O⁺H bzw. C=N⁺H₂). Die positive Ladung sitzt dann am O bzw. N. Dort haben alle Atome ein Oktett, das ist eine besonders stabile Grenzstruktur. Beim meta-Angriff (3) steht das Plus nie an Platz 1, also gibt es diese Grenzstruktur nicht. Es bleiben nur die drei normalen Carbenium-Strukturen.\n\n**2. Folgerung:** Der σ-Komplex bei ortho und para wird durch den +M-Effekt stark stabilisiert. Der Übergangszustand liegt energetisch tiefer, die Reaktion ist dort schneller. OH und NH₂ dirigieren also ortho/para. Meta wird kaum gebildet.\n\n**3. −I gegen +M:** Der −I-Effekt zieht zwar Elektronendichte über die σ-Bindung weg, aber der +M-Effekt über das freie Paar ist stärker. Er wirkt in der Summe elektronenschiebend und erhöht die Elektronendichte im Ring, vor allem an 2, 4 und 6. Deshalb reagieren Phenol und Anilin schneller als Benzol. Der −I-Effekt ist hier der kleinere Effekt. Er erklärt aber, warum der meta-Platz relativ zu Benzol nicht begünstigt, eher leicht benachteiligt ist.\n\nPasst das so? Und wie bei Anilin in saurer Lösung (Nitriersäure): Wird NH₂ dort zu NH₃⁺ und ändert dann alles?",
+   "coach": [
+    "Ja, das passt. Deine drei Antworten stimmen:\n\n- Die vierte Grenzstruktur mit C=O⁺H bzw. C=N⁺H₂ gibt es nur bei ortho und para. Dort steht das Plus an Platz 1.\n- +M überwiegt −I. Das erklärt die Bevorzugung von ortho und para und zugleich das höhere Tempo gegenüber Benzol.\n\nDeine Frage zur sauren Lösung ist genau die nächste Aufgabe. Ja, dort ändert sich viel. Ich gebe dir die Antwort nicht vor, sondern lasse sie dich selbst ableiten.\n\n**Aufgabe: Anilinium und Nitrobenzol**\n\n1. In stark saurer Lösung liegt ein großer Teil des Anilins als \\(\\mathrm{C_6H_5{-}NH_3^+}\\) vor. Hat der Stickstoff dort noch ein freies Paar? Welche Stellung erwartest du beim Angriff auf dieses Ion bevorzugt? Begründe über die Grenzstrukturen. Was bedeutet der positive Stickstoff für ein Plus an Platz 1?\n2. Warum lässt sich damit allein nicht genau vorhersagen, in welchen Anteilen die Produkte im Gemisch aus Anilin und Anilinium entstehen?\n3. Übertrage das auf Nitrobenzol, \\(\\mathrm{{-}N^+({=}O){-}O^-}\\). Welche Effekte wirken hier? Warum überwiegt meta, und warum reagiert der Ring langsamer als Benzol?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d61ce84f-1d0d-555f-be05-aedb589225ce",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.2,
+    "learner": 6.8
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Anilinium, C₆H₅–NH₃⁺:**\nDer Stickstoff hat kein freies Paar mehr, es bildet die vierte N–H-Bindung. Eine Grenzstruktur mit C=N⁺ ist damit nicht möglich, es gibt keinen +M-Effekt. Übrig bleibt der −I-Effekt der positiven Ammoniumgruppe. Sie zieht Elektronendichte über die σ-Bindung aus dem Ring.\n\nBeim ortho- und para-Angriff steht das Plus im σ-Komplex an Platz 1, also direkt neben dem positiven N. Zwei positive Ladungen dicht beieinander stoßen sich ab, diese Grenzstruktur ist sehr ungünstig. Beim meta-Angriff steht das Plus nie an Platz 1. Diese Abstoßung gibt es nicht. Meta ist deshalb relativ am wenigsten benachteiligt, also dirigiert NH₃⁺ bevorzugt meta. Der Ring reagiert insgesamt langsamer als Benzol, weil er elektronenärmer ist.\n\n**2. Warum keine genaue Vorhersage:**\nIn der Lösung liegt ein Gleichgewicht aus Anilin und Anilinium vor. Der Anteil des freien Anilins ist klein, aber Anilin reagiert viel schneller (+M, aktiviert) als Anilinium (desaktiviert). Deshalb kann trotz kleinem Anteil auch ortho/para-Produkt entstehen. Das Produktverhältnis hängt vom Protonierungsgleichgewicht (Säurestärke, Konzentration) und von den beiden Geschwindigkeiten ab. Das lässt sich ohne diese Zahlen nicht genau sagen. Man findet in der Praxis ein Gemisch aus meta- und para-Nitroanilin.\n\n**3. Nitrobenzol, –N⁺(=O)–O⁻:**\nDie Nitrogruppe wirkt −I, weil der Stickstoff formal positiv ist und die Sauerstoffatome elektronegativ sind. Sie wirkt auch −M: Die N=O-Doppelbindung am Ring-C kann π-Elektronen aus dem Ring aufnehmen. Dadurch sinkt die Elektronendichte im Ring, besonders an 2, 4 und 6 (ortho/para).\n\nBeim ortho- und para-Angriff steht das Plus im σ-Komplex an Platz 1, direkt am Kohlenstoff mit der Nitrogruppe, die selbst positiv polarisiert ist. Diese Grenzstruktur ist stark destabilisiert. Beim meta-Angriff gibt es sie nicht. Deshalb überwiegt meta, auch wenn der meta-σ-Komplex selbst nicht stabilisiert, sondern nur weniger destabilisiert ist.\n\nDer Ring reagiert langsamer als Benzol, weil −I und −M zusammen die Elektronendichte senken und alle σ-Komplexe energiereicher machen als beim Benzol. Die Aktivierungsenergie ist höher. Nitrierung von Nitrobenzol braucht deshalb schärfere Bedingungen.\n\nKurz zusammengefasst: Gruppen mit freiem Paar (+M) aktivieren und dirigieren ortho/para. Gruppen mit −I/−M ohne freies Paar desaktivieren und dirigieren meta.\n\nPasst das so?",
+   "coach": [
+    "Ja, das passt, und das Lernziel „Dirigierende Effekte analysieren (LK)“ ist damit gemeistert und gespeichert.\n\nDu hast alle Teile selbstständig begründet:\n\n- **Toluol:** Beim ortho- und para-Angriff steht das Plus an Platz 1, und +I stabilisiert es dort.\n- **Phenol und Anilin:** Das freie Paar liefert eine zusätzliche Grenzstruktur, die es nur bei ortho und para gibt. +M überwiegt −I, deshalb reagieren die Ringe schneller als Benzol.\n- **Anilinium:** Ohne freies Paar bleibt nur −I. Ein Plus an Platz 1 neben dem positiven N ist ungünstig, also dirigiert die Gruppe meta. Das Gleichgewicht aus Anilin und Anilinium und die unterschiedlichen Geschwindigkeiten verhindern eine genaue Vorhersage der Anteile im Gemisch.\n- **Nitrobenzol:** −I und −M machen den Ring langsamer. Meta ist der am wenigsten benachteiligte Platz.\n\nAls Nächstes steht **„Friedel-Crafts-Reaktionen“** an. Dort planst du Alkylierungen und Acylierungen und beurteilst Umlagerungen und Mehrfachsubstitution. Passt es dir, direkt damit weiterzumachen, oder möchtest du vorher noch etwas zu den dirigierenden Effekten fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d61ce84f-1d0d-555f-be05-aedb589225ce",
+      "expectedStateVersion": 8
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d61ce84f-1d0d-555f-be05-aedb589225ce",
+      "savedMastery": 1,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b7b5df21-78f3-5408-89f1-36deed450695",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b7b5df21-78f3-5408-89f1-36deed450695",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.3,
+    "learner": 8.9
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar. Heute hast du „Dirigierende Effekte analysieren (LK)“ gemeistert, und der Fortschritt ist gespeichert. Beim nächsten Mal geht es mit den Friedel-Crafts-Reaktionen weiter. Bis bald und schöne Feiertage!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b7b5df21-78f3-5408-89f1-36deed450695",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.7
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Friedel-Crafts-Reaktionen\n\nSchön, dass du weitermachst! Ein Hinweis: Wenn du an diesem Ziel schon früher gearbeitet hast, sehe ich diese Arbeit nicht. Sag mir kurz, was du davon schon allein gelöst hast. Sonst starten wir direkt mit der Aufgabe.\n\n**Worum es geht:** Ein Duftstoff braucht eine verzweigte Seitenkette am aromatischen Ring. Im Modell steckst du das Ende der Kette an den Ring. Im Labor bindet aber oft die Mitte. Warum? Das klären wir mit dir, und danach planst du zwei Friedel-Crafts-Reaktionen.\n\n**Aufgabe: Vier freie Plätze und nur ein Produkt?**\n\nEin Benzolring trägt an den Plätzen 1 und 4 je eine Methylgruppe (para-Xylol). In zwei getrennten Plänen soll am Ring ein weiteres Wasserstoffatom ersetzt werden. Zur Wahl stehen Chlormethan, CH₃–Cl, und das Säurechlorid (CH₃)₂CH–CH₂–C(=O)–Cl. Beide Pläne nutzen wasserfreies AlCl₃. Betrachte nur den Einbau neuer Gruppen. Die vorhandenen Gruppen bleiben an ihren Plätzen. Du arbeitest nur auf dem Papier, Worte und Teilgleichungen genügen.\n\n1. Plane die Einführung einer dritten Methylgruppe und die Einführung einer Acylgruppe. Erkläre jeweils den Weg des Elektrophils bis zum Produkt mit den beteiligten Elektronenpaaren. Muss man bei einem der beiden Elektrophile mit einer Umlagerung rechnen?\n2. Wie viele verschiedene Produkte gibt es in jedem Plan, wenn genau eine neue Gruppe an den Ring kommt? Begründe anhand der Plätze. Vergleiche für die größere Gruppe den Platz direkt neben und gegenüber der verbleibenden Methylgruppe, wenn eine der beiden Methylgruppen fehlt.\n3. In welchem Plan ist eine weitere Substitution besonders zu erwarten? Erkläre, wie du sie durch die Mengenwahl zurückdrängst. Erkläre auch, warum im anderen Plan wenig AlCl₃ trotz seiner Rückbildung problematisch ist.\n\nWenn du bei einem Teil unsicher bist, sag es. Dann erkläre ich dir das Konzept mit einem Beispiel, bevor du weiterarbeitest."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b7b5df21-78f3-5408-89f1-36deed450695",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "b7b5df21-78f3-5408-89f1-36deed450695",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b7b5df21-78f3-5408-89f1-36deed450695",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.5
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Vorab:** Ich habe an diesem Ziel noch nichts allein gelöst, wir starten bei null.\n\n**Teil 1: Weg des Elektrophils**\n\n*Methylierung (CH₃–Cl + AlCl₃):*\n- Ein freies Elektronenpaar am Cl bindet an das Al von AlCl₃ (Lewis-Säure). Das Paar der C–Cl-Bindung wird dadurch zum Cl hin verschoben, und das C-Atom wird stark positiv polarisiert: CH₃δ⁺···Cl–AlCl₃δ⁻. Ein freies CH₃⁺ ist zu instabil, das Elektrophil ist daher dieser polarisierte Komplex.\n- Ein π-Elektronenpaar des Rings greift das C-Atom an und bildet eine neue C–C-Bindung. Es entsteht der σ-Komplex mit sp³-C–H und einer über den Ring delokalisierten positiven Ladung.\n- AlCl₄⁻ nimmt das H⁺ auf. Das C–H-Bindungspaar fällt in den Ring zurück und stellt die Aromatizität wieder her. Dabei entstehen HCl und AlCl₃.\n- Produkt: 1,2,4-Trimethylbenzol.\n- Eine Umlagerung ist hier nicht möglich, denn die Methylgruppe hat nichts, was wandern könnte.\n\n*Acylierung ((CH₃)₂CH–CH₂–COCl + AlCl₃):*\n- Das Cl-Paar bindet an Al. Das C–Cl-Paar geht ans Cl, und es entsteht das Acylium-Ion R–C≡O⁺ ↔ R–C⁺=O, das durch ein freies Paar am O mesomeriestabilisiert ist. Gegenion ist AlCl₄⁻.\n- Das π-Paar des Rings greift das Acylium-C an. Es bildet sich der σ-Komplex, und AlCl₄⁻ spaltet H⁺ ab (HCl entsteht).\n- Produkt: 1-(2,5-Dimethylphenyl)-3-methylbutan-1-on.\n- Das Acylium-Ion lagert sich nicht um. Es ist durch Mesomerie stabil, und die Kette bleibt intakt. Das unterscheidet es von einem Alkylcarbokation (z. B. aus einem Alkylchlorid mit gleichem Gerüst). Dort würde eine Hydridverschiebung zum stabileren, verzweigten Kation führen, und die Mitte der Kette bände an den Ring. Bei beiden hier gewählten Elektrophilen muss man also nicht mit einer Umlagerung rechnen.\n\n**Teil 2: Anzahl der Produkte**\n\n- Die vier freien Plätze (2, 3, 5, 6) sind durch die Symmetrie von para-Xylol gleichwertig. Jeder Platz liegt neben einer Methylgruppe (ortho) und gegenüber der anderen Methylgruppe (meta). Wo die Gruppe eintritt, ergibt immer dasselbe Produkt.\n- Plan 1: 1 Produkt (1,2,4-Trimethylbenzol). Plan 2: 1 Produkt (das Keton oben).\n- Fehlt eine Methylgruppe (Toluol), unterscheiden sich ortho und para. Die große Acylgruppe stößt direkt neben der Methylgruppe sterisch an und bevorzugt daher para (gegenüber). Bei para-Xylol gibt es diese Wahl nicht, denn jeder Platz ist ortho zu einer Methylgruppe. Die Reaktion ist deshalb nur etwas langsamer, liefert aber trotzdem ein einziges Produkt.\n\n**Teil 3: Weitere Substitution und AlCl₃-Menge**\n\n- Eine weitere Substitution ist bei der Methylierung zu erwarten. Das Produkt 1,2,4-Trimethylbenzol ist durch drei Alkylgruppen (+I-Effekt, Hyperkonjugation) elektronenreicher und damit reaktiver als para-Xylol. Es wird bevorzugt weiter methyliert.\n- Zurückdrängen lässt sich das durch einen großen Überschuss an para-Xylol gegenüber CH₃Cl. Das Elektrophil trifft dann fast nur auf Edukt. Man bricht bei niedrigem Umsatz ab und gewinnt das überschüssige Edukt zurück.\n- Bei der Acylierung ist das Produkt ein Keton. Die C=O-Gruppe zieht Elektronen aus dem Ring und desaktiviert ihn, deshalb gibt es keine Mehrfachacylierung.\n- Wenig AlCl₃ ist hier trotzdem problematisch, obwohl es im Mechanismus zurückgebildet wird. Das Keton-O hat freie Elektronenpaare und bindet AlCl₃ fest als Lewis-Base-Komplex. Dadurch wird der Katalysator verbraucht. Man braucht etwa ≥ 1 Äquivalent AlCl₃, und das Keton wird erst bei der wässrigen Aufarbeitung freigesetzt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Sehr gut gearbeitet! Nach meiner Einschätzung ist dieses Lernziel (Friedel-Crafts-Reaktionen) gemeistert und gespeichert.\n\n**Was du gezeigt hast:**\n- **Elektrophile und Mechanismus:** Du hast für beide Pläne den Weg bis zum Produkt sauber beschrieben. Bei CH₃Cl gehört dazu der polarisierte Komplex statt eines freien CH₃⁺. Bei der Acylierung hast du das Acylium-Ion mit seinen Grenzstrukturen genannt. Dazu kamen der σ-Komplex und die Protonenabgabe, bei der AlCl₃ und HCl entstehen.\n- **Umlagerung:** Du hast begründet, warum hier keine Umlagerung zu erwarten ist. Dabei hast du den Kontrast zum Alkylkation mit Hydridverschiebung gezogen.\n- **Produktzahl:** Die vier Plätze am para-Xylol sind gleichwertig, deshalb gibt es in jedem Plan ein Produkt. Außerdem hast du den Platzbedarf der großen Acylgruppe bei nur einer Methylgruppe berücksichtigt.\n- **Mehrfachsubstitution und AlCl₃-Menge:** Das elektronenreichere Alkylierungsprodukt reagiert eher weiter. Das drängst du mit einem Überschuss des Aromaten zurück. Das Keton desaktiviert den Ring. Es bindet AlCl₃ als Komplex, deshalb braucht man etwa ein Äquivalent und eine wässrige Aufarbeitung.\n\nAls Nächstes steht eine Abschlussaufgabe an: **„Aromatische Seitenketten durch Routenvergleich planen“**. Das ist eine selbstständig bearbeitete, schriftliche Prüfung zu Friedel-Crafts-Reaktionen.\n\nPasst es für dich, damit weiterzumachen, oder möchtest du noch bei Fragen zu Friedel-Crafts bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "b7b5df21-78f3-5408-89f1-36deed450695",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "b7b5df21-78f3-5408-89f1-36deed450695",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b0ebce3a-eeed-5bf6-ae5e-e0cba5628e43",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b0ebce3a-eeed-5bf6-ae5e-e0cba5628e43",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.1,
+    "learner": 24.5
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Aufgabe 1**\n\n*1. Vergleich der Routen*\n- Route A (1-Chlorpropan/AlCl₃): Das primäre Elektrophil (polarisierter Komplex CH₃CH₂CH₂δ⁺···Cl–AlCl₃δ⁻) kann sich im Modell durch Hydridverschiebung zum sekundären Kation umlagern. Das Gerüst wird dann zu Isopropylbenzol (Cumol), also Ph–CH(CH₃)₂ statt Ph–CH₂CH₂CH₃. Das Zielgerüst entsteht nur als Nebenprodukt.\n- Route B (Propanoylchlorid/AlCl₃, danach Reduktion): Das Acylium-Ion CH₃CH₂–C≡O⁺ ist mesomeriestabilisiert und lagert sich nicht um. Die Kette bleibt unverzweigt. Danach wird C=O zu CH₂ reduziert.\n- Gewählte Route: B.\n- Plan: Benzol + CH₃CH₂COCl/AlCl₃ → Propiophenon (Ph–CO–CH₂CH₃) → Reduktion der Carbonylgruppe (z. B. Clemmensen mit Zn(Hg)/HCl oder Wolff-Kishner) → Ph–CH₂CH₂CH₃.\n- Elektronenpaarwege: (1) Ein freies Paar am Cl bindet an Al. Das C–Cl-Paar geht zum Cl, und es entsteht das Acylium-Ion mit AlCl₄⁻. (2) Ein π-Paar des Benzols bildet die neue C–C-Bindung zum Acylium-C. Es entsteht der σ-Komplex mit sp³-C–H und delokalisierter positiver Ladung. (3) AlCl₄⁻ nimmt H⁺ auf, das C–H-Paar fällt in den Ring zurück und stellt die Aromatizität wieder her. Es entstehen HCl und AlCl₃.\n\n*2. Mehrfachsubstitution, Lewis-Säure, Nachbehandlung*\n- In A ist das Produkt Propylbenzol durch die Alkylgruppe (+I, Hyperkonjugation) elektronenreicher als Benzol. Es reagiert schneller weiter, und es entstehen Di- und Trialkylbenzole. Gegenmaßnahme ist ein großer Benzolüberschuss.\n- In B trägt das Produkt eine C=O-Gruppe, die durch −I und −M Elektronen aus dem Ring zieht. Der Ring ist desaktiviert, eine zweite Acylierung ist daher stark gehemmt.\n- Lewis-Säure-Bedarf: Das Keton-O bindet AlCl₃ als Lewis-Base-Komplex fest. Der Katalysator wird nicht zurückgebildet, deshalb braucht man etwa ≥ 1 Äquivalent AlCl₃. In A reichen dagegen katalytische Mengen.\n- Nachbehandlung: Wässrige saure Aufarbeitung zerstört den Keton-AlCl₃-Komplex und setzt das freie Keton frei. Erst dann kann reduziert werden.\n\n*Transfer: n-Butylbenzol*\n- 1-Chlorbutan/AlCl₃ ist die schlechtere Route. Das primäre Elektrophil kann sich zum sekundären Kation (sec-Butyl) umlagern, und es entsteht sec-Butylbenzol. Dazu kommt Mehrfachalkylierung.\n- Kontrollierbarer ist: Benzol + Butanoylchlorid CH₃CH₂CH₂COCl/AlCl₃ → Butyrophenon (Ph–CO–CH₂CH₂CH₃) → Reduktion C=O → CH₂ (Clemmensen oder Wolff-Kishner) → n-Butylbenzol.\n- Das Acylium-Ion lagert sich nicht um, und das Keton desaktiviert den Ring.\n\n*Grenze der Schlussfolgerung:* Die Aussagen gelten für das Unterrichtsmodell. Wie groß der Umlagerungsanteil in A wirklich ist, hängt von Temperatur, Lewis-Säure-Menge und Lösungsmittel ab und lässt sich ohne Messdaten nicht quantitativ vorhersagen. Auch die Reduktion hat Grenzen. Clemmensen braucht saure Bedingungen, Wolff-Kishner basische, und nicht jedes Molekül verträgt beides.\n\n**Aufgabe 2**\n\n*1. Substratwahl und Plan*\n- Anisol erlaubt die plausible klassische Acylierung. Die OCH₃-Gruppe ist ein starker +M-Donor und aktiviert den Ring für ortho und para.\n- Elektrophilbildung: CH₃COCl + AlCl₃ → CH₃–C≡O⁺ AlCl₄⁻. Ein freies Paar am Cl bindet an Al, das C–Cl-Paar geht zum Cl.\n- σ-Komplex: Ein π-Paar des Anisols greift das Acylium-C an. Bei Angriff in ortho oder para kann die positive Ladung zum C-Atom mit der OCH₃-Gruppe wandern. Dort stabilisiert das freie Paar am O sie als Oxonium-Struktur (zusätzliche Grenzstruktur).\n- Rearomatisierung: AlCl₄⁻ nimmt H⁺ auf, das C–H-Paar fällt in den Ring zurück. Es entstehen HCl und AlCl₃. Das Keton bleibt zunächst als AlCl₃-Komplex gebunden und wird wässrig freigesetzt.\n- Positionsisomere: 2-Methoxyacetophenon (ortho) und 4-Methoxyacetophenon (para). Meta ist nicht begünstigt. Para wird meist bevorzugt, weil ortho sterisch durch OCH₃ gehindert ist.\n\n*2. Hindernis bei Nitrobenzol, Vergleich, Grenze*\n- Die NO₂-Gruppe zieht stark Elektronen aus dem Ring (−I, −M). Der Ring ist so elektronenarm, dass er das schwache Elektrophil Acylium nicht angreift. Der σ-Komplex wäre stark destabilisiert, weil die positive Ladung neben der positiv polarisierten NO₂-Gruppe läge. Zusätzlich kann AlCl₃ am Nitro-O binden und den Ring weiter desaktivieren. Deshalb wird Nitrobenzol oft als Lösungsmittel für Friedel-Crafts-Reaktionen genutzt.\n- Umlagerung: Acylium-Ionen sind mesomeriestabilisiert und lagern sich nicht um. Alkylkationen können per Hydrid- oder Alkylverschiebung umlagern.\n- Mehrfachsubstitution: Das Acylprodukt ist desaktiviert, ein zweiter Angriff ist gehemmt. Alkylprodukte sind aktivierter als das Edukt und reagieren weiter.\n- Grenze: Ohne Ausbeutedaten lässt sich nicht sagen, wie viel Produkt entsteht und wie das Isomerenverhältnis genau ist. Die Argumente sind qualitativ.\n\n*Transfer: Selektivität*\n- Bei Bedingung A ist ein ortho/para-Verhältnis von 65:35 gegeben. Das gilt nur für diese Bedingungen und diese Daten.\n- Bei Bedingung B (andere Lewis-Säure-Menge) fehlen Daten. Mehr AlCl₃ kann OCH₃ am O komplexieren. Das verändert die Donorwirkung und kann auch die Sterik am Ring verändern. Das kann das Verhältnis verschieben, aber in welche Richtung und wie stark, lässt sich nicht berechnen.\n- Grenze: Selektivität hängt von Sterik, Elektronik, Komplexierung, Temperatur, Lösungsmittel und Kinetik gegenüber Thermodynamik ab. Ein einzelner Datenpunkt reicht nicht, um auf B zu extrapolieren. Man braucht Messungen unter B.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 12 von 12 BE, bestanden.** Nach meiner Einschätzung ist die Abschlussaufgabe „Aromatische Seitenketten durch Routenvergleich planen“ bestanden und gespeichert.\n\n**Aufgabe 1 (6 BE)**\n- **Fachliche Leistung (4/4):** Du hast Route B (Acylierung, dann Reduktion) gewählt. Dafür hast du die fehlende Umlagerung des Acylium-Ions und die Elektronenpaarwege bis zum σ-Komplex und zur Protonenabgabe gezeigt. Bei Route A hast du die Umlagerung zu Cumol benannt. Die Mehrfachalkylierung hast du mit dem aktivierten Produkt begründet, die geringe Zweitacylierung mit dem desaktivierten Keton. Den AlCl₃-Bedarf hast du über den Ketonkomplex und die wässrige Aufarbeitung erklärt. Der Transfer zu n-Butylbenzol über Butanoylchlorid und Reduktion war richtig.\n- **Geltungsgrenze (2/2):** Du hast die Aussagen auf das Unterrichtsmodell begrenzt. Du hast gesagt, dass sich der Umlagerungsanteil ohne Messdaten nicht quantifizieren lässt. Außerdem hast du die Grenzen der Reduktionsverfahren (sauer oder basisch) genannt.\n\n**Aufgabe 2 (6 BE)**\n- **Fachliche Leistung (4/4):** Anisol ist das passende Substrat. Du hast Elektrophilbildung, σ-Komplex mit zusätzlicher Oxonium-Grenzstruktur und Rearomatisierung geplant und ortho und para als Isomere genannt. Nitrobenzol scheitert an der starken Desaktivierung, die du mit −I und −M begründet hast. Acylierung gegen Alkylierung hast du bei Umlagerung und Mehrfachsubstitution sauber unterschieden.\n- **Geltungsgrenze (2/2):** Du hast klar gesagt, dass 65:35 nur für Bedingung A gilt. Ohne Daten für B lässt sich nichts extrapolieren. Als Einflussgrößen hast du Komplexierung, Sterik, Temperatur und Kinetik gegenüber Thermodynamik genannt.\n\n**Zur Musterlösung:** Deine Antworten decken sich inhaltlich mit ihr. Du bist in einigen Punkten sogar detaillierter, zum Beispiel bei den Reduktionsverfahren und der Oxonium-Struktur im σ-Komplex.\n\nAls Nächstes steht das Ziel **„Zwei Reihenfolgen für ein Keton“** an. Das ist wieder eine schriftliche Prüfung mit Teilen zu Syntheseplanung, Umlagerung und Nitrierung von Brombenzol. Passt es für dich, damit weiterzumachen, oder möchtest du noch bei Fragen zur gerade bestandenen Aufgabe bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "b0ebce3a-eeed-5bf6-ae5e-e0cba5628e43"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "b0ebce3a-eeed-5bf6-ae5e-e0cba5628e43",
+      "expectedStateVersion": 10,
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "b0ebce3a-eeed-5bf6-ae5e-e0cba5628e43",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "fbce7307-9f96-5435-906c-a08c1df2b775",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fbce7307-9f96-5435-906c-a08c1df2b775",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 20.1,
+    "learner": 19.5
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dann starten wir die nächste Prüfung. Sie läuft wie die letzte. Du arbeitest alles allein und gibst am Ende einmal alles zusammen ab. Vorher kommentiere oder bestätige ich keine Teile und gebe keine Hinweise. Insgesamt sind **20 BE** erreichbar.\n\n# Zwei Reihenfolgen für ein Keton\n\nPlane nur auf dem Papier. Du kannst alle Mechanismen in Worten und Teilgleichungen angeben.\n\n### A · Vom Ziel zurück\n\nAn einem Benzolring sollen sich eine Ethylgruppe –CH₂–CH₃ und die Gruppe –C(=O)–C₆H₅ gegenüberstehen. Der zweite Ring bleibt unverändert. Du startest mit Benzol. Zur Wahl stehen Chlorethan, CH₃–CH₂–Cl, und Benzoylchlorid, C₆H₅–C(=O)–Cl. Für beide Reaktionen steht wasserfreies Aluminiumchlorid bereit. Nach jeder Stufe kannst du das gewünschte Produkt abtrennen.\n\n1. Welche Gruppe muss bei den üblichen Friedel-Crafts-Reaktionen zuerst an den Ring? Begründe am Zwischenprodukt der umgekehrten Reihenfolge, warum sich dort kaum ein Ring für die nächste Reaktion eignet. Gib für deine gewählte Reihenfolge die Halbstrukturformel des Zwischenprodukts an.\n2. Plane beide Reaktionen in deiner Reihenfolge. Verfolge für jede die Elektronenpaare vom Kontakt mit Aluminiumchlorid über das Elektrophil und den σ-Komplex bis zur Protonenabgabe. Welche Bindungen entstehen, welche lösen sich? Begründe beim zweiten Einbau die Wahl des Platzes. Vergleiche dazu, wie die erste Gruppe die Ladung im jeweiligen Zwischenprodukt beeinflusst und wo die neue Gruppe Platz findet.\n3. Wie erhältst du bei der Acylierung das freie Keton? Begründe, warum Wasser erst am Ende sinnvoll ist. Wie begrenzt du bei der Alkylierung den Einbau weiterer Ethylgruppen am selben Ring? Erkläre am Mechanismus, wo das Produkt mit dem Ausgangsstoff konkurriert, welchen Stoff du deshalb im Überschuss wählst und wie weit das hilft. Nenne auch das kleine Molekül, das bei der Protonenabgabe entsteht.\n\n### B · Welches Chloralkan war es?\n\nEin erfundener Laborbericht beschreibt eine weitere Alkylierung von Benzol mit Aluminiumchlorid:\n\n„Wir haben eines der beiden Chloralkane X und Y eingesetzt. Im Produkt C₆H₅–C(CH₃)₂–CH₂–CH₃ ist der Ring an ein Kohlenstoffatom mit drei weiteren Kohlenstoffnachbarn gebunden. Das passt zu X und beweist, dass X eingesetzt wurde.\"\n\n- X ist CH₃–C(Cl)(CH₃)–CH₂–CH₃.\n- Y ist CH₃–CH(Cl)–CH(CH₃)–CH₃.\n\nPrüfe den Schluss. Zeige für beide Ausgangsstoffe am Bau des Elektrophils, was möglich ist. Beziehe eine mögliche Umlagerung ein. Verfolge dazu ein Bindungspaar und vergleiche die Zahl der Kohlenstoffnachbarn vor und nach der Umlagerung. Gib auch die Halbstrukturformel für den direkten Einbau von Y ohne Umlagerung an.\n\n### C · Ein langsamer Ring\n\nBrombenzol, C₆H₅–Br, wird unter vergleichbaren Bedingungen langsamer nitriert als Benzol. Bei der einfachen Nitrierung entfallen in einem Beispiel 43 % auf ortho, 1 % auf meta und 56 % auf para. Brom ist elektronegativer als Kohlenstoff und hat im Brombenzol freie Elektronenpaare.\n\nWie passen das Tempo und die Verteilung zusammen? Erkläre beides mit dem induktiven und dem mesomeren Effekt. Vergleiche dazu die möglichen Plätze der positiven Ladung in den drei σ-Komplexen und beschreibe den Beitrag eines freien Elektronenpaars. Wie oft wird nach diesen Angaben ein einzelner ortho-Platz im Vergleich zu einem einzelnen meta-Platz getroffen?\n\n---\n\nDu kannst in Sprache oder Schrift antworten. Schick am besten alles in einer Nachricht. Wenn du nur Teile schickst, bestätige ich nur den Eingang und frage, ob noch mehr kommt. Wenn du nicht weiterkommst, kannst du abgeben, was du hast. Das wird dann so bewertet."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fbce7307-9f96-5435-906c-a08c1df2b775",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.9,
+    "learner": 2
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil A · Vom Ziel zurück**\n\n*A1: Reihenfolge*\n- Zuerst muss die Ethylgruppe an den Ring (Alkylierung), danach kommt die Benzoylgruppe (Acylierung).\n- Bei der umgekehrten Reihenfolge entsteht Benzophenon, C₆H₅–CO–C₆H₅. Die C=O-Gruppe zieht mit −I und −M Elektronen aus dem Ring. Das gilt für beide Ringe, denn jeder trägt diese Gruppe. Beide Ringe sind desaktiviert und reagieren mit dem schwachen Elektrophil Ethyl-AlCl₃ nicht mehr. Außerdem bindet das Keton-O das AlCl₃ als Komplex.\n- Zwischenprodukt meiner Reihenfolge: Ethylbenzol, C₆H₅–CH₂–CH₃.\n\n*A2: Beide Reaktionen*\n\nAlkylierung (Benzol + CH₃CH₂Cl):\n1. Ein freies Paar am Cl bindet an Al, es bildet sich eine Al–Cl-Bindung. Das C–Cl-Paar wird zum Cl hin verschoben. Es entsteht der polarisierte Komplex CH₃CH₂δ⁺···Cl–AlCl₃δ⁻. Eine Umlagerung ist beim Ethyl nicht möglich.\n2. Ein π-Paar des Benzols bildet die neue C–C-Bindung zum CH₂. Dabei löst sich die C–Cl-Bindung. Es entsteht der σ-Komplex mit sp³-C–H und delokalisierter positiver Ladung.\n3. AlCl₄⁻ nimmt das H⁺ auf, es bildet sich H–Cl. Das C–H-Paar fällt in den Ring zurück. Der Ring ist wieder aromatisch, und AlCl₃ ist zurückgebildet.\n- Entstanden sind C–C (Ring–Ethyl) und H–Cl. Gelöst haben sich C–Cl und die Ring-C–H-Bindung.\n\nAcylierung (Ethylbenzol + C₆H₅COCl):\n1. Das Cl-Paar bindet an Al. Das C–Cl-Paar geht zum Cl. Es entsteht das Acylium-Ion C₆H₅–C≡O⁺ mit AlCl₄⁻. Das Ion ist durch ein freies Paar am O mesomeriestabilisiert.\n2. Ein π-Paar des Ethylbenzols greift das Acylium-C an. Dabei entsteht die C–C-Bindung und der σ-Komplex.\n3. AlCl₄⁻ nimmt H⁺ auf, es entstehen HCl und AlCl₃. Das C–H-Paar fällt in den Ring zurück. Das Keton bleibt zunächst als AlCl₃-Komplex gebunden.\n\nPlatzwahl:\n- Bei Angriff para zum Ethyl sitzt die positive Ladung auch am C-Atom mit der Ethylgruppe. Dort stabilisiert sie die Alkylgruppe durch +I und Hyperkonjugation. Das gilt auch für ortho.\n- Bei Angriff meta sitzt die Ladung nie an diesem C-Atom. Dieser σ-Komplex ist weniger stabil.\n- Ortho liegt die große Benzoylgruppe direkt neben dem Ethyl und stößt sterisch an. Para hat Platz.\n- Produkt: 4-Ethylbenzophenon, CH₃CH₂–C₆H₄–CO–C₆H₅ (1,4-Stellung).\n\n*A3: Aufarbeitung und Mehrfachalkylierung*\n- Das freie Keton erhalte ich durch wässrige, saure Aufarbeitung, zum Beispiel mit Eiswasser und verdünnter HCl. Das zerstört den Keton-AlCl₃-Komplex. Man braucht etwa ≥ 1 Äquivalent AlCl₃, weil das Keton es bindet.\n- Wasser darf erst am Ende zugegeben werden. Früher würde es AlCl₃ zerstören und das Säurechlorid zur Benzoesäure hydrolysieren. Dann würde kein Acylium-Ion gebildet.\n- Mehrfachalkylierung: Ethylbenzol ist durch +I und Hyperkonjugation elektronenreicher als Benzol. Sein σ-Komplex bildet sich leichter. Es konkurriert deshalb im Angriffsschritt (Schritt 2) mit Benzol um denselben Elektrophil-Komplex.\n- Ich wähle deshalb Benzol im großen Überschuss. Das Elektrophil trifft dann überwiegend Benzol. Das hilft aber nur statistisch. Bei höherem Umsatz entstehen trotzdem Di- und Triethylbenzole. Man bricht daher bei niedrigem Umsatz ab und trennt ab.\n- Das kleine Molekül bei der Protonenabgabe ist HCl.\n\n**Teil B · Welches Chloralkan war es?**\n\nDer Schluss ist falsch. Das Produkt ist 2-Methyl-2-phenylbutan, Ph–C(CH₃)₂–CH₂CH₃.\n\n- X ist tertiär. Cl bindet an Al, das C–Cl-Paar geht zum Cl, und es entsteht (CH₃)₂C⁺–CH₂CH₃. Das C-Atom hat drei Kohlenstoffnachbarn. Der Ringangriff liefert direkt das Produkt.\n- Y ist sekundär: CH₃–CH(Cl)–CH(CH₃)–CH₃. Das C–Cl-Kohlenstoffatom C2 hat zwei Kohlenstoffnachbarn (CH₃ und C3).\n- Bei der Umlagerung wandert das C3–H-Bindungspaar als Hydrid zum positiven C2 (1,2-Hydridverschiebung). C2 wird zu CH₂. C3 wird positiv und hat jetzt drei Kohlenstoffnachbarn (2 × CH₃ und C2). Es entsteht dasselbe tertiäre Kation (CH₃)₂C⁺–CH₂CH₃ wie aus X. Die Kohlenstoffnachbarn steigen also von 2 auf 3. Das tertiäre Kation ist stabiler, daher ist die Verschiebung günstig.\n- Auch Y kann also dasselbe Produkt liefern. Das Produkt beweist X nicht.\n- Direkter Einbau von Y ohne Umlagerung: CH₃–CH(C₆H₅)–CH(CH₃)–CH₃, also (CH₃)₂CH–CH(CH₃)–C₆H₅.\n- Grenze: Aus dem Produkt allein lässt sich nicht sagen, welcher Stoff eingesetzt wurde. Wie viel direktes Produkt von Y daneben entsteht, bleibt ohne Messdaten offen.\n\n**Teil C · Ein langsamer Ring**\n\n- Tempo: Brom ist elektronegativer als C und zieht Elektronen über die σ-Bindung aus dem Ring (−I). Dadurch sind alle drei σ-Komplexe energetisch ungünstiger als beim Benzol. Das Nitrierelektrophil NO₂⁺ reagiert langsamer. Brombenzol ist desaktiviert. Beim Tempo überwiegt der −I-Effekt.\n- Verteilung: Bei Angriff ortho oder para liegt die positive Ladung auch am C-Atom mit dem Br. Dort kann ein freies Elektronenpaar am Br in den Ring wandern (+M). Es entsteht eine zusätzliche Grenzstruktur mit Br⁺ und Doppelbindung zum C. In allen Grenzstrukturen hat jedes Atom ein Oktett. Das stabilisiert diese σ-Komplexe.\n- Bei meta sitzt die Ladung nie am C-Atom mit dem Br. Es gibt keinen +M-Beitrag. Meta ist daher am ungünstigsten (1 %).\n- Der −I-Effekt macht also langsam. Der +M-Effekt bestimmt nur, welcher Platz relativ bevorzugt wird. So ist Br desaktivierend und zugleich ortho/para-dirigierend.\n- Pro Platz: Ortho hat 43 % auf zwei Plätze, also 21,5 % pro Platz. Meta hat 1 % auf zwei Plätze, also 0,5 % pro Platz. Ein einzelner ortho-Platz wird 21,5 / 0,5 = 43-mal so oft getroffen wie ein meta-Platz.\n- Para hat 56 % auf einen Platz. Para ist damit häufiger als ortho pro Platz, vermutlich wegen Sterik und der Nähe zum −I-Effekt. Das lässt sich aus den Zahlen allein nicht sicher belegen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 20 von 20 BE, bestanden** (Bestehensgrenze: 17). Nach meiner Einschätzung ist das Ziel „Zwei Reihenfolgen für ein Keton“ gemeistert und gespeichert.\n\n**A1 · Reihenfolge (4/4):** Du hast die Alkylierung zuerst gewählt. Beim umgekehrten Weg entsteht Benzophenon, und die C=O-Gruppe desaktiviert beide Ringe. Das Zwischenprodukt Ethylbenzol hast du korrekt angegeben.\n\n**A2 · Alkylierung (4/4):** Du hast den Elektronenpaarweg von der Aktivierung des Chlorethans über den σ-Komplex bis zur Protonenabgabe verfolgt. Dabei hast du erkannt, dass Ethylbenzol mit Benzol um das Elektrophil konkurriert. Ein Benzolüberschuss hilft nur statistisch, und HCl hast du als kleines Molekül genannt.\n\n**A3 · Acylierung (4/4):** Du hast Acylium-Ion, σ-Komplex und Rearomatisierung vollständig gezeigt. Para hast du elektronisch (Ladung am Ethyl-C) und räumlich begründet. Die späte Wasserzugabe hast du mit dem Schutz von AlCl₃ und des Säurechlorids am Anfang und der Freisetzung des Ketons am Ende erklärt.\n\n**B · Chloralkan (4/4):** Du hast den Schluss auf X widerlegt. Bei X entsteht das tertiäre Kation direkt. Bei Y führt die 1,2-Hydridverschiebung von zwei auf drei Kohlenstoffnachbarn zum selben Kation. Das direkte Produkt aus Y hast du korrekt angegeben.\n\n**C · Brombenzol (4/4):** Du hast beide Beobachtungen zusammengebracht. Der −I-Effekt macht langsam, der +M-Effekt liefert die Zusatzgrenzstruktur nur bei ortho und para. Das Verhältnis 21,5 : 0,5 = 43 : 1 war richtig.\n\n**Zur Musterlösung:** Deine Lösung deckt sich mit ihr. Eine kleine Anmerkung zu deiner Randbemerkung bei C: Die Zahlen zeigen pro Platz para (56 %) vor ortho (21,5 %). Dass du die Ursache als nicht sicher belegbar markiert hast, war genau richtig.\n\nDamit sind alle vier Ziele in diesem Abschnitt gemeistert. Aktuell ist kein weiteres Ziel zur Auswahl veröffentlicht. Wenn du weitermachen möchtest, schau im Cockpit auf skillpilot.com nach, was als Nächstes im Personal Curriculum ansteht. Oder wir hören hier für heute auf. Möchtest du noch etwas zu den beiden Prüfungen besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "fbce7307-9f96-5435-906c-a08c1df2b775"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "fbce7307-9f96-5435-906c-a08c1df2b775",
+      "expectedStateVersion": 11,
+      "earnedPoints": 20
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "fbce7307-9f96-5435-906c-a08c1df2b775",
+      "savedMastery": 1,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 20.7,
+    "learner": 35.9
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung, das hat mir viel gebracht. Eine Frage noch dazu: Bei C war meine Vermutung, dass para pro Platz häufiger getroffen wird als ortho, wegen Sterik und der Nähe zum −I-Effekt. Ist der −I-Effekt am ortho-Platz stärker, weil er mit der Entfernung abnimmt? Ich dachte, das wäre der Grund, aber ich war mir nicht sicher.\n\nIch habe heute noch Zeit und möchte gern weiterlernen. Gibt es ein nächstes Thema, mit dem wir anfangen können?",
+   "coach": [
+    "**Zu deiner Frage:** Ja, deine Vermutung ist plausibel. Der −I-Effekt wirkt über die σ-Bindungen und nimmt mit der Entfernung vom Brom ab. Beim ortho-Angriff sitzt die neue Bindung direkt neben dem Brom-Kohlenstoff, beim para-Angriff am weitesten weg. Der σ-Komplex ist bei ortho deshalb stärker destabilisiert. Das ist die übliche Erklärung für „para vor ortho pro Platz“.\n\nZwei Einschränkungen:\n- **Sterik:** Das Nitrierelektrophil NO₂⁺ ist klein. Bei der Nitrierung spielt Sterik deshalb nur eine kleine Rolle. Bei größeren Elektrophilen, etwa bei einer Acylierung, wird sie wichtiger.\n- **Belegbarkeit:** Aus den drei Prozentzahlen allein lässt sich die Ursache nicht beweisen. Dass du das offen gelassen hast, war richtig.\n\n**Wie es weitergeht:** Aktuell ist kein einzelnes Lernziel direkt startbereit, und es gibt keinen Lernplan. Du kannst aber einen Lernbereich als Schwerpunkt wählen:\n\n1. **Aromaten gezielt verändern**: Dieser Bereich passt am besten zu dem, was du gerade gemacht hast. Dort ist noch „Neue Sitze für die Vereinsboote“ offen.\n2. **Erweiterungen ohne festes Halbjahr**\n3. **Sekundarstufe II**\n4. **Chemie** (gesamtes Fach)\n\nWelchen Bereich möchtest du wählen? Ich würde mit „Aromaten gezielt verändern“ anfangen."
+   ],
+   "tools": [
+    {
+     "source": "foreign",
+     "name": "[opaque:a97eea92b6dac41c]",
+     "input": {},
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "foreign",
+     "name": "[opaque:453e9a13dea4dc94]",
+     "input": {},
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.5,
+    "learner": 3.5
+   }
+  },
+  {
+   "index": 12,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke, die Erklärung hilft mir: Der −I-Effekt nimmt mit der Entfernung ab, deshalb ist der ortho-σ-Komplex stärker destabilisiert als der para-σ-Komplex. Gut zu wissen, dass die Sterik bei NO₂⁺ eher klein ist.\n\nIch wähle den Bereich **Aromaten gezielt verändern**, so wie du es empfiehlst. Gern fangen wir mit „Neue Sitze für die Vereinsboote“ an.",
+   "coach": [
+    "Dein Schwerpunkt „Aromaten gezielt verändern“ ist gesetzt. „Neue Sitze für die Vereinsboote“ ist eine Prüfung und lässt sich noch nicht starten, weil ihre Voraussetzungen offen sind. Deshalb beginnen wir mit dem Ziel, das dafür vorgesehen ist.\n\nDein aktives Lernziel: Aromatische Verbindungen in Alltag, Industrie und Gesundheit bewerten\n\nNach der Chemie des Rings geht es jetzt um die Bewertung: Wie wägt man Nutzen und Gesundheitsrisiko eines Aromaten begründet ab?\n\n**Einstieg:** Beim Flicken eines Fahrradschlauchs lässt sich die Klebemasse dünn verstreichen. In solchen Klebern kann roher Naturkautschuk in einem Lösemittel gelöst sein, das später verdunstet. Benzol löst Naturkautschuk gut. Trotzdem darf Klebstoff für zu Hause kaum Benzol enthalten.\n\n**Frage:** Was meinst du, woran liegt das? Und worin unterscheiden sich „Gefahr“ und „Risiko“, falls du die Begriffe schon kennst?\n\nSchreib einfach deine erste Idee. Wenn die Begriffe neu sind, sag es kurz. Dann erkläre ich sie dir mit einem Beispiel, bevor wir zur Aufgabe kommen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-sekii-chemistry-lk:structure:e92f07f7-9e69-57da-8b51-6b36d9b9e13e"
+      ],
+      "expectedStateVersion": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 13
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e96771d3-fd72-59e6-8f4c-573ef8cbde0a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "e96771d3-fd72-59e6-8f4c-573ef8cbde0a",
+      "expectedStateVersion": 13
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "e96771d3-fd72-59e6-8f4c-573ef8cbde0a",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.9,
+    "learner": 2.7
+   }
+  }
+ ]
+}

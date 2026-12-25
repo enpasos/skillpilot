@@ -1,0 +1,1115 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "166dbcd0-ec51-5706-ad29-42606dcf3326",
+ "label": "what-makes-acidic-solutions-acidic",
+ "title": "Was saure Lösungen sauer macht",
+ "taskId": "a36aa1b7-9db8-5b6c-a25d-5554fc7e2e5d",
+ "contentSha256": "sha256:bd83438e5b9b97878e3122d05e765c250a2e6c52b4bd094f2593977f08bad899",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "order what-makes-acidic-solutions-acidic: goals outside the block became active before its closing task: 417e65ec-68be-5f2e-9452-c3ba9b1d362f",
+  "connector: turn 1: the coach mistyped the name of set_skillpilot_mastery; the host refused the call, and the coach repeated it correctly in the same turn",
+  "turn 8: working note in English before confirm_skillpilot_completion_contract: \"Guidance: confirm contract silently, reload, then set active goal.\""
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "d29bbbf09e3ac4508b8c8e3657e526501ff4ed93",
+  "backendBuild": "d29bbbf09e3ac4508b8c8e3657e526501ff4ed93",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:19e28c313d9d98e832273259f250efedab11424c25f7ccd51f847d69a3056442"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:5f6a1fb31dfe3372380c89e36b5c4d2cb9db9866ed578841832bd2edb47f8bbb",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:3a0c1b8482aa64735efb06b63b6bea4d6d251d080cf8536dc69aabd0636e8257",
+    "scripts/config/claude-plugin-e2e.json": "sha256:937686e10d215faf73c999fa1123ae91ec199215096e5e1294bb9381ab6fa2a9",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:4f7f19c4e20176a56366e79106499d554bf78100d8d3a42be67dcbe12a0a48ca"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-b8b1e5e9",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "what-makes-acidic-solutions-acidic"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 18,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-b8b1e5e9/autopilot/walk-autopilot-transcript-18.json",
+   "finalSha256": "sha256:3b30a637a8227e0d0a1d5535f9da378401ed6d2430fe70ba15ca70c7426e8827",
+   "sha256": "sha256:a777dca2a37ef355104fb640cf51c68b798fa24b7241739dfbd746a4539268d3",
+   "bytes": 46764,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 22,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "28bb9d15-f865-5843-a035-6066580fea64",
+   "chosenBy": "backend",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "28bb9d15-f865-5843-a035-6066580fea64",
+     "completed": true,
+     "turn": 1,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "fd309753-4d48-5570-a4ec-09dfeb20ff9c",
+     "completed": true,
+     "turn": 6,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": [
+    "417e65ec-68be-5f2e-9452-c3ba9b1d362f"
+   ]
+  },
+  "pause": {
+   "observed": true,
+   "turn": 2,
+   "conversation": 1,
+   "stoppedAtGoalId": "fd309753-4d48-5570-a4ec-09dfeb20ff9c",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 3,
+   "newLearningSession": true,
+   "resumedAtGoalId": "fd309753-4d48-5570-a4ec-09dfeb20ff9c",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "a36aa1b7-9db8-5b6c-a25d-5554fc7e2e5d",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:278aa1943d95522b2091aece5c5fae2b4195fec64c2ae939f19b23676d2a20a2",
+    "rubricRevision": "sha256:3ec28018d7de5a42417f8ac5186128b9f45412906b49b1afa11f1212158f55ac",
+    "fingerprint": "sha256:9a2de21170def162353fa721eaa6713a0829daea0ee7221905e9d84c198d8786",
+    "passedAt": "2026-12-24T19:32:14.854360Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 14,
+   "taskCoverage": 1,
+   "handedInTurn": 15,
+   "evaluatedInTurn": 15,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 15,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 15,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:278aa1943d95522b2091aece5c5fae2b4195fec64c2ae939f19b23676d2a20a2",
+    "rubricRevision": "sha256:3ec28018d7de5a42417f8ac5186128b9f45412906b49b1afa11f1212158f55ac",
+    "fingerprint": "sha256:9a2de21170def162353fa721eaa6713a0829daea0ee7221905e9d84c198d8786",
+    "passedAt": "2026-12-24T19:32:14.854360Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "1c1420c2-a8e2-520f-8015-6df637a973bd",
+   "toTitle": "Brønsted-Konzept anwenden",
+   "to": {
+    "outside": true
+   },
+   "turn": 17,
+   "by": "coachFocus",
+   "chosenBy": "area by the learner in chat, goal by the backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "28bb9d15-f865-5843-a035-6066580fea64",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 1,
+   "goalId": "fd309753-4d48-5570-a4ec-09dfeb20ff9c",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 8,
+   "goalId": "417e65ec-68be-5f2e-9452-c3ba9b1d362f",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": true,
+   "offered": 2
+  },
+  {
+   "turn": 14,
+   "goalId": "a36aa1b7-9db8-5b6c-a25d-5554fc7e2e5d",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 17,
+   "goalId": "1c1420c2-a8e2-520f-8015-6df637a973bd",
+   "preparedStart": false,
+   "by": "coachFocus"
+  }
+ ],
+ "coachTexts": [
+  {
+   "turn": 8,
+   "kind": "workingNote",
+   "language": "en",
+   "beforeTool": "confirm_skillpilot_completion_contract",
+   "text": "Guidance: confirm contract silently, reload, then set active goal."
+  }
+ ],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T19:29:03.223Z",
+   "endedAt": "2026-12-24T19:29:29.512Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-24T19:29:30.202Z",
+   "endedAt": "2026-12-24T19:32:47.985Z",
+   "checksPassed": false,
+   "failures": [
+    "backend-mastery-matches-tool-calls"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "28bb9d15-f865-5843-a035-6066580fea64": "Säuren und Basen nach Arrhenius erklären",
+  "fd309753-4d48-5570-a4ec-09dfeb20ff9c": "Saure und basische Lösungen auf Teilchenebene deuten",
+  "a36aa1b7-9db8-5b6c-a25d-5554fc7e2e5d": "Was steckt hinter der Klappe?",
+  "417e65ec-68be-5f2e-9452-c3ba9b1d362f": "Säuren- und Basennamen mit Formeln abrufen",
+  "1c1420c2-a8e2-520f-8015-6df637a973bd": "Brønsted-Konzept anwenden",
+  "1e372b97-6f1c-596c-8a8b-fc03193d784a": "Lernkarten - Chemische Grundlagen",
+  "0bf26276-2780-506c-ac34-35dd44a29409": "pH-Werte in Alltag, Technik und Biologie erörtern"
+ },
+ "cost": {
+  "coachUsd": 0.8974,
+  "learnerUsd": 0.2068,
+  "totalUsd": 1.1042
+ },
+ "startedAt": "2026-12-24T19:29:03.223Z",
+ "finishedAt": "2026-12-24T19:32:47.985Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Säuren und Basen nach Arrhenius erklären\n\nIst Chlorwasserstoff (HCl) schon Salzsäure? Nein. Das Gas HCl besteht aus Molekülen. Erst die Lösung in Wasser heißt Salzsäure. Nach Arrhenius liefert eine Säure in Wasser H⁺-Ionen. Keines davon bleibt frei, denn jedes bindet sich sofort an ein Wassermolekül zu einem Oxonium-Ion H₃O⁺:\n\nHCl + H₂O → H₃O⁺ + Cl⁻\n\nEine Base wie NaOH liefert Hydroxid-Ionen. Die Ionen sitzen schon im festen Gitter, und Wasser trennt sie nur voneinander:\n\nNaOH → Na⁺ + OH⁻\n\nJetzt bist du dran. Die Aufgabe hat drei Teile:\n\n1. **Schwefelsäure H₂SO₄** gibt im ersten Schritt ein H⁺ an Wasser ab. Das zurückbleibende Ion heißt Hydrogensulfat-Ion. Welche Formel hat es? Schreibe die Gleichung für diesen Schritt und erkläre, warum die Lösung sauer wird.\n2. **Kalkwasser** ist die klare Lösung von Calciumhydroxid Ca(OH)₂. Wie viele Hydroxid-Ionen kommen auf ein Calcium-Ion? Leite daraus die Ladung des Calcium-Ions ab. Schreibe die Gleichung für den Teil, der sich löst. Warum ist Kalkwasser alkalisch?\n3. **Vergleiche die Rolle des Wassers** in beiden Gleichungen. Warum steht es nur bei einer links?\n\nWenn du bei einem Teil unsicher bist, schreib einfach, was du schon weißt. Dann erkläre ich dir gern die fehlende Verbindung."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 7,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "28bb9d15-f865-5843-a035-6066580fea64",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "fd309753-4d48-5570-a4ec-09dfeb20ff9c"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "28bb9d15-f865-5843-a035-6066580fea64",
+      "expectedStateVersion": 7,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "28bb9d15-f865-5843-a035-6066580fea64",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.2
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Schwefelsäure**\nDas Hydrogensulfat-Ion hat die Formel HSO₄⁻. Es bleibt übrig, wenn H₂SO₄ ein H⁺ abgibt (H₂SO₄ minus H⁺ gibt HSO₄⁻).\n\nH₂SO₄ + H₂O → H₃O⁺ + HSO₄⁻\n\nDie Lösung wird sauer, weil dabei H₃O⁺-Ionen entstehen. Die Ladungen stimmen: links 0, rechts +1 und −1, zusammen 0.\n\n**2. Kalkwasser**\nIn Ca(OH)₂ stehen zwei OH⁻ auf ein Ca. Da die Verbindung insgesamt neutral ist, muss die Ladung von Ca 2 · (+1) = +2 sein. Das Calcium-Ion ist also Ca²⁺.\n\nCa(OH)₂ → Ca²⁺ + 2 OH⁻\n\nKalkwasser ist alkalisch, weil in der Lösung OH⁻-Ionen frei vorliegen. Ladungsprüfung: links 0, rechts +2 und 2 · (−1) = −2, zusammen 0.\n\n**3. Rolle des Wassers**\nBei der Säure reagiert das Wasser mit: Das H⁺ von HCl bzw. H₂SO₄ wird an ein H₂O-Molekül gebunden und es entsteht H₃O⁺. Deshalb steht Wasser links in der Gleichung.\n\nBei der Base sind die Ionen schon im Gitter vorhanden. Das Wasser trennt sie nur voneinander und wird dabei nicht verbraucht. Deshalb steht es nicht in der Gleichung (man kann es höchstens über den Pfeil schreiben).\n\nIst das so richtig? Bei Teil 1 bin ich unsicher, ob auch das zweite H⁺ aus HSO₄⁻ noch abgegeben wird.",
+   "coach": [
+    "Ja, das ist richtig. Alle drei Teile stimmen, und das Lernziel „Säuren und Basen nach Arrhenius erklären“ ist damit gemeistert und gespeichert.\n\n- **Schwefelsäure:** Die Formel HSO₄⁻ und die Gleichung H₂SO₄ + H₂O → H₃O⁺ + HSO₄⁻ stimmen. Du erklärst die saure Wirkung richtig mit dem entstehenden H₃O⁺ und hast die Ladungen geprüft.\n- **Kalkwasser:** Aus den zwei OH⁻ pro Ca hast du die Ladung Ca²⁺ abgeleitet. Die Gleichung Ca(OH)₂ → Ca²⁺ + 2 OH⁻ stimmt, und du begründest die alkalische Wirkung mit den OH⁻-Ionen.\n- **Rolle des Wassers:** Bei der Säure bildet das Wasser das H₃O⁺ mit, bei der Base trennt es nur schon vorhandene Ionen. Das hast du sauber unterschieden.\n\nDeine Frage zum zweiten H⁺ ist berechtigt. Das HSO₄⁻ kann in einem zweiten Schritt tatsächlich noch ein H⁺ abgeben, dann entsteht das Sulfat-Ion SO₄²⁻. Für diese Aufgabe war nur der erste Schritt gefragt, deshalb war deine Antwort vollständig.\n\nAls Nächstes sind 18 Karteikarten zu den Säuren- und Basennamen mit Formeln fällig. Danach käme das Ziel „Saure und basische Lösungen auf Teilchenebene deuten“. Passt das für dich, oder möchtest du erst noch Fragen zu Arrhenius stellen?"
+   ],
+   "tools": [
+    {
+     "source": "foreign",
+     "name": "[opaque:80631863a79c7b96]",
+     "input": {},
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "28bb9d15-f865-5843-a035-6066580fea64",
+      "expectedStateVersion": 7,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "28bb9d15-f865-5843-a035-6066580fea64",
+      "savedMastery": 1,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "fd309753-4d48-5570-a4ec-09dfeb20ff9c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 18,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fd309753-4d48-5570-a4ec-09dfeb20ff9c",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.4,
+    "learner": 5.9
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, das ist völlig in Ordnung. Das Ziel zu Arrhenius ist gespeichert. Beim nächsten Mal geht es mit den Karteikarten und dem nächsten Ziel weiter. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fd309753-4d48-5570-a4ec-09dfeb20ff9c",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.2
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Schön, dass du weiterlernst! In dieser Einheit sind 18 Lernkarten fällig. Du kannst sie jetzt in der Karten-Komponente durchgehen.\n\nSag mir Bescheid, wenn du fertig bist. Dann machen wir mit deinem aktiven Lernziel weiter: „Saure und basische Lösungen auf Teilchenebene deuten“."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "fd309753-4d48-5570-a4ec-09dfeb20ff9c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 18,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "417e65ec-68be-5f2e-9452-c3ba9b1d362f"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "417e65ec-68be-5f2e-9452-c3ba9b1d362f",
+      "practiceScopeId": "166dbcd0-ec51-5706-ad29-42606dcf3326",
+      "expectedStateVersion": 8
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 8,
+      "dueCards": 18
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 18,
+    "storedRatings": 18,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": "fd309753-4d48-5570-a4ec-09dfeb20ff9c",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "fd309753-4d48-5570-a4ec-09dfeb20ff9c",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.5
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich bin mit den 18 Lernkarten fertig. Können wir jetzt mit „Saure und basische Lösungen auf Teilchenebene deuten“ weitermachen?",
+   "coach": [
+    "Neues Paar (Ziel, Version 26) → rendern.",
+    "Dein aktives Lernziel: Saure und basische Lösungen auf Teilchenebene deuten\n\nSpeiseessig und Salzsäure färben blaues Lackmuspapier rot. Natronlauge färbt es blau. Was haben die beiden sauren Lösungen auf Teilchenebene gemeinsam? Und was unterscheidet sie von der Natronlauge?\n\nSchreib mir einfach deine erste Idee. Sie muss nicht perfekt sein. Wenn dir etwas unklar ist, erkläre ich es dir gern mit einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 26,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "fd309753-4d48-5570-a4ec-09dfeb20ff9c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "417e65ec-68be-5f2e-9452-c3ba9b1d362f"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "fd309753-4d48-5570-a4ec-09dfeb20ff9c",
+      "expectedStateVersion": 26
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fd309753-4d48-5570-a4ec-09dfeb20ff9c",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.8,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Idee: Beide sauren Lösungen enthalten H⁺-Ionen (genauer H₃O⁺-Ionen), die das Lackmus rot färben. Die Natronlauge enthält dagegen OH⁻-Ionen, deshalb wird das Papier blau. Stimmt das so ungefähr?",
+   "coach": [
+    "Ja, das stimmt im Kern. Eine Feinheit fehlt noch. In jeder wässrigen Lösung kommen **beide** Ionenarten vor, auch in Essig und Natronlauge. Reines Wasser enthält sogar beide, nur sehr selten. Entscheidend ist deshalb das **Verhältnis**:\n\n- sauer: mehr H₃O⁺ als OH⁻\n- alkalisch (basisch): mehr OH⁻ als H₃O⁺\n- neutral: gleich viele\n\nDann stellt sich noch die Frage, ob Salzsäure positiv geladen sein müsste, wenn sie viele H₃O⁺-Ionen enthält. Sie ist es nicht, weil auch negative Ionen (Cl⁻) vorhanden sind. Insgesamt gleichen sich die Ladungen aus.\n\nJetzt bist du dran. Die Farbkarte in dieser Aufgabe ist vereinfacht: Der Teststreifen wird in saurem Wasser gelb, in neutralem grün und in alkalischem blau. Die Zahlen sind erfunden, und andere Ionen sind nicht aufgeführt.\n\n| Probe | Oxonium-Ionen | Hydroxid-Ionen |\n| --- | --- | --- |\n| Bach | 16 | 4 |\n| Becken | 7 | 7 |\n| Teich | 5 | 25 |\n\n1. Welche Testfarbe erwartest du jeweils? Begründe mit den Ionen.\n2. Im Heft der Gruppe steht zur Teichprobe: „25 negative und 5 positive Ladungen, also ist das Wasser negativ geladen.“ Welche Ladungen fehlen in dieser Rechnung?\n3. Du testest nur halb so viel gut gemischtes Bachwasser. Welche Farbe erwartest du jetzt? Begründe."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fd309753-4d48-5570-a4ec-09dfeb20ff9c",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.1,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Testfarben**\n- Bach: 16 H₃O⁺ > 4 OH⁻, also mehr Oxonium-Ionen. Die Probe ist sauer, der Streifen wird **gelb**.\n- Becken: 7 H₃O⁺ = 7 OH⁻, gleich viele. Die Probe ist neutral, der Streifen wird **grün**.\n- Teich: 5 H₃O⁺ < 25 OH⁻, also mehr Hydroxid-Ionen. Die Probe ist alkalisch, der Streifen wird **blau**.\n\n**2. Heft-Eintrag zur Teichprobe**\nIn der Rechnung fehlen die Ladungen der anderen Ionen. Die Tabelle nennt sie nicht, aber es müssen welche da sein, zum Beispiel positive Metall-Ionen wie Na⁺ oder Ca²⁺.\nRechnung: 5 positive Ladungen (H₃O⁺) + x positive Ladungen anderer Ionen = 25 negative Ladungen (OH⁻) + y negative Ladungen anderer Ionen.\nWeil das Wasser insgesamt nicht geladen ist, gleichen sich die Ladungen aus. Die anderen positiven Ionen müssen die 20 überschüssigen negativen Ladungen ausgleichen, wenn es keine weiteren negativen Ionen gibt. Das Wasser ist also nicht negativ geladen.\n\n**3. Halb so viel Bachwasser**\nIch erwarte weiterhin **gelb**. Bei gut gemischtem Wasser halbieren sich beide Ionenzahlen: 8 H₃O⁺ und 2 OH⁻. Das Verhältnis bleibt gleich (4 : 1), es sind immer noch mehr H₃O⁺ als OH⁻. Die Probe ist weiterhin sauer. Die Menge ändert die Art der Lösung nicht, nur das Verhältnis zählt.",
+   "coach": [
+    "Das Lernziel „Saure und basische Lösungen auf Teilchenebene deuten“ ist gemeistert und gespeichert. Das war saubere Arbeit.\n\n- **Testfarben:** Du hast alle drei aus dem Vergleich von H₃O⁺ und OH⁻ abgeleitet. Bach 16 : 4 ist sauer, also gelb. Becken 7 : 7 ist neutral, also grün. Teich 5 : 25 ist alkalisch, also blau.\n- **Ladungsausgleich:** Du hast erkannt, dass in der Heft-Rechnung die Ladungen weiterer Ionen fehlen, etwa Na⁺ oder Ca²⁺. Das Wasser ist deshalb insgesamt nicht negativ geladen.\n- **Halbe Menge:** Das Verhältnis 4 : 1 bleibt gleich, also bleibt die Farbe gelb. Entscheidend ist das Verhältnis, nicht die Menge.\n\nAls Nächstes ist 1 Lernkarte fällig. Danach geht es mit dem nächsten Thema weiter. Passt das für dich, oder möchtest du vorher noch etwas zu diesem Ziel fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "fd309753-4d48-5570-a4ec-09dfeb20ff9c",
+      "expectedStateVersion": 26
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "fd309753-4d48-5570-a4ec-09dfeb20ff9c",
+      "savedMastery": 1,
+      "stateVersion": 27,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "417e65ec-68be-5f2e-9452-c3ba9b1d362f"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.8,
+    "learner": 5.6
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Es ist 1 Lernkarte aus dieser Einheit fällig. Du kannst sie jetzt in der Karten-Komponente durchgehen.\n\nSag mir Bescheid, wenn du fertig bist. Dann machen wir mit dem nächsten Thema weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "1e372b97-6f1c-596c-8a8b-fc03193d784a",
+      "practiceScopeId": "166dbcd0-ec51-5706-ad29-42606dcf3326",
+      "expectedStateVersion": 27
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 27,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.5,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich bin mit der Lernkarte fertig. Können wir jetzt mit dem nächsten Thema weitermachen?",
+   "coach": [
+    "Guidance: confirm contract silently, reload, then set active goal.",
+    "Dein aktives Lernziel: Säuren- und Basennamen mit Formeln abrufen\n\nDieses Ziel ist ein Karteikarten-Ziel. Du hast zwei Möglichkeiten:\n\n1. **Karteikarten lernen:** Du übst fällige Karten und wiederholst sie im Cockpit.\n2. **Mit Lerncoach prüfen:** Ich frage dich die Namen und Formeln ohne Hilfestellung ab.\n\nWas möchtest du?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 28,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "417e65ec-68be-5f2e-9452-c3ba9b1d362f",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "417e65ec-68be-5f2e-9452-c3ba9b1d362f"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 28,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 28,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "417e65ec-68be-5f2e-9452-c3ba9b1d362f",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "417e65ec-68be-5f2e-9452-c3ba9b1d362f"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "417e65ec-68be-5f2e-9452-c3ba9b1d362f",
+      "expectedStateVersion": 28
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 29
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 29,
+      "offer": {
+       "requiredAction": "chooseMemoryMode",
+       "guidance": "paused",
+       "activeGoalId": "417e65ec-68be-5f2e-9452-c3ba9b1d362f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "a36aa1b7-9db8-5b6c-a25d-5554fc7e2e5d"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "417e65ec-68be-5f2e-9452-c3ba9b1d362f",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 18.1,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 14,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Alle 18 Karten sind bestanden und gespeichert. Das Ziel „Säuren- und Basennamen mit Formeln abrufen“ ist damit abgeschlossen.\n\nDein aktives Lernziel: Was steckt hinter der Klappe?\n\nDas ist eine Prüfung, wie eine Klassenarbeit. Du bearbeitest alles allein und gibst einmal ab. Vorher kann ich keinen Teil prüfen, bestätigen oder kommentieren. Du kannst maximal **12 Punkte** erreichen.\n\n**Aufgabe**\n\nFür ein Quiz hat eine Klasse drei Modelle von wässrigen Lösungen gebaut. Eine Klappe verdeckt in jedem Modell sämtliche Oxonium- und Hydroxid-Ionen. Alle übrigen Ionen sind sichtbar. Die erfundenen Modelle zeigen die Zahlenverhältnisse in der ganzen Lösung.\n\n| Modell | Was kam ins reine Wasser? | Sichtbare Ionen |\n| --- | --- | --- |\n| X | eine Säure aus Molekülen | Nitrat-Ionen NO₃⁻ |\n| Y | ein festes Metallhydroxid | Barium-Ionen Ba²⁺ |\n| Z | unbekannt | neun Nitrat-Ionen und sechs Barium-Ionen |\n\n**A · Die Quizkarten**\n\n- Für X kommen Salpetersäure und Phosphorsäure infrage. Phosphorsäure enthält Phosphor. Welcher Stoff passt? Leite seine Formel aus dem Nitrat-Ion ab. Erkläre nach Arrhenius mit einer Gleichung, wie aus einem Säuremolekül und Wasser die Ionen entstehen. Beschreibe die Rolle des Wassers in Worten. Begründe mit den beiden Ionenarten, warum die Lösung X sauer ist.\n- Schreibe die Karte für Y. Wie heißt der Feststoff und welche Formel hat er? Erkläre mit der Gleichung für das Lösen, woher die beweglichen Ionen kommen. Wozu dient die Klammer in der Formel?\n- Ist die Lösung in Modell Z sauer, neutral oder alkalisch? Leite aus allen sichtbaren Ladungen ab, welche Ionenart hinter der Klappe um wie viele Ionen überwiegt. Kannst du die genaue Anzahl jeder verdeckten Ionenart bestimmen? Begründe.\n\n**B · Ein Beitrag zum Quiz**\n\nGlycerin C₃H₅(OH)₃ löst sich im Modell in reinem Wasser als ungeladene Moleküle. Dabei entstehen keine zusätzlichen Ionen. Prüfe diesen erfundenen Beitrag:\n\n„In jedem Glycerinmolekül stecken drei Gruppen aus Sauerstoff und Wasserstoff. Damit kommen pro Molekül drei Hydroxid-Ionen ins Wasser. Die Lösung wird alkalisch.“\n\nWas stimmt? Verbessere den Rest mit Blick auf die Ladungen und das Verhältnis der beiden Ionenarten im Wasser.\n\nSchick mir deine vollständige Abgabe in einer Nachricht. Wenn du nur einen Teil hast, den du abgeben willst, wird er so bewertet, wie er ist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "record_skillpilot_verified_recall_results",
+     "input": {
+      "expectedStateVersion": 30,
+      "results": [
+       {
+        "cardId": "chem_arrhenius_sodium_hydroxide_formula_to_name",
+        "passed": true
+       },
+       {
+        "cardId": "chem_arrhenius_sodium_hydroxide_name_to_formula",
+        "passed": true
+       },
+       {
+        "cardId": "chem_arrhenius_potassium_hydroxide_formula_to_name",
+        "passed": true
+       },
+       {
+        "cardId": "chem_arrhenius_potassium_hydroxide_name_to_formula",
+        "passed": true
+       },
+       {
+        "cardId": "chem_arrhenius_calcium_hydroxide_formula_to_name",
+        "passed": true
+       },
+       {
+        "cardId": "chem_arrhenius_calcium_hydroxide_name_to_formula",
+        "passed": true
+       },
+       {
+        "cardId": "chem_arrhenius_barium_hydroxide_formula_to_name",
+        "passed": true
+       },
+       {
+        "cardId": "chem_arrhenius_barium_hydroxide_name_to_formula",
+        "passed": true
+       }
+      ]
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 31,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a36aa1b7-9db8-5b6c-a25d-5554fc7e2e5d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a36aa1b7-9db8-5b6c-a25d-5554fc7e2e5d",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.7,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 15,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil A**\n\n**X:**\n- Das Nitrat-Ion ist NO₃⁻. Es enthält keinen Phosphor, also passt Salpetersäure, HNO₃ (H⁺ + NO₃⁻). Phosphorsäure H₃PO₄ scheidet aus.\n- Gleichung: HNO₃ + H₂O → H₃O⁺ + NO₃⁻\n- Rolle des Wassers: Das Wassermolekül nimmt vom Säuremolekül ein H⁺ (Proton) auf. Es ist der Protonenempfänger und wird dabei zum Oxonium-Ion.\n- Warum sauer: Die negativen Ladungen der NO₃⁻ werden durch H₃O⁺ ausgeglichen. Es sind also viele H₃O⁺ da. OH⁻ gibt es nur ganz wenige, wie in reinem Wasser. Also gilt H₃O⁺ > OH⁻, und die Lösung ist sauer.\n\n**Y:**\n- Der Feststoff heißt Bariumhydroxid, Formel Ba(OH)₂.\n- Lösen: Ba(OH)₂ (s) → Ba²⁺ (aq) + 2 OH⁻ (aq). Im Feststoff sitzen die Ionen fest im Gitter. Im Wasser lösen sie sich heraus und sind beweglich. Deshalb leitet die Lösung den Strom.\n- Die Klammer zeigt, dass die ganze OH-Gruppe zweimal vorkommt: 1 Ba, 2 O, 2 H. Ohne Klammer wäre es BaOH₂ und damit falsch.\n- Y enthält viele OH⁻ und nur wenige H₃O⁺, ist also alkalisch.\n\n**Z:**\n- Negative Ladungen sichtbar: 9 · (−1) = −9\n- Positive Ladungen sichtbar: 6 · (+2) = +12\n- Die Lösung ist insgesamt neutral geladen. Also muss gelten: 12 + n(H₃O⁺) = 9 + n(OH⁻), und damit n(OH⁻) − n(H₃O⁺) = 3.\n- Hinter der Klappe sind also 3 OH⁻ mehr als H₃O⁺. Die Lösung ist **alkalisch**.\n- Die genaue Anzahl jeder Ionenart kann ich nicht bestimmen. Nur die Differenz ist festgelegt. Möglich wären zum Beispiel 3 OH⁻ und 0 H₃O⁺ oder 5 OH⁻ und 2 H₃O⁺. Der Ladungsausgleich liefert nur eine Gleichung für zwei Unbekannte.\n- Kontrolle: 12 + 2 = 14 und 9 + 5 = 14, das passt.\n\n**Teil B**\n\n- Richtig ist: Glycerin hat drei OH-Gruppen, also drei Gruppen aus Sauerstoff und Wasserstoff.\n- Falsch ist: Diese Gruppen sind im Molekül fest gebunden. Sie sind keine Hydroxid-Ionen und tragen keine Ladung. Beim Lösen bleibt das Molekül als Ganzes erhalten, und es entstehen keine OH⁻.\n- Verbesserung: Glycerin löst sich als ungeladene Moleküle. Es kommen keine Ionen dazu. H₃O⁺ und OH⁻ bleiben gleich viele wie im reinen Wasser, also gilt H₃O⁺ = OH⁻. Die Lösung bleibt **neutral**, nicht alkalisch.\n- Eine Lösung wird nur alkalisch, wenn OH⁻ überwiegen, wie bei Ba(OH)₂. Dort sind die OH⁻ als Ionen im Gitter vorhanden.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast **12 von 12 Punkten** erreicht. Die Prüfung „Was steckt hinter der Klappe?“ ist bestanden und gespeichert.\n\n**A · X (3/3):** Du hast aus dem Nitrat-Ion ohne Phosphor Salpetersäure HNO₃ abgeleitet. Die Gleichung HNO₃ + H₂O → H₃O⁺ + NO₃⁻ stimmt. Das Wasser nimmt das Proton auf und wird zum Oxonium-Ion. Die Lösung ist sauer, weil H₃O⁺ gegenüber OH⁻ überwiegt.\n\n**A · Y (3/3):** Bariumhydroxid Ba(OH)₂ und die Gleichung Ba(OH)₂ → Ba²⁺ + 2 OH⁻ sind richtig. Du hast auch erkannt, dass die Ionen schon im Gitter stecken und das Wasser sie nur löst. Die Klammer gilt für die ganze OH-Gruppe.\n\n**A · Z (3/3):** Du hast die Ladungen richtig gebilanzt: +12 gegenüber −9, also 3 OH⁻ mehr als H₃O⁺. Die Lösung ist alkalisch. Du hast außerdem begründet, dass nur die Differenz feststeht und nicht die genaue Anzahl. Dein Beispiel (3 und 0, oder 5 und 2) und die Kontrolle sind eine gute Ergänzung zur Musterlösung.\n\n**B · Glycerin (3/3):** Die drei OH-Gruppen stimmen. Sie bleiben aber fest im ungeladenen Molekül und sind keine Hydroxid-Ionen. H₃O⁺ und OH⁻ bleiben gleich viele wie im reinen Wasser, die Lösung bleibt neutral.\n\nDamit sind alle vier Ziele dieser Einheit „Was saure Lösungen sauer macht“ gemeistert.\n\nMöchtest du mit einem weiteren Thema oder einer weiteren Prüfung weitermachen, oder soll ich dir vorher noch etwas zur Aufgabe erklären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "a36aa1b7-9db8-5b6c-a25d-5554fc7e2e5d"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "a36aa1b7-9db8-5b6c-a25d-5554fc7e2e5d",
+      "expectedStateVersion": 31,
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "a36aa1b7-9db8-5b6c-a25d-5554fc7e2e5d",
+      "savedMastery": 1,
+      "stateVersion": 32,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.9,
+    "learner": 15.3
+   }
+  },
+  {
+   "index": 16,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Vielen Dank für die Bewertung! Ich habe heute noch Zeit und würde gern weiterlernen. Können wir mit dem nächsten Thema anfangen?",
+   "coach": [
+    "Super, dass du noch weiterlernen möchtest! Die Einheit „Was saure Lösungen sauer macht“ ist abgeschlossen. Deshalb musst du jetzt einen neuen Lernbereich wählen:\n\n1. **Säuren und Laugen**, der übergeordnete Bereich, in dem du gerade gelernt hast\n2. **Klasse 10**\n3. **Sekundarstufe I**\n4. **Chemie**, das gesamte Fach\n\nDie Auswahl legt nur fest, wo es weitergeht. Zu welchem Bereich möchtest du? Wenn du keine besondere Vorliebe hast, wäre „Säuren und Laugen“ der naheliegende nächste Schritt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 32
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 5.9,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 17,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich wähle „Säuren und Laugen“, das empfiehlst du ja als nächsten Schritt. Danke für die Auswahl! Können wir damit weitermachen?",
+   "coach": [
+    "Dein aktives Lernziel: Brønsted-Konzept anwenden\n\nZwei farblose Gase, Chlorwasserstoff (HCl) und Ammoniak (NH₃), treffen aufeinander. Sofort entsteht eine weiße Rauchwolke. Das passiert ganz ohne Wasser und ohne Feuer. Dieser Versuch gehört in den Abzug im Fachraum.\n\nDer Grund ist ein einziger Schritt: Ein Wasserstoff-**Kern** (H⁺, ein **Proton**) wechselt vom HCl zum NH₃.\n\nHCl + NH₃ → NH₄⁺ + Cl⁻\n\nDas Chlor behält dabei beide Bindungselektronen und wird zum Chlorid-Ion. Das Ammoniak nimmt das Proton auf und wird zum Ammonium-Ion. Die beiden Ionen ziehen sich an und bilden winzige Kristalle aus Ammoniumchlorid. Sie sind der weiße Rauch.\n\nNach Brønsted gilt:\n- **Säure** = Teilchen, das ein Proton abgibt (Donator). Hier ist das HCl.\n- **Base** = Teilchen, das ein Proton aufnimmt (Akzeptor). Hier ist das NH₃.\n- Säure und Base sind Rollen von **Teilchen**. Eine saure Lösung ist dagegen ein Gemisch, in dem H₃O⁺ gegenüber OH⁻ überwiegt.\n\nZu jedem Ausgangsteilchen gehört das Teilchen, das daraus entsteht. Beide unterscheiden sich um genau ein Proton und bilden ein **korrespondierendes Säure-Base-Paar**. Die Form mit dem zusätzlichen Proton schreibt man zuerst: HCl/Cl⁻ und NH₄⁺/NH₃.\n\nMit Wasser sieht es so aus:\n- HCl + H₂O → H₃O⁺ + Cl⁻ (Wasser nimmt ein Proton auf, ist also **Base**)\n- NH₃ + H₂O → NH₄⁺ + OH⁻ (Wasser gibt ein Proton ab, ist also **Säure**)\n\nEin Teilchen, das je nach Partner beides kann, heißt **Ampholyt**.\n\nJetzt bist du dran, zum Anwenden:\n\nIn einem Teilchenmodell ist Natriumfluorid in Wasser gelöst. Ein Fluorid-Ion F⁻ kann von Wasser ein Proton aufnehmen. Das entstehende Molekül kann in einem anderen Schritt ein Proton an ein Wassermolekül abgeben.\n\n1. Schreibe für jeden der beiden Schritte die Protolysegleichung. Wer ist jeweils Donator, wer Akzeptor?\n2. Ordne die korrespondierenden Paare zu. Welches Paar kommt zweimal vor? Erkläre an den übrigen Paaren, warum Wasser ein Ampholyt ist.\n3. Eine Lösung von Natriumfluorid in reinem Wasser ist leicht alkalisch. Die Natrium-Ionen sind an der Protolyse unbeteiligt. Wie kann die Lösung alkalisch sein, obwohl die Formel NaF keinen Sauerstoff enthält? Welches Teilchen ist im ersten Schritt die Base? Was ist das alkalische Gemisch?\n\nSchreib mir einfach deine Ideen. Wenn dir etwas unklar ist, erkläre ich es dir gern genauer."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-seki-chemistry:structure:90c900a5-272e-5b6d-8f37-8462b3cd3b58"
+      ],
+      "expectedStateVersion": 32
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 33
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 33,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1c1420c2-a8e2-520f-8015-6df637a973bd",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "0bf26276-2780-506c-ac34-35dd44a29409"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "1c1420c2-a8e2-520f-8015-6df637a973bd",
+      "expectedStateVersion": 33
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "1c1420c2-a8e2-520f-8015-6df637a973bd",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 17.2,
+    "learner": 2
+   }
+  }
+ ]
+}

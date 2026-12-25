@@ -33,7 +33,23 @@ test('Motion evidence applies only to the independently reviewed learner project
     files.add(file)
     return liveVerificationInputs.readText(file)
   } }
-  const input = learningFlowInput(root, inputs, 'physik', physics, all, true)
+  // Any edit of a block's texts takes its M9 until it is read and walked again. The award is therefore fixed here.
+  const cartSections = {
+    measurement: '71774e62-0942-5c6c-b518-121a0e797c4a',
+    displacement: 'f8e48cda-0bc0-51a9-877f-1602136eb95c',
+    speed: '8eafd1ce-aec4-5942-bf1f-f0a8a89a31be',
+    prediction: 'e5aeee62-98e5-5e14-a939-1d475ccf2a20',
+    limits: '45bba9ee-8538-5222-8926-0d5cd4777dca',
+  }
+  const nationalBlocks = [cartSections.measurement, cartSections.displacement, cartSections.speed, cartSections.prediction]
+  const blockReport = '/school-building-block-quality-status.json'
+  const input = learningFlowInput(root, { ...inputs, readText: file => file.endsWith(blockReport)
+    ? JSON.stringify({ courses: [{ buildingBlocks: [...nationalBlocks.map(unitId => ({ unitId, awardedM9: true })),
+      { unitId: cartSections.limits, awardedM9: false }] }] }) : inputs.readText(file) }, 'physik', physics, all, true)
+  assert.deepEqual(input.awardedBlockIds, nationalBlocks)
+  const report9 = JSON.parse(liveVerificationInputs.readText(resolve(root, 'docs/qa-ci/status' + blockReport)))
+  const known = (report9.courses as { buildingBlocks: { unitId: string }[] }[]).flatMap(c => c.buildingBlocks.map(b => b.unitId))
+  assert(nationalBlocks.every(id => known.includes(id)), 'A renamed block would never count')
   const manifest = resolve(root, 'curricula/unit-learning-materials.json')
   assert(files.has(manifest))
   const registry = JSON.parse(liveVerificationInputs.readText(manifest))
@@ -48,6 +64,9 @@ test('Motion evidence applies only to the independently reviewed learner project
   }
   const unit = input.actual.units.find(u => u.id === 'S1.06')!
   const profiles = unit.projections
+  const school = (p: typeof profiles[number]) => p.key.startsWith('de-de-gym-')
+  const nationalKeys = profiles.filter(school).map(p => p.key).sort()
+  assert.equal(nationalKeys.length, 6)
   assert.deepEqual(new Set(profiles.map(p => p.jurisdiction)), new Set(['DE', ...KNOWN_JURISDICTIONS]))
   assert(profiles.some(p => p.key === 'catalog:physik'))
   assert(profiles.some(p => p.key.includes('physics-gk+de-he-gym-sekii-physics-lk')))
@@ -134,7 +153,7 @@ test('Motion evidence applies only to the independently reviewed learner project
         })
         assert.equal(places.length, 1, p.key)
         assert.equal(p.materials.filter(tangentExercise).length, 1, p.key)
-        assert.equal(p.assessments.some(t => t.id.startsWith('235a6d5f')), !prepared, p.key)
+        assert.equal(p.assessments.some(t => t.id.startsWith('235a6d5f')), !prepared && !school(p), p.key)
       }
     }
   }
@@ -157,13 +176,6 @@ test('Motion evidence applies only to the independently reviewed learner project
   const combined = profiles.filter(p => combinedSkills.every(id =>
     p.requiredGoalIds.includes(id) && !p.preparationIds.includes(id)))
   assert.equal(combined.length, 49) // 32 physical views, 16 merged pairs and the catalog
-  const cartSections = {
-    measurement: '71774e62-0942-5c6c-b518-121a0e797c4a',
-    displacement: 'f8e48cda-0bc0-51a9-877f-1602136eb95c',
-    speed: '8eafd1ce-aec4-5942-bf1f-f0a8a89a31be',
-    prediction: 'e5aeee62-98e5-5e14-a939-1d475ccf2a20',
-    limits: '45bba9ee-8538-5222-8926-0d5cd4777dca',
-  }
   let parentClosings = 0
   for (const p of profiles) {
     const tasks = p.assessments.filter(t => t.id === closingId)
@@ -178,13 +190,15 @@ test('Motion evidence applies only to the independently reviewed learner project
     const { maxPoints, passingPoints, steps } = task.examData.scoring
     assert.deepEqual([maxPoints, passingPoints, task.minorSlipCredit], [60, 51, 59.5])
     assert.equal(steps.length, task.performanceIds.length)
-    const single = p.assessments.find(t => t.id.startsWith('235a6d5f'))!
+    // Without a Land the closing task of the speed block examines the tangent. Elsewhere it has its own task.
+    const single = p.assessments.find(t => t.id.startsWith('235a6d5f'))?.id
+    assert.equal(!single, school(p), p.key)
     const places = p.placements.filter(place => 'own' in place && (place.own as string[]).includes(closingId))
     assert.equal(places.length, 1, p.key)
     const place = places[0] as { id: string; own: string[] }
     if (p.key === 'catalog:physik' || p.jurisdiction === 'DE-HE') {
       assert.equal(place.id, p.key === 'catalog:physik' ? '7b025a5d-2fac-5a6c-9713-2ecb7c854c86' : 'physics-e-phase', p.key)
-      assert(place.own.includes(single.id), p.key)
+      assert(place.own.includes(single!), p.key)
     } else {
       // Selecting only the speed lesson must not request the whole cart assessment.
       parentClosings++
@@ -195,9 +209,13 @@ test('Motion evidence applies only to the independently reviewed learner project
       const speed = p.placements.find(m => 'id' in m && m.id === (direct ? cartSections.speed : 'physics-motion-speed'))
       assert(speed && 'own' in speed && 'ancestry' in speed, p.key)
       assert.equal((speed.ancestry as string[]).at(-1), place.id, p.key)
-      assert.deepEqual(speed.own, [single.id, tangent], p.key)
+      assert.deepEqual(speed.own, direct ? [tangent] : [single, tangent], p.key)
     }
     const evidence = input.reviews.filter(r => r.row.projectionKeys.includes(p.key))
+    if (school(p)) {
+      assert.deepEqual(evidence, [], p.key)
+      continue
+    }
     const assessment = evidence.find(r => r.row.criterion === 'assessment')!.row
     const probe = assessment.scoringProbes!.find(item => item.taskId === closingId)!
     assert.deepEqual(probe.omissions, task.performanceIds.map(performanceId => ({ performanceId, pointsOtherwiseFull: 50 })))
@@ -272,11 +290,17 @@ test('Motion evidence applies only to the independently reviewed learner project
     assert.deepEqual(p.blockers, [], p.key)
     assert.deepEqual(p.preparationIds, preparation ? [tangent] : [])
     const { prediction, limits } = extensionScope(p)
-    const extra = [...(prediction ? ['13f07a51'] : []), ...(limits ? ['7837d03e'] : [])]
-    const base = preparation ? offered(be) : ['092df3f3', '235a6d5f', '74cc92a7', 'cd182a3c', 'eb19a416']
-    if (p.jurisdiction === 'DE') extra.push('ee7d5f3d')
-    assert.deepEqual(offered(p), [...base, ...extra].sort())
     const direct = p.jurisdiction === 'DE'
+    const extra = [...(prediction && !direct ? ['13f07a51'] : []), ...(limits ? ['7837d03e'] : [])]
+    const base = direct ? ['eb19a416'] : preparation ? offered(be) : ['092df3f3', '235a6d5f', '74cc92a7', 'cd182a3c', 'eb19a416']
+    assert.deepEqual(offered(p), [...base, ...extra].sort())
+    if (direct) {
+      // Every skill of the cart is learned in one of the four blocks whose M9 is the evidence.
+      for (const skill of [...combinedSkills, motion('ec183d9d')]) {
+        const places = p.placements.filter(m => 'own' in m && (m.own as string[]).includes(skill)) as unknown as { id: string }[]
+        assert(places.length === 1 && nationalBlocks.includes(places[0].id), p.key + ' ' + skill)
+      }
+    }
     assert.equal(p.cards.length, (preparation ? 4 : 5) + Number(prediction) + Number(limits))
     assert.equal(p.cards.some(c => c.id === 'physics_e1_secant_tangent'), !preparation)
     if (prediction) {
@@ -342,8 +366,10 @@ test('Motion evidence applies only to the independently reviewed learner project
     for (const [prefix, goal, maximum, threshold] of bindings) {
       const tasks = p.assessments.filter(t => t.id.startsWith(prefix))
       const regular = p.requiredGoalIds.includes(goal) && !p.preparationIds.includes(goal)
-      assert.equal(tasks.length, regular ? 1 : 0, p.key + ' ' + prefix)
-      if (!regular) continue
+      // Without a Land the closing tasks of the blocks replace the individual tasks except the one of the extension.
+      const own = regular && (!school(p) || prefix === '7837d03e')
+      assert.equal(tasks.length, own ? 1 : 0, p.key + ' ' + prefix)
+      if (!own) continue
       const [task] = tasks
       assert.deepEqual(task.requires, [goal])
       assert.deepEqual(task.examData.coveredGoalIds, [goal])
@@ -358,11 +384,8 @@ test('Motion evidence applies only to the independently reviewed learner project
       assert.equal(places.length, 1, p.key)
       if (withCart.includes(p) && p.jurisdiction === 'DE') {
         const place = places[0] as { id: string; ancestry: string[] }
-        const section = prefix === '235a6d5f' ? 'speed' : prefix === '092df3f3' ? 'displacement'
-          : prefix === '13f07a51' ? 'prediction' : prefix === '7837d03e' ? 'limits' : 'measurement'
-        assert.equal(place.id, cartSections[section], p.key)
-        assert(place.ancestry.includes(section === 'limits' ? 'physics-extensions' : 'physics-e1'), p.key)
-        if (section !== 'limits' && section !== 'prediction') assert.equal(place.ancestry.at(-1), 'physics-motion-cart')
+        assert.equal(place.id, cartSections.limits, p.key)
+        assert(place.ancestry.includes('physics-extensions'), p.key)
       } else if (withCart.includes(p)) {
         const place = places[0] as { id: string; ancestry: string[] }
         const section = prefix === '235a6d5f' ? 'speed'
@@ -419,14 +442,10 @@ test('Motion evidence applies only to the independently reviewed learner project
           && m.originGoalIds.length === 1 && m.originGoalIds[0].startsWith(goal)))
       }
       assert.equal(p.materials.some(m => 'part' in m), p.jurisdiction === 'DE-HE' && /-sekii-|-g[89]/u.test(p.key))
-      if (p.key.startsWith('de-de-gym-')) {
-        const practice = p.placements.find(m => 'id' in m && m.id === 'physics-e1-practice')
-        assert(practice && 'own' in practice && (practice.own as string[]).includes(cart.id), p.key)
-      }
     }
     assert(!p.blockers.includes('unconfirmed-performance'), p.key)
   }
-  assert.equal(profiles.filter(p => p.applicationTaskIds?.length).length, 19)
+  assert.equal(profiles.filter(p => p.applicationTaskIds?.length).length, 13)
   const revision = () => projectionRevision(input.landscapeId, unit, he)
   const before = revision()
   const changed = (edit: (p: typeof he) => void) => {
@@ -463,8 +482,10 @@ test('Motion evidence applies only to the independently reviewed learner project
   assert(!report.eligible)
   assert.deepEqual(report.units.filter(u => u.accepted).map(u => u.id), ['S1.06'])
   assert(!report.inventoryComplete && !report.projectionsComplete && !report.pathsComplete)
-  const accepted = (result: typeof report) => result.units.flatMap(u => u.projections)
-    .filter(p => p.accepted).map(p => p.key)
+  const all9 = (result: typeof report) => result.units.flatMap(u => u.projections).filter(p => p.accepted).map(p => p.key)
+  // What the reviews of S1.06 decide. The offers without a Land rest on their blocks and are checked separately below.
+  const accepted = (result: typeof report) => all9(result).filter(key => !nationalKeys.includes(key))
+  const taught = (result: typeof report) => all9(result).filter(key => nationalKeys.includes(key)).sort()
   const upperKeys = withCart.map(p => p.key).sort()
   const returns = profiles.filter(p => /^de-(sn|sl|st)-gym-physics-/u.test(p.key))
   assert.equal(returns.length, 9)
@@ -486,8 +507,18 @@ test('Motion evidence applies only to the independently reviewed learner project
   }
   const cameraKeys = profiles.filter(p => p.jurisdiction === 'DE-HE' && p.applicationTaskIds?.length).map(p => p.key)
   assert.equal(cameraKeys.length, 12)
-  const reviewed = [sn.key, sl.key, st.key, ...upperKeys, ...secondVisit, ...ramps, ...cameraKeys, national.key].sort()
+  const reviewed = [sn.key, sl.key, st.key, ...upperKeys, ...secondVisit, ...ramps, ...cameraKeys, national.key]
+    .filter(key => !nationalKeys.includes(key)).sort()
+  assert.equal(reviewed.length, 109)
   assert.deepEqual(accepted(report).sort(), reviewed)
+  assert.deepEqual(taught(report), nationalKeys)
+  for (const id of nationalBlocks) {
+    const fewer = evaluateLearningFlowQuality({ ...input, awardedBlockIds: nationalBlocks.filter(other => other !== id) })
+    assert.deepEqual(accepted(fewer).sort(), reviewed)
+    assert.deepEqual(taught(fewer), [])
+    const { blockers } = fewer.units.find(u => u.id === unit.id)!
+    assert.deepEqual(blockers.slice().sort(), nationalKeys.map(key => key + ':building-blocks'))
+  }
   // Each idea has a reviewed example. The report still requires every single course proof.
   const blocks = (reviews: typeof input.reviews) => learningFlowReport({ ...input, reviews })
     .units.find(u => u.id === unit.id)!.reviewedBlocks!
@@ -532,8 +563,8 @@ test('Motion evidence applies only to the independently reviewed learner project
   assert.deepEqual(claims.map(b => b.goalId.slice(0, 8)), ['ce431132', '971beafa', '1e459a1b', 'bf8517a9', 'ec183d9d', 'fb45c7a0'])
   assert(claims.every(b => reviewed.includes(b.projectionKey)))
   const tangentProof = claims.find(b => b.goalId === tangent)!.projectionKey
-  assert(tangentProof.startsWith('de-de-gym-physics-'))
-  assert(!withCart.find(p => p.key === tangentProof)!.preparationIds.includes(tangent))
+  assert(tangentProof.startsWith('de-mv-gym-physics-'))
+  assert(!profiles.find(p => p.key === tangentProof)!.preparationIds.includes(tangent))
   // The earlier proof must still stand when only the original ST views are in scope.
   const stProof = blocks(input.reviews.filter(r => r.row.projectionKeys.some(key => key.startsWith('de-st-gym-sekii-'))))
   assert(stProof.find(b => b.goalId === tangent)!.projectionKey.startsWith('de-st-gym-sekii-'))
@@ -542,12 +573,15 @@ test('Motion evidence applies only to the independently reviewed learner project
   assert.deepEqual(blocks(input.reviews.filter(r => r.row.criterion !== 'assessment')), [])
   assert.deepEqual(accepted(learningFlowReport(input)).sort(), reviewed)
   const otherThan = (key: string) => reviewed.filter(id => id !== key)
-  const surviving = (reviews: typeof input.reviews) =>
-    accepted(evaluateLearningFlowQuality({ ...input, reviews })).sort()
+  const surviving = (reviews: typeof input.reviews) => {
+    const result = evaluateLearningFlowQuality({ ...input, reviews })
+    assert.deepEqual(taught(result), nationalKeys)
+    return accepted(result).sort()
+  }
   // Changing the order while keeping the same set of prerequisite goals invalidates
   // both profiles using the GK view. The earlier order is for replay only.
   const pathReport = '/math-physics-learning-flow-20261216-path-a-v1/motion-paths'
-  assert.equal(input.reviews.length, 460)
+  assert.equal(input.reviews.length, 436)
   // The mathematics revision affects all profiles except the first measurement in Saarland.
   const courseProof = '/kanonischer-kurs-20261217-v1/voraussetzungen/'
   const mathProof = courseProof + 'mathematik/wagenfahrt'
@@ -556,16 +590,10 @@ test('Motion evidence applies only to the independently reviewed learner project
   assert.deepEqual(surviving(withoutMath), [sl.key])
   assert.deepEqual(surviving(motionReviews(root, unit, { ...inputs,
     readText: file => inputs.readText(file) + (file.endsWith(mathProof + '.actual.json') ? ' ' : '') })), [])
-  const stalePlacement = motionReviews(root, unit, { ...inputs, readText(file) {
-    const text = inputs.readText(file)
-    return file.endsWith('/mathematik/de-de-gk.view.json')
-      ? text.replaceAll('80c232f1-8f72-5829-9dbe-5a610ccab3be', 'missing-axes') : text
-  } })
-  assert.deepEqual(surviving(stalePlacement), reviewed.filter(key => !key.startsWith('de-de-gym-physics-')))
   const missingPathReview = motionReviews(root, unit, { ...inputs,
     exists: file => !file.endsWith(pathReport + '.md') && inputs.exists(file) })
-  assert.equal(missingPathReview.length, 460 - 55)
-  assert.equal(surviving(missingPathReview).length, reviewed.length - 55)
+  assert.equal(missingPathReview.length, 436 - 52)
+  assert.equal(surviving(missingPathReview).length, reviewed.length - 52)
   const staleDelta = motionReviews(root, unit, { ...inputs,
     readText: file => inputs.readText(file) + (file.endsWith(pathReport + '.actual.json') ? ' ' : '') })
   assert.deepEqual(surviving(staleDelta), [])
@@ -580,7 +608,7 @@ test('Motion evidence applies only to the independently reviewed learner project
   assert.equal(independent.length, reviewed.length - 2)
   assert.deepEqual(surviving(reversed), independent)
   // Earlier chat and assessment traces cannot stand in for the combined task or vice versa.
-  const partialKeys = profiles.filter(p => !combined.includes(p)).map(p => p.key).sort()
+  const partialKeys = profiles.filter(p => !combined.includes(p) && !school(p)).map(p => p.key).sort()
   for (const suffix of ['/chat-motion-closing.json', '/math-physics-learning-flow-20261216-camera-v1/assessment.md']) {
     assert.deepEqual(surviving(motionReviews(root, unit, { ...inputs,
       exists: file => !file.endsWith(suffix) && inputs.exists(file) })), partialKeys, suffix)
@@ -681,7 +709,8 @@ test('Motion evidence applies only to the independently reviewed learner project
     { ...sample, cards: by.cards },
     { ...sample, assessments: by.assessments },
   ]) assert.deepEqual(accepted(replace([...others, changed])).sort(), otherThan(sample.key))
-  for (const p of [...withCart, ...returns]) {
+  const local = withCart.filter(p => !school(p))
+  for (const p of [...local, ...returns]) {
     // Removing a course, its own card or its local term leaves the other signatures intact.
     const missing = profiles.filter(row => row !== p)
     const result = replace(missing)
@@ -697,16 +726,26 @@ test('Motion evidence applies only to the independently reviewed learner project
     assert.deepEqual(accepted(replace([...missing, transfer])).sort(), otherThan(p.key))
     const opening = p.goals.find(g => g.id.startsWith('d848a3f7'))!
     const jurisdictions = (opening.applicability as { jurisdiction: string[] }).jurisdiction
-    if (p.jurisdiction === 'DE') {
-      assert.deepEqual(jurisdictions, ['DE-BB', 'DE-BE', 'DE-BW', 'DE-BY', 'DE-HB', 'DE-HE', 'DE-HH', 'DE-MV', 'DE-NI',
-        'DE-NW', 'DE-RP', 'DE-SH', 'DE-SL', 'DE-SN', 'DE-ST', 'DE-TH'])
-    } else assert.deepEqual(jurisdictions, [p.jurisdiction])
+    assert.deepEqual(jurisdictions, [p.jurisdiction])
     const moved = structuredClone(p)
     moved.goals.find(g => g.id === opening.id)!.applicability = { jurisdiction: [] }
     assert.deepEqual(accepted(replace([...missing, moved])).sort(), otherThan(p.key))
   }
+  // A missing offer without a Land stays visible, and an open finding in it takes only its own credit.
+  for (const p of profiles.filter(school)) {
+    const others = nationalKeys.filter(key => key !== p.key)
+    const missing = profiles.filter(row => row !== p)
+    const lost = replace(missing)
+    assert(motionResult(lost).blockers.includes(p.key + ':inventory'))
+    const open = replace([...missing, { ...p, blockers: ['missing-opening'] }])
+    assert(motionResult(open).blockers.includes(p.key + ':building-blocks'))
+    for (const result of [lost, open]) {
+      assert.deepEqual(taught(result), others)
+      assert.deepEqual(accepted(result).sort(), reviewed)
+    }
+  }
   for (const [route, group, total] of [
-    ['tacho', /^de-((de|mv|sh)-gym-(sekii-)?|(?:sn|sl)-gym-sekii-)physics-(gk|lk)/, 24],
+    ['tacho', /^de-((mv|sh)-gym-(sekii-)?|(?:sn|sl)-gym-sekii-)physics-(gk|lk)/, 18],
     ['two_visits', /^de-(st|sn|sl)-gym-physics-/, 9],
     ['acceleration', /^de-(th|hh|rp|be|by|bw)-gym-/, 32],
     ['ramp', ramp, 7],
@@ -725,19 +764,11 @@ test('Motion evidence applies only to the independently reviewed learner project
     readText: file => file.endsWith('/momentangeschwindigkeit.md')
       ? inputs.readText(file).replace('| Sachsen |', '| Sachsen | geändert') : inputs.readText(file) })
   assert.deepEqual(surviving(differentSource), reviewed.filter(key => !/^de-sn-gym-(sekii-)?physics-/.test(key)))
-  // An absent national Physics view, or one missing Maths counterpart, affects
-  // only the profiles that use it, even when they share the same review.
+  // One missing Maths or Physics view affects only the profiles that use it, even when they share the same review.
   for (const [suffix, affected, number] of [
-    [courseProof + 'physik/wagenfahrt.md', /^de-de-gym-/, 6],
-    [courseProof + 'physik/wagenfahrt-stapel.md', /^de-de-gym-/, 6],
-    [courseProof + 'physik/wagenfahrt-stapel.actual.json', /^de-de-gym-/, 6],
     // The revised answer on reading a graph reaches every profile except those that only prepare the motion.
-    [courseProof + 'physik/wagenfahrt-karte.md', /^(?!de-(rp-gym-seki-|(?:by|bw)-gym-sekii-)physics)/, 108],
-    [courseProof + 'physik/wagenfahrt-karte.actual.json', /./, 115],
-    ['/chat-de-prediction.json', /^de-de-gym-/, 6],
-    ['/chat-de-camera.json', /^de-de-gym-/, 6],
-    ['/chat-de-limits.json', /^de-de-gym-.*physics-lk/, 4],
-    ['/physik/de-de-gym-physics-lk.view.json', /de-de-gym-physics-lk/, 2],
+    [courseProof + 'physik/wagenfahrt-karte.md', /^(?!de-(rp-gym-seki-|(?:by|bw)-gym-sekii-)physics)/, 102],
+    [courseProof + 'physik/wagenfahrt-karte.actual.json', /./, 109],
     ['/mathematik/de-be-sekii-gk.view.json', /^de-be-gym-sekii-physics-/, 3],
     ['/mathematik/de-bw-seki.view.json', /^de-bw-gym-seki-physics:/, 1],
     ['/physik/de-by-seki.view.json', /^de-by-gym-seki-physics:/, 1],
@@ -757,7 +788,7 @@ test('Motion evidence applies only to the independently reviewed learner project
     assert.deepEqual(surviving(missing), unaffected, suffix)
   }
   for (const land of ['bb', 'st', 'ni', 'nw', 'hb']) {
-    const affected = withCart.filter(p => p.jurisdiction === 'DE-' + land.toUpperCase()).map(p => p.key)
+    const affected = local.filter(p => p.jurisdiction === 'DE-' + land.toUpperCase()).map(p => p.key)
     const unaffected = reviewed.filter(key => !affected.includes(key))
     const shared = land === 'ni' || land === 'nw'
     const chat = '/chat-' + (shared ? 'ni-nw' : land) + '.json'

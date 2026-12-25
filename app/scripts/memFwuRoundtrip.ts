@@ -673,6 +673,10 @@ const shouldWriteStrictCurricularPart = (
 
 const compactJsonLiteral = (value: JsonValue | undefined) => value === undefined ? null : JSON.stringify(value)
 
+/** What the reified LP reference of a goal visualization carries. A link with further fields keeps its complete JSON. */
+const REIFIED_GOAL_VISUALIZATION_FIELDS = new Set<string>(['type', 'resourceType', 'role', 'skillpilotId', 'title', 'url',
+  'provider', 'description', 'altText', 'lang', 'license', 'reviewStatus', 'titleEn', 'descriptionEn', 'altTextEn'])
+
 const compactResourceLinksForRdf = (value: JsonValue | undefined): JsonValue | undefined => {
   if (!Array.isArray(value)) {
     return value
@@ -681,7 +685,8 @@ const compactResourceLinksForRdf = (value: JsonValue | undefined): JsonValue | u
     if (!link || typeof link !== 'object' || Array.isArray(link)) {
       return link
     }
-    return link.type === 'goal-visualization' && link.resourceType === 'image' ? null : link
+    return link.type === 'goal-visualization' && link.resourceType === 'image'
+      && Object.keys(link).every((field) => REIFIED_GOAL_VISUALIZATION_FIELDS.has(field)) ? null : link
   })
 }
 
@@ -1445,7 +1450,7 @@ const findEntry = (entries: ZipEntryRecord[], archiveRoot: string, relativePath:
   return entry
 }
 
-const readGoalClassifications = (archiveRoot: string, entries: ZipEntryRecord[]) => {
+export const readGoalSemantics = (archiveRoot: string, entries: ZipEntryRecord[]) => {
   const canonicalEntry = entries.find((entry) => (
     entry.path.startsWith(`${archiveRoot}/data/canonical/`) && entry.path.endsWith('.landscape.json')
   ))
@@ -1456,7 +1461,14 @@ const readGoalClassifications = (archiveRoot: string, entries: ZipEntryRecord[])
     JSON.parse(entryText(canonicalEntry, 'canonical landscape')) as JsonValue,
     'canonical landscape',
   )
-  return classifyGoalsForFwu(Array.isArray(landscape.goals) ? landscape.goals : [])
+  const goals = Array.isArray(landscape.goals) ? landscape.goals : []
+  const resourceLinksByGoal = new Map<string, JsonValue[]>()
+  goals.forEach((goal) => {
+    const data = jsonObject(goal, 'canonical goal')
+    const goalId = stringValue(data.id)
+    if (goalId && Array.isArray(data.resourceLinks)) resourceLinksByGoal.set(goalId, data.resourceLinks)
+  })
+  return { goalClassifications: classifyGoalsForFwu(goals), resourceLinksByGoal }
 }
 
 const requiredManifestString = (data: Record<string, JsonValue>, key: string, context: string) => {
@@ -1506,7 +1518,7 @@ const isSafeArchiveRootSegment = (value: string) => (
   && isSafePackagePathSegment(value)
 )
 
-const readGoalVisualizationAssets = (archiveRoot: string, entries: ZipEntryRecord[]): GoalVisualizationAsset[] => {
+export const readGoalVisualizationAssets = (archiveRoot: string, entries: ZipEntryRecord[]): GoalVisualizationAsset[] => {
   const manifestPath = `${archiveRoot}/data/resources/goal-visualizations.json`
   const manifestEntry = entries.find((entry) => entry.path === manifestPath)
   if (!manifestEntry) {
@@ -1622,12 +1634,12 @@ const assertNoUnsupportedBinaryEntries = (
   }
 }
 
-const writeGoalVisualizationSemantics = (
+export const writeGoalVisualizationSemantics = (
   write: (line: string) => void,
   archiveRoot: string,
   assets: GoalVisualizationAsset[],
   counts: SemanticCounts,
-  goalClassifications: Map<string, GoalFwuClassification>,
+  { goalClassifications, resourceLinksByGoal }: ReturnType<typeof readGoalSemantics>,
 ) => {
   assets.forEach((asset) => {
     const goal = goalIri(archiveRoot, asset.goalId)
@@ -1663,6 +1675,14 @@ const writeGoalVisualizationSemantics = (
     write(tripleLine(image, `${SCHEMA}inLanguage`, literal(asset.lang)))
     write(tripleLine(image, `${DCTERMS}title`, langLiteral(asset.title, asset.lang)))
     write(tripleLine(image, `${DCTERMS}description`, langLiteral(asset.description, asset.lang)))
+
+    // The package index only carries the primary language.
+    const link = optionalJsonObject(resourceLinksByGoal.get(asset.goalId)?.[asset.order])
+    if (link?.type === 'goal-visualization' && link.resourceType === 'image') {
+      writeStringField(write, image, `${DCTERMS}title`, link.titleEn, 'en')
+      writeStringField(write, image, `${DCTERMS}description`, link.descriptionEn, 'en')
+      writeStringField(write, image, `${SCHEMA}accessibilitySummary`, link.altTextEn, 'en')
+    }
   })
 }
 
@@ -1742,7 +1762,7 @@ const writeIndependentFile = (target: string, content: Buffer) => {
   writeFileSync(target, content)
 }
 
-const writeLandscapeSemantics = (
+export const writeLandscapeSemantics = (
   write: (line: string) => void,
   archiveRoot: string,
   entries: ZipEntryRecord[],
@@ -2542,16 +2562,16 @@ const writeSemanticTriples = (
   ontologyDir: string,
   goalVisualizationAssets: GoalVisualizationAsset[],
 ) => {
-  const goalClassifications = readGoalClassifications(archiveRoot, entries)
+  const goalSemantics = readGoalSemantics(archiveRoot, entries)
   writePackageHeaderSemantics(write, archiveRoot, inputZipPath, ontologyDir)
 
-  writeLandscapeSemantics(write, archiveRoot, entries, counts, goalClassifications)
+  writeLandscapeSemantics(write, archiveRoot, entries, counts, goalSemantics.goalClassifications)
   writeViewSemantics(write, archiveRoot, entries, counts)
   writeMappingSemantics(write, archiveRoot, entries, counts)
   writeSourceSemantics(write, archiveRoot, entries, counts)
   writeCardSemantics(write, archiveRoot, entries, counts)
   writeExternalDependencySemantics(write, archiveRoot, entries, counts)
-  writeGoalVisualizationSemantics(write, archiveRoot, goalVisualizationAssets, counts, goalClassifications)
+  writeGoalVisualizationSemantics(write, archiveRoot, goalVisualizationAssets, counts, goalSemantics)
 }
 
 const writeBufferedText = (
@@ -2799,7 +2819,7 @@ const writeSlimRdf = async (options: CliOptions) => {
   const sourceCoreSha256 = sha256File(sourceCorePath)
   const { archiveRoot, entries } = readEntries(options.zipPath)
   const goalVisualizationAssets = readGoalVisualizationAssets(archiveRoot, entries)
-  const goalClassifications = readGoalClassifications(archiveRoot, entries)
+  const goalSemantics = readGoalSemantics(archiveRoot, entries)
   assertNoUnsupportedBinaryEntries(archiveRoot, entries, goalVisualizationAssets)
   const counts = emptyCounts()
   const slimDir = options.slimDir
@@ -2847,7 +2867,7 @@ const writeSlimRdf = async (options: CliOptions) => {
       description: 'package metadata, canonical goals, contains/requires edges, program placements, external references',
       emit: (write) => {
         writePackageHeaderSemantics(write, archiveRoot, options.zipPath, options.ontologyDir)
-        writeLandscapeSemantics(write, archiveRoot, entries, counts, goalClassifications)
+        writeLandscapeSemantics(write, archiveRoot, entries, counts, goalSemantics.goalClassifications)
         writeExternalDependencySemantics(write, archiveRoot, entries, counts, { semanticIris: true })
       },
     },
@@ -2879,7 +2899,7 @@ const writeSlimRdf = async (options: CliOptions) => {
         archiveRoot,
         goalVisualizationAssets,
         counts,
-        goalClassifications,
+        goalSemantics,
       ),
     },
   ]

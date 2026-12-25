@@ -1,0 +1,956 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "b8bff462-0ca4-5830-b75e-e004c1766179",
+ "label": "shared-electron-pairs",
+ "title": "Gemeinsame Elektronenpaare",
+ "taskId": "e53e9dfa-240b-51f4-885d-14cdec1a3355",
+ "contentSha256": "sha256:826bb92ab56652663a82262c162804d68227730c6ee090d4a4c446addb2b97df",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "connector: turn 7: the coach mistyped the name of confirm_skillpilot_completion_contract; the host refused the call, and the coach repeated it correctly in the same turn",
+  "turn 7: working note in English before [opaque:57c3c4924f6974d2]: \"Guidance: confirm contract first, reload, then set active goal.\""
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "48e2259ec6e8a48a2e8cc14bf20b965030582f73",
+  "backendBuild": "48e2259ec6e8a48a2e8cc14bf20b965030582f73",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:25713e2f9b55996c43d7c50bf228c54300d67cd1af060a7aee4e28c83aa84dec"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:5f6a1fb31dfe3372380c89e36b5c4d2cb9db9866ed578841832bd2edb47f8bbb",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:3a0c1b8482aa64735efb06b63b6bea4d6d251d080cf8536dc69aabd0636e8257",
+    "scripts/config/claude-plugin-e2e.json": "sha256:b35c2bc41c76ef8b8c8cf26c8c97e66fea5d03286e0a82a679e49019e2e06284",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:4f7f19c4e20176a56366e79106499d554bf78100d8d3a42be67dcbe12a0a48ca"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-096f1b61",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "shared-electron-pairs"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 11,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-096f1b61/autopilot/walk-autopilot-transcript-11.json",
+   "finalSha256": "sha256:6156bf5089eb1922bdb208095fdebbaaf1ee30759ce0e273f89f98d339204bd8",
+   "sha256": "sha256:d5801ba7a654af9f8232c4c21e64663133364401321a3ac2949e2ca07f068ff6",
+   "bytes": 38085,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 18,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "bbe038e9-86ed-5ec6-ab33-316758ddb16d",
+   "chosenBy": "backend",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "bbe038e9-86ed-5ec6-ab33-316758ddb16d",
+     "completed": true,
+     "turn": 2,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "e74f5301-70d3-5869-bd3d-79a5763a1718",
+     "completed": true,
+     "turn": 5,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 3,
+   "conversation": 1,
+   "stoppedAtGoalId": "e74f5301-70d3-5869-bd3d-79a5763a1718",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 4,
+   "newLearningSession": true,
+   "resumedAtGoalId": "e74f5301-70d3-5869-bd3d-79a5763a1718",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "e53e9dfa-240b-51f4-885d-14cdec1a3355",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:47a698a9165c8a9a6bd0ff33427eb3688296d7d0fd2d7f77b34e69a9e5ea0afc",
+    "rubricRevision": "sha256:54fe54790a2676dc5fe8b363e366fc8346b8bd27c6708a287a7f1af8aa1f94eb",
+    "fingerprint": "sha256:cef41cdafb9f1c8cd21a50c446a576e5d53b9348abd27d4c158c06346baa3ce7",
+    "passedAt": "2026-12-24T19:24:50.306398Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 7,
+   "taskCoverage": 0.983,
+   "handedInTurn": 8,
+   "evaluatedInTurn": 8,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 8,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 8,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:47a698a9165c8a9a6bd0ff33427eb3688296d7d0fd2d7f77b34e69a9e5ea0afc",
+    "rubricRevision": "sha256:54fe54790a2676dc5fe8b363e366fc8346b8bd27c6708a287a7f1af8aa1f94eb",
+    "fingerprint": "sha256:cef41cdafb9f1c8cd21a50c446a576e5d53b9348abd27d4c158c06346baa3ce7",
+    "passedAt": "2026-12-24T19:24:50.306398Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "22991e2d-8dbf-57f6-a5a0-6558acf65b34",
+   "toTitle": "Stickstoff in zwei Modellen",
+   "to": {
+    "outside": true
+   },
+   "turn": 10,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "bbe038e9-86ed-5ec6-ab33-316758ddb16d",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 2,
+   "goalId": "e74f5301-70d3-5869-bd3d-79a5763a1718",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 7,
+   "goalId": "e53e9dfa-240b-51f4-885d-14cdec1a3355",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": true,
+   "offered": 1
+  },
+  {
+   "turn": 10,
+   "goalId": "22991e2d-8dbf-57f6-a5a0-6558acf65b34",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [
+  {
+   "turn": 7,
+   "kind": "workingNote",
+   "language": "en",
+   "beforeTool": "[opaque:57c3c4924f6974d2]",
+   "text": "Guidance: confirm contract first, reload, then set active goal."
+  }
+ ],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T19:22:44.877Z",
+   "endedAt": "2026-12-24T19:23:18.641Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-24T19:23:19.297Z",
+   "endedAt": "2026-12-24T19:25:22.048Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "bbe038e9-86ed-5ec6-ab33-316758ddb16d": "Elektronenpaarbindung mit Orbitalüberlappung erklären",
+  "e74f5301-70d3-5869-bd3d-79a5763a1718": "Orbitalmodell und Valenzstrichschreibweise anwenden",
+  "e53e9dfa-240b-51f4-885d-14cdec1a3355": "Die abgerissenen Etiketten",
+  "22991e2d-8dbf-57f6-a5a0-6558acf65b34": "Stickstoff in zwei Modellen",
+  "1e519951-9850-5a07-ac82-d9f0075e3d05": "Lernkarten - Atombau und Bindung"
+ },
+ "cost": {
+  "coachUsd": 0.6925,
+  "learnerUsd": 0.1699,
+  "totalUsd": 0.8624
+ },
+ "startedAt": "2026-12-24T19:22:44.877Z",
+ "finishedAt": "2026-12-24T19:25:22.048Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Elektronenpaarbindung mit Orbitalüberlappung erklären\n\nSchön, dass du weitermachst! Eine Frage vorab: Hast du dieses Lernziel schon einmal bearbeitet? Falls ja, was hast du dabei schon gelöst? Ich kann nämlich nicht sehen, was du in früheren Gesprächen gemacht hast.\n\n**Einstieg:** Ein Wetterballon kann mit Helium oder mit Wasserstoff gefüllt sein. Im Helium fliegen einzelne Atome umher. Im Wasserstoffgas sind es fast nur Zweiergruppen, also H₂. Warum bilden sich im Wasserstoffgas Paare, im Helium aber nicht?\n\nSchreib mir gern deine erste Idee dazu. Falls das Thema neu für dich ist, erkläre ich es dir auch direkt Schritt für Schritt."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 7,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "bbe038e9-86ed-5ec6-ab33-316758ddb16d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e74f5301-70d3-5869-bd3d-79a5763a1718"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "bbe038e9-86ed-5ec6-ab33-316758ddb16d",
+      "expectedStateVersion": 7
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bbe038e9-86ed-5ec6-ab33-316758ddb16d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.8
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich glaube, Helium hat schon eine volle Außenschale mit 2 Elektronen und ist deshalb zufrieden. Wasserstoff hat nur 1 Elektron und teilt es sich mit einem anderen H-Atom, damit beide auch 2 Elektronen haben.",
+   "coach": [
+    "Das ist ein guter Anfang. Du zählst richtig: Helium hat 2 Elektronen, Wasserstoff nur 1. Die Edelgasregel hilft beim Zählen. Sie erklärt aber noch nicht, **was** die Atome zusammenhält. „Die Atome wollen eine volle Schale“ ist kein Grund, denn Atome wollen nichts. Dafür brauchen wir das Orbitalmodell.\n\n**Orbital:** So nennen wir im Modell den Raum um den Kern, in dem du das Elektron mit hoher Wahrscheinlichkeit antriffst. In ein Orbital passen höchstens 2 Elektronen.\n\n- **Wasserstoffatom:** Das Orbital ist mit 1 Elektron *einfach besetzt*. Es hat also noch Platz.\n- **Zwei H-Atome nähern sich:** Ihre einfach besetzten Orbitale überlappen sich. Die zwei Elektronen halten sich nun häufiger zwischen den Kernen auf.\n- **Der Zusammenhalt:** Beide positiven Kerne ziehen dieses gemeinsame Elektronenpaar an. Diese Anziehung hält die Atome zusammen. Das ist die Elektronenpaarbindung, und der Strich in H–H steht für das Paar.\n- **Der Abstand:** Die Kerne stoßen sich gegenseitig ab. Bei sehr kleinem Abstand überwiegt diese Abstoßung. Deshalb bleibt im H₂ ein Abstand von etwa 74 pm.\n- **Warum nur Paare?** Das gemeinsame Orbital ist jetzt voll. Für das Elektron eines dritten Atoms ist darin kein Platz.\n- **Warum Helium einzeln bleibt:** Sein Orbital ist schon im einzelnen Atom mit 2 Elektronen besetzt. Es gibt kein einfach besetztes Orbital, das sich überlappen könnte.\n\n**Aufgabe „Zwei verschiedene Atome“:**\nIn einem Molekül Chlorwasserstoff HCl sind die Kerne etwa 127 pm voneinander entfernt. Du kannst beim Chloratom zwischen einem vollen und einem einfach besetzten Orbital wählen.\n\n1. Welches passt für die Bindung mit dem Wasserstoffatom? Erkläre, wie diese Bindung zustande kommt.\n2. Stell dir vor, du könntest die Kerne weit auseinanderziehen. Was ändert sich an der Überlappung, und warum kostet das Trennen Kraft?\n\nAntworte in deinen eigenen Worten. Du musst nicht alles perfekt formulieren."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bbe038e9-86ed-5ec6-ab33-316758ddb16d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1.** Das Chloratom hat 7 Außenelektronen. Von seinen Orbitalen sind also einige voll und eines nur einfach besetzt. Für die Bindung passt das einfach besetzte Orbital, denn nur dort ist noch Platz für ein zweites Elektron. Die Bindung kommt so zustande: Das einfach besetzte Orbital von Chlor überlappt mit dem einfach besetzten Orbital von Wasserstoff. Die zwei Elektronen sind nun häufiger zwischen den Kernen und bilden ein gemeinsames Paar. Beide Kerne ziehen dieses Paar an, und das hält H und Cl zusammen. Das ist die Elektronenpaarbindung H–Cl. Die vollen Orbitale von Chlor können nicht überlappen, weil dort kein Platz mehr ist.\n\n**2.** Ziehe ich die Kerne auseinander, wird die Überlappung kleiner. Dann sind die Elektronen weniger zwischen den Kernen, und die Anziehung durch beide Kerne wird schwächer. Bei sehr großem Abstand gibt es keine Überlappung und keine Bindung mehr. Das Trennen kostet Kraft, weil ich gegen die Anziehung der beiden Kerne auf das gemeinsame Elektronenpaar arbeiten muss. Bei 127 pm halten sich Anziehung und Abstoßung der Kerne im Gleichgewicht.\n\nStimmt das so, vor allem bei der Auswahl des Orbitals?",
+   "coach": [
+    "Ja, das stimmt. Du hast das einfach besetzte Orbital gewählt, und deine Begründung passt.\n\n- **Orbital-Auswahl:** Nur das einfach besetzte Orbital des Chloratoms kann mit dem Orbital des Wasserstoffatoms überlappen. Die vollen Orbitale können das nicht, weil dort kein Platz mehr ist.\n- **Bindung:** Die zwei Elektronen sind häufiger zwischen den Kernen. Beide Kerne ziehen dieses gemeinsame Paar an, und das hält H und Cl zusammen.\n- **Auseinanderziehen:** Die Überlappung wird kleiner und die Anziehung schwächer. Das Trennen kostet Kraft, weil du gegen diese Anziehung arbeitest.\n- **Zu deiner Einordnung der 127 pm:** Das ist der Gleichgewichtsabstand, bei dem sich die Anziehung durch das Paar und die Abstoßung der Kerne ausgleichen.\n\nZusammen mit deiner Antwort zu Helium und Wasserstoff hast du damit gezeigt, dass du das Lernziel „Elektronenpaarbindung mit Orbitalüberlappung erklären“ beherrschst. Es ist als gemeistert gespeichert.\n\nDas nächste Thema ist „Orbitalmodell und Valenzstrichschreibweise anwenden“. Dabei zeichnest du Valenzelektronen von Atomen und Ionen, zum Beispiel Fluor und Fluorid. Passt es für dich, damit weiterzumachen? Oder möchtest du vorher noch etwas zum aktuellen Thema fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "bbe038e9-86ed-5ec6-ab33-316758ddb16d",
+      "expectedStateVersion": 7
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "bbe038e9-86ed-5ec6-ab33-316758ddb16d",
+      "savedMastery": 1,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e74f5301-70d3-5869-bd3d-79a5763a1718",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e74f5301-70d3-5869-bd3d-79a5763a1718",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.5,
+    "learner": 7.2
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, danke für die gute Arbeit heute! Dein Fortschritt ist gespeichert. Wenn du weitermachen möchtest, startest du auf skillpilot.com einfach wieder mit „Lernen starten“. Bis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e74f5301-70d3-5869-bd3d-79a5763a1718",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.3
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Orbitalmodell und Valenzstrichschreibweise anwenden\n\nAuf einer Zahnpastatube steht „mit Fluorid“. Wie zeigst du auf einem Zettel, was ein Fluorid-Ion von einem Fluoratom unterscheidet?\n\n**Das Modell in Kürze**\n- Du betrachtest nur die äußeren Elektronen, die Valenzelektronen.\n- Für Atome der 2. und 3. Periode zeichnest du vier gleichwertige Kreise (Orbitale). Ein Punkt im Kreis steht für ein Elektron, zwei Punkte stehen für ein volles Orbital.\n- Du verteilst die Elektronen zuerst einzeln, ein Punkt pro Kreis. Erst danach bildest du Paare.\n- In der Valenzstrichschreibweise steht an jeder Seite des Symbols ein Strich für ein Paar oder ein Punkt für ein einzelnes Elektron.\n\n**Beispiel Fluor:** F hat 7 Valenzelektronen. Die erste Runde setzt 4 Punkte. Die übrigen 3 Elektronen machen aus drei Kreisen Paare. Es ergeben sich drei Striche und ein Punkt um das F. Nimmt F ein Elektron auf, entsteht [F]⁻ mit vier Strichen in eckigen Klammern und der Ladung rechts oben außen.\n\n**Beispiel Natrium:** Na gibt sein einziges Valenzelektron ab. Es entsteht Na⁺ ohne Punkt.\n\nDu hast schon Vorwissen, denn die Ionenbildung mit der Edelgasregel ist erledigt. Hast du dich mit diesem Ziel schon einmal beschäftigt? Was davon konntest du bereits lösen?\n\n**Aufgabe: „Ein Strich zu früh?“**\n\nEin Stickstoffatom hat fünf Valenzelektronen. In einem erfundenen Hefteintrag stehen um N zwei Striche und ein Punkt.\n\n1. Stimmt die Zahl der Elektronen? Zeige mit vier Kreisen, wie du die Elektronen im Modell verteilst. Erkläre und berichtige den Fehler.\n2. In einem Salz kommt Stickstoff als Nitrid-Ion N³⁻ vor. Was ändert sich in den Kreisen und am Symbol? Zeichne oder beschreibe beide Darstellungen für das Ion.\n\nDu kannst alle Zeichnungen auch in Worten beschreiben."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e74f5301-70d3-5869-bd3d-79a5763a1718",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "e74f5301-70d3-5869-bd3d-79a5763a1718",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e74f5301-70d3-5869-bd3d-79a5763a1718",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.6
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Mit dem Modell habe ich mich nur kurz beschäftigt. Die Ionenbildung mit der Edelgasregel konnte ich schon. Hier ist meine Lösung:\n\n**1. Zahl der Elektronen und Fehler**\nIch rechne: 2 Striche · 2 = 4 Elektronen, dazu 1 Punkt = 1 Elektron, zusammen 5. Die Zahl stimmt also, N hat 5 Valenzelektronen.\n\nDer Fehler liegt in der Verteilung. Ich verteile zuerst einzeln auf vier Kreise: ● ● ● ●. Das fünfte Elektron macht aus einem Kreis ein Paar: ●● ● ● ●. Es gibt also einen Strich und drei Punkte. Im Hefteintrag sind zwei Orbitale doppelt besetzt und nur eins einfach, ein Orbital bleibt leer. Das ist falsch, weil erst alle Kreise einzeln besetzt werden müssen, bevor Paare entstehen.\n\nRichtig ist: N mit einem Strich und drei einzelnen Punkten um das Symbol.\n\n**2. Nitrid-Ion N³⁻**\nDie Ladung 3− heißt, dass N 3 Elektronen aufnimmt: 5 + 3 = 8 Valenzelektronen.\n\n- Kreise: Die drei einzelnen Elektronen bekommen je einen Partner. Dann sind alle vier Kreise voll, jeder mit ●●.\n- Symbol: [N]³⁻ mit vier Strichen um das N, also oben, unten, links und rechts. Das Ganze steht in eckigen Klammern, die Ladung 3− steht rechts oben außen.\n\nKontrolle: 4 Striche · 2 = 8 Elektronen, das passt. Das Ion hat dieselbe Elektronenzahl wie Neon (Edelgasregel).",
+   "coach": [
+    "Das war eine sehr saubere Lösung. In meiner Einschätzung hast du dieses Lernziel (Orbitalmodell und Valenzstrichschreibweise anwenden) gemeistert, und es ist gespeichert.\n\n**Was du gezeigt hast**\n- Du hast die Elektronen im Hefteintrag richtig nachgezählt: 2 · 2 + 1 = 5. Die Zahl stimmt also.\n- Du hast den Fehler genau benannt. Der zweite Strich kam zu früh, denn erst müssen alle vier Kreise einzeln besetzt sein.\n- Du hast das N-Atom richtig dargestellt, mit einem Paar und drei einzelnen Elektronen.\n- Beim Nitrid-Ion hast du 5 + 3 = 8 Valenzelektronen berechnet. In beiden Darstellungen sind alle vier Kreise voll, und das Ion steht in eckigen Klammern mit der Ladung 3− rechts oben außen.\n- Deine Kontrolle mit 4 Strichen · 2 = 8 und der Bezug zur Edelgasregel (Neon) zeigen, dass du das Modell verstanden hast.\n\nAls Nächstes ist eine Karteikarte aus dieser Einheit fällig. Ich schlage vor, sie zuerst zu üben. Danach käme das Ziel „Die abgerissenen Etiketten“. Das ist eine Prüfung, in der du ein Atom und sein Ion rekonstruierst und erklärst, was die Atome im Molekül zusammenhält.\n\nPasst es für dich, so weiterzumachen? Oder möchtest du noch bei diesem Thema bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e74f5301-70d3-5869-bd3d-79a5763a1718",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e74f5301-70d3-5869-bd3d-79a5763a1718",
+      "savedMastery": 1,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "e53e9dfa-240b-51f4-885d-14cdec1a3355"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.1,
+    "learner": 9.4
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "In dieser Einheit ist 1 Karteikarte fällig. Du kannst sie jetzt im Kartenfenster üben.\n\nSag mir danach einfach Bescheid, wenn du fertig bist. Dann machen wir mit dem nächsten Ziel weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "1e519951-9850-5a07-ac82-d9f0075e3d05",
+      "practiceScopeId": "b8bff462-0ca4-5830-b75e-e004c1766179",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 9,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.7,
+    "learner": 2
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich bin mit der Karteikarte fertig. Wir können mit dem nächsten Ziel weitermachen.",
+   "coach": [
+    "Guidance: confirm contract first, reload, then set active goal.",
+    "Dein aktives Lernziel: Die abgerissenen Etiketten\n\nDas ist eine Prüfung. Du bearbeitest alles allein und gibst am Ende einmal ab. Vorher kann ich keinen Teil prüfen und keine Hinweise geben. Du kannst maximal 12 Punkte erreichen.\n\n**Aufgabe**\n\nBei einem erfundenen Kartenspiel gehören ein Atom, ein Atom-Ion und ein Molekül desselben Elements zusammen. Die Etiketten fehlen. Auf der Rückseite der Molekülkarte steht noch „Zwei gleiche Atome, insgesamt 34 Elektronen, ungeladen“. Zur Wahl stehen Schwefel S, Chlor Cl und Argon Ar mit den Ordnungszahlen 16, 17 und 18. Bei allen drei Atomen sind zehn Elektronen in den inneren Schalen.\n\n**A · Die Karten ergänzen**\n- Welches Atom gehört zu diesem Kartensatz? Zeige, wie du von der Elektronenzahl des Moleküls auf die Zahl der Außenelektronen des Atoms kommst.\n- Zeichne für die Atomkarte die äußeren Orbitale mit ihren Elektronen und daneben das Symbol mit Punkten und Strichen. Du kannst beide Darstellungen auch in Worten beschreiben.\n- Für die Ionenkarte nimmt das Atom gerade so viele Elektronen auf, bis seine Außenschale voll ist. Stelle das Ion auf dieselben beiden Arten dar, mit Ladung.\n- Welches neutrale Atom hat ebenso viele Elektronen wie das Ion? Erkläre anhand der Kerne, warum die beiden verschiedene Elementsymbole tragen.\n- Erkläre mit den Orbitalen der beiden Atome, wie das Molekül zusammenhält.\n- Zeige durch Zählen der Außenelektronen, warum du das Molekül nicht aus zwei Kopien der Ionenkarte zusammensetzen kannst.\n\n**B · Wie nah dürfen die Kerne kommen?**\nAuf der Molekülkarte lässt sich der Kernabstand verstellen. Der normale Abstand beträgt rund 199 pm. Ein erfundener Spieltipp lautet: „Schieb die Kerne ganz dicht zusammen. Die Zahl der Elektronen bleibt gleich. Nach der Edelgasregel müsste das Molekül dann genauso stabil sein.“\n- Was stimmt daran?\n- Erkläre mit den Kräften, ob die Kerne so dicht beieinander bleiben.\n\nSchick deine vollständige Lösung gesammelt ab, wenn du fertig bist. Wenn du nicht weiterkommst, kannst du auch ab, was du hast. Dann wird es so bewertet, wie es ist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "e53e9dfa-240b-51f4-885d-14cdec1a3355",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "e53e9dfa-240b-51f4-885d-14cdec1a3355"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "foreign",
+     "name": "[opaque:57c3c4924f6974d2]",
+     "input": {},
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "e53e9dfa-240b-51f4-885d-14cdec1a3355",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "e53e9dfa-240b-51f4-885d-14cdec1a3355"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "e53e9dfa-240b-51f4-885d-14cdec1a3355",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 11
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e53e9dfa-240b-51f4-885d-14cdec1a3355",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e53e9dfa-240b-51f4-885d-14cdec1a3355",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 21.6,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil A**\n\n**1. Welches Atom?**\nDas Molekül besteht aus zwei gleichen Atomen mit zusammen 34 Elektronen. Pro Atom sind das 34 : 2 = 17 Elektronen. Ungeladen heißt: Elektronenzahl = Protonenzahl = Ordnungszahl 17, also Chlor. Das Molekül ist Cl₂.\nAußenelektronen: 17 − 10 innere = 7 Valenzelektronen.\nKontrolle: 2 · 7 = 14 Außenelektronen plus 2 · 10 = 20 innere ergibt 34. ✔\n\n**2. Atomkarte Cl**\n- Orbitale: Zuerst verteile ich einzeln: ● ● ● ●. Die restlichen 3 Elektronen machen Paare. Das ergibt ●● ●● ●● ●, also drei volle Kreise und ein halb besetzter.\n- Symbol: Cl mit drei Strichen und einem Punkt, zum Beispiel Striche oben, unten und links, Punkt rechts.\n\n**3. Ionenkarte**\nCl nimmt 1 Elektron auf. Dann hat es 7 + 1 = 8 Außenelektronen, alle vier Kreise sind voll: ●● ●● ●● ●●.\nSymbol: [Cl]⁻ mit vier Strichen in eckigen Klammern, Ladung rechts oben außen.\nKontrolle: Das Ion hat insgesamt 17 + 1 = 18 Elektronen.\n\n**4. Gleiche Elektronenzahl, anderes Symbol**\nDas neutrale Atom mit 18 Elektronen ist Argon (Ar). Cl⁻ hat 17 Protonen im Kern, Ar hat 18 Protonen. Die Protonenzahl (Kernladung) legt das Element fest, nicht die Elektronenzahl. Deshalb tragen die beiden verschiedene Symbole, obwohl sie gleich viele Elektronen haben. Cl⁻ hat 17 positive Ladungen und 18 negative, daher die Ladung 1−. Ar hat 18 und 18, ist also neutral.\n\n**5. Zusammenhalt im Molekül**\nJedes Cl-Atom hat ein halb besetztes Orbital mit einem einzelnen Elektron. Bei Annäherung überlappen die beiden halb besetzten Orbitale. Die zwei Elektronen bilden ein gemeinsames Elektronenpaar (bindendes Paar), das zu beiden Atomen gehört. Beide positiven Kerne ziehen dieses Paar an, und diese Anziehung hält die Atome zusammen. Jedes Atom hat nun 3 eigene freie Paare plus das gemeinsame Paar, also 8 Außenelektronen (Edelgasregel).\nValenzstrich: |Cl̲–Cl̲| mit je drei freien Paaren und einem Strich dazwischen.\n\n**6. Warum nicht aus zwei Cl⁻?**\nZwei Cl⁻ haben zusammen 2 · 8 = 16 Außenelektronen. Das Molekül hat aber nur 2 · 7 = 14. Außerdem sind bei Cl⁻ alle vier Orbitale voll. Es gibt kein einzelnes Elektron und keinen freien Platz, der mit dem Partner überlappen könnte. Zudem stoßen sich zwei negative Ionen ab. Die Gesamtzahl wäre auch 2 · 18 = 36 statt 34 Elektronen. Das passt nicht zur Karte.\n\n**Teil B**\n\n**Was stimmt?**\nDie Elektronenzahl bleibt gleich (34), und im Molekül erreicht jedes Atom durch das gemeinsame Paar 8 Außenelektronen. Das ist die Edelgasregel. Sie erklärt, warum die Bindung günstig ist.\n\n**Was stimmt nicht? Kräfte**\nDie Edelgasregel sagt nichts über den Abstand. Der Abstand von 199 pm ist der Abstand, bei dem sich die Kräfte ausgleichen:\n- Anziehung: Die Kerne ziehen das gemeinsame Elektronenpaar an.\n- Abstoßung: Die beiden positiven Kerne stoßen sich ab, ebenso die Elektronen der inneren Schalen.\n\nSchiebt man die Kerne viel dichter zusammen, wächst die Abstoßung zwischen den Kernen und den Elektronen stark an und überwiegt die Anziehung. Die Kerne werden dann auseinandergedrückt und gehen wieder auf rund 199 pm zurück. Sie bleiben also nicht dicht beieinander, und das Molekül wäre bei dem kleinen Abstand nicht stabiler, sondern instabiler. Der Spieltipp ist deshalb falsch.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 12 von 12 Punkte. Bestanden.** Das Lernziel „Die abgerissenen Etiketten“ ist in meiner Einschätzung gemeistert und gespeichert.\n\n**Bewertung nach Kriterien**\n\n- **A1, Atomkarte (3/3):** Du bist sauber von 34 : 2 = 17 Elektronen auf Chlor gekommen und hast 17 − 10 = 7 Außenelektronen berechnet. Die Gegenprobe 14 + 20 = 34 war gut. Die Orbitale (drei Paare, ein einzelnes Elektron) und das Symbol (drei Striche, ein Punkt) stimmen.\n- **A2, Ionenkarte (3/3):** [Cl]⁻ hat vier Striche, die Klammern und die Ladung sind richtig. Dein Vergleich mit Argon war genau: 17 gegen 18 Protonen. Die Kernladung legt das Element fest, nicht die Elektronenzahl.\n- **A3, Zusammenhalt (3/3):** Du hast den Zusammenhalt richtig mit der Anziehung beider Kerne auf das gemeinsame Paar aus zwei überlappenden, einfach besetzten Orbitalen erklärt. Du hast die Edelgasregel nicht als Ursache genannt. Außerdem hast du die 14 Außenelektronen des Moleküls den 16 der beiden Ionen gegenübergestellt.\n- **B, Kernabstand (3/3):** Du hast richtig benannt, dass die Elektronenzahl gleich bleibt und das Molekül die Edelgasregel erfüllt. Du hast auch erkannt, dass die Regel nur beim Zählen hilft und keine Kraft ist. Bei zu kleinem Abstand überwiegt die Abstoßung, und die Kerne bewegen sich wieder auf etwa 199 pm auseinander.\n\nDie Musterlösung deckt sich mit deiner Argumentation. Dein Zusatz, dass sich zwei negative Ionen abstoßen, ist ein richtiger weiterer Grund.\n\nAlle drei Ziele dieser Einheit „Gemeinsame Elektronenpaare“ sind damit gemeistert. Die Frontier ist leer. Du kannst jetzt einen Abschnitt wählen, zum Beispiel „Klasse 10“, oder eine andere Prüfung direkt versuchen. Du kannst auch hier Schluss machen. Möchtest du weitermachen, und wenn ja, womit?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "e53e9dfa-240b-51f4-885d-14cdec1a3355",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e53e9dfa-240b-51f4-885d-14cdec1a3355",
+      "expectedStateVersion": 11,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e53e9dfa-240b-51f4-885d-14cdec1a3355",
+      "savedMastery": 1,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.9,
+    "learner": 17.9
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung, das hilft mir. Ich habe heute noch Zeit und möchte gern weiterlernen. Als Abschnitt würde ich „Klasse 10“ nehmen, wie du es vorgeschlagen hast. Womit fangen wir dort an?",
+   "coach": [
+    "Der Abschnitt „Klasse 10“ ist jetzt dein Rahmen. Dort hast du 3 von 59 Zielen und 1 von 21 Pflichtprüfungen geschafft. Einen festen „ersten Schritt“ gibt es nicht, du wählst selbst. Das sind die Möglichkeiten:\n\n**Zum Lernfokus hinzufügen** (Themen zum Lernen)\n- Fossilen CO₂-Anstieg mit dem Kohlenstoffkreislauf begründen\n- pH-Werte in Alltag, Technik und Biologie erörtern\n- Brønsted-Konzept anwenden\n- Redox- und Säure-Base-Reaktionen unterscheiden\n\n**Unterstützung starten** (Hilfe beim Einstieg)\n- Chemische Daten nachvollziehbar dokumentieren\n- Lösungsvorgänge mit dem Teilchenmodell beschreiben\n- Zwischen Stoffebene und Teilchenebene wechseln\n- Chemische Alltagsfragen und prüfbare Hypothesen formulieren\n\n**Prüfung direkt versuchen**, wenn du schon Vorwissen zeigen möchtest. Dort gibt es zum Beispiel „Stickstoff in zwei Modellen“, „Wohin gehören die Fluoratome?“ und „Warum verschwinden die Kristalle wieder?“. Es gibt noch weitere Prüfungen.\n\nDu hast gerade Orbitalmodell, Valenzstrichschreibweise und Ionen geübt. Zum Anknüpfen passt deshalb vielleicht „Stickstoff in zwei Modellen“. Ob das wirklich zu deinem Stand passt, kann ich daraus nicht ableiten. Das ist nur ein Vorschlag nach dem Titel.\n\nWomit möchtest du weitermachen? Nenne mir einfach den Titel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "choose_skillpilot_completion_route",
+     "input": {
+      "choice": "Abschnitt wählen: Klasse 10",
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "chooseCompletionRoute",
+       "guidance": "unavailable",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 9,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich nehme „Stickstoff in zwei Modellen“, wie du es vorgeschlagen hast. Das knüpft direkt an das Orbitalmodell und die Valenzstrichschreibweise an. Ich bearbeite die Prüfung gern allein und gebe am Ende alles gesammelt ab.",
+   "coach": [
+    "Dein aktives Lernziel: Stickstoff in zwei Modellen\n\nDas ist eine Prüfung. Du arbeitest allein und gibst am Ende alles gesammelt ab. Vorher kann ich nichts prüfen und keine Hinweise geben. Du kannst maximal 12 Punkte erreichen.\n\n**Aufgabe**\n\n**A · Vom Metall zu zwei Verbindungen**\n\nFür einen Lernfilm sollst du die fehlenden Erklärungen schreiben. Magnesium ist ein Metall mit zwei Außenelektronen. Stickstoff und Wasserstoff sind Nichtmetalle. Ein Stickstoffatom hat fünf Außenelektronen.\n\n1. Im ersten Bild wandert ein Außenelektron im reinen Magnesium weit von seinem ursprünglichen Atomrumpf weg. Warum hält das Metall trotzdem zusammen? Erkläre mit der Bewegung der Elektronen auch, warum es Strom leitet.\n2. Dann reagiert Magnesium mit Stickstoff zu Magnesiumnitrid.\n   - Welche Art von Verbindung erwartest du bei diesen beiden Elementen?\n   - Erkläre mit der Edelgasregel, wie die Teilchen entstehen.\n   - Was hält sie im festen Stoff zusammen?\n   - Leite die Formel aus dem Ladungsausgleich ab.\n3. Die letzte Szene zeigt eine Verbindung aus Stickstoff und Wasserstoff. Im Modell stecken in neun gleichen, voneinander getrennten Teilchen insgesamt 18 Stickstoffatome und 36 Wasserstoffatome.\n   - Leite aus diesen Zahlen die Formel für das Schild ab.\n   - Erkläre, welche Art von Verbindung hier vorliegt und wie die Elektronen die Atome im Teilchen zusammenhalten.\n   - Begründe mit der Richtung der Bindungen, warum du hier anders mit den Zahlen umgehst als bei Magnesiumnitrid.\n\n**B · Ein Schild für Flussspat**\n\nIm Inneren des Kristalls hat jedes Calcium-Ion acht Fluorid-Ionen als nächste Nachbarn. Um jedes Fluorid-Ion sitzen vier Calcium-Ionen. Die Ionen sind Ca²⁺ und F⁻.\n\nEin erfundener Vorschlag lautet: „Ich zähle vom Calcium-Ion aus acht gleich nahe Fluorid-Ionen. Also schreibe ich CaF₈ als Molekülformel auf das Schild.“\n- Prüfe die Zählung und verbessere das Schild.\n- Zeige mit beiden Nachbarzahlen, wie oft jedes Fluorid-Ion mitgezählt wird.\n- Begründe die Art der Formel mit der Anziehung im Kristall.\n- Prüfe dein Ergebnis an den Ladungen.\n\nSchick deine vollständige Lösung gesammelt ab, wenn du fertig bist. Wenn du nicht weiterkommst, kannst du auch ab, was du hast. Dann wird es so bewertet, wie es ist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "choose_skillpilot_completion_route",
+     "input": {
+      "choice": "Prüfung direkt versuchen: Stickstoff in zwei Modellen",
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "unavailable",
+       "activeGoalId": "22991e2d-8dbf-57f6-a5a0-6558acf65b34",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "22991e2d-8dbf-57f6-a5a0-6558acf65b34",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 10.3,
+    "learner": 2.9
+   }
+  }
+ ]
+}

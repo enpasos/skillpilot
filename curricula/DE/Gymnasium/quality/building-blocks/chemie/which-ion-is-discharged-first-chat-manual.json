@@ -1,0 +1,867 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "78d0d286-27a4-5e80-89ba-224ec9cae32f",
+ "label": "which-ion-is-discharged-first",
+ "title": "Welches Ion wird zuerst entladen?",
+ "taskId": "86471544-4293-5d35-83b6-ac0013ae850b",
+ "contentSha256": "sha256:149c97015ffe5027aff67a747debc8aed4fbdf08147e2a6c9d3d54e0d037d461",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "48e2259ec6e8a48a2e8cc14bf20b965030582f73",
+  "backendBuild": "48e2259ec6e8a48a2e8cc14bf20b965030582f73",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:d5fe09c30f2857bfe97e2a071dec7133d31a175adea4510f5feb4b47aa6db9c9"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:5f6a1fb31dfe3372380c89e36b5c4d2cb9db9866ed578841832bd2edb47f8bbb",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:3a0c1b8482aa64735efb06b63b6bea4d6d251d080cf8536dc69aabd0636e8257",
+    "scripts/config/claude-plugin-e2e.json": "sha256:b35c2bc41c76ef8b8c8cf26c8c97e66fea5d03286e0a82a679e49019e2e06284",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:4f7f19c4e20176a56366e79106499d554bf78100d8d3a42be67dcbe12a0a48ca"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-c22aef7a",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "which-ion-is-discharged-first"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 11,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-c22aef7a/manual/walk-manual-transcript-11.json",
+   "finalSha256": "sha256:0289b7890efacad857dee2113353cbc2335584b05d436bf725eca534096502cd",
+   "sha256": "sha256:0f00de5d1bc61df74977e30a0ac176c7af52d4ee91d7013d3c6558415379476a",
+   "bytes": 39591,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 28,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "3eada74b-25b8-55dc-811a-acb473196f53",
+   "chosenBy": "learner by a plain request to continue",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "3eada74b-25b8-55dc-811a-acb473196f53",
+     "completed": true,
+     "turn": 5,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 2,
+   "conversation": 1,
+   "stoppedAtGoalId": "3eada74b-25b8-55dc-811a-acb473196f53",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 3,
+   "newLearningSession": true,
+   "resumedAtGoalId": "3eada74b-25b8-55dc-811a-acb473196f53",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "86471544-4293-5d35-83b6-ac0013ae850b",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:e68eb14cb8f8f63e519914d77006db7da0360e96a1cf8ddd3e4766b526a182a7",
+    "rubricRevision": "sha256:b72ff4af601b1da619b6487048c4b8183090d7847209b01324bbb93a796f8a8f",
+    "fingerprint": "sha256:944fd68af30d5594cc2b0ecc8272cfd828ad6459ba86e31f8139fee327b0389b",
+    "passedAt": "2026-12-24T19:21:58.932345Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 6,
+   "taskCoverage": 0.922,
+   "handedInTurn": 7,
+   "evaluatedInTurn": 7,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 7,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 7,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:e68eb14cb8f8f63e519914d77006db7da0360e96a1cf8ddd3e4766b526a182a7",
+    "rubricRevision": "sha256:b72ff4af601b1da619b6487048c4b8183090d7847209b01324bbb93a796f8a8f",
+    "fingerprint": "sha256:944fd68af30d5594cc2b0ecc8272cfd828ad6459ba86e31f8139fee327b0389b",
+    "passedAt": "2026-12-24T19:21:58.932345Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "0e3f849b-133d-57da-882c-0d67c3eb05b8",
+   "toTitle": "Faraday-Gesetze qualitativ erklären",
+   "to": {
+    "outside": true
+   },
+   "turn": 10,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "3eada74b-25b8-55dc-811a-acb473196f53",
+   "preparedStart": true,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 6,
+   "goalId": "86471544-4293-5d35-83b6-ac0013ae850b",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 10,
+   "goalId": "0e3f849b-133d-57da-882c-0d67c3eb05b8",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T19:19:53.608Z",
+   "endedAt": "2026-12-24T19:20:22.153Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-24T19:20:23.387Z",
+   "endedAt": "2026-12-24T19:22:50.385Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "3eada74b-25b8-55dc-811a-acb473196f53": "Ionenentladung und Überspannung deuten",
+  "86471544-4293-5d35-83b6-ac0013ae850b": "Die Flüssigkeit im Strahlenschutzfenster",
+  "0e3f849b-133d-57da-882c-0d67c3eb05b8": "Faraday-Gesetze qualitativ erklären",
+  "b781745a-256e-52b2-8d86-c1072845ccdd": "Standard-Wasserstoff-Halbzelle erklären"
+ },
+ "cost": {
+  "coachUsd": 0.739,
+  "learnerUsd": 0.2328,
+  "totalUsd": 0.9718
+ },
+ "startedAt": "2026-12-24T19:19:53.608Z",
+ "finishedAt": "2026-12-24T19:22:50.385Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Ich habe dein nächstes Lernziel aktiviert und das Bild dazu angezeigt. Jetzt geht es los.\n\nDein aktives Lernziel: Ionenentladung und Überspannung deuten\n\n**Die Ausgangsfrage:** Chlor für Schwimmbäder gewinnt man aus konzentrierter Kochsalzlösung. Zwei Grafitstäbe tauchen in die Lösung. Am Pluspol könnten Chlorid-Ionen zu Chlor oder Wasser zu Sauerstoff reagieren. Nach den Potenzialen wäre Sauerstoff im Vorteil (+0,82 V gegenüber +1,36 V für Chlor). Trotzdem entsteht vor allem Chlor.\n\nWas vermutest du, woran das liegt? Eine erste Idee reicht, auch eine unsichere. Wenn dir der Begriff „Überspannung“ noch nichts sagt, erkläre ich ihn dir gern an diesem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "3eada74b-25b8-55dc-811a-acb473196f53"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "3eada74b-25b8-55dc-811a-acb473196f53",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 10
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3eada74b-25b8-55dc-811a-acb473196f53",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "3eada74b-25b8-55dc-811a-acb473196f53",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3eada74b-25b8-55dc-811a-acb473196f53",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.5
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, dass die Reaktion von Wasser zu Sauerstoff gehemmt ist, also dass sie trotz des günstigeren Potenzials viel langsamer abläuft. Der Begriff „Überspannung“ sagt mir noch nichts, kannst du ihn mir an diesem Beispiel erklären?",
+   "coach": [
+    "Deine Vermutung stimmt. Die Sauerstoffbildung an Grafit ist kinetisch gehemmt. Diese Hemmung beschreibt man mit der Überspannung.\n\n**Was Überspannung bedeutet**\nDas Potenzial aus der Tabelle gilt für den Idealfall ohne Hemmung. Soll aber ein merklicher Strom fließen, muss die Elektrode über dieses Potenzial hinaus verschoben werden. Diese zusätzliche Verschiebung ist die Überspannung. Sie hängt von der Reaktion und vom Elektrodenmaterial ab. Man addiert sie mit Vorzeichen: Am Pluspol erhöht sie das nötige Potenzial, am Minuspol senkt sie es.\n\n**Am Pluspol im Beispiel**\n\n| | Potenzial | Überspannung | Summe |\n| --- | --- | --- | --- |\n| Sauerstoff | +0,82 V | +0,95 V | **+1,77 V** |\n| Chlor | +1,36 V | +0,12 V | **+1,48 V** |\n\nSauerstoff ist stark gehemmt (0,95 V), Chlor kaum (0,12 V). Dadurch kehrt sich die Reihenfolge um. Am Pluspol zählt der niedrigste Wert, also Chlor mit +1,48 V. Sauerstoff bräuchte 0,29 V mehr.\n\n**Am Minuspol**\nWasserstoff aus Wasser liegt bei −0,41 V. Mit der Überspannung von −0,62 V ergibt sich −1,03 V. Natrium-Ionen (−2,71 V) liegen viel tiefer. Am Minuspol zählt der höchste Wert, also entsteht Wasserstoff.\n\n**Zersetzungsspannung für Chlor und Wasserstoff**\n1,48 V − (−1,03 V) = **2,51 V**\n\nEin Hinweis zum Begriff: „Überspannung“ heißt nicht, dass der Regler zu hoch steht. Sie beschreibt die Hemmung an der Elektrode.\n\n**Jetzt bist du dran.** Ich habe eine ähnliche Aufgabe, in der du selbst rechnest:\n\nIn einer sauren Lösung sind Cu²⁺- und Ni²⁺-Ionen gelöst, dazu Sulfat-Ionen, die nicht reagieren. Zwei Grafitstäbe tauchen ein. Die Potenziale sind:\n\n| es entsteht | Potenzial |\n| --- | --- |\n| Nickel | −0,26 V |\n| Wasserstoff aus Wasser | −0,18 V |\n| Kupfer | +0,34 V |\n| Sauerstoff aus Wasser | +1,05 V |\n\nFür Sauerstoff an Grafit gilt eine Überspannung von +0,95 V. Alle anderen Überspannungen vernachlässigst du zunächst, ebenso den Spannungsverlust in der Lösung. Am Pluspol zählt der niedrigste Wert, am Minuspol der höchste.\n\n1. Welche beiden Stoffe entstehen zuerst? Begründe das mit den Potenzialen und berechne die Zersetzungsspannung. Die Überspannung des Sauerstoffs gehört dazu.\n2. Ordne alle vier Werte in einem Spannungsdiagramm oder in einer Liste von oben nach unten. In welchem Spannungsbereich bekommst du Kupfer ohne Nickel?\n\nDen dritten Teil, in dem die Wasserstoffüberspannung eine Rolle spielt, stelle ich danach. Schreib mir gern auch Zwischenschritte auf."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3eada74b-25b8-55dc-811a-acb473196f53",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.8,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Kein Problem, danke fürs Lernen heute. Wenn du weitermachst, setzen wir bei der Kupfer-Nickel-Aufgabe an. Bis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3eada74b-25b8-55dc-811a-acb473196f53",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.2
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Ionenentladung und Überspannung deuten\n\nWir machen mit der Elektrolyse weiter. Du hast „Elektrolyse beschreiben“ und „Spannungsreihen nutzen“ schon gelernt, darauf baut dieses Ziel auf.\n\n**Die Ausgangsfrage:** Chlor für Schwimmbäder gewinnt man aus konzentrierter Kochsalzlösung. Am Pluspol entsteht dabei vor allem Chlor. Die Potenziale würden aber eher Sauerstoff aus Wasser begünstigen (+0,82 V gegenüber +1,36 V für Chlor). Warum entsteht trotzdem Chlor?\n\n**Zum Einstieg:** Hast du schon eine Idee, was die Überspannung damit zu tun haben könnte? Wenn du magst, sag mir kurz in eigenen Worten, was du dir darunter vorstellst. Wenn der Begriff neu ist, erkläre ich ihn dir gern mit einem konkreten Beispiel.\n\nDanach bekommst du eine Aufgabe, die du allein löst: „Zwei Metalle aus einer Münze“. Darin gibt es Kupfer-Ionen und Nickel-Ionen an Grafitelektroden. Du sollst bestimmen, was zuerst entsteht, ein Spannungsdiagramm anlegen und einen Spannungsbereich begründen.\n\nWenn du lieber gleich mit der Aufgabe startest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3eada74b-25b8-55dc-811a-acb473196f53",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "3eada74b-25b8-55dc-811a-acb473196f53",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3eada74b-25b8-55dc-811a-acb473196f53",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.3
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich glaube, Überspannung heißt, dass man für die Abscheidung eines Stoffes an einer Elektrode mehr Spannung braucht, als das Potenzial eigentlich sagt, weil die Reaktion gehemmt ist. Vielleicht ist die Sauerstoffentwicklung an Grafit so stark gehemmt, dass dann Chlor zuerst entsteht, aber ganz sicher bin ich nicht.",
+   "coach": [
+    "Das stimmt, und deine Vermutung trifft den Kern.\n\n**Überspannung:** Eine Reaktion ist an einer Elektrode gehemmt. Damit trotzdem ein merklicher Strom fließt, muss sich das Elektrodenpotenzial über den reinen Potenzialwert hinaus verschieben. Die Überspannung hängt von der Reaktion und vom Elektrodenmaterial ab.\n\n**Dein Fall, Sauerstoff an Grafit:** Die Sauerstoffentwicklung ist dort stark gehemmt. Das Beispiel rechnet mit +0,95 V Überspannung.\n\n| Pluspol | Potenzial | Überspannung | Summe |\n| --- | --- | --- | --- |\n| Sauerstoff | +0,82 V | +0,95 V | +1,77 V |\n| Chlor | +1,36 V | +0,12 V | +1,48 V |\n\nAm Pluspol zählt der niedrigste Wert. Das ist Chlor mit 1,48 V und liegt 0,29 V unter Sauerstoff. Deshalb entsteht zuerst Chlor. Viel Chlorid in der Lösung begünstigt Chlor zusätzlich.\n\nÜberspannung bedeutet also nicht, dass der Regler zu hoch steht. Sie ist eine Hemmung der Elektrodenreaktion.\n\n**Deine Aufgabe, bitte allein lösen: „Zwei Metalle aus einer Münze“**\n\nIn einer sauren Lösung sind Cu²⁺-Ionen, Ni²⁺-Ionen und Sulfat-Ionen, die nicht reagieren. Zwei Grafitstäbe tauchen ein. Es gelten diese Potenziale:\n\n| es entsteht | Potenzial |\n| --- | --- |\n| Nickel | −0,26 V |\n| Wasserstoff aus Wasser | −0,18 V |\n| Kupfer | +0,34 V |\n| Sauerstoff aus Wasser | +1,05 V |\n\nFür Sauerstoff an Grafit rechnest du mit +0,95 V Überspannung. Alle anderen Überspannungen vernachlässigst du zunächst. Im Modell wird ein Produkt am Pluspol ab seinem Wert aufwärts nachweisbar und am Minuspol ab seinem Wert abwärts. Der Spannungsverlust in der Lösung wird vernachlässigt.\n\n1. Welche beiden Stoffe entstehen zuerst? Begründe es mit den Potenzialen und berechne ihre Zersetzungsspannung. Die Überspannung des Sauerstoffs gehört dazu.\n2. Ordne alle vier Werte in einem Spannungsdiagramm oder in einer Liste von oben nach unten. In welchem Bereich muss die Spannung liegen, damit du Kupfer ohne Nickel bekommst?\n3. Die Kupfer-Ionen sind jetzt entfernt, und das Potenzial für Wasserstoff bleibt gleich. Seine Überspannung ist aber unbekannt. Bei 2,30 V scheidet sich Nickel ab. Die Wasserstoffbildung bleibt laut Analyse unter der im Modell angesetzten Nachweisgrenze. Warum überrascht das? Berechne das Potenzial am Minuspol und leite eine strenge Untergrenze für den Betrag der Wasserstoffüberspannung her.\n\nSchreib deinen Lösungsweg gern Schritt für Schritt auf."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3eada74b-25b8-55dc-811a-acb473196f53",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.4,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Aufgabe 1**\nAm Pluspol kann nur Wasser reagieren, denn Sulfat reagiert nicht. Sauerstoff braucht 1,05 V + 0,95 V Überspannung = 2,00 V.\nAm Minuspol wird zuerst der Stoff mit dem höchsten Potenzial abgeschieden. Das ist Kupfer mit +0,34 V, vor Wasserstoff (−0,18 V) und Nickel (−0,26 V).\nEs entstehen also zuerst Kupfer und Sauerstoff.\nZersetzungsspannung: U = 2,00 V − 0,34 V = **1,66 V**.\n\n**Aufgabe 2**\nListe von oben nach unten, mit der Überspannung bei Sauerstoff:\n- Sauerstoff: +2,00 V (1,05 + 0,95)\n- Kupfer: +0,34 V\n- Wasserstoff: −0,18 V\n- Nickel: −0,26 V\n\nDie Spannung ist U = E(Pluspol) − E(Minuspol). Daraus ergibt sich:\n- Kupfer ab 2,00 − 0,34 = 1,66 V\n- Wasserstoff ab 2,00 − (−0,18) = 2,18 V\n- Nickel ab 2,00 − (−0,26) = 2,26 V\n\nFür Kupfer ohne Nickel muss gelten: **1,66 V ≤ U < 2,18 V**. In diesem Bereich entsteht auch noch kein Wasserstoff. Wasserstoff würde ja vor Nickel entstehen, solange seine Überspannung vernachlässigt wird.\n\n**Aufgabe 3**\nEs überrascht, weil Wasserstoff mit −0,18 V ein höheres Potenzial hat als Nickel mit −0,26 V. Ohne Überspannung müsste er also vor dem Nickel entstehen, und das tut er nicht.\nPotenzial am Minuspol bei 2,30 V: E(Minus) = E(Plus) − U = 2,00 V − 2,30 V = **−0,30 V**.\nDas liegt unter −0,26 V, also scheidet sich Nickel ab. Damit sich kein Wasserstoff bildet, muss sein effektiver Wert (−0,18 V − |η|) unter −0,30 V liegen:\n−0,18 − |η| < −0,30, also |η| > 0,12 V.\nDie Wasserstoffüberspannung muss also **streng größer als 0,12 V** sein.\nProbe: Bei |η| = 0,12 V läge der Wert genau bei −0,30 V und wäre gerade erreicht. Deshalb gilt \"größer\" und nicht \"größer gleich\".",
+   "coach": [
+    "Sehr gut gelöst. Das Lernziel „Ionenentladung und Überspannung deuten“ ist nach meiner Einschätzung gemeistert und gespeichert.\n\n**Was bei dir gestimmt hat:**\n- **Aufgabe 1:** Du hast richtig begründet, dass am Pluspol nur Wasser reagieren kann. Die Überspannung hast du dabei berücksichtigt: 1,05 V + 0,95 V = 2,00 V. Am Minuspol hast du Kupfer als Erstes erkannt und die Zersetzungsspannung von 1,66 V richtig berechnet.\n- **Aufgabe 2:** Deine geordnete Liste und die Schwellenspannungen (1,66 V, 2,18 V und 2,26 V) stimmen. Gefragt war der Bereich für Kupfer ohne Nickel. Der reicht bis unter 2,26 V, weil erst dort Nickel einsetzt. Du hast die Grenze zusätzlich bei 2,18 V gesetzt, damit auch noch kein Wasserstoff entsteht. Das ist eine strengere Bedingung als gefragt, aber sauber begründet.\n- **Aufgabe 3:** Das Potenzial am Minuspol von −0,30 V und die Untergrenze |η| > 0,12 V sind richtig. Dass es „größer“ und nicht „größer gleich“ heißt, hast du ebenfalls richtig begründet.\n\nAuch deine Anfangsidee, dass Überspannung eine Hemmung der Elektrodenreaktion ist, war schon richtig.\n\nAls Nächstes steht eine Prüfungsaufgabe an: „Die Flüssigkeit im Strahlenschutzfenster“. Dabei geht es um eine Zinkbromid-Lösung. Sie wird wie eine schriftliche Klausur bearbeitet, mit allen Teilaufgaben auf einmal und ohne Hilfe zwischendurch.\n\nPasst es für dich, damit weiterzumachen? Oder möchtest du vorher noch Fragen zur Überspannung klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "3eada74b-25b8-55dc-811a-acb473196f53",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "3eada74b-25b8-55dc-811a-acb473196f53",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "86471544-4293-5d35-83b6-ac0013ae850b"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.5,
+    "learner": 12.2
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Die Flüssigkeit im Strahlenschutzfenster\n\nDas ist eine Prüfungsaufgabe, die wie eine schriftliche Klausur abläuft. Du bearbeitest alles allein und gibst einmal komplett ab. Vorher kann ich nichts prüfen, bestätigen oder dir Hinweise geben. Wenn du nicht weiterkommst, kannst du abgeben, was du hast, und es wird so bewertet. Du kannst die Prüfung auch ohne Punktzahl verlassen. Es gibt maximal **12 Punkte**.\n\n---\n\n**Aufgabe**\n\nIn Strahlenschutzfenstern kann eine klare, schwere Zinkbromid-Lösung die Strahlung abschwächen. Ein Betrieb will daraus Zink und Brom zurückgewinnen. Betrieb und Versuchsdaten sind erfunden. Die verdünnte, schwach saure Lösung enthält viele Zink-Ionen, Zn²⁺, und Bromid-Ionen, Br⁻. Spuren von Blei-Ionen, Pb²⁺, verunreinigen sie. Eine Wand trennt die Produkte, lässt aber Ionen zum Ladungsausgleich durch. Rechne nur mit den folgenden möglichen Produkten und den für das Modell vorgegebenen Potenzialen.\n\n| es entsteht | Potenzial |\n| --- | --- |\n| Wasserstoff aus Wasser | −0,31 V |\n| Zink | −0,76 V |\n| Blei | −0,29 V |\n| Brom | +1,07 V |\n| Sauerstoff aus Wasser | +0,92 V |\n\nNimm für den Vergleich bei gleicher Stromstärke pro Fläche folgende Beispielwerte für die Überspannung an:\n- Wasserstoff an Silber: −0,22 V\n- Wasserstoff an glattem Platin: −0,16 V\n- Wasserstoff an Blei: −0,71 V\n- Wasserstoff an Zink: −0,77 V\n- Sauerstoff an fein verteiltem Platin: +0,77 V\n\nVernachlässige die Überspannungen für Metalle und Brom sowie in Teil A den Widerstand der Lösung.\n\n**A · Vorhersage und Versuch**\n\nStell dir zuerst vor, keine Reaktion wäre gehemmt. Man erhöht die Spannung langsam.\n- In welcher Reihenfolge würden die drei Stoffe am Minuspol auftauchen?\n- Welcher Stoff käme am Pluspol zuerst?\n- Begründe beides.\n- Stell die beiden Elektrodenreaktionen auf, mit denen die Elektrolyse beginnen würde, und berechne ihre Zersetzungsspannung.\n\nNun entfernt der Betrieb die Blei-Ionen. Die übrigen Potenziale bleiben gleich. Am Minuspol dient ein Bleiblech als Elektrode, am Pluspol fein verteiltes Platin. Bei der kleinsten Spannung, bei der die Elektrolyse im Modell dauerhaft läuft, beobachtet man einen Zinkbelag und braune Schlieren von Brom.\n- Erkläre das Ergebnis mit den Überspannungen und berechne die Zersetzungsspannung.\n- Wie verändert der Zinkbelag die Bildung von Wasserstoff im Vergleich zum blanken Blei? Begründe.\n\nSpäter ersetzt ein unbeschriftetes Blech den Minuspol. Es besteht aus Silber, glattem Platin, Blei oder Zink. Die Zersetzungsspannung beträgt nun 1,60 V. Am Blech steigen Gasblasen auf, am Pluspol entsteht weiter Brom.\n- Aus welchem Metall ist das Blech? Leite es aus der Spannung her.\n- Warum wächst bei dieser Spannung kein Zink?\n\n**B · Mehr Spannung**\n\nBei einem weiteren Test mit der gereinigten Lösung besteht der Minuspol aus Zink, der Pluspol aus fein verteiltem Platin. Pia meint: „Mit 4 V fließt mehr Strom. Was über die Zersetzungsspannung hinausgeht, ist alles Überspannung. Gase entstehen dabei keine.“\n\nTatsächlich steigt die Stromstärke. Bei 4 V misst man am Minuspol −1,20 V und am Pluspol +1,80 V. Der Rest der Spannung fällt am Widerstand der Lösung ab.\n- Prüfe Pias Aussagen.\n- Welche Gase können laut Modell an den beiden Polen entstehen?\n- Vergleiche die gemessenen Potenziale mit den jeweiligen Grenzen.\n- Erkläre den Begriff Überspannung.\n- Berechne den Spannungsanteil, der auf den Widerstand entfällt.\n\n---\n\nSchick mir deine vollständige Lösung gern in einer Nachricht. Rechenwege und Begründungen sollten dabei erkennbar sein."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "86471544-4293-5d35-83b6-ac0013ae850b",
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 12
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "86471544-4293-5d35-83b6-ac0013ae850b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "86471544-4293-5d35-83b6-ac0013ae850b",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.8,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Aufgabe A**\n\n*Ohne Hemmung, Minuspol:* Es scheidet sich zuerst der Stoff mit dem höchsten Potenzial ab. Die Reihenfolge ist Blei (−0,29 V), dann Wasserstoff (−0,31 V), dann Zink (−0,76 V).\n\n*Pluspol:* Sauerstoff (+0,92 V) liegt niedriger als Brom (+1,07 V). Deshalb kommt Sauerstoff zuerst.\n\n*Reaktionen zu Beginn:*\n- Minuspol: Pb²⁺ + 2 e⁻ → Pb\n- Pluspol: 2 H₂O → O₂ + 4 H⁺ + 4 e⁻\n- Zersetzungsspannung: U = 0,92 V − (−0,29 V) = **1,21 V**\n\n*Ohne Blei-Ionen, Bleiblech und fein verteiltes Platin:*\n- Minuspol: Wasserstoff an Blei braucht −0,31 V − 0,71 V = −1,02 V. Zink braucht −0,76 V (ohne Überspannung). Zink liegt höher, also scheidet sich Zink ab.\n- Pluspol: Sauerstoff braucht 0,92 V + 0,77 V = 1,69 V. Brom braucht 1,07 V. Brom liegt niedriger, also entsteht Brom. Das erklärt die braunen Schlieren.\n- U = 1,07 V − (−0,76 V) = **1,83 V**\n\n*Zinkbelag:* An Zink braucht Wasserstoff −0,31 V − 0,77 V = −1,08 V. Das ist negativer als an Blei (−1,02 V). Die Wasserstoffbildung ist am Zinkbelag also stärker gehemmt und noch unwahrscheinlicher als am blanken Blei.\n\n*Unbeschriftetes Blech:* Am Pluspol entsteht Brom bei +1,07 V. Bei U = 1,60 V gilt für den Minuspol E = 1,07 V − 1,60 V = −0,53 V.\n- Für Wasserstoff gilt −0,31 V + (−η) = −0,53 V, also η = 0,22 V. Das passt zu **Silber**.\n- Probe: Glattes Platin ergäbe −0,47 V und damit 1,54 V. Blei ergäbe −1,02 V und damit 2,09 V. Zink ergäbe −1,08 V und damit 2,15 V. Nur Silber ergibt 1,60 V.\n\n*Warum wächst kein Zink?* Das Potenzial am Minuspol liegt bei −0,53 V. Zink braucht −0,76 V oder weniger, und dafür wären 1,83 V nötig. Bei 1,60 V ist das nicht erreicht.\n\n**Aufgabe B**\n\n*Gase am Minuspol (Zink):* Zink scheidet sich ab ab −0,76 V. Wasserstoff entsteht ab −0,31 V − 0,77 V = −1,08 V.\n- Gemessen sind −1,20 V. Das liegt unter beiden Grenzen, also entstehen Zink und **Wasserstoff**.\n\n*Gase am Pluspol (Platin):* Brom entsteht ab +1,07 V. Sauerstoff entsteht ab 0,92 V + 0,77 V = 1,69 V.\n- Gemessen sind +1,80 V. Das liegt über beiden Grenzen, also entstehen Brom und **Sauerstoff**.\n\n*Pias Aussagen:*\n- „Mit 4 V fließt mehr Strom“ stimmt.\n- „Gase entstehen keine“ ist falsch, denn H₂ und O₂ entstehen.\n- „Alles darüber ist Überspannung“ ist falsch, denn ein Teil der Spannung fällt am Widerstand der Lösung ab.\n\n*Überspannung:* Das ist die zusätzliche Verschiebung des Elektrodenpotenzials über den Potenzialwert hinaus. Sie wird nötig, weil die Elektrodenreaktion gehemmt ist. Sie hängt von der Reaktion, vom Elektrodenmaterial und von der Stromstärke pro Fläche ab. Der Widerstand der Lösung gehört nicht dazu.\n\n*Spannungsanteil am Widerstand:*\n- Die Elektroden liefern 1,80 V − (−1,20 V) = 3,00 V.\n- U_R = 4,00 V − 3,00 V = **1,00 V**\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast **12 von 12 Punkten** erreicht. Nötig waren 10. Die Prüfung ist bestanden, und in meiner Einschätzung ist das Ziel „Die Flüssigkeit im Strahlenschutzfenster“ gemeistert und gespeichert.\n\n**Bewertung der Teile**\n\n- **A1, Entladungsfolge (3/3):** Die Reihenfolge am Minuspol (Blei, Wasserstoff, Zink) hast du mit den Potenzialen begründet. Am Pluspol hast du Sauerstoff vor Brom richtig eingeordnet. Beide Teilgleichungen stimmen, ebenso die Zersetzungsspannung von 1,21 V.\n- **A2, Zink und Brom (3/3):** Du hast die Grenzen mit Überspannung berechnet: Wasserstoff an Blei bei −1,02 V und Sauerstoff an Platin bei +1,69 V. Daraus hast du Zink und Brom mit 1,83 V abgeleitet. Dass Wasserstoff an Zink (−1,08 V) noch stärker gehemmt ist als an Blei, hast du ebenfalls richtig begründet.\n- **A3, unbeschriftetes Blech (3/3):** Du hast das Minuspol-Potenzial von −0,53 V berechnet, daraus η = 0,22 V abgeleitet und das Blech als Silber erkannt. Die Gegenprobe mit den drei anderen Metallen war überzeugend. Dass kein Zink wächst, weil dafür 1,83 V nötig wären, stimmt ebenfalls.\n- **B, Pias Aussagen (3/3):** Du hast beide Elektrodenpotenziale mit den Grenzen verglichen und Pias Aussage zur Gasbildung damit widerlegt. Die Überspannung hast du richtig definiert. Sie ist eine Verschiebung der Elektrodenreaktion und hängt von Reaktion, Material und Stromstärke pro Fläche ab. Der Spannungsabfall am Widerstand (1,00 V) gehört nicht dazu. Du hast ihn korrekt als 4,00 V − 3,00 V berechnet.\n\n**Vergleich mit der Musterlösung:** Dein Lösungsweg entspricht ihr durchgehend. Besonders hilfreich war deine Gegenprobe beim Blech, weil sie zeigt, dass nur Silber zu 1,60 V passt.\n\nMit diesem Ziel sind alle Lernziele in diesem Kontext erledigt (2 von 2). Im Moment ist kein weiteres Ziel zur Auswahl veröffentlicht. Weitere Inhalte und Prüfungen findest du in deinem Personal Curriculum auf skillpilot.com.\n\nMöchtest du noch Fragen zur Aufgabe oder zur Musterlösung besprechen, oder machen wir hier Schluss?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "86471544-4293-5d35-83b6-ac0013ae850b",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "86471544-4293-5d35-83b6-ac0013ae850b",
+      "expectedStateVersion": 12,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "86471544-4293-5d35-83b6-ac0013ae850b",
+      "savedMastery": 1,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 18.8,
+    "learner": 18.9
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung, die hat mir viel gebracht. Eine Frage hätte ich noch: Bei A2 habe ich die Zersetzungsspannung von 1,83 V mit Brom und Zink berechnet. Hätte ich die Wasserstoffüberspannung an Blei dort überhaupt gebraucht, oder nur, um zu zeigen, dass Zink vor Wasserstoff entsteht?\n\nDanach würde ich heute gern noch weiterlernen, auch wenn gerade kein weiteres Ziel veröffentlicht ist. Gibt es vielleicht ein verwandtes Thema, mit dem ich anfangen kann?",
+   "coach": [
+    "**Zu deiner Frage zu A2:** Für die Zahl 1,83 V selbst hast du die Wasserstoffüberspannung an Blei nicht gebraucht. Die Rechnung 1,07 V − (−0,76 V) nutzt nur die Potenziale von Brom und Zink. Die Überspannungen waren aber für die Begründung nötig, **warum** gerade Zink und Brom die kleinste Spannung brauchen:\n\n- Am Minuspol musste Zink (−0,76 V) vor Wasserstoff stehen. Ohne Überspannung wäre Wasserstoff mit −0,31 V weit vorn. Erst die Grenze von −1,02 V an Blei schiebt ihn hinter Zink.\n- Am Pluspol gilt dasselbe für Brom und Sauerstoff mit der Grenze von +1,69 V.\n\nDie Überspannungen entscheiden also, **welche** Reaktionen das Paar mit dem kleinsten Abstand bilden. Die Zersetzungsspannung ergibt sich dann nur aus diesem Paar. Das war auch deine Rechnung.\n\n**Zum Weiterlernen:** Im Moment ist kein einzelnes Ziel direkt freigegeben. Der Lernbereich „Elektrolysen genau planen“ ist aber eng mit dem verwandt, was du gerade gemacht hast. Er enthält noch drei weitere Aufgaben:\n- „Die Lücke im Messprotokoll“\n- „Die unvollständige Skizze“\n- „Prüfung: Faraday-Gesetze quantitativ nutzen“\n\nDas ist wahrscheinlich dein natürlicher nächster Schritt. Hier würdest du nach der Frage „Was entsteht zuerst?“ lernen, **wie viel** entsteht, also Elektrolysen mit den Faraday-Gesetzen quantitativ zu rechnen.\n\nMöchtest du dort weitermachen? Dann setze ich den Fokus auf „Elektrolysen genau planen“. Das Curriculum selbst ändere ich dabei nicht. Wenn du lieber etwas anderes möchtest, sag es mir. Zur Auswahl stehen auch der Bereich „Halbjahr Q3“ und das gesamte Fach Chemie."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 9.7,
+    "learner": 3.1
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke, das hat meine Frage geklärt: Die Überspannungen entscheiden, welche Reaktionen das Paar bilden, und die Zersetzungsspannung ergibt sich nur aus diesem Paar.\n\nJa, ich möchte gern mit „Elektrolysen genau planen“ weitermachen, das passt gut als nächster Schritt. Wir können mit der ersten Aufgabe anfangen, „Die Lücke im Messprotokoll“.",
+   "coach": [
+    "Der Fokus liegt jetzt auf „Elektrolysen genau planen“.\n\n„Die Lücke im Messprotokoll“ kann ich noch nicht direkt starten. Sie ist eine Prüfungsaufgabe, und ihre Voraussetzungen fehlen noch. Der Bereich öffnet zunächst diese drei Lernziele:\n\n1. **Faraday-Gesetze qualitativ erklären:** Du begründest, wie Ladung, Elektronenzahl und molare Masse den Stoffumsatz bestimmen, ohne zu rechnen.\n2. **Standard-Wasserstoff-Halbzelle erklären:** Aufbau, Funktion und Bezugsrolle für Standardpotenziale.\n3. **Nernst-Gleichung auf galvanische Zellen anwenden (LK):** Zellspannungen unter Nichtstandardbedingungen, besonders bei Konzentrationszellen.\n\nIch empfehle das erste Ziel, **Faraday-Gesetze qualitativ erklären**. Es führt dich direkt zu „Die Lücke im Messprotokoll“ und zur Prüfung „Faraday-Gesetze quantitativ nutzen“, in denen du dann mit Ladung und Stoffmenge rechnest.\n\nMit welchem Ziel möchtest du anfangen? Wenn du „Faraday“ sagst, aktiviere ich es und wir legen los."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-sekii-chemistry-lk:structure:af3a2fef-fc3b-582a-acce-83a042349567"
+      ],
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 14
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "b781745a-256e-52b2-8d86-c1072845ccdd"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.3,
+    "learner": 2.8
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich nehme „Faraday-Gesetze qualitativ erklären“, so wie du es empfiehlst. Das passt gut als Einstieg, weil ich danach mit Ladung und Stoffmenge rechnen kann. Wir können gern loslegen.",
+   "coach": [
+    "Dein aktives Lernziel: Faraday-Gesetze qualitativ erklären\n\nWir bleiben beim Löffel im Silberbad. Zwei Löffel sollen einen Silberüberzug bekommen, einer hängt länger im Bad als der andere. Ist hinterher mehr Silber darauf?\n\nBeim Versilbern ist der Löffel die Kathode: Ein Ag⁺-Ion nimmt ein Elektron auf und bleibt als Silber-Atom zurück (Ag⁺ + e⁻ → Ag). Jedes Elektron trägt dieselbe Ladung. Aus der Ladung, die durch den Draht geflossen ist, kannst du also ablesen, wie viele Elektronen angekommen sind.\n\n**Zum Einstieg:**\n- Was passiert mit der Anzahl der Silber-Atome und mit der Silbermasse, wenn doppelt so viel Ladung fließt?\n- Reicht doppelte Zeit im Bad immer für doppelt so viel Silber?\n\nBeschreib mir gern in eigenen Worten, wie du es dir vorstellst, auch wenn du dir nicht sicher bist. Wenn dir etwas unklar ist, erkläre ich es dir mit einem Beispiel. Das gilt auch für die molare Masse, die für den zweiten Teil nötig wird. Dazu fehlt in deinem Verlauf noch ein Nachweis.\n\nDanach bekommst du die Aufgabe „Zwei Haken auf der Waage“. Dort vergleichst du Nickel- und Zinküberzüge ohne Rechnung und erklärst, was Gasbildung am Haken bewirkt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "0e3f849b-133d-57da-882c-0d67c3eb05b8",
+      "expectedStateVersion": 14,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 15
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0e3f849b-133d-57da-882c-0d67c3eb05b8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "b781745a-256e-52b2-8d86-c1072845ccdd"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "0e3f849b-133d-57da-882c-0d67c3eb05b8",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13,
+    "learner": 2.1
+   }
+  }
+ ]
+}

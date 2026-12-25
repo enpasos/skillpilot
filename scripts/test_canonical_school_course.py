@@ -21,6 +21,13 @@ def leaves(node, path=()):
         yield node, path
 
 
+def structures(nodes):
+    for node in nodes:
+        if node['kind'] == 'structure':
+            yield node
+            yield from structures(node['children'])
+
+
 def views(subject):
     folder = CATALOG.parent / 'composition-views' / subject
     result = {}
@@ -188,6 +195,23 @@ class CanonicalSchoolCourseTest(unittest.TestCase):
                 with self.subTest(profile=name, folder=folder['title']):
                     self.assertIn(folder['closingBlockId'], folder['children'])
                     self.assertGreaterEqual(len(folder['children']), 2)
+
+    def test_supervised_practice_follows_the_closing_task(self):
+        """AutoPilot takes the first open goal of a section, so an exam only a laboratory allows must not come first."""
+        source = course('chemie')
+        by_task = {t: b for b in source.blocks.values() for t in b.get('practiceIds', ())}
+        self.assertTrue(source.supervised)
+        for view in views('chemie').values():
+            sections = {n['id']: [c.get('goalId') for c in n['children']] for n in structures(view['rootNodes'])}
+            for task in source.supervised:
+                keys = sections.get(by_task[task]['id'])
+                if keys and task in keys:
+                    with self.subTest(view=view['viewId'], task=task):
+                        self.assertGreater(keys.index(task), keys.index(by_task[task]['taskId']))
+        data = deepcopy(source.data)
+        data['supervisedPracticeIds'] = [next(iter(source.goals))]
+        with self.assertRaisesRegex(ValueError, 'outside every block'):
+            Course(data, source.goals)
 
     def test_every_chemistry_card_of_a_course_is_in_exactly_one_of_its_decks(self):
         """Several full decks leave cards out by their tags, so only the selected cards count."""

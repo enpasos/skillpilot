@@ -30,21 +30,37 @@ final class NationalPlanHistory {
 
     /** A view can mention inactive prerequisites. Keep only the previously plannable goals lost in this profile. */
     private static final class FormerOffers {
-        private static final Map<String, Set<String>> LOST = readOffers();
-
-        private static Map<String, Set<String>> readOffers() {
-            String path = "/curriculum-compatibility/former-national-plan-targets-20261217.json";
-            try (var stream = NationalPlanHistory.class.getResourceAsStream(path)) {
-                if (stream == null) throw new IllegalStateException("Missing " + path);
-                return new ObjectMapper().readValue(stream, new TypeReference<>() {});
-            } catch (IOException e) {
-                throw new IllegalStateException("Cannot read " + path, e);
-            }
-        }
+        private static final Map<String, Set<String>> LOST = readGoalIds("former-national-plan-targets-20261217");
     }
 
     static boolean formerlyPlannable(Set<String> views, String id) {
         return views.stream().anyMatch(view -> FormerOffers.LOST.getOrDefault(view, Set.of()).contains(id));
+    }
+
+    /**
+     * The older tasks of the introductory year that left the course without a Land on 25 December 2026, by subject, and
+     * the collections that held nothing else, by their address in each view of that course.
+     */
+    private static final class WithdrawnTasks {
+        private static final Map<String, Set<String>> BY_SUBJECT = readGoalIds("withdrawn-national-tasks-20261225");
+    }
+
+    /**
+     * What a stored plan of the course without a Land reads as absent, because every block of that course has a closing
+     * task of its own. The tasks remain in the catalog, in the Länder and as passed results.
+     */
+    static Set<String> withdrawnTasks(String landscapeId) {
+        return landscapeId == null ? Set.of() : WithdrawnTasks.BY_SUBJECT.getOrDefault(landscapeId, Set.of());
+    }
+
+    private static Map<String, Set<String>> readGoalIds(String name) {
+        String path = "/curriculum-compatibility/" + name + ".json";
+        try (var stream = NationalPlanHistory.class.getResourceAsStream(path)) {
+            if (stream == null) throw new IllegalStateException("Missing " + path);
+            return new ObjectMapper().readValue(stream, new TypeReference<>() {});
+        } catch (IOException e) {
+            throw new IllegalStateException("Cannot read " + path, e);
+        }
     }
 
     /** Check provenance at the stored addresses, before the server translates sections to the current view. */

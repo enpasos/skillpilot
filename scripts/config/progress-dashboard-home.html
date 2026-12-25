@@ -301,7 +301,7 @@ footer {padding:18px 0 32px}
 #overview .split,#overview .legend {display:flex;align-items:center;gap:6px 20px;flex-wrap:wrap}
 #overview .split {justify-content:space-between}
 #overview .track {display:flex;height:12px;margin:14px 0 9px;border-radius:4px;overflow:hidden}
-#overview .legend span {display:flex;align-items:center;gap:5px}
+#overview .legend span {display:flex;align-items:center;gap:5px;overflow-wrap:normal}
 #overview .legend i {width:12px;height:12px;border-radius:3px}
 #overview .s0 {background:var(--track)}
 #overview .s1 {background:#729ce7}
@@ -328,6 +328,7 @@ footer {padding:18px 0 32px}
 #pace th {hyphens:manual}
 #counting summary {color:var(--blue)}
 #overview .blocks {display:grid;grid-template-columns:6.5rem 1fr 1fr;gap:6px 14px;align-items:center;margin-top:10px;font-size:13px}
+#overview .blocks.single {grid-template-columns:6.5rem 1fr}
 #overview .tiles {display:flex;flex-wrap:wrap;gap:3px;align-content:center}
 #overview .tiles button {width:15px;height:15px;border-radius:3px}
 #overview .tiles button:is(:hover,[aria-pressed=true]) {outline:2px solid var(--ink);outline-offset:1px}
@@ -338,6 +339,7 @@ footer {padding:18px 0 32px}
   #block-info {min-height:100px;max-height:35vh;overflow:auto}
   #overview button[data-block] {scroll-margin-top:36vh}
   #overview .blocks {grid-template-columns:4.8rem 1fr 1fr;gap:9px 5px;font-size:12px}
+  #overview .blocks.single {grid-template-columns:4.8rem 1fr}
   #overview .legend {display:grid;grid-template-columns:1fr 1fr;font-size:12px}
   #overview .tiles button {width:18px;height:18px}
   #pace,#pace thead {font-size:12px;table-layout:fixed}
@@ -346,6 +348,8 @@ footer {padding:18px 0 32px}
   #pace th:nth-child(2) {width:11%}
   #overview .packages>li {grid-template-columns:1fr;padding-inline:4px}
   #pace.goals :is(th,td):is(:nth-child(3),:nth-child(4),:nth-child(8)) {display:none}
+  #pace.goals th:first-child {width:26%}
+  #pace.goals th:nth-child(2) {width:17%}
   #pace.goals th:nth-child(7) {width:29%}
   #pace.goals td small {display:block;font-size:11px}
   #pace small {display:none}
@@ -353,7 +357,7 @@ footer {padding:18px 0 32px}
   #sections {font-size:12px;gap:7px 12px}
 }
 #courses {display:inline-flex;gap:3px;padding:3px;background:var(--track);border-radius:9px;max-width:100%;margin-bottom:12px}
-#courses a {padding:7px 12px;border-radius:6px;text-align:center}
+#courses a {padding:7px 12px;border-radius:6px;text-align:center;overflow-wrap:normal}
 #courses [aria-current] {background:var(--paper);color:var(--ink);box-shadow:0 1px 3px #14243b18}
 #overview .course-line {display:flex;flex-wrap:wrap;gap:6px 24px;margin-top:8px}
 #overview .algebra {grid-template-columns:7rem 1fr;gap:9px 12px}
@@ -400,8 +404,9 @@ footer {padding:18px 0 32px}
     <p>Jede Lerneinheit soll das Niveau des Kurses Lineare Algebra erreichen.</p>
   </div>
   <nav id="courses" hidden aria-label="Kurs wählen">
-    <a href="?seite=gesamt">Mathematik und Physik</a>
-    <a href="?kurs=lineare-algebra">Lineare Algebra</a>
+    <a href="?seite=gesamt" data-course="school">Mathematik und Physik</a>
+    <a href="?kurs=chemie" data-course="chemistry">Chemie</a>
+    <a href="?kurs=lineare-algebra" data-course="linearAlgebra">Lineare Algebra</a>
   </nav>
   <noscript>Bitte JavaScript aktivieren, um den Fortschritt zu sehen.</noscript>
   <p id="message" class="notice" role="status">Die erste Messung läuft. Der Stand erscheint hier automatisch.</p>
@@ -817,7 +822,7 @@ function goalSprint({current,proposal}) {
 const labels = ['leer','angefangen','alle Teile da','abgenommen']
 const view = new URLSearchParams(location.search).get('seite') || 'gesamt'
 let selectedBlock, deadline
-const algebraRequested = new URLSearchParams(location.search).get('kurs') === 'lineare-algebra'
+const requestedCourse = {'lineare-algebra':'linearAlgebra',chemie:'chemistry'}[new URLSearchParams(location.search).get('kurs')]
 function mathText(text) {
   return String(text ?? '').split(/(\$[^$]+\$)/).map(part => {
     if (!/^\$[^$]+\$$/.test(part)) return html(part.replaceAll('`',''))
@@ -1023,27 +1028,29 @@ function schoolDetails(b) {
     <span><b>M9</b> · ${open.length?'offen: '+open.join(', '):'alle fünf Kriterien ✓'}</span></div>`
 }
 function showSchool(o) {
-  const {blocks,day,pace,packages,stages,total,rule,work} = o
+  const {subjects,blocks,day,pace,packages,stages,total,rule,work} = o
+  // Where all blocks are read, only the walk in the chat is left and the pace counts M9.
+  const chat = pace.goal===4
   const states = schoolLabels.map((_,i)=>blocks.filter(b=>b.state===i).length)
   const legend = [4,3,2,1,0]
-  const terms = ['5','6','7','8','9','10','E1','E2','Q1','Q2','Q3','frei']
+  const terms = ['5','6','7','8','9','10','E1','E2','Q1','Q2','Q3','frei'].filter(t=>blocks.some(b=>b.term===t))
   const share = p => `<div class="track" aria-hidden="true">${legend.map(i=>`<i class="s${i}" style="flex:${
     p.blocks.filter(id=>blocks.find(b=>b.id===id).state===i).length}"></i>`).join('')}</div>`
   const when = m => !m.left ? (m.m9===m.total?'erreicht ✓':'nur Chat offen')
     : m.eta ? 'etwa '+date(m.eta,{day:'numeric',month:'short',year:'numeric'})
-    : `noch nicht abschätzbar<small>ab ${num(m.needs)} geprüften Bausteinen</small>`
+    : `noch nicht abschätzbar<small>ab ${m.needs>pace.done?num(m.needs)+(chat?' Bausteinen auf M9':' geprüften Bausteinen'):num(rule.days)+' Tagen'}</small>`
   const steps = work ? work.steps : []
   const active = work ? work.package : packages.findIndex(p=>p.left)
   const tiles = (term,subject) => '<div class="tiles">'+blocks.filter(b=>b.term===term && b.subject===subject).map(b=>
     `<button class="s${b.state}" data-block="${html(b.id)}" aria-pressed="false" aria-controls="block-info"
-     aria-label="${subject==='M'?'Mathematik':'Physik'} · ${html(term)} · ${html(b.name)} · ${schoolLabels[b.state]}"></button>`).join('')+'</div>'
+     aria-label="${subjects[subject]} · ${html(term)} · ${html(b.name)} · ${schoolLabels[b.state]}"></button>`).join('')+'</div>'
   const shown = Math.max(0,active)+4
   const row = (p,i) => `<li class="${i===active?'active':''}">
         <div><strong>${html(p.name)}</strong> <span class="small">${html(p.note)}</span>
         ${i===active && steps.length?`<ul>${steps.map(step=>`<li>${html(step)}</li>`).join('')}</ul>
           <span class="small">Lokaler Stand vom ${date(work.asOf,{dateStyle:'medium',timeStyle:'short'})} Uhr, zählt erst auf main</span>`:''}</div>
         <div class="small">${share(p)}${i===active?'<b>in Arbeit</b> · ':''}${num(p.read)} von ${num(p.total)} geprüft, ${num(p.m9)} auf M9${
-          p.left && !p.eta?'':'<br>'+(p.left?'geprüft ':'')+when(p)}</div></li>`
+          p.left && !p.eta?'':'<br>'+(p.left && !chat?'geprüft ':'')+when(p)}</div></li>`
   $('overview').className='school-view'
   $('overview').innerHTML = `
     <div class="panel">
@@ -1053,26 +1060,26 @@ function showSchool(o) {
       <div class="legend">${legend.map(i=>`<span><i class="s${i}"></i><b>${num(states[i])}</b> ${schoolLabels[i]}</span>`).join('')}</div>
     </div>
     <div class="panel" id="school-work">
-      <div class="split"><h2>Woran wir gerade arbeiten</h2><span class="small">und was danach kommt, in dieser Reihenfolge</span></div>
+      <div class="split"><h2>Woran wir gerade arbeiten</h2><span class="small">${chat?'Durchlauf im Chat, nach Kursteilen':'und was danach kommt, in dieser Reihenfolge'}</span></div>
       <ol class="packages">${packages.slice(0,shown).map(row).join('')}</ol>
       ${packages.length>shown?`<details class="small footnote"><summary>${arrow}${num(packages.length-shown)} weitere Pakete</summary>
         <ol class="packages" start="${shown+1}">${packages.slice(shown).map((p,i)=>row(p,i+shown)).join('')}</ol></details>`:''}
     </div>
     <div class="panel">
       <div class="split"><h2>Ziele und Prognose</h2><label>Zieldatum <input type="date" id="deadline"></label></div>
-      <table id="pace" class="goals"><thead><tr><th>Ziel</th><th>Bausteine</th><th>Aufgabe da</th><th>Lerntexte da</th><th>Geprüft bis auf Chat</th><th>M9</th><th>Fertig bei diesem Tempo</th><th>Nötig je Woche</th></tr></thead><tbody></tbody></table>
+      <table id="pace" class="goals"><thead><tr><th>Ziel</th><th>Bau&shy;steine</th><th>Aufgabe da</th><th>Lerntexte da</th><th>Ge&shy;prüft bis auf Chat</th><th>M9</th><th>Fertig bei diesem Tempo</th><th>Nötig je Woche</th></tr></thead><tbody></tbody></table>
       <p class="small footnote" id="pace-note"></p>
       <details class="small footnote" id="counting"><summary>${arrow}Wie wird gezählt?</summary>
         <p>M9 hat ein Baustein, wenn alle fünf Kriterien belegt sind: Lernweg, Abschlussaufgabe, Niveau, Durchlauf im Chat mit und ohne AutoPilot und unabhängige Abnahme. „Geprüft bis auf Chat“ heißt, dass die anderen vier erfüllt sind.</p>
         <p>Gezählt wird der ${githubLink('https://github.com/enpasos/skillpilot/blob/main/docs/qa-ci/status/school-building-block-quality-status.json','zentrale Bericht')} auf main. Ändert sich ein Baustein, verliert er seine Belege, bis sie erneuert sind.</p>
-        <p>Das Tempo zählt alle Bausteine, die seit dem ${date(pace.since,{dateStyle:'long'})} bis auf den Chat geprüft sind, je Kalendertag. Ein Datum erscheint ab ${num(rule.sample)} solchen Bausteinen und ${num(rule.days)} Tagen und reicht höchstens zehnmal so weit wie das bisher Geschaffte. Darüber hinaus wäre es geraten. Die Halbjahre folgen aufeinander, beide Fächer nebeneinander.</p>
-        <p>Das Datum gilt ohne die Durchläufe im Chat. M9 wird deshalb frühestens dann erreicht. Danach folgen die Prüfung des ganzen Kurses und vollständige Abituraufgaben.</p></details>
+        <p>Das Tempo zählt alle Bausteine, die seit dem ${date(pace.since,{dateStyle:'long'})} ${chat?'M9 erreicht haben':'bis auf den Chat geprüft sind'}, je Kalendertag. Ein Datum erscheint ab ${num(rule.sample)} solchen Bausteinen und ${num(rule.days)} Tagen und reicht höchstens zehnmal so weit wie das bisher Geschaffte. Darüber hinaus wäre es geraten.${chat?'':' Die Halbjahre folgen aufeinander, beide Fächer nebeneinander.'}</p>
+        <p>${chat?'Die Durchläufe im Chat sind im Datum enthalten.':'Das Datum gilt ohne die Durchläufe im Chat. M9 wird deshalb frühestens dann erreicht.'} Danach folgen die Prüfung des ganzen Kurses und vollständige Abituraufgaben.</p></details>
     </div>
     <div class="panel">
       <div class="split"><h2>Alle Bausteine</h2><span class="small">Ein Feld je Baustein. Antippen zeigt, was noch fehlt.</span></div>
       <div id="block-info" role="status"><strong>Was fehlt noch?</strong><br>Wähle ein Feld, um Leitfrage und offene Punkte zu sehen.</div>
-      <div class="blocks"><span></span>${[['M','Mathematik'],['P','Physik']].map(([key,name])=>`<strong>${name} · ${num(blocks.filter(b=>b.subject===key).length)}</strong>`).join('')}
-      ${terms.map(t=>`<span>${t==='frei'?'Erweite&shy;rungen':/^\d+$/.test(t)?'Klasse '+t:t}</span>${tiles(t,'M')}${tiles(t,'P')}`).join('')}</div>
+      <div class="blocks${chat?' single':''}"><span></span>${Object.entries(subjects).map(([key,name])=>`<strong>${name} · ${num(blocks.filter(b=>b.subject===key).length)}</strong>`).join('')}
+      ${terms.map(t=>`<span>${t==='frei'?'Erweite&shy;rungen':/^\d+$/.test(t)?'Klasse '+t:t}</span>${Object.keys(subjects).map(key=>tiles(t,key)).join('')}`).join('')}</div>
     </div>`
   const input = $('deadline')
   const start = Date.parse(day)
@@ -1085,11 +1092,11 @@ function showSchool(o) {
   input.value = schoolDeadline
   function goals() {
     const days = (input.valueAsNumber-start)/86400000
-    $('pace').tBodies[0].innerHTML = [...stages,total].map(m=>`<tr><th scope="row">${html(m.name)}<small>${html(m.note)}</small></th>
+    $('pace').tBodies[0].innerHTML = [...stages,total].map(m=>`<tr><th scope="row">${html(m.name).replace('Erweiterungen','Erweite&shy;rungen')}<small>${html(m.note)}</small></th>
       <td>${num(m.total)}</td><td>${num(m.tasks)}</td><td>${num(m.lessons)}</td><td>${num(m.read)}</td><td>${num(m.m9)}</td>
       <td>${when(m)}</td><td>${days>0?num(Math.ceil((m.total-m.m9)*7/days)):'–'}</td></tr>`).join('')
-    $('pace-note').textContent = 'Bisheriges Tempo: '+num(pace.done)+' '+(pace.done===1?'Baustein':'Bausteine')+' in '+num(pace.days)+' Tagen bis auf den Chat geprüft. '+
-      (pace.known?'':'Für ein Datum ist das noch zu wenig. Die Tabelle nennt, ab wie vielen geprüften Bausteinen die Prognose bis zu diesem Ziel reicht. ')+
+    $('pace-note').textContent = 'Bisheriges Tempo: '+num(pace.done)+' '+(pace.done===1?'Baustein':'Bausteine')+' in '+num(pace.days)+' Tagen '+(chat?'auf M9 gebracht. ':'bis auf den Chat geprüft. ')+
+      (pace.known?'':'Für ein Datum ist das noch zu wenig. Die Tabelle nennt, ab wann die Prognose bis zu diesem Ziel reicht. ')+
       (days>0?'':'Bitte ein künftiges Datum wählen.')
   }
   input.oninput=()=>{
@@ -1113,17 +1120,19 @@ function showSchool(o) {
 }
 
 function switchPage(data) {
-  const algebra = algebraRequested && Boolean(data.linearAlgebra)
-  const active = Boolean(data.school || algebra)
+  const course = data[requestedCourse] ? requestedCourse : 'school'
+  const active = Boolean(data[course])
   $('sections').hidden = !active
   $('original-nav').hidden = active
   const page = ['kurse','rueckblick','produktbaum'].includes(view) ? view : 'gesamt'
   $('overview').hidden = !active || page!=='gesamt'
   $('metrics').hidden = $('sprint').hidden = $('review').hidden = false
   const courses = $('courses')
-  courses.hidden = !data.linearAlgebra || page!=='gesamt'
-  Array.from(courses.children).forEach((a,i)=>{
-    if (i===Number(algebra)) a.setAttribute('aria-current','page')
+  courses.hidden = !(data.chemistry || data.linearAlgebra) || page!=='gesamt'
+  Array.from(courses.children).forEach(a=>{
+    const key = a.dataset.course
+    a.hidden = key!=='school' && !data[key]
+    if (key===course) a.setAttribute('aria-current','page')
     else a.removeAttribute('aria-current')
   })
   if (!active) return
@@ -1136,11 +1145,13 @@ function switchPage(data) {
   $('sprint').hidden = page!=='rueckblick'
   $('review').hidden = page!=='rueckblick'
   if (page==='gesamt') {
-    if (algebra) {
-      document.querySelector('.intro h1').textContent='Lineare Algebra'
-      document.title='Lineare Algebra · SkillPilot Fortschritt'
-      showAlgebra(data.linearAlgebra)
-    } else if (data.school) showSchool(data.school)
+    const title = {linearAlgebra:'Lineare Algebra',chemistry:'Chemie'}[course]
+    if (title) {
+      document.querySelector('.intro h1').textContent=title
+      document.title=title+' · SkillPilot Fortschritt'
+    }
+    if (course==='linearAlgebra') showAlgebra(data.linearAlgebra)
+    else if (data[course]) showSchool(data[course])
     else $('overview').innerHTML='<p class="panel">Der M9-Bericht für Mathematik und Physik liegt noch nicht vor.</p>'
   }
   if (page==='produktbaum') {
@@ -1211,7 +1222,7 @@ function render(data) {
 let revision = ''
 function update(data) {
   if (data?.root) {
-    const key = data.measuredAt + JSON.stringify([data.sprints,data.sunday,data.learningGoals,data.school,data.linearAlgebra])
+    const key = data.measuredAt + JSON.stringify([data.sprints,data.sunday,data.learningGoals,data.school,data.chemistry,data.linearAlgebra])
     if (revision !== key) {
       render(data)
       revision = key
@@ -1220,7 +1231,7 @@ function update(data) {
   let message = ''
   $('message').classList.toggle('updating',Boolean(data?.refreshing && !data.error && revision))
   if (data?.error) message = revision ? 'Die letzte Messung bleibt sichtbar. Die Aktualisierung ist fehlgeschlagen.' : 'Noch kein Stand verfügbar. Die Messung wird erneut versucht.'
-  else if (!revision) message = 'Die erste Messung läuft. Der Stand erscheint hier automatisch.'
+  else if (!revision) message = 'Die erste Messung läuft' + (data?.measuring ? `: Schritt ${data.measuring.step} von 2, ${data.measuring.done} von ${data.measuring.total} Ständen` : '') + '. Der Stand erscheint hier automatisch.'
   else if (data.refreshing) {
     const when = data.measuredAt ? 'Stand vom ' + date(data.measuredAt,{dateStyle:'medium',timeStyle:'short'}) + ' Uhr. ' : ''
     message = when + 'Die Messung läuft im Hintergrund.'

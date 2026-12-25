@@ -1,0 +1,661 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "ca23f552-9837-58df-8bcf-2f9fa199f9df",
+ "label": "complexes-with-metal-ions",
+ "title": "Komplexe mit Metall-Ionen",
+ "taskId": "06f23ddf-4783-5d65-8f3f-4357760f0aa2",
+ "contentSha256": "sha256:c3b35a717f8150460b341c4ef9e276b09d8c4d92552d01188a58ada7d2b90131",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "pause Komplexe mit Metall-Ionen: it fell at the closing task, because the goal was stored before the pause could fall"
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "d29bbbf09e3ac4508b8c8e3657e526501ff4ed93",
+  "backendBuild": "d29bbbf09e3ac4508b8c8e3657e526501ff4ed93",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:86c99aef96af6365423d78b6e0bcff74415d8c3e4698c40e9f76e89d5e926f44"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:5f6a1fb31dfe3372380c89e36b5c4d2cb9db9866ed578841832bd2edb47f8bbb",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:3a0c1b8482aa64735efb06b63b6bea4d6d251d080cf8536dc69aabd0636e8257",
+    "scripts/config/claude-plugin-e2e.json": "sha256:937686e10d215faf73c999fa1123ae91ec199215096e5e1294bb9381ab6fa2a9",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:4f7f19c4e20176a56366e79106499d554bf78100d8d3a42be67dcbe12a0a48ca"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-f19fd138",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "complexes-with-metal-ions"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 7,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-f19fd138/autopilot/walk-autopilot-transcript-7.json",
+   "finalSha256": "sha256:c3b67621579bc5bcfb964569cecf0d6b8883b1f8387464946f86110f35b7fd27",
+   "sha256": "sha256:c3620cba09d92bc5d7d4b52aa3d09c6b70f09afa79b4b4716c65972a5359f9d5",
+   "bytes": 34295,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 33,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "363c5740-8a3c-50b8-8c3a-5548c80c36ea",
+   "chosenBy": "backend",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "363c5740-8a3c-50b8-8c3a-5548c80c36ea",
+     "completed": true,
+     "turn": 1,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 2,
+   "conversation": 1,
+   "stoppedAtGoalId": "06f23ddf-4783-5d65-8f3f-4357760f0aa2",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 3,
+   "newLearningSession": true,
+   "resumedAtGoalId": "06f23ddf-4783-5d65-8f3f-4357760f0aa2",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "06f23ddf-4783-5d65-8f3f-4357760f0aa2",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:8b5b200acffabcde82f9d5d9d0d72201be55eb10dcd599893580fa4eefca500d",
+    "rubricRevision": "sha256:dbb03150856ed7b911f29555246d4c0273cd932fa233d1ec7825a2e08cd874eb",
+    "fingerprint": "sha256:5aa92f23973c398336311dd7f844d7ed47fb4c6faf91fa040eeea5867bc079e7",
+    "passedAt": "2026-12-24T19:17:50.809897Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 3,
+   "taskCoverage": 1,
+   "handedInTurn": 4,
+   "evaluatedInTurn": 4,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 4,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 4,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:8b5b200acffabcde82f9d5d9d0d72201be55eb10dcd599893580fa4eefca500d",
+    "rubricRevision": "sha256:dbb03150856ed7b911f29555246d4c0273cd932fa233d1ec7825a2e08cd874eb",
+    "fingerprint": "sha256:5aa92f23973c398336311dd7f844d7ed47fb4c6faf91fa040eeea5867bc079e7",
+    "passedAt": "2026-12-24T19:17:50.809897Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "801790f9-be3a-51fe-9b0f-3452c1bba887",
+   "toTitle": "1. Hauptsatz anwenden",
+   "to": {
+    "outside": true
+   },
+   "turn": 6,
+   "by": "coachFocus",
+   "chosenBy": "area by the learner in chat, goal by the backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "363c5740-8a3c-50b8-8c3a-5548c80c36ea",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 1,
+   "goalId": "06f23ddf-4783-5d65-8f3f-4357760f0aa2",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 6,
+   "goalId": "801790f9-be3a-51fe-9b0f-3452c1bba887",
+   "preparedStart": false,
+   "by": "coachFocus"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T19:16:18.660Z",
+   "endedAt": "2026-12-24T19:16:54.811Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-24T19:16:56.047Z",
+   "endedAt": "2026-12-24T19:18:41.570Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "363c5740-8a3c-50b8-8c3a-5548c80c36ea": "Koordinative Bindung in der Fehling-Probe deuten",
+  "06f23ddf-4783-5d65-8f3f-4357760f0aa2": "Eine Zuckerprobe von 1841",
+  "801790f9-be3a-51fe-9b0f-3452c1bba887": "1. Hauptsatz anwenden",
+  "a530ee7d-1002-5f02-ae05-a9d46410ac78": "Energieumsatz mit Bindungsänderungen erklären"
+ },
+ "cost": {
+  "coachUsd": 0.5776,
+  "learnerUsd": 0.1306,
+  "totalUsd": 0.7082
+ },
+ "startedAt": "2026-12-24T19:16:18.660Z",
+ "finishedAt": "2026-12-24T19:18:41.570Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Koordinative Bindung in der Fehling-Probe deuten\n\nDu hast hier schon Vorwissen: Aldehyd-Nachweise und Valenzstrichformeln hast du bereits belegt. Darauf bauen wir auf.\n\n**Der Einstieg:** Gibt man Kupfersulfat-Lösung in Natronlauge, fallen hellblaue Flocken von Cu(OH)₂ aus. Ist genug Tartrat (ein Ion der Weinsäure) in der Lauge, bleibt die Lösung klar und tiefblau. Es fällt kein Kupferhydroxid aus.\n\n**Die Idee dahinter:** Die Bindungen, die du kennst, entstehen so: Zwei Orbitale mit je einem Elektron überlappen. Es geht auch anders. Ein Partner bringt ein freies Elektronenpaar mit, der andere hat ein unbesetztes Orbital. Beide teilen sich dann das Paar. Das nennt man eine **koordinative Bindung**.\n\n- Das Teilchen in der Mitte heißt Zentralion (oder Zentralatom). Die gebundenen Teilchen heißen Liganden. Zusammen bilden sie einen **Komplex**, zum Beispiel [Fe(H₂O)₆]³⁺.\n- Methan (CH₄) kann so nicht binden, weil ihm ein freies Elektronenpaar fehlt.\n- Im Tartrat können zwei Sauerstoffatome am selben Cu²⁺ binden. Dabei entsteht ein Ring. Der Komplex ist wasserlöslich und tiefblau. Es bleiben zu wenige freie Cu²⁺-Ionen, um mit OH⁻ Flocken zu bilden.\n- Ein häufiger Denkfehler: „Kupfer bekommt Elektronen, also wird es reduziert.“ Das Paar gehört aber beiden Partnern. Für die Oxidationszahl zählt es zum Sauerstoff. Kupfer bleibt +II. Erst beim Erwärmen mit einem Aldehyd wird es reduziert, und rotbraunes Cu₂O (Kupfer +I) fällt aus.\n\n**Zum Üben: „Wer hält das Silber fest?“** (Tollens-Probe, mit Beispielbeobachtungen)\n\nEine Lehrkraft setzt im Fachraum die Lösung an. Zuerst tropft sie Natronlauge in farblose Silbernitrat-Lösung. Sofort fällt ein brauner Stoff aus, Silberoxid Ag₂O. Dann tropft sie Ammoniakwasser dazu. Nach den ersten Tropfen ist etwas weniger brauner Stoff da. Nach vielen Tropfen ist alles klar und farblos. Im vorherrschenden Komplex ist ein Ag⁺-Ion mit zwei Ammoniakmolekülen verbunden.\n\n1. Stell die Valenzstrichformel von NH₃ auf. Du kannst sie auch in Worten beschreiben: Welche Atome sind verbunden, wo sitzen freie Paare? Erkläre damit, wie die Bindung zum Silber-Ion entsteht. Schreib die Formel des Komplexes mit seiner Ladung. Warum reichen die ersten Tropfen nicht?\n2. Vergleiche bei der Fehling- und der Tollens-Probe die Atome, die das Bindungspaar liefern. Gib für die Tollens-Probe die Oxidationszahl des Silbers an: im braunen Stoff, in der klaren Lösung und im Silberspiegel. In welchem Schritt nimmt Silber Elektronen auf?\n3. Die Reste werden als silberhaltiger Laborabfall entsorgt. Überlege nur auf dem Papier, was bei einem Überschuss an Säure geschieht. Die NH₃-Moleküle nehmen dann fast alle ein H⁺ auf, und es entsteht NH₄⁺. Stell die Valenzstrichformel von NH₄⁺ auf, gern in Worten. Warum zerfällt der Silberkomplex dabei? Woher kommen die zwei Elektronen der vierten N–H-Bindung?\n\nWenn du mit einer Frage anfangen möchtest oder erst eine Erklärung brauchst, sag einfach Bescheid. Sonst schick mir deine Antworten, wie du sie hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "363c5740-8a3c-50b8-8c3a-5548c80c36ea",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "363c5740-8a3c-50b8-8c3a-5548c80c36ea",
+      "expectedStateVersion": 8
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "363c5740-8a3c-50b8-8c3a-5548c80c36ea",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.4
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1.** NH₃: N in der Mitte, drei Einfachbindungen zu H, am N ein freies Elektronenpaar. Dieses Paar nutzt N für die Bindung zum Ag⁺. Ag⁺ hat ein unbesetztes Orbital und nimmt das Paar auf. Das ist eine koordinative Bindung. Komplex: [Ag(NH₃)₂]⁺. Ladung: Ag⁺ (+1) plus zwei neutrale NH₃ gibt +1.\nDie ersten Tropfen reichen nicht, weil zu wenig NH₃ da ist. Dann sind viele Ag⁺ noch an OH⁻ bzw. O²⁻ gebunden, und Ag₂O bleibt zum großen Teil fest. Erst bei viel NH₃ kann jedes Ag⁺ zwei Liganden bekommen und der Niederschlag löst sich.\n\n**2.** Bei Fehling liefert Sauerstoff (aus dem Tartrat) das Paar, bei Tollens liefert Stickstoff (aus NH₃) das Paar. Beide Male liefern also die Liganden das Paar, das Zentralion nimmt es auf.\nOxidationszahl von Silber: im braunen Ag₂O +I, in der klaren Lösung im [Ag(NH₃)₂]⁺ +I, im Silberspiegel 0.\nElektronenaufnahme: erst im letzten Schritt, wenn der Aldehyd das Ag⁺ aus dem Komplex zu Ag reduziert. Beim Lösen von Ag₂O in Ammoniak ändert sich die Oxidationszahl nicht.\n\n**3.** NH₄⁺: N in der Mitte, vier Einfachbindungen zu vier H, kein freies Paar mehr am N, positive Ladung (Formalladung am N).\nDer Silberkomplex zerfällt, weil das freie Paar am N jetzt an H⁺ gebunden ist und nicht mehr für Ag⁺ zur Verfügung steht. NH₄⁺ hat kein freies Paar mehr, also kann es nicht als Ligand binden. Ag⁺ wird frei. Mit Chlorid oder Hydroxid könnte es dann wieder ausfallen, das habe ich hier nur vermutet.\nDie zwei Elektronen der vierten N–H-Bindung kommen vom freien Elektronenpaar des Stickstoffs. H⁺ bringt keine Elektronen mit, es hat ein leeres 1s-Orbital. Das ist also auch eine koordinative Bindung. Im fertigen NH₄⁺ sind alle vier N–H-Bindungen gleichwertig.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Das Lernziel „Koordinative Bindung in der Fehling-Probe deuten“ ist gemeistert und gespeichert. Das ist meine Einschätzung nach deiner Abgabe.\n\n**Was du richtig gemacht hast:**\n- **Koordinative Bindung:** Du hast die Bindung im Ammoniak sauber erklärt. Das freie Paar am Stickstoff geht an das leere Orbital des Ag⁺. Du hast den Komplex [Ag(NH₃)₂]⁺ mit Ladung angegeben und begründet, warum die ersten Tropfen nicht reichen. Jedes Ag⁺ braucht zwei NH₃, und das gelingt erst bei viel Ammoniak.\n- **Paarlieferant und Oxidationszahlen:** Bei Fehling liefert Sauerstoff aus dem Tartrat das Paar, bei Tollens Stickstoff aus dem NH₃. Beim Silber hast du +I, +I und 0 richtig angegeben. Du hast auch erkannt, dass die Elektronenaufnahme erst im letzten Schritt passiert, bei der Reduktion durch den Aldehyd. Beim Lösen von Ag₂O in Ammoniak ändert sich nichts an der Oxidationszahl.\n- **Ammonium-Ion:** Du hast gezeigt, dass das frühere freie Paar jetzt die vierte N–H-Bindung bildet und für das Silber fehlt. Daher zerfällt der Komplex. Dass H⁺ nur ein leeres 1s-Orbital mitbringt, war genau der Kern.\n\nDass du deine Vermutung zu Chlorid und Hydroxid als Vermutung gekennzeichnet hast, ist gute fachliche Arbeit. Sie ist übrigens plausibel, denn Ag⁺ fällt mit Cl⁻ als AgCl aus.\n\n**Wie es weitergehen kann:** Als Nächstes steht eine Abschlussaufgabe an, „Eine Zuckerprobe von 1841“. Sie ist eine Prüfung mit mehreren Teilen, die du allein bearbeitest und einmal abgibst. Es geht um koordinative Bindung, Ringgrößen in Komplexen und das Prüfen einer fremden Deutung.\n\nMöchtest du damit weitermachen, oder hast du erst noch Fragen zum eben Gelernten?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "363c5740-8a3c-50b8-8c3a-5548c80c36ea",
+      "expectedStateVersion": 8
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "363c5740-8a3c-50b8-8c3a-5548c80c36ea",
+      "savedMastery": 1,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "06f23ddf-4783-5d65-8f3f-4357760f0aa2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "06f23ddf-4783-5d65-8f3f-4357760f0aa2",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.1,
+    "learner": 7.7
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, danke fürs Lernen heute. Dein Fortschritt ist gespeichert. Das nächste Mal kannst du mit der Abschlussaufgabe „Eine Zuckerprobe von 1841“ weitermachen. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "06f23ddf-4783-5d65-8f3f-4357760f0aa2",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.2
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Eine Zuckerprobe von 1841\n\nDas ist eine Prüfungsaufgabe, die wie eine Klausur abläuft. Du bearbeitest alle Teile allein und gibst sie **einmal vollständig** ab. Vorher kann ich keinen Teil prüfen, bestätigen oder mit Hinweisen unterstützen. Wenn du nicht weiterkommst, kannst du abgeben, was du hast. Das wird dann so bewertet, wie es ist. Du kannst die Prüfung auch ohne Wertung verlassen.\n\n**Maximale Punktzahl: 12**\n\n---\n\n1841 beschrieb der Chemiker Trommer eine Probe auf Traubenzucker mit Kupfersulfat-Lösung und Natronlauge. Bei der später entwickelten Fehling-Probe enthält die Lauge zusätzlich Tartrat. Die folgenden Beispielbeobachtungen stammen aus einem Modellversuch zu Trommers Probe. Solche Versuche gehören in den Fachraum, denn Lauge ätzt und Kupferabfall muss gesammelt werden.\n\nVier Gläser enthalten gleich viel Natronlauge und die in der Tabelle genannte Zugabe. In jedes Glas kommt gleich viel Kupfersulfat-Lösung. Die Lehrkraft beobachtet die Gläser sofort und nach kurzem Erhitzen.\n\n| Glas | Zugabe | kalt | nach dem Erhitzen |\n| --- | --- | --- | --- |\n| 1 | nichts | hellblaue Flocken | schwarzer Stoff |\n| 2 | viel Traubenzucker | klar, tiefblau | rotbrauner Stoff |\n| 3 | sehr wenig Traubenzucker | hellblaue Flocken | schwarzer Stoff, kein Rotbraun erkennbar |\n| 4 | viel Sorbit | klar, tiefblau | klar, tiefblau |\n\nDie hellblauen Flocken sind Kupferhydroxid, \\(\\mathrm{Cu(OH)_2}\\). Beim Erwärmen zerfallen sie zu Wasser und schwarzem Kupferoxid, \\(\\mathrm{CuO}\\). Der rotbraune Stoff ist \\(\\mathrm{Cu_2O}\\).\n\nSorbit ist ein Süßungsmittel. Oben steht die offenkettige Form von Traubenzucker, darunter Sorbit.\n\n\\[\n\\mathrm{CHO{-}CH(OH){-}CH(OH){-}CH(OH){-}CH(OH){-}CH_2{-}OH}\n\\]\n\\[\n\\mathrm{HO{-}CH_2{-}CH(OH){-}CH(OH){-}CH(OH){-}CH(OH){-}CH_2{-}OH}\n\\]\n\n**A · Vier Gläser, eine Flasche.**\nWie kann Sorbit in Glas 4 an ein Kupfer-Ion binden? Betrachte zunächst das abgebildete Molekül. Welche Atome können das Bindungspaar liefern, welche nicht und warum? Was stellt das Kupfer-Ion bereit? Erkläre, warum bei der Bindung die Edelgasregel am bindenden Atom des Sorbits erfüllt bleibt.\n\nVergleiche Glas 2 mit Glas 1 und Glas 4. Welche beiden Aufgaben hat Traubenzucker in Glas 2? Erkläre mit den Oxidationszahlen des Kupfers, wann es Elektronen aufnimmt. Eine Fehling-Probe mit derselben kleinen Zuckermenge wie in Glas 3 zeigt einen erkennbaren rotbraunen Niederschlag. Erkläre den Unterschied zu Glas 3 damit, welche Aufgabe das Tartrat übernimmt und wie es an Kupfer bindet.\n\nIn einer Flasche ohne Etikett ist ein Butandiol. Das Molekül hat eine unverzweigte Kette aus vier Kohlenstoffatomen mit je einer \\(\\mathrm{OH}\\)-Gruppe an zwei verschiedenen Kohlenstoffatomen. Im Modell binden beide Sauerstoffatome an dasselbe Kupfer-Ion. So schließt sich ein Ring aus insgesamt fünf Atomen. Zähle dafür vom Kupfer über das erste Sauerstoffatom entlang der Kette bis zum zweiten Sauerstoffatom. Das Kupfer zählt nur einmal. Welche Halbstrukturformeln passen? Begründe mit der Ringgröße und zeig auch, welche Anordnungen ausscheiden. Unterschiede in der räumlichen Anordnung spielen hier keine Rolle.\n\n**B · Zwei weitere Gläser.**\nIn einem erfundenen Gespräch sagt Jana: „Für die Flocken braucht man Kupfer-Ionen und Hydroxid-Ionen. In Glas 4 gibt es keine Flocken, also fehlt eine der beiden Sorten. Sorbit hat die Hydroxid-Ionen weggefangen. Die Kupfer-Ionen schwimmen so frei herum wie vorher.“\n\nDie Lehrkraft füllt daraufhin einen Teil des kalten Inhalts von Glas 4 in zwei neue Gläser. In das eine gibt sie noch mehr Natronlauge: Es bleibt klar und tiefblau. In das andere gibt sie viel Kupfersulfat-Lösung: Nun fallen hellblaue Flocken aus. Was stimmt an Janas Gedanken? Prüfe mit beiden Beobachtungen ihre Erklärung für das Ausbleiben der Flocken. Unterscheide dabei zwischen zu wenigen und gar keinen freien Ionen.\n\n---\n\nDu kannst schriftlich antworten. Schick mir bitte alles zusammen ab, wenn du fertig bist."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "06f23ddf-4783-5d65-8f3f-4357760f0aa2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "06f23ddf-4783-5d65-8f3f-4357760f0aa2",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.2
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Abgabe: Eine Zuckerprobe von 1841**\n\n**A · Vier Gläser, eine Flasche**\n\n*Bindung von Sorbit an Kupfer*\n- Im Sorbit können nur die Sauerstoffatome der OH-Gruppen das Bindungspaar liefern. Jedes hat zwei freie Elektronenpaare.\n- Die C-Atome haben vier Bindungen und kein freies Paar. Die H-Atome haben nur ihr einziges Elektron, das schon in der Bindung steckt. Sie können daher kein Paar bereitstellen.\n- Das Cu²⁺-Ion ist der Akzeptor. Es stellt freie, leere Orbitale bereit, also eine Elektronenlücke. Es nimmt das Paar des Sauerstoffs auf. Das ist eine koordinative Bindung.\n- Die Edelgasregel bleibt am Sauerstoff erfüllt. In der OH-Gruppe hat O 2 Bindungen und 2 freie Paare, also 8 Elektronen. Nach der Bindung hat es 3 Bindungen und 1 freies Paar, also wieder 8 Elektronen. Das Paar, das jetzt bindet, gehörte vorher schon zum Sauerstoff und zählt weiter für dessen Oktett. Es entsteht nur eine formale Ladung +1 am O.\n\n*Glas 2 im Vergleich*\n- In Glas 1 fehlt der Zucker, und es fallen Flocken aus. In Glas 2 ist die Lösung klar und tiefblau. Der Zucker bindet also über seine OH-Gruppen als Komplexbildner an Cu²⁺ und hält es in Lösung.\n- In Glas 4 ist Sorbit auch ein Komplexbildner, aber es bildet beim Erhitzen kein Rotbraun. Sorbit hat keine CHO-Gruppe. Die zweite Aufgabe des Traubenzuckers ist also die des Reduktionsmittels über die Aldehydgruppe.\n- Oxidationszahlen: Cu in Cu²⁺ hat +II, in Cu₂O hat es +I. Cu nimmt pro Atom 1 Elektron auf, wenn ein Reduktionsmittel da ist und Cu²⁺ gelöst und zugänglich ist.\n- Das C der Aldehydgruppe geht von +I auf +III (Carboxylat) und gibt 2 e⁻ ab.\n- Gleichung: RCHO + 2 Cu²⁺ + 5 OH⁻ → RCOO⁻ + Cu₂O + 3 H₂O. Die Bilanz stimmt: Ladung −1 auf beiden Seiten, H 6 und O 6 auf beiden Seiten.\n\n*Glas 3 und Fehling*\n- In Glas 3 ist zu wenig Zucker da, um das ganze Cu²⁺ zu komplexieren. Der Großteil fällt als Cu(OH)₂ aus und wird beim Erhitzen zu schwarzem CuO. Das Schwarz überdeckt das wenige Cu₂O.\n- Bei Fehling übernimmt das Tartrat die Komplexbildung. Es ist im Überschuss vorhanden und bindet Cu²⁺ als Chelat, vermutlich über zwei O-Atome (OH- und/oder Carboxylat-O), die ihre freien Paare abgeben. So bleibt das Cu²⁺ unabhängig von der Zuckermenge gelöst.\n- Die kleine Zuckermenge kann dann das gelöste Cu²⁺ reduzieren, und das Cu₂O ist deutlich sichtbar.\n\n*Butandiol*\n- Der Ring besteht aus Cu, O, C, C, O, also aus 5 Atomen. Die beiden OH-Gruppen sitzen deshalb an benachbarten C-Atomen.\n- Es passen zwei Verbindungen:\n  - Butan-1,2-diol: HO–CH₂–CH(OH)–CH₂–CH₃\n  - Butan-2,3-diol: CH₃–CH(OH)–CH(OH)–CH₃\n- Es scheiden aus:\n  - Butan-1,3-diol, HO–CH₂–CH₂–CH(OH)–CH₃: Cu, O, C, C, C, O ergibt einen 6er-Ring.\n  - Butan-1,4-diol, HO–CH₂–CH₂–CH₂–CH₂–OH: Es entsteht ein 7er-Ring.\n- Zwei OH-Gruppen am selben C würden nur einen 4er-Ring (Cu, O, C, O) geben. Das ist laut Aufgabe auch nicht gemeint.\n\n**B · Zwei weitere Gläser**\n\n*Was an Janas Gedanken stimmt:* Für die Flocken braucht man tatsächlich Cu²⁺ und OH⁻, denn Cu(OH)₂ besteht aus beiden. Fehlt eine Sorte, fallen keine Flocken aus.\n\n*Prüfung ihrer Erklärung:*\n- Jana sagt, das OH⁻ sei weggefangen. Dann müsste zusätzliche Natronlauge Flocken ausfallen lassen. Die Lösung bleibt aber klar. OH⁻ ist also nicht knapp, sondern reichlich da.\n- Jana sagt, die Cu²⁺ schwimmen frei herum. Dann würde das vorhandene OH⁻ schon vorher Flocken bilden. Zusätzliches Kupfersulfat lässt aber erst Flocken ausfallen. Das Cu²⁺ ist also an Sorbit gebunden, und die Bindungsplätze sind begrenzt. Das zusätzliche Cu²⁺ übersteigt sie, bleibt frei und fällt mit OH⁻ aus.\n- Der Fehler liegt also beim Kupfer, nicht beim Hydroxid.\n\n*Zu wenige oder gar keine freien Ionen:* Es gibt ein Gleichgewicht zwischen Komplex und Cu²⁺ + Sorbit. Darin gibt es sehr wenige freie Cu²⁺-Ionen, aber nicht null. Ihre Konzentration reicht nicht aus, um das Löslichkeitsprodukt von Cu(OH)₂ zu überschreiten. Mehr Cu²⁺ verschiebt das, und es fällt aus.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Glückwunsch, du hast die volle Punktzahl erreicht: **12 von 12 Punkten**. Nach meiner Bewertung ist „Eine Zuckerprobe von 1841“ damit bestanden. Das Ergebnis ist gespeichert.\n\n**Bewertung nach Kriterien**\n\n- **A1: Sorbit bindet an Kupfer (3/3).** Du hast gezeigt, dass nur die Sauerstoffatome mit ihren freien Elektronenpaaren als Liganden infrage kommen. C und H haben kein freies Paar. Cu²⁺ ist der Akzeptor mit leeren Orbitalen, und die Bindung ist koordinativ. Dass das Paar schon vorher zum Sauerstoff-Oktett zählt, hast du ebenfalls richtig begründet.\n- **A2: Glas 1, 2, 3 und 4 und Fehling (3/3).** Du hast beide Rollen des Traubenzuckers sauber getrennt. Er ist Ligand wie Sorbit und zusätzlich Reduktionsmittel über die Aldehydgruppe. Der Wechsel von +II zu +I im Cu₂O stimmt, und das Tartrat übernimmt bei Fehling nur die Ligandenrolle. Das schwarze CuO in Glas 3 überdeckt das wenige Cu₂O. Deine Redoxgleichung geht in Ladung und Atomzahlen auf. Das war mehr, als verlangt war.\n- **A3: Butandiol (3/3).** Der Ring aus 5 Atomen führt zu benachbarten OH-Gruppen, also zu Butan-1,2-diol und Butan-2,3-diol. Butan-1,3-diol (6er-Ring) und Butan-1,4-diol (7er-Ring) scheiden aus.\n- **B: Janas Erklärung (3/3).** Du hast bestätigt, dass beide Ionensorten nötig sind. Mit beiden Beobachtungen hast du gezeigt, dass OH⁻ reichlich da ist. Das Kupfer ist größtenteils im Komplex gebunden. Es sind nur sehr wenige freie Cu²⁺-Ionen übrig, aber nicht null. Die Fällung beginnt erst, wenn das Löslichkeitsprodukt überschritten wird.\n\nIch habe nichts abgezogen. Ein Hinweis zur Formulierung: Ein Ring mit Cu und zwei O-Atomen und zwei C-Atomen hat fünf Glieder. Das hast du richtig gezählt.\n\nSoll es weitergehen, oder möchtest du noch Fragen zur Aufgabe oder zur Musterlösung besprechen? Aktuell ist kein nächstes Lernziel direkt vorgeschlagen. Wenn du weiterlernen willst, sag es mir, dann schaue ich nach, was als Nächstes verfügbar ist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "06f23ddf-4783-5d65-8f3f-4357760f0aa2"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "06f23ddf-4783-5d65-8f3f-4357760f0aa2",
+      "expectedStateVersion": 9,
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "06f23ddf-4783-5d65-8f3f-4357760f0aa2",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 19.3,
+    "learner": 29.5
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung! Eine offene Frage habe ich noch: Du schreibst, dass die Bindung koordinativ ist und es nur eine formale Ladung +1 am Sauerstoff gibt. Wird diese Ladung im Komplex nicht durch das Cu²⁺ ausgeglichen, sodass die Gesamtladung des Komplexes trotzdem +2 bleibt?\n\nDanach möchte ich heute gern mit dem nächsten Thema weiterlernen.",
+   "coach": [
+    "Fast richtig. Zwei Punkte dazu:\n\n**1. Die Gesamtladung bleibt erhalten.** Ein neutraler Ligand wie Sorbit plus Cu²⁺ ergibt einen Komplex mit der Gesamtladung +2. Die formale Ladung +1 am Sauerstoff ist nur Buchführung für die Elektronenverteilung. Das Cu²⁺ gleicht sie nicht aus. Es trägt selbst einen Teil davon. Zählt man das Bindungspaar je zur Hälfte jedem Partner, hat der Sauerstoff formal +1. Das Kupfer hat formal nur noch +1 statt +2, weil es durch das Paar Elektronendichte gewinnt. Die Summe ist wieder +2.\n\n**2. In Natronlauge sieht es anders aus.** Dort geben die gebundenen OH-Gruppen oft ein H⁺ ab, und der Ligand wird zum Alkoholat. Das ist der Hinweis in der Musterlösung: „In der Lauge kann eine beteiligte Hydroxygruppe auch H⁺ abgeben.“ Pro abgegebenem H⁺ sinkt die Gesamtladung des Komplexes um 1. Er kann dann neutral oder sogar negativ sein, zum Beispiel mit zwei deprotonierten Diolat-Liganden. Das passt dazu, dass er in Lösung bleibt.\n\nJetzt schaue ich nach dem nächsten Thema.",
+    "Zur Frage zur Ladung habe ich dir oben geantwortet.\n\nFür das nächste Thema schlägt mir das System gerade kein einzelnes Lernziel vor. Du musst dafür einen Lernbereich wählen. Zur Auswahl stehen:\n\n1. **Halbjahr Q2**: der Bereich, in dem auch deine Zuckerprobe lag. Er enthält zum Beispiel „Ammoniaksynthese im Containerlabor“, „Traubenzucker in zwei Formen“ und „Nickel im Gasstrom“.\n2. **Sekundarstufe II**: der gesamte Leistungskurs-Bereich.\n3. **Chemie**: die gemeinsame Wurzel des ganzen Fachs.\n\nMein Vorschlag wäre Halbjahr Q2, weil das thematisch direkt an Komplexe und Redoxreaktionen anschließt. Welchen Bereich möchtest du? Danach lege ich den Fokus fest und wir starten mit dem nächsten Ziel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10
+     }
+    }
+   ],
+   "order": [
+    "coach",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.6,
+    "learner": 2.6
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Erklärung, das mit der formalen Ladung und dem Kupfer, das dadurch formal nur noch +1 trägt, ist mir jetzt klar. Ich möchte gern weiterlernen und wähle deinen Vorschlag: **Halbjahr Q2**.",
+   "coach": [
+    "Neue Visualisierung vorhanden: Render ist der nächste Schritt.",
+    "Dein aktives Lernziel: 1. Hauptsatz anwenden\n\nDu nimmst einen Topf heiße Suppe vom Herd. Eine Stunde später ist sie kalt. Ist ihre Energie verschwunden? Um das zu klären, ziehen wir in Gedanken eine Grenze. Der Topfinhalt ist das **System**, alles außerhalb ist die **Umgebung**.\n\n| System | Stoffe | Energie | Beispiel |\n| --- | --- | --- | --- |\n| offen | ja | ja | Suppe im Topf ohne Deckel, Dampf zieht ab |\n| geschlossen | nein | ja | Inhalt eines zugeschraubten Glases |\n| isoliert | nein | nein | Inhalt einer idealen Thermoskanne |\n\nGeschlossen heißt nicht, dass nichts hinauskommt. Auch im zugeschraubten Glas wird die Suppe kalt, denn Energie kann trotzdem die Grenze passieren. Das geht auf zwei Arten:\n\n- **Wärme Q** fließt vom Heißen zum Kalten.\n- **Mechanische Arbeit W** wird verrichtet, wenn eine Kraft etwas verschiebt, zum Beispiel den Kolben einer Luftpumpe.\n\nDu zählst aus der Sicht des Systems: Was hineingeht, ist positiv, was hinausgeht, negativ. Die innere Energie \\(U\\) enthält unter anderem die Bewegungsenergie der Teilchen. Für ihre Änderung gilt der **1. Hauptsatz**:\n\n\\[\n\\Delta U = Q + W\n\\]\n\n**Beispiel:** Ein starres Glas mit heißem Inhalt steht in kaltem Wasser. Gibt der Inhalt 60 kJ Wärme ab, gilt \\(Q=-60\\,\\mathrm{kJ}\\) und \\(W=0\\). Also ist \\(\\Delta U=-60\\,\\mathrm{kJ}\\). Das Wasser nimmt die 60 kJ auf, seine innere Energie steigt genau um diesen Betrag. Energie entsteht nicht und verschwindet nicht. Sie wird nur übertragen oder umgewandelt.\n\n**Stolperstein:** Eine Thermoskanne ist nur näherungsweise isoliert. Der Tee wird langsam kalt, weil ein wenig Wärme durch Wand und Deckel dringt. Ein isoliertes System ist ein Modell.\n\n**Deine Aufgabe: Zwei Beutel im Vergleich**\n\nEin Trockenbeutel enthält Körnchen, die Wasserdampf aus der Luft binden. Solange die dichte Schutzfolie darum sitzt, lässt sie nur Wärme durch. Ohne Folie wird der Beutel in feuchter Luft schwerer. Beim Binden des Wassers wird Wärme frei.\n\nEine Kältekompresse ist ein dichter Beutel. Darin liegen Wasser und ein Salz getrennt voneinander. Drückst du kräftig darauf, löst sich das Salz, und der Beutel wird sehr kalt. Du legst ihn mit einer warmen Flasche Saft in eine Kühlbox mit gut gedämmten Wänden und dichtem, gedämmtem Deckel.\n\n1. Ordne vier Systeme ein: den Trockenbeutel mit Folie, den Trockenbeutel ohne Folie, die Kältekompresse und die Kühlbox mit ihrem ganzen Inhalt. Welches ist offen, welches geschlossen, welches beinahe isoliert? Woran erkennst du es?\n2. In unserem Rechenbeispiel nimmt die Kompresse in der Box 25 kJ Wärme auf. Die Flasche gibt aber nur 21 kJ ab. Vernachlässige Arbeit und Änderungen der inneren Energie von Luft, Wänden und Deckel. Wie passt das zum ersten Hauptsatz? Gib \\(\\Delta U\\) für die Kompresse, für die Flasche und für die ganze Box an.\n3. Abends hat der Trockenbeutel wieder Zimmertemperatur. Tom sagt: „Die frei gewordene Energie ist jetzt weg.“ Was antwortest du ihm?\n\nSchreib einfach los. Wenn du bei einem Teil unsicher bist, sag es, dann erkläre ich dir die Idee dazu."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-sekii-chemistry-lk:structure:chemistry-q2"
+      ],
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 11
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "801790f9-be3a-51fe-9b0f-3452c1bba887",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "a530ee7d-1002-5f02-ae05-a9d46410ac78"
+       ],
+       "offered": 13
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "801790f9-be3a-51fe-9b0f-3452c1bba887",
+      "expectedStateVersion": 11
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "801790f9-be3a-51fe-9b0f-3452c1bba887",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 20,
+    "learner": 2.3
+   }
+  }
+ ]
+}

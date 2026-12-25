@@ -30,11 +30,19 @@ Lessons are built: `goalLessons` in `curricula/unit-learning-materials.json`
 names the files (`materials/<subject>/lessons/`), each lesson with `de` and
 `en`. The coach gets the lesson appended to the description of the goal being
 taught (`CoachStateProjection`), never for goals on offer or an assessment.
-The Cockpit loads it when a goal is opened (`/api/ui/goal-lessons/{goalId}`),
-so lessons never enter the application bundle. A changed lesson changes the
+The Cockpit loads it when a goal is opened (`/api/ui/goal-lessons/{goalId}`)
+together with the shared exercise (`/api/ui/goal-exercises/{landscapeId}/{goalId}`),
+so neither enters the application bundle. A changed lesson changes the
 digest of its block.
 `npx tsx scripts/schoolBuildingBlockPacket.ts --out <dir> --block <id>` in
 `app/` writes the packets for an independent reader.
+
+**Older tasks leave the course without a Land (25 December 2026).** Once every block of a half-year closes
+with its own task, the older tasks that examine the same goals a second time leave the four upper secondary
+views without a Land. The Product Owner sees their list first. In the introductory phase these are 35
+Mathematics and 34 Physics tasks (`withdrawn-national-tasks-20261225.json`). They stay in the catalog, in the
+Länder and as stored results, and a stored plan is read without them. The learning flow of `S1.06` without a
+Land rests on the M9 of its four blocks since then (`nationalBlocks` in `app/scripts/lib/learningFlowInventory.ts`).
 
 ## Work order of 23 December 2026 · Chemistry up to M9
 
@@ -51,8 +59,11 @@ already holds such a goal keeps it (`former-preparations-20261217.json`). A clus
 or tasks run `npx tsx scripts/renewChemistryCourseBindings.ts --goal <id> --write` in `app/`. All 247 blocks
 are built since 24 December 2026: lessons, exercises, closing tasks and the readings of path, level and approval, with
 the prerequisites of every goal read and completed, new goal images where the old ones were wrong and seven card decks
-in both languages. The walk in chat is under way. The first 47 blocks have M9, and the report names them. The Land
-views and their official rows follow after it.
+in both languages. The walk in chat has confirmed 204 blocks. They have M9 since 24 December 2026, the report names them and the
+others follow. An exam that needs a supervised experiment stands behind the closing task of its block
+(`supervisedPracticeIds` in the course file), because AutoPilot would otherwise stop at it. When a learning area has no
+goal left to start, the Claude context tells the coach to offer the next area in chat. The Land views and their official
+rows follow after the walk.
 
 ## Product decision of 17 December 2026 · M8 for the map, M9 for the learning
 
@@ -113,7 +124,7 @@ knowledge, the path reading and the approval also to the idea comics). CI
 keeps only the report current and never stops a change because a block loses
 M9. Linear Algebra, the lead course, is the first course with M9
 (22 December 2026): all 38 blocks and both walks of the whole path in chat; the dashboard
-(`?kurs=lineare-algebra`) shows per block what is there and what is missing,
+(`?kurs=lineare-algebra`, for Chemistry `?kurs=chemie`) shows per block what is there and what is missing,
 and the home page and its measure stay (18 December 2026). Read an earlier decision
 that names M8 as the target for reviewed units as M9. Confirmed sprint goals
 and the dashboard keep their measure until the Product Owner changes it.
@@ -523,6 +534,18 @@ needs every part. A preparation about speed changes alone does not include
 the geometric tangent. The same check applies to the individually reviewed
 cards in other courses. Preserve the existing release checks and the learner's
 schedule and results. See the [course comparison](curricula/DE/Gymnasium/quality/learning-units/math-physics-learning-flow-20261213-motion-v1/projections/README.md#karten).
+
+**Cards outside the learner's curriculum (built 24 December 2026).** In
+Mathematics and Physics a card whose understanding goals all lie outside the
+learner's curriculum of the subject is neither offered nor counted. The
+curriculum here is every goal of the learner's view, targets and
+preparations. Before, such a card was released at once and untaught: nine
+upper stage cards in the lower stage of Baden-Württemberg, and with one
+common lower stage deck 30 to 109 cards per Land. The national courses keep
+their stricter rule, a counted origin. A card without a named origin stays.
+Nothing stored is rewritten. A card returns when a change of course brings
+its goal in. The rule is `SrsCardScope.withinCurriculum`, applied by
+`LearnerService.baseCardScope`; other subjects are unchanged.
 
 ## Product decision of 9 December 2026: the extremum criterion with the second derivative has its own goal
 

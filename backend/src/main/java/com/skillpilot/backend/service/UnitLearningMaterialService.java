@@ -59,7 +59,12 @@ public final class UnitLearningMaterialService {
         }
     }
     public record IndividualAssessmentOffer(String targetGoalId, String assessmentGoalId) { }
-    public record Exercise(PracticeExercise german, PracticeExercise english, boolean requiredForRegularLearning) { }
+    public record Exercise(PracticeExercise german, PracticeExercise english, boolean requiredForRegularLearning,
+            SharedExercise complete) { }
+    /** One exercise with its hint and solution. Only the Cockpit reads it, never the coach context. */
+    public record CompleteExercise(String title, String prompt, String hint, String solution, List<String> evidenceCriteria) { }
+    /** Both languages of one complete exercise. */
+    public record SharedExercise(CompleteExercise de, CompleteExercise en) { }
 
     public record Material(String flashcardGoalId, String assessmentGoalId, String orientationGoalId, Map<String, Intro> intro,
             Map<String, Exercise> exercises, UnitAssessmentContract assessmentContract,
@@ -299,6 +304,12 @@ public final class UnitLearningMaterialService {
                 .map(exercise -> "en".equalsIgnoreCase(language) ? exercise.english() : exercise.german());
     }
 
+    /** The same exercise for the Cockpit, which loads it when the goal is opened. */
+    public Optional<SharedExercise> sharedExercise(String landscapeId, String goalId) {
+        return Optional.ofNullable(goalExercises.get(new GoalKey(landscapeId, goalId)))
+                .map(Exercise::complete);
+    }
+
     public boolean isReviewedPlanningRelease(com.skillpilot.backend.completion.UnitPlanningRelease release) {
         return release != null && release.review() != null && release.review().sha256() != null
                 && release.review().sha256().equals(reviewedPlanningReleases.get(release.fingerprint()));
@@ -423,13 +434,20 @@ public final class UnitLearningMaterialService {
             if (!required.isMissingNode() && (version < 3 || !required.isBoolean())) {
                 throw new IllegalArgumentException("Regular learning requirement needs a version 3 boolean in " + file);
             }
-            var exercise = new Exercise(readExercise(entry.required("de"), file),
-                    readExercise(entry.required("en"), file), required.asBoolean(false));
+            PracticeExercise german = readExercise(entry.required("de"), file);
+            PracticeExercise english = readExercise(entry.required("en"), file);
+            var exercise = new Exercise(german, english, required.asBoolean(false),
+                    new SharedExercise(complete(german, entry.required("de")), complete(english, entry.required("en"))));
             if (exercises.putIfAbsent(goal, exercise) != null) {
                 throw new IllegalArgumentException("Duplicate exercise for " + goal + " in " + file);
             }
         }
         return exercises;
+    }
+
+    private static CompleteExercise complete(PracticeExercise exercise, JsonNode entry) {
+        return new CompleteExercise(exercise.title(), exercise.prompt(), entry.path("hint").asText(""),
+                entry.path("solution").asText(""), exercise.evidenceCriteria());
     }
 
     private static PracticeExercise readExercise(JsonNode entry, Path file) {

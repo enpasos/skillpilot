@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url'
 import { defineConfig, loadEnv, type Plugin, type ViteDevServer } from 'vite'
 import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
-import { readGoalExercises, readUnitMapMaterials } from './scripts/lib/unitLearningMaterialCatalog'
+import { readUnitMapMaterials } from './scripts/lib/unitLearningMaterialCatalog'
 import tailwindcss from '@tailwindcss/vite'
 import {
   serviceWorkerNavigationFallbackAllowlist,
@@ -3218,7 +3218,6 @@ export default defineConfig(({ mode }) => {
       ? { 'import.meta.env.VITE_API_BASE': JSON.stringify('') }
       : {
         __UNIT_MAP_LEARNING_MATERIALS__: JSON.stringify(readUnitMapMaterials(CURRICULA_ROOT)),
-        __GOAL_EXERCISES__: JSON.stringify(readGoalExercises(CURRICULA_ROOT)),
       },
     plugins: [
       createPackageConsumerSourcePolicyPlugin(mode),

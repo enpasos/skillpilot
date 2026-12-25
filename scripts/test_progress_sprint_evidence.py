@@ -10,7 +10,7 @@ from progress_sprint_evidence import (ACCELERATION, BLOCK_ASSESSMENT, CAMERA, CA
                                       CAMERA_TASK, CAMERA_TRACE, MOTION_CHAT, acceleration_checks,
                                       CART, CATALOG, GYM, INSTANT, MOTION, REVIEWS, ROUTES, STATUS, SUBJECTS, TANGENT, UNITS,
                                       application_cases, exam_digest, film_role_label, first_measurement_checks, motion_checks,
-                                      PATH_A, PATH_A_CHAT, path_a_checks, path_a_receipts,
+                                      PATH_A, PATH_A_CHAT, TACHO, path_a_checks, path_a_receipts,
                                       review_digest, route_checks, shared_motion_checks)
 
 
@@ -58,11 +58,15 @@ class SprintEvidenceTest(TestCase):
         task = "3c5bfda6-7bce-5857-ba47-51e2f367a034"
         root = Path(__file__).resolve().parents[1]
         self.assertEqual(film_role_label(lambda path: (root / path).read_bytes(), task),
-                         "10 Angebote mit Film und eigenem Versuch · 104 zur Vorbereitung · 13 ohne diesen Schritt")
-        def previous(path):
-            return task.encode() if path.endswith("seki-physics.view.json") else b""
+                         "4 Angebote mit Film und eigenem Versuch · 6 mit eigenem Versuch und der Aufgabe des Bausteins · "
+                         "104 zur Vorbereitung · 13 ohne diesen Schritt")
 
-        self.assertEqual(film_role_label(previous, task),
+        def earlier(*stages):
+            return film_role_label(lambda path: task.encode() if path.endswith(stages) else b"{}", task)
+
+        self.assertEqual(earlier("sekii-physics-gk.view.json", "sekii-physics-lk.view.json"),
+                         "10 Angebote mit Film und eigenem Versuch · 104 zur Vorbereitung · 13 ohne diesen Schritt")
+        self.assertEqual(earlier("seki-physics.view.json"),
                          "8 Angebote mit Film und eigenem Versuch · 107 zur Vorbereitung · 12 ohne diesen Schritt")
         self.assertIsNone(film_role_label(lambda path: None, task))
 
@@ -146,6 +150,16 @@ class SprintEvidenceTest(TestCase):
         data["closing"]["scoringProbe"]["omissions"][-1]["pointsOtherwiseFull"] = 51
         with patch.dict(changed, {report: json.dumps(data).encode()}):
             self.assertEqual(run(), {task: [True, False], courses: [False] * 3})
+        # Without a Land a block may lose its M9. The review of a Land must still stand.
+        status = json.loads(read(STATUS))
+        unit, = [u for c in status["curricula"] if c["landscapeId"] == SUBJECTS["Physik"][1]
+                 for u in c["learningFlow"]["units"] if u["id"] == "S1.06"]
+        for prefix, expected in (("de-de-", complete), ("de-mv-", {**complete, courses: [False] * 3})):
+            rows = [p for p in unit["projections"] if p["key"].startswith(prefix)]
+            self.assertTrue(rows)
+            with self.subTest(place=prefix), patch.dict(unit, accepted=False), patch.dict(rows[0], accepted=False):
+                with patch.dict(changed, {STATUS: json.dumps(status).encode()}):
+                    self.assertEqual(run(), expected)
         # A stale view, plan contract or simulated trace invalidates only the affected stage and its successors.
         for path, count in ((f"{GYM}/composition-views/physik/de-de-gym-physics-gk.view.json", 0),
                             (STATUS, 0), (BLOCK_ASSESSMENT, 1), (CAMERA_PLANS, 1), (CAMERA_CHAT, 2), (CAMERA_TRACE, 2)):
@@ -353,11 +367,15 @@ class SprintEvidenceTest(TestCase):
         status = json.loads((root / STATUS).read_bytes())
         courses = [p for c in status["curricula"] for u in c.get("learningFlow", {}).get("units", [])
                    if u["id"] == "S1.06" for p in u["projections"]]
+        # Fix the M9 of the blocks without a Land, so that its later loss never stops a change.
+        for profile in courses:
+            if profile["key"].startswith("de-de-"):
+                profile["accepted"] = True
 
-        def results(stale=None):
+        def results(stale=None, extra=b" "):
             def read(path):
                 data = (root / path).read_bytes()
-                return data + b" " if path == stale else data
+                return data + extra if path == stale else data
 
             return {kind: {label: ok for label, ok, _ in cases}
                     for _, kind, _, cases in shared_motion_checks(read, lambda path: status)}
@@ -397,15 +415,17 @@ class SprintEvidenceTest(TestCase):
         self.assertEqual(stale[acceleration], valid[acceleration])
         stale = results(f"{GYM}/composition-views/physik/de-rp-lk.view.json")
         self.assertEqual(stale[acceleration], {**valid[acceleration], "Rheinland-Pfalz": False})
-        stale = results(f"{GYM}/composition-views/physik/de-de-gym-physics-gk.view.json")
-        self.assertEqual(stale[tacho], {**valid[tacho], "Ohne Landeswahl": False})
+        # Only a view that still holds the individual check needs the signed review of that check.
+        national = f"{GYM}/composition-views/physik/de-de-gym-sekii-physics-gk.view.json"
+        self.assertEqual(results(national)[tacho], valid[tacho])
+        self.assertEqual(results(national, TACHO.encode())[tacho], {**valid[tacho], "Ohne Landeswahl": False})
         stale = results(f"{GYM}/composition-views/mathematik/de-mv-gk.view.json")
         self.assertEqual(stale[tacho], {**valid[tacho], "Mecklenburg-Vorpommern": False})
         self.assertEqual(stale[acceleration], valid[acceleration])
-        stale = results(f"{GYM}/composition-views/mathematik/de-de-sekii-lk.view.json")
-        self.assertEqual(stale[tacho], {**valid[tacho], "Ohne Landeswahl": False})
+        # The digest of a block binds its exercises itself. The Länder share one receipt for the tangent exercise.
         stale = results(f"{GYM}/materials/physics/motion-tangent.json")
-        self.assertFalse(any(stale[tacho].values()) or any(stale[acceleration].values()))
+        self.assertEqual(stale[tacho], {**dict.fromkeys(valid[tacho], False), "Ohne Landeswahl": True})
+        self.assertFalse(any(stale[acceleration].values()))
 
     def test_routes_need_a_separate_review_of_the_actual_course_profiles(self):
         for _, name, subject, task_id, _, profiles in ROUTES:

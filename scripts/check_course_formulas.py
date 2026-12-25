@@ -147,7 +147,8 @@ def course_goal_titles(root, landscape_ids):
     titles = {}
     for path in catalog_files(root / "curricula"):
         with path.open("rb") as handle:
-            if not any(landscape.encode() in handle.read(4096) for landscape in wanted):
+            head = handle.read(4096)
+            if not any(landscape.encode() in head for landscape in wanted):
                 continue
         document = json.loads(path.read_text(encoding="utf-8"))
         if not isinstance(document, dict) or document.get("landscapeId") not in wanted:

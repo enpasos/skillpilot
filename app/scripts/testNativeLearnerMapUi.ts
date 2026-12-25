@@ -135,7 +135,7 @@ async function open(width = 1440, failLayoutWorker = false, reducedMotion: 'redu
     requests.push(`${request.method()} ${path}`)
     const json = (body: unknown, status = 200) => route.fulfill({ status, contentType: 'application/json', body: JSON.stringify(body) })
     // Most goals have no lesson; reading that is no write.
-    if (request.method() === 'GET' && path.startsWith('/api/ui/goal-lessons/')) return route.fulfill({ status: 204 })
+    if (request.method() === 'GET' && /^\/api\/ui\/goal-(lessons|exercises)\//.test(path)) return route.fulfill({ status: 204 })
     if (url.origin !== origin) {
       unexpected.push(`${request.method()} ${url.origin}${path}`)
       return route.abort()

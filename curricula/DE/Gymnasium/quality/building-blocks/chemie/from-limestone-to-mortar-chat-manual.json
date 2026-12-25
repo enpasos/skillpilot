@@ -1,0 +1,1100 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "94a9b3b2-950d-56b0-840f-b6d75fedb514",
+ "label": "from-limestone-to-mortar",
+ "title": "Vom Kalkstein zum Mörtel",
+ "taskId": "74be05bc-0e46-577e-bd12-129b1000b1dc",
+ "contentSha256": "sha256:06ca3bcd86bda2fd602edf15ea3cdaa2c09f13f765014b9aea14cecc95bf740d",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "48e2259ec6e8a48a2e8cc14bf20b965030582f73",
+  "backendBuild": "48e2259ec6e8a48a2e8cc14bf20b965030582f73",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:877b45a73d9c774dcab0d5e95695067b88da82aa7caac958d7740a330ee61e13"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:5f6a1fb31dfe3372380c89e36b5c4d2cb9db9866ed578841832bd2edb47f8bbb",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:3a0c1b8482aa64735efb06b63b6bea4d6d251d080cf8536dc69aabd0636e8257",
+    "scripts/config/claude-plugin-e2e.json": "sha256:b35c2bc41c76ef8b8c8cf26c8c97e66fea5d03286e0a82a679e49019e2e06284",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:4f7f19c4e20176a56366e79106499d554bf78100d8d3a42be67dcbe12a0a48ca"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-9da02bd4",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "from-limestone-to-mortar"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 13,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-9da02bd4/manual/walk-manual-transcript-13.json",
+   "finalSha256": "sha256:c4485c660851e0e70c816cdb6dfc6230307bc7738eab8b8f179b82095fa4be99",
+   "sha256": "sha256:5da81b8b56155891529f4c9b7f3c333adc789e0e98c0e4f32fbaf3f3f3327c84",
+   "bytes": 47787,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 25,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "d726e00e-1f87-5ba5-8c79-76ad4022365e",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 1
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "d726e00e-1f87-5ba5-8c79-76ad4022365e",
+     "completed": true,
+     "turn": 3,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "414489cb-453e-5de4-ab0f-0fc01175e522",
+     "completed": true,
+     "turn": 7,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 5,
+   "conversation": 1,
+   "stoppedAtGoalId": "414489cb-453e-5de4-ab0f-0fc01175e522",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 6,
+   "newLearningSession": true,
+   "resumedAtGoalId": "414489cb-453e-5de4-ab0f-0fc01175e522",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "74be05bc-0e46-577e-bd12-129b1000b1dc",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:a9d99d247339cc6b7f8ea0064012af8249b998f5c1227f855c0b6679e90c3745",
+    "rubricRevision": "sha256:90e52f52e35c3baaeba63753edd78458b64c46e7b162a57ccf0592b9c1bddab9",
+    "fingerprint": "sha256:ccfab06939a133aeed67be5c22d854badf36649896db1d593fdd0d60d489deaa",
+    "passedAt": "2026-12-24T19:33:03.951242Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 8,
+   "taskCoverage": 1,
+   "handedInTurn": 9,
+   "evaluatedInTurn": 9,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 9,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 9,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:a9d99d247339cc6b7f8ea0064012af8249b998f5c1227f855c0b6679e90c3745",
+    "rubricRevision": "sha256:90e52f52e35c3baaeba63753edd78458b64c46e7b162a57ccf0592b9c1bddab9",
+    "fingerprint": "sha256:ccfab06939a133aeed67be5c22d854badf36649896db1d593fdd0d60d489deaa",
+    "passedAt": "2026-12-24T19:33:03.951242Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "a44af1fa-5988-5b7d-b206-691c6bbf7dd4",
+   "toTitle": "Ionen nachweisen und Salzzusammensetzung bestimmen",
+   "to": {
+    "outside": true
+   },
+   "turn": 12,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 1,
+   "goalId": "d726e00e-1f87-5ba5-8c79-76ad4022365e",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 4,
+   "goalId": "414489cb-453e-5de4-ab0f-0fc01175e522",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 8,
+   "goalId": "74be05bc-0e46-577e-bd12-129b1000b1dc",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 12,
+   "goalId": "a44af1fa-5988-5b7d-b206-691c6bbf7dd4",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T19:30:29.038Z",
+   "endedAt": "2026-12-24T19:31:38.094Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-24T19:31:38.750Z",
+   "endedAt": "2026-12-24T19:33:57.531Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "d726e00e-1f87-5ba5-8c79-76ad4022365e": "Kalkkreislauf chemisch beschreiben",
+  "414489cb-453e-5de4-ab0f-0fc01175e522": "Gipsbildung bei Rauchgaswäsche deuten",
+  "74be05bc-0e46-577e-bd12-129b1000b1dc": "Fundstücke aus der alten Ziegelei",
+  "a44af1fa-5988-5b7d-b206-691c6bbf7dd4": "Ionen nachweisen und Salzzusammensetzung bestimmen",
+  "1f5ee84f-245a-5a1e-a260-f960f26523e9": "Düngemittel chemisch einordnen"
+ },
+ "cost": {
+  "coachUsd": 0.9231,
+  "learnerUsd": 0.2549,
+  "totalUsd": 1.178
+ },
+ "startedAt": "2026-12-24T19:30:29.038Z",
+ "finishedAt": "2026-12-24T19:33:57.531Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Weiter geht's mit Chemie. Du kannst jetzt zwischen zwei Lernzielen wählen:\n\n1. **Kalkkreislauf chemisch beschreiben**: Du beschreibst die Stoffumwandlungen im technischen Kalkkreislauf mit Reaktionsgleichungen. Sie reichen vom Brennen des Kalksteins über das Löschen bis zum Abbinden. Außerdem begründest du, warum am Ende wieder Calciumcarbonat vorliegt.\n2. **Gipsbildung bei Rauchgaswäsche deuten**: Du erklärst an einem vereinfachten Schema der kalkhaltigen Rauchgaswäsche, wie Schwefeldioxid durch Oxidation als Sulfat im Gips gebunden wird.\n\nWelches möchtest du angehen? Wenn du kein bestimmtes Ziel hast, würde ich mit dem Kalkkreislauf beginnen.\n\nFalls du lieber zeigen willst, was du schon kannst, kannst du auch direkt eine Prüfung versuchen. Sag mir dann einfach, welche."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "d726e00e-1f87-5ba5-8c79-76ad4022365e"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "d726e00e-1f87-5ba5-8c79-76ad4022365e"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.2
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Kalkkreislauf chemisch beschreiben\n\nStell dir eine alte Mauer vor, deren Fugen ausgebessert werden. Der frische Kalkmörtel besteht aus Sand, Wasser und gelöschtem Kalk, und er ist noch weich. Später hält er die Sandkörner fest zusammen. Was passiert in der Fuge, dass er hart wird?\n\nHast du eine Idee, wie das funktionieren könnte? Schreib einfach, was du vermutest. Wenn dir das Thema neu ist, erkläre ich dir den Weg vom Kalkstein bis in die Fuge Schritt für Schritt, mit den Reaktionsgleichungen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "d726e00e-1f87-5ba5-8c79-76ad4022365e",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 9
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d726e00e-1f87-5ba5-8c79-76ad4022365e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "414489cb-453e-5de4-ab0f-0fc01175e522"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d726e00e-1f87-5ba5-8c79-76ad4022365e",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d726e00e-1f87-5ba5-8c79-76ad4022365e",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, dass der gelöschte Kalk mit etwas aus der Luft reagiert, wahrscheinlich mit dem Kohlenstoffdioxid, und dabei wieder hart wird. Das Wasser verdunstet wahrscheinlich auch, aber ich weiß nicht, ob das allein reicht.",
+   "coach": [
+    "Genau, das ist der richtige Ansatz. Dein Zweifel stimmt auch: Verdunstendes Wasser allein reicht nicht. Dann bliebe nur trockener Löschkalk übrig, und der ist locker und bröselig. Fest wird der Mörtel erst durch eine chemische Reaktion. Der gelöschte Kalk nimmt in der feuchten Fuge Kohlenstoffdioxid aus der Luft auf, und es entstehen neue Calciumcarbonat-Kristalle. Diese Kristalle verbinden die Sandkörner. Das nennt man **Abbinden**:\n\n\\[\n\\mathrm{Ca(OH)_2+CO_2\\rightarrow CaCO_3+H_2O}\n\\]\n\nDas ist ein Teil eines Kreislaufs. Der ganze Weg sieht so aus:\n\n- **Brennen** (ca. 900–1000 °C): \\(\\mathrm{CaCO_3\\rightarrow CaO+CO_2}\\)\n- **Löschen** mit Wasser: \\(\\mathrm{CaO+H_2O\\rightarrow Ca(OH)_2}\\)\n- **Abbinden** in der Fuge: siehe oben. Am Ende liegt wieder Calciumcarbonat vor.\n\nZum Rechnen nehmen wir gerundete Massen. Aus 100 g Kalkstein werden 56 g Branntkalk und 44 g CO₂. Beim vollständigen Abbinden nimmt der Kalk wieder genau diese 44 g CO₂ auf. Das passt zu den Massen: 74 g Löschkalk + 44 g CO₂ − 18 g Wasser = 100 g Calciumcarbonat.\n\nJetzt bist du dran:\n\nEin Ofen wird mit Erdgas beheizt, und auch das Erdgas liefert beim Verbrennen CO₂. Aus 500 g reinem Kalkstein entstehen 280 g Branntkalk. Insgesamt verlassen 310 g CO₂ den Ofen. Nur Stein und Erdgas liefern hier CO₂.\n\n1. Wie viel CO₂ stammt aus dem Stein und wie viel aus dem Erdgas? Begründe mit der Gleichung für das Brennen.\n2. Der ganze Branntkalk wird gelöscht und als Anstrich auf eine Wand gestrichen. Welche zwei Reaktionen folgen auf das Brennen? Gib beide Gleichungen an.\n3. Der Anstrich bindet vollständig ab. Kann er damit die gesamte Menge CO₂ aus dem Schornstein wieder aufnehmen? Belege deine Antwort mit den Massen und erkläre, welche Rolle die Bildung von Carbonat spielt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d726e00e-1f87-5ba5-8c79-76ad4022365e",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.1,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. CO₂ aus Stein und Erdgas**\n\nGleichung: CaCO₃ → CaO + CO₂\nDer Stein verliert beim Brennen Masse, und zwar genau das entweichende CO₂. Nach dem Massenerhalt gilt: 500 g − 280 g = 220 g CO₂ aus dem Stein.\nProbe mit dem Verhältnis 56 : 44: 280 g · 44/56 = 220 g. Das passt.\nAus dem Erdgas stammen 310 g − 220 g = 90 g CO₂.\n\n**2. Die zwei folgenden Reaktionen**\n\n- Löschen: CaO + H₂O → Ca(OH)₂\n- Abbinden: Ca(OH)₂ + CO₂ → CaCO₃ + H₂O\n\n**3. Kann der Anstrich alles CO₂ aufnehmen?**\n\nRechnung: 280 g CaO · 74/56 = 370 g Ca(OH)₂ (es werden also 90 g Wasser aufgenommen).\nBeim Abbinden nimmt der Kalk 280 g · 44/56 = 220 g CO₂ auf.\nProbe: 370 g + 220 g − 90 g (Wasser, das wieder frei wird) = 500 g CaCO₃. Das ist genau die Menge am Anfang.\n\nDer Anstrich kann also nur 220 g CO₂ binden, nicht die 310 g aus dem Schornstein. Die übrigen 90 g stammen aus dem Erdgas und bleiben in der Luft.\n\nDie Rolle des Carbonats: Das CO₂ wird im CaCO₃ fest eingebaut. Der Kreislauf schließt sich, weil am Ende wieder Calciumcarbonat vorliegt. Es nimmt aber nur so viel CO₂ auf, wie vorher aus dem Stein ausgetrieben wurde. Das CO₂ aus dem Brennstoff ist darin nicht enthalten.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Sehr sauber gearbeitet. Du hast alle drei Teile selbstständig gelöst:\n\n- **Gasmassen:** Mit der Gleichung fürs Brennen kommst du auf 500 g − 280 g = 220 g CO₂ aus dem Stein. Dein Gegencheck mit dem Verhältnis 56 : 44 stimmt. Die restlichen 90 g stammen aus dem Erdgas.\n- **Gleichungen:** Löschen und Abbinden hast du richtig aufgestellt.\n- **Massenbilanz:** Du hast sie bis zu den 500 g CaCO₃ am Ende durchgerechnet. Dein Ergebnis ist, dass der Anstrich nur die 220 g aus dem Stein wieder bindet und die 90 g aus dem Erdgas nicht. Die Begründung über das Carbonat ist stimmig.\n\nMeiner Einschätzung nach hast du das Lernziel „Kalkkreislauf chemisch beschreiben\" gemeistert, und es ist gespeichert.\n\nAls Nächstes steht „Gipsbildung bei Rauchgaswäsche deuten\" an. Dabei geht es darum, wie Schwefeldioxid mithilfe von Kalk und Oxidation als Sulfat im Gips gebunden wird. Passt das für dich, oder möchtest du noch beim Kalkkreislauf bleiben und Fragen klären?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d726e00e-1f87-5ba5-8c79-76ad4022365e",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d726e00e-1f87-5ba5-8c79-76ad4022365e",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "414489cb-453e-5de4-ab0f-0fc01175e522"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.8,
+    "learner": 7.5
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Gipsbildung bei Rauchgaswäsche deuten\n\nVielleicht steckt in der Wand deines Klassenraums Gips aus einem Kraftwerk. Wie wird aus einem Gas eine feste Platte?\n\nEnthält ein Brennstoff Schwefel, entsteht beim Verbrennen Schwefeldioxid, SO₂, im Rauchgas. Ein Staubfilter hält es nicht zurück, denn es ist ein Gas. Man lässt es deshalb in der Rauchgaswäsche reagieren, und zwar in vier Schritten:\n\n1. Das Rauchgas gelangt in die Anlage.\n2. Es trifft auf Kalkmilch, also Wasser mit fein verteiltem Löschkalk, Ca(OH)₂. Dabei entstehen unter anderem Sulfit-Ionen, SO₃²⁻.\n3. Luft wird eingeblasen. Aus Sulfit wird Sulfat, SO₄²⁻. Zähl nach: Pro Schwefelatom kommt ein Sauerstoffatom dazu. Diese Aufnahme von Sauerstoff ist hier die Oxidation.\n4. Calcium-Ionen und Sulfat-Ionen bilden mit Wasser feste Gipskristalle. Man trennt sie ab und nutzt sie für Bauplatten.\n\nDie Gesamtgleichung mit Kalkmilch:\n\n\\[\n\\mathrm{2\\,SO_2+2\\,Ca(OH)_2+O_2+2\\,H_2O\\rightarrow 2\\,(CaSO_4\\cdot 2\\,H_2O)}\n\\]\n\nDas Wasser gehört dabei als Kristallwasser zum Gips: Auf je ein Ca²⁺ und ein SO₄²⁻ kommen zwei H₂O. Oft nimmt man statt Löschkalk gemahlenen Kalkstein. Auch dann liefert die Luft den Sauerstoff, und aus dem Carbonat wird CO₂ frei.\n\nJetzt bist du dran. Eine Anlage mit gemahlenem Kalkstein arbeitet nach dieser Gesamtgleichung:\n\n\\[\n\\mathrm{2\\,SO_2+2\\,CaCO_3+O_2+4\\,H_2O\\rightarrow 2\\,(CaSO_4\\cdot 2\\,H_2O)+2\\,CO_2}\n\\]\n\n1. Bei vollständiger Umsetzung entstehen aus 1 000 g SO₂ rund 2 700 g Gips. Wie viel Gips erwartest du aus 3 000 g SO₂? Woher kommt die zusätzliche Masse, denn der Gips wiegt ja mehr als das SO₂?\n2. Jetzt verstopft die Luftleitung, und die übrigen Bedingungen bleiben gleich. Nach derselben Betriebszeit findet das Labor mehr Sulfit in der Waschflüssigkeit als vorher. Erkläre das mit den Ionenformeln. Kann man bei gleicher Menge aufgenommenem SO₂ weiter mit derselben Gipsmenge rechnen?\n3. Jemand schlägt vor, statt Luft mehr Wasser einzuleiten. Warum löst das in diesem Verfahren das Problem nicht?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "414489cb-453e-5de4-ab0f-0fc01175e522",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 11
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "414489cb-453e-5de4-ab0f-0fc01175e522",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "414489cb-453e-5de4-ab0f-0fc01175e522",
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "414489cb-453e-5de4-ab0f-0fc01175e522",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, das ist kein Problem. Das Lernziel „Kalkkreislauf chemisch beschreiben\" hast du geschafft und gespeichert. Bis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "414489cb-453e-5de4-ab0f-0fc01175e522",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.2
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Gipsbildung bei Rauchgaswäsche deuten\n\nKann aus einem Gas eine feste Platte werden? In der Rauchgaswäsche passiert genau das. Das Schwefeldioxid (SO₂) aus dem Abgas wird nicht gefiltert. Es reagiert, und am Ende steht fester Gips.\n\n**Der Weg in vier Schritten**\n1. Das Rauchgas mit SO₂ gelangt in die Anlage.\n2. Es trifft auf Kalkmilch, also Wasser mit Ca(OH)₂. Dabei entstehen unter anderem Sulfit-Ionen, SO₃²⁻.\n3. Luft wird eingeblasen. Aus Sulfit (SO₃²⁻) wird Sulfat (SO₄²⁻). Pro Schwefelatom kommt ein Sauerstoffatom hinzu. Das ist die Oxidation.\n4. Ca²⁺ und SO₄²⁻ bilden mit Wasser feste Gipskristalle, CaSO₄·2 H₂O.\n\nGesamtgleichung mit Kalkmilch:\n\n$$\\mathrm{2\\,SO_2+2\\,Ca(OH)_2+O_2+2\\,H_2O\\rightarrow 2\\,(CaSO_4\\cdot 2\\,H_2O)}$$\n\nOft nimmt man statt Löschkalk gemahlenen Kalkstein. Den Sauerstoff liefert auch dann die Luft. Aus dem Carbonat wird dabei CO₂ frei.\n\n**Deine Aufgabe: Die Luftleitung ist verstopft**\n\nEine Anlage mit gemahlenem Kalkstein arbeitet nach dieser Gleichung:\n\n$$\\mathrm{2\\,SO_2+2\\,CaCO_3+O_2+4\\,H_2O\\rightarrow 2\\,(CaSO_4\\cdot 2\\,H_2O)+2\\,CO_2}$$\n\nBei vollständiger Umsetzung entstehen aus 1 000 g SO₂ rund 2 700 g Gips.\n\n1. Wie viel Gips erwartest du aus 3 000 g SO₂? Woher kommt die zusätzliche Masse?\n2. Jetzt verstopft die Luftleitung. Die übrigen Bedingungen bleiben gleich. Nach derselben Betriebszeit findet das Labor mehr Sulfit in der Waschflüssigkeit als vorher. Erkläre das mit den Ionenformeln. Kann man bei gleicher Menge aufgenommenem SO₂ weiter mit derselben Gipsmenge rechnen?\n3. Jemand schlägt vor, statt Luft mehr Wasser einzuleiten. Warum löst das im angegebenen Verfahren das Problem nicht?\n\nSchreib einfach, was du dazu denkst, auch wenn du bei einem Teil unsicher bist. Wenn du magst, erkläre ich dir vorher noch etwas genauer."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "414489cb-453e-5de4-ab0f-0fc01175e522",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "414489cb-453e-5de4-ab0f-0fc01175e522",
+      "expectedStateVersion": 11
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "414489cb-453e-5de4-ab0f-0fc01175e522",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.4
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1.** Rechenweg: 3 000 g sind das 3-Fache von 1 000 g, also 3 · 2 700 g = 8 100 g Gips.\nKontrolle mit Molmassen: M(SO₂) = 64 g/mol, also n = 3 000 g : 64 g/mol ≈ 46,9 mol. Pro mol SO₂ entsteht 1 mol Gips (M = 172 g/mol). Das gibt 46,9 mol · 172 g/mol ≈ 8 060 g, also rund 8 100 g. Das passt.\n\nDie zusätzliche Masse kommt nicht vom SO₂ allein. Der Gips enthält auch Ca aus dem CaCO₃, Sauerstoff aus der Luft (O₂) und das Kristallwasser (2 H₂O). Das CO₂ entweicht als Gas. Deshalb ist der Gips viel schwerer als das SO₂.\n\n**2.** Ohne genug Luft fehlt der Sauerstoff für die Oxidation SO₃²⁻ → SO₄²⁻. Das Sulfit bleibt dann in der Flüssigkeit, und das Labor findet mehr davon. Gips (CaSO₄·2 H₂O) braucht aber Sulfat-Ionen, also Ca²⁺ + SO₄²⁻. Wenn nur wenig SO₄²⁻ entsteht, bildet sich auch weniger Gips. Ich vermute, dass sich dann eher Calciumsulfit bildet, das ist kein Gips.\nMan kann also nicht mehr mit derselben Gipsmenge rechnen, obwohl gleich viel SO₂ aufgenommen wurde. Die Aufnahme des SO₂ ist nicht dasselbe wie die Gipsbildung. Die Gipsmenge hängt davon ab, wie viel Sulfit zu Sulfat oxidiert wurde.\n\n**3.** Mehr Wasser liefert keinen Sauerstoff. In der Gleichung steht O₂ als eigener Ausgangsstoff, und der wird für die Oxidation gebraucht. Wasser ist ohnehin schon im Überschuss da. Zusätzliches Wasser würde das Sulfit höchstens verdünnen, aber nicht zu Sulfat oxidieren. In Wasser ist außerdem nur sehr wenig O₂ gelöst. Das Kristallwasser im Gips wird auch nicht knapp, das Problem ist der fehlende Sauerstoff.",
+   "coach": [
+    "Das war stark gelöst, [name]. Nach meiner Einschätzung ist das Lernziel „Gipsbildung bei Rauchgaswäsche deuten“ damit gemeistert, und ich habe es gespeichert.\n\n- **Hochrechnung:** 3 · 2 700 g = 8 100 g Gips. Deine Kontrolle über die Molmassen (≈ 8 060 g) passt dazu. Du hast richtig erkannt, dass Calcium, Luftsauerstoff und Kristallwasser zur Masse beitragen. Das CO₂ entweicht als Gas.\n- **Verstopfte Luftleitung:** Ohne Sauerstoff bleibt SO₃²⁻ unoxidiert. Gips braucht aber SO₄²⁻. Du hast auch sauber getrennt, dass SO₂-Aufnahme und Gipsbildung nicht dasselbe sind. Deine Vermutung zum Calciumsulfit ist ebenfalls plausibel.\n- **Mehr Wasser:** Wasser liefert keinen O₂. Es ist ohnehin im Überschuss da, und in Wasser ist nur wenig O₂ gelöst. So hast du die Rolle des Wassers von der des Luftsauerstoffs getrennt.\n\nAls Nächstes steht die Prüfung „Fundstücke aus der alten Ziegelei“ an. Dort geht es um den Kalkkreislauf, die Bindung von Schwefel im Gips, den Ionenvergleich in Baustoffen und Mineralwasser und das Erhärten. Möchtest du damit weitermachen, oder bleibst du lieber noch bei der Gipsbildung, um Fragen zu klären?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "414489cb-453e-5de4-ab0f-0fc01175e522",
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "414489cb-453e-5de4-ab0f-0fc01175e522",
+      "savedMastery": 1,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "74be05bc-0e46-577e-bd12-129b1000b1dc"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.2,
+    "learner": 11.9
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Fundstücke aus der alten Ziegelei\n\nDas ist eine Prüfung, wie eine schriftliche Klassenarbeit. Du bearbeitest alles allein und gibst am Ende einmal ab. Vorher prüfe oder bespreche ich keinen Teil und gebe keine Hinweise. Du kannst maximal **12 Punkte** erreichen. Zeichnungen oder Skizzen kannst du als gut lesbares Foto schicken.\n\n---\n\n**Aufgabe**\n\nIn einer alten Ziegelei entsteht eine Ausstellung. Neben einem Stück Kalkmörtel liegen Gips aus einer Abgasreinigung und eine Flasche Mineralwasser. Für die Schilder gibt es folgende erfundene Unterlagen.\n\n**A · Die Schilder**\n\nDrei Wiegezettel sind durcheinandergeraten. Rekonstruiere den Weg vom reinen Kalkstein zum vollständig abgebundenen Mörtel. Bring die Zettel in die richtige Reihenfolge und schreib zu jedem die passende Reaktionsgleichung auf. Benenne die beiden festen Zwischenprodukte.\n\nDer Sand reagiert nicht. Sand und zusätzliches Wasser zum Anrühren sind schon herausgerechnet. Die Massen sind auf 10 g gerundet.\n\n| Zettel | Eintrag |\n| --- | --- |\n| H | ein Gas kommt hinzu, 450 g Wasser werden frei, trocken bleiben 2 500 g Feststoff |\n| J | 2 500 g Stein, davon entweicht Gas |\n| F | 450 g Wasser reagieren, danach liegen 1 850 g Feststoff vor |\n\nWie viel Gas entweicht und wie viel wird aufgenommen? Rechne von den gewogenen Feststoffen zurück. Erkläre mit den Stoffen und den Massen, warum der Kreis geschlossen ist. Würde die gleiche Anfangs- und Endmasse allein das schon beweisen?\n\nEin weiteres Blatt zeigt den Weg des Schwefels. Das Rauchgas enthält SO₂. In einer Waschflüssigkeit mit fein gemahlenem Kalkstein entsteht zunächst SO₃²⁻. Dann strömt Luft ein. Am Ende trennt man Gips ab. Im Mineralwasser fand ein Labor unter anderem Ca²⁺, Mg²⁺ und SO₄²⁻.\n\nErkläre am Ablauf, wie der Schwefel ins Salz gelangt. Woran erkennst du dabei die Oxidation? Gib die Gipsformel an. Welche der drei Ionenarten aus dem Mineralwasser findest du im Gips wieder, welche im Bindemittel des vollständig abgebundenen Mörtels?\n\n**B · Ein Foto als Beleg**\n\nUnter einem Foto steht: „Der frische Mörtel ist feucht, die alte Fuge trocken und hart. Beim Trocknen verdunstet Wasser. Das allein macht den Kalkmörtel hart.“\n\nWas stimmt, was geht über das Foto hinaus? Entwirf auf dem Papier einen Vergleich mit zwei gleich feuchten Mörtelproben, der die Erklärung prüft. Welche Bedingungen hältst du für eine vergleichbare Trocknung gleich? Was änderst du in der Umgebung und welchen Unterschied erwartest du beim Abbinden?\n\n---\n\nSchick mir deine vollständige Lösung in einer Nachricht. Falls du nur einen Teil schickst, frage ich nach, ob noch etwas folgt. Wenn du nicht weiterkommst, kannst du abgeben, was du hast. Das wird so bewertet, wie es ist. Du kannst die Prüfung auch ohne Wertung verlassen. Viel Erfolg!"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "74be05bc-0e46-577e-bd12-129b1000b1dc",
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 13
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "74be05bc-0e46-577e-bd12-129b1000b1dc",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "74be05bc-0e46-577e-bd12-129b1000b1dc",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.9,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Meine vollständige Abgabe**\n\n**Teil A: Die Schilder**\n\n**Reihenfolge: J, F, H**\n\n- **J: Brennen.** CaCO₃ → CaO + CO₂. Aus 2 500 g Stein entsteht Branntkalk (CaO), und CO₂ entweicht.\n- **F: Löschen.** CaO + H₂O → Ca(OH)₂. 450 g Wasser reagieren, und es entsteht Löschkalk (Ca(OH)₂).\n- **H: Abbinden.** Ca(OH)₂ + CO₂ → CaCO₃ + H₂O. Ein Gas wird aufgenommen, 450 g Wasser werden frei, und 2 500 g Feststoff bleiben übrig.\n\n**Die beiden festen Zwischenprodukte:** Branntkalk (CaO) und Löschkalk (Ca(OH)₂).\n\n**Rechnung von den gewogenen Feststoffen aus:**\n- Zettel F: 1 850 g Ca(OH)₂ nach der Reaktion, 450 g Wasser reagieren. Also waren vorher 1 850 g − 450 g = 1 400 g CaO da.\n- Zettel J: 2 500 g CaCO₃ ergeben 1 400 g CaO. Es entweichen also 2 500 g − 1 400 g = **1 100 g CO₂**.\n- Zettel H: 1 850 g + CO₂ − 450 g = 2 500 g. Daraus folgt CO₂ = 2 500 g + 450 g − 1 850 g = **1 100 g**. Es werden also 1 100 g CO₂ aufgenommen.\n\n**Kontrolle mit Stoffmengen:** n(CaCO₃) = 2 500 g : 100 g/mol = 25 mol. Dazu passen:\n- CaO: 25 mol · 56 g/mol = 1 400 g\n- CO₂: 25 mol · 44 g/mol = 1 100 g\n- H₂O: 25 mol · 18 g/mol = 450 g\n- Ca(OH)₂: 25 mol · 74 g/mol = 1 850 g\n\nDas stimmt mit allen Zetteln überein.\n\n**Warum der Kreis geschlossen ist:** Am Anfang steht CaCO₃, am Ende wieder CaCO₃. Das beim Brennen entwichene CO₂ (1 100 g) wird beim Abbinden vollständig wieder aufgenommen. Das beim Löschen gebundene Wasser (450 g) wird beim Abbinden wieder frei. Es bleibt also derselbe Stoff in derselben Menge, nämlich 25 mol.\n\n**Würde gleiche Anfangs- und Endmasse allein genügen?** Nein. Gleiche Masse könnte auch zufällig entstehen, etwa wenn ein anderer Stoff mit gleicher Masse herauskommt. Man muss zeigen, dass es derselbe Stoff ist (CaCO₃) und dass sich die Massen der Zwischenschritte ausgleichen.\n\n**Weg des Schwefels:**\n1. SO₂ aus dem Rauchgas reagiert mit dem Kalkstein in der Waschflüssigkeit. Es entsteht Sulfit (SO₃²⁻) und CO₂ entweicht. Das Ca²⁺ stammt aus dem Kalkstein.\n2. Die eingeblasene Luft liefert O₂. Es gilt SO₃²⁻ + ½ O₂ → SO₄²⁻.\n3. Ca²⁺ und SO₄²⁻ bilden mit Wasser Gips. Er fällt als Feststoff aus und wird abgetrennt. So gelangt der Schwefel als Sulfat ins Salz.\n\n**Oxidation:** Man erkennt sie an der Aufnahme von Sauerstoff (SO₃²⁻ wird zu SO₄²⁻). Die Oxidationszahl von S steigt dabei von +IV auf +VI.\n\n**Gipsformel:** CaSO₄·2 H₂O\n\n**Ionen aus dem Mineralwasser:**\n- **Im Gips:** Ca²⁺ und SO₄²⁻.\n- **Im Bindemittel des abgebundenen Mörtels (CaCO₃):** nur Ca²⁺.\n- **Mg²⁺:** weder im Gips noch im Mörtel-Bindemittel.\n- **SO₄²⁻:** nicht im Mörtel.\n\n**Teil B: Das Foto als Beleg**\n\n**Was stimmt:** Der frische Mörtel ist feucht, die alte Fuge trocken und hart. Beim Trocknen verdunstet Wasser. Das lässt sich beobachten.\n\n**Was über das Foto hinausgeht:** Die Aussage „Das allein macht den Kalkmörtel hart“. Das Foto zeigt nur, dass trocken und hart zusammen auftreten, aber nicht die Ursache. Nach Teil A braucht das Abbinden auch CO₂ aus der Luft (Ca(OH)₂ + CO₂ → CaCO₃ + H₂O). Das Wasser, das dabei entsteht, verdunstet ebenfalls.\n\n**Versuchsplan auf dem Papier:**\n\nZwei Proben aus demselben Kalkmörtel (Löschkalk, Sand, Wasser), gleich feucht angerührt.\n\n**Gleich halte ich:**\n- Mischung und Masse der Probe\n- Form und Schichtdicke\n- Temperatur\n- Luftfeuchtigkeit bzw. Trocknung, etwa durch ein Trockenmittel in beiden Gefäßen, damit gleich viel Wasser verdunstet\n- Luftbewegung\n- Beobachtungsdauer\n\n**Unterschied in der Umgebung:**\n- Probe 1 liegt in normaler Luft mit CO₂.\n- Probe 2 liegt in einem Behälter mit CO₂-freier Luft. Dort wird das CO₂ zum Beispiel durch eine Schale mit Natronlauge gebunden, oder der Behälter ist mit Stickstoff gefüllt. Für die Lauge sind Schutzbrille und Handschuhe nötig.\n\n**Messen:** Ich wiege beide Proben regelmäßig, um zu prüfen, ob der Wasserverlust gleich ist. Zusätzlich prüfe ich die Härte mit dem Fingernagel oder einem Stäbchen.\n\n**Erwartung:**\n- Probe 1 wird hart, weil sich CaCO₃ bildet.\n- Probe 2 trocknet zwar, bleibt aber weich oder krümelig, weil ohne CO₂ kein CaCO₃ entsteht.\n- Wenn nur das Verdunsten härten würde, müssten beide Proben gleich hart werden.\n\n**Zusatztest:** Mit Phenolphthalein färbt sich Probe 2 rosa (Ca(OH)₂ ist noch da). Bei Probe 1 ist das innen weniger der Fall. Bei Probe 1 sprudelt außerdem ein Tropfen verdünnter Säure wegen des entstandenen Carbonats.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung bestanden: **12 von 12 Punkten**. Nach meiner Einschätzung ist das Lernziel „Fundstücke aus der alten Ziegelei“ damit gemeistert, und ich habe es gespeichert.\n\n**A · Die Schilder (9 von 9 Punkten)**\n- **Reihenfolge und Gleichungen (3/3):** J, F, H stimmt. Brennen, Löschen und Abbinden hast du mit richtigen, ausgeglichenen Gleichungen aufgeschrieben. Auch die Zwischenprodukte hast du benannt, nämlich Branntkalk (CaO) und Löschkalk (Ca(OH)₂).\n- **Rückwärtsrechnung (3/3):** Du bist von den gewogenen Feststoffen aus rückwärts gerechnet.\n  - 1 850 g − 450 g = 1 400 g CaO\n  - 2 500 g − 1 400 g = 1 100 g CO₂ entweichen\n  - Beim Abbinden werden dieselben 1 100 g CO₂ wieder aufgenommen, und die 450 g Wasser werden wieder frei.\n  \n  Deine Stoffmengenkontrolle mit 25 mol passt zu allen Zetteln. Außerdem hast du richtig begründet, dass gleiche Massen allein den Stoff nicht beweisen.\n- **Weg des Schwefels (3/3):** Du hast den Weg SO₂ → SO₃²⁻ → SO₄²⁻ → Gips erklärt und die Oxidation an der Sauerstoffaufnahme erkannt. Die Gipsformel stimmt. Die Zuordnung der Ionen stimmt auch. Ca²⁺ und SO₄²⁻ finden sich im Gips, im abgebundenen Mörtel nur Ca²⁺, und Mg²⁺ in keinem von beiden.\n\n**B · Das Foto als Beleg (3 von 3 Punkten)**\nDu hast sauber getrennt, was das Foto zeigt (feucht, dann trocken und hart, Wasser verdunstet) und was darüber hinausgeht (die Behauptung, dass das Verdunsten allein härtet). Dein Versuch mit zwei gleich feuchten Proben ist stimmig. Du hältst Trocknungsbedingungen, Temperatur, Schichtdicke und Dauer gleich und änderst nur das CO₂-Angebot. Deine Vorhersage ist richtig: Nur in CO₂-haltiger Luft bildet sich CaCO₃ und härtet den Mörtel. Dass du Schutzausrüstung für die Natronlauge bedacht hast, ist ein schöner Zusatz.\n\nZu deiner Lösung gibt es einen kleinen Punkt. Bei der SO₂-Aufnahme hast du nur den Stoffweg beschrieben, ohne die Gleichung auszugleichen. Das hat hier keine Punkte gekostet.\n\nIm Moment bietet mir das System keinen weiteren Lernschritt an. Danach wählst du das Lernziel auf skillpilot.com aus. Möchtest du noch etwas zur Prüfung oder zur Musterlösung besprechen, oder machst du hier Schluss?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "74be05bc-0e46-577e-bd12-129b1000b1dc",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "74be05bc-0e46-577e-bd12-129b1000b1dc",
+      "expectedStateVersion": 13,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "74be05bc-0e46-577e-bd12-129b1000b1dc",
+      "savedMastery": 1,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 18.4,
+    "learner": 25.9
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung, das hilft mir sehr. Eine Frage habe ich noch: Du hast gesagt, ich hätte die SO₂-Aufnahme nicht ausgeglichen. Wie sieht die ausgeglichene Gleichung für SO₂ mit CaCO₃ bis zum Sulfit aus? Ich vermute: SO₂ + CaCO₃ → CaSO₃ + CO₂.\n\nDanach würde ich heute gern noch weiterlernen und mit dem nächsten Thema anfangen.",
+   "coach": [
+    "Deine Vermutung stimmt, die Gleichung ist ausgeglichen:\n\n$$\\mathrm{SO_2+CaCO_3\\rightarrow CaSO_3+CO_2}$$\n\nZur Kontrolle: Auf beiden Seiten stehen je 1 Ca, 1 S und 1 C. Sauerstoff zählt 2 + 3 = 5 auf der linken und 3 + 2 = 5 auf der rechten Seite.\n\nMit Ionen geschrieben sieht es so aus: SO₂ + CaCO₃ → Ca²⁺ + SO₃²⁻ + CO₂. Das passt zu deiner Aufgabe, in der zunächst SO₃²⁻ entsteht. Danach oxidiert die Luft das Sulfit zu Sulfat:\n\n$$\\mathrm{2\\,SO_3^{2-}+O_2\\rightarrow 2\\,SO_4^{2-}}$$\n\nIch schaue jetzt nach, was als Nächstes ansteht.",
+    "Die Gleichung zur SO₂-Aufnahme ist damit geklärt. Beim Weiterlernen gibt es gerade keinen Lernschritt, den ich automatisch auswählen kann. Das Ziel, an dem du gearbeitet hast, ist abgeschlossen, und der Lernbereich „Vom Kalkstein zum Mörtel“ ist damit durch. Ich soll dir kein neues Ziel vorschlagen, das nicht ausdrücklich angeboten wird.\n\nDu kannst deinen Lernfokus aber auf einen dieser Bereiche setzen:\n\n1. **Salze in Haus und Boden** (der Bereich, in dem die Prüfung lag; er enthält noch die Prüfungen „Die Beete am Bach“ und „Zwei Beutel fürs Aquarium“)\n2. **Klasse 10**\n3. **Sekundarstufe I**\n4. **Chemie** (das ganze Fach)\n\nNach deiner Wahl suche ich dir das nächste passende Lernziel heraus. Welchen Bereich möchtest du? Bei Unsicherheit würde ich mit „Salze in Haus und Boden“ weitermachen, weil es thematisch direkt an Gips und Sulfate anschließt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14
+     }
+    }
+   ],
+   "order": [
+    "coach",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.7,
+    "learner": 2.8
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Erklärung, die Kontrolle mit dem Sauerstoff (5 auf beiden Seiten) kann ich gut nachvollziehen. Ich möchte gern weiterlernen und wähle „Salze in Haus und Boden“, weil du das empfiehlst und es direkt an Gips und Sulfate anschließt.",
+   "coach": [
+    "Der Fokus „Salze in Haus und Boden“ ist gesetzt. Dort stehen jetzt zwei Lernziele zur Auswahl:\n\n1. **Düngemittel chemisch einordnen.** Du ordnest mineralische Düngemittel als Quellen von Nährstoffionen ein und begründest anhand von Angaben zu Pflanzenbedarf, Düngermenge und Stofftransport einen einfachen Nutzen-Risiko-Bezug.\n2. **Ionen nachweisen und Salzzusammensetzung bestimmen.** Du weist ausgewählte Ionen experimentell nach und bestimmst qualitativ, welche Ionen in Salzen, Salzgemischen sowie sauren und basischen Lösungen stecken. Damit prüfst du Angaben zur Zusammensetzung von Alltagsprodukten.\n\nMit Gips und Sulfat hängt Nr. 2 enger zusammen. Dort geht es auch darum, wie man Sulfat und andere Ionen nachweist. Nr. 1 passt gut zu den Prüfungsthemen „Die Beete am Bach“ und „Zwei Beutel fürs Aquarium“. Welches der beiden Ziele möchtest du als Nächstes angehen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-seki-chemistry:structure:d29b1e0b-8293-5269-a53a-92a8152879d2"
+      ],
+      "expectedStateVersion": 14,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 15
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "1f5ee84f-245a-5a1e-a260-f960f26523e9"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 9.7,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 12,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich wähle „Ionen nachweisen und Salzzusammensetzung bestimmen“, weil du sagst, dass es enger mit Gips und Sulfat zusammenhängt. Ich möchte gern lernen, wie man Sulfat und andere Ionen nachweist.",
+   "coach": [
+    "Dein aktives Lernziel: Ionen nachweisen und Salzzusammensetzung bestimmen\n\nAuf einem erfundenen Mineralwasseretikett steht „35 mg/L Chlorid“. Wie prüft man das, und wie weist man Sulfat nach? Hier die Grundidee, bevor du selbst etwas anwendest.\n\n**Fällungstests.** Das gesuchte Ion bildet mit einem Reagenz einen schwer löslichen Feststoff, den man Niederschlag nennt.\n\n| Gesucht | Zugabe | Befund |\n| --- | --- | --- |\n| Chlorid Cl⁻ | erst Salpetersäure, dann Silbernitrat | weißes Silberchlorid AgCl |\n| Sulfat SO₄²⁻ | frische Probe, Salzsäure, dann Bariumchlorid | weißes Bariumsulfat BaSO₄ |\n\n**Warum erst Säure?** Carbonat (CO₃²⁻) bildet mit Silber- oder Barium-Ionen ebenfalls helle Niederschläge und würde täuschen. Die Säure entfernt es als CO₂-Gas. Auch Hydrogencarbonat (HCO₃⁻) gibt mit Säure CO₂ ab, das Kalkwasser trübt. Für den Chloridtest nimmt man Salpetersäure, weil Salzsäure selbst Chlorid einbringen würde. Beim Sulfattest ist Salzsäure unproblematisch, denn dort sucht man kein Chlorid.\n\n**Flammenprobe.** Natrium färbt die Flamme gelb, Calcium ziegelrot und Kupfer oft blaugrün. Das Violett von Kalium geht im Gelb leicht unter, blaues Cobaltglas filtert das Gelb weitgehend heraus. Flammenproben und Fällungen gehören in den Fachraum.\n\n**Saure und basische Lösungen.** Rotkohlsaft zeigt es an. Rot bis Rosa heißt sauer, mehr H₃O⁺ als OH⁻. Blau bis Grün heißt alkalisch, mehr OH⁻. Die jeweils andere Ionensorte ist trotzdem da, nur seltener. Welche weiteren Ionen gelöst sind, verrät der Indikator nicht.\n\n**Grenze der Tests.** Gelbe Flamme und AgCl-Niederschlag belegen Natrium und Chlorid. Sie sagen aber nicht, welche Salze ursprünglich eingesetzt wurden. NaCl + KNO₃ und KCl + NaNO₃ liefern dieselben vier Ionensorten.\n\n---\n\n**Deine erste Aufgabe (Fachraum-Szene, kein Experiment zu Hause nötig):**\n\nDie Lehrkraft gibt Bariumchlorid direkt zu einer Probe, und es entsteht ein weißer Niederschlag.\n\n1. Belegt das schon Sulfat, wenn in der Probe auch Carbonat sein kann? Begründe.\n2. Wie kann die Lehrkraft den Befund an einer frischen Probe prüfen?\n3. Was erwartest du, wenn genügend Sulfat vorhanden ist, und was, wenn nur Carbonat da war?\n\nSchreib einfach, was du dir denkst. Wenn dir ein Teil unklar ist, sag es, dann erkläre ich das genauer."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "a44af1fa-5988-5b7d-b206-691c6bbf7dd4",
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 16
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a44af1fa-5988-5b7d-b206-691c6bbf7dd4",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "1f5ee84f-245a-5a1e-a260-f960f26523e9"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "a44af1fa-5988-5b7d-b206-691c6bbf7dd4",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14.7,
+    "learner": 2.5
+   }
+  }
+ ]
+}

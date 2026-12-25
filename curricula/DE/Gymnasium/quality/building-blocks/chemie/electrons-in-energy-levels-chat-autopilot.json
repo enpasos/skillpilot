@@ -1,0 +1,892 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "9ad189e9-9efc-506c-9a04-3e10fbfcef2e",
+ "label": "electrons-in-energy-levels",
+ "title": "Elektronen auf Energiestufen",
+ "taskId": "9529b787-2258-5ad2-b869-37fd32645e35",
+ "contentSha256": "sha256:6e52462989e35bacb9e26ed971cd0385182ceda69732bb9aaf1b3f05c6e0d44e",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "assessment electrons-in-energy-levels: 2 learner message(s) before the hand-in",
+  "feedback electrons-in-energy-levels: 11.5 of 12 points",
+  "pause Elektronen auf Energiestufen: it fell at the closing task, because the goal was stored before the pause could fall",
+  "connector: turn 0: the coach mistyped the name of render_skillpilot_goal_visualization; the host refused the call, and the coach repeated it correctly in the same turn",
+  "turn 0: working note in German before render_skillpilot_goal_visualization: \"Ich habe den Namen falsch geschrieben. Ich rufe das Tool mit dem richtigen Namen auf.\""
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "d29bbbf09e3ac4508b8c8e3657e526501ff4ed93",
+  "backendBuild": "d29bbbf09e3ac4508b8c8e3657e526501ff4ed93",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:6aee6b0912c270c973cf24dbf86302f1be4895b71dfb03c158eeea7509aee982"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:5f6a1fb31dfe3372380c89e36b5c4d2cb9db9866ed578841832bd2edb47f8bbb",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:3a0c1b8482aa64735efb06b63b6bea4d6d251d080cf8536dc69aabd0636e8257",
+    "scripts/config/claude-plugin-e2e.json": "sha256:937686e10d215faf73c999fa1123ae91ec199215096e5e1294bb9381ab6fa2a9",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:4f7f19c4e20176a56366e79106499d554bf78100d8d3a42be67dcbe12a0a48ca"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-4501c621",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "electrons-in-energy-levels"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 9,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-4501c621/autopilot/walk-autopilot-transcript-9.json",
+   "finalSha256": "sha256:7fd5162935e79b7433afc90858f2c77f25aa762e3f4a45338eb3ff98edc4db64",
+   "sha256": "sha256:926f7405c279748bc2a75ff79cc94929822737b224c964e8420e3d8ab814ee94",
+   "bytes": 31009,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 10,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "f5efab9d-2c61-44ea-b36a-87f873b51fd8",
+   "chosenBy": "backend",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "f5efab9d-2c61-44ea-b36a-87f873b51fd8",
+     "completed": true,
+     "turn": 1,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 4,
+   "conversation": 1,
+   "stoppedAtGoalId": "9529b787-2258-5ad2-b869-37fd32645e35",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 5,
+   "newLearningSession": true,
+   "resumedAtGoalId": "9529b787-2258-5ad2-b869-37fd32645e35",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "9529b787-2258-5ad2-b869-37fd32645e35",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 11.5,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:1cd864997343b580d6bfa6283edf9d0156d51ed300745bb05da7a7ed790e3509",
+    "rubricRevision": "sha256:1cb7c0221acf696ad37eec55a86d88dc7a03177aa416b88a19ad78d0a8d026cc",
+    "fingerprint": "sha256:f393bbf0cf16c5f483bfc32caf809808e104578c78d39ba29c9ce0dfc2990de3",
+    "passedAt": "2026-12-24T19:35:59.433028Z"
+   },
+   "earnedPoints": 11.5,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 3,
+   "taskCoverage": 0.955,
+   "handedInTurn": 6,
+   "evaluatedInTurn": 6,
+   "learnerMessagesBeforeHandIn": 2,
+   "savedInTurn": 6,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 11.5,
+   "savedInTurn": 6,
+   "receipt": {
+    "earnedPoints": 11.5,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:1cd864997343b580d6bfa6283edf9d0156d51ed300745bb05da7a7ed790e3509",
+    "rubricRevision": "sha256:1cb7c0221acf696ad37eec55a86d88dc7a03177aa416b88a19ad78d0a8d026cc",
+    "fingerprint": "sha256:f393bbf0cf16c5f483bfc32caf809808e104578c78d39ba29c9ce0dfc2990de3",
+    "passedAt": "2026-12-24T19:35:59.433028Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "e7c363d4-e02d-4895-8750-ba62c2eb63fe",
+   "toTitle": "Chemische Symbole und Formeln sicher nutzen",
+   "to": {
+    "outside": true
+   },
+   "turn": 8,
+   "by": "coachFocus",
+   "chosenBy": "area by the learner in chat, goal by the backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "f5efab9d-2c61-44ea-b36a-87f873b51fd8",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 3,
+   "goalId": "9529b787-2258-5ad2-b869-37fd32645e35",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": true,
+   "offered": 1
+  },
+  {
+   "turn": 8,
+   "goalId": "e7c363d4-e02d-4895-8750-ba62c2eb63fe",
+   "preparedStart": false,
+   "by": "coachFocus"
+  }
+ ],
+ "coachTexts": [
+  {
+   "turn": 0,
+   "kind": "workingNote",
+   "language": "de",
+   "beforeTool": "render_skillpilot_goal_visualization",
+   "text": "Ich habe den Namen falsch geschrieben. Ich rufe das Tool mit dem richtigen Namen auf."
+  }
+ ],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T19:34:11.456Z",
+   "endedAt": "2026-12-24T19:35:21.684Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-24T19:35:22.357Z",
+   "endedAt": "2026-12-24T19:36:30.857Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "f5efab9d-2c61-44ea-b36a-87f873b51fd8": "Energiestufenmodell und Elektronenverteilung anwenden",
+  "9529b787-2258-5ad2-b869-37fd32645e35": "Das zerrissene Laborblatt",
+  "e7c363d4-e02d-4895-8750-ba62c2eb63fe": "Chemische Symbole und Formeln sicher nutzen",
+  "1e519951-9850-5a07-ac82-d9f0075e3d05": "Lernkarten - Atombau und Bindung",
+  "f661bdda-aa26-56a5-91e6-ae62b45538ee": "Lichtblitze am Eingang",
+  "1e372b97-6f1c-596c-8a8b-fc03193d784a": "Lernkarten - Chemische Grundlagen"
+ },
+ "cost": {
+  "coachUsd": 0.6495,
+  "learnerUsd": 0.111,
+  "totalUsd": 0.7605
+ },
+ "startedAt": "2026-12-24T19:34:11.456Z",
+ "finishedAt": "2026-12-24T19:36:30.857Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Ich habe den Namen falsch geschrieben. Ich rufe das Tool mit dem richtigen Namen auf.",
+    "Dein aktives Lernziel: Energiestufenmodell und Elektronenverteilung anwenden\n\nStell dir vor, an deiner Jacke gehen die Druckknöpfe alle etwa gleich schwer auf. Bei Natrium ist das anders. Für das zweite Elektron brauchst du gut neunmal so viel Energie wie für das erste. Was hält das zweite so fest?\n\nIm Bohrschen Energiestufenmodell sitzen die Elektronen auf Stufen, die man auch Schalen nennt. Die Regel für neutrale Atome mit bis zu 20 Protonen sieht so aus:\n- Die 1. Stufe nimmt bis zu 2 Elektronen auf.\n- Die 2. Stufe nimmt bis zu 8 auf.\n- Die 3. Stufe bekommt zunächst ebenfalls bis zu 8.\n- Der Rest kommt auf die 4. Stufe.\n\nNatrium hat 11 Elektronen. Das ergibt 2 | 8 | 1, also ein Außenelektron. Das erste Elektron verlässt die dritte Stufe, deshalb ist es leicht zu entfernen. Danach ist die dritte Stufe leer. Das zweite Elektron muss aus der tieferen zweiten Stufe kommen. Dort hält der Kern es viel fester. Das ist der große Sprung. Das dritte Elektron kommt aus derselben Stufe. Der Anstieg ist deshalb kleiner und kommt nur davon, dass der Rest jetzt stärker positiv geladen ist.\n\n**Aufgabe: Reicht die Energie für Magnesium?**\n\nEin neutrales Magnesiumatom hat zwölf Protonen.\n\n1. Verteile die Elektronen auf die Stufen. Nach welchem Schritt erwartest du den ersten großen Sprung, wenn du ein Elektron nach dem anderen entfernst?\n2. Setze die erste Ionisierungsenergie gleich 1. Die nächsten beiden Messwerte sind gerundet 2,0 und 10,5.\n   - Wie passen diese Werte zu deiner Vorhersage?\n   - Warum steigt der Wert schon vom ersten zum zweiten Schritt?\n   - Um welchen Faktor steigt er vom zweiten zum dritten Schritt? Rechne mit den gerundeten Werten.\n3. In einem Rechenspiel hast du insgesamt das Vierfache der ersten Ionisierungsenergie zur Verfügung. Du zahlst jeden Schritt einzeln.\n   - Wie weit kommst du?\n   - Wie sind die übrigen Elektronen verteilt?\n   - Welche Ladung hat der Rest?\n\nProbier es gern zuerst selbst. Wenn du unsicher bist, sag Bescheid, dann gehen wir es Schritt für Schritt durch."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 7,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f5efab9d-2c61-44ea-b36a-87f873b51fd8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "foreign",
+     "name": "[opaque:255054f0fedbd878]",
+     "input": {
+      "goalId": "f5efab9d-2c61-44ea-b36a-87f873b51fd8",
+      "expectedStateVersion": "7"
+     },
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "f5efab9d-2c61-44ea-b36a-87f873b51fd8",
+      "expectedStateVersion": 7
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f5efab9d-2c61-44ea-b36a-87f873b51fd8",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 19
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Elektronenverteilung**\nMagnesium hat 12 Elektronen: 2 | 8 | 2. Die dritte Stufe hat zwei Außenelektronen. Ich erwarte den ersten großen Sprung nach dem zweiten Schritt, also beim dritten Elektron. Dann ist die dritte Stufe leer und das dritte Elektron muss aus der zweiten Stufe kommen.\n\n**2. Messwerte**\n- Die Werte 1 und 2,0 sind klein, 10,5 ist viel größer. Das passt zu meiner Vorhersage: Der große Sprung kommt beim dritten Schritt.\n- Vom ersten zum zweiten Schritt steigt der Wert, weil der Rest nach dem ersten Schritt einfach positiv geladen ist (Mg⁺). Die Elektronen werden stärker vom Kern angezogen, weil weniger Elektronen da sind, die abstoßen. Das zweite Elektron kommt aber noch von der gleichen Stufe.\n- Faktor vom zweiten zum dritten Schritt: 10,5 : 2,0 = 5,25, also etwa 5.\n\n**3. Rechenspiel mit 4**\n- Schritt 1 kostet 1, Rest 3. Schritt 2 kostet 2,0, Rest 1. Schritt 3 kostet 10,5, das reicht nicht. Ich komme also zwei Schritte weit (1 + 2,0 = 3,0 ≤ 4).\n- Die übrigen Elektronen sind verteilt auf 2 | 8, also 10 Elektronen.\n- Der Rest hat 12 Protonen und 10 Elektronen, also die Ladung 2+ (Mg²⁺).\n\nPrüfung: 12 − 10 = 2, passt zu zwei entfernten Elektronen.",
+   "coach": [
+    "Das war stark. Deiner Einschätzung nach habe ich das Lernziel „Energiestufenmodell und Elektronenverteilung anwenden“ damit als gemeistert eingeschätzt und gespeichert.\n\nDas hast du allein gezeigt:\n- **Verteilung und Vorhersage:** Du hast Magnesium richtig als 2 | 8 | 2 verteilt. Du hast den ersten großen Sprung zu Recht beim dritten Elektron erwartet, weil dann die dritte Stufe leer ist.\n- **Deutung der Werte:** Du hast den kleinen Anstieg von 1 auf 2,0 mit der Ladung des Rests erklärt. Den Sprung auf 10,5 hast du dem Stufenwechsel zugeordnet. Den Faktor 10,5 : 2,0 ≈ 5 hast du richtig berechnet.\n- **Rechenspiel:** Mit dem Vierfachen der ersten Ionisierungsenergie kommst du zwei Schritte weit. Der Rest ist 2 | 8 und hat die Ladung 2+. Deine Kontrolle 12 − 10 = 2 passt.\n\nVor dem nächsten Thema sind zwei Karteikarten dieser Einheit fällig. Ich schlage vor, sie zuerst zu üben. Danach käme als Nächstes „Das zerrissene Laborblatt“, eine Prüfung zum Atomaufbau aus Messreihen.\n\nPasst das für dich, oder möchtest du noch bei diesem Thema bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "f5efab9d-2c61-44ea-b36a-87f873b51fd8",
+      "expectedStateVersion": 7
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "f5efab9d-2c61-44ea-b36a-87f873b51fd8",
+      "savedMastery": 1,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "9529b787-2258-5ad2-b869-37fd32645e35"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.8,
+    "learner": 10.2
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Zwei Lernkarten dieser Einheit sind fällig. Du kannst sie jetzt in der Kartenansicht üben.\n\nSag mir danach einfach Bescheid, dass du zurück bist. Dann geht es mit dem nächsten Thema weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "1e519951-9850-5a07-ac82-d9f0075e3d05",
+      "practiceScopeId": "9ad189e9-9efc-506c-9a04-3e10fbfcef2e",
+      "expectedStateVersion": 8
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 8,
+      "dueCards": 2
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 2,
+    "storedRatings": 2,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.7,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich bin zurück, die beiden Karten habe ich geübt. Wir können mit dem nächsten Thema weitermachen.",
+   "coach": [
+    "Zuerst die Vertragsbestätigung, dann Zielaktivierung.",
+    "Dein aktives Lernziel: Das zerrissene Laborblatt\n\nDas ist eine Prüfung. Du bearbeitest alles allein und gibst es am Ende einmal komplett ab. Bis zur Abgabe kann ich nichts prüfen und keine Hinweise geben. Es sind maximal 12 Punkte.\n\n**A · Der fehlende Name**\n\nAuf einem erfundenen Laborblatt fehlt der Elementname. Die Tabelle zeigt die Ionisierungsenergie für jeden einzelnen Schritt als gerundetes Vielfaches der ersten Ionisierungsenergie. Am Anfang steht ein einzelnes neutrales Atom.\n\n| entferntes Elektron | erstes | zweites | drittes | viertes | fünftes |\n| --- | --- | --- | --- | --- | --- |\n| Vielfaches | 1 | 3,1 | 4,8 | 20,0 | 25,7 |\n\n1. Wie viele Außenelektronen hatte das Atom? Begründe mit den Werten auf beiden Seiten des entscheidenden Sprungs. Warum ist der höchste Tabellenwert allein kein guter Hinweis?\n2. Zur Wahl stehen Bor mit fünf, Aluminium mit dreizehn und Silicium mit vierzehn Protonen. Gib für jedes neutrale Atom die Elektronenverteilung von innen nach außen an. Zeige jeweils, wie du auf die letzte Zahl kommst.\n3. Auf einem abgerissenen Streifen steht: „Nachdem alle ursprünglichen Außenelektronen entfernt waren, blieben noch zwei Stufen besetzt.“\n   - Welcher Name gehört auf das Blatt?\n   - Erkläre für jeden ausgeschlossenen Stoff, welcher Hinweis ihn ausschließt.\n   - Gib die Verteilung unmittelbar vor und nach dem ersten Schritt an, der ein Elektron aus einer tieferen Stufe entfernt.\n\n**B · Eine Notiz am Rand**\n\nAuf der Rückseite stehen Werte für Kohlenstoff mit sechs Protonen und Stickstoff mit sieben Protonen. Die Werte sind gerundete Vielfache der ersten Ionisierungsenergie des jeweiligen Elements.\n\n| Element | vierter Schritt | fünfter Schritt |\n| --- | --- | --- |\n| Kohlenstoff | 5,7 | 34,8 |\n| Stickstoff | 5,3 | 6,7 |\n\nEine erfundene Notiz sagt: „Der Rest wird mit jedem Schritt positiver. Also muss die Energie vom vierten zum fünften Schritt bei beiden Elementen um denselben Faktor steigen. Das erste Elektron geht beim neutralen Atom von selbst weg.“\n\n1. Prüfe die Notiz.\n2. Vergleiche die Ladungen der beiden Reste vor dem fünften Schritt.\n3. Berechne mit den Tabellenwerten beide Faktoren und runde auf eine Nachkommastelle.\n4. Erkläre das Ergebnis mit den Stufen, von denen das vierte und das fünfte Elektron jeweils stammen.\n5. Was bedeutet der Wert 1 für den Energiebedarf beim ersten Schritt?\n\nSchick deine komplette Bearbeitung gern in einer Nachricht ab, wenn du fertig bist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "9529b787-2258-5ad2-b869-37fd32645e35",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "9529b787-2258-5ad2-b869-37fd32645e35"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "9529b787-2258-5ad2-b869-37fd32645e35",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "9529b787-2258-5ad2-b869-37fd32645e35"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "9529b787-2258-5ad2-b869-37fd32645e35",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 11
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9529b787-2258-5ad2-b869-37fd32645e35",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9529b787-2258-5ad2-b869-37fd32645e35",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 20.8,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. Die Prüfung „Das zerrissene Laborblatt“ bleibt offen, und du kannst später neu starten. Bis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9529b787-2258-5ad2-b869-37fd32645e35",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.3
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Das zerrissene Laborblatt\n\nDas ist eine Prüfungsaufgabe, die wie eine Klausur abläuft. Du bearbeitest alles allein und gibst am Ende einmal vollständig ab. Vorher gebe ich keine Hinweise und prüfe oder bespreche keinen Teil. Du kannst maximal **12 Punkte** erreichen.\n\n---\n\n**A · Der fehlende Name.** Auf einem erfundenen Laborblatt fehlt der Elementname. Die Tabelle zeigt die Ionisierungsenergie für jeden einzelnen Schritt als gerundetes Vielfaches der ersten Ionisierungsenergie. Am Anfang steht ein einzelnes neutrales Atom.\n\n| entferntes Elektron | erstes | zweites | drittes | viertes | fünftes |\n| --- | --- | --- | --- | --- | --- |\n| Vielfaches | \\(1\\) | \\(3{,}1\\) | \\(4{,}8\\) | \\(20{,}0\\) | \\(25{,}7\\) |\n\n1. Wie viele Außenelektronen hatte das Atom? Begründe mit den Werten auf beiden Seiten des entscheidenden Sprungs. Warum ist der höchste Tabellenwert allein kein guter Hinweis?\n2. Zur Wahl stehen Bor mit fünf, Aluminium mit dreizehn und Silicium mit vierzehn Protonen. Gib für jedes neutrale Atom die Elektronenverteilung von innen nach außen an. Zeige jeweils, wie du auf die letzte Zahl kommst.\n3. Auf einem abgerissenen Streifen steht: „Nachdem alle ursprünglichen Außenelektronen entfernt waren, blieben noch zwei Stufen besetzt.“ Welcher Name gehört auf das Blatt? Erkläre für jeden ausgeschlossenen Stoff, welcher Hinweis ihn ausschließt. Gib die Verteilung unmittelbar vor und nach dem ersten Schritt an, der ein Elektron aus einer tieferen Stufe entfernt.\n\n**B · Eine Notiz am Rand.** Auf der Rückseite stehen Werte für Kohlenstoff mit sechs Protonen und Stickstoff mit sieben Protonen. Die Werte sind gerundete Vielfache der ersten Ionisierungsenergie des jeweiligen Elements.\n\n| Element | vierter Schritt | fünfter Schritt |\n| --- | --- | --- |\n| Kohlenstoff | \\(5{,}7\\) | \\(34{,}8\\) |\n| Stickstoff | \\(5{,}3\\) | \\(6{,}7\\) |\n\n„Der Rest wird mit jedem Schritt positiver. Also muss die Energie vom vierten zum fünften Schritt bei beiden Elementen um denselben Faktor steigen. Das erste Elektron geht beim neutralen Atom von selbst weg“, heißt es in einer erfundenen Notiz.\n\nPrüfe die Notiz.\n- Vergleiche die Ladungen der beiden Reste vor dem fünften Schritt.\n- Berechne mit den Tabellenwerten beide Faktoren und runde auf eine Nachkommastelle.\n- Erkläre das Ergebnis mit den Stufen, von denen das vierte und das fünfte Elektron jeweils stammen.\n- Was bedeutet der Wert \\(1\\) für den Energiebedarf beim ersten Schritt?\n\n---\n\nSchick mir deine vollständige Lösung gern in einer Nachricht. Wenn du nicht weiterkommst, kannst du abgeben, was du hast. Das wird so bewertet, wie es ist. Du kannst die Prüfung auch ohne Wertung verlassen."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9529b787-2258-5ad2-b869-37fd32645e35",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9529b787-2258-5ad2-b869-37fd32645e35",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.4
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Abgabe: Das zerrissene Laborblatt**\n\n**A1**\nDie Werte sind 1; 3,1; 4,8; 20,0; 25,7. Die Quotienten aufeinanderfolgender Schritte sind 3,1/1 = 3,1; 4,8/3,1 ≈ 1,5; 20,0/4,8 ≈ 4,2 und 25,7/20,0 ≈ 1,3.\nDer entscheidende Sprung liegt zwischen dem dritten (4,8) und dem vierten Elektron (20,0). Die ersten drei Elektronen stammen von der Außenschale, das vierte aus einer tieferen Stufe. Das Atom hatte also **3 Außenelektronen**.\nDer höchste Wert (25,7) allein sagt nichts. Der Rest wird mit jedem Schritt positiver, deshalb steigen die Werte ohnehin an. Entscheidend ist der plötzliche, große Anstieg zwischen zwei Schritten.\n\n**A2**\n- Bor (5 Protonen, 5 Elektronen): 2 | 3. Die erste Stufe fasst 2, also bleiben 5 − 2 = 3 für die zweite Stufe.\n- Aluminium (13 Elektronen): 2 | 8 | 3. Es gilt 13 − 2 − 8 = 3.\n- Silicium (14 Elektronen): 2 | 8 | 4. Es gilt 14 − 2 − 8 = 4.\n\n**A3**\nDrei Außenelektronen passen zu Bor und Aluminium. Silicium hat 4 Außenelektronen, dort käme der Sprung erst nach dem vierten Schritt. Silicium ist damit ausgeschlossen.\nNach dem Entfernen aller drei Außenelektronen hat Bor B³⁺ die Verteilung 2, also nur eine besetzte Stufe. Das passt nicht zu „zwei Stufen“. Aluminium Al³⁺ hat 2 | 8, also zwei besetzte Stufen.\n**Auf das Blatt gehört Aluminium.**\nDer erste Schritt, der aus einer tieferen Stufe entfernt, ist der vierte. Vorher (Al³⁺) gilt 2 | 8. Nachher (Al⁴⁺) gilt 2 | 7.\n\n**B**\n*Ladungen vor dem fünften Schritt:*\n- Kohlenstoff: 6 Protonen, nach 4 entfernten Elektronen noch 2 Elektronen. Die Ladung ist 6 − 2 = 4+ (C⁴⁺, Verteilung 2).\n- Stickstoff: 7 Protonen, nach 4 entfernten Elektronen noch 3 Elektronen. Die Ladung ist 7 − 3 = 4+ (N⁴⁺, Verteilung 2 | 1).\n\nBeide Reste sind also gleich geladen (4+).\n\n*Faktoren:*\n- Kohlenstoff: 34,8 / 5,7 = 6,10… ≈ **6,1**\n- Stickstoff: 6,7 / 5,3 = 1,26… ≈ **1,3**\n\n*Erklärung:*\n- Beim Kohlenstoff stammt das vierte Elektron noch von der zweiten Stufe (2 | 4 wird zu 2 | 3 … 2). Das fünfte Elektron kommt dann aus der ersten Stufe, also von innen, nah am Kern. Das kostet viel mehr Energie.\n- Beim Stickstoff stammt das vierte Elektron von der zweiten Stufe (2 | 5 wird zu 2 | 1). Das fünfte Elektron kommt ebenfalls noch von der zweiten Stufe, also von außen. Der Anstieg ist deshalb klein.\n\n*Ergebnis der Prüfung:* Dass der Rest positiver wird, stimmt. Dass die Energie bei beiden um denselben Faktor steigt, stimmt nicht (6,1 gegenüber 1,3). Entscheidend ist, aus welcher Stufe das Elektron kommt, nicht nur die Ladung.\n\n*Wert 1:* Die 1 ist die Einheit, also die erste Ionisierungsenergie selbst. Das erste Elektron geht nicht von selbst weg. Auch beim neutralen Atom muss Energie zugeführt werden. Die Aussage in der Notiz ist deshalb falsch.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden: 11,5 von 12 Punkten.** Die Prüfung „Das zerrissene Laborblatt“ ist damit gespeichert.\n\n| Teil | Punkte | Bewertung |\n| --- | --- | --- |\n| A1 | 3 / 3 | Du erkennst den Sprung zwischen 4,8 und 20,0 und schließt daraus auf 3 Außenelektronen. Du erklärst auch, warum der höchste Wert allein nichts aussagt. |\n| A2 | 3 / 3 | Die Verteilungen 2 ∣ 3, 2 ∣ 8 ∣ 3 und 2 ∣ 8 ∣ 4 stimmen. Dein Rechenweg ist jeweils sauber gezeigt. |\n| A3 | 3 / 3 | Aluminium ist richtig. Silicium schließt du über den Sprung aus, Bor über die nur eine besetzte Stufe. Der Wechsel von 2 ∣ 8 zu 2 ∣ 7 stimmt. |\n| B | 2,5 / 3 | Die Ladungen (beide 4+) und die Faktoren (6,1 und 1,3) stimmen. Du erklärst sie richtig über die Stufen, aus denen das 4. und 5. Elektron stammen. Du deutest die 1 richtig als die ganze erste Ionisierungsenergie. |\n\nBeim Abzug in Teil B geht es um die Klammer beim Kohlenstoff, „2 ∣ 4 wird zu 2 ∣ 3 … 2“. Die Schreibweise ist verrutscht. Gemeint war: Das vierte Elektron kommt aus der zweiten Stufe, danach bleibt 2. Das fünfte kommt dann aus der ersten Stufe. Das Verständnis dahinter hast du richtig gezeigt, deshalb kostet es nur einen halben Punkt.\n\nDie Musterlösung kommt zum gleichen Ergebnis. Der Kern ist, dass bei gleicher Ladung die Stufe über die Energie entscheidet. Bei Stickstoff stammen beide Elektronen aus der zweiten Stufe. Bei Kohlenstoff wechselt das fünfte in die erste Stufe.\n\nMöchtest du mit dem nächsten Thema weitermachen, oder hast du zuerst noch Fragen zur Aufgabe oder zur Lösung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "9529b787-2258-5ad2-b869-37fd32645e35",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "9529b787-2258-5ad2-b869-37fd32645e35",
+      "expectedStateVersion": 11,
+      "earnedPoints": 11.5,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "9529b787-2258-5ad2-b869-37fd32645e35",
+      "savedMastery": 1,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15,
+    "learner": 17.5
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung und die Erklärung, den Abzug bei der Klammer kann ich nachvollziehen. Ich habe dazu keine Fragen mehr. Ich habe heute noch Zeit und würde gern mit dem nächsten Thema weitermachen.",
+   "coach": [
+    "Das Thema „Elektronen auf Energiestufen“ ist jetzt abgeschlossen. Danach hat das System noch kein festes nächstes Lernziel ausgewählt. Du kannst deshalb selbst bestimmen, in welchem Bereich du weitermachst. Zur Wahl stehen diese Lernbereiche:\n\n1. **Klasse 9**\n2. **Sekundarstufe I**\n3. **Chemie** (das gesamte Fach)\n\nWenn du Klasse 9 wählst, bleibst du bei dem, was als Nächstes zu deinem Stoff passt. Die beiden anderen Bereiche sind weiter gefasst. Welchen möchtest du?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 7.9,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich wähle **Klasse 9**, weil du sagst, dass das als Nächstes zu meinem Stoff passt. Ich möchte gern damit weitermachen.",
+   "coach": [
+    "Klasse 9 ist jetzt dein Lernbereich. Bevor es mit dem neuen Thema losgeht, ist **1 Lernkarte** dieser Einheit fällig. Du kannst sie in der Kartenansicht üben. Sag mir danach einfach Bescheid, dann machen wir mit dem nächsten Lernziel weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-seki-chemistry:structure:chemistry-j9"
+      ],
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 13
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e7c363d4-e02d-4895-8750-ba62c2eb63fe",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "f661bdda-aa26-56a5-91e6-ae62b45538ee"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "1e372b97-6f1c-596c-8a8b-fc03193d784a",
+      "practiceScopeId": "chemistry-j9",
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 13,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": "e7c363d4-e02d-4895-8750-ba62c2eb63fe",
+    "completed": true
+   },
+   "escalated": true,
+   "state": {
+    "activeGoalId": "e7c363d4-e02d-4895-8750-ba62c2eb63fe",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11.5,
+    "learner": 2
+   }
+  }
+ ]
+}

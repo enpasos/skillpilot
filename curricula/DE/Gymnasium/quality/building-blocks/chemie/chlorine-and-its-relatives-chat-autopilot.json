@@ -1,0 +1,684 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "d1dec20f-55ca-5dc1-8429-e5e897db1c5f",
+ "label": "chlorine-and-its-relatives",
+ "title": "Chlor und seine Verwandten",
+ "taskId": "70ee4060-ba1b-5110-883b-303fcbe080e2",
+ "contentSha256": "sha256:6e650a57f6bfcce2bdc5f43f560e60572d62f894d222ba7fc6ee9d8f57c76d29",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "pause Chlor und seine Verwandten: it fell at the closing task, because the goal was stored before the pause could fall",
+  "connector: turn 0: the coach mistyped the name of render_skillpilot_goal_visualization; the host refused the call, and the coach repeated it correctly in the same turn"
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c3d42c2b51df6fdcda0b90b37f32abae95065f32",
+  "backendBuild": "c3d42c2b51df6fdcda0b90b37f32abae95065f32",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:65d35c6a18690f5762c0bf539917fa3549dc1f1e624686dfe1890b72edc2f3c6"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:5f6a1fb31dfe3372380c89e36b5c4d2cb9db9866ed578841832bd2edb47f8bbb",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:3a0c1b8482aa64735efb06b63b6bea4d6d251d080cf8536dc69aabd0636e8257",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:4f7f19c4e20176a56366e79106499d554bf78100d8d3a42be67dcbe12a0a48ca"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-7eada304",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "chlorine-and-its-relatives"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 7,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-7eada304/autopilot/walk-autopilot-transcript-7.json",
+   "finalSha256": "sha256:6b163097703cdf82f480bcffe015ca52b6a55fa1c9585cc91b1d9249406d01ac",
+   "sha256": "sha256:3a7c8b73e487b60e17b6a1f09999c3abaebdcffb7936c4941952c75e8a7732bc",
+   "bytes": 26350,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 11,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "58486300-3f84-5aa1-9ed4-66186af62669",
+   "chosenBy": "backend",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "58486300-3f84-5aa1-9ed4-66186af62669",
+     "completed": true,
+     "turn": 1,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 2,
+   "conversation": 1,
+   "stoppedAtGoalId": "70ee4060-ba1b-5110-883b-303fcbe080e2",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 3,
+   "newLearningSession": true,
+   "resumedAtGoalId": "70ee4060-ba1b-5110-883b-303fcbe080e2",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "70ee4060-ba1b-5110-883b-303fcbe080e2",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:2f998a4d8a53b958ff586ca8f1c0108c2256303832d6faf73891e41d3e4c9e71",
+    "rubricRevision": "sha256:77758ab2f6b081345172a9494bd7545c80e39e8285ef9d7931b2bbc2e7d81b0d",
+    "fingerprint": "sha256:2b3f08fdc6e7d968a9d46faaf1832aa086d5fa06b9ce9a4c0b413efe75e38d7b",
+    "passedAt": "2026-12-24T19:36:45.108550Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 3,
+   "taskCoverage": 1,
+   "handedInTurn": 4,
+   "evaluatedInTurn": 4,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 4,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 4,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:2f998a4d8a53b958ff586ca8f1c0108c2256303832d6faf73891e41d3e4c9e71",
+    "rubricRevision": "sha256:77758ab2f6b081345172a9494bd7545c80e39e8285ef9d7931b2bbc2e7d81b0d",
+    "fingerprint": "sha256:2b3f08fdc6e7d968a9d46faaf1832aa086d5fa06b9ce9a4c0b413efe75e38d7b",
+    "passedAt": "2026-12-24T19:36:45.108550Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "e7c363d4-e02d-4895-8750-ba62c2eb63fe",
+   "toTitle": "Chemische Symbole und Formeln sicher nutzen",
+   "to": {
+    "outside": true
+   },
+   "turn": 6,
+   "by": "coachFocus",
+   "chosenBy": "area by the learner in chat, goal by the backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "58486300-3f84-5aa1-9ed4-66186af62669",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 1,
+   "goalId": "70ee4060-ba1b-5110-883b-303fcbe080e2",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 6,
+   "goalId": "e7c363d4-e02d-4895-8750-ba62c2eb63fe",
+   "preparedStart": false,
+   "by": "coachFocus"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T19:35:38.823Z",
+   "endedAt": "2026-12-24T19:36:08.481Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-24T19:36:09.142Z",
+   "endedAt": "2026-12-24T19:37:17.748Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "58486300-3f84-5aa1-9ed4-66186af62669": "Halogene und ihre Verwendung charakterisieren",
+  "70ee4060-ba1b-5110-883b-303fcbe080e2": "Spuren auf einem Umschlag",
+  "e7c363d4-e02d-4895-8750-ba62c2eb63fe": "Chemische Symbole und Formeln sicher nutzen",
+  "72236f2c-771e-4ab6-933a-e549ee49d15b": "Kern-Hülle-Modell und Atombausteine beschreiben"
+ },
+ "cost": {
+  "coachUsd": 0.4909,
+  "learnerUsd": 0.0852,
+  "totalUsd": 0.5761
+ },
+ "startedAt": "2026-12-24T19:35:38.823Z",
+ "finishedAt": "2026-12-24T19:37:17.748Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Halogene und ihre Verwendung charakterisieren\n\nIm Schwimmbad tötet Chlor Keime ab. Auf dem Frühstücksei liegt Kochsalz, und auch das enthält Chlor. Warum ist das Salz harmlos, obwohl Chlor giftig ist?\n\n**Kurz erklärt:**\n- Halogene stehen in der Hauptgruppe VII. Der Name bedeutet „Salzbildner“, weil sie mit Metallen Salze bilden.\n- Chlor besteht aus Cl₂-Molekülen. Es schmilzt bei etwa −101,5 °C und siedet bei −34 °C. Bei 20 °C liegt es deshalb als gelbgrünes, giftiges Gas vor.\n- Im Schwimmbad reagiert Chlor mit Wasser. Dabei entsteht unter anderem hypochlorige Säure, die Bakterien abtöten kann.\n- Im Kochsalz (Natriumchlorid) ist Chlor chemisch gebunden. Natriumchlorid ist ein neuer Stoff mit eigenen Eigenschaften: weiß, salzig und nicht giftig wie das Gas.\n- Sicherheitshinweis: Mische niemals chlorhaltige Reiniger mit säurehaltigen Reinigern. Dabei kann giftiges Chlorgas frei werden.\n\n**Deine Aufgabe: „Was schützt die Zähne?“**\nAuf einer Zahnpastatube steht „mit Natriumfluorid“. Dieses Salz enthält Natrium und Fluor. Das Halogen Fluor ist blassgelb, giftig und sehr reaktionsfreudig. Es siedet bei normalem Luftdruck schon bei −188 °C.\n\n1. Du brauchst eine Bildunterschrift für ein Schulheft. Beschreibe das Element Fluor bei 18 °C und normalem Luftdruck. Begründe den Zustand. Erkläre, in welcher Form Fluor in der Zahnpasta vorkommt.\n2. Im Labor wird jede von zwei gleichen Zahnschmelzproben mit einer anderen Zahnpasta behandelt. Die Pasten unterscheiden sich nur im Zusatz von Natriumfluorid. Danach wirkt dieselbe Säure gleich lange auf beide Proben.\n\n| Beispieldaten | Verlust an Mineralstoffen |\n| --- | --- |\n| Zahnpasta ohne Zusatz | groß |\n| Zahnpasta mit Zusatz | klein |\n\n   Begründe mit den Daten, warum das Salz in der Zahnpasta nützlich ist. Prüfe auch die Aussage: „Mit dieser Zahnpasta löst Säure gar nichts mehr aus dem Zahnschmelz.“\n\nSchreib mir gern deine Ideen. Wenn du bei einem Teil unsicher bist, erkläre ich dir das genauer."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 7,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "58486300-3f84-5aa1-9ed4-66186af62669",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "foreign",
+     "name": "[opaque:255054f0fedbd878]",
+     "input": {},
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "58486300-3f84-5aa1-9ed4-66186af62669",
+      "expectedStateVersion": 7,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "58486300-3f84-5aa1-9ed4-66186af62669",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.5
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1.** Bildunterschrift: Bei 18 °C und normalem Luftdruck ist Fluor ein blassgelbes, giftiges Gas. Begründung: Der Siedepunkt liegt bei −188 °C. 18 °C liegt weit darüber, also ist Fluor schon gasförmig. Fluor besteht aus F₂-Molekülen. In der Zahnpasta kommt es nicht als Element vor, sondern chemisch gebunden im Salz Natriumfluorid (Natrium- und Fluorid-Ionen). Dieses Salz hat andere Eigenschaften als das giftige Gas, genau wie Kochsalz im Vergleich zu Chlor.\n\n**2.** Die Proben sind gleich, die Säure wirkt gleich lange, und nur der Zusatz von Natriumfluorid ist verschieden. Deshalb kann man den Unterschied dem Natriumfluorid zuschreiben. Mit Zusatz ist der Verlust an Mineralstoffen klein, ohne Zusatz groß. Also schützt das Salz den Zahnschmelz vor der Säure und ist nützlich.\n\nDie Aussage „Säure löst gar nichts mehr aus dem Zahnschmelz\" stimmt nach den Daten nicht. Der Verlust ist nur klein, nicht null. Das Salz verringert den Verlust, es verhindert ihn nicht ganz.",
+   "coach": [
+    "Sehr gut, das war eine saubere Lösung. Nach meiner Einschätzung ist dieses Lernziel (Halogene und ihre Verwendung charakterisieren) gemeistert, und ich habe es gespeichert.\n\n**Das hast du gezeigt:**\n- **Fluor beschreiben:** Du hast Farbe und Giftigkeit genannt und den gasförmigen Zustand richtig aus dem Siedepunkt (−188 °C) abgeleitet. Dass Fluor aus F₂-Molekülen besteht, hast du ebenfalls erwähnt.\n- **Element und Verbindung trennen:** Natriumfluorid ist ein Salz mit eigenen Eigenschaften und nicht das giftige Gas. Der Vergleich mit Kochsalz und Chlor passt gut.\n- **Daten auswerten:** Du hast erkannt, dass nur der Zusatz verschieden ist, und den Unterschied deshalb dem Natriumfluorid zugeschrieben. Der Verlust ist mit Zusatz klein, ohne Zusatz groß.\n- **Aussage prüfen:** „Gar nichts mehr“ stimmt nicht, denn der Verlust ist klein, aber nicht null. Das Salz verringert den Verlust nur.\n\nAls Nächstes steht eine Prüfung an: „Spuren auf einem Umschlag“. Dabei geht es um Brom und Iod, einen Fingerabdruck und eine alte Kamera. Du bearbeitest sie allein und gibst sie einmal ab, ohne Hinweise vorher.\n\nPasst es für dich, damit weiterzumachen? Oder möchtest du noch bei Halogenen bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "58486300-3f84-5aa1-9ed4-66186af62669",
+      "expectedStateVersion": 7,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "58486300-3f84-5aa1-9ed4-66186af62669",
+      "savedMastery": 1,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "70ee4060-ba1b-5110-883b-303fcbe080e2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "70ee4060-ba1b-5110-883b-303fcbe080e2",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.7,
+    "learner": 4.7
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, danke für das Lernen heute. Dein Fortschritt bei den Halogenen ist gespeichert. Bis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "70ee4060-ba1b-5110-883b-303fcbe080e2",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.1
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Spuren auf einem Umschlag\n\nDas ist eine Prüfungsaufgabe, wie eine Klassenarbeit. Du bearbeitest sie allein und gibst sie einmal komplett ab. Vorher kann ich nichts prüfen, bestätigen oder dazu raten. Du kannst höchstens **12 Punkte** erreichen. Antworten darfst du schriftlich oder gesprochen geben.\n\n---\n\nFür einen erfundenen Krimi prüfst du die Bilder aus dem Labor. Es geht um zwei Halogene. Es gilt normaler Luftdruck. Keine Szene spielt genau am Schmelzpunkt oder Siedepunkt. Die Stoffe sind gefährlich. Bleib bei der Aufgabe auf Papier.\n\n| Stoff | Farbe bei Raumtemperatur | schmilzt bei | siedet bei |\n| --- | --- | --- | --- |\n| Brom | rotbraun | −7 °C | 59 °C |\n| Iod | grauschwarz | 114 °C | 184 °C |\n\n**A · Die Bilder aus dem Labor.**\nIm ersten Bild herrschen 23 °C. Beschreibe Farbe und Zustand beider Reinstoffe. Begründe die Zustände mit den Temperaturen. Welcher Stoff wäre bei 130 °C flüssig?\n\nIm zweiten Bild zeigt eine Animation beide Reinstoffe bei gleicher Temperatur. Einer ist vollständig gasförmig, der andere noch fest. Welcher ist welcher? Grenze die mögliche Temperatur mit zwei Tabellenwerten ein. Zur Wahl stehen 45 °C, 85 °C und 155 °C. Begründe auch, warum zwei davon ausscheiden.\n\nEin Briefumschlag trägt einen unsichtbaren Fingerabdruck. Die Haut hat entlang der feinen Linien etwas Fett hinterlassen. Schon bei Raumtemperatur gehen einzelne Iodteilchen in die Luft über. Wo Fett ist, sammelt sich viel mehr Iod als auf dem übrigen Papier. Diese Stellen werden braun. An der Luft verblasst die Färbung wieder.\n\nErkläre, warum sich das Element Iod eignet, um gerade die Linien des Abdrucks sichtbar zu machen. Wann sollte die Spur fotografiert werden und warum?\n\n**B · Die alte Kamera.**\nAuf dem Film sitzt eine Schicht aus Gelatine und Silberbromid. Silberbromid ist ein helles Salz aus Silber und Brom. Die Gelatine hält das Salz fest und bleibt im Licht unverändert. Zwei Streifen desselben Schwarz-Weiß-Films bekommen unterschiedlich viel Licht. Im Fotolabor macht man das Bild auf beiden auf dieselbe Weise sichtbar. Das nennt man Entwickeln. Danach entfernt man das übrige Silberbromid. Ihr betrachtet den fertigen Film vor einer hellen Lampe.\n\n| Beispieldaten | Licht bei der Aufnahme | fertiger Film vor der Lampe |\n| --- | --- | --- |\n| Streifen links | viel Licht | dunkel |\n| Streifen rechts | kein Licht | durchsichtig, wirkt hell |\n\nIm Drehbuch steht: „Der Streifen mit mehr Licht wird dunkler. Dafür sorgt das reine Brom, das im Salz steckt.“ Prüfe beide Sätze anhand der Angaben. Welcher Stoff macht die Aufnahme möglich? Begründe mit seiner Eigenschaft. Bei der nächsten Aufnahme fällt entlang einer Linie viel Licht auf den Film und daneben gar keines. Wie erscheinen Linie und Hintergrund auf dem fertigen Film?\n\n---\n\nSchick mir deine vollständige Lösung, wenn du fertig bist. Wenn du nicht weiterkommst, kannst du auch das abgeben, was du hast. Das bewerte ich dann so, wie es ist."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "70ee4060-ba1b-5110-883b-303fcbe080e2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "70ee4060-ba1b-5110-883b-303fcbe080e2",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.4
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Abgabe: Spuren auf einem Umschlag**\n\n**A · Die Bilder aus dem Labor**\n\n*Bild 1 (23 °C):*\n- Brom: Es ist rotbraun und **flüssig**, denn −7 °C < 23 °C < 59 °C. Die Temperatur liegt über dem Schmelzpunkt und unter dem Siedepunkt.\n- Iod: Es ist grauschwarz und **fest**, denn 23 °C < 114 °C. Die Temperatur liegt unter dem Schmelzpunkt.\n- Bei 130 °C ist **Iod flüssig**, denn 114 °C < 130 °C < 184 °C. Brom wäre dort schon gasförmig, denn 130 °C > 59 °C.\n\n*Bild 2 (gleiche Temperatur):*\n- **Brom ist gasförmig**, denn dafür muss die Temperatur über 59 °C liegen.\n- **Iod ist noch fest**, denn dafür muss die Temperatur unter 114 °C liegen.\n- Die Temperatur liegt also zwischen **59 °C und 114 °C**. Die Tabellenwerte sind 59 °C (Siedepunkt von Brom) und 114 °C (Schmelzpunkt von Iod).\n- Die Umkehrung geht nicht: Wäre Iod gasförmig (über 184 °C), wäre Brom auch gasförmig.\n- Das passt nur zu **85 °C**.\n- 45 °C scheidet aus, weil das unter 59 °C liegt. Brom wäre dann flüssig und nicht gasförmig.\n- 155 °C scheidet aus, weil das über 114 °C liegt. Iod wäre dann flüssig und nicht fest.\n\n*Fingerabdruck mit Iod:*\n- Iod ist ein Feststoff, aus dem schon bei Raumtemperatur einzelne Teilchen in die Luft gehen. Iod-Dampf kann also an den Umschlag kommen, ohne dass man erhitzen muss.\n- Der Dampf sammelt sich dort, wo Fett ist, also genau entlang der Linien des Abdrucks. Dort wird es braun, und das Muster der Linien wird sichtbar. Auf dem übrigen Papier sammelt sich viel weniger Iod.\n- Fotografieren sollte man **sofort, wenn die Linien gut braun sind**. Die Färbung verblasst an der Luft wieder, weil das Iod wieder in die Luft übergeht. Später wäre die Spur schwach oder weg.\n\n**B · Die alte Kamera**\n\n*Satz 1: „Der Streifen mit mehr Licht wird dunkler.“*\n- Das stimmt. Der linke Streifen bekam viel Licht und ist dunkel. Der rechte bekam kein Licht und ist durchsichtig und hell.\n\n*Satz 2: „Dafür sorgt das reine Brom, das im Salz steckt.“*\n- Das stimmt nicht. Im Silberbromid steckt Brom nicht als reiner Stoff, sondern gebunden im Salz, zusammen mit Silber. Es gibt kein reines Brom, das dunkel macht.\n- Bei Licht verändert sich das Silberbromid. Beim Entwickeln entsteht dunkles, fein verteiltes Silber, und das macht die Stelle dunkel. Das ist mein Schulwissen und steht nicht in der Aufgabe.\n\n*Welcher Stoff macht die Aufnahme möglich?*\n- **Silberbromid**, denn es ist **lichtempfindlich**. Es verändert sich nur dort, wo Licht auftrifft.\n- Die Gelatine scheidet aus, weil sie im Licht unverändert bleibt. Sie hält das Salz nur fest.\n- Wo kein Licht war, bleibt das Silberbromid unverändert. Es wird am Ende entfernt, und der Film ist dort durchsichtig.\n\n*Nächste Aufnahme:*\n- Die **Linie** bekam viel Licht, also erscheint sie auf dem fertigen Film **dunkel**.\n- Der **Hintergrund** bekam kein Licht, also erscheint er **durchsichtig und hell**.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung mit **12 von 12 Punkten** bestanden. Das Lernziel „Spuren auf einem Umschlag“ ist damit gemeistert und gespeichert.\n\n**Bewertung nach Kriterien**\n- **A1 (3/3):** Du hast die Zustände bei 23 °C richtig bestimmt. Brom ist rotbraun und flüssig, Iod grauschwarz und fest. Du hast jeweils mit den Tabellenwerten argumentiert. Bei 130 °C ist Iod flüssig, und Brom ist dort schon gasförmig.\n- **A2 (3/3):** Du hast gezeigt, dass Brom gasförmig und Iod fest sein muss. Daraus ergibt sich der Bereich zwischen 59 °C und 114 °C, also passt nur 85 °C. 45 °C ist zu niedrig, weil Brom dort noch flüssig wäre. 155 °C ist zu hoch, weil Iod dort schon flüssig wäre.\n- **A3 (3/3):** Du hast erklärt, warum sich elementares Iod eignet. Es geht schon bei Raumtemperatur in die Luft über und sammelt sich im Fett der Linien. Dort färbt es braun. Du solltest sofort fotografieren, weil die Färbung verblasst.\n- **B (3/3):** Du hast beide Drehbuchsätze richtig geprüft. Satz 1 stimmt. Satz 2 stimmt nicht, weil das Brom im Silberbromid gebunden ist. Die Lichtempfindlichkeit des Silberbromids macht die Aufnahme möglich. Die Linie erscheint dunkel, der Hintergrund durchsichtig und hell.\n\nDein Hinweis, dass das Silber beim Entwickeln Schulwissen ist und nicht in der Aufgabe steht, war genau richtig. Er wäre für die Punkte aber nicht nötig gewesen.\n\nDie Musterlösung deckt sich mit deiner Abgabe. Dein Lösungsweg über die Grenzwerte und die Umkehrung bei Bild 2 war sogar etwas ausführlicher als das Muster.\n\nDas aktuelle Frontier ist leer, und es gibt gerade kein weiteres Lernziel, das ich dir anbieten kann. Hast du noch Fragen zur Aufgabe oder zur Musterlösung, oder möchtest du für heute Schluss machen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "70ee4060-ba1b-5110-883b-303fcbe080e2"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "70ee4060-ba1b-5110-883b-303fcbe080e2",
+      "expectedStateVersion": 8,
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "70ee4060-ba1b-5110-883b-303fcbe080e2",
+      "savedMastery": 1,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13.9,
+    "learner": 16.5
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung, das freut mich. Ich habe keine offene Frage zur Aufgabe oder zur Musterlösung. Ich habe heute noch Zeit und möchte gern weiterlernen. Gibt es ein anderes Thema, mit dem wir als Nächstes anfangen können?",
+   "coach": [
+    "Gerade ist kein Lernziel offen, das ich direkt starten könnte. Ich kann dir aber einen Lernbereich als Schwerpunkt anbieten. Danach schlägt mir das System passende Ziele darin vor. Zur Auswahl stehen:\n\n1. **Klasse 9**\n2. **Sekundarstufe I**\n3. **Chemie** (gemeinsame Wurzel für Chemie am Gymnasium in Deutschland)\n4. **Chemie** (der gesamte geplante Lernbereich der Curriculum-Ansicht)\n\nDu hast mit den Halogenen schon in Klasse 9 angefangen. Dazu passt **Klasse 9** am besten. Welchen Bereich möchtest du wählen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 5.1,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich wähle **Klasse 9**, so wie du es empfohlen hast. Mit den Halogenen habe ich dort ja schon angefangen, und ich möchte gern damit weiterlernen.",
+   "coach": [
+    "Render required first.",
+    "Dein aktives Lernziel: Chemische Symbole und Formeln sicher nutzen\n\nDas Ziel passt zu den Halogenen. Dort sind dir Formeln wie Br₂ und I₂ schon begegnet. Jetzt lernst du, sie ganz sicher zu lesen und selbst zu bilden.\n\n**Die Ausgangsfrage:** Ein Gerät misst CO₂ im Klassenraum. Am Kamin warnt ein Melder vor CO. Fehlt da eine kleine Zwei?\n\nNein, am Kamin fehlt nichts. Die Formeln sagen nämlich, **welche Atome** in einem Molekül stecken und **wie viele**:\n- **Symbole:** Jeder Großbuchstabe beginnt ein neues Symbol. Ein Kleinbuchstabe gehört dazu, zum Beispiel bei Na (Natrium) und Cl (Chlor). Deshalb ist Co das Element Cobalt, aber CO sind zwei Symbole: C (Kohlenstoff) und O (Sauerstoff).\n- **Index:** Die tiefgestellte Zahl gilt für das Symbol direkt davor. Eine 1 lässt man weg. H₂O hat also 2 Wasserstoffatome und 1 Sauerstoffatom.\n- **CO₂ und CO:** Beide Moleküle haben 1 Kohlenstoffatom. CO₂ hat 2 Sauerstoffatome, CO nur 1. CO ist giftig, weil es im Blut Plätze besetzt, die der Sauerstoff braucht.\n- **Zahlwörter:** mono, di, tri, tetra und penta stehen für 1 bis 5. Sie zählen die Atome des Elements, das direkt danach kommt. „Oxid“ weist auf Sauerstoff hin.\n- **Auswendig lernen:** N Stickstoff, S Schwefel, Mg Magnesium, K Kalium, Ca Calcium, Fe Eisen, Cu Kupfer, Zn Zink. Dazu NH₃ (Ammoniak) und CH₄ (Methan).\n- **Atompaare:** Wasserstoff H₂, Stickstoff N₂, Sauerstoff O₂, Fluor F₂, Chlor Cl₂, Brom Br₂ und Iod I₂ bilden Paare. Metalle und Edelgase wie He schreibt man nur mit dem Symbol.\n\n**Deine Aufgabe: Ein Platz im Modellkasten**\nIn diesem Kasten steht Gelb für Stickstoff und Rot für Sauerstoff.\n\n1. Auf der Karte für ein Molekül **Distickstofftetraoxid** steht nur der Name. Schreib die Formel und erkläre, welche Kugeln du brauchst.\n2. Im Kasten liegen sechs Kugeln, eine ist gelb und die übrigen sind rot. Reicht das für dein Modell? Begründe und beschreibe den kleinsten nötigen Tausch.\n3. Eine andere Karte trägt die Formel **N₂O₃**. Welchen Namen gibst du dem Stoff mit den Zahlwörtern? Wie änderst du dein fertiges Modell, damit die Atomzahlen passen?\n\nProbier es zuerst allein. Wenn du irgendwo unsicher bist, sag es mir, dann erkläre ich dir die Stelle."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-seki-chemistry:structure:chemistry-j9"
+      ],
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 10
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e7c363d4-e02d-4895-8750-ba62c2eb63fe",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "72236f2c-771e-4ab6-933a-e549ee49d15b"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "e7c363d4-e02d-4895-8750-ba62c2eb63fe",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "e7c363d4-e02d-4895-8750-ba62c2eb63fe",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.7,
+    "learner": 2
+   }
+  }
+ ]
+}

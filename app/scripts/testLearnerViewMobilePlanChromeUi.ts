@@ -97,7 +97,7 @@ try {
   })
 
   // Most goals have no lesson; reading that is no write.
-  await page.route('**/api/ui/goal-lessons/*', (route) => route.request().method() === 'GET' ? route.fulfill({ status: 204 }) : route.fallback())
+  await page.route(/\/api\/ui\/goal-(lessons|exercises)\//, (route) => route.request().method() === 'GET' ? route.fulfill({ status: 204 }) : route.fallback())
   await page.route('**/api/ui/curriculum-catalog', (route) => route.fulfill({
     status: 200,
     contentType: 'application/json',
