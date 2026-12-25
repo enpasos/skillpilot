@@ -1974,6 +1974,222 @@ export const COMICS: readonly ComicIndexEntry[] = [
         "thumbPath": "/comics/mathematik/e1-ableitung/e1-abl-06-potenzregel.en.thumb.webp"
       }
     }
+  },
+  {
+    "goalId": "350fc8b1-ead0-4239-b28a-217cbd3bd1c3",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Größter Wert oder steilster Anstieg? Warum auf $[a, b]$ auch die Ränder zählen",
+        "path": "/comics/mathematik/e2-kurvenverlauf/globale-extrema-randwerte",
+        "pdfPath": "/comics/mathematik/e2-kurvenverlauf/e2-kurv-01-globale-extrema.de.oer.pdf",
+        "thumbPath": "/comics/mathematik/e2-kurvenverlauf/e2-kurv-01-globale-extrema.de.thumb.webp"
+      },
+      "en": {
+        "title": "Highest Value or Steepest Climb? Why Endpoints Count on $[a, b]$",
+        "path": "/comics/mathematik/e2-kurvenverlauf/globale-extrema-randwerte/en",
+        "pdfPath": "/comics/mathematik/e2-kurvenverlauf/e2-kurv-01-globale-extrema.en.oer.pdf",
+        "thumbPath": "/comics/mathematik/e2-kurvenverlauf/e2-kurv-01-globale-extrema.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "d2b8f4e7-2418-412b-881f-917f04d26fca",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Waagerechte Tangente und $f''(x_0) > 0$: Warum ist das ein Tiefpunkt? Die zweite Ableitung am Graphen verstehen",
+        "path": "/comics/mathematik/e2-kurvenverlauf/zweite-ableitung-extrema",
+        "pdfPath": "/comics/mathematik/e2-kurvenverlauf/e2-kurv-02-zweite-ableitung.de.oer.pdf",
+        "thumbPath": "/comics/mathematik/e2-kurvenverlauf/e2-kurv-02-zweite-ableitung.de.thumb.webp"
+      },
+      "en": {
+        "title": "Horizontal Tangent and $f''(x_0) > 0$: Why Is That a Minimum? Understanding the Second-Derivative Test",
+        "path": "/comics/mathematik/e2-kurvenverlauf/zweite-ableitung-extrema/en",
+        "pdfPath": "/comics/mathematik/e2-kurvenverlauf/e2-kurv-02-zweite-ableitung.en.oer.pdf",
+        "thumbPath": "/comics/mathematik/e2-kurvenverlauf/e2-kurv-02-zweite-ableitung.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "b3604df4-15a8-41c8-a8b0-50dadd698bd3",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Links- und Rechtskurve am Graphen: Warum steigt das Wasser am Wendepunkt am schnellsten?",
+        "path": "/comics/mathematik/e2-kurvenverlauf/kruemmung-und-wendepunkte",
+        "pdfPath": "/comics/mathematik/e2-kurvenverlauf/e2-kurv-03-kruemmung-wendepunkt.de.oer.pdf",
+        "thumbPath": "/comics/mathematik/e2-kurvenverlauf/e2-kurv-03-kruemmung-wendepunkt.de.thumb.webp"
+      },
+      "en": {
+        "title": "Concave Up vs. Concave Down: Why Does the Water Rise Fastest at the Inflection Point?",
+        "path": "/comics/mathematik/e2-kurvenverlauf/kruemmung-und-wendepunkte/en",
+        "pdfPath": "/comics/mathematik/e2-kurvenverlauf/e2-kurv-03-kruemmung-wendepunkt.en.oer.pdf",
+        "thumbPath": "/comics/mathematik/e2-kurvenverlauf/e2-kurv-03-kruemmung-wendepunkt.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "d5feba00-4336-4f26-8dba-0537a797eddb",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Notwendig oder hinreichend? Warum $f''(0) = 0$ bei $x^4$ keinen Wendepunkt liefert",
+        "path": "/comics/mathematik/e2-kurvenverlauf/notwendig-und-hinreichend",
+        "pdfPath": "/comics/mathematik/e2-kurvenverlauf/e2-kurv-04-notwendig-hinreichend.de.oer.pdf",
+        "thumbPath": "/comics/mathematik/e2-kurvenverlauf/e2-kurv-04-notwendig-hinreichend.de.thumb.webp"
+      },
+      "en": {
+        "title": "Necessary or Sufficient? Why $f''(0) = 0$ Gives No Inflection Point on $x^4$",
+        "path": "/comics/mathematik/e2-kurvenverlauf/notwendig-und-hinreichend/en",
+        "pdfPath": "/comics/mathematik/e2-kurvenverlauf/e2-kurv-04-notwendig-hinreichend.en.oer.pdf",
+        "thumbPath": "/comics/mathematik/e2-kurvenverlauf/e2-kurv-04-notwendig-hinreichend.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "2411b2e9-75d7-5e8f-8eb4-f37c4ac555c2",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Sinus und Kosinus grafisch ableiten: Woher kommt das Minus bei $(\\cos x)' = -\\sin x$?",
+        "path": "/comics/mathematik/e2-kurvenverlauf/ableitungen-sinus-kosinus",
+        "pdfPath": "/comics/mathematik/e2-kurvenverlauf/e2-kurv-05-sinus-kosinus.de.oer.pdf",
+        "thumbPath": "/comics/mathematik/e2-kurvenverlauf/e2-kurv-05-sinus-kosinus.de.thumb.webp"
+      },
+      "en": {
+        "title": "Differentiating Sine and Cosine on the Graph: Why Does $(\\cos x)' = -\\sin x$ Have a Minus Sign?",
+        "path": "/comics/mathematik/e2-kurvenverlauf/ableitungen-sinus-kosinus/en",
+        "pdfPath": "/comics/mathematik/e2-kurvenverlauf/e2-kurv-05-sinus-kosinus.en.oer.pdf",
+        "thumbPath": "/comics/mathematik/e2-kurvenverlauf/e2-kurv-05-sinus-kosinus.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "7c0dee9b-a827-456d-9f88-b196fc4e9a13",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Senkrecht auf der Kurve: Warum hat die Normale die Steigung $-\\frac{1}{m}$ statt $-m$?",
+        "path": "/comics/mathematik/e2-kurvenverlauf/tangente-und-normale",
+        "pdfPath": "/comics/mathematik/e2-kurvenverlauf/e2-kurv-06-tangente-normale.de.oer.pdf",
+        "thumbPath": "/comics/mathematik/e2-kurvenverlauf/e2-kurv-06-tangente-normale.de.thumb.webp"
+      },
+      "en": {
+        "title": "Perpendicular to a Curve: Why Does the Normal Have Slope $-\\frac{1}{m}$ Instead of $-m$?",
+        "path": "/comics/mathematik/e2-kurvenverlauf/tangente-und-normale/en",
+        "pdfPath": "/comics/mathematik/e2-kurvenverlauf/e2-kurv-06-tangente-normale.en.oer.pdf",
+        "thumbPath": "/comics/mathematik/e2-kurvenverlauf/e2-kurv-06-tangente-normale.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "21676dae-8619-59d1-89e3-a35bb2297e2c",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Vom Steigungsgraphen zur Stammfunktion: Warum steigt $F$ weiter, wenn $f$ über der Achse fällt?",
+        "path": "/comics/mathematik/q2-integral-bilanz/stammfunktionsgraph-und-konstante",
+        "pdfPath": "/comics/mathematik/q2-integral-bilanz/q2-int-01-stammfunktionsgraph.de.oer.pdf",
+        "thumbPath": "/comics/mathematik/q2-integral-bilanz/q2-int-01-stammfunktionsgraph.de.thumb.webp"
+      },
+      "en": {
+        "title": "From Slope Graph to Antiderivative: Why Does $F$ Keep Climbing When $f$ Falls Above the Axis?",
+        "path": "/comics/mathematik/q2-integral-bilanz/stammfunktionsgraph-und-konstante/en",
+        "pdfPath": "/comics/mathematik/q2-integral-bilanz/q2-int-01-stammfunktionsgraph.en.oer.pdf",
+        "thumbPath": "/comics/mathematik/q2-integral-bilanz/q2-int-01-stammfunktionsgraph.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "b559e2ea-60ef-4b3f-a37c-669b867ace29",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Einzelstreifen gegen null, Grenzwert trotzdem $15$? Von Produktsummen zum Integral",
+        "path": "/comics/mathematik/q2-integral-bilanz/produktsummen-zum-integral",
+        "pdfPath": "/comics/mathematik/q2-integral-bilanz/q2-int-02-produktsummen-grenzwert.de.oer.pdf",
+        "thumbPath": "/comics/mathematik/q2-integral-bilanz/q2-int-02-produktsummen-grenzwert.de.thumb.webp"
+      },
+      "en": {
+        "title": "Each Strip Shrinks Toward Zero, Yet the Limit Is $15$? From Product Sums to the Integral",
+        "path": "/comics/mathematik/q2-integral-bilanz/produktsummen-zum-integral/en",
+        "pdfPath": "/comics/mathematik/q2-integral-bilanz/q2-int-02-produktsummen-grenzwert.en.oer.pdf",
+        "thumbPath": "/comics/mathematik/q2-integral-bilanz/q2-int-02-produktsummen-grenzwert.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "8675a3d8-9aaa-4f35-b4ed-383d1c93ea24",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Flächenbilanz ohne Streifenzählen? Warum beim Hauptsatz $F(b) - F(a)$ genügt",
+        "path": "/comics/mathematik/q2-integral-bilanz/hauptsatz-stammfunktion",
+        "pdfPath": "/comics/mathematik/q2-integral-bilanz/q2-int-03-hauptsatz.de.oer.pdf",
+        "thumbPath": "/comics/mathematik/q2-integral-bilanz/q2-int-03-hauptsatz.de.thumb.webp"
+      },
+      "en": {
+        "title": "Signed Area Without Counting Strips? Why $F(b) - F(a)$ Works in the Fundamental Theorem",
+        "path": "/comics/mathematik/q2-integral-bilanz/hauptsatz-stammfunktion/en",
+        "pdfPath": "/comics/mathematik/q2-integral-bilanz/q2-int-03-hauptsatz.en.oer.pdf",
+        "thumbPath": "/comics/mathematik/q2-integral-bilanz/q2-int-03-hauptsatz.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "23589682-2028-54cb-9034-b468b42688f1",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "$\\cos(3x)$ integrieren: Woher kommt das $\\frac{1}{3}$ vor $\\sin(3x)$? Lineare Verkettungen verstehen",
+        "path": "/comics/mathematik/q2-integral-bilanz/lineare-verkettung-integrieren",
+        "pdfPath": "/comics/mathematik/q2-integral-bilanz/q2-int-04-lineare-verkettung.de.oer.pdf",
+        "thumbPath": "/comics/mathematik/q2-integral-bilanz/q2-int-04-lineare-verkettung.de.thumb.webp"
+      },
+      "en": {
+        "title": "Integrating $\\cos(3x)$: Why the $\\frac{1}{3}$ Before $\\sin(3x)$? Understanding Linear Substitutions",
+        "path": "/comics/mathematik/q2-integral-bilanz/lineare-verkettung-integrieren/en",
+        "pdfPath": "/comics/mathematik/q2-integral-bilanz/q2-int-04-lineare-verkettung.en.oer.pdf",
+        "thumbPath": "/comics/mathematik/q2-integral-bilanz/q2-int-04-lineare-verkettung.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "23c8b5f9-ab35-4071-a3d4-b76a669a0995",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Netto-Bilanz $-9$ oder Fläche $23$? Wann man an Nullstellen aufteilen muss",
+        "path": "/comics/mathematik/q2-integral-bilanz/flaeche-oder-bestandsaenderung",
+        "pdfPath": "/comics/mathematik/q2-integral-bilanz/q2-int-05-flaeche-vs-bilanz.de.oer.pdf",
+        "thumbPath": "/comics/mathematik/q2-integral-bilanz/q2-int-05-flaeche-vs-bilanz.de.thumb.webp"
+      },
+      "en": {
+        "title": "Net Balance $-9$ or Area $23$? When to Split an Integral at Zeros",
+        "path": "/comics/mathematik/q2-integral-bilanz/flaeche-oder-bestandsaenderung/en",
+        "pdfPath": "/comics/mathematik/q2-integral-bilanz/q2-int-05-flaeche-vs-bilanz.en.oer.pdf",
+        "thumbPath": "/comics/mathematik/q2-integral-bilanz/q2-int-05-flaeche-vs-bilanz.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "647888d2-8e23-52b2-a2ec-fad3f31cb1a6",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Wann sind $96$ Autos durchgefahren? Unbekannte Integrationsgrenzen und Parameter finden",
+        "path": "/comics/mathematik/q2-integral-bilanz/integrationsgrenzen-und-parameter",
+        "pdfPath": "/comics/mathematik/q2-integral-bilanz/q2-int-06-grenzen-parameter.de.oer.pdf",
+        "thumbPath": "/comics/mathematik/q2-integral-bilanz/q2-int-06-grenzen-parameter.de.thumb.webp"
+      },
+      "en": {
+        "title": "When Have $96$ Cars Passed? Finding Unknown Integration Limits and Parameters",
+        "path": "/comics/mathematik/q2-integral-bilanz/integrationsgrenzen-und-parameter/en",
+        "pdfPath": "/comics/mathematik/q2-integral-bilanz/q2-int-06-grenzen-parameter.en.oer.pdf",
+        "thumbPath": "/comics/mathematik/q2-integral-bilanz/q2-int-06-grenzen-parameter.en.thumb.webp"
+      }
+    }
   }
 ]
 
@@ -2210,6 +2426,34 @@ export const COMIC_UNITS: readonly ComicUnitIndexEntry[] = [
     "paths": {
       "de": "/comics/mathematik/e1-ableitung",
       "en": "/comics/mathematik/e1-ableitung/en"
+    },
+    "coursePaths": {
+      "de": "/comics/mathematik",
+      "en": "/comics/mathematik/en"
+    }
+  },
+  {
+    "unitId": "7e7769c9-657c-5921-b21d-448680a84fb9",
+    "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+    "firstLanguage": "de",
+    "comicCount": 6,
+    "paths": {
+      "de": "/comics/mathematik/e2-kurvenverlauf",
+      "en": "/comics/mathematik/e2-kurvenverlauf/en"
+    },
+    "coursePaths": {
+      "de": "/comics/mathematik",
+      "en": "/comics/mathematik/en"
+    }
+  },
+  {
+    "unitId": "8dcbf549-a528-5b29-855d-632b57049a4f",
+    "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+    "firstLanguage": "de",
+    "comicCount": 6,
+    "paths": {
+      "de": "/comics/mathematik/q2-integral-bilanz",
+      "en": "/comics/mathematik/q2-integral-bilanz/en"
     },
     "coursePaths": {
       "de": "/comics/mathematik",
