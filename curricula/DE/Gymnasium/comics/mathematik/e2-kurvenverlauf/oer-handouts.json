@@ -1,0 +1,500 @@
+{
+  "schemaVersion": 2,
+  "courseSlug": "mathematik",
+  "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+  "unitSlug": "e2-kurvenverlauf",
+  "unitId": "7e7769c9-657c-5921-b21d-448680a84fb9",
+  "firstLanguage": "de",
+  "languages": [
+    "de",
+    "en"
+  ],
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "baseWebOrigin": "https://skillpilot.com",
+  "courseTitle": {
+    "de": "Mathematik (Gymnasium)",
+    "en": "Mathematics (Gymnasium)"
+  },
+  "courseNote": {
+    "de": "Gymnasiale Oberstufe und Sekundarstufe I",
+    "en": "German Upper and Lower Secondary (Gymnasium)"
+  },
+  "unitTitle": {
+    "de": "Von der Steigung zum Kurvenverlauf",
+    "en": "From gradient to curve shape"
+  },
+  "courseLabel": {
+    "de": "SkillPilot-Kurs: Mathematik (Gymnasium) · Einführungsphase (E2) · Themenpaket „Von der Steigung zum Kurvenverlauf“ (Monotonie & Randwerte, zweite Ableitung, Krümmung & Wendepunkte, notwendige/hinreichende Bedingungen, Sinus/Kosinus-Ableitung, Tangente & Normale)",
+    "en": "SkillPilot Course: Mathematics (Gymnasium) · Introductory Phase (E2) · Topic “From gradient to curve shape” (monotonicity & endpoints, second derivative, concavity & inflection points, necessary/sufficient conditions, sine/cosine derivatives, tangent & normal)"
+  },
+  "frame": {
+    "signature": "skillpilot.com",
+    "signatureBoxPx": [
+      1000,
+      2646,
+      1512,
+      2688
+    ]
+  },
+  "imageDisclosure": {
+    "de": "Comicbild KI-erzeugt mit Google Gemini Notebook aus eigenen SkillPilot-Lehrtexten, fachlich geprüft.",
+    "en": "Comic image AI-generated with Google Gemini Notebook from SkillPilot's own teaching texts, checked for mathematical accuracy."
+  },
+  "teacherNotesReview": {
+    "authority": "ai",
+    "checkedAt": "2026-12-24",
+    "humanApproved": "no"
+  },
+  "modified": "2026-12-24",
+  "educationalLevel": {
+    "de": "Gymnasiale Oberstufe (Einführungsphase)",
+    "en": "Upper secondary (Gymnasium introductory phase)"
+  },
+  "about": {
+    "de": [
+      "Funktionsuntersuchung in der gymnasialen Oberstufe",
+      "Monotonieintervalle, lokale Extrempunkte und globale Extrema mit Randwertvergleich",
+      "Hinreichendes Kriterium der zweiten Ableitung als Steigung des Ableitungsgraphen",
+      "Links- und Rechtskrümmung sowie Wendepunkte und Sattelpunkte",
+      "Notwendige und hinreichende Bedingungen an Extrem- und Wendestellen",
+      "Grafisches Ableiten von Sinus und Kosinus im Bogenmaß sowie Tangenten- und Normalensteigung"
+    ],
+    "en": [
+      "Upper-secondary differential calculus curve investigation",
+      "Intervals of monotonicity, local extrema, and global extrema via endpoint comparison",
+      "Second-derivative test explained as the slope of the first-derivative graph",
+      "Concavity, inflection points, and stationary points of inflection",
+      "Necessary versus sufficient conditions for extrema and inflection points",
+      "Graphical differentiation of sine and cosine in radians, and tangent and normal slopes"
+    ]
+  },
+  "handouts": [
+    {
+      "order": 1,
+      "routeSlug": "globale-extrema-randwerte",
+      "assetSlug": "e2-kurv-01-globale-extrema",
+      "goalId": "350fc8b1-ead0-4239-b28a-217cbd3bd1c3",
+      "learner": "Maja",
+      "de": {
+        "title": "Größter Wert oder steilster Anstieg? Warum auf $[a, b]$ auch die Ränder zählen",
+        "goalTitle": "Monotonie und Extremstellen mit der ersten Ableitung untersuchen",
+        "summary": "Solange $f'(t) > 0$ ist, wächst ein Bestand selbst bei sinkender Rate weiter – und für das globale Maximum oder Minimum eines Polynoms auf $[a, b]$ muss man neben den inneren Nullstellen von $f'$ immer auch die beiden Randwerte $f(a)$ und $f(b)$ vergleichen!",
+        "coreIdea": "Ist $f'$ auf einem ganzen Intervall positiv, steigt $f$ dort streng; ist $f'$ überall negativ, fällt $f$ streng. Am Wollbestand $B(t) = 80 + 15t - t^2$ (in $\\mathrm{kg}$, Zeit $t$ in $\\mathrm{h}$) sieht man zwei typische Verwechslungen auf einen Blick: Die Änderungsrate $B'(t) = 15 - 2t$ ist gleich zu Beginn bei $t = 0$ mit $+15\\,\\mathrm{kg/h}$ am größten – dort wächst der Bestand am schnellsten, ist mit $B(0) = 80\\,\\mathrm{kg}$ aber noch lange nicht am größten! Solange $B'(t) > 0$ bleibt (für $0 \\le t < 7{,}5$), kommt weiter Wolle hinzu; erst beim Vorzeichenwechsel von $+$ nach $-$ bei $t = 7{,}5\\,\\mathrm{h}$ wird auf $[0, 9]$ der Hochpunkt $B(7{,}5) = 136{,}25\\,\\mathrm{kg}$ erreicht (mit $B(9) = 134\\,\\mathrm{kg}$). Endet die Schicht jedoch schon bei $t = 6\\,\\mathrm{h}$, hat $B'$ im Inneren von $[0, 6]$ gar keine Nullstelle – der größte Bestand liegt dann am rechten Rand $B(6) = 134\\,\\mathrm{kg}$! Für globale Extrema eines Polynoms auf $[a, b]$ prüft man daher alle inneren Stellen mit $f'(x) = 0$ und beide Randwerte $f(a), f(b)$.",
+        "stumblingBlock": "„Bei $0$ Stunden wächst das Lager mit $+15\\,\\mathrm{kg/h}$ am schnellsten – warum ist es erst bei $7{,}5$ Stunden am vollsten, und wo liegt das Maximum, wenn die Schicht schon nach $6$ Stunden endet?“",
+        "openQuestion": "Ein Messwagen fährt für $1 \\le t \\le 6$ ($t$ in $\\mathrm{s}$) auf einer geraden Schiene; sein Ort (in $\\mathrm{cm}$, größere Werte weiter rechts) ist $s(t) = t^2 - 8t + 23$ mit $s'(t) = 2t - 8$. Wo liegt das innere lokale Extremum – und wann ist der Wagen auf dem gesamten Abschnitt $[1, 6]$ am weitesten rechts?",
+        "openQuestionAnswer": "Aus $s'(t) = 2t - 8 = 0$ folgt $t = 4\\,\\mathrm{s}$. Wegen $s'(t) < 0$ für $t < 4$ und $s'(t) > 0$ für $t > 4$ wechselt $s'$ von Minus nach Plus: Bei $t = 4\\,\\mathrm{s}$ liegt ein lokaler (und globaler) Tiefpunkt mit $s(4) = 7\\,\\mathrm{cm}$ (am weitesten links). Der Vergleich mit beiden Rändern $s(1) = 16\\,\\mathrm{cm}$ und $s(6) = 11\\,\\mathrm{cm}$ zeigt: Am weitesten rechts steht der Wagen gleich am linken Rand bei $t = 1\\,\\mathrm{s}$ mit $16\\,\\mathrm{cm}$!",
+        "prerequisites": "Ableitung ganzrationaler Funktionen sowie Vorzeichenwechsel von $f'$ an inneren Nullstellen.",
+        "learningPath": {
+          "before": "Themenpaket „Von der Änderungsrate zur Ableitung“ · Potenzregel & Ableitungsgraph lesen",
+          "current": "Baustein „Monotonie und Extremstellen mit der ersten Ableitung“ · Schnellste Zunahme vs. größter Bestand & Randwertvergleich auf $[a, b]$",
+          "next": "Comic „Warum heißt positives $f''(x_0) > 0$ Tiefpunkt? Die zweite Ableitung am Graphen verstehen“"
+        },
+        "curriculumAnchor": "Gymnasium Sek II, alle 16 Bundesländer (Einführungsphase bzw. Beginn Q1; im kanonischen SkillPilot-Kurs E2: Monotonieintervalle, lokale Extrempunkte durch Vorzeichenwechsel von $f'$ und globale Extrema auf abgeschlossenen Intervallen mit Randwerten)",
+        "keywords": [
+          "Monotonie und Extremstellen erste Ableitung",
+          "Randextrema globales Maximum Intervall",
+          "größter Bestand vs schnellste Zunahme",
+          "Funktionsuntersuchung Mathematik Oberstufe",
+          "OER Arbeitsblatt Mathematik Gymnasium",
+          "CC BY 4.0",
+          "SkillPilot"
+        ],
+        "altText": "Vier-Panel-Schulcomic zu Monotonie und globalen Extrema auf einem abgeschlossenen Intervall: An der Parabel B(t) = 80 + 15t − t² fragt Schülerin Maja, warum das Lager bei t = 0 trotz steilstem Anstieg (+15 kg/h) noch nicht am vollsten ist und was passiert, wenn die Schicht schon bei 6 h endet; der Hauptgraph zeigt auf [0, 9] den inneren Hochpunkt (7,5 | 136,25) beim Vorzeichenwechsel von B'(t) = 15 − 2t, beim verkürzten Abschnitt [0, 6] dagegen das Randmaximum (6 | 134) ohne waagerechte Tangente.",
+        "panels": [
+          "Panel 1 – Steilster Anstieg vs. größter Bestand: Bei $B(t) = 80 + 15t - t^2$ startet die Rate $B'(0) = 15\\,\\mathrm{kg/h}$ am größten, doch solange $B'(t) > 0$ bleibt, wächst das Lager weiter.",
+          "Panel 2 – Majas Frage: Warum wird der Höchststand erst bei $7{,}5\\,\\mathrm{h}$ erreicht – und wo liegt das Maximum, wenn die Schicht schon bei $6\\,\\mathrm{h}$ ohne $B'(t) = 0$ endet?",
+          "Panel 3 – Innerer Hochpunkt vs. Randmaximum am Graphen: Auf $[0, 9]$ liefert der Wechsel $+ \\to -$ bei $7{,}5\\,\\mathrm{h}$ das Maximum $136{,}25\\,\\mathrm{kg}$; auf $[0, 6]$ steigt $B$ bis zum Schluss zum Randmaximum $B(6) = 134\\,\\mathrm{kg}$.",
+          "Panel 4 – Schlussfrage zum Schienenwagen $s(t) = t^2 - 8t + 23$ auf $[1, 6]$."
+        ]
+      },
+      "en": {
+        "title": "Highest Value or Steepest Climb? Why Endpoints Count on $[a, b]$",
+        "goalTitle": "Analyze monotonicity and extrema using the first derivative",
+        "summary": "As long as $f'(t) > 0$, a quantity keeps growing even while its rate slows down—and to find the global maximum or minimum of a polynomial on $[a, b]$, you must always compare both endpoint values $f(a)$ and $f(b)$ alongside interior zeros of $f'$!",
+        "coreIdea": "If $f'$ is positive throughout an interval, $f$ is strictly increasing there; if $f'$ is negative throughout, $f$ is strictly decreasing. On the wool-stock model $B(t) = 80 + 15t - t^2$ (in $\\mathrm{kg}$, time $t$ in $\\mathrm{h}$), two classic pitfalls separate cleanly: the rate $B'(t) = 15 - 2t$ is largest right at opening ($B'(0) = +15\\,\\mathrm{kg/h}$), meaning stock grows fastest at $t = 0$ while standing at only $B(0) = 80\\,\\mathrm{kg}$! As long as $B'(t) > 0$ ($0 \\le t < 7.5$), more wool keeps arriving; only when $B'$ flips from $+$ to $-$ at $t = 7.5\\,\\mathrm{h}$ does $[0, 9]$ reach its peak $B(7.5) = 136.25\\,\\mathrm{kg}$ (with $B(9) = 134\\,\\mathrm{kg}$). If the shift ends early at $t = 6\\,\\mathrm{h}$, $B'$ has no zero inside $[0, 6]$ at all—the highest stock sits at the right endpoint $B(6) = 134\\,\\mathrm{kg}$! For global extrema of a polynomial on $[a, b]$, always compare all interior zeros of $f'$ with both endpoints $f(a)$ and $f(b)$.",
+        "stumblingBlock": "“At $0$ hours the stock grows fastest at $+15\\,\\mathrm{kg/h}$—so why isn't it fullest until $7.5$ hours, and where is the maximum if the shift ends after $6$ hours?”",
+        "openQuestion": "A track cart moves along a straight rail for $1 \\le t \\le 6$ ($t$ in $\\mathrm{s}$); its position (in $\\mathrm{cm}$, larger values farther right) is $s(t) = t^2 - 8t + 23$ with $s'(t) = 2t - 8$. Where is the interior local extremum—and when is the cart farthest right across $[1, 6]$?",
+        "openQuestionAnswer": "Setting $s'(t) = 2t - 8 = 0$ gives $t = 4\\,\\mathrm{s}$. Since $s'(t) < 0$ for $t < 4$ and $s'(t) > 0$ for $t > 4$, $s'$ flips from minus to plus, giving a local (and global) minimum $s(4) = 7\\,\\mathrm{cm}$ (farthest left). Comparing both endpoints $s(1) = 16\\,\\mathrm{cm}$ and $s(6) = 11\\,\\mathrm{cm}$ shows the cart is farthest right at the left endpoint $t = 1\\,\\mathrm{s}$ at $16\\,\\mathrm{cm}$!",
+        "prerequisites": "Differentiating polynomials and testing sign changes of $f'$ at interior zeros.",
+        "learningPath": {
+          "before": "Topic “From rates of change to the derivative” · Power Rule & Reading the Derivative Graph",
+          "current": "Building block “Monotonicity and extrema using the first derivative” · Fastest Growth vs. Largest Value & Endpoint Check on $[a, b]$",
+          "next": "Comic “Why Does Positive $f''(x_0) > 0$ Mean a Minimum? Understanding the Second-Derivative Test”"
+        },
+        "curriculumAnchor": "German Gymnasium Upper Secondary across all 16 federal states (Introductory Phase or start of Q1; canonical SkillPilot course E2: monotonicity intervals, local extrema via sign changes of $f'$, and global extrema on closed intervals including endpoints)",
+        "keywords": [
+          "monotonicity and extrema first derivative",
+          "global maximum closed interval endpoints",
+          "fastest rate of increase vs maximum value",
+          "high school calculus extrema",
+          "OER worksheet calculus",
+          "CC BY 4.0",
+          "SkillPilot"
+        ],
+        "altText": "Four-panel high-school comic on monotonicity and global extrema on a closed interval: Looking at parabola B(t) = 80 + 15t − t², pupil Maja asks why wool stock is not fullest at t = 0 despite climbing fastest (+15 kg/h) and what happens if the shift ends at 6 h; the main graph contrasts the interior peak (7.5, 136.25) on [0, 9] where B'(t) = 15 − 2t flips from + to − with the right-endpoint maximum (6, 134) on [0, 6] where no horizontal tangent occurs.",
+        "panels": [
+          "Panel 1 – Steepest climb vs. highest stock: On $B(t) = 80 + 15t - t^2$, the rate $B'(0) = 15\\,\\mathrm{kg/h}$ starts highest, yet stock keeps growing wherever $B'(t) > 0$.",
+          "Panel 2 – Maja's question: Why is stock fullest only at $7.5\\,\\mathrm{h}$—and where is the maximum if the shift ends at $6\\,\\mathrm{h}$ with no zero of $B'$?",
+          "Panel 3 – Interior peak vs. endpoint maximum: On $[0, 9]$, the $+ \\to -$ sign flip at $7.5\\,\\mathrm{h}$ gives peak $136.25\\,\\mathrm{kg}$; on $[0, 6]$, $B$ climbs straight to endpoint maximum $B(6) = 134\\,\\mathrm{kg}$.",
+          "Panel 4 – Closing question on the track cart $s(t) = t^2 - 8t + 23$ across $[1, 6]$."
+        ]
+      }
+    },
+    {
+      "order": 2,
+      "routeSlug": "zweite-ableitung-extrema",
+      "assetSlug": "e2-kurv-02-zweite-ableitung",
+      "goalId": "d2b8f4e7-2418-412b-881f-917f04d26fca",
+      "learner": "Jonas",
+      "de": {
+        "title": "Warum heißt positives $f''(x_0) > 0$ Tiefpunkt? Die zweite Ableitung am Graphen verstehen",
+        "goalTitle": "Hoch- und Tiefpunkte mit der zweiten Ableitung bestimmen",
+        "summary": "An einer inneren Stelle mit waagerechter Tangente $f'(x_0) = 0$ ist $f''(x_0)$ die Steigung des Ableitungsgraphen $f'$: Ist $f''(x_0) > 0$, steigt $f'$ durch null von Minus nach Plus ($f$ fällt erst und steigt dann $\\to$ Tiefpunkt); ist $f''(x_0) < 0$, fällt $f'$ von Plus nach Minus ($\\to$ Hochpunkt)!",
+        "coreIdea": "Ein innerer Extrempunkt eines Polynoms braucht zuerst eine waagerechte Tangente: $f'(x_0) = 0$ (notwendige Bedingung). Warum dreht sich beim Blick auf $f''(x_0)$ gefühlt das Vorzeichen um? Weil $f''(x_0)$ die Steigung des Graphen von $f'$ an seiner Nullstelle ist! Bei $f(x) = x^3 - 3x^2 - 9x + 12$ liefert $f'(x) = 3x^2 - 6x - 9 = 3(x - 3)(x + 1)$ die Kandidaten $x_1 = -1$ und $x_2 = 3$, und es gilt $f''(x) = 6x - 6$. Bei $x = 3$ ist $f''(3) = +12 > 0$: Der Graph von $f'$ durchquert die Achse steigend – unmittelbar links ist $f' < 0$ ($f$ fällt), rechts ist $f' > 0$ ($f$ steigt), also liegt bei $(3\\mid -15)$ ein Tiefpunkt! Bei $x = -1$ ist $f''(-1) = -12 < 0$: $f'$ fällt durch null von Plus nach Minus, also liegt bei $(-1\\mid 17)$ ein Hochpunkt! Gilt hingegen auch $f''(x_0) = 0$, lässt dieser Test die Frage offen – dann entscheiden die Vorzeichen von $f'$ links und rechts von $x_0$ (bei $f'(x) = -8x^3$ wechselt $f'$ trotz $f''(0) = 0$ von $+$ nach $-$ zum Hochpunkt).",
+        "stumblingBlock": "„Positiv klingt für mich nach oben! Warum gehört ausgerechnet $f''(3) = +12 > 0$ zu einem Tiefpunkt und negatives $f''(-1) = -12 < 0$ zu einem Hochpunkt?“",
+        "openQuestion": "Für $g(x) = x^3 - 6x^2 + 9x + 2$ gilt $g'(x) = 3x^2 - 12x + 9 = 3(x - 1)(x - 3)$ und $g''(x) = 6x - 12$. Bestimme mit $g''$ Hoch- und Tiefpunkt von $g$ – und wie entscheidest du bei $h(x) = -2x^4$ (mit $h'(x) = -8x^3$ und $h''(x) = -24x^2$) an der Stelle $x = 0$, wo $h''(0) = 0$ offenbleibt?",
+        "openQuestionAnswer": "Die waagerechten Tangenten von $g$ liegen bei $x_1 = 1$ und $x_2 = 3$. Wegen $g''(1) = -6 < 0$ fällt $g'$ bei $1$ durch null ($+ \\to -$): Hochpunkt $(1\\mid 6)$. Wegen $g''(3) = +6 > 0$ steigt $g'$ bei $3$ durch null ($- \\to +$): Tiefpunkt $(3\\mid 2)$! Bei $h(x) = -2x^4$ liefern $h'(0) = 0$ und $h''(0) = 0$ mit dem $f''$-Test noch keine Entscheidung; der direkte Vorzeichenblick auf $h'(x) = -8x^3$ zeigt aber $h'(x) > 0$ für $x < 0$ und $h'(x) < 0$ für $x > 0$ ($+ \\to -$), also einen Hochpunkt $(0\\mid 0)$.",
+        "prerequisites": "Erste und zweite Ableitung ganzrationaler Funktionen sowie Nullstellen quadratischer Terme.",
+        "learningPath": {
+          "before": "Comic „Größter Wert oder steilster Anstieg? Warum auf $[a, b]$ auch die Ränder zählen“",
+          "current": "Baustein „Hoch- und Tiefpunkte mit der zweiten Ableitung“ · $f''(x_0)$ als Steigung von $f'$ an der Nullstelle & Sonderfall $f''(x_0) = 0$",
+          "next": "Comic „Links- und Rechtskurve am Graphen: Warum ist der Wendepunkt die steilste Stelle?“"
+        },
+        "curriculumAnchor": "Gymnasium Sek II, alle 16 Bundesländer (Einführungsphase bzw. Q1, in einzelnen Grundkursen als vorbereitendes Kriterium vor notwendigen/hinreichenden Bedingungen; im kanonischen SkillPilot-Kurs E2: hinreichendes Kriterium mit $f'(x_0) = 0$ und $f''(x_0) < 0$ bzw. $f''(x_0) > 0$ am Graphen von $f'$ begründen)",
+        "keywords": [
+          "zweite Ableitung Hochpunkt Tiefpunkt warum",
+          "warum f zwei Strich größer 0 Tiefpunkt",
+          "hinreichende Bedingung Extrempunkte verstehen",
+          "Kurvendiskussion Mathematik Oberstufe",
+          "OER Arbeitsblatt Mathematik Gymnasium",
+          "CC BY 4.0",
+          "SkillPilot"
+        ],
+        "altText": "Vier-Panel-Schulcomic zum Kriterium der zweiten Ableitung: Schüler Jonas wundert sich an f(x) = x³ − 3x² − 9x + 12, warum positives f''(3) = +12 einen Tiefpunkt (3|−15) und negatives f''(−1) = −12 einen Hochpunkt (−1|17) anzeigt; zwei untereinanderliegende Graphen von f(x) und f'(x) = 3(x − 3)(x + 1) zeigen, dass f'(x) bei x = −1 mit Steigung −12 von Plus nach Minus durch null fällt (Hochpunkt) und bei x = 3 mit Steigung +12 von Minus nach Plus durch null steigt (Tiefpunkt), während f''(x₀) = 0 einen Vorzeichencheck an f' verlangt.",
+        "panels": [
+          "Panel 1 – Zwei Kandidaten mit waagerechter Tangente: Bei $f(x) = x^3 - 3x^2 - 9x + 12$ liefert $f'(x) = 3(x - 3)(x + 1) = 0$ die Stellen $x = -1$ und $x = 3$.",
+          "Panel 2 – Jonas' Frage: Warum gehört positives $f''(3) = +12 > 0$ ausgerechnet zum Tiefpunkt und negatives $f''(-1) = -12 < 0$ zum Hochpunkt?",
+          "Panel 3 – Untereinanderliegende Graphen $f$ und $f'$: Bei $x = -1$ fällt $f'$ durch null ($f''(-1) = -12 < 0$, Wechsel $+ \\to -$, Hochpunkt $(-1\\mid 17)$); bei $x = 3$ steigt $f'$ durch null ($f''(3) = +12 > 0$, Wechsel $- \\to +$, Tiefpunkt $(3\\mid -15)$); bei $f''(x_0) = 0$ prüft man das Vorzeichen von $f'$.",
+          "Panel 4 – Schlussfrage zu $g(x) = x^3 - 6x^2 + 9x + 2$ sowie zum offenen Fall $h''(0) = 0$ bei $h(x) = -2x^4$."
+        ]
+      },
+      "en": {
+        "title": "Why Does Positive $f''(x_0) > 0$ Mean a Minimum? Understanding the Second-Derivative Test",
+        "goalTitle": "Classify local maximum and minimum points using the second derivative",
+        "summary": "At an interior point with horizontal tangent $f'(x_0) = 0$, $f''(x_0)$ is the slope of the derivative graph $f'$: when $f''(x_0) > 0$, $f'$ rises through zero from minus to plus ($f$ falls then rises $\\to$ local minimum); when $f''(x_0) < 0$, $f'$ falls from plus to minus ($\\to$ local maximum)!",
+        "coreIdea": "An interior extremum of a polynomial first needs a horizontal tangent: $f'(x_0) = 0$ (necessary condition). Why does the sign of $f''(x_0)$ feel backward at first glance? Because $f''(x_0)$ is the slope of the graph of $f'$ at its zero! For $f(x) = x^3 - 3x^2 - 9x + 12$, setting $f'(x) = 3x^2 - 6x - 9 = 3(x - 3)(x + 1) = 0$ gives candidates $x_1 = -1$ and $x_2 = 3$, with $f''(x) = 6x - 6$. At $x = 3$, $f''(3) = +12 > 0$: the graph of $f'$ crosses zero going upwards—negative just to the left ($f$ falls) and positive just to the right ($f$ rises), proving a local minimum at $(3, -15)$! At $x = -1$, $f''(-1) = -12 < 0$: $f'$ crosses zero going downwards from plus to minus, proving a local maximum at $(-1, 17)$! If $f''(x_0) = 0$ as well, this test leaves the question open—check the signs of $f'$ directly on both sides (for $f'(x) = -8x^3$, $f'$ still flips $+ \\to -$ at $0$ for a local maximum despite $f''(0) = 0$).",
+        "stumblingBlock": "“Positive sounds like pointing up! Why does positive $f''(3) = +12 > 0$ give a minimum while negative $f''(-1) = -12 < 0$ gives a maximum?”",
+        "openQuestion": "For $g(x) = x^3 - 6x^2 + 9x + 2$, you have $g'(x) = 3x^2 - 12x + 9 = 3(x - 1)(x - 3)$ and $g''(x) = 6x - 12$. Use $g''$ to classify the maximum and minimum points of $g$—and how do you settle $x = 0$ for $h(x) = -2x^4$ ($h'(x) = -8x^3, h''(x) = -24x^2$), where $h''(0) = 0$ leaves the test open?",
+        "openQuestionAnswer": "Horizontal tangents of $g$ occur at $x_1 = 1$ and $x_2 = 3$. Since $g''(1) = -6 < 0$, $g'$ falls through zero ($+ \\to -$), giving local maximum $(1, 6)$. Since $g''(3) = +6 > 0$, $g'$ rises through zero ($- \\to +$), giving local minimum $(3, 2)$! For $h(x) = -2x^4$, $h'(0) = 0$ and $h''(0) = 0$ leave the $f''$ test inconclusive, so checking $h'(x) = -8x^3$ directly shows $h'(x) > 0$ for $x < 0$ and $h'(x) < 0$ for $x > 0$ ($+ \\to -$), establishing a local maximum at $(0, 0)$.",
+        "prerequisites": "First and second derivatives of polynomials, and factoring quadratic expressions.",
+        "learningPath": {
+          "before": "Comic “Highest Value or Steepest Climb? Why Endpoints Count on $[a, b]$”",
+          "current": "Building block “Finding maxima and minima using the second derivative” · $f''(x_0)$ as the Slope of $f'$ at Its Zero & the Open Case $f''(x_0) = 0$",
+          "next": "Comic “Concave Up vs. Concave Down: Why Is the Inflection Point the Steepest Spot?”"
+        },
+        "curriculumAnchor": "German Gymnasium Upper Secondary across all 16 federal states (Introductory Phase or Q1; canonical SkillPilot course E2: justifying the second-derivative test $f'(x_0) = 0$ with $f''(x_0) < 0$ or $f''(x_0) > 0$ via the slope of $f'$)",
+        "keywords": [
+          "why positive second derivative means minimum",
+          "second derivative test visual explanation",
+          "local maximum minimum f double prime",
+          "high school calculus curve sketching",
+          "OER worksheet calculus",
+          "CC BY 4.0",
+          "SkillPilot"
+        ],
+        "altText": "Four-panel high-school comic on the second-derivative test: Pupil Jonas asks why positive f''(3) = +12 gives a local minimum (3, −15) and negative f''(−1) = −12 gives a local maximum (−1, 17) on f(x) = x³ − 3x² − 9x + 12; stacked graphs of f(x) and f'(x) = 3(x − 3)(x + 1) show f' falling through zero at x = −1 with slope −12 (+ to −, peak) and rising through zero at x = 3 with slope +12 (− to +, trough), while f''(x₀) = 0 requires checking the sign of f' directly.",
+        "panels": [
+          "Panel 1 – Two horizontal-tangent candidates: On $f(x) = x^3 - 3x^2 - 9x + 12$, $f'(x) = 3(x - 3)(x + 1) = 0$ picks out $x = -1$ and $x = 3$.",
+          "Panel 2 – Jonas's question: Why does positive $f''(3) = +12 > 0$ belong to a trough while negative $f''(-1) = -12 < 0$ belongs to a peak?",
+          "Panel 3 – Stacked graphs $f$ and $f'$: At $x = -1$, $f'$ falls through zero ($f''(-1) = -12 < 0$, flip $+ \\to -$, maximum $(-1, 17)$); at $x = 3$, $f'$ rises through zero ($f''(3) = +12 > 0$, flip $- \\to +$, minimum $(3, -15)$); when $f''(x_0) = 0$, check the sign of $f'$.",
+          "Panel 4 – Closing question on $g(x) = x^3 - 6x^2 + 9x + 2$ and the inconclusive case $h''(0) = 0$ on $h(x) = -2x^4$."
+        ]
+      }
+    },
+    {
+      "order": 3,
+      "routeSlug": "kruemmung-und-wendepunkte",
+      "assetSlug": "e2-kurv-03-kruemmung-wendepunkt",
+      "goalId": "b3604df4-15a8-41c8-a8b0-50dadd698bd3",
+      "learner": "Lena",
+      "de": {
+        "title": "Links- und Rechtskurve am Graphen: Warum ist der Wendepunkt die steilste Stelle?",
+        "goalTitle": "Krümmung und Wendestellen mit der zweiten Ableitung untersuchen",
+        "summary": "Wo $f''(x) > 0$ gilt, nimmt die Steigung $f'$ zu (Linkskrümmung); wo $f''(x) < 0$ gilt, nimmt $f'$ ab (Rechtskrümmung) – beim Vorzeichenwechsel von $f''$ liegt ein Wendepunkt, an dem die Steigung $f'$ lokal extremal ist (und die Tangente die Kurve durchquert)!",
+        "coreIdea": "Beim Füllen einer taillierten Glasvase (unten weit, bei $18\\,\\mathrm{cm}$ am schmalsten, darüber wieder weiter) beschreibt $h(t) = 18 + 5t - \\frac{1}{3}t^3$ ($-2 \\le t \\le 2$, Zeit $t$ in $\\mathrm{min}$, Höhe in $\\mathrm{cm}$) den Wasserstand. Die Steigrate $h'(t) = 5 - t^2$ ist auf dem ganzen Intervall positiv (selbst bei $t = 2$ noch $+1\\,\\mathrm{cm/min}$) – das Wasser steigt also durchgehend! Trotzdem ändert sich die Form der Kurve, ablesbar an $h''(t) = -2t$: Für $t < 0$ ist $h''(t) > 0$, die Steigrate wächst und der Graph macht von links nach rechts eine Linkskurve (immer steiler). Für $t > 0$ ist $h''(t) < 0$, die Steigrate nimmt ab und der Graph macht eine Rechtskurve (immer flacher). Genau beim Vorzeichenwechsel von $h''$ bei $t = 0$ liegt der Wendepunkt $W(0\\mid 18)$ mit lokal größter Steigung $h'(0) = 5\\,\\mathrm{cm/min}$ (beim Wechsel $- \\to +$ von $f''$ ist die Steigung lokal am kleinsten; weiter außen kann ein Graph dennoch steiler werden). Ist am Wendepunkt zusätzlich $f'(x_0) = 0$ wie bei $g(t) = 18 - \\frac{1}{3}t^3$, heißt er Sattel- oder Terrassenpunkt.",
+        "stumblingBlock": "„Bei $t = 0$ steht das Wasser bei $18\\,\\mathrm{cm}$ und steigt danach doch einfach weiter! Warum ist genau dort ein Wendepunkt – und wieso ist der Anstieg ausgerechnet dort am steilsten?“",
+        "openQuestion": "Untersuche $f(x) = x^3 - 3x^2 + 4x$ mit $f'(x) = 3x^2 - 6x + 4$ und $f''(x) = 6x - 6$: Wo ist der Graph rechts- bzw. linkskrümmt, welche Koordinaten hat der Wendepunkt – und ist die Steigung $f'(x)$ dort lokal am größten oder am kleinsten?",
+        "openQuestionAnswer": "Aus $f''(x) = 6x - 6 = 0$ folgt $x = 1$. Für $x < 1$ ist $f''(x) < 0$ (Rechtskrümmung, Steigung nimmt ab), für $x > 1$ ist $f''(x) > 0$ (Linkskrümmung, Steigung nimmt zu). Der Vorzeichenwechsel $- \\to +$ von $f''$ beweist die Wendestelle $x = 1$; mit $f(1) = 1 - 3 + 4 = 2$ ist der Wendepunkt $W(1\\mid 2)$. Weil die Steigung vor $x = 1$ fällt und danach wieder wächst, ist sie am Wendepunkt mit $f'(1) = 1$ lokal am kleinsten (der Graph steigt überall, am flachsten genau bei $W(1\\mid 2)$)!",
+        "prerequisites": "Erste und zweite Ableitung ganzrationaler Funktionen sowie Vorzeichenwechsel an Nullstellen.",
+        "learningPath": {
+          "before": "Comic „Warum heißt positives $f''(x_0) > 0$ Tiefpunkt? Die zweite Ableitung am Graphen verstehen“",
+          "current": "Baustein „Krümmung und Wendepunkte“ · Links-/Rechtskrümmung über $f''$, Wendepunkt als lokales Extremum von $f'$ und Sattelpunkt",
+          "next": "Comic „Notwendig oder hinreichend? Warum $f''(0) = 0$ bei $x^4$ keinen Wendepunkt liefert“"
+        },
+        "curriculumAnchor": "Gymnasium Sek II, alle 16 Bundesländer (Einführungsphase bzw. Q1; im kanonischen SkillPilot-Kurs E2: Krümmungsverhalten und Wendepunkte mit der zweiten Ableitung untersuchen und im Sachkontext als steilste/flachste Änderung deuten)",
+        "keywords": [
+          "Krümmung und Wendepunkte zweite Ableitung",
+          "Linkskurve Rechtskurve f zwei Strich",
+          "Wendepunkt steilster Anstieg Sattelpunkt",
+          "Kurvendiskussion Mathematik Oberstufe",
+          "OER Arbeitsblatt Mathematik Gymnasium",
+          "CC BY 4.0",
+          "SkillPilot"
+        ],
+        "altText": "Vier-Panel-Schulcomic zu Krümmung und Wendepunkten: Beim Füllen einer Vase nach h(t) = 18 + 5t − t³/3 fragt Schülerin Lena, warum bei t = 0 und 18 cm Höhe ein Wendepunkt liegt, obwohl das Wasser danach weiter steigt; der S-förmige Hauptgraph auf [−2, 2] zeigt links für h''(t) = −2t > 0 die türkis hinterlegte Linkskurve (wird steiler), im Wendepunkt W(0|18) die schneidende Wendetangente mit lokal größter Steigung h'(0) = 5 cm/min und rechts für h''(t) < 0 die orange hinterlegte Rechtskurve (flacht ab, steigt weiter) samt Hinweis auf den Sattelpunkt bei f'(x₀) = 0.",
+        "panels": [
+          "Panel 1 – Durchgehend steigend und doch zweigeteilt: Beim Füllen der Vase steigt $h(t) = 18 + 5t - \\frac{1}{3}t^3$ zuerst immer steiler und danach immer flacher.",
+          "Panel 2 – Lenas Frage: Warum liegt bei $t = 0$ ($18\\,\\mathrm{cm}$) ein Wendepunkt, obwohl der Wasserstand weiter wächst – und wieso ist der Anstieg genau dort am steilsten?",
+          "Panel 3 – S-Kurve mit Wendetangente: Links ($t < 0, h'' > 0$) Linkskurve, rechts ($t > 0, h'' < 0$) Rechtskurve; beim Wechsel $+ \\to -$ liegt $W(0\\mid 18)$ mit lokal größter Steigung $h'(0) = 5\\,\\mathrm{cm/min}$ (bei $f'(x_0) = 0$: Sattelpunkt).",
+          "Panel 4 – Schlussfrage zu Krümmung, Wendepunkt und kleinster Steigung bei $f(x) = x^3 - 3x^2 + 4x$."
+        ]
+      },
+      "en": {
+        "title": "Concave Up vs. Concave Down: Why Is the Inflection Point the Steepest Spot?",
+        "goalTitle": "Analyze curvature and inflection points using the second derivative",
+        "summary": "Where $f''(x) > 0$, slope $f'$ is increasing (concave up); where $f''(x) < 0$, slope $f'$ is decreasing (concave down)—a sign change of $f''$ marks an inflection point where slope $f'$ reaches a local extremum!",
+        "coreIdea": "As water fills a waisted flower vase (wide below, narrowest waist right at $18\\,\\mathrm{cm}$, widening again above), $h(t) = 18 + 5t - \\frac{1}{3}t^3$ ($-2 \\le t \\le 2$, time $t$ in $\\mathrm{min}$, height in $\\mathrm{cm}$) models water height. Its rise rate $h'(t) = 5 - t^2$ stays positive throughout (still $+1\\,\\mathrm{cm/min}$ at $t = 2$), so the water never stops rising! Yet the curve's bend changes, tracked by $h''(t) = -2t$: for $t < 0$, $h''(t) > 0$ means slope $h'$ is growing (concave up, getting steeper). For $t > 0$, $h''(t) < 0$ means slope $h'$ is shrinking (concave down, flattening out). Right where $h''$ flips sign at $t = 0$ sits the inflection point $W(0, 18)$ with locally steepest climb $h'(0) = 5\\,\\mathrm{cm/min}$ (when $f''$ flips $- \\to +$, slope is locally smallest; farther away a graph may still get steeper). When an inflection point also has $f'(x_0) = 0$, as on $g(t) = 18 - \\frac{1}{3}t^3$, it is a stationary point of inflection.",
+        "stumblingBlock": "“At $t = 0$ the water is at $18\\,\\mathrm{cm}$ and keeps right on rising afterward! Why is that spot an inflection point—and why is the climb steepest right there?”",
+        "openQuestion": "Investigate $f(x) = x^3 - 3x^2 + 4x$ with $f'(x) = 3x^2 - 6x + 4$ and $f''(x) = 6x - 6$: where is the graph concave down vs. concave up, what are the coordinates of the inflection point—and is the slope $f'(x)$ locally largest or smallest there?",
+        "openQuestionAnswer": "Setting $f''(x) = 6x - 6 = 0$ gives $x = 1$. For $x < 1$, $f''(x) < 0$ (concave down, slope decreasing); for $x > 1$, $f''(x) > 0$ (concave up, slope increasing). The $- \\to +$ sign change of $f''$ proves an inflection at $x = 1$; with $f(1) = 1 - 3 + 4 = 2$, the inflection point is $W(1, 2)$. Because slope decreases before $x = 1$ and increases after $x = 1$, slope reaches a local minimum $f'(1) = 1$ there (the curve climbs everywhere, most gently right at $W(1, 2)$)!",
+        "prerequisites": "First and second derivatives of polynomials, and sign-change analysis.",
+        "learningPath": {
+          "before": "Comic “Why Does Positive $f''(x_0) > 0$ Mean a Minimum? Understanding the Second-Derivative Test”",
+          "current": "Building block “Concavity and points of inflection” · Concave Up vs. Down via $f''$, Inflection Point as Local Extremum of $f'$, and Stationary Inflection",
+          "next": "Comic “Necessary or Sufficient? Why $f''(0) = 0$ Gives No Inflection Point on $x^4$”"
+        },
+        "curriculumAnchor": "German Gymnasium Upper Secondary across all 16 federal states (Introductory Phase or Q1; canonical SkillPilot course E2: analyzing concavity and inflection points with $f''$ and interpreting steepest/gentlest rates of change)",
+        "keywords": [
+          "concavity and inflection points second derivative",
+          "why inflection point is steepest slope",
+          "concave up concave down stationary inflection",
+          "high school calculus curve sketching",
+          "OER worksheet calculus",
+          "CC BY 4.0",
+          "SkillPilot"
+        ],
+        "altText": "Four-panel high-school comic on concavity and inflection points: Watching water rise in a vase along h(t) = 18 + 5t − t³/3, pupil Lena asks why t = 0 at height 18 cm is an inflection point even though water keeps rising afterward; the S-shaped main graph across [−2, 2] shades h''(t) = −2t > 0 turquoise on the left (concave up, getting steeper), marks inflection point W(0, 18) where the orange inflection tangent crosses at locally steepest rate h'(0) = 5 cm/min, and shades h''(t) < 0 orange on the right (concave down, flattening out), noting stationary inflection when f'(x₀) = 0.",
+        "panels": [
+          "Panel 1 – Always rising yet changing shape: In the vase model $h(t) = 18 + 5t - \\frac{1}{3}t^3$, water climbs ever more steeply before $t = 0$ and more gently after.",
+          "Panel 2 – Lena's question: Why is $t = 0$ ($18\\,\\mathrm{cm}$) an inflection point when water keeps rising—and why is the climb steepest right there?",
+          "Panel 3 – S-curve & inflection tangent: Left ($t < 0, h'' > 0$) concave up, right ($t > 0, h'' < 0$) concave down; the $+ \\to -$ flip gives $W(0, 18)$ with locally greatest slope $h'(0) = 5\\,\\mathrm{cm/min}$ (stationary inflection when $f'(x_0) = 0$).",
+          "Panel 4 – Closing question on concavity, inflection point, and minimum slope of $f(x) = x^3 - 3x^2 + 4x$."
+        ]
+      }
+    },
+    {
+      "order": 4,
+      "routeSlug": "notwendig-und-hinreichend",
+      "assetSlug": "e2-kurv-04-notwendig-hinreichend",
+      "goalId": "d5feba00-4336-4f26-8dba-0537a797eddb",
+      "learner": "Finn",
+      "de": {
+        "title": "Notwendig oder hinreichend? Warum $f''(0) = 0$ bei $x^4$ keinen Wendepunkt liefert",
+        "goalTitle": "Notwendige und hinreichende Bedingungen für Extrem- und Wendestellen unterscheiden",
+        "summary": "Bei einem Polynom sind $f'(x_0) = 0$ für innere Extrema und $f''(x_0) = 0$ für Wendestellen nur notwendige Filter: $g(x) = x^4$ erfüllt $g'(0) = 0$ und $g''(0) = 0$, hat aber einen Tiefpunkt ohne Wendepunkt – hinreichend (wenn auch nicht nötig) sind erst $f''(x_0) \\neq 0$ bzw. $f'''(x_0) \\neq 0$ oder der direkte Vorzeichenwechsel!",
+        "coreIdea": "„Notwendig“ und „hinreichend“ trennen die Richtung eines Wenn-dann-Pfeils an einer inneren Stelle $x_0$ eines Polynoms $f$: Liegt bei $x_0$ ein Extremum, dann muss $f'(x_0) = 0$ gelten (notwendig, allein nicht hinreichend, wie $k(x) = x^3$ mit $k'(x) = 3x^2 \\ge 0$ zeigt). Liegt bei $x_0$ eine Wendestelle, dann muss $f''(x_0) = 0$ gelten (notwendig). Aber der Umkehrpfeil gilt nicht! Bei $g(x) = x^4$ ist sowohl $g'(0) = 0$ als auch $g''(0) = 0$ – trotzdem wechselt $g'(x) = 4x^3$ bei $0$ von Minus nach Plus (echter Tiefpunkt $(0\\mid 0)$!), während $g''(x) = 12x^2 \\ge 0$ die Achse nur berührt ($+ \\to 0 \\to +$, durchgehend linkskrümmt, kein Wendepunkt!). Umgekehrt sind $f'(x_0) = 0$ mit $f''(x_0) \\neq 0$ für ein Extremum und $f''(x_0) = 0$ mit $f'''(x_0) \\neq 0$ für eine Wendestelle hinreichend, aber nicht notwendig: Ein solcher Ableitungstest beweist Treffer sicher, kann flache echte Extrem- oder Wendestellen mit $f''(x_0) = 0$ bzw. $f'''(x_0) = 0$ aber übersehen – der Vorzeichenwechsel von $f'$ bzw. $f''$ entscheidet immer.",
+        "stumblingBlock": "„Bei $g(x) = x^4$ sind bei $x = 0$ doch sowohl $g'(0) = 0$ als auch $g''(0) = 0$! Warum ist dort trotzdem kein Wendepunkt, sondern ein echter Tiefpunkt?“",
+        "openQuestion": "Vergleiche bei $x = 0$ die Polynome $p(x) = x^6 + 2x$ (mit $p''(x) = 30x^4$) und $q(x) = x^7 + 2x$ (mit $q''(x) = 42x^5$ und $q'''(x) = 210x^4$): Bei beiden gilt die notwendige Bedingung $f''(0) = 0$ – welches hat bei $x = 0$ wirklich eine Wendestelle, und warum übersieht der $f'''$-Test sie?",
+        "openQuestionAnswer": "Bei $p(x) = x^6 + 2x$ ist $p''(x) = 30x^4 \\ge 0$ links und rechts von $0$ positiv ($+ \\to 0 \\to +$): kein Krümmungswechsel, also keine Wendestelle! Bei $q(x) = x^7 + 2x$ wechselt $q''(x) = 42x^5$ bei $0$ von Minus nach Plus ($- \\to +$): $(0\\mid 0)$ ist ein echter Wendepunkt mit Steigung $q'(0) = 2$. Wegen $q'''(0) = 0$ liefert der hinreichende Test aus $q''(0) = 0$ mit $q'''(0) \\neq 0$ hier keine Aussage – $q'''(0) \\neq 0$ ist hinreichend, aber nicht notwendig!",
+        "prerequisites": "Erste, zweite und dritte Ableitung von Polynomen sowie Extrem- und Wendestellen über Vorzeichenwechsel.",
+        "learningPath": {
+          "before": "Comic „Links- und Rechtskurve am Graphen: Warum ist der Wendepunkt die steilste Stelle?“",
+          "current": "Baustein „Notwendige und hinreichende Bedingungen an Kurven“ · Wenn-dann-Richtung, die $x^4$-Falle und Reichweite des $f''$-/$f'''$-Tests",
+          "next": "Comic „Sinus und Kosinus grafisch ableiten: Woher kommt das Minus bei $(\\cos x)' = -\\sin x$?“"
+        },
+        "curriculumAnchor": "Gymnasium Sek II, alle 16 Bundesländer (Einführungsphase bzw. Q1; im kanonischen SkillPilot-Kurs E2: notwendige und hinreichende Bedingungen für Extrem- und Wendestellen logisch sauber unterscheiden und Gegenbeispiele beurteilen)",
+        "keywords": [
+          "notwendige und hinreichende Bedingung Extrempunkte Wendepunkte",
+          "x hoch 4 Tiefpunkt obwohl f zwei Strich 0",
+          "Gegenbeispiel Wendepunkt f''(x)=0",
+          "Mathematik Oberstufe Argumentieren Beweisen",
+          "OER Arbeitsblatt Mathematik Gymnasium",
+          "CC BY 4.0",
+          "SkillPilot"
+        ],
+        "altText": "Vier-Panel-Schulcomic zu notwendigen und hinreichenden Bedingungen: Schüler Finn rätselt, warum g(x) = x⁴ trotz g'(0) = 0 und g''(0) = 0 bei (0|0) keinen Wendepunkt, sondern einen Tiefpunkt besitzt; Panel 3 stellt die flache U-Kurve g(x) = x⁴ (g' wechselt − nach +, g'' = 12x² bleibt ≥ 0: Tiefpunkt ohne Wendepunkt!) der S-Kurve k(x) = x³ (k' = 3x² ≥ 0 ohne Wechsel, k'' = 6x wechselt − nach +: Sattelpunkt ohne Extremum!) gegenüber und ordnet die Wenn-dann-Pfeile für notwendig vs. hinreichend.",
+        "panels": [
+          "Panel 1 – Pfeilrichtung zählt: Bei einem Polynom sind innere Extremstelle $\\to f'(x_0) = 0$ und Wendestelle $\\to f''(x_0) = 0$ notwendige Bedingungen – aber gilt die Umkehrung?",
+          "Panel 2 – Finns Frage an $g(x) = x^4$: Sowohl $g'(0) = 0$ als auch $g''(0) = 0$ stimmen – warum liegt bei $(0\\mid 0)$ trotzdem kein Wendepunkt, sondern ein Tiefpunkt?",
+          "Panel 3 – $g(x) = x^4$ vs. $k(x) = x^3$: Bei $x^4$ wechselt $g' = 4x^3$ von $-$ nach $+$, während $g'' = 12x^2 \\ge 0$ nicht wechselt (Tiefpunkt, keine Wende!); $f''(x_0) \\neq 0$ bzw. $f'''(x_0) \\neq 0$ sind hinreichend, aber nicht notwendig.",
+          "Panel 4 – Schlussfrage zum Vergleich von $p(x) = x^6 + 2x$ und $q(x) = x^7 + 2x$ an der Stelle $x = 0$."
+        ]
+      },
+      "en": {
+        "title": "Necessary or Sufficient? Why $f''(0) = 0$ Gives No Inflection Point on $x^4$",
+        "goalTitle": "Distinguish necessary and sufficient conditions for extrema and inflection points",
+        "summary": "For a polynomial, $f'(x_0) = 0$ for interior extrema and $f''(x_0) = 0$ for inflection points are only necessary filters: $g(x) = x^4$ satisfies both $g'(0) = 0$ and $g''(0) = 0$ yet has a minimum with no inflection—$f''(x_0) \\neq 0$ or $f'''(x_0) \\neq 0$ are sufficient (though not necessary), while sign change always decides!",
+        "coreIdea": "“Necessary” and “sufficient” distinguish the direction of an if-then arrow at an interior point $x_0$ of a polynomial $f$: if $f$ has a local extremum at $x_0$, then $f'(x_0) = 0$ (necessary, not sufficient alone, as $k(x) = x^3$ with $k'(x) = 3x^2 \\ge 0$ shows). If $f$ has an inflection at $x_0$, then $f''(x_0) = 0$ (necessary). Yet the reverse arrow fails! On $g(x) = x^4$, both $g'(0) = 0$ and $g''(0) = 0$ hold—yet $g'(x) = 4x^3$ flips from minus to plus at $0$ (a true local minimum at $(0, 0)$!), whereas $g''(x) = 12x^2 \\ge 0$ merely touches zero ($+ \\to 0 \\to +$, concave up on both sides, no inflection!). Conversely, $f'(x_0) = 0$ with $f''(x_0) \\neq 0$ for an extremum and $f''(x_0) = 0$ with $f'''(x_0) \\neq 0$ for an inflection are sufficient but not necessary: derivative tests certify hits with certainty yet can leave flat extrema or inflections open—the sign change of $f'$ or $f''$ always settles it.",
+        "stumblingBlock": "“On $g(x) = x^4$, both $g'(0) = 0$ and $g''(0) = 0$ hold at $x = 0$! Why isn't $(0, 0)$ an inflection point—and how can it still be a true minimum?”",
+        "openQuestion": "Compare the polynomials $p(x) = x^6 + 2x$ ($p''(x) = 30x^4$) and $q(x) = x^7 + 2x$ ($q''(x) = 42x^5, q'''(x) = 210x^4$) at $x = 0$: both satisfy the necessary condition $f''(0) = 0$—which one actually has an inflection point at $x = 0$, and why does the $f'''$ test miss it?",
+        "openQuestionAnswer": "For $p(x) = x^6 + 2x$, $p''(x) = 30x^4 \\ge 0$ stays positive on both sides of $0$ ($+ \\to 0 \\to +$), so concavity never flips—no inflection point! For $q(x) = x^7 + 2x$, $q''(x) = 42x^5$ flips from minus to plus at $0$ ($- \\to +$), proving a genuine inflection point $(0, 0)$ of slope $q'(0) = 2$. Because $q'''(0) = 0$, the sufficient test pairing $q''(0) = 0$ with $q'''(0) \\neq 0$ is inconclusive here—$q'''(0) \\neq 0$ is sufficient, not necessary!",
+        "prerequisites": "First, second, and third derivatives of polynomials, and sign-change criteria for extrema and inflections.",
+        "learningPath": {
+          "before": "Comic “Concave Up vs. Concave Down: Why Is the Inflection Point the Steepest Spot?”",
+          "current": "Building block “Necessary and sufficient conditions for features of curves” · If-Then Direction, the $x^4$ Trap, and Scope of $f''$/$f'''$ Tests",
+          "next": "Comic “Differentiating Sine and Cosine on the Graph: Why Does $(\\cos x)' = -\\sin x$ Have a Minus Sign?”"
+        },
+        "curriculumAnchor": "German Gymnasium Upper Secondary across all 16 federal states (Introductory Phase or Q1; canonical SkillPilot course E2: distinguishing necessary vs. sufficient conditions for extrema and inflection points and evaluating counterexamples)",
+        "keywords": [
+          "necessary vs sufficient conditions calculus extrema",
+          "x to the 4th minimum f double prime zero",
+          "f double prime zero not inflection point counterexample",
+          "high school calculus logic proof",
+          "OER worksheet calculus",
+          "CC BY 4.0",
+          "SkillPilot"
+        ],
+        "altText": "Four-panel high-school comic on necessary versus sufficient conditions: Pupil Finn wonders why g(x) = x⁴ has a minimum rather than an inflection point at (0, 0) even though g'(0) = 0 and g''(0) = 0; Panel 3 contrasts the flat-bottomed U-curve g(x) = x⁴ (g' = 4x³ flips − to +, while g'' = 12x² ≥ 0 never flips: minimum, no inflection!) with S-curve k(x) = x³ (k' = 3x² ≥ 0 never flips, while k'' = 6x flips − to +: stationary inflection, no extremum!) alongside an if-then guide for necessary vs. sufficient tests.",
+        "panels": [
+          "Panel 1 – Arrow direction matters: On polynomials, interior extremum $\\to f'(x_0) = 0$ and inflection $\\to f''(x_0) = 0$ are necessary—does the reverse hold?",
+          "Panel 2 – Finn's question on $g(x) = x^4$: Both $g'(0) = 0$ and $g''(0) = 0$ hold—why is $(0, 0)$ a true minimum rather than an inflection point?",
+          "Panel 3 – $g(x) = x^4$ vs. $k(x) = x^3$: On $x^4$, $g' = 4x^3$ flips $- \\to +$ while $g'' = 12x^2 \\ge 0$ stays non-negative (minimum, no inflection!); $f''(x_0) \\neq 0$ and $f'''(x_0) \\neq 0$ are sufficient, not necessary.",
+          "Panel 4 – Closing question comparing $p(x) = x^6 + 2x$ and $q(x) = x^7 + 2x$ at $x = 0$."
+        ]
+      }
+    },
+    {
+      "order": 5,
+      "routeSlug": "ableitungen-sinus-kosinus",
+      "assetSlug": "e2-kurv-05-sinus-kosinus",
+      "goalId": "2411b2e9-75d7-5e8f-8eb4-f37c4ac555c2",
+      "learner": "Maja",
+      "de": {
+        "title": "Sinus und Kosinus grafisch ableiten: Woher kommt das Minus bei $(\\cos x)' = -\\sin x$?",
+        "goalTitle": "Ableitungen von Sinus und Kosinus grafisch begründen",
+        "summary": "Misst die waagerechte Achse den Winkel $x$ im Bogenmaß, startet $\\sin x$ bei $0$ steigend ($\\to +\\cos x$), während $\\cos x$ bei $0$ auf seinem Gipfel startet und bis $\\pi$ fällt – sein Steigungsgraph liegt auf $(0, \\pi)$ unter der Achse und ergibt $-\\sin x$!",
+        "coreIdea": "Beim grafischen Differenzieren (Winkel $x$ im Bogenmaß!) trägt man die Tangentensteigung einer Welle als Höhe im Graphen darunter ein. Bei $\\sin x$ startet die Welle im Ursprung steil steigend (Steigung $+1$), wird am Gipfel $\\frac{\\pi}{2}$ flach ($0$), fällt bei $\\pi$ am steilsten ($-1$) und wird im Tal $\\frac{3\\pi}{2}$ wieder flach ($0$) – diese Steigungsfolge passt zu $+\\cos x$. Warum taucht dann beim Kosinus ein Minuszeichen auf? Verfolge $\\cos x$ auf $[0, 2\\pi]$: Bei $x = 0$ startet $\\cos x$ ganz oben auf dem Hochpunkt $(0\\mid 1)$ waagerecht ($0$) und fällt auf der gesamten ersten Hälfte $(0, \\pi)$ nach unten (am Wendepunkt $\\frac{\\pi}{2}$ am steilsten mit Steigung $-1$, bis zum Tiefpunkt $(\\pi\\mid -1)$ mit Steigung $0$). Weil $\\cos x$ zwischen $0$ und $\\pi$ fällt, muss seine Ableitung dort negativ sein – erst auf $(\\pi, 2\\pi)$ steigt $\\cos x$ wieder (steilste Stelle $+1$ bei $\\frac{3\\pi}{2}$). Das ist genau der gespiegelte Sinus $-\\sin x$, nicht $+\\sin x$! (Das Ablesen am Graphen stützt den Verlauf; die exakten Extremsteigungen $\\pm 1$ liefert die Herleitung am Einheitskreis.) Nach vier Ableitungen schließt sich der Kreis $\\sin x \\to \\cos x \\to -\\sin x \\to -\\cos x \\to \\sin x$.",
+        "stumblingBlock": "„Aus $\\sin x$ wird beim Ableiten ganz ohne Minus $+\\cos x$ – warum schleicht sich dann bei $(\\cos x)' = -\\sin x$ plötzlich ein Minuszeichen ein?“",
+        "openQuestion": "Gegeben ist $f(x) = 2\\sin x + \\cos x$ ($x$ im Bogenmaß). Wie lauten $f'(x)$ und $f''(x)$, welche Tangentensteigung hat $f$ bei $x = 0$ sowie bei $x = \\frac{\\pi}{2}$ – und warum gilt automatisch $f''(x) = -f(x)$?",
+        "openQuestionAnswer": "Mit $(\\sin x)' = \\cos x$ und $(\\cos x)' = -\\sin x$ folgt $f'(x) = 2\\cos x - \\sin x$ und beim zweiten Ableiten $f''(x) = -2\\sin x - \\cos x = -(2\\sin x + \\cos x) = -f(x)$, weil im Vierertakt sowohl Sinus als auch Kosinus nach zwei Schritten genau ihr Vorzeichen wechseln! Für die Steigungen ergibt sich $f'(0) = 2\\cdot 1 - 0 = 2$ und $f'\\!\\left(\\frac{\\pi}{2}\\right) = 2\\cdot 0 - 1 = -1$.",
+        "prerequisites": "Sinus- und Kosinusgraph im Bogenmaß auf $[0, 2\\pi]$ sowie Ableitungsfunktion $f'$ als Tangentensteigung.",
+        "learningPath": {
+          "before": "Comic „Notwendig oder hinreichend? Warum $f''(0) = 0$ bei $x^4$ keinen Wendepunkt liefert“",
+          "current": "Baustein „Die Ableitungen von Sinus und Kosinus“ · Grafisches Differenzieren auf $[0, 2\\pi]$ im Bogenmaß & der Ableitungs-Vierertakt",
+          "next": "Comic „Senkrecht auf der Kurve: Warum hat die Normale die Steigung $-1/m$ statt $-m$?“"
+        },
+        "curriculumAnchor": "Gymnasium Sek II, alle 16 Bundesländer (Einführungsphase bzw. Q1; im kanonischen SkillPilot-Kurs E2: Ableitungen von Sinus und Kosinus im Bogenmaß am Graphen über Steigen, Fallen, Extrem- und Wendepunkte begründen)",
+        "keywords": [
+          "Ableitung Sinus Kosinus grafisch begründen",
+          "warum Ableitung von cos minus sin",
+          "Vierertakt Ableitung sin cos Bogenmaß",
+          "Trigonometrische Funktionen ableiten Oberstufe",
+          "OER Arbeitsblatt Mathematik Gymnasium",
+          "CC BY 4.0",
+          "SkillPilot"
+        ],
+        "altText": "Vier-Panel-Schulcomic zum grafischen Ableiten von Sinus und Kosinus im Bogenmaß: Schülerin Maja fragt, warum aus sin x beim Ableiten +cos x wird, bei (cos x)' = −sin x aber ein Minuszeichen auftritt; Panel 3 zeigt auf [0, 2π] genau untereinander oben f(x) = cos x (startet im Hochpunkt (0|1) flach, fällt über den Wendepunkt π/2 mit Steigung −1 ins Tal (π|−1) und steigt über 3π/2 mit Steigung +1 zurück) und unten f'(x) = −sin x unter der Achse auf (0, π), ergänzt um den Vierertakt sin x → cos x → −sin x → −cos x → sin x.",
+        "panels": [
+          "Panel 1 – Bei $\\sin x$ startet die Welle steigend: Im Ursprung Steigung $+1$, am Gipfel $\\frac{\\pi}{2}$ Steigung $0$ – der Steigungsgraph im Bogenmaß folgt $+\\cos x$.",
+          "Panel 2 – Majas Frage: Wenn $(\\sin x)' = \\cos x$ kein Minus hat, warum wird dann aus $\\cos x$ beim Ableiten $-\\sin x$ statt $+\\sin x$?",
+          "Panel 3 – $\\cos x$ und $-\\sin x$ untereinander auf $[0, 2\\pi]$: Weil $\\cos x$ direkt nach dem Gipfel $(0\\mid 1)$ bis $\\pi$ fällt (steilste Stelle $-1$ bei $\\frac{\\pi}{2}$), liegt seine Ableitung auf $(0, \\pi)$ unter der Achse ($= -\\sin x$); Vierertakt rechts.",
+          "Panel 4 – Schlussfrage zu $f(x) = 2\\sin x + \\cos x$, seinen Steigungen bei $0$ und $\\frac{\\pi}{2}$ sowie $f''(x) = -f(x)$."
+        ]
+      },
+      "en": {
+        "title": "Differentiating Sine and Cosine on the Graph: Why Does $(\\cos x)' = -\\sin x$ Have a Minus Sign?",
+        "goalTitle": "Justify sine and cosine derivatives graphically",
+        "summary": "With horizontal angle $x$ in radians, $\\sin x$ leaves $0$ climbing ($\\to +\\cos x$), whereas $\\cos x$ starts at $0$ on its peak and falls all the way to $\\pi$—putting its slope graph below the axis on $(0, \\pi)$ to give $-\\sin x$!",
+        "coreIdea": "In graphical differentiation (with angle $x$ measured in radians!), you plot a wave's tangent slope as height on a second graph aligned underneath. On $\\sin x$, the wave leaves the origin climbing steepest (slope $+1$), levels off at peak $\\frac{\\pi}{2}$ ($0$), drops steepest at $\\pi$ ($-1$), and levels off at trough $\\frac{3\\pi}{2}$ ($0$)—matching $+\\cos x$. Why does a minus sign appear for cosine? Trace $\\cos x$ across $[0, 2\\pi]$: at $x = 0$, $\\cos x$ starts flat ($0$) right at its peak $(0, 1)$ and falls throughout $(0, \\pi)$ (steepest downward slope $-1$ at inflection $\\frac{\\pi}{2}$, leveling off to $0$ at trough $(\\pi, -1)$). Because $\\cos x$ is falling across $(0, \\pi)$, its derivative must be negative there—only on $(\\pi, 2\\pi)$ does $\\cos x$ climb back up (steepest $+1$ at $\\frac{3\\pi}{2}$). That curve is $-\\sin x$, not $+\\sin x$! (Reading the graph supports the shape, while the unit-circle proof establishes exact peak slopes $\\pm 1$.) Four derivatives complete the cycle $\\sin x \\to \\cos x \\to -\\sin x \\to -\\cos x \\to \\sin x$.",
+        "stumblingBlock": "“Differentiating $\\sin x$ gives $+\\cos x$ with no minus sign—so why does a minus sign suddenly sneak into $(\\cos x)' = -\\sin x$?”",
+        "openQuestion": "For $f(x) = 2\\sin x + \\cos x$ ($x$ in radians): what are $f'(x)$ and $f''(x)$, what is the tangent slope of $f$ at $x = 0$ and at $x = \\frac{\\pi}{2}$—and why does $f''(x) = -f(x)$ follow right away?",
+        "openQuestionAnswer": "Using $(\\sin x)' = \\cos x$ and $(\\cos x)' = -\\sin x$ gives $f'(x) = 2\\cos x - \\sin x$ and then $f''(x) = -2\\sin x - \\cos x = -(2\\sin x + \\cos x) = -f(x)$, because two steps around the four-step cycle flip the sign of both sine and cosine! Evaluating $f'$ gives $f'(0) = 2\\cdot 1 - 0 = 2$ and $f'\\!\\left(\\frac{\\pi}{2}\\right) = 2\\cdot 0 - 1 = -1$.",
+        "prerequisites": "Sine and cosine graphs in radians on $[0, 2\\pi]$, and the derivative function $f'$ as tangent slope.",
+        "learningPath": {
+          "before": "Comic “Necessary or Sufficient? Why $f''(0) = 0$ Gives No Inflection Point on $x^4$”",
+          "current": "Building block “The derivatives of sine and cosine” · Graphical Differentiation on $[0, 2\\pi]$ in Radians & the Four-Step Derivative Cycle",
+          "next": "Comic “Perpendicular to a Curve: Why Does the Normal Have Slope $-1/m$ Instead of $-m$?”"
+        },
+        "curriculumAnchor": "German Gymnasium Upper Secondary across all 16 federal states (Introductory Phase or Q1; canonical SkillPilot course E2: justifying the derivatives of sine and cosine in radians graphically via rising/falling intervals, extrema, and inflection points)",
+        "keywords": [
+          "why derivative of cos is negative sin graph",
+          "graphical differentiation sine cosine radians",
+          "four step derivative cycle sin cos",
+          "high school calculus trig derivatives",
+          "OER worksheet calculus",
+          "CC BY 4.0",
+          "SkillPilot"
+        ],
+        "altText": "Four-panel high-school comic on differentiating sine and cosine graphically in radians: Pupil Maja asks why sin x differentiates to +cos x while (cos x)' = −sin x picks up a minus sign; Panel 3 stacks f(x) = cos x above f'(x) = −sin x across [0, 2π], showing cos x starting flat at peak (0, 1), falling steepest (slope −1) through π/2 to trough (π, −1) so f' sits below the axis on (0, π), and rising steepest (+1) through 3π/2, paired with the four-step cycle sin x → cos x → −sin x → −cos x → sin x.",
+        "panels": [
+          "Panel 1 – Sine starts climbing: Leaving $(0, 0)$ at slope $+1$ and leveling off at $\\frac{\\pi}{2}$, $\\sin x$ (in radians) has slope graph $+\\cos x$.",
+          "Panel 2 – Maja's question: If $(\\sin x)' = \\cos x$ needs no minus sign, why does differentiating $\\cos x$ give $-\\sin x$ instead of $+\\sin x$?",
+          "Panel 3 – Stacked $\\cos x$ and $-\\sin x$ on $[0, 2\\pi]$: Because $\\cos x$ drops from peak $(0, 1)$ down to $(\\pi, -1)$ (slope $-1$ at $\\frac{\\pi}{2}$), its derivative stays negative on $(0, \\pi)$ ($= -\\sin x$); four-step cycle on the right.",
+          "Panel 4 – Closing question on $f(x) = 2\\sin x + \\cos x$, its slopes at $0$ and $\\frac{\\pi}{2}$, and $f''(x) = -f(x)$."
+        ]
+      }
+    },
+    {
+      "order": 6,
+      "routeSlug": "tangente-und-normale",
+      "assetSlug": "e2-kurv-06-tangente-normale",
+      "goalId": "7c0dee9b-a827-456d-9f88-b196fc4e9a13",
+      "learner": "Jonas",
+      "de": {
+        "title": "Senkrecht auf der Kurve: Warum hat die Normale die Steigung $-\\frac{1}{m}$ statt $-m$?",
+        "goalTitle": "Sekanten-, Tangenten- und Normalensteigungen bestimmen",
+        "summary": "Dreht man bei gleichen Achsenmaßstäben das Steigungsdreieck $(+1\\text{ rechts}, +m\\text{ hoch})$ einer Tangente mit $m \\neq 0$ um $90^\\circ$, werden Breite und Höhe vertauscht zu $(-m\\text{ links}, +1\\text{ hoch})$ – die Normale hat deshalb die negative Kehrwert-Steigung $m_{\\mathrm{N}} = -\\frac{1}{m}$ mit $m \\cdot m_{\\mathrm{N}} = -1$!",
+        "coreIdea": "Auf $f(x) = \\frac{1}{2}x^2$ (mit $f'(x) = x$) steigt die Sekante zwischen $(2\\mid 2)$ und $(4\\mid 8)$ im Schnitt mit $\\frac{8 - 2}{4 - 2} = 3$, während die Tangente im Punkt $P(2\\mid 2)$ die momentane Steigung $m = f'(2) = 2$ besitzt. Die Normale geht durch denselben Punkt $P(2\\mid 2)$ und steht senkrecht auf der Tangente – vorausgesetzt, beide Achsen haben denselben Maßstab! Warum ist ihre Steigung nicht einfach $-2$? Eine Gerade mit Steigung $-2$ ist nur an der Waagerechten gespiegelt und fällt genauso steil wie $+2$ steigt (zwischen $+2$ und $-2$ liegen keine $90^\\circ$). Dreht man dagegen das Tangenten-Steigungsdreieck ($1$ nach rechts, $2$ nach oben) um eine Vierteldrehung ($90^\\circ$ gegen den Uhrzeigersinn), zeigt der $1$-er-Schritt nach oben und der $2$-er-Schritt nach links: Aus $(1\\mid m)$ wird $(-m\\mid 1)$, also Steigung $\\frac{1}{-2} = -\\frac{1}{2}$! Allgemein gilt für $m \\neq 0$ stets $m_{\\mathrm{N}} = -\\frac{1}{m}$ bzw. $m \\cdot m_{\\mathrm{N}} = -1$. Ist die Tangente waagerecht ($m = 0$), verläuft die Normale senkrecht parallel zur $y$-Achse ($x = x_0$) und besitzt keine Steigungszahl.",
+        "stumblingBlock": "„Die Tangente in $P(2\\mid 2)$ hat die Steigung $+2$. Wenn die Normale senkrecht dazu fällt – warum ist ihre Steigung dann $-\\frac{1}{2}$ und nicht einfach $-2$?“",
+        "openQuestion": "Auf der Parabel $g(x) = x^2 - 2x + 2$ (mit $g'(x) = 2x - 2$, gleiche Achsenmaßstäbe) liegen die Punkte $A(3\\mid 5)$ und der Scheitel $S(1\\mid 1)$. Welche Steigung hat die Sekante durch $S$ und $A$, welche Steigungen haben Tangente und Normale in $A(3\\mid 5)$ – und wie verläuft die Normale im Scheitel $S(1\\mid 1)$?",
+        "openQuestionAnswer": "Die Sekante durch $S(1\\mid 1)$ und $A(3\\mid 5)$ hat die mittlere Steigung $\\frac{5 - 1}{3 - 1} = 2$. In $A(3\\mid 5)$ hat die Tangente die momentane Steigung $m = g'(3) = 2\\cdot 3 - 2 = 4$; die Normale steht senkrecht dazu und hat wegen $m \\neq 0$ die Steigung $m_{\\mathrm{N}} = -\\frac{1}{4}$ (Probe: $4 \\cdot \\left(-\\frac{1}{4}\\right) = -1$). Im Scheitel $S(1\\mid 1)$ ist die Tangente waagerecht ($g'(1) = 0$, Gleichung $y = 1$): Man darf nicht durch $0$ teilen – die Normale steht dort senkrecht parallel zur $y$-Achse mit der Gleichung $x = 1$!",
+        "prerequisites": "Sekanten- und Tangentensteigung über $f'(x_0)$ sowie Steigungsdreiecke im Koordinatensystem.",
+        "learningPath": {
+          "before": "Comic „Sinus und Kosinus grafisch ableiten: Woher kommt das Minus bei $(\\cos x)' = -\\sin x$?“",
+          "current": "Baustein „Tangente, Normale und Schnittwinkel“ · Sekante vs. Tangente, $90^\\circ$-Drehung des Steigungsdreiecks zu $m_{\\mathrm{N}} = -\\frac{1}{m}$ ($m \\neq 0$) und Sonderfall $m = 0$",
+          "next": "Lernziele „Tangenten- und Normalengleichungen bestimmen“ und „Schnittwinkel zwischen Funktionsgraphen deuten“"
+        },
+        "curriculumAnchor": "Gymnasium Sek II, alle 16 Bundesländer (Einführungsphase bzw. Q1; im kanonischen SkillPilot-Kurs E2: Sekanten-, Tangenten- und Normalensteigungen bestimmen, geometrisch bei gleichen Achsenmaßstäben begründen und den Sonderfall waagerechter Tangenten beachten)",
+        "keywords": [
+          "Normale Steigung minus 1 durch m erklären",
+          "Tangente und Normale Steigungsdreieck 90 Grad",
+          "Sekante Tangente Normale Unterschied",
+          "Differentialrechnung Geometrie Oberstufe",
+          "OER Arbeitsblatt Mathematik Gymnasium",
+          "CC BY 4.0",
+          "SkillPilot"
+        ],
+        "altText": "Vier-Panel-Schulcomic zu Sekanten-, Tangenten- und Normalensteigung: An f(x) = x²/2 im Punkt P(2|2) mit Tangentensteigung +2 fragt Schüler Jonas, warum die senkrechte Normale die Steigung −1/2 statt −2 hat; auf einem exakt quadratischen 1:1-Koordinatengitter zeigt Panel 3 die Vierteldrehung (90 Grad) des Tangenten-Steigungsdreiecks (+1 rechts, +2 hoch) zum Normalen-Steigungsdreieck (−2 links, +1 hoch) auf der Geraden durch (0|3), (2|2) und (4|1) mit Steigung −1/2 und m · (−1/m) = −1 sowie den Sonderfall waagerechter Tangente m = 0 (senkrechte Normale x = x₀ ohne Steigungszahl).",
+        "panels": [
+          "Panel 1 – Sekante vs. Tangente an $f(x) = \\frac{1}{2}x^2$: Zwischen $(2\\mid 2)$ und $(4\\mid 8)$ steigt die Sekante mit $3$, die Tangente in $P(2\\mid 2)$ mit $f'(2) = 2$.",
+          "Panel 2 – Jonas' Frage: Wenn die Tangente mit $+2$ steigt und die Normale senkrecht dazu fällt – warum hat die Normale dann Steigung $-\\frac{1}{2}$ statt $-2$?",
+          "Panel 3 – $90^\\circ$-Drehung im $1\\colon 1$-Gitter: Aus $(+1\\text{ rechts}, +2\\text{ hoch})$ wird nach einer Vierteldrehung $(-2\\text{ links}, +1\\text{ hoch})$, also $m_{\\mathrm{N}} = -\\frac{1}{2}$ mit $2 \\cdot \\left(-\\frac{1}{2}\\right) = -1$ (bei $m = 0$: senkrechte Gerade $x = x_0$).",
+          "Panel 4 – Schlussfrage zu Sekante, Tangente und Normale an $g(x) = x^2 - 2x + 2$ in $A(3\\mid 5)$ und im Scheitel $S(1\\mid 1)$."
+        ]
+      },
+      "en": {
+        "title": "Perpendicular to a Curve: Why Does the Normal Have Slope $-\\frac{1}{m}$ Instead of $-m$?",
+        "goalTitle": "Determine secant, tangent, and normal slopes",
+        "summary": "On axes with equal scales, rotating a tangent's slope triangle $(+1\\text{ right}, +m\\text{ up})$ with $m \\neq 0$ by $90^\\circ$ swaps run and rise into $(-m\\text{ left}, +1\\text{ up})$—giving the normal the negative reciprocal slope $m_{\\mathrm{N}} = -\\frac{1}{m}$ with $m \\cdot m_{\\mathrm{N}} = -1$!",
+        "coreIdea": "On $f(x) = \\frac{1}{2}x^2$ (where $f'(x) = x$), the secant between $(2, 2)$ and $(4, 8)$ has average slope $\\frac{8 - 2}{4 - 2} = 3$, whereas the tangent at $P(2, 2)$ has instantaneous slope $m = f'(2) = 2$. The normal passes through that same point $P(2, 2)$ perpendicular to the tangent—provided both axes use equal unit scales! Why isn't its slope simply $-2$? A line of slope $-2$ merely reflects $+2$ across the horizontal and drops just as steeply (the angle between slopes $+2$ and $-2$ is not $90^\\circ$). Instead, rotate the tangent's slope triangle ($1$ right, $2$ up) by a quarter turn ($90^\\circ$ anticlockwise): the $1$-unit leg now points straight up and the $2$-unit leg points left, turning $(1, m)$ into $(-m, 1)$ for slope $\\frac{1}{-2} = -\\frac{1}{2}$! In general, for $m \\neq 0$, $m_{\\mathrm{N}} = -\\frac{1}{m}$ so $m \\cdot m_{\\mathrm{N}} = -1$. When the tangent is horizontal ($m = 0$), the normal runs vertically parallel to the $y$-axis ($x = x_0$) and has no numeric slope.",
+        "stumblingBlock": "“The tangent at $P(2, 2)$ has slope $+2$. If the normal drops perpendicular to it—why is its slope $-\\frac{1}{2}$ instead of simply $-2$?”",
+        "openQuestion": "On the parabola $g(x) = x^2 - 2x + 2$ ($g'(x) = 2x - 2$, equal axis scales) lie the point $A(3, 5)$ and the vertex $S(1, 1)$. What is the secant slope through $S$ and $A$, what are the tangent and normal slopes at $A(3, 5)$—and how does the normal run at the vertex $S(1, 1)$?",
+        "openQuestionAnswer": "The secant through $S(1, 1)$ and $A(3, 5)$ has average slope $\\frac{5 - 1}{3 - 1} = 2$. At $A(3, 5)$, the tangent has instantaneous slope $m = g'(3) = 2\\cdot 3 - 2 = 4$; since $m \\neq 0$, the perpendicular normal has slope $m_{\\mathrm{N}} = -\\frac{1}{4}$ (check: $4 \\cdot \\left(-\\frac{1}{4}\\right) = -1$). At vertex $S(1, 1)$, the tangent is horizontal ($g'(1) = 0$, line $y = 1$): you cannot divide by $0$, and the normal is the vertical line $x = 1$ parallel to the $y$-axis!",
+        "prerequisites": "Secant and tangent slopes via $f'(x_0)$, and slope triangles on a coordinate grid.",
+        "learningPath": {
+          "before": "Comic “Differentiating Sine and Cosine on the Graph: Why Does $(\\cos x)' = -\\sin x$ Have a Minus Sign?”",
+          "current": "Building block “Tangents, normals and angles of intersection” · Secant vs. Tangent, $90^\\circ$ Rotation of the Slope Triangle to $m_{\\mathrm{N}} = -\\frac{1}{m}$ ($m \\neq 0$), and Horizontal-Tangent Case $m = 0$",
+          "next": "Goals “Determine tangent and normal equations” and “Interpret intersection angles between function graphs”"
+        },
+        "curriculumAnchor": "German Gymnasium Upper Secondary across all 16 federal states (Introductory Phase or Q1; canonical SkillPilot course E2: determining secant, tangent, and normal slopes, justifying $m \\cdot m_{\\mathrm{N}} = -1$ on equal-scale axes, and handling horizontal tangents)",
+        "keywords": [
+          "why normal slope is negative reciprocal",
+          "tangent and normal slope triangle 90 degree rotation",
+          "secant tangent normal calculus",
+          "perpendicular lines slope product minus 1",
+          "OER worksheet calculus",
+          "CC BY 4.0",
+          "SkillPilot"
+        ],
+        "altText": "Four-panel high-school comic on secant, tangent, and normal slopes: At P(2, 2) on f(x) = x²/2 where the tangent has slope +2, pupil Jonas asks why the perpendicular normal has slope −1/2 rather than −2; on a square 1:1 coordinate grid, Panel 3 rotates the tangent slope triangle (+1 right, +2 up) by 90 degrees into the normal slope triangle (−2 left, +1 up) along the line through (0, 3), (2, 2), and (4, 1) of slope −1/2 with m · (−1/m) = −1, noting the vertical normal x = x₀ when m = 0.",
+        "panels": [
+          "Panel 1 – Secant vs. tangent on $f(x) = \\frac{1}{2}x^2$: From $(2, 2)$ to $(4, 8)$ the secant climbs at slope $3$, while the tangent at $P(2, 2)$ climbs at $f'(2) = 2$.",
+          "Panel 2 – Jonas's question: If the tangent climbs at $+2$ and the normal drops at $90^\\circ$—why is the normal's slope $-\\frac{1}{2}$ instead of $-2$?",
+          "Panel 3 – Quarter turn on a $1\\colon 1$ grid: Rotating $(+1\\text{ right}, +2\\text{ up})$ by $90^\\circ$ yields $(-2\\text{ left}, +1\\text{ up})$, giving $m_{\\mathrm{N}} = -\\frac{1}{2}$ and $2 \\cdot \\left(-\\frac{1}{2}\\right) = -1$ (for $m = 0$: vertical line $x = x_0$).",
+          "Panel 4 – Closing question on secant, tangent, and normal to $g(x) = x^2 - 2x + 2$ at $A(3, 5)$ and vertex $S(1, 1)$."
+        ]
+      }
+    }
+  ]
+}

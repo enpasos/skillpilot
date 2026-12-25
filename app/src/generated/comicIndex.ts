@@ -1974,6 +1974,114 @@ export const COMICS: readonly ComicIndexEntry[] = [
         "thumbPath": "/comics/mathematik/e1-ableitung/e1-abl-06-potenzregel.en.thumb.webp"
       }
     }
+  },
+  {
+    "goalId": "350fc8b1-ead0-4239-b28a-217cbd3bd1c3",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Größter Wert oder steilster Anstieg? Warum auf $[a, b]$ auch die Ränder zählen",
+        "path": "/comics/mathematik/e2-kurvenverlauf/globale-extrema-randwerte",
+        "pdfPath": "/comics/mathematik/e2-kurvenverlauf/e2-kurv-01-globale-extrema.de.oer.pdf",
+        "thumbPath": "/comics/mathematik/e2-kurvenverlauf/e2-kurv-01-globale-extrema.de.thumb.webp"
+      },
+      "en": {
+        "title": "Highest Value or Steepest Climb? Why Endpoints Count on $[a, b]$",
+        "path": "/comics/mathematik/e2-kurvenverlauf/globale-extrema-randwerte/en",
+        "pdfPath": "/comics/mathematik/e2-kurvenverlauf/e2-kurv-01-globale-extrema.en.oer.pdf",
+        "thumbPath": "/comics/mathematik/e2-kurvenverlauf/e2-kurv-01-globale-extrema.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "d2b8f4e7-2418-412b-881f-917f04d26fca",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Warum heißt positives $f''(x_0) > 0$ Tiefpunkt? Die zweite Ableitung am Graphen verstehen",
+        "path": "/comics/mathematik/e2-kurvenverlauf/zweite-ableitung-extrema",
+        "pdfPath": "/comics/mathematik/e2-kurvenverlauf/e2-kurv-02-zweite-ableitung.de.oer.pdf",
+        "thumbPath": "/comics/mathematik/e2-kurvenverlauf/e2-kurv-02-zweite-ableitung.de.thumb.webp"
+      },
+      "en": {
+        "title": "Why Does Positive $f''(x_0) > 0$ Mean a Minimum? Understanding the Second-Derivative Test",
+        "path": "/comics/mathematik/e2-kurvenverlauf/zweite-ableitung-extrema/en",
+        "pdfPath": "/comics/mathematik/e2-kurvenverlauf/e2-kurv-02-zweite-ableitung.en.oer.pdf",
+        "thumbPath": "/comics/mathematik/e2-kurvenverlauf/e2-kurv-02-zweite-ableitung.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "b3604df4-15a8-41c8-a8b0-50dadd698bd3",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Links- und Rechtskurve am Graphen: Warum ist der Wendepunkt die steilste Stelle?",
+        "path": "/comics/mathematik/e2-kurvenverlauf/kruemmung-und-wendepunkte",
+        "pdfPath": "/comics/mathematik/e2-kurvenverlauf/e2-kurv-03-kruemmung-wendepunkt.de.oer.pdf",
+        "thumbPath": "/comics/mathematik/e2-kurvenverlauf/e2-kurv-03-kruemmung-wendepunkt.de.thumb.webp"
+      },
+      "en": {
+        "title": "Concave Up vs. Concave Down: Why Is the Inflection Point the Steepest Spot?",
+        "path": "/comics/mathematik/e2-kurvenverlauf/kruemmung-und-wendepunkte/en",
+        "pdfPath": "/comics/mathematik/e2-kurvenverlauf/e2-kurv-03-kruemmung-wendepunkt.en.oer.pdf",
+        "thumbPath": "/comics/mathematik/e2-kurvenverlauf/e2-kurv-03-kruemmung-wendepunkt.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "d5feba00-4336-4f26-8dba-0537a797eddb",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Notwendig oder hinreichend? Warum $f''(0) = 0$ bei $x^4$ keinen Wendepunkt liefert",
+        "path": "/comics/mathematik/e2-kurvenverlauf/notwendig-und-hinreichend",
+        "pdfPath": "/comics/mathematik/e2-kurvenverlauf/e2-kurv-04-notwendig-hinreichend.de.oer.pdf",
+        "thumbPath": "/comics/mathematik/e2-kurvenverlauf/e2-kurv-04-notwendig-hinreichend.de.thumb.webp"
+      },
+      "en": {
+        "title": "Necessary or Sufficient? Why $f''(0) = 0$ Gives No Inflection Point on $x^4$",
+        "path": "/comics/mathematik/e2-kurvenverlauf/notwendig-und-hinreichend/en",
+        "pdfPath": "/comics/mathematik/e2-kurvenverlauf/e2-kurv-04-notwendig-hinreichend.en.oer.pdf",
+        "thumbPath": "/comics/mathematik/e2-kurvenverlauf/e2-kurv-04-notwendig-hinreichend.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "2411b2e9-75d7-5e8f-8eb4-f37c4ac555c2",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Sinus und Kosinus grafisch ableiten: Woher kommt das Minus bei $(\\cos x)' = -\\sin x$?",
+        "path": "/comics/mathematik/e2-kurvenverlauf/ableitungen-sinus-kosinus",
+        "pdfPath": "/comics/mathematik/e2-kurvenverlauf/e2-kurv-05-sinus-kosinus.de.oer.pdf",
+        "thumbPath": "/comics/mathematik/e2-kurvenverlauf/e2-kurv-05-sinus-kosinus.de.thumb.webp"
+      },
+      "en": {
+        "title": "Differentiating Sine and Cosine on the Graph: Why Does $(\\cos x)' = -\\sin x$ Have a Minus Sign?",
+        "path": "/comics/mathematik/e2-kurvenverlauf/ableitungen-sinus-kosinus/en",
+        "pdfPath": "/comics/mathematik/e2-kurvenverlauf/e2-kurv-05-sinus-kosinus.en.oer.pdf",
+        "thumbPath": "/comics/mathematik/e2-kurvenverlauf/e2-kurv-05-sinus-kosinus.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "7c0dee9b-a827-456d-9f88-b196fc4e9a13",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Senkrecht auf der Kurve: Warum hat die Normale die Steigung $-\\frac{1}{m}$ statt $-m$?",
+        "path": "/comics/mathematik/e2-kurvenverlauf/tangente-und-normale",
+        "pdfPath": "/comics/mathematik/e2-kurvenverlauf/e2-kurv-06-tangente-normale.de.oer.pdf",
+        "thumbPath": "/comics/mathematik/e2-kurvenverlauf/e2-kurv-06-tangente-normale.de.thumb.webp"
+      },
+      "en": {
+        "title": "Perpendicular to a Curve: Why Does the Normal Have Slope $-\\frac{1}{m}$ Instead of $-m$?",
+        "path": "/comics/mathematik/e2-kurvenverlauf/tangente-und-normale/en",
+        "pdfPath": "/comics/mathematik/e2-kurvenverlauf/e2-kurv-06-tangente-normale.en.oer.pdf",
+        "thumbPath": "/comics/mathematik/e2-kurvenverlauf/e2-kurv-06-tangente-normale.en.thumb.webp"
+      }
+    }
   }
 ]
 
@@ -2210,6 +2318,20 @@ export const COMIC_UNITS: readonly ComicUnitIndexEntry[] = [
     "paths": {
       "de": "/comics/mathematik/e1-ableitung",
       "en": "/comics/mathematik/e1-ableitung/en"
+    },
+    "coursePaths": {
+      "de": "/comics/mathematik",
+      "en": "/comics/mathematik/en"
+    }
+  },
+  {
+    "unitId": "7e7769c9-657c-5921-b21d-448680a84fb9",
+    "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+    "firstLanguage": "de",
+    "comicCount": 6,
+    "paths": {
+      "de": "/comics/mathematik/e2-kurvenverlauf",
+      "en": "/comics/mathematik/e2-kurvenverlauf/en"
     },
     "coursePaths": {
       "de": "/comics/mathematik",
