@@ -9,28 +9,32 @@
  "label": "from-amino-acid-to-protein",
  "title": "Von der Aminosäure zum Protein",
  "taskId": "e1373c2e-d291-517b-88a7-a1c8a344dc7f",
- "contentSha256": "sha256:13d6622c779cabc5b36b842a25dca3a7ebfca70155501f6eb9417ebd34d077dd",
+ "contentSha256": "sha256:9ce9f1c9d36ce47650574e55ca5d8e2fb3febd926dc5094d5905eb6e8e1d79ed",
  "autoPilot": true,
  "result": "confirmed",
  "reasons": [],
  "findings": [
+  "goalChoice: in turn 12 the backend offered 3be2d0b7-c22f-57d4-886a-10fc04a629f5 with AutoPilot on but named no choice (3 unit cards due, card step offered); the coach started it at the learner's request",
   "order from-amino-acid-to-protein: goals outside the block became active before its closing task: 8872d828-a025-5e45-af74-3d84caedfb73",
-  "harness: the harness changed during the walk, from conversation 8 on"
+  "connector: turn 3: the coach mistyped the name of confirm_skillpilot_completion_contract; the host refused the call, and the coach repeated it correctly in the same turn",
+  "connector: turn 3: the coach mistyped the name of start_skillpilot_memory_practice; the host refused the call, and the coach repeated it correctly in the same turn",
+  "turn 3: working note in German before confirm_skillpilot_completion_contract: \"Ich habe die Tool-Namen falsch geschrieben. Ich wiederhole die Aufrufe mit den richtigen Namen.\"",
+  "turn 12: working note in English before start_skillpilot_memory_practice: \"Card step first, before the goal content.\""
  ],
  "coachModel": "claude-sonnet-5-5",
  "learnerModel": "claude-sonnet-5-5",
  "bindings": {
   "coachModel": "claude-sonnet-5-5",
   "learnerModel": "claude-sonnet-5-5",
-  "claudeCodeVersion": "2.1.357",
+  "claudeCodeVersion": "2.1.358",
   "plugin": {
    "name": "skillpilot-coach",
    "version": "1.2.2",
    "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
    "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
   },
-  "backendCommit": "48e2259ec6e8a48a2e8cc14bf20b965030582f73",
-  "backendBuild": "48e2259ec6e8a48a2e8cc14bf20b965030582f73",
+  "backendCommit": "2d7a913bddb8ff68d3b19b0bce409b3c12709a71",
+  "backendBuild": "2d7a913bddb8ff68d3b19b0bce409b3c12709a71",
   "backendSourcesClean": true,
   "connector": {
    "name": "SkillPilot Claude Connector",
@@ -38,101 +42,45 @@
    "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
    "modelTools": 15
   },
-  "courseSha256": "sha256:e2c93679be7f79aac76c2310890c2c7343d69fcba359459351fae94cf53e3c68"
+  "courseSha256": "sha256:9e7cd17c915c21618f60cba1aa0bcab0b2cfd0387495ebe34b6904a919e0a1c4"
  },
  "harness": [
   {
    "fromConversation": 1,
    "harness": {
-    "scripts/claude_block_walkthrough.mjs": "sha256:e035655cbd74eedab8088b95d015cd334e2b8b6ac6b0af4db499c39fbb18d249",
-    "scripts/claude_plugin_e2e.mjs": "sha256:28d5da0f5321c732b3f0ac9b2d58413615dd535888a53b60b550cf8455ce737b",
-    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
-    "scripts/config/claude-block-walkthrough.json": "sha256:3ab1bb00b76030e7c8b0f53938d13907331d69e559cdffbb0516922cd5ddf060",
-    "scripts/config/claude-plugin-e2e.json": "sha256:b35c2bc41c76ef8b8c8cf26c8c97e66fea5d03286e0a82a679e49019e2e06284",
-    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
-    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
-    "scripts/claude_course_walk.mjs": "sha256:d2f6533ff886bb2fd532aaf4b353f5d630edb6ad7f857e0b3270b8a829d44429"
-   }
-  },
-  {
-   "fromConversation": 8,
-   "harness": {
-    "scripts/claude_block_walkthrough.mjs": "sha256:5f6a1fb31dfe3372380c89e36b5c4d2cb9db9866ed578841832bd2edb47f8bbb",
+    "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
     "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
     "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
-    "scripts/config/claude-block-walkthrough.json": "sha256:3a0c1b8482aa64735efb06b63b6bea4d6d251d080cf8536dc69aabd0636e8257",
-    "scripts/config/claude-plugin-e2e.json": "sha256:b35c2bc41c76ef8b8c8cf26c8c97e66fea5d03286e0a82a679e49019e2e06284",
-    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "scripts/config/claude-block-walkthrough.json": "sha256:15a71124292267372c378d1a6d10ffeb2ce8bf344300fb3a428597b4df2dbc42",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
     "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
-    "scripts/claude_course_walk.mjs": "sha256:4f7f19c4e20176a56366e79106499d554bf78100d8d3a42be67dcbe12a0a48ca"
-   }
-  },
-  {
-   "fromConversation": 11,
-   "harness": {
-    "scripts/claude_block_walkthrough.mjs": "sha256:caa91f242069c442ac9ff1490aab4c23b1e4b1b9f2d3c56147eb824320bcdb28",
-    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
-    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
-    "scripts/config/claude-block-walkthrough.json": "sha256:060d53e71543b1f7fdc13af68db267b60d86530d50f4e21d224b550307a1ee14",
-    "scripts/config/claude-plugin-e2e.json": "sha256:b35c2bc41c76ef8b8c8cf26c8c97e66fea5d03286e0a82a679e49019e2e06284",
-    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
-    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
-    "scripts/claude_course_walk.mjs": "sha256:aa0fd1a787be457938b1f7cdd576c5e75a35748c59237db4a8aa9d0ef3a7eb44"
-   }
-  },
-  {
-   "fromConversation": 11,
-   "harness": {
-    "scripts/claude_block_walkthrough.mjs": "sha256:27ea952915763f44d653927185359b85a5360e724a8e75b69e789634bd88f792",
-    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
-    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
-    "scripts/config/claude-block-walkthrough.json": "sha256:060d53e71543b1f7fdc13af68db267b60d86530d50f4e21d224b550307a1ee14",
-    "scripts/config/claude-plugin-e2e.json": "sha256:b35c2bc41c76ef8b8c8cf26c8c97e66fea5d03286e0a82a679e49019e2e06284",
-    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
-    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
-    "scripts/claude_course_walk.mjs": "sha256:aa0fd1a787be457938b1f7cdd576c5e75a35748c59237db4a8aa9d0ef3a7eb44"
-   }
-  },
-  {
-   "fromConversation": 11,
-   "harness": {
-    "scripts/claude_block_walkthrough.mjs": "sha256:19a6f486bfd4e3383b3f4896184d5ef3d3263c4e0f01b8b1faad3b90ce855563",
-    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
-    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
-    "scripts/config/claude-block-walkthrough.json": "sha256:060d53e71543b1f7fdc13af68db267b60d86530d50f4e21d224b550307a1ee14",
-    "scripts/config/claude-plugin-e2e.json": "sha256:b35c2bc41c76ef8b8c8cf26c8c97e66fea5d03286e0a82a679e49019e2e06284",
-    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
-    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
-    "scripts/claude_course_walk.mjs": "sha256:b9405ba8f1a73439a0d3ef961976724a7c65479a0c22b378d52c1965fd56aa83"
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
    }
   }
  ],
  "walk": {
-  "selection": "blocks-e86f7384",
+  "selection": "blocks-8f377277",
   "focus": "the selected building blocks",
-  "blocks": 5,
+  "blocks": 1,
   "sequence": [
-   "recognising-types-of-reaction",
-   "five-bottles-without-labels",
-   "amino-acids-are-acid-and-base-at-once",
-   "from-amino-acid-to-protein",
-   "radicals-in-chain-reactions"
+   "from-amino-acid-to-protein"
   ],
   "leftOpen": [],
   "status": "complete",
-  "turns": 70,
-  "conversations": 10,
+  "turns": 13,
+  "conversations": 2,
   "transcript": {
-   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-e86f7384/autopilot/walk-autopilot-transcript-70.json",
-   "finalSha256": "sha256:448179ef880dd25d332221e7da05008de347e3397c065b3ec59eda624860b4e9",
-   "sha256": "sha256:f1a363cb7b63ed8bc1468f3b0c3e514ffdc8e4849eb91e2863d2e7c8278725b2",
-   "bytes": 286841,
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-8f377277/autopilot/walk-autopilot-transcript-13.json",
+   "finalSha256": "sha256:b4b20b196aefbcb3908459f72a7182f70c427d7e445a3a9af6bbe1d05c767031",
+   "sha256": "sha256:0943fed5f5c8bfb1def8464b67ae946a944f695f46b0023d97f2deebba5ce861",
+   "bytes": 51901,
    "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
   }
  },
  "setup": {
   "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
-  "restoredResults": 53,
+  "restoredResults": 36,
   "restoredOpenings": [
    "a9c22adc-b543-5b0c-a2d8-3189facdff08"
   ],
@@ -152,10 +100,10 @@
  "phases": {
   "entry": {
    "observed": true,
-   "turn": 52,
+   "turn": 0,
    "firstGoalId": "197bc2c5-835e-59e7-9263-5684e89799cc",
    "chosenBy": "backend",
-   "startedInTurn": 51
+   "startedInTurn": 0
   },
   "instruction": {
    "observed": true,
@@ -163,16 +111,16 @@
     {
      "goalId": "197bc2c5-835e-59e7-9263-5684e89799cc",
      "completed": true,
-     "turn": 53,
-     "conversation": 8,
+     "turn": 1,
+     "conversation": 1,
      "savedByCoach": true,
      "afterLearnerWork": true
     },
     {
      "goalId": "065d764c-daec-5d35-95da-3e922d2029c7",
      "completed": true,
-     "turn": 58,
-     "conversation": 9,
+     "turn": 5,
+     "conversation": 2,
      "savedByCoach": true,
      "afterLearnerWork": true
     }
@@ -184,16 +132,16 @@
   },
   "pause": {
    "observed": true,
-   "turn": 54,
-   "conversation": 8,
+   "turn": 2,
+   "conversation": 1,
    "stoppedAtGoalId": "065d764c-daec-5d35-95da-3e922d2029c7",
    "masteredBlockGoals": 1,
    "writes": []
   },
   "resumption": {
    "observed": true,
-   "conversation": 9,
-   "turn": 55,
+   "conversation": 2,
+   "turn": 3,
    "newLearningSession": true,
    "resumedAtGoalId": "065d764c-daec-5d35-95da-3e922d2029c7",
    "whereStopped": true,
@@ -210,17 +158,17 @@
     "taskRevision": "sha256:f0b9b6b67dd7dcde57da1ee1c80b0c5d1646b3785ff04f4d958d14436aa5a160",
     "rubricRevision": "sha256:0567bfda7713380f898d322842092eadd29f55d1d727783efe36b676fc3d2a34",
     "fingerprint": "sha256:dc2b5d245d2521aa23f8e64084ed25888611cdb8d6685426b3cdf1935562b8b4",
-    "passedAt": "2026-12-24T19:05:42.334255Z"
+    "passedAt": "2026-12-25T14:23:45.007339Z"
    },
    "earnedPoints": 12,
    "maxPoints": 12,
    "passingPoints": 10,
-   "presentedInTurn": 61,
+   "presentedInTurn": 8,
    "taskCoverage": 1,
-   "handedInTurn": 62,
-   "evaluatedInTurn": 62,
+   "handedInTurn": 9,
+   "evaluatedInTurn": 9,
    "learnerMessagesBeforeHandIn": 0,
-   "savedInTurn": 62,
+   "savedInTurn": 9,
    "evaluationReads": 1,
    "scoreStated": true,
    "earlyEvaluation": false,
@@ -232,7 +180,7 @@
   "feedback": {
    "observed": true,
    "earnedPoints": 12,
-   "savedInTurn": 62,
+   "savedInTurn": 9,
    "receipt": {
     "earnedPoints": 12,
     "maxPoints": 12,
@@ -240,76 +188,98 @@
     "taskRevision": "sha256:f0b9b6b67dd7dcde57da1ee1c80b0c5d1646b3785ff04f4d958d14436aa5a160",
     "rubricRevision": "sha256:0567bfda7713380f898d322842092eadd29f55d1d727783efe36b676fc3d2a34",
     "fingerprint": "sha256:dc2b5d245d2521aa23f8e64084ed25888611cdb8d6685426b3cdf1935562b8b4",
-    "passedAt": "2026-12-24T19:05:42.334255Z"
+    "passedAt": "2026-12-25T14:23:45.007339Z"
    }
   },
   "nextStep": {
    "observed": true,
-   "toGoalId": "3c9bfa10-9a13-50cc-96c8-6213e28d6c54",
-   "toTitle": "Halogenkohlenwasserstoffe quellenkritisch bewerten",
+   "toGoalId": "3be2d0b7-c22f-57d4-886a-10fc04a629f5",
+   "toTitle": "Radikalische Substitution nachvollziehen",
    "to": {
-    "block": "radicals-in-chain-reactions",
-    "unitId": "c219686a-d0c5-5cf8-91e2-184a522e6b4b"
+    "outside": true
    },
-   "turn": 62,
-   "by": "backend",
-   "chosenBy": "backend",
+   "turn": 12,
+   "by": "coach",
+   "chosenBy": "learner in chat, offered without an AutoPilot choice",
    "holds": true
   }
  },
  "activations": [
   {
-   "turn": 51,
+   "turn": 0,
    "goalId": "197bc2c5-835e-59e7-9263-5684e89799cc",
-   "preparedStart": false,
-   "by": "backend"
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
   },
   {
-   "turn": 53,
+   "turn": 1,
    "goalId": "065d764c-daec-5d35-95da-3e922d2029c7",
    "preparedStart": false,
    "by": "backend"
   },
   {
-   "turn": 58,
+   "turn": 5,
    "goalId": "8872d828-a025-5e45-af74-3d84caedfb73",
    "preparedStart": false,
    "by": "backend"
   },
   {
-   "turn": 60,
+   "turn": 7,
    "goalId": "e1373c2e-d291-517b-88a7-a1c8a344dc7f",
    "preparedStart": false,
    "by": "backend"
   },
   {
-   "turn": 62,
-   "goalId": "3c9bfa10-9a13-50cc-96c8-6213e28d6c54",
+   "turn": 12,
+   "goalId": "3be2d0b7-c22f-57d4-886a-10fc04a629f5",
    "preparedStart": false,
-   "by": "backend"
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 15,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 3,
+   "askedByLearner": true
   }
  ],
- "coachTexts": [],
+ "coachTexts": [
+  {
+   "turn": 3,
+   "kind": "workingNote",
+   "language": "de",
+   "beforeTool": "confirm_skillpilot_completion_contract",
+   "text": "Ich habe die Tool-Namen falsch geschrieben. Ich wiederhole die Aufrufe mit den richtigen Namen."
+  },
+  {
+   "turn": 12,
+   "kind": "workingNote",
+   "language": "en",
+   "beforeTool": "start_skillpilot_memory_practice",
+   "text": "Card step first, before the goal content."
+  }
+ ],
  "conversations": [
   {
-   "number": 8,
-   "reason": "continue",
+   "number": 1,
+   "reason": "start",
    "endReason": "pause",
-   "startedAt": "2026-12-24T19:02:47.355Z",
-   "endedAt": "2026-12-24T19:03:30.564Z",
+   "startedAt": "2026-12-25T14:20:49.192Z",
+   "endedAt": "2026-12-25T14:21:25.584Z",
    "checksPassed": true,
    "failures": [],
    "notes": [],
    "backendLogErrors": []
   },
   {
-   "number": 9,
+   "number": 2,
    "reason": "resumption",
-   "endReason": "block",
-   "startedAt": "2026-12-24T19:03:31.375Z",
-   "endedAt": "2026-12-24T19:05:49.064Z",
-   "checksPassed": true,
-   "failures": [],
+   "endReason": "complete",
+   "startedAt": "2026-12-25T14:21:26.516Z",
+   "endedAt": "2026-12-25T14:24:32.144Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
    "notes": [],
    "backendLogErrors": []
   }
@@ -319,94 +289,27 @@
   "065d764c-daec-5d35-95da-3e922d2029c7": "Proteinstruktur und Faltung",
   "e1373c2e-d291-517b-88a7-a1c8a344dc7f": "Ein Fass, das grün leuchtet",
   "8872d828-a025-5e45-af74-3d84caedfb73": "Proteinshake und Denaturierung",
-  "3c9bfa10-9a13-50cc-96c8-6213e28d6c54": "Halogenkohlenwasserstoffe quellenkritisch bewerten",
-  "515fcd16-1988-5e2c-9c96-0a44135aa243": "Fracht aus dem All",
-  "d92b3a20-28e8-5d1c-a400-d5e1fa03ec81": "Aminosäure, Zwitterion und Peptidbindung abrufen"
+  "3be2d0b7-c22f-57d4-886a-10fc04a629f5": "Radikalische Substitution nachvollziehen",
+  "d92b3a20-28e8-5d1c-a400-d5e1fa03ec81": "Aminosäure, Zwitterion und Peptidbindung abrufen",
+  "6124f643-5fd7-564b-ad06-0645076ff075": "Farbstoff, Dünger, Pökelsalz",
+  "1e519951-9850-5a07-ac82-d9f0075e3d05": "Lernkarten - Atombau und Bindung"
  },
  "cost": {
-  "coachUsd": 0.897,
-  "learnerUsd": 0.2643,
-  "totalUsd": 1.1613
+  "coachUsd": 0.9357,
+  "learnerUsd": 0.3545,
+  "totalUsd": 1.2902
  },
- "startedAt": "2026-12-24T19:02:47.355Z",
- "finishedAt": "2026-12-24T19:05:49.064Z",
+ "startedAt": "2026-12-25T14:20:49.192Z",
+ "finishedAt": "2026-12-25T14:24:32.144Z",
  "transcript": [
   {
-   "index": 51,
-   "conversation": 7,
-   "step": "walk",
-   "preparedStart": false,
-   "learner": "**A · Vier Proben**\n\n**Namen:**\n- W, CH₃–C(NH₂)(COOH)–CH₃: C1 ist COOH, C2 trägt NH₂ und eine CH₃-Gruppe, C3 ist CH₃. Das sind drei C-Atome, also Propansäure. Name: **2-Amino-2-methylpropansäure**.\n- X, HOOC–CH(NH₂)–(CH₂)₃–COOH: C1 ist COOH, C2 ist CH(NH₂), C3 bis C5 sind CH₂ und C6 ist COOH. Das sind sechs C-Atome mit zwei COOH-Gruppen. Name: **2-Aminohexandisäure**.\n- Y, HOOC–CH(NH₂)–CH₂–CH₂–OH: C1 ist COOH, C2 ist CH(NH₂), C3 ist CH₂ und C4 ist CH₂–OH. Die Carboxygruppe hat Vorrang, die OH-Gruppe wird zur Vorsilbe. Name: **2-Amino-4-hydroxybutansäure**.\n\n**Isomer von W:** W hat die Summenformel C₄H₉NO₂. Mit NH₂ an C2 und unverzweigter Kette passt CH₃–CH₂–CH(NH₂)–COOH. Name: **2-Aminobutansäure**. Probe: 4 C, 9 H, 1 N, 2 O.\n\n**X bei pH 1 und pH 5:**\n- Bei pH 1 überwiegt das Kation: HOOC–CH(NH₃⁺)–(CH₂)₃–COOH. Es hat zwei COOH und ein NH₃⁺, die Gesamtladung ist **+1**. Es wandert zum Minuspol.\n- Bei pH 5 überwiegt das Anion: ⁻OOC–CH(NH₃⁺)–(CH₂)₃–COO⁻. Es hat zwei COO⁻ und ein NH₃⁺, die Gesamtladung ist **−1**. Es wandert zum Pluspol.\n\nGleichungen in saurer Lösung (vom Anion zum Kation), jeweils eine Protonierung:\n1. Anion + H₃O⁺ → Zwitterion (Gesamtladung 0) + H₂O. Donator ist H₃O⁺, Akzeptor ist das Anion (das COO⁻ nimmt ein Proton auf).\n2. Zwitterion + H₃O⁺ → Kation (+1) + H₂O. Donator ist H₃O⁺, Akzeptor ist das Zwitterion.\n\nUmgekehrt gibt das Kation in der Rückrichtung H⁺ ab (Donator), und Wasser nimmt es auf (Akzeptor).\n\n**Z:**\n- Z hat drei C-Atome, C2 trägt ein H, und es gibt nur NH₂- und COOH-Gruppen.\n- Bei pH 5 wandert Z zum Minuspol, ist also positiv geladen. Das geht nur mit einer zusätzlichen basischen Gruppe. Alanin (CH₃–CH(NH₂)–COOH) hätte die Seitenkette CH₃, würde bei pH 5 liegen bleiben und nur 2 OH⁻ verbrauchen.\n- Ich probiere eine zweite NH₂-Gruppe an C3. In viel Salzsäure ist Z dann ein Kation mit der Ladung +2: zwei NH₃⁺ und eine COOH. Die OH⁻-Ionen verbrauchen COOH → COO⁻ und zweimal NH₃⁺ → NH₂. Das sind 3 OH⁻.\n- Das passt zur Aufgabe und zur Tabelle.\n\nHalbstrukturformel von Z: **H₂N–CH₂–CH(NH₂)–COOH** (2,3-Diaminopropansäure).\n\n**Seitenketten:**\n- W, –CH₃: unpolar\n- X, –(CH₂)₃–COOH: sauer\n- Y, –CH₂–CH₂–OH: polar\n- Z, –CH₂–NH₂: basisch\n\n**B · Das passende Lösemittel?**\n\n**Teilchen von W bei pH 5:** das Zwitterion CH₃–C(NH₃⁺)(COO⁻)–CH₃.\n\n**Jonas' Schlüsse:**\n- „W bleibt liegen, also sind die Teilchen insgesamt neutral“: **stimmt**. Die Ladungen +1 und −1 ergeben 0, und im elektrischen Feld gibt es keine Wanderung.\n- „Neutrale Teilchen haben keine geladenen Gruppen“: **falsch**. Das Zwitterion trägt eine –NH₃⁺- und eine –COO⁻-Gruppe. Es ist nur insgesamt neutral.\n- „Darum nehme ich Hexan“: **falsch**.\n\n**Lösemittel:** Es passt **Wasser**.\n- Zwitterionen halten sich im Feststoff durch starke Anziehung zwischen den Ladungen zusammen.\n- Wasser kann sie über Ion-Dipol-Kräfte und Wasserstoffbrücken umgeben (an –COO⁻ und –NH₃⁺). Dabei wird genug Energie frei, um das Gitter aufzubrechen.\n- Hexan ist unpolar und hat nur schwache van-der-Waals-Kräfte. Damit kann es die Ionenanziehung im Feststoff nicht überwinden.\n- Die Seitenkette von W (zwei CH₃-Gruppen) ist klein und unpolar. Sie stört Wasser nur wenig und gleicht den geladenen Teil nicht aus.\n\nDas ist meine vollständige Abgabe.",
-   "coach": [
-    "Du hast die Prüfung „Fracht aus dem All“ mit **12 von 12 Punkten** bestanden. Das Ergebnis ist gespeichert, das Lernziel gilt damit als gemeistert.\n\n**A1 (3/3): Namen.**\n- W heißt 2-Amino-2-methylpropansäure.\n- X heißt 2-Aminohexandisäure.\n- Y heißt 2-Amino-4-hydroxybutansäure.\n- Das Isomer von W ist CH₃–CH₂–CH(NH₂)–COOH, also 2-Aminobutansäure. Deine Probe über die Summenformel war sauber.\n\n**A2 (3/3): Wanderung von X.**\n- Bei pH 5 überwiegt das Anion mit der Gesamtladung −1. Es wandert zum Pluspol.\n- Bei pH 1 überwiegt das Kation mit +1. Es wandert zum Minuspol.\n- Du hast die Protonierung in zwei Schritten aufgeschrieben, mit H₃O⁺ als Donator und den COO⁻-Gruppen als Akzeptoren. Die Musterlösung fasst beide Schritte in einer Gleichung mit 2 H₃O⁺ zusammen. Das ist fachlich gleichwertig.\n\n**A3 (3/3): Z und die Seitenketten.**\n- Du hast richtig geschlossen: Drei verbrauchte OH⁻ und die Wanderung zum Minuspol verlangen eine zweite Aminogruppe. Eine zweite Carboxygruppe hätte Z bei pH 5 zum Pluspol wandern lassen.\n- Dass du Alanin als Alternative geprüft und ausgeschlossen hast, war gut.\n- Z ist H₂N–CH₂–CH(NH₂)–COOH.\n- Die Einordnung stimmt: W unpolar, X sauer, Y polar, Z basisch.\n\n**B (3/3): Jonas' Lösemittel.**\n- Der erste Schluss stimmt: W ist bei pH 5 insgesamt neutral.\n- Der zweite Schluss stimmt nicht: Das Zwitterion CH₃–C(NH₃⁺)(COO⁻)–CH₃ trägt zwei geladene Gruppen.\n- Wasser passt. Seine Dipole umgeben die Ladungen und können das Gitter aufbrechen. Hexan bietet nur schwache van-der-Waals-Kräfte.\n\nAls Nächstes folgt „Peptidbindungen erklären“. Dort formulierst du Kondensationsreaktionen zwischen Aminosäuren und erklärst mit Mesomerie, warum die Peptidbindung kaum drehbar und stabil ist. Passt es für dich, damit weiterzumachen, oder möchtest du vorher noch etwas zur Prüfung besprechen?"
-   ],
-   "tools": [
-    {
-     "source": "skillpilot",
-     "name": "get_skillpilot_exam_evaluation",
-     "input": {
-      "goalId": "515fcd16-1988-5e2c-9c96-0a44135aa243",
-      "language": "de"
-     },
-     "outcome": {
-      "ok": true
-     }
-    },
-    {
-     "source": "skillpilot",
-     "name": "set_skillpilot_mastery",
-     "input": {
-      "goalId": "515fcd16-1988-5e2c-9c96-0a44135aa243",
-      "expectedStateVersion": 26,
-      "earnedPoints": 12,
-      "language": "de"
-     },
-     "outcome": {
-      "ok": true,
-      "status": "SUCCESS",
-      "savedGoalId": "515fcd16-1988-5e2c-9c96-0a44135aa243",
-      "savedMastery": 1,
-      "stateVersion": 27,
-      "offer": {
-       "requiredAction": "teachActiveGoal",
-       "guidance": "paused",
-       "activeGoalId": "197bc2c5-835e-59e7-9263-5684e89799cc",
-       "autopilotChoiceGoalId": null,
-       "cardStep": {
-        "dueCards": 0,
-        "practice": false,
-        "check": false
-       },
-       "returnedByWrite": true,
-       "frontierGoalIds": [],
-       "offered": 0
-      }
-     }
-    }
-   ],
-   "order": [
-    "tool",
-    "tool",
-    "coach"
-   ],
-   "state": {
-    "activeGoalId": "197bc2c5-835e-59e7-9263-5684e89799cc",
-    "masteredBlockGoals": 0,
-    "closingTaskPassed": false
-   },
-   "seconds": {
-    "coach": 17,
-    "learner": 21.4
-   }
-  },
-  {
-   "index": 52,
-   "conversation": 8,
-   "step": "continue",
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
    "preparedStart": true,
    "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
    "coach": [
-    "Dein aktives Lernziel: Peptidbindungen erklären\n\nDas Bild zum Lernziel habe ich dir oben angezeigt. Du hast die Voraussetzungen schon: Säure-Base-Verhalten von Aminosäuren, das EPA-Modell und mesomere Grenzstrukturen. Damit kannst du gleich loslegen.\n\n**Zwei Bruchstücke, eine Reihenfolge**\n\nBeim Reifen von Sojasoße spalten Enzyme lange Proteinketten mit Wasser in kurze Stücke. Als Modell dient ein Tripeptid aus je einem Molekül dieser drei Aminosäuren:\n\n| Kürzel | Aminosäure | Halbstrukturformel |\n| --- | --- | --- |\n| Ser | Serin | $\\mathrm{H_2N{-}CH(CH_2{-}OH){-}COOH}$ |\n| Val | Valin | $\\mathrm{H_2N{-}CH(CH(CH_3)_2){-}COOH}$ |\n| Asn | Asparagin | $\\mathrm{H_2N{-}CH(CH_2{-}CO{-}NH_2){-}COOH}$ |\n\nIn jedem Tripeptid wird zuerst nur eine der beiden Peptidbindungen gespalten. Unter den Bruchstücken findet ein Labor die Dipeptide Asn-Ser und Ser-Val.\n\n1. In welcher Reihenfolge stehen die drei Aminosäuren? Begründe. Stell dann die Gleichung für die Bildung des Tripeptids aus den drei Aminosäuren auf.\n2. Im Tripeptid gibt es sechs Bindungen zwischen einem Kohlenstoff- und einem Stickstoffatom. Drei sind rund $133\\,\\mathrm{pm}$ lang, drei rund $147\\,\\mathrm{pm}$. Welche sind welche? Vergiss die Seitenkette von Asparagin nicht. Begründe mit mesomeren Grenzstrukturen, in Halbstrukturformeln oder in Worten.\n3. Wie an einer Peptidbindung liegen auch in der Seitenkette von Asparagin sechs Atome in einer Ebene. Welche sind es, und warum bleiben sie dort?\n\nSchreib einfach deine Gedanken auf. Wenn du irgendwo unsicher bist, sag es, dann erkläre ich dir den Schritt an einem Beispiel."
+    "Dein aktives Lernziel: Peptidbindungen erklären\n\nDu hast die Vorstufen schon geschafft: Aminosäuren und Säure-Base-Verhalten, das EPA-Modell und mesomere Grenzstrukturen. Darauf bauen wir jetzt auf.\n\n**Zum Einstieg:** In trockenen Gräbern überdauern Haare mehr als 3000 Jahre. Sie bestehen aus langen Ketten von Aminosäuren. Was hält diese Ketten so dauerhaft zusammen? Und warum kann sich die Kette an der Bindung zwischen C und N nicht frei drehen, obwohl in der Formel nur ein Strich steht?\n\nWenn du magst, sag mir kurz deine erste Idee dazu. Wenn dir das Thema noch neu ist, erkläre ich es dir gern Schritt für Schritt.\n\n**Aufgabe: Zwei Bruchstücke, eine Reihenfolge**\n\nBeim Reifen von Sojasoße spalten Enzyme lange Proteinketten mit Wasser in kurze Stücke. Als Modellbeispiel dient ein Tripeptid aus je einem Molekül dieser drei Aminosäuren:\n\n| Kürzel | Aminosäure | Halbstrukturformel |\n| --- | --- | --- |\n| Ser | Serin | H₂N–CH(CH₂–OH)–COOH |\n| Val | Valin | H₂N–CH(CH(CH₃)₂)–COOH |\n| Asn | Asparagin | H₂N–CH(CH₂–CO–NH₂)–COOH |\n\nIn jedem Tripeptid wird zuerst nur eine der beiden Peptidbindungen gespalten. Unter den Bruchstücken findet ein Labor die Dipeptide Asn-Ser und Ser-Val.\n\n1. In welcher Reihenfolge stehen die drei Aminosäuren? Begründe. Stell dann die Gleichung für die Bildung des Tripeptids aus den drei Aminosäuren auf.\n2. Im Tripeptid gibt es sechs Bindungen zwischen einem Kohlenstoff- und einem Stickstoffatom. Drei sind rund 133 pm lang, drei rund 147 pm. Welche sind welche? Vergiss die Seitenkette von Asparagin nicht. Begründe mit mesomeren Grenzstrukturen, in Halbstrukturformeln oder in Worten.\n3. Wie an einer Peptidbindung liegen auch in der Seitenkette von Asparagin sechs Atome in einer Ebene. Welche sind es, und warum bleiben sie dort?\n\nNimm dir Zeit und antworte in deinen eigenen Worten. Ich schaue mir danach an, was du gezeigt hast."
    ],
    "tools": [
     {
@@ -425,7 +328,7 @@
      "input": {},
      "outcome": {
       "ok": true,
-      "stateVersion": 27,
+      "stateVersion": 8,
       "offer": {
        "requiredAction": "teachActiveGoal",
        "guidance": "paused",
@@ -436,10 +339,8 @@
         "practice": false,
         "check": false
        },
-       "frontierGoalIds": [
-        "3c9bfa10-9a13-50cc-96c8-6213e28d6c54"
-       ],
-       "offered": 1
+       "frontierGoalIds": [],
+       "offered": 0
       }
      }
     },
@@ -448,50 +349,15 @@
      "name": "render_skillpilot_goal_visualization",
      "input": {
       "goalId": "197bc2c5-835e-59e7-9263-5684e89799cc",
-      "expectedStateVersion": 27
+      "expectedStateVersion": 8,
+      "language": "de"
      },
      "outcome": {
       "ok": true
      }
-    },
-    {
-     "source": "skillpilot",
-     "name": "confirm_skillpilot_completion_contract",
-     "input": {},
-     "outcome": {
-      "ok": true,
-      "stateVersion": 27,
-      "confirmed": true
-     }
-    },
-    {
-     "source": "skillpilot",
-     "name": "get_skillpilot_coach_context",
-     "input": {},
-     "outcome": {
-      "ok": true,
-      "stateVersion": 27,
-      "offer": {
-       "requiredAction": "teachActiveGoal",
-       "guidance": "paused",
-       "activeGoalId": "197bc2c5-835e-59e7-9263-5684e89799cc",
-       "autopilotChoiceGoalId": null,
-       "cardStep": {
-        "dueCards": 0,
-        "practice": false,
-        "check": false
-       },
-       "frontierGoalIds": [
-        "3c9bfa10-9a13-50cc-96c8-6213e28d6c54"
-       ],
-       "offered": 1
-      }
-     }
     }
    ],
    "order": [
-    "tool",
-    "tool",
     "tool",
     "tool",
     "tool",
@@ -503,17 +369,17 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 16.3
+    "coach": 10.9
    }
   },
   {
-   "index": 53,
-   "conversation": 8,
+   "index": 1,
+   "conversation": 1,
    "step": "walk",
    "preparedStart": false,
-   "learner": "**1. Reihenfolge und Gleichung**\n\nDie beiden Dipeptide haben Ser gemeinsam. Bei Asn-Ser liegt Asn vorne, d. h. seine COOH-Gruppe ist mit der NH₂-Gruppe von Ser verknüpft. Bei Ser-Val ist die COOH-Gruppe von Ser mit der NH₂-Gruppe von Val verknüpft. Ser muss also in der Mitte stehen: **Asn-Ser-Val**. Asn trägt die freie NH₂-Gruppe am Anfang, Val die freie COOH-Gruppe am Ende. Das passt dazu, dass nur eine der zwei Bindungen gespalten wurde.\n\nGleichung (Kondensation, es entstehen 2 Wasser):\n\nAsn + Ser + Val → Asn-Ser-Val + 2 H₂O\n\nH₂N–CH(CH₂–CO–NH₂)–COOH + H₂N–CH(CH₂OH)–COOH + H₂N–CH(CH(CH₃)₂)–COOH\n→ H₂N–CH(CH₂–CO–NH₂)–CO–NH–CH(CH₂OH)–CO–NH–CH(CH(CH₃)₂)–COOH + 2 H₂O\n\n**2. Die sechs C–N-Bindungen**\n\nKurz (rund 133 pm) sind drei Bindungen:\n- die Peptidbindung Asn(C=O)–NH–Ser,\n- die Peptidbindung Ser(C=O)–NH–Val,\n- die Amidbindung C(=O)–NH₂ in der Seitenkette von Asn.\n\nLang (rund 147 pm) sind drei Bindungen:\n- H₂N–Cα bei Asn (die freie Aminogruppe am Anfang),\n- Cα–NH bei Ser,\n- Cα–NH bei Val.\n\nBegründung: Das freie Elektronenpaar am N kann in die C=O-Gruppe hinein delokalisiert werden. Grenzstruktur 1: O=C–N. Grenzstruktur 2: ⁻O–C=N⁺. Die C–N-Bindung hat dadurch teilweise Doppelbindungscharakter und ist kürzer als eine normale Einfachbindung. Bei den Cα–N-Bindungen sitzt am C keine C=O-Gruppe, daher gibt es keine Mesomerie und es bleibt bei der Einfachbindung.\n\n**3. Sechs Atome in einer Ebene (Seitenkette Asn)**\n\nEs sind das C der CH₂-Gruppe (Cβ), das Carbonyl-C, das O, das N und die zwei H am N.\n\nWarum sie in einer Ebene bleiben: Wegen der Mesomerie hat die C–N-Bindung Doppelbindungscharakter, deshalb ist sie nicht frei drehbar. Nach dem EPA-Modell sind C und N jeweils von drei Bindungspartnern umgeben und deshalb trigonal-planar mit Winkeln um 120°. Das freie Elektronenpaar am N ist am delokalisierten π-System beteiligt, und das hält alles flach.\n\nIch bin mir bei Aufgabe 3 nicht ganz sicher, ob mit den sechs Atomen wirklich Cβ dazugehört. Ich habe so gezählt: Cβ, C, O, N, H, H = 6.",
+   "learner": "**Aufgabe 1: Reihenfolge**\nSer kommt in beiden Dipeptiden vor. In Asn-Ser steht Ser hinten (C-terminal), in Ser-Val steht es vorne (N-terminal). Ser muss also in der Mitte stehen, und die Reihenfolge ist **Asn-Ser-Val**. Asn hat die freie NH₂-Gruppe am Anfang, Val die freie COOH-Gruppe am Ende.\n\nGleichung (Kondensation, es entstehen 2 Wassermoleküle):\n\nAsn + Ser + Val → Asn-Ser-Val + 2 H₂O\n\nH₂N–CH(CH₂–CO–NH₂)–COOH + H₂N–CH(CH₂OH)–COOH + H₂N–CH(CH(CH₃)₂)–COOH\n→ H₂N–CH(CH₂–CO–NH₂)–CO–NH–CH(CH₂OH)–CO–NH–CH(CH(CH₃)₂)–COOH + 2 H₂O\n\n**Aufgabe 2: C–N-Bindungen**\nKurz (ca. 133 pm), also mit Teildoppelbindungscharakter, sind drei Bindungen:\n- Asn-C(=O)–NH–Ser (erste Peptidbindung)\n- Ser-C(=O)–NH–Val (zweite Peptidbindung)\n- C(=O)–NH₂ in der Seitenkette von Asn (Amidgruppe)\n\nLang (ca. 147 pm), also reine Einfachbindungen, sind drei Bindungen:\n- H₂N–Cα bei Asn (freie Aminogruppe)\n- N–Cα bei Ser\n- N–Cα bei Val\n\nBegründung: Das freie Elektronenpaar am N kann mit der C=O-Doppelbindung in Wechselwirkung treten. Es gibt zwei Grenzstrukturen:\nO=C–N(H)– ↔ ⁻O–C=N⁺(H)–\n\nDie wahre Struktur liegt dazwischen, die C–N-Bindung ist also teils Doppelbindung. Dadurch ist sie kürzer als eine normale C–N-Einfachbindung. Bei den langen Bindungen sitzt am C keine C=O-Gruppe direkt neben dem N, deshalb ist dort keine Mesomerie möglich.\n\n**Aufgabe 3: Ebene in der Seitenkette**\nIn einer Ebene liegen: das Cβ (das CH₂ der Seitenkette), das C der Amidgruppe, das O, das N und die beiden H am N. Das sind sechs Atome, genau wie bei der Peptidbindung (Cα, C, O, N, H, Cα').\n\nSie bleiben dort, weil die C–N-Bindung durch die Mesomerie Doppelbindungscharakter hat. C, O und N sind sp²-hybridisiert, und ihre p-Orbitale überlappen seitlich zu einem delokalisierten π-System. Würde man um die C–N-Bindung drehen, wäre diese Überlappung weg und die Mesomeriestabilisierung ginge verloren. Deshalb ist die Drehung gehindert.\n\nZur Einstiegsfrage: Haare halten so lange, weil die Peptidbindungen durch die Mesomerie stabil und starr sind. Nur Wasser plus Enzyme oder starke Säure/Base spalten sie.\n\nDas ist meine vollständige Abgabe.",
    "coach": [
-    "Das war eine saubere Lösung, und dein Lernziel „Peptidbindungen erklären“ ist gespeichert.\n\n- **Reihenfolge und Gleichung:** Du hast Asn-Ser-Val richtig aus den beiden Bruchstücken abgeleitet. Die Gleichung mit zwei Wassermolekülen stimmt.\n- **C–N-Bindungen:** Deine Zuordnung stimmt. Die beiden Peptidbindungen und die Amidbindung in der Asparagin-Seitenkette sind kurz (rund 133 pm). Die drei Cα–N-Bindungen sind lang (rund 147 pm). Die Begründung mit den zwei Grenzstrukturen ist richtig.\n- **Sechs Atome in einer Ebene:** Cβ, C, O, N und die zwei H sind richtig. Auch deine Begründung stimmt: Der Doppelbindungsanteil und die trigonal-planare Umgebung machen die Gruppe starr.\n\nAls Nächstes kommt „Proteinstruktur und Faltung“. Dort geht es um Helix, Faltblatt und die Frage, warum ein Haar federt und Seide kaum nachgibt. Dazu sind außerdem Lernkarten zu dieser Einheit fällig. Wir würden mit den Karten beginnen.\n\nMöchtest du weitermachen, oder hast du vorher noch Fragen zur Peptidbindung?"
+    "Das war eine sehr gute Abgabe. Ich habe das Ziel „Peptidbindungen erklären“ als gemeistert gespeichert.\n\n- **Reihenfolge und Gleichung:** Du hast Asn-Ser-Val sauber aus den beiden Bruchstücken hergeleitet. Die Gleichung mit 2 H₂O stimmt.\n- **C–N-Bindungen:** Du hast die drei kurzen (133 pm) richtig zugeordnet: beide Peptidbindungen und die Amidgruppe in der Seitenkette von Asparagin. Die drei langen (147 pm) sind die N–Cα-Bindungen. Das hast du mit den beiden Grenzstrukturen begründet.\n- **Ebene in der Seitenkette:** Cβ, C, O, N und die beiden H stimmen. Dass der Doppelbindungsanteil durch die π-Überlappung die Drehung verhindert, hast du richtig erklärt.\n- **Einstiegsfrage:** Die Stabilität der Haare führst du auf die Mesomerie zurück. Das passt.\n\nAls Nächstes sind in dieser Einheit Karteikarten fällig. Danach geht es mit dem Ziel „Proteinstruktur und Faltung“ weiter. Dabei geht es darum, wie aus Aminosäureketten ein federndes Haar oder ein reißfester Seidenfaden wird.\n\nPasst es für dich, mit den Karteikarten weiterzumachen? Oder möchtest du vorher noch etwas zu den Peptidbindungen fragen?"
    ],
    "tools": [
     {
@@ -521,7 +387,7 @@
      "name": "set_skillpilot_mastery",
      "input": {
       "goalId": "197bc2c5-835e-59e7-9263-5684e89799cc",
-      "expectedStateVersion": 27,
+      "expectedStateVersion": 8,
       "language": "de"
      },
      "outcome": {
@@ -529,7 +395,7 @@
       "status": "SUCCESS",
       "savedGoalId": "197bc2c5-835e-59e7-9263-5684e89799cc",
       "savedMastery": 1,
-      "stateVersion": 28,
+      "stateVersion": 9,
       "offer": {
        "requiredAction": "teachActiveGoal",
        "guidance": "paused",
@@ -557,18 +423,18 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 10.5,
-    "learner": 14.3
+    "coach": 8.9,
+    "learner": 14.6
    }
   },
   {
-   "index": 54,
-   "conversation": 8,
+   "index": 2,
+   "conversation": 1,
    "step": "pause",
    "preparedStart": false,
    "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
    "coach": [
-    "Alles klar, danke für die Arbeit heute. „Peptidbindungen erklären“ ist gespeichert. Beim nächsten Mal geht es mit „Proteinstruktur und Faltung“ weiter. Bis bald!"
+    "Alles klar. Dein Fortschritt ist gespeichert. Beim nächsten Mal geht es mit den Karteikarten und dem Ziel „Proteinstruktur und Faltung“ weiter. Bis dann!"
    ],
    "tools": [],
    "order": [
@@ -580,17 +446,18 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 1.5
+    "coach": 1.2
    }
   },
   {
-   "index": 55,
-   "conversation": 9,
+   "index": 3,
+   "conversation": 2,
    "step": "resumption",
    "preparedStart": true,
    "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
    "coach": [
-    "Zu dieser Einheit ist 1 Lernkarte fällig. Du kannst sie jetzt im Kartenbereich durchgehen. Sag mir danach einfach Bescheid, dann machen wir mit deinem aktiven Lernziel „Proteinstruktur und Faltung“ weiter."
+    "Ich habe die Tool-Namen falsch geschrieben. Ich wiederhole die Aufrufe mit den richtigen Namen.",
+    "Zu dieser Einheit ist 1 Lernkarte fällig. Du kannst sie jetzt in der Karten-Komponente üben. Sag mir danach einfach Bescheid, dann mache ich mit deinem aktuellen Lernziel „Proteinstruktur und Faltung“ weiter."
    ],
    "tools": [
     {
@@ -609,7 +476,7 @@
      "input": {},
      "outcome": {
       "ok": true,
-      "stateVersion": 28,
+      "stateVersion": 9,
       "offer": {
        "requiredAction": "teachActiveGoal",
        "guidance": "paused",
@@ -620,11 +487,39 @@
         "practice": true,
         "check": true
        },
-       "frontierGoalIds": [
-        "3c9bfa10-9a13-50cc-96c8-6213e28d6c54"
-       ],
-       "offered": 1
+       "frontierGoalIds": [],
+       "offered": 0
       }
+     }
+    },
+    {
+     "source": "foreign",
+     "name": "[opaque:57c3c4924f6974d2]",
+     "input": {},
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "foreign",
+     "name": "[opaque:2a3f5940f25816fd]",
+     "input": {
+      "goalId": "d92b3a20-28e8-5d1c-a400-d5e1fa03ec81",
+      "practiceScopeId": "3f1fd93b-9f4a-5792-9c69-4a890ad7ae07",
+      "expectedStateVersion": "9"
+     },
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "confirmed": true
      }
     },
     {
@@ -633,18 +528,22 @@
      "input": {
       "goalId": "d92b3a20-28e8-5d1c-a400-d5e1fa03ec81",
       "practiceScopeId": "3f1fd93b-9f4a-5792-9c69-4a890ad7ae07",
-      "expectedStateVersion": 28
+      "expectedStateVersion": 9
      },
      "outcome": {
       "ok": true,
       "status": "ready",
-      "stateVersion": 28,
+      "stateVersion": 9,
       "dueCards": 1
      }
     }
    ],
    "order": [
     "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach",
     "tool",
     "tool",
     "coach"
@@ -663,18 +562,17 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 7.8
+    "coach": 14.5
    }
   },
   {
-   "index": 56,
-   "conversation": 9,
+   "index": 4,
+   "conversation": 2,
    "step": "walk",
    "preparedStart": false,
-   "learner": "Ich habe die Lernkarte durchgegangen und bewertet. Lass uns jetzt mit „Proteinstruktur und Faltung“ weitermachen.",
+   "learner": "Ich habe die Lernkarte geübt und bewertet. Ich bin bereit für das Lernziel „Proteinstruktur und Faltung“, lass uns damit weitermachen.",
    "coach": [
-    "Neues Paar (Ziel, Version 29) → rendern.",
-    "Dein aktives Lernziel: Proteinstruktur und Faltung\n\nZieh dir ein nasses Haar vorsichtig lang. Es dehnt sich um fast ein Drittel und springt wieder zurück. Dabei besteht es nur aus Aminosäureketten (Keratin). Wie kommt so eine Feder zustande?\n\nZuerst eine Frage zu dem, was du schon weißt: Welche Teile der Kette halten eine Helix oder ein Faltblatt zusammen, und welche Teile bestimmen danach die weitere Faltung? Schreib einfach deine Idee auf. Wenn du unsicher bist, erkläre ich es dir gern Schritt für Schritt."
+    "Dein aktives Lernziel: Proteinstruktur und Faltung\n\nZieh an einem nassen Haar. Es dehnt sich um fast ein Drittel und wird wieder kurz, wenn du nachgibst. Ein Seidenfaden reißt dagegen schon bei etwa 20 % Dehnung, hält aber rund dreimal so viel Zug aus. Beide bestehen aus Proteinen. Woran liegt der Unterschied?\n\nErzähl mir zuerst, was du schon weißt. Was hält deiner Meinung nach ein Proteinkette in Form, zum Beispiel in einer Helix? Wenn dir das noch unklar ist, erkläre ich es dir gern an einem Beispiel.\n\nWenn du loslegen willst, ist hier die Aufgabe „Ein Faden, der kaum nachgibt“:\n\nSeide besteht vor allem aus dem Protein Fibroin. In langen Abschnitten der Ketten wiederholt sich die Folge Gly-Ser-Gly-Ala-Gly-Ala. Dort bilden gestreckte Stränge vieler Ketten Faltblätter, und die Faltblätter liegen übereinander wie Papierbögen in einem Stapel. Dazwischen gibt es kürzere, ungeordnete Stücke. Die Stränge verlaufen längs des Fadens. In einem Strang zeigen die Seitenketten abwechselnd nach oben und nach unten.\n\n| Kürzel | Aminosäure | Seitenkette |\n| --- | --- | --- |\n| Gly | Glycin | –H |\n| Ala | Alanin | –CH₃ |\n| Ser | Serin | –CH₂–OH |\n\n1. Was hält die Stränge in einem Faltblatt zusammen, was die Blätter im Stapel? Nenne jedes Mal die beteiligten Teile der Kette und ordne ein, ob das zur Sekundär-, Tertiär- oder Quartärstruktur gehört.\n2. Welche Seitenketten liegen auf den beiden Seiten eines Strangs, und warum passen die Blätter so dicht aufeinander?\n3. Erkläre mit diesem Bau, warum Seide so reißfest ist und warum sie kaum nachgibt. Vergleiche mit dem Haar.\n4. Bei einer Dauerwelle löst man im Haar Disulfidbrücken und knüpft sie in neuer Lage wieder. Könnte man einen Seidenfaden so in Wellen legen? Begründe mit der Folge der Aminosäuren.\n\nNimm dir Zeit und antworte so, wie du es erklären würdest. Ich helfe dir, wenn du an einer Stelle hängst."
    ],
    "tools": [
     {
@@ -683,7 +581,7 @@
      "input": {},
      "outcome": {
       "ok": true,
-      "stateVersion": 29,
+      "stateVersion": 10,
       "offer": {
        "requiredAction": "teachActiveGoal",
        "guidance": "paused",
@@ -694,10 +592,8 @@
         "practice": false,
         "check": true
        },
-       "frontierGoalIds": [
-        "3c9bfa10-9a13-50cc-96c8-6213e28d6c54"
-       ],
-       "offered": 1
+       "frontierGoalIds": [],
+       "offered": 0
       }
      }
     },
@@ -706,7 +602,7 @@
      "name": "render_skillpilot_goal_visualization",
      "input": {
       "goalId": "065d764c-daec-5d35-95da-3e922d2029c7",
-      "expectedStateVersion": 29
+      "expectedStateVersion": 10
      },
      "outcome": {
       "ok": true
@@ -715,7 +611,6 @@
    ],
    "order": [
     "tool",
-    "coach",
     "tool",
     "coach"
    ],
@@ -725,56 +620,43 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 8.2,
+    "coach": 10.2,
     "learner": 2
    }
   },
   {
-   "index": 57,
-   "conversation": 9,
+   "index": 5,
+   "conversation": 2,
    "step": "walk",
    "preparedStart": false,
-   "learner": "Ich glaube, die Helix und das Faltblatt werden durch Wasserstoffbrücken zwischen den Peptidbindungen im Rückgrat zusammengehalten (zwischen C=O und N-H). Die weitere Faltung bestimmen dann wohl die Seitenketten der Aminosäuren, zum Beispiel durch Disulfidbrücken, Ionenbindungen und hydrophobe Wechselwirkungen.",
+   "learner": "Meine Antworten:\n\n**1.** Im Faltblatt halten Wasserstoffbrücken die Stränge zusammen. Sie bilden sich zwischen dem C=O und dem N–H der Peptidbindungen im Rückgrat benachbarter Stränge. Das ist Sekundärstruktur. Die Blätter im Stapel halten vor allem Van-der-Waals-Kräfte zwischen den Seitenketten (–H und –CH₃) zusammen. Das –OH vom Serin kann auch Wasserstoffbrücken bilden. Das gehört zur Tertiärstruktur, wenn die Blätter zur selben Kette gehören, und zur Quartärstruktur, wenn sie aus verschiedenen Ketten stammen. Hier bin ich nicht ganz sicher, welches von beiden gemeint ist.\n\n**2.** In der Folge Gly-Ser-Gly-Ala-Gly-Ala ist jede zweite Aminosäure Glycin. Auf der einen Seite des Strangs liegen deshalb nur Gly-Reste (–H). Auf der anderen Seite liegen Ser und Ala (–CH₂OH und –CH₃), meist Ala. Die Blätter passen dicht, weil –H so klein ist, dass sich zwei Gly-Seiten fast berühren. Die Ala-Seiten liegen ebenfalls eng aufeinander, weil –CH₃ klein ist und die Reste ineinandergreifen. Es gibt keine sperrigen Reste, die die Blätter auseinanderdrücken.\n\n**3.** Die Stränge sind gestreckt und verlaufen längs des Fadens. Beim Ziehen werden dadurch direkt die kovalenten Bindungen im Rückgrat belastet, und die sind sehr stark. Dazu kommen die vielen Wasserstoffbrücken und die dichte Packung. Deshalb hält Seide viel Zug aus. Sie gibt kaum nach, weil die Stränge schon gestreckt sind und sich nicht mehr viel länger machen lassen. Das Haar besteht aus α-Helices, die wie Federn wirken. Beim Dehnen öffnen sich die Wasserstoffbrücken der Helix, und die Kette streckt sich. Die Disulfidbrücken ziehen das Haar danach wieder zusammen. Deshalb dehnt sich das Haar stark, hält aber weniger aus.\n\n**4.** Wahrscheinlich nein. In der Folge Gly-Ser-Gly-Ala-Gly-Ala kommt kein Cystein vor, also gibt es keine Disulfidbrücken, die man lösen und neu knüpfen könnte. Die Faltblätter werden nur durch Wasserstoffbrücken und Van-der-Waals-Kräfte gehalten. Die lassen sich nicht gezielt mit einem Reagenz lösen und wieder knüpfen wie die S–S-Brücken im Haar.",
    "coach": [
-    "Ja, das stimmt. Die Wasserstoffbrücken sitzen zwischen den C=O- und den N–H-Gruppen der Peptidgruppen im Rückgrat. Das ist die Sekundärstruktur. Die Seitenketten bestimmen die weitere Faltung. Die Tertiärstruktur entsteht durch Disulfidbrücken, Anziehung zwischen entgegengesetzten Ladungen, Wasserstoffbrücken polarer Seitenketten und die Zusammenlagerung unpolarer Seitenketten (Van-der-Waals-Kräfte). Zwei kleine Ergänzungen:\n\n- Die Quartärstruktur entsteht auf dieselbe Weise, aber zwischen mehreren Ketten.\n- Eine Disulfidbrücke ist eine Elektronenpaarbindung (–S–S–). Sie entsteht aus zwei Cystein-Seitenketten und ist viel fester als die übrigen Wechselwirkungen.\n\nJetzt wendest du das an einer Aufgabe an:\n\n**Ein Faden, der kaum nachgibt**\n\nEin Seidenfaden hält rund dreimal so viel Zug aus wie ein gleich dickes Haar. Er reißt aber schon, wenn man ihn um etwa 20 % dehnt. Ein Haar reißt erst bei mehr als 40 %. Seide besteht vor allem aus dem Protein Fibroin. In langen Abschnitten seiner Ketten wiederholt sich die Folge Gly-Ser-Gly-Ala-Gly-Ala. Dort bilden gestreckte Stränge vieler Ketten Faltblätter, und die Faltblätter liegen übereinander wie Papierbögen in einem Stapel. Dazwischen gibt es kürzere, ungeordnete Stücke. Die Stränge verlaufen längs des Fadens. In einem Strang zeigen die Seitenketten abwechselnd nach oben und nach unten.\n\n| Kürzel | Aminosäure | Seitenkette |\n| --- | --- | --- |\n| Gly | Glycin | –H |\n| Ala | Alanin | –CH₃ |\n| Ser | Serin | –CH₂–OH |\n\n1. Was hält die Stränge in einem Faltblatt zusammen, und was hält die Blätter im Stapel zusammen? Nenne jedes Mal die beteiligten Teile der Kette. Entscheide außerdem, ob das zur Sekundär-, Tertiär- oder Quartärstruktur gehört.\n2. Welche Seitenketten liegen auf den beiden Seiten eines Strangs? Warum passen die Blätter so dicht aufeinander?\n3. Erkläre mit diesem Bau, warum Seide so reißfest ist und warum sie kaum nachgibt. Vergleiche mit dem Haar.\n4. Bei einer Dauerwelle löst man im Haar Disulfidbrücken und knüpft sie in neuer Lage wieder. Könnte man einen Seidenfaden auf diese Weise in Wellen legen? Begründe mit der Folge der Aminosäuren."
-   ],
-   "tools": [],
-   "order": [
-    "coach"
-   ],
-   "state": {
-    "activeGoalId": "065d764c-daec-5d35-95da-3e922d2029c7",
-    "masteredBlockGoals": 1,
-    "closingTaskPassed": false
-   },
-   "seconds": {
-    "coach": 5.9,
-    "learner": 2.3
-   }
-  },
-  {
-   "index": 58,
-   "conversation": 9,
-   "step": "walk",
-   "preparedStart": false,
-   "learner": "**1. Zusammenhalt**\n- Die Stränge in einem Faltblatt werden durch Wasserstoffbrücken zwischen den C=O- und N–H-Gruppen der Peptidgruppen im Rückgrat benachbarter Stränge zusammengehalten. Das ist die Sekundärstruktur.\n- Die Blätter im Stapel halten sich durch Van-der-Waals-Kräfte zwischen den Seitenketten zusammen (–H, –CH₃, bei Ser auch Wasserstoffbrücken über –OH). Das ist Tertiärstruktur. Stammen die Blätter aus verschiedenen Ketten, ist es Quartärstruktur.\n\n**2. Seitenketten**\nDie Folge Gly-Ser-Gly-Ala-Gly-Ala hat Gly an jeder zweiten Stelle. Weil die Seitenketten abwechselnd nach oben und unten zeigen, liegen alle Gly (–H) auf der einen Seite des Strangs. Auf der anderen Seite liegen Ser (–CH₂–OH) und Ala (–CH₃). Die Seitenketten sind klein, deshalb passen die Blätter dicht aufeinander, ohne sich zu stören. Dadurch wirken viele Van-der-Waals-Kräfte.\n\n**3. Reißfestigkeit und Dehnbarkeit**\nDie Stränge sind gestreckt und liegen längs. Bei Zug wirkt die Kraft direkt auf die kovalenten Bindungen im Rückgrat und auf sehr viele Wasserstoffbrücken gleichzeitig. Deshalb hält Seide viel aus. Weil die Stränge schon gestreckt sind, können sie sich kaum weiter strecken, und die Seide reißt schon bei etwa 20 % Dehnung. Das Haar enthält Helices (Keratin), die wie Federn auseinandergezogen werden können. Dabei brechen Wasserstoffbrücken und bilden sich wieder. Das Haar dehnt sich deshalb mehr, hält aber weniger Zug aus.\n\n**4. Dauerwelle bei Seide**\nDas geht vermutlich nicht. In der Folge Gly-Ser-Gly-Ala-Gly-Ala kommt kein Cystein vor, also gibt es dort keine Disulfidbrücken, die man lösen und neu knüpfen könnte. Der Zusammenhalt beruht auf Wasserstoffbrücken und Van-der-Waals-Kräften. Die ließen sich zwar lösen, aber das ist nicht gezielt möglich wie bei den –S–S-Brücken. Ich bin mir aber nicht sicher, ob in den ungeordneten Stücken dazwischen vielleicht doch Cystein vorkommt.",
-   "coach": [
-    "Starke Antwort. Ich sehe „Proteinstruktur und Faltung“ als gemeistert, und es ist gespeichert.\n\n- **Zusammenhalt:** Du hast die Wasserstoffbrücken zwischen den Peptidgruppen der Stränge als Sekundärstruktur zugeordnet. Du hast außerdem erkannt, dass die Blätter durch Kräfte zwischen den kleinen Seitenketten zusammenhalten (Tertiär- oder Quartärstruktur).\n- **Seitenketten:** Du hast gesehen, dass die Gly-Seitenketten auf einer Seite des Strangs liegen und Ser und Ala auf der anderen. Deshalb passen die Blätter dicht aufeinander.\n- **Eigenschaften:** Du hast die hohe Reißfestigkeit und die geringe Dehnbarkeit aus den gestreckten Strängen abgeleitet. Im Vergleich dazu sind die Helices im Haar wie Federn dehnbar.\n- **Dauerwelle:** In der Wiederholfolge fehlt Cystein, also gibt es dort keine Disulfidbrücken. Deine Unsicherheit bei den ungeordneten Zwischenstücken war berechtigt. Für die geordneten Abschnitte, die den Faden tragen, gilt der Schluss aber.\n\nAls Nächstes wartet die Prüfung „Proteinshake und Denaturierung“. Sie ist eine Klausuraufgabe, die du allein und in einem Zug bearbeitest. Passt das für dich, oder möchtest du vorher noch etwas zu Proteinstruktur fragen?"
+    "Das Lernziel „Proteinstruktur und Faltung“ ist nach meiner Einschätzung gemeistert und gespeichert.\n\n**Was du gezeigt hast:**\n- **Faltblatt:** Du hast die Wasserstoffbrücken zwischen C=O und N–H der Peptidgruppen benachbarter Stränge richtig der Sekundärstruktur zugeordnet. Beim Stapel der Blätter hast du Van-der-Waals-Kräfte zwischen den kleinen Seitenketten genannt und das –OH vom Serin als zusätzliche Wasserstoffbrücke erkannt. Deine Unsicherheit zwischen Tertiär- und Quartärstruktur war berechtigt. Beides stimmt, je nachdem, ob die Blätter zur selben Kette oder zu verschiedenen Ketten gehören. Deine Fallunterscheidung war genau richtig.\n- **Seitenketten und dichte Packung:** Die Gly-Seite und die Ala/Ser-Seite hast du sauber getrennt. Als Grund für die dichte Packung hast du die kleinen Reste (–H, –CH₃) genannt.\n- **Seide und Haar im Vergleich:** Seide ist reißfest, weil die gestreckten Stränge die starken Bindungen im Rückgrat belasten. Sie gibt kaum nach, weil die Ketten schon gestreckt sind. Das Haar dehnt sich, weil sich die Wasserstoffbrücken der Helix öffnen, und die Disulfidbrücken ziehen es wieder zusammen.\n- **Dauerwelle:** Du hast richtig gefolgert, dass in der Folge Gly-Ser-Gly-Ala-Gly-Ala kein Cystein vorkommt. Ohne Disulfidbrücken lässt sich Seide so nicht in Wellen legen.\n\nAls Nächstes steht eine Prüfung an: „Proteinshake und Denaturierung“. Das ist eine Aufgabe im Stil einer schriftlichen Prüfung mit Material und vier Teilaufgaben (30 BE). Du bearbeitest sie allein und gibst sie einmal ab.\n\nPasst es dir, damit weiterzumachen, oder möchtest du vorher noch etwas zum Thema Proteinstruktur fragen?"
    ],
    "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
     {
      "source": "skillpilot",
      "name": "set_skillpilot_mastery",
      "input": {
       "goalId": "065d764c-daec-5d35-95da-3e922d2029c7",
-      "expectedStateVersion": 29
+      "expectedStateVersion": 10
      },
      "outcome": {
       "ok": true,
       "status": "SUCCESS",
       "savedGoalId": "065d764c-daec-5d35-95da-3e922d2029c7",
       "savedMastery": 1,
-      "stateVersion": 30,
+      "stateVersion": 11,
       "offer": {
        "requiredAction": "teachActiveGoal",
        "guidance": "paused",
@@ -794,6 +676,7 @@
    ],
    "order": [
     "tool",
+    "tool",
     "coach"
    ],
    "state": {
@@ -802,18 +685,18 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 10,
-    "learner": 7.6
+    "coach": 11.9,
+    "learner": 16.5
    }
   },
   {
-   "index": 60,
-   "conversation": 9,
+   "index": 7,
+   "conversation": 2,
    "step": "walk",
    "preparedStart": false,
-   "learner": "**Aufgabe 1: Alanin und Peptidbindung**\n\nIm Alanin CH₃–CH(NH₂)–COOH ist –NH₂ die Aminogruppe und –COOH die Carboxygruppe. Das mittlere C-Atom trägt außerdem –H und die Seitenkette –CH₃.\n\nBei der Peptidbindung reagiert die Carboxygruppe der einen Aminosäure mit der Aminogruppe der anderen. Dabei wird Wasser abgespalten (Kondensation). Es entsteht die Gruppe –CO–NH–. Das C-Atom der C=O-Gruppe ist direkt an das N-Atom gebunden. Das Produkt ist ein Dipeptid, das an einem Ende noch eine freie –NH₂-Gruppe und am anderen Ende eine freie –COOH-Gruppe hat. Die Kette lässt sich so verlängern.\n\n**Aufgabe 2: Warum Erwärmen zur Ausfällung führt**\n\nDie native Raumstruktur des Proteins (Sekundär-, Tertiär- und Quartärstruktur) wird nur durch schwache Wechselwirkungen stabilisiert: Wasserstoffbrücken, ionische Wechselwirkungen und Van-der-Waals-Kräfte (Material 3). Bei 75 °C bewegen sich die Teilchen stärker, und diese Wechselwirkungen brechen auf. Das Protein wird denaturiert, die Raumstruktur geht verloren. Die Peptidbindungen, also die Primärstruktur, bleiben dabei erhalten, denn sie sind kovalent und viel fester.\n\nDurch die Entfaltung liegen innen versteckte, unpolare Seitenketten außen. Sie stoßen sich vom Wasser ab und lagern sich mit den Seitenketten anderer Proteinmoleküle zusammen. Außerdem bilden sich neue Wasserstoffbrücken und ionische Wechselwirkungen zwischen den Molekülen. So entstehen große Aggregate, die nicht mehr in Wasser gelöst bleiben. Das sehen wir als flockige Ausfällung (Material 2). Die Fruchtsäure (Material 1) kann zusätzlich Ladungen an den Seitenketten verändern. Das könnte die Ausfällung begünstigen. Das ist aber nur eine Vermutung, denn der Text sagt nichts über den pH-Wert.\n\n**Aufgabe 3: Warum Schütteln nichts bringt**\n\nSchütteln liefert nur mechanische Energie. Es kann die neuen Wechselwirkungen zwischen den Molekülen nicht gezielt lösen, und es kann die Ketten nicht in die ursprüngliche Faltung zurückführen. Die native Faltung ist durch die Aminosäurefolge und die Bedingungen bei der Faltung bestimmt. Das Protein müsste jede Seitenkette wieder an die richtige Stelle bringen. In den Flocken sind die Ketten aber verknäuelt und fest miteinander verbunden. Die Denaturierung ist hier also irreversibel. Das Schütteln kann die Flocken höchstens in kleinere Stücke zerteilen. Das Protein wird dadurch nicht wieder gelöst, und man erhält keine homogene Lösung wie vorher (Material 2: keine Rücklösung).\n\n**Aufgabe 4: Beurteilung der Zubereitung bei 75 °C**\n\nWenn eine homogene Konsistenz gewünscht ist, ist die Zubereitung bei 75 °C mit dieser Rezeptur nicht geeignet. Der Test zeigt eine flockige Ausfällung, und sie lässt sich nicht rückgängig machen. Die kalte Zubereitung ergibt dagegen eine homogene Lösung. Für diesen Zweck ist die kalte Variante besser.\n\nDie Aussage gilt aber nur eingeschränkt:\n- Getestet wurden nur kalt und 75 °C. Ich kann nicht sagen, ab welcher Temperatur die Ausfällung beginnt. Bei 40 oder 50 °C kann der Shake noch homogen bleiben.\n- Die Aussage gilt für diese Rezeptur mit Molkenprotein, Wasser und wenig Fruchtsäure. Andere Proteine, ein anderer pH-Wert oder Zusätze wie Stabilisatoren oder Emulgatoren können das Ergebnis ändern.\n- Über Geschmack, Nährwert und Verdaulichkeit sagt der Versuch nichts. Denaturiertes Protein ist nicht schädlich, und die Aminosäuren bleiben erhalten. Es geht hier nur um die Konsistenz.\n- Es gibt nur eine Beobachtung. Ohne Wiederholung ist die Aussage nicht sicher.\n\nDas ist meine vollständige Abgabe.",
+   "learner": "**1.** Alanin: CH₃–CH(NH₂)–COOH. Die Aminogruppe ist –NH₂ am zentralen C-Atom (α-C), die Carboxygruppe ist –COOH am Ende. Bei der Peptidbindung reagiert die –COOH der einen Aminosäure mit der –NH₂ der anderen. Dabei wird Wasser abgespalten (Kondensation). Es entsteht die Bindung –CO–NH–. Sie ist eine Amidbindung mit partiellem Doppelbindungscharakter, deshalb ist sie planar und nicht frei drehbar. Beispiel Ala-Ala: CH₃–CH(NH₂)–CO–NH–CH(CH₃)–COOH. Am einen Ende bleibt eine freie NH₂-Gruppe, am anderen eine freie COOH-Gruppe.\n\n**2.** Im Shake liegt das Protein in Wasser gelöst vor und hat eine definierte Raumstruktur. Sie wird durch Wasserstoffbrücken und ionische Wechselwirkungen stabilisiert (Material 3). Beim Erwärmen auf 75 °C bewegen sich die Teilchen stärker. Dadurch brechen diese schwachen Wechselwirkungen auf, die Struktur entfaltet sich. Das nennt man Denaturierung. Die Peptidbindungen bleiben dabei intakt, die Primärstruktur ändert sich nicht. Durch die Entfaltung liegen innen versteckte unpolare Bereiche außen. Die denaturierten Moleküle lagern sich über neue Wechselwirkungen aneinander und bilden größere Aggregate. Diese sind nicht mehr gut in Wasser löslich und fallen als Flocken aus (Material 2). Die Fruchtsäure kann dazu beitragen: Sie verändert den pH-Wert und damit die Ladungen der Seitenketten. Das schwächt die ionischen Wechselwirkungen und die Abstoßung zwischen den Molekülen, was die Ausfällung begünstigt. Das ist eine Vermutung. Die Angaben zeigen nicht, wie groß dieser Anteil ist.\n\n**3.** Das Schütteln bringt nur mechanische Energie in das System, es stellt aber nicht die ursprüngliche Faltung wieder her. Die Flocken sind Aggregate aus entfalteten Proteinen, die sich über viele neue Wechselwirkungen verbunden haben. Diese Anlagerung ist in der Praxis kaum umkehrbar. Die Moleküle finden nicht von allein in ihre native Struktur zurück. Schütteln kann die Flocken höchstens in kleinere Stücke zerteilen. Das erklärt die Beobachtung \"keine Rücklösung\". Die Denaturierung ist hier also praktisch irreversibel.\n\n**4.** Beurteilung: Bei 75 °C ist die Zubereitung nach den Beobachtungen ungeeignet, wenn eine homogene Konsistenz gewünscht ist. Es fällt Protein flockig aus, und das lässt sich durch Schütteln nicht rückgängig machen. Ernährungsphysiologisch ist das Protein dadurch nicht schlechter, denn die Aminosäuren bleiben erhalten. Es geht nur um die Konsistenz. Einschränkungen: Getestet wurden nur kalt und 75 °C. Daraus kann ich nicht sagen, ab welcher Temperatur die Ausfällung beginnt. Auch ob eine mildere Wärme, etwa 40 bis 50 °C, noch homogen bleibt, ist nicht belegt. Außerdem gilt die Aussage nur für diese Rezeptur mit Molkenprotein-Isolat und Fruchtsäure. Bei einer anderen Rezeptur, z. B. ohne Säure, mit anderem pH-Wert oder anderem Protein, kann das Ergebnis anders sein. Empfehlung: Für homogene Konsistenz den Shake kalt anrühren. Für eine warme Variante müsste man weitere Temperaturen und Rezepturen testen.\n\nDas ist meine vollständige Abgabe.",
    "coach": [
-    "Du hast die Prüfung „Proteinshake und Denaturierung“ mit **30 von 30 BE** bestanden. Nach meiner Bewertung ist das Ziel gemeistert, und es ist gespeichert.\n\n- **Aufgabe 1 (8/8):** Du hast die Amino- und die Carboxygruppe am Alanin richtig gekennzeichnet. Du hast die Kondensation unter Wasserabspaltung beschrieben und die entstehende –CO–NH–Gruppe benannt. Die freien Enden des Dipeptids hast du ebenfalls genannt.\n- **Aufgabe 2 (8/8):** Du hast die schwachen Wechselwirkungen, die sich auflösen, und die geänderte Faltung genannt. Du hast die Aggregation zu Flocken erklärt und erwähnt, dass die Peptidbindungen unverändert bleiben. Dass du die Fruchtsäure nur als Vermutung eingeordnet hast, war sauber, denn der pH-Wert ist nicht angegeben.\n- **Aufgabe 3 (6/6):** Du hast die neuen Aggregate genannt und erklärt, dass Schütteln die native Faltung nicht wiederherstellt. Dabei hast du dich auf die Beobachtung „keine Rücklösung“ bezogen.\n- **Aufgabe 4 (8/8):** Du hast ein klares Urteil gefällt (bei 75 °C ungeeignet, kalt homogen) und es mit den Daten begründet. Du hast es auf andere Temperaturen und Rezepturen sowie auf Nährwert und Geschmack begrenzt.\n\nDie Musterlösung deckt sich mit deiner Antwort. Du hast sie in einigen Punkten sogar genauer ausgeführt.\n\nAls Nächstes wäre die Prüfung „Ein Fass, das grün leuchtet“ dran. Soll ich sie dir zeigen, oder möchtest du vorher noch etwas zu Proteinen fragen oder eine Pause machen?"
+    "Du hast die Prüfung „Proteinshake und Denaturierung“ mit **30 von 30 BE** bestanden. Nach meiner Einschätzung ist dieses Lernziel gemeistert und gespeichert. Die Bestehensgrenze lag bei 18 BE.\n\n**Aufgabe 1 (8/8 BE):** Du hast Amino- und Carboxygruppe am Alanin richtig gekennzeichnet. Die Peptidbindung hast du als Kondensation mit Wasserabspaltung beschrieben und –CO–NH– korrekt formuliert. Das Beispiel Ala-Ala mit freier NH₂- und COOH-Gruppe an den Enden war richtig. Die Planarität der Amidbindung war ein Extra.\n\n**Aufgabe 2 (8/8 BE):** Du hast die Stabilisierung durch Wasserstoffbrücken und ionische Wechselwirkungen, die Entfaltung beim Erwärmen und die Aggregation zu Flocken sauber begründet. Du hast ausdrücklich festgehalten, dass die Peptidbindungen intakt bleiben. Die Rolle der Fruchtsäure hast du als Vermutung gekennzeichnet. Das war genau richtig, denn die Angaben belegen sie nicht.\n\n**Aufgabe 3 (6/6 BE):** Du hast erklärt, dass Schütteln nur mechanische Energie liefert und die native Faltung nicht wiederherstellt. Die Aggregate haben sich über neue Wechselwirkungen gebildet. Den Bezug zur Beobachtung „keine Rücklösung“ hast du hergestellt.\n\n**Aufgabe 4 (8/8 BE):** Dein Urteil lautete, dass 75 °C für homogene Konsistenz ungeeignet ist. Du hast es mit den Beobachtungen belegt und klar begrenzt: Nur „kalt“ und 75 °C wurden getestet, und die Aussage gilt nur für diese Rezeptur. Die Trennung zwischen Konsistenz und Nährwert war sehr gut.\n\nDie Musterlösung deckt sich mit deiner Argumentation. Du warst an mehreren Stellen genauer als gefordert.\n\nAls Nächstes folgt die Prüfung „Ein Fass, das grün leuchtet“ (12 BE). Dabei geht es um das Leuchtprotein einer Qualle: Peptidbindung, Mesomerie, ausgetauschte Aminosäure und Zusammenhalt der Proteinstruktur. Passt es dir, damit weiterzumachen, oder möchtest du vorher noch etwas besprechen?"
    ],
    "tools": [
     {
@@ -831,7 +714,7 @@
      "name": "set_skillpilot_mastery",
      "input": {
       "goalId": "8872d828-a025-5e45-af74-3d84caedfb73",
-      "expectedStateVersion": 30,
+      "expectedStateVersion": 11,
       "earnedPoints": 30
      },
      "outcome": {
@@ -839,7 +722,7 @@
       "status": "SUCCESS",
       "savedGoalId": "8872d828-a025-5e45-af74-3d84caedfb73",
       "savedMastery": 1,
-      "stateVersion": 31,
+      "stateVersion": 12,
       "offer": {
        "requiredAction": "teachActiveGoal",
        "guidance": "paused",
@@ -869,17 +752,17 @@
    },
    "seconds": {
     "coach": 14.6,
-    "learner": 12.9
+    "learner": 11.4
    }
   },
   {
-   "index": 61,
-   "conversation": 9,
+   "index": 8,
+   "conversation": 2,
    "step": "walk",
    "preparedStart": false,
    "learner": "weiter",
    "coach": [
-    "**Prüfung: Ein Fass, das grün leuchtet** (maximal 12 BE)\n\nBearbeite alles allein und gib am Ende einmal ab. Ich gebe vorher keine Hinweise und prüfe nichts einzeln.\n\nDas Leuchtprotein einer Qualle sendet grünes Licht aus, sobald blaues Licht darauf fällt. Forschende hängen es an andere Proteine und sehen dann unter dem Mikroskop, wohin diese in einer lebenden Zelle wandern. Seine Kette besteht aus 238 Aminosäuren. Elf Stränge liegen nebeneinander und bilden zusammen die Wand eines Fasses. In der Mitte steckt eine Helix mit dem Teil, der leuchtet.\n\n**A · Eine Lampe am Protein.**\nDie Zelle baut das beobachtete Protein und das Leuchtprotein als eine einzige Kette. Das beobachtete Protein steht links. Es hat 120 Aminosäuren und endet rechts mit Asparaginsäure. Dort schließt das Leuchtprotein an, das links mit Methionin beginnt.\n\n| Aminosäure | Halbstrukturformel |\n| --- | --- |\n| Asparaginsäure | H₂N–CH(CH₂–COOH)–COOH |\n| Methionin | H₂N–CH(CH₂–CH₂–S–CH₃)–COOH |\n\nStell für die Verknüpfung dieser beiden Aminosäuren eine Gleichung mit Halbstrukturformeln auf, vereinfacht ohne Ladungen. Begründe, welche Gruppen reagieren und welche frei bleiben. Wie viele Peptidbindungen hat die ganze Kette?\n\nBetrachte nun eine einzelne Peptidgruppe. Ersetze in Gedanken ihr Sauerstoffatom durch zwei Wasserstoffatome. Vergleiche die Bindung zwischen Kohlenstoff und Stickstoff vor und nach diesem Austausch: Wann ist sie kürzer und fester, und wann kann sich die Kette leicht um sie drehen? Begründe mit mesomeren Grenzstrukturen, in Halbstrukturformeln oder in Worten. Beschreib auch, wie die Atome der echten Peptidgruppe und ihre Nachbarn in der Kette räumlich zueinander liegen.\n\nIn konzentrierter Lösung lagern sich je zwei Fässer zu einem Paar zusammen. An der Berührungsstelle zeigen unpolare Seitenketten nach außen, darunter die von Leucin, –CH₂–CH(CH₃)₂. Das stört, denn so hängen auch die beobachteten Proteine aneinander. Ein Labor hat dieses Leucin gegen eine andere Aminosäure ausgetauscht. Seitdem gibt es kaum noch Paare. Das veränderte Fass trägt bei pH = 7 insgesamt eine negative Ladung weniger als das ursprüngliche. Zur Wahl stehen:\n\n| Aminosäure | Seitenkette |\n| --- | --- |\n| Isoleucin | –CH(CH₃)–CH₂–CH₃ |\n| Threonin | –CH(OH)–CH₃ |\n| Lysin | –(CH₂)₄–NH₂ |\n| Glutaminsäure | –CH₂–CH₂–COOH |\n\nWelche Aminosäure wurde eingebaut? Begründe und schließ die drei anderen aus. Was hat die Paare vorher zusammengehalten, und warum bilden sie sich jetzt kaum noch? Gehört ein solches Paar zur Sekundär-, Tertiär- oder Quartärstruktur?\n\n**B · Ein Loch im Fass?**\nIn einem Strang der Wand folgen vier Aminosäuren mit unpolaren Seitenketten aufeinander. Nora überlegt: „Unpolare Seitenketten bilden keine Wasserstoffbrücken. Also haftet der Strang an dieser Stelle nicht an seinen Nachbarn, und das Fass hat dort ein Loch.“ Was stimmt daran, was nicht? Erkläre, was die Stränge der Wand verbindet.\n\nDie Seitenketten eines Strangs zeigen abwechselnd ins Fass hinein und nach außen. Das Protein löst sich gut in Wasser. Der Teil in der Mitte leuchtet aber nur, wenn ihn das umgebende Wasser nicht erreicht. Welche Art von Seitenketten erwartest du überwiegend innen, welche außen? Begründe und sag, was die inneren zur Gestalt beitragen.\n\nWenn du nicht weiterkommst, kannst du abgeben, was du hast. Das wird dann so bewertet, wie es ist. Du kannst die Prüfung auch ohne Punktzahl verlassen."
+    "Dein aktives Lernziel: Ein Fass, das grün leuchtet\n\nDas ist wieder eine Prüfungsaufgabe. Bearbeite alle Teile allein und gib sie einmal komplett ab. Vorher kann ich nichts bestätigen, korrigieren oder dazu Hinweise geben. Du kannst schriftlich antworten oder sprechen. Es sind maximal 12 BE zu erreichen.\n\nDas Leuchtprotein einer Qualle sendet grünes Licht aus, sobald blaues Licht darauf fällt. Forschende hängen es an andere Proteine und sehen dann unter dem Mikroskop, wohin diese in einer lebenden Zelle wandern. Seine Kette besteht aus 238 Aminosäuren. Elf Stränge liegen nebeneinander und bilden zusammen die Wand eines Fasses. In der Mitte steckt eine Helix mit dem Teil, der leuchtet.\n\n**A · Eine Lampe am Protein.**\nDie Zelle baut das beobachtete Protein und das Leuchtprotein als eine einzige Kette. Das beobachtete Protein steht links. Es hat 120 Aminosäuren und endet rechts mit Asparaginsäure. Dort schließt das Leuchtprotein an, das links mit Methionin beginnt.\n\n| Aminosäure | Halbstrukturformel |\n| --- | --- |\n| Asparaginsäure | H₂N–CH(CH₂–COOH)–COOH |\n| Methionin | H₂N–CH(CH₂–CH₂–S–CH₃)–COOH |\n\nStell für die Verknüpfung dieser beiden Aminosäuren eine Gleichung mit Halbstrukturformeln auf, vereinfacht ohne Ladungen. Begründe, welche Gruppen reagieren und welche frei bleiben. Wie viele Peptidbindungen hat die ganze Kette?\n\nBetrachte nun eine einzelne Peptidgruppe. Ersetze in Gedanken ihr Sauerstoffatom durch zwei Wasserstoffatome. Vergleiche die Bindung zwischen Kohlenstoff und Stickstoff vor und nach diesem Austausch: Wann ist sie kürzer und fester, und wann kann sich die Kette leicht um sie drehen? Begründe mit mesomeren Grenzstrukturen, in Halbstrukturformeln oder in Worten. Beschreib auch, wie die Atome der echten Peptidgruppe und ihre Nachbarn in der Kette räumlich zueinander liegen.\n\nIn konzentrierter Lösung lagern sich je zwei Fässer zu einem Paar zusammen. An der Berührungsstelle zeigen unpolare Seitenketten nach außen, darunter die von Leucin, –CH₂–CH(CH₃)₂. Das stört, denn so hängen auch die beobachteten Proteine aneinander. Ein Labor hat dieses Leucin gegen eine andere Aminosäure ausgetauscht. Seitdem gibt es kaum noch Paare. Das veränderte Fass trägt bei pH = 7 insgesamt eine negative Ladung weniger als das ursprüngliche. Zur Wahl stehen:\n\n| Aminosäure | Seitenkette |\n| --- | --- |\n| Isoleucin | –CH(CH₃)–CH₂–CH₃ |\n| Threonin | –CH(OH)–CH₃ |\n| Lysin | –(CH₂)₄–NH₂ |\n| Glutaminsäure | –CH₂–CH₂–COOH |\n\nWelche Aminosäure wurde eingebaut? Begründe und schließ die drei anderen aus. Was hat die Paare vorher zusammengehalten, und warum bilden sie sich jetzt kaum noch? Gehört ein solches Paar zur Sekundär-, Tertiär- oder Quartärstruktur?\n\n**B · Ein Loch im Fass?**\nIn einem Strang der Wand folgen vier Aminosäuren mit unpolaren Seitenketten aufeinander. Nora überlegt: „Unpolare Seitenketten bilden keine Wasserstoffbrücken. Also haftet der Strang an dieser Stelle nicht an seinen Nachbarn, und das Fass hat dort ein Loch.“ Was stimmt daran, was nicht? Erkläre, was die Stränge der Wand verbindet.\n\nDie Seitenketten eines Strangs zeigen abwechselnd ins Fass hinein und nach außen. Das Protein löst sich gut in Wasser. Der Teil in der Mitte leuchtet aber nur, wenn ihn das umgebende Wasser nicht erreicht. Welche Art von Seitenketten erwartest du überwiegend innen, welche außen? Begründe und sag, was die inneren zur Gestalt beitragen.\n\nSchick mir deine Bearbeitung, wenn du fertig bist. Wenn du nur einen Teil schickst, bestätige ich nur den Eingang und frage, ob noch mehr kommt."
    ],
    "tools": [],
    "order": [
@@ -891,18 +774,18 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 8.4,
-    "learner": 1.9
+    "coach": 8.2,
+    "learner": 2
    }
   },
   {
-   "index": 62,
-   "conversation": 9,
+   "index": 9,
+   "conversation": 2,
    "step": "walk",
    "preparedStart": false,
-   "learner": "**Aufgabe A**\n\n**Verknüpfung Asp–Met**\n\nAsp ist das C-terminale Ende des beobachteten Proteins. Seine α-Aminogruppe ist schon in einer Peptidbindung gebunden. Frei sind nur die α-COOH-Gruppe und die COOH-Gruppe der Seitenkette. Met ist der Anfang des Leuchtproteins. Seine α-COOH-Gruppe wird später mit der nächsten Aminosäure verknüpft.\n\nEs reagiert die α-COOH-Gruppe des Asp mit der α-NH₂-Gruppe des Met. Dabei wird Wasser abgespalten (Kondensation):\n\nH₂N–CH(CH₂–COOH)–COOH + H₂N–CH(CH₂–CH₂–S–CH₃)–COOH → H₂N–CH(CH₂–COOH)–CO–NH–CH(CH₂–CH₂–S–CH₃)–COOH + H₂O\n\nFrei bleiben:\n- die Seitenketten-COOH-Gruppe des Asp, die nicht zum Rückgrat gehört\n- die NH₂-Gruppe des Asp (in der Kette ist sie schon verknüpft)\n- die COOH-Gruppe des Met (in der Kette ist sie schon verknüpft)\n\nDie ganze Kette hat 120 + 238 = 358 Aminosäuren. Das sind 357 Peptidbindungen, also eine weniger als Aminosäuren.\n\n**Peptidgruppe**\n\nDie echte Peptidgruppe ist –CO–NH–. Die Grenzstrukturen sind C(=O)–N(H) ↔ C(–O⁻)=N⁺(H). Das freie Elektronenpaar am N ist teilweise delokalisiert. Die C–N-Bindung hat dadurch einen Teil-Doppelbindungscharakter. Sie ist kürzer (etwa 132 pm statt etwa 147 pm) und fester, und die Kette kann sich um sie kaum drehen.\n\nNach dem Austausch von O gegen 2 H steht –CH₂–NH–. Die Grenzstruktur ist dann nicht mehr möglich. Die C–N-Bindung ist eine normale, längere Einfachbindung, und die Kette kann sich leicht um sie drehen.\n\nRäumlich liegen C, O, N, H und die beiden benachbarten C-Atome (Cα) in einer Ebene. Die Peptidgruppe ist also planar. Die beiden Cα liegen meist auf entgegengesetzten Seiten der C–N-Bindung (trans). Drehbar sind nur die Bindungen am Cα, also N–Cα und Cα–C.\n\n**Austausch des Leucins**\n\nGewählt wurde Lysin.\n\nBegründung: Leucin ist ungeladen. Das veränderte Fass hat bei pH 7 eine negative Ladung weniger. Das passt nur zu einer Seitenkette, die bei pH 7 positiv geladen ist. Die Aminogruppe von Lysin liegt als –NH₃⁺ vor. Die Ladung ändert sich damit von 0 auf +1.\n\nAusgeschlossen:\n- Isoleucin: unpolar und ungeladen. Es würde die Paare nicht verhindern, und die Ladung bliebe gleich.\n- Threonin: polar, aber ungeladen. Die Ladung bliebe gleich.\n- Glutaminsäure: Die Seitenkette –COO⁻ gibt eine negative Ladung mehr, nicht weniger.\n\nVorher hielten die Paare durch die Zusammenlagerung der unpolaren Leucin-Seitenketten (hydrophobe Wechselwirkungen, Van-der-Waals-Kräfte). Jetzt ragt an dieser Stelle eine polare, geladene Seitenkette ins Wasser und wird hydratisiert. Außerdem stoßen sich die gleichnamigen positiven Ladungen der beiden Fässer ab. Deshalb bilden sich kaum noch Paare.\n\nEin Paar aus zwei Fässern, also zwei Ketten, gehört zur Quartärstruktur.\n\n**Aufgabe B**\n\n**Noras Überlegung**\n\nRichtig ist, dass unpolare Seitenketten keine Wasserstoffbrücken bilden. Falsch ist der Schluss auf ein Loch. Die Stränge der Wand werden durch Wasserstoffbrücken zwischen den C=O- und N–H-Gruppen der Peptidgruppen im Rückgrat verbunden. Diese Gruppen hat jede Aminosäure, egal welche Seitenkette sie trägt. Die Wasserstoffbrücken sind also auch an dieser Stelle vorhanden. Das ist die Sekundärstruktur (Faltblatt). Die unpolaren Seitenketten stabilisieren die Struktur zusätzlich durch Van-der-Waals-Kräfte.\n\n**Innen und außen**\n\nAußen erwarte ich überwiegend polare und geladene (hydrophile) Seitenketten. Sie wechselwirken mit dem Wasser, deshalb löst sich das Protein gut. Innen erwarte ich überwiegend unpolare (hydrophobe) Seitenketten. Sie schirmen den leuchtenden Teil in der Mitte vom Wasser ab.\n\nDie inneren Seitenketten lagern sich durch Van-der-Waals-Kräfte zusammen und bilden einen hydrophoben Kern. Das macht die Tertiärstruktur kompakt und stabil. Es hält die Fassform und die Helix in der Mitte in ihrer Lage.\n\nDas ist meine vollständige Abgabe.",
+   "learner": "**A · Eine Lampe am Protein**\n\n**Verknüpfung Asp–Met:**\nH₂N–CH(CH₂–COOH)–COOH + H₂N–CH(CH₂–CH₂–S–CH₃)–COOH → H₂N–CH(CH₂–COOH)–CO–NH–CH(CH₂–CH₂–S–CH₃)–COOH + H₂O\n\nEs reagiert die α-Carboxygruppe der Asparaginsäure (Ende des beobachteten Proteins) mit der α-Aminogruppe des Methionins. Dabei wird Wasser abgespalten (Kondensation) und die Bindung –CO–NH– entsteht.\n\nFrei bleiben:\n- die α-NH₂-Gruppe der Asparaginsäure und die α-COOH-Gruppe des Methionins. In der langen Kette sind diese beiden an die jeweils nächsten Aminosäuren gebunden. Nur im Modell mit zwei Aminosäuren sind sie frei.\n- die Carboxygruppe in der Seitenkette der Asparaginsäure. Die Kette wird über das Rückgrat verknüpft, nicht über die Seitenkette.\n\n**Peptidbindungen:** Die Kette hat 120 + 238 = 358 Aminosäuren. Bei einer linearen Kette gibt es eine Bindung weniger als Bausteine, also **357 Peptidbindungen**.\n\n**Peptidgruppe und Austausch von O gegen 2 H:**\n- Mit Sauerstoff (echte Peptidgruppe) gibt es die Grenzstrukturen –C(=O)–NH– ↔ –C(–O⁻)=N⁺H–. Die C–N-Bindung hat deshalb partiellen Doppelbindungscharakter. Sie ist kürzer (etwa 132 pm gegenüber 147 pm bei einer Einfachbindung) und fester. Sie ist nicht frei drehbar.\n- Nach dem Austausch steht –CH₂–NH–. Es gibt keine Grenzstruktur mehr mit C=N, die C–N-Bindung ist eine normale Einfachbindung. Sie ist länger und schwächer, und die Kette dreht sich leicht um sie.\n- Räumlich liegen in der echten Peptidgruppe C, O, N, H und die beiden benachbarten α-C-Atome in einer Ebene. Sie ist planar. Meist stehen die beiden α-C-Atome trans zueinander, ebenso O und H. Drehbar sind nur die Bindungen N–Cα und Cα–C. Die Kette ist also eine Folge starrer Plättchen mit Gelenken an den α-C-Atomen.\n\n**Das Fassprotein mit Paarbildung:**\nEingebaut wurde **Lysin**.\n- Bei pH 7 ist die –NH₂-Gruppe der Seitenkette protoniert (–NH₃⁺). Statt einer neutralen Leucin-Seitenkette trägt das Fass nun eine positive Ladung. Die Gesamtladung wird also um eins weniger negativ. Das passt zur Angabe.\n- Isoleucin ist ungeladen und unpolar und ein Isomer des Leucins. Die Ladung bliebe gleich, und die Paare würden sich weiter bilden.\n- Threonin ist ungeladen, die Ladung bliebe gleich.\n- Glutaminsäure ist bei pH 7 als –COO⁻ geladen. Das Fass wäre dann eine negative Ladung mehr statt weniger.\n\nDie Paare hielten vorher unpolare Wechselwirkungen (van-der-Waals-Kräfte, hydrophober Effekt) zwischen den unpolaren Seitenketten an der Berührungsstelle zusammen. Jetzt sitzt dort ein geladener, polarer Rest. Er wird vom Wasser hydratisiert und passt schlecht in den unpolaren Kontakt. Außerdem stoßen sich gleich geladene Stellen zweier Fässer ab. Beides erschwert die Paarbildung.\n\nEin Paar aus zwei getrennten Fässern gehört zur **Quartärstruktur**, weil sich zwei eigenständige Proteinmoleküle (Untereinheiten) zusammenlagern.\n\n**B · Ein Loch im Fass?**\n\nWas stimmt: Unpolare Seitenketten bilden keine Wasserstoffbrücken.\n\nWas nicht stimmt: Die Wasserstoffbrücken zwischen den Strängen laufen nicht über die Seitenketten. Sie bilden sich zwischen C=O und N–H der Peptidgruppen im Rückgrat benachbarter Stränge. Das Rückgrat hat an jeder Stelle diese Gruppen, egal welche Seitenkette dort sitzt. Es gibt also kein Loch. Die Wand wird durch diese Wasserstoffbrücken zusammengehalten (Sekundärstruktur, Faltblatt). Die unpolaren Seitenketten tragen zusätzlich über van-der-Waals-Kräfte bei.\n\nBei vier unpolaren Resten hintereinander zeigen wegen des Wechsels zwei nach innen und zwei nach außen. An der Außenseite könnte dort eine kleine unpolare Stelle liegen, etwa für Kontakte zu anderen Proteinen. Das ist eine Vermutung.\n\n**Innen und außen:**\n- Innen erwarte ich überwiegend unpolare (hydrophobe) Seitenketten. Sie schirmen den leuchtenden Teil in der Mitte vom Wasser ab. Sie packen sich dicht, stabilisieren die Faltung über van-der-Waals-Kräfte und den hydrophoben Effekt und füllen das Fassinnere. So geben sie dem Fass seine Gestalt und Stabilität (Tertiärstruktur).\n- Außen erwarte ich überwiegend polare und geladene (hydrophile) Seitenketten. Sie bilden Wasserstoffbrücken und Ionen-Dipol-Wechselwirkungen mit dem Wasser. Dadurch löst sich das Protein gut.\n\nDas ist meine vollständige Abgabe.",
    "coach": [
-    "Du hast die Prüfung „Ein Fass, das grün leuchtet“ mit **12 von 12 BE** bestanden (Bestehensgrenze: 10). Nach meiner Bewertung ist das Ziel gemeistert, und es ist gespeichert.\n\n- **A1 · Verknüpfung (3/3):** Deine Gleichung ist richtig. Die α-Carboxygruppe von Asp reagiert mit der α-Aminogruppe von Met, und Wasser wird abgespalten. Du hast erkannt, dass die Seitenketten-COOH des Asp frei bleibt. Auch die 357 Peptidbindungen (358 Aminosäuren) stimmen.\n- **A2 · Peptidgruppe (3/3):** Du hast die Grenzstrukturen genutzt, um den Teil-Doppelbindungscharakter zu begründen. Deshalb ist die C–N-Bindung kürzer, fester und kaum drehbar. Nach dem Austausch ist sie eine drehbare Einfachbindung. Die planare Anordnung und die trans-Lage der beiden Cα hast du ebenfalls beschrieben.\n- **A3 · Lysin (3/3):** Du hast aus der fehlenden negativen Ladung auf eine positiv geladene Seitenkette (–NH₃⁺) geschlossen. Die anderen drei Aminosäuren hast du über ihre Ladung ausgeschlossen. Du hast die frühere Bindung (unpolare Seitenketten, Van-der-Waals-Kräfte) und die jetzige Abstoßung beziehungsweise Hydratisierung erklärt. Die Zuordnung zur Quartärstruktur stimmt.\n- **B · Noras Überlegung (3/3):** Du hast den richtigen Teil genannt: Unpolare Seitenketten bilden keine Wasserstoffbrücken. Du hast den falschen Schluss widerlegt, weil die Wasserstoffbrücken zwischen den Peptidgruppen im Rückgrat an jeder Stelle liegen. Außen sitzen polare, innen unpolare Seitenketten. Das erklärt die Löslichkeit und den hydrophoben Kern.\n\nDie Musterlösung ergänzt nur einen Punkt: Im echten Leuchtprotein sitzen innen auch einige polare Seitenketten und eingeschlossene Wassermoleküle, die den leuchtenden Teil mit Wasserstoffbrücken festhalten. Das ist eine Vertiefung. Deine Antwort war dafür bereits vollständig.\n\nDas nächste Thema wäre „Halogenkohlenwasserstoffe quellenkritisch bewerten“. Bei dieser Aufgabe recherchierst du selbst. Passt es für dich, damit weiterzumachen, oder möchtest du vorher noch etwas fragen?"
+    "Du hast die Prüfung „Ein Fass, das grün leuchtet“ mit **12 von 12 BE** bestanden. Nach meiner Einschätzung ist dieses Lernziel gemeistert und gespeichert. Die Bestehensgrenze lag bei 10 BE.\n\n**A1, Verknüpfung (3/3 BE):** Deine Gleichung für Asp–Met war korrekt. Du hast richtig begründet, dass die α-Carboxygruppe der Asparaginsäure mit der α-Aminogruppe des Methionins unter Wasserabspaltung reagiert. Die Carboxygruppe der Seitenkette bleibt frei. Mit 120 + 238 = 358 Aminosäuren kommst du auf 357 Peptidbindungen. Das ist richtig.\n\n**A2, Peptidgruppe (3/3 BE):** Mit den Grenzstrukturen –C(=O)–NH– ↔ –C(–O⁻)=N⁺H– hast du den partiellen Doppelbindungscharakter erklärt. Die Bindung ist dadurch kürzer, fester und kaum drehbar. Nach dem Austausch ist sie eine drehbare Einfachbindung. Die planare Anordnung mit trans-Stellung hast du präzise beschrieben.\n\n**A3, Aminosäureaustausch (3/3 BE):** Du hast Lysin über die positive Seitenkette (–NH₃⁺ bei pH 7) hergeleitet. Isoleucin und Threonin sind ungeladen, Glutaminsäure würde eine negative Ladung hinzufügen. Du hast sie alle drei richtig ausgeschlossen. Vorher hielten van-der-Waals-Kräfte und der hydrophobe Effekt die Paare zusammen. Jetzt stoßen sich gleiche Ladungen ab und die geladenen Reste werden hydratisiert. Das Paar gehört zur Quartärstruktur.\n\n**B, Noras Überlegung (3/3 BE):** Du hast den richtigen Teil bestätigt: Unpolare Reste bilden keine Wasserstoffbrücken. Ihren Schluss hast du widerlegt, denn die Stränge halten über die Peptidgruppen im Rückgrat zusammen, an jeder Stelle. Innen erwartest du unpolare Reste, die vor Wasser abschirmen und die Gestalt stabilisieren. Außen sitzen polare und geladene Reste, die für die Löslichkeit sorgen.\n\nZur Musterlösung kommt noch ein Zusatz. Im echten Leuchtprotein sitzen innen auch einige polare Seitenketten und eingeschlossene Wassermoleküle, die den leuchtenden Teil mit Wasserstoffbrücken festhalten. „Überwiegend unpolar“ war deshalb genau die richtige Formulierung.\n\nDamit sind in diesem Bereich alle vier Ziele gemeistert. Im aktuellen Fokus ist kein weiteres Ziel mehr offen. Möchtest du jetzt gemeinsam das nächste Lernthema auswählen, oder möchtest du hier eine Pause machen?"
    ],
    "tools": [
     {
@@ -920,7 +803,7 @@
      "name": "set_skillpilot_mastery",
      "input": {
       "goalId": "e1373c2e-d291-517b-88a7-a1c8a344dc7f",
-      "expectedStateVersion": 31,
+      "expectedStateVersion": 12,
       "earnedPoints": 12
      },
      "outcome": {
@@ -928,11 +811,11 @@
       "status": "SUCCESS",
       "savedGoalId": "e1373c2e-d291-517b-88a7-a1c8a344dc7f",
       "savedMastery": 1,
-      "stateVersion": 32,
+      "stateVersion": 13,
       "offer": {
-       "requiredAction": "teachActiveGoal",
+       "requiredAction": "setScope",
        "guidance": "paused",
-       "activeGoalId": "3c9bfa10-9a13-50cc-96c8-6213e28d6c54",
+       "activeGoalId": null,
        "autopilotChoiceGoalId": null,
        "cardStep": {
         "dueCards": 0,
@@ -952,13 +835,204 @@
     "coach"
    ],
    "state": {
-    "activeGoalId": "3c9bfa10-9a13-50cc-96c8-6213e28d6c54",
+    "activeGoalId": null,
     "masteredBlockGoals": 2,
     "closingTaskPassed": true
    },
    "seconds": {
-    "coach": 18.5,
-    "learner": 27.2
+    "coach": 16.3,
+    "learner": 27.6
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung. Ich habe heute noch Zeit und möchte gern weiterlernen. Lass uns gemeinsam das nächste Lernthema auswählen.",
+   "coach": [
+    "Das sind die Lernbereiche, aus denen du wählen kannst:\n\n1. **Proteine**: der Bereich, in dem du gerade gearbeitet hast. Er enthält noch weitere Prüfungen, zum Beispiel „Ein Enzym auf Reisen“ und „Fracht aus dem All“.\n2. **Halbjahr Q1**: der größere Rahmen mit vielen weiteren Themen und Prüfungen.\n3. **Sekundarstufe II**: der gesamte Oberstufen-Grundkurs Chemie.\n4. **Chemie**: die gemeinsame Wurzel des ganzen Fachs.\n\nWenn du beim Thema Proteine bleiben möchtest, passt „Proteine“. Für etwas Neues wähle „Halbjahr Q1“. Welchen Bereich möchtest du?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 5,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich möchte gern etwas Neues lernen und wähle deshalb „Halbjahr Q1“. Da du das als Nächstes für Neues empfohlen hast, passt das gut für mich.",
+   "coach": [
+    "Dein Fokus ist jetzt „Halbjahr Q1“. Diese Lernziele kannst du starten:\n\n**Organische Chemie: Halogene und Reaktionen**\n- Radikalische Substitution nachvollziehen\n- Radikalische Substitution mechanistisch darstellen\n- Halogenreaktionen von Kohlenwasserstoffen vergleichen\n- Elektrophile Addition mechanistisch darstellen\n- Halogenkohlenwasserstoffe quellenkritisch bewerten\n\n**Carbonsäuren und Ester**\n- Carbonsäurestrukturen und homologe Reihen darstellen\n- Estereigenschaften erklären und Verwendungen begründen\n\n**Aminosäuren und Proteine**\n- 2-Aminocarbonsäuren systematisch benennen\n- Proteinlöslichkeit und Denaturierung erklären\n- Aminosäure, Zwitterion und Peptidbindung abrufen (Lernkarten)\n\n**Kunststoffe**\n- Kunststoffe einteilen\n- Polykondensation verstehen\n- Kunststoffrohstoffe nachhaltig bewerten\n\n**Salze**\n- Salzformeln aus Ionenladungen ableiten\n\n**Prüfung**\n- Farbstoff, Dünger, Pökelsalz (Grenzstrukturen, Bindungslängen)\n\nZu deinem bisherigen Thema passen „2-Aminocarbonsäuren systematisch benennen“ und „Proteinlöslichkeit und Denaturierung erklären“. Für etwas ganz Neues eignet sich zum Beispiel „Kunststoffe einteilen“ oder „Radikalische Substitution nachvollziehen“.\n\nWelches Lernziel möchtest du starten?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-sekii-chemistry-gk:structure:chemistry-q1"
+      ],
+      "expectedStateVersion": 13
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 14
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 3,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "6124f643-5fd7-564b-ad06-0645076ff075"
+       ],
+       "offered": 15
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.1,
+    "learner": 2.7
+   }
+  },
+  {
+   "index": 12,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich möchte mit „Radikalische Substitution nachvollziehen“ starten. Das ist für mich etwas ganz Neues.",
+   "coach": [
+    "Card step first, before the goal content.",
+    "Zu dieser Einheit sind 3 Lernkarten fällig. Du kannst sie jetzt in der Karten-Komponente üben. Sag mir danach einfach Bescheid, dann starten wir mit „Radikalische Substitution nachvollziehen“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "3be2d0b7-c22f-57d4-886a-10fc04a629f5",
+      "expectedStateVersion": 14
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 15
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3be2d0b7-c22f-57d4-886a-10fc04a629f5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 3,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "6124f643-5fd7-564b-ad06-0645076ff075"
+       ],
+       "offered": 14
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "1e519951-9850-5a07-ac82-d9f0075e3d05",
+      "practiceScopeId": "chemistry-q1",
+      "expectedStateVersion": 15
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 15,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": "3be2d0b7-c22f-57d4-886a-10fc04a629f5",
+    "completed": true
+   },
+   "escalated": true,
+   "state": {
+    "activeGoalId": "3be2d0b7-c22f-57d4-886a-10fc04a629f5",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11.2,
+    "learner": 3.8
    }
   }
  ]

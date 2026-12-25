@@ -246,9 +246,9 @@ class LearningPlanFormerViewSectionIntegrationTest {
         assertThat(saved.blocks()).isEqualTo(read.blocks());
 
         // A new learner gets a preparation only where another goal of the course needs it: the detection of aldehydes in
-        // every course, the battery in the advanced course. Nothing needs the task.
+        // every course, the battery only for a learner of both courses. Nothing needs the task.
         String other = chemistryLearner("DE-SH", course);
-        List<String> unavailable = "GK".equals(course) ? List.of(goals.get(0), goals.get(2)) : List.of(goals.get(2));
+        List<String> unavailable = "GK+LK".equals(course) ? List.of(goals.get(2)) : List.of(goals.get(0), goals.get(2));
         assertThat(learners.getPlanningScope(other, CHEMISTRY).scopeAtomicGoalIds())
                 .containsAll(goals.stream().filter(goal -> !unavailable.contains(goal)).toList())
                 .doesNotContainAnyElementsOf(unavailable);
@@ -266,7 +266,7 @@ class LearningPlanFormerViewSectionIntegrationTest {
     @ParameterizedTest
     @CsvSource({
         "DE-BY, SekII, LK, de-by-gym-sekii-chemistry-lk:structure:chemistry-sekii-lk, b0ebce3a-eeed-5bf6-ae5e-e0cba5628e43, fbd8d2c6-343d-55f4-839d-427ec712b389",
-        "DE-BW, CrossStage, GK+LK, merged:de-bw-gym-chemistry-lk+de-bw-gym-chemistry-gk:structure:chemistry-root, 8ceb1749-fce0-584f-a2b8-0a309282329a, 1e519951-9850-5a07-ac82-d9f0075e3d05",
+        "DE-BW, CrossStage, GK+LK, merged:de-bw-gym-chemistry-lk+de-bw-gym-chemistry-gk:structure:chemistry-root, f71a2c0a-3a6a-5b23-9fb4-1b57cfb68528, 1e519951-9850-5a07-ac82-d9f0075e3d05",
         "DE-HB, CrossStage, GK, '', 7964cb36-e9b1-5176-9426-a82041a5b72f, 1e519951-9850-5a07-ac82-d9f0075e3d05",
         "DE-NI, CrossStage, LK, '', 7964cb36-e9b1-5176-9426-a82041a5b72f, 1e519951-9850-5a07-ac82-d9f0075e3d05"
     })

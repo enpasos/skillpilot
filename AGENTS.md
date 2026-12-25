@@ -64,7 +64,12 @@ needs a supervised experiment stands behind the closing task of its block
 (`supervisedPracticeIds` in the course file), because AutoPilot would otherwise stop at it. When a learning area has no
 goal left to start, the Claude context tells the coach to offer the next area in chat. Since 25 December 2026 sixteen
 further blocks teach topics that several Länder require (ten in grades 8 to 10, six extensions), and all 263 have M9. A Land requires such a goal
-only where its official row names it. The other official rows of the Länder are matched more exactly next.
+only where its official row names it. All 6186 official rows of the Länder have been read
+again since then (`*.row-reading-20261225.review.json`). A mapping file with `replacesEarlierMappings: true` replaces the
+earlier entries of exactly the rows it decides. This settles what is compulsory. The Länder a goal applies in still
+follow all entries, so no goal leaves a Land. The compulsory goals of every Land follow this reading, and
+`python3 scripts/place_course_tasks_in_land_views.py chemie --write` places the closing tasks of the course where a Land requires all
+goals of a block. About 400 rows still lack a fitting goal, and their entry says what is missing.
 
 ## Work order of 25 December 2026 · Biology up to M9
 
@@ -72,7 +77,9 @@ Biology takes the same way as Chemistry and is led by its own [working plan](doc
 course is cut in `scripts/config/canonical-course-biologie.json` (167 blocks, 410 goals). The KMK standards decide the
 GK and the LK core as in Chemistry; PCR, gel electrophoresis and genetic engineering belong to the elevated level only.
 Everything else is an extension. The five views without a Land follow this cut since 25 December 2026, and stored plans
-stay valid. Each Land keeps its own Biology views; a goal its curriculum does not name is a preparation there. All 167
+stay valid. Each Land keeps its own Biology views; a goal its curriculum does not name is a preparation there. The closing
+tasks stand in the Land views wherever a view requires every goal the task examines; after a change of a view's targets run
+`python3 scripts/place_course_tasks_in_land_views.py biologie --write`. All 167
 blocks are built: lessons, exercises, closing tasks and the readings of path, level and approval, with the prerequisites
 of every goal read and completed and new goal images where the old ones were wrong. The walk in chat has confirmed
 every block with and without AutoPilot, so all 167 have M9 since 25 December 2026. Adaptations are explained by variation, inheritance and selection, never by an
@@ -6615,12 +6622,16 @@ status is now the rare case, and the category rule for it stays as the
 fallback. The preset of the learning start is unchanged, so "Sprachen &
 Weiterbildung" offers its experimental curricula one step lower and says so.
 
-**Champion page milestone display (12 December 2026).** The Gymnasium legend
-includes the planned M8 unit-quality criteria. Unit-based courses can carry a
-course-specific evidence profile for M1 through M8. Linear Algebra uses its
-university sources, published scope, learning paths, assessments and reviews.
-Show the highest consecutively verified course level and each stage’s evidence
-status. Champion progress remains a separate human-trial signal.
+**Champion page milestone display (12 December 2026; M9 on 25 December
+2026).** The Gymnasium legend explains M0 to M9, and each subject with blocks
+says how many of them have M9. A course built with units can carry a
+course-specific evidence profile for M1 through M7; the backend adds M8 and M9
+from the two central reports (`RepositoryLearningUnitQualityAwards`,
+`RepositoryBuildingBlockProgress`), M9 only on top of a valid M8. Linear
+Algebra uses its university sources, published scope, learning paths,
+assessments and reviews. Show the highest consecutively verified course level
+and each stage’s evidence status. Champion progress remains a separate
+human-trial signal.
 
 **Champion roles are managed one at a time (3 December 2026).** The curricula
 page shows the roles of the signed-in GitHub account in one section ("Meine

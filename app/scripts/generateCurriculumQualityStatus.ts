@@ -1,4 +1,5 @@
 import { mathCourseTasks } from './lib/mathCourseTasks'
+import { applyMappingReplacements } from './lib/goalMappingReplacement'
 import { isNationalCourseView, nationalCoursePlacementIssues, nationalCourseTargets, nationalCourseViewIds, withdrawnNationalTasks, type NationalCourse } from './lib/nationalCourseEndpoints'
 import { concreteExamReadinessIssues } from './lib/concreteExamReadiness'
 import { learningFlowStatus } from './lib/learningFlowInventory'
@@ -797,6 +798,7 @@ interface GoalMappingFile {
   sourceLandscapeId?: string
   targetLandscapeId?: string
   sourceExtractionPath?: string
+  replacesEarlierMappings?: boolean
   mappings?: GoalMappingEntry[]
   decisions?: SourceMappingReviewDecision[]
 }
@@ -4910,7 +4912,7 @@ export function readAllGoalMappingFiles(
 ): Array<GoalMappingFile & { file: string }> {
   const useDefaultCache = mappingRoot === resolve(repoRoot, 'curricula/DE')
   if (useDefaultCache && allGoalMappingFilesCache) return allGoalMappingFilesCache
-  const mappingFiles = collectFiles(mappingRoot, (fileName) => fileName.endsWith('.json'))
+  const mappingFiles = applyMappingReplacements(collectFiles(mappingRoot, (fileName) => fileName.endsWith('.json'))
     .filter((file) => {
       const directories = relative(mappingRoot, file).replace(/\\/g, '/').split('/').slice(0, -1)
       // Match runtime discovery: quality owns review inputs, historical copies
@@ -4918,7 +4920,7 @@ export function readAllGoalMappingFiles(
       // mappings remain subject to the same strict consistency checks.
       return directories.includes('mapping') && !directories.includes('quality')
     })
-    .map((file) => ({ ...loadJson<GoalMappingFile>(file), file: toRepoPath(file) }))
+    .map((file) => ({ ...loadJson<GoalMappingFile>(file), file: toRepoPath(file) })))
   if (useDefaultCache) allGoalMappingFilesCache = mappingFiles
   return mappingFiles
 }

@@ -1,5 +1,6 @@
 package com.skillpilot.backend.service;
 
+import com.skillpilot.backend.api.BuildingBlockProgress;
 import java.util.Collections;
 import java.util.Map;
 
@@ -28,13 +29,17 @@ public interface CurriculumQualitySnapshotProvider {
         }
     }
 
+    /** {@code wholeCourse}: all blocks have M9, the whole path has been walked and M8 is the current publication. */
+    record BuildingBlockQuality(BuildingBlockProgress progress, boolean wholeCourse) {}
+
     record CurriculumQualitySnapshot(
             Map<String, CurriculumQualityEntry> byLandscapeId,
             Map<String, CurriculumQualityEntry> canonicalSubjects,
-            Map<String, LearningUnitQualityAward> standaloneOfferings) {
+            Map<String, LearningUnitQualityAward> standaloneOfferings,
+            Map<String, BuildingBlockQuality> buildingBlocks) {
         public CurriculumQualitySnapshot(Map<String, CurriculumQualityEntry> byLandscapeId,
                 Map<String, CurriculumQualityEntry> canonicalSubjects) {
-            this(byLandscapeId, canonicalSubjects, Map.of());
+            this(byLandscapeId, canonicalSubjects, Map.of(), Map.of());
         }
 
         public static CurriculumQualitySnapshot empty() {

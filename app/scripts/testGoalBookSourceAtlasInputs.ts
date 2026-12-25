@@ -394,236 +394,48 @@ export const testGoalBookSourceAtlasInputs = (prerequisiteReductionContext?: Ver
   }
   assert.ok(biology.receipt.scopes.filter(s => s.stage === 'SekII').every(s => s.witnesses.every(w => w.coverage === 'direct')), 'No coarse mapped-cluster inheritance into biology GK/LK')
   const chemistry = checkGoalBookSourceAtlasInputs('app/scripts/config/goal-books/de-gym-chemistry-national-atlas.inputs.json', root, prerequisiteReductionContext)
-  // Three reviewed content atoms replace one former compound atom (+2).
-  // The source atlas publishes HE LK use and ascorbic-acid analysis; the authored
-  // quantitative paraben transfer remains explicitly outside source coverage.
-  // B007 adds six reviewed content atoms in place of two compound atoms (+4).
-  // Current447 retains own acquisition separately: five new source-backed goals enter;
-  // the salicylate production goal loses the moved societal drug-impact witness.
-  // Current450 retains the three distinct HB industrial-sugar/fat duties.
-  // The later independently reviewed source bindings add ten existing atoms;
-  // The integrated RP elective quality, SN GK film-fixing and TH LK comparison
-  // source bindings add three existing atoms. Current454 retains the reviewed
-  // source additions and the narrow ST Q-method correction. Current455 adds
-  // the ester property atom and preserves its reviewed source components;
-  // 32 goals remain omitted and all504 source-scope HOLDs remain.
-  // The resonance goal split from the valence-line formulas adds one published goal (23 December 2026).
-  // So does telling pure substances from mixtures, split from the separation of mixtures (24 December 2026).
-  // The 23 goals on topics several Länder require each have an official row (25 December 2026).
-  assert.deepEqual(chemistry.receipt.counts, { canonicalCurricularAtomicGoals: 480, publishedCurricularAtomicGoals: 448, sourceViews: 48, unresolvedSourceScopeDecisions: 504, omittedGoals: 32 })
-  const stEnergyGoalId = '87d8cc68-fe82-5273-9e43-c18b566ecb6c'
-  const stMathematicalMethodsSourceId = 'st-chemistry-sekii-process-standard-q-e-mathematical-methods'
-  assert.deepEqual(chemistry.receipt.scopes.filter(scope => scope.jurisdiction === 'DE-ST')
-    .flatMap(scope => scope.witnesses.filter(w => w.goalId === stEnergyGoalId)
-      .map(w => [scope.key, w.sourceGoalId, w.mappedTargetGoalId, w.coverage, w.profileBasis])), [
-    ['DE-ST/SekII/GK', stMathematicalMethodsSourceId, stEnergyGoalId, 'direct', 'source-metadata'],
-    ['DE-ST/SekII/LK', stMathematicalMethodsSourceId, stEnergyGoalId, 'direct', 'source-metadata'],
-  ], 'ST supports only the reviewed Q lambda/DeltaE method component; chromatography supplies no87d8 witness')
-  assert.ok(!chemistry.receipt.scopes.find(scope => scope.key === 'DE-ST/SekI/')!.goalIds.includes(stEnergyGoalId),
-    'The unsupported chromatography relation must not retain87d8 in the ST SekI source projection')
-  // Keep the reviewed C10 child routes when newer process-competency mappings
-  // are integrated. Visibility inherited from their parent cannot replace
-  // these direct, bounded source witnesses.
-  const byChemistryMappingPath = 'curricula/DE/Gymnasium/mapping/DE-BY/gymnasium/bavaria_chemistry_source_extraction_to_canonical_chemistry.b007-normal-source-scope-20261011-v1.review.json'
-  const byChemistryMapping = JSON.parse(readFileSync(resolve(root, byChemistryMappingPath), 'utf8')) as {
-    mappings: { legacyGoalId: string; canonicalGoalId: string; matchType: string }[]
-    decisions: { sourceGoalId: string; canonicalGoalIds: string[] }[]
+  // On 25 December 2026 every row of the Chemistry source extractions was read again. The atlas uses this
+  // reading only, so each witness is a decision about its own row and nothing is inherited from a cluster.
+  assert.deepEqual(chemistry.receipt.counts, { canonicalCurricularAtomicGoals: 480, publishedCurricularAtomicGoals: 452, sourceViews: 48, unresolvedSourceScopeDecisions: 504, omittedGoals: 28 })
+  assert.equal(chemistry.receipt.omittedGoals.filter(g => g.reason === 'unresolved-source-scope').length, 11)
+  assert.equal(chemistry.receipt.omittedGoals.filter(g => g.reason === 'no-reviewed-mapped-source-witness').length, 17)
+  const chemistryReadings = new Map(readGoalBookSourceAtlasInputConfig('app/scripts/config/goal-books/de-gym-chemistry-national-atlas.inputs.json', root)
+    .mappingPaths.map(path => {
+      const reading = JSON.parse(readFileSync(resolve(root, path), 'utf8')) as {
+        replacesEarlierMappings?: boolean; sourceExtractionPath: string
+        decisions: { sourceGoalId: string; canonicalGoalIds: string[]; evidence: { openRequirement?: string } }[]
+      }
+      assert.equal(reading.replacesEarlierMappings, true, path)
+      const extraction = JSON.parse(readFileSync(resolve(root, reading.sourceExtractionPath), 'utf8')) as { sourceGoals: { id: string }[] }
+      assert.deepEqual(reading.decisions.map(d => d.sourceGoalId), extraction.sourceGoals.map(g => g.id), `Every official row needs one decision: ${path}`)
+      return [path, new Map(reading.decisions.map(d => [d.sourceGoalId, d]))] as const
+    }))
+  assert.equal(chemistryReadings.size, 32)
+  assert.ok([...chemistryReadings.values()].some(rows => [...rows.values()].some(d => d.evidence.openRequirement)),
+    'A row that no goal covers must say what is missing')
+  for (const scope of chemistry.receipt.scopes) {
+    for (const w of scope.witnesses) {
+      assert.equal(w.coverage, 'direct', scope.key)
+      assert.equal(w.goalId, w.mappedTargetGoalId, scope.key)
+      assert.ok(chemistryReadings.get(w.mappingPath)?.get(w.sourceGoalId)?.canonicalGoalIds.includes(w.goalId), `${scope.key}: ${w.sourceGoalId}`)
+    }
   }
-  const bySekI = chemistry.receipt.scopes.find(s => s.key === 'DE-BY/SekI/')!
-  for (const [goalId, sourceGoalId, matchType] of [
-    ['597ac03c-d25f-5c34-a87c-52c059c87295', '7b5310e2-3b69-5a45-8966-f8523ea42fb9', 'partial'],
-    ['9751b6d8-cde3-527b-b37c-babb6cee79d2', '7c68f201-5b73-5b1f-8576-cc1a23fafb83', 'exact'],
-  ] as const) {
-    assert.deepEqual(byChemistryMapping.mappings.filter(row => row.legacyGoalId === sourceGoalId
-      && row.canonicalGoalId === goalId).map(row => row.matchType), [matchType],
-    'A later integration must retain the independently reviewed C10 child mapping')
-    assert.deepEqual(byChemistryMapping.decisions.filter(row => row.sourceGoalId === sourceGoalId)
-      .map(row => row.canonicalGoalIds), [['08b44b8f-e407-5a1f-82dc-e70e598022cf', goalId]],
-    'The source decision must retain its reviewed child without importing its sibling')
-    assert.deepEqual(bySekI.witnesses.filter(w => w.sourceGoalId === sourceGoalId
-      && w.mappedTargetGoalId === goalId).map(w => [w.goalId, w.coverage, w.profileBasis, w.mappingPath]),
-    [[goalId, 'direct', 'source-metadata', byChemistryMappingPath]],
-    'A direct C10 child witness must survive alongside historical parent routing')
-  }
-  // HB232 adds distinct reviewed partial source contributions. The original
-  // BW operators retain their own exact scopes and direct identity.
-  for (const [goalId, sourceGoalId, scopes, hbSourceGoalIds, heStandardId] of [
-    ['d2d735de-bede-5310-8aeb-8bb7562c7b75', 'bw-chem-sekii-3-3-2-b07-a01-2cd72615', ['DE-BW/SekII/GK', 'DE-BW/SekII/LK'], ['hb-chemistry-sekii-gyo2022-clause-p22-1.1-process-gk_lk-01'], 'he-chemistry-sekii-kc2024-current2026-standard-e5'],
-    ['a0f6ba09-f072-5887-a797-fa369453c62a', 'bw-chem-sekii-3-4-2-b06-a01-99efae9b', ['DE-BW/SekII/LK'], [], 'he-chemistry-sekii-kc2024-current2026-standard-s15'],
-    ['7b39fa19-fec3-575e-9324-a3226b703358', 'bw-chem-sekii-3-4-7-b06-a01-46c58b93', ['DE-BW/SekII/LK'], ['hb-chemistry-sekii-gyo2022-clause-p31-3.2-content-gk_lk-02', 'hb-chemistry-sekii-gyo2022-clause-p31-3.2-process-gk_lk-01'], 'he-chemistry-sekii-kc2024-current2026-standard-e5'],
-  ] as const) {
-    const hbScopes = hbSourceGoalIds.length ? ['DE-HB/SekII/GK', 'DE-HB/SekII/LK'] : []
-    const heScopes = ['DE-HE/SekII/GK', 'DE-HE/SekII/LK']
-    assert.deepEqual(chemistry.receipt.scopes.filter(s => s.goalIds.includes(goalId)).map(s => s.key), [...scopes, ...hbScopes, ...heScopes],
-      'Retain exact BW/HB scopes and only the separately reviewed common HE2026 standard contribution')
-    assert.deepEqual(chemistry.receipt.scopes.flatMap(s => s.witnesses.filter(w => w.goalId === goalId)
-      .map(w => [s.key, w.sourceGoalId, w.mappedTargetGoalId, w.coverage, w.profileBasis])),
-    [...scopes.map(scope => [scope, sourceGoalId, goalId, 'direct', 'source-metadata']),
-      ...hbScopes.flatMap(scope => hbSourceGoalIds.map(hbSourceGoalId => [scope, hbSourceGoalId, goalId, 'direct', 'source-metadata'])),
-      ...heScopes.map(scope => [scope, heStandardId, goalId, 'direct', 'source-metadata'])],
-    'Each practical goal must retain its own direct source operator; direct identity is not full source-clause approval')
-  }
-  const prescribedSolutionGoalId = '1351706f-4ea6-56e9-951b-87b24cbcdee8'
-  const prescribedSolutionSourceId = 'd6ad6ab1-1c9a-5101-9b26-d2ed456d3089'
-  assert.deepEqual(byChemistryMapping.mappings.filter(row => row.legacyGoalId === prescribedSolutionSourceId
-    && row.canonicalGoalId === prescribedSolutionGoalId).map(row => row.matchType), ['partial'],
-  'The prescribed practical component must retain direct partial source support without claiming calculation or the whole source clause')
-  assert.deepEqual(bySekI.witnesses.filter(w => w.sourceGoalId === prescribedSolutionSourceId
-    && w.mappedTargetGoalId === prescribedSolutionGoalId).map(w => [w.goalId, w.coverage, w.profileBasis, w.mappingPath]),
-  [[prescribedSolutionGoalId, 'direct', 'source-metadata', byChemistryMappingPath]],
-  'A prerequisite closure must not replace the prescribed practical component source witness')
-  const bwPracticalMapping = JSON.parse(readFileSync(resolve(root,
-    'curricula/DE/Gymnasium/mapping/DE-BW/upper-secondary/bw_chemistry_upper_secondary_source_extraction_to_canonical_chemistry.review.json'), 'utf8')) as {
-    mappings: { legacyGoalId: string; canonicalGoalId: string; matchType: string }[]
-  }
-  assert.deepEqual(bwPracticalMapping.mappings.filter(row =>
-    row.legacyGoalId === 'bw-chem-sekii-3-3-2-b07-a01-2cd72615'
-    && row.canonicalGoalId === 'd2d735de-bede-5310-8aeb-8bb7562c7b75').map(row => row.matchType), ['partial'],
-  'The concentration investigation must not become exact coverage of the whole pressure/temperature/concentration duty')
-  assert.equal(chemistry.receipt.omittedGoals.filter(g => g.reason === 'unresolved-source-scope').length, 6)
-  assert.equal(chemistry.receipt.omittedGoals.filter(g => g.reason === 'no-reviewed-mapped-source-witness').length, 26)
-  const knowledgeInfluencesGoalId = 'e5a5dcd8-053c-55fd-b5c7-bba93779da53'
-  assert.deepEqual(chemistry.receipt.omittedGoals.filter(g => g.goalId === knowledgeInfluencesGoalId), [
-    { goalId: knowledgeInfluencesGoalId, reason: 'unresolved-source-scope' },
-  ], 'Machine QA completion must not resolve the C11 source-scope HOLD')
-  assert.ok(chemistry.receipt.scopes.every(s => !s.goalIds.includes(knowledgeInfluencesGoalId)))
-  assert.ok(chemistry.receipt.scopes.every(s => s.witnesses.every(w => w.goalId !== knowledgeInfluencesGoalId)))
-  for (const [goalId, sourceGoalId] of [
-    ['0d59b62e-d3f9-5969-b961-0c5e26316c04', 'he-chem-sekii-q1-5-b05-a01-e1183390'],
-    ['3d6699ae-ebbd-5a55-8798-b809a9d74f0a', 'he-chem-sekii-q1-5-b04-a01-6d016bf3'],
-  ]) {
-    assert.deepEqual(chemistry.receipt.scopes.filter(s => s.goalIds.includes(goalId)).map(s => s.key), ['DE-HE/SekII/LK'], 'The new HE LK source atoms must not be imported into another source scope')
-    assert.deepEqual(chemistry.receipt.scopes.flatMap(s => s.witnesses.filter(w => w.goalId === goalId).map(w => [s.key, w.sourceGoalId, w.mappedTargetGoalId, w.coverage, w.profileBasis])), [
-      ['DE-HE/SekII/LK', sourceGoalId, goalId, 'direct', 'source-metadata'],
-    ], 'Paraben use and ascorbic-acid analysis must retain their distinct direct source operators')
-  }
+  const chemistryScopesOf = (goalId: string) => chemistry.receipt.scopes.filter(s => s.goalIds.includes(goalId)).map(s => s.key)
+  const formerCompoundGoalId = 'd3cd250f-5221-589d-aa1c-44a4692d1acb'
+  assert.deepEqual(chemistryScopesOf(formerCompoundGoalId), [], 'The former compound atom is now a cluster, not an atlas atom')
+  assert.ok(chemistry.receipt.omittedGoals.every(g => g.goalId !== formerCompoundGoalId))
+  // The Gibbs-Helmholtz calculation is an LK row in Hessen and must not widen its GK.
+  const quantitativeGibbsGoalId = 'dcbad4e4-e954-51d7-97ca-3bacb6f0d8d5'
+  assert.ok(chemistryScopesOf(quantitativeGibbsGoalId).includes('DE-HE/SekII/LK'))
+  assert.ok(!chemistryScopesOf(quantitativeGibbsGoalId).includes('DE-HE/SekII/GK'))
+  // The authored quantitative paraben transfer has no official row.
   const quantitativeParabenGoalId = '18819a59-2442-530f-a7c3-26755398ec66'
   assert.deepEqual(chemistry.receipt.omittedGoals.filter(g => g.goalId === quantitativeParabenGoalId), [
     { goalId: quantitativeParabenGoalId, reason: 'no-reviewed-mapped-source-witness' },
-  ], 'An authored quantitative transfer must not be presented as the source paraben-use operator')
-  assert.ok(chemistry.receipt.scopes.every(s => !s.goalIds.includes(quantitativeParabenGoalId)))
-  // Each newly published atom must retain precisely its accepted direct
-  // partial source identities. This does not confer whole official-source credit.
-  const newChemistrySourceWitnesses = [
-    ['DE-BB/SekI/', 'bb-chemistry-seki-rlp2015-3-10-055-8067e94d', 'a25a19ed-aec3-59cc-ae28-31d98746cb9d'],
-    ['DE-BE/SekI/', 'be-chemistry-seki-rlp2015-3-10-055-8067e94d', 'a25a19ed-aec3-59cc-ae28-31d98746cb9d'],
-    ['DE-BW/SekI/', 'bw-chem-seki-3-2-1-1-b13-a01-1e95d177', 'a25a19ed-aec3-59cc-ae28-31d98746cb9d'],
-    ['DE-BY/SekI/', '64973c76-d058-5e82-8d8d-239e473b4abc', 'cd9ec99b-b694-5673-863c-55528e31250a'],
-    ['DE-HE/SekI/', 'he-chem-seki-8-1-f03-a01-e8972452', '8b2d351e-e44f-5385-9b89-13ef54b5918f'],
-    ['DE-HE/SekII/GK', 'he-chem-sekii-e-3-b07-a01-72b742ac', 'a25a19ed-aec3-59cc-ae28-31d98746cb9d'],
-    ['DE-HE/SekII/LK', 'he-chem-sekii-e-3-b07-a01-72b742ac', 'a25a19ed-aec3-59cc-ae28-31d98746cb9d'],
-    ['DE-HE/SekII/LK', 'he-chem-sekii-q3-3-b10-a01-f814c697', '0e3f849b-133d-57da-882c-0d67c3eb05b8'],
-    ['DE-HH/SekI/', 'de-hh-chemie-seki-bildungsplan-2014-2018-3-1-uf-j10-012-da87b9a0', 'cc5a626a-dc85-57e2-b422-259f92901545'],
-    ['DE-HH/SekI/', 'de-hh-chemie-seki-bildungsplan-2014-2018-3-2-inhalte-064-4ba24dc7', 'a25a19ed-aec3-59cc-ae28-31d98746cb9d'],
-    ['DE-HH/SekII/GK', 'de-hh-chemie-sekii-bildungsplan-2022-2-3-044-7c750b14', '2d16528c-1424-5999-b3d2-af4593a147fc'],
-    ['DE-HH/SekII/LK', 'de-hh-chemie-sekii-bildungsplan-2022-2-3-044-7c750b14', '2d16528c-1424-5999-b3d2-af4593a147fc'],
-    ['DE-MV/SekI/', 'mv-chem-seki-mv-ch-seki-2021-j10-funktionelle-gruppen-005-00aefcdc', 'a25a19ed-aec3-59cc-ae28-31d98746cb9d'],
-    ['DE-MV/SekI/', 'mv-chem-seki-mv-ch-seki-2021-j10-funktionelle-gruppen-008-352e7117', 'cc5a626a-dc85-57e2-b422-259f92901545'],
-    ['DE-MV/SekII/GK', 'mv-chem-sekii-mv-ch-sekii-2022-erprobung-q-gleichgewichte-003-5609e8fa', '2d16528c-1424-5999-b3d2-af4593a147fc'],
-    ['DE-MV/SekII/LK', 'mv-chem-sekii-mv-ch-sekii-2022-erprobung-q-gleichgewichte-003-5609e8fa', '2d16528c-1424-5999-b3d2-af4593a147fc'],
-    ['DE-NI/SekII/GK', 'ni-chemistry-sekii-kc2022-ep-3-kompetenz-008-92b23769', 'a25a19ed-aec3-59cc-ae28-31d98746cb9d'],
-    ['DE-NI/SekII/GK', 'ni-chemistry-sekii-kc2022-ep-3-kompetenz-009-a0d908ad', 'a25a19ed-aec3-59cc-ae28-31d98746cb9d'],
-    ['DE-NI/SekII/GK', 'ni-chemistry-sekii-kc2022-q-makro-nano-kompetenz-002-6ed76938', '4955f745-b946-5d3d-82d6-5e52dc8549a3'],
-    ['DE-NI/SekII/GK', 'ni-chemistry-sekii-kc2022-q-makro-nano-kompetenz-006-592991dc', 'f57d53b0-5bdf-5998-81f4-8bfb2fc5bde7'],
-    ['DE-NI/SekII/GK', 'ni-chemistry-sekii-kc2022-q-organik-4-kompetenz-002-05581320', 'f57d53b0-5bdf-5998-81f4-8bfb2fc5bde7'],
-    ['DE-NI/SekII/LK', 'ni-chemistry-sekii-kc2022-ep-3-kompetenz-008-92b23769', 'a25a19ed-aec3-59cc-ae28-31d98746cb9d'],
-    ['DE-NI/SekII/LK', 'ni-chemistry-sekii-kc2022-ep-3-kompetenz-009-a0d908ad', 'a25a19ed-aec3-59cc-ae28-31d98746cb9d'],
-    ['DE-NI/SekII/LK', 'ni-chemistry-sekii-kc2022-q-makro-nano-kompetenz-002-6ed76938', '4955f745-b946-5d3d-82d6-5e52dc8549a3'],
-    ['DE-NI/SekII/LK', 'ni-chemistry-sekii-kc2022-q-makro-nano-kompetenz-006-592991dc', 'f57d53b0-5bdf-5998-81f4-8bfb2fc5bde7'],
-    ['DE-NI/SekII/LK', 'ni-chemistry-sekii-kc2022-q-organik-3-kompetenz-014-d68a5383', 'b7b5df21-78f3-5408-89f1-36deed450695'],
-    ['DE-NI/SekII/LK', 'ni-chemistry-sekii-kc2022-q-organik-4-kompetenz-002-05581320', 'f57d53b0-5bdf-5998-81f4-8bfb2fc5bde7'],
-    ['DE-NI/SekII/LK', 'ni-chemistry-sekii-kc2022-q-protolyse-3-kompetenz-009-2cb0e209', 'c61b2a7a-fb0f-5a76-92e9-771c789fa816'],
-    ['DE-NI/SekII/LK', 'ni-chemistry-sekii-kc2022-q-redox-3-kompetenz-013-d68aa68e', '0e3f849b-133d-57da-882c-0d67c3eb05b8'],
-    ['DE-NW/SekII/GK', 'de-nw-chemie-sekii-klp-2022-EF-organische-stoffklassen-bewertungskompetenz-001-1d335640', 'a25a19ed-aec3-59cc-ae28-31d98746cb9d'],
-    ['DE-NW/SekII/LK', 'de-nw-chemie-sekii-klp-2022-EF-organische-stoffklassen-bewertungskompetenz-001-1d335640', 'a25a19ed-aec3-59cc-ae28-31d98746cb9d'],
-    ['DE-RP/SekII/LK', 'rp-chem-sekii-rp-ch-sekii-2022-baustein-16-2-003-47fbbe54', 'cc5a626a-dc85-57e2-b422-259f92901545'],
-    ['DE-RP/SekII/LK', 'rp-chem-sekii-rp-ch-sekii-2022-baustein-7-1-002-b737a24c', '2d16528c-1424-5999-b3d2-af4593a147fc'],
-    ['DE-SH/SekII/GK', 'de-sh-chemie-sekii-fachanforderungen-2022-3-2-chemie-der-funktionalen-stoffe-und-materialien-030-5d25c671', '2d16528c-1424-5999-b3d2-af4593a147fc'],
-    ['DE-SH/SekII/GK', 'de-sh-chemie-sekii-fachanforderungen-2022-3-2-chemie-der-funktionalen-stoffe-und-materialien-031-247f5e51', 'cc5a626a-dc85-57e2-b422-259f92901545'],
-    ['DE-SH/SekII/LK', 'de-sh-chemie-sekii-fachanforderungen-2022-3-2-chemie-der-funktionalen-stoffe-und-materialien-030-5d25c671', '2d16528c-1424-5999-b3d2-af4593a147fc'],
-    ['DE-SH/SekII/LK', 'de-sh-chemie-sekii-fachanforderungen-2022-3-2-chemie-der-funktionalen-stoffe-und-materialien-031-247f5e51', 'cc5a626a-dc85-57e2-b422-259f92901545'],
-    ['DE-SL/SekII/LK', 'sl-chem-sekii-sl-ch-sekii-lk-2023-2025-p022-002-cd00fca0', '2d16528c-1424-5999-b3d2-af4593a147fc'],
-    ['DE-SL/SekII/LK', 'sl-chem-sekii-sl-ch-sekii-lk-2023-2025-p073-003-87264536', 'cc5a626a-dc85-57e2-b422-259f92901545'],
-    ['DE-SN/SekII/LK', 'sn-chem-sekii-sn-ch-jahrgangsstufe-11-leistungskurs-lb2-043-02-6ee8b8e4', 'cc5a626a-dc85-57e2-b422-259f92901545'],
-    ['DE-SN/SekII/LK', 'sn-chem-sekii-sn-ch-jahrgangsstufe-11-leistungskurs-lb4-048-02-8cfdba0a', '2d16528c-1424-5999-b3d2-af4593a147fc'],
-    ['DE-ST/SekI/', 'st-chem-seki-st-schuljahrgang-9-ausgewahlte-derivate-der-alkane-untersuchen-199-f5728801', 'cc5a626a-dc85-57e2-b422-259f92901545'],
-    ['DE-ST/SekII/LK', 'st-chem-sekii-st-schuljahrgange-11-12-ean-chemische-gleichgewichte-qualitativ-und-quantitativ-betrachten-123-08e296e3', '2d16528c-1424-5999-b3d2-af4593a147fc'],
-    ['DE-TH/SekII/GK', 'th-chem-sekii-th-ch-sekii-4-1-3-chemisches-gleichgewicht-gleichgewichtsreaktionen-051-03-001362ed', '2d16528c-1424-5999-b3d2-af4593a147fc'],
-    ['DE-TH/SekII/GK', 'th-chem-sekii-th-ch-sekii-4-1-5-verbindungen-bestimmen-098-01-fd1ae715', 'cc5a626a-dc85-57e2-b422-259f92901545'],
-    ['DE-TH/SekII/LK', 'th-chem-sekii-th-ch-sekii-4-1-3-chemisches-gleichgewicht-gleichgewichtsreaktionen-051-03-001362ed', '2d16528c-1424-5999-b3d2-af4593a147fc'],
-    ['DE-TH/SekII/LK', 'th-chem-sekii-th-ch-sekii-4-1-5-verbindungen-bestimmen-098-01-fd1ae715', 'cc5a626a-dc85-57e2-b422-259f92901545'],
-  ]
-  const newChemistrySourceGoalIds = new Set(newChemistrySourceWitnesses.map(row => row[2]))
-  assert.equal(newChemistrySourceGoalIds.size, 10)
-  assert.deepEqual(chemistry.receipt.scopes.flatMap(scope => scope.witnesses
-    .filter(w => newChemistrySourceGoalIds.has(w.goalId))
-    .map(w => [scope.key, w.sourceGoalId, w.goalId, w.mappedTargetGoalId, w.coverage, w.profileBasis]))
-    .sort((a, b) => JSON.stringify(a).localeCompare(JSON.stringify(b))),
-  newChemistrySourceWitnesses.map(([scope, source, goal]) => [scope, source, goal, goal, 'direct', 'source-metadata'])
-    .sort((a, b) => JSON.stringify(a).localeCompare(JSON.stringify(b))),
-  'Newly published Chemistry atoms must keep exact reviewed source/course identities without inherited or whole-source substitution')
-  // These four direct scope witnesses explain the later 410 -> 413 refresh.
-  // RP and SN retain their official optional units; TH remains elevated LK.
-  // A direct witness does not close the whole source unit or adjacent experiment.
-  const checkpointChemistryWitnesses = [
-    ['DE-RP/SekII/GK', 'rp-chem-sekii-rp-ch-sekii-2022-baustein-2-3-005-6ff85354', '4a7dee38-1056-5e27-acec-e6a12f58109f',
-      'curricula/DE/Gymnasium/mapping/DE-RP/upper-secondary/rp_chemistry_upper_secondary_source_extraction_to_canonical_chemistry.review.json',
-      'curricula/DE/Gymnasium/quality/goal-evidence/2026-10-18/chemie-current454-joint-source-integration-technical-20261018-v1/candidate/sources/20.RP.selected-unit23-quality-GK-LK.source-extraction.json'],
-    ['DE-RP/SekII/LK', 'rp-chem-sekii-rp-ch-sekii-2022-baustein-2-3-005-6ff85354', '4a7dee38-1056-5e27-acec-e6a12f58109f',
-      'curricula/DE/Gymnasium/mapping/DE-RP/upper-secondary/rp_chemistry_upper_secondary_source_extraction_to_canonical_chemistry.review.json',
-      'curricula/DE/Gymnasium/quality/goal-evidence/2026-10-18/chemie-current454-joint-source-integration-technical-20261018-v1/candidate/sources/20.RP.selected-unit23-quality-GK-LK.source-extraction.json'],
-    ['DE-SN/SekII/GK', 'sn-chem-sekii-sn-ch-jahrgangsstufe-11-grundkurs-wb1-011-01-81755658', 'f4f7f028-10db-53f9-bdae-456e0c6d0896',
-      'curricula/DE/Gymnasium/mapping/DE-SN/upper-secondary/sn_chemistry_upper_secondary_source_extraction_to_canonical_chemistry.review.json',
-      'curricula/DE/Gymnasium/quality/goal-evidence/2026-10-18/chemie-current454-nineteen-target-source-gaps-author-20261018-v1/components/02-colour-and-context-components/candidate/sources/DE-SN.whole-selected-source-plus-whole-clauses.pending.json'],
-    ['DE-TH/SekII/LK', 'th-chem-sekii-th-ch-sekii-4-1-8-synthesen-171-03-99c1b0d0', '0559cec7-330b-57f1-a409-31cf1b4ac9fb',
-      'curricula/DE/Gymnasium/mapping/DE-TH/upper-secondary/th_chemistry_upper_secondary_source_extraction_to_canonical_chemistry.b007-normal-source-scope-20261011-v1.review.json',
-      'curricula/DE/Gymnasium/quality/goal-evidence/2026-10-19/chemie-current455-62de-three-source-bridges-and-NI-open-author-20261019-v1/candidate/sources/TH.current236-plus-one-whole-property-clause.source-extraction.json'],
-  ] as const
-  const checkpointChemistryGoalIds = new Set<string>(checkpointChemistryWitnesses.map(row => row[2]))
-  assert.equal(checkpointChemistryGoalIds.size, 3)
-  assert.deepEqual(chemistry.receipt.scopes.flatMap(scope => scope.witnesses
-    .filter(w => checkpointChemistryGoalIds.has(w.goalId))
-    .map(w => [scope.key, w.sourceGoalId, w.goalId, w.mappedTargetGoalId, w.coverage, w.profileBasis, w.mappingPath, w.sourceExtractionPath])),
-  checkpointChemistryWitnesses.map(([scope, source, goal, mapping, extraction]) =>
-    [scope, source, goal, goal, 'direct', 'source-metadata', mapping, extraction]),
-  'The checkpoint must retain only the four reviewed RP GK/LK, SN GK and TH LK source witnesses')
-  assert.ok(chemistry.receipt.omittedGoals.every(g => !checkpointChemistryGoalIds.has(g.goalId)))
-  const rpCheckpointExtraction = JSON.parse(readFileSync(resolve(root, checkpointChemistryWitnesses[0][4]), 'utf8'))
-  const rpCheckpointSource = rpCheckpointExtraction.sourceGoals.find((g: { id: string }) => g.id === checkpointChemistryWitnesses[0][1])
-  assert.equal(rpCheckpointSource.courseLevel, 'GK_LK')
-  assert.deepEqual(rpCheckpointSource.sourceScopeExact.courseProfiles, ['GK', 'LK'])
-  assert.equal(rpCheckpointSource.sourceScopeExact.officialOptional, true)
-  assert.equal(rpCheckpointSource.sourceScopeExact.actualLearnerChoice, false)
-  const snCheckpointExtraction = JSON.parse(readFileSync(resolve(root, checkpointChemistryWitnesses[2][4]), 'utf8'))
-  const snCheckpointSource = snCheckpointExtraction.sourceGoals.find((g: { id: string }) => g.id === checkpointChemistryWitnesses[2][1])
-  assert.equal(snCheckpointSource.courseLevel, 'GK')
-  assert.equal(snCheckpointSource.topicCode, 'SN-CH-jahrgangsstufe-11-grundkurs-WB1')
-  assert.equal(snCheckpointSource.parentBulletText, 'Kennen der Vorgänge beim Fixieren eines Films')
-  const thCheckpointExtraction = JSON.parse(readFileSync(resolve(root, checkpointChemistryWitnesses[3][4]), 'utf8'))
-  const thCheckpointSource = thCheckpointExtraction.sourceGoals.find((g: { id: string }) => g.id === checkpointChemistryWitnesses[3][1])
-  assert.equal(thCheckpointSource.courseLevel, 'LK')
-  assert.deepEqual(thCheckpointSource.sourceScopeExact.courseProfiles, ['LK'])
-  assert.equal(thCheckpointSource.sourceScopeExact.officialOptional, false)
-  assert.equal(thCheckpointSource.sourceScopeExact.adjacentStructureAndPracticalDutiesNotClosed, true)
-  const formerCompoundGoalId = 'd3cd250f-5221-589d-aa1c-44a4692d1acb'
-  assert.ok(chemistry.receipt.scopes.every(s => !s.goalIds.includes(formerCompoundGoalId)), 'The former compound atom is now a cluster, not an atlas atom')
-  assert.ok(chemistry.receipt.omittedGoals.every(g => g.goalId !== formerCompoundGoalId))
-  // HE Q4.1's explicit Gibbs-Helmholtz calculation adds the quantitative
-  // Gibbs goal to LK; the separately sourced enthalpy/Hess goal stays available.
-  const quantitativeGibbsGoalId = 'dcbad4e4-e954-51d7-97ca-3bacb6f0d8d5'
-  const gibbsCalculationSourceId = 'he-chem-sekii-q4-1-b07-a01-a1a44a81'
-  assert.deepEqual(chemistry.receipt.scopes.flatMap(s => s.witnesses
-    .filter(w => w.sourceGoalId === gibbsCalculationSourceId)
-    .map(w => [s.key, w.goalId, w.mappedTargetGoalId, w.coverage, w.profileBasis])), [
-    ['DE-HE/SekII/LK', quantitativeGibbsGoalId, quantitativeGibbsGoalId, 'direct', 'source-metadata'],
-  ], 'The Gibbs-Helmholtz operator must directly supply the quantitative Gibbs goal in HE LK only')
-  assert.ok(chemistry.receipt.scopes.find(s => s.key === 'DE-HE/SekII/LK')!.goalIds.includes(quantitativeGibbsGoalId))
-  assert.ok(!chemistry.receipt.scopes.find(s => s.key === 'DE-HE/SekII/GK')!.goalIds.includes(quantitativeGibbsGoalId),
-    'The reviewed LK calculation must not widen the HE GK scope')
-  // Two coarse BY rows name the whole petroleum cluster, so its new comparison goal is inherited there (103 -> 104).
-  assert.deepEqual(chemistry.receipt.scopes.filter(s => s.jurisdiction === 'DE-BY' || (s.jurisdiction === 'DE-HE' && s.stage === 'SekII')).map(s => [s.key, s.goalIds.length]), [
-    ['DE-BY/SekI/', 104], ['DE-BY/SekII/GK', 119], ['DE-BY/SekII/LK', 150], ['DE-HE/SekII/GK', 150], ['DE-HE/SekII/LK', 178],
-  ], 'Reviewed Chemistry routes must retain their exact BY/HE source scopes')
+  ])
+  assert.deepEqual(chemistry.receipt.scopes.filter(s => s.jurisdiction === 'DE-BY' || s.jurisdiction === 'DE-HE').map(s => [s.key, s.goalIds.length]), [
+    ['DE-BY/SekI/', 123], ['DE-BY/SekII/GK', 143], ['DE-BY/SekII/LK', 184], ['DE-HE/SekI/', 98], ['DE-HE/SekII/GK', 171], ['DE-HE/SekII/LK', 223],
+  ], 'The scopes in Bayern and Hessen change only with a new reading')
   assert.deepEqual([...new Set(chemistry.receipt.scopes.flatMap(s => s.witnesses.filter(w => w.profileBasis === 'authored-view').map(() => s.jurisdiction)))].sort(), ['DE-BB', 'DE-BE'])
   // Every grouped witness expands back to the exact original provenance record.
   for (const [subject, result] of [['biology', biology], ['chemistry', chemistry]] as const) {

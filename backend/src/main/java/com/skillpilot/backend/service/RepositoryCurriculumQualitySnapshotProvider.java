@@ -41,6 +41,7 @@ public final class RepositoryCurriculumQualitySnapshotProvider implements Curric
     private final ObjectMapper objectMapper;
     private final List<Path> statusPaths;
     private final RepositoryLearningUnitQualityAwards courseAwards;
+    private final RepositoryBuildingBlockProgress buildingBlocks;
 
     @Autowired
     public RepositoryCurriculumQualitySnapshotProvider(ObjectMapper objectMapper) {
@@ -51,6 +52,7 @@ public final class RepositoryCurriculumQualitySnapshotProvider implements Curric
         this.objectMapper = objectMapper;
         this.statusPaths = List.copyOf(statusPaths);
         this.courseAwards = new RepositoryLearningUnitQualityAwards(objectMapper, this.statusPaths);
+        this.buildingBlocks = new RepositoryBuildingBlockProgress(objectMapper, this.statusPaths);
     }
 
     @Override
@@ -59,7 +61,7 @@ public final class RepositoryCurriculumQualitySnapshotProvider implements Curric
             Path path = statusPaths.stream().filter(Files::isRegularFile).findFirst().orElse(null);
             String schoolRevision = path == null ? "missing" : path.toAbsolutePath() + ":"
                     + Files.getLastModifiedTime(path).toMillis() + ":" + Files.size(path);
-            return schoolRevision + ":" + courseAwards.revision();
+            return schoolRevision + ":" + courseAwards.revision() + ":" + buildingBlocks.revision();
         } catch (Exception exception) {
             return "unavailable";
         }
@@ -68,7 +70,8 @@ public final class RepositoryCurriculumQualitySnapshotProvider implements Curric
     @Override
     public CurriculumQualitySnapshot load() {
         var schools = loadSchools();
-        return new CurriculumQualitySnapshot(schools.byLandscapeId(), schools.canonicalSubjects(), courseAwards.load());
+        return new CurriculumQualitySnapshot(schools.byLandscapeId(), schools.canonicalSubjects(), courseAwards.load(),
+                buildingBlocks.load());
     }
 
     private CurriculumQualitySnapshot loadSchools() {

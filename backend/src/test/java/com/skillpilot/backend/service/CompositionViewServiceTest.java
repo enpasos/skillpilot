@@ -701,7 +701,10 @@ class CompositionViewServiceTest {
                 .doesNotContain("DE-BW CrossStage LK", "DE-BY CrossStage LK", "DE-HE CrossStage LK");
     }
 
-    /** Both courses in Bavaria keep the one course their advanced view describes, as before the basic view existed. */
+    /**
+     * Both courses in Bavaria keep the one course their advanced view describes, as before the basic view existed.
+     * They add the practical course in Biology and Chemistry, which no single Chemistry course requires.
+     */
     @Test
     void findLearnerScopeView_readsBothBavarianChemistryCoursesFromOneAuthoredView() {
         CompositionViewService service = createService();
@@ -711,8 +714,28 @@ class CompositionViewServiceTest {
         Map<String, String> both = new LinkedHashMap<>(scope);
         both.put("courseProfile", "GK+LK");
 
-        assertThat(service.findLearnerScopeView(CANONICAL_CHEMISTRY_ID, both).get("rootNodes"))
-                .isEqualTo(service.findLearnerScopeView(CANONICAL_CHEMISTRY_ID, advanced).get("rootNodes"));
+        List<String> advancedTargets = new ArrayList<>();
+        List<String> bothTargets = new ArrayList<>();
+        collectTargets(service.findLearnerScopeView(CANONICAL_CHEMISTRY_ID, advanced).get("rootNodes"), advancedTargets);
+        collectTargets(service.findLearnerScopeView(CANONICAL_CHEMISTRY_ID, both).get("rootNodes"), bothTargets);
+        assertThat(bothTargets).containsAll(advancedTargets);
+        List<String> practicalCourse = new ArrayList<>(bothTargets);
+        practicalCourse.removeAll(advancedTargets);
+        // Four goals of the practical course with the tasks that examine it.
+        assertThat(practicalCourse).hasSize(18).contains(
+                "e6dcd3a0-264d-503b-aaac-a3e86eeb7059", "7b443158-8ca9-5b8e-8328-a8fa56f6e26f",
+                "dc4a26c7-8304-529d-8705-7333b2f038fc", "ffebca5e-76b5-55d7-80d6-df1e7d2c75ea");
+    }
+
+    private static void collectTargets(Object node, List<String> targets) {
+        if (node instanceof List<?> nodes) {
+            nodes.forEach(child -> collectTargets(child, targets));
+        } else if (node instanceof Map<?, ?> entry) {
+            if (entry.get("goalId") != null && !"prerequisiteOnly".equals(entry.get("projectionRole"))) {
+                targets.add(String.valueOf(entry.get("goalId")));
+            }
+            collectTargets(entry.get("children"), targets);
+        }
     }
 
     @Test

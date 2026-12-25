@@ -10,7 +10,9 @@ import { useTranslation } from '../hooks/useTranslation'
 import { useLanguage } from '../contexts/LanguageContext'
 import { BadgeCheck, BookOpen } from 'lucide-react'
 import { comicCoursePathForLandscape } from '../utils/comicLinks'
-import { QualityStatusBadge, MaturityBadge, QualityLegend, CourseQualityLadder } from '../components/CurriculumQualityBadge'
+import {
+  QualityStatusBadge, MaturityBadge, QualityLegend, CourseQualityLadder, BuildingBlockProgressLine,
+} from '../components/CurriculumQualityBadge'
 import { CurriculumQualityFilter as QualityFilterControls } from '../components/CurriculumQualityFilter'
 import { ChampionRoleManager, type ChampionRole } from '../components/ChampionRoleManager'
 import { maturityOrder, maturityClass, maturityCopy, type MaturityLevel } from '../utils/curriculumQualityPresentation'
@@ -21,6 +23,7 @@ import { goalBookDefinitionById, goalBookRoute } from '../utils/goalBookPublicat
 import {
   buildGymnasiumSubjectQualityRows,
   CURRICULUM_QUALITY_FILTER_AVAILABLE,
+  getBuildingBlockProgress,
   getCurriculumQualityStatus,
   getCourseQualityProfile,
   getGymnasiumSubjectQualityStatus,
@@ -28,6 +31,7 @@ import {
   type CurriculumQualityFilter,
   type CurriculumQualityStatus,
   type CurriculumHumanTrial,
+  type BuildingBlockProgress,
   type CourseQualityProfile,
 } from '../utils/curriculumQualityTrafficLight'
 
@@ -43,6 +47,7 @@ interface CurriculumSubjectQuality {
   atomicGoals: number
   warnings: number
   failures: number
+  buildingBlocks?: BuildingBlockProgress | null
 }
 
 interface CurriculumEntry {
@@ -650,6 +655,9 @@ export const CurriculaView: React.FC = () => {
                           {qualityRows.map(({ subject, quality }) => {
                             const qualityStatus = getGymnasiumSubjectQualityStatus(quality)
                             const statusTitle = qualityStatus ? curriculaViewCopy.qualityStatusTitle(qualityStatus) : (localizedLanguage === 'en' ? 'Quality status unavailable' : 'Prüfstand nicht verfügbar')
+                            const blockProgress = getBuildingBlockProgress(quality?.buildingBlocks)
+                            const trialScope = quality?.humanTrial?.state === 'in_progress' && quality.humanTrial.scopeCoverage === 'partial'
+                              ? quality.humanTrial.scopeLabel : null
                             return (
                               <div
                                 key={quality?.landscapeId ?? subject}
@@ -659,16 +667,15 @@ export const CurriculaView: React.FC = () => {
                                   ? `${statusTitle} · ${getQualityTooltip(quality, qualityCopy)}`
                                   : statusTitle}
                               >
-                                <span className="min-w-0 font-medium text-text-primary">
-                                  {subject}
-                                  {quality?.humanTrial?.state === 'in_progress' && quality.humanTrial.scopeCoverage === 'partial' && (
-                                    <span className="mt-1 block text-xs font-normal text-text-secondary">{localizedLanguage === 'en' ? 'Trial scope: ' : 'Erprobungsumfang: '}{quality.humanTrial.scopeLabel}</span>
-                                  )}
-                                </span>
+                                <span lang={localizedLanguage} className="min-w-0 hyphens-auto break-words font-medium text-text-primary">{subject}</span>
                                 <span className="flex max-w-full flex-wrap items-center gap-1.5 sm:justify-end">
                                   <QualityStatusBadge status={qualityStatus} language={localizedLanguage} />
                                   <MaturityBadge level={quality?.maturity} language={localizedLanguage} />
                                 </span>
+                                {(blockProgress || trialScope) && <span className="col-span-full flex min-w-0 flex-wrap gap-x-3 gap-y-1 break-words text-text-secondary">
+                                  {blockProgress && <BuildingBlockProgressLine progress={blockProgress} language={localizedLanguage} />}
+                                  {trialScope && <span>{localizedLanguage === 'en' ? 'Trial scope: ' : 'Erprobungsumfang: '}{trialScope}</span>}
+                                </span>}
                               </div>
                             )
                           })}
