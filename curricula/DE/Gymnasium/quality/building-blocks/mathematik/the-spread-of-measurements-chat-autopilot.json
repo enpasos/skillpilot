@@ -1,0 +1,1075 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "dc5594b9-5e97-54d5-af4a-7a800efc7d46",
+ "label": "the-spread-of-measurements",
+ "title": "Die Streuung von Messwerten",
+ "taskId": "169571da-874d-5fe8-99da-983267d95d8e",
+ "contentSha256": "sha256:61b90f6ced02d28d0cabbc86971b25e9035d0e9a9578e68395628c29cbde4560",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "a075c9f309fadd099dd01de58a909753a86a5260",
+  "backendBuild": "a075c9f309fadd099dd01de58a909753a86a5260",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:557c69d1ef9bee0a4a0862eacacd4e06a99fa4e1971198dcbcdc33ef6400c24c"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:408d95fae903ba5900d90b177e741061f01f4400673c46b017c660b82d78ac24",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:62d010346880b413d2189fe993fc516b81c171cbc2d53c75dfaa0e31d936b667",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:27f8957756fd6a0b0a1993e65a905120451201a8657abc33dbac7c464539ea65",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "e1",
+  "focus": "E1 · Einführungsphase",
+  "blocks": 18,
+  "sequence": [
+   "average-and-instantaneous-rates-of-change",
+   "from-average-rate-of-change-to-the-derivative-function",
+   "net-change-in-water-volume-from-an-inflow-and-outflow-graph",
+   "domain-and-range-of-the-square-root-function",
+   "integer-powers-and-reciprocals",
+   "translating-stretching-and-reflecting-graphs-of-functions",
+   "the-degree-of-a-polynomial-and-the-shape-of-its-graph",
+   "proving-or-disproving-symmetry-in-a-polynomial-graph",
+   "checking-graphs-of-functions-using-graphing-software",
+   "finding-roots-and-their-multiplicities-by-factorising",
+   "modelling-circular-motion-with-sine-and-cosine",
+   "logarithms-and-doubling-times",
+   "predicting-where-a-projectile-launched-at-an-angle-will-land",
+   "working-with-sets-of-measurements-in-a-spreadsheet",
+   "the-spread-of-measurements",
+   "simulating-dice-rolls-on-a-computer",
+   "exponential-growth-with-a-fixed-base-amount"
+  ],
+  "leftOpen": [],
+  "status": "stalled",
+  "turns": 356,
+  "conversations": 38,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-e1/autopilot/walk-autopilot-transcript-356.json",
+   "finalSha256": "sha256:eb4df22466e6cf0aae96828646438693c3632cae882c443b2b3fa1db69558249",
+   "sha256": "sha256:5933b0c2f45ce88a6eb927d3d3d91c497159184d62d5f649afe8ee45a06e6294",
+   "bytes": 1004767,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 150,
+  "restoredOpenings": [
+   "71cec9fb-3751-4d61-8b34-c5adbbf6e5f2"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 244,
+   "firstGoalId": "fc2cf102-dcde-5565-884f-7c9e3e3b54b6",
+   "chosenBy": "backend",
+   "startedInTurn": 243
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "fc2cf102-dcde-5565-884f-7c9e3e3b54b6",
+     "completed": true,
+     "turn": 246,
+     "conversation": 29,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "e402f330-8ac6-525f-b3ff-bc4be229d131",
+     "completed": true,
+     "turn": 249,
+     "conversation": 29,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "aeb947a2-2dd4-5017-a429-0d777e22db6a",
+     "completed": true,
+     "turn": 253,
+     "conversation": 30,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "8b635349-abc3-59e7-af93-ec28940bf690",
+     "completed": true,
+     "turn": 256,
+     "conversation": 31,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 4,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 250,
+   "conversation": 29,
+   "stoppedAtGoalId": "aeb947a2-2dd4-5017-a429-0d777e22db6a",
+   "masteredBlockGoals": 2,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 30,
+   "turn": 251,
+   "newLearningSession": true,
+   "resumedAtGoalId": "aeb947a2-2dd4-5017-a429-0d777e22db6a",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "169571da-874d-5fe8-99da-983267d95d8e",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:26af43f7d116c0b83b5bc4d3b323df6cf24635141b2b5bbc9255b1ac886fb985",
+    "rubricRevision": "sha256:97b2303522d56d8a60a54336a1b751268af59925722778fd242f3899eb852eb8",
+    "fingerprint": "sha256:8cc3694089dac2577601b0a7c5aee21a4eb1beb526693869724b091584bf50f0",
+    "passedAt": "2026-12-25T06:09:23.219681Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 257,
+   "taskCoverage": 0.961,
+   "handedInTurn": 258,
+   "evaluatedInTurn": 258,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 258,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 258,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:26af43f7d116c0b83b5bc4d3b323df6cf24635141b2b5bbc9255b1ac886fb985",
+    "rubricRevision": "sha256:97b2303522d56d8a60a54336a1b751268af59925722778fd242f3899eb852eb8",
+    "fingerprint": "sha256:8cc3694089dac2577601b0a7c5aee21a4eb1beb526693869724b091584bf50f0",
+    "passedAt": "2026-12-25T06:09:23.219681Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "4aa70ad4-171d-5671-a864-c0c7758fa0ed",
+   "toTitle": "Zufallsexperimente mit Software simulieren",
+   "to": {
+    "block": "simulating-dice-rolls-on-a-computer",
+    "unitId": "0be0d35b-34ab-56fe-a5ac-b1fc28d72a87"
+   },
+   "turn": 258,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 243,
+   "goalId": "fc2cf102-dcde-5565-884f-7c9e3e3b54b6",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 246,
+   "goalId": "e402f330-8ac6-525f-b3ff-bc4be229d131",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 249,
+   "goalId": "aeb947a2-2dd4-5017-a429-0d777e22db6a",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 253,
+   "goalId": "8b635349-abc3-59e7-af93-ec28940bf690",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 256,
+   "goalId": "169571da-874d-5fe8-99da-983267d95d8e",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 258,
+   "goalId": "4aa70ad4-171d-5671-a864-c0c7758fa0ed",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 29,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T05:53:05.107Z",
+   "endedAt": "2026-12-25T05:54:22.098Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 30,
+   "reason": "resumption",
+   "endReason": "interrupted",
+   "startedAt": "2026-12-25T05:54:22.632Z",
+   "endedAt": "2026-12-25T05:55:03.196Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 31,
+   "reason": "continue",
+   "endReason": "block",
+   "startedAt": "2026-12-25T06:08:01.024Z",
+   "endedAt": "2026-12-25T06:09:30.230Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "fc2cf102-dcde-5565-884f-7c9e3e3b54b6": "Kooperativ Ergebnisse erarbeiten",
+  "e402f330-8ac6-525f-b3ff-bc4be229d131": "Streuungsmaße von Daten bestimmen und deuten",
+  "aeb947a2-2dd4-5017-a429-0d777e22db6a": "Experimentdaten mit Kenngrößen auswerten",
+  "8b635349-abc3-59e7-af93-ec28940bf690": "Kommunikation reflektieren und verbessern",
+  "169571da-874d-5fe8-99da-983267d95d8e": "Zwei Dosierköpfe im Prüfstand",
+  "4aa70ad4-171d-5671-a864-c0c7758fa0ed": "Zufallsexperimente mit Software simulieren",
+  "c5a347b9-9c22-5e42-a817-3c5fb3720751": "Freigabe für das Kammerprotokoll"
+ },
+ "cost": {
+  "coachUsd": 0.9802,
+  "learnerUsd": 0.2727,
+  "totalUsd": 1.2529
+ },
+ "startedAt": "2026-12-25T05:53:05.107Z",
+ "finishedAt": "2026-12-25T06:09:30.230Z",
+ "transcript": [
+  {
+   "index": 243,
+   "conversation": 28,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Export prüfen**\n\nIch vergleiche jede Minute mit ihrem Wert im Original:\n\n| Minute | Original (B6 bis B10) | Export |\n|---|---|---|\n| 16 | 42 | 42 |\n| 19 | 42 | 58 |\n| 23 | 58 | 47 |\n| 28 | 47 | 51 |\n| 34 | 51 | 51 |\n\n**Das Urteil ist falsch, der Export kann nicht bleiben.** Verwendet wurde **B7:B11** (42, 58, 47, 51, 51), also alles um eine Zeile nach unten verschoben. Die Endpunkte stimmen nur zufällig, weil B6 = B7 = 42 und B10 = B11 = 51 ist. In der Mitte sind die Werte bei Minute 19, 23 und 28 falsch.\n\nRichtige Einstellung: **Zeit A6:A10, Feuchte B6:B10**.\n\nB8 bedeutet: Bei **Minute 23** (A8) betrug die relative Luftfeuchte **58 %**.\n\n**B. Verteilung vergleichen**\n\nZählen:\n- Original: 40 bis unter 50: 42, 42, 47, also 3. 50 bis unter 60: 58, 51, also 2.\n- Export: 40 bis unter 50: 42, 47, also 2. 50 bis unter 60: 58, 51, 51, also 3.\n\nZeichnung: ein gruppiertes Säulendiagramm.\n- x-Achse: „Relative Luftfeuchte in %“ mit den Klassen [40; 50) und [50; 60)\n- y-Achse: „Anzahl der Messwerte“, von 0 bis 4 in Einerschritten\n- Je Klasse zwei gleich breite Säulen nebeneinander: links „Original“ (grau ausgefüllt), rechts „Export“ (schraffiert), mit Legende\n- Höhen: [40; 50): Original 3, Export 2. [50; 60): Original 2, Export 3.\n- Die Anzahl steht über jeder Säule.\n\nKontrolle: Beide Reihen haben zusammen 5 Werte.\n\nMit nur einer Klasse [40; 60) hätten Original und Export jeweils die Höhe 5. Man sähe nur, dass beide fünf Werte in diesem Bereich haben. Die Verschiebung zwischen den Bereichen wäre unsichtbar. Gleiche Säulen würden also nicht bedeuten, dass der Export stimmt.\n\n**C. Bericht**\n\n- **Fragestellung:** Blieb die Feuchte von Minute 19 bis 28 die ganze Zeit unter 55 %?\n- **Vorgehen:** Ich prüfe die Originalwerte in diesem Zeitraum (B7 bis B9) gegen die Grenze 55 %.\n- **Ergebnis:** Minute 19: 42 %, Minute 23: 58 %, Minute 28: 47 %.\n- **Deutung:** **Nein. Bei Minute 23 lag die Feuchte mit 58 % über 55 %.**\n\nÜber die Dauer steht nicht fest, wie lange der Wert über 55 % lag. Belegt ist nur der Zeitpunkt Minute 23. Zwischen den Messungen wurde nichts erfasst, deshalb kann man weder Beginn noch Ende angeben. Die 9 Minuten von 19 bis 28 sind also nicht die Dauer der Überschreitung.\n\n**D. Medien**\n\nIch nehme zwei Ansichten, beide aus demselben berichtigten Bereich A6:B10: einen Bildschirm für die Übergabe und eine digitale Tabelle für die Wartung.\n\n**Übergabe (Bildschirm)**\n- Überschrift: **„Feuchte nicht durchgehend unter 55 %: 58 % bei Minute 23“**\n- Punktdiagramm: x-Achse „Minute“ von 15 bis 35, maßstäblich. y-Achse „Relative Luftfeuchte in %“ von 0 bis 70.\n- Punkte (16 | 42), (19 | 42), (23 | 58), (28 | 47), (34 | 51), groß beschriftet\n- Waagerechte Linie „55 %“, der Punkt bei Minute 23 ist rot und zusätzlich mit „über 55 %“ beschriftet\n- Keine Verbindungslinien, darunter der Satz: „Einzelmessungen, Dauer der Überschreitung unbekannt“\n\nBegründung: Beim kurzen Blick erkennt man an Überschrift und markiertem Punkt sofort, dass und wann die Grenze überschritten war.\n\n**Prüfung am Arbeitsplatz (Tabelle)**\n\nTitel: „Originalbereich A6:B10, früherer Export B7:B11 war verschoben“\n\n| Zeile | Minute | Original in % | alter Export in % | berichtigte Anzeige in % | geprüft |\n|---|---|---|---|---|---|\n| 6 | 16 | 42 | 42 | 42 | ☐ |\n| 7 | 19 | 42 | 58 (falsch) | 42 | ☐ |\n| 8 | 23 | 58 | 47 (falsch) | 58 | ☐ |\n| 9 | 28 | 47 | 51 (falsch) | 47 | ☐ |\n| 10 | 34 | 51 | 51 | 51 | ☐ |\n\nBegründung: Die Wartung kann jede Zuordnung zeilenweise mit dem Originalblatt vergleichen und abhaken. Sie sieht auch, wo der alte Export falsch war. Die Werte in „berichtigte Anzeige“ sind genau die Punkte auf dem Bildschirm, so verlassen sich beide auf dieselben Daten.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**12 von 12 Punkten, bestanden.** Nach meiner Einschätzung hast du „Freigabe für das Kammerprotokoll“ gemeistert, und es ist gespeichert.\n\n**A: Export prüfen (3/3)**\nDu hast den falschen Bereich B7:B11 und den richtigen B6:B10 an den inneren Werten belegt. Du hast auch erklärt, warum die passenden Endpunkte den Fehler verdecken, und B8 korrekt gedeutet.\n\n**B: Verteilung vergleichen (3/3)**\nAchsen, Klassen und Höhen (3 und 2 gegen 2 und 3) sind so beschrieben, dass man danach zeichnen kann. Du hast auch erklärt, warum eine gemeinsame Klasse den Unterschied verbirgt. Ein kleiner Hinweis ohne Abzug: Die Musterlösung zeichnet aneinandergrenzende Rechtecke wie in einem Histogramm. Dein gruppiertes Säulendiagramm ist für den Vergleich genauso geeignet.\n\n**C: Bericht (3/3)**\nAlle vier Schritte sind da, und du widerlegst die Behauptung mit 58 % bei Minute 23. Dass die Dauer offenbleibt, hast du klar gesagt, einschließlich der Falle mit den 9 Minuten.\n\n**D: Medien (3/3)**\nBeide Ansichten sind auf ihre Aufgabe zugeschnitten und nutzen dieselben berichtigten Werte. Die Überschrift nennt den Befund direkt.\n\n**Vergleich mit der Musterlösung:** Sie schlägt eine Tabellenmappe mit zwei Blättern vor, eins für die Übergabe und eins für die Wartung. Das entspricht inhaltlich deinem Entwurf. Deine Spalte zum Abhaken und der Hinweis „Dauer unbekannt“ auf dem Bildschirm sind gute Ergänzungen.\n\nAls Nächstes käme **„Kooperativ Ergebnisse erarbeiten“**. Ist es für dich okay, damit weiterzumachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "c5a347b9-9c22-5e42-a817-3c5fb3720751",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "c5a347b9-9c22-5e42-a817-3c5fb3720751",
+      "expectedStateVersion": 100,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "c5a347b9-9c22-5e42-a817-3c5fb3720751",
+      "savedMastery": 1,
+      "stateVersion": 101,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "fc2cf102-dcde-5565-884f-7c9e3e3b54b6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fc2cf102-dcde-5565-884f-7c9e3e3b54b6",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.8,
+    "learner": 17.8
+   }
+  },
+  {
+   "index": 244,
+   "conversation": 29,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Kooperativ Ergebnisse erarbeiten**\n\nHier geht es darum, in einer Gruppe die Arbeit so aufzuteilen, die Zwischenergebnisse so zusammenzuführen und das Ergebnis so festzuhalten, dass alle es nachprüfen können. Probier es direkt an diesem Fall:\n\n**Das verwischte Protokoll**\n\nZettel West meldet drei Pakete mit im Mittel \\(40\\) Gramm. Bei Ost sind fünf weitere Pakete vermerkt, der Mittelwert ist verwischt. Insgesamt waren es im Mittel \\(45\\) Gramm.\n\n1. Rekonstruiere den Zettel Ost.\n2. Formuliere einen Arbeitsauftrag für zwei Personen, mit dem sich das gemeinsame Ergebnis prüfen lässt: Wer macht was, und wie kontrolliert ihr euch gegenseitig?\n3. Schreib auf, was am Ende im gemeinsamen Protokoll stehen soll.\n\nDu kannst das auch allein bearbeiten und die zweite Person einfach mitplanen. Schick mir deinen Ansatz, auch wenn er noch unfertig ist. Wenn du lieber erst ein erklärtes Beispiel möchtest oder an diesem Ziel schon gearbeitet hast, sag es mir kurz, mit dem, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 101,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "fc2cf102-dcde-5565-884f-7c9e3e3b54b6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "e402f330-8ac6-525f-b3ff-bc4be229d131"
+       ],
+       "offered": 15
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "fc2cf102-dcde-5565-884f-7c9e3e3b54b6",
+      "expectedStateVersion": 101,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fc2cf102-dcde-5565-884f-7c9e3e3b54b6",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12
+   }
+  },
+  {
+   "index": 245,
+   "conversation": 29,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich probiere es und plane die zweite Person mit.\n\n**1. Zettel Ost**\n- West: 3 · 40 g = 120 g\n- Insgesamt: 3 + 5 = 8 Pakete, also 8 · 45 g = 360 g\n- Ost: 360 g − 120 g = 240 g, und 240 g : 5 = **48 g im Mittel**\n\nProbe: (3 · 40 + 5 · 48) : 8 = 360 : 8 = 45 ✓\n\nMan darf nicht einfach (40 + x) : 2 = 45 rechnen (das gäbe 50 g), weil Ost mehr Pakete hat als West.\n\n**2. Arbeitsauftrag**\n- **Person A** berechnet die Gesamtmasse von West und die Gesamtmasse aller 8 Pakete. **Person B** prüft die Anzahlen auf beiden Zetteln und erklärt, warum man die Mittelwerte mit den Anzahlen gewichten muss.\n- Dann zieht A die West-Masse von der Gesamtmasse ab und teilt durch 5.\n- B kontrolliert auf dem umgekehrten Weg, ohne A's Rechnung abzuschreiben: Mit 48 g für Ost den Gesamtmittelwert neu berechnen. Es müssen 45 g herauskommen.\n- A liest anschließend B's Begründung und fragt nach, wenn etwas unklar ist.\n\n**3. Gemeinsames Protokoll**\n- Gegeben: West 3 Pakete mit Mittel 40 g, Ost 5 Pakete, insgesamt Mittel 45 g\n- Rechnung: (8 · 45 g − 3 · 40 g) : 5 = 48 g\n- Ergebnis: Die Ost-Pakete wogen im Mittel 48 g (Gesamtmasse 240 g).\n- Probe mit Ergebnis, und wer gerechnet und wer geprüft hat\n- Hinweis: Die einzelnen Paketmassen kann man daraus nicht rekonstruieren, nur Summe und Mittelwert.",
+   "coach": [
+    "Das ist richtig und sehr sauber gelöst. 48 g stimmt, und du hast gut begründet, warum man nicht einfach den Mittelwert der Mittelwerte nehmen darf. Dein Arbeitsauftrag hat eine klare Rollenverteilung, und B prüft auf einem eigenen Weg. Auch dein Hinweis, dass sich die einzelnen Paketmassen nicht rekonstruieren lassen, ist treffend.\n\nEin Fall fehlt noch: Was, wenn nicht der Mittelwert, sondern **die Anzahlen** verwischt sind?\n\n**Die verwischten Anzahlen**\n\nZettel Nord meldet ein Mittel von \\(30\\) Gramm pro Paket, Zettel Süd ein Mittel von \\(37\\) Gramm. Wie viele Pakete auf jedem Zettel standen, ist nicht mehr lesbar. Bekannt ist nur: Zusammen waren es \\(10\\) Pakete mit im Mittel \\(34{,}2\\) Gramm.\n\n1. Finde heraus, wie viele Pakete zu Nord und wie viele zu Süd gehören, und erkläre, warum dein Weg funktioniert.\n2. Schreib die eine Ergebniszeile auf, die ins gemeinsame Protokoll kommt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fc2cf102-dcde-5565-884f-7c9e3e3b54b6",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.9,
+    "learner": 5.8
+   }
+  },
+  {
+   "index": 246,
+   "conversation": 29,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Anzahlen bestimmen**\n\nSei n die Anzahl der Pakete bei Nord. Dann hat Süd 10 − n Pakete.\n\n- Gesamtmasse: 10 · 34,2 g = 342 g\n- Gleichung: 30n + 37(10 − n) = 342\n- 370 − 7n = 342\n- 7n = 28, also **n = 4**\n\nNord hat also 4 Pakete und Süd 6.\n\nProbe: 4 · 30 + 6 · 37 = 120 + 222 = 342, und 342 : 10 = 34,2 ✓\n\n**Warum das funktioniert:** Jeder Mittelwert mal Anzahl ergibt die Masse eines Zettels, und beide Massen zusammen müssen 342 g sein. Es gibt zwar zwei unbekannte Anzahlen, aber weil sie zusammen 10 ergeben, bleibt nur eine Unbekannte. Weil die Mittelwerte verschieden sind (30 und 37), gibt es genau eine Lösung. Wären beide gleich, könnte man die Aufteilung nicht bestimmen.\n\nAnschaulich: Wären alle 10 Pakete von Süd, käme man auf 370 g. Jedes Paket, das stattdessen von Nord ist, macht die Summe um 7 g kleiner. Es fehlen 28 g, also sind es 4 Nord-Pakete.\n\n**2. Protokollzeile**\n\nNord: 4 Pakete (Mittel 30 g), Süd: 6 Pakete (Mittel 37 g); Probe: (4 · 30 g + 6 · 37 g) : 10 = 34,2 g ✓",
+   "coach": [
+    "**„Kooperativ Ergebnisse erarbeiten“ ist gemeistert und gespeichert.** 🎉\n\n- **4 Nord-Pakete und 6 Süd-Pakete sind richtig**, und deine Probe bestätigt es.\n- **Gut begründet:** Weil die Gesamtanzahl 10 bekannt ist, bleibt nur eine Unbekannte. Du hast auch erkannt, dass das bei gleichen Mittelwerten nicht mehr funktionieren würde.\n- **Zweiter Weg:** Dein Gedankengang „erst alle 10 bei Süd, dann pro Nord-Paket 7 g weniger“ kommt ohne Gleichung aus und eignet sich gut zur Gegenkontrolle in der Gruppe.\n- **Ein Tipp fürs Protokoll:** Schreib auch die Gesamtzeile dazu (10 Pakete, 342 g, Mittel 34,2 g). Dann ist sofort klar, was gegeben war und was ihr daraus berechnet habt.\n\nAls Nächstes wäre **„Streuungsmaße von Daten bestimmen und deuten“** dran. Sollen wir damit weitermachen, oder hast du noch Fragen zum letzten Ziel?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "fc2cf102-dcde-5565-884f-7c9e3e3b54b6",
+      "expectedStateVersion": 101,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "fc2cf102-dcde-5565-884f-7c9e3e3b54b6",
+      "savedMastery": 1,
+      "stateVersion": 102,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e402f330-8ac6-525f-b3ff-bc4be229d131",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e402f330-8ac6-525f-b3ff-bc4be229d131",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.4,
+    "learner": 5.2
+   }
+  },
+  {
+   "index": 247,
+   "conversation": 29,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Streuungsmaße von Daten bestimmen und deuten**\n\nZwei Datenreihen können denselben Mittelwert haben und trotzdem unterschiedlich stark schwanken. Varianz und Standardabweichung messen diese Schwankung.\n\n**Warum zeigt die Rechnung null?**\n\nZwei Taster melden für je drei Auslösungen folgende Zeiten in Millisekunden:\n\n- Taster 1: \\(18,\\ 21,\\ 24\\)\n- Taster 2: \\(20,\\ 21,\\ 22\\)\n\nEin Programm gibt für beide die mittlere vorzeichenbehaftete Abweichung **null** aus.\n\n1. Erkläre, warum das so ist.\n2. Bestimme für beide Reihen die empirische Varianz und die empirische Standardabweichung exakt, also mit Wurzeln statt gerundet.\n3. Vergleiche die beiden Reihen: Was sagen die Werte über die Taster aus?\n\nWenn du magst, kannst du die quadrierten Abweichungen in einer eigenen Spalte einer Tabellenkalkulation prüfen.\n\nProbier es mit deiner ersten Idee. Ist dir die Varianz noch neu, erkläre ich sie dir vorher an einem anderen Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "e402f330-8ac6-525f-b3ff-bc4be229d131",
+      "expectedStateVersion": 102,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e402f330-8ac6-525f-b3ff-bc4be229d131",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.5,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 248,
+   "conversation": 29,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Warum kommt null heraus?**\nBeide Reihen haben den Mittelwert 21 ms (63 : 3).\n- Taster 1: Abweichungen −3, 0, +3, Summe 0\n- Taster 2: Abweichungen −1, 0, +1, Summe 0\n\nDas ist kein Zufall. Der Mittelwert ist genau so gebildet, dass sich die Abweichungen nach unten und oben aufheben: Summe der (xᵢ − x̄) = Summe der xᵢ − n · x̄ = 0. Die mittlere vorzeichenbehaftete Abweichung sagt deshalb nichts über die Streuung. Darum quadriert man die Abweichungen, dann ist nichts mehr negativ.\n\n**2. Varianz und Standardabweichung** (ich teile durch n = 3)\n- Taster 1: s² = (9 + 0 + 9) : 3 = **6 ms²**, also s = **√6 ms**\n- Taster 2: s² = (1 + 0 + 1) : 3 = **2/3 ms²**, also s = **√(2/3) ms = √6/3 ms**\n\nIch habe auch gesehen, dass manche durch n − 1 teilen. Dann käme 9 ms² und 1 ms² heraus (s = 3 ms und 1 ms). Falls wir das so rechnen sollen, sag es mir bitte.\n\n**3. Vergleich**\nIm Mittel sind beide Taster gleich (21 ms), aber Taster 1 schwankt stärker. Seine Standardabweichung ist dreimal so groß (√6 : √6/3 = 3), die Varianz sogar neunmal so groß. Taster 2 liefert also gleichmäßigere Zeiten. Ob er auch genauer ist, weiß man nicht, weil wir den richtigen Sollwert nicht kennen. Außerdem sind drei Messungen sehr wenig, um sicher etwas über die Taster zu sagen.",
+   "coach": [
+    "Das ist alles richtig. Du hast die Aufhebung allgemein begründet statt nur nachgerechnet, die Wurzeln exakt mit Einheit angegeben und vorsichtig verglichen.\n\n**Zu deiner Frage:** Bleib beim Teilen durch \\(n\\). In diesem Lernziel ist die empirische Varianz der Mittelwert der quadrierten Abweichungen. Das Teilen durch \\(n-1\\) nutzt man, wenn man aus einer Stichprobe die Streuung einer größeren Gesamtheit schätzen will. Weil beides vorkommt, lohnt es sich, bei Software nachzusehen, welche Formel sie verwendet.\n\nEin Punkt fehlt mir noch, nämlich was die beiden Maße über die einzelnen Daten aussagen:\n\n**Ein Blick in die Werte**\n\n1. Jemand sagt: „Die Varianz von Taster 1 ist 6, also liegen seine Zeiten im Schnitt 6 ms vom Mittelwert entfernt.“ Was stimmt daran nicht? Erkläre an den Werten \\(18, 21, 24\\), was die Varianz angibt und was die Standardabweichung \\(\\sqrt{6}\\) ms über sie sagt.\n2. Ein dritter Taster meldet \\(48,\\ 51,\\ 54\\) ms. Vergleiche ihn **ohne neue Varianzrechnung** mit Taster 1 und begründe: Was ändert sich, was bleibt gleich?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e402f330-8ac6-525f-b3ff-bc4be229d131",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.2,
+    "learner": 6.4
+   }
+  },
+  {
+   "index": 249,
+   "conversation": 29,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Was an dem Satz nicht stimmt**\n\nDie 6 ist keine Entfernung, sondern der Mittelwert der **quadrierten** Abweichungen: (9 + 0 + 9) : 3 = 6, mit der Einheit ms². Die Abstände vom Mittelwert 21 ms sind 3, 0 und 3 ms, im Schnitt also (3 + 0 + 3) : 3 = 2 ms und nicht 6 ms. Keiner der Werte liegt 6 ms entfernt.\n\nDie Standardabweichung √6 ms ≈ 2,45 ms hat wieder die Einheit ms und gibt an, wie groß eine typische Abweichung vom Mittelwert ungefähr ist. Sie heißt aber nicht, dass jeder Wert genau so weit weg liegt: 21 weicht gar nicht ab, 18 und 24 weichen um 3 ms ab. Sie ist auch nicht dasselbe wie der durchschnittliche Abstand von 2 ms, weil durch das Quadrieren große Abweichungen stärker zählen.\n\n**2. Taster 3 (48, 51, 54)**\n\nJeder Wert ist genau 30 ms größer als bei Taster 1.\n\n- **Es ändert sich:** Der Mittelwert steigt auch um 30 ms, von 21 auf 51 ms.\n- **Gleich bleiben:** die Abweichungen (−3, 0, +3) und damit die Varianz 6 ms² und die Standardabweichung √6 ms.\n\nDer Grund ist, dass sich die 30 beim Abziehen aufhebt: (xᵢ + 30) − (x̄ + 30) = xᵢ − x̄. Taster 3 meldet also im Mittel größere Zeiten, schwankt aber genauso stark wie Taster 1.",
+   "coach": [
+    "Beides ist richtig. **„Streuungsmaße von Daten bestimmen und deuten“ ist damit gemeistert und gespeichert.** 🎉\n\n- **Varianz und Standardabweichung gedeutet:** Du hast den Unterschied zwischen dem Mittel der quadrierten Abweichungen (6 ms²), der typischen Abweichung (≈ 2,45 ms) und dem durchschnittlichen Abstand (2 ms) klar getrennt.\n- **Verschiebung erkannt:** Addiert man zu allen Werten dieselbe Zahl, wandert nur der Mittelwert, die Streuung bleibt gleich. Das hast du auch allgemein gezeigt.\n\nAls Nächstes käme **„Experimentdaten mit Kenngrößen auswerten“**. Dort verbindest du Lage- und Streuungsmaße und überlegst, wie man mit auffälligen Werten umgeht. Sollen wir damit weitermachen, oder hast du noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e402f330-8ac6-525f-b3ff-bc4be229d131",
+      "expectedStateVersion": 102,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e402f330-8ac6-525f-b3ff-bc4be229d131",
+      "savedMastery": 1,
+      "stateVersion": 103,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "aeb947a2-2dd4-5017-a429-0d777e22db6a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "aeb947a2-2dd4-5017-a429-0d777e22db6a",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6,
+    "learner": 6.3
+   }
+  },
+  {
+   "index": 250,
+   "conversation": 29,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. Deine beiden Ziele von heute sind gespeichert.\n\nWenn du weitermachen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) über „Lernen starten“. Nach 24 Stunden brauchst du dafür eine neue Lernsitzung.\n\nBis zum nächsten Mal und schöne Weihnachtstage! 🎄"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "aeb947a2-2dd4-5017-a429-0d777e22db6a",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.8
+   }
+  },
+  {
+   "index": 251,
+   "conversation": 30,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Experimentdaten mit Kenngrößen auswerten**\n\nEs geht darum, was Messwerte über eine Versuchsfrage verraten: Wo liegen sie, wie stark streuen sie, und was folgt daraus? Schon ein einziger auffälliger Wert kann die Antwort ändern.\n\n**Deine Aufgabe: Ein weiterer Messlauf**\n\nZwei Pumpen füllen Flüssigkeit ab:\n\n| Pumpe | Messwerte |\n|---|---|\n| A | 28 ml und 32 ml |\n| B | 29 ml und 31 ml |\n\nSpäter kommt bei **Pumpe B** ein dritter Wert von **39 ml** hinzu.\n\n1. Vergleiche die Mittelwerte und Varianzen der beiden Pumpen **vor und nach** diesem Lauf. Teile bei der Varianz durch die Anzahl der Werte.\n2. Welche Pumpe streut jeweils weniger? Was bedeutet das für das Abfüllen?\n3. Was würdest du prüfen, bevor du über die Pumpen urteilst? Wie gehst du mit den 39 ml um?\n\nSchreib deinen Rechenweg und deine Begründung in eigenen Worten auf. Wenn du Mittelwert und Varianz lieber erst an einem Beispiel wiederholen möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 103,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "aeb947a2-2dd4-5017-a429-0d777e22db6a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "8b635349-abc3-59e7-af93-ec28940bf690"
+       ],
+       "offered": 14
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "aeb947a2-2dd4-5017-a429-0d777e22db6a",
+      "expectedStateVersion": 103,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "aeb947a2-2dd4-5017-a429-0d777e22db6a",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.3
+   }
+  },
+  {
+   "index": 252,
+   "conversation": 30,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Mittelwerte und Varianzen**\n\n*Vor dem weiteren Lauf:*\n- A: Mittelwert (28 + 32) / 2 = 30 ml. Varianz ((−2)² + 2²) / 2 = 4 ml²\n- B: Mittelwert (29 + 31) / 2 = 30 ml. Varianz ((−1)² + 1²) / 2 = 1 ml²\n\n*Nach dem Lauf:*\n- A bleibt bei 30 ml und 4 ml².\n- B: Mittelwert (29 + 31 + 39) / 3 = 99 / 3 = 33 ml. Die Abweichungen sind −4, −2 und 6 (Summe 0, passt). Varianz (16 + 4 + 36) / 3 = 56 / 3 ≈ 18,67 ml²\n\n**2. Streuung**\n\nVorher streut B weniger (1 < 4). Beide Pumpen füllen im Mittel gleich viel ab, aber B macht das gleichmäßiger.\n\nNachher streut A weniger (4 < 18,67). Außerdem liegt der Mittelwert von B jetzt 3 ml höher als der von A. B würde also im Schnitt mehr und viel ungleichmäßiger abfüllen. Ein einziger Wert dreht das Urteil um.\n\n**3. Vor dem Urteil prüfen**\n\nIch würde prüfen, ob bei den 39 ml etwas schiefgelaufen ist, zum Beispiel ein Ablese- oder Tippfehler, ein Rest im Messbecher, eine andere Einstellung oder eine Störung der Pumpe.\n\nIch würde den Wert nicht einfach streichen, nur weil er nicht passt. Nur wenn es einen nachweisbaren Fehler gibt, würde ich ihn weglassen und das dazuschreiben. Sonst bleibt er drin, weil die Pumpe vielleicht wirklich manchmal Ausreißer hat.\n\nAußerdem sind zwei oder drei Werte sehr wenig. Ich würde mit beiden Pumpen unter gleichen Bedingungen noch viel mehr Läufe machen, gleich viele für jede. Auch die Sollmenge müsste man kennen: Wenig Streuung heißt ja noch nicht, dass die Pumpe richtig abfüllt.",
+   "coach": [
+    "**Das ist vollständig richtig.** Alle Mittelwerte und Varianzen stimmen, samt Einheiten, und du hast nach dem neuen Wert alle Abweichungen um den neuen Mittelwert berechnet. Gut ist auch, dass du die 39 ml nicht einfach streichst und dass du wenig Streuung von richtigem Abfüllen unterscheidest.\n\nEin Baustein des Lernziels fehlt noch, nämlich ein zweites Lagemaß. Dazu eine kurze Aufgabe:\n\n**Die Kugel auf der Rampe**\n\nEine Kugel rollt sechsmal dieselbe Rampe hinunter. Gemessen werden diese Zeiten in Sekunden:\n\n**2,3 · 2,1 · 4,0 · 2,2 · 2,4 · 2,0**\n\n1. Bestimme **Median** und **Mittelwert**.\n2. Welcher der beiden beschreibt einen typischen Lauf besser? Begründe.\n3. Jemand sagt: „Der Median ändert sich kaum durch die 4,0 s, also waren die Läufe sehr gleichmäßig.“ Was hältst du davon?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "aeb947a2-2dd4-5017-a429-0d777e22db6a",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.4,
+    "learner": 6.4
+   }
+  },
+  {
+   "index": 253,
+   "conversation": 30,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Median und Mittelwert**\n\nSortiert: 2,0 · 2,1 · 2,2 · **2,3** · 2,4 · 4,0\n\n- Bei sechs Werten ist der Median die Mitte zwischen dem 3. und 4. Wert: (2,2 + 2,3) / 2 = **2,25 s**\n- Mittelwert: (2,0 + 2,1 + 2,2 + 2,3 + 2,4 + 4,0) / 6 = 15,0 / 6 = **2,5 s**\n\n**2. Typischer Lauf**\n\nDer Median beschreibt ihn besser. Fünf der sechs Zeiten liegen zwischen 2,0 und 2,4 s, und 2,25 s liegt mitten darin. Der Mittelwert von 2,5 s ist größer als alle diese fünf Zeiten, weil die 4,0 s ihn nach oben ziehen.\n\n**3. „Sehr gleichmäßig“?**\n\nDas stimmt so nicht. Der Median schaut nur auf die Mitte der sortierten Liste und sagt nichts über die Streuung. Ob die größte Zeit 2,5 s oder 40 s wäre, er bliebe bei 2,25 s. Für die Gleichmäßigkeit braucht man ein Streumaß, zum Beispiel die Spannweite: 4,0 − 2,0 = 2,0 s. Ohne den Ausreißer wären es nur 0,4 s.\n\nFünf Läufe liegen also nah beieinander, aber alle sechs zusammen sind nicht sehr gleichmäßig. Bei den 4,0 s würde ich prüfen, ob zum Beispiel die Stoppuhr zu spät gedrückt wurde oder die Kugel irgendwo hängen geblieben ist.",
+   "coach": [
+    "**Alles richtig: „Experimentdaten mit Kenngrößen auswerten“ ist gemeistert und gespeichert.**\n\n- **Rechnung:** Median 2,25 s und Mittelwert 2,5 s stimmen, auch die Mitte aus zwei Werten bei gerader Anzahl.\n- **Deutung:** Du hast gut begründet, warum der Median hier den typischen Lauf besser trifft: Die 4,0 s ziehen den Mittelwert über alle fünf anderen Zeiten hinaus.\n- **Kritik an der Aussage:** Du trennst sauber zwischen Lage und Streuung. Ein stabiler Median heißt nicht, dass die Läufe gleichmäßig waren.\n\nAls Nächstes käme **„Kommunikation reflektieren und verbessern“**: wie du Messergebnisse so formulierst, dass andere sie verstehen und nachprüfen können.\n\nWollen wir damit weitermachen, oder hast du noch Fragen zu den Kenngrößen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "aeb947a2-2dd4-5017-a429-0d777e22db6a",
+      "expectedStateVersion": 103,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "aeb947a2-2dd4-5017-a429-0d777e22db6a",
+      "savedMastery": 1,
+      "stateVersion": 104,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8b635349-abc3-59e7-af93-ec28940bf690",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8b635349-abc3-59e7-af93-ec28940bf690",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.8,
+    "learner": 5.1
+   }
+  },
+  {
+   "index": 254,
+   "conversation": 31,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Kommunikation reflektieren und verbessern\n\nStell dir vor, jemand berichtet dir: „Die blaue ist besser. Der Wert beträgt drei.“ Vermutlich müsstest du erst nachfragen. Heute geht es darum, solche Lücken zu finden und zu beheben. Drei Fragen helfen dabei:\n\n- **Klarheit:** Weiß man genau, was gemeint ist?\n- **Struktur:** Kommt der Befund vor der Folgerung?\n- **Fachsprache:** Sind Größen mit passendem Begriff und Einheit benannt?\n\n**Schreibe den Laborzettel neu**\n\n> „Die Messung ist gut. Beide haben acht.“\n\nIm Protokoll stehen für Kanal Nord und Süd jeweils $8$ Volt als Mittelwert, als Standardabweichungen $1$ Volt und $2$ Volt. Ein Sollwert fehlt.\n\nBenenne einen Mangel des Zettels und verbessere ihn so, dass man den Befund versteht und auch, wie weit er reicht. Lass deinen Text, wenn möglich, von jemandem gegenlesen.\n\nVersuch es ruhig erst einmal so, wie du denkst. Wenn du lieber zuerst ein Beispiel erklärt haben möchtest oder an diesem Ziel schon gearbeitet hast, sag es mir einfach."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 104,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8b635349-abc3-59e7-af93-ec28940bf690",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "4aa70ad4-171d-5671-a864-c0c7758fa0ed"
+       ],
+       "offered": 13
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "8b635349-abc3-59e7-af93-ec28940bf690",
+      "expectedStateVersion": 104,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8b635349-abc3-59e7-af93-ec28940bf690",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.5
+   }
+  },
+  {
+   "index": 255,
+   "conversation": 31,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ein Mangel: „Beide haben acht“ sagt nicht, was die Zahl ist (Mittelwert, Einheit), und „Die Messung ist gut“ ist eine Bewertung, die vor dem Befund steht und ohne Sollwert nicht begründet werden kann.\n\n**Neuer Zettel:**\n„Kanal Nord und Kanal Süd haben jeweils einen Mittelwert der Spannung von 8 V. Die Standardabweichung beträgt bei Nord 1 V und bei Süd 2 V. Die Werte von Süd streuen also stärker um den Mittelwert als die von Nord. Ob die Messung gut ist oder ob die Kanäle richtig messen, lässt sich daraus nicht sagen, weil kein Sollwert angegeben ist. Auch über einzelne Messwerte sagt der Mittelwert nichts Genaues aus.“\n\nKurz geprüft: Gleicher Mittelwert heißt nicht, dass beide Kanäle gleich sind, denn die Streuung ist verschieden (2 V > 1 V). Die Reihenfolge ist jetzt Befund, Folgerung und dann Grenze.\n\nJemanden zum Gegenlesen habe ich gerade nicht. Kannst du das übernehmen und sagen, ob etwas unklar ist?",
+   "coach": [
+    "Gern, ich lese als jemand, der dein Protokoll nicht kennt.\n\n**Das kommt klar an:** Ich weiß, welche Kanäle verglichen werden, welche Größen die Zahlen angeben und welcher Kanal stärker streut. Befund, Folgerung und Grenze sind gut zu erkennen. Stark ist auch, dass du aus dem gleichen Mittelwert nicht auf gleiche Kanäle schließt. Den Mangel im alten Zettel hast du ebenfalls treffend benannt.\n\n**Hier stocke ich:** beim letzten Satz, „Auch über einzelne Messwerte sagt der Mittelwert nichts Genaues aus“. Das stimmt, aber ich frage mich, welchen Fehlschluss ich vermeiden soll und was „nichts Genaues“ heißt.\n\nJetzt fehlt noch, dass du einen ganz eigenen Entwurf selbst unter die Lupe nimmst.\n\n**Deine nächste Aufgabe**\n\nEine Mitschülerin hat gefehlt. In einer Messreihe stehen die Werte $2,\\ 3,\\ 3,\\ 4,\\ 18$. Sie fragt dich: „Beschreibt hier der Mittelwert oder der Median besser, was typisch ist?“\n\n1. Schreib deine Antwort zuerst spontan auf, so wie du sie in einen Chat tippen würdest, ohne zu feilen.\n2. Prüfe dann deinen Entwurf auf Klarheit, Struktur und Fachsprache. Was würde sie vielleicht nicht verstehen?\n3. Schreib eine verbesserte Fassung und begründe kurz, was deine Änderungen ihr bringen.\n\nSchick mir alle drei Teile zusammen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8b635349-abc3-59e7-af93-ec28940bf690",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.6,
+    "learner": 4.2
+   }
+  },
+  {
+   "index": 256,
+   "conversation": 31,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Spontaner Entwurf:**\n„Der Median ist besser, weil die 18 alles kaputt macht. Der Mittelwert ist 6, der Median 3, und 6 passt nicht.“\n\n**2. Prüfung:**\n- **Klarheit:** „Alles kaputt macht“ und „passt nicht“ sagen nicht, was eigentlich passiert. Sie weiß auch nicht, wie ich auf 6 und 3 komme.\n- **Struktur:** Die Folgerung steht vor dem Befund.\n- **Fachsprache:** Die 18 sollte ich als Ausreißer bezeichnen, also als Wert, der weit weg von den anderen liegt.\n\n**3. Verbesserte Fassung:**\n„Die Werte sind 2, 3, 3, 4, 18.\nMittelwert: (2 + 3 + 3 + 4 + 18) : 5 = 30 : 5 = 6.\nMedian: der mittlere Wert der geordneten Liste, hier der dritte, also 3.\nVier der fünf Werte liegen zwischen 2 und 4. Die 18 ist ein Ausreißer und zieht den Mittelwert auf 6 hoch, sodass er größer ist als vier der fünf Werte. Deshalb beschreibt hier der Median besser, was typisch ist.\nDas heißt aber nicht, dass die 18 falsch ist oder dass man sie streichen darf. Und der Median ist nicht immer die bessere Wahl.“\n\n**Was die Änderungen ihr bringen:** Sie kann beide Werte nachrechnen, sieht zuerst den Befund und dann die Folgerung, und versteht, *warum* der Mittelwert hier weniger typisch ist. Der letzte Teil verhindert, dass sie daraus eine allgemeine Regel macht.\n\n**Noch zu meinem Laborzettel:** Den unklaren Satz würde ich so ersetzen: „Aus dem Mittelwert von 8 V folgt nicht, dass jede einzelne Messung 8 V ergeben hat.“",
+   "coach": [
+    "**Das Lernziel „Kommunikation reflektieren und verbessern“ ist nach meiner Einschätzung erreicht und gespeichert.** 🎉\n\n- **Selbstprüfung:** Du hast an deinem eigenen Entwurf für Klarheit, Struktur und Fachsprache je eine konkrete Schwäche gefunden.\n- **Verbesserung:** Die neue Fassung lässt sich nachrechnen und führt vom Befund zur Folgerung. Alle Werte stimmen.\n- **Grenzen:** Du stellst klar, dass die 18 nicht falsch sein muss und der Median nicht immer die bessere Wahl ist.\n- **Laborzettel:** Dein neuer Satz ist viel klarer, weil er genau den Fehlschluss benennt, den man vermeiden soll.\n\nAls Nächstes steht die Prüfung **„Zwei Dosierköpfe im Prüfstand“** an. Du bearbeitest sie allein und gibst einmal vollständig ab, Hinweise gibt es erst nach der Bewertung.\n\nIst es für dich in Ordnung, wenn wir damit weitermachen, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "8b635349-abc3-59e7-af93-ec28940bf690",
+      "expectedStateVersion": 104,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "8b635349-abc3-59e7-af93-ec28940bf690",
+      "savedMastery": 1,
+      "stateVersion": 105,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "169571da-874d-5fe8-99da-983267d95d8e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "169571da-874d-5fe8-99da-983267d95d8e",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.4,
+    "learner": 5.9
+   }
+  },
+  {
+   "index": 257,
+   "conversation": 31,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Zwei Dosierköpfe im Prüfstand\n\nDies ist eine Prüfung mit maximal **12 Punkten**. Bearbeite alle Teile allein und gib sie einmal zusammen ab.\n\n---\n\nIm Prüfstand wird jede Füllmenge in Millilitern gemessen. Alle Angaben sind für diese Auswertung exakt. Der erste Auftrag betrifft die Zusammenarbeit an einer Charge, die weiteren einen eigenen Vergleichslauf.\n\n**A.** Zwei Teams haben die zwanzig Füllungen einer Charge untereinander aufgeteilt und jede genau einmal gemessen. Im Auftrag stand nur: „Messt und meldet euren Mittelwert.“ West meldet $62$ Milliliter, Ost $74$. Eine Kontrolle über alle zwanzig Werte ergibt den Mittelwert $71$ Milliliter. „Aus $62$ und $74$ folgt doch $68$, da hat sich jemand vermessen“, sagt jemand aus dem Team Ost.\n\nErkläre, wie die drei Zahlen zusammenpassen, und bestimme, wie viele Füllungen jedes Team gemessen hat. Schreibe dann einen besseren Arbeitsauftrag für die nächste Charge: wer was misst, was auf jedem Zettel steht, wie ihr euch gegenseitig prüft und was im gemeinsamen Protokoll steht.\n\n**B.** Im Vergleichslauf wurden folgende Anzahlen protokolliert.\n\n| Füllmenge in Millilitern | $67$ | $70$ | $73$ |\n|---|---:|---:|---:|\n| Kopf Links | $1$ | $2$ | $1$ |\n| Kopf Rechts | $2$ | $0$ | $2$ |\n\n„Gleicher Mittelwert, gleiche Randwerte, also gleichmäßige Dosierung bei beiden“, meint die Schichtleitung. Prüfe das Urteil. Berechne für beide Köpfe die empirische Varianz und Standardabweichung mit Einheiten. Was macht eine dieser Größen für die Schichtleitung leichter lesbar?\n\n**C.** Ein weiterer gültiger Lauf unter denselben Bedingungen liefert links $85$, rechts $70$ Milliliter. Prüfe rechnerisch, ob die ursprüngliche Rangfolge der Gleichmäßigkeit für die vollständigen Reihen noch gilt. Das Programm will weiterhin alle Abweichungen von $70$ aus berechnen. Erkläre an der linken Reihe, was daran für den Streuungsvergleich falsch wäre. Wie würdest du mit der auffälligen Anzeige im Protokoll umgehen?\n\n**D.** Für die vollständigen Reihen gilt ein Sollwert von $74$ Millilitern. Auf dem Freigabezettel steht: „Rechts ist besser. Freigeben.“ Benenne den fachsprachlichen Mangel und schreibe den Zettel so um, dass die Leitung zwischen zwei Entscheidungskriterien unterscheiden kann. Was fehlt noch, damit die Leitung über die Freigabe entscheiden kann?\n\nJeder Teil zählt $3$ Punkte. Begründe deine Antworten. Du kannst alles als Text abgeben."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "169571da-874d-5fe8-99da-983267d95d8e",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.1,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 258,
+   "conversation": 31,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Charge mit zwanzig Füllungen**\n\nDie 68 wäre nur richtig, wenn beide Teams gleich viele Füllungen gemessen hätten. Der Gesamtmittelwert gewichtet jeden Teamwert mit seiner Anzahl.\n\nWest misst n Füllungen, Ost 20 − n:\n62n + 74(20 − n) = 71 · 20\n1480 − 12n = 1420\nn = 5\n\n**West hat 5 Füllungen gemessen, Ost 15.** Probe: (5 · 62 + 15 · 74) : 20 = 1420 : 20 = 71. Die drei Zahlen passen also zusammen, und aus ihnen folgt kein Messfehler.\n\n**Neuer Arbeitsauftrag:**\n- **Wer misst was:** Die Füllungen werden von 1 bis 20 nummeriert. West misst 1 bis 10, Ost 11 bis 20, jede genau einmal.\n- **Auf jedem Zettel:** Teamname, Nummern der Füllungen, alle Einzelwerte in ml, Anzahl, Summe, Mittelwert und Auffälligkeiten.\n- **Gegenseitige Prüfung:** Die Teams tauschen die Zettel, rechnen Summe und Mittelwert nach und prüfen, dass keine Nummer fehlt oder doppelt vorkommt.\n- **Gemeinsames Protokoll:** alle 20 Werte, je Team Anzahl und Mittelwert, der Gesamtmittelwert als (Summe West + Summe Ost) : 20 und die Auffälligkeiten.\n\n**B. Vergleichslauf**\n\nLinks: 67, 70, 70, 73. Mittelwert 280 : 4 = 70 ml\nRechts: 67, 67, 73, 73. Mittelwert 280 : 4 = 70 ml\n\nVarianz (mittlere quadratische Abweichung vom eigenen Mittelwert, geteilt durch n):\n- Links: (9 + 0 + 0 + 9) : 4 = **4,5 ml²**, s = √4,5 ≈ **2,12 ml**\n- Rechts: (9 + 9 + 9 + 9) : 4 = **9 ml²**, s = **3 ml**\n\nDas Urteil ist falsch. Mittelwert und Randwerte sind zwar gleich, aber Links dosiert gleichmäßiger, weil die Werte weniger um den Mittelwert streuen. Die Standardabweichung ist leichter lesbar, weil sie dieselbe Einheit (ml) wie die Füllmenge hat und nicht ml².\n\n**C. Mit dem weiteren Lauf**\n\nLinks: 67, 70, 70, 73, 85. Mittelwert 365 : 5 = 73 ml\nVarianz: (36 + 9 + 9 + 0 + 144) : 5 = 39,6 ml², s ≈ 6,29 ml\n\nRechts: 67, 67, 73, 73, 70. Mittelwert 350 : 5 = 70 ml\nVarianz: (9 + 9 + 9 + 9 + 0) : 5 = 7,2 ml², s ≈ 2,68 ml\n\nDie Rangfolge gilt nicht mehr: Jetzt dosiert **Rechts gleichmäßiger**.\n\nProgramm mit 70 für Links: (9 + 0 + 0 + 9 + 225) : 5 = 48,6 ml². Das ist nicht die Varianz, denn der Mittelwert links ist jetzt 73 ml. Der Wert vermischt die Streuung mit der Verschiebung des Mittelwerts gegenüber 70 (48,6 = 39,6 + 3²). Links sähe dadurch noch ungleichmäßiger aus, als die Reihe ist.\n\nDie 85 ist ein gültiger Lauf, deshalb bleibt sie in der Auswertung. Ich würde sie im Protokoll als auffällig markieren, die Ursache prüfen lassen und weitere Läufe empfehlen.\n\n**D. Freigabezettel**\n\nMangel: „Besser“ nennt kein Kriterium. Es bleibt offen, ob die Nähe des Mittelwerts zum Sollwert oder die Gleichmäßigkeit (Streuung) gemeint ist.\n\n**Neuer Zettel:**\n„Sollwert: 74 ml, je Kopf 5 Läufe.\nKriterium 1, Lage (Abstand des Mittelwerts vom Sollwert): Links 73 ml, also 1 ml darunter. Rechts 70 ml, also 4 ml darunter. Hier ist Links besser.\nKriterium 2, Gleichmäßigkeit (Standardabweichung): Links etwa 6,29 ml, Rechts etwa 2,68 ml. Hier ist Rechts besser.\nEine Freigabe wird noch nicht empfohlen.“\n\nFür die Entscheidung fehlen die Vorgaben: Wie weit darf der Mittelwert vom Sollwert abweichen, wie groß darf die Streuung oder die Abweichung einer einzelnen Füllung sein, und welches Kriterium hat Vorrang? Außerdem sind fünf Läufe je Kopf eine kleine Datengrundlage.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** 🎉 Nach meiner Bewertung ist die Prüfung „Zwei Dosierköpfe im Prüfstand“ gemeistert und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---:|---|\n| **A** | 3 / 3 | Gewichtung nach Anzahl begründet, 5 und 15 Füllungen richtig berechnet, ausführbarer Auftrag mit Gegenprüfung |\n| **B** | 3 / 3 | Varianzen und Standardabweichungen richtig, Urteil widerlegt, Vorteil der Einheit ml erklärt |\n| **C** | 3 / 3 | Neue Rangfolge mit den neuen Mittelwerten belegt, Problem der Rechnung um 70 erklärt, gültigen Wert behalten |\n| **D** | 3 / 3 | Fehlendes Kriterium benannt, Lage und Streuung getrennt, fehlende Vorgaben genannt |\n\n**Zum Vergleich mit der Musterlösung**\n\n- **A:** Sie kommt ohne Gleichung aus. Lägen alle 20 Füllungen bei 62 ml, wäre die Summe 1240 ml. Es fehlen 180 ml, und jede Ost-Füllung bringt 12 ml mehr, also sind es 15. Dein Weg ist genauso gut.\n- **C:** Du hast richtig gesehen, dass $48{,}6 = 39{,}6 + 3^2$ ist. Die Rangfolge bliebe hier mit der falschen Rechnung zufällig gleich, die Zahl wäre trotzdem nicht die Varianz der Reihe.\n- **D, ein zusätzlicher Blickwinkel:** Beim Mittelwert liegt Links näher am Sollwert. Die *einzelnen* Füllungen weichen aber rechts im Schnitt weniger von 74 ml ab (4 ml gegenüber 5,4 ml). Auch deshalb muss die Leitung vorher festlegen, welches Kriterium zählt.\n\nAls Nächstes kommt **„Zufallsexperimente mit Software simulieren“**. Ist es für dich in Ordnung, damit weiterzumachen, oder möchtest du noch Fragen zur Prüfung klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "169571da-874d-5fe8-99da-983267d95d8e",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "169571da-874d-5fe8-99da-983267d95d8e",
+      "expectedStateVersion": 105,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "169571da-874d-5fe8-99da-983267d95d8e",
+      "savedMastery": 1,
+      "stateVersion": 106,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4aa70ad4-171d-5671-a864-c0c7758fa0ed",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4aa70ad4-171d-5671-a864-c0c7758fa0ed",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.1,
+    "learner": 17.8
+   }
+  }
+ ]
+}
