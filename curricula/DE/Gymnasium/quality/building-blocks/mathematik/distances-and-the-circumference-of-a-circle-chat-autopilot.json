@@ -1,0 +1,870 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "e4b685a5-e590-5b78-aa4a-c8108156f0d8",
+ "label": "distances-and-the-circumference-of-a-circle",
+ "title": "Abstände und die Kreislinie",
+ "taskId": "e5c5b419-628d-5455-924d-2a0e6a010c77",
+ "contentSha256": "sha256:9dc8cb7ca9a336ebad5462a0e9e35b74d364f27e3e197c85c6591f4f3902ac1b",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "ea795a1be026a670b1c8b0370cf164cad5a4ba06",
+  "backendBuild": "ea795a1be026a670b1c8b0370cf164cad5a4ba06",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:d828ef472299438ebdbe77bba8bad317a49d68bf452577f3ffd6549f9bb3111a"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:31c3e2f41f9456a07ebfbf3d7814ccd1751ca32197f98da3c79f6ef745373371",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:caa6c1d46389ad11f7b612e441b23dadb8c89980a429acc95bd0b2768cf81226",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fb7aeee99f3e3138ac643f4739fe95220722f33bfa7641d85560436b86b0460e"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "5",
+  "focus": "Klasse 5",
+  "blocks": 17,
+  "sequence": [
+   "place-value-in-natural-numbers",
+   "choosing-the-right-calculation-for-a-word-problem",
+   "signs-order-and-distance-from-zero",
+   "adding-and-subtracting-positive-and-negative-numbers",
+   "order-of-operations-and-brackets-in-numerical-expressions",
+   "multiplying-and-dividing-positive-and-negative-numbers",
+   "finding-all-the-possibilities-without-counting-twice",
+   "solving-number-puzzles-by-working-backwards",
+   "spotting-divisors-and-finding-prime-factors",
+   "powers-and-the-zeros-in-large-numbers",
+   "estimating-and-measuring-with-familiar-units",
+   "using-units-to-interpret-results",
+   "points-and-shapes-on-a-coordinate-grid",
+   "measuring-angles-and-drawing-straight-lines",
+   "sorting-quadrilaterals-by-their-properties",
+   "distances-and-the-circumference-of-a-circle",
+   "perimeter-and-area-of-a-rectangle"
+  ],
+  "leftOpen": [
+   "Eine Länge fachgerecht messen",
+   "Aufgabe 1 (Jahrgangsstufe 5, 6 BE)"
+  ],
+  "status": "complete",
+  "turns": 255,
+  "conversations": 34,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-5/autopilot/walk-autopilot-transcript-255.json",
+   "finalSha256": "sha256:fc139a0e4c67afe59553af21ddc3985378d4efa086c423b7033cb901e42dbc67",
+   "sha256": "sha256:7da004e71871ea67bf5f5eb30ec8c7f30b7e896a003c39174aa2ed2ef31ea52d",
+   "bytes": 721728,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 1,
+  "restoredOpenings": [
+   "65365dce-f33f-49d8-9516-42f75883aa86"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 234,
+   "firstGoalId": "1dd0266c-41b4-5481-b64b-7b718cfe799b",
+   "chosenBy": "backend",
+   "startedInTurn": 233
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "1dd0266c-41b4-5481-b64b-7b718cfe799b",
+     "completed": true,
+     "turn": 236,
+     "conversation": 31,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "31a89d59-7d45-5e60-a8e8-561001b05f2d",
+     "completed": true,
+     "turn": 242,
+     "conversation": 32,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 237,
+   "conversation": 31,
+   "stoppedAtGoalId": "31a89d59-7d45-5e60-a8e8-561001b05f2d",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 32,
+   "turn": 238,
+   "newLearningSession": true,
+   "resumedAtGoalId": "31a89d59-7d45-5e60-a8e8-561001b05f2d",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "e5c5b419-628d-5455-924d-2a0e6a010c77",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:5ad53b3e45a0ee91f81b40373f09d4d29d35d183b9291f39e38549639eb11f0e",
+    "rubricRevision": "sha256:f8bec72275996ff153df53574038e8f97bd58d4e77103631a23667f604b8592c",
+    "fingerprint": "sha256:1f6c8b413c92d54aeb7d221fda435874118606839267d753f1df64b8a929914b",
+    "passedAt": "2026-12-25T23:20:26.328748Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 243,
+   "taskCoverage": 1,
+   "handedInTurn": 244,
+   "evaluatedInTurn": 244,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 244,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 244,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:5ad53b3e45a0ee91f81b40373f09d4d29d35d183b9291f39e38549639eb11f0e",
+    "rubricRevision": "sha256:f8bec72275996ff153df53574038e8f97bd58d4e77103631a23667f604b8592c",
+    "fingerprint": "sha256:1f6c8b413c92d54aeb7d221fda435874118606839267d753f1df64b8a929914b",
+    "passedAt": "2026-12-25T23:20:26.328748Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "0bd7dc9b-c7f9-52e6-b374-a019edfd821c",
+   "toTitle": "Rechteckflächenformel aus dem Messprinzip erklären",
+   "to": {
+    "block": "perimeter-and-area-of-a-rectangle",
+    "unitId": "97e21c16-96c0-57fc-92a2-b71cae58975b"
+   },
+   "turn": 244,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 233,
+   "goalId": "1dd0266c-41b4-5481-b64b-7b718cfe799b",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 236,
+   "goalId": "31a89d59-7d45-5e60-a8e8-561001b05f2d",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 242,
+   "goalId": "e5c5b419-628d-5455-924d-2a0e6a010c77",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 244,
+   "goalId": "0bd7dc9b-c7f9-52e6-b374-a019edfd821c",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 31,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T23:18:10.455Z",
+   "endedAt": "2026-12-25T23:18:54.517Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 32,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T23:18:55.020Z",
+   "endedAt": "2026-12-25T23:20:30.985Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "1dd0266c-41b4-5481-b64b-7b718cfe799b": "Kreise aus Mittelpunkt und Radius zeichnen und begründen",
+  "31a89d59-7d45-5e60-a8e8-561001b05f2d": "Punktmengen zu Abstandsbedingungen darstellen und begründen",
+  "e5c5b419-628d-5455-924d-2a0e6a010c77": "Die Hinweise auf der Schatzkarte",
+  "0bd7dc9b-c7f9-52e6-b374-a019edfd821c": "Rechteckflächenformel aus dem Messprinzip erklären",
+  "b9928ca9-d6a5-50b6-b120-7730561e11b8": "Die Schilder im Fliesenladen",
+  "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a": "Lernkarten - Sek I Kernformeln"
+ },
+ "cost": {
+  "coachUsd": 0.4805,
+  "learnerUsd": 0.1024,
+  "totalUsd": 0.5829
+ },
+ "startedAt": "2026-12-25T23:18:10.455Z",
+ "finishedAt": "2026-12-25T23:20:30.985Z",
+ "transcript": [
+  {
+   "index": 233,
+   "conversation": 30,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Raute zeichnen**\n\n- A(1|1), B(6|1), C(9|5) auf Kästchenpapier eingezeichnet (1 cm = 2 Kästchen).\n- Von B nach C: 3 nach rechts, 4 nach oben. Denselben Schritt von A aus ergibt **D(4|5)**.\n- Messwerte: **AB = BC = CD = DA = 5 cm**. Vier gleich lange Seiten, also eine Raute.\n- Kontrolle: AB = 6 − 1 = 5, CD = 9 − 4 = 5, BC² = DA² = 3² + 4² = 25.\n\n**B. Weitere Namen**\n\n- **Rechteck: nein**, denn bei A messe ich etwa 53° und bei B etwa 127°, also keine rechten Winkel.\n- **Trapez: ja**, denn AB und DC sind beide waagerecht, also parallel (ein Paar paralleler Seiten reicht).\n- **Beide Namen** passen bei Rauten mit rechten Winkeln, also bei **Quadraten**. Trapez ist jede Raute, weil jede Raute ein Parallelogramm ist, und Rechteck ist sie nur mit vier rechten Winkeln.\n\n**C. Karims Behauptung**\n\n- Voraussetzung: Alle Winkel sind gleich groß.\n- Folgerung: Alle Seiten sind gleich lang.\n- Gilt für: **alle Vierecke** (Fliesen mit vier Ecken).\n- **Falsch.** Gegenbeispiel: Rechteck mit 6 cm Länge und 3 cm Breite. Alle vier Winkel sind 90°, also gleich groß (Voraussetzung erfüllt). Die Seiten sind aber 6 cm und 3 cm lang (Folgerung verletzt).\n\n**D. Beweis**\n\nVoraussetzung: Viereck PQRS mit rechtem Winkel bei P und bei Q.\nBehauptung: PQRS ist ein Trapez.\n\n| Schritt | Grund |\n|---|---|\n| 1. PS steht senkrecht auf PQ. | rechter Winkel bei P (Voraussetzung) |\n| 2. QR steht senkrecht auf PQ. | rechter Winkel bei Q (Voraussetzung) |\n| 3. PS ist parallel zu QR. | Zwei Strecken, die senkrecht auf derselben Geraden stehen, sind parallel (Schritte 1 und 2). |\n| 4. PQRS ist ein Trapez. | Definition: Viereck mit mindestens einem Paar paralleler Seiten |\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# Bestanden: 12 von 12 Punkten\n\nDie Prüfung **„Die Schilder im Fliesenladen“** ist gemeistert und gespeichert. Sehr starke Arbeit!\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A. Raute** | 3 / 3 | D(4\\|5) ist richtig, und alle vier Seiten sind 5 cm lang. |\n| **B. Namen** | 3 / 3 | Rechteck nein (keine rechten Winkel), Trapez ja (AB parallel zu DC). Beides passt nur beim Quadrat. |\n| **C. Karim** | 3 / 3 | Voraussetzung, Folgerung und Geltungsbereich stimmen. Dein Rechteck mit 6 cm und 3 cm widerlegt den Satz. |\n| **D. Beweis** | 3 / 3 | Aus zwei rechten Winkeln folgt PS ∥ QR, und daraus mit der Definition das Trapez. |\n\n**Vergleich mit der Musterlösung:** Dein Weg entspricht ihr in allen Teilen.\n\n**Ein Tipp für D, ohne Punktabzug:** Ganz genau heißt der Satz: „Zwei *verschiedene* Geraden, die auf derselben Geraden senkrecht stehen, sind parallel.“ Hier sind sie verschieden, weil eine durch P und die andere durch Q geht.\n\nAls Nächstes käme **„Kreise aus Mittelpunkt und Radius zeichnen und begründen“**. Dafür brauchst du Zirkel, Lineal und Kästchenpapier. Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "b9928ca9-d6a5-50b6-b120-7730561e11b8",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "b9928ca9-d6a5-50b6-b120-7730561e11b8",
+      "expectedStateVersion": 117,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "b9928ca9-d6a5-50b6-b120-7730561e11b8",
+      "savedMastery": 1,
+      "stateVersion": 118,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1dd0266c-41b4-5481-b64b-7b718cfe799b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1dd0266c-41b4-5481-b64b-7b718cfe799b",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.6,
+    "learner": 9.2
+   }
+  },
+  {
+   "index": 234,
+   "conversation": 31,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Kreise aus Mittelpunkt und Radius zeichnen und begründen**\n\nStell dir ein rundes Fliesenbild vor: Samir will dafür auf Kästchenpapier einen Kreis um den Mittelpunkt M zeichnen, mit dem **Radius 3 cm**. Der Radius ist der Abstand vom Mittelpunkt zum Rand.\n\nProbier es selbst, am besten mit Zirkel, Lineal und Kästchenpapier:\n\n1. Zeichne den Kreis. Wie gehst du dabei Schritt für Schritt vor?\n2. Warum ist jeder Punkt auf der Kreislinie gleich weit von M entfernt?\n\nDu kannst ein Foto deiner Zeichnung schicken und deine Idee in eigenen Worten dazuschreiben. Sie muss noch nicht perfekt sein. Wenn das Thema neu für dich ist, sag einfach Bescheid, dann erkläre ich es dir zuerst an einem Beispiel.\n\nFalls du zu diesem Ziel schon etwas bearbeitet hast: Was hast du bereits gelöst?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 118,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1dd0266c-41b4-5481-b64b-7b718cfe799b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "0bd7dc9b-c7f9-52e6-b374-a019edfd821c"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "1dd0266c-41b4-5481-b64b-7b718cfe799b",
+      "expectedStateVersion": 118,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1dd0266c-41b4-5481-b64b-7b718cfe799b",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.5
+   }
+  },
+  {
+   "index": 235,
+   "conversation": 31,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Ich stelle den Zirkel am Lineal auf 3 cm ein, also 3 cm zwischen Nadelspitze und Mine. Dann markiere ich auf dem Kästchenpapier den Punkt M (bei mir eine Kreuzung der Kästchenlinien), steche die Nadel dort ein und drehe den Zirkel einmal ganz herum, ohne die Öffnung zu verändern. Zur Kontrolle habe ich von M aus 6 Kästchen (= 3 cm) nach rechts, links, oben und unten gezählt, und der Kreis geht genau durch diese vier Punkte.\n\n2. Alle Punkte auf der Linie sind gleich weit von M entfernt, weil die Nadel fest in M bleibt und sich die Zirkelöffnung beim Drehen nicht ändert. Die Mine ist also immer genau 3 cm von der Nadel weg, und jeder Punkt, den sie zeichnet, hat den Abstand 3 cm zu M.",
+   "coach": [
+    "Sehr gut, beides stimmt. Du hast die richtige Zirkelöffnung genommen, und deine Begründung trifft den Kern: **Die Nadel bleibt fest, und die Öffnung bleibt gleich.** Auch die Kontrolle mit den 6 Kästchen ist eine gute Idee.\n\nJetzt wende es auf eine neue Situation an:\n\n**Der Kreis um das Loch**\n\nAuf dem Plan einer Minigolfbahn liegt das Loch L.\n\n1. Zeichne auf Kästchenpapier um L einen Kreis mit dem Radius **4 cm**. Wie groß ist der Durchmesser?\n2. Prüfe zwei Punkte. Liegen sie auf der Kreislinie, innerhalb oder außerhalb? Woran erkennst du das?\n   - **U** liegt 2 cm rechts von L und 3 cm darüber.\n   - **V** liegt 3 cm rechts von L und 3 cm darüber.\n3. Mila sagt: „Oben ist die Linie weiter vom Loch entfernt als an der Seite.“ Erkläre mit dem Zirkel, warum das nicht sein kann.\n\nSchick mir bitte diesmal ein **Foto deiner Zeichnung** mit L, U und V, dazu deine Antworten."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1dd0266c-41b4-5481-b64b-7b718cfe799b",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.1,
+    "learner": 3.8
+   }
+  },
+  {
+   "index": 236,
+   "conversation": 31,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ein Foto kann ich gerade nicht schicken, deshalb beschreibe ich meine Zeichnung.\n\n**Zeichnung:** L liegt auf einer Kreuzung der Kästchenlinien. Ich habe den Zirkel am Lineal auf 4 cm eingestellt, in L eingestochen und einmal ganz herumgedreht. Zur Kontrolle: Der Kreis geht durch die Punkte 8 Kästchen rechts, links, über und unter L.\n- U: von L 4 Kästchen nach rechts und 6 nach oben\n- V: von L 6 Kästchen nach rechts und 6 nach oben\n\n**1. Durchmesser:** d = 2 · 4 cm = **8 cm**\n\n**2. Punkte:** Ich habe jeweils den Abstand zu L mit dem Lineal gemessen und mit dem Radius 4 cm verglichen.\n- U: LU ≈ 3,6 cm. Das ist kleiner als 4 cm, also liegt **U innerhalb** des Kreises.\n- V: LV ≈ 4,2 cm. Das ist größer als 4 cm, also liegt **V außerhalb** des Kreises.\n\nDas passt auch zur Zeichnung: U ist innerhalb der Linie und V knapp außerhalb.\n\n**3. Mila:** Das kann nicht sein. Die Nadel bleibt beim Zeichnen in L, und die Zirkelöffnung bleibt immer 4 cm. Deshalb ist die Linie oben genauso weit vom Loch entfernt wie an der Seite, nämlich 4 cm. Wenn es oben anders wäre, hätte sich der Zirkel beim Drehen verstellt, und dann wäre es kein Kreis mehr.",
+   "coach": [
+    "Alles richtig, stark gemacht! 🎯\n\n- **Zeichnung:** Die Öffnung von 4 cm stimmt, ebenso die Lage von U und V in Kästchen und der Durchmesser von 8 cm.\n- **Punkte:** U liegt mit etwa 3,6 cm innerhalb und V mit etwa 4,2 cm außerhalb. Du hast beides sauber durch den Vergleich mit dem Radius entschieden.\n- **Mila:** Du hast mit der festen Nadel und der gleichen Öffnung erklärt, warum die Linie überall 4 cm von L entfernt ist.\n\nNach meiner Einschätzung beherrschst du das Lernziel **„Kreise aus Mittelpunkt und Radius zeichnen und begründen“**, und es ist als gemeistert gespeichert. ✅\n\nAls Nächstes ist **1 Lernkarte** aus dieser Einheit fällig. Danach käme das Thema **„Punktmengen zu Abstandsbedingungen darstellen und begründen“**.\n\nIst es okay, wenn wir so weitermachen, oder möchtest du noch bei den Kreisen bleiben und etwas fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "1dd0266c-41b4-5481-b64b-7b718cfe799b",
+      "expectedStateVersion": 118,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "1dd0266c-41b4-5481-b64b-7b718cfe799b",
+      "savedMastery": 1,
+      "stateVersion": 119,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "31a89d59-7d45-5e60-a8e8-561001b05f2d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "31a89d59-7d45-5e60-a8e8-561001b05f2d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.1,
+    "learner": 6.1
+   }
+  },
+  {
+   "index": 237,
+   "conversation": 31,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. Die Kreise hast du geschafft und gespeichert. 👍\n\nWenn du weitermachen möchtest, wähle auf [skillpilot.com](https://skillpilot.com/) wieder **„Lernen starten“**, falls seit dem Start mehr als 24 Stunden vergangen sind.\n\nBis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "31a89d59-7d45-5e60-a8e8-561001b05f2d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.9
+   }
+  },
+  {
+   "index": 238,
+   "conversation": 32,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Zum Einstieg ist **1 Lernkarte** aus deiner Einheit (Klasse 5) fällig. Übe sie in der Kartenansicht.\n\nSag mir danach einfach „weiter“, dann geht es mit deinem Lernziel weiter."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 119,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "31a89d59-7d45-5e60-a8e8-561001b05f2d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "0bd7dc9b-c7f9-52e6-b374-a019edfd821c"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a",
+      "practiceScopeId": "math-layout-seki-j5",
+      "expectedStateVersion": 119,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 119,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": "31a89d59-7d45-5e60-a8e8-561001b05f2d",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "31a89d59-7d45-5e60-a8e8-561001b05f2d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.8
+   }
+  },
+  {
+   "index": 239,
+   "conversation": 32,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Punktmengen zu Abstandsbedingungen darstellen und begründen\n\nEs geht um die Frage: **Wo liegen alle Stellen, die einen bestimmten Abstand zu etwas einhalten?** Damit kannst du zum Beispiel entscheiden, wo eine Bank stehen darf oder wie weit ein Rasensprenger reicht.\n\nStarte mit deiner eigenen Idee:\n\n> Eine Ziege ist auf einer großen, freien Wiese mit einem **4 m** langen Seil an einem Pflock festgebunden. Das Seil kann sich frei um den Pflock drehen.\n>\n> 1. Welche Stellen kann die Ziege erreichen? Welche Form hat dieses Gebiet?\n> 2. Wo steht sie, wenn das Seil ganz straff gespannt ist?\n> 3. Warum ist das so? Begründe mit dem Abstand zum Pflock.\n\nDu kannst in Worten antworten oder eine Skizze machen und ein Foto davon schicken. Wenn dir das Thema noch neu ist, sag einfach Bescheid, dann erkläre ich es dir zuerst an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 120,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "31a89d59-7d45-5e60-a8e8-561001b05f2d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "0bd7dc9b-c7f9-52e6-b374-a019edfd821c"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "31a89d59-7d45-5e60-a8e8-561001b05f2d",
+      "expectedStateVersion": 120,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "31a89d59-7d45-5e60-a8e8-561001b05f2d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.5,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 240,
+   "conversation": 32,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Mit dem Thema kenne ich mich schon ein bisschen aus, ich versuch's:\n\n1. Die Ziege kann alle Stellen erreichen, die höchstens 4 m vom Pflock entfernt sind. Das Gebiet ist eine Kreisscheibe (Kreis mit Fläche innen), mit dem Pflock als Mittelpunkt und Radius 4 m.\n2. Ist das Seil ganz straff, steht sie auf dem Rand, also auf der Kreislinie.\n3. Das Seil ist 4 m lang, deshalb kann der Abstand zum Pflock nie größer als 4 m sein. Ist es straff, ist der Abstand genau 4 m. Alle Punkte mit genau diesem Abstand bilden einen Kreis. Ist das Seil locker, ist der Abstand kleiner als 4 m und sie steht im Inneren.\n\nKurz geprüft: Auch der Pflock selbst gehört dazu (Abstand 0 m), ein Punkt in 5 m Entfernung nicht. (Die Größe der Ziege habe ich nicht mitgerechnet, ich sehe sie als Punkt.)",
+   "coach": [
+    "Das stimmt alles, und du hast es sauber begründet. „Höchstens 4 m“ ergibt die Kreisscheibe samt Rand, „genau 4 m“ nur die Kreislinie. Auch deine Prüfung mit dem Pflock und dem 5-m-Punkt passt.\n\nJetzt kommen eine **Gerade** dazu und **zwei Bedingungen gleichzeitig**:\n\n> **Wo die Blumen nass werden**\n>\n> Ein Rasensprenger steht im Plan bei $S(5\\mid6)$. Eine Einheit ist ein Zentimeter. Nass wird alles, was höchstens $4\\,\\mathrm{cm}$ von $S$ entfernt ist. Ein gerader Weg geht durch $(0\\mid3)$ und $(12\\mid3)$.\n>\n> 1. Zeichne alle nassen Stellen ein und beschreibe sie.\n> 2. Wo liegen alle Stellen, die genau $2\\,\\mathrm{cm}$ vom Weg entfernt sind? Zeichne sie ein und begründe.\n> 3. Blumen sollen nass werden **und** genau $2\\,\\mathrm{cm}$ vom Weg entfernt sein. Wo dürfen sie stehen? Warum?\n> 4. Prüfe die Punkte $(8\\mid5)$ und $(8\\mid9)$.\n> 5. Zusatz: Wo liegen alle Stellen, die **mindestens** $2\\,\\mathrm{cm}$ vom Weg entfernt sind?\n\nMach die Zeichnung am besten auf Kästchenpapier und schick mir ein Foto davon, zusammen mit deinen Begründungen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "31a89d59-7d45-5e60-a8e8-561001b05f2d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.2,
+    "learner": 3.8
+   }
+  },
+  {
+   "index": 241,
+   "conversation": 32,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich habe auf Kästchenpapier gezeichnet (1 Einheit = 1 cm). Statt eines Fotos beschreibe ich die Zeichnung: Der Weg ist die waagerechte Gerade y = 3 durch (0|3) und (12|3).\n\n**1. Nasse Stellen**\nIch habe mit dem Zirkel einen Kreis um S(5|6) mit r = 4 cm gezeichnet und das Innere schraffiert. Nass ist die ganze Kreisscheibe samt Rand, weil dort der Abstand zu S höchstens 4 cm ist. Der Kreis geht durch (1|6), (9|6), (5|10) und (5|2). Er reicht also etwas über den Weg hinaus und schneidet ihn ungefähr bei x = 2,35 und x = 7,65.\n\n**2. Genau 2 cm vom Weg**\nDas sind zwei Parallelen zum Weg: y = 5 und y = 1. Der Abstand zu einer Geraden wird senkrecht gemessen. Von y = 3 aus gehe ich also 2 cm nach oben oder 2 cm nach unten, und das geht auf beiden Seiten.\n\n**3. Blumen**\nSie müssen auf einer der Parallelen **und** in der Kreisscheibe liegen.\n- y = 1: S ist von dieser Geraden 5 cm entfernt, also mehr als 4 cm. Dort wird nichts nass.\n- y = 5: S ist nur 1 cm entfernt, die Gerade schneidet also den Kreis.\n\nDie Blumen dürfen auf der **Strecke** auf y = 5 stehen, die innerhalb des Kreises liegt, mit Endpunkten. In der Zeichnung geht sie etwa von (1,1|5) bis (8,9|5).\nNachgerechnet mit Pythagoras: (x − 5)² + 1² = 16, also x = 5 ± √15 ≈ 5 ± 3,87.\n\n**4. Punkte prüfen**\n- (8|5): Abstand zum Weg 2 cm ✓. Abstand zu S: √(3² + 1²) = √10 ≈ 3,16 cm ≤ 4 cm ✓. Hier darf eine Blume stehen.\n- (8|9): Abstand zu S: √(3² + 3²) = √18 ≈ 4,24 cm > 4 cm, also wird die Stelle nicht nass. Abstand zum Weg 6 cm statt 2 cm. Hier darf keine Blume stehen.\n\n**5. Zusatz: mindestens 2 cm vom Weg**\nDas sind alle Punkte auf oder oberhalb von y = 5 und alle Punkte auf oder unterhalb von y = 1. Es sind also zwei Halbebenen, die Ränder gehören dazu. Der Streifen dazwischen gehört nicht dazu, weil dort der Abstand kleiner als 2 cm ist.",
+   "coach": [
+    "Alles richtig, auch die Rechnung: Die Endpunkte liegen bei x ≈ 1,13 und x ≈ 8,87. Besonders gut ist, dass du **beide** Parallelen geprüft und begründet hast, warum y = 1 ausscheidet.\n\nEins fehlt mir noch: Was passiert mit dem **Rand**, wenn es „weniger als“ heißt, und wie sieht „mindestens“ bei einem **Punkt** aus?\n\n> Ein gerader Zaun verläuft auf der Geraden $y = 0$. Ein Lautsprecher steht bei $L(0\\mid3)$. Eine Einheit ist ein Meter.\n>\n> Du suchst einen Platz, der **mindestens 3 m** vom Lautsprecher und **weniger als 2 m** vom Zaun entfernt ist. Beide Seiten des Zauns sind erlaubt.\n>\n> 1. Beschreibe, wie du das Gebiet zeichnest. Welche Randlinien gehören dazu und welche nicht? Warum?\n> 2. Darfst du dich auf $P(0\\mid0)$ stellen? Und auf $Q(4\\mid2)$? Begründe."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "31a89d59-7d45-5e60-a8e8-561001b05f2d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10,
+    "learner": 9.7
+   }
+  },
+  {
+   "index": 242,
+   "conversation": 32,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Das Gebiet zeichnen**\n- **Zaun:** die Gerade y = 0.\n- **„Weniger als 2 m vom Zaun“:** Ich zeichne die Parallelen y = 2 und y = −2 **gestrichelt**. Das Gebiet ist der Streifen dazwischen. Die Ränder gehören nicht dazu, weil dort der Abstand genau 2 m ist und das nicht „weniger als 2 m“ ist.\n- **„Mindestens 3 m vom Lautsprecher“:** Ich zeichne mit dem Zirkel einen Kreis um L(0|3) mit r = 3 **durchgezogen**. Erlaubt ist alles außerhalb und auf der Kreislinie, weil genau 3 m bei „mindestens“ mitzählt. Das Innere der Scheibe fällt weg.\n- **Beides zusammen:** Ich schraffiere den Streifen ohne das Stück, das innerhalb des Kreises liegt. Aus dem oberen Rand des Streifens ist also eine Art Bogen „herausgebissen“.\n\nDer Kreis berührt den Zaun genau in (0|0). Die Gerade y = 2 schneidet er bei x² + 1² = 9, also x = ±√8 ≈ ±2,83. Diese beiden Eckpunkte gehören nicht dazu, weil sie auf der gestrichelten Linie liegen. Unterhalb des Zauns nimmt der Kreis nichts weg.\n\n**2. Punkte prüfen**\n- **P(0|0):** Der Abstand zu L ist 3 m, also mindestens 3 m ✓. Der Abstand zum Zaun ist 0 m, also weniger als 2 m ✓. **Ich darf dort stehen.**\n- **Q(4|2):** Der Abstand zu L ist √(4² + 1²) = √17 ≈ 4,12 m ✓. Der Abstand zum Zaun ist genau 2 m, das ist nicht weniger als 2 m ✗. **Ich darf dort nicht stehen.**",
+   "coach": [
+    "Stark, alles richtig! Du hast bei jedem Rand richtig entschieden, ob er dazugehört: durchgezogen am Kreis, gestrichelt an den Parallelen. Deshalb passt auch P, weil es genau auf dem Kreisrand liegt, Q auf der Parallele aber nicht. Gut gesehen ist auch, dass der Kreis den Zaun nur in (0|0) berührt und die beiden Eckpunkte nicht dazugehören.\n\n**„Punktmengen zu Abstandsbedingungen darstellen und begründen“ ist damit gemeistert und gespeichert.** ✅\n\nAls Nächstes käme die Prüfungsaufgabe **„Die Hinweise auf der Schatzkarte“** zum selben Thema. Die bearbeitest du allein und ohne Hilfen und gibst sie einmal vollständig ab.\n\nMöchtest du damit weitermachen, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "31a89d59-7d45-5e60-a8e8-561001b05f2d",
+      "expectedStateVersion": 120,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "31a89d59-7d45-5e60-a8e8-561001b05f2d",
+      "savedMastery": 1,
+      "stateVersion": 121,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e5c5b419-628d-5455-924d-2a0e6a010c77",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e5c5b419-628d-5455-924d-2a0e6a010c77",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.3,
+    "learner": 7
+   }
+  },
+  {
+   "index": 243,
+   "conversation": 32,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Die Hinweise auf der Schatzkarte\n\nDas ist eine Prüfungsaufgabe mit **maximal 12 Punkten**. Bearbeite alle Teile allein und gib sie einmal vollständig ab.\n\n---\n\nEine Schatzkarte hat ein Koordinatensystem von $0$ bis $12$ auf beiden Achsen, eine Einheit ist ein Zentimeter. Zeichne es am besten auf Kästchenpapier. Trage eine Palme bei $P(6\\mid6)$ und einen geraden Fluss durch $(2\\mid0)$ und $(2\\mid12)$ ein. Stichworte genügen überall.\n\n**A.** Auf der Karte steht: „Der Schatz liegt genau $5\\,\\mathrm{cm}$ von der Palme entfernt.“ Ruben markiert vier Punkte, je $5\\,\\mathrm{cm}$ rechts, links, über und unter der Palme. Er verbindet sie zu einem Viereck und will auf dessen Seiten suchen. Was ist daran falsch? Zeichne alle Stellen ein, an denen der Schatz liegen kann. Beschreibe sie und begründe in einem Satz, warum sie alle passen.\n\n**B.** Ein zweiter Hinweis gilt zugleich: „Der Schatz liegt genau $1\\,\\mathrm{cm}$ vom Fluss entfernt.“ Gib die Koordinaten aller Stellen an, die jetzt noch passen.\n\n**C.** Auf einer anderen Karte ist eine gerade Mauer verblasst. Alle Punkte mit einem bestimmten Abstand von ihr liegen auf zwei Geraden. Von einer zur anderen sind es senkrecht gemessen $9\\,\\mathrm{cm}$ und auf einem schrägen Pfad $11\\,\\mathrm{cm}$. Wo stand die Mauer, und wie weit war jede der beiden Geraden von ihr entfernt? Begründe kurz, ohne zu zeichnen.\n\n**D.** Ein Lager darf höchstens $3\\,\\mathrm{cm}$ von der Palme entfernt sein. Vom Fluss muss es mindestens $2\\,\\mathrm{cm}$ entfernt sein. Beschreibe das ganze erlaubte Gebiet. Ist $Y(3\\mid6)$ erlaubt? Begründe kurz.\n\nDu kannst alles als Text abgeben. Deine Zeichnung bleibt bei dir."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e5c5b419-628d-5455-924d-2a0e6a010c77",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.9,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 244,
+   "conversation": 32,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Rubens Fehler**\nSein Viereck hat gerade Seiten. Nur die vier Ecken sind 5 cm von der Palme entfernt, die anderen Punkte auf den Seiten liegen näher dran. Die Mitte der Seite von (11|6) nach (6|11) ist zum Beispiel (8,5|8,5), mit dem Abstand √(2,5² + 2,5²) = √12,5 ≈ 3,5 cm.\n\nRichtig ist die **Kreislinie** um P(6|6) mit r = 5 cm (mit dem Zirkel gezeichnet, ohne das Innere). Sie geht durch (11|6), (6|11), (1|6) und (6|1), außerdem z. B. durch (9|10) und (10|9). Alle diese Punkte passen, weil jeder Punkt der Kreislinie genau 5 cm vom Mittelpunkt P entfernt ist.\n\n**B. Zweiter Hinweis**\nDer Fluss ist die Gerade x = 2. Genau 1 cm davon entfernt sind die Parallelen x = 1 und x = 3. Ich schneide beide mit dem Kreis:\n- x = 1: 5² + (y − 6)² = 25, also y = 6\n- x = 3: 3² + (y − 6)² = 25, also y − 6 = ±4, y = 10 oder y = 2\n\nEs passen **(1|6), (3|10) und (3|2)**.\n\n**C. Die Mauer**\nDie Punkte mit gleichem Abstand zu einer Geraden liegen auf zwei Parallelen, eine auf jeder Seite. Die Mauer stand also **genau in der Mitte zwischen den beiden Geraden, parallel zu ihnen**. Jede Gerade ist **9 cm : 2 = 4,5 cm** von ihr entfernt.\nDie 11 cm zählen nicht, weil der Abstand senkrecht gemessen wird. Ein schräger Weg ist länger als der senkrechte.\n\n**D. Das Lager**\n- Höchstens 3 cm von P: Kreisscheibe um P mit r = 3, samt Rand. Sie reicht von x = 3 bis x = 9.\n- Mindestens 2 cm vom Fluss: x ≥ 4 oder x ≤ 0, samt den Randgeraden. Die Seite x ≤ 0 erreicht die Scheibe nicht.\n\nErlaubt ist also der **Teil der Kreisscheibe auf und rechts von der Geraden x = 4**, mit beiden Rändern (Kreisbogen und gerade Strecke auf x = 4). Die Eckpunkte folgen aus 2² + (y − 6)² = 9, also y = 6 ± √5. Das sind ungefähr (4|3,8) und (4|8,2), und beide gehören dazu.\n\n**Y(3|6) ist nicht erlaubt.** Der Abstand zur Palme ist 3 cm, das passt. Der Abstand zum Fluss ist aber nur 1 cm, also weniger als 2 cm.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**12 von 12 Punkten, bestanden!** 🎉 Die Prüfung „Die Hinweise auf der Schatzkarte“ ist gemeistert und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A. Rubens Fehler** | 3/3 | Du hast den Fehler mit einem Gegenbeispiel belegt, den Kreis als richtige Punktmenge angegeben und ihn mit dem gleichen Abstand zu P begründet. |\n| **B. Zweiter Hinweis** | 3/3 | Du hast beide Parallelen geprüft und alle drei Stellen gefunden: (1\\|6), (3\\|2) und (3\\|10). |\n| **C. Die Mauer** | 3/3 | Mauer in der Mitte und parallel, Abstand 4,5 cm. Du hast auch erklärt, warum die 11 cm nicht zählen. |\n| **D. Das Lager** | 3/3 | Du hast beide Bedingungen samt Rändern richtig verbunden und Y mit Begründung abgelehnt. |\n\n**Vergleich mit der Musterlösung:** Deine Ergebnisse stimmen überein. Zu B kann man noch ergänzen: Die Gerade x = 3 **schneidet** den Kreis in zwei Punkten, x = 1 **berührt** ihn nur in einem. Deshalb sind es drei Stellen und nicht vier. In D bist du mit den Eckpunkten (4 | 6 ± √5) sogar über das Verlangte hinausgegangen.\n\nAls Nächstes käme **„Rechteckflächenformel aus dem Messprinzip erklären“**. Ist es okay, damit weiterzumachen, oder möchtest du vorher noch Fragen zur Prüfung klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "e5c5b419-628d-5455-924d-2a0e6a010c77",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e5c5b419-628d-5455-924d-2a0e6a010c77",
+      "expectedStateVersion": 121,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e5c5b419-628d-5455-924d-2a0e6a010c77",
+      "savedMastery": 1,
+      "stateVersion": 122,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0bd7dc9b-c7f9-52e6-b374-a019edfd821c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0bd7dc9b-c7f9-52e6-b374-a019edfd821c",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11.2,
+    "learner": 10.5
+   }
+  }
+ ]
+}

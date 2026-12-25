@@ -1,0 +1,923 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "0a06a1ed-9686-5a58-9e2b-2ea5e05a6401",
+ "label": "multiplying-and-dividing-positive-and-negative-numbers",
+ "title": "Malnehmen und Teilen mit Vorzeichen",
+ "taskId": "8352b74e-6c30-5fbd-9903-49e7db89bbda",
+ "contentSha256": "sha256:f7698271140ee41321969bacd34aa6a872e99383e9f2d96afac98d5f4c13eb2a",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "ea795a1be026a670b1c8b0370cf164cad5a4ba06",
+  "backendBuild": "ea795a1be026a670b1c8b0370cf164cad5a4ba06",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:d828ef472299438ebdbe77bba8bad317a49d68bf452577f3ffd6549f9bb3111a"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:31c3e2f41f9456a07ebfbf3d7814ccd1751ca32197f98da3c79f6ef745373371",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:caa6c1d46389ad11f7b612e441b23dadb8c89980a429acc95bd0b2768cf81226",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fb7aeee99f3e3138ac643f4739fe95220722f33bfa7641d85560436b86b0460e"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "5",
+  "focus": "Klasse 5",
+  "blocks": 17,
+  "sequence": [
+   "place-value-in-natural-numbers",
+   "choosing-the-right-calculation-for-a-word-problem",
+   "signs-order-and-distance-from-zero",
+   "adding-and-subtracting-positive-and-negative-numbers",
+   "order-of-operations-and-brackets-in-numerical-expressions",
+   "multiplying-and-dividing-positive-and-negative-numbers",
+   "finding-all-the-possibilities-without-counting-twice",
+   "solving-number-puzzles-by-working-backwards",
+   "spotting-divisors-and-finding-prime-factors",
+   "powers-and-the-zeros-in-large-numbers",
+   "estimating-and-measuring-with-familiar-units",
+   "using-units-to-interpret-results",
+   "points-and-shapes-on-a-coordinate-grid",
+   "measuring-angles-and-drawing-straight-lines",
+   "sorting-quadrilaterals-by-their-properties",
+   "distances-and-the-circumference-of-a-circle",
+   "perimeter-and-area-of-a-rectangle"
+  ],
+  "leftOpen": [
+   "Eine Länge fachgerecht messen",
+   "Aufgabe 1 (Jahrgangsstufe 5, 6 BE)"
+  ],
+  "status": "complete",
+  "turns": 282,
+  "conversations": 34,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-5/manual/walk-manual-transcript-282.json",
+   "finalSha256": "sha256:eeecb2dc36aa4c11314a2529ac77009f556241c0a80e673eea0f9a9c5bbfe3c8",
+   "sha256": "sha256:dbab13a2c29e013b9f32984c7cbdc3f5accb78e5c9adb48c9899fd408eab7b5a",
+   "bytes": 900774,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 1,
+  "restoredOpenings": [
+   "65365dce-f33f-49d8-9516-42f75883aa86"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 98,
+   "firstGoalId": "cafd6520-c4af-4109-9863-cc49ba6fad4d",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 97
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "cafd6520-c4af-4109-9863-cc49ba6fad4d",
+     "completed": true,
+     "turn": 103,
+     "conversation": 12,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 100,
+   "conversation": 11,
+   "stoppedAtGoalId": "cafd6520-c4af-4109-9863-cc49ba6fad4d",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 12,
+   "turn": 101,
+   "newLearningSession": true,
+   "resumedAtGoalId": "cafd6520-c4af-4109-9863-cc49ba6fad4d",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "8352b74e-6c30-5fbd-9903-49e7db89bbda",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:8b8626c7375423747f6984b1f734e97239afc92d791c0abbcb9f84f8ccbb5dae",
+    "rubricRevision": "sha256:bf779f32ffb8cf4839be4b3aab888faf05b11aa56747b239472f37cd095e2036",
+    "fingerprint": "sha256:75d532c942b080eac931b67e8d2c45f0de05c3f2b170979d8dd8986b7a27ddf4",
+    "passedAt": "2026-12-25T22:55:19.091352Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 105,
+   "taskCoverage": 1,
+   "handedInTurn": 106,
+   "evaluatedInTurn": 106,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 106,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 106,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:8b8626c7375423747f6984b1f734e97239afc92d791c0abbcb9f84f8ccbb5dae",
+    "rubricRevision": "sha256:bf779f32ffb8cf4839be4b3aab888faf05b11aa56747b239472f37cd095e2036",
+    "fingerprint": "sha256:75d532c942b080eac931b67e8d2c45f0de05c3f2b170979d8dd8986b7a27ddf4",
+    "passedAt": "2026-12-25T22:55:19.091352Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "c1a23239-08c5-5fe2-a68f-f2075fdeb454",
+   "toTitle": "In Teilprobleme zerlegen",
+   "to": {
+    "block": "finding-all-the-possibilities-without-counting-twice",
+    "unitId": "cf54e91d-3045-5a76-9177-38f1af3b8b21"
+   },
+   "turn": 107,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 97,
+   "goalId": "cafd6520-c4af-4109-9863-cc49ba6fad4d",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 10,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 105,
+   "goalId": "8352b74e-6c30-5fbd-9903-49e7db89bbda",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 15,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 107,
+   "goalId": "c1a23239-08c5-5fe2-a68f-f2075fdeb454",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 14,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 11,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T22:53:44.872Z",
+   "endedAt": "2026-12-25T22:54:06.690Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 12,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T22:54:07.192Z",
+   "endedAt": "2026-12-25T22:55:36.688Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "cafd6520-c4af-4109-9863-cc49ba6fad4d": "Multiplikation und ganzzahlige Division als Umkehroperationen nutzen",
+  "8352b74e-6c30-5fbd-9903-49e7db89bbda": "Zwei Karten, ein Produkt",
+  "c1a23239-08c5-5fe2-a68f-f2075fdeb454": "In Teilprobleme zerlegen",
+  "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a": "Lernkarten - Sek I Kernformeln",
+  "2ae76eae-799c-463e-9ec9-82327f8209a8": "Einfache Zählprinzipien in Sachsituationen anwenden"
+ },
+ "cost": {
+  "coachUsd": 0.4974,
+  "learnerUsd": 0.0565,
+  "totalUsd": 0.5539
+ },
+ "startedAt": "2026-12-25T22:53:44.872Z",
+ "finishedAt": "2026-12-25T22:55:36.688Z",
+ "transcript": [
+  {
+   "index": 97,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Multiplikation und ganzzahlige Division als Umkehroperationen nutzen\n\nGerade ging es darum, wann man beim Teilen nicht zusammenfassen darf. Jetzt schauen wir, wie Teilen und Malnehmen zusammenhängen, auch mit negativen Zahlen.\n\nZum Einstieg: Eine Taucherin sinkt gleichmäßig, ihre Höhe ändert sich jede Minute um \\(-4\\) Meter.\n\n1. Wie würdest du die Änderung in 3 Minuten als Malaufgabe schreiben?\n2. Nach wie vielen Minuten beträgt die Änderung \\(-24\\) Meter? Schreibe dazu eine Geteiltaufgabe und prüfe dein Ergebnis mit Malnehmen.\n\nBegründe auch kurz die Vorzeichen. Wenn dir das Rechnen mit negativen Zahlen noch neu ist, erkläre ich es dir zuerst."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "cafd6520-c4af-4109-9863-cc49ba6fad4d",
+      "expectedStateVersion": 77,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 78
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 78,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "cafd6520-c4af-4109-9863-cc49ba6fad4d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "c1a23239-08c5-5fe2-a68f-f2075fdeb454"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "cafd6520-c4af-4109-9863-cc49ba6fad4d",
+      "expectedStateVersion": 78,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "cafd6520-c4af-4109-9863-cc49ba6fad4d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.9,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 98,
+   "conversation": 11,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Multiplikation und ganzzahlige Division als Umkehroperationen nutzen\n\nTeilen ist Malnehmen rückwärts. Die Frage hinter \\(12 : 3\\) lautet: **Welche Zahl mal 3 ergibt 12?** Die Antwort ist 4, und die Probe ist \\(4 \\cdot 3 = 12\\). Mit negativen Zahlen funktioniert das genauso, du musst nur auf das Vorzeichen achten.\n\n**Ein Beispiel:** Eine Taucherin sinkt gleichmäßig, ihre Höhe ändert sich jede Minute um \\(-4\\) Meter.\n\n- Nach 3 Minuten sind das \\(3 \\cdot (-4) = -12\\) Meter.\n- Rückwärts gefragt: Nach wie vielen Minuten sind es \\(-12\\) Meter? \\((-12) : (-4) = 3\\), denn \\(3 \\cdot (-4) = -12\\).\n\n**Jetzt du:**\n\n1. Was ergibt \\((-24) : (-6)\\)?\n2. Mach die Probe mit einer Malaufgabe.\n3. Warum hat das Ergebnis dieses Vorzeichen? Erklär es in deinen Worten.\n\nSchreib einfach deine erste Idee auf. Wenn du lieber zuerst erklärt haben möchtest, warum „minus mal minus“ plus ergibt, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 78,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "cafd6520-c4af-4109-9863-cc49ba6fad4d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "c1a23239-08c5-5fe2-a68f-f2075fdeb454"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "cafd6520-c4af-4109-9863-cc49ba6fad4d",
+      "expectedStateVersion": 78,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "cafd6520-c4af-4109-9863-cc49ba6fad4d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.1
+   }
+  },
+  {
+   "index": 99,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. (−24) : (−6) = 4. Ich frage mich: Welche Zahl mal −6 ergibt −24? Das ist 4.\n\n2. Probe: 4 · (−6) = −24. Das passt.\n\n3. Das Ergebnis ist positiv, weil nur eine positive Zahl mal −6 wieder etwas Negatives ergibt. Wäre es −4, dann käme (−4) · (−6) = +24 heraus und nicht −24.",
+   "coach": [
+    "Richtig, alle drei Punkte sitzen. Deine Begründung ist stark: Du hast auch gezeigt, warum \\(-4\\) nicht passen kann.\n\nJetzt wendest du das auf eine neue Situation an. Von einem Konto geht jeden Monat gleich viel Geld ab. Die Änderung in einem Monat ist \\(-15\\) Euro.\n\n1. Berechne \\((-120) : (-15)\\), mach die Probe und sag, was das Ergebnis hier bedeutet.\n2. Berechne \\((-2) \\cdot (-15)\\) und erkläre das Vorzeichen am Konto.\n3. Kann die gesamte Änderung nach einigen vollen Monaten genau \\(-100\\) Euro sein? Begründe.\n4. Bei einem anderen Konto ist die Änderung in jedem Monat \\(0\\) Euro. Warum hat \\((-60) : 0\\) kein Ergebnis?\n5. Berechne \\(90 : (-15)\\) und begründe das Vorzeichen.\n\nDu kannst alles auf einmal oder Schritt für Schritt beantworten."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "cafd6520-c4af-4109-9863-cc49ba6fad4d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.1,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 100,
+   "conversation": 11,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar. Die erste Aufgabe mit Probe und Vorzeichen hast du gut gelöst. Das Lernziel ist aber noch nicht als gemeistert gespeichert. Beim nächsten Mal machen wir dort weiter. Bis dann!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "cafd6520-c4af-4109-9863-cc49ba6fad4d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.8
+   }
+  },
+  {
+   "index": 101,
+   "conversation": 12,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Multiplikation und ganzzahlige Division als Umkehroperationen nutzen\n\nEs geht darum, mit negativen Zahlen mal und geteilt zu rechnen, die Vorzeichen zu begründen und jedes Ergebnis selbst zu prüfen.\n\n**Ein Einstieg:** Eine Taucherin sinkt gleichmäßig. Ihre Höhe ändert sich jede Minute um −4 Meter.\n\n1. Wie groß ist die Änderung nach 3 Minuten? Schreib es als Malaufgabe.\n2. Wo war sie **vor** 2 Minuten im Vergleich zu jetzt? Welche Malaufgabe passt dazu, und was meinst du: Warum hat das Ergebnis dieses Vorzeichen?\n\nProbier es einfach aus, eine erste Idee reicht. Wenn dir das Thema neu ist, erkläre ich es dir auch gern zuerst. Und falls du an diesem Ziel schon gearbeitet hast: Was hast du bereits gelöst?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 78,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "cafd6520-c4af-4109-9863-cc49ba6fad4d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "c1a23239-08c5-5fe2-a68f-f2075fdeb454"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "cafd6520-c4af-4109-9863-cc49ba6fad4d",
+      "expectedStateVersion": 78,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "cafd6520-c4af-4109-9863-cc49ba6fad4d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.6
+   }
+  },
+  {
+   "index": 102,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Nach 3 Minuten: 3 · (−4) = −12, also ist sie 12 m tiefer als jetzt. Das sind dreimal −4 zusammen: (−4) + (−4) + (−4) = −12.\n\n2. Vor 2 Minuten: (−2) · (−4) = +8, also war sie 8 m höher als jetzt. Ich glaube, das Ergebnis ist positiv, weil sie ja sinkt: Wenn man in der Zeit zurückgeht, muss sie vorher weiter oben gewesen sein.\nProbe: Von +8 aus 2 Minuten lang je −4 ergibt 8 − 4 − 4 = 0, also genau die jetzige Höhe.",
+   "coach": [
+    "Beides stimmt, und deine Begründung trägt: Wenn die Taucherin ständig sinkt, muss sie früher höher gewesen sein. Deshalb ergibt (−2) · (−4) etwas Positives. Stark ist auch, dass du das mit dem Weg zurück zur jetzigen Höhe selbst geprüft hast.\n\nJetzt drehen wir das Malnehmen um. **Von einem Konto geht jeden Monat gleich viel Geld ab, die Änderung pro Monat ist −15 €.**\n\n1. Berechne −120 : (−15), mache die Probe und sage, was das Ergebnis beim Konto bedeutet.\n2. Berechne 90 : (−15) und begründe das Vorzeichen.\n3. Kann die gesamte Änderung nach einigen vollen Monaten genau −100 € sein? Begründe.\n4. Bei einem anderen Konto ist die Änderung jeden Monat 0 €. Warum hat −60 : 0 kein Ergebnis?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "cafd6520-c4af-4109-9863-cc49ba6fad4d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.9,
+    "learner": 3.2
+   }
+  },
+  {
+   "index": 103,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1.** −120 : (−15) = **8**, weil 15 · 8 = 120 ist und Minus durch Minus Plus ergibt.\nProbe: 8 · (−15) = −120 ✓\nBeim Konto heißt das: Nach 8 Monaten beträgt die gesamte Änderung −120 €, es sind also 120 € abgegangen.\n\n**2.** 90 : (−15) = **−6**\nGesucht ist die Zahl, die mal (−15) wieder +90 ergibt. +90 bekomme ich nur mit Minus mal Minus, also muss das Ergebnis negativ sein.\nProbe: (−6) · (−15) = 90 ✓\nBeim Konto: Vor 6 Monaten waren 90 € mehr drauf als jetzt.\n\n**3.** Nein. Nach 6 Monaten ist die Änderung 6 · (−15 €) = −90 €, nach 7 Monaten schon −105 €. −100 € liegt dazwischen. −100 : (−15) ist ungefähr 6,67 und damit keine ganze Zahl von Monaten.\n\n**4.** −60 : 0 würde bedeuten: Welche Zahl mal 0 ergibt −60? Jede Zahl mal 0 ergibt aber 0, nie −60. Deshalb gibt es kein Ergebnis. Beim Konto: Wenn sich jeden Monat nichts ändert, kommt man auch nach noch so vielen Monaten nie auf −60 €.",
+   "coach": [
+    "Alles richtig. **Das Lernziel ist aus meiner Sicht erreicht und gespeichert.** 🎉\n\n- **Quotienten und Vorzeichen:** 8 und −6 stimmen. Bei 90 : (−15) hast du das Vorzeichen sauber über das Malnehmen begründet.\n- **Probe:** Du hast beide Ergebnisse mit der Gegenrechnung geprüft und das erste richtig am Konto gedeutet.\n- **−100 €:** Dein Vergleich mit −90 € und −105 € zeigt klar, dass keine ganze Zahl von Monaten passt.\n- **Teilen durch 0:** Genau, keine Zahl mal 0 ergibt −60.\n\nIn dieser Einheit sind **2 Lernkarten fällig**. Danach wäre als Nächstes „Zwei Karten, ein Produkt“ dran, eine Prüfungsaufgabe zu fehlenden Karten, Vorzeichen und unlösbaren Runden.\n\nMöchtest du mit den Lernkarten weitermachen, oder hast du erst noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "cafd6520-c4af-4109-9863-cc49ba6fad4d",
+      "expectedStateVersion": 78,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "cafd6520-c4af-4109-9863-cc49ba6fad4d",
+      "savedMastery": 1,
+      "stateVersion": 79,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "8352b74e-6c30-5fbd-9903-49e7db89bbda"
+       ],
+       "offered": 15
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.3,
+    "learner": 5.7
+   }
+  },
+  {
+   "index": 104,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Deine **2 fälligen Lernkarten** sind gestartet. Bearbeite und bewerte sie direkt in der Kartenansicht. Wenn du fertig bist, schreib einfach wieder „weiter“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a",
+      "practiceScopeId": "math-layout-seki-j5",
+      "expectedStateVersion": 79,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 79,
+      "dueCards": 2
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 2,
+    "storedRatings": 2,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.8,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 105,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Zwei Karten, ein Produkt\n\nDas ist eine Prüfung wie eine Klassenarbeit, maximal **12 Punkte**. Bearbeite alle Teile allein und gib sie einmal zusammen ab. Vor der Abgabe gebe ich keine Hinweise und bestätige auch nichts. Du kannst alles als Text schreiben.\n\n---\n\nBei einem Kartenspiel legst du zwei Karten mit ganzen Zahlen. Das Produkt der beiden Zahlen ist deine Punktzahl.\n\n**A.** Rafaela hat −36 Punkte, und die Summe ihrer beiden Zahlen ist −5. Welche zwei Karten hat sie gelegt? Zeige, dass deine Karten passen, und erkläre, wie du sie gefunden hast.\n\n**B.** Kolja legt −7 und −9. Er sagt: „Minus und minus ergibt plus. Also ist mein Produkt 63, und die Summe meiner Karten ist 16.“ Was stimmt, was stimmt nicht? Erkläre beide Vorzeichen, ohne nur einen Merkspruch zu nennen.\n\n**C.** In einer Sonderrunde werden drei Karten multipliziert. Zwei liegen schon da: −3 und −7. Das Produkt aller drei Karten soll −126 sein. Welche Karte fehlt? Zeige deinen Weg und mache eine Probe.\n\n**D.** Zum Schluss kennst du in jeder Runde eine Karte und die Punktzahl. In der ersten Runde sind es die Karte −8 und −92 Punkte, in der zweiten die Karte 0 und −15 Punkte. Gibt es jeweils eine passende zweite Karte? Begründe beide Antworten, ohne nur eine Regel zu nennen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 81,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "8352b74e-6c30-5fbd-9903-49e7db89bbda"
+       ],
+       "offered": 15
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "8352b74e-6c30-5fbd-9903-49e7db89bbda",
+      "expectedStateVersion": 81,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 82
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 82,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8352b74e-6c30-5fbd-9903-49e7db89bbda",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "c1a23239-08c5-5fe2-a68f-f2075fdeb454"
+       ],
+       "offered": 14
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8352b74e-6c30-5fbd-9903-49e7db89bbda",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.8,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 106,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Rafaelas Karten: 4 und −9**\n\n*Probe:* 4 · (−9) = −36 ✓ und 4 + (−9) = −5 ✓\n\n*So habe ich sie gefunden:* Das Produkt ist negativ, also ist eine Karte positiv und die andere negativ. Die Summe ist auch negativ, also hat die negative Karte den größeren Betrag. Dann habe ich alle Zerlegungen von 36 durchprobiert:\n\n| Karten | Summe |\n|---|---|\n| 1 und −36 | −35 |\n| 2 und −18 | −16 |\n| 3 und −12 | −9 |\n| **4 und −9** | **−5** ✓ |\n| 6 und −6 | 0 |\n\n**B. Koljas Aussage**\n\nDas Produkt 63 stimmt, die Summe 16 stimmt nicht. Richtig ist −16.\n\n*Produkt:* Ich lasse den ersten Faktor immer um 1 kleiner werden:\n2 · (−9) = −18\n1 · (−9) = −9\n0 · (−9) = 0\n(−1) · (−9) = 9\n(−2) · (−9) = 18\n\nDas Ergebnis wird bei jedem Schritt um 9 größer. Macht man so weiter, kommt man bei (−7) · (−9) = 63 an, also positiv.\n\n*Summe:* (−7) + (−9) heißt: Ich starte auf der Zahlengeraden bei −7 und gehe noch 9 Schritte nach links. Ich lande bei −16. Es kommen sozusagen Schulden zu Schulden dazu, da kann nichts Positives herauskommen. „Minus und minus ergibt plus“ passt hier beim Malnehmen, aber nicht beim Addieren.\n\n**C. Fehlende Karte: −6**\n\nZuerst die beiden bekannten Karten: (−3) · (−7) = 21\nDann muss gelten: 21 · ? = −126\n? = −126 : 21 = −6, weil 21 · 6 = 126 ist und nur Plus mal Minus etwas Negatives ergibt.\n\n*Probe:* (−3) · (−7) · (−6) = 21 · (−6) = −126 ✓\n\n**D.**\n\n*Erste Runde (Karte −8, −92 Punkte): Es gibt keine passende Karte.*\nGesucht ist eine Zahl mit (−8) · ? = −92. Sie müsste positiv sein, denn nur dann ist das Produkt negativ. Aber (−8) · 11 = −88 ist noch zu wenig und (−8) · 12 = −96 schon zu viel. Dazwischen liegt keine ganze Zahl. Rechnerisch wäre es 11,5, und so eine Karte gibt es in dem Spiel nicht.\n\n*Zweite Runde (Karte 0, −15 Punkte): Es gibt auch keine passende Karte.*\nGesucht ist eine Zahl mit 0 · ? = −15. Egal welche Karte ich dazulege, 0-mal etwas ist immer 0 und nie −15. Hier würde auch eine Kommazahl nicht helfen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Aus meiner Sicht ist „Zwei Karten, ein Produkt“ erreicht und gespeichert. 🎉\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** | 3 / 3 | 4 und −9 sind richtig, mit beiden Proben. Du hast die Vorzeichen begründet und alle Zerlegungen von 36 systematisch durchgeprüft. |\n| **B** | 3 / 3 | 63 stimmt und 16 nicht, richtig ist −16. Deine Zahlenreihe begründet das positive Produkt, die Zahlengerade die negative Summe. |\n| **C** | 3 / 3 | −6 hast du durch Umkehren gefunden und mit einer Probe bestätigt. |\n| **D** | 3 / 3 | In Runde 1 zeigen −88 und −96, dass −92 nicht vorkommt. In Runde 2 gilt: 0 mal eine Zahl ist immer 0. |\n\n**Zum Vergleich mit der Musterlösung:** Dein Weg entspricht ihr im Wesentlichen. In A hätte es auch gereicht, bei den Zahlenpaaren ohne Vorzeichen nach dem Unterschied 5 zu suchen. Gut ist dein Hinweis in D, dass bei der Karte 0 auch eine Kommazahl nicht helfen würde. Das unterscheidet die beiden Runden sehr klar.\n\nAls Nächstes käme **„In Teilprobleme zerlegen“**: Du lernst, eine größere Aufgabe in sinnvolle Schritte zu teilen. Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "8352b74e-6c30-5fbd-9903-49e7db89bbda",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "8352b74e-6c30-5fbd-9903-49e7db89bbda",
+      "expectedStateVersion": 82,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "8352b74e-6c30-5fbd-9903-49e7db89bbda",
+      "savedMastery": 1,
+      "stateVersion": 83,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "c1a23239-08c5-5fe2-a68f-f2075fdeb454"
+       ],
+       "offered": 14
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11.6,
+    "learner": 10.4
+   }
+  },
+  {
+   "index": 107,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: In Teilprobleme zerlegen\n\nManche Aufgaben kann man nicht in einem Schritt lösen. Dann teilst du sie in kleinere Fragen, die du wirklich beantworten kannst, und überlegst, welche Antwort du für welche Frage brauchst.\n\n**Der Schatz unter der Wiese**\n\nAuf einer Wiese sind sechs Reihen mit je zehn Feldern markiert. Unter einem Feld liegt ein Schatz. Vier Kinder graben gleichzeitig, jedes an einem eigenen Feld. Für ein Feld braucht ein Kind drei Minuten. Nach 40 Minuten ist Schluss. **Finden sie den Schatz sicher?**\n\nJuri schlägt vor: „Wir suchen erst die richtige Reihe und dann das richtige Feld.“\n\n1. Warum hilft diese Zerlegung nicht?\n2. Zerlege die Aufgabe selbst in Teilprobleme. Schreibe zu jedem, was du dafür brauchst.\n3. Löse sie in der passenden Reihenfolge und beantworte die Frage.\n\nProbier es einfach aus. Wenn du lieber erst ein erklärtes Beispiel sehen möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "c1a23239-08c5-5fe2-a68f-f2075fdeb454",
+      "expectedStateVersion": 83,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 84
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 84,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c1a23239-08c5-5fe2-a68f-f2075fdeb454",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "2ae76eae-799c-463e-9ec9-82327f8209a8"
+       ],
+       "offered": 13
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "c1a23239-08c5-5fe2-a68f-f2075fdeb454",
+      "expectedStateVersion": 84,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c1a23239-08c5-5fe2-a68f-f2075fdeb454",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 10.8,
+    "learner": 1.7
+   }
+  }
+ ]
+}

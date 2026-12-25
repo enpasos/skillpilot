@@ -1,0 +1,956 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+ "unitId": "a76ccae0-47e1-5eac-8b92-9727c656f1af",
+ "label": "temperature-and-how-warm-things-feel",
+ "title": "Temperatur und Wärmeempfinden",
+ "taskId": "e26c6880-3dbd-56e7-8ba4-07a094666d8d",
+ "contentSha256": "sha256:d1215aaac0be2626555ea493601fd61a700833cd5c98c74daf3038482567510b",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendBuild": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:8250ef7b1b2d39e93ccf603717a3511bd7a6f5b63b7db99bce1ad304966143f6"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:417c4dd315fd928b9448c6a79bd8798a3b8cb445bf6dd30e6bed59eb373d0e00",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "6",
+  "focus": "Klasse 6",
+  "blocks": 4,
+  "sequence": [
+   "comparing-masses-using-a-balance",
+   "finding-volume-from-dimensions-or-by-water-displacement",
+   "temperature-and-how-warm-things-feel",
+   "temperature-and-expansion-in-the-particle-model"
+  ],
+  "leftOpen": [
+   "Prüfungsaufgabe: Thermische Ausdehnung aus Beobachtungen deuten"
+  ],
+  "status": "complete",
+  "turns": 50,
+  "conversations": 8,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/physik-6/manual/walk-manual-transcript-50.json",
+   "finalSha256": "sha256:5d8c3667b041df8c55689fd5ac2e17fe1afa1eefe84b8f515dacc2dd38096f27",
+   "sha256": "sha256:df8d9b03bed07443ac67c92642687280d334fb434ba083535cd614bbfc12a62b",
+   "bytes": 155506,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 31,
+  "restoredOpenings": [
+   "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 27,
+   "firstGoalId": "940978fa-1f2d-4e54-9c28-081a6df9b76f",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 26
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "940978fa-1f2d-4e54-9c28-081a6df9b76f",
+     "completed": true,
+     "turn": 28,
+     "conversation": 5,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "51de4fd9-6827-5b3d-b2ca-5e27ba961a7f",
+     "completed": true,
+     "turn": 33,
+     "conversation": 6,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 30,
+   "conversation": 5,
+   "stoppedAtGoalId": "51de4fd9-6827-5b3d-b2ca-5e27ba961a7f",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 6,
+   "turn": 31,
+   "newLearningSession": true,
+   "resumedAtGoalId": "51de4fd9-6827-5b3d-b2ca-5e27ba961a7f",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "e26c6880-3dbd-56e7-8ba4-07a094666d8d",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:2b4e8a0cd4474b0e5beef3d090468826ed8edef98e2f7a6f6fd5d97abc83903e",
+    "rubricRevision": "sha256:dbd772f593f48969c2d8914be7180b675d8eaddaa1fb6dc11266f954a2d8bff5",
+    "fingerprint": "sha256:4074cda312d495b90e771a34dcabdae111c1aca08d68bb1f80c0a5b439f61705",
+    "passedAt": "2026-12-25T21:23:57.769701Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 34,
+   "taskCoverage": 0.979,
+   "handedInTurn": 35,
+   "evaluatedInTurn": 35,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 35,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 35,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:2b4e8a0cd4474b0e5beef3d090468826ed8edef98e2f7a6f6fd5d97abc83903e",
+    "rubricRevision": "sha256:dbd772f593f48969c2d8914be7180b675d8eaddaa1fb6dc11266f954a2d8bff5",
+    "fingerprint": "sha256:4074cda312d495b90e771a34dcabdae111c1aca08d68bb1f80c0a5b439f61705",
+    "passedAt": "2026-12-25T21:23:57.769701Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "ef2bb474-89e1-5deb-81c4-c6b05d174bbd",
+   "toTitle": "Prüfungsaufgabe: Eine Temperatur fachgerecht messen",
+   "to": {
+    "outside": true
+   },
+   "turn": 36,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 26,
+   "goalId": "940978fa-1f2d-4e54-9c28-081a6df9b76f",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 29,
+   "goalId": "51de4fd9-6827-5b3d-b2ca-5e27ba961a7f",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 34,
+   "goalId": "e26c6880-3dbd-56e7-8ba4-07a094666d8d",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 36,
+   "goalId": "ef2bb474-89e1-5deb-81c4-c6b05d174bbd",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 5,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T21:22:10.749Z",
+   "endedAt": "2026-12-25T21:22:54.578Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 6,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T21:22:55.053Z",
+   "endedAt": "2026-12-25T21:24:13.962Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "940978fa-1f2d-4e54-9c28-081a6df9b76f": "Temperatur und Wärme unterscheiden",
+  "51de4fd9-6827-5b3d-b2ca-5e27ba961a7f": "Temperatur mit einem geeigneten Thermometer messen",
+  "e26c6880-3dbd-56e7-8ba4-07a094666d8d": "Schiene und Balken in der Sonne",
+  "ef2bb474-89e1-5deb-81c4-c6b05d174bbd": "Prüfungsaufgabe: Eine Temperatur fachgerecht messen",
+  "9ac4973a-21d5-48a5-90b4-eb90e10391ae": "Teilchenmodell für Temperaturänderungen nutzen"
+ },
+ "cost": {
+  "coachUsd": 0.5141,
+  "learnerUsd": 0.0632,
+  "totalUsd": 0.5773
+ },
+ "startedAt": "2026-12-25T21:22:10.749Z",
+ "finishedAt": "2026-12-25T21:24:13.962Z",
+ "transcript": [
+  {
+   "index": 26,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Temperatur und Wärme unterscheiden\n\nAm Baumhaus hat die Tür einen Griff aus Metall und die Luke einen aus Holz. Beide hingen die ganze Nacht draußen. Am Morgen fasst du sie an, und der Metallgriff fühlt sich viel kälter an als der Holzgriff.\n\n**Was meinst du: Ist der Metallgriff wirklich kälter? Was würde ein Thermometer an den beiden Griffen anzeigen, und wie erklärst du dir, was deine Hand spürt?**\n\nSag einfach, was du vermutest. Es muss noch nicht richtig sein. Wenn du lieber zuerst eine Erklärung möchtest, was Temperatur und Wärme unterscheidet, gebe ich sie dir gern."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "940978fa-1f2d-4e54-9c28-081a6df9b76f",
+      "expectedStateVersion": 25,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 26
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 26,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "940978fa-1f2d-4e54-9c28-081a6df9b76f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "940978fa-1f2d-4e54-9c28-081a6df9b76f",
+      "expectedStateVersion": 26,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "940978fa-1f2d-4e54-9c28-081a6df9b76f",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.2,
+    "learner": 1.4
+   }
+  },
+  {
+   "index": 27,
+   "conversation": 5,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Temperatur und Wärme unterscheiden\n\nAm Baumhaus hat die Tür einen Griff aus Metall und die Luke einen aus Holz. Am Morgen fühlt sich der Metallgriff viel kälter an, obwohl das Thermometer an beiden 15 °C zeigt. Wie passt das zusammen? Dafür musst du drei Dinge auseinanderhalten:\n\n- **Temperatur** sagt, wie warm oder kalt etwas ist. Man misst sie mit dem Thermometer.\n- **Wärme** ist Energie, die wegen eines Temperaturunterschieds übergeht, von selbst immer vom wärmeren zum kälteren Körper.\n- **Wärmeempfinden** ist das, was du spürst. Deine Hand (etwa 33 °C) ist kein Thermometer. Sie merkt, wie schnell Wärme hinausgeht oder hineinkommt. Metall leitet Wärme schnell weg, Holz nur langsam, darum fühlt sich der Metallgriff kälter an.\n\n**Jetzt du:** Eine leere Metalldose und eine leere Pappschachtel lagen über Nacht im Kühlschrank. Dort sind es 7 °C. Du fasst beide sofort an.\n\n1. Welche Temperaturen misst du an der Dose und an der Schachtel? Warum?\n2. Was fühlt sich kälter an und warum? Benutze dabei das Wort „Wärme“.\n3. Dario sagt: „Aus der Dose geht mehr Kälte in meine Hand.“ Wie sagt man es in der Physik richtig?\n\nAntworte in deinen eigenen Worten. Wenn etwas unklar ist, frag einfach nach. Falls du zu diesem Ziel früher schon Aufgaben gelöst hast, schreib mir kurz welche, denn ich kann das hier nicht sehen."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 26,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "940978fa-1f2d-4e54-9c28-081a6df9b76f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "940978fa-1f2d-4e54-9c28-081a6df9b76f",
+      "expectedStateVersion": 26,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "940978fa-1f2d-4e54-9c28-081a6df9b76f",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.4
+   }
+  },
+  {
+   "index": 28,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Ich messe an beiden 7 °C. Sie lagen die ganze Nacht im Kühlschrank und hatten Zeit, so kalt zu werden wie die Luft dort. Das Material spielt für die Temperatur dann keine Rolle.\n\n2. Die Dose fühlt sich kälter an. Meine Hand ist mit etwa 33 °C wärmer als beide, also geht Wärme von der Hand in den Gegenstand (33 °C − 7 °C = 26 °C Unterschied, bei beiden gleich). Metall leitet die Wärme schnell von der Berührstelle weg, Pappe nur langsam. An der Dose verliert meine Haut deshalb schneller Wärme und kühlt stärker ab, und das spüre ich als „kälter“.\n\n3. Richtig heißt es: „Aus meiner Hand geht mehr Wärme pro Zeit in die Dose als in die Schachtel.“ Kälte wandert nicht. Es geht nur Wärme über, und zwar von selbst vom Wärmeren zum Kälteren.\n\nKurz geprüft: Wenn ich beide lange festhalte oder wenn sie 33 °C warm wären, dürfte der Unterschied verschwinden, weil dann keine Wärme mehr fließen muss. Beim Festhalten stimmt das aber wohl nur, wenn sie wirklich so warm wie meine Hand geworden sind, oder?",
+   "coach": [
+    "**Ja, genau richtig.** Entscheidend ist nicht, wie lange du festhältst, sondern ob noch ein Temperaturunterschied besteht. Solange die Berührstelle am Gegenstand kälter ist als deine Haut, geht Wärme über. Gibt der Gegenstand nach außen laufend Wärme an kühlere Luft ab, erreicht er die Temperatur deiner Hand auch nach langem Halten nicht ganz. Dann fließt weiter Wärme nach, und die Dose kann sich noch etwas kühler anfühlen. Haben beide dagegen von vornherein die Temperatur deiner Haut, verschwindet der Unterschied im Gefühl praktisch.\n\n**Nach meiner Einschätzung beherrschst du dieses Lernziel, und es ist gespeichert.** Du hast gezeigt:\n\n- **Temperatur:** An beiden misst du 7 °C, weil sie genug Zeit hatten, sich an die Luft anzugleichen.\n- **Wärme und Empfinden:** Du hast sauber getrennt, dass der Temperaturunterschied bei beiden gleich ist, die Wärme an der Dose aber schneller abfließt.\n- **Darios Satz:** Du hast „Kälte“ richtig durch Wärme ersetzt, die aus der Hand in die Dose geht.\n- **Weitergedacht:** Deine Überlegung mit den 33 °C überträgt das auf einen neuen Fall.\n\nAls Nächstes käme **„Temperatur mit einem geeigneten Thermometer messen“**. Ist es okay, damit weiterzumachen, oder möchtest du noch bei Fragen zu Temperatur und Wärme bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "940978fa-1f2d-4e54-9c28-081a6df9b76f",
+      "expectedStateVersion": 26,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "940978fa-1f2d-4e54-9c28-081a6df9b76f",
+      "savedMastery": 1,
+      "stateVersion": 27,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "51de4fd9-6827-5b3d-b2ca-5e27ba961a7f"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.9,
+    "learner": 4.7
+   }
+  },
+  {
+   "index": 29,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Temperatur mit einem geeigneten Thermometer messen\n\nDas knüpft direkt an deine Überlegung an: **Ein Thermometer zeigt immer nur, wie warm sein eigener Fühler ist.** Damit sein Wert auch für das Messobjekt gilt, gehst du so vor:\n\n1. **Auswählen:** Der *Messbereich* muss die erwartete Temperatur einschließen. Die *Auflösung*, also der kleinste Schritt, muss fein genug sein.\n2. **Kontakt herstellen:** Der ganze Fühler berührt das, was du messen willst, aber nicht die Gefäßwand.\n3. **Warten:** Lies erst ab, wenn sich die Anzeige nicht mehr ändert, und zwar während der Fühler noch drin ist.\n4. **Angeben:** immer Zahl und Einheit.\n\n**Jetzt du:** Das Wasser im Aquarium soll etwa 25 °C haben. Unterschiede von 0,2 °C sollen erkennbar sein. Drei Thermometer liegen bereit:\n\n| Thermometer | Messbereich | kleinster Schritt |\n|---|---|---|\n| P | −30 bis 50 °C | 1 °C |\n| Q | 10 bis 40 °C | 0,1 °C |\n| R | 35 bis 42 °C | 0,1 °C |\n\n1. Welches passt? Warum passen die beiden anderen nicht?\n2. Wie bringst du den Fühler ins Wasser, damit er guten Kontakt hat?\n3. Du liest alle 10 s ab: 20,3 °C, 23,6 °C, 24,7 °C, 24,9 °C und wieder 24,9 °C. Welches Ergebnis schreibst du auf, und warum nicht den ersten Wert?\n4. Tami zieht den Fühler heraus und liest erst dann 23,8 °C ab. Das Zimmer ist kühler als das Wasser. Was ist passiert?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "51de4fd9-6827-5b3d-b2ca-5e27ba961a7f",
+      "expectedStateVersion": 27,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 28
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 28,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "51de4fd9-6827-5b3d-b2ca-5e27ba961a7f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "9ac4973a-21d5-48a5-90b4-eb90e10391ae"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "51de4fd9-6827-5b3d-b2ca-5e27ba961a7f",
+      "expectedStateVersion": 28,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "51de4fd9-6827-5b3d-b2ca-5e27ba961a7f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.2,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 30,
+   "conversation": 5,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. „Temperatur und Wärme unterscheiden“ ist als gemeistert gespeichert. Das Thermometer-Ziel ist noch offen, und die Aquarium-Aufgabe musst du jetzt nicht beantworten.\n\nWenn du weitermachen möchtest, wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“. Bis bald und schöne Feiertage!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "51de4fd9-6827-5b3d-b2ca-5e27ba961a7f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.3
+   }
+  },
+  {
+   "index": 31,
+   "conversation": 6,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Temperatur mit einem geeigneten Thermometer messen\n\nEs geht darum, wie du ein passendes Thermometer auswählst und damit einen Wert bekommst, dem du trauen kannst. Probier es gleich an dieser Aufgabe. Wenn du lieber erst eine Erklärung mit Beispiel möchtest, sag einfach Bescheid.\n\n**Ist das Aquarium warm genug?**\n\nDas Wasser im Aquarium soll etwa $25\\,^\\circ\\mathrm{C}$ haben. Unterschiede von $0{,}2\\,^\\circ\\mathrm{C}$ sollen erkennbar sein. Drei Thermometer liegen bereit.\n\n| Thermometer | Messbereich in $^\\circ\\mathrm{C}$ | kleinster Schritt |\n|---|---|---|\n| P | $-30$ bis $50$ | $1\\,^\\circ\\mathrm{C}$ |\n| Q | $10$ bis $40$ | $0{,}1\\,^\\circ\\mathrm{C}$ |\n| R | $35$ bis $42$ | $0{,}1\\,^\\circ\\mathrm{C}$ |\n\n1. Welches Thermometer passt? Warum passen die beiden anderen nicht?\n2. Du hältst den Fühler ins Wasser und liest alle $10\\,\\mathrm{s}$ ab: $20{,}3$, $23{,}6$, $24{,}7$, $24{,}9$ und wieder $24{,}9\\,^\\circ\\mathrm{C}$. Welches Ergebnis schreibst du auf, und warum nicht den ersten Wert?\n3. Tami zieht den Fühler heraus und liest erst dann $23{,}8\\,^\\circ\\mathrm{C}$ ab. Das Zimmer ist kühler als das Wasser. Was ist passiert?\n\nSchreib einfach, wie du es dir denkst. Es muss noch nicht perfekt sein."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 28,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "51de4fd9-6827-5b3d-b2ca-5e27ba961a7f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "9ac4973a-21d5-48a5-90b4-eb90e10391ae"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "51de4fd9-6827-5b3d-b2ca-5e27ba961a7f",
+      "expectedStateVersion": 28,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "51de4fd9-6827-5b3d-b2ca-5e27ba961a7f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.8
+   }
+  },
+  {
+   "index": 32,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. **Q passt.** Es misst von 10 bis 40 °C, also liegen die 25 °C gut im Bereich, und mit 0,1-°C-Schritten sieht man Unterschiede von 0,2 °C.\n   - P geht zwar bis 50 °C, hat aber nur 1-°C-Schritte. Damit kann man 0,2 °C nicht erkennen.\n   - R ist fein genug, fängt aber erst bei 35 °C an. 25 °C liegt außerhalb, das ist wohl ein Fieberthermometer.\n\n2. Ich schreibe **24,9 °C** auf. Der erste Wert von 20,3 °C stimmt noch nicht, weil der Fühler erst die Temperatur vom Wasser annehmen muss. Die Werte steigen erst (20,3 → 23,6 → 24,7 → 24,9) und bleiben dann gleich. Erst dann ist er angeglichen.\n\n3. Tami hat zu spät abgelesen. Draußen ist der Fühler in der kühleren Luft und kühlt ab, deshalb zeigt er nur 23,8 °C statt der Wassertemperatur. Vielleicht kühlt er auch, weil das Wasser an ihm verdunstet. Man muss also ablesen, während der Fühler noch im Wasser ist.",
+   "coach": [
+    "Das ist alles richtig und gut begründet. Du hast Q nach Messbereich und kleinstem Schritt ausgewählt, den stabilen Wert mit Einheit angegeben und erklärt, warum erst der zählt. Auch deine Idee mit der Verdunstung bei Tami passt: Ein nasser Fühler kann an der Luft dadurch zusätzlich abkühlen.\n\nEine Sache möchte ich noch von dir sehen: **wie man den Fühler richtig hineinhält.**\n\nIn einem Topf auf der eingeschalteten Herdplatte wird Wasser erwärmt. Ben und Mia wollen wissen, wie warm das Wasser gerade ist.\n\n- **Ben** stellt das Thermometer so in den Topf, dass der Fühler auf dem Topfboden aufliegt.\n- **Mia** hält den Fühler so, dass nur die untere Hälfte im Wasser ist und die obere Hälfte herausschaut.\n\nWas ist bei den beiden jeweils das Problem, und wie würdest du es selbst machen?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "51de4fd9-6827-5b3d-b2ca-5e27ba961a7f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.5,
+    "learner": 3.8
+   }
+  },
+  {
+   "index": 33,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Bei **Ben** liegt der Fühler auf dem Topfboden. Der Boden wird direkt von der Herdplatte geheizt und ist heißer als das Wasser. Sein Thermometer zeigt also vermutlich zu viel an und nicht die Wassertemperatur.\n\nBei **Mia** ist der Fühler nur halb im Wasser. Die obere Hälfte hat Kontakt mit der Luft, die kühler ist als das Wasser (außer wenn es schon richtig dampft). Der Wert ist eine Mischung und wahrscheinlich zu niedrig.\n\n**Ich würde es so machen:**\n1. Den Fühler ganz ins Wasser tauchen, etwa in die Mitte, ohne Boden oder Wand zu berühren.\n2. Kurz umrühren, damit das Wasser überall ungefähr gleich warm ist.\n3. Warten, bis sich die Anzeige kaum noch ändert, und ablesen, während der Fühler noch drin ist.\n\nWeil die Herdplatte an ist, wird das Wasser dabei aber immer wärmer. Der Wert wird also nicht ganz stehen bleiben. Ich würde deshalb den Wert zu einem bestimmten Zeitpunkt aufschreiben, zum Beispiel „nach 2 Minuten: … °C“.",
+   "coach": [
+    "Stark gelöst. Du hast bei beiden das Problem erkannt: Bens Fühler misst eher den heißen Boden, und bei Mias Fühler wirkt die Luft mit. Dein Vorgehen stimmt auch: ganz eintauchen, Boden und Wand meiden, umrühren und ablesen, solange der Fühler im Wasser ist. Besonders gut ist, dass du gemerkt hast, dass die Anzeige bei eingeschalteter Platte nicht stehen bleibt und man deshalb den Zeitpunkt dazuschreibt.\n\nDamit hast du das Lernziel **„Temperatur mit einem geeigneten Thermometer messen“** nach meiner Einschätzung erreicht, und es ist gespeichert. ✅\n\nAls Nächstes ist die Abschlussaufgabe **„Schiene und Balken in der Sonne“** vorgeschlagen. Das ist eine Prüfungsaufgabe, die du allein bearbeitest und einmal vollständig abgibst. Bewertet wird sie erst danach.\n\nWollen wir damit weitermachen, oder hast du noch Fragen zum Temperaturmessen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "51de4fd9-6827-5b3d-b2ca-5e27ba961a7f",
+      "expectedStateVersion": 28,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "51de4fd9-6827-5b3d-b2ca-5e27ba961a7f",
+      "savedMastery": 1,
+      "stateVersion": 29,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "e26c6880-3dbd-56e7-8ba4-07a094666d8d"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.1,
+    "learner": 3.9
+   }
+  },
+  {
+   "index": 34,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Schiene und Balken in der Sonne\n\nDas ist eine Prüfungsaufgabe mit höchstens **12 Punkten**. Bearbeite alle Teile allein und gib sie einmal vollständig ab. Du kannst alles als Text schreiben, Stichworte genügen.\n\n---\n\nAuf einem Spielplatz liegen ein Stück Eisenbahnschiene aus Stahl und ein Holzbalken in der Sonne. Ein gutes Thermometer zeigt an beiden $45\\,^\\circ\\mathrm{C}$. Deine Hand hat etwa $33\\,^\\circ\\mathrm{C}$.\n\n**A.** Du berührst beide kurz. Fühlen sie sich gleich an? Falls nicht, was fühlt sich wärmer an? Erkläre deine Antwort mit den Wörtern Temperatur und Wärme.\n\n**B.** Am Abend fühlt sich die Schiene weder warm noch kalt an. Welche Temperatur hat sie ungefähr? Begründe. Der Balken hat jetzt dieselbe Temperatur wie die Schiene. Wie fühlt er sich an?\n\n**C.** Die Temperatur der Schiene soll das ganze Jahr über gemessen werden. Sie liegt zwischen $-15\\,^\\circ\\mathrm{C}$ und $60\\,^\\circ\\mathrm{C}$. Unterschiede von $0{,}5\\,^\\circ\\mathrm{C}$ sollen erkennbar sein. Femi hat ein Thermometer, das von $-10\\,^\\circ\\mathrm{C}$ bis $110\\,^\\circ\\mathrm{C}$ in Schritten von $1\\,^\\circ\\mathrm{C}$ misst. Passt es? Begründe. Welchen Messbereich und welchen kleinsten Schritt würdest du wählen?\n\n**D.** An einem anderen Tag holt Femi den Fühler aus dem Schatten, lehnt ihn locker an die Schiene und schreibt drei Werte auf.\n\n| Zeit | Anzeige |\n|---|---|\n| $0\\,\\mathrm{s}$ | $21\\,^\\circ\\mathrm{C}$ |\n| $10\\,\\mathrm{s}$ | $29\\,^\\circ\\mathrm{C}$ |\n| $20\\,\\mathrm{s}$ | $34\\,^\\circ\\mathrm{C}$ |\n\nFemi sagt: „Die Schiene hat $34\\,^\\circ\\mathrm{C}$.“ Was verraten die drei Werte über die wirkliche Temperatur der Schiene? Begründe. Nenne zwei Verbesserungen für die Messung."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "e26c6880-3dbd-56e7-8ba4-07a094666d8d",
+      "expectedStateVersion": 29,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 30
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 30,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e26c6880-3dbd-56e7-8ba4-07a094666d8d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "9ac4973a-21d5-48a5-90b4-eb90e10391ae"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e26c6880-3dbd-56e7-8ba4-07a094666d8d",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 35,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A.** Nein, sie fühlen sich nicht gleich an. Die **Schiene fühlt sich wärmer an**, obwohl beide dieselbe **Temperatur** haben (45 °C).\nBeide sind wärmer als meine Hand (33 °C), also geht bei beiden **Wärme** vom Gegenstand in die Hand über (45 °C − 33 °C = 12 °C Unterschied). Stahl leitet die Wärme aber viel besser als Holz. Aus der Schiene kommt deshalb in der gleichen Zeit mehr Wärme in die Hand nach. Die Hand spürt also nicht einfach die Temperatur, sondern eher, wie schnell Wärme hineingeht oder herausgeht.\n\n**B.** Die Schiene hat ungefähr **33 °C**. Wenn sie sich weder warm noch kalt anfühlt, geht so gut wie keine Wärme zwischen Schiene und Hand über. Das ist so, wenn beide etwa die gleiche Temperatur haben.\nDer Balken hat auch 33 °C und fühlt sich deshalb **auch weder warm noch kalt** an. Dass Holz schlechter leitet, macht dann nichts aus, weil es keinen Temperaturunterschied gibt.\n\n**C.** Femis Thermometer **passt nicht**:\n- Es fängt erst bei −10 °C an, die Schiene kann aber −15 °C kalt werden. (Nach oben reicht es, 110 °C ist mehr als 60 °C.)\n- Mit 1-°C-Schritten kann man Unterschiede von 0,5 °C nicht sicher erkennen.\n\nIch würde einen Messbereich von **−20 °C bis 70 °C** mit einem kleinsten Schritt von **0,1 °C** wählen (0,5 °C würde auch reichen). Dann ist auf beiden Seiten noch etwas Reserve.\n\n**D.** Die Werte steigen noch: erst um 8 °C (21 → 29), dann um 5 °C (29 → 34). Der Fühler hat also die Temperatur der Schiene noch nicht angenommen. Die Schiene ist **wärmer als 34 °C**. Wie warm genau, kann man aus den drei Werten nicht sicher sagen.\nAußerdem lehnt der Fühler nur locker an. Er berührt die Schiene kaum und hat viel Kontakt mit der Luft. Ist die Luft kühler als die Schiene, zeigt er auch am Ende wahrscheinlich zu wenig an.\n\nZwei Verbesserungen:\n1. Den Fühler fest und möglichst großflächig an die Schiene drücken, zum Beispiel mit Klebeband, und ihn außen abdecken (etwa mit einem Stück Schaumstoff), damit Luft und Sonne weniger stören.\n2. Länger messen und erst ablesen, wenn sich die Anzeige nicht mehr ändert, während der Fühler noch an der Schiene ist.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** 🎉 Zum Bestehen waren 10 nötig. Nach meiner Bewertung hast du **„Schiene und Balken in der Sonne“** erreicht, und es ist gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** | 3 / 3 | Gleiche Temperatur, aber aus dem Stahl geht die Wärme schneller in die kühlere Hand. Deshalb fühlt sich die Schiene wärmer an. |\n| **B** | 3 / 3 | Etwa 33 °C, weil ohne Temperaturunterschied keine Wärme übergeht. Auch der Balken fühlt sich dann neutral an. |\n| **C** | 3 / 3 | Beide Gründe gegen Femis Thermometer (Bereich und Schritt) und eine passende Wahl mit Reserve. |\n| **D** | 3 / 3 | Die Anzeige steigt noch, also ist die Schiene wärmer als 34 °C. Dazu zwei passende Verbesserungen. |\n\n**Im Vergleich zur Musterlösung** stimmen deine Antworten in allen vier Teilen inhaltlich überein. An zwei Stellen bist du darüber hinausgegangen:\n- In **B** hast du erklärt, warum die unterschiedliche Leitfähigkeit ohne Temperaturunterschied keine Rolle spielt.\n- In **D** hast du zusätzlich an die Abdeckung gegen Luft und Sonne gedacht.\n\nAls Nächstes ist **„Prüfungsaufgabe: Eine Temperatur fachgerecht messen“** vorgeschlagen. Wollen wir damit weitermachen, oder hast du noch Fragen zu dieser Aufgabe?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "e26c6880-3dbd-56e7-8ba4-07a094666d8d",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e26c6880-3dbd-56e7-8ba4-07a094666d8d",
+      "expectedStateVersion": 30,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e26c6880-3dbd-56e7-8ba4-07a094666d8d",
+      "savedMastery": 1,
+      "stateVersion": 31,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "9ac4973a-21d5-48a5-90b4-eb90e10391ae"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.2,
+    "learner": 9.7
+   }
+  },
+  {
+   "index": 36,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Prüfungsaufgabe: Eine Temperatur fachgerecht messen\n\nAuch das ist eine Prüfungsaufgabe, mit höchstens **15 BE** (Punkten). Bearbeite alle vier Aufgaben allein und gib sie einmal vollständig ab. Du kannst als Text antworten.\n\n---\n\n**Praktische Messstation:**\nFür ein Wasserbad wird eine Temperatur zwischen 15 °C und 35 °C erwartet. Änderungen von 0,5 °C sollen sicher erkennbar sein. Zur Wahl stehen diese Thermometer:\n\n| Thermometer | Messbereich | Skalenteilung |\n|---|---|---|\n| A | −20 °C bis 120 °C | 1 °C |\n| B | 0 °C bis 50 °C | 0,1 °C |\n| C | 30 °C bis 45 °C | 0,1 °C |\n\n**Aufgaben:**\n\n1. Wählen Sie ein geeignetes Thermometer und begründen Sie die Wahl mit Messbereich und Auflösung. *(4 BE)*\n2. Bringen Sie den Messfühler vollständig in guten thermischen Kontakt mit dem Wasser, ohne Gefäßwand oder Boden zu berühren. Beschreiben Sie zwei Handlungen, die einen belastbaren Messwert sichern. *(4 BE)*\n3. Nach jeweils 30 s werden 24,8 °C, 24,7 °C und 24,7 °C abgelesen. Entscheiden Sie, ob ein stabiler Wert erreicht ist, und geben Sie das Messergebnis mit sinnvoller Genauigkeit und Einheit an. *(4 BE)*\n4. Erklären Sie, warum ein an der Gefäßwand anliegender oder nur teilweise eingetauchter Fühler das Ergebnis verfälschen kann. *(3 BE)*"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "ef2bb474-89e1-5deb-81c4-c6b05d174bbd",
+      "expectedStateVersion": 31,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 32
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 32,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ef2bb474-89e1-5deb-81c4-c6b05d174bbd",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "9ac4973a-21d5-48a5-90b4-eb90e10391ae"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ef2bb474-89e1-5deb-81c4-c6b05d174bbd",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 8.9,
+    "learner": 1.6
+   }
+  }
+ ]
+}

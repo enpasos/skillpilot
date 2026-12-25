@@ -1,0 +1,924 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+ "unitId": "71337e8d-2479-5ebd-8689-c2db8422fe77",
+ "label": "finding-the-density-of-a-sample",
+ "title": "Die Dichte einer Probe bestimmen",
+ "taskId": "ad75302a-ab92-50b4-9558-29e6b80ca509",
+ "contentSha256": "sha256:4ab7c3d4335ec9719006e6a31b21e224d3b36dd73cae06cfa0a40abd949a9226",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "goalChoice: in turn 135 the backend offered d2e6f87d-795b-5631-a7cc-0bfb5dc5142e with AutoPilot on but named no choice; the coach started it at the learner's request"
+ ],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendBuild": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:20cf8fae78a9faf3f6a9d29f8534e8f5122b8eb3b215771937eada5bf032b802"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:417c4dd315fd928b9448c6a79bd8798a3b8cb445bf6dd30e6bed59eb373d0e00",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  },
+  {
+   "fromConversation": 31,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:31c3e2f41f9456a07ebfbf3d7814ccd1751ca32197f98da3c79f6ef745373371",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:caa6c1d46389ad11f7b612e441b23dadb8c89980a429acc95bd0b2768cf81226",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fb7aeee99f3e3138ac643f4739fe95220722f33bfa7641d85560436b86b0460e"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "7",
+  "focus": "Klasse 7",
+  "blocks": 16,
+  "sequence": [
+   "shadows-and-images-in-the-ray-model-of-light",
+   "effects-of-electric-current",
+   "scattering-and-absorption-of-light",
+   "reading-a-journey-from-a-distance-time-graph",
+   "conduction-convection-and-thermal-radiation",
+   "how-sound-travels-through-different-materials",
+   "pitch-and-loudness-in-musical-instruments",
+   "hearing-and-hearing-protection",
+   "kinetic-gravitational-potential-and-elastic-potential-energy",
+   "finding-the-density-of-a-sample",
+   "average-rate-of-change-of-a-measured-quantity-over-time",
+   "magnetic-poles-and-field-lines",
+   "power-as-energy-transferred-per-unit-time"
+  ],
+  "leftOpen": [
+   "Prüfungsaufgabe: Mondphasen und Finsternisse räumlich erklären",
+   "Prüfungsaufgabe: Reflexionsgesetz und ebenes Spiegelbild untersuchen",
+   "Prüfungsaufgabe: Brechung und scheinbare Lage in drei Anordnungen"
+  ],
+  "status": "interrupted",
+  "turns": 202,
+  "conversations": 30,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/physik-7/autopilot/walk-autopilot-transcript-202.json",
+   "finalSha256": "sha256:d2c932fb1cfac4335338470c84cac73b323833276b5f43387ca5122c6233f84c",
+   "sha256": "sha256:d8ad242b3638de0fedd4b0c8a5cf8e2ecadc2773d68783af4575e30c00f53b38",
+   "bytes": 665374,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 43,
+  "restoredOpenings": [
+   "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 133,
+   "firstGoalId": "d2e6f87d-795b-5631-a7cc-0bfb5dc5142e",
+   "chosenBy": "learner in chat, offered without an AutoPilot choice",
+   "startedInTurn": 135
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "d2e6f87d-795b-5631-a7cc-0bfb5dc5142e",
+     "completed": true,
+     "turn": 136,
+     "conversation": 22,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "c2d6bdf1-8077-50fb-a8b5-2f0b7e3493f0",
+     "completed": true,
+     "turn": 139,
+     "conversation": 23,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "6d323d54-0aee-55d0-a9e1-ef2efdea0346",
+     "completed": true,
+     "turn": 142,
+     "conversation": 23,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 137,
+   "conversation": 22,
+   "stoppedAtGoalId": "c2d6bdf1-8077-50fb-a8b5-2f0b7e3493f0",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 23,
+   "turn": 138,
+   "newLearningSession": true,
+   "resumedAtGoalId": "c2d6bdf1-8077-50fb-a8b5-2f0b7e3493f0",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "ad75302a-ab92-50b4-9558-29e6b80ca509",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:f64df80e07f81a3cfbf5b9b04947a63bcd3ddda8b532ae6f574a45427e68e7d3",
+    "rubricRevision": "sha256:60bae0af4d2fea4e8e4b456762e56a6f41ff86e7bcb31ff7452ecefb423fa02e",
+    "fingerprint": "sha256:8c89ea144092ac116ded149ea5fbabca913ea5eba46896f825ec95c642a6d942",
+    "passedAt": "2026-12-25T21:58:29.449825Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 143,
+   "taskCoverage": 1,
+   "handedInTurn": 144,
+   "evaluatedInTurn": 144,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 144,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 144,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:f64df80e07f81a3cfbf5b9b04947a63bcd3ddda8b532ae6f574a45427e68e7d3",
+    "rubricRevision": "sha256:60bae0af4d2fea4e8e4b456762e56a6f41ff86e7bcb31ff7452ecefb423fa02e",
+    "fingerprint": "sha256:8c89ea144092ac116ded149ea5fbabca913ea5eba46896f825ec95c642a6d942",
+    "passedAt": "2026-12-25T21:58:29.449825Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "d304cfd0-f87c-51f7-8dee-f5f405da4b3d",
+   "toTitle": "Prüfungsaufgabe: Masse, Volumen und Dichte experimentell bestimmen",
+   "to": {
+    "outside": true
+   },
+   "turn": 144,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 135,
+   "goalId": "d2e6f87d-795b-5631-a7cc-0bfb5dc5142e",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 10,
+   "offeredWithoutBackendChoice": true,
+   "askedByLearner": true
+  },
+  {
+   "turn": 136,
+   "goalId": "c2d6bdf1-8077-50fb-a8b5-2f0b7e3493f0",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 139,
+   "goalId": "6d323d54-0aee-55d0-a9e1-ef2efdea0346",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 142,
+   "goalId": "ad75302a-ab92-50b4-9558-29e6b80ca509",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 144,
+   "goalId": "d304cfd0-f87c-51f7-8dee-f5f405da4b3d",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 22,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T21:56:20.096Z",
+   "endedAt": "2026-12-25T21:57:07.950Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 23,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T21:57:08.429Z",
+   "endedAt": "2026-12-25T21:58:34.367Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "d2e6f87d-795b-5631-a7cc-0bfb5dc5142e": "Physikalische Informationen aus Quellen auswerten",
+  "c2d6bdf1-8077-50fb-a8b5-2f0b7e3493f0": "Dichte aus Masse und Volumen bestimmen und deuten",
+  "6d323d54-0aee-55d0-a9e1-ef2efdea0346": "Physikalische Arbeitsergebnisse fachsprachlich präsentieren",
+  "ad75302a-ab92-50b4-9558-29e6b80ca509": "Zwei Metallstücke aus dem Bach",
+  "d304cfd0-f87c-51f7-8dee-f5f405da4b3d": "Prüfungsaufgabe: Masse, Volumen und Dichte experimentell bestimmen",
+  "0656689b-3590-5859-9fe9-c50fd9cb30d8": "Die Kamera auf dem Mond",
+  "1a0dd12c-f30f-5e62-860b-93e393db9ce8": "Prüfungsaufgabe: Mondphasen und Finsternisse räumlich erklären",
+  "d01eab0c-35d5-5b3f-b683-4e591dc19b00": "Lernkarten zum Grundwissen der Sekundarstufe I"
+ },
+ "cost": {
+  "coachUsd": 0.5221,
+  "learnerUsd": 0.0731,
+  "totalUsd": 0.5952
+ },
+ "startedAt": "2026-12-25T21:56:20.096Z",
+ "finishedAt": "2026-12-25T21:58:34.367Z",
+ "transcript": [
+  {
+   "index": 133,
+   "conversation": 22,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Prüfungsaufgabe: Mondphasen und Finsternisse räumlich erklären\n\nDas ist eine Prüfungsaufgabe mit maximal **24 BE**. Bearbeite sie allein und gib alle Teile zusammen ab. Deine Zeichnungen kannst du als gut lesbare Fotos hier hochladen, die Erklärungen kannst du schreiben oder sprechen.\n\n---\n\n**Modellvorgabe:**\nFür die Phasenskizzen betrachten Sie das System senkrecht von der Nordseite der Erdbahnebene. Die Erde liegt in der Mitte, die Sonne weit links außerhalb der Skizze; paralleles Sonnenlicht läuft von links nach rechts. Der Mond bewegt sich in dieser Draufsicht gegen den Uhrzeigersinn. Größen und Abstände sind nicht maßstäblich.\n\n**Aufgaben:**\n\n1. Tragen Sie Neumond, erstes Viertel und Vollmond an den dadurch eindeutig festgelegten Stellen der Mondbahn ein. Markieren Sie jeweils die von der Sonne beleuchtete Mondhälfte und leiten Sie den von der Erde sichtbaren beleuchteten Anteil ab. **(8 BE)**\n\n2. Begründen Sie, warum die regelmäßigen Mondphasen nicht durch den Erdschatten entstehen. Nutzen Sie insbesondere die räumliche Stellung beim ersten Viertel. **(4 BE)**\n\n3. Fertigen Sie getrennte Strahlenskizzen für eine Sonnenfinsternis und eine Mondfinsternis an. Stellen Sie die Sonne in beiden Finsternisskizzen als ausgedehnte Lichtquelle dar und verwenden Sie Randstrahlen von gegenüberliegenden Sonnenrändern, um Kern- und Halbschatten abzugrenzen. Ordnen Sie bei der **Sonnenfinsternis** Orte auf der Erdoberfläche einer totalen beziehungsweise partiellen Sonnenfinsternis zu. Zeichnen Sie bei der **Mondfinsternis** einmal den Mond vollständig im Kernschatten der Erde und einmal nur teilweise im Kernschatten und erklären Sie daraus totale beziehungsweise partielle Mondfinsternis. **(8 BE)**\n\n4. Erklären Sie, warum trotz Neu- beziehungsweise Vollmond meistens keine Finsternis eintritt. Nutzen Sie dazu qualitativ die Neigung der Mondbahnebene gegenüber der Erdbahnebene. **(4 BE)**"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 62,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1a0dd12c-f30f-5e62-860b-93e393db9ce8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "0656689b-3590-5859-9fe9-c50fd9cb30d8"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1a0dd12c-f30f-5e62-860b-93e393db9ce8",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.3
+   }
+  },
+  {
+   "index": 135,
+   "conversation": 22,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich nehme bitte Nummer 1, „Physikalische Informationen aus Quellen auswerten“.",
+   "coach": [
+    "Dein aktives Lernziel: Physikalische Informationen aus Quellen auswerten\n\nEin Beispiel: Nele fragt sich, ob ihre helle Münze aus Aluminium sein könnte, und will das über die Dichte prüfen.\n\n| Quelle | Aussage |\n|---|---|\n| Tabelle im Physikbuch | 2,70 g/cm³ bei 20 °C |\n| Forum im Internet | „Alu hat 2700 g/cm³.“ |\n| Werbung | „Alumünzen glänzen silbern und sind herrlich leicht.“ |\n\n- **Entnehmen:** Zu einer Zahl gehören Einheit, Bedingung und Quelle, hier also 2,70 g/cm³, bei 20 °C, aus dem Physikbuch.\n- **Ordnen:** Die Dichte hilft, weil Nele sie an der Münze bestimmen kann. „Silbern“ trifft auf viele Metalle zu, und „herrlich leicht“ ist Werbung ohne Messwert.\n- **Abgleichen:** 1 cm³ Wasser hat die Masse 1 g. Nach dem Forum hätte ein so kleines Aluminiumwürfelchen 2700 g, also fast so viel wie drei Liter Milch. Das kann nicht sein. Vermutlich war 2700 kg/m³ gemeint, und das sind genau 2,7 g/cm³.\n\n**Jetzt du: Wie viel Stahl steckt in der Kanne?**\n\nDu möchtest wissen, wie viele Kubikzentimeter Stahl in einer Thermoskanne stecken. Dafür hast du drei Quellen:\n\n| Quelle | Aussage |\n|---|---|\n| Datenblatt des Herstellers | „Leere Kanne ohne Deckel, nur Stahl: 390 g. Inhalt: 750 ml. Dichte des Stahls bei 20 °C: 7,8 g/cm³.“ |\n| Werbung | „Unser Stahl hat nur 0,78 g/cm³!“ |\n| Bewertung im Internet | „Schön blau und sehr robust.“ |\n\n1. Welche Angaben brauchst du für deine Frage?\n2. Warum helfen dir der Inhalt und die Farbe nicht?\n3. Welche Angabe kann nicht stimmen? Vergleiche sie mit etwas, das du kennst.\n4. Bestimme das Volumen des Stahls.\n5. Schreib deine wichtigste Angabe als gute Notiz auf.\n\nSchreib oder sprich einfach, wie du vorgehst. Wenn dir am Beispiel etwas unklar ist, frag gern zuerst."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "d2e6f87d-795b-5631-a7cc-0bfb5dc5142e",
+      "redirect": true,
+      "expectedStateVersion": 62,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 63
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 63,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d2e6f87d-795b-5631-a7cc-0bfb5dc5142e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "1a0dd12c-f30f-5e62-860b-93e393db9ce8"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d2e6f87d-795b-5631-a7cc-0bfb5dc5142e",
+      "expectedStateVersion": 63,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "d2e6f87d-795b-5631-a7cc-0bfb5dc5142e",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.3,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 136,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Für meine Frage brauche ich nur die Masse des Stahls (390 g, leere Kanne ohne Deckel, nur Stahl) und die Dichte des Stahls (7,8 g/cm³ bei 20 °C), beides aus dem Datenblatt.\n\n2. Die 750 ml sagen nur, wie viel in die Kanne hineinpasst, also den Hohlraum und nicht, wie viel Stahl drinsteckt. Die Farbe ist keine Messgröße, damit kann man nichts rechnen, und „sehr robust“ ist nur eine Meinung.\n\n3. Die 0,78 g/cm³ aus der Werbung können nicht stimmen. Wasser hat 1 g/cm³, also wäre der Stahl leichter als Wasser und ein Stück davon würde schwimmen. Ein Stahllöffel geht in der Spüle aber unter. Wahrscheinlich ist das Komma verrutscht und es sollte 7,8 heißen.\n\n4. V = m / ρ = 390 g : 7,8 g/cm³ = 50 cm³.\nProbe: 50 cm³ · 7,8 g/cm³ = 390 g, passt. Es sind also etwa 50 ml Stahl, viel weniger als die 750 ml Inhalt.\n\n5. Notiz: „Dichte des Stahls der Kanne: 7,8 g/cm³ bei 20 °C (Quelle: Datenblatt des Herstellers).“",
+   "coach": [
+    "Sehr gut gelöst. **Das Lernziel „Physikalische Informationen aus Quellen auswerten“ ist gemeistert und gespeichert.**\n\n- **Ausgewählt:** Du hast genau Masse und Dichte genommen, mit Bedingung und Quelle. Du hast auch erklärt, warum der Inhalt, die Farbe und die Bewertung nicht helfen.\n- **Abgeglichen:** Dein Vergleich mit Wasser und dem Stahllöffel zeigt überzeugend, dass 0,78 g/cm³ nicht stimmen kann.\n- **Gerechnet:** 50 cm³ ist richtig, und die Probe passt.\n- **Notiert:** Deine Notiz enthält Zahl, Einheit, Bedingung und Quelle.\n\nAls Nächstes käme **„Dichte aus Masse und Volumen bestimmen und deuten“**. Das knüpft direkt an deine Kannen-Rechnung an. Ist es okay, damit weiterzumachen, oder möchtest du noch bei Fragen zu den Quellen bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d2e6f87d-795b-5631-a7cc-0bfb5dc5142e",
+      "expectedStateVersion": 63,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d2e6f87d-795b-5631-a7cc-0bfb5dc5142e",
+      "savedMastery": 1,
+      "stateVersion": 64,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c2d6bdf1-8077-50fb-a8b5-2f0b7e3493f0",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c2d6bdf1-8077-50fb-a8b5-2f0b7e3493f0",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.6,
+    "learner": 4.3
+   }
+  },
+  {
+   "index": 137,
+   "conversation": 22,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Schluss. Dein Erfolg bei „Physikalische Informationen aus Quellen auswerten“ ist gespeichert, und die Prüfungsaufgabe zu Mondphasen und Finsternissen bleibt offen.\n\nWenn du weitermachen möchtest, starte am besten auf [skillpilot.com](https://skillpilot.com/) neu mit „Lernen starten“. Schöne Weihnachtstage!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c2d6bdf1-8077-50fb-a8b5-2f0b7e3493f0",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.8
+   }
+  },
+  {
+   "index": 138,
+   "conversation": 23,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Dichte aus Masse und Volumen bestimmen und deuten\n\nProbier dich gleich an dieser Aufgabe.\n\n**Figuren vom Dachboden**\n\nIn einer Schachtel vom Dachboden liegen fünf gleiche kleine Figuren ohne Hohlraum. Sind sie aus Zinn oder aus Blei? Zusammen haben sie die Masse 296 g. Alle fünf heben das Wasser im Messzylinder von 80 ml auf 120 ml. Das Volumen kann dabei um 1 cm³ falsch sein. In der Tabelle stehen für Zinn 7,3 g/cm³ und für Blei 11,3 g/cm³.\n\n1. Bestimme die Dichte.\n2. Kilian sagt: „Für Zinn müsste genau der Wert aus der Tabelle herauskommen. Also ist es kein Zinn.“ Prüfe das mit einer Rechnung. Was kannst du über das Metall sagen?\n3. Welche Masse hätte eine gleich große Figur aus Blei?\n4. Wäre eine Bleifigur mit derselben Masse wie eine dieser Figuren größer oder kleiner?\n\nSchreib deine Rechnungen und kurze Begründungen dazu. Du kannst auch Schritt für Schritt vorgehen und mit deiner ersten Idee anfangen. Wenn dir die Dichte noch unklar ist oder du sie erst wiederholen möchtest, erkläre ich sie dir an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 64,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c2d6bdf1-8077-50fb-a8b5-2f0b7e3493f0",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "1a0dd12c-f30f-5e62-860b-93e393db9ce8"
+       ],
+       "offered": 11
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "c2d6bdf1-8077-50fb-a8b5-2f0b7e3493f0",
+      "expectedStateVersion": 64,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c2d6bdf1-8077-50fb-a8b5-2f0b7e3493f0",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.4
+   }
+  },
+  {
+   "index": 139,
+   "conversation": 23,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Dichte**\nVolumen aller fünf Figuren: V = 120 ml − 80 ml = 40 ml = 40 cm³\nρ = m : V = 296 g : 40 cm³ = **7,4 g/cm³**\n\n**2. Kilians Aussage**\nDas Volumen kann um 1 cm³ falsch sein, liegt also zwischen 39 cm³ und 41 cm³.\n296 g : 39 cm³ ≈ 7,59 g/cm³\n296 g : 41 cm³ ≈ 7,22 g/cm³\nDie Dichte liegt also zwischen etwa 7,2 und 7,6 g/cm³. Der Tabellenwert für Zinn (7,3 g/cm³) liegt in diesem Bereich, deshalb hat Kilian nicht recht. Blei (11,3 g/cm³) liegt weit außerhalb, die Figuren sind also nicht aus Blei. Sie können aus Zinn sein. Sicher bewiesen ist das aber nicht, weil auch ein anderes Metall oder eine Mischung eine ähnliche Dichte haben könnte.\n\n**3. Gleich große Figur aus Blei**\nEine Figur hat V = 40 cm³ : 5 = 8 cm³.\nm = ρ · V = 11,3 g/cm³ · 8 cm³ = **90,4 g**\n\n**4. Bleifigur mit gleicher Masse**\nEine Figur hat m = 296 g : 5 = 59,2 g.\nV = m : ρ = 59,2 g : 11,3 g/cm³ ≈ 5,2 cm³\nDie Bleifigur wäre **kleiner** (etwa 5,2 cm³ statt 8 cm³), weil Blei eine größere Dichte hat. In jedem cm³ steckt mehr Masse, also braucht man für dieselbe Masse weniger Volumen.\n\nKurze Probe: 5,24 cm³ · 11,3 g/cm³ ≈ 59,2 g, das passt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Alles richtig, sehr sauber gelöst. **Das Lernziel „Dichte aus Masse und Volumen bestimmen und deuten“ ist damit nach meiner Einschätzung erreicht und gespeichert.**\n\n- **Dichte:** Du hast das Volumen aus dem Wasseranstieg bestimmt und mit passender Einheit 7,4 g/cm³ berechnet.\n- **Messunsicherheit:** Du hast beide Grenzfälle gerechnet, Zinn als möglich und Blei als ausgeschlossen erkannt. Besonders gut ist, dass du Zinn nicht für bewiesen erklärst.\n- **Vergleiche:** Die gleich große Bleifigur (90,4 g) und die gleich schwere (etwa 5,2 cm³, also kleiner) stimmen, und deine Begründung trifft den Kern.\n\nAls Nächstes ist **1 Lernkarte** dieser Einheit fällig. Danach geht es mit „Physikalische Arbeitsergebnisse fachsprachlich präsentieren“ weiter.\n\nWollen wir mit der Karte weitermachen, oder hast du erst noch Fragen zur Dichte?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "c2d6bdf1-8077-50fb-a8b5-2f0b7e3493f0",
+      "expectedStateVersion": 64,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "c2d6bdf1-8077-50fb-a8b5-2f0b7e3493f0",
+      "savedMastery": 1,
+      "stateVersion": 65,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6d323d54-0aee-55d0-a9e1-ef2efdea0346",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6d323d54-0aee-55d0-a9e1-ef2efdea0346",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.2,
+    "learner": 6.8
+   }
+  },
+  {
+   "index": 140,
+   "conversation": 23,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "In dieser Einheit ist **1 Lernkarte** fällig. Übe sie im Kartenfenster und sag mir Bescheid, wenn du fertig bist. Dann geht es mit dem Präsentieren physikalischer Ergebnisse weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "d01eab0c-35d5-5b3f-b683-4e591dc19b00",
+      "practiceScopeId": "physics-j7",
+      "expectedStateVersion": 65,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 65,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": "6d323d54-0aee-55d0-a9e1-ef2efdea0346",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "6d323d54-0aee-55d0-a9e1-ef2efdea0346",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 141,
+   "conversation": 23,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Fertig, ich habe die Lernkarte geübt und bewertet. Wir können weitermachen.",
+   "coach": [
+    "Dein aktives Lernziel: Physikalische Arbeitsergebnisse fachsprachlich präsentieren\n\nFachsprache heißt nicht, möglichst schwierige Wörter zu benutzen, sondern genau zu sagen, was man meint, und zwar so, dass das Publikum es versteht. Dein Wissen über die Dichte kannst du hier direkt anwenden.\n\n**Die Münze auf dem Flohmarkt**\n\nIda hat eine silbern glänzende Münze sehr genau untersucht. Ihre Masse ist 36 g, ihr Volumen 4 cm³. In der Tabelle stehen für Silber 10,5 g/cm³ und für Kupfer 9,0 g/cm³. Auf einem Flohmarkt fragen Leute: „Ist die aus reinem Silber?“ Viele von ihnen wissen nicht mehr, was Dichte ist. Ida hat sich notiert:\n\n> „Das Ding ist leichter als Silber. Es kam 9 raus. Damit ist bewiesen, dass es Kupfer ist.“\n\n1. Zeige an einem Silberring mit 5 g, warum der erste Satz ungenau ist, und sage ihn in der Fachsprache.\n2. Nenne zwei weitere Schwächen der Notiz.\n3. Schreib dann eine bessere Antwort für die Leute in höchstens fünf Sätzen.\n\nVersuch es mit deinen eigenen Worten. Wenn du vorher ein Beispiel für eine schwache und eine gute Antwort sehen möchtest, zeige ich dir eins."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 66,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6d323d54-0aee-55d0-a9e1-ef2efdea0346",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "1a0dd12c-f30f-5e62-860b-93e393db9ce8"
+       ],
+       "offered": 11
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "6d323d54-0aee-55d0-a9e1-ef2efdea0346",
+      "expectedStateVersion": 66,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6d323d54-0aee-55d0-a9e1-ef2efdea0346",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.4,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 142,
+   "conversation": 23,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Warum „leichter als Silber“ ungenau ist**\nEin Silberring hat 5 g, die Münze 36 g. Die Münze ist also viel *schwerer* als dieser Ring, obwohl ihr Material angeblich „leichter als Silber“ ist. „Leichter“ vergleicht nur Massen, gemeint ist aber die Dichte.\nFachsprachlich: **„Die Dichte der Münze ist kleiner als die Dichte von Silber.“**\n\n**2. Zwei weitere Schwächen**\n- „Es kam 9 raus“: Es fehlt, welche Größe das ist, die Einheit und wie man darauf kommt. Richtig: ρ = m : V = 36 g : 4 cm³ = 9,0 g/cm³.\n- „Damit ist bewiesen, dass es Kupfer ist“: Das geht zu weit. Die Dichte passt zu Kupfer, aber eine Mischung aus verschiedenen Metallen könnte auch 9,0 g/cm³ haben.\n\n**3. Bessere Antwort für die Leute**\n„Nein, die Münze ist nicht aus reinem Silber. Jedes reine Material hat bei gleicher Größe eine bestimmte Masse, und das nennt man Dichte. Ein Kubikzentimeter Silber wiegt 10,5 g, bei der Münze sind es aber nur 9,0 g (36 g verteilt auf 4 cm³). Das würde zu Kupfer passen, das silbern aussehen könnte, weil es zum Beispiel beschichtet ist. Sicher ist das aber nicht, denn auch eine Mischung aus Metallen kann diesen Wert haben.“\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Stark gelöst. **Das Lernziel „Physikalische Arbeitsergebnisse fachsprachlich präsentieren“ ist nach meiner Einschätzung erreicht und gespeichert.**\n\n- **Fachsprache:** Mit dem Ring hast du klar gezeigt, dass „leichter“ Masse und Dichte verwechselt, und den Satz präzise umformuliert.\n- **Kritik an der Notiz:** Du hast die fehlende Größe, Einheit und Rechnung bemängelt und auch das zu starke „bewiesen“.\n- **Antwort für die Leute:** Sie beantwortet zuerst die Frage, erklärt die Dichte über einen Kubikzentimeter, vergleicht mit Silber und bleibt bei Kupfer vorsichtig.\n\nEin kleiner Tipp: Den Satz „Jedes reine Material …“ kannst du noch einfacher sagen, etwa „Die Dichte sagt, wie viel Masse in einem Kubikzentimeter steckt.“\n\nAls Nächstes kommt die Prüfungsaufgabe **„Zwei Metallstücke aus dem Bach“** (maximal 12 Punkte). Du bearbeitest sie allein und gibst einmal vollständig ab.\n\nWollen wir damit weitermachen, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "6d323d54-0aee-55d0-a9e1-ef2efdea0346",
+      "expectedStateVersion": 66,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "6d323d54-0aee-55d0-a9e1-ef2efdea0346",
+      "savedMastery": 1,
+      "stateVersion": 67,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ad75302a-ab92-50b4-9558-29e6b80ca509",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ad75302a-ab92-50b4-9558-29e6b80ca509",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.4,
+    "learner": 6.5
+   }
+  },
+  {
+   "index": 143,
+   "conversation": 23,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Zwei Metallstücke aus dem Bach\n\n**Prüfungsaufgabe (maximal 12 Punkte)**\n\nJana und Milo haben im Bach ein graues Metallstück ohne Hohlraum gefunden. Sie wollen mit seiner Dichte herausfinden, aus welchem Metall es sein kann. Dafür haben sie Angaben gesammelt.\n\n| Quelle | Aussage |\n|---|---|\n| Physikbuch, Dichten bei 20 °C | Aluminium 2,7 g/cm³, Zinn 7,3 g/cm³, Stahl 7,8 g/cm³, Blei 11,3 g/cm³ |\n| Webseite einer Zinngießerei | „Unser Zinn fließt mit 250 °C in die Form. Dichte: 7,0 g/cm³.“ |\n| Forum im Internet | „Die Werte im Buch gelten nur für kleine Stücke. Bei großen ist die Dichte höher.“ |\n\n**A.** Welche Angaben helfen beim Vergleich mit dem Fundstück, welche nicht? Begründe für jede Quelle.\n\n**B.** Das Stück hat die Masse 135 g. Ganz eingetaucht hebt es das Wasser im Messzylinder von 70 ml auf 88 ml. Das Volumen kann dabei um 1 cm³ falsch sein. Milo sagt: „Wir nehmen einfach das Metall, dessen Wert am nächsten liegt. Dann steht es fest.“ Bestimme die Dichte. Rechne nach, welche Metalle aus dem Buch möglich sind, und beurteile Milos Vorschlag.\n\n**C.** Später finden sie ein zweites Stück ohne Hohlraum. Darauf ist „Aluminium“ eingeprägt. Seine Masse ist ebenfalls 135 g. Sie tauchen es allein ganz in 70 ml Wasser. Bis zu welcher Marke steigt das Wasser? Zeige deinen Weg. Welches der beiden Stücke ist größer?\n\n**D.** Jana zeigt beide Stücke einer vierten Klasse und sagt: „Aluminium ist leichter als das andere Metall.“ Ein Kind ruft: „Stimmt nicht, beide wiegen doch gleich viel!“ Was könnte Jana antworten? Schreib höchstens vier Sätze. Benutze das passende Fachwort und mindestens eine Zahl mit Einheit, und zwar so, dass die Klasse dich versteht.\n\nBei A bis C genügen Stichworte, wenn man deinen Weg erkennt. Arbeite allein und gib alles auf einmal ab."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ad75302a-ab92-50b4-9558-29e6b80ca509",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.6,
+    "learner": 1.3
+   }
+  },
+  {
+   "index": 144,
+   "conversation": 23,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Welche Angaben helfen?**\n- **Physikbuch: hilft.** Dort stehen die Dichten fester Metalle bei 20 °C, also ungefähr bei den Bedingungen, unter denen wir das Fundstück messen.\n- **Zinngießerei: hilft nicht.** Die 7,0 g/cm³ gehören offenbar zu Zinn, das mit 250 °C in die Form fließt, also flüssig ist. Das Fundstück ist fest und kalt, und beim Erwärmen und Schmelzen dehnt sich ein Metall aus, sodass die Dichte kleiner wird.\n- **Forum: hilft nicht, die Aussage ist falsch.** Die Dichte hängt nicht von der Größe des Stücks ab. Ein doppelt so großes Stück aus demselben Material hat doppelte Masse und doppeltes Volumen, also bleibt m : V gleich.\n\n**B. Erstes Stück**\nV = 88 ml − 70 ml = 18 ml = 18 cm³\nρ = m : V = 135 g : 18 cm³ = **7,5 g/cm³**\n\nMit 1 cm³ Unsicherheit liegt V zwischen 17 cm³ und 19 cm³:\n135 g : 17 cm³ ≈ 7,94 g/cm³\n135 g : 19 cm³ ≈ 7,11 g/cm³\n\nIm Bereich von etwa 7,1 bis 7,9 g/cm³ liegen **Zinn (7,3) und Stahl (7,8)**. Aluminium (2,7) und Blei (11,3) passen nicht.\n\nMilo hat nicht recht. Am nächsten an 7,5 liegt zwar Zinn (Abstand 0,2, bei Stahl 0,3), aber Stahl ist mit dieser Messung genauso möglich. Fest steht also nichts. Man müsste das Volumen genauer messen oder noch eine andere Eigenschaft prüfen, zum Beispiel, ob ein Magnet das Stück anzieht. Außerdem könnte es auch ein Metall sein, das nicht in der Liste steht, oder eine Mischung.\n\n**C. Aluminiumstück**\nV = m : ρ = 135 g : 2,7 g/cm³ = 50 cm³ = 50 ml\n70 ml + 50 ml = 120 ml, das Wasser steigt also **bis zur 120-ml-Marke**.\nProbe: 50 cm³ · 2,7 g/cm³ = 135 g\n\nDas **Aluminiumstück ist größer** (50 cm³ gegenüber etwa 18 cm³).\n\n**D. Antwort für die vierte Klasse**\n„Du hast recht, beide Stücke wiegen gleich viel, nämlich 135 g. Aber das Aluminiumstück ist viel größer als das andere. Ich meinte die Dichte, also wie viel in einem gleich großen Stückchen steckt: Ein Würfel mit 1 cm langen Kanten wiegt aus Aluminium nur 2,7 g, aus dem anderen Metall etwa 7,5 g. Aluminium hat also die kleinere Dichte.“\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Die Prüfungsaufgabe „Zwei Metallstücke aus dem Bach“ ist nach meiner Einschätzung erreicht und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** Quellen | 3 / 3 | Buch genutzt (feste Metalle bei passender Temperatur), Gießerei-Wert als Wert für flüssiges Zinn erkannt, Forumsaussage mit Masse und Volumen widerlegt |\n| **B** Dichte und Unsicherheit | 3 / 3 | 7,5 g/cm³ berechnet, Zinn und Stahl als möglich erkannt, Aluminium und Blei ausgeschlossen, Milos Vorschlag abgelehnt |\n| **C** Wasserstand | 3 / 3 | 50 cm³ aus Masse und Dichte bestimmt, 120-ml-Marke und größeres Stück angegeben |\n| **D** Erklärung für die Klasse | 3 / 3 | „Leichter“ richtig als kleinere Dichte übersetzt, mit 1-cm-Würfel und Zahlen verständlich erklärt, in höchstens vier Sätzen |\n\n**Vergleich mit der Musterlösung:** Du kommst zu denselben Ergebnissen. In B schließt sie über die Masse, die ein Stück von 17 bis 19 cm³ aus dem jeweiligen Metall hätte. Du hast stattdessen den Dichtebereich von 7,1 bis 7,9 g/cm³ berechnet, was genauso gültig ist. Dein Vorschlag mit dem Magneten ist eine gute Ergänzung.\n\nAls Nächstes folgt die Prüfungsaufgabe **„Masse, Volumen und Dichte experimentell bestimmen“** (maximal 22 Punkte).\n\nWollen wir damit weitermachen, oder hast du noch Fragen zu dieser Aufgabe?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "ad75302a-ab92-50b4-9558-29e6b80ca509",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "ad75302a-ab92-50b4-9558-29e6b80ca509",
+      "expectedStateVersion": 67,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "ad75302a-ab92-50b4-9558-29e6b80ca509",
+      "savedMastery": 1,
+      "stateVersion": 68,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d304cfd0-f87c-51f7-8dee-f5f405da4b3d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d304cfd0-f87c-51f7-8dee-f5f405da4b3d",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11.6,
+    "learner": 9.3
+   }
+  }
+ ]
+}

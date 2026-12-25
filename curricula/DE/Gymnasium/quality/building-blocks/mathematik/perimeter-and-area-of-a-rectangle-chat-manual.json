@@ -1,0 +1,1066 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "97e21c16-96c0-57fc-92a2-b71cae58975b",
+ "label": "perimeter-and-area-of-a-rectangle",
+ "title": "Umfang und Fläche eines Rechtecks",
+ "taskId": "ce2c945e-36b4-51d3-833f-10cf7ebc7a37",
+ "contentSha256": "sha256:6466c73935561a403ca2162cdb9c59a0eb37964c1255345c105ef2421e8f6fa6",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "ea795a1be026a670b1c8b0370cf164cad5a4ba06",
+  "backendBuild": "ea795a1be026a670b1c8b0370cf164cad5a4ba06",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:d828ef472299438ebdbe77bba8bad317a49d68bf452577f3ffd6549f9bb3111a"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:31c3e2f41f9456a07ebfbf3d7814ccd1751ca32197f98da3c79f6ef745373371",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:caa6c1d46389ad11f7b612e441b23dadb8c89980a429acc95bd0b2768cf81226",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fb7aeee99f3e3138ac643f4739fe95220722f33bfa7641d85560436b86b0460e"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "5",
+  "focus": "Klasse 5",
+  "blocks": 17,
+  "sequence": [
+   "place-value-in-natural-numbers",
+   "choosing-the-right-calculation-for-a-word-problem",
+   "signs-order-and-distance-from-zero",
+   "adding-and-subtracting-positive-and-negative-numbers",
+   "order-of-operations-and-brackets-in-numerical-expressions",
+   "multiplying-and-dividing-positive-and-negative-numbers",
+   "finding-all-the-possibilities-without-counting-twice",
+   "solving-number-puzzles-by-working-backwards",
+   "spotting-divisors-and-finding-prime-factors",
+   "powers-and-the-zeros-in-large-numbers",
+   "estimating-and-measuring-with-familiar-units",
+   "using-units-to-interpret-results",
+   "points-and-shapes-on-a-coordinate-grid",
+   "measuring-angles-and-drawing-straight-lines",
+   "sorting-quadrilaterals-by-their-properties",
+   "distances-and-the-circumference-of-a-circle",
+   "perimeter-and-area-of-a-rectangle"
+  ],
+  "leftOpen": [
+   "Eine Länge fachgerecht messen",
+   "Aufgabe 1 (Jahrgangsstufe 5, 6 BE)"
+  ],
+  "status": "complete",
+  "turns": 282,
+  "conversations": 34,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-5/manual/walk-manual-transcript-282.json",
+   "finalSha256": "sha256:eeecb2dc36aa4c11314a2529ac77009f556241c0a80e673eea0f9a9c5bbfe3c8",
+   "sha256": "sha256:dbab13a2c29e013b9f32984c7cbdc3f5accb78e5c9adb48c9899fd408eab7b5a",
+   "bytes": 900774,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 1,
+  "restoredOpenings": [
+   "65365dce-f33f-49d8-9516-42f75883aa86"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 270,
+   "firstGoalId": "0bd7dc9b-c7f9-52e6-b374-a019edfd821c",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 269
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "0bd7dc9b-c7f9-52e6-b374-a019edfd821c",
+     "completed": true,
+     "turn": 272,
+     "conversation": 33,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "d6c3fb37-ece6-5b56-9221-1eeb21845877",
+     "completed": true,
+     "turn": 277,
+     "conversation": 34,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 274,
+   "conversation": 33,
+   "stoppedAtGoalId": "d6c3fb37-ece6-5b56-9221-1eeb21845877",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 34,
+   "turn": 275,
+   "newLearningSession": true,
+   "resumedAtGoalId": "d6c3fb37-ece6-5b56-9221-1eeb21845877",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "ce2c945e-36b4-51d3-833f-10cf7ebc7a37",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:f56ddc60f64ae4c85d34797af0eca9ae0a727d0e5049a44397fb761cb5093062",
+    "rubricRevision": "sha256:779f1c8439fbc7441574943deed40b0d77d4f41ad5b59da63f4d24ab07e80be2",
+    "fingerprint": "sha256:313394a9520ba6c90024572c5dab0ce519ce1f40b628ae3366123fe07b936900",
+    "passedAt": "2026-12-25T23:30:50.095692Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 279,
+   "taskCoverage": 1,
+   "handedInTurn": 280,
+   "evaluatedInTurn": 280,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 280,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 280,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:f56ddc60f64ae4c85d34797af0eca9ae0a727d0e5049a44397fb761cb5093062",
+    "rubricRevision": "sha256:779f1c8439fbc7441574943deed40b0d77d4f41ad5b59da63f4d24ab07e80be2",
+    "fingerprint": "sha256:313394a9520ba6c90024572c5dab0ce519ce1f40b628ae3366123fe07b936900",
+    "passedAt": "2026-12-25T23:30:50.095692Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "311ab2f2-3364-5166-ac22-3ef01419fee4",
+   "toTitle": "Aufgabe 1 (Jahrgangsstufe 5, 6 BE)",
+   "to": {
+    "outside": true
+   },
+   "turn": 281,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 269,
+   "goalId": "0bd7dc9b-c7f9-52e6-b374-a019edfd821c",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 273,
+   "goalId": "d6c3fb37-ece6-5b56-9221-1eeb21845877",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 5,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 1
+  },
+  {
+   "turn": 279,
+   "goalId": "ce2c945e-36b4-51d3-833f-10cf7ebc7a37",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 5,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 281,
+   "goalId": "311ab2f2-3364-5166-ac22-3ef01419fee4",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true,
+   "askedByLearner": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 33,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T23:28:58.181Z",
+   "endedAt": "2026-12-25T23:29:45.276Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 34,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-25T23:29:45.774Z",
+   "endedAt": "2026-12-25T23:31:04.812Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "0bd7dc9b-c7f9-52e6-b374-a019edfd821c": "Rechteckflächenformel aus dem Messprinzip erklären",
+  "d6c3fb37-ece6-5b56-9221-1eeb21845877": "Umfang und Flächeninhalt unterscheiden und anwenden",
+  "ce2c945e-36b4-51d3-833f-10cf7ebc7a37": "Die Turnhalle wird zum Festsaal",
+  "311ab2f2-3364-5166-ac22-3ef01419fee4": "Aufgabe 1 (Jahrgangsstufe 5, 6 BE)",
+  "0fdb553b-9712-504f-8c45-cc00df28762d": "Aufgabe 4 (Jahrgangsstufe 5, 6 BE)",
+  "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a": "Lernkarten - Sek I Kernformeln"
+ },
+ "cost": {
+  "coachUsd": 0.5348,
+  "learnerUsd": 0.0795,
+  "totalUsd": 0.6143
+ },
+ "startedAt": "2026-12-25T23:28:58.181Z",
+ "finishedAt": "2026-12-25T23:31:04.812Z",
+ "transcript": [
+  {
+   "index": 269,
+   "conversation": 32,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Rechteckflächenformel aus dem Messprinzip erklären\n\nDu gehst hier der Frage nach: **Warum darf man beim Rechteck einfach Länge mal Breite rechnen?**\n\nStell dir vor, ein jüngeres Kind will wissen, wie groß ein rechteckiger Zettel ist, der 6 cm lang und 4 cm breit ist. Es kennt keine Flächenformel, hat aber viele kleine Quadrate mit 1 cm Seitenlänge.\n\n**Wie würdest du ihm erklären, wie groß die Fläche ist und warum dabei eine Malaufgabe herauskommt?** Sag auch, was die Zahlen 6 und 4 beim Auslegen bedeuten.\n\nDu kannst mit einer ersten Idee anfangen. Wenn du lieber zuerst eine Erklärung an einem Beispiel möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "0bd7dc9b-c7f9-52e6-b374-a019edfd821c",
+      "expectedStateVersion": 200,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 201
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 201,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0bd7dc9b-c7f9-52e6-b374-a019edfd821c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "0fdb553b-9712-504f-8c45-cc00df28762d"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "0bd7dc9b-c7f9-52e6-b374-a019edfd821c",
+      "expectedStateVersion": 201,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0bd7dc9b-c7f9-52e6-b374-a019edfd821c",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.6,
+    "learner": 2
+   }
+  },
+  {
+   "index": 270,
+   "conversation": 33,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Rechteckflächenformel aus dem Messprinzip erklären\n\nEs geht darum, **warum** man beim Rechteck Länge mal Breite rechnet. Falls du daran schon gearbeitet hast: Frühere Gespräche sehe ich nicht, deshalb starten wir mit einer Aufgabe.\n\n**Ein Mosaik für das Aquarium**\n\nInes klebt ein Mosaik für die Rückwand ihres kleinen Aquariums. Es ist ein Rechteck, 9 cm lang und 6 cm breit. Jedes Steinchen ist ein Quadrat mit 1 cm Seitenlänge.\n\n1. Wie viele Steinchen liegen in einer Reihe, wie viele Reihen gibt es, und wie groß ist der Flächeninhalt? Erkläre damit, warum man beim Rechteck Länge mal Breite rechnet.\n2. Timo sagt: „9 + 6 = 15, also braucht sie 15 Steinchen.“ Welche Steinchen hat er gezählt, und welche vergisst er?\n3. Ein zweites Mosaik hat den Flächeninhalt 48 cm² und besteht aus 6 Reihen. Wie lang ist es?\n\nSchreib einfach in deinen eigenen Worten, wie du denkst. Wenn dir das Thema noch neu ist, sag Bescheid, dann erkläre ich es dir zuerst an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 201,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0bd7dc9b-c7f9-52e6-b374-a019edfd821c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "0fdb553b-9712-504f-8c45-cc00df28762d"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "0bd7dc9b-c7f9-52e6-b374-a019edfd821c",
+      "expectedStateVersion": 201,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0bd7dc9b-c7f9-52e6-b374-a019edfd821c",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.6
+   }
+  },
+  {
+   "index": 271,
+   "conversation": 33,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Reihen und Fläche**\nIch lege die 9 cm lange Seite nach unten. Ein Steinchen ist 1 cm breit, also passen 9 Steinchen in eine Reihe. Jede Reihe ist 1 cm hoch, und bei 6 cm Breite gibt es deshalb 6 Reihen.\n6 Reihen mit je 9 Steinchen: 9 + 9 + 9 + 9 + 9 + 9 = 6 · 9 = 54 Steinchen.\nJedes Steinchen ist 1 cm² groß, also ist der Flächeninhalt 54 cm².\n\nMan rechnet Länge mal Breite, weil die Länge sagt, wie viele Einheitsquadrate in eine Reihe passen, und die Breite, wie viele solche Reihen es gibt. Das Malnehmen zählt also alle Quadrate auf einmal.\n\n**2. Timo**\nEr hat nur die 9 Steinchen der unteren Reihe gezählt und dann noch 6 an der Seite. Das Ecksteinchen gehört aber zu beiden, also sind das am Rand eigentlich nur 14 verschiedene Steinchen. Mit 15 zählt er die Ecke doppelt, oder er legt die 6 neben die Reihe.\nWenn man die 14 am Rand nimmt, vergisst er das ganze Innere darüber bzw. daneben: 5 Reihen mit je 8 Steinchen = 40. Probe: 14 + 40 = 54, passt.\n\n**3. Zweites Mosaik**\n48 Steinchen auf 6 gleich lange Reihen verteilt: 48 : 6 = 8. Es ist also 8 cm lang.\nProbe: 8 · 6 = 48 cm².",
+   "coach": [
+    "**Alles richtig, und gut erklärt.** Du hast das Malnehmen mit gleich langen Reihen begründet, gesehen, dass Timo die Ecke doppelt zählt und das Innere vergisst, und aus 48 cm² richtig auf 8 cm zurückgeschlossen.\n\nEine Sache möchte ich noch sehen, nämlich was man tut, wenn es nicht so glatt aufgeht:\n\n**Ein Etikett**\n\nEin rechteckiges Etikett ist **4 cm lang** und **25 mm breit**. Lea rechnet: „4 · 25 = 100, also ist es 100 cm² groß.“\n\n1. Was ist an Leas Rechnung falsch?\n2. Warum kann man das Etikett nicht vollständig mit ganzen 1-cm-Quadraten in vollen Reihen auslegen? Welche Quadrate nimmst du stattdessen?\n3. Wie viele davon liegen in einer Reihe, wie viele Reihen gibt es, und wie groß ist der Flächeninhalt?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0bd7dc9b-c7f9-52e6-b374-a019edfd821c",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.1,
+    "learner": 5.2
+   }
+  },
+  {
+   "index": 272,
+   "conversation": 33,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Leas Fehler**\nSie mischt die Einheiten: 4 sind cm, aber 25 sind mm. Deshalb ist die 100 weder cm² noch mm². 100 cm² wären so viel wie ein Quadrat mit 10 cm Seitenlänge, das ist viel zu groß für das kleine Etikett.\n\n**2. Warum keine 1-cm-Quadrate**\n25 mm sind 2,5 cm. In die Breite passen also 2 ganze Reihen, und es bleibt ein Streifen von 0,5 cm = 5 mm übrig. Dort passt kein ganzes 1-cm-Quadrat hin. Ich nehme stattdessen kleinere Quadrate mit 1 mm Seitenlänge, also 1 mm².\n\n**3. Auslegen**\nDie Länge ist 4 cm = 40 mm, also liegen 40 Quadrate in einer Reihe.\nDie Breite ist 25 mm, also gibt es 25 Reihen.\n25 · 40 = 1000 Quadrate, der Flächeninhalt ist 1000 mm².\n\nProbe: 1 cm² sind 10 · 10 = 100 mm², also sind 1000 mm² = 10 cm². Das passt, denn die 2 vollen Reihen mit je 4 cm² geben 8 cm², und der halbe Streifen gibt noch 2 cm².",
+   "coach": [
+    "**Stark, das stimmt alles.** Du hast den Einheitenfehler erkannt, bist wegen des 5-mm-Streifens auf Millimeterquadrate umgestiegen und hast 1000 mm² = 10 cm² noch auf einem zweiten Weg geprüft.\n\nDamit hast du **„Rechteckflächenformel aus dem Messprinzip erklären“** geschafft, und das ist gespeichert.\n\nIn dieser Einheit ist **1 Lernkarte fällig**. Magst du die jetzt zuerst machen, bevor es mit „Umfang und Flächeninhalt unterscheiden und anwenden“ weitergeht? Wenn du noch Fragen zur Fläche hast, klären wir die vorher."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "0bd7dc9b-c7f9-52e6-b374-a019edfd821c",
+      "expectedStateVersion": 201,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "0bd7dc9b-c7f9-52e6-b374-a019edfd821c",
+      "savedMastery": 1,
+      "stateVersion": 202,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "d6c3fb37-ece6-5b56-9221-1eeb21845877"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6,
+    "learner": 4.9
+   }
+  },
+  {
+   "index": 273,
+   "conversation": 33,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Umfang und Flächeninhalt unterscheiden und anwenden\n\nBei der Fläche zählst du, wie viele Einheitsquadrate hineinpassen. Jetzt kommt der **Umfang** dazu, also die Länge des Randes. Probier es gleich aus:\n\n**Seil und Netz am Teich**\n\nDer Schulgarten hat zwei rechteckige Teiche:\n- **Teich 1:** 7 m lang, 3 m breit\n- **Teich 2:** 6 m lang, 4 m breit\n\nRund um jeden Teich kommt ein Seil. Über das Wasser wird ein Netz gespannt.\n\n1. Wofür brauchst du den Umfang, wofür den Flächeninhalt? Berechne beides für beide Teiche.\n2. Pola sagt: „Beide Teiche brauchen gleich viel Seil, also auch gleich große Netze.“ Was sagst du dazu?\n3. Auf einer Packung steht: „Netz für 220 000 cm²“. Für welchen Teich reicht es?\n4. Um einen dritten rechteckigen Teich läuft ein Seil von 20 m. Er ist 8 m lang. Wie breit ist er, und wie groß ist seine Fläche?\n\nWenn du zuerst eine Erklärung möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "d6c3fb37-ece6-5b56-9221-1eeb21845877",
+      "expectedStateVersion": 202,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 203
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 203,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d6c3fb37-ece6-5b56-9221-1eeb21845877",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "0fdb553b-9712-504f-8c45-cc00df28762d"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d6c3fb37-ece6-5b56-9221-1eeb21845877",
+      "expectedStateVersion": 203,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d6c3fb37-ece6-5b56-9221-1eeb21845877",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.4,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 274,
+   "conversation": 33,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Pause. Zum Weitermachen wähle auf [skillpilot.com](https://skillpilot.com/) einfach wieder „Lernen starten“. Bis bald und schöne Feiertage!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d6c3fb37-ece6-5b56-9221-1eeb21845877",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.8
+   }
+  },
+  {
+   "index": 275,
+   "conversation": 34,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Umfang und Flächeninhalt unterscheiden und anwenden\n\nIn dieser Einheit ist **1 Lernkarte** fällig.\n\nWomit möchtest du anfangen?\n\n1. **Die fällige Lernkarte**\n2. **Direkt mit dem Lernziel:** Wann brauchst du den Rand einer Figur und wann die Fläche darin?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 203,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d6c3fb37-ece6-5b56-9221-1eeb21845877",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "0fdb553b-9712-504f-8c45-cc00df28762d"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d6c3fb37-ece6-5b56-9221-1eeb21845877",
+      "expectedStateVersion": 203,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d6c3fb37-ece6-5b56-9221-1eeb21845877",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.9
+   }
+  },
+  {
+   "index": 276,
+   "conversation": 34,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dann geht es mit dem Lernziel los. Probier dich an dieser Aufgabe. Wenn dir Umfang und Flächeninhalt noch nicht klar sind, sag einfach „erklär mal“, dann zeige ich sie dir zuerst an einem Beispiel.\n\n**Seil und Netz am Teich**\n\nDer Schulgarten hat zwei rechteckige Teiche. Teich eins ist $7\\,\\mathrm{m}$ lang und $3\\,\\mathrm{m}$ breit, Teich zwei ist $6\\,\\mathrm{m}$ lang und $4\\,\\mathrm{m}$ breit. Rund um jeden Teich kommt ein Seil. Über das Wasser wird ein Netz gespannt.\n\n1. Wofür brauchst du den Umfang, wofür den Flächeninhalt? Berechne beides für beide Teiche.\n2. Pola sagt: „Beide Teiche brauchen gleich viel Seil, also auch gleich große Netze.“ Was sagst du dazu?\n3. Auf einer Packung steht: „Netz für $220\\,000\\,\\mathrm{cm}^2$“. Für welchen Teich reicht es?\n4. Um einen dritten rechteckigen Teich läuft auch ein Seil von $20\\,\\mathrm{m}$. Er ist $8\\,\\mathrm{m}$ lang. Wie breit ist er, und wie groß ist seine Fläche?\n\nSchreib deine Rechnungen mit Einheiten auf. Du kannst auch mit Teil 1 anfangen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d6c3fb37-ece6-5b56-9221-1eeb21845877",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.1,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 277,
+   "conversation": 34,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1.** Das Seil liegt außen am Rand, dafür brauche ich den **Umfang**. Das Netz bedeckt das Wasser, dafür brauche ich den **Flächeninhalt**.\n\n- Teich eins: U = 2 · (7 m + 3 m) = 20 m, A = 7 m · 3 m = 21 m²\n- Teich zwei: U = 2 · (6 m + 4 m) = 20 m, A = 6 m · 4 m = 24 m²\n\n**2.** Pola hat nur beim Seil recht. Beide brauchen 20 m, aber die Netze sind verschieden groß (21 m² und 24 m²). Gleicher Umfang heißt also nicht gleiche Fläche.\n\n**3.** 1 m² = 10 000 cm², also sind 220 000 cm² = 22 m². Das reicht für Teich eins (21 m² < 22 m²), aber nicht für Teich zwei (24 m² > 22 m²).\n\n**4.** Länge und Breite zusammen sind der halbe Umfang: 20 m : 2 = 10 m. Breite: 10 m − 8 m = 2 m.\nFläche: A = 8 m · 2 m = 16 m²\nProbe: 2 · (8 m + 2 m) = 20 m ✓",
+   "coach": [
+    "Alle vier Teile stimmen, mit passenden Einheiten. Du hast Rand und Fläche sauber getrennt, Pola mit deinen eigenen Ergebnissen widerlegt, richtig in cm² umgerechnet und vom Umfang auf die fehlende Seite zurückgerechnet. Deine Probe am Ende war eine gute Idee.\n\n**Damit ist „Umfang und Flächeninhalt unterscheiden und anwenden“ aus meiner Sicht geschafft und gespeichert.** ✅\n\nJetzt sind **3 Lernkarten** dieser Einheit fällig. Danach käme „Die Turnhalle wird zum Festsaal“, eine Prüfungsaufgabe, in der du Böden und Felder für ein Fest planst.\n\nIst es für dich in Ordnung, mit den Karten weiterzumachen, oder hast du noch Fragen zur Teich-Aufgabe?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d6c3fb37-ece6-5b56-9221-1eeb21845877",
+      "expectedStateVersion": 203,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d6c3fb37-ece6-5b56-9221-1eeb21845877",
+      "savedMastery": 1,
+      "stateVersion": 204,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 3,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "ce2c945e-36b4-51d3-833f-10cf7ebc7a37"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.9,
+    "learner": 4.6
+   }
+  },
+  {
+   "index": 278,
+   "conversation": 34,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Deine Lernkarten sind gestartet, **3 sind fällig**. Bearbeite sie im Kartenfenster.\n\nWenn du fertig bist, schreib einfach „weiter“, dann machen wir mit „Die Turnhalle wird zum Festsaal“ weiter. Falls bei dir kein Kartenfenster erscheint, sag mir Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a",
+      "practiceScopeId": "math-layout-seki-j5",
+      "expectedStateVersion": 204,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 204,
+      "dueCards": 3
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 3,
+    "storedRatings": 3,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.5,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 279,
+   "conversation": 34,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Die Turnhalle wird zum Festsaal\n\nDas ist eine **Prüfungsaufgabe mit höchstens 12 Punkten**. Bearbeite alle vier Teile allein und gib sie **einmal zusammen** ab. Vor der Bewertung gebe ich keine Hinweise und kontrolliere nichts.\n\n---\n\nIn der Turnhalle wird ein Schulfest vorbereitet. Alle Flächen dort sind Rechtecke.\n\n**A.** Eine Fläche ist $7\\,\\mathrm{m}$ lang und $4\\,\\mathrm{m}$ breit. Sie soll mit quadratischen Platten ausgelegt werden. Jede Platte hat die Seitenlänge $50\\,\\mathrm{cm}$. Aylin sagt: „$7\\cdot4=28$. Eine Platte ist nur einen halben Meter lang, also brauchen wir doppelt so viele: $56$ Platten.“ Hat sie recht? Wenn nicht: Was übersieht sie? Wie viele Platten braucht man? Beschreibe, wie die Platten liegen, und begründe damit deine Rechnung.\n\n**B.** Ein Spielfeld ist $9\\,\\mathrm{m}$ lang. Sein Rand wird mit Klebeband markiert, nur ein Eingang von $2\\,\\mathrm{m}$ bleibt frei. Dafür braucht man genau $28\\,\\mathrm{m}$ Klebeband. Wie groß ist die Fläche des Spielfelds? Zeige deine Rechnungen.\n\n**C.** Die Bühne ist $6\\,\\mathrm{m}$ lang und $2\\,\\mathrm{m}$ breit. Auf einem Zettel stehen dazu nur zwei Zahlen: $16$ und $12$. Was wurde da jeweils ausgerechnet? Ergänze die Einheiten. Erfinde eine Frage zur Bühne, deren Antwort die $16$ ist. Ein Teppich soll die ganze Bühne bedecken. Wie viele Quadratzentimeter sind das?\n\n**D.** Malte behauptet: „Braucht ein Feld am Rand mehr Klebeband als ein anderes, dann hat es auch mehr Platz.“ Widerlege ihn mit zwei Rechtecken, die du dir selbst ausdenkst. Gib ihre Seiten an und zeige deine Rechnungen. Erkläre in einem Satz, warum Malte sich täuscht.\n\n---\n\nStichworte genügen. Du kannst alles als Text abgeben, Skizzen bleiben bei dir."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 207,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "ce2c945e-36b4-51d3-833f-10cf7ebc7a37"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "ce2c945e-36b4-51d3-833f-10cf7ebc7a37",
+      "expectedStateVersion": 207,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 208
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 208,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ce2c945e-36b4-51d3-833f-10cf7ebc7a37",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "0fdb553b-9712-504f-8c45-cc00df28762d"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ce2c945e-36b4-51d3-833f-10cf7ebc7a37",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.4,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 280,
+   "conversation": 34,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A.** Aylin hat nicht recht.\n- Sie übersieht, dass die Platte nicht nur in der Länge, sondern auch in der Breite nur einen halben Meter misst. Man muss also in beide Richtungen doppelt so viele legen.\n- 50 cm = 0,5 m\n- Entlang der 7 m liegen in einer Reihe 7 m : 0,5 m = 14 Platten.\n- Entlang der 4 m passen 4 m : 0,5 m = 8 solche Reihen nebeneinander.\n- Anzahl: 14 · 8 = **112 Platten**\n- Probe: Auf 1 m² passen 2 · 2 = 4 Platten, und 28 m² · 4 = 112 ✓\n\n**B.**\n- Ganzer Umfang (Klebeband plus Eingang): U = 28 m + 2 m = 30 m\n- Länge und Breite zusammen: 30 m : 2 = 15 m\n- Breite: 15 m − 9 m = 6 m\n- Fläche: A = 9 m · 6 m = **54 m²**\n- Probe: 2 · (9 m + 6 m) − 2 m = 28 m ✓\n\n**C.**\n- **16 m** ist der Umfang: 2 · (6 m + 2 m) = 16 m\n- **12 m²** ist der Flächeninhalt: 6 m · 2 m = 12 m²\n- Frage zur 16: „Wie viele Meter Lichterkette braucht man, um einmal ganz um den Rand der Bühne herumzukommen?“\n- Teppich: 1 m² = 10 000 cm², also 12 m² = **120 000 cm²**\n\n**D.**\n- Rechteck 1: 8 m lang, 1 m breit. U = 2 · (8 m + 1 m) = 18 m, A = 8 m · 1 m = 8 m²\n- Rechteck 2: 4 m lang, 4 m breit. U = 2 · (4 m + 4 m) = 16 m, A = 4 m · 4 m = 16 m²\n- Rechteck 1 braucht mehr Klebeband (18 m > 16 m), hat aber weniger Platz (8 m² < 16 m²).\n- Malte täuscht sich, weil der Umfang nur die Länge des Randes angibt und ein langes, schmales Feld viel Rand haben kann, obwohl innen wenig Fläche ist.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# 12 von 12 Punkten: bestanden 🎉\n\n**„Die Turnhalle wird zum Festsaal“ ist aus meiner Sicht geschafft und gespeichert.**\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Platten | 3 / 3 | Aylins Fehler benannt (auch in der Breite doppelt so viele), 14 Platten in einer Reihe und 8 Reihen, 112 Platten |\n| **B** Spielfeld | 3 / 3 | Eingang zum Rand dazugezählt, auf die Breite 6 m geschlossen, 54 m² |\n| **C** Bühne | 3 / 3 | 16 m und 12 m² richtig zugeordnet, passende Frage, 120 000 cm² |\n| **D** Malte | 3 / 3 | Gegenbeispiel mit beiden Rechnungen (18 m und 8 m² gegen 16 m und 16 m²) und klare Begründung |\n\n**Vergleich mit der Musterlösung:** Du bist im Wesentlichen denselben Weg gegangen. In D nimmt sie 10 m × 1 m und 5 m × 4 m, dein Beispiel ist genauso gültig. Stark sind deine Proben in A und B. Die Probe mit 4 Platten pro Quadratmeter ist sogar ein zweiter vollständiger Lösungsweg.\n\nAls Nächstes wäre **„Aufgabe 1 (Jahrgangsstufe 5, 6 BE)“** dran, eine weitere Prüfungsaufgabe, diesmal zum Rechnen, Runden und Ordnen natürlicher Zahlen.\n\nSollen wir damit weitermachen, oder hast du noch Fragen zur Turnhalle?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "ce2c945e-36b4-51d3-833f-10cf7ebc7a37",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "ce2c945e-36b4-51d3-833f-10cf7ebc7a37",
+      "expectedStateVersion": 208,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "ce2c945e-36b4-51d3-833f-10cf7ebc7a37",
+      "savedMastery": 1,
+      "stateVersion": 209,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "0fdb553b-9712-504f-8c45-cc00df28762d"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11.2,
+    "learner": 7.5
+   }
+  },
+  {
+   "index": 281,
+   "conversation": 34,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Rückmeldung! Zur Turnhalle habe ich keine Fragen. Ich möchte gern weiterlernen, also machen wir mit „Aufgabe 1 (Jahrgangsstufe 5, 6 BE)“ weiter.",
+   "coach": [
+    "Dein aktives Lernziel: Aufgabe 1 (Jahrgangsstufe 5, 6 BE)\n\nDas ist wieder eine **Prüfungsaufgabe mit höchstens 6 Punkten**. Bearbeite alle drei Teile allein und gib sie **einmal zusammen** ab.\n\n---\n\nFür eine Spielestation beim Schulfest bereitet eine Klasse Material vor.\n\n| Material | Anzahl |\n| --- | ---: |\n| 4 Packungen mit je 125 Aufgabenkarten | |\n| 6 Beutel mit je 48 Spielchips | |\n| 75 einzelne Gewinnkarten | |\n\n1. Berechne die Gesamtzahl der vorbereiteten Materialteile. Zeige dabei einen Rechenvorteil. *(3 BE)*\n2. Runde dein Ergebnis auf Hunderter und ordne die drei Zahlen $750$, dein Ergebnis und $900$ der Größe nach. *(1 BE)*\n3. Nach dem Ordnen sagt Lea: „$900$ ist die größte Zahl.“ Erkläre, warum das nur für die drei Zahlen aus Teil 2 stimmt, aber nicht für die natürlichen Zahlen insgesamt. *(2 BE)*"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "311ab2f2-3364-5166-ac22-3ef01419fee4",
+      "expectedStateVersion": 209,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 210
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 210,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "311ab2f2-3364-5166-ac22-3ef01419fee4",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "0fdb553b-9712-504f-8c45-cc00df28762d"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "311ab2f2-3364-5166-ac22-3ef01419fee4",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 7.5,
+    "learner": 2.2
+   }
+  }
+ ]
+}

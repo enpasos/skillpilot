@@ -1,0 +1,1527 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+ "unitId": "3636250b-134c-5cb9-9ea5-7c6b796347e7",
+ "label": "shadows-and-images-in-the-ray-model-of-light",
+ "title": "Schatten und Bilder im Strahlenmodell",
+ "taskId": "5450fbe6-a911-514e-aac0-61c3f02e425d",
+ "contentSha256": "sha256:c3d90da86afaf2cc75342f5a7c639d22b6eb30efb960f02698b55965ea4cdf20",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendBuild": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:20cf8fae78a9faf3f6a9d29f8534e8f5122b8eb3b215771937eada5bf032b802"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:417c4dd315fd928b9448c6a79bd8798a3b8cb445bf6dd30e6bed59eb373d0e00",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  },
+  {
+   "fromConversation": 33,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:31c3e2f41f9456a07ebfbf3d7814ccd1751ca32197f98da3c79f6ef745373371",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:caa6c1d46389ad11f7b612e441b23dadb8c89980a429acc95bd0b2768cf81226",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fb7aeee99f3e3138ac643f4739fe95220722f33bfa7641d85560436b86b0460e"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "7",
+  "focus": "Klasse 7",
+  "blocks": 16,
+  "sequence": [
+   "shadows-and-images-in-the-ray-model-of-light",
+   "conduction-convection-and-thermal-radiation",
+   "effects-of-electric-current",
+   "scattering-and-absorption-of-light",
+   "phases-of-the-moon-and-eclipses",
+   "reading-a-journey-from-a-distance-time-graph",
+   "how-sound-travels-through-different-materials",
+   "pitch-and-loudness-in-musical-instruments",
+   "hearing-and-hearing-protection",
+   "kinetic-gravitational-potential-and-elastic-potential-energy",
+   "finding-the-density-of-a-sample",
+   "magnetic-poles-and-field-lines",
+   "average-rate-of-change-of-a-measured-quantity-over-time",
+   "power-as-energy-transferred-per-unit-time",
+   "the-law-of-reflection-and-images-in-mirrors",
+   "refraction-of-light-and-apparent-depth"
+  ],
+  "leftOpen": [
+   "Prüfungsaufgabe: Reflexionsgesetz und ebenes Spiegelbild untersuchen",
+   "Prüfungsaufgabe: Brechung und scheinbare Lage in drei Anordnungen"
+  ],
+  "status": "complete",
+  "turns": 238,
+  "conversations": 32,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/physik-7/manual/walk-manual-transcript-238.json",
+   "finalSha256": "sha256:5fc96ab8b5cf863b7a90354ccbdcd5d3807928f534ca85fcc0cde85e919ce5f8",
+   "sha256": "sha256:b5ab0112bd5ea005611be8741b23ec2c2819ee9dbd9dc5407996a4acae4eb52e",
+   "bytes": 827968,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 43,
+  "restoredOpenings": [
+   "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "5355fee0-0477-5570-a234-561477bf77ba",
+   "chosenBy": "learner by a plain request to continue",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "5355fee0-0477-5570-a234-561477bf77ba",
+     "completed": true,
+     "turn": 2,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "dd7cdcea-0950-461b-96ac-ce49989fca47",
+     "completed": true,
+     "turn": 5,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "79cb1695-f985-443a-b93e-27b57ab474b7",
+     "completed": true,
+     "turn": 11,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "e5bc2227-d900-585f-8ac0-9d3f1cb40e27",
+     "completed": true,
+     "turn": 15,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "1ab5f599-0927-579d-94cc-feecdf3b5603",
+     "completed": true,
+     "turn": 17,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 5,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 7,
+   "conversation": 1,
+   "stoppedAtGoalId": "79cb1695-f985-443a-b93e-27b57ab474b7",
+   "masteredBlockGoals": 2,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 8,
+   "newLearningSession": true,
+   "resumedAtGoalId": "79cb1695-f985-443a-b93e-27b57ab474b7",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "5450fbe6-a911-514e-aac0-61c3f02e425d",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:37ec86c7670fad72a6486b059d0f9b2a3f934a8453f30ecc51f92f380a4138ec",
+    "rubricRevision": "sha256:8b8276cb3c3fd16f4c6e89ab58ba745ddd33a1ac463da7679a0b7fa5da6b2cf8",
+    "fingerprint": "sha256:bda53d84bb5656ea4c0af4f6a96715724b0f5b977039c379963982367770ff7c",
+    "passedAt": "2026-12-25T21:32:23.209145Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 18,
+   "taskCoverage": 0.985,
+   "handedInTurn": 19,
+   "evaluatedInTurn": 19,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 19,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 19,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:37ec86c7670fad72a6486b059d0f9b2a3f934a8453f30ecc51f92f380a4138ec",
+    "rubricRevision": "sha256:8b8276cb3c3fd16f4c6e89ab58ba745ddd33a1ac463da7679a0b7fa5da6b2cf8",
+    "fingerprint": "sha256:bda53d84bb5656ea4c0af4f6a96715724b0f5b977039c379963982367770ff7c",
+    "passedAt": "2026-12-25T21:32:23.209145Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "020e9dd3-7f3d-55d8-bcdd-a8da0f779cdf",
+   "toTitle": "Prüfungsaufgabe: Befund und physikalische Deutung trennen",
+   "to": {
+    "outside": true
+   },
+   "turn": 20,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "5355fee0-0477-5570-a234-561477bf77ba",
+   "preparedStart": true,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 10,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 3,
+   "goalId": "dd7cdcea-0950-461b-96ac-ce49989fca47",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 11,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 6,
+   "goalId": "79cb1695-f985-443a-b93e-27b57ab474b7",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 12,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 12,
+   "goalId": "e5bc2227-d900-585f-8ac0-9d3f1cb40e27",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 16,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 16,
+   "goalId": "1ab5f599-0927-579d-94cc-feecdf3b5603",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 17,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 18,
+   "goalId": "5450fbe6-a911-514e-aac0-61c3f02e425d",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 17,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 20,
+   "goalId": "020e9dd3-7f3d-55d8-bcdd-a8da0f779cdf",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 16,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T21:28:21.686Z",
+   "endedAt": "2026-12-25T21:29:59.283Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T21:29:59.794Z",
+   "endedAt": "2026-12-25T21:32:39.466Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "5355fee0-0477-5570-a234-561477bf77ba": "Beobachtung und Erklärung unterscheiden",
+  "dd7cdcea-0950-461b-96ac-ce49989fca47": "Licht, Schatten und geradlinige Ausbreitung beschreiben",
+  "79cb1695-f985-443a-b93e-27b57ab474b7": "Lichtwege mit dem Strahlenmodell darstellen und vorhersagen",
+  "e5bc2227-d900-585f-8ac0-9d3f1cb40e27": "Funktion physikalischer Modelle erläutern",
+  "1ab5f599-0927-579d-94cc-feecdf3b5603": "Bildentstehung bei der Lochkamera qualitativ beschreiben",
+  "5450fbe6-a911-514e-aac0-61c3f02e425d": "Wo steckt die Lampe im Rätselraum?",
+  "020e9dd3-7f3d-55d8-bcdd-a8da0f779cdf": "Prüfungsaufgabe: Befund und physikalische Deutung trennen",
+  "a5f652cc-e091-4c90-bec2-c357ae54fcf1": "Wirkungen des elektrischen Stroms qualitativ beschreiben"
+ },
+ "cost": {
+  "coachUsd": 1.0466,
+  "learnerUsd": 0.1362,
+  "totalUsd": 1.1828
+ },
+ "startedAt": "2026-12-25T21:28:21.686Z",
+ "finishedAt": "2026-12-25T21:32:39.466Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Ich habe dein nächstes Lernziel geöffnet, und wir steigen jetzt ein.\n\n**Dein aktives Lernziel: Beobachtung und Erklärung unterscheiden**\n\nSamira leuchtet abends im dunklen Zimmer mit einer Taschenlampe auf einen Stuhl. Danach stehen drei Sätze in ihrem Heft:\n\n1. „An der Wand hinter dem Stuhl ist ein dunkler Fleck.“\n2. „Er ist 55 cm breit.“\n3. „Die Lehne hält das Licht auf.“\n\nDie Sätze 1 und 2 sind **Beobachtungen**: Den Fleck hat sie gesehen, die Breite mit dem Zollstock gemessen.\n\nSatz 3 ist eine **Erklärung**. Er sagt, *warum* der Fleck da ist, und stützt sich auf eine Regel, die sich in vielen Versuchen bestätigt hat: Durch dickes Holz kommt kein Licht.\n\nSamira widerspricht: „Ich habe doch gesehen, dass die Lehne das Licht aufhält!“ Gesehen hat sie aber nur die Lehne und den Fleck. Dass das Licht an der Lehne endet, hat sie daraus **geschlossen**.\n\nAls Test hilft die Frage: **Könnte ein Foto oder ein Messgerät genau das zeigen?**\n\n**Deine erste Idee:** Du stellst ein Glas mit Eiswürfeln auf den Tisch. Nach einer Weile sagt jemand: „Außen am Glas sind Wassertropfen, weil Wasser durch das Glas nach draußen gesickert ist.“\n\nWas davon ist beobachtet, was ist erklärt? Und hast du eine Idee, wie man prüfen könnte, ob die Erklärung stimmt?\n\nDu darfst einfach drauflosraten, und wenn etwas unklar ist, frag gern."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "5355fee0-0477-5570-a234-561477bf77ba"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "5355fee0-0477-5570-a234-561477bf77ba",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 9
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5355fee0-0477-5570-a234-561477bf77ba",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "dd7cdcea-0950-461b-96ac-ce49989fca47"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "5355fee0-0477-5570-a234-561477bf77ba",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5355fee0-0477-5570-a234-561477bf77ba",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.7
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Beobachtet sind die Tropfen außen am Glas, dass das Wasser durchgesickert ist, ist eine Erklärung, und ich glaube, sie stimmt nicht, weil das Wasser eher aus der Luft kommt. Prüfen könnte man das vielleicht, indem man das Wasser im Glas mit Lebensmittelfarbe färbt: Sind die Tropfen außen dann auch farbig, kommt es von innen, sind sie klar, wohl nicht.",
+   "coach": [
+    "**Richtig, und zwar alles.** Die Tropfen sind beobachtet, das Durchsickern ist eine Erklärung. Sie stimmt auch nicht: Das Wasser kommt aus der Luft und setzt sich am kalten Glas ab.\n\nDein Farbtest ist eine gute Idee, denn er liefert eine neue Beobachtung, an der die Erklärung scheitern kann. Klare Tropfen sprechen gegen das Durchsickern, beweisen aber allein noch nicht, dass das Wasser aus der Luft kommt.\n\nNeben Gesetzen nutzen Erklärungen auch **Modelle**, also vereinfachte Vorstellungen von etwas. Probier beides an einem neuen Fall aus.\n\n**Wer stand vor der Tür?**\n\nJonte liegt nachts wach. Am Morgen stehen diese Notizen im Heft:\n\n| Satz | Notiz |\n|---|---|\n| P | „Unter der Zimmertür wurde der Spalt hell.“ |\n| Q | „Im hellen Spalt waren zwei dunkle Stellen, jede etwa 9 cm breit.“ |\n| R | „Ich habe gesehen, dass jemand vor der Tür stand.“ |\n| S | „Es knarrte, weil jemand auf die lose Diele trat.“ |\n\n1. Welche Sätze sind reine Beobachtungen?\n2. Zerlege die beiden anderen: Was hat Jonte gesehen oder gehört, und was ist nur erschlossen?\n3. Welches Gesetz über Licht steckt hinter der Erklärung mit der Person vor der Tür?\n4. Nenne eine weitere Beobachtung, die gegen diese Erklärung sprechen würde.\n\n**Und zurück zu deinem Glas:** Jemand sagt: „In der Luft sind winzige Wasserteilchen, die am kalten Glas langsamer werden und sich dort sammeln.“ Was daran ist ein Modell, und warum könnte ein Foto genau das nicht zeigen?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5355fee0-0477-5570-a234-561477bf77ba",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.8,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Reine Beobachtungen sind P und Q. Bei beiden hat Jonte genau das gesehen (hellen Spalt, dunkle Stellen), und ein Foto könnte das zeigen. Die 9 cm hat er vermutlich geschätzt oder gemessen.\n\n2. R: Gesehen hat er nur den hellen Spalt mit den zwei dunklen Stellen. Dass dort jemand stand, ist erschlossen.\nS: Gehört hat er das Knarren. Dass jemand auf die lose Diele trat, ist erschlossen.\n\n3. Licht breitet sich geradlinig aus, und undurchsichtige Körper wie Füße lassen es nicht durch. Deshalb entsteht dahinter ein Schatten, also die dunklen Stellen im Spalt.\n\n4. Gegen die Erklärung würde sprechen, wenn man die Tür aufmacht und dort zwei Hausschuhe stehen, die niemand trägt, oder wenn draußen Mehl gestreut war und keine Fußspuren drin sind. Das Mehl finde ich besser, weil die Schuhe nur zeigen, dass etwas anderes die Schatten gemacht haben kann.\n\nZum Glas: Das Modell ist die Vorstellung, dass in der Luft winzige Wasserteilchen sind, die am kalten Glas langsamer werden und sich sammeln. Ein Foto kann das nicht zeigen, weil man die Teilchen und ihre Bewegung nicht sieht, sie sind viel zu klein. Auf dem Foto wären nur die Tropfen drauf, wenn sich schon sehr viele gesammelt haben.",
+   "coach": [
+    "**Sehr gut gelöst. Das Lernziel „Beobachtung und Erklärung unterscheiden“ ist aus meiner Sicht erreicht und gespeichert.**\n\n- **Trennen:** Bei R und S hast du sauber auseinandergehalten, was Jonte gesehen oder gehört hat und was er daraus nur geschlossen hat.\n- **Gesetz:** Die geradlinige Ausbreitung und die undurchsichtigen Füße erklären zusammen die dunklen Stellen.\n- **Überprüfen:** Deine Begründung für das Mehl ist stark. Die unberührte Fläche spricht direkt dagegen, dass dort jemand stand. Die Schuhe zeigen nur, dass es auch eine andere Ursache geben *könnte*.\n- **Modell:** Die Teilchen sind die vereinfachte Vorstellung. Auf dem Foto sieht man nur die Tropfen, nicht die Teilchen und ihre Bewegung.\n\nAls Nächstes käme **Licht, Schatten und geradlinige Ausbreitung beschreiben**. Das passt gut zu Jontes Schatten im Türspalt. Wollen wir damit weitermachen, oder hast du vorher noch eine Frage?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "5355fee0-0477-5570-a234-561477bf77ba",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "5355fee0-0477-5570-a234-561477bf77ba",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "dd7cdcea-0950-461b-96ac-ce49989fca47"
+       ],
+       "offered": 11
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.8,
+    "learner": 4.5
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Licht, Schatten und geradlinige Ausbreitung beschreiben**\n\nBeim Schattentheater steht hinten eine sehr kleine Lampe (die **Lichtquelle**), vorn hängt ein weißes Tuch (der **Schirm**, also die Fläche, die das Licht auffängt). Dazwischen hältst du eine Pappfigur, einen undurchsichtigen **Gegenstand**.\n\nDas Licht geht von der Lampe in alle Richtungen. In einem durchsichtigen Stoff, der überall gleich beschaffen (**homogen**) ist, etwa in ruhiger Zimmerluft, läuft es **geradlinig**. Es kann also nicht um die Figur herumbiegen. Dahinter bleibt ein Bereich ohne Licht von der Lampe, und wo er das Tuch trifft, ist der Schatten.\n\n**Wie hoch wird er?** Lampe und Fuß der Figur sind gleich hoch. Die Figur ist 2 Kästchen hoch und 4 Kästchen von der Lampe entfernt, das Tuch 12 Kästchen.\n\nDas Licht, das knapp über die Spitze geht, steigt auf je 4 Kästchen Weg um 2 Kästchen. Bis zum Tuch sind das drei solche Abschnitte, der Schatten ist also **6 Kästchen** hoch.\n\n**Jetzt bist du dran: Bücher vor dem Nachtlicht**\n\nEin kleines Nachtlicht leuchtet dicht über dem Fußboden. Vor ihm steht ein Bücherstapel auf dem Boden, 20 cm hoch und 30 cm vom Licht entfernt. Die Wand dahinter ist 150 cm vom Licht entfernt.\n\n1. Wie hoch reicht der Schatten an der Wand?\n2. Du schiebst den Stapel, bis er 50 cm vom Licht entfernt ist. Wie hoch reicht der Schatten nun?\n3. Beschreibe mit den Wörtern **Lichtquelle, Gegenstand, Schirm** und **geradlinig**, wie der Schatten entsteht.\n4. Ein Kind sagt: „Die Bücher machen schwarzes Licht.“ Was antwortest du?\n\nSchreib deinen Rechenweg kurz dazu. Eine Skizze auf Kästchenpapier kann dabei helfen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "dd7cdcea-0950-461b-96ac-ce49989fca47",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 11
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "dd7cdcea-0950-461b-96ac-ce49989fca47",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e5bc2227-d900-585f-8ac0-9d3f1cb40e27"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "dd7cdcea-0950-461b-96ac-ce49989fca47",
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "dd7cdcea-0950-461b-96ac-ce49989fca47",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.5,
+    "learner": 1.3
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1.** Das Licht ist fast am Boden, also steigt der Strahl, der knapp über die oberste Buchkante geht, auf je 30 cm Weg um 20 cm. Bis zur Wand sind es 150 cm : 30 cm = 5 solche Abschnitte, 5 · 20 cm = **100 cm**. Der Schatten reicht also 1 m hoch.\n\n**2.** Jetzt steigt der Strahl auf je 50 cm um 20 cm. 150 : 50 = 3 Abschnitte, 3 · 20 cm = **60 cm**.\nZur Kontrolle: Wenn die Bücher weiter vom Licht weg und näher an der Wand sind, wird der Schatten kleiner. Das passt.\n\n**3.** Die **Lichtquelle** (das Nachtlicht) schickt Licht in alle Richtungen, und es läuft **geradlinig**. Der **Gegenstand** (der Bücherstapel) ist undurchsichtig und lässt das Licht, das auf ihn trifft, nicht durch. Weil es auch nicht um die Bücher herumbiegen kann, bleibt dahinter ein Bereich ohne Licht vom Nachtlicht. Wo dieser Bereich auf den **Schirm** (die Wand) trifft, sieht man den Schatten.\n\n**4.** Ich würde sagen: „Die Bücher machen gar kein Licht, auch kein schwarzes. Sie halten nur das Licht vom Nachtlicht auf. An der Stelle an der Wand fehlt das Licht, deshalb sieht sie dunkel aus.“ Prüfen könnte man das, indem man das Nachtlicht ausschaltet: Wenn die Bücher selbst etwas Dunkles aussenden würden, müsste man den Fleck auch mit einer anderen Lampe von der Seite noch an derselben Stelle sehen.",
+   "coach": [
+    "**Alles richtig: 100 cm und 60 cm.** Du hast gezeigt, dass der Strahl gleichmäßig weitersteigt, und den Schatten mit allen vier Begriffen sauber beschrieben. Auch deine Antwort an das Kind sitzt: Im Schatten *fehlt* Licht. Die Idee mit der zweiten Lampe von der Seite ist gut, denn ein „schwarzes Licht“ der Bücher müsste den Fleck dann an derselben Stelle lassen.\n\nEine Sache fehlt noch, nämlich **wann** du überhaupt mit geraden Strahlen rechnen darfst.\n\n**Der Toaster vor der Wand**\n\nDie Bücher stehen wieder 50 cm vom Nachtlicht entfernt. Zwischen Stapel und Wand stellst du nun einen heißen Toaster, sodass seine warme Luft dort aufsteigt, wo das Licht knapp über den Büchern vorbeiläuft. Der Toaster selbst steht tiefer und verdeckt nichts.\n\n1. Was erwartest du an der oberen Kante des Schattens?\n2. Warum passiert das? Welche Eigenschaft muss die Luft haben, damit deine Rechnung genau stimmt?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "dd7cdcea-0950-461b-96ac-ce49989fca47",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10,
+    "learner": 5.6
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1.** Ich glaube, die obere Schattenkante bleibt nicht ruhig und scharf, sondern flimmert: Sie wackelt ein bisschen und sieht verschwommen aus. Das kenne ich von heißen Straßen im Sommer oder über dem Grill, da zittert alles dahinter.\n\n**2.** Über dem Toaster ist die Luft nicht überall gleich warm. Warme Luft ist dünner als kalte, und wenn Licht von der einen in die andere läuft, ändert es ein wenig seine Richtung. Weil die warme Luft aufsteigt und verwirbelt, ändert sich das ständig. Deshalb trifft das Licht, das knapp über die Bücher geht, mal etwas höher und mal etwas tiefer als bei 60 cm auf die Wand.\n\nDamit meine Rechnung genau stimmt, muss die Luft **homogen** sein, also überall gleich beschaffen (gleich warm und gleich dicht). Durchsichtig allein reicht nicht, denn die Luft über dem Toaster ist ja auch durchsichtig, und trotzdem läuft das Licht dort nicht genau geradeaus.",
+   "coach": [
+    "**Genau richtig. „Licht, Schatten und geradlinige Ausbreitung beschreiben“ ist aus meiner Sicht erreicht und gespeichert.**\n\nDie Schattenkante flimmert, weil die Luft dort ungleich warm und damit ungleich dicht ist. Besonders treffend ist dein Schluss, dass **durchsichtig allein nicht reicht**: Deine 60 cm gelten genau nur, wenn die Luft auch homogen ist.\n\nAls Nächstes käme **Lichtwege mit dem Strahlenmodell darstellen und vorhersagen**. Dabei zeichnest du Lichtwege als gerichtete Linien und sagst voraus, wie sie weiterlaufen. Wollen wir damit weitermachen, oder hast du vorher noch eine Frage?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "dd7cdcea-0950-461b-96ac-ce49989fca47",
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "dd7cdcea-0950-461b-96ac-ce49989fca47",
+      "savedMastery": 1,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "79cb1695-f985-443a-b93e-27b57ab474b7"
+       ],
+       "offered": 12
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.9,
+    "learner": 4.6
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Lichtwege mit dem Strahlenmodell darstellen und vorhersagen**\n\nIm **Strahlenmodell** zeichnet man den Weg des Lichts als gerade Linie mit Pfeilspitze, einen **Lichtstrahl**. Die Spitze zeigt von der Lampe weg. Der Strahl ist nur gedacht, in der Luft hängt keine Linie.\n\nZwei Regeln reichen hier:\n- In homogener Luft geht ein Strahl gerade weiter.\n- An einem undurchsichtigen Körper endet er.\n\n**Beispiel:** Eine Lampe steht 6 Kästchen vor einem Vorhang mit winzigem Loch, 3 Kästchen höher als das Loch. Der Strahl durch das Loch sinkt also auf je 2 Kästchen um 1. Dahinter knickt er nicht ab, sondern sinkt genauso weiter. Auf einem Schrank 4 Kästchen hinter dem Vorhang liegt der Fleck deshalb 2 Kästchen **unter** dem Loch.\n\nMan kann eine solche Linie auch vom Fleck aus durch das Loch **rückwärts** ziehen, um zu finden, wo die Lampe sein kann. Die Pfeilspitze zeigt trotzdem in Richtung des Lichts.\n\n**Jetzt du: Zwei Pappen, zwei Löcher**\n\nEine kleine Lampe, zwei Pappen und eine Wand stehen hintereinander. Alles ist in Kästchen gemessen.\n\n| Teil | Abstand von der Lampe | Höhe |\n|---|---|---|\n| Lampe | 0 | 2 |\n| Loch in Pappe P | 3 | 4 |\n| Loch in Pappe Q | 9 | gesucht |\n| Fleck an der Wand | 12 | gesucht |\n\n1. Zeichne von der Seite den Lichtstrahl, der die Wand erreicht, mit Pfeilspitze.\n2. Auf welcher Höhe muss das Loch in Q sein? Auf welcher Höhe liegt der Fleck?\n3. Enno sticht das Loch in Q auf Höhe 4, „damit das Licht einfach geradeaus durchgeht“. Was sieht man dann an der Wand, und warum?\n4. Nun wird Q entfernt. Der Fleck soll auf Höhe 1 liegen. Du darfst nur die Lampe höher oder tiefer stellen. Auf welche Höhe gehört sie?\n\nSchick am besten ein Foto deiner Zeichnung mit und schreib kurz dazu, wie du auf die Höhen kommst."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "79cb1695-f985-443a-b93e-27b57ab474b7",
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 13
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "79cb1695-f985-443a-b93e-27b57ab474b7",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e5bc2227-d900-585f-8ac0-9d3f1cb40e27"
+       ],
+       "offered": 11
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "79cb1695-f985-443a-b93e-27b57ab474b7",
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "79cb1695-f985-443a-b93e-27b57ab474b7",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.6,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir hören hier auf. Die Aufgabe mit den zwei Pappen kannst du ohne Druck liegen lassen, das Lernziel ist noch offen.\n\nWenn du weitermachen willst, starte auf [skillpilot.com](https://skillpilot.com/) mit **„Lernen starten“**. Schöne Feiertage!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "79cb1695-f985-443a-b93e-27b57ab474b7",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.1
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Lichtwege mit dem Strahlenmodell darstellen und vorhersagen\n\nStell dir vor: Im Flur brennt eine kleine Lampe. Ein dichter Vorhang trennt den Flur von deinem dunklen Zimmer, und er hat ein winziges Loch. **Wo trifft das Licht dahinter auf den Schrank?**\n\nDas kannst du vorhersagen, ohne es auszuprobieren. Im **Strahlenmodell** zeichnest du den Lichtweg als **Lichtstrahl**, also als gerade Linie mit einer Pfeilspitze, die die Laufrichtung des Lichts zeigt. Diese Linie ist nur gedacht, in der Luft ist sie nicht zu sehen.\n\n**Probier es selbst** (Ansicht von der Seite, 1 Kästchen = 10 cm):\n\n- Die Lampe ist 6 Kästchen **vor** dem Vorhang.\n- Sie hängt 3 Kästchen **höher** als das Loch.\n- Der Schrank steht 4 Kästchen **hinter** dem Vorhang.\n\nZeichne den Lichtstrahl, der durch das Loch geht, oder beschreibe ihn in Worten. **Auf welcher Höhe trifft er den Schrank, verglichen mit dem Loch, und warum?**\n\nEine erste Vermutung reicht. Wenn du lieber erst eine Erklärung möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "79cb1695-f985-443a-b93e-27b57ab474b7",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e5bc2227-d900-585f-8ac0-9d3f1cb40e27"
+       ],
+       "offered": 11
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "79cb1695-f985-443a-b93e-27b57ab474b7",
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "79cb1695-f985-443a-b93e-27b57ab474b7",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.6
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, der Strahl trifft den Schrank 2 Kästchen (20 cm) **unter** dem Loch, weil Licht geradeaus läuft: Er fällt auf 6 Kästchen um 3, also auf den nächsten 4 Kästchen noch um 2.",
+   "coach": [
+    "**Richtig:** Der Fleck liegt 2 Kästchen, also 20 cm, unter dem Loch. Du hast das gut begründet: In gleichmäßiger Luft läuft Licht ohne Knick geradeaus weiter. Deshalb sinkt der Strahl hinter dem Loch genauso steil wie davor, auf je 2 Kästchen um 1.\n\nDamit ist diese Aufgabe gelöst. Für das ganze Lernziel fehlt noch, dass du selbst einen **Lichtweg als gerichteten Strahl zeichnest** und das Strahlenmodell auf eine **neue Anordnung mit mehreren Schritten** anwendest.\n\nDafür habe ich ein Lichträtsel mit zwei Pappen. Du brauchst Stift, am besten Karopapier, und kannst deine Zeichnung als Foto schicken. Wollen wir damit weitermachen, oder hast du erst noch eine Frage?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "79cb1695-f985-443a-b93e-27b57ab474b7",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.4,
+    "learner": 3
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Zwei Pappen, zwei Löcher**\n\nFür ein Lichträtsel stehen eine kleine Lampe, zwei Pappen und eine Wand hintereinander. Alles ist in Kästchen gemessen.\n\n| Teil | Abstand von der Lampe | Höhe |\n|---|---|---|\n| Lampe | 0 | 2 |\n| Loch in Pappe P | 3 | 4 |\n| Loch in Pappe Q | 9 | gesucht |\n| Fleck an der Wand | 12 | gesucht |\n\n1. Zeichne den Lichtstrahl, der die Wand erreicht, von der Seite und mit Pfeilspitze.\n2. Auf welcher Höhe muss das Loch in Q sein? Auf welcher Höhe liegt der Fleck?\n3. Enno sticht das Loch in Q auf Höhe 4, „damit das Licht einfach geradeaus durchgeht“. Was sieht man dann an der Wand? Begründe.\n4. Nun wird Q entfernt. Der Fleck soll auf Höhe 1 liegen. Du darfst nur die Lampe höher oder tiefer stellen. Auf welche Höhe gehört sie?\n\nSchick mir am besten ein Foto deiner Zeichnung zusammen mit deinen Antworten."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "79cb1695-f985-443a-b93e-27b57ab474b7",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3,
+    "learner": 1.4
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Zeichnung (Seitenansicht)**\nWaagrecht trage ich den Abstand ab, senkrecht die Höhe. Die Punkte sind: Lampe L(0|2), Loch in P (3|4), Loch in Q (9|8), Fleck F(12|10). Q und die Wand sind senkrechte Striche bei 9 und 12. Ich zeichne mit dem Lineal eine gerade Linie von L durch das Loch in P weiter bis F, mit einer Pfeilspitze Richtung Wand.\n\n**2. Höhen**\nVon der Lampe bis P sind es 3 Kästchen nach rechts und 2 nach oben. Licht läuft geradeaus, also geht es so weiter:\n- Bei Q (nochmal 6 nach rechts, also 4 höher): 4 + 4 = **Höhe 8**\n- An der Wand (nochmal 3 nach rechts, also 2 höher): 8 + 2 = **Höhe 10**\n\n**3. Ennos Loch auf Höhe 4**\nDie Wand bleibt **dunkel**, man sieht keinen Fleck. Der Strahl durch P läuft schräg nach oben und kommt bei Q auf Höhe 8 an. Dort ist kein Loch, also hält die Pappe das Licht auf. Um durch Ennos Loch zu kommen, müsste das Licht hinter P abknicken und waagrecht weiterlaufen, und das tut es in der Luft nicht. \"Geradeaus\" heißt in der Richtung, in der es ankommt, nicht waagrecht.\n\n**4. Ohne Q: Fleck auf Höhe 1**\nIch zeichne die Gerade rückwärts vom Fleck (12|1) durch das Loch in P (3|4). Auf 9 Kästchen nach links steigt sie um 3, also um 1 je 3 Kästchen. Bis zur Lampe sind es nochmal 3 Kästchen, also 4 + 1 = 5.\nDie Lampe gehört auf **Höhe 5**.\nProbe: Von L(0|5) geht es auf 12 Kästchen um 4 nach unten, 5 − 4 = 1. Das passt. Der Pfeil zeigt wieder von der Lampe zur Wand.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Stark gelöst, alle Ergebnisse stimmen.** Nach meiner Einschätzung beherrschst du dieses Lernziel, und es ist gespeichert.\n\n- **Strahl und Höhen:** Du hast eine gerade Linie ohne Knick mit Pfeil zur Wand beschrieben und die Höhen 8 und 10 richtig vorhergesagt.\n- **Ennos Loch:** Die Wand bleibt dunkel. Besonders gut ist deine Erklärung, dass „geradeaus“ die bisherige Richtung meint und nicht „waagrecht“.\n- **Rückwärts:** Lampe auf Höhe 5, mit passender Probe.\n\nAls Nächstes käme **„Funktion physikalischer Modelle erläutern“**. Darin geht es darum, was ein Modell wie das Strahlenmodell vereinfacht und was man damit erklären oder vorhersagen kann.\n\nWollen wir damit weitermachen, oder hast du noch Fragen zu den Lichtwegen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "79cb1695-f985-443a-b93e-27b57ab474b7",
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "79cb1695-f985-443a-b93e-27b57ab474b7",
+      "savedMastery": 1,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "e5bc2227-d900-585f-8ac0-9d3f1cb40e27"
+       ],
+       "offered": 16
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.6,
+    "learner": 7.9
+   }
+  },
+  {
+   "index": 12,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Funktion physikalischer Modelle erläutern\n\nDu hast das Strahlenmodell gerade benutzt. Jetzt geht es darum, **was so ein Modell eigentlich leistet**.\n\nEin physikalisches Modell zeigt absichtlich nur das, was für eine Frage wichtig ist. Damit seine Vorhersage stimmt, müssen bestimmte Bedingungen erfüllt sein, die **Modellannahmen**.\n\n**Ein Beispiel:** Jakob stellt einen 30 cm breiten Koffer genau in die Mitte zwischen eine winzige Lampe und eine Wand. Er zeichnet von oben zwei Lichtstrahlen, die knapp am Koffer vorbeilaufen. An der Wand sind sie doppelt so weit auseinander. Er sagt voraus: Der Schatten ist **60 cm breit und hat scharfe Ränder**. Das stimmt auch.\n\nNun nimmt er eine **20 cm breite Papierlampe**, und der Schatten bekommt **weiche, graue Ränder**.\n\n**Was meinst du: Ist das Strahlenmodell damit falsch?** Begründe kurz, welche Annahme hier eine Rolle spielt und woher das Grau kommen könnte.\n\nEine Vermutung reicht. Wenn du lieber erst eine Erklärung möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "e5bc2227-d900-585f-8ac0-9d3f1cb40e27",
+      "expectedStateVersion": 14,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 15
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e5bc2227-d900-585f-8ac0-9d3f1cb40e27",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "1ab5f599-0927-579d-94cc-feecdf3b5603"
+       ],
+       "offered": 15
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "e5bc2227-d900-585f-8ac0-9d3f1cb40e27",
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e5bc2227-d900-585f-8ac0-9d3f1cb40e27",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.8,
+    "learner": 1.4
+   }
+  },
+  {
+   "index": 13,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Nein, falsch ist das Modell nicht: Bei Jakob war die Annahme, dass die Lampe (fast) punktförmig ist, und das stimmt bei der 20 cm breiten Papierlampe nicht mehr. Ich vermute, das Grau entsteht dort an der Wand, wo der Koffer nur das Licht von einem Teil der Lampe abdeckt, während von anderen Stellen der Lampe noch Strahlen hinkommen.",
+   "coach": [
+    "**Genau richtig.** Das Modell ist nicht falsch, sondern die Annahme „Die Lampe ist fast ein Punkt“ ist nicht mehr erfüllt. Auch das Grau hast du gut erklärt: Am Schattenrand verdeckt der Koffer nur einen Teil der Lampe, und von den übrigen Stellen kommt noch Licht an. Man kann sich die große Lampe also aus vielen kleinen Lichtpunkten denken.\n\nDiese Aufgabe ist damit gelöst. Für das Lernziel fehlt noch, dass du selbst erklärst, **was das Modell zeigt und was es weglässt** und **welche Vorhersage es ermöglicht**.\n\nDafür habe ich eine neue Situation: Licht im Etagenbett, mit jemandem, der behauptet, dein Modell tauge nichts. Wollen wir damit weitermachen, oder hast du erst noch eine Frage?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e5bc2227-d900-585f-8ac0-9d3f1cb40e27",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.6,
+    "learner": 2.6
+   }
+  },
+  {
+   "index": 14,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Licht im Etagenbett**\n\nMika liest nachts oben im Etagenbett mit einer kleinen Klemmlampe. Vorher hat Mika gezeichnet: die Lampe als Punkt und einen Lichtstrahl, der knapp an der Bettkante vorbei nach unten läuft.\n\nDie Vorhersage: Bis zu dieser Linie ist es unten hell, und auf Nuris Kissen dahinter fällt kein Licht der Lampe. Der helle Bereich endet wirklich genau dort. Ganz dunkel ist das Kissen aber nicht, denn auch die weiße Zimmerdecke ist hell und schickt etwas Licht nach unten.\n\nNuri sagt: *„Dein Modell taugt nichts. Hier unten ist Licht, und Linien sehe ich auch keine.“*\n\n1. Was zeigt die Zeichnung vom Licht?\n2. Nenne zwei Dinge, die sie weglässt.\n3. Was hat sie richtig vorhergesagt?\n4. Welche Annahme steckt darin, die für das Kissen nicht erfüllt ist?\n5. Schreibe Nuri eine gute Antwort in zwei Sätzen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e5bc2227-d900-585f-8ac0-9d3f1cb40e27",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.7,
+    "learner": 1.4
+   }
+  },
+  {
+   "index": 15,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Was die Zeichnung zeigt**\nSie zeigt, in welche Richtung das Licht von der Lampe läuft: geradlinig an der Bettkante vorbei nach unten. Der Strahl markiert damit die Grenze, bis wohin das direkte Lampenlicht kommt.\n\n**2. Was sie weglässt**\n- Das Licht, das von der weißen Zimmerdecke (und anderen hellen Flächen) zurückgeworfen wird.\n- Dass die Lampe Licht in viele Richtungen schickt. Gezeichnet ist nur der eine Strahl, der für die Frage wichtig ist.\n\nAußerdem sagt sie nichts darüber, wie hell es irgendwo ist oder welche Farbe das Licht hat.\n\n**3. Richtige Vorhersage**\nDer helle Bereich unten endet genau an der gezeichneten Linie, und auf Nuris Kissen fällt kein direktes Licht der Lampe.\n\n**4. Nicht erfüllte Annahme**\nDie Zeichnung tut so, als käme Licht nur direkt von der Lampe und als würden die Decke und die Umgebung nichts zurückwerfen. Für das Kissen stimmt das nicht, weil die weiße Decke Licht dorthin schickt. Die Annahme \"Lampe als Punkt\" passt dagegen ungefähr, weil die Klemmlampe klein ist und die Grenze wirklich dort liegt.\n\n**5. Antwort an Nuri**\n\"Die Linien sind nicht in echt zu sehen, sie zeigen nur, welchen Weg das Licht nimmt, und damit habe ich richtig vorhergesagt, wo der helle Bereich der Lampe endet. Dass dein Kissen trotzdem nicht ganz dunkel ist, liegt am Licht von der Decke, das ich in der Zeichnung weggelassen habe. Dafür müsste ich weitere Strahlen über die Decke einzeichnen.\"\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Sehr gut, alle fünf Punkte sitzen.** Nach meiner Einschätzung beherrschst du auch dieses Lernziel, und es ist gespeichert.\n\n- **Vereinfachung:** Du hast klar getrennt, was die Zeichnung zeigt (Richtung und Grenze des direkten Lichts) und was sie weglässt (Deckenlicht, Helligkeit, Farbe).\n- **Vorhersage und Annahme:** Die Grenze hat gestimmt. Für das Kissen scheitert nur die Annahme, dass Licht allein direkt von der Lampe kommt.\n- **Antwort an Nuri:** Du hältst die Linien nicht für wirkliche Dinge und sagst, was das Modell trotzdem leistet.\n\nAls Nächstes käme **„Bildentstehung bei der Lochkamera“**: Warum steht das Bild auf dem Schirm auf dem Kopf?\n\nWollen wir damit weitermachen, oder hast du noch Fragen zu den Modellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e5bc2227-d900-585f-8ac0-9d3f1cb40e27",
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e5bc2227-d900-585f-8ac0-9d3f1cb40e27",
+      "savedMastery": 1,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "1ab5f599-0927-579d-94cc-feecdf3b5603"
+       ],
+       "offered": 17
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.2,
+    "learner": 6.5
+   }
+  },
+  {
+   "index": 16,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Bildentstehung bei der Lochkamera qualitativ beschreiben\n\n**So baust du eine Lochkamera:** In die Vorderwand eines Schuhkartons stichst du mit einer Nadel ein kleines Loch. Die Rückwand ersetzt du durch Transparentpapier, das ist der Schirm. Richte die Kamera **nie auf die Sonne**.\n\nZielst du damit auf einen hellen Baum, siehst du unter einem dunklen Tuch auf dem Papier ein kleines Bild, und **der Baum steht auf dem Kopf**.\n\nDu kennst schon alles, was du zur Erklärung brauchst. Neu ist nur ein Gedanke: **Jede Stelle** des hellen Baums schickt Licht in viele Richtungen.\n\n**Erkläre mit Lichtstrahlen:**\n\n1. Wo auf dem Papier landet das Licht von der **Baumspitze**, wo das vom **Fuß des Stamms**, und warum?\n2. Was würde man auf dem Papier sehen, wenn die **Vorderwand ganz fehlte**?\n\nEine erste Idee genügt. Wenn du lieber erst eine Erklärung möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "1ab5f599-0927-579d-94cc-feecdf3b5603",
+      "expectedStateVersion": 16,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 17
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1ab5f599-0927-579d-94cc-feecdf3b5603",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "a5f652cc-e091-4c90-bec2-c357ae54fcf1"
+       ],
+       "offered": 16
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "1ab5f599-0927-579d-94cc-feecdf3b5603",
+      "expectedStateVersion": 17,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1ab5f599-0927-579d-94cc-feecdf3b5603",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.4,
+    "learner": 1.4
+   }
+  },
+  {
+   "index": 17,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Idee: Weil Licht geradeaus läuft, kommt von der Baumspitze durch das kleine Loch nur das Licht durch, das schräg nach unten geht, also landet es unten auf dem Papier, und das vom Stammfuß läuft schräg nach oben und landet oben, deshalb steht der Baum kopf. Ohne Vorderwand bekäme jede Stelle des Papiers Licht von allen Stellen des Baums gleichzeitig, sodass sich alles überlagert und man nur eine gleichmäßig helle Fläche ohne Bild sieht.",
+   "coach": [
+    "**Richtig erklärt.** Nach meiner Einschätzung beherrschst du dieses Lernziel, und es ist gespeichert.\n\n- **Umgekehrtes Bild:** Durch das kleine Loch kommt von jeder Stelle nur ein schmales Bündel und läuft geradlinig weiter. Deshalb landet die Spitze unten und der Stammfuß oben.\n- **Ohne Vorderwand:** Alles überlagert sich, und das Papier ist nur hell. Damit hast du auch gezeigt, wozu die Wand mit dem Loch nötig ist.\n\nAls Nächstes käme der Abschluss dieser Einheit: die **Prüfungsaufgabe „Wo steckt die Lampe im Rätselraum?“**. Sie läuft wie eine kleine Klassenarbeit: Du bearbeitest alle Teile allein, ohne Hinweise, und gibst einmal ab. Halte am besten Stift, Lineal und Karopapier bereit. Wenn es nicht reicht, kannst du sie wiederholen.\n\nMöchtest du mit der Prüfungsaufgabe weitermachen, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "1ab5f599-0927-579d-94cc-feecdf3b5603",
+      "expectedStateVersion": 17,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "1ab5f599-0927-579d-94cc-feecdf3b5603",
+      "savedMastery": 1,
+      "stateVersion": 18,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "5450fbe6-a911-514e-aac0-61c3f02e425d"
+       ],
+       "offered": 17
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 5,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.9,
+    "learner": 3
+   }
+  },
+  {
+   "index": 18,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Wo steckt die Lampe im Rätselraum?\n\nDas ist eine Prüfungsaufgabe mit **maximal 12 Punkten**. Bearbeite sie allein und gib alle Teile **einmal zusammen** ab. Vorher gebe ich keine Hinweise oder Rückmeldungen.\n\n---\n\nIn einem dunklen Rätselraum brennt nur eine sehr kleine Lampe. Von deinem Platz aus siehst du sie nicht. Vor einer Wand hängt aufrecht ein Brett, und auf der Wand ist ein dunkler Streifen.\n\n**A.** Die Gruppe vor dir hat drei Sätze aufgeschrieben:\n\n| Satz | Notiz |\n|---|---|\n| K | „Der Streifen reicht von 70 cm bis 100 cm Höhe.“ |\n| L | „Das Licht für den Streifen endet schon am Brett.“ |\n| M | „Bevor das Brett hing, haben wir die Wand angesehen. Sie war überall hell.“ |\n\nWelche Sätze sind Beobachtungen, welche Erklärungen? Begründe. Warum kommt auch kein Licht um das Brett herum in den Streifen?\n\n**B.** Das Brett hängt 30 cm vor der Wand und reicht von 60 cm bis 80 cm Höhe. Die Höhen des Streifens stehen in Satz K. Wo ist die Lampe? Zeichne von der Seite, ein Kästchen für je 10 cm. Gib ihre Höhe und ihren Abstand von der Wand an. Beschreibe, welche Lichtstrahlen du gezeichnet hast und wohin ihre Pfeile zeigen.\n\n**C.** Eine Lochkamera aus Karton ist auf leuchtende Ziffern an einer anderen Wand gerichtet. Sie sehen aus wie auf einer Digitaluhr. Von hinten liest du auf dem Transparentpapier **86**. Welche Zahl siehst du, wenn du die Kamera wegnimmst und in dieselbe Richtung schaust? Erkläre mit dem Weg des Lichts.\n\n**D.** Ben hat die Ränder des Streifens mit dem Strahlenmodell richtig vorhergesagt. Dann bläst ein Heizlüfter heiße Luft vor die Wand, und die Ränder flimmern. Ben sagt: „Also ist das Modell falsch. Licht besteht ja auch nicht aus Linien.“ Was antwortest du? Erkläre, warum die Vorhersage vorher gepasst hat und jetzt nicht mehr. Nenne etwas, das das Modell absichtlich weglässt.\n\n---\n\nStichworte genügen, und du kannst alles als Text abgeben. Deine Zeichnung zu B kannst du auch als Foto mitschicken."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "5450fbe6-a911-514e-aac0-61c3f02e425d",
+      "expectedStateVersion": 18,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 19
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5450fbe6-a911-514e-aac0-61c3f02e425d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "a5f652cc-e091-4c90-bec2-c357ae54fcf1"
+       ],
+       "offered": 16
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5450fbe6-a911-514e-aac0-61c3f02e425d",
+    "masteredBlockGoals": 5,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.7,
+    "learner": 1.4
+   }
+  },
+  {
+   "index": 19,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Beobachtung oder Erklärung**\n- **K ist eine Beobachtung:** Man kann die Höhen des Streifens direkt an der Wand messen.\n- **L ist eine Erklärung:** Dass das Licht am Brett endet, sieht man nicht. Man schließt es daraus, um den dunklen Streifen zu begründen.\n- **M ist eine Beobachtung:** Die Gruppe hat selbst gesehen, dass die Wand ohne Brett überall hell war. Der Streifen ist also kein Farbfleck auf der Wand, sondern hat mit dem Brett zu tun.\n\n**Warum kommt kein Licht um das Brett herum?** Licht läuft in gleichmäßiger Luft geradlinig. Jeder gerade Weg von der Lampe zu einer Stelle im Streifen trifft das Brett. Um dorthin zu kommen, müsste das Licht hinter der Kante abknicken.\n\n**B. Wo ist die Lampe?**\nZeichnung von der Seite, 1 Kästchen = 10 cm. Waagrecht steht der Abstand von der Wand in Kästchen, senkrecht die Höhe.\n- Die Wand ist bei 0, das Brett ein Strich bei 3 von Höhe 6 bis 8.\n- Der Streifen an der Wand geht von Höhe 7 bis 10.\n\nEin Schattenrand entsteht durch den Strahl, der gerade noch an einer Brettkante vorbeiläuft. Deshalb zeichne ich von den Streifenrändern **rückwärts** durch die Brettkanten:\n- Gerade 1 geht von (0|7) durch die Unterkante (3|6). Sie fällt um 1 Kästchen je 3 Kästchen.\n- Gerade 2 geht von (0|10) durch die Oberkante (3|8). Sie fällt um 2 Kästchen je 3 Kästchen.\n\nDie Geraden schneiden sich bei **(9|4)**.\n- Gerade 1: 7 − 9 : 3 = 4\n- Gerade 2: 10 − 2 · 9 : 3 = 4\n\nDie Lampe ist also **40 cm hoch** und **90 cm von der Wand** entfernt (60 cm vor dem Brett).\n\nDie Lichtstrahlen laufen **von der Lampe** (9|4) schräg nach oben an den Brettkanten (3|6) und (3|8) vorbei **zur Wand** nach (0|7) und (0|10). Die Pfeile zeigen zur Wand. Rückwärts habe ich nur konstruiert, das Licht läuft nicht in diese Richtung.\n\nProbe: Die Lampe ist 60 cm vom Brett und 90 cm von der Wand weg, also 1,5-mal so weit. Der Streifen (30 cm) ist auch 1,5-mal so hoch wie das Brett (20 cm).\n\n**C. Lochkamera**\nMan sieht ohne Kamera die **98**.\n\nVon jeder Stelle der Ziffern geht Licht geradlinig durch das kleine Loch. Licht von oben landet deshalb unten und Licht von links landet rechts. Von hinten betrachtet ist das Bild also oben/unten und links/rechts vertauscht, das heißt um 180° gedreht. Drehe ich die 86 zurück, wird aus der 6 eine 9, die links steht, und die 8 bleibt eine 8 und steht rechts.\n\n**D. Antwort an Ben**\n„Das Modell ist nicht falsch, aber eine Annahme dafür ist jetzt nicht mehr erfüllt. Die Linien sind auch keine Dinge, aus denen das Licht besteht, sie zeigen nur, welchen Weg es nimmt.“\n\n- **Vorher hat es gepasst,** weil die Luft gleichmäßig war und das Licht deshalb geradeaus lief. Außerdem war die Lampe sehr klein, so gab es scharfe Ränder.\n- **Jetzt passt es nicht mehr,** weil der Heizlüfter warme und kalte Luft durcheinanderwirbelt. Die Luft ist nicht mehr gleichmäßig, und das Licht wird darin ein bisschen abgelenkt, ständig anders. Deshalb flimmern die Ränder.\n- **Absichtlich weggelassen** ist zum Beispiel, wie hell das Licht ist. Auch die Farbe und das von anderen Wänden zurückgeworfene Licht fehlen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten. Großartig!** Nach meiner Einschätzung hast du die Prüfungsaufgabe sicher gemeistert, und sie ist gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Beobachtung und Erklärung | 3/3 | K und M als Beobachtungen, L als erschlossene Erklärung, dazu die geradlinige Ausbreitung |\n| **B** Versteckte Lampe | 3/3 | 40 cm Höhe und 90 cm Wandabstand, Pfeile von der Lampe zur Wand |\n| **C** Lochkamera | 3/3 | 98, begründet mit den geraden Wegen durch das Loch |\n| **D** Antwort an Ben | 3/3 | Verletzte Annahme (gleichmäßige Luft) erkannt und Weggelassenes genannt |\n\n**Vergleich mit der Musterlösung:** Du kommst zu denselben Ergebnissen. Deine Probe in B mit dem Faktor 1,5 (Abstände und Höhen passen zusammen) und dein Hinweis, dass du nur beim Konstruieren rückwärts gehst, sind darüber hinaus sehr sauber.\n\nAls Nächstes käme eine weitere Prüfungsaufgabe: **„Befund und physikalische Deutung trennen“**. Möchtest du damit weitermachen, oder hast du noch Fragen zu dieser Aufgabe?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "5450fbe6-a911-514e-aac0-61c3f02e425d",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "5450fbe6-a911-514e-aac0-61c3f02e425d",
+      "expectedStateVersion": 19,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "5450fbe6-a911-514e-aac0-61c3f02e425d",
+      "savedMastery": 1,
+      "stateVersion": 20,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "a5f652cc-e091-4c90-bec2-c357ae54fcf1"
+       ],
+       "offered": 16
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 5,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13.5,
+    "learner": 15.6
+   }
+  },
+  {
+   "index": 20,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Prüfungsaufgabe: Befund und physikalische Deutung trennen\n\nDiese Prüfungsaufgabe hat **maximal 8 Punkte**. Bearbeite wieder beide Fälle allein und gib sie **einmal zusammen** ab.\n\n---\n\nDie folgenden zwei Auszüge sind eigens verfasstes Aufgabenmaterial; sie sind keine eigenen Messungen.\n\n### Fall A – Abkühlendes Wasser\n\nIm Bericht stehen:\n\n- **A1** „Das Thermometer zeigt anfangs 60 °C, nach fünf Minuten 50 °C.“\n- **A2** „Die Wasserteilchen bewegen sich jetzt im Mittel weniger stark.“\n- **A3** „Wir notieren 50 °C, weil dieser Wert auf dem Display steht.“\n- **A4** „Wir haben direkt gesehen, dass das Wasser wegen der Energieabgabe an den kühleren Raum abkühlt.“\n\nEine bereitgestellte Modellkarte unterscheidet die makroskopische Temperaturanzeige von einer Teilchendeutung; sie sagt bei sonst gleichen Bedingungen stärkere Abkühlung in kühlerer Umgebung voraus.\n\n1. Ordne A1–A3 begründet als Befund oder Deutung ein.\n2. Trenne in A4 den belegten Anteil von der zusätzlich behaupteten Erklärung.\n3. Welche weitere beobachtbare Vergleichsinformation könnte diese Erklärung stützen oder infrage stellen?\n\n### Fall B – Verschlossene Spritze\n\n- **B1** „Bei der Markierung 20 ml zeigt der Kraftmesser 12 N.“\n- **B2** „Die eingeschlossene Luft besteht aus frei beweglichen Teilchen, deren Wandstöße zur gemessenen Kraft beitragen.“\n- **B3** „Der Zeiger zeigt denselben Wert, den das Modell vorhergesagt hatte.“\n- **B4** „Ich habe die Teilchen im Inneren häufiger gegen die Wand stoßen sehen; deshalb steht der Zeiger höher.“\n\nDie Modellkarte beschreibt Wandstöße, die nicht direkt sichtbar sind; Messreihen werden bei gleicher Temperatur und demselben Gerät verglichen.\n\n1. Ordne B1–B3 mit Bezug auf ihre jeweilige Informationsquelle ein.\n2. Trenne B4 in einen möglichen Messbefund und eine modellgestützte Erklärung.\n3. Schlage eine zusätzliche beobachtbare Vergleichsinformation vor.\n\nEntscheide nicht allein anhand von Wörtern wie „weil“ oder „deshalb“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "020e9dd3-7f3d-55d8-bcdd-a8da0f779cdf",
+      "expectedStateVersion": 20,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 21
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 21,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "020e9dd3-7f3d-55d8-bcdd-a8da0f779cdf",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "a5f652cc-e091-4c90-bec2-c357ae54fcf1"
+       ],
+       "offered": 15
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "020e9dd3-7f3d-55d8-bcdd-a8da0f779cdf",
+    "masteredBlockGoals": 5,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 9.5,
+    "learner": 1.4
+   }
+  }
+ ]
+}

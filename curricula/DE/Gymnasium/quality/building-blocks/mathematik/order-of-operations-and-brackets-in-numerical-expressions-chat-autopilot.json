@@ -1,0 +1,895 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "62a5b205-3bd1-57e0-a306-48836491bab3",
+ "label": "order-of-operations-and-brackets-in-numerical-expressions",
+ "title": "Reihenfolge und Klammern in Zahlentermen",
+ "taskId": "d7f9836b-abdc-543e-98bb-d4cbf2887a78",
+ "contentSha256": "sha256:b8b3898dec015191ad1a630e0f7b51ec9a6922448351a7888041ef8094565462",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "ea795a1be026a670b1c8b0370cf164cad5a4ba06",
+  "backendBuild": "ea795a1be026a670b1c8b0370cf164cad5a4ba06",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:d828ef472299438ebdbe77bba8bad317a49d68bf452577f3ffd6549f9bb3111a"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:31c3e2f41f9456a07ebfbf3d7814ccd1751ca32197f98da3c79f6ef745373371",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:caa6c1d46389ad11f7b612e441b23dadb8c89980a429acc95bd0b2768cf81226",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fb7aeee99f3e3138ac643f4739fe95220722f33bfa7641d85560436b86b0460e"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "5",
+  "focus": "Klasse 5",
+  "blocks": 17,
+  "sequence": [
+   "place-value-in-natural-numbers",
+   "choosing-the-right-calculation-for-a-word-problem",
+   "signs-order-and-distance-from-zero",
+   "adding-and-subtracting-positive-and-negative-numbers",
+   "order-of-operations-and-brackets-in-numerical-expressions",
+   "multiplying-and-dividing-positive-and-negative-numbers",
+   "finding-all-the-possibilities-without-counting-twice",
+   "solving-number-puzzles-by-working-backwards",
+   "spotting-divisors-and-finding-prime-factors",
+   "powers-and-the-zeros-in-large-numbers",
+   "estimating-and-measuring-with-familiar-units",
+   "using-units-to-interpret-results",
+   "points-and-shapes-on-a-coordinate-grid",
+   "measuring-angles-and-drawing-straight-lines",
+   "sorting-quadrilaterals-by-their-properties",
+   "distances-and-the-circumference-of-a-circle",
+   "perimeter-and-area-of-a-rectangle"
+  ],
+  "leftOpen": [
+   "Eine Länge fachgerecht messen",
+   "Aufgabe 1 (Jahrgangsstufe 5, 6 BE)"
+  ],
+  "status": "complete",
+  "turns": 255,
+  "conversations": 34,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-5/autopilot/walk-autopilot-transcript-255.json",
+   "finalSha256": "sha256:fc139a0e4c67afe59553af21ddc3985378d4efa086c423b7033cb901e42dbc67",
+   "sha256": "sha256:7da004e71871ea67bf5f5eb30ec8c7f30b7e896a003c39174aa2ed2ef31ea52d",
+   "bytes": 721728,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 1,
+  "restoredOpenings": [
+   "65365dce-f33f-49d8-9516-42f75883aa86"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 78,
+   "firstGoalId": "5d1decb2-b01b-5c85-88fc-9fc255ff9776",
+   "chosenBy": "backend",
+   "startedInTurn": 79
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "5d1decb2-b01b-5c85-88fc-9fc255ff9776",
+     "completed": true,
+     "turn": 82,
+     "conversation": 9,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "191c67db-44a8-4f63-994a-d85e8e301194",
+     "completed": true,
+     "turn": 88,
+     "conversation": 10,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 83,
+   "conversation": 9,
+   "stoppedAtGoalId": "191c67db-44a8-4f63-994a-d85e8e301194",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 10,
+   "turn": 84,
+   "newLearningSession": true,
+   "resumedAtGoalId": "191c67db-44a8-4f63-994a-d85e8e301194",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "d7f9836b-abdc-543e-98bb-d4cbf2887a78",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:029f75f55f8c0ef34a66f1c5b8934669b24be40aa06abea5d1d2f98ab9dd2e60",
+    "rubricRevision": "sha256:176f0d0c3e19de3df4f674e750905766c10ae196ce91a0ca185cb3ec39986bf8",
+    "fingerprint": "sha256:21c510eab4a28f8fb2981d8eb0118520d92e4b4509115cb1aa8d2ba32632f8f4",
+    "passedAt": "2026-12-25T22:50:51.343677Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 89,
+   "taskCoverage": 0.98,
+   "handedInTurn": 90,
+   "evaluatedInTurn": 90,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 90,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 90,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:029f75f55f8c0ef34a66f1c5b8934669b24be40aa06abea5d1d2f98ab9dd2e60",
+    "rubricRevision": "sha256:176f0d0c3e19de3df4f674e750905766c10ae196ce91a0ca185cb3ec39986bf8",
+    "fingerprint": "sha256:21c510eab4a28f8fb2981d8eb0118520d92e4b4509115cb1aa8d2ba32632f8f4",
+    "passedAt": "2026-12-25T22:50:51.343677Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "cafd6520-c4af-4109-9863-cc49ba6fad4d",
+   "toTitle": "Multiplikation und ganzzahlige Division als Umkehroperationen nutzen",
+   "to": {
+    "block": "multiplying-and-dividing-positive-and-negative-numbers",
+    "unitId": "0a06a1ed-9686-5a58-9e2b-2ea5e05a6401"
+   },
+   "turn": 90,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 79,
+   "goalId": "5d1decb2-b01b-5c85-88fc-9fc255ff9776",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 82,
+   "goalId": "191c67db-44a8-4f63-994a-d85e8e301194",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 88,
+   "goalId": "d7f9836b-abdc-543e-98bb-d4cbf2887a78",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 90,
+   "goalId": "cafd6520-c4af-4109-9863-cc49ba6fad4d",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 9,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T22:48:41.536Z",
+   "endedAt": "2026-12-25T22:49:39.590Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 10,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T22:49:40.089Z",
+   "endedAt": "2026-12-25T22:50:55.415Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "5d1decb2-b01b-5c85-88fc-9fc255ff9776": "Klammerterme und Rechenreihenfolge sicher auswerten",
+  "191c67db-44a8-4f63-994a-d85e8e301194": "Rechenvorteile mit Kommutativ- und Assoziativgesetz nutzen",
+  "d7f9836b-abdc-543e-98bb-d4cbf2887a78": "Freie Plätze in der Tiefgarage",
+  "cafd6520-c4af-4109-9863-cc49ba6fad4d": "Multiplikation und ganzzahlige Division als Umkehroperationen nutzen",
+  "306d5ced-cad9-5462-85fd-5a64221b3a21": "Aufgabe 2 (Jahrgangsstufe 5, 6 BE)",
+  "c1a23239-08c5-5fe2-a68f-f2075fdeb454": "In Teilprobleme zerlegen",
+  "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a": "Lernkarten - Sek I Kernformeln"
+ },
+ "cost": {
+  "coachUsd": 0.4398,
+  "learnerUsd": 0.0725,
+  "totalUsd": 0.5123
+ },
+ "startedAt": "2026-12-25T22:48:41.536Z",
+ "finishedAt": "2026-12-25T22:50:55.415Z",
+ "transcript": [
+  {
+   "index": 78,
+   "conversation": 9,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Aufgabe 2 (Jahrgangsstufe 5, 6 BE)\n\nDas ist eine Prüfungsaufgabe mit maximal **6 BE**. Bearbeite sie allein und gib alle Teile zusammen ab. Vorher gibt es von mir keine Hinweise oder Zwischenkorrekturen.\n\n---\n\nEine Klasse misst morgens eine Woche lang die Temperatur.\n\n| Tag | Mo | Di | Mi | Do | Fr |\n| --- | ---: | ---: | ---: | ---: | ---: |\n| Temperatur | −4 °C | −1 °C | 2 °C | −3 °C | 5 °C |\n\n1. Ordne die Temperaturen von der kältesten zur wärmsten. **(2 BE)**\n2. Berechne, um wie viel Grad die Temperatur von Montag bis Freitag gestiegen ist. **(1 BE)**\n3. Jona sagt: „Von −4 °C bis 5 °C sind es nur 1 °C, weil 5 − 4 = 1.“ Widerlege die Aussage mit einer Rechnung oder einer Zahlengeraden. **(3 BE)**\n\n---\n\nSchreib deine Lösung einfach in den Chat. Wenn du eine Zahlengerade zeichnest, kannst du ein gut lesbares Foto davon schicken."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 40,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "306d5ced-cad9-5462-85fd-5a64221b3a21",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "5d1decb2-b01b-5c85-88fc-9fc255ff9776"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "306d5ced-cad9-5462-85fd-5a64221b3a21",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8
+   }
+  },
+  {
+   "index": 79,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Ordnen (kälteste zuerst):**\n−4 °C (Mo) < −3 °C (Do) < −1 °C (Di) < 2 °C (Mi) < 5 °C (Fr)\n\n**2. Anstieg von Montag bis Freitag:**\n5 − (−4) = 5 + 4 = 9\nDie Temperatur ist um 9 °C gestiegen.\n\n**3. Jona widerlegen:**\nZahlengerade von −4 bis 5:\n\n−4 — −3 — −2 — −1 — 0 — 1 — 2 — 3 — 4 — 5\n\nVon −4 bis 0 sind es 4 Schritte, also 4 °C. Von 0 bis 5 sind es 5 Schritte, also 5 °C. Zusammen sind das 4 °C + 5 °C = 9 °C und nicht 1 °C.\n\nJonas Fehler: Er hat das Minuszeichen bei der −4 weggelassen. 5 − 4 = 1 ist der Abstand von 4 °C bis 5 °C. Richtig ist 5 − (−4) = 9.\n\nProbe: −4 + 9 = 5, das passt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 6 von 6 BE. Sehr gut gelöst!** Aufgabe 2 ist damit gemeistert und gespeichert.\n\n| Teil | Punkte | Bewertung |\n| --- | ---: | --- |\n| 1. Ordnen | 2 / 2 | Alle fünf Temperaturen stehen in der richtigen Reihenfolge, mit passenden Wochentagen. |\n| 2. Anstieg | 1 / 1 | 5 − (−4) = 9, also 9 °C. Richtig gerechnet und beantwortet. |\n| 3. Jona widerlegen | 3 / 3 | Du hast den Abstand in zwei Abschnitte zerlegt (4 °C bis zur Null und 5 °C danach) und Jonas Fehler erklärt. |\n\n**Zur Musterlösung:** Sie nutzt denselben Weg wie du: Reihenfolge −4 < −3 < −1 < 2 < 5 und Abstand 9 °C, entweder über die Schritte auf der Zahlengeraden oder über 5 − (−4). Du hast beides gezeigt und mit −4 + 9 = 5 noch eine Probe gemacht.\n\nAls nächstes Thema steht **„Klammerterme und Rechenreihenfolge sicher auswerten“** an. Ist es okay, damit weiterzumachen, oder hast du noch Fragen zur Aufgabe?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "306d5ced-cad9-5462-85fd-5a64221b3a21",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "306d5ced-cad9-5462-85fd-5a64221b3a21",
+      "expectedStateVersion": 40,
+      "earnedPoints": 6,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "306d5ced-cad9-5462-85fd-5a64221b3a21",
+      "savedMastery": 1,
+      "stateVersion": 41,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5d1decb2-b01b-5c85-88fc-9fc255ff9776",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5d1decb2-b01b-5c85-88fc-9fc255ff9776",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.9,
+    "learner": 3.6
+   }
+  },
+  {
+   "index": 80,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Klammerterme und Rechenreihenfolge sicher auswerten\n\nHier geht es darum zu erkennen, wie ein Term aufgebaut ist, ihn Schritt für Schritt auszurechnen und zu begründen, warum diese Reihenfolge gilt. Probier es gleich an dieser Aufgabe aus:\n\n**Kisten im Lastenaufzug**\n\nEin Lastenaufzug fährt sechsmal nach oben. Jedes Mal stehen 12 Getränkekisten und 8 Brotkisten darin. Danach kommen 15 leere Kisten wieder herunter. Für die Kisten, die oben bleiben, steht auf dem Plan:\n\n**6 · (12 + 8) − 15**\n\n1. Welche Rechnung kommt zuerst, welche zuletzt?\n2. Werte den Term Schritt für Schritt aus.\n3. Jannis schreibt den Term ohne Klammern. Welchen Wert hat sein Term, und welche Kisten hat er dabei zu selten gezählt?\n\nWenn du lieber erst eine kurze Erklärung mit Beispiel möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "5d1decb2-b01b-5c85-88fc-9fc255ff9776",
+      "expectedStateVersion": 41,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5d1decb2-b01b-5c85-88fc-9fc255ff9776",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.1,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 81,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Reihenfolge:**\nZuerst kommt die Klammer (12 + 8), dann mal 6, und zuletzt minus 15. Die Klammer geht vor, und Punktrechnung kommt vor Strichrechnung.\n\n**2. Auswerten:**\n6 · (12 + 8) − 15\n= 6 · 20 − 15\n= 120 − 15\n= 105\n\nEs bleiben 105 Kisten oben.\n\n**3. Jannis' Term ohne Klammern:**\n6 · 12 + 8 − 15\n= 72 + 8 − 15\n= 65\n\nEr rechnet nur die 12 Getränkekisten mal 6, die 8 Brotkisten aber nur einmal. Ihm fehlen also die Brotkisten von 5 Fahrten: 5 · 8 = 40.\n\nProbe: 65 + 40 = 105, das passt.",
+   "coach": [
+    "Alles richtig: Die Reihenfolge stimmt, der Wert 105 auch, und du hast genau erkannt, dass bei Jannis die Brotkisten von 5 Fahrten fehlen. 👍\n\nDie Regeln wendest du sicher an. Jetzt fehlt noch, **warum** sie gelten, und ein Term mit Geteilt. Dazu zwei Aufgaben:\n\n**a) Hefte kaufen**\nMia hat 30 Euro und kauft 4 Hefte für je 3 Euro. Dazu passt der Term **30 − 4 · 3**.\nTom sagt: „Ich rechne einfach von links nach rechts.“\nErkläre Tom, warum hier 4 · 3 zuerst gerechnet werden muss. Benutze dabei nicht „Punkt vor Strich“, sondern erkläre, was das Malnehmen bedeutet oder was in der Situation passiert.\n\n**b) Neuer Term**\nWerte **40 − 36 : 6 · 2 + 5** Schritt für Schritt aus. Welche Rechnung kommt zuletzt, und warum gehst du bei den einzelnen Schritten in dieser Reihenfolge vor?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5d1decb2-b01b-5c85-88fc-9fc255ff9776",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.1,
+    "learner": 3.5
+   }
+  },
+  {
+   "index": 82,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Hefte kaufen**\n4 · 3 heißt 3 + 3 + 3 + 3, also 4 Hefte zu je 3 Euro. Das ist zusammen der Preis, den Mia bezahlt. Man muss erst wissen, wie viel alle Hefte kosten, und kann das dann von den 30 Euro abziehen:\n30 − 4 · 3 = 30 − 12 = 18\nMia hat noch 18 Euro.\n\nWenn Tom von links nach rechts rechnet, bekommt er (30 − 4) · 3 = 26 · 3 = 78. Dann hätte Mia nach dem Einkaufen mehr Geld als vorher, das kann nicht sein. Die 4 ist ja die Anzahl der Hefte und kein Geldbetrag, den man von den 30 Euro abziehen darf.\n\nProbe: 18 + 12 = 30, passt.\n\n**b) Neuer Term**\n40 − 36 : 6 · 2 + 5\n= 40 − 6 · 2 + 5\n= 40 − 12 + 5\n= 28 + 5\n= 33\n\nZuletzt kommt die Addition + 5.\n\n- Zuerst rechne ich 36 : 6 und · 2, weil Punktrechnung vor Strichrechnung kommt. Geteilt und Mal sind gleichrangig, deshalb gehe ich da von links nach rechts: erst 36 : 6 = 6, dann 6 · 2 = 12. Würde ich erst 6 · 2 rechnen, käme 36 : 12 = 3 heraus, also etwas anderes.\n- Danach bleiben nur Minus und Plus. Die sind auch gleichrangig, also wieder von links nach rechts: erst 40 − 12 = 28, dann 28 + 5 = 33.",
+   "coach": [
+    "**Stark, damit ist „Klammerterme und Rechenreihenfolge sicher auswerten“ gemeistert und gespeichert.** 🎉\n\n- **Aufbau und Rechnen:** Beide Terme hast du richtig gegliedert und Schritt für Schritt ausgewertet (105 und 33).\n- **Begründen:** Bei den Heften hast du erklärt, dass 4 · 3 der Gesamtpreis ist, den man erst kennen muss, bevor man ihn abzieht. Auch dein Vergleich mit Jannis hat gezeigt, was eine Klammer bewirkt.\n- **Geteilt und Mal:** Mit 36 : 12 = 3 hast du gut gezeigt, dass bei gleichrangigen Rechnungen die Reihenfolge von links nach rechts wichtig ist.\n\nJetzt ist noch **1 Lernkarte** dieser Einheit fällig. Die wäre zuerst dran, danach folgt **„Rechenvorteile mit Kommutativ- und Assoziativgesetz nutzen“**. Ist es okay, so weiterzumachen, oder hast du noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "5d1decb2-b01b-5c85-88fc-9fc255ff9776",
+      "expectedStateVersion": 41,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "5d1decb2-b01b-5c85-88fc-9fc255ff9776",
+      "savedMastery": 1,
+      "stateVersion": 42,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "191c67db-44a8-4f63-994a-d85e8e301194",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "191c67db-44a8-4f63-994a-d85e8e301194",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.9,
+    "learner": 5.8
+   }
+  },
+  {
+   "index": 83,
+   "conversation": 9,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. Deine Erfolge von heute sind gespeichert.\n\nWenn du weitermachen möchtest, wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“. Bis bald und schöne Weihnachten! 🎄"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "191c67db-44a8-4f63-994a-d85e8e301194",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.6
+   }
+  },
+  {
+   "index": 84,
+   "conversation": 10,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "In diesem Abschnitt ist **1 Lernkarte** fällig. Bearbeite sie in der Kartenansicht und schreib mir danach „weiter“, dann geht es mit deinem Lernziel weiter."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 42,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "191c67db-44a8-4f63-994a-d85e8e301194",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "c1a23239-08c5-5fe2-a68f-f2075fdeb454"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a",
+      "practiceScopeId": "math-layout-seki-j5",
+      "expectedStateVersion": 42,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 42,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": "191c67db-44a8-4f63-994a-d85e8e301194",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "191c67db-44a8-4f63-994a-d85e8e301194",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.5
+   }
+  },
+  {
+   "index": 85,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Rechenvorteile mit Kommutativ- und Assoziativgesetz nutzen\n\nEs geht darum, geschickt zu rechnen und zu wissen, wann du Zahlen umstellen oder anders zusammenfassen darfst und wann nicht.\n\nProbier zum Einstieg, was dir dazu einfällt:\n\n$$17 + 58 + 83$$\n\nWie würdest du das im Kopf möglichst bequem rechnen, und warum darf man das deiner Meinung nach so machen?\n\nEine Vermutung reicht völlig. Wenn dir das Thema neu ist, sag einfach „erklär es mir“, dann zeige ich es dir erst an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 43,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "191c67db-44a8-4f63-994a-d85e8e301194",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "c1a23239-08c5-5fe2-a68f-f2075fdeb454"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "191c67db-44a8-4f63-994a-d85e8e301194",
+      "expectedStateVersion": 43,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "191c67db-44a8-4f63-994a-d85e8e301194",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8,
+    "learner": 1.4
+   }
+  },
+  {
+   "index": 86,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich würde zuerst 17 + 83 = 100 rechnen und dann 100 + 58 = 158. Ich glaube, das darf man, weil man beim Addieren die Reihenfolge und die Klammern ändern kann, ohne dass sich die Summe ändert (Kommutativ- und Assoziativgesetz).",
+   "coach": [
+    "Genau, **158** stimmt. 17 und 83 zuerst zu addieren ist der bequeme Weg, und du hast die richtigen Gesetze genannt:\n\n- **Kommutativgesetz:** Du darfst vertauschen, also 58 + 83 = 83 + 58.\n- **Assoziativgesetz:** Du darfst anders klammern, also (17 + 83) + 58 = 17 + (83 + 58).\n\nJetzt bist du allein dran, auch mit Malnehmen und einem Fall zum Prüfen:\n\n**Die Kasse des Tauchvereins**\n\nEin Tauchverein bekommt für drei Kurse 46, 78 und 54 Euro. Im Lager stehen 25 Kartons mit je 13 Packungen, und in jeder Packung sind 4 Batterien.\n\n1. Berechne $46+78+54$ und $25\\cdot13\\cdot4$ geschickt.\n2. Nenne die Gesetze und sage, warum du sie hier benutzen darfst.\n3. In der Kasse waren 90 Euro, davon gingen 35 und 15 Euro weg. Dazu steht im Heft: „$90-35-15=90-(35-15)=70$“. Prüfe die Rechnung."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "191c67db-44a8-4f63-994a-d85e8e301194",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 87,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Geschickt rechnen**\n\n46 + 78 + 54 = (46 + 54) + 78 = 100 + 78 = **178**\n\n25 · 13 · 4 = (25 · 4) · 13 = 100 · 13 = **1300**\n\nProbe: 46 + 78 = 124 und 124 + 54 = 178. 25 · 13 = 325 und 325 · 4 = 1300. Passt.\n\n**2. Gesetze**\n\nIch benutze das Kommutativgesetz (vertauschen, z. B. 78 und 54 oder 13 und 4) und das Assoziativgesetz (anders klammern, sodass 46 + 54 bzw. 25 · 4 zuerst kommt). Das darf ich, weil in der ersten Rechnung nur addiert und in der zweiten nur multipliziert wird, und für diese beiden Rechenarten gelten die Gesetze.\n\n**3. Prüfung der Kasse**\n\nDie Rechnung im Heft ist falsch. 35 − 15 = 20 und 90 − 20 = 70, aber richtig ist von links nach rechts: 90 − 35 = 55 und 55 − 15 = **40**.\n\nDer Fehler ist, dass anders geklammert wurde. Beim Subtrahieren gilt das Assoziativgesetz nicht. Wenn man die beiden Ausgaben zusammenfassen will, muss man sie addieren: 90 − (35 + 15) = 90 − 50 = 40. Das passt auch zur Geschichte, weil beide Beträge weggehen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Alles richtig, und gut begründet. Summe, Produkt und der Fehler bei der Subtraktion sitzen. Besonders schön ist, dass du $90-(35+15)$ als richtige Art des Zusammenfassens gefunden hast.\n\nZwei Situationen haben wir noch nicht angeschaut: gemischte Rechenarten und Geteiltaufgaben. Dazu eine letzte kleine Runde aus dem Vereinsheft:\n\n1. Jemand rechnet $6+4\\cdot25=(6+4)\\cdot25=250$. Darf man so klammern? Begründe und gib das richtige Ergebnis an.\n2. Jemand rechnet $80:8:2=80:(8:2)=20$. Prüfe auch das.\n3. Berechne $67-29+33$ geschickt und erkläre, warum deine Umstellung erlaubt ist."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "191c67db-44a8-4f63-994a-d85e8e301194",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.5,
+    "learner": 4.3
+   }
+  },
+  {
+   "index": 88,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. 6 + 4 · 25**\n\nNein, so darf man nicht klammern. Es gilt Punkt vor Strich, also gehört die 4 zuerst zur 25. Die Klammer (6 + 4) ändert die Rechnung, und das Assoziativgesetz hilft hier nicht, weil es nur für reine Addition oder reine Multiplikation gilt.\n\nRichtig: 6 + 4 · 25 = 6 + 100 = **106**\n\n**2. 80 : 8 : 2**\n\nDas ist auch falsch. Ohne Klammern rechnet man von links nach rechts: 80 : 8 = 10 und 10 : 2 = **5**. Beim Dividieren gilt das Assoziativgesetz nicht, denn 80 : (8 : 2) = 80 : 4 = 20 ist etwas anderes.\n\nWenn man zusammenfassen will: 80 : (8 · 2) = 80 : 16 = 5. Passt.\n\n**3. 67 − 29 + 33**\n\n67 − 29 + 33 = 67 + 33 − 29 = 100 − 29 = **71**\n\nDas ist erlaubt, weil ich die Rechenzeichen mit ihren Zahlen mitnehme. Man kann − 29 als + (−29) lesen, dann ist alles eine Addition und ich darf vertauschen. Ohne negative Zahlen gesagt: Ob ich erst 29 wegnehme und dann 33 dazugebe oder umgekehrt, am Ende kommt dasselbe heraus.\n\nProbe: 67 − 29 = 38 und 38 + 33 = 71. Passt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Stark gelöst, alle drei Teile stimmen:\n\n- **Gemischte Rechnung:** Du hast erkannt, dass die 4 wegen Punkt vor Strich zur 25 gehört, und kommst richtig auf 106.\n- **Geteilt:** Von links nach rechts ergibt sich 5, und $80:(8\\cdot2)$ ist die richtige Art zusammenzufassen.\n- **Umstellen mit Minus:** Die 29 behält ihr Minuszeichen, deshalb darfst du zuerst $67+33$ rechnen.\n\n**„Rechenvorteile mit Kommutativ- und Assoziativgesetz nutzen“ hast du damit nach meiner Einschätzung sicher drauf, und das ist gespeichert.**\n\nAls Nächstes käme die Prüfungsaufgabe **„Freie Plätze in der Tiefgarage“** (12 Punkte). Die bearbeitest du allein und gibst sie einmal vollständig ab.\n\nMöchtest du damit weitermachen, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "191c67db-44a8-4f63-994a-d85e8e301194",
+      "expectedStateVersion": 43,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "191c67db-44a8-4f63-994a-d85e8e301194",
+      "savedMastery": 1,
+      "stateVersion": 44,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d7f9836b-abdc-543e-98bb-d4cbf2887a78",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d7f9836b-abdc-543e-98bb-d4cbf2887a78",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.9,
+    "learner": 5.5
+   }
+  },
+  {
+   "index": 89,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Freie Plätze in der Tiefgarage\n\nDas ist eine Prüfungsaufgabe mit höchstens **12 Punkten**. Bearbeite alle Teile allein und gib sie einmal vollständig ab. Text reicht.\n\n---\n\nEine Tiefgarage hat $320$ Plätze auf vier Ebenen.\n\n| Tag | Autos | außerdem |\n|---|---|---|\n| Montag | $45$ auf jeder Ebene | $60$ Plätze gesperrt |\n| Dienstag | $45$ auf jeder Ebene | $60$ zusätzliche Plätze im Hof |\n\n**A.** Ein Computer berechnet die freien Plätze, an einem Tag mit $320-4\\cdot45+60$ und an dem anderen mit $320-(4\\cdot45+60)$. Welcher Term gehört zu welchem Tag? Begründe und berechne beide Werte Schritt für Schritt.\n\n**B.** Der Drucker an der Kasse druckt keine Klammern. Auf einem Zettel steht $90-12+6\\cdot3=36$. Welchen Wert hat die linke Seite ohne Klammern? Setze Klammern so, dass die Rechnung stimmt, und zeige jeden Schritt.\n\n**C.** Am Morgen stehen $174$ Autos in der Garage. Dann fahren $57$ hinaus, $36$ hinein und $43$ hinaus. Berechne $174-57+36-43$ auf einem geschickten Weg, den du im Kopf schaffst. Schreibe den Weg auf und begründe, warum er erlaubt ist.\n\n**D.** Ein Team hängt $96$ Lampen auf: gleich viele in jeden der $8$ Gänge und dort gleich viele an jede der $2$ Wände. Für die Lampen an einer Wand rechnet Leon $96:8:2$ so: „$8:2=4$ und $96:4=24$. Zusammenfassen darf man immer.“ Was sagst du dazu? Begründe und gib an, wie viele Lampen an einer Wand hängen. Wie kann Leon mit $8$ und $2$ in einem Schritt richtig rechnen?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d7f9836b-abdc-543e-98bb-d4cbf2887a78",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.2,
+    "learner": 1.3
+   }
+  },
+  {
+   "index": 90,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Welcher Term gehört zu welchem Tag?**\n\nAutos stehen an beiden Tagen 4 · 45 in der Garage.\n\n- **Montag: 320 − (4 · 45 + 60).** Die Autos und die gesperrten Plätze fallen beide weg. Deshalb werden sie zuerst zusammengezählt und dann abgezogen.\n  4 · 45 = 180, dann 180 + 60 = 240, dann 320 − 240 = **80 freie Plätze**\n- **Dienstag: 320 − 4 · 45 + 60.** Die Autos fallen weg, die Plätze im Hof kommen dazu.\n  4 · 45 = 180, dann 320 − 180 = 140, dann 140 + 60 = **200 freie Plätze**\n\n**B. Der Zettel ohne Klammern**\n\nOhne Klammern gilt Punkt vor Strich, danach von links nach rechts:\n6 · 3 = 18, dann 90 − 12 = 78, dann 78 + 18 = **96**, also nicht 36.\n\nMit Klammern: **90 − (12 + 6) · 3 = 36**\n\n1. 12 + 6 = 18\n2. 18 · 3 = 54\n3. 90 − 54 = 36 ✓\n\n**C. 174 − 57 + 36 − 43**\n\n174 − 57 + 36 − 43 = (174 + 36) − (57 + 43) = 210 − 100 = **110 Autos**\n\nDas ist erlaubt, weil jede Zahl ihr Rechenzeichen behält: 174 und 36 kommen dazu, 57 und 43 gehen weg. Die Reihenfolge darf ich dann tauschen. Und erst 57 und dann 43 abziehen ist dasselbe, wie beide zusammen (100) abzuziehen.\n\nProbe: 174 − 57 = 117, 117 + 36 = 153, 153 − 43 = 110 ✓\n\n**D. Die Lampen**\n\nLeon hat unrecht. Man darf nicht immer anders zusammenfassen, denn beim Dividieren gilt das Assoziativgesetz nicht. Er hat 96 : (8 : 2) gerechnet, obwohl man ohne Klammern von links nach rechts rechnet:\n\n96 : 8 = 12 (Lampen pro Gang), 12 : 2 = **6 Lampen pro Wand**\n\nIn einem Schritt: **96 : (8 · 2)** = 96 : 16 = 6. Es gibt nämlich 8 · 2 = 16 Wände, auf die die Lampen gleich verteilt werden.\n\nProbe: 6 · 16 = 96 ✓ (Mit Leons 24 wären es 24 · 16 = 384 Lampen, das sind viel zu viele.)\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**12 von 12 Punkten, bestanden.** Das ist nach meiner Einschätzung sicher gekonnt und gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** | 3/3 | Richtige Zuordnung mit Begründung (gesperrte Plätze fallen wie die Autos weg), dazu 80 und 200 |\n| **B** | 3/3 | Ohne Klammern 96, mit $90-(12+6)\\cdot3=36$, alle Schritte gezeigt |\n| **C** | 3/3 | $(174+36)-(57+43)=110$, jede Zahl behält ihr Rechenzeichen |\n| **D** | 3/3 | Leon widersprochen, 6 Lampen pro Wand, richtig in einem Schritt mit $96:(8\\cdot2)$ |\n\n**Vergleich mit der Musterlösung:** Deine Wege entsprechen ihr. Bei C begründet sie es so: Der Term ist die Summe $174+(-57)+36+(-43)$, und in einer Summe darf man vertauschen und zusammenfassen. Das ist eine knappe Begründung, die du dir für später merken kannst.\n\nAls Nächstes käme **„Multiplikation und ganzzahlige Division als Umkehroperationen nutzen“**. Passt es, damit weiterzumachen, oder möchtest du noch Fragen zur Prüfung stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "d7f9836b-abdc-543e-98bb-d4cbf2887a78",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d7f9836b-abdc-543e-98bb-d4cbf2887a78",
+      "expectedStateVersion": 44,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d7f9836b-abdc-543e-98bb-d4cbf2887a78",
+      "savedMastery": 1,
+      "stateVersion": 45,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "cafd6520-c4af-4109-9863-cc49ba6fad4d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "cafd6520-c4af-4109-9863-cc49ba6fad4d",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 10,
+    "learner": 8.3
+   }
+  }
+ ]
+}

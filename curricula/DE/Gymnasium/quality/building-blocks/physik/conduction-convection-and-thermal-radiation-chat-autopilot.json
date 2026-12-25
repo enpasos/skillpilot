@@ -1,0 +1,820 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+ "unitId": "2e263be0-522f-537c-b3b5-adb3339fe713",
+ "label": "conduction-convection-and-thermal-radiation",
+ "title": "Wärmeleitung, Strömung und Wärmestrahlung",
+ "taskId": "08f14929-373e-5b06-a3e2-2bac4a4e751f",
+ "contentSha256": "sha256:7d978fda4698b55a0c83941cbd6993a7945bdac4de4f448883e022ec104ef7a4",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "goalChoice: in turn 81 the backend offered fbe0faae-7fba-482b-888e-341f926770f3 with AutoPilot on but named no choice; the coach started it at the learner's request",
+  "assessment conduction-convection-and-thermal-radiation: 2 learner message(s) before the hand-in",
+  "pause Wärmeleitung, Strömung und Wärmestrahlung: it fell at the closing task, because the goal was stored before the pause could fall"
+ ],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendBuild": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:20cf8fae78a9faf3f6a9d29f8534e8f5122b8eb3b215771937eada5bf032b802"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:417c4dd315fd928b9448c6a79bd8798a3b8cb445bf6dd30e6bed59eb373d0e00",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  },
+  {
+   "fromConversation": 31,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:31c3e2f41f9456a07ebfbf3d7814ccd1751ca32197f98da3c79f6ef745373371",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:caa6c1d46389ad11f7b612e441b23dadb8c89980a429acc95bd0b2768cf81226",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fb7aeee99f3e3138ac643f4739fe95220722f33bfa7641d85560436b86b0460e"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "7",
+  "focus": "Klasse 7",
+  "blocks": 16,
+  "sequence": [
+   "shadows-and-images-in-the-ray-model-of-light",
+   "effects-of-electric-current",
+   "scattering-and-absorption-of-light",
+   "reading-a-journey-from-a-distance-time-graph",
+   "conduction-convection-and-thermal-radiation",
+   "how-sound-travels-through-different-materials",
+   "pitch-and-loudness-in-musical-instruments",
+   "hearing-and-hearing-protection",
+   "kinetic-gravitational-potential-and-elastic-potential-energy",
+   "finding-the-density-of-a-sample",
+   "average-rate-of-change-of-a-measured-quantity-over-time",
+   "magnetic-poles-and-field-lines",
+   "power-as-energy-transferred-per-unit-time"
+  ],
+  "leftOpen": [
+   "Prüfungsaufgabe: Mondphasen und Finsternisse räumlich erklären",
+   "Prüfungsaufgabe: Reflexionsgesetz und ebenes Spiegelbild untersuchen",
+   "Prüfungsaufgabe: Brechung und scheinbare Lage in drei Anordnungen"
+  ],
+  "status": "interrupted",
+  "turns": 202,
+  "conversations": 30,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/physik-7/autopilot/walk-autopilot-transcript-202.json",
+   "finalSha256": "sha256:d2c932fb1cfac4335338470c84cac73b323833276b5f43387ca5122c6233f84c",
+   "sha256": "sha256:d8ad242b3638de0fedd4b0c8a5cf8e2ecadc2773d68783af4575e30c00f53b38",
+   "bytes": 665374,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 43,
+  "restoredOpenings": [
+   "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 78,
+   "firstGoalId": "fbe0faae-7fba-482b-888e-341f926770f3",
+   "chosenBy": "learner in chat, offered without an AutoPilot choice",
+   "startedInTurn": 81
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "fbe0faae-7fba-482b-888e-341f926770f3",
+     "completed": true,
+     "turn": 82,
+     "conversation": 12,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 85,
+   "conversation": 12,
+   "stoppedAtGoalId": "08f14929-373e-5b06-a3e2-2bac4a4e751f",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 13,
+   "turn": 86,
+   "newLearningSession": true,
+   "resumedAtGoalId": "08f14929-373e-5b06-a3e2-2bac4a4e751f",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "08f14929-373e-5b06-a3e2-2bac4a4e751f",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:7d8f80236ac3d3c2c15f859d149c28cae2aa902730317749bdc086f38c5e8f11",
+    "rubricRevision": "sha256:e8d63bd9641d3f1a1a36755277d1fd257ec9bccc5cdfd2970dd06b834001bdf6",
+    "fingerprint": "sha256:2462cd26251660bb44ed1f838ddbc5493b7b0acf4c3cf8dac76bbc3691f1eb7f",
+    "passedAt": "2026-12-25T21:47:32.634224Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 84,
+   "taskCoverage": 0.983,
+   "handedInTurn": 87,
+   "evaluatedInTurn": 87,
+   "learnerMessagesBeforeHandIn": 2,
+   "savedInTurn": 87,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 87,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:7d8f80236ac3d3c2c15f859d149c28cae2aa902730317749bdc086f38c5e8f11",
+    "rubricRevision": "sha256:e8d63bd9641d3f1a1a36755277d1fd257ec9bccc5cdfd2970dd06b834001bdf6",
+    "fingerprint": "sha256:2462cd26251660bb44ed1f838ddbc5493b7b0acf4c3cf8dac76bbc3691f1eb7f",
+    "passedAt": "2026-12-25T21:47:32.634224Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "1a0dd12c-f30f-5e62-860b-93e393db9ce8",
+   "toTitle": "Prüfungsaufgabe: Mondphasen und Finsternisse räumlich erklären",
+   "to": {
+    "outside": true
+   },
+   "turn": 87,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 81,
+   "goalId": "fbe0faae-7fba-482b-888e-341f926770f3",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 12,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 84,
+   "goalId": "08f14929-373e-5b06-a3e2-2bac4a4e751f",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": true,
+   "offered": 13
+  },
+  {
+   "turn": 87,
+   "goalId": "1a0dd12c-f30f-5e62-860b-93e393db9ce8",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 12,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T21:45:11.786Z",
+   "endedAt": "2026-12-25T21:47:07.604Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 13,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T21:47:08.066Z",
+   "endedAt": "2026-12-25T21:47:37.681Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "fbe0faae-7fba-482b-888e-341f926770f3": "Wärmeleitung, Konvektion und Wärmestrahlung unterscheiden",
+  "08f14929-373e-5b06-a3e2-2bac4a4e751f": "Zwei Thermoskannen und ein Becher",
+  "1a0dd12c-f30f-5e62-860b-93e393db9ce8": "Prüfungsaufgabe: Mondphasen und Finsternisse räumlich erklären",
+  "0656689b-3590-5859-9fe9-c50fd9cb30d8": "Die Kamera auf dem Mond",
+  "d01eab0c-35d5-5b3f-b683-4e591dc19b00": "Lernkarten zum Grundwissen der Sekundarstufe I"
+ },
+ "cost": {
+  "coachUsd": 0.4703,
+  "learnerUsd": 0.0533,
+  "totalUsd": 0.5236
+ },
+ "startedAt": "2026-12-25T21:45:11.786Z",
+ "finishedAt": "2026-12-25T21:47:37.681Z",
+ "transcript": [
+  {
+   "index": 78,
+   "conversation": 12,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Prüfungsaufgabe: Mondphasen und Finsternisse räumlich erklären\n\nDas ist eine Prüfung mit maximal **24 BE**. Bearbeite alle vier Teile selbstständig und gib sie **einmal gesammelt** ab. Vorher gebe ich keine Hinweise und prüfe nichts. Die Zeichnungen brauche ich wirklich als Zeichnungen, zum Beispiel als gut lesbare Fotos. Die Erklärungen kannst du schreiben oder sprechen.\n\n---\n\n**Modellvorgabe:**\nFür die Phasenskizzen betrachten Sie das System senkrecht von der Nordseite der Erdbahnebene. Die Erde liegt in der Mitte, die Sonne weit links außerhalb der Skizze; paralleles Sonnenlicht läuft von links nach rechts. Der Mond bewegt sich in dieser Draufsicht gegen den Uhrzeigersinn. Größen und Abstände sind nicht maßstäblich.\n\n**Aufgaben:**\n\n1. Tragen Sie Neumond, erstes Viertel und Vollmond an den dadurch eindeutig festgelegten Stellen der Mondbahn ein. Markieren Sie jeweils die von der Sonne beleuchtete Mondhälfte und leiten Sie den von der Erde sichtbaren beleuchteten Anteil ab. **(8 BE)**\n\n2. Begründen Sie, warum die regelmäßigen Mondphasen nicht durch den Erdschatten entstehen. Nutzen Sie insbesondere die räumliche Stellung beim ersten Viertel. **(4 BE)**\n\n3. Fertigen Sie getrennte Strahlenskizzen für eine Sonnenfinsternis und eine Mondfinsternis an. Stellen Sie die Sonne in beiden Finsternisskizzen als ausgedehnte Lichtquelle dar und verwenden Sie Randstrahlen von gegenüberliegenden Sonnenrändern, um Kern- und Halbschatten abzugrenzen. Ordnen Sie bei der **Sonnenfinsternis** Orte auf der Erdoberfläche einer totalen beziehungsweise partiellen Sonnenfinsternis zu. Zeichnen Sie bei der **Mondfinsternis** einmal den Mond vollständig im Kernschatten der Erde und einmal nur teilweise im Kernschatten und erklären Sie daraus totale beziehungsweise partielle Mondfinsternis. **(8 BE)**\n\n4. Erklären Sie, warum trotz Neu- beziehungsweise Vollmond meistens keine Finsternis eintritt. Nutzen Sie dazu qualitativ die Neigung der Mondbahnebene gegenüber der Erdbahnebene. **(4 BE)**"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 37,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1a0dd12c-f30f-5e62-860b-93e393db9ce8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "0656689b-3590-5859-9fe9-c50fd9cb30d8"
+       ],
+       "offered": 12
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1a0dd12c-f30f-5e62-860b-93e393db9ce8",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.6
+   }
+  },
+  {
+   "index": 81,
+   "conversation": 12,
+   "step": "leave",
+   "preparedStart": false,
+   "learner": "Ich möchte das hier offen lassen und mit einem anderen Lernziel weitermachen.",
+   "coach": [
+    "Dein aktives Lernziel: Wärmeleitung, Konvektion und Wärmestrahlung unterscheiden\n\nDie Mondphasen-Prüfung bleibt offen, du kannst sie später nachholen.\n\n**Worum geht es?** Im Sommer wird es auf dem Dachboden sehr heiß. Die Energie von der Sonne nimmt dabei nacheinander drei Wege. Unterscheiden kannst du sie mit zwei Fragen: **Braucht der Weg einen Stoff? Und wandert der Stoff mit?**\n\n| Weg | Beispiel Dachboden | Stoff nötig? | Wandert er mit? |\n|---|---|---|---|\n| **Wärmestrahlung** | Sonne → Dachziegel, durch den leeren Weltraum | nein | – |\n| **Wärmeleitung** | von der Außenseite der Ziegel zur Innenseite: Teilchen stoßen ihre Nachbarn an | ja | nein |\n| **Konvektion** | Die Luft an den heißen Ziegeln wird warm, steigt auf, kühlere strömt nach | ja (Flüssigkeit oder Gas) | ja |\n\n**Jetzt du: Winter in der Fahrradwerkstatt**\n\nIm Winter helfen in der Fahrradwerkstatt ein Ofen und ein glühender Heizstrahler, der unter der Decke hängt. Vier Dinge fallen auf.\n\n- Unter dem Heizstrahler wird dein Gesicht sofort warm, obwohl warme Luft nach oben steigt.\n- Ein langer Schraubenschlüssel liegt mit einem Ende auf dem Ofen. Bald ist auch das andere Ende heiß.\n- Hoch über dem Ofen flattert ein Papierstreifen.\n- Enno zieht seiner Trinkflasche mit kaltem Wasser eine Wollmütze über. Sein Freund warnt: „Wolle wärmt. Dann wird dein Wasser schneller warm.“\n\nWelcher Weg der Wärme steckt jeweils hinter den ersten drei Beobachtungen? Begründe mit den beiden Fragen, ob ein Stoff nötig ist und ob er mitwandert. Was sagst du zu der Warnung?\n\nFotos brauchst du dafür nicht. Wenn etwas unklar ist, frag einfach vorher nach."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "fbe0faae-7fba-482b-888e-341f926770f3",
+      "redirect": true,
+      "expectedStateVersion": 37,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 38
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 38,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "fbe0faae-7fba-482b-888e-341f926770f3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "1a0dd12c-f30f-5e62-860b-93e393db9ce8"
+       ],
+       "offered": 12
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "fbe0faae-7fba-482b-888e-341f926770f3",
+      "expectedStateVersion": 38,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fbe0faae-7fba-482b-888e-341f926770f3",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.9
+   }
+  },
+  {
+   "index": 82,
+   "conversation": 12,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "**1. Unter dem Heizstrahler: Wärmestrahlung**\nDie warme Luft steigt nach oben, also vom Gesicht weg. Sie kann die Wärme deshalb nicht nach unten bringen. Die Strahlung braucht keinen Stoff und kommt direkt vom glühenden Stab zu meinem Gesicht. Dafür spricht auch, dass es *sofort* warm wird.\n\n**2. Schraubenschlüssel: Wärmeleitung**\nHier ist ein Stoff nötig, das Metall, aber er wandert nicht mit. Die Teilchen am Ofen schwingen stärker und stoßen ihre Nachbarn an, bis die Energie am anderen Ende ankommt. Der Schlüssel selbst bleibt, wo er ist.\n\n**3. Papierstreifen: Konvektion**\nEin Stoff ist nötig, die Luft, und er wandert mit. Die Luft über dem Ofen wird warm, dehnt sich aus, wird dadurch weniger dicht und steigt auf. Von unten und von der Seite strömt kühlere Luft nach. Die aufsteigende Luft bringt den Streifen zum Flattern.\n\n**4. Warnung wegen der Mütze**\nDer Freund hat nicht recht. Wolle erzeugt selbst keine Wärme. Sie fühlt sich nur warm an, weil sie *unsere* Körperwärme schlecht nach außen lässt. In der Wolle ist viel Luft eingeschlossen, die schlecht leitet und kaum strömen kann. Bei der Flasche ist das Wasser kälter als die Werkstattluft (ich nehme an, dass es durch den Ofen dort warm ist). Die Energie will also von außen nach innen, und die Mütze bremst das. Das Wasser wird deshalb **langsamer** warm. Außerdem schirmt die Mütze etwas von der Strahlung des Heizstrahlers ab.\n\nKurz geprüft: Die Energie geht immer von warm nach kalt, und eine Dämmung bremst sie in beide Richtungen.",
+   "coach": [
+    "**Sehr gut, alles richtig.** Dieses Lernziel hast du nach meiner Einschätzung erreicht, und es ist gespeichert.\n\n- **Heizstrahler:** Du hast die Konvektion begründet ausgeschlossen, denn warme Luft steigt nach oben und damit vom Gesicht weg.\n- **Schraubenschlüssel und Papierstreifen:** Beide Male hast du sauber getrennt, ob der Stoff mitwandert. Beim Papierstreifen hast du auch erklärt, *warum* die Luft aufsteigt.\n- **Wollmütze:** Das war der stärkste Teil. Eine Dämmung bremst die Energie in beide Richtungen, deshalb bleibt das kalte Wasser länger kalt. Auch deine Annahme zur Lufttemperatur hast du offen genannt.\n\nAls Nächstes ist **1 Lernkarte** aus dieser Einheit fällig. Danach kannst du dir ein neues Lernziel aussuchen, zum Beispiel „Mechanische Energieformen qualitativ unterscheiden“.\n\n**Sollen wir mit der Lernkarte weitermachen, oder hast du noch Fragen zur Wärmeübertragung?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "fbe0faae-7fba-482b-888e-341f926770f3",
+      "expectedStateVersion": 38,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "fbe0faae-7fba-482b-888e-341f926770f3",
+      "savedMastery": 1,
+      "stateVersion": 39,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "1a0dd12c-f30f-5e62-860b-93e393db9ce8"
+       ],
+       "offered": 13
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.5,
+    "learner": 5.5
+   }
+  },
+  {
+   "index": 83,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**1 Lernkarte** aus dieser Einheit ist fällig. Übe sie in der Kartenansicht und schreib mir danach kurz, dann geht es weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "d01eab0c-35d5-5b3f-b683-4e591dc19b00",
+      "practiceScopeId": "physics-j7",
+      "expectedStateVersion": 39,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 39,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.2,
+    "learner": 2
+   }
+  },
+  {
+   "index": 84,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich habe die Lernkarte geübt, wir können weitermachen.",
+   "coach": [
+    "Ich habe das nächste Lernziel gestartet und zeige dir jetzt die Aufgabe.\n\nDein aktives Lernziel: Zwei Thermoskannen und ein Becher\n\nDas ist eine Prüfung mit maximal **12 BE**. Bearbeite alle Teile selbstständig und gib sie **einmal gesammelt** ab. Vorher gebe ich keine Hinweise und prüfe nichts. Du kannst alles als Text abgeben, Zeichnungen oder Fotos brauchst du nicht.\n\n---\n\nEine Thermoskanne mit heißem Tee hat eine innere und eine äußere Wand aus Stahl. Im Spalt dazwischen ist fast nichts, auch kaum Luft. Zum Spalt hin glänzen beide Wände wie Spiegel.\n\n**A.** Silas sagt: „Wo nichts ist, kommt auch keine Wärme durch.“ Prüfe das für alle drei Wege der Wärme. Wozu glänzen die Wände?\n\n**B.** Eine zweite Kanne derselben Bauart ist schon alt. Ihr Stopfen schließt dicht, sie hat keine Delle, und ihre Wände glänzen noch. Trotzdem kühlt der Tee darin viel schneller ab als in der ersten Kanne. Ihre äußere Wand wird dabei überall warm. Was muss sich in der alten Kanne verändert haben? Auf welchen Wegen kommt jetzt mehr Wärme nach außen? Begründe.\n\n**C.** Rosa gießt heißen Tee in einen dunklen Becher und hält die Hand einige Zentimeter daneben. Die Hand wird warm. Sobald Rosa ein Blatt blanke Alufolie dazwischen hält, ist davon nichts mehr zu spüren. Dann hält sie die Hand gleich weit über den Becher. Dort ist es viel wärmer als daneben. Auf welchem Weg kommt die Wärme neben dem Becher zur Hand? Welcher Weg kommt über dem Becher dazu? Begründe beides.\n\n**D.** Der Becher steht auf einer Steinplatte. Nach einer Weile ist die Platte unter dem Becher auch auf ihrer Unterseite warm. Femi sagt: „Vom Tee kann das nicht kommen. Wärme steigt immer nach oben.“ Erkläre, wie die Wärme durch die Platte kommt. Was ist an Femis zweitem Satz richtig, was ist falsch?\n\nStichworte genügen, wenn man deinen Gedanken erkennt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 40,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "08f14929-373e-5b06-a3e2-2bac4a4e751f",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "1a0dd12c-f30f-5e62-860b-93e393db9ce8"
+       ],
+       "offered": 13
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 40,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 40,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "08f14929-373e-5b06-a3e2-2bac4a4e751f",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "1a0dd12c-f30f-5e62-860b-93e393db9ce8"
+       ],
+       "offered": 13
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "08f14929-373e-5b06-a3e2-2bac4a4e751f",
+      "expectedStateVersion": 40,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 41
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 41,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "08f14929-373e-5b06-a3e2-2bac4a4e751f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "1a0dd12c-f30f-5e62-860b-93e393db9ce8"
+       ],
+       "offered": 12
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "08f14929-373e-5b06-a3e2-2bac4a4e751f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.6,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 85,
+   "conversation": 12,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir hören hier auf. Die Thermoskannen-Aufgabe ist noch nicht abgegeben und wird deshalb nicht bewertet. Dein Erfolg zur Wärmeübertragung ist gespeichert.\n\nWenn du weitermachen willst, starte auf [skillpilot.com](https://skillpilot.com/) wieder mit **„Lernen starten“**. Schöne Weihnachtstage!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "08f14929-373e-5b06-a3e2-2bac4a4e751f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.7
+   }
+  },
+  {
+   "index": 86,
+   "conversation": 13,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Zwei Thermoskannen und ein Becher\n\nDas ist eine Prüfungsaufgabe mit maximal **12 Punkten**. Sie läuft wie eine schriftliche Arbeit: Du bearbeitest alle Teile allein und gibst sie **einmal vollständig** ab. Vorher gibt es keine Hinweise oder Rückmeldungen.\n\n---\n\n### Zwei Thermoskannen und ein Becher\n\nEine Thermoskanne mit heißem Tee hat eine innere und eine äußere Wand aus Stahl. Im Spalt dazwischen ist fast nichts, auch kaum Luft. Zum Spalt hin glänzen beide Wände wie Spiegel.\n\n**A.** Silas sagt: „Wo nichts ist, kommt auch keine Wärme durch.“ Prüfe das für alle drei Wege der Wärme. Wozu glänzen die Wände?\n\n**B.** Eine zweite Kanne derselben Bauart ist schon alt. Ihr Stopfen schließt dicht, sie hat keine Delle, und ihre Wände glänzen noch. Trotzdem kühlt der Tee darin viel schneller ab als in der ersten Kanne. Ihre äußere Wand wird dabei überall warm. Was muss sich in der alten Kanne verändert haben? Auf welchen Wegen kommt jetzt mehr Wärme nach außen? Begründe.\n\n**C.** Rosa gießt heißen Tee in einen dunklen Becher und hält die Hand einige Zentimeter daneben. Die Hand wird warm. Sobald Rosa ein Blatt blanke Alufolie dazwischen hält, ist davon nichts mehr zu spüren. Dann hält sie die Hand gleich weit über den Becher. Dort ist es viel wärmer als daneben. Auf welchem Weg kommt die Wärme neben dem Becher zur Hand? Welcher Weg kommt über dem Becher dazu? Begründe beides.\n\n**D.** Der Becher steht auf einer Steinplatte. Nach einer Weile ist die Platte unter dem Becher auch auf ihrer Unterseite warm. Femi sagt: „Vom Tee kann das nicht kommen. Wärme steigt immer nach oben.“ Erkläre, wie die Wärme durch die Platte kommt. Was ist an Femis zweitem Satz richtig, was ist falsch?\n\n---\n\nDu kannst alles als Text abgeben. Stichworte genügen, wenn man deinen Gedanken erkennt."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 41,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "08f14929-373e-5b06-a3e2-2bac4a4e751f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "1a0dd12c-f30f-5e62-860b-93e393db9ce8"
+       ],
+       "offered": 12
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "08f14929-373e-5b06-a3e2-2bac4a4e751f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.7
+   }
+  },
+  {
+   "index": 87,
+   "conversation": 13,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A.** Silas hat nur zum Teil recht.\n- **Wärmeleitung:** Sie braucht Teilchen, die ihre Bewegung an Nachbarteilchen weitergeben. Im fast leeren Spalt sind kaum welche, also geht durch den Spalt fast nichts.\n- **Konvektion (Wärmeströmung):** Dabei strömt warmer Stoff, z. B. Luft, und nimmt die Wärme mit. Ohne Luft gibt es das im Spalt auch so gut wie nicht.\n- **Wärmestrahlung:** Sie braucht keinen Stoff und kommt auch durchs Vakuum (so wie die Sonnenwärme zur Erde). Hier ist Silas' Satz also falsch.\n\nDie glänzenden Wände helfen gegen die Strahlung: Die heiße innere Wand sendet wenig Strahlung aus, und die äußere Wand wirft das meiste davon zurück.\n\nÜber den Stopfen und den Rand oben, wo die beiden Stahlwände verbunden sind, geht trotzdem etwas Wärme verloren.\n\n**B.** In den Spalt muss Luft gekommen sein, z. B. durch eine undichte Stelle, also ist das Vakuum weg. Stopfen, Delle und Glanz scheiden als Ursache aus.\n- Jetzt gibt es im Spalt **Wärmeleitung** durch die Luftteilchen von der inneren zur äußeren Wand.\n- Dazu kommt **Konvektion:** Die Luft wird an der heißen inneren Wand warm, dehnt sich aus, wird leichter (geringere Dichte) und steigt auf. An der kühleren äußeren Wand kühlt sie ab und sinkt wieder. So entsteht ein Kreislauf, der Wärme nach außen trägt.\n- Die **Strahlung** bleibt ungefähr wie vorher, weil die Wände noch glänzen.\n\nDeshalb wird die äußere Wand überall warm und gibt die Wärme an die Umgebung ab.\n\n**C.** Neben dem Becher kommt die Wärme vor allem durch **Strahlung** zur Hand. Begründung: Die Alufolie hält sie sofort ab, weil sie die Strahlung zurückwirft. Leitung durch Luft ist sehr schlecht, und die warme Luft steigt nach oben und strömt nicht zur Seite zur Hand.\n\nÜber dem Becher kommt **Konvektion** dazu: Die Luft über dem heißen Tee wird erwärmt, hat dann eine geringere Dichte und steigt zur Hand auf. Auch der Dampf steigt mit auf. Darum ist es dort bei gleichem Abstand viel wärmer.\n\n**D.** Durch die Steinplatte kommt die Wärme durch **Wärmeleitung**. Der Tee erwärmt den Becherboden, der die oberste Schicht der Platte. Die Teilchen dort schwingen stärker und stoßen ihre Nachbarn an, so wird die Bewegung Schicht für Schicht nach unten weitergegeben. Die Teilchen selbst wandern dabei nicht.\n\nFemis zweiter Satz: Richtig ist, dass warme Luft oder warmes Wasser nach oben steigt, also bei der Konvektion. Falsch ist das „immer“: Bei der Leitung geht die Wärme in jede Richtung von der wärmeren zur kälteren Stelle, auch nach unten. Strahlung geht auch in alle Richtungen. Also kann die Wärme doch vom Tee kommen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "## 12 von 12 Punkten: bestanden 🎉\n\nNach meiner Bewertung beherrschst du **„Zwei Thermoskannen und ein Becher“**, und das ist gespeichert. Zum Bestehen waren 10 Punkte nötig.\n\n| Teil | Punkte | Was gezählt hat |\n|---|---|---|\n| **A** | 3/3 | Du hast alle drei Wege richtig eingeordnet: Leitung und Konvektion fallen fast weg, Strahlung kommt durch. Auch den Zweck der glänzenden Wände hast du erklärt. |\n| **B** | 3/3 | Du hast auf eingedrungene Luft geschlossen und Leitung und Konvektion als die zusätzlichen Wege genannt. |\n| **C** | 3/3 | Neben dem Becher Strahlung, mit der Folie und der aufsteigenden Luft begründet. Darüber kommt Konvektion dazu. |\n| **D** | 3/3 | Du hast die Leitung durch den Stein mit Teilchen erklärt, die selbst nicht wandern, und Femis „immer“ richtig eingeschränkt. |\n\n**Im Vergleich zur Musterlösung** stimmen deine Gedanken in allen vier Teilen überein. Bei A bist du mit dem Wärmeverlust über Stopfen und Rand sogar darüber hinausgegangen.\n\nDer Kernsatz zu D lohnt sich zum Merken: Warme Luft und warmes Wasser steigen auf, **Wärme selbst** geht aber in jede Richtung, in der es kälter ist.\n\nAls Nächstes steht die **„Prüfungsaufgabe: Mondphasen und Finsternisse räumlich erklären“** an. Dafür brauchst du eigene Zeichnungen, zum Beispiel als Foto. Ist es okay, damit weiterzumachen, oder möchtest du noch Fragen zu den Thermoskannen klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "08f14929-373e-5b06-a3e2-2bac4a4e751f",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "08f14929-373e-5b06-a3e2-2bac4a4e751f",
+      "expectedStateVersion": 41,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "08f14929-373e-5b06-a3e2-2bac4a4e751f",
+      "savedMastery": 1,
+      "stateVersion": 42,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1a0dd12c-f30f-5e62-860b-93e393db9ce8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1a0dd12c-f30f-5e62-860b-93e393db9ce8",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11.9,
+    "learner": 8.8
+   }
+  }
+ ]
+}

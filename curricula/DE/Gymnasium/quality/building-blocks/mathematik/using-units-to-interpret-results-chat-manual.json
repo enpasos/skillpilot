@@ -1,0 +1,1464 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "2035f27a-05c7-517f-8075-7b939a307917",
+ "label": "using-units-to-interpret-results",
+ "title": "Rechenergebnisse mit Einheiten deuten",
+ "taskId": "820891a5-cd72-5e0c-bbf7-31d419972c75",
+ "contentSha256": "sha256:ddfcabc43235516aab88d783111c82fec07049a678b32fe7801d5122958eabfe",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "ea795a1be026a670b1c8b0370cf164cad5a4ba06",
+  "backendBuild": "ea795a1be026a670b1c8b0370cf164cad5a4ba06",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:d828ef472299438ebdbe77bba8bad317a49d68bf452577f3ffd6549f9bb3111a"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:31c3e2f41f9456a07ebfbf3d7814ccd1751ca32197f98da3c79f6ef745373371",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:caa6c1d46389ad11f7b612e441b23dadb8c89980a429acc95bd0b2768cf81226",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fb7aeee99f3e3138ac643f4739fe95220722f33bfa7641d85560436b86b0460e"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "5",
+  "focus": "Klasse 5",
+  "blocks": 17,
+  "sequence": [
+   "place-value-in-natural-numbers",
+   "choosing-the-right-calculation-for-a-word-problem",
+   "signs-order-and-distance-from-zero",
+   "adding-and-subtracting-positive-and-negative-numbers",
+   "order-of-operations-and-brackets-in-numerical-expressions",
+   "multiplying-and-dividing-positive-and-negative-numbers",
+   "finding-all-the-possibilities-without-counting-twice",
+   "solving-number-puzzles-by-working-backwards",
+   "spotting-divisors-and-finding-prime-factors",
+   "powers-and-the-zeros-in-large-numbers",
+   "estimating-and-measuring-with-familiar-units",
+   "using-units-to-interpret-results",
+   "points-and-shapes-on-a-coordinate-grid",
+   "measuring-angles-and-drawing-straight-lines",
+   "sorting-quadrilaterals-by-their-properties",
+   "distances-and-the-circumference-of-a-circle",
+   "perimeter-and-area-of-a-rectangle"
+  ],
+  "leftOpen": [
+   "Eine Länge fachgerecht messen",
+   "Aufgabe 1 (Jahrgangsstufe 5, 6 BE)"
+  ],
+  "status": "complete",
+  "turns": 282,
+  "conversations": 34,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-5/manual/walk-manual-transcript-282.json",
+   "finalSha256": "sha256:eeecb2dc36aa4c11314a2529ac77009f556241c0a80e673eea0f9a9c5bbfe3c8",
+   "sha256": "sha256:dbab13a2c29e013b9f32984c7cbdc3f5accb78e5c9adb48c9899fd408eab7b5a",
+   "bytes": 900774,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 1,
+  "restoredOpenings": [
+   "65365dce-f33f-49d8-9516-42f75883aa86"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 188,
+   "firstGoalId": "ca623958-c204-5d1b-bdd0-3f76765674cb",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 191
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "ca623958-c204-5d1b-bdd0-3f76765674cb",
+     "completed": true,
+     "turn": 193,
+     "conversation": 23,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "70f37fda-545f-51dc-a002-c8e435e5c4a5",
+     "completed": true,
+     "turn": 195,
+     "conversation": 23,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "314854a0-4e97-462e-9486-9fd83652e91d",
+     "completed": true,
+     "turn": 199,
+     "conversation": 24,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "f4df008d-fcd4-5ba3-821b-2ee8bd8a1180",
+     "completed": true,
+     "turn": 202,
+     "conversation": 24,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "1ef06ac4-4dc2-5400-ada5-f5ab2c5cf94c",
+     "completed": true,
+     "turn": 204,
+     "conversation": 24,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 5,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 197,
+   "conversation": 23,
+   "stoppedAtGoalId": "314854a0-4e97-462e-9486-9fd83652e91d",
+   "masteredBlockGoals": 2,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 24,
+   "turn": 198,
+   "newLearningSession": true,
+   "resumedAtGoalId": "314854a0-4e97-462e-9486-9fd83652e91d",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "820891a5-cd72-5e0c-bbf7-31d419972c75",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:6882f41d7d45b06f16a82116385995ff4e38c7d233bc18fca8ce645a9713edaf",
+    "rubricRevision": "sha256:d2c7e345522dcdb7fedb92de5b0e44ba20eebcdd4883afa41b01c35311c1295b",
+    "fingerprint": "sha256:9a0ab8c29cb0737b1282c83632ae66e0cc8a9558b93d79a041bdda46e716766d",
+    "passedAt": "2026-12-25T23:15:10.479693Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 205,
+   "taskCoverage": 1,
+   "handedInTurn": 206,
+   "evaluatedInTurn": 206,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 206,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 206,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:6882f41d7d45b06f16a82116385995ff4e38c7d233bc18fca8ce645a9713edaf",
+    "rubricRevision": "sha256:d2c7e345522dcdb7fedb92de5b0e44ba20eebcdd4883afa41b01c35311c1295b",
+    "fingerprint": "sha256:9a0ab8c29cb0737b1282c83632ae66e0cc8a9558b93d79a041bdda46e716766d",
+    "passedAt": "2026-12-25T23:15:10.479693Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "25593605-5e13-55cc-9a05-8f3d737e15e9",
+   "toTitle": "Punkte, Strecken und Geraden im Koordinatensystem darstellen",
+   "to": {
+    "block": "points-and-shapes-on-a-coordinate-grid",
+    "unitId": "bdf30f07-234f-55ac-b98f-c4cbb992bde6"
+   },
+   "turn": 207,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 191,
+   "goalId": "ca623958-c204-5d1b-bdd0-3f76765674cb",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 194,
+   "goalId": "70f37fda-545f-51dc-a002-c8e435e5c4a5",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 10,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 196,
+   "goalId": "314854a0-4e97-462e-9486-9fd83652e91d",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 9,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 200,
+   "goalId": "f4df008d-fcd4-5ba3-821b-2ee8bd8a1180",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 8,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 203,
+   "goalId": "1ef06ac4-4dc2-5400-ada5-f5ab2c5cf94c",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 8,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 205,
+   "goalId": "820891a5-cd72-5e0c-bbf7-31d419972c75",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 8,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 207,
+   "goalId": "25593605-5e13-55cc-9a05-8f3d737e15e9",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 23,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T23:11:25.002Z",
+   "endedAt": "2026-12-25T23:13:18.412Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 24,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T23:13:18.918Z",
+   "endedAt": "2026-12-25T23:15:29.073Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "ca623958-c204-5d1b-bdd0-3f76765674cb": "Mit Größen einheitengerecht rechnen und Ergebnisse deuten",
+  "70f37fda-545f-51dc-a002-c8e435e5c4a5": "Ergebnis im Kontext deuten",
+  "314854a0-4e97-462e-9486-9fd83652e91d": "Taschenrechner situationsgerecht nutzen",
+  "f4df008d-fcd4-5ba3-821b-2ee8bd8a1180": "Einheiten- und Dimensionscheck anwenden",
+  "1ef06ac4-4dc2-5400-ada5-f5ab2c5cf94c": "Kontrollrechnung mit Alternativmethode",
+  "820891a5-cd72-5e0c-bbf7-31d419972c75": "Honig mit der Post",
+  "25593605-5e13-55cc-9a05-8f3d737e15e9": "Punkte, Strecken und Geraden im Koordinatensystem darstellen",
+  "2c97548a-77d2-57ef-98f7-a6d06aab48c9": "Eine Länge fachgerecht messen",
+  "28d098ab-f33f-5baf-8261-f1c0c0f711fa": "Voraussetzung und Folgerung in Wenn-Dann-Aussagen unterscheiden"
+ },
+ "cost": {
+  "coachUsd": 0.8868,
+  "learnerUsd": 0.111,
+  "totalUsd": 0.9978
+ },
+ "startedAt": "2026-12-25T23:11:25.002Z",
+ "finishedAt": "2026-12-25T23:15:29.073Z",
+ "transcript": [
+  {
+   "index": 188,
+   "conversation": 23,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Eine Länge fachgerecht messen\n\nDas ist eine Prüfungsaufgabe mit **höchstens 6 BE**. Bearbeite alle drei Teile selbstständig und gib sie zusammen in einer Antwort ab. Vorher gebe ich keine Hinweise und keine Rückmeldung zu einzelnen Teilen.\n\n---\n\nDir stehen ein 15-cm-Lineal mit Millimeterteilung, ein 2-m-Maßband, eine Küchenwaage und eine Stoppuhr zur Verfügung. Der fest eingebundene Prüfstreifen in Abbildung 1 liegt mit seiner linken Kante genau am Nullstrich des abgebildeten Lineals. Jeder kleine Teilstrich entspricht \\(1\\,\\mathrm{mm}\\).\n\n![Prüfstreifen an einem Millimeterlineal](https://skillpilot.com/ai-assets/goal-visualizations/mathematik/2c97548a-77d2-57ef-98f7-a6d06aab48c9/2c97548a-77d2-57ef-98f7-a6d06aab48c9.png)\n\n**Abbildung 1:** Hashgebundenes Messdiagramm; die Nullmarke, alle Millimeterteilungen und die rechte Kante des Prüfstreifens sind vollständig sichtbar.\n\n1. Lege fest, welche Größe des Prüfstreifens du erfasst, und wähle aus den bereitliegenden Messmitteln ein geeignetes aus. Begründe die Wahl. **(2 BE)**\n2. Führe die Messung an Abbildung 1 durch: Prüfe den Nullpunkt, lies die rechte Kante auf der Millimeterskala ab und notiere die Länge mit Einheit. **(2 BE)**\n3. Gib eine für diese Skala realistische Ablesegenauigkeit an und erkläre eine mögliche Ursache dafür, dass eine reale Wiederholungsmessung leicht abweichen kann. **(2 BE)**\n\n---\n\nFalls du die Abbildung nicht sehen kannst, sag mir Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 140,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2c97548a-77d2-57ef-98f7-a6d06aab48c9",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "ca623958-c204-5d1b-bdd0-3f76765674cb"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "2c97548a-77d2-57ef-98f7-a6d06aab48c9",
+      "expectedStateVersion": 140,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2c97548a-77d2-57ef-98f7-a6d06aab48c9",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.2
+   }
+  },
+  {
+   "index": 191,
+   "conversation": 23,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Mit Größen einheitengerecht rechnen und Ergebnisse deuten\n\nDie Messprüfung bleibt offen und unbewertet. Du kannst später darauf zurückkommen.\n\nHier geht es darum, in Alltagssituationen die passende Rechnung zu wählen, auf die Einheiten zu achten und zu prüfen, ob das Ergebnis sein kann. Dafür brauchst du kein Bild.\n\n**Probier es zuerst mit deinen eigenen Ideen:**\n\nEin leerer Rucksack wiegt 900 g. Du packst zwei Bücher zu je 650 g und eine volle Trinkflasche mit 1 kg hinein.\n\nWie schwer ist der gepackte Rucksack? Schreib deinen Rechenweg auf und erkläre kurz, warum du so rechnest und ob dein Ergebnis sein kann.\n\nWenn du lieber erst eine Erklärung mit Beispiel möchtest, sag einfach **„erklären“**."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "ca623958-c204-5d1b-bdd0-3f76765674cb",
+      "redirect": true,
+      "expectedStateVersion": 140,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 141
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 141,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ca623958-c204-5d1b-bdd0-3f76765674cb",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "70f37fda-545f-51dc-a002-c8e435e5c4a5"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "ca623958-c204-5d1b-bdd0-3f76765674cb",
+      "expectedStateVersion": 141,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ca623958-c204-5d1b-bdd0-3f76765674cb",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.6,
+    "learner": 3.2
+   }
+  },
+  {
+   "index": 192,
+   "conversation": 23,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich probiere es selbst.\n\n**Rechnung:** Zuerst bringe ich alles in Gramm, weil man nur gleiche Einheiten addieren kann: 1 kg = 1000 g.\n\n- Bücher: 2 · 650 g = 1300 g\n- Gesamt: 900 g + 1300 g + 1000 g = 3200 g = 3,2 kg\n\n**Warum so:** Alle Teile sind zusammen im Rucksack, also addiere ich ihre Gewichte. Die Bücher zählen doppelt, weil es zwei sind.\n\n**Kann das sein?** Grob überschlagen: etwa 1 kg Rucksack, gut 1 kg Bücher und 1 kg Flasche ergeben etwas über 3 kg. Das passt, und so schwer ist ein gepackter Schulrucksack auch ungefähr.\n\n**Ergebnis:** Der gepackte Rucksack wiegt 3,2 kg.",
+   "coach": [
+    "Das ist richtig: **3,2 kg**. Du hast vor dem Addieren in Gramm umgerechnet, die Bücher mit 2 multipliziert und dein Ergebnis mit einem Überschlag geprüft.\n\nEs fehlen noch das Abziehen und das Teilen. Darum geht es in der nächsten Aufgabe:\n\n**Das Wasser verdunstet**\n\nIm Aquarium im Biologieraum sind 60 Liter Wasser. Jeden Tag verdunsten 300 ml. Das heißt: So viel Wasser geht in die Luft. Nach fünf Tagen will Dara nachfüllen.\n\n1. Wie viel Wasser ist kurz vorher noch im Aquarium?\n2. Dara gießt das fehlende Wasser mit drei gleich vollen Bechern nach. Wie viel ist in jedem Becher?\n3. Jonte rechnet 60 − 1500 und kommt nicht weiter. Erkläre ihm, woran das liegt.\n4. **Zusatzfrage:** Angenommen, Dara nimmt stattdessen eine Kelle, in die 250 ml passen. Wie oft muss sie damit nachgießen, um das fehlende Wasser zu ersetzen?\n\nSag bei jedem Rechenschritt, warum du so rechnest, und prüfe am Ende, ob deine Ergebnisse sein können."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ca623958-c204-5d1b-bdd0-3f76765674cb",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8,
+    "learner": 3.9
+   }
+  },
+  {
+   "index": 193,
+   "conversation": 23,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Wie viel Wasser ist noch da?**\n- 5 · 300 ml = 1500 ml = 1,5 l. Ich nehme mal 5, weil an jedem der fünf Tage gleich viel verdunstet.\n- 60 l − 1,5 l = 58,5 l. Ich ziehe ab, weil das verdunstete Wasser im Aquarium fehlt.\n\nEs sind noch **58,5 Liter** drin.\n\n**2. Wie viel ist in jedem Becher?**\n- 1500 ml : 3 = 500 ml. Ich teile, weil das fehlende Wasser gleichmäßig auf drei Becher verteilt wird.\n\nIn jedem Becher sind **500 ml**, also 0,5 l.\n\n**3. Jontes Fehler**\nJonte, die 60 sind Liter, die 1500 aber Milliliter. Du kannst sie erst abziehen, wenn beide dieselbe Einheit haben. Entweder rechnest du 60 000 ml − 1500 ml = 58 500 ml oder 60 l − 1,5 l = 58,5 l.\n\n**4. Zusatzfrage mit der Kelle**\n- 1500 ml : 250 ml = 6. Ich teile, weil ich wissen will, wie oft 250 ml in 1500 ml passen.\n\nDara muss **6-mal** nachgießen.\n\n**Kann das sein?**\n- 58,5 l ist etwas weniger als 60 l. Das passt, weil in fünf Tagen nur wenig verdunstet. Probe: 58,5 l + 1,5 l = 60 l.\n- Becher: 3 · 500 ml = 1500 ml. Ein halber Liter passt gut in einen großen Becher.\n- Kelle: 6 · 250 ml = 1500 ml. Die Kelle ist halb so groß wie ein Becher, also braucht man doppelt so oft, 6 statt 3.",
+   "coach": [
+    "Alles richtig, und deine Begründungen passen.\n\n- **Rest im Aquarium:** Du hast erst malgenommen, dann in dieselbe Einheit umgerechnet und abgezogen: 58,5 l.\n- **Becher und Kelle:** Du hast beide Arten des Teilens sicher unterschieden. 1500 ml : 3 ergibt eine Menge (500 ml), 1500 ml : 250 ml eine Anzahl (6).\n- **Jontes Fehler:** Du hast ihn genau erklärt, denn Liter und Milliliter müssen vor dem Abziehen in dieselbe Einheit gebracht werden.\n- **Prüfen:** Deine Proben und der Vergleich zwischen Kelle und Becher zeigen, dass die Ergebnisse sein können.\n\nNach meiner Einschätzung beherrschst du **„Mit Größen einheitengerecht rechnen und Ergebnisse deuten“**, und das ist jetzt gespeichert.\n\nAls Nächstes ist **„Ergebnis im Kontext deuten“** vorgeschlagen. Wollen wir damit weitermachen, oder hast du noch Fragen zu diesem Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "ca623958-c204-5d1b-bdd0-3f76765674cb",
+      "expectedStateVersion": 141,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "ca623958-c204-5d1b-bdd0-3f76765674cb",
+      "savedMastery": 1,
+      "stateVersion": 142,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "70f37fda-545f-51dc-a002-c8e435e5c4a5"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7,
+    "learner": 5.7
+   }
+  },
+  {
+   "index": 194,
+   "conversation": 23,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Ergebnis im Kontext deuten\n\nEben hast du schon geprüft, ob deine Ergebnisse sein können. Jetzt geht es darum, was eine Zahl in der Situation bedeutet und wie daraus eine passende Antwort wird. Dieselbe Rechnung kann je nach Frage verschiedene Antworten liefern.\n\n**Sporttag mit Rest**\n\nZum Sporttag kommen 75 Kinder in die Turnhalle. Immer 9 Kinder bilden eine Mannschaft. Pia rechnet 75 : 9 = 8 Rest 3.\n\n1. Beantworte mit dieser einen Rechnung drei Fragen:\n   - Wie viele vollständige Mannschaften gibt es?\n   - Wie viele Kinder fehlen für eine weitere Mannschaft?\n   - Auf eine Bank passen auch 9 Kinder. Wie viele Bänke braucht man, damit alle sitzen?\n2. Jede vollständige Mannschaft bekommt an der langen Wand einen Platz, der 4 m breit ist. Pia rechnet 8 · 4 = 32. Was bedeutet die 32?\n3. Die Wand ist nur 27 m lang. Schreibe Pia eine vollständige Antwort mit einem Vorschlag.\n\nProbier es selbst, oder sag **„erklären“**, wenn du zuerst ein Beispiel sehen möchtest."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "70f37fda-545f-51dc-a002-c8e435e5c4a5",
+      "expectedStateVersion": 142,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 143
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 143,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "70f37fda-545f-51dc-a002-c8e435e5c4a5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "314854a0-4e97-462e-9486-9fd83652e91d"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "70f37fda-545f-51dc-a002-c8e435e5c4a5",
+      "expectedStateVersion": 143,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "70f37fda-545f-51dc-a002-c8e435e5c4a5",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.1,
+    "learner": 1.4
+   }
+  },
+  {
+   "index": 195,
+   "conversation": 23,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Drei Fragen zu 75 : 9 = 8 Rest 3**\n\n- **Vollständige Mannschaften:** Es sind **8**. Die 3 übrigen Kinder reichen nicht für eine ganze Mannschaft.\n- **Fehlende Kinder:** 9 − 3 = 6. Für eine weitere Mannschaft fehlen **6 Kinder**.\n- **Bänke:** Man braucht **9 Bänke**. 8 Bänke sind voll, und die 3 übrigen Kinder müssen auch sitzen.\n\nProbe: 8 · 9 + 3 = 75.\n\n**2. Was bedeutet die 32?**\n\n8 Mannschaften · 4 m = 32 m. Alle 8 vollständigen Mannschaften zusammen brauchen **32 m Wand**.\n\n**3. Antwort an Pia**\n\n32 m − 27 m = 5 m, die lange Wand ist also 5 m zu kurz. 27 : 4 = 6 Rest 3, dort passen nur **6 Mannschaften** hin (6 · 4 m = 24 m, 3 m bleiben frei).\n\n„Liebe Pia, an die lange Wand passen nicht alle 8 Mannschaften, sondern nur 6. Mein Vorschlag: Die anderen 2 Mannschaften bekommen ihren Platz an einer anderen Wand. Dort brauchen sie 2 · 4 m = 8 m.“\n\nDas geht natürlich nur, wenn an einer anderen Wand so viel frei ist. Die 3 übrigen Kinder könnte man auf drei Mannschaften verteilen, dann machen alle mit.",
+   "coach": [
+    "Alles richtig.\n\n- **Eine Rechnung, drei Antworten:** 8 Mannschaften, 6 fehlende Kinder und 9 Bänke. Du hast den Rest jedes Mal passend zur Frage gedeutet.\n- **Die 32:** Es sind 32 m Wand, die alle 8 Mannschaften zusammen brauchen.\n- **Antwort an Pia:** Du hast erkannt, dass die Wand 5 m zu kurz ist und nur 6 Mannschaften hinpassen. Dein Vorschlag klappt, sofern an einer anderen Wand 8 m frei sind, und diese Bedingung hast du selbst genannt.\n\nNach meiner Einschätzung beherrschst du **„Ergebnis im Kontext deuten“**, und das ist jetzt gespeichert.\n\nAls Nächstes ist **„Taschenrechner situationsgerecht nutzen“** vorgeschlagen. Wollen wir damit weitermachen, oder hast du noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "70f37fda-545f-51dc-a002-c8e435e5c4a5",
+      "expectedStateVersion": 143,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "70f37fda-545f-51dc-a002-c8e435e5c4a5",
+      "savedMastery": 1,
+      "stateVersion": 144,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "314854a0-4e97-462e-9486-9fd83652e91d"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.3,
+    "learner": 6
+   }
+  },
+  {
+   "index": 196,
+   "conversation": 23,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Taschenrechner situationsgerecht nutzen\n\nEin Taschenrechner rechnet nur das, was du eintippst. Ob sich sein Einsatz lohnt und ob die Anzeige stimmen kann, entscheidest du.\n\n**Die falsche Taste**\n\nFür den Gartenmarkt füllt die Schule 37 Tüten mit je 285 g Vogelfutter. Außerdem füllt sie 4 Eimer mit je 200 g Samen.\n\n1. Welche der beiden Massen berechnest du im Kopf, welche mit dem Taschenrechner? Begründe.\n2. Mache für das Vogelfutter zuerst einen Überschlag.\n3. Nele tippt und liest 322 ab. Was sagt dein Überschlag dazu? Welche Taste hat sie wohl verwechselt?\n4. Beim zweiten Versuch zeigt der Taschenrechner 10545. Schreibe das Ergebnis mit Einheit auf, auch in Kilogramm und Gramm.\n5. Mit welcher Rechnung kann Nele das Ergebnis noch kontrollieren?\n\nVersuch es selbst, oder sag **„erklären“**, wenn du erst ein Beispiel möchtest."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "314854a0-4e97-462e-9486-9fd83652e91d",
+      "expectedStateVersion": 144,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 145
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 145,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "314854a0-4e97-462e-9486-9fd83652e91d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "f4df008d-fcd4-5ba3-821b-2ee8bd8a1180"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "314854a0-4e97-462e-9486-9fd83652e91d",
+      "expectedStateVersion": 145,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "314854a0-4e97-462e-9486-9fd83652e91d",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.4,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 197,
+   "conversation": 23,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir hören hier auf. Wenn du weitermachen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) mit „Lernen starten“. Bis zum nächsten Mal und noch schöne Feiertage!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "314854a0-4e97-462e-9486-9fd83652e91d",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.7
+   }
+  },
+  {
+   "index": 198,
+   "conversation": 24,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Taschenrechner situationsgerecht nutzen\n\nDer Taschenrechner rechnet nur, was du eintippst. Ob sich das Tippen lohnt, welche Einheit zum Ergebnis gehört und ob die Anzeige stimmen kann, entscheidest du. Ein Überschlag mit runden Zahlen hilft dir beim Prüfen.\n\nProbier es gleich aus:\n\n**Die falsche Taste**\n\nFür den Gartenmarkt füllt die Schule $37$ Tüten mit je $285\\,\\mathrm{g}$ Vogelfutter. Außerdem füllt sie $4$ Eimer mit je $200\\,\\mathrm{g}$ Samen.\n\n1. Welche der beiden Massen berechnest du im Kopf, welche mit dem Taschenrechner? Begründe.\n2. Mache für das Vogelfutter zuerst einen Überschlag.\n3. Nele tippt und liest $322$ ab. Was sagt dein Überschlag dazu? Welche Taste hat sie wohl verwechselt?\n4. Beim zweiten Versuch zeigt der Taschenrechner $10545$. Schreibe das Ergebnis mit Einheit auf, auch in Kilogramm und Gramm.\n5. Mit welcher Rechnung kann Nele es noch kontrollieren?\n\nSchreib deine Gedanken einfach so auf, wie sie dir kommen. Wenn du erst ein Beispiel sehen möchtest oder irgendwo hängst, sag Bescheid. Falls du an diesem Lernziel schon einmal gearbeitet hast: Was hast du da bereits gelöst?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 145,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "314854a0-4e97-462e-9486-9fd83652e91d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "f4df008d-fcd4-5ba3-821b-2ee8bd8a1180"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "314854a0-4e97-462e-9486-9fd83652e91d",
+      "expectedStateVersion": 145,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "314854a0-4e97-462e-9486-9fd83652e91d",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11
+   }
+  },
+  {
+   "index": 199,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Die Samen rechne ich im Kopf: 4 · 200 g = 800 g, weil das nur 4 · 2 mit zwei Nullen ist. Das Vogelfutter (37 · 285 g) rechne ich mit dem Taschenrechner, weil die Zahlen krumm sind.\n\n2. Überschlag: 37 ≈ 40 und 285 ≈ 300, also 40 · 300 g = 12 000 g, ungefähr 12 kg. Weil ich beide aufgerundet habe, muss das echte Ergebnis etwas kleiner sein.\n\n3. 322 ist viel zu klein, das kann nicht stimmen. 37 + 285 = 322, also hat sie wohl Plus statt Mal gedrückt.\n\n4. 10 545 g = 10 kg 545 g = 10,545 kg. Das passt zum Überschlag, es ist etwas unter 12 kg.\n\n5. Sie kann die Umkehraufgabe rechnen: 10 545 : 37 muss 285 ergeben. Ich habe auch schriftlich nachgerechnet: 285 · 30 = 8550 und 285 · 7 = 1995, zusammen 10 545. Stimmt.\n\nIch weiß nicht, dass ich an dem Lernziel schon mal gearbeitet habe.",
+   "coach": [
+    "Richtig gelöst, und gut begründet. **„Taschenrechner situationsgerecht nutzen“ hast du aus meiner Sicht sicher drauf, das ist gespeichert.**\n\n- **Kopf oder Rechner:** Du hast passend entschieden und erklärt, warum $4 \\cdot 200$ leicht im Kopf geht.\n- **Überschlag:** $12\\,000\\,\\mathrm{g}$ passt. Stark ist dein Gedanke, dass das echte Ergebnis kleiner sein muss, weil du beide Zahlen aufgerundet hast.\n- **Fehlersuche:** $37 + 285 = 322$, sie hat also Plus statt Mal gedrückt.\n- **Einheit und Kontrolle:** $10\\,545\\,\\mathrm{g} = 10\\,\\mathrm{kg}\\ 545\\,\\mathrm{g}$ stimmt, ebenso die Umkehraufgabe. Deine schriftliche Nachrechnung ist eine zweite gute Kontrolle.\n\nAls Nächstes käme **„Einheiten- und Dimensionscheck anwenden“**: Damit erkennst du grobe Fehler an den Einheiten, zum Beispiel wenn eine Länge gesucht ist, aber eine Masse herauskommt.\n\nIst es okay, damit weiterzumachen, oder hast du noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "314854a0-4e97-462e-9486-9fd83652e91d",
+      "expectedStateVersion": 145,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "314854a0-4e97-462e-9486-9fd83652e91d",
+      "savedMastery": 1,
+      "stateVersion": 146,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "f4df008d-fcd4-5ba3-821b-2ee8bd8a1180"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.6,
+    "learner": 5.3
+   }
+  },
+  {
+   "index": 200,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Einheiten- und Dimensionscheck anwenden\n\nManchmal ist richtig gerechnet und die Antwort trotzdem falsch. Zwei Fragen decken solche Fehler auf:\n\n- **Passt die Größenart (Dimension) zur Frage?** Wenn nach einer Höhe gefragt ist, muss eine Länge herauskommen. Steht am Ende $300\\,\\mathrm{kg}$, ist das eine Masse, und etwas stimmt nicht.\n- **Stimmt jede Umrechnung?** Rechne rückwärts: Ist $120\\,\\mathrm{cm}$ wirklich $12\\,\\mathrm{m}$? Nein, denn $12\\,\\mathrm{m}$ wären $1\\,200\\,\\mathrm{cm}$.\n\nJetzt du:\n\n**Drei Zettel an der Paketwaage**\n\nZwölf gleiche Pakete stehen hintereinander auf einem Tisch der Post. Jedes ist $25\\,\\mathrm{cm}$ lang und wiegt $750\\,\\mathrm{g}$. **Wie schwer sind alle Pakete zusammen?** Drei Kinder haben je einen Zettel geschrieben:\n\n| Zettel | Rechnung und Ergebnis |\n|---|---|\n| gelb | $12\\cdot25\\,\\mathrm{cm}=300\\,\\mathrm{cm}$ |\n| blau | $12\\cdot750\\,\\mathrm{g}=9\\,000\\,\\mathrm{g}$, also $90\\,\\mathrm{kg}$ |\n| grün | $12\\cdot750\\,\\mathrm{g}=9\\,000\\,\\mathrm{g}$, also $9\\,\\mathrm{kg}$ |\n\n1. Prüfe jeden Zettel nur mit den Einheiten. Bei welchen findest du so einen Fehler, und welcher ist es jeweils?\n2. Welche Frage beantwortet der gelbe Zettel in Wirklichkeit?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "f4df008d-fcd4-5ba3-821b-2ee8bd8a1180",
+      "expectedStateVersion": 146,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 147
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 147,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f4df008d-fcd4-5ba3-821b-2ee8bd8a1180",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "25593605-5e13-55cc-9a05-8f3d737e15e9"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "f4df008d-fcd4-5ba3-821b-2ee8bd8a1180",
+      "expectedStateVersion": 147,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f4df008d-fcd4-5ba3-821b-2ee8bd8a1180",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 201,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. **Gelb:** Gefragt ist, wie schwer die Pakete sind, also eine Masse. Heraus kommen aber 300 cm, und das ist eine Länge. Die Größenart passt nicht. Gerechnet ist 12 · 25 = 300 zwar richtig, aber mit der falschen Größe.\n\n   **Blau:** Die Größenart passt (g und kg sind Massen), aber die Umrechnung ist falsch. 1 kg = 1 000 g, also sind 9 000 g = 9 kg. Rückwärts geprüft wären 90 kg ja 90 000 g.\n\n   **Grün:** Hier finde ich keinen Fehler. Es kommt eine Masse heraus, und 9 kg = 9 000 g stimmt.\n\n2. Der gelbe Zettel beantwortet die Frage: **Wie lang ist die Reihe aus allen zwölf Paketen?** Sie ist 300 cm = 3 m lang, wenn die Pakete ohne Lücken direkt hintereinander stehen.",
+   "coach": [
+    "Alle drei Zettel hast du richtig beurteilt. Du hast Größenart und Umrechnung sauber getrennt geprüft und bei Blau rückwärts kontrolliert. Auch die Frage zum gelben Zettel passt, samt deiner Bedingung „ohne Lücken“.\n\nEin Fall fehlt noch: Was ist, wenn gar keine Länge oder Masse gesucht ist?\n\n**Die Geschenkbänder**\n\nVon einer $6\\,\\mathrm{m}$ langen Rolle werden Stücke abgeschnitten, jedes $50\\,\\mathrm{cm}$ lang. **Wie viele Stücke bekommt man?**\n\nBen schreibt:\n$6\\,\\mathrm{m}=600\\,\\mathrm{cm}$\n$600\\,\\mathrm{cm}-50\\,\\mathrm{cm}=550\\,\\mathrm{cm}$\n„Man bekommt $550\\,\\mathrm{cm}$ Stücke.“\n\nWas zeigt dir hier der Einheitencheck? Und wie rechnet man richtig?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f4df008d-fcd4-5ba3-821b-2ee8bd8a1180",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.7,
+    "learner": 4.3
+   }
+  },
+  {
+   "index": 202,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Der Einheitencheck zeigt: Gefragt ist eine **Anzahl**, also eine reine Zahl ohne Längeneinheit. Ben bekommt aber 550 cm heraus, und das ist eine Länge. Das passt nicht zur Frage.\n\nSeine Umrechnung 6 m = 600 cm stimmt. Der Fehler liegt in der Rechnung: 600 cm − 50 cm = 550 cm ist nur das, was von der Rolle übrig bleibt, wenn man **ein** Stück abschneidet.\n\nRichtig muss man fragen, wie oft 50 cm in 600 cm passen:\n\n600 cm : 50 cm = 12\n\nDie Einheiten cm fallen beim Teilen weg, also bleibt eine reine Zahl. **Man bekommt 12 Stücke.**\n\nProbe: 12 · 50 cm = 600 cm = 6 m. Das passt genau, es bleibt kein Rest (wenn beim Schneiden nichts verloren geht).",
+   "coach": [
+    "Richtig: Es sind **12 Stücke**. **„Einheiten- und Dimensionscheck anwenden“ hast du aus meiner Sicht sicher drauf, das ist gespeichert.**\n\n- **Größenart:** Du hast erkannt, wenn eine Länge statt einer Masse oder statt einer Anzahl herauskommt.\n- **Umrechnung:** Den Fehler mit $90\\,\\mathrm{kg}$ hast du gefunden und rückwärts geprüft.\n- **Richtig rechnen:** $600\\,\\mathrm{cm} : 50\\,\\mathrm{cm} = 12$ stimmt, und deine Probe passt. Ben hat nur ausgerechnet, was nach **einem** Stück übrig bleibt.\n\nAls Nächstes käme **„Kontrollrechnung mit Alternativmethode“**: Du prüfst Ergebnisse mit einem zweiten Rechenweg oder einer Abschätzung.\n\nIst es okay, damit weiterzumachen, oder hast du noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "f4df008d-fcd4-5ba3-821b-2ee8bd8a1180",
+      "expectedStateVersion": 147,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "f4df008d-fcd4-5ba3-821b-2ee8bd8a1180",
+      "savedMastery": 1,
+      "stateVersion": 148,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "1ef06ac4-4dc2-5400-ada5-f5ab2c5cf94c"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.4,
+    "learner": 4.4
+   }
+  },
+  {
+   "index": 203,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Kontrollrechnung mit Alternativmethode\n\nWenn du dieselbe Rechnung noch einmal rechnest, machst du leicht denselben Fehler wieder. Besser kontrollierst du auf einem anderen Weg:\n\n- **Andere Rechnung:** Du zerlegst die Zahlen anders und vergleichst das genaue Ergebnis.\n- **Abschätzung:** Du rechnest mit runden Zahlen und prüfst, ob das Ergebnis im passenden Bereich liegt.\n\nPassen zwei Wege nicht zusammen, steckt in mindestens einem ein Fehler.\n\n**Wie weit ist Runa gelaufen?**\n\nRuna läuft in der Turnhalle acht Runden. Eine Runde ist $65\\,\\mathrm{m}$ lang. Sie rechnet: „$8\\cdot60=480$, dazu $5$, das macht $485\\,\\mathrm{m}$.“\n\n1. Mache zuerst eine Abschätzung mit $60\\,\\mathrm{m}$ und $70\\,\\mathrm{m}$ je Runde. Was sagt sie über Runas Ergebnis?\n2. Rechne dann auf einem ganz anderen Weg, zum Beispiel über zehn Runden.\n3. Passen die Ergebnisse zusammen? Welcher Prüfung vertraust du mehr, und warum?\n4. Finde Runas Fehler."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "1ef06ac4-4dc2-5400-ada5-f5ab2c5cf94c",
+      "expectedStateVersion": 148,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 149
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 149,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1ef06ac4-4dc2-5400-ada5-f5ab2c5cf94c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "25593605-5e13-55cc-9a05-8f3d737e15e9"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "1ef06ac4-4dc2-5400-ada5-f5ab2c5cf94c",
+      "expectedStateVersion": 149,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1ef06ac4-4dc2-5400-ada5-f5ab2c5cf94c",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.5,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 204,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. **Abschätzung:** 8 · 60 m = 480 m und 8 · 70 m = 560 m. Die Strecke muss also zwischen 480 m und 560 m liegen, und weil 65 m genau in der Mitte liegt, ungefähr bei 520 m. Runas 485 m liegen zwar im Bereich, aber ganz knapp über der unteren Grenze. Das ist verdächtig, denn 65 m ist deutlich mehr als 60 m.\n\n2. **Anderer Weg über zehn Runden:** 10 · 65 m = 650 m. Das sind zwei Runden zu viel: 2 · 65 m = 130 m. Also 650 m − 130 m = **520 m**.\n\n3. **Vergleich:** 520 m und 485 m passen nicht zusammen. Ich vertraue der zweiten Rechnung über zehn Runden mehr, weil sie ein genaues Ergebnis liefert. Die Abschätzung sagt nur, in welchem Bereich das Ergebnis liegen muss, und da wäre Runas 485 m noch durchgerutscht.\n\n4. **Runas Fehler:** Sie hat 65 in 60 + 5 zerlegt, aber nur die 60 mit 8 multipliziert. Die 5 hat sie nur einmal addiert, obwohl sie in jeder der 8 Runden vorkommt. Richtig ist 8 · 60 + 8 · 5 = 480 + 40 = 520, also **520 m**.",
+   "coach": [
+    "Genau, es sind **520 m**. **„Kontrollrechnung mit Alternativmethode“ hast du aus meiner Sicht sicher drauf, das ist gespeichert.**\n\n- **Abschätzung:** Die Grenzen 480 m und 560 m stimmen. Dass 485 m verdächtig nah an der unteren Grenze liegt, obwohl 65 m in der Mitte zwischen 60 m und 70 m liegt, war sehr gut beobachtet.\n- **Zweiter Weg:** $650\\,\\mathrm{m} - 130\\,\\mathrm{m} = 520\\,\\mathrm{m}$ ist wirklich ein anderer Weg.\n- **Bewertung und Fehler:** Du hast erkannt, dass die Abschätzung Runas Fehler nicht entlarvt hätte und dass die $5\\,\\mathrm{m}$ achtmal vorkommen.\n\nAls Nächstes käme die Prüfungsaufgabe **„Honig mit der Post“**, der Abschluss dieser Einheit. Du berechnest, wie viel Honig in ein Paket darf, prüfst eine Anzeige und eine fremde Rechnung und planst einen Packtag. Sie läuft wie eine Klassenarbeit: Du arbeitest allein, ohne Hilfen, und gibst einmal alles zusammen ab.\n\nIst es okay, damit weiterzumachen, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "1ef06ac4-4dc2-5400-ada5-f5ab2c5cf94c",
+      "expectedStateVersion": 149,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "1ef06ac4-4dc2-5400-ada5-f5ab2c5cf94c",
+      "savedMastery": 1,
+      "stateVersion": 150,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "820891a5-cd72-5e0c-bbf7-31d419972c75"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 5,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.3,
+    "learner": 4.1
+   }
+  },
+  {
+   "index": 205,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Honig mit der Post\n\nDas ist eine Prüfungsaufgabe mit höchstens **12 Punkten**. Bearbeite alle Teile allein und gib alles zusammen in einer Nachricht ab. Vorher prüfe oder bespreche ich nichts.\n\n---\n\nDie Schulgartengruppe verschickt Honig mit der Post. Ein volles Glas wiegt $800\\,\\mathrm{g}$. Ein leerer Karton mit Polster wiegt $1\\,\\mathrm{kg}\\ 40\\,\\mathrm{g}$.\n\n**A.** Ein Paket darf höchstens $10\\,\\mathrm{kg}$ wiegen. Wie viele Gläser dürfen höchstens hinein? Schreibe deine Rechnung mit Einheiten auf. Zeige, dass dein Ergebnis passt.\n\n**B.** In diesem Jahr hat die Gruppe $218$ volle Gläser verschickt. Nuri berechnet ihre gesamte Masse mit dem Taschenrechner und liest $224800$ ab. Prüfe die Anzeige auf zwei verschiedene Arten. Was hältst du von ihr? Nenne das richtige Ergebnis mit einer passenden Einheit.\n\n**C.** Um jedes Paket kommt ein Klebestreifen von $1\\,\\mathrm{m}\\ 30\\,\\mathrm{cm}$. Auf einer Rolle sind $26\\,\\mathrm{m}$. Levke will wissen, für wie viele Pakete eine Rolle reicht. Sie schreibt: $26\\,\\mathrm{m}=260\\,\\mathrm{cm}$ und $260\\,\\mathrm{cm}:130\\,\\mathrm{cm}=2\\,\\mathrm{cm}$. Beurteile, was sie aufgeschrieben hat, und beantworte ihre Frage richtig.\n\n**D.** Am Freitag müssen $24$ Pakete gepackt werden. Für ein Paket braucht die Gruppe $15$ Minuten. Sie beginnt um $9{:}00$ Uhr. Um $13{:}00$ Uhr kommt das Postauto. Omar rechnet $24\\cdot15=360$ und sagt: „Fertig, das Ergebnis ist $360$.“ Was bedeutet die $360$? Antworte der Gruppe in höchstens drei Sätzen: Klappt der Plan, und was schlägst du vor?\n\n---\n\nSonst genügen Stichworte. Du kannst alles als Text abgeben."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "820891a5-cd72-5e0c-bbf7-31d419972c75",
+      "expectedStateVersion": 150,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 151
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 151,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "820891a5-cd72-5e0c-bbf7-31d419972c75",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "25593605-5e13-55cc-9a05-8f3d737e15e9"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "820891a5-cd72-5e0c-bbf7-31d419972c75",
+    "masteredBlockGoals": 5,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.8,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 206,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Wie viele Gläser dürfen in ein Paket?**\n\n- 10 kg = 10 000 g, und 1 kg 40 g = 1 040 g\n- Platz für Gläser: 10 000 g − 1 040 g = 8 960 g\n- 8 960 g : 800 g = 11,2. Es gehen nur ganze Gläser, also **höchstens 11 Gläser**.\n- Probe: 11 · 800 g + 1 040 g = 9 840 g. Das ist weniger als 10 000 g und passt.\n- Mit 12 Gläsern wären es 12 · 800 g + 1 040 g = 10 640 g, also zu schwer.\n\n**B. Nuris Anzeige 224800**\n\n- 1. Prüfung (Überschlag): 218 liegt zwischen 200 und 220. 200 · 800 g = 160 000 g und 220 · 800 g = 176 000 g. 224 800 liegt deutlich darüber.\n- 2. Prüfung (zerlegen): 200 · 800 g = 160 000 g und 18 · 800 g = 14 400 g, zusammen 174 400 g.\n- **Die Anzeige ist falsch.** Richtig ist **174 400 g = 174,4 kg** (nur die vollen Gläser, ohne Kartons).\n- Vermutung: Sie hat 281 statt 218 getippt, denn 281 · 800 = 224 800.\n\n**C. Levkes Klebestreifen**\n\n- 26 m = 260 cm ist falsch, denn 1 m = 100 cm, also 26 m = 2 600 cm.\n- Auch die Einheit im Ergebnis ist falsch: Gesucht ist eine Anzahl. Beim Teilen cm : cm fällt die Einheit weg.\n- Richtig: 1 m 30 cm = 130 cm, und 2 600 cm : 130 cm = 20. **Eine Rolle reicht für 20 Pakete.**\n- Probe: 20 · 130 cm = 2 600 cm = 26 m\n\n**D. Packtag**\n\nRechnung: 24 · 15 min = 360 min = 6 h, von 9:00 bis 13:00 Uhr sind es aber nur 4 h = 240 min.\n\nAntwort an die Gruppe: Die 360 sind die Minuten, die ihr für alle 24 Pakete braucht, und so wärt ihr erst um 15:00 Uhr fertig, also zwei Stunden nach dem Postauto. Ich schlage vor, dass ihr mit Helfern in zwei Teams gleichzeitig packt. Wenn jedes Team auch 15 Minuten pro Paket braucht, schafft jedes seine 12 Pakete in 180 Minuten und ihr seid um 12:00 Uhr fertig.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "## Ergebnis: 12 von 12 Punkten, bestanden\n\nZum Bestehen waren 10 Punkte nötig. **„Honig mit der Post“ ist aus meiner Sicht geschafft und gespeichert.** Glückwunsch!\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Gläser im Paket | 3/3 | In Gramm umgerechnet, Karton zuerst abgezogen, **11 Gläser** mit Probe unter 10 kg. Du hast auch gezeigt, dass 12 zu schwer sind. |\n| **B** Nuris Anzeige | 3/3 | Mit Überschlag und Zerlegung geprüft, **174 400 g = 174,4 kg** mit Einheit. |\n| **C** Klebestreifen | 3/3 | Beide Fehler gefunden (Umrechnung und Länge statt Anzahl), **20 Pakete** mit Probe. |\n| **D** Packtag | 3/3 | 360 als Minuten (6 h) gedeutet, erkannt, dass der Plan nicht klappt, und in drei Sätzen einen passenden Vorschlag gemacht. |\n\n**Vergleich mit der Musterlösung:**\n- Bei A vergleicht sie 11 und 12 Gläser, du hast zusätzlich $8\\,960 : 800 = 11{,}2$ gerechnet. Beides ist richtig.\n- Bei B vermutet sie nur, dass Nuri sich vertippt hat. Du hast den Tippfehler gefunden: $281 \\cdot 800 = 224\\,800$, also wohl ein Zahlendreher.\n- Bei D schlägt sie wie du zwei Gruppen vor, sodass um 12:00 Uhr alles fertig ist.\n\nAls Nächstes käme **„Punkte, Strecken und Geraden im Koordinatensystem darstellen“**. Dafür wirst du zeichnen, halte also am besten Karopapier, Lineal und Stift bereit.\n\nIst es okay, damit weiterzumachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "820891a5-cd72-5e0c-bbf7-31d419972c75",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "820891a5-cd72-5e0c-bbf7-31d419972c75",
+      "expectedStateVersion": 151,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "820891a5-cd72-5e0c-bbf7-31d419972c75",
+      "savedMastery": 1,
+      "stateVersion": 152,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "25593605-5e13-55cc-9a05-8f3d737e15e9"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 5,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14,
+    "learner": 10.2
+   }
+  },
+  {
+   "index": 207,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Punkte, Strecken und Geraden im Koordinatensystem darstellen\n\nEin Koordinatensystem hat eine $x$-Achse nach rechts und eine $y$-Achse nach oben. Beide beginnen im Ursprung $(0\\mid0)$. Bei einem Punkt wie $(2\\mid5)$ gehst du zuerst $2$ nach rechts und dann $5$ nach oben. Wenn die Zahlen groß sind, wählst du eine passende Skala, zum Beispiel ein Kästchen für $10$.\n\nEine **Strecke** verbindet zwei Punkte. Eine **Gerade** läuft durch die Punkte hindurch und darüber hinaus.\n\n**Wo endet der Strich?**\n\nEin kleiner Wagen fährt an einem Maßband entlang. Auf einem Blatt ist Platz für acht Kästchen nach rechts und vier nach oben.\n\n1. Zeichne ein Koordinatensystem für Zeiten von $0$ bis $8$ Sekunden und Positionen von $0$ bis $40$ Zentimetern.\n2. Trage die Messpunkte $A(2\\mid30)$ und $B(4\\mid30)$ ein. Die erste Zahl ist jeweils die Zeit.\n3. Zeichne die Strecke $AB$.\n4. Was würdest du für die Gerade durch $A$ und $B$ ändern? Begründe, warum die eine begrenzt und die andere unbegrenzt ist.\n5. Kannst du aus den beiden Messpunkten allein sagen, wo der Wagen nach $6$ Sekunden war?\n\nAm besten schickst du mir ein Foto deiner Zeichnung. Du kannst sie auch genau in Worten beschreiben."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "25593605-5e13-55cc-9a05-8f3d737e15e9",
+      "expectedStateVersion": 152,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 153
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 153,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "25593605-5e13-55cc-9a05-8f3d737e15e9",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "28d098ab-f33f-5baf-8261-f1c0c0f711fa"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "25593605-5e13-55cc-9a05-8f3d737e15e9",
+      "expectedStateVersion": 153,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "25593605-5e13-55cc-9a05-8f3d737e15e9",
+    "masteredBlockGoals": 5,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 10.5,
+    "learner": 1.6
+   }
+  }
+ ]
+}

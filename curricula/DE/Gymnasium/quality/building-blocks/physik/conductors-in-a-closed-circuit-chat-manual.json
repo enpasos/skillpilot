@@ -1,0 +1,1320 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+ "unitId": "bd5c3933-bbf5-549f-9956-8da026a194cf",
+ "label": "conductors-in-a-closed-circuit",
+ "title": "Leiter im geschlossenen Stromkreis",
+ "taskId": "556ace29-3ea2-53f0-b750-2a2ecd14eb9e",
+ "contentSha256": "sha256:a3f28988385b08e8b410e6f480f9013de5879b1e4f511907cfb53ca913704420",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendBuild": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:9a90fc93e7642d500948b644507891819ea2c3ff1580abc7f8894f7491135857"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:417c4dd315fd928b9448c6a79bd8798a3b8cb445bf6dd30e6bed59eb373d0e00",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "5",
+  "focus": "Klasse 5",
+  "blocks": 1,
+  "sequence": [
+   "conductors-in-a-closed-circuit"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 18,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/physik-5/manual/walk-manual-transcript-18.json",
+   "finalSha256": "sha256:ce4a45d349757f93701a09df1c17a1afe928ccaa7b869d503712c76599a4d2b9",
+   "sha256": "sha256:c333b26c5fa3fa793acc3a8d0dd247e5da000b6913ef14b21798985c896f16ad",
+   "bytes": 53608,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 1,
+  "restoredOpenings": [
+   "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "7ca44ba0-b77e-52bf-8562-f67b44767172",
+   "chosenBy": "learner by a plain request to continue",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "7ca44ba0-b77e-52bf-8562-f67b44767172",
+     "completed": true,
+     "turn": 2,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "69f8f59c-b0c3-5b0b-82db-834a0e655736",
+     "completed": true,
+     "turn": 8,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "baa2bf3c-798a-5ec3-a667-031bf062d96c",
+     "completed": true,
+     "turn": 12,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 4,
+   "conversation": 1,
+   "stoppedAtGoalId": "69f8f59c-b0c3-5b0b-82db-834a0e655736",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 5,
+   "newLearningSession": true,
+   "resumedAtGoalId": "69f8f59c-b0c3-5b0b-82db-834a0e655736",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "556ace29-3ea2-53f0-b750-2a2ecd14eb9e",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:b962d3e4a3be23525b041add8730b7c63c5bd19f71794ba03798119c6d587d87",
+    "rubricRevision": "sha256:7d1954bd95d82ee1cd102581e237202f1131c0a5634261176ba5763e378686fb",
+    "fingerprint": "sha256:988d67dea38271066417fa64cd205dbb2c61d0f4c1f94761f549c70480a2a40f",
+    "passedAt": "2026-12-25T21:16:04.515279Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 13,
+   "taskCoverage": 1,
+   "handedInTurn": 14,
+   "evaluatedInTurn": 14,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 14,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 14,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:b962d3e4a3be23525b041add8730b7c63c5bd19f71794ba03798119c6d587d87",
+    "rubricRevision": "sha256:7d1954bd95d82ee1cd102581e237202f1131c0a5634261176ba5763e378686fb",
+    "fingerprint": "sha256:988d67dea38271066417fa64cd205dbb2c61d0f4c1f94761f549c70480a2a40f",
+    "passedAt": "2026-12-25T21:16:04.515279Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "3ed3279e-c524-5230-a277-dda89493df6d",
+   "toTitle": "SI-Einheiten in physikalischen Beispielen nutzen",
+   "to": {
+    "outside": true
+   },
+   "turn": 17,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "7ca44ba0-b77e-52bf-8562-f67b44767172",
+   "preparedStart": true,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 3,
+   "goalId": "69f8f59c-b0c3-5b0b-82db-834a0e655736",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 10,
+   "goalId": "baa2bf3c-798a-5ec3-a667-031bf062d96c",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 13,
+   "goalId": "556ace29-3ea2-53f0-b750-2a2ecd14eb9e",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 17,
+   "goalId": "3ed3279e-c524-5230-a277-dda89493df6d",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 15,
+   "offeredWithoutBackendChoice": true,
+   "askedByLearner": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T21:13:21.577Z",
+   "endedAt": "2026-12-25T21:14:09.985Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-25T21:14:10.457Z",
+   "endedAt": "2026-12-25T21:16:39.879Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "7ca44ba0-b77e-52bf-8562-f67b44767172": "Offene und geschlossene Stromkreise aufbauen und deuten",
+  "69f8f59c-b0c3-5b0b-82db-834a0e655736": "Zwischen Stromkreis und Schaltplan übersetzen",
+  "baa2bf3c-798a-5ec3-a667-031bf062d96c": "Elektrische Leitfähigkeit von Stoffen untersuchen",
+  "556ace29-3ea2-53f0-b750-2a2ecd14eb9e": "Das Gleis meldet den Wagen",
+  "3ed3279e-c524-5230-a277-dda89493df6d": "SI-Einheiten in physikalischen Beispielen nutzen",
+  "d01eab0c-35d5-5b3f-b683-4e591dc19b00": "Lernkarten zum Grundwissen der Sekundarstufe I",
+  "65365dce-f33f-49d8-9516-42f75883aa86": "Warum Mathematik? – Entdecken, Muster & Alltag"
+ },
+ "cost": {
+  "coachUsd": 0.7026,
+  "learnerUsd": 0.1272,
+  "totalUsd": 0.8298
+ },
+ "startedAt": "2026-12-25T21:13:21.577Z",
+ "finishedAt": "2026-12-25T21:16:39.879Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Ich habe deinen Lernstand geladen und das nächste Thema gestartet, jetzt geht es los.\n\n**Dein aktives Lernziel: Offene und geschlossene Stromkreise aufbauen und deuten**\n\nStell dir vor: In einem Baumhaus soll eine Klingel läuten. Du hast eine Flachbatterie (4,5 V), eine Klingel, einen Schalter und Drähte. Du verbindest die Klingel zuerst **nur mit einer Seite** der Batterie.\n\n**Was meinst du: Läutet die Klingel? Und warum oder warum nicht?**\n\nSchreib einfach, was du vermutest, auch wenn du unsicher bist. Wenn du lieber zuerst eine Erklärung möchtest, sag Bescheid.\n\nFalls du es zu Hause nachbaust: Nimm nur Batterien bis 4,5 V, **nie die Steckdose**. Verbinde auch nie die beiden Pole der Batterie direkt mit einem Draht, denn er wird heiß."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "7ca44ba0-b77e-52bf-8562-f67b44767172"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "7ca44ba0-b77e-52bf-8562-f67b44767172",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 9
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7ca44ba0-b77e-52bf-8562-f67b44767172",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "7ca44ba0-b77e-52bf-8562-f67b44767172",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7ca44ba0-b77e-52bf-8562-f67b44767172",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.4
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, die Klingel läutet nicht, wenn nur eine Seite verbunden ist. Der Strom braucht einen geschlossenen Kreis, also einen Weg von einem Pol der Batterie durch die Klingel zurück zum anderen Pol.",
+   "coach": [
+    "**Genau richtig.** Die Klingel bleibt still, weil der Weg zurück zum anderen Pol fehlt. Du hast auch gleich die Begründung mitgeliefert.\n\nJetzt bist du mit Bauen dran. Du hast eine 4,5-V-Flachbatterie, eine Lampe, einen Schalter und drei Drähte, deren Enden in Kunststoff eingehüllt sind.\n\n1. **Aufbau:** Wie bereitest du die Drähte vor, und was verbindest du womit, damit du die Lampe ein- und ausschalten kannst? Du kannst es aufschreiben, zeichnen oder wirklich nachbauen und beschreiben.\n2. **Fehlersuche:** Tom hat alles im Ring angeschlossen und den Schalter geschlossen. An einer Klemme der Lampe steckt der Draht aber noch mit seiner Kunststoffhülle. Tom sagt: „Vom anderen Pol kommt der Strom doch bis zur Lampe, also muss sie wenigstens schwach leuchten.“ Hat er recht? Begründe."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7ca44ba0-b77e-52bf-8562-f67b44767172",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.4,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. **Aufbau:** Zuerst entferne ich an beiden Enden jedes Drahts ein Stück der Kunststoffhülle (abisolieren), damit das blanke Metall die Klemmen berührt. Dann verbinde ich so:\n- Draht 1: von einem Pol der Batterie zum Schalter\n- Draht 2: vom Schalter zur ersten Klemme der Lampe\n- Draht 3: von der zweiten Klemme der Lampe zum anderen Pol der Batterie\n\nSo entsteht ein Ring: Batterie, Schalter, Lampe, zurück zur Batterie. Ist der Schalter zu, ist der Kreis geschlossen und die Lampe leuchtet. Ist er offen, gibt es eine Lücke und die Lampe ist aus.\n\n2. **Fehlersuche:** Tom hat nicht recht, die Lampe leuchtet gar nicht, auch nicht schwach. Die Kunststoffhülle leitet keinen Strom, sie ist ein Isolator. An dieser Klemme ist der Kreis also unterbrochen, genauso wie bei einem offenen Schalter. Ohne geschlossenen Kreis fließt nirgends Strom, auch nicht „bis zur Lampe“ von der anderen Seite. Tom muss das Drahtende abisolieren.",
+   "coach": [
+    "**Sehr gut, beides stimmt. Das Lernziel „Offene und geschlossene Stromkreise aufbauen und deuten“ ist geschafft und gespeichert.** 🎉\n\n- **Aufbau:** Du hast ans Abisolieren gedacht und einen lückenlosen Ring von Pol zu Pol beschrieben. Du hast auch erklärt, was der Schalter bewirkt.\n- **Fehlersuche:** Du hast erkannt, dass die Kunststoffhülle wie ein offener Schalter wirkt. Dann fließt nirgends Strom, auch nicht auf dem Weg bis zur Lampe.\n\nAls Nächstes käme **„Zwischen Stromkreis und Schaltplan übersetzen“**: Du zeichnest Stromkreise wie deinen mit den üblichen Schaltsymbolen und baust nach solchen Plänen auf.\n\nWollen wir damit weitermachen, oder hast du noch Fragen zu den Stromkreisen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "7ca44ba0-b77e-52bf-8562-f67b44767172",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "7ca44ba0-b77e-52bf-8562-f67b44767172",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "69f8f59c-b0c3-5b0b-82db-834a0e655736"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.2,
+    "learner": 4
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Zwischen Stromkreis und Schaltplan übersetzen**\n\nEin echter Aufbau sieht oft wirr aus. Ein **Schaltplan** stellt ihn mit Symbolen dar, die alle gleich benutzen:\n\n| Bauteil | Schaltsymbol |\n|---|---|\n| Draht | gerade Linie |\n| Batterie | zwei parallele Striche quer zur Leitung: ein langer (Pluspol) und ein kurzer (Minuspol) |\n| Lampe | Kreis mit einem Kreuz darin |\n| Schalter offen | Lücke in der Leitung mit schräg abstehendem Hebel |\n| Schalter geschlossen | der Hebel überbrückt die Lücke |\n\nZum Zeichnen startest du an einem Pol, folgst in Gedanken dem Draht und zeichnest jedes Bauteil als Symbol, bis du am anderen Pol ankommst. Meist zeichnet man den Ring als Rechteck.\n\n**Jetzt du:** In einem Küchenschrank liegt **unten** eine Batterie, **oben** hängt eine Lampe und **an der Tür** sitzt ein Schalter. Ein Draht führt von der Batterie zum Schalter, einer vom Schalter zur Lampe und einer von der Lampe zurück zur Batterie. Der Schalter ist offen.\n\n1. Zeichne den Schaltplan und schick ein Foto, oder beschreibe ihn Seite für Seite (was liegt oben, unten, links, rechts, und wie sieht es aus).\n2. Deine Freundin sagt: „Die Lampe hängt im Schrank oben, also **muss** sie auch im Plan oben stehen.“ Was antwortest du?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "69f8f59c-b0c3-5b0b-82db-834a0e655736",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 11
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "69f8f59c-b0c3-5b0b-82db-834a0e655736",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "baa2bf3c-798a-5ec3-a667-031bf062d96c"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "69f8f59c-b0c3-5b0b-82db-834a0e655736",
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "69f8f59c-b0c3-5b0b-82db-834a0e655736",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.5,
+    "learner": 1.4
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, bis zum nächsten Mal! 👋 Wenn du weitermachen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) über „Lernen starten“, denn die jetzige Lernsitzung gilt nur 24 Stunden.\n\nSchöne Weihnachtstage! 🎄"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "69f8f59c-b0c3-5b0b-82db-834a0e655736",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.9
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Zwischen Stromkreis und Schaltplan übersetzen\n\nDu weißt schon, wie ein offener und ein geschlossener Stromkreis funktionieren. Jetzt geht es darum, so einen Stromkreis so zu zeichnen, dass ihn jeder lesen kann.\n\n**Ein Beispiel:** Im Küchenschrank liegt unten eine Batterie, oben hängt eine Lampe und an der Tür sitzt ein Schalter. Drei Drähte laufen kreuz und quer zwischen den Töpfen hindurch. Ein Foto davon sieht ziemlich wirr aus. Ein **Schaltplan** macht daraus eine übersichtliche Zeichnung.\n\nDafür hat jedes Teil ein festes Zeichen:\n\n| Teil | Schaltzeichen |\n|---|---|\n| Draht | eine gerade Linie |\n| Batterie | zwei Striche quer zur Leitung, einer lang (Pluspol) und einer kurz (Minuspol) |\n| Lampe | ein Kreis mit einem Kreuz darin |\n| Schalter | eine Lücke in der Leitung mit einem kleinen Hebel: schräg abstehend heißt offen, über der Lücke heißt geschlossen |\n\n**Was denkst du?** Im Schrank hängt die Lampe *oben*. In deinem Schaltplan landet sie aber vielleicht *rechts*, und alle Drähte sehen kurz aus. Ist der Plan dann falsch? Warum oder warum nicht?\n\nSchreib einfach deine erste Idee auf, sie muss noch nicht perfekt sein. Wenn du lieber erst sehen möchtest, wie man so einen Plan Schritt für Schritt zeichnet, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "69f8f59c-b0c3-5b0b-82db-834a0e655736",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "baa2bf3c-798a-5ec3-a667-031bf062d96c"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "69f8f59c-b0c3-5b0b-82db-834a0e655736",
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "69f8f59c-b0c3-5b0b-82db-834a0e655736",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.4
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Nein, ich glaube, der Plan ist nicht falsch. Er soll ja nur zeigen, welche Teile wie miteinander verbunden sind, und nicht, wo sie im Schrank liegen oder wie lang die Drähte sind.",
+   "coach": [
+    "Genau richtig. Ein Schaltplan ist keine Landkarte: Er zeigt, **was womit verbunden ist**, aber nicht, wo die Teile liegen oder wie lang die Drähte sind. Die Lampe darf also ruhig rechts stehen, solange die Verbindungen stimmen.\n\nJetzt übersetzt du selbst vom Aufbau in den Plan:\n\n**Strom im Leuchtturm:** Ein Leuchtturm aus Pappe hat ganz oben eine Lampe. Die Batterie liegt unten im Keller, und neben der Tür sitzt ein Schalter. Ein kurzer Draht führt vom Keller zur Tür, ein langer von der Tür zur Lampe und ein dritter von der Lampe zurück in den Keller.\n\n**Zeichne den Schaltplan mit offenem Schalter.** Du kannst ihn auf Papier zeichnen und ein Foto schicken. Oder du beschreibst ihn: Geh die Leitung einmal rundherum ab und sag, welche Zeichen nacheinander kommen und wie jedes aussieht."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "69f8f59c-b0c3-5b0b-82db-834a0e655736",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.6,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich beschreibe den Plan, indem ich einmal rundherum gehe. Ich habe ihn als Rechteck gezeichnet, alle Linien sind gerade Striche (Drähte).\n\n1. **Unten: Batterie.** Zwei Striche quer zur Leitung, der lange ist der Pluspol, der kurze der Minuspol. Der lange Strich zeigt nach links.\n2. **Erster Draht** vom Pluspol nach links und dann nach oben zum Schalter.\n3. **Links: Schalter, offen.** Die Leitung hat eine Lücke, und der kleine Hebel steht schräg ab, sodass er das andere Ende nicht berührt.\n4. **Zweiter (langer) Draht** vom Schalter weiter nach oben und dann nach rechts zur Lampe.\n5. **Oben: Lampe.** Ein Kreis mit einem Kreuz darin.\n6. **Dritter Draht** von der Lampe nach rechts, dann nach unten und zurück zum Minuspol der Batterie.\n\nKurz geprüft: Die Reihenfolge ist Batterie, Schalter, Lampe und wieder Batterie, also wie im Leuchtturm. Weil der Schalter offen ist, ist der Kreis unterbrochen und die Lampe leuchtet nicht.",
+   "coach": [
+    "Dein Schaltplan stimmt. Alle Zeichen sind richtig beschrieben, der Ring ist bis zum Minuspol durchgezogen, und du hast gut begründet, warum die Lampe bei offenem Schalter dunkel bleibt.\n\nJetzt geht es in die **andere Richtung**, vom Plan zum Aufbau.\n\n**Der Plan** ist ein Rechteck:\n- **links:** eine Batterie\n- **oben:** eine Lampe\n- **rechts:** eine zweite Lampe\n- **unten:** ein geschlossener Schalter\n\nDazwischen verlaufen nur gerade Leitungen, es gibt keine Abzweigungen.\n\nAuf deinem Tisch liegen die Teile schon bunt durcheinander: der Schalter ganz links, daneben die beiden Lampen dicht nebeneinander und die Batterie ganz rechts. Du sollst sie **nicht verschieben**.\n\n**Wie baust du die Schaltung auf?** Sag mir für jeden Draht, welche zwei Anschlüsse er verbindet. Nenne die Lampen dabei Lampe A (im Plan oben) und Lampe B (im Plan rechts). Und was passiert, wenn du alles richtig angeschlossen hast?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "69f8f59c-b0c3-5b0b-82db-834a0e655736",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.1,
+    "learner": 3.9
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich gehe den Plan einmal rundherum: Batterie, Lampe A, Lampe B, Schalter und wieder zur Batterie. Weil es vier Teile in einem Ring sind, brauche ich vier Drähte:\n\n1. **Draht 1:** Pluspol der Batterie → erster Anschluss von Lampe A\n2. **Draht 2:** zweiter Anschluss von Lampe A → erster Anschluss von Lampe B\n3. **Draht 3:** zweiter Anschluss von Lampe B → erster Anschluss des Schalters\n4. **Draht 4:** zweiter Anschluss des Schalters → Minuspol der Batterie\n\nDie Teile bleiben liegen, wo sie sind. Die Drähte sind dann eben lang und kreuzen sich vielleicht, aber es kommt nur darauf an, welche Anschlüsse verbunden sind.\n\nWenn alles richtig angeschlossen und der Schalter geschlossen ist, ist der Stromkreis geschlossen und **beide Lampen leuchten**. Öffne ich den Schalter, gehen beide aus, weil es nur diesen einen Weg gibt.\n\nKurz geprüft: Jeder der acht Anschlüsse hat genau einen Draht, und es gibt keine Abzweigung.",
+   "coach": [
+    "Sehr gut gelöst. Deine vier Drähte bilden genau den Ring aus dem Plan, obwohl die Teile auf dem Tisch ganz anders liegen. Du hast auch richtig erkannt, dass beim Öffnen des Schalters beide Lampen ausgehen, weil es nur einen Weg gibt.\n\n**„Zwischen Stromkreis und Schaltplan übersetzen“ hast du aus meiner Sicht geschafft, und das ist gespeichert.** Du hast einen Aufbau als Schaltplan dargestellt, einen Plan in einen Aufbau umgesetzt und erklärt, dass der Plan Verbindungen zeigt und nicht die Lage der Teile.\n\nAus dieser Einheit sind jetzt **3 Lernkarten fällig**. Danach käme als nächstes Thema **„Elektrische Leitfähigkeit von Stoffen untersuchen“**: Welche Stoffe leiten den Strom und welche nicht?\n\nIst es für dich okay, mit den Karten weiterzumachen, oder möchtest du noch bei Fragen zum Schaltplan bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "69f8f59c-b0c3-5b0b-82db-834a0e655736",
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "69f8f59c-b0c3-5b0b-82db-834a0e655736",
+      "savedMastery": 1,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 3,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "baa2bf3c-798a-5ec3-a667-031bf062d96c"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.1,
+    "learner": 4.5
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Deine **3 fälligen Lernkarten** sind bereit. Bearbeite sie im Kartenfenster und bewerte dort jede Karte selbst.\n\nWenn du fertig bist, schreib **„weiter“**, dann geht es mit der elektrischen Leitfähigkeit los. Falls bei dir kein Kartenfenster erscheint, sag mir Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "d01eab0c-35d5-5b3f-b683-4e591dc19b00",
+      "practiceScopeId": "physics-j5",
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 12,
+      "dueCards": 3
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 3,
+    "storedRatings": 3,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.4,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Elektrische Leitfähigkeit von Stoffen untersuchen\n\n**Lässt ein Stoff den Strom durch oder nicht?** Ansehen kannst du ihm das nicht, du musst es testen.\n\nDafür baust du einen **Prüfkreis**: eine 4,5-V-Batterie, eine kleine Lampe und Drähte zu einem Ring mit einer **Lücke**. In die Lücke kommt das, was du testen willst.\n\n- **Lampe leuchtet:** Der Stoff lässt den Strom gut durch. Er ist ein **Leiter**.\n- **Lampe bleibt dunkel:** Der Stoff ist wahrscheinlich ein **Nichtleiter**, aber nur, wenn mit dem Prüfkreis alles in Ordnung ist.\n\n⚠️ Experimentiere nur mit der Batterie, **niemals mit der Steckdose**.\n\n**Jetzt bist du der Forscher:** Du willst herausfinden, ob ein Metalllöffel und ein Holzlineal den Strom leiten.\n\n1. Wie gehst du Schritt für Schritt vor?\n2. Was erwartest du bei den beiden?\n3. Beim Lineal bleibt die Lampe dunkel. Woran könnte das außer am Holz noch liegen, und wie findest du das heraus?\n\nWenn du eine Batterie, ein Lämpchen und Drähte zu Hause hast, probier es gern mit einer erwachsenen Person aus und berichte, was du beobachtest. Sonst beschreib den Versuch in Gedanken."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "baa2bf3c-798a-5ec3-a667-031bf062d96c"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "baa2bf3c-798a-5ec3-a667-031bf062d96c",
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 16
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "baa2bf3c-798a-5ec3-a667-031bf062d96c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "baa2bf3c-798a-5ec3-a667-031bf062d96c",
+      "expectedStateVersion": 16,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "baa2bf3c-798a-5ec3-a667-031bf062d96c",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.5,
+    "learner": 1.4
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich habe es mit meiner Mutter ausprobiert, mit einer 4,5-V-Flachbatterie, einem kleinen Lämpchen in einer Fassung und Drähten mit Krokodilklemmen.\n\n**1. Vorgehen**\n1. Ring aus Batterie, Lämpchen und Drähten bauen und an einer Stelle eine Lücke lassen.\n2. Zuerst die beiden Drahtenden an der Lücke direkt aneinanderhalten. Leuchtet die Lampe, ist der Prüfkreis in Ordnung.\n3. Dann den Löffel in die Lücke halten, mit je einem Drahtende an jedem Ende des Löffels, und auf die Lampe schauen.\n4. Dasselbe mit dem Holzlineal machen.\n5. Zum Schluss die Drahtenden noch einmal direkt zusammenhalten.\n\n**2. Vermutung und Beobachtung**\nIch habe erwartet, dass der Löffel leitet, weil er aus Metall ist, und das Holzlineal nicht. So war es auch: Beim Löffel leuchtete die Lampe, beim Lineal blieb sie dunkel.\n\nAm Anfang ging aber etwas schief: Die Lampe blieb sogar beim direkten Zusammenhalten dunkel. Das Lämpchen war nicht fest in die Fassung gedreht. Nach dem Festdrehen hat es geleuchtet.\n\n**3. Andere Gründe für die dunkle Lampe**\nAußer am Holz könnte es daran liegen, dass die Batterie leer ist, das Lämpchen kaputt oder locker ist, ein Draht nicht richtig festklemmt oder die Drahtenden das Lineal nicht berühren.\n\nHerausfinden kann ich das, indem ich das Lineal herausnehme und die Drahtenden direkt zusammenhalte (oder den Löffel dazwischenlege). Leuchtet die Lampe dann, ist der Prüfkreis in Ordnung und es liegt am Lineal. Bleibt sie dunkel, prüfe ich nacheinander Batterie, Lämpchen und Klemmen.",
+   "coach": [
+    "Das war sauber experimentiert. Du hast den Prüfkreis **vorher und nachher** kontrolliert, den lockeren Kontakt gefunden und behoben und erst dann aus der dunklen Lampe etwas geschlossen. Löffel = Leiter, Holzlineal = Nichtleiter stimmt.\n\nJetzt kommt ein kniffligerer Fall:\n\n**Ist Stahl nun ein Leiter?**\nLenn prüft Teile einer Thermoskanne mit einem Prüfkreis aus Batterie und Lampe. Beide Drahtenden berühren jeweils dieselbe Stelle, kurz nebeneinander.\n\n| Stelle | Lampe |\n|---|---|\n| Deckel aus Kunststoff | dunkel |\n| Außenwand aus Stahl, bunt lackiert | dunkel |\n| Boden aus Stahl, ohne Lack | leuchtet |\n| danach Drahtende an Drahtende | leuchtet |\n\nLenn schreibt auf: *„Stahl ist manchmal ein Leiter und manchmal ein Nichtleiter.“*\n\n1. Was ist daran falsch?\n2. Welche drei Stoffe hat Lenn geprüft, und welche davon sind Leiter oder Nichtleiter?\n3. Mit welchem weiteren Versuch könntest du Lenn überzeugen?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "baa2bf3c-798a-5ec3-a667-031bf062d96c",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.5,
+    "learner": 6.7
+   }
+  },
+  {
+   "index": 12,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Was ist falsch?**\nStahl ist nicht mal Leiter und mal Nichtleiter. Er ist immer ein Leiter. Bei der bunten Außenwand haben die Drahtenden gar nicht den Stahl berührt, sondern nur den Lack darauf. Der Lack liegt wie eine dünne Hülle dazwischen und unterbricht den Stromkreis.\n\n**2. Die drei Stoffe**\n- Kunststoff (Deckel): Nichtleiter\n- Lack (Außenwand): Nichtleiter\n- Stahl (Boden ohne Lack): Leiter\n\nKurz geprüft: Am Ende hat die Lampe bei Drahtende an Drahtende geleuchtet. Der Prüfkreis war also in Ordnung und die dunkle Lampe lag nicht an Batterie oder Lämpchen.\n\n**3. Weiterer Versuch**\nIch würde an der Außenwand an zwei kleinen Stellen nebeneinander den Lack abkratzen oder abschmirgeln, bis das blanke Metall zu sehen ist (natürlich nur bei einer alten Kanne und wenn ich darf). Dann halte ich die Drahtenden genau auf diese Stellen. Ich erwarte, dass die Lampe leuchtet. Die Wand ist dieselbe und nur der Lack ist weg, also lag es am Lack und nicht am Stahl.",
+   "coach": [
+    "Stark, alle drei Punkte stimmen. Du hast erkannt, dass der Lack den Weg zum Stahl unterbricht, Kunststoff und Lack als Nichtleiter und Stahl als Leiter eingeordnet und einen Versuch vorgeschlagen, bei dem sich nur eine Sache ändert: Der Lack ist weg.\n\n**„Elektrische Leitfähigkeit von Stoffen untersuchen“ hast du aus meiner Sicht geschafft, und das ist gespeichert.**\n\nAls Nächstes käme die Prüfungsaufgabe **„Das Gleis meldet den Wagen“** zum Abschluss der Einheit. Du erklärst, wie ein Wagen auf einem Modellgleis eine Lampe einschaltet, zeichnest den Schaltplan und findest heraus, welche Teile eines Wagens leiten. Sie läuft wie eine Klassenarbeit: Du löst alles selbst, ohne Tipps, und gibst einmal ab. Falls es nicht klappt, kannst du sie wiederholen.\n\nIst es okay, wenn wir damit weitermachen, oder hast du noch Fragen zur Leitfähigkeit?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "baa2bf3c-798a-5ec3-a667-031bf062d96c",
+      "expectedStateVersion": 16,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "baa2bf3c-798a-5ec3-a667-031bf062d96c",
+      "savedMastery": 1,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "556ace29-3ea2-53f0-b750-2a2ecd14eb9e"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.1,
+    "learner": 5
+   }
+  },
+  {
+   "index": 13,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Das Gleis meldet den Wagen\n\nDas ist die Prüfungsaufgabe, maximal **12 Punkte**. Löse alle Teile selbst und gib **einmal alles zusammen** ab. Tipps oder Rückmeldungen gibt es erst nach der Abgabe.\n\n---\n\nZwei Modellschienen aus Metall liegen nebeneinander, ohne sich zu berühren. Von einem Pol einer Batterie mit 4,5 V führt ein Draht zur linken Schiene. Von der rechten Schiene geht es weiter zu einer Lampe und von dort zum anderen Pol.\n\n**A.** Ein Wagen mit Rädern und Achsen aus Metall rollt auf die Schienen. Eine Achse ist der Stab zwischen zwei Rädern. Erst jetzt leuchtet die Lampe. Erkläre das mit dem Weg des Stroms. Warum blieb sie vorher dunkel?\n\n**B.** Zeichne den Schaltplan der Anlage ohne Wagen. Welches Schaltsymbol passt zu dem Paar aus beiden Schienen? Begründe. Schreibe deinen Plan auch als Text auf: Nenne die Symbole reihum und beschreibe, wie sie aussehen.\n\n**C.** Von einem zweiten Wagen sind die Stoffe unbekannt. Seine Räder sind alle gleich, seine Achsen auch. Kein Teil hat Lack oder eine Hülle, und die Räder stecken direkt auf den Achsen. In Versuch L klebt eine Folie aus Aluminium von Rad zu Rad. Sie berührt die Schienen nicht.\n\n| Versuch | auf den Schienen | Lampe |\n|---|---|---|\n| K | zweiter Wagen | dunkel |\n| L | zweiter Wagen mit Folie | leuchtet |\n\nAluminium ist ein Metall. Was folgt für die Räder und was für die Achsen? Begründe.\n\n**D.** In einem Buch steht ein anderer Schaltplan. Links ist die Batterie, rechts stehen zwei Lampen untereinander. Linien verbinden die drei Teile zu einem Ring. Ayo baut danach und stellt beide Lampen links neben die Batterie. Ida sagt: „Das ist falsch. Im Plan stehen die Lampen rechts, und die Linien sind viel kürzer als deine Drähte.“ Welche Drähte braucht Ayo für diesen Plan? Was sagst du zu Ida? Begründe.\n\n---\n\nDu kannst alles als Text abgeben, Stichworte genügen. Deine Zeichnung zu B kannst du zusätzlich als Foto schicken."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "556ace29-3ea2-53f0-b750-2a2ecd14eb9e",
+      "expectedStateVersion": 17,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 18
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 18,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "556ace29-3ea2-53f0-b750-2a2ecd14eb9e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "556ace29-3ea2-53f0-b750-2a2ecd14eb9e",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.3,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 14,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Der Weg des Stroms**\nMit dem ersten Wagen geht der Strom diesen Weg: ein Pol der Batterie → Draht → linke Schiene → linkes Rad → Achse → rechtes Rad → rechte Schiene → Draht → Lampe → Draht → anderer Pol der Batterie.\nAlle diese Teile sind aus Metall und leiten. Der Ring ist geschlossen, deshalb leuchtet die Lampe.\nVorher war sie dunkel, weil sich die Schienen nicht berühren. Zwischen ihnen war eine Lücke, also war der Stromkreis offen. Die Achse mit den Rädern überbrückt diese Lücke.\n\n**B. Schaltplan ohne Wagen**\nFür die beiden Schienen passt das Zeichen **offener Schalter**. Ohne Wagen ist der Weg dort unterbrochen, und der Wagen schließt ihn, so wie man einen Schalter schließt. Rollt der Wagen wieder herunter, ist der Kreis wieder offen.\n\nMein Plan ist ein Rechteck, die Leitungen sind gerade Striche. Reihum:\n1. **Links: Batterie.** Zwei Striche quer zur Leitung, ein langer (Pluspol) oben und ein kurzer (Minuspol) unten.\n2. Draht vom Pluspol nach oben und dann nach rechts.\n3. **Oben: offener Schalter** (die beiden Schienen). Eine Lücke in der Leitung mit einem Hebel, der schräg absteht und das andere Ende nicht berührt.\n4. Draht nach rechts und dann nach unten.\n5. **Rechts: Lampe.** Ein Kreis mit einem Kreuz darin.\n6. Draht nach unten und unten entlang zurück zum Minuspol.\n\n**C. Der zweite Wagen**\n**Die Räder sind Leiter, die Achsen sind Nichtleiter.**\n- Versuch L: Die Folie berührt die Schienen nicht. Der Strom muss also von der Schiene erst in ein Rad, dann durch die Folie zum anderen Rad und von dort in die andere Schiene. Die Lampe leuchtet, also leiten die Räder.\n- Versuch K: Ohne Folie führt der Weg von Rad zu Rad nur über die Achse. Die Lampe ist dunkel, obwohl die Räder leiten. Also leitet die Achse nicht.\n\nLack oder eine Hülle kann nicht schuld sein, weil kein Teil so etwas hat. Die Folie ersetzt sozusagen die Achse als Weg.\n\n**D. Der Plan aus dem Buch**\nAyo braucht **drei Drähte**:\n1. von einem Pol der Batterie zum ersten Anschluss der Lampe 1 (im Plan die obere),\n2. vom zweiten Anschluss der Lampe 1 zum ersten Anschluss der Lampe 2,\n3. vom zweiten Anschluss der Lampe 2 zum anderen Pol der Batterie.\n\nZu Ida würde ich sagen: Das ist nicht falsch, nur weil die Lampen links stehen und die Drähte länger sind. Ein Schaltplan zeigt nur, was womit verbunden ist, und nicht, wo die Teile liegen oder wie lang die Drähte sind. Wenn Ayo die drei Drähte so angeschlossen hat, passt der Aufbau zum Plan. Falsch wäre er erst, wenn die Verbindungen anders wären.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**12 von 12 Punkten, bestanden!** 🎉 Die Prüfung ist aus meiner Sicht geschafft und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** Weg des Stroms | 3/3 | Du hast den ganzen Weg von Pol zu Pol beschrieben und die Lücke zwischen den Schienen als Grund für die dunkle Lampe genannt. |\n| **B** Schaltplan | 3/3 | Dein Ring aus Batterie, offenem Schalter und Lampe ist vollständig, und du hast begründet, warum die Schienen wie ein Schalter wirken. |\n| **C** Zweiter Wagen | 3/3 | Aus dem Vergleich beider Versuche hast du richtig gefolgert, dass die Räder leiten und die Achsen nicht. |\n| **D** Ayo und Ida | 3/3 | Du hast die drei Drähte richtig genannt und erklärt, dass weder der Ort der Lampen noch die Länge der Drähte eine Rolle spielt. |\n\n**Vergleich mit der Musterlösung:** Dein Lösungsweg entspricht ihr in allen vier Teilen. Besonders gelungen ist C: Du hast auch ausgeschlossen, dass Lack oder eine Hülle schuld sein könnte.\n\nDamit hast du alle Ziele in diesem Lernbereich zu Stromkreisen in Klasse 5 geschafft.\n\nMöchtest du dir jetzt die nächsten Lernbereiche ansehen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "556ace29-3ea2-53f0-b750-2a2ecd14eb9e",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "556ace29-3ea2-53f0-b750-2a2ecd14eb9e",
+      "expectedStateVersion": 18,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "556ace29-3ea2-53f0-b750-2a2ecd14eb9e",
+      "savedMastery": 1,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11.4,
+    "learner": 10.7
+   }
+  },
+  {
+   "index": 15,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke, das freut mich! Zur Prüfung habe ich keine Fragen, und ich möchte gern weiterlernen. Zeig mir bitte die nächsten Lernbereiche.",
+   "coach": [
+    "Gern. Zur Auswahl stehen gerade nur große Bereiche, keine einzelnen Kapitel:\n\n1. **Sekundarstufe I**: passt zu deiner bisherigen Auswahl. Das empfehle ich dir.\n2. **Physik**: das Fach insgesamt, in deiner Kursansicht.\n3. **Physik (Gymnasium gesamt)**: der allgemeine Physik-Bereich, zu dem auch die Oberstufe gehört.\n\nWenn du einen Bereich wählst, zeige ich dir, mit welchen Themen du darin weitermachen kannst. Nehmen wir **Sekundarstufe I**, oder lieber einen der anderen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 19
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 5.3,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 16,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich nehme deine Empfehlung: **Sekundarstufe I**. Zeig mir bitte, mit welchen Themen ich dort weitermachen kann.",
+   "coach": [
+    "Hier sind Themen, mit denen du in der Sekundarstufe I weitermachen kannst.\n\n**Mein Vorschlag:**\n- **SI-Einheiten in physikalischen Beispielen nutzen:** In welchen Einheiten misst man eigentlich was?\n\n**Passend zu dem, was du gerade über Strom gelernt hast:**\n- **Wirkungen des elektrischen Stroms qualitativ beschreiben:** Magnet, Licht, Wärme und Chemie\n- **Leiter, Nichtleiter und Halbleiter**\n- **Ladungsphänomene und Reibungselektrizität**\n- **Transistorschaltung selbst aufbauen und untersuchen** (praktisch und unter Aufsicht)\n\n**Wenn du mal etwas anderes möchtest:**\n- Licht, Schatten und geradlinige Ausbreitung beschreiben\n- Magnete, Pole und magnetische Kräfte qualitativ beschreiben\n- Schallquellen und Schallempfänger beschreiben\n- Aufbau des Sonnensystems beschreiben\n- Temperatur und Wärme unterscheiden\n\nDas ist eine Auswahl. Es gibt noch weitere Themen, etwa zu Energie, Kraftpfeilen und zum Unterschied zwischen Beobachtung und Erklärung.\n\nWomit möchtest du weitermachen? Mit **„weiter“** nehmen wir meinen Vorschlag, die SI-Einheiten."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-seki-physics:structure:physics-seki"
+      ],
+      "expectedStateVersion": 19,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 20
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 20,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "3ed3279e-c524-5230-a277-dda89493df6d"
+       ],
+       "offered": 15
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 9.1,
+    "learner": 2
+   }
+  },
+  {
+   "index": 17,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Weiter, ich nehme deinen Vorschlag: **SI-Einheiten in physikalischen Beispielen nutzen**.",
+   "coach": [
+    "Dein aktives Lernziel: SI-Einheiten in physikalischen Beispielen nutzen\n\n**Ein Beispiel:** Für das Baumhaus fehlt ein Brett. Ada misst die Lücke mit ihren Füßen und ruft: „Das Brett muss 9 lang sein!“ Ole sägt ein Brett, das 9 von **seinen** Füßen lang ist. Es ist zu kurz, denn Adas Fuß misst 24 cm, Oles nur 21 cm:\n\n- Lücke: 9 · 24 cm = **216 cm**\n- Brett: 9 · 21 cm = **189 cm**\n\nEine Zahl allein sagt also wenig. Zu einer gemessenen Größe gehören **Zahl und Einheit**, und die Einheit muss für alle dasselbe bedeuten. Dafür gibt es das **internationale Einheitensystem**, kurz **SI**:\n\n| Größe | SI-Einheit | Zeichen |\n|---|---|---|\n| Länge | Meter | m |\n| Zeit | Sekunde | s |\n| Masse (im Alltag „Gewicht“) | Kilogramm | kg |\n| Temperatur | Kelvin | K |\n\nIm Alltag gibt man Temperaturen meist in Grad Celsius an. Vorsilben helfen bei großen und kleinen Werten: **Kilo** heißt tausend, **Zenti** ein Hundertstel, **Milli** ein Tausendstel.\n\n**Probier es selbst:** In einer Kiste sind **2 kg** Nägel, in einer anderen **1500 g**. Jemand sagt: „In der zweiten ist mehr, denn 1500 ist größer als 2.“\n\nWas meinst du dazu? Begründe deine Antwort."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "3ed3279e-c524-5230-a277-dda89493df6d",
+      "expectedStateVersion": 20,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 21
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 21,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3ed3279e-c524-5230-a277-dda89493df6d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "65365dce-f33f-49d8-9516-42f75883aa86"
+       ],
+       "offered": 14
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "3ed3279e-c524-5230-a277-dda89493df6d",
+      "expectedStateVersion": 21,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "3ed3279e-c524-5230-a277-dda89493df6d",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 10.2,
+    "learner": 1.9
+   }
+  }
+ ]
+}

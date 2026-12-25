@@ -1,0 +1,1176 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "0691227d-32b9-5ff3-92a3-111a38edb55d",
+ "label": "powers-and-the-zeros-in-large-numbers",
+ "title": "Potenzen und die Nullen großer Zahlen",
+ "taskId": "fc1166f1-8c95-564d-bf6c-c2c62ba93fa3",
+ "contentSha256": "sha256:404d680e70c9ff8a25fcf311098b877eb1fd2c80e87de8b4cc9070c33a030087",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "ea795a1be026a670b1c8b0370cf164cad5a4ba06",
+  "backendBuild": "ea795a1be026a670b1c8b0370cf164cad5a4ba06",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:d828ef472299438ebdbe77bba8bad317a49d68bf452577f3ffd6549f9bb3111a"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:31c3e2f41f9456a07ebfbf3d7814ccd1751ca32197f98da3c79f6ef745373371",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:caa6c1d46389ad11f7b612e441b23dadb8c89980a429acc95bd0b2768cf81226",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fb7aeee99f3e3138ac643f4739fe95220722f33bfa7641d85560436b86b0460e"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "5",
+  "focus": "Klasse 5",
+  "blocks": 17,
+  "sequence": [
+   "place-value-in-natural-numbers",
+   "choosing-the-right-calculation-for-a-word-problem",
+   "signs-order-and-distance-from-zero",
+   "adding-and-subtracting-positive-and-negative-numbers",
+   "order-of-operations-and-brackets-in-numerical-expressions",
+   "multiplying-and-dividing-positive-and-negative-numbers",
+   "finding-all-the-possibilities-without-counting-twice",
+   "solving-number-puzzles-by-working-backwards",
+   "spotting-divisors-and-finding-prime-factors",
+   "powers-and-the-zeros-in-large-numbers",
+   "estimating-and-measuring-with-familiar-units",
+   "using-units-to-interpret-results",
+   "points-and-shapes-on-a-coordinate-grid",
+   "measuring-angles-and-drawing-straight-lines",
+   "sorting-quadrilaterals-by-their-properties",
+   "distances-and-the-circumference-of-a-circle",
+   "perimeter-and-area-of-a-rectangle"
+  ],
+  "leftOpen": [
+   "Eine Länge fachgerecht messen",
+   "Aufgabe 1 (Jahrgangsstufe 5, 6 BE)"
+  ],
+  "status": "complete",
+  "turns": 282,
+  "conversations": 34,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-5/manual/walk-manual-transcript-282.json",
+   "finalSha256": "sha256:eeecb2dc36aa4c11314a2529ac77009f556241c0a80e673eea0f9a9c5bbfe3c8",
+   "sha256": "sha256:dbab13a2c29e013b9f32984c7cbdc3f5accb78e5c9adb48c9899fd408eab7b5a",
+   "bytes": 900774,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 1,
+  "restoredOpenings": [
+   "65365dce-f33f-49d8-9516-42f75883aa86"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 149,
+   "firstGoalId": "d658e26a-e351-4bca-824e-f346deaa87c5",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 148
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "d658e26a-e351-4bca-824e-f346deaa87c5",
+     "completed": true,
+     "turn": 152,
+     "conversation": 19,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "e331a425-e9c6-46eb-89cb-dedf72857974",
+     "completed": true,
+     "turn": 158,
+     "conversation": 20,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 155,
+   "conversation": 19,
+   "stoppedAtGoalId": "e331a425-e9c6-46eb-89cb-dedf72857974",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 20,
+   "turn": 156,
+   "newLearningSession": true,
+   "resumedAtGoalId": "e331a425-e9c6-46eb-89cb-dedf72857974",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "fc1166f1-8c95-564d-bf6c-c2c62ba93fa3",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:ae3f7ba624c9a603928f62264e69db5955eade6013e1379a3bc868796c8e4c68",
+    "rubricRevision": "sha256:2e2dfe76b0286508c4b3d8b28554e107b2cad6c0f50fd66d7bd42ed477f44203",
+    "fingerprint": "sha256:64ccc7f7fce5f48e1001fa56e63d8d6d2296a26cd911f1dafe2d374ba1314211",
+    "passedAt": "2026-12-25T23:06:05.297087Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 160,
+   "taskCoverage": 1,
+   "handedInTurn": 161,
+   "evaluatedInTurn": 161,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 161,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 161,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:ae3f7ba624c9a603928f62264e69db5955eade6013e1379a3bc868796c8e4c68",
+    "rubricRevision": "sha256:2e2dfe76b0286508c4b3d8b28554e107b2cad6c0f50fd66d7bd42ed477f44203",
+    "fingerprint": "sha256:64ccc7f7fce5f48e1001fa56e63d8d6d2296a26cd911f1dafe2d374ba1314211",
+    "passedAt": "2026-12-25T23:06:05.297087Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "bb4569bc-01ac-5bf9-8c85-05df42d70698",
+   "toTitle": "Größen und Einheiten identifizieren",
+   "to": {
+    "block": "estimating-and-measuring-with-familiar-units",
+    "unitId": "5618b03b-3071-55f9-a1e8-a0786a734e3c"
+   },
+   "turn": 162,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 148,
+   "goalId": "d658e26a-e351-4bca-824e-f346deaa87c5",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 9,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 154,
+   "goalId": "e331a425-e9c6-46eb-89cb-dedf72857974",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 9,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 160,
+   "goalId": "fc1166f1-8c95-564d-bf6c-c2c62ba93fa3",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 9,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 162,
+   "goalId": "bb4569bc-01ac-5bf9-8c85-05df42d70698",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 8,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 19,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T23:04:02.144Z",
+   "endedAt": "2026-12-25T23:05:00.039Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 20,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T23:05:00.542Z",
+   "endedAt": "2026-12-25T23:06:22.081Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "d658e26a-e351-4bca-824e-f346deaa87c5": "Potenzen mit natürlichen Exponenten deuten und berechnen",
+  "e331a425-e9c6-46eb-89cb-dedf72857974": "Große Zahlen mit Zehnerpotenzen darstellen und deuten",
+  "fc1166f1-8c95-564d-bf6c-c2c62ba93fa3": "Perlen in Kisten und auf Ketten",
+  "bb4569bc-01ac-5bf9-8c85-05df42d70698": "Größen und Einheiten identifizieren",
+  "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a": "Lernkarten - Sek I Kernformeln",
+  "f2e42af5-67a6-477e-82ea-e65b09cc6cb3": "Größen und Einheiten vergleichen und umrechnen"
+ },
+ "cost": {
+  "coachUsd": 0.6129,
+  "learnerUsd": 0.0688,
+  "totalUsd": 0.6817
+ },
+ "startedAt": "2026-12-25T23:04:02.144Z",
+ "finishedAt": "2026-12-25T23:06:22.081Z",
+ "transcript": [
+  {
+   "index": 148,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Potenzen mit natürlichen Exponenten deuten und berechnen\n\nBei den Primfaktoren kam oft derselbe Faktor mehrmals vor, etwa 2 · 2. Potenzen sind eine Kurzschreibweise genau dafür, und damit lassen sich auch sehr schnell wachsende Anzahlen aufschreiben.\n\n**Deine Startfrage:** Ein Bakterium teilt sich, dann sind es zwei. Beide teilen sich wieder, dann sind es vier. Mit jeder Teilung verdoppelt sich die Anzahl.\n\nWie viele Bakterien sind es nach **fünf** Teilungen? Schreib auf, wie du rechnest, und wenn du schon eine Kurzschreibweise kennst, auch diese. Falls dir das Thema neu ist, erkläre ich es dir zuerst."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "d658e26a-e351-4bca-824e-f346deaa87c5",
+      "expectedStateVersion": 114,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 115
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 115,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d658e26a-e351-4bca-824e-f346deaa87c5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "bb4569bc-01ac-5bf9-8c85-05df42d70698"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d658e26a-e351-4bca-824e-f346deaa87c5",
+      "expectedStateVersion": 115,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d658e26a-e351-4bca-824e-f346deaa87c5",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.9,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 149,
+   "conversation": 19,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Potenzen mit natürlichen Exponenten deuten und berechnen\n\nEs gehört zum Abschnitt „Potenzen und die Nullen großer Zahlen“. Es geht darum, wie man lange Malketten kurz schreibt.\n\n**Zum Einstieg:** Ein Bakterium teilt sich, dann sind es zwei. Bei der nächsten Teilung teilen sich beide, dann sind es vier, und so geht es weiter.\n\n**Wie viele Bakterien sind es nach fünf Teilungen, und wie würdest du die Rechnung dafür aufschreiben?**\n\nProbier einfach deine Idee aus, sie muss noch nicht perfekt sein. Wenn dir Potenzen neu sind oder du lieber erst eine Erklärung möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 115,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d658e26a-e351-4bca-824e-f346deaa87c5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "bb4569bc-01ac-5bf9-8c85-05df42d70698"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d658e26a-e351-4bca-824e-f346deaa87c5",
+      "expectedStateVersion": 115,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d658e26a-e351-4bca-824e-f346deaa87c5",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.4
+   }
+  },
+  {
+   "index": 150,
+   "conversation": 19,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Idee: Bei jeder Teilung verdoppelt sich die Anzahl, also rechne ich 2 · 2 · 2 · 2 · 2 = 32 Bakterien nach fünf Teilungen. Kurz kann man das, glaube ich, als 2⁵ schreiben, weil die 2 fünfmal mit sich selbst multipliziert wird.",
+   "coach": [
+    "Genau, **32 = 2⁵** ist richtig, und deine Begründung mit dem Verdoppeln passt.\n\nNur eine Formulierung würde ich schärfen: Die 2 kommt **fünfmal als Faktor** vor. „Fünfmal mit sich selbst multipliziert“ stimmt nicht ganz, denn in 2 · 2 · 2 · 2 · 2 stehen nur vier Malzeichen.\n\nIn 2⁵ heißt die 2 **Basis** und die 5 **Exponent**.\n\n**Jetzt du, mit einer neuen Situation:**\n\nBei einer Schatzsuche beginnen an jeder Kreuzung 4 neue Wege. Auf dem Weg zum Ziel kommst du an 3 Kreuzungen vorbei, und am Ende jedes Weges steht eine Kiste.\n\n1. Wie viele Kisten gibt es? Schreib die Rechnung als Produkt und als Potenz, rechne sie aus und erkläre, was Basis und Exponent hier bedeuten.\n2. Jemand rechnet 4 · 3 = 12. Was ist daran falsch?\n3. Berechne (−5)³ und (−2)⁶. Woran erkennst du jeweils das Vorzeichen?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d658e26a-e351-4bca-824e-f346deaa87c5",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.4,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 151,
+   "conversation": 19,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1.** An der ersten Kreuzung gibt es 4 Wege. Jeder davon führt zu einer Kreuzung mit wieder 4 Wegen, und das Ganze dreimal:\n4 · 4 · 4 = 4³ = 64, also gibt es **64 Kisten**.\nDie Basis 4 ist die Anzahl der Wege an jeder Kreuzung, also der Faktor. Der Exponent 3 ist die Anzahl der Kreuzungen, also wie oft die 4 als Faktor vorkommt.\n\n**2.** Bei 4 · 3 = 12 rechnet man 4 + 4 + 4, so als kämen an jeder Kreuzung nur 4 Wege dazu. Aber *jeder* Weg verzweigt sich wieder in 4, deshalb muss man multiplizieren: erst 4, dann 16, dann 64.\n\n**3.**\n(−5)³ = (−5) · (−5) · (−5) = 25 · (−5) = **−125**\n(−2)⁶ = (−2) · (−2) · (−2) · (−2) · (−2) · (−2) = 4 · 4 · 4 = **64**\n\nDas Vorzeichen erkenne ich am Exponenten: Je zwei negative Faktoren ergeben zusammen etwas Positives. Bei einem ungeraden Exponenten (3) bleibt ein Minus übrig, also ist das Ergebnis negativ. Bei einem geraden Exponenten (6) geht alles in Paaren auf, also ist es positiv.",
+   "coach": [
+    "Alles richtig: 4³ = 64, (−5)³ = −125 und (−2)⁶ = 64. Auch deine Begründungen zum Fehler 4 · 3 und zum Vorzeichen sind sehr klar.\n\n**Noch drei Dinge, dann ist das Bild vollständig:**\n\n1. Was ergibt **100 − 3⁴**? Sag auch, was du zuerst rechnest und warum.\n2. Prüfe dein Ergebnis für 3⁴, indem du die Faktoren auf **zwei verschiedene Arten** zu Gruppen zusammenfasst. Was ist im Vergleich dazu **7¹**?\n3. Bei einer anderen Schatzsuche beginnen an jeder Kreuzung **5 neue Wege**, und am Ende stehen **625 Kisten**. An wie vielen Kreuzungen kommt man auf dem Weg zum Ziel vorbei? Wie findest du das heraus?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d658e26a-e351-4bca-824e-f346deaa87c5",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.3,
+    "learner": 5.2
+   }
+  },
+  {
+   "index": 152,
+   "conversation": 19,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1.** 100 − 3⁴ = **19**\n\nZuerst rechne ich die Potenz aus, weil Potenzieren vor Strichrechnung kommt:\n3⁴ = 3 · 3 · 3 · 3 = 81, dann 100 − 81 = 19.\nProbe: 19 + 81 = 100 ✓\n\n**2.** Zwei Arten zu gruppieren:\n- (3 · 3) · (3 · 3) = 9 · 9 = 81\n- (3 · 3 · 3) · 3 = 27 · 3 = 81\n\nBeide Male kommt 81 heraus, das passt.\n\n**7¹ = 7**, weil die 7 nur einmal als Faktor vorkommt. Hier gibt es also gar kein Malzeichen.\n\n**3.** Gesucht ist, wie oft die 5 als Faktor vorkommen muss, damit 625 herauskommt, also 5^? = 625. Ich multipliziere so lange mit 5, bis ich bei 625 bin:\n5¹ = 5\n5² = 25\n5³ = 125\n5⁴ = 625\n\nMan kommt also an **4 Kreuzungen** vorbei.",
+   "coach": [
+    "Stark gelöst, **„Potenzen mit natürlichen Exponenten deuten und berechnen“ hast du gemeistert, und das ist gespeichert.**\n\nDu hast Potenzen als Produkte gleicher Faktoren erklärt, Basis und Exponent gedeutet und die Vorzeichen bei negativer Basis begründet. Auch die Potenz vor der Subtraktion, die Kontrolle durch Gruppieren, 7¹ und der Rückweg von 625 zu 5⁴ saßen.\n\nZuerst ist **1 Lernkarte** aus diesem Abschnitt fällig. Danach wäre „Große Zahlen mit Zehnerpotenzen darstellen und deuten“ dran.\n\n**Sollen wir mit der fälligen Karte weitermachen, oder möchtest du noch bei den Potenzen bleiben und etwas fragen?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d658e26a-e351-4bca-824e-f346deaa87c5",
+      "expectedStateVersion": 115,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d658e26a-e351-4bca-824e-f346deaa87c5",
+      "savedMastery": 1,
+      "stateVersion": 116,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "e331a425-e9c6-46eb-89cb-dedf72857974"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.6,
+    "learner": 4.1
+   }
+  },
+  {
+   "index": 153,
+   "conversation": 19,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Lernkarten sind gestartet. **1 Karte** ist fällig. Bearbeite sie in der Kartenansicht und bewerte dort, wie gut du sie wusstest.\n\nWenn du fertig bist, schreib wieder **„weiter“**. Dann machen wir mit den großen Zahlen und Zehnerpotenzen weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a",
+      "practiceScopeId": "math-layout-seki-j5",
+      "expectedStateVersion": 116,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 116,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.4,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 154,
+   "conversation": 19,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Große Zahlen mit Zehnerpotenzen darstellen und deuten\n\nJetzt nutzt du Potenzen, um **Zahlen mit vielen Nullen** kurz und übersichtlich zu schreiben.\n\nBei der Basis 10 entspricht der Exponent der Anzahl der Nullen: 10³ = 1 000 und 10⁶ = 1 000 000. Wie bei den Stellenwerten kann man damit eine Zahl zerlegen, zum Beispiel:\n\n**45 000 = 4 · 10⁴ + 5 · 10³**\n\n**Probier es selbst:** In einer großen Stadt leben 3 600 000 Menschen.\n\n**Wie würdest du diese Zahl mit Zehnerpotenzen schreiben, und wie kommst du auf die Exponenten?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 117,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "e331a425-e9c6-46eb-89cb-dedf72857974"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "e331a425-e9c6-46eb-89cb-dedf72857974",
+      "expectedStateVersion": 117,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 118
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 118,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e331a425-e9c6-46eb-89cb-dedf72857974",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "bb4569bc-01ac-5bf9-8c85-05df42d70698"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "e331a425-e9c6-46eb-89cb-dedf72857974",
+      "expectedStateVersion": 118,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e331a425-e9c6-46eb-89cb-dedf72857974",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.8,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 155,
+   "conversation": 19,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier eine Pause. Bis zum nächsten Mal, und schöne Feiertage noch!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e331a425-e9c6-46eb-89cb-dedf72857974",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.1
+   }
+  },
+  {
+   "index": 156,
+   "conversation": 20,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Große Zahlen mit Zehnerpotenzen darstellen und deuten**\n\nDu lernst hier, riesige Zahlen kurz aufzuschreiben und auf einen Blick zu erkennen, wie groß sie ungefähr sind.\n\nIch sehe nicht, was du in früheren Gesprächen dazu schon gerechnet hast. Falls du schon etwas gelöst hast, schreib mir kurz, was.\n\n**Zum Einstieg:** Die Erde ist etwa 150 000 000 km von der Sonne entfernt.\n\n1. Schreibe diese Zahl mit Zehnerpotenzen, also in der Form „Ziffer · 10^… + Ziffer · 10^…“. Für „10 hoch 3“ kannst du `10^3` tippen.\n2. Welche Größenordnung hat die Zahl? Erkläre kurz, wie du darauf kommst.\n\nProbier es einfach aus, eine erste Idee reicht. Wenn dir das noch neu ist, sag Bescheid, dann erkläre ich es dir zuerst an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 118,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e331a425-e9c6-46eb-89cb-dedf72857974",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "bb4569bc-01ac-5bf9-8c85-05df42d70698"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "e331a425-e9c6-46eb-89cb-dedf72857974",
+      "expectedStateVersion": 118,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e331a425-e9c6-46eb-89cb-dedf72857974",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.8
+   }
+  },
+  {
+   "index": 157,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "150 000 000 = 1 · 10^8 + 5 · 10^7\n\nDie Größenordnung ist 10^8, weil die Zahl 9 Stellen hat und die höchste Stelle die Hundertmillionen sind, also 10^8. Kurze Probe: 100 000 000 + 50 000 000 = 150 000 000, passt.",
+   "coach": [
+    "Alles richtig: Die Zerlegung stimmt, die Größenordnung 10^8 auch, und deine Probe passt. Wichtig ist: Die Zahl hat 9 Stellen, aber der Exponent ist 8, weil nur die Stellen **hinter** der ersten Ziffer zählen.\n\nJetzt geht es in die andere Richtung, und du prüfst eine Behauptung:\n\n1. Schreibe **4 · 10^6 + 7 · 10^3** als gewöhnliche Zahl aus.\n2. Jemand behauptet: „Dein Herz schlägt an einem einzigen Tag ungefähr **1 · 10^8**-mal.“ Du weißt: In einer Minute sind es etwa 70 Schläge. Kann die Behauptung stimmen? Rechne nach und vergleiche die Größenordnungen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e331a425-e9c6-46eb-89cb-dedf72857974",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.8,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 158,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. 4 · 10^6 = 4 000 000 und 7 · 10^3 = 7 000, zusammen **4 007 000**.\n\n2. Ich rechne die Schläge pro Tag aus:\n- pro Stunde: 70 · 60 = 4 200\n- pro Tag: 4 200 · 24 = 100 800\n\n100 800 ≈ 1 · 10^5. Die Behauptung 1 · 10^8 stimmt also nicht. Die Größenordnung ist 10^5 statt 10^8, das sind 3 Zehnerpotenzen Unterschied, also ungefähr 1000-mal zu viel.\n\nProbe: 10^8 : 70 sind etwa 1,4 Millionen Minuten, das sind fast 1000 Tage und nicht nur einer.",
+   "coach": [
+    "Beides stimmt. 4 007 000 ist richtig, mit den Nullen an den leeren Stellen. Die Herzschlag-Behauptung hast du sauber widerlegt: Es sind etwa 10^5 Schläge am Tag, die 10^8 sind rund 1000-mal zu viel. Auch deine Gegenprobe mit den fast 1000 Tagen passt.\n\nMeiner Einschätzung nach beherrschst du **„Große Zahlen mit Zehnerpotenzen darstellen und deuten“**, und das ist gespeichert. ✅\n\nAls Nächstes ist **1 Lernkarte** aus dieser Einheit fällig. Danach käme die Abschlussaufgabe **„Perlen in Kisten und auf Ketten“**.\n\nMöchtest du mit der Lernkarte weitermachen, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e331a425-e9c6-46eb-89cb-dedf72857974",
+      "expectedStateVersion": 118,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e331a425-e9c6-46eb-89cb-dedf72857974",
+      "savedMastery": 1,
+      "stateVersion": 119,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "fc1166f1-8c95-564d-bf6c-c2c62ba93fa3"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.8,
+    "learner": 2.9
+   }
+  },
+  {
+   "index": 159,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die fällige Lernkarte ist jetzt in der Kartenansicht geöffnet. Beantworte sie dort für dich und bewerte dich dann selbst.\n\nWenn du fertig bist, schreib einfach **„weiter“**. Falls du keine Karte siehst, sag mir Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a",
+      "practiceScopeId": "math-layout-seki-j5",
+      "expectedStateVersion": 119,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 119,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.5,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 160,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Perlen in Kisten und auf Ketten**\n\nDas ist die Abschlussaufgabe, sie zählt wie eine kleine Klassenarbeit mit **höchstens 12 Punkten**. Du arbeitest allein und gibst alles **einmal zusammen** ab. Bis dahin gebe ich keine Tipps und prüfe nichts.\n\n---\n\nZwei Werke verpacken Holzperlen Schritt für Schritt in immer größere Verpackungen.\n\n| So viele kommen hinein | Werk Nord | Werk Süd |\n|---|---:|---:|\n| Perlen in jede Tüte | 4 | 5 |\n| Tüten in jede Schachtel | 4 | 5 |\n| Schachteln in jeden Karton | 4 | 5 |\n| Kartons in jede Kiste | 4 | 5 |\n| Kisten auf jede Palette | 4 | gibt es nicht |\n\n**A.** Nord verschickt eine volle Palette, Süd eine volle Kiste. Wo sind mehr Perlen? Schreibe beide Anzahlen als Potenz und berechne sie. Was zählen Basis und Exponent hier?\n\n**B.** Auf jeder Kiste kleben zwei Rätsel: **□³ = −343** und **□⁴ = −81**. In das Kästchen gehört jeweils eine ganze Zahl. Finde sie, oder begründe mit den Faktoren, warum es keine gibt. Mache bei einer gefundenen Zahl die Probe.\n\n**C.** Das Werk Nord meldet: „Wir haben in diesem Jahr 3 · 10⁷ + 2 · 10⁵ Perlen verpackt.“ Eine Zeitung macht daraus 32 000 000 Perlen. Stimmt das? Schreibe die Zahl des Werks aus und erkläre deine Antwort mit ihren Stellen. Die Zeitung meint dann: „Aber die Größenordnung ist richtig.“ Hat sie damit recht? Begründe kurz.\n\n**D.** Auf dem Etikett einer Halskette steht: „Länge 60 cm, 10⁶ Perlen, jede Perle 4 mm lang.“ Kann das stimmen? Rechne nach, wie viele Perlen es ungefähr sind. Welche Zehnerpotenz gibt die richtige Größenordnung an?\n\n---\n\nDu kannst alles als Text abgeben. Lass dir ruhig Zeit."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 120,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "fc1166f1-8c95-564d-bf6c-c2c62ba93fa3"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "fc1166f1-8c95-564d-bf6c-c2c62ba93fa3",
+      "expectedStateVersion": 120,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 121
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 121,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "fc1166f1-8c95-564d-bf6c-c2c62ba93fa3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "bb4569bc-01ac-5bf9-8c85-05df42d70698"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fc1166f1-8c95-564d-bf6c-c2c62ba93fa3",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.6,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 161,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A.**\n- Nord, volle Palette: Es sind 5 Verpackungsschritte mit jeweils 4, also 4 · 4 · 4 · 4 · 4 = 4^5 = **1024 Perlen**.\n- Süd, volle Kiste: Es sind nur 4 Schritte mit jeweils 5 (keine Palette), also 5 · 5 · 5 · 5 = 5^4 = **625 Perlen**.\n\nIn der Palette von Nord sind mehr Perlen (399 mehr). Die Basis (4 bzw. 5) gibt an, wie viele Teile bei jedem Schritt in die nächste Verpackung kommen. Der Exponent (5 bzw. 4) gibt an, wie viele Verpackungsschritte es sind, also wie oft der Faktor vorkommt.\n\n**B.**\n- □³ = −343: Die Zahl ist **−7**. Probe: (−7) · (−7) · (−7) = 49 · (−7) = −343.\n- □⁴ = −81: Dafür gibt es **keine** ganze Zahl. Es sind vier gleiche Faktoren. Ist die Zahl negativ, ergeben je zwei Faktoren zusammen etwas Positives, und positiv mal positiv bleibt positiv. Ist die Zahl positiv, ist das Ergebnis auch positiv, und bei 0 kommt 0 heraus. −81 kann also nie herauskommen. (3^4 und (−3)^4 sind beide +81.)\n\n**C.**\n3 · 10^7 = 30 000 000 und 2 · 10^5 = 200 000, zusammen **30 200 000**.\n\nDie Zeitung hat unrecht. Die 2 gehört zu 10^5, also an die Hunderttausenderstelle. Die Millionenstelle ist 0. In 32 000 000 steht die 2 an der Millionenstelle, das wäre 3 · 10^7 + 2 · 10^6. Das sind 1 800 000 Perlen zu viel.\n\nMit der Größenordnung hat sie recht: Beide Zahlen haben 8 Stellen, und die höchste Stelle ist jeweils 10^7.\n\n**D.**\n60 cm = 600 mm, und 600 : 4 = **150 Perlen**.\n\n150 = 1 · 10^2 + 5 · 10^1, die richtige Größenordnung ist also **10^2**.\n\nDas Etikett kann nicht stimmen. 10^6 Perlen zu je 4 mm wären 4 000 000 mm = 4000 m = 4 km und nicht 60 cm.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**12 von 12 Punkten, bestanden.** 🎉 Die Aufgabe **„Perlen in Kisten und auf Ketten“** ist nach meiner Bewertung gemeistert und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---:|---|\n| **A** | 3 / 3 | 4⁵ = 1024 und 5⁴ = 625 richtig, Nord hat mehr, Basis und Exponent gut erklärt. |\n| **B** | 3 / 3 | −7 mit Probe. Für □⁴ = −81 hast du begründet, warum keine ganze Zahl passt, auch für positive Zahlen und die 0. |\n| **C** | 3 / 3 | 30 200 000 richtig, den Fehler der Zeitung an den Stellen erklärt, Größenordnung 10⁷ bestätigt. |\n| **D** | 3 / 3 | 150 Perlen, Größenordnung 10², und das Etikett überzeugend widerlegt (10⁶ Perlen wären 4 km lang). |\n\nDeine Lösungen stimmen mit der Musterlösung überein. Besonders stark war, dass du in C und D noch ausgerechnet hast, **wie groß** der Fehler ist.\n\nAls Nächstes käme **„Größen und Einheiten identifizieren“**. Ist es okay, damit weiterzumachen, oder hast du noch Fragen zur Aufgabe?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "fc1166f1-8c95-564d-bf6c-c2c62ba93fa3",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "fc1166f1-8c95-564d-bf6c-c2c62ba93fa3",
+      "expectedStateVersion": 121,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "fc1166f1-8c95-564d-bf6c-c2c62ba93fa3",
+      "savedMastery": 1,
+      "stateVersion": 122,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "bb4569bc-01ac-5bf9-8c85-05df42d70698"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11.1,
+    "learner": 8.4
+   }
+  },
+  {
+   "index": 162,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Größen und Einheiten identifizieren**\n\nBevor man rechnet, sortiert man: Was weiß ich, was will ich wissen, und was davon brauche ich überhaupt?\n\n**Zwei Fragen an ein Beet**\n\nZwei Kinder gießen im Schulgarten ein 5 m langes Beet. Sie tragen vier Kannen. In jeder Kanne sind 10 Liter Wasser. Für eine Kanne brauchen sie 3 Minuten.\n\n- **Frage 1:** Wie viel Wasser bekommt das Beet?\n- **Frage 2:** Wie lange dauert das Gießen?\n\n1. Schreibe zu jeder Frage auf, was **gegeben** und was **gesucht** ist. Nenne jedes Mal die Größe und die Einheit.\n2. Welche Angabe brauchst du für keine der beiden Fragen?\n3. Beantworte beide Fragen.\n4. Ruben hat zu Frage 1 notiert: „Gesucht: Liter.“ Was fehlt ihm?\n\nProbier es einfach. Wenn du erst eine Erklärung zu „Größe“ und „Einheit“ möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "bb4569bc-01ac-5bf9-8c85-05df42d70698",
+      "expectedStateVersion": 122,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 123
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 123,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "bb4569bc-01ac-5bf9-8c85-05df42d70698",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "f2e42af5-67a6-477e-82ea-e65b09cc6cb3"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "bb4569bc-01ac-5bf9-8c85-05df42d70698",
+      "expectedStateVersion": 123,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bb4569bc-01ac-5bf9-8c85-05df42d70698",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 10.5,
+    "learner": 1.9
+   }
+  }
+ ]
+}

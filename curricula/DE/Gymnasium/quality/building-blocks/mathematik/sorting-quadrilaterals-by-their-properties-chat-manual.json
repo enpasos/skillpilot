@@ -1,0 +1,1793 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "c2de5387-d87b-51d0-8772-4cc21a1c136a",
+ "label": "sorting-quadrilaterals-by-their-properties",
+ "title": "Vierecke nach ihren Eigenschaften ordnen",
+ "taskId": "b9928ca9-d6a5-50b6-b120-7730561e11b8",
+ "contentSha256": "sha256:136b1cd699f1d36f3d7511dfc3783f83c49ba9e9e96acfe2fdd0736e72095200",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "ea795a1be026a670b1c8b0370cf164cad5a4ba06",
+  "backendBuild": "ea795a1be026a670b1c8b0370cf164cad5a4ba06",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:d828ef472299438ebdbe77bba8bad317a49d68bf452577f3ffd6549f9bb3111a"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:31c3e2f41f9456a07ebfbf3d7814ccd1751ca32197f98da3c79f6ef745373371",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:caa6c1d46389ad11f7b612e441b23dadb8c89980a429acc95bd0b2768cf81226",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fb7aeee99f3e3138ac643f4739fe95220722f33bfa7641d85560436b86b0460e"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "5",
+  "focus": "Klasse 5",
+  "blocks": 17,
+  "sequence": [
+   "place-value-in-natural-numbers",
+   "choosing-the-right-calculation-for-a-word-problem",
+   "signs-order-and-distance-from-zero",
+   "adding-and-subtracting-positive-and-negative-numbers",
+   "order-of-operations-and-brackets-in-numerical-expressions",
+   "multiplying-and-dividing-positive-and-negative-numbers",
+   "finding-all-the-possibilities-without-counting-twice",
+   "solving-number-puzzles-by-working-backwards",
+   "spotting-divisors-and-finding-prime-factors",
+   "powers-and-the-zeros-in-large-numbers",
+   "estimating-and-measuring-with-familiar-units",
+   "using-units-to-interpret-results",
+   "points-and-shapes-on-a-coordinate-grid",
+   "measuring-angles-and-drawing-straight-lines",
+   "sorting-quadrilaterals-by-their-properties",
+   "distances-and-the-circumference-of-a-circle",
+   "perimeter-and-area-of-a-rectangle"
+  ],
+  "leftOpen": [
+   "Eine Länge fachgerecht messen",
+   "Aufgabe 1 (Jahrgangsstufe 5, 6 BE)"
+  ],
+  "status": "complete",
+  "turns": 282,
+  "conversations": 34,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-5/manual/walk-manual-transcript-282.json",
+   "finalSha256": "sha256:eeecb2dc36aa4c11314a2529ac77009f556241c0a80e673eea0f9a9c5bbfe3c8",
+   "sha256": "sha256:dbab13a2c29e013b9f32984c7cbdc3f5accb78e5c9adb48c9899fd408eab7b5a",
+   "bytes": 900774,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 1,
+  "restoredOpenings": [
+   "65365dce-f33f-49d8-9516-42f75883aa86"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 237,
+   "firstGoalId": "4af3dfb9-7e15-5da5-8b86-0aac6c80e266",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 236
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "4af3dfb9-7e15-5da5-8b86-0aac6c80e266",
+     "completed": true,
+     "turn": 240,
+     "conversation": 29,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "28d098ab-f33f-5baf-8261-f1c0c0f711fa",
+     "completed": true,
+     "turn": 243,
+     "conversation": 29,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "d98849c7-bd0b-50d4-90aa-6293a3adb211",
+     "completed": true,
+     "turn": 247,
+     "conversation": 29,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "3de1d5b0-0a26-5124-b066-92b65a882c5e",
+     "completed": true,
+     "turn": 251,
+     "conversation": 30,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "591cb948-f313-5b1c-a9cb-3df8162eeb8b",
+     "completed": true,
+     "turn": 253,
+     "conversation": 30,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "d21a1303-50fc-5e38-aeda-eeae3392c74b",
+     "completed": true,
+     "turn": 255,
+     "conversation": 30,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 6,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 249,
+   "conversation": 29,
+   "stoppedAtGoalId": "3de1d5b0-0a26-5124-b066-92b65a882c5e",
+   "masteredBlockGoals": 3,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 30,
+   "turn": 250,
+   "newLearningSession": true,
+   "resumedAtGoalId": "3de1d5b0-0a26-5124-b066-92b65a882c5e",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "b9928ca9-d6a5-50b6-b120-7730561e11b8",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:2aa7c87057bd90e5f81c2b95cef352864ed1001c2dd1bf4cc5e802c2a10268b4",
+    "rubricRevision": "sha256:a746a99b31e562ec3e8cdb9e1287bc2ecb8fb09cb8fe95f55b80dca5848c1524",
+    "fingerprint": "sha256:6177fd0b6aa33fa47f300198f809b7ddc0667e0b9742f4f21e956e9cabb4434c",
+    "passedAt": "2026-12-25T23:26:16.354188Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 256,
+   "taskCoverage": 1,
+   "handedInTurn": 257,
+   "evaluatedInTurn": 257,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 257,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 257,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:2aa7c87057bd90e5f81c2b95cef352864ed1001c2dd1bf4cc5e802c2a10268b4",
+    "rubricRevision": "sha256:a746a99b31e562ec3e8cdb9e1287bc2ecb8fb09cb8fe95f55b80dca5848c1524",
+    "fingerprint": "sha256:6177fd0b6aa33fa47f300198f809b7ddc0667e0b9742f4f21e956e9cabb4434c",
+    "passedAt": "2026-12-25T23:26:16.354188Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "1dd0266c-41b4-5481-b64b-7b718cfe799b",
+   "toTitle": "Kreise aus Mittelpunkt und Radius zeichnen und begründen",
+   "to": {
+    "block": "distances-and-the-circumference-of-a-circle",
+    "unitId": "e4b685a5-e590-5b78-aa4a-c8108156f0d8"
+   },
+   "turn": 258,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 236,
+   "goalId": "4af3dfb9-7e15-5da5-8b86-0aac6c80e266",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 8,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 4
+  },
+  {
+   "turn": 242,
+   "goalId": "28d098ab-f33f-5baf-8261-f1c0c0f711fa",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 245,
+   "goalId": "d98849c7-bd0b-50d4-90aa-6293a3adb211",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 248,
+   "goalId": "3de1d5b0-0a26-5124-b066-92b65a882c5e",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 6,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 252,
+   "goalId": "591cb948-f313-5b1c-a9cb-3df8162eeb8b",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 5,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 254,
+   "goalId": "d21a1303-50fc-5e38-aeda-eeae3392c74b",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 5,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 256,
+   "goalId": "b9928ca9-d6a5-50b6-b120-7730561e11b8",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 5,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 258,
+   "goalId": "1dd0266c-41b4-5481-b64b-7b718cfe799b",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 29,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T23:21:52.880Z",
+   "endedAt": "2026-12-25T23:24:32.758Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 30,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T23:24:33.263Z",
+   "endedAt": "2026-12-25T23:26:34.158Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "4af3dfb9-7e15-5da5-8b86-0aac6c80e266": "Einfache geometrische Figuren beschreiben",
+  "28d098ab-f33f-5baf-8261-f1c0c0f711fa": "Voraussetzung und Folgerung in Wenn-Dann-Aussagen unterscheiden",
+  "d98849c7-bd0b-50d4-90aa-6293a3adb211": "Vierecke anhand ihrer Eigenschaften einordnen und begründen",
+  "3de1d5b0-0a26-5124-b066-92b65a882c5e": "Begründen oder widerlegen",
+  "591cb948-f313-5b1c-a9cb-3df8162eeb8b": "Kettenschlüsse nachvollziehen und bilden",
+  "d21a1303-50fc-5e38-aeda-eeae3392c74b": "Direkten Beweis führen",
+  "b9928ca9-d6a5-50b6-b120-7730561e11b8": "Die Schilder im Fliesenladen",
+  "1dd0266c-41b4-5481-b64b-7b718cfe799b": "Kreise aus Mittelpunkt und Radius zeichnen und begründen",
+  "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a": "Lernkarten - Sek I Kernformeln",
+  "0bd7dc9b-c7f9-52e6-b374-a019edfd821c": "Rechteckflächenformel aus dem Messprinzip erklären"
+ },
+ "cost": {
+  "coachUsd": 1.0786,
+  "learnerUsd": 0.1861,
+  "totalUsd": 1.2647
+ },
+ "startedAt": "2026-12-25T23:21:52.880Z",
+ "finishedAt": "2026-12-25T23:26:34.158Z",
+ "transcript": [
+  {
+   "index": 236,
+   "conversation": 28,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Einfache geometrische Figuren beschreiben\n\nEine quadratische Fliese liegt schräg, eine Ecke zeigt nach unten. Ist sie noch ein Quadrat? Ja, denn beim Drehen ändern sich weder Seitenlängen noch Winkel. Eine Figur beschreibt man deshalb mit **Seiten, Winkeln und Parallelen**, nicht mit ihrer Lage.\n\n**Zwei Zeichen auf der Schatzkarte**\n\nAuf einer Schatzkarte sind zwei Zeichen:\n- ein Dreieck mit den Ecken $U(1\\mid1)$, $V(5\\mid3)$, $W(3\\mid7)$\n- ein Viereck mit den Ecken $K(6\\mid4)$, $L(8\\mid2)$, $M(12\\mid4)$, $N(8\\mid6)$\n\nEine Einheit ist ein Zentimeter.\n\n1. Zeichne beide Figuren.\n2. Beschreibe jede mit Seiten, Winkeln und Parallelen und nenne passende Namen.\n3. Ole sagt: „Das Viereck ist eine Raute, denn es steht auf der Spitze.“ Was antwortest du?\n\nSchreib wieder auf, was du misst. Wenn du zuerst eine Übersicht der Figurennamen möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "4af3dfb9-7e15-5da5-8b86-0aac6c80e266",
+      "expectedStateVersion": 169,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 170
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 170,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4af3dfb9-7e15-5da5-8b86-0aac6c80e266",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 4,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "28d098ab-f33f-5baf-8261-f1c0c0f711fa"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "4af3dfb9-7e15-5da5-8b86-0aac6c80e266",
+      "expectedStateVersion": 170,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4af3dfb9-7e15-5da5-8b86-0aac6c80e266",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.8,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 237,
+   "conversation": 29,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Einfache geometrische Figuren beschreiben\n\nIn dieser Einheit sind **4 Lernkarten fällig**. Möchtest du damit anfangen?\n\nOder wir starten direkt mit dem Lernziel. Dann überlege mal:\n\nEine quadratische Fliese liegt schräg auf dem Tisch, eine Ecke zeigt nach unten. Ben sagt: „Das ist jetzt kein Quadrat mehr, das ist eine Raute.“\n\n**Was meinst du: Hat Ben recht?** Begründe mit den Seiten und Winkeln. Eine erste Idee reicht, und wenn du lieber zuerst eine Erklärung möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 170,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4af3dfb9-7e15-5da5-8b86-0aac6c80e266",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 4,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "28d098ab-f33f-5baf-8261-f1c0c0f711fa"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "4af3dfb9-7e15-5da5-8b86-0aac6c80e266",
+      "expectedStateVersion": 170,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4af3dfb9-7e15-5da5-8b86-0aac6c80e266",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.9
+   }
+  },
+  {
+   "index": 238,
+   "conversation": 29,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich glaube, Ben hat nicht recht: Beim schrägen Hinlegen ändern sich die Seiten und Winkel nicht, die Fliese hat also immer noch vier gleich lange Seiten und vier rechte Winkel und ist damit ein Quadrat. Eine Raute ist sie zwar auch, weil alle Seiten gleich lang sind, aber deshalb hört sie nicht auf, ein Quadrat zu sein.",
+   "coach": [
+    "**Ja, du hast recht, und gut begründet.** Die Lage ändert nichts an Seiten und Winkeln. Du hast auch den entscheidenden Punkt erkannt: Jedes Quadrat ist zugleich eine Raute und bleibt trotzdem ein Quadrat.\n\nJetzt beschreibst du selbst Figuren. Auf einer Schatzkarte sind zwei Zeichen:\n\n- ein **Dreieck** mit den Ecken $U(1\\mid1)$, $V(5\\mid3)$, $W(3\\mid7)$\n- ein **Viereck** mit den Ecken $K(6\\mid4)$, $L(8\\mid2)$, $M(12\\mid4)$, $N(8\\mid6)$\n\nEine Einheit ist ein Zentimeter.\n\n1. Zeichne beide Figuren.\n2. Beschreibe jede mit Seiten, Winkeln und Parallelen und nenne alle passenden Namen.\n3. Ole sagt: „Das Viereck ist eine Raute, denn es steht auf der Spitze.“ Was antwortest du ihm?\n\nDu kannst ein Foto deiner Zeichnung schicken und deine Beschreibung dazuschreiben."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4af3dfb9-7e15-5da5-8b86-0aac6c80e266",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.8,
+    "learner": 3.2
+   }
+  },
+  {
+   "index": 239,
+   "conversation": 29,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Zeichnung** (auf Kästchenpapier, 1 Einheit = 1 cm)\nIch habe ein Koordinatenkreuz gezeichnet, die Punkte eingetragen und mit dem Lineal verbunden: U–V–W–U und K–L–M–N–K. Dann habe ich die Seiten gemessen und die Winkel mit dem Geodreieck bestimmt.\n\n**2. Beschreibung**\n\n**Dreieck UVW**\n- Seiten: UV ≈ 4,5 cm, VW ≈ 4,5 cm, WU ≈ 6,3 cm\n- Winkel: bei V 90°, bei U und W je 45°\n- Kontrolle: Von V nach U geht es 4 nach links und 2 nach unten, von V nach W 2 nach links und 4 nach oben. Das ist dasselbe Kästchenmuster, nur gedreht, also sind die Seiten gleich lang und stehen senkrecht aufeinander. 90° + 45° + 45° = 180°\n- Parallelen: keine (beim Dreieck geht das nicht)\n- Name: gleichschenkliges und rechtwinkliges Dreieck\n\n**Viereck KLMN**\n- Seiten: KL = NK ≈ 2,8 cm, LM = MN ≈ 4,5 cm\n- Winkel: bei K 90°, bei L und N je ungefähr 108°, bei M ungefähr 53°\n- Kontrolle: 90° + 108° + 108° + 53° = 359°, das passt mit Messungenauigkeit zu 360°.\n- Parallelen: keine\n- Name: Drachenviereck. Die Gerade KM ist die Symmetrieachse. Die Diagonalen KM (6 cm) und LN (4 cm) stehen senkrecht aufeinander.\n\n**3. Zu Ole**\nOle hat nicht recht. Ob eine Figur auf der Spitze steht, ist egal, es kommt auf die Seiten an. Bei einer Raute müssen alle vier Seiten gleich lang sein. Hier sind zwei Seiten etwa 2,8 cm und zwei etwa 4,5 cm lang, deshalb ist es keine Raute, sondern ein Drachenviereck.",
+   "coach": [
+    "**Alles richtig.** Deine Längen und Winkel stimmen, beide Namen beim Dreieck passen, und Ole hast du sauber über die Seitenlängen widerlegt. Gut ist auch, wie du die Längen und den rechten Winkel zusätzlich am Kästchenmuster geprüft hast.\n\nEin paar Figurenarten fehlen noch. Beschreibe jede der folgenden Figuren **mit Seiten, Winkeln und Parallelen** und nenne **alle Namen, die passen**, jeweils kurz begründet:\n\n- **a)** ein Dreieck, bei dem jede Seite 5 cm lang ist (hier reicht Überlegen, du kannst es aber auch zeichnen und die Winkel messen)\n- **b)** das Viereck $E(2\\mid1)$, $F(8\\mid4)$, $G(6\\mid8)$, $H(0\\mid5)$\n- **c)** das Viereck $P(1\\mid1)$, $Q(7\\mid1)$, $R(9\\mid4)$, $S(3\\mid4)$\n- **d)** das Viereck $A(1\\mid1)$, $B(7\\mid1)$, $C(5\\mid4)$, $D(1\\mid4)$\n\nZeichne b) bis d) am besten wieder auf Kästchenpapier, 1 Einheit = 1 cm."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4af3dfb9-7e15-5da5-8b86-0aac6c80e266",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.4,
+    "learner": 9
+   }
+  },
+  {
+   "index": 240,
+   "conversation": 29,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Dreieck mit dreimal 5 cm**\nIch habe es mit dem Zirkel gezeichnet: erst eine Strecke von 5 cm, dann um beide Enden Kreise mit r = 5 cm.\n- Seiten: alle 5 cm\n- Winkel: alle 60° (gemessen; weil alle gleich sind, ist es 180° : 3)\n- Parallelen: keine\n- Namen: gleichseitiges Dreieck, auch gleichschenklig (mindestens zwei Seiten gleich lang) und spitzwinklig (alle Winkel kleiner als 90°)\n\n**b) EFGH**\n- Seiten: EF = GH ≈ 6,7 cm, FG = HE ≈ 4,5 cm\n- Winkel: alle 90°. Kontrolle am Kästchenmuster: EF geht 6 rechts und 3 hoch, FG 2 links und 4 hoch. Die Steigungen sind 1/2 und −2, also stehen die Seiten senkrecht aufeinander.\n- Parallelen: EF ∥ HG (beide 6 rechts, 3 hoch) und EH ∥ FG (beide 2 links, 4 hoch)\n- Namen: Rechteck (vier rechte Winkel), Parallelogramm (zwei Paare paralleler Seiten), Trapez (mindestens ein Paar paralleler Seiten). Kein Quadrat und keine Raute, weil die Seiten verschieden lang sind.\n\n**c) PQRS**\n- Seiten: PQ = RS = 6 cm, QR = SP ≈ 3,6 cm\n- Winkel: bei P und R ≈ 56°, bei Q und S ≈ 124° (zusammen 360°)\n- Parallelen: PQ ∥ SR (beide waagerecht) und PS ∥ QR (beide 2 rechts, 3 hoch)\n- Namen: Parallelogramm, auch Trapez. Kein Rechteck (keine rechten Winkel) und keine Raute (Seiten verschieden lang).\n\n**d) ABCD**\n- Seiten: AB = 6 cm, BC ≈ 3,6 cm, CD = 4 cm, DA = 3 cm\n- Winkel: bei A und D 90°, bei B ≈ 56°, bei C ≈ 124° (zusammen 360°)\n- Parallelen: nur AB ∥ DC (beide waagerecht). AD ist senkrecht, BC ist schräg.\n- Namen: Trapez, genauer rechtwinkliges Trapez. Kein Parallelogramm, weil nur ein Paar parallel ist.",
+   "coach": [
+    "**Alle vier Figuren sind richtig beschrieben.** Du hast jeweils alle passenden Namen gefunden und auch begründet, warum andere nicht passen, zum Beispiel warum d) ein Trapez, aber kein Parallelogramm ist. Deine Kontrollen über das Kästchenmuster und die Winkelsummen sind ebenfalls stimmig.\n\nDamit ist **„Einfache geometrische Figuren beschreiben“** aus meiner Sicht geschafft und als gemeistert gespeichert.\n\nAls Nächstes sind **9 Lernkarten** dieser Einheit fällig. Danach kann es mit „Voraussetzung und Folgerung in Wenn-Dann-Aussagen unterscheiden“ weitergehen.\n\n**Möchtest du mit den Karten weitermachen, oder hast du vorher noch Fragen zu den Figuren?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "4af3dfb9-7e15-5da5-8b86-0aac6c80e266",
+      "expectedStateVersion": 170,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "4af3dfb9-7e15-5da5-8b86-0aac6c80e266",
+      "savedMastery": 1,
+      "stateVersion": 171,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 9,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "28d098ab-f33f-5baf-8261-f1c0c0f711fa"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.7,
+    "learner": 8.8
+   }
+  },
+  {
+   "index": 241,
+   "conversation": 29,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Lernkarten sind gestartet, **9 sind fällig**. Du bearbeitest und bewertest sie direkt in der Kartenansicht.\n\nWenn du fertig bist, schreib einfach **„weiter“**. Falls bei dir keine Karten erscheinen, sag mir Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a",
+      "practiceScopeId": "math-layout-seki-j5",
+      "expectedStateVersion": 171,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 171,
+      "dueCards": 9
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 9,
+    "storedRatings": 9,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.4,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 242,
+   "conversation": 29,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Voraussetzung und Folgerung in Wenn-Dann-Aussagen unterscheiden\n\nEin Beispiel: „**Wenn** bei einem Dreieck alle Seiten gleich lang sind, **dann** sind alle Winkel gleich groß.“\n\n- **Voraussetzung** (der Wenn-Teil, was gegeben sein muss): Alle Seiten sind gleich lang.\n- **Folgerung** (der Dann-Teil, was daraus sicher folgt): Alle Winkel sind gleich groß.\n- **Geltungsbereich** (worüber der Satz spricht): alle Dreiecke. Für Vierecke gilt er nicht, denn eine Raute mit 60° und 120° hat gleich lange Seiten, aber verschieden große Winkel.\n\n**Jetzt du:** Für einen Gartenweg gibt es viereckige Platten. Auf der Packung steht der wahre Satz: „Jedes Rechteck hat zwei Paare paralleler Gegenseiten.“\n\n1. Schreibe den Satz mit „wenn“ und „dann“.\n2. Nenne Voraussetzung, Folgerung und Geltungsbereich.\n3. Vertausche Voraussetzung und Folgerung. Stimmt der neue Satz auch? Prüfe ihn an der Platte mit den Ecken $(0\\mid0)$, $(5\\mid0)$, $(7\\mid3)$ und $(2\\mid3)$."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 180,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "28d098ab-f33f-5baf-8261-f1c0c0f711fa"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "28d098ab-f33f-5baf-8261-f1c0c0f711fa",
+      "expectedStateVersion": 180,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 181
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 181,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "28d098ab-f33f-5baf-8261-f1c0c0f711fa",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "d98849c7-bd0b-50d4-90aa-6293a3adb211"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "28d098ab-f33f-5baf-8261-f1c0c0f711fa",
+      "expectedStateVersion": 181,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "28d098ab-f33f-5baf-8261-f1c0c0f711fa",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.3,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 243,
+   "conversation": 29,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Wenn-Dann-Form**\nWenn ein Viereck ein Rechteck ist, dann hat es zwei Paare paralleler Gegenseiten.\n\n**2. Teile des Satzes**\n- Voraussetzung: Das Viereck ist ein Rechteck.\n- Folgerung: Es hat zwei Paare paralleler Gegenseiten.\n- Geltungsbereich: alle Vierecke (Platten mit drei oder sechs Ecken meint der Satz nicht).\n\n**3. Vertauscht**\nWenn ein Viereck zwei Paare paralleler Gegenseiten hat, dann ist es ein Rechteck.\n\nDer neue Satz stimmt **nicht**. Die Platte mit (0|0), (5|0), (7|3), (2|3) ist ein Gegenbeispiel:\n- Die untere und die obere Seite sind beide waagerecht und 5 lang, also parallel.\n- Die linke und die rechte Seite gehen beide 2 nach rechts und 3 nach oben, also sind sie auch parallel.\n- Bei (0|0) ist der Winkel aber nur etwa 56° und nicht 90°, weil die linke Seite schräg ist.\n\nDie Voraussetzung ist also erfüllt, die Folgerung aber nicht. Die Platte ist ein Parallelogramm, aber kein Rechteck.",
+   "coach": [
+    "**Alles richtig.** Voraussetzung, Folgerung und Geltungsbereich hast du sauber getrennt. Beim Geltungsbereich hast du die Vierecke genannt und nicht nur die Rechtecke, denn „Rechteck“ ist ja schon die Voraussetzung. Und dein Gegenbeispiel passt genau: Die Platte erfüllt die Voraussetzung des vertauschten Satzes, aber nicht die Folgerung.\n\nDamit ist **„Voraussetzung und Folgerung in Wenn-Dann-Aussagen unterscheiden“** aus meiner Sicht geschafft und als gemeistert gespeichert.\n\nAls Nächstes ist **1 Lernkarte** dieser Einheit fällig. Danach kann es mit „Vierecke anhand ihrer Eigenschaften einordnen und begründen“ weitergehen.\n\n**Möchtest du mit der Karte weitermachen, oder hast du vorher noch Fragen?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "28d098ab-f33f-5baf-8261-f1c0c0f711fa",
+      "expectedStateVersion": 181,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "28d098ab-f33f-5baf-8261-f1c0c0f711fa",
+      "savedMastery": 1,
+      "stateVersion": 182,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "d98849c7-bd0b-50d4-90aa-6293a3adb211"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.5,
+    "learner": 5.7
+   }
+  },
+  {
+   "index": 244,
+   "conversation": 29,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Kartenübung ist gestartet, **1 Karte ist fällig**. Wenn du sie bearbeitet hast, schreib wieder **„weiter“**. Danach geht es mit den Vierecken weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a",
+      "practiceScopeId": "math-layout-seki-j5",
+      "expectedStateVersion": 182,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 182,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.2,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 245,
+   "conversation": 29,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Vierecke anhand ihrer Eigenschaften einordnen und begründen\n\nBisher hast du Figuren beschrieben. Jetzt geht es darum, sie zu **ordnen**: Welche Art ist immer auch eine andere? Dabei hilft es, jede Bedingung einzeln zu prüfen.\n\n**Ein Stück Rollrasen** hat im Plan die Ecken $A(1\\mid3)$, $B(3\\mid1)$, $C(7\\mid5)$ und $D(5\\mid7)$. Eine Einheit ist ein Zentimeter.\n\n1. Zeichne das Viereck und miss Seiten und Winkel.\n2. Welche dieser Namen passen: Quadrat, Rechteck, Raute, Parallelogramm, Drachenviereck, Trapez? Begründe.\n3. Mia sagt: „Ein Trapez ist es nicht. Dafür hat es ein Paar paralleler Seiten zu viel.“ Was antwortest du ihr?\n4. Verschiebe zum Schluss **nur die Ecke D** so, dass ein Trapez entsteht, das kein Parallelogramm ist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 183,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "d98849c7-bd0b-50d4-90aa-6293a3adb211"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "d98849c7-bd0b-50d4-90aa-6293a3adb211",
+      "expectedStateVersion": 183,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 184
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 184,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d98849c7-bd0b-50d4-90aa-6293a3adb211",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "3de1d5b0-0a26-5124-b066-92b65a882c5e"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d98849c7-bd0b-50d4-90aa-6293a3adb211",
+      "expectedStateVersion": 184,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d98849c7-bd0b-50d4-90aa-6293a3adb211",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 246,
+   "conversation": 29,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Zeichnung** (auf Kästchenpapier, A–B–C–D–A verbunden)\n- Seiten: AB = CD ≈ 2,8 cm, BC = DA ≈ 5,7 cm\n- Winkel: bei A, B, C und D jeweils 90°\n- Kontrolle am Kästchenmuster: AB geht 2 rechts und 2 runter, BC geht 4 rechts und 4 hoch. Beides sind Kästchendiagonalen in verschiedene Richtungen, sie stehen also senkrecht aufeinander.\n\n**2. Namen**\n- **Rechteck:** ja, weil es vier rechte Winkel hat.\n- **Parallelogramm:** ja, weil AB ∥ DC und AD ∥ BC.\n- **Trapez:** ja, weil mindestens ein Paar Seiten parallel ist.\n- **Quadrat:** nein, die Seiten sind nicht alle gleich lang (2,8 cm und 5,7 cm).\n- **Raute:** nein, aus demselben Grund.\n- **Drachenviereck:** nein, denn dafür müssten zweimal zwei benachbarte Seiten gleich lang sein. Hier ist an jeder Ecke eine Seite kurz und eine lang.\n\n**3. Zu Mia**\nMia hat nicht recht. Ein Trapez braucht **mindestens** ein Paar paralleler Seiten, nicht genau eines. Ein zweites Paar schadet also nicht, und jedes Parallelogramm ist auch ein Trapez.\n\n**4. D verschieben**\nIch verschiebe D von (5|7) nach **D′(4|8)**, also auf der Geraden durch C und D ein Kästchen weiter.\n- CD′ geht von C aus 3 nach links und 3 nach oben und ist damit weiter parallel zu AB.\n- AD′ geht 3 rechts und 5 hoch, BC geht 4 rechts und 4 hoch. Diese Seiten sind also nicht mehr parallel.\n\nDamit gibt es nur noch ein Paar paralleler Seiten: ABCD′ ist ein Trapez, aber kein Parallelogramm.",
+   "coach": [
+    "**Alles richtig.** Du hast genau die drei passenden Namen gefunden, auch die anderen begründet ausgeschlossen und Mia sauber widerlegt. Dein D′(4|8) funktioniert: AB bleibt parallel zu CD′, das andere Seitenpaar ist es nicht mehr.\n\nEs fehlen noch Raute, Quadrat, Drachenviereck und die gesamte Ordnung:\n\n**a)** Zeichne das Viereck $P(1\\mid1)$, $Q(6\\mid1)$, $R(9\\mid5)$, $S(4\\mid5)$. Nenne alle passenden Namen und begründe jeden.\n\n**b)** Zeichne ein **Quadrat, das schräg liegt** (keine Seite waagerecht), und gib seine Eckpunkte an. Welche der anderen fünf Namen passen auch, und warum?\n\n**c)** Ordne alle sechs Arten in einem Schema mit Pfeilen. Ein Pfeil bedeutet „ist immer auch ein“. Begründe jeden Pfeil in eigenen Worten.\n\n**d)** Ist jedes Drachenviereck auch eine Raute? Begründe oder gib ein Gegenbeispiel mit Eckpunkten an."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d98849c7-bd0b-50d4-90aa-6293a3adb211",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.1,
+    "learner": 8.2
+   }
+  },
+  {
+   "index": 247,
+   "conversation": 29,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Viereck PQRS**\n- **Seiten:** PQ und RS sind waagerecht und je 5 cm lang. QR und SP gehen je 3 rechts und 4 hoch, gemessen auch 5 cm. (Kontrolle mit Pythagoras: 3² + 4² = 25 = 5²)\n- **Winkel:** bei P und R ≈ 53°, bei Q und S ≈ 127° (zusammen 360°)\n- **Parallelen:** PQ ∥ SR und PS ∥ QR\n\nPassende Namen:\n- **Raute:** alle vier Seiten sind 5 cm lang.\n- **Parallelogramm:** zwei Paare paralleler Seiten.\n- **Trapez:** mindestens ein Paar ist parallel.\n- **Drachenviereck:** PQ = PS und RQ = RS, also zweimal zwei gleich lange Nachbarseiten.\n\nRechteck und Quadrat passen nicht, weil es keine rechten Winkel gibt.\n\n**b) Schräges Quadrat**\nDie Ecken sind A(3|1), B(6|2), C(5|5) und D(2|4).\n- AB geht 3 rechts und 1 hoch, BC 1 links und 3 hoch, CD 3 links und 1 runter, DA 1 rechts und 3 runter.\n- Alle Seiten sind also gleich lang (≈ 3,2 cm), und alle Winkel sind 90°.\n\nAlle anderen fünf Namen passen auch:\n- **Rechteck:** vier rechte Winkel\n- **Raute:** vier gleich lange Seiten\n- **Parallelogramm:** AB ∥ DC und AD ∥ BC\n- **Trapez:** mindestens ein Paar paralleler Seiten\n- **Drachenviereck:** AB = AD und CB = CD\n\n**c) Schema**\n\n- Quadrat → Rechteck → Parallelogramm → Trapez\n- Quadrat → Raute → Parallelogramm\n- Raute → Drachenviereck\n\nBegründung der Pfeile:\n1. **Quadrat → Rechteck:** Ein Quadrat hat vier rechte Winkel, mehr braucht ein Rechteck nicht.\n2. **Quadrat → Raute:** Ein Quadrat hat vier gleich lange Seiten, mehr braucht eine Raute nicht.\n3. **Rechteck → Parallelogramm:** Gegenüberliegende Seiten stehen beide senkrecht auf derselben Seite, also sind sie parallel.\n4. **Raute → Parallelogramm:** Die Diagonale teilt die Raute in zwei deckungsgleiche Dreiecke, weil alle Seiten gleich lang sind. Deshalb gibt es gleiche Wechselwinkel an der Diagonale, und die Gegenseiten sind parallel.\n5. **Raute → Drachenviereck:** Wenn alle vier Seiten gleich lang sind, sind erst recht je zwei Nachbarseiten gleich lang.\n6. **Parallelogramm → Trapez:** Es hat zwei Paare paralleler Seiten, also auf jeden Fall mindestens eins.\n\n**d) Ist jedes Drachenviereck eine Raute?**\nNein. Gegenbeispiel: K(3|1), L(5|5), M(3|7), N(1|5).\n- KL und KN gehen je 2 zur Seite und 4 hoch, sie sind ≈ 4,5 cm lang.\n- ML und MN gehen je 2 zur Seite und 2 runter, sie sind ≈ 2,8 cm lang.\n\nEs gibt also zwei Paare gleich langer Nachbarseiten, deshalb ist es ein Drachenviereck. Es sind aber nicht alle vier Seiten gleich lang, deshalb ist es keine Raute. Umgekehrt stimmt es: Jede Raute ist ein Drachenviereck.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Alles richtig, auch die Ordnung.**\n\n- **a) und b):** Du hast alle passenden Namen gefunden, und dein schräges Quadrat stimmt.\n- **c):** Alle Pfeile zeigen in die richtige Richtung. Besonders stark ist deine Begründung für Raute → Parallelogramm über die Diagonale und die Wechselwinkel.\n- **d):** Dein Gegenbeispiel ist gültig, und du hast richtig ergänzt, dass die Umkehrung stimmt.\n\nDamit ist **„Vierecke anhand ihrer Eigenschaften einordnen und begründen“** aus meiner Sicht geschafft und als gemeistert gespeichert.\n\nAls Nächstes käme **„Begründen oder widerlegen“**. Das passt gut, denn mit Gegenbeispielen hast du gerade schon gearbeitet.\n\n**Möchtest du damit weitermachen, oder hast du vorher noch Fragen?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d98849c7-bd0b-50d4-90aa-6293a3adb211",
+      "expectedStateVersion": 184,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d98849c7-bd0b-50d4-90aa-6293a3adb211",
+      "savedMastery": 1,
+      "stateVersion": 185,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "3de1d5b0-0a26-5124-b066-92b65a882c5e"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.5,
+    "learner": 12
+   }
+  },
+  {
+   "index": 248,
+   "conversation": 29,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Begründen oder widerlegen\n\nMit Gegenbeispielen hast du schon gearbeitet. So geht man bei einer Behauptung mit „jede“ oder „jedes“ vor:\n\n- **Begründen:** Beispiele reichen nicht. Du brauchst einen Grund, der für **jeden** Fall gilt, oft direkt aus den Definitionen.\n- **Widerlegen:** Ein **einziges** Gegenbeispiel genügt. Es muss die Voraussetzung erfüllen und die Folgerung verletzen.\n\n**Jetzt du:** Zwei Kinder legen ein Muster aus viereckigen Fliesen. Dabei fallen zwei Behauptungen:\n\n1. „Jedes Quadrat ist eine Raute.“\n2. „Jedes Viereck mit einem Paar gleich langer Gegenseiten ist ein Parallelogramm.“\n\n**Begründe oder widerlege** jede Behauptung und erkläre dein Vorgehen kurz. Ein Gegenbeispiel kannst du mit Eckpunkten angeben.\n\nUnd noch eine Frage: Tom nennt zur zweiten Behauptung ein Viereck mit vier verschieden langen Seiten. **Warum hilft das nicht weiter?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "3de1d5b0-0a26-5124-b066-92b65a882c5e",
+      "expectedStateVersion": 185,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 186
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 186,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3de1d5b0-0a26-5124-b066-92b65a882c5e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "591cb948-f313-5b1c-a9cb-3df8162eeb8b"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "3de1d5b0-0a26-5124-b066-92b65a882c5e",
+      "expectedStateVersion": 186,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3de1d5b0-0a26-5124-b066-92b65a882c5e",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.3,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 249,
+   "conversation": 29,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. Bis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3de1d5b0-0a26-5124-b066-92b65a882c5e",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.2
+   }
+  },
+  {
+   "index": 250,
+   "conversation": 30,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Begründen oder widerlegen\n\nDu ordnest gerade Vierecke nach ihren Eigenschaften. Jetzt geht es darum, wie man sicher entscheidet, ob eine Behauptung darüber stimmt:\n\n- **Stimmt eine „Jedes …“-Behauptung?** Dann reichen Beispiele nicht. Du brauchst einen Grund aus den Definitionen, der für *jede* solche Figur gilt.\n- **Stimmt sie nicht?** Dann reicht ein einziges Gegenbeispiel: eine Figur, die die Voraussetzung erfüllt, die Folgerung aber nicht.\n\n**Probier es aus: Streit um ein Fliesenmuster**\n\nZwei Kinder legen ein Muster aus viereckigen Fliesen. Dabei fallen zwei Behauptungen:\n\n1. „Jedes Quadrat ist eine Raute.“\n2. „Jedes Viereck mit einem Paar gleich langer Gegenseiten ist ein Parallelogramm.“\n\n**a)** Begründe oder widerlege jede der beiden Behauptungen.\n**b)** Zur zweiten nennt Tom ein Viereck mit vier verschieden langen Seiten. Warum hilft das nicht weiter?\n\nSchreib einfach deine Ideen auf, auch wenn sie noch nicht fertig sind. Wenn du zuerst ein weiteres Beispiel sehen möchtest oder etwas unklar ist, frag gern."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 186,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3de1d5b0-0a26-5124-b066-92b65a882c5e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "591cb948-f313-5b1c-a9cb-3df8162eeb8b"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "3de1d5b0-0a26-5124-b066-92b65a882c5e",
+      "expectedStateVersion": 186,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3de1d5b0-0a26-5124-b066-92b65a882c5e",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.5
+   }
+  },
+  {
+   "index": 251,
+   "conversation": 30,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Behauptung 1: „Jedes Quadrat ist eine Raute.“ Das stimmt.**\nEin Quadrat hat nach Definition vier gleich lange Seiten und vier rechte Winkel. Eine Raute ist ein Viereck mit vier gleich langen Seiten. Also erfüllt *jedes* Quadrat die Bedingung für eine Raute. Die rechten Winkel stören dabei nicht.\n\n**Behauptung 2: „Jedes Viereck mit einem Paar gleich langer Gegenseiten ist ein Parallelogramm.“ Das stimmt nicht.**\nAls Gegenbeispiel nehme ich ein gleichschenkliges Trapez mit A(0|0), B(6|0), C(4|3), D(2|3).\n- Die Gegenseiten AD und BC sind gleich lang: Beide gehen 2 Kästchen zur Seite und 3 nach oben, also ist die Länge jeweils √(2² + 3²) = √13. Die Voraussetzung ist damit erfüllt.\n- AD und BC sind aber nicht parallel, denn die eine Seite ist nach rechts geneigt und die andere nach links. In einem Parallelogramm müssen beide Paare von Gegenseiten parallel sein, also ist es keines.\n- Zur Kontrolle: AB = 6 und CD = 2 sind auch nicht gleich lang, was bei einem Parallelogramm so sein müsste.\n\n**b)** Toms Viereck hat vier verschieden lange Seiten, also gar kein Paar gleich langer Gegenseiten. Es erfüllt die Voraussetzung nicht. Die Behauptung sagt über solche Vierecke nichts aus, deshalb kann es sie nicht widerlegen. Ein Gegenbeispiel muss die Voraussetzung erfüllen und die Folgerung nicht.",
+   "coach": [
+    "**Alles richtig, sehr sauber argumentiert!** Aus meiner Sicht beherrschst du „Begründen oder widerlegen“, und das ist jetzt gespeichert.\n\n- **Quadrat und Raute:** Du hast mit den Definitionen begründet, sodass der Grund für *jedes* Quadrat gilt.\n- **Gegenbeispiel:** Dein Trapez erfüllt die Voraussetzung (AD = BC = √13) und ist trotzdem kein Parallelogramm. Du hast beides nachgewiesen.\n- **Toms Viereck:** Du hast genau erkannt, dass es die Voraussetzung nicht erfüllt und deshalb nichts widerlegen kann.\n\nAls Nächstes käme **„Kettenschlüsse nachvollziehen und bilden“**: Dabei verknüpfst du mehrere Aussagen zu einer Schlussfolgerung. Wollen wir damit weitermachen, oder hast du noch Fragen zu diesem Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "3de1d5b0-0a26-5124-b066-92b65a882c5e",
+      "expectedStateVersion": 186,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "3de1d5b0-0a26-5124-b066-92b65a882c5e",
+      "savedMastery": 1,
+      "stateVersion": 187,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "591cb948-f313-5b1c-a9cb-3df8162eeb8b"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8,
+    "learner": 6.8
+   }
+  },
+  {
+   "index": 252,
+   "conversation": 30,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Kettenschlüsse nachvollziehen und bilden\n\nVorhin hast du einzelne Behauptungen über Vierecke geprüft. Jetzt verbindest du mehrere wahre Sätze, sodass daraus etwas Neues folgt.\n\n**Ein Beispiel mit Dreiecken:**\n\n1. Jedes gleichseitige Dreieck ist gleichschenklig.\n2. Jedes gleichschenklige Dreieck hat zwei gleich große Winkel.\n\nAlso hat jedes gleichseitige Dreieck zwei gleich große Winkel.\n\nDie Kette hält, weil der erste Satz bei „gleichschenklig“ endet und der zweite genau dort beginnt. Du prüfst also zwei Dinge: **Ist jeder Satz wahr?** Und **beginnt jeder Satz dort, wo der vorige aufhört?**\n\n**Jetzt du: Drei Zettel, eine Kette**\n\nBei einer Schatzsuche liegen drei Zettel mit wahren Sätzen in einer Dose:\n\n- „Jedes Rechteck ist ein Parallelogramm.“\n- „Jedes Quadrat ist ein Rechteck.“\n- „In jedem Parallelogramm sind Gegenseiten gleich lang.“\n\n**a)** Ordne die Sätze zu einer Kette und schreibe den Schluss auf, der aus allen dreien folgt.\n**b)** Erkläre an beiden Übergängen, warum die Kette hält.\n**c)** Ein anderes Team schreibt: „Jedes Parallelogramm ist ein Trapez. Jedes Rechteck ist ein Trapez. Also ist jedes Parallelogramm ein Rechteck.“ Hält auch diese Kette?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "591cb948-f313-5b1c-a9cb-3df8162eeb8b",
+      "expectedStateVersion": 187,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 188
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 188,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "591cb948-f313-5b1c-a9cb-3df8162eeb8b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "1dd0266c-41b4-5481-b64b-7b718cfe799b"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "591cb948-f313-5b1c-a9cb-3df8162eeb8b",
+      "expectedStateVersion": 188,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "591cb948-f313-5b1c-a9cb-3df8162eeb8b",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.7,
+    "learner": 1.4
+   }
+  },
+  {
+   "index": 253,
+   "conversation": 30,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Kette:**\n1. Jedes Quadrat ist ein Rechteck.\n2. Jedes Rechteck ist ein Parallelogramm.\n3. In jedem Parallelogramm sind Gegenseiten gleich lang.\n\n**Schluss:** In jedem Quadrat sind Gegenseiten gleich lang.\n\n**b) Übergänge:**\n- Von 1 zu 2: Satz 1 endet bei „Rechteck“, und Satz 2 gilt für jedes Rechteck. Also ist jedes Quadrat auch ein Parallelogramm.\n- Von 2 zu 3: Satz 2 endet bei „Parallelogramm“, und Satz 3 gilt für jedes Parallelogramm. Also gilt die Eigenschaft auch für jedes Quadrat.\n\nKurze Probe: Beim Quadrat sind alle vier Seiten gleich lang, also auch die Gegenseiten. Das passt.\n\n**c) Die Kette hält nicht.** Beide Sätze *enden* bei „Trapez“, aber der zweite beginnt nicht dort, wo der erste aufhört. Dass zwei Figurenarten beide Trapeze sind, sagt noch nicht, dass die eine zur anderen gehört. Man dürfte den zweiten Satz auch nicht einfach umdrehen zu „Jedes Trapez ist ein Rechteck“, denn das ist falsch.\n\nDer Schluss selbst stimmt auch nicht. Gegenbeispiel: A(0|0), B(4|0), C(5|2), D(1|2). AB und DC sind parallel und beide 4 lang, AD und BC gehen beide 1 nach rechts und 2 nach oben. Es ist also ein Parallelogramm. Bei A ist aber kein rechter Winkel, weil AD schräg zu AB steht. Also ist es kein Rechteck.",
+   "coach": [
+    "**Stark, alles richtig.** Aus meiner Sicht beherrschst du „Kettenschlüsse nachvollziehen und bilden“, und das ist gespeichert.\n\n- **Kette:** Die Reihenfolge Quadrat → Rechteck → Parallelogramm stimmt, und der Schluss über Quadrate auch.\n- **Übergänge:** Du hast an beiden Stellen gezeigt, dass die Folgerung des einen Satzes die Voraussetzung des nächsten ist.\n- **Anderes Team:** Du hast erkannt, dass beide Sätze bei „Trapez“ *enden* und deshalb nicht ineinandergreifen. Mit deinem Parallelogramm ohne rechten Winkel hast du außerdem den Schluss widerlegt. Das war gar nicht verlangt.\n\nAls Nächstes käme **„Direkten Beweis führen“**: Dabei leitest du eine Behauptung Schritt für Schritt aus Definitionen und bekannten Sätzen her. Wollen wir damit weitermachen, oder hast du noch Fragen zu den Kettenschlüssen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "591cb948-f313-5b1c-a9cb-3df8162eeb8b",
+      "expectedStateVersion": 188,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "591cb948-f313-5b1c-a9cb-3df8162eeb8b",
+      "savedMastery": 1,
+      "stateVersion": 189,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "d21a1303-50fc-5e38-aeda-eeae3392c74b"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 5,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.1,
+    "learner": 6
+   }
+  },
+  {
+   "index": 254,
+   "conversation": 30,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Direkten Beweis führen\n\nBei den Kettenschlüssen hast du fertige Sätze verbunden. Jetzt baust du den Weg selbst: von der **Voraussetzung** Schritt für Schritt zur **Behauptung**.\n\n**Ein Beispiel:** Ein Rechteck ABCD hat zwei gleich lange Nachbarseiten (AB = BC). Behauptung: Dann ist es ein Quadrat.\n\n| Schritt | Grund |\n|---|---|\n| AB = BC | Voraussetzung |\n| AB = CD und BC = DA | bekannter Satz: Im Rechteck sind Gegenseiten gleich lang. |\n| Alle vier Seiten sind gleich lang. | die Schritte davor |\n| Alle vier Winkel sind rechte Winkel. | Definition des Rechtecks |\n| ABCD ist ein Quadrat. | Definition des Quadrats |\n\nWichtig: Die Behauptung darf nicht als Grund vorkommen, sie steht erst am Ende.\n\n**Jetzt du: Die Matte am Abschlag**\n\nEine Matte am Minigolfabschlag ist ein Parallelogramm PQRS. Die Nachbarseiten PQ und QR sind gleich lang.\n\n**a)** Beweise: Dann ist die Matte eine Raute. Du darfst benutzen, dass in jedem Parallelogramm die Gegenseiten gleich lang sind. Schreibe zu jedem Schritt den Grund auf.\n**b)** Jemand sagt: „Einfacher ist es, alle vier Seiten zu messen. Das ist auch ein Beweis.“ Was antwortest du?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "d21a1303-50fc-5e38-aeda-eeae3392c74b",
+      "expectedStateVersion": 189,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 190
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 190,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d21a1303-50fc-5e38-aeda-eeae3392c74b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "1dd0266c-41b4-5481-b64b-7b718cfe799b"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d21a1303-50fc-5e38-aeda-eeae3392c74b",
+      "expectedStateVersion": 190,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d21a1303-50fc-5e38-aeda-eeae3392c74b",
+    "masteredBlockGoals": 5,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.7,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 255,
+   "conversation": 30,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Voraussetzung:** PQRS ist ein Parallelogramm und PQ = QR.\n**Behauptung:** PQRS ist eine Raute.\n\n| Schritt | Grund |\n|---|---|\n| PQ = QR | Voraussetzung |\n| RS = PQ | Im Parallelogramm sind Gegenseiten gleich lang (PQ und RS liegen sich gegenüber). |\n| SP = QR | derselbe Satz (QR und SP liegen sich gegenüber) |\n| PQ = QR = RS = SP | aus den drei Schritten davor |\n| PQRS ist eine Raute. | Definition: Ein Viereck mit vier gleich langen Seiten ist eine Raute. |\n\nKontrolle: Die Behauptung habe ich nirgends als Grund benutzt, sie steht erst am Ende.\n\n**b)** Das ist kein Beweis für den Satz. Durch Messen prüft man nur diese eine Matte, und auch das nur ungefähr: Mit dem Maßband merkt man zum Beispiel nicht, ob sich zwei Seiten um einen halben Millimeter unterscheiden. Mein Beweis gilt dagegen für *jedes* Parallelogramm mit zwei gleich langen Nachbarseiten, egal wie groß es ist oder welche Winkel es hat. Außerdem zeigt er, *warum* das so ist.",
+   "coach": [
+    "**Der Beweis ist vollständig und sauber.** Aus meiner Sicht beherrschst du „Direkten Beweis führen“, und das ist gespeichert.\n\n- **Aufbau:** Du bist von der Voraussetzung ausgegangen, und die Behauptung steht erst am Ende.\n- **Gründe:** Jeder Schritt ist begründet, auch welche Seiten sich gegenüberliegen.\n- **Messen:** Du hast erklärt, dass es nur eine einzelne Matte prüft, und das auch nur ungefähr.\n\nAls Nächstes käme die Abschlussaufgabe zu den Vierecken, **„Die Schilder im Fliesenladen“**: Du findest passende Namen für eine Fliese, prüfst eine Behauptung und führst einen kurzen Beweis. Das ist eine Prüfungsaufgabe, die du ohne Hilfen löst und einmal vollständig abgibst.\n\nWollen wir damit weitermachen, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d21a1303-50fc-5e38-aeda-eeae3392c74b",
+      "expectedStateVersion": 190,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d21a1303-50fc-5e38-aeda-eeae3392c74b",
+      "savedMastery": 1,
+      "stateVersion": 191,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "b9928ca9-d6a5-50b6-b120-7730561e11b8"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 6,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.8,
+    "learner": 5.5
+   }
+  },
+  {
+   "index": 256,
+   "conversation": 30,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Die Schilder im Fliesenladen\n\nDas ist eine Prüfungsaufgabe mit höchstens **12 Punkten**. Bearbeite alle Teile allein und gib sie zusammen in einer vollständigen Abgabe ab. Rückmeldung bekommst du erst danach.\n\n---\n\nEin Fliesenladen verkauft Fliesen in vielen Formen. Auf dem Schild jeder Fliese sollen alle Namen stehen, die passen. Bei deinen Antworten genügen überall Stichworte.\n\n**A.** Eine Fliese ist eine Raute \\(ABCD\\) mit den Ecken \\(A(1\\mid1)\\), \\(B(6\\mid1)\\) und \\(C(9\\mid5)\\). Eine Einheit ist ein Zentimeter. Zeichne sie am besten auf Kästchenpapier und gib die Ecke \\(D\\) an. Welche Messwerte zeigen, dass es wirklich eine Raute ist?\n\n**B.** Gehören auch die Namen Rechteck und Trapez auf das Schild dieser Raute? Begründe jede Entscheidung in einem Satz. Bei welchen Rauten passen beide Namen?\n\n**C.** Karim behauptet: „Bei einer Fliese mit vier Ecken sind alle Seiten gleich lang, wenn alle Winkel gleich groß sind.“ Nenne Voraussetzung und Folgerung dieses Satzes. Für welche Figuren soll er gelten? Begründe oder widerlege ihn dann.\n\n**D.** Von einer Fliese \\(PQRS\\) weißt du nur: Bei \\(P\\) und bei \\(Q\\) ist ein rechter Winkel. Beweise in einer Kette von Schritten, dass die Fliese ein Trapez ist. Nenne zu jedem Schritt kurz den Grund.\n\n---\n\nDu kannst alles als Text abgeben. Deine Zeichnung bleibt bei dir."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "b9928ca9-d6a5-50b6-b120-7730561e11b8",
+      "expectedStateVersion": 191,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 192
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 192,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b9928ca9-d6a5-50b6-b120-7730561e11b8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "1dd0266c-41b4-5481-b64b-7b718cfe799b"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b9928ca9-d6a5-50b6-b120-7730561e11b8",
+    "masteredBlockGoals": 6,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.1,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 257,
+   "conversation": 30,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Raute ABCD**\n\n- Gezeichnet: A(1|1), B(6|1), C(9|5). Von A aus gehe ich genauso wie von B nach C (3 nach rechts, 4 nach oben). Das ergibt **D(4|5)**.\n- Seiten: AB = 5 cm, DC = 5 cm, BC = √(3² + 4²) = 5 cm, AD = √(3² + 4²) = 5 cm. Gemessen sind also alle vier Seiten 5 cm lang, deshalb ist es eine Raute.\n\n**B. Namen für das Schild**\n\n- **Rechteck: nein.** Der Winkel bei A ist nur etwa 53° groß, ein Rechteck braucht aber vier rechte Winkel.\n- **Trapez: ja.** AB und DC sind parallel (beide verlaufen waagerecht), und ein Trapez braucht mindestens ein Paar paralleler Seiten.\n- **Beide Namen** passen bei den Rauten, die Quadrate sind: Jede Raute ist ein Parallelogramm und damit ein Trapez, ein Rechteck ist sie aber nur mit vier rechten Winkeln.\n\n**C. Karims Behauptung**\n\n- Voraussetzung: Alle Winkel des Vierecks sind gleich groß.\n- Folgerung: Alle Seiten sind gleich lang.\n- Gelten soll er für alle Vierecke.\n- **Er ist falsch.** Gegenbeispiel: ein Rechteck mit 6 cm Länge und 2 cm Breite. Alle Winkel sind 90°, also gleich groß, die Seiten sind aber 6 cm und 2 cm lang und damit nicht alle gleich.\n\n**D. PQRS ist ein Trapez**\n\n1. Bei P und Q ist ein rechter Winkel. *(Voraussetzung)*\n2. Also steht PS senkrecht auf PQ, und QR steht auch senkrecht auf PQ. *(Bedeutung von „rechter Winkel“; P und Q sind benachbarte Ecken)*\n3. Also sind PS und QR parallel. *(Zwei Geraden, die senkrecht zur selben Geraden stehen, sind parallel.)*\n4. Also hat PQRS ein Paar paralleler Gegenseiten. *(PS und QR liegen sich gegenüber)*\n5. Also ist PQRS ein Trapez. *(Definition: Viereck mit mindestens einem Paar paralleler Seiten)*\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**12 von 12 Punkten, bestanden!** Aus meiner Sicht ist „Die Schilder im Fliesenladen“ damit gemeistert, und das ist gespeichert.\n\n| Teil | Punkte | Was gezählt hat |\n|---|---|---|\n| **A** | 3 / 3 | D(4\\|5) stimmt, und du hast alle vier Seiten mit 5 cm belegt. |\n| **B** | 3 / 3 | „Rechteck“ passt nicht, weil rechte Winkel fehlen. „Trapez“ passt wegen der parallelen Gegenseiten. Beide Namen passen bei Quadraten. |\n| **C** | 3 / 3 | Voraussetzung, Folgerung und Geltungsbereich sind richtig. Dein 6 cm × 2 cm-Rechteck ist ein gültiges Gegenbeispiel. |\n| **D** | 3 / 3 | Die Kette von den rechten Winkeln über die parallelen Seiten zum Trapez ist lückenlos begründet. |\n\n**Zum Vergleich mit der Musterlösung:** Du bist im Wesentlichen denselben Weg gegangen. In C nimmt sie ein Rechteck mit 4 cm und 7 cm, deines ist genauso gut. Ein kleiner Feinschliff für D: Genau heißt der Satz „Zwei *verschiedene* Geraden, die senkrecht auf derselben Geraden stehen, sind parallel.“ Hier ist das erfüllt, weil P und Q verschiedene Ecken sind. Punkte hat das nicht gekostet.\n\nAls Nächstes käme **„Kreise aus Mittelpunkt und Radius zeichnen und begründen“**. Dafür brauchst du einen Zirkel und ein Blatt Papier. Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfungsaufgabe?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "b9928ca9-d6a5-50b6-b120-7730561e11b8",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "b9928ca9-d6a5-50b6-b120-7730561e11b8",
+      "expectedStateVersion": 192,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "b9928ca9-d6a5-50b6-b120-7730561e11b8",
+      "savedMastery": 1,
+      "stateVersion": 193,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "1dd0266c-41b4-5481-b64b-7b718cfe799b"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 6,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11.9,
+    "learner": 9.5
+   }
+  },
+  {
+   "index": 258,
+   "conversation": 30,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Kreise aus Mittelpunkt und Radius zeichnen und begründen\n\nVon den Vierecken geht es jetzt zu **Abständen und der Kreislinie**.\n\n**Ein Beispiel:** Du willst um M einen Kreis mit dem Radius 3 cm zeichnen. Stelle den Zirkel am Lineal auf 3 cm ein, stich die Nadel in M und dreh die Mine einmal ganz herum.\n\nJeder Punkt dieser Linie ist genau 3 cm von M entfernt, denn die Nadel bleibt in M und die Öffnung ändert sich nicht. Der **Durchmesser**, also die Breite durch den Mittelpunkt, ist doppelt so lang wie der Radius: 6 cm.\n\n**Jetzt du: Der Kreis um das Loch**\n\nAuf dem Plan einer Minigolfbahn liegt das Loch L.\n\n**a)** Zeichne auf Kästchenpapier um L einen Kreis mit dem Radius 4 cm. Wie groß ist der Durchmesser?\n**b)** Prüfe zwei Punkte: U liegt 2 cm rechts von L und 3 cm darüber. V liegt 3 cm rechts von L und 3 cm darüber. Liegen sie auf der Kreislinie, innerhalb oder außerhalb?\n**c)** Mila sagt: „Oben ist die Linie weiter vom Loch entfernt als an der Seite.“ Erkläre mit dem Zirkel, warum das nicht sein kann.\n\nSchick mir am besten ein **Foto deiner Zeichnung** mit und schreib zu b) die Abstände auf, die du gemessen hast."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "1dd0266c-41b4-5481-b64b-7b718cfe799b",
+      "expectedStateVersion": 193,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 194
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 194,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1dd0266c-41b4-5481-b64b-7b718cfe799b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "0bd7dc9b-c7f9-52e6-b374-a019edfd821c"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "1dd0266c-41b4-5481-b64b-7b718cfe799b",
+      "expectedStateVersion": 194,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1dd0266c-41b4-5481-b64b-7b718cfe799b",
+    "masteredBlockGoals": 6,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11,
+    "learner": 1.8
+   }
+  }
+ ]
+}

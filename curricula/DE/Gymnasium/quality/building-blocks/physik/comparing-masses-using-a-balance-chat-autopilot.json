@@ -1,0 +1,753 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+ "unitId": "56d0d82c-823e-5873-9692-4a72f77f20be",
+ "label": "comparing-masses-using-a-balance",
+ "title": "Massen mit der Waage vergleichen",
+ "taskId": "43599456-1db6-569f-a143-a608773a4e30",
+ "contentSha256": "sha256:95caaa1493e717f932dbd7075d5862fa1215c0dab2dae4f48bb2518b763dcb59",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendBuild": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:8250ef7b1b2d39e93ccf603717a3511bd7a6f5b63b7db99bce1ad304966143f6"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:417c4dd315fd928b9448c6a79bd8798a3b8cb445bf6dd30e6bed59eb373d0e00",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "6",
+  "focus": "Klasse 6",
+  "blocks": 4,
+  "sequence": [
+   "comparing-masses-using-a-balance",
+   "finding-volume-from-dimensions-or-by-water-displacement",
+   "temperature-and-how-warm-things-feel",
+   "temperature-and-expansion-in-the-particle-model"
+  ],
+  "leftOpen": [
+   "Prüfungsaufgabe: Thermische Ausdehnung aus Beobachtungen deuten"
+  ],
+  "status": "complete",
+  "turns": 41,
+  "conversations": 8,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/physik-6/autopilot/walk-autopilot-transcript-41.json",
+   "finalSha256": "sha256:2491946948f1307783d9a1c83807a5be56e1734ab34b49df4ddd2958e785a96a",
+   "sha256": "sha256:68f47a47301e11096665b7d8de71b93cb347536607f0969d4a4a4b04a669bf33",
+   "bytes": 118912,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 31,
+  "restoredOpenings": [
+   "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "3ed3279e-c524-5230-a277-dda89493df6d",
+   "chosenBy": "backend",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "3ed3279e-c524-5230-a277-dda89493df6d",
+     "completed": true,
+     "turn": 1,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "af0e2efb-f634-5f2d-abea-b2e1a67a2894",
+     "completed": true,
+     "turn": 6,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 2,
+   "conversation": 1,
+   "stoppedAtGoalId": "af0e2efb-f634-5f2d-abea-b2e1a67a2894",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 3,
+   "newLearningSession": true,
+   "resumedAtGoalId": "af0e2efb-f634-5f2d-abea-b2e1a67a2894",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "43599456-1db6-569f-a143-a608773a4e30",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:255748f440af2cdb19a56f96b82c1f13b29aaef9d0ef026580afbafbd9dc58ad",
+    "rubricRevision": "sha256:659f26913849a2bc82962648d3cb358ad3fe06a8d68d2f14b58dd867b3ac60f6",
+    "fingerprint": "sha256:2d83ad54a2d2c51cbf18b2864d8091b1a7218737f4f11dd2e866519343618527",
+    "passedAt": "2026-12-25T21:18:58.626001Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 7,
+   "taskCoverage": 1,
+   "handedInTurn": 8,
+   "evaluatedInTurn": 8,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 8,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 8,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:255748f440af2cdb19a56f96b82c1f13b29aaef9d0ef026580afbafbd9dc58ad",
+    "rubricRevision": "sha256:659f26913849a2bc82962648d3cb358ad3fe06a8d68d2f14b58dd867b3ac60f6",
+    "fingerprint": "sha256:2d83ad54a2d2c51cbf18b2864d8091b1a7218737f4f11dd2e866519343618527",
+    "passedAt": "2026-12-25T21:18:58.626001Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "2ff1abd4-1399-5e5a-aa91-7c6948e77ed1",
+   "toTitle": "Prüfungsaufgabe: Gemeinsame SI-Bezüge sinnvoll nutzen",
+   "to": {
+    "outside": true
+   },
+   "turn": 8,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "3ed3279e-c524-5230-a277-dda89493df6d",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 1,
+   "goalId": "af0e2efb-f634-5f2d-abea-b2e1a67a2894",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 6,
+   "goalId": "43599456-1db6-569f-a143-a608773a4e30",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 8,
+   "goalId": "2ff1abd4-1399-5e5a-aa91-7c6948e77ed1",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T21:17:22.473Z",
+   "endedAt": "2026-12-25T21:17:49.211Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T21:17:49.736Z",
+   "endedAt": "2026-12-25T21:19:03.095Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "3ed3279e-c524-5230-a277-dda89493df6d": "SI-Einheiten in physikalischen Beispielen nutzen",
+  "af0e2efb-f634-5f2d-abea-b2e1a67a2894": "Masse von Körpern messen und vergleichen",
+  "43599456-1db6-569f-a143-a608773a4e30": "Steine für das Aquarium",
+  "2ff1abd4-1399-5e5a-aa91-7c6948e77ed1": "Prüfungsaufgabe: Gemeinsame SI-Bezüge sinnvoll nutzen",
+  "f827b00f-af7f-52de-84aa-2a2bbaa035bd": "Volumen regelmäßiger Körper geometrisch bestimmen",
+  "d01eab0c-35d5-5b3f-b683-4e591dc19b00": "Lernkarten zum Grundwissen der Sekundarstufe I"
+ },
+ "cost": {
+  "coachUsd": 0.3684,
+  "learnerUsd": 0.0508,
+  "totalUsd": 0.4192
+ },
+ "startedAt": "2026-12-25T21:17:22.473Z",
+ "finishedAt": "2026-12-25T21:19:03.095Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: SI-Einheiten in physikalischen Beispielen nutzen\n\nDamit eine Messung für alle verständlich ist, braucht sie eine Zahl **und** eine Einheit, mit der alle dasselbe meinen. Probier das an diesem Beispiel aus:\n\n**Ein Bahnsteig in Schritten**\n\nPia und Yusuf messen denselben Bahnsteig mit Schritten. Pia zählt 84 Schritte, Yusuf zählt 96. Niemand hat sich verzählt.\n\n1. Wie kann das sein?\n2. Pias Schritt ist 80 cm lang. Wie lang ist der Bahnsteig, und wie lang ist Yusufs Schritt?\n3. Gib die Länge des Bahnsteigs auch in der SI-Einheit an. Warum gehört auf ein Schild diese Angabe und nicht die Zahl der Schritte?\n4. Welche SI-Einheit passt zur Wartezeit und welche zur Masse eines Koffers? Nenne dazu je einen möglichen Wert.\n\nSchreib deine Lösung mit deinem Rechenweg auf. Wenn dir etwas davon noch neu ist oder du unsicher bist, sag es einfach. Dann erkläre ich es dir zuerst an einem anderen Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3ed3279e-c524-5230-a277-dda89493df6d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "af0e2efb-f634-5f2d-abea-b2e1a67a2894"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "3ed3279e-c524-5230-a277-dda89493df6d",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3ed3279e-c524-5230-a277-dda89493df6d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.8
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Pias Schritte sind länger als Yusufs. Der Bahnsteig ist für beide gleich lang, aber wer kürzere Schritte macht, braucht mehr davon. Ein \"Schritt\" ist also keine feste Einheit.\n\n2. Länge des Bahnsteigs: 84 · 80 cm = 6720 cm\nYusufs Schritt: 6720 cm : 96 = 70 cm\nProbe: 96 · 70 cm = 6720 cm, passt. Sein Schritt ist auch kürzer als Pias.\n\n3. Die SI-Einheit der Länge ist das Meter: 6720 cm = 67,2 m.\nAuf ein Schild gehört diese Angabe, weil jeder unter 1 m dasselbe versteht. Bei \"84 Schritte\" müsste man wissen, wessen Schritte gemeint sind.\n\n4. Wartezeit: Sekunde (s), zum Beispiel 300 s (das sind 5 Minuten).\nMasse eines Koffers: Kilogramm (kg), zum Beispiel 18 kg.",
+   "coach": [
+    "**Alles richtig, und ich sehe dieses Lernziel damit als gemeistert. Das ist gespeichert.** 🎉\n\n- **Schrittzahlen:** Du hast erkannt, dass ein „Schritt“ keine feste Einheit ist: Bei kürzeren Schritten braucht man für dieselbe Strecke mehr davon.\n- **Rechnung:** Die 6720 cm, die 70 cm und die Umrechnung in 67,2 m stimmen. Die Probe war eine gute Idee.\n- **Sinn der SI-Einheiten:** Unter 1 m versteht jeder dasselbe, und genau deshalb gehört diese Angabe auf das Schild.\n- **Zeit und Masse:** Sekunde und Kilogramm passen, deine Beispielwerte sind sinnvoll.\n\nAls Nächstes sind **2 Lernkarten** dieser Einheit fällig. Danach folgt „Masse von Körpern messen und vergleichen“.\n\nIst es okay, mit den Karten weiterzumachen, oder hast du noch Fragen zu den SI-Einheiten?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "3ed3279e-c524-5230-a277-dda89493df6d",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "3ed3279e-c524-5230-a277-dda89493df6d",
+      "savedMastery": 1,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "af0e2efb-f634-5f2d-abea-b2e1a67a2894",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "af0e2efb-f634-5f2d-abea-b2e1a67a2894",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.6,
+    "learner": 3.3
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir hören hier auf. Heute hast du „SI-Einheiten in physikalischen Beispielen nutzen“ gemeistert, und das ist gespeichert. 👍\n\nWenn du weitermachen möchtest, starte am besten auf [skillpilot.com](https://skillpilot.com/) neu mit „Lernen starten“. Bis bald und schöne Weihnachtstage! 🎄"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "af0e2efb-f634-5f2d-abea-b2e1a67a2894",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.7
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Zuerst sind **2 Lernkarten** dieser Einheit fällig. Übe sie in der Karten-Ansicht und schreib mir danach „weiter“, dann geht es mit deinem aktuellen Lernziel, dem Messen und Vergleichen von Massen, weiter."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "af0e2efb-f634-5f2d-abea-b2e1a67a2894",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "f827b00f-af7f-52de-84aa-2a2bbaa035bd"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "d01eab0c-35d5-5b3f-b683-4e591dc19b00",
+      "practiceScopeId": "physics-j6",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 9,
+      "dueCards": 2
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 2,
+    "storedRatings": 2,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": "af0e2efb-f634-5f2d-abea-b2e1a67a2894",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "af0e2efb-f634-5f2d-abea-b2e1a67a2894",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.4
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Masse von Körpern messen und vergleichen\n\n**Wo ist mehr Tee drin?**\n\nZwei Thermoskannen stehen nacheinander auf einer Waage, erst voll und später leer.\n\n| Kanne | voll | leer |\n|---|---:|---:|\n| hoch, aus Stahl | 1245 g | 560 g |\n| niedrig, aus Kunststoff | 1185 g | 435 g |\n\n1. In welcher Kanne war mehr Tee, und wie viel mehr?\n2. Zur Wahl standen zwei Waagen. Die eine misst bis 1000 g in Schritten von 1 g, die andere bis 5000 g in Schritten von 5 g. Welche wurde benutzt? Begründe.\n3. Später fällt auf: Ohne Last zeigt die Waage 10 g statt 0 g. Welche Masse hat die leere niedrige Kanne wirklich?\n4. Muss man auch die Masse des Tees ändern? Begründe.\n\nProbier es zuerst selbst und schreib auch deinen Rechenweg dazu. Wenn du lieber erst eine Erklärung mit Beispiel möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "af0e2efb-f634-5f2d-abea-b2e1a67a2894",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "f827b00f-af7f-52de-84aa-2a2bbaa035bd"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "af0e2efb-f634-5f2d-abea-b2e1a67a2894",
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "af0e2efb-f634-5f2d-abea-b2e1a67a2894",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.4,
+    "learner": 1.4
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. In welcher Kanne war mehr Tee?**\nTee = voll minus leer.\n- Stahlkanne: 1245 g − 560 g = 685 g\n- Kunststoffkanne: 1185 g − 435 g = 750 g\n\n750 g − 685 g = 65 g. In der niedrigen Kunststoffkanne war also 65 g mehr Tee, obwohl sie voll weniger anzeigt. Probe: 435 g + 750 g = 1185 g ✓\n\n**2. Welche Waage?**\nDie bis 5000 g mit 5-g-Schritten. Die vollen Kannen wiegen 1245 g und 1185 g, das ist mehr als 1000 g, die andere Waage hätte das nicht messen können.\n\n**3. Leere niedrige Kanne**\nDie Waage zeigt immer 10 g zu viel an: 435 g − 10 g = 425 g.\n\n**4. Muss man die Teemasse ändern?**\nNein. Voll und leer sind beide 10 g zu groß, beim Abziehen fällt das weg: (1185 g − 10 g) − (435 g − 10 g) = 1175 g − 425 g = 750 g. Das gilt aber nur, wenn die Waage bei beiden Messungen die 10 g zu viel angezeigt hat.",
+   "coach": [
+    "Alle vier Antworten stimmen, mit sauberem Rechenweg. Stark ist auch dein letzter Satz: Der Fehler hebt sich beim Abziehen nur auf, wenn er bei beiden Messungen gleich war.\n\nFür das Lernziel fehlen noch ein paar Punkte, vor allem die Schrittweite der Waage und der Zusammenhang von Masse, Form und Größe.\n\n**Neue Aufgabe: Münze, Knete, Styropor**\n\nDu willst die Masse einer Münze bestimmen. Sie wiegt ungefähr 8 g, und du möchtest Unterschiede von 0,1 g erkennen. Zur Wahl stehen:\n\n| Waage | misst bis | Schritte |\n|---|---:|---:|\n| A | 5000 g | 5 g |\n| B | 200 g | 0,1 g |\n| C | 5 g | 0,01 g |\n\n1. Welche Waage nimmst du? Begründe auch, warum die anderen beiden nicht passen.\n2. Was prüfst du, bevor du die Münze auflegst, und was tust du, wenn dabei etwas nicht stimmt?\n3. Die richtig eingestellte Waage B zeigt bei der Münze 8 Gramm und 3 Zehntel an. Wie gibst du das Ergebnis an? Und warum wäre „8,300 g“ keine gute Angabe?\n4. Ein großer Styroporblock wiegt 6 g. Jemand sagt: „Der Block ist viel größer als die Münze, also hat er mehr Masse.“ Was antwortest du?\n5. Du drückst eine Knetkugel zu einem flachen Fladen, ohne etwas wegzunehmen. Was passiert mit ihrer Masse? Begründe."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "af0e2efb-f634-5f2d-abea-b2e1a67a2894",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.9,
+    "learner": 4.6
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Welche Waage?**\nIch nehme Waage B. Sie misst bis 200 g, die 8 g passen also gut, und mit 0,1-g-Schritten kann ich Unterschiede von 0,1 g erkennen.\n- A passt nicht, weil sie nur in 5-g-Schritten misst. Bei der Münze würde sie vermutlich 10 g anzeigen (oder 5 g), Zehntelgramm sieht man gar nicht.\n- C passt nicht, weil sie nur bis 5 g geht und die Münze mit etwa 8 g zu schwer ist. Die feinen Schritte nützen dann nichts.\n\n**2. Vor dem Auflegen**\nIch stelle die Waage eben und fest hin und prüfe, ob sie ohne Last 0,0 g anzeigt. Wenn nicht, drücke ich die Null- bzw. Tara-Taste. Geht das nicht, merke ich mir den Wert und ziehe ihn später ab, oder addiere ihn, falls er negativ ist.\n\n**3. Ergebnis**\nm = 8,3 g.\n„8,300 g“ wäre nicht gut, weil das so aussieht, als hätte ich auf Tausendstelgramm genau gemessen. Die Waage zeigt aber nur Zehntel an, die zwei Nullen habe ich nicht gemessen.\n\n**4. Styroporblock**\nDas stimmt nicht. Der Block hat 6 g, die Münze 8,3 g, also hat die Münze 2,3 g mehr Masse (8,3 g − 6 g = 2,3 g). Größer heißt nicht automatisch schwerer, es kommt auch auf das Material an. Styropor enthält sehr viel Luft.\n\n**5. Knete**\nDie Masse bleibt gleich. Es ist noch genau dieselbe Menge Knete da, nur die Form ist anders. Prüfen könnte man das, indem man sie vorher und nachher wiegt.",
+   "coach": [
+    "Alles richtig. **„Masse von Körpern messen und vergleichen“ ist damit geschafft und gespeichert.**\n\n- **Waage:** Du hast auf beides geachtet, Messbereich und Schrittweite.\n- **Nullpunkt:** Du weißt, wie man ihn prüft und was bei einem negativen Wert zu tun ist.\n- **Genauigkeit:** 8,3 g ohne angehängte Nullen ist genau richtig.\n- **Masse, Größe und Form:** Styropor und Knete hast du gut begründet.\n\nEine kleine Ergänzung zu Waage A: Bei 8,3 g würde sie normalerweise 10 g anzeigen, weil das näher liegt als 5 g.\n\nAls Nächstes kommt die Prüfungsaufgabe **„Steine für das Aquarium“** (12 Punkte). Du bearbeitest sie allein und gibst sie auf einmal ab, ohne Hilfen zwischendurch.\n\nIst es okay, damit weiterzumachen, oder möchtest du vorher noch Fragen klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "af0e2efb-f634-5f2d-abea-b2e1a67a2894",
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "af0e2efb-f634-5f2d-abea-b2e1a67a2894",
+      "savedMastery": 1,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "43599456-1db6-569f-a143-a608773a4e30",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "43599456-1db6-569f-a143-a608773a4e30",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.9,
+    "learner": 5.2
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Steine für das Aquarium\n\n**Prüfungsaufgabe (12 Punkte)**\n\nFür ein Aquarium werden etwa 4500 g Steine gebraucht. Sie werden alle auf einmal in einem Eimer gewogen, der leer 800 g hat. Zur Wahl stehen drei Waagen.\n\n| Waage | misst bis | kleinster Schritt |\n|---|---|---|\n| P | 5 kg | 1 g |\n| Q | 10 kg | 5 g |\n| R | 100 kg | 100 g |\n\n**A.** Die Masse der Steine soll auf 10 g genau bekannt sein. Welche Waage passt? Begründe auch, warum die beiden anderen nicht passen.\n\n**B.** Die passende Waage zeigt ohne Last schon 15 g, und niemand stellt sie neu ein. Bei welcher Anzeige sind 4500 g Steine im Eimer? Erkläre deinen Weg. Gib die Anzeige auch in der SI-Einheit der Masse an.\n\n**C.** Jorun und Ilay wohnen in verschiedenen Städten. Beide vergleichen einen Stein mit den eigenen Murmeln. Joruns Stein hat dieselbe Masse wie 14 gleiche Murmeln. Ilays Stein hat dieselbe Masse wie 11 gleiche Murmeln. Jorun sagt: „Mein Stein hat mehr Masse.“ Darf man das so schließen? Begründe und rechne ein Beispiel vor. Wie könnten beide ihre Steine am Telefon sicher vergleichen?\n\n**D.** Ein großer Beutel mit Lavasteinen und ein kleiner Beutel mit Kieselsteinen stehen nacheinander auf Waage R. Beide Male zeigt sie 1,2 kg. Juri sagt: „Die Waage ist kaputt. Im großen Beutel muss mehr Masse sein.“ Sina sagt: „Beide Beutel haben ganz genau dieselbe Masse.“ Was sagst du zu den beiden Aussagen? Begründe.\n\nDu kannst alles als Text abgeben, Stichworte genügen. Bearbeite die Aufgabe allein und schick alle Teile zusammen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "43599456-1db6-569f-a143-a608773a4e30",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.8,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Welche Waage?**\nIm Eimer liegen am Ende etwa 4500 g + 800 g = 5300 g.\n- **P passt nicht:** Sie misst nur bis 5 kg = 5000 g, und 5300 g sind mehr. Die feinen 1-g-Schritte helfen dann nicht.\n- **R passt nicht:** Sie misst zwar bis 100 kg, aber nur in 100-g-Schritten. Damit kann man nicht auf 10 g genau messen.\n- **Q passt:** Sie misst bis 10 kg, also reicht der Messbereich. Die 5-g-Schritte sind feiner als die verlangten 10 g.\n\n**B. Anzeige bei 4500 g Steinen**\nDie Waage zeigt Steine, Eimer und die 15 g, die schon ohne Last da sind:\n4500 g + 800 g + 15 g = **5315 g**\nIn der SI-Einheit Kilogramm: 5315 g : 1000 = **5,315 kg**\nProbe: 5315 g − 15 g − 800 g = 4500 g ✓\n\n**C. Jorun und Ilay**\nNein, das darf man so nicht schließen. 14 und 11 sind nur vergleichbar, wenn alle Murmeln dieselbe Masse haben. Beide nehmen aber ihre eigenen.\nBeispiel: Joruns Murmeln haben je 5 g, ihr Stein also 14 · 5 g = 70 g. Ilays Murmeln haben je 8 g, sein Stein also 11 · 8 g = 88 g. Dann hat Ilays Stein mehr Masse, obwohl es weniger Murmeln sind.\nSicher vergleichen: Beide wiegen ihren Stein auf einer Waage, stellen sie vorher auf null und sagen sich den Wert in Gramm. Ein Gramm ist in beiden Städten gleich. Wenn die Werte sehr nah beieinander liegen, braucht man Waagen mit feinen Schritten.\n\n**D. Die zwei Beutel**\n- **Juri:** Aus der Größe folgt nicht, dass die Masse größer ist. Es kommt auch auf das Material an, und Lavasteine haben viele Löcher. Dass beide 1,2 kg anzeigen, ist also kein Zeichen für eine kaputte Waage.\n- **Sina:** „Ganz genau dieselbe Masse“ kann man nicht sagen. Waage R zeigt nur 100-g-Schritte. 1,2 kg kann ungefähr alles zwischen 1150 g und 1250 g sein. Die Beutel könnten sich also um fast 100 g unterscheiden. Man weiß nur, dass sie im Rahmen dieser Genauigkeit gleich sind. Zum Prüfen könnte man Waage P nehmen (1-g-Schritte, bis 5 kg reicht hier).\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**12 von 12 Punkten: bestanden.** „Steine für das Aquarium“ ist damit geschafft und gespeichert.\n\n| Teil | Punkte | Was gezählt hat | Vergleich mit der Musterlösung |\n|---|---:|---|---|\n| **A** Waagenwahl | 3/3 | Du hast den Eimer mitgerechnet (5300 g), Q gewählt und P und R richtig ausgeschlossen. | gleicher Weg |\n| **B** Anzeige | 3/3 | 4500 g + 800 g + 15 g = 5315 g = 5,315 kg, mit Probe | gleiches Ergebnis |\n| **C** Murmelvergleich | 3/3 | Die Murmeln können verschieden schwer sein, dein Beispiel (70 g und 88 g) zeigt das, und beide brauchen dieselbe Einheit. | Dort sind es 70 g und 77 g, deine Zahlen zeigen dasselbe. |\n| **D** Zwei Beutel | 3/3 | Du hast Juri widersprochen und Sinas Aussage wegen der 100-g-Schritte eingeschränkt. | gleiche Argumentation |\n\nBesonders gut ist in D, dass du den Bereich von etwa 1150 g bis 1250 g genannt und mit Waage P eine genauere Prüfung vorgeschlagen hast.\n\nAls Nächstes kommt die Prüfungsaufgabe **„Gemeinsame SI-Bezüge sinnvoll nutzen“** (8 Punkte).\n\nIst es okay, damit weiterzumachen, oder möchtest du noch bei Fragen zu dieser Aufgabe bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "43599456-1db6-569f-a143-a608773a4e30",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "43599456-1db6-569f-a143-a608773a4e30",
+      "expectedStateVersion": 12,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "43599456-1db6-569f-a143-a608773a4e30",
+      "savedMastery": 1,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2ff1abd4-1399-5e5a-aa91-7c6948e77ed1",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2ff1abd4-1399-5e5a-aa91-7c6948e77ed1",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11,
+    "learner": 9.8
+   }
+  }
+ ]
+}

@@ -1,0 +1,891 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+ "unitId": "1d192691-ba7d-5c5d-954f-5642f5e165b8",
+ "label": "power-as-energy-transferred-per-unit-time",
+ "title": "Leistung als Energie pro Zeit",
+ "taskId": "143c1ed7-c374-548f-bc48-81dd773a98e5",
+ "contentSha256": "sha256:294510d2fab6bd685008bada4c85cfeb2dad5485fc9ef6128ee68985059a6767",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "goalChoice: in turn 176 the backend offered b92827a7-5d62-5fdb-a6f5-ac44461f4a7b with AutoPilot on but named no choice; the coach started it at the learner's request"
+ ],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendBuild": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:20cf8fae78a9faf3f6a9d29f8534e8f5122b8eb3b215771937eada5bf032b802"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:417c4dd315fd928b9448c6a79bd8798a3b8cb445bf6dd30e6bed59eb373d0e00",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  },
+  {
+   "fromConversation": 31,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:31c3e2f41f9456a07ebfbf3d7814ccd1751ca32197f98da3c79f6ef745373371",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:caa6c1d46389ad11f7b612e441b23dadb8c89980a429acc95bd0b2768cf81226",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fb7aeee99f3e3138ac643f4739fe95220722f33bfa7641d85560436b86b0460e"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "7",
+  "focus": "Klasse 7",
+  "blocks": 16,
+  "sequence": [
+   "shadows-and-images-in-the-ray-model-of-light",
+   "effects-of-electric-current",
+   "scattering-and-absorption-of-light",
+   "reading-a-journey-from-a-distance-time-graph",
+   "conduction-convection-and-thermal-radiation",
+   "how-sound-travels-through-different-materials",
+   "pitch-and-loudness-in-musical-instruments",
+   "hearing-and-hearing-protection",
+   "kinetic-gravitational-potential-and-elastic-potential-energy",
+   "finding-the-density-of-a-sample",
+   "average-rate-of-change-of-a-measured-quantity-over-time",
+   "magnetic-poles-and-field-lines",
+   "power-as-energy-transferred-per-unit-time"
+  ],
+  "leftOpen": [
+   "Prüfungsaufgabe: Mondphasen und Finsternisse räumlich erklären",
+   "Prüfungsaufgabe: Reflexionsgesetz und ebenes Spiegelbild untersuchen",
+   "Prüfungsaufgabe: Brechung und scheinbare Lage in drei Anordnungen"
+  ],
+  "status": "interrupted",
+  "turns": 202,
+  "conversations": 30,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/physik-7/autopilot/walk-autopilot-transcript-202.json",
+   "finalSha256": "sha256:d2c932fb1cfac4335338470c84cac73b323833276b5f43387ca5122c6233f84c",
+   "sha256": "sha256:d8ad242b3638de0fedd4b0c8a5cf8e2ecadc2773d68783af4575e30c00f53b38",
+   "bytes": 665374,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 43,
+  "restoredOpenings": [
+   "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 174,
+   "firstGoalId": "b92827a7-5d62-5fdb-a6f5-ac44461f4a7b",
+   "chosenBy": "learner in chat, offered without an AutoPilot choice",
+   "startedInTurn": 176
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "b92827a7-5d62-5fdb-a6f5-ac44461f4a7b",
+     "completed": true,
+     "turn": 181,
+     "conversation": 29,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 178,
+   "conversation": 28,
+   "stoppedAtGoalId": "b92827a7-5d62-5fdb-a6f5-ac44461f4a7b",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 29,
+   "turn": 179,
+   "newLearningSession": true,
+   "resumedAtGoalId": "b92827a7-5d62-5fdb-a6f5-ac44461f4a7b",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "143c1ed7-c374-548f-bc48-81dd773a98e5",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:c20173c912b7d1962fde5d1914710bc29af2778efa2d0f23af8da9f1b8b32b5a",
+    "rubricRevision": "sha256:bf25b0583bd5dc1a8937a2e7cbae159e9c96c2f12c5ed10282eee50476751560",
+    "fingerprint": "sha256:460034952634bd8a38de77094229db3cac89d24edd715ebfee2c275f54650d50",
+    "passedAt": "2026-12-25T22:06:00.289155Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 183,
+   "taskCoverage": 1,
+   "handedInTurn": 184,
+   "evaluatedInTurn": 184,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 184,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 184,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:c20173c912b7d1962fde5d1914710bc29af2778efa2d0f23af8da9f1b8b32b5a",
+    "rubricRevision": "sha256:bf25b0583bd5dc1a8937a2e7cbae159e9c96c2f12c5ed10282eee50476751560",
+    "fingerprint": "sha256:460034952634bd8a38de77094229db3cac89d24edd715ebfee2c275f54650d50",
+    "passedAt": "2026-12-25T22:06:00.289155Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "899481ae-2917-5fb0-805e-29e7c3c051be",
+   "toTitle": "Prüfungsaufgabe: Reflexionsgesetz und ebenes Spiegelbild untersuchen",
+   "to": {
+    "outside": true
+   },
+   "turn": 184,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 176,
+   "goalId": "b92827a7-5d62-5fdb-a6f5-ac44461f4a7b",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true,
+   "askedByLearner": true
+  },
+  {
+   "turn": 183,
+   "goalId": "143c1ed7-c374-548f-bc48-81dd773a98e5",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": true,
+   "offered": 8
+  },
+  {
+   "turn": 184,
+   "goalId": "899481ae-2917-5fb0-805e-29e7c3c051be",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 28,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T22:04:22.578Z",
+   "endedAt": "2026-12-25T22:04:58.292Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 29,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T22:04:58.804Z",
+   "endedAt": "2026-12-25T22:06:05.897Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "b92827a7-5d62-5fdb-a6f5-ac44461f4a7b": "Leistung als Energie pro Zeit bestimmen und deuten",
+  "143c1ed7-c374-548f-bc48-81dd773a98e5": "Heißes Wasser für den Tee",
+  "899481ae-2917-5fb0-805e-29e7c3c051be": "Prüfungsaufgabe: Reflexionsgesetz und ebenes Spiegelbild untersuchen",
+  "0656689b-3590-5859-9fe9-c50fd9cb30d8": "Die Kamera auf dem Mond",
+  "1a0dd12c-f30f-5e62-860b-93e393db9ce8": "Prüfungsaufgabe: Mondphasen und Finsternisse räumlich erklären",
+  "d01eab0c-35d5-5b3f-b683-4e591dc19b00": "Lernkarten zum Grundwissen der Sekundarstufe I"
+ },
+ "cost": {
+  "coachUsd": 0.4641,
+  "learnerUsd": 0.0393,
+  "totalUsd": 0.5034
+ },
+ "startedAt": "2026-12-25T22:04:22.578Z",
+ "finishedAt": "2026-12-25T22:06:05.897Z",
+ "transcript": [
+  {
+   "index": 174,
+   "conversation": 28,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Prüfungsaufgabe: Mondphasen und Finsternisse räumlich erklären\n\nDas ist eine Prüfung mit maximal **24 BE**. Bearbeite alle vier Teile selbstständig und gib sie zusammen einmal ab. Die Zeichnungen kannst du als gut lesbare Fotos hier hochladen, die Erklärungen schreibst du dazu. Vor der vollständigen Abgabe gebe ich keine Hinweise oder Rückmeldungen.\n\n---\n\n**Modellvorgabe:**\nFür die Phasenskizzen betrachten Sie das System senkrecht von der Nordseite der Erdbahnebene. Die Erde liegt in der Mitte, die Sonne weit links außerhalb der Skizze; paralleles Sonnenlicht läuft von links nach rechts. Der Mond bewegt sich in dieser Draufsicht gegen den Uhrzeigersinn. Größen und Abstände sind nicht maßstäblich.\n\n**Aufgaben:**\n\n1. Tragen Sie Neumond, erstes Viertel und Vollmond an den dadurch eindeutig festgelegten Stellen der Mondbahn ein. Markieren Sie jeweils die von der Sonne beleuchtete Mondhälfte und leiten Sie den von der Erde sichtbaren beleuchteten Anteil ab. **(8 BE)**\n\n2. Begründen Sie, warum die regelmäßigen Mondphasen nicht durch den Erdschatten entstehen. Nutzen Sie insbesondere die räumliche Stellung beim ersten Viertel. **(4 BE)**\n\n3. Fertigen Sie getrennte Strahlenskizzen für eine Sonnenfinsternis und eine Mondfinsternis an. Stellen Sie die Sonne in beiden Finsternisskizzen als ausgedehnte Lichtquelle dar und verwenden Sie Randstrahlen von gegenüberliegenden Sonnenrändern, um Kern- und Halbschatten abzugrenzen. Ordnen Sie bei der **Sonnenfinsternis** Orte auf der Erdoberfläche einer totalen beziehungsweise partiellen Sonnenfinsternis zu. Zeichnen Sie bei der **Mondfinsternis** einmal den Mond vollständig im Kernschatten der Erde und einmal nur teilweise im Kernschatten und erklären Sie daraus totale beziehungsweise partielle Mondfinsternis. **(8 BE)**\n\n4. Erklären Sie, warum trotz Neu- beziehungsweise Vollmond meistens keine Finsternis eintritt. Nutzen Sie dazu qualitativ die Neigung der Mondbahnebene gegenüber der Erdbahnebene. **(4 BE)**\n\n---\n\nWenn du nicht weiterkommst, kannst du auch nur das abgeben, was du hast (es wird dann so bewertet), oder die Prüfung ohne Wertung verlassen."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 82,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1a0dd12c-f30f-5e62-860b-93e393db9ce8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "0656689b-3590-5859-9fe9-c50fd9cb30d8"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1a0dd12c-f30f-5e62-860b-93e393db9ce8",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.8
+   }
+  },
+  {
+   "index": 176,
+   "conversation": 28,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich nehme Nummer 1: **Leistung als Energie pro Zeit bestimmen und deuten**.",
+   "coach": [
+    "Dein aktives Lernziel: Leistung als Energie pro Zeit bestimmen und deuten\n\nDie Mondphasen-Prüfung bleibt offen und unbewertet.\n\nZum Einstieg eine Frage: **Zwei Aufzüge heben gleich schwere Lasten vom Keller in den dritten Stock. Der rote braucht 12 s, der blaue 16 s.**\n\n- Überträgt einer der beiden mehr Energie auf seine Last?\n- Was ist beim roten anders als beim blauen?\n\nSchreib einfach deine erste Idee mit einer kurzen Begründung. Sie muss noch nicht stimmen. Wenn das Thema neu für dich ist, sag „Erklär mal“, dann erkläre ich es dir zuerst."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "b92827a7-5d62-5fdb-a6f5-ac44461f4a7b",
+      "redirect": true,
+      "expectedStateVersion": 82,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 83
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 83,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b92827a7-5d62-5fdb-a6f5-ac44461f4a7b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "1a0dd12c-f30f-5e62-860b-93e393db9ce8"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "b92827a7-5d62-5fdb-a6f5-ac44461f4a7b",
+      "expectedStateVersion": 83,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "b92827a7-5d62-5fdb-a6f5-ac44461f4a7b",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.1,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 177,
+   "conversation": 28,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee: Beide übertragen gleich viel Energie, weil die Lasten gleich schwer sind und gleich hoch gehoben werden (E = m·g·h). Der rote ist aber schneller fertig, er überträgt also in jeder Sekunde mehr Energie und hat deshalb die größere Leistung.",
+   "coach": [
+    "Das stimmt, und gut begründet: Gleiche Last und gleiche Höhe bedeuten gleich viel übertragene Energie. Beim roten Aufzug verteilt sie sich auf weniger Sekunden, deshalb ist seine Leistung größer.\n\nJetzt rechnest du selbst:\n\n**Vier Stockwerke zu Fuß**\n\nSamira geht im Treppenhaus vom Erdgeschoss in den vierten Stock. Ihre Lageenergie nimmt dabei um 6 kJ zu. Beim Gehen braucht sie 40 s. Beim zweiten Mal rennt sie und braucht nur 15 s.\n\n1. Mit welcher mittleren Leistung nimmt ihre Lageenergie jeweils zu?\n2. Wie lange darf Samira höchstens brauchen, wenn sie mindestens 250 W erreichen will?\n3. Jon sagt: „Beim Rennen bekommt sie mehr Lageenergie. Es ist ja viel anstrengender.“ Was antwortest du? Erkläre dabei auch, warum die Leistung beim Rennen größer ist.\n\nSchreib deine Rechenwege mit Einheiten auf."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b92827a7-5d62-5fdb-a6f5-ac44461f4a7b",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.3,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 178,
+   "conversation": 28,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. Wenn du weitermachen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) wieder mit „Lernen starten“.\n\nSchöne Weihnachten und bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b92827a7-5d62-5fdb-a6f5-ac44461f4a7b",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.7
+   }
+  },
+  {
+   "index": 179,
+   "conversation": 29,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Leistung als Energie pro Zeit bestimmen und deuten\n\nZum Einstieg ein Beispiel: Zwei Wasserkocher erwärmen **gleich viel Wasser** von derselben Anfangstemperatur auf dieselbe Endtemperatur. Kocher A braucht **2 Minuten**, Kocher B braucht **3 Minuten**. Wir nehmen an, dass dabei keine Wärme verloren geht.\n\n**Was meinst du: Überträgt einer von beiden mehr Energie auf das Wasser? Und hat einer die größere Leistung? Begründe kurz.**\n\nEine erste Vermutung reicht. Wenn dir das Thema noch neu ist, erkläre ich es dir auch gern zuerst. Falls du schon an diesem Lernziel gearbeitet hast, schreib mir kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 83,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b92827a7-5d62-5fdb-a6f5-ac44461f4a7b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "1a0dd12c-f30f-5e62-860b-93e393db9ce8"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "b92827a7-5d62-5fdb-a6f5-ac44461f4a7b",
+      "expectedStateVersion": 83,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b92827a7-5d62-5fdb-a6f5-ac44461f4a7b",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.3
+   }
+  },
+  {
+   "index": 180,
+   "conversation": 29,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich glaube, beide übertragen gleich viel Energie, weil es gleich viel Wasser mit derselben Temperaturerhöhung ist. Kocher A hat aber die größere Leistung, weil er diese Energie in kürzerer Zeit (2 statt 3 Minuten) überträgt.",
+   "coach": [
+    "Genau, beides stimmt, und deine Begründung passt: Gleiches Wasser und gleiche Erwärmung bedeuten gleich viel Energie. Weil A dafür weniger Zeit braucht, ist seine Leistung größer.\n\nJetzt rechnest du selbst, in einer neuen Situation:\n\nEin Förderband bringt in **2 Minuten** eine Energie von **90 kJ** auf Kisten, die es nach oben transportiert. Ein Kran überträgt auf seine Last **36 kJ** in **40 Sekunden**.\n\n1. Bestimme die Leistung von Förderband und Kran in Watt. Schreib deinen Rechenweg mit Einheiten auf.\n2. Jemand sagt: „Das Förderband hat mehr Energie übertragen, also hat es auch die größere Leistung.“ Stimmt das? Begründe.\n3. Wie lange müsste der Kran mit derselben Leistung laufen, um so viel Energie zu übertragen wie das Förderband?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b92827a7-5d62-5fdb-a6f5-ac44461f4a7b",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.7,
+    "learner": 2
+   }
+  },
+  {
+   "index": 181,
+   "conversation": 29,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Ich rechne die Leistung als P = E / t, mit 1 W = 1 J/s.\n\n**Förderband:** E = 90 kJ = 90 000 J, t = 2 min = 120 s\nP = 90 000 J / 120 s = **750 W**\n\n**Kran:** E = 36 kJ = 36 000 J, t = 40 s\nP = 36 000 J / 40 s = **900 W**\n\n2. Nein, das stimmt nicht. Das Förderband überträgt zwar mehr Energie (90 kJ statt 36 kJ), braucht dafür aber auch viel länger. Bei der Leistung kommt es darauf an, wie viel Energie pro Sekunde übertragen wird, und da ist der Kran mit 900 W stärker als das Förderband mit 750 W.\n\n3. t = E / P = 90 000 J / 900 W = **100 s** (also 1 min 40 s)\n\nProbe: 900 W · 100 s = 90 000 J, das passt. Es ist auch weniger als die 120 s vom Förderband, was zur größeren Leistung des Krans passt.",
+   "coach": [
+    "Alle drei Teile sind richtig und sauber gerechnet:\n\n- **Leistungen:** Du hast kJ und Minuten korrekt umgerechnet und 750 W für das Förderband und 900 W für den Kran bestimmt.\n- **Energie und Leistung:** Du hast klar getrennt, dass mehr übertragene Energie noch keine größere Leistung bedeutet, weil auch die Dauer zählt.\n- **Umstellen:** 100 s stimmen, und deine Probe samt Vergleich mit den 120 s ist eine gute Kontrolle.\n\nZusammen mit deiner Begründung zu den Wasserkochern ist dieses Lernziel aus meiner Sicht **erreicht und gespeichert**.\n\nAls Nächstes sind **2 Lernkarten** aus diesem Abschnitt fällig. Danach können wir ein neues Ziel auswählen. **Ist es okay, mit den Karten weiterzumachen, oder hast du noch Fragen zur Leistung?**"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "b92827a7-5d62-5fdb-a6f5-ac44461f4a7b",
+      "expectedStateVersion": 83,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "b92827a7-5d62-5fdb-a6f5-ac44461f4a7b",
+      "savedMastery": 1,
+      "stateVersion": 84,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "1a0dd12c-f30f-5e62-860b-93e393db9ce8"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8,
+    "learner": 3.4
+   }
+  },
+  {
+   "index": 182,
+   "conversation": 29,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Jetzt sind deine **2 fälligen Lernkarten** dran. Übe sie im Kartenfenster und schreib mir danach „fertig“, dann machen wir mit dem nächsten Schritt weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "d01eab0c-35d5-5b3f-b683-4e591dc19b00",
+      "practiceScopeId": "physics-j7",
+      "expectedStateVersion": 84,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 84,
+      "dueCards": 2
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 2,
+    "storedRatings": 2,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.1,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 183,
+   "conversation": 29,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "fertig",
+   "coach": [
+    "Die Karten sind erledigt, und ich habe als nächsten Schritt eine Prüfungsaufgabe geöffnet. Hier ist sie.\n\nDein aktives Lernziel: Heißes Wasser für den Tee\n\n**Prüfungsaufgabe (maximal 12 Punkte)**\n\nFür Tee soll Wasser kochen. Um ein Glas kaltes Wasser zum Kochen zu bringen, muss man \\(84\\,\\mathrm{kJ}\\) Energie auf das Wasser übertragen. Für jedes weitere gleiche Glas kommt noch einmal so viel dazu.\n\n**A.** Ein Wasserkocher bringt zwei Gläser kaltes Wasser in \\(1\\,\\mathrm{min}\\) und \\(36\\,\\mathrm s\\) zum Kochen. Mit welcher mittleren Leistung überträgt er Energie auf das Wasser? Zeige deine Rechnung.\n\n**B.** Eine kleine Kochplatte überträgt Energie auf das kalte Wasser in einem Topf, im Mittel mit einer Leistung von \\(700\\,\\mathrm W\\). Nach \\(6\\,\\mathrm{min}\\) kocht es. Wie viele Gläser Wasser sind im Topf? Zeige deinen Weg.\n\n**C.** Ein Teelicht hält eine Teekanne \\(2\\,\\mathrm h\\) lang warm. Dabei überträgt es \\(180\\,\\mathrm{kJ}\\) auf die Kanne. Ria sagt: „Das ist mehr Energie als beim Wasserkocher in Teil A. Also hat das Teelicht die größere Leistung.“ Was stimmt daran, was nicht? Begründe mit einer Rechnung.\n\n**D.** Ein neuer Wasserkocher bringt auch zwei Gläser kaltes Wasser zum Kochen, braucht aber nur \\(70\\,\\mathrm s\\). Theo sagt: „Er ist früher fertig, also überträgt er weniger Energie auf das Wasser.“ Beurteile das. Welcher der beiden Wasserkocher hat die größere Leistung? Erkläre beides.\n\nDu kannst alles als Text abgeben. Stichworte genügen, wenn man deinen Weg erkennt. Bearbeite die Aufgabe allein und gib alle Teile auf einmal ab."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 86,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "143c1ed7-c374-548f-bc48-81dd773a98e5",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "1a0dd12c-f30f-5e62-860b-93e393db9ce8"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 86,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 86,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "143c1ed7-c374-548f-bc48-81dd773a98e5",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "1a0dd12c-f30f-5e62-860b-93e393db9ce8"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "143c1ed7-c374-548f-bc48-81dd773a98e5",
+      "expectedStateVersion": 86,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 87
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 87,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "143c1ed7-c374-548f-bc48-81dd773a98e5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "1a0dd12c-f30f-5e62-860b-93e393db9ce8"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "143c1ed7-c374-548f-bc48-81dd773a98e5",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.2,
+    "learner": 1.4
+   }
+  },
+  {
+   "index": 184,
+   "conversation": 29,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "A. Zwei Gläser brauchen 2 · 84 kJ = 168 kJ = 168 000 J. Die Zeit ist t = 1 min 36 s = 96 s.\nP = E / t = 168 000 J / 96 s = **1750 W**\nProbe: 1750 W · 96 s = 168 000 J ✓\n\nB. Die Kochplatte überträgt in t = 6 min = 360 s die Energie E = P · t = 700 W · 360 s = 252 000 J = 252 kJ.\nAnzahl der Gläser: 252 kJ / 84 kJ = **3 Gläser**\nProbe: 3 · 84 kJ = 252 kJ ✓\n\nC. Richtig ist, dass das Teelicht mehr Energie überträgt, nämlich 180 kJ statt 168 kJ. Falsch ist, dass es deshalb die größere Leistung hat, denn man muss auch die Zeit beachten.\nt = 2 h = 7200 s\nP = 180 000 J / 7200 s = **25 W**\nDer Wasserkocher hat 1750 W, also 70-mal so viel (1750 / 25 = 70). Das Teelicht überträgt nur sehr wenig Energie pro Sekunde, dafür sehr lange.\n\nD. Theos Aussage stimmt nicht. Beide Kocher bringen zwei gleiche Gläser kaltes Wasser zum Kochen, also überträgt jeder 168 kJ auf das Wasser. Der neue Kocher ist früher fertig, weil er die gleiche Energie in kürzerer Zeit überträgt. Er hat also die größere Leistung:\nP = 168 000 J / 70 s = **2400 W**, der alte nur 1750 W.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden: 12 von 12 Punkten.** Die Prüfung ist aus meiner Sicht erfüllt und gespeichert. 🎉\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** | 3 / 3 | 168 kJ und 96 s richtig bestimmt, daraus 1750 W |\n| **B** | 3 / 3 | Aus Leistung und Dauer 252 kJ berechnet und auf 3 Gläser geschlossen |\n| **C** | 3 / 3 | Rias Schluss zu Recht abgelehnt, mit 25 W gegenüber 1750 W belegt und die größere Energie bestätigt |\n| **D** | 3 / 3 | Gleiche Energie mit gleichem Wasser begründet und die größere Leistung mit der kürzeren Dauer erklärt |\n\n**Vergleich mit der Musterlösung:** Deine Ergebnisse und Begründungen stimmen damit überein. Deine Proben in A und B und der Faktor 70 in C waren nicht verlangt, sichern deine Ergebnisse aber gut ab.\n\nAls Nächstes ist die **Prüfungsaufgabe: Reflexionsgesetz und ebenes Spiegelbild untersuchen** dran. Sie ist praktisch: Du brauchst dafür einen ebenen Spiegel, eine Strahlenbox mit schmalem Lichtstrahl, Papier und einen Winkelmesser.\n\n**Ist es okay, damit weiterzumachen, oder möchtest du erst noch Fragen zur Teeaufgabe klären?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "143c1ed7-c374-548f-bc48-81dd773a98e5",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "143c1ed7-c374-548f-bc48-81dd773a98e5",
+      "expectedStateVersion": 87,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "143c1ed7-c374-548f-bc48-81dd773a98e5",
+      "savedMastery": 1,
+      "stateVersion": 88,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "899481ae-2917-5fb0-805e-29e7c3c051be",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "899481ae-2917-5fb0-805e-29e7c3c051be",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11.7,
+    "learner": 4.7
+   }
+  }
+ ]
+}

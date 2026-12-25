@@ -1,0 +1,842 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "cf54e91d-3045-5a76-9177-38f1af3b8b21",
+ "label": "finding-all-the-possibilities-without-counting-twice",
+ "title": "Möglichkeiten ohne Doppelzählung finden",
+ "taskId": "7d80c9e0-7946-519e-b7b7-fdae4d5be3c3",
+ "contentSha256": "sha256:65f041f599ae0e4c3a881d4f249555c9bd2f0b0a6fc73b6c36cca94e370c35ee",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "ea795a1be026a670b1c8b0370cf164cad5a4ba06",
+  "backendBuild": "ea795a1be026a670b1c8b0370cf164cad5a4ba06",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:d828ef472299438ebdbe77bba8bad317a49d68bf452577f3ffd6549f9bb3111a"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:31c3e2f41f9456a07ebfbf3d7814ccd1751ca32197f98da3c79f6ef745373371",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:caa6c1d46389ad11f7b612e441b23dadb8c89980a429acc95bd0b2768cf81226",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fb7aeee99f3e3138ac643f4739fe95220722f33bfa7641d85560436b86b0460e"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "5",
+  "focus": "Klasse 5",
+  "blocks": 17,
+  "sequence": [
+   "place-value-in-natural-numbers",
+   "choosing-the-right-calculation-for-a-word-problem",
+   "signs-order-and-distance-from-zero",
+   "adding-and-subtracting-positive-and-negative-numbers",
+   "order-of-operations-and-brackets-in-numerical-expressions",
+   "multiplying-and-dividing-positive-and-negative-numbers",
+   "finding-all-the-possibilities-without-counting-twice",
+   "solving-number-puzzles-by-working-backwards",
+   "spotting-divisors-and-finding-prime-factors",
+   "powers-and-the-zeros-in-large-numbers",
+   "estimating-and-measuring-with-familiar-units",
+   "using-units-to-interpret-results",
+   "points-and-shapes-on-a-coordinate-grid",
+   "measuring-angles-and-drawing-straight-lines",
+   "sorting-quadrilaterals-by-their-properties",
+   "distances-and-the-circumference-of-a-circle",
+   "perimeter-and-area-of-a-rectangle"
+  ],
+  "leftOpen": [
+   "Eine Länge fachgerecht messen",
+   "Aufgabe 1 (Jahrgangsstufe 5, 6 BE)"
+  ],
+  "status": "complete",
+  "turns": 255,
+  "conversations": 34,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-5/autopilot/walk-autopilot-transcript-255.json",
+   "finalSha256": "sha256:fc139a0e4c67afe59553af21ddc3985378d4efa086c423b7033cb901e42dbc67",
+   "sha256": "sha256:7da004e71871ea67bf5f5eb30ec8c7f30b7e896a003c39174aa2ed2ef31ea52d",
+   "bytes": 721728,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 1,
+  "restoredOpenings": [
+   "65365dce-f33f-49d8-9516-42f75883aa86"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 100,
+   "firstGoalId": "c1a23239-08c5-5fe2-a68f-f2075fdeb454",
+   "chosenBy": "backend",
+   "startedInTurn": 99
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "c1a23239-08c5-5fe2-a68f-f2075fdeb454",
+     "completed": true,
+     "turn": 101,
+     "conversation": 13,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "cedbd525-fefb-52d3-9bdd-947543ee3f2f",
+     "completed": true,
+     "turn": 104,
+     "conversation": 14,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "2ae76eae-799c-463e-9ec9-82327f8209a8",
+     "completed": true,
+     "turn": 106,
+     "conversation": 14,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 102,
+   "conversation": 13,
+   "stoppedAtGoalId": "cedbd525-fefb-52d3-9bdd-947543ee3f2f",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 14,
+   "turn": 103,
+   "newLearningSession": true,
+   "resumedAtGoalId": "cedbd525-fefb-52d3-9bdd-947543ee3f2f",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "7d80c9e0-7946-519e-b7b7-fdae4d5be3c3",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:0f8ad8cf332499a6373d7d6ad19c2e3b264c3374f8f0cb17842e6455faea462c",
+    "rubricRevision": "sha256:3a1e0a836375ea852e4f5d48bb2700b3bff2236b3c4a1dfbb57be93b22f5148a",
+    "fingerprint": "sha256:5b2e2dc089d520859e9641dcf75b1d4a08cd713174a2276618b9693536d18554",
+    "passedAt": "2026-12-25T22:54:22.412252Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 107,
+   "taskCoverage": 1,
+   "handedInTurn": 108,
+   "evaluatedInTurn": 108,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 108,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 108,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:0f8ad8cf332499a6373d7d6ad19c2e3b264c3374f8f0cb17842e6455faea462c",
+    "rubricRevision": "sha256:3a1e0a836375ea852e4f5d48bb2700b3bff2236b3c4a1dfbb57be93b22f5148a",
+    "fingerprint": "sha256:5b2e2dc089d520859e9641dcf75b1d4a08cd713174a2276618b9693536d18554",
+    "passedAt": "2026-12-25T22:54:22.412252Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "bd637a72-6609-54f5-bb33-8a9e898bf7a0",
+   "toTitle": "Heuristik auswählen und begründen",
+   "to": {
+    "block": "solving-number-puzzles-by-working-backwards",
+    "unitId": "524adb87-d9a9-5a29-8137-098a012b3509"
+   },
+   "turn": 108,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 99,
+   "goalId": "c1a23239-08c5-5fe2-a68f-f2075fdeb454",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 101,
+   "goalId": "cedbd525-fefb-52d3-9bdd-947543ee3f2f",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 104,
+   "goalId": "2ae76eae-799c-463e-9ec9-82327f8209a8",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 106,
+   "goalId": "7d80c9e0-7946-519e-b7b7-fdae4d5be3c3",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 108,
+   "goalId": "bd637a72-6609-54f5-bb33-8a9e898bf7a0",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 13,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T22:52:32.546Z",
+   "endedAt": "2026-12-25T22:53:07.715Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 14,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T22:53:08.216Z",
+   "endedAt": "2026-12-25T22:54:27.339Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "c1a23239-08c5-5fe2-a68f-f2075fdeb454": "In Teilprobleme zerlegen",
+  "cedbd525-fefb-52d3-9bdd-947543ee3f2f": "Lösungsplan skizzieren",
+  "2ae76eae-799c-463e-9ec9-82327f8209a8": "Einfache Zählprinzipien in Sachsituationen anwenden",
+  "7d80c9e0-7946-519e-b7b7-fdae4d5be3c3": "Zeichen auf dem Weg zum Schatz",
+  "bd637a72-6609-54f5-bb33-8a9e898bf7a0": "Heuristik auswählen und begründen",
+  "8352b74e-6c30-5fbd-9903-49e7db89bbda": "Zwei Karten, ein Produkt"
+ },
+ "cost": {
+  "coachUsd": 0.4671,
+  "learnerUsd": 0.0761,
+  "totalUsd": 0.5432
+ },
+ "startedAt": "2026-12-25T22:52:32.546Z",
+ "finishedAt": "2026-12-25T22:54:27.339Z",
+ "transcript": [
+  {
+   "index": 99,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A.** Die Karten sind **−9 und 4**.\n\nWeg: Das Produkt −36 ist negativ, also ist eine Karte positiv und eine negativ. Die Summe −5 ist negativ, also hat die negative Karte den größeren Betrag. Dann habe ich die Zerlegungen von 36 durchprobiert:\n\n| Karten | Summe |\n|---|---|\n| −36 und 1 | −35 |\n| −18 und 2 | −16 |\n| −12 und 3 | −9 |\n| −9 und 4 | **−5** ✓ |\n\n(−6 und 6 hätte die Summe 0.)\n\nProbe: (−9) · 4 = −36 ✓ und (−9) + 4 = −5 ✓\n\n**B.** Das Produkt 63 stimmt, die Summe 16 stimmt nicht. Richtig ist (−7) + (−9) = **−16**.\n\n*Summe:* Auf der Zahlengeraden gehe ich von 0 aus 7 Schritte nach links und dann noch 9 Schritte nach links. Ich lande bei −16. Zwei Schulden zusammen sind auch wieder Schulden.\n\n*Produkt:* Ich schaue mir eine Reihe mit dem Faktor −9 an:\n\n- 2 · (−9) = −18\n- 1 · (−9) = −9\n- 0 · (−9) = 0\n- (−1) · (−9) = 9\n- (−2) · (−9) = 18\n\nWird der erste Faktor um 1 kleiner, wird das Ergebnis um 9 größer. Setzt man das fort, kommt man zu (−7) · (−9) = **+63**.\n\nKoljas Fehler: Er hat das, was beim Malnehmen gilt, auch auf das Addieren übertragen.\n\n**C.** Die fehlende Karte ist **−6**.\n\nZuerst die zwei bekannten Karten: (−3) · (−7) = 21. Dann gilt 21 · ? = −126, also ? = −126 : 21 = −6.\n\nProbe: (−3) · (−7) · (−6) = 21 · (−6) = −126 ✓\n\n**D.** In beiden Runden gibt es **keine** passende zweite Karte.\n\n*Runde 1:* Gesucht ist eine ganze Zahl mit (−8) · ? = −92. Weil das Ergebnis negativ ist, muss die Zahl positiv sein. Es ist (−8) · 11 = −88 und (−8) · 12 = −96. Die −92 liegt dazwischen, und zwischen 11 und 12 gibt es keine ganze Zahl. (−92 : (−8) wäre 11,5, aber so eine Karte gibt es nicht.)\n\n*Runde 2:* Gesucht ist eine Zahl mit 0 · ? = −15. Jede Zahl mal 0 ergibt 0, nie −15. Deshalb passt keine Karte, und −15 : 0 hat kein Ergebnis.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 12 von 12 Punkten, bestanden.** Die Aufgabe ist aus meiner Sicht gelöst und als erreicht gespeichert. 🎉\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** | 3 / 3 | Du hast −9 und 4 gefunden, Produkt und Summe geprüft und deine Suche über die Vorzeichen und die Zerlegungen von 36 erklärt. |\n| **B** | 3 / 3 | Du hast 63 mit einer Zahlenreihe begründet statt nur mit dem Merkspruch, die Summe auf −16 korrigiert und am Zahlenstrahl und mit Schulden erklärt. |\n| **C** | 3 / 3 | Du hast die −6 durch Umkehren bestimmt und mit einer Probe bestätigt. |\n| **D** | 3 / 3 | Du hast gezeigt, dass −92 zwischen zwei benachbarten Produkten liegt und dass mal 0 nie −15 ergibt. |\n\n**Vergleich mit der Musterlösung:** Sie geht im Wesentlichen denselben Weg wie du. Eine kleine Abkürzung bei A: Weil die Karten verschiedene Vorzeichen haben und die Summe −5 ist, müssen sich die Beträge genau um 5 unterscheiden. Bei den Paaren zu 36 passt das nur bei 4 und 9.\n\nAls Nächstes kommt **In Teilprobleme zerlegen**. Ist es okay, wenn wir damit weitermachen, oder möchtest du noch bei der Aufgabe bleiben und etwas fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "8352b74e-6c30-5fbd-9903-49e7db89bbda",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "8352b74e-6c30-5fbd-9903-49e7db89bbda",
+      "expectedStateVersion": 49,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "8352b74e-6c30-5fbd-9903-49e7db89bbda",
+      "savedMastery": 1,
+      "stateVersion": 50,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c1a23239-08c5-5fe2-a68f-f2075fdeb454",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c1a23239-08c5-5fe2-a68f-f2075fdeb454",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.5,
+    "learner": 8.4
+   }
+  },
+  {
+   "index": 100,
+   "conversation": 13,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: In Teilprobleme zerlegen\n\n**Worum es geht:** Eine große Frage zerlegst du in kleine Fragen, die du wirklich beantworten kannst. Dann überlegst du, welche Antwort du zuerst brauchst.\n\n**Kurzes Beispiel:** Dein Fahrradschloss hat drei Ringe mit den Ziffern 0 bis 9. Der Code beginnt mit 7, die anderen beiden Ziffern hast du vergessen. Ein Versuch dauert 6 Sekunden. Reichen 8 Minuten, um alle Möglichkeiten zu probieren?\n\n| Teilproblem | Das brauche ich dafür | Ergebnis |\n|---|---|---|\n| A: Wie viele Codes kommen infrage? | die erste Ziffer 7 | 700 bis 799, also 100 |\n| B: Wie lange dauern alle Versuche? | Antwort auf A und 6 Sekunden | 100 · 6 s = 600 s = 10 min |\n| C: Reicht die Zeit? | Antwort auf B und 8 Minuten | 10 min > 8 min, also nein |\n\n„Erst die zweite Ziffer suchen, dann die dritte“ klappt dagegen nicht. Das Schloss verrät nämlich nie, ob eine einzelne Ziffer stimmt.\n\n**Jetzt du: Der Schatz unter der Wiese**\n\nAuf einer Wiese sind sechs Reihen mit je zehn Feldern markiert. Unter einem Feld liegt ein Schatz. Vier Kinder graben gleichzeitig, jedes an einem eigenen Feld. Für ein Feld braucht ein Kind drei Minuten. Nach 40 Minuten ist Schluss. Finden sie den Schatz sicher?\n\nJuri schlägt vor: „Wir suchen erst die richtige Reihe und dann das richtige Feld.“\n\n1. Warum hilft diese Zerlegung nicht?\n2. Zerlege die Aufgabe selbst in Teilprobleme.\n3. Schreibe zu jedem Teilproblem, was du dafür brauchst.\n4. Löse die Teilprobleme in der passenden Reihenfolge.\n\nFalls du an diesem Lernziel schon gearbeitet hast: Was hast du dabei bereits gelöst? Und wenn dir etwas unklar ist, frag einfach."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 50,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c1a23239-08c5-5fe2-a68f-f2075fdeb454",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "2ae76eae-799c-463e-9ec9-82327f8209a8"
+       ],
+       "offered": 13
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "c1a23239-08c5-5fe2-a68f-f2075fdeb454",
+      "expectedStateVersion": 50,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c1a23239-08c5-5fe2-a68f-f2075fdeb454",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17
+   }
+  },
+  {
+   "index": 101,
+   "conversation": 13,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Juris Zerlegung hilft nicht, weil man beim Graben nur erfährt, ob unter diesem einen Feld der Schatz liegt. Ein leeres Feld verrät nicht, ob die Reihe stimmt. Um eine Reihe auszuschließen, müsste man alle zehn Felder aufgraben.\n\n2. und 3. Meine Teilprobleme:\n\n| Teilproblem | Das brauche ich dafür |\n|---|---|\n| A: Wie viele Felder gibt es? | 6 Reihen mit je 10 Feldern |\n| B: Wie viele Felder schafft ein Kind in 40 Minuten? | 3 Minuten pro Feld, 40 Minuten |\n| C: Wie viele Felder schaffen alle vier zusammen? | Antwort auf B und 4 Kinder |\n| D: Finden sie den Schatz sicher? | Antworten auf A und C |\n\n4. Lösung:\n- A: 6 · 10 = 60 Felder\n- B: 40 : 3 = 13 Rest 1, also 13 ganze Felder (das sind 39 Minuten)\n- C: 4 · 13 = 52 Felder\n- D: 52 < 60, also finden sie den Schatz **nicht sicher**. Im schlechtesten Fall liegt er unter einem der 8 Felder, die übrig bleiben. Mit Glück können sie ihn trotzdem finden.\n\nProbe: Für 60 Felder braucht man 60 : 4 = 15 Runden, also 15 · 3 = 45 Minuten. Das ist mehr als 40 Minuten, passt also.",
+   "coach": [
+    "**Sehr gut gelöst!** Das Lernziel „In Teilprobleme zerlegen“ ist damit gemeistert und gespeichert.\n\n- **Juris Idee:** Du hast genau erkannt, woran sie scheitert. Ein leeres Feld sagt nichts über die ganze Reihe.\n- **Zerlegung:** Jede deiner Fragen lässt sich beantworten, und du hast angegeben, was du dafür brauchst. D kommt zu Recht zuletzt, weil es A und C voraussetzt.\n- **Rechnung:** Du hast bei 40 : 3 richtig auf 13 ganze Felder abgerundet, denn ein halb aufgegrabenes Feld hilft nicht. 52 < 60 stimmt.\n- **Antwort und Probe:** Du unterscheidest sauber zwischen „nicht sicher“ und „mit Glück doch“. Deine Probe mit 45 Minuten bestätigt das Ergebnis auf einem zweiten Weg.\n\nAls Nächstes käme **„Lösungsplan skizzieren“**. Dabei planst du vor dem Rechnen, was du wie und warum tust. Wollen wir damit weitermachen, oder hast du noch Fragen zur Schatzaufgabe?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "c1a23239-08c5-5fe2-a68f-f2075fdeb454",
+      "expectedStateVersion": 50,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "c1a23239-08c5-5fe2-a68f-f2075fdeb454",
+      "savedMastery": 1,
+      "stateVersion": 51,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "cedbd525-fefb-52d3-9bdd-947543ee3f2f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "cedbd525-fefb-52d3-9bdd-947543ee3f2f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.5,
+    "learner": 5.9
+   }
+  },
+  {
+   "index": 102,
+   "conversation": 13,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, für heute ist Schluss. „In Teilprobleme zerlegen“ ist gespeichert, und beim nächsten Mal kann es mit „Lösungsplan skizzieren“ weitergehen.\n\nWenn du wiederkommst, wähle auf [skillpilot.com](https://skillpilot.com/) am besten neu „Lernen starten“, denn der jetzige Zugang gilt höchstens 24 Stunden.\n\nSchöne Weihnachten und bis bald! 🎄"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "cedbd525-fefb-52d3-9bdd-947543ee3f2f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.3
+   }
+  },
+  {
+   "index": 103,
+   "conversation": 14,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Lösungsplan skizzieren\n\nBevor du losrechnest, hältst du kurz fest, **was** du nacheinander tust, **wie** du es tust und **warum**. So merkst du auch früh, ob dir eine Angabe fehlt.\n\nEin kurzes Beispiel: Du willst jede Ohrring-Sorte aus einer großen und einer kleinen Perle einmal basteln und wissen, was die Perlen kosten.\n- „Ich zähle die Sorten und rechne den Preis aus“ ist zu ungenau.\n- Besser ist: „Ich schreibe alle Farbpaare geordnet in eine Liste, damit keines fehlt.“ Danach folgen die weiteren Schritte, jeweils mit Methode und Grund.\n\n**Jetzt du: Karten für den Sternenabend**\n\nFür einen Sternenabend bastelst du Einladungskarten. Eine Karte ist blau, schwarz oder lila. Die Schrift ist golden, silbern, weiß oder gelb. Du bastelst jede mögliche Sorte genau einmal. Auf jede Karte klebst du sechs Sterne. Reicht eine Dose Klebesterne?\n\n1. Skizziere einen Lösungsplan: Was tust du nacheinander, wie tust du es und warum?\n2. Welche Angaben brauchst du? Eine Angabe fehlt im Text. Welche?\n3. Führe den Plan so weit wie möglich aus. Wann reicht die Dose?\n\nStichpunkte reichen. Falls du an diesem Ziel schon einmal gearbeitet hast, schreib kurz dazu, was du dabei gelöst hast. Und wenn dir etwas unklar ist, frag einfach."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 51,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "cedbd525-fefb-52d3-9bdd-947543ee3f2f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "2ae76eae-799c-463e-9ec9-82327f8209a8"
+       ],
+       "offered": 13
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "cedbd525-fefb-52d3-9bdd-947543ee3f2f",
+      "expectedStateVersion": 51,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "cedbd525-fefb-52d3-9bdd-947543ee3f2f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13
+   }
+  },
+  {
+   "index": 104,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Lösungsplan**\n\n1. **Was:** alle Kartensorten aufschreiben. **Wie:** geordnete Liste, zu jeder Kartenfarbe alle vier Schriftfarben. **Warum:** damit keine Sorte fehlt oder doppelt vorkommt.\n2. **Was:** die benötigten Sterne berechnen. **Wie:** Anzahl der Karten mal 6. **Warum:** Auf jede Karte kommen gleich viele Sterne.\n3. **Was:** mit dem Doseninhalt vergleichen. **Wie:** prüfen, ob in der Dose mindestens so viele Sterne sind, wie ich brauche. **Warum:** Nur dann reicht sie.\n\n**2. Angaben**\n\nIch brauche die Kartenfarben (3), die Schriftfarben (4), die Sterne pro Karte (6) und die Anzahl der Sterne in der Dose. Die letzte Angabe fehlt im Text.\n\n**3. Ausführen**\n\n- blau: golden, silbern, weiß, gelb\n- schwarz: golden, silbern, weiß, gelb\n- lila: golden, silbern, weiß, gelb\n\nDas sind 3 · 4 = 12 Karten.\nDafür brauche ich 12 · 6 = 72 Sterne.\n\n**Antwort:** Die Dose reicht, wenn mindestens 72 Sterne darin sind (und keiner kaputtgeht oder verloren geht).\n\n**Probe:** 72 : 6 = 12 Karten, das passt.",
+   "coach": [
+    "**Sehr gut gelöst!** Nach meiner Einschätzung beherrschst du das Lernziel „Lösungsplan skizzieren“, und das ist jetzt gespeichert.\n\n- **Plan:** Deine drei Schritte stehen in einer sinnvollen Reihenfolge, jeweils mit Was, Wie und Warum.\n- **Fehlende Angabe:** Du hast erkannt, dass die Anzahl der Sterne in der Dose fehlt.\n- **Ausführung:** 12 Karten und 72 Sterne sind richtig. „Mindestens 72“ ist genau die passende Antwort, denn auch bei mehr Sternen reicht die Dose.\n\nAls Nächstes geht es um **einfache Zählprinzipien in Sachsituationen**, also darum, Möglichkeiten vollständig und ohne Doppelte zu zählen. Deine geordnete Liste war dafür schon ein guter Anfang.\n\nWollen wir damit weitermachen, oder hast du noch eine Frage zum Lösungsplan?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "cedbd525-fefb-52d3-9bdd-947543ee3f2f",
+      "expectedStateVersion": 51,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "cedbd525-fefb-52d3-9bdd-947543ee3f2f",
+      "savedMastery": 1,
+      "stateVersion": 52,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2ae76eae-799c-463e-9ec9-82327f8209a8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2ae76eae-799c-463e-9ec9-82327f8209a8",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.4,
+    "learner": 5.3
+   }
+  },
+  {
+   "index": 105,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Einfache Zählprinzipien in Sachsituationen anwenden\n\nHier findest du heraus, wie viele Möglichkeiten es gibt, ohne eine zu vergessen oder doppelt zu zählen. Vor dem Zählen lohnt sich immer die Frage: **Zählt die Reihenfolge?**\n\n**Kurzes Beispiel:** Drei Kinder, Ada, Ben und Cem.\n- **Zwei räumen zusammen auf:** Ada–Ben ist dasselbe Team wie Ben–Ada. Es gibt 3 Teams: Ada–Ben, Ada–Cem, Ben–Cem.\n- **Eines wird Chef, eines Stellvertreter:** Jetzt ist „Ada, Ben“ etwas anderes als „Ben, Ada“. Es gibt 3 · 2 = 6 Möglichkeiten.\n\n**Jetzt du: Zwei Arten in einer Schale**\n\nEin Labor untersucht sechs Arten von Joghurtbakterien, kurz A, B, C, D, E und F. In jede Schale kommen zwei verschiedene Arten.\n\n1. Jedes Paar soll genau einmal vorkommen. Wie viele Schalen braucht das Labor? Schreibe eine geordnete Liste. Begründe, dass nichts fehlt und nichts doppelt ist.\n2. Beim zweiten Versuch kommt eine Art am Montag in die Schale und die andere am Dienstag. Alle Möglichkeiten sollen vorkommen. Wie viele Schalen sind es jetzt, und warum?\n3. Ein anderes Labor brauchte für den ersten Versuch 36 Schalen. Wie viele Arten hatte es?\n\nDu kannst auch nur mit Teil 1 anfangen oder erst nachfragen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "2ae76eae-799c-463e-9ec9-82327f8209a8",
+      "expectedStateVersion": 52,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2ae76eae-799c-463e-9ec9-82327f8209a8",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.6,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 106,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Jedes Paar genau einmal**\n\nDie Reihenfolge zählt nicht, denn A–B ist dieselbe Schale wie B–A. Ich schreibe zu jedem Buchstaben nur Partner auf, die im Alphabet **danach** kommen:\n\n- AB, AC, AD, AE, AF (5)\n- BC, BD, BE, BF (4)\n- CD, CE, CF (3)\n- DE, DF (2)\n- EF (1)\n\n5 + 4 + 3 + 2 + 1 = **15 Schalen**\n\nEs fehlt nichts, weil jedes Paar einen Buchstaben hat, der früher im Alphabet kommt, und in dessen Zeile steht es. Doppelt ist nichts, weil es nur dort steht und nicht noch einmal umgedreht.\n\n**2. Montag und Dienstag**\n\nJetzt zählt die Reihenfolge: \"Montag A, Dienstag B\" ist etwas anderes als \"Montag B, Dienstag A\". Für Montag gibt es 6 Arten, für Dienstag dann noch 5, weil es zwei verschiedene sein sollen.\n\n6 · 5 = **30 Schalen**\n\nProbe: Das sind doppelt so viele wie in Teil 1 (2 · 15 = 30), weil jedes Paar in zwei Reihenfolgen vorkommt.\n\n**3. 36 Schalen**\n\nBei n Arten sind es 1 + 2 + … + (n − 1) Paare. Ich addiere weiter, bis 36 herauskommt:\n15 (6 Arten), 15 + 6 = 21 (7 Arten), 21 + 7 = 28 (8 Arten), 28 + 8 = 36 (9 Arten).\n\nDas Labor hatte **9 Arten**.\nProbe: 9 · 8 : 2 = 36, passt.",
+   "coach": [
+    "**Alles richtig!** Nach meiner Einschätzung beherrschst du das Lernziel „Einfache Zählprinzipien in Sachsituationen anwenden“, und das ist gespeichert.\n\n- **15 Schalen:** Deine Liste ist sauber geordnet, und du begründest gut, warum nichts fehlt und nichts doppelt ist.\n- **30 Schalen:** Du hast erkannt, dass hier die Reihenfolge zählt, und das mit 2 · 15 gegengeprüft.\n- **9 Arten:** Du hast die Summe Schritt für Schritt bis 36 aufgebaut und mit 9 · 8 : 2 kontrolliert.\n\nAls Nächstes kommt die Prüfungsaufgabe **„Zeichen auf dem Weg zum Schatz“** mit 12 Punkten. Sie läuft wie eine Klassenarbeit: Du bearbeitest sie allein, ohne Hinweise, und gibst einmal alles zusammen ab.\n\nMöchtest du damit starten, oder hast du vorher noch eine Frage?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "2ae76eae-799c-463e-9ec9-82327f8209a8",
+      "expectedStateVersion": 52,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "2ae76eae-799c-463e-9ec9-82327f8209a8",
+      "savedMastery": 1,
+      "stateVersion": 53,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7d80c9e0-7946-519e-b7b7-fdae4d5be3c3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7d80c9e0-7946-519e-b7b7-fdae4d5be3c3",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.8,
+    "learner": 5.4
+   }
+  },
+  {
+   "index": 107,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Zeichen auf dem Weg zum Schatz\n\n**Prüfungsaufgabe (12 Punkte)**\n\nFür eine Schatzsuche baut ihr Wegzeichen: Stöcke im Boden mit je drei Bändern untereinander, jedes in Rot, Gelb oder Blau. Man liest sie von oben nach unten, und nie hängen zwei gleiche Farben direkt übereinander. Jedes Band ist \\(20\\,\\mathrm{cm}\\) lang, und ihr habt \\(7\\,\\mathrm{m}\\) weißes Band zum Färben.\n\n**A.** Reicht das Band, wenn ihr jedes mögliche Zeichen genau einmal baut? Rechne noch nicht. Schreibe zuerst einen Plan: Was findest du nacheinander heraus, wie machst du es, und was brauchst du jeweils dafür? Stichworte genügen.\n\n**B.** Führe deinen Plan aus. Zeige dabei, dass du kein Zeichen vergessen und keines doppelt gezählt hast.\n\n**C.** Eines von zehn Kindern soll die Karte tragen, ein anderes den Kompass. Nele rechnet: „Für die Karte gibt es \\(10\\) Kinder, für den Kompass noch \\(9\\). Das macht \\(90\\). Jedes Paar ist doppelt dabei, also sind es nur \\(45\\) Möglichkeiten.“ Stimmt das? Erkläre es an zwei Kindern. Bei welcher Aufgabe für zwei Kinder wäre \\(45\\) richtig?\n\n**D.** Am Ziel bastelt ihr Anhänger mit je zwei Perlen. Beide Perlen dürfen auch die gleiche Farbe haben. Rot mit Blau ist derselbe Anhänger wie Blau mit Rot. Mit euren Perlenfarben sind genau \\(21\\) verschiedene Anhänger möglich. Wie viele Farben habt ihr? Zeige deinen Weg. Wie viele der \\(21\\) Anhänger haben zweimal dieselbe Farbe, und warum?\n\nDu kannst alles als Text abgeben. Bearbeite die Aufgabe allein und schick deine Lösung zu allen Teilen auf einmal."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7d80c9e0-7946-519e-b7b7-fdae4d5be3c3",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.9,
+    "learner": 2
+   }
+  },
+  {
+   "index": 108,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Plan**\n\n1. **Was:** alle möglichen Zeichen finden. **Wie:** geordnete Liste (wie ein Baumdiagramm), von oben nach unten. **Dafür brauche ich:** 3 Farben, 3 Bänder pro Zeichen und die Regel, dass nie zwei gleiche Farben direkt übereinander hängen.\n2. **Was:** Anzahl aller Bänder. **Wie:** Anzahl der Zeichen mal 3. **Dafür:** das Ergebnis aus Schritt 1.\n3. **Was:** benötigte Länge. **Wie:** Anzahl der Bänder mal 20 cm. **Dafür:** die Länge eines Bandes.\n4. **Was:** mit dem Vorrat vergleichen. **Wie:** 7 m in cm umrechnen und vergleichen. **Dafür:** den Vorrat von 7 m.\n\n**B. Ausführen**\n\nR = Rot, G = Gelb, B = Blau, gelesen von oben nach unten:\n\n- oben R: RGR, RGB, RBR, RBG\n- oben G: GRG, GRB, GBG, GBR\n- oben B: BRB, BRG, BGB, BGR\n\nOben gibt es 3 Farben. In der Mitte sind es nur noch 2, weil die Farbe von oben wegfällt. Unten sind es wieder 2, weil nur die Farbe aus der Mitte wegfällt (die obere darf wiederkommen).\n3 · 2 · 2 = **12 Zeichen**\n\nEs fehlt keines, weil ich bei jedem Band alle erlaubten Farben durchgegangen bin. Doppelt ist keines, weil sich je zwei Einträge an mindestens einer Stelle unterscheiden.\n\n12 · 3 = 36 Bänder\n36 · 20 cm = 720 cm = 7,20 m\n7,20 m > 7 m\n\n**Antwort:** Das Band reicht nicht, es fehlen 20 cm (also genau ein Band). Dabei ist noch nichts zum Festknoten eingerechnet.\n\n**C. Karte und Kompass**\n\nNele hat nicht recht, es sind **90** Möglichkeiten. Die beiden Aufgaben sind verschieden. Bei Ali und Ben ist \"Ali trägt die Karte, Ben den Kompass\" etwas anderes als \"Ben trägt die Karte, Ali den Kompass\". Diese Paare sind also nicht doppelt, und man darf nicht durch 2 teilen.\n\n45 wäre richtig, wenn beide dieselbe Aufgabe haben, zum Beispiel: \"Zwei von zehn Kindern tragen zusammen die Schatzkiste.\" Dann sind Ali–Ben und Ben–Ali dasselbe Team, und es sind 90 : 2 = 45.\n\n**D. Anhänger**\n\nDie Reihenfolge zählt nicht, und gleiche Farben sind erlaubt. Ich nehme zu jeder Farbe nur Partner, die dieselbe oder eine spätere Farbe in der Liste sind. Bei n Farben sind das n + (n − 1) + … + 1 Anhänger.\n\n- 3 Farben: 3 + 2 + 1 = 6\n- 4 Farben: 10\n- 5 Farben: 15\n- 6 Farben: 21\n\nEs sind also **6 Farben**.\n\n**6 Anhänger** haben zweimal dieselbe Farbe, weil es zu jeder der 6 Farben genau einen solchen gibt (1-1, 2-2, …, 6-6).\nProbe: Mit zwei verschiedenen Farben sind es 6 · 5 : 2 = 15, und 15 + 6 = 21. Passt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten. Großartig!** Nach meiner Einschätzung hast du die Aufgabe „Zeichen auf dem Weg zum Schatz“ gemeistert, und das ist gespeichert.\n\n| Teil | Punkte | Was gelungen ist |\n|---|---|---|\n| **A. Plan** | 3 / 3 | Die Schritte bauen aufeinander auf, jeder nennt, was er braucht, und du sagst, wie du zählst. |\n| **B. Zählen** | 3 / 3 | Alle 12 Zeichen geordnet erfasst, Vollständigkeit begründet und richtig entschieden: 720 cm sind mehr als 700 cm. |\n| **C. Karte und Kompass** | 3 / 3 | Du widersprichst Nele, zeigst den Tausch an zwei Kindern und nennst mit der Schatzkiste eine passende Aufgabe für 45. |\n| **D. Anhänger** | 3 / 3 | 6 Farben hergeleitet, 6 gleichfarbige Anhänger begründet und mit 15 + 6 = 21 geprüft. |\n\n**Zum Vergleich mit der Musterlösung:** Sie geht im Wesentlichen denselben Weg wie du. Stark ist dein Hinweis in B, dass unten die obere Farbe wiederkommen darf. Dass fürs Festknoten zusätzliches Band nötig wäre, ist ein guter praktischer Gedanke.\n\nAls Nächstes kommt **„Heuristik auswählen und begründen“**: Du wählst zu einer Aufgabe eine passende Lösungsstrategie, zum Beispiel Rückwärtsarbeiten, und begründest die Wahl.\n\nWollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "7d80c9e0-7946-519e-b7b7-fdae4d5be3c3",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "7d80c9e0-7946-519e-b7b7-fdae4d5be3c3",
+      "expectedStateVersion": 53,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "7d80c9e0-7946-519e-b7b7-fdae4d5be3c3",
+      "savedMastery": 1,
+      "stateVersion": 54,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "bd637a72-6609-54f5-bb33-8a9e898bf7a0",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bd637a72-6609-54f5-bb33-8a9e898bf7a0",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.8,
+    "learner": 10.5
+   }
+  }
+ ]
+}

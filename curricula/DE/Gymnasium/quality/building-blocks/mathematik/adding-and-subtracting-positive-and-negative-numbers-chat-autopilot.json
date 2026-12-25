@@ -1,0 +1,1213 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "c0819613-262b-510f-a162-1006c961aa95",
+ "label": "adding-and-subtracting-positive-and-negative-numbers",
+ "title": "Addieren und Subtrahieren mit Vorzeichen",
+ "taskId": "0d53899b-5765-5aca-9bbb-31e9e4ffed1c",
+ "contentSha256": "sha256:1df2b19c4a50b26e9ebbd349c6aa3085fd64ac5665807a80d7900ea46ebcff4a",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "ea795a1be026a670b1c8b0370cf164cad5a4ba06",
+  "backendBuild": "ea795a1be026a670b1c8b0370cf164cad5a4ba06",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:d828ef472299438ebdbe77bba8bad317a49d68bf452577f3ffd6549f9bb3111a"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:31c3e2f41f9456a07ebfbf3d7814ccd1751ca32197f98da3c79f6ef745373371",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:caa6c1d46389ad11f7b612e441b23dadb8c89980a429acc95bd0b2768cf81226",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fb7aeee99f3e3138ac643f4739fe95220722f33bfa7641d85560436b86b0460e"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "5",
+  "focus": "Klasse 5",
+  "blocks": 17,
+  "sequence": [
+   "place-value-in-natural-numbers",
+   "choosing-the-right-calculation-for-a-word-problem",
+   "signs-order-and-distance-from-zero",
+   "adding-and-subtracting-positive-and-negative-numbers",
+   "order-of-operations-and-brackets-in-numerical-expressions",
+   "multiplying-and-dividing-positive-and-negative-numbers",
+   "finding-all-the-possibilities-without-counting-twice",
+   "solving-number-puzzles-by-working-backwards",
+   "spotting-divisors-and-finding-prime-factors",
+   "powers-and-the-zeros-in-large-numbers",
+   "estimating-and-measuring-with-familiar-units",
+   "using-units-to-interpret-results",
+   "points-and-shapes-on-a-coordinate-grid",
+   "measuring-angles-and-drawing-straight-lines",
+   "sorting-quadrilaterals-by-their-properties",
+   "distances-and-the-circumference-of-a-circle",
+   "perimeter-and-area-of-a-rectangle"
+  ],
+  "leftOpen": [
+   "Eine Länge fachgerecht messen",
+   "Aufgabe 1 (Jahrgangsstufe 5, 6 BE)"
+  ],
+  "status": "complete",
+  "turns": 255,
+  "conversations": 34,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-5/autopilot/walk-autopilot-transcript-255.json",
+   "finalSha256": "sha256:fc139a0e4c67afe59553af21ddc3985378d4efa086c423b7033cb901e42dbc67",
+   "sha256": "sha256:7da004e71871ea67bf5f5eb30ec8c7f30b7e896a003c39174aa2ed2ef31ea52d",
+   "bytes": 721728,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 1,
+  "restoredOpenings": [
+   "65365dce-f33f-49d8-9516-42f75883aa86"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 60,
+   "firstGoalId": "4b67bed9-06da-40b2-a306-24e9e7dfd390",
+   "chosenBy": "backend",
+   "startedInTurn": 59
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "4b67bed9-06da-40b2-a306-24e9e7dfd390",
+     "completed": true,
+     "turn": 62,
+     "conversation": 7,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "3fde4db5-9e92-5f3a-98e1-d386a42b9e01",
+     "completed": true,
+     "turn": 65,
+     "conversation": 7,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "1e164a09-0a2b-55ab-b927-08a4a278f72b",
+     "completed": true,
+     "turn": 70,
+     "conversation": 8,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "04118376-6dd8-532e-ab38-be22017ba93d",
+     "completed": true,
+     "turn": 73,
+     "conversation": 8,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "8d1bb6ce-2433-4637-94ba-3bdc35fa5b10",
+     "completed": true,
+     "turn": 75,
+     "conversation": 8,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 5,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 66,
+   "conversation": 7,
+   "stoppedAtGoalId": "1e164a09-0a2b-55ab-b927-08a4a278f72b",
+   "masteredBlockGoals": 2,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 8,
+   "turn": 67,
+   "newLearningSession": true,
+   "resumedAtGoalId": "1e164a09-0a2b-55ab-b927-08a4a278f72b",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "0d53899b-5765-5aca-9bbb-31e9e4ffed1c",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 15,
+    "maxPoints": 15,
+    "passingPoints": 12.5,
+    "taskRevision": "sha256:b8b72cec2c07477ed26f2e5a73308a5861bdd5ff7b6628a717caa7068d5a6805",
+    "rubricRevision": "sha256:9da703b07ef0208f2392a428ed409b6dcc269567735b42f42eed641de5d8a5ee",
+    "fingerprint": "sha256:9b1e9fdefb52d308e895a9da5df867092c448288b8ccfac045f4186dce32d7fc",
+    "passedAt": "2026-12-25T22:48:36.011320Z"
+   },
+   "earnedPoints": 15,
+   "maxPoints": 15,
+   "passingPoints": 12.5,
+   "presentedInTurn": 76,
+   "taskCoverage": 1,
+   "handedInTurn": 77,
+   "evaluatedInTurn": 77,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 77,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 15,
+   "savedInTurn": 77,
+   "receipt": {
+    "earnedPoints": 15,
+    "maxPoints": 15,
+    "passingPoints": 12.5,
+    "taskRevision": "sha256:b8b72cec2c07477ed26f2e5a73308a5861bdd5ff7b6628a717caa7068d5a6805",
+    "rubricRevision": "sha256:9da703b07ef0208f2392a428ed409b6dcc269567735b42f42eed641de5d8a5ee",
+    "fingerprint": "sha256:9b1e9fdefb52d308e895a9da5df867092c448288b8ccfac045f4186dce32d7fc",
+    "passedAt": "2026-12-25T22:48:36.011320Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "306d5ced-cad9-5462-85fd-5a64221b3a21",
+   "toTitle": "Aufgabe 2 (Jahrgangsstufe 5, 6 BE)",
+   "to": {
+    "outside": true
+   },
+   "turn": 77,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 59,
+   "goalId": "4b67bed9-06da-40b2-a306-24e9e7dfd390",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 62,
+   "goalId": "3fde4db5-9e92-5f3a-98e1-d386a42b9e01",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 65,
+   "goalId": "1e164a09-0a2b-55ab-b927-08a4a278f72b",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 70,
+   "goalId": "04118376-6dd8-532e-ab38-be22017ba93d",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 73,
+   "goalId": "8d1bb6ce-2433-4637-94ba-3bdc35fa5b10",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 75,
+   "goalId": "0d53899b-5765-5aca-9bbb-31e9e4ffed1c",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 77,
+   "goalId": "306d5ced-cad9-5462-85fd-5a64221b3a21",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 7,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T22:45:26.752Z",
+   "endedAt": "2026-12-25T22:46:24.085Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 8,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T22:46:24.586Z",
+   "endedAt": "2026-12-25T22:48:41.047Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "4b67bed9-06da-40b2-a306-24e9e7dfd390": "Ganze Zahlen addieren",
+  "3fde4db5-9e92-5f3a-98e1-d386a42b9e01": "Ganze Zahlen subtrahieren",
+  "1e164a09-0a2b-55ab-b927-08a4a278f72b": "Plausibilität mit Beispielen testen",
+  "04118376-6dd8-532e-ab38-be22017ba93d": "Geltungsbereich bestimmen",
+  "8d1bb6ce-2433-4637-94ba-3bdc35fa5b10": "Aussagen über ganze Zahlen prüfen und mit Gegenbeispielen widerlegen",
+  "0d53899b-5765-5aca-9bbb-31e9e4ffed1c": "Zwei Bewegungen unter Wasser",
+  "306d5ced-cad9-5462-85fd-5a64221b3a21": "Aufgabe 2 (Jahrgangsstufe 5, 6 BE)",
+  "6977a393-bc4f-549a-a038-11cf8adec57d": "Knapp daneben beim Schätzspiel",
+  "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a": "Lernkarten - Sek I Kernformeln"
+ },
+ "cost": {
+  "coachUsd": 0.6624,
+  "learnerUsd": 0.1438,
+  "totalUsd": 0.8062
+ },
+ "startedAt": "2026-12-25T22:45:26.752Z",
+ "finishedAt": "2026-12-25T22:48:41.047Z",
+ "transcript": [
+  {
+   "index": 59,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Zahlengerade**\n\nVon −12 bis 18 sind es 12 + 18 = 30 Schritte. Diese 30 Schritte sind 10 cm lang, also ist 1 cm = 3 Schritte.\n\n- **0:** Sie liegt 12 Schritte rechts von −12. 12 : 3 = 4, also **4 cm** vom linken Ende.\n- **−6:** Sie liegt 6 Schritte rechts von −12. 6 : 3 = 2, also **2 cm** vom linken Ende.\n\nProbe: Von der 0 bis zur 18 bleiben 6 cm, und 6 · 3 = 18. Das passt.\n\n**B. Ordnen**\n\n**−11 < −7 < 0 < 5 < 10** (Dario, Ada, Cleo, Bela, Emmi)\n\n**Dario** hat die niedrigste Zahl von Murmeln geschätzt, nämlich 11 zu wenig.\n\nZu Ada und Dario: −11 liegt auf der Zahlengeraden links von −7, also ist −11 < −7. Dario liegt 11 unter der richtigen Anzahl, Ada nur 7.\n\n**C. Finjas Karte**\n\n- Sie hat weniger geschätzt als Ada, also liegt ihre Zahl links von −7: −8, −9, −10, −11, …\n- Sie lag näher dran als Emmi. Emmi hat den Betrag |10| = 10, also muss Finjas Betrag kleiner als 10 sein.\n\nBeides zusammen erfüllen nur **−8 und −9**.\n\nDie −10 geht nicht, weil sie genauso weit daneben ist wie Emmi und nicht näher. Alle Zahlen links von −10 sind noch weiter weg. Die −7 geht nicht, weil das nicht weniger als Ada ist.\n\nDie Beträge sind **|−8| = 8** und **|−9| = 9**. Sie bedeuten, dass Finja um 8 bzw. 9 Murmeln danebenlag. Ob zu viel oder zu wenig, sagt der Betrag nicht.\n\n**D. Theos Aussage**\n\nDie Beträge sind |−9| = 9, |−2| = 2, |3| = 3 und |8| = 8.\n\n- **Richtig:** Die −2 gewinnt, weil sie mit 2 den kleinsten Betrag hat und damit am nächsten an der 0 liegt.\n- **Falsch:** Die −2 ist nicht die kleinste Zahl. Es gilt −9 < −2 < 3 < 8, die kleinste Zahl ist also die −9, und die ist sogar am weitesten daneben.\n\n**Richtige Regel:** Es gewinnt die Karte mit dem **kleinsten Betrag**, also mit dem kleinsten Abstand zur 0. Haben zwei Karten denselben kleinsten Betrag (zum Beispiel −2 und 2), gibt es einen Gleichstand.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Aus meiner Sicht ist „Knapp daneben beim Schätzspiel“ damit geschafft und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---:|---|\n| **A** Zahlengerade | 3 / 3 | 30 Schritte auf 10 cm, die 0 bei 4 cm, die −6 bei 2 cm, klar erklärt und mit Probe geprüft. |\n| **B** Ordnen | 3 / 3 | −11 < −7 < 0 < 5 < 10, Dario als niedrigste Schätzung, begründet mit der Lage und den fehlenden Murmeln. |\n| **C** Finjas Karte | 3 / 3 | Genau −8 und −9, beide Bedingungen begründet, −10 und −7 ausgeschlossen, Beträge richtig gedeutet. |\n| **D** Theos Regel | 3 / 3 | Die −2 gewinnt zwar, aber nicht weil sie die kleinste Zahl ist. Deine Regel mit dem kleinsten Betrag ist richtig. |\n\n**Zum Vergleich mit der Musterlösung:** Deine Lösungen stimmen mit ihr überein. In C und D gehst du sogar weiter: Du schließt die Grenzfälle −10 und −7 ausdrücklich aus und denkst an den Gleichstand bei −2 und 2.\n\nAls Nächstes käme **„Ganze Zahlen addieren“**. Ist es okay, damit weiterzumachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "6977a393-bc4f-549a-a038-11cf8adec57d",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "6977a393-bc4f-549a-a038-11cf8adec57d",
+      "expectedStateVersion": 32,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "6977a393-bc4f-549a-a038-11cf8adec57d",
+      "savedMastery": 1,
+      "stateVersion": 33,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4b67bed9-06da-40b2-a306-24e9e7dfd390",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4b67bed9-06da-40b2-a306-24e9e7dfd390",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.5,
+    "learner": 9
+   }
+  },
+  {
+   "index": 60,
+   "conversation": 7,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Ganze Zahlen addieren\n\nStell dir einen Aufzug in einem Haus mit Tiefgarage vor. Er steht in Stockwerk \\(-4\\) und fährt 7 Stockwerke nach oben, also rechnest du \\(-4 + 7\\).\n\nAuf der Zahlengeraden geht das so:\n\n- Du **startest bei der ersten Zahl**, hier bei \\(-4\\).\n- Eine **positive** Zahl führt dich nach **rechts**, eine **negative** nach **links**.\n- Von \\(-4\\) sind es 4 Schritte bis \\(0\\). Von den 7 Schritten bleiben dann noch 3 übrig, also ist \\(-4 + 7 = 3\\).\n\n**Jetzt du:** Der Aufzug steht in Stockwerk \\(2\\) und fährt 6 Stockwerke nach unten.\n\n1. Schreibe die Fahrt als Addition.\n2. Berechne, in welchem Stockwerk er ankommt.\n3. Erkläre deine Schritte an der Zahlengeraden.\n\nWenn du lieber erst noch eine Erklärung möchtest oder etwas unklar ist, frag einfach. Und falls du zu diesem Thema schon Aufgaben gelöst hast, schreib mir kurz, welche."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 33,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4b67bed9-06da-40b2-a306-24e9e7dfd390",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "1e164a09-0a2b-55ab-b927-08a4a278f72b"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "4b67bed9-06da-40b2-a306-24e9e7dfd390",
+      "expectedStateVersion": 33,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4b67bed9-06da-40b2-a306-24e9e7dfd390",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.7
+   }
+  },
+  {
+   "index": 61,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Als Addition: \\(2 + (-6)\\), weil „6 Stockwerke nach unten“ eine negative Zahl ist.\n\n2. Ergebnis: \\(2 + (-6) = -4\\). Der Aufzug kommt in Stockwerk \\(-4\\) an.\n\n3. Auf der Zahlengeraden starte ich bei \\(2\\). Weil \\(-6\\) negativ ist, gehe ich 6 Schritte nach links. Zuerst sind es 2 Schritte bis \\(0\\), dann bleiben noch 4 Schritte übrig, und damit lande ich bei \\(-4\\).\n\nProbe: Wenn ich von \\(-4\\) wieder 6 Stockwerke hochfahre, komme ich bei \\(-4 + 6 = 2\\) an. Das passt.",
+   "coach": [
+    "Alles richtig. Du hast die Addition passend aufgestellt, die 6 Schritte in 2 bis zur \\(0\\) und 4 darüber hinaus zerlegt und dein Ergebnis mit der Rückfahrt geprüft.\n\n**Nächste Aufgabe**, diesmal mit Temperaturen:\n\nAm Abend sind es \\(-7\\) °C. In der Nacht ändert sich die Temperatur um \\(-5\\) °C.\n\n1. Berechne die neue Temperatur.\n2. Erkläre an der Zahlengeraden, warum du mit den Abständen \\(7\\) und \\(5\\) so rechnest.\n3. Jemand behauptet, das Ergebnis sei \\(-2\\) °C. Prüfe am Sachverhalt, ob das stimmen kann, und beschreibe, was vermutlich schiefgegangen ist."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4b67bed9-06da-40b2-a306-24e9e7dfd390",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.2,
+    "learner": 2.8
+   }
+  },
+  {
+   "index": 62,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. \\(-7 + (-5) = -12\\). Die neue Temperatur ist \\(-12\\) °C.\n\n2. Ich starte bei \\(-7\\) und gehe wegen der \\(-5\\) um 5 Schritte nach links. \\(-7\\) liegt schon 7 Schritte links von der \\(0\\), und ich entferne mich noch 5 Schritte weiter in dieselbe Richtung. Deshalb addiere ich die Abstände: \\(7 + 5 = 12\\). Weil ich links von der \\(0\\) bin, ist das Ergebnis \\(-12\\).\n\n3. \\(-2\\) °C kann nicht stimmen. Eine Änderung um \\(-5\\) °C heißt, dass es kälter wird, also muss die neue Temperatur unter \\(-7\\) °C liegen. \\(-2\\) °C wäre aber wärmer. Vermutlich wurde \\(-7 + 5 = -2\\) gerechnet, also das Minus bei der \\(5\\) übersehen und 5 Schritte nach rechts statt nach links gegangen.\n\nProbe: Von \\(-12\\) aus 5 Grad wärmer ergibt wieder \\(-7\\). Passt.",
+   "coach": [
+    "Sehr gut, alles stimmt. \\(-12\\) °C ist richtig, und du hast begründet, warum du bei gleicher Richtung die Abstände addierst. Den Fehler bei \\(-2\\) °C hast du auch treffend erklärt. **„Ganze Zahlen addieren“ ist damit gemeistert und gespeichert.** 🎉\n\nAls Nächstes käme **„Ganze Zahlen subtrahieren“**. Ist es okay, damit weiterzumachen, oder möchtest du noch bei Fragen zur Addition bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "4b67bed9-06da-40b2-a306-24e9e7dfd390",
+      "expectedStateVersion": 33,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "4b67bed9-06da-40b2-a306-24e9e7dfd390",
+      "savedMastery": 1,
+      "stateVersion": 34,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3fde4db5-9e92-5f3a-98e1-d386a42b9e01",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3fde4db5-9e92-5f3a-98e1-d386a42b9e01",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.5,
+    "learner": 4.7
+   }
+  },
+  {
+   "index": 63,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Ganze Zahlen subtrahieren\n\nStell dir ein Kartenspiel vor. Du hast die Karten \\(4\\), \\(1\\) und \\(-2\\), zusammen also \\(3\\) Punkte. Nun gibst du die Karte \\(-2\\) ab. Übrig bleiben \\(4\\) und \\(1\\), also \\(5\\) Punkte:\n\n\\[3 - (-2) = 5\\]\n\nDu nimmst Minuspunkte weg, deshalb **steigt** dein Punktestand.\n\n**An der Zahlengeraden** macht Abziehen das Addieren rückgängig:\n\n- \\(-2\\) addieren heißt 2 Schritte nach links. \\(-2\\) abziehen heißt also 2 Schritte zurück, nach **rechts**.\n- \\(5\\) addieren heißt 5 Schritte nach rechts. \\(5\\) abziehen heißt also 5 Schritte nach **links**.\n\nKurz gesagt: Statt eine Zahl abzuziehen, addierst du ihre **Gegenzahl**.\n\n**Prüfen** kannst du mit der Umkehraufgabe: \\(3 - (-2) = 5\\) stimmt, weil \\(5 + (-2) = 3\\) ist.\n\n**Jetzt du:** Du stehst bei \\(-4\\) Punkten und gibst eine Karte mit \\(-7\\) ab.\n\n1. Schreibe das als Subtraktion und berechne deinen neuen Punktestand.\n2. Erkläre, in welche Richtung du auf der Zahlengeraden gehst und warum.\n3. Prüfe dein Ergebnis mit der Umkehraufgabe.\n\nWenn etwas unklar ist, frag gern zuerst."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "3fde4db5-9e92-5f3a-98e1-d386a42b9e01",
+      "expectedStateVersion": 34,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3fde4db5-9e92-5f3a-98e1-d386a42b9e01",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.7,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 64,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Als Subtraktion: \\(-4 - (-7)\\). Die Gegenzahl von \\(-7\\) ist \\(7\\), also rechne ich \\(-4 - (-7) = -4 + 7 = 3\\). Mein neuer Punktestand ist \\(3\\).\n\n2. Ich starte bei \\(-4\\) und gehe 7 Schritte nach **rechts**. \\(-7\\) addieren würde 7 Schritte nach links bedeuten, und Abziehen macht das rückgängig. Zuerst sind es 4 Schritte bis \\(0\\), dann noch 3 weitere bis \\(3\\). Das passt auch zum Spiel, denn wenn ich Minuspunkte abgebe, steigt mein Punktestand.\n\n3. Umkehraufgabe: \\(3 + (-7) = -4\\). Das ist wieder mein alter Stand, also stimmt das Ergebnis.",
+   "coach": [
+    "Das ist vollständig richtig. Du hast die Subtraktion aufgestellt, die Richtung über das Rückgängigmachen begründet und mit der Umkehraufgabe geprüft.\n\nJetzt fehlen noch zwei Dinge: eine **positive** Zahl abziehen und eine **fehlende Zahl** finden.\n\n**Nächste Aufgabe:**\n\na) Du stehst bei \\(-5\\) Punkten und gibst eine Karte mit \\(8\\) ab. Schreibe die Subtraktion auf, berechne den neuen Stand und erkläre die Richtung an der Zahlengeraden. Prüfe mit der Umkehraufgabe.\n\nb) Bei einem anderen Spiel nimmst du eine Karte mit \\(-9\\) neu auf und stehst danach bei \\(-2\\) Punkten. Wie viele Punkte hattest du vorher? Schreibe die passende Rechnung auf und mache die Probe."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3fde4db5-9e92-5f3a-98e1-d386a42b9e01",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.8,
+    "learner": 3.5
+   }
+  },
+  {
+   "index": 65,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Als Subtraktion: \\(-5 - 8\\). Die Gegenzahl von \\(8\\) ist \\(-8\\), also \\(-5 - 8 = -5 + (-8) = -13\\). Mein neuer Stand ist \\(-13\\) Punkte.\n\nAn der Zahlengeraden starte ich bei \\(-5\\) und gehe 8 Schritte nach **links**. \\(8\\) addieren würde nach rechts führen, und Abziehen macht das rückgängig. Ich bin schon 5 Schritte links von der \\(0\\) und gehe noch 8 weiter, also \\(5 + 8 = 13\\) Schritte links von der \\(0\\). Das passt auch zum Spiel, denn wenn ich Pluspunkte abgebe, sinkt mein Stand.\n\nUmkehraufgabe: \\(-13 + 8 = -5\\). Stimmt.\n\n**b)** Vorher hatte ich eine unbekannte Zahl, dann kam \\(-9\\) dazu:\n\n\\(\\square + (-9) = -2\\)\n\nUm die Karte rückgängig zu machen, ziehe ich \\(-9\\) wieder ab:\n\n\\(\\square = -2 - (-9) = -2 + 9 = 7\\)\n\nVorher hatte ich also \\(7\\) Punkte.\n\nProbe: \\(7 + (-9) = -2\\). Stimmt.",
+   "coach": [
+    "Alles richtig. Du hast eine positive Zahl abgezogen und die Richtung begründet, die fehlende Zahl mit der passenden Rechnung gefunden und beides geprüft. **„Ganze Zahlen subtrahieren“ ist damit gemeistert und gespeichert.** 🎉\n\nAls Nächstes ist **1 Lernkarte** dieser Einheit fällig. Danach käme das Thema **„Plausibilität mit Beispielen testen“**. Ist es okay, mit der Karte weiterzumachen, oder möchtest du noch bei Fragen zur Subtraktion bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "3fde4db5-9e92-5f3a-98e1-d386a42b9e01",
+      "expectedStateVersion": 34,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "3fde4db5-9e92-5f3a-98e1-d386a42b9e01",
+      "savedMastery": 1,
+      "stateVersion": 35,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1e164a09-0a2b-55ab-b927-08a4a278f72b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1e164a09-0a2b-55ab-b927-08a4a278f72b",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5,
+    "learner": 4.3
+   }
+  },
+  {
+   "index": 66,
+   "conversation": 7,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. Du hast heute **„Ganze Zahlen addieren“** und **„Ganze Zahlen subtrahieren“** gemeistert, beides ist gespeichert. Stark gemacht!\n\nWenn du weitermachen möchtest, wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“, falls die aktuelle Sitzung dann abgelaufen ist (sie gilt 24 Stunden). Bis bald und schöne Weihnachten! 🎄"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1e164a09-0a2b-55ab-b927-08a4a278f72b",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.3
+   }
+  },
+  {
+   "index": 67,
+   "conversation": 8,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Zuerst ist **1 Lernkarte** dieser Einheit fällig. Übe sie in der Kartenansicht und schreib mir danach einfach „weiter“."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 35,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1e164a09-0a2b-55ab-b927-08a4a278f72b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "8d1bb6ce-2433-4637-94ba-3bdc35fa5b10"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a",
+      "practiceScopeId": "math-layout-seki-j5",
+      "expectedStateVersion": 35,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 35,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": "1e164a09-0a2b-55ab-b927-08a4a278f72b",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "1e164a09-0a2b-55ab-b927-08a4a278f72b",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.2
+   }
+  },
+  {
+   "index": 68,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Plausibilität mit Beispielen testen\n\n**Die Idee:** Wenn jemand eine allgemeine Behauptung aufstellt, kannst du sie mit Beispielen testen. Viele ähnliche Beispiele bringen aber wenig. Jedes soll **etwas Neues** prüfen, vor allem dort, wo die Behauptung am ehesten scheitern könnte. Überlege dir also zu jedem Beispiel, *warum* du gerade dieses wählst.\n\n**Deine Aufgabe: Zwei Buchungen auf dem Prüfstand**\n\nAuf einem Konto gibt es zwei Buchungen. Eine positive Zahl bringt Geld, eine negative nimmt Geld weg. Jonte vermutet:\n\n> „Sind die beiden Buchungen verschieden, ist der Kontostand danach nie wieder wie am Anfang.“\n\nEr testet $20$ und $35$, dann $10$ und $45$, dann $5$ und $60$. Alles passt.\n\n1. Warum sagen seine Tests wenig aus?\n2. Wähle drei Paare, die mehr zeigen, und begründe jede Wahl.\n3. Was folgt für Jontes Vermutung?\n\nSchreib einfach, wie du denkst. Wenn du erst ein Beispiel erklärt haben möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 36,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1e164a09-0a2b-55ab-b927-08a4a278f72b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "8d1bb6ce-2433-4637-94ba-3bdc35fa5b10"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "1e164a09-0a2b-55ab-b927-08a4a278f72b",
+      "expectedStateVersion": 36,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1e164a09-0a2b-55ab-b927-08a4a278f72b",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.9,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 69,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Warum sagen die Tests wenig aus?**\nAlle drei sind von derselben Art: Beide Buchungen sind positiv. Dann kommt immer nur Geld dazu, der Kontostand *muss* also größer werden. So konnte die Vermutung gar nicht scheitern.\n\n**2. Meine drei Paare**\n- **−20 und −35** (beide negativ): prüft den Fall, dass nur Geld weggeht. −20 + (−35) = −55, der Stand ist anders. Passt.\n- **30 und −10** (verschiedene Vorzeichen, verschieden große Beträge): Hier gleicht sich ein Teil aus. 30 + (−10) = 20, der Stand ist anders. Passt.\n- **50 und −50** (verschiedene Vorzeichen, gleicher Betrag): Hier könnte sich alles aufheben, und die Zahlen sind trotzdem verschieden. 50 + (−50) = 0, der Stand ist **wie am Anfang**. Passt nicht!\n\n**3. Folgerung**\nJontes Vermutung ist falsch, denn 50 und −50 ist ein Gegenbeispiel, und eines reicht dafür.\n\nRichtig wäre: Der Kontostand ist genau dann wieder wie am Anfang, wenn die Summe der Buchungen 0 ist, also wenn die eine die Gegenzahl der anderen ist. „Verschieden“ reicht nicht als Bedingung.",
+   "coach": [
+    "Das ist sehr gut gelöst. Du hast erkannt, warum Jontes Tests gar nicht scheitern konnten, jedes Paar begründet ausgewählt und mit 50 und −50 gezielt den Spezialfall gefunden, der die Vermutung widerlegt. Auch deine verbesserte Bedingung mit der Gegenzahl stimmt.\n\nEine Aufgabe noch, denn ich möchte sehen, wie du Randfälle wählst und was du folgerst, wenn kein Gegenbeispiel auftaucht.\n\n**Linas Vermutung**\n\n> „Rechnet man $a - b$ und addiert vorher zu **beiden** Zahlen dieselbe ganze Zahl, dann bleibt das Ergebnis gleich.“\n\n1. Teste die Vermutung mit selbst gewählten Beispielen, auch mit **Randfällen**. Begründe kurz, was jedes Beispiel Neues prüft.\n2. Wie sicher bist du nach deinen Tests, dass Lina recht hat? Begründe."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1e164a09-0a2b-55ab-b927-08a4a278f72b",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.4,
+    "learner": 6
+   }
+  },
+  {
+   "index": 70,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Meine Tests** (Start a − b, dann zu beiden Zahlen dieselbe Zahl k addiert)\n\n| Beispiel | vorher | nachher | Was ist neu? |\n|---|---|---|---|\n| 9 − 4, k = 3 | 5 | 12 − 7 = 5 | normaler Fall als Start |\n| 9 − 4, k = 0 | 5 | 9 − 4 = 5 | Randfall: es wird nichts addiert |\n| 9 − 4, k = −6 | 5 | 3 − (−2) = 5 | k ist negativ, eine Zahl rutscht unter 0 |\n| 2 − 8, k = 5 | −6 | 7 − 13 = −6 | a < b, das Ergebnis ist negativ |\n| −3 − (−7), k = 10 | 4 | 7 − 3 = 4 | beide Zahlen negativ, Vorzeichen wechseln |\n| 6 − 6, k = −6 | 0 | 0 − 0 = 0 | a = b, und beide werden zu 0 |\n\nAlle passen, ich habe kein Gegenbeispiel gefunden.\n\n**2. Wie sicher bin ich?**\nNach den Tests bin ich ziemlich sicher, aber nicht ganz. Ich habe nur sechs Fälle geprüft, und es gibt unendlich viele. Beispiele allein beweisen die Vermutung also nicht.\n\nGanz sicher bin ich erst durch eine Begründung für alle Zahlen:\n(a + k) − (b + k) = a + k − b − k = a − b, weil sich +k und −k aufheben.\n\nMan kann es sich auch auf der Zahlengeraden vorstellen: a − b gibt an, wie weit und in welche Richtung a von b entfernt ist. Wenn man beide um k verschiebt, ändert sich dieser Abstand nicht. Also hat Lina recht.",
+   "coach": [
+    "Das ist richtig, und das Lernziel **„Plausibilität mit Beispielen testen“ ist gemeistert und gespeichert.** 🎉\n\n- **Beispiele:** Jedes prüft etwas anderes, mit $k = 0$ und $a = b$ sind auch die Randfälle dabei.\n- **Sicherheit:** Du trennst sauber zwischen „durch Tests plausibel“ und „für alle Zahlen bewiesen“.\n- **Extra:** Deine Rechnung $(a+k)-(b+k)=a-b$ begründet die Vermutung wirklich allgemein, und das Bild vom Verschieben auf der Zahlengeraden passt genau dazu.\n\nAls Nächstes käme **„Geltungsbereich bestimmen“**: Wann gilt eine Aussage immer, wann nur unter einer Bedingung, und wie formuliert man diese genau? Deine Bedingung zur Gegenzahl bei Jonte ging schon in diese Richtung.\n\nWollen wir damit weitermachen, oder hast du noch Fragen zum bisherigen Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "1e164a09-0a2b-55ab-b927-08a4a278f72b",
+      "expectedStateVersion": 36,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "1e164a09-0a2b-55ab-b927-08a4a278f72b",
+      "savedMastery": 1,
+      "stateVersion": 37,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "04118376-6dd8-532e-ab38-be22017ba93d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "04118376-6dd8-532e-ab38-be22017ba93d",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.1,
+    "learner": 6
+   }
+  },
+  {
+   "index": 71,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Geltungsbereich bestimmen\n\n**Die Idee:** Manche Sätze stimmen immer, andere nie, und viele nur **unter einer Bedingung**. Alle Fälle, in denen ein Satz gilt, sind sein *Geltungsbereich*. „Er gilt manchmal“ reicht dafür nicht. Mit deiner Bedingung muss man jeden neuen Fall eindeutig entscheiden können. Zwei Fragen helfen:\n\n- Worauf kommt es an?\n- Was passiert genau an der Grenze?\n\n**Deine Aufgabe: Ein Stockwerk nach oben**\n\nEin Hotelaufzug hält in jedem Stockwerk von $-3$ bis $8$. Das Erdgeschoss ist $0$. Kofi sagt:\n\n> „Fährt der Aufzug ein Stockwerk nach oben, ist er danach weiter vom Erdgeschoss entfernt als vorher.“\n\n1. Stimmt das immer, nie oder nur unter einer Bedingung? Prüfe auch die Startstockwerke $0$ und $-1$.\n2. Vom obersten Stockwerk aus kann der Aufzug nicht weiter hoch. Formuliere den Geltungsbereich deshalb für alle Startstockwerke von $-3$ bis $7$.\n3. Warum ist „Es stimmt bei positiven Stockwerken“ nicht genau genug?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "04118376-6dd8-532e-ab38-be22017ba93d",
+      "expectedStateVersion": 37,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "04118376-6dd8-532e-ab38-be22017ba93d",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 72,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Immer, nie oder unter Bedingung?**\nIch vergleiche den Abstand zum Erdgeschoss vorher und nachher:\n\n| Start → Ziel | Abstand vorher → nachher | weiter weg? |\n|---|---|---|\n| 3 → 4 | 3 → 4 | ja |\n| 0 → 1 | 0 → 1 | ja |\n| −1 → 0 | 1 → 0 | nein |\n| −3 → −2 | 3 → 2 | nein |\n\nDer Satz stimmt also nur **unter einer Bedingung**.\n\n**2. Geltungsbereich**\nEs kommt darauf an, auf welcher Seite vom Erdgeschoss man startet. Kofis Satz gilt genau dann, wenn das Startstockwerk **0 oder höher** ist, also für die Startstockwerke 0 bis 7.\n\nBegründung: Ab 0 aufwärts entfernt man sich beim Hochfahren vom Erdgeschoss. Bei −3, −2 und −1 fährt man auf das Erdgeschoss zu, der Abstand wird um 1 kleiner. Die Grenze liegt zwischen −1 (gilt nicht) und 0 (gilt).\n\n**3. Warum ist „bei positiven Stockwerken“ nicht genau genug?**\n0 ist nicht positiv, aber der Satz gilt dort auch (Abstand von 0 auf 1). Die Formulierung vergisst also den Grenzfall. Sie sagt auch nicht klar, ob das Start- oder das Zielstockwerk gemeint ist. Beim Ziel wäre es zufällig genau richtig: von 0 nach 1 ist das Ziel positiv, von −1 nach 0 nicht. Deshalb muss man dazusagen, was man meint.",
+   "coach": [
+    "Das ist vollständig richtig. Du hast auf beiden Seiten der Grenze geprüft, die Bedingung eindeutig formuliert („Start bei 0 oder höher“) und erkannt, dass „positiv“ die 0 auslässt. Stark ist auch dein Hinweis, dass man **Start oder Ziel** dazusagen muss.\n\nIch möchte noch sehen, ob du das auf neue Sätze übertragen kannst. Entscheide bei jedem: Gilt er **immer** (in dem, was er beschreibt) oder **nur unter einer Zusatzbedingung**?\n\n**Satz A:** „Subtrahierst du von einer ganzen Zahl eine negative Zahl, ist das Ergebnis größer als die Ausgangszahl.“\n\n**Satz B:** „Addierst du zu einer ganzen Zahl $4$, liegt das Ergebnis weiter von $0$ entfernt als die Ausgangszahl.“\n\nFormuliere gegebenenfalls die Bedingung genau und begründe jede Entscheidung so, dass sie für **alle** Fälle gilt, nicht nur für deine Beispiele."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "04118376-6dd8-532e-ab38-be22017ba93d",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.2,
+    "learner": 6.2
+   }
+  },
+  {
+   "index": 73,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Satz A: gilt immer**\n\nBeispiele: 5 − (−3) = 8 > 5, −7 − (−2) = −5 > −7, 0 − (−4) = 4 > 0.\n\nBegründung für alle Fälle: Eine negative Zahl subtrahieren ist dasselbe wie ihre Gegenzahl addieren. Ist die negative Zahl −n (mit n > 0), dann gilt a − (−n) = a + n. Man geht auf der Zahlengeraden von a aus um n nach rechts, also ist das Ergebnis immer größer als a. Dabei ist egal, ob a positiv, negativ oder 0 ist.\n\n**Satz B: gilt nur unter einer Bedingung**\n\nIch vergleiche den Abstand zu 0 von a und von a + 4:\n\n| a | a + 4 | Abstand vorher → nachher | weiter weg? |\n|---|---|---|---|\n| 3 | 7 | 3 → 7 | ja |\n| 0 | 4 | 0 → 4 | ja |\n| −1 | 3 | 1 → 3 | ja |\n| −2 | 2 | 2 → 2 | nein, gleich weit |\n| −3 | 1 | 3 → 1 | nein |\n| −10 | −6 | 10 → 6 | nein |\n\n**Bedingung:** Satz B gilt genau dann, wenn die Ausgangszahl −1 oder größer ist (a ≥ −1).\n\nBegründung für alle Fälle:\n- **a ≥ 0:** Man startet bei 0 oder rechts davon und geht 4 nach rechts, also weg von 0. Der Abstand wächst um 4.\n- **a = −1:** Der Abstand ist vorher 1 und nachher 3, also gilt der Satz.\n- **a = −2:** Der Abstand ist vorher und nachher 2. Er ist nicht größer, also gilt der Satz nicht.\n- **a = −3:** Der Abstand ist vorher 3 und nachher 1, also gilt er nicht.\n- **a ≤ −4:** Auch das Ergebnis ist höchstens 0. Man geht 4 Schritte auf die 0 zu, ohne über sie hinauszukommen. Der Abstand wird um 4 kleiner, also gilt er nicht.\n\nDamit sind alle ganzen Zahlen abgedeckt. Die Grenze liegt zwischen −2 (gilt nicht) und −1 (gilt). Anders als beim Aufzug liegt sie nicht bei 0, weil man 4 Schritte geht und auch über die 0 hinweg weiter wegkommen kann.",
+   "coach": [
+    "Alles richtig, und **„Geltungsbereich bestimmen“ ist gemeistert und gespeichert.** 🎉\n\n- **Satz A:** Du hast ihn mit $a - (-n) = a + n$ für alle Fälle begründet, nicht nur mit Beispielen.\n- **Satz B:** Die Bedingung $a \\ge -1$ ist genau richtig. Du hast alle Bereiche abgedeckt, die Grenze zwischen $-2$ und $-1$ gefunden und erkannt, dass „gleich weit“ nicht „weiter“ ist.\n\nAls Nächstes käme **„Aussagen über ganze Zahlen prüfen und mit Gegenbeispielen widerlegen“**. Vieles davon hast du heute schon geübt, dort geht es gezielt ums Beweisen und Widerlegen.\n\nWollen wir weitermachen, oder hast du noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "04118376-6dd8-532e-ab38-be22017ba93d",
+      "expectedStateVersion": 37,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "04118376-6dd8-532e-ab38-be22017ba93d",
+      "savedMastery": 1,
+      "stateVersion": 38,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8d1bb6ce-2433-4637-94ba-3bdc35fa5b10",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8d1bb6ce-2433-4637-94ba-3bdc35fa5b10",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.9,
+    "learner": 7.9
+   }
+  },
+  {
+   "index": 74,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Aussagen über ganze Zahlen prüfen und mit Gegenbeispielen widerlegen\n\n**Die Idee:** Hier zählt, *womit* du entscheidest. Eine **falsche** Aussage widerlegt schon ein einziges Gegenbeispiel. Eine **wahre** Aussage kann man durch Beispiele nicht beweisen, auch nicht durch hundert. Dafür braucht es einen Grund, in dem keine bestimmte Zahl vorkommt, sodass er für alle Fälle gilt. Das kennst du schon aus deinen letzten Lösungen.\n\n**Deine Aufgabe: Zwei Behauptungen beim Quiz**\n\nIn einem Quiz gibt es Pluspunkte und Minuspunkte.\n\n- **Nuri:** „Wer unter $0$ liegt und Punkte dazugewinnt, liegt danach immer über $0$.“\n- **Romy:** „$6$ Punkte abziehen führt immer zum selben Stand wie $-6$ Punkte addieren.“\n\n1. Entscheide bei beiden, ob die Behauptung stimmt.\n2. Widerlege die falsche mit einem Gegenbeispiel.\n3. Begründe die wahre so, dass es für **jeden** Punktestand gilt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "8d1bb6ce-2433-4637-94ba-3bdc35fa5b10",
+      "expectedStateVersion": 38,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8d1bb6ce-2433-4637-94ba-3bdc35fa5b10",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.7,
+    "learner": 1.4
+   }
+  },
+  {
+   "index": 75,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Entscheidung**\n- Nuris Behauptung ist **falsch**.\n- Romys Behauptung ist **wahr**.\n\n**2. Gegenbeispiel zu Nuri**\nStand −10, es kommen 4 Punkte dazu: −10 + 4 = −6.\nMan war unter 0, hat Punkte gewonnen und ist trotzdem noch unter 0. Ein Gegenbeispiel reicht.\n\nAuch der Grenzfall widerlegt sie: −5 + 5 = 0, und 0 ist nicht *über* 0.\n\nNuris Satz stimmt nur, wenn man **mehr** Punkte dazugewinnt, als man im Minus ist.\n\n**3. Begründung zu Romy**\nDer Punktestand sei a, eine beliebige ganze Zahl.\n- „6 Punkte abziehen“ ist a − 6. Auf der Zahlengeraden geht man von a aus 6 Schritte nach links.\n- „−6 Punkte addieren“ ist a + (−6). Eine negative Zahl addieren heißt, um ihren Betrag nach links zu gehen, also auch von a aus 6 Schritte nach links.\n\nBeide Male startet man beim selben Punkt und geht gleich weit in dieselbe Richtung. Deshalb ist a − 6 = a + (−6) für **jeden** Punktestand, egal ob a positiv, negativ oder 0 ist.\n\nKurzer Check: 2 − 6 = −4 und 2 + (−6) = −4. Das passt, ist aber nur eine Probe und nicht der Beweis.",
+   "coach": [
+    "Alles richtig, und das Lernziel ist **gemeistert und gespeichert.** 🎉\n\n- **Nuri:** Widerlegt mit $-10 + 4 = -6$. Dein Grenzfall $-5 + 5 = 0$ zeigt zusätzlich, dass auch $0$ nicht „über $0$“ ist.\n- **Romy:** Begründet über denselben Start, dieselbe Richtung und gleich viele Schritte. Das gilt für jeden Punktestand.\n- **Probe:** Du hast richtig gesagt, dass $2 - 6$ nur ein Check ist und kein Beweis.\n\nAls Nächstes käme eine **Prüfungsaufgabe: „Zwei Bewegungen unter Wasser“** (bis zu 15 Punkte). Sie läuft wie eine kleine Klassenarbeit: Du bearbeitest alle Teile allein und gibst einmal ab. Hilfen gibt es währenddessen nicht, die Besprechung kommt danach.\n\nWillst du damit starten, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "8d1bb6ce-2433-4637-94ba-3bdc35fa5b10",
+      "expectedStateVersion": 38,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "8d1bb6ce-2433-4637-94ba-3bdc35fa5b10",
+      "savedMastery": 1,
+      "stateVersion": 39,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0d53899b-5765-5aca-9bbb-31e9e4ffed1c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0d53899b-5765-5aca-9bbb-31e9e4ffed1c",
+    "masteredBlockGoals": 5,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6,
+    "learner": 5.5
+   }
+  },
+  {
+   "index": 76,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Zwei Bewegungen unter Wasser\n\n**Prüfungsaufgabe (maximal 15 Punkte)**\nBearbeite alle Teile allein und gib sie zusammen in einer Nachricht ab. Du kannst alles als Text schreiben.\n\n---\n\nIn einem See testet ein Team Tauchroboter. Jeder macht zwei Bewegungen, notiert in Metern: nach oben positiv, nach unten negativ.\n\n| Roboter | erste Bewegung | zweite Bewegung |\n|---|---:|---:|\n| Qualle | $-17$ | $9$ |\n| Krake | $6$ | $-15$ |\n\n**A.** Qualle und Krake starten auf gleicher Höhe. Welcher Roboter ist am Ende tiefer? Zeige beide Rechnungen und erkläre eine davon an der Zahlengeraden.\n\n**B.** Ein dritter Roboter hängt zuerst an einem Kran. Dann bewegt er sich um $-16$ und danach um $7$. Nun ist er auf der Höhe $-4\\,\\mathrm{m}$. Die Wasseroberfläche hat die Höhe $0\\,\\mathrm{m}$. Auf welcher Höhe hing er am Anfang? Rechne zurück und schreibe jeden Schritt als Minusaufgabe auf. Wird die Zahl dabei jedes Mal kleiner? Begründe kurz.\n\n**C.** Paula addiert die beiden Zahlen eines Roboters. Sie behauptet: „Die Summe liegt immer zwischen den beiden Zahlen.“ „Zwischen“ heißt hier: größer als die eine und kleiner als die andere Zahl. Sie hat $-8$ und $15$ getestet, dann $12$ und $-3$, dann $-20$ und $5$. Alles passt. Finde ein weiteres Paar, mit dem du sicher entscheiden kannst, ob die Behauptung stimmt, und werte es aus. Begründe deine Wahl mit Paulas Beispielen.\n\n**D.** Gilt Paulas Behauptung immer, nie oder nur unter einer Bedingung? Antworte so genau, dass man bei jedem Paar ganzer Zahlen sofort entscheiden kann.\n\n**E.** Malik behauptet: „Ist keine der beiden Zahlen größer als $0$, dann ist auch ihre Summe nicht größer als $0$.“ Stimmt das für alle solchen Paare? Begründe."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0d53899b-5765-5aca-9bbb-31e9e4ffed1c",
+    "masteredBlockGoals": 5,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.2,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 77,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Welcher Roboter ist tiefer?**\nBeide starten auf gleicher Höhe, also vergleiche ich die Gesamtänderungen.\n\n- Qualle: −17 + 9 = −8\n- Krake: 6 + (−15) = −9\n\n**Die Krake ist am Ende tiefer**, und zwar um 1 m, weil −9 < −8 ist.\n\nQualle an der Zahlengeraden (senkrecht wie die Wassertiefe): Ich starte bei 0, das ist hier die Starthöhe. Dann gehe ich 17 Schritte nach unten bis −17 und von dort 9 Schritte nach oben. Ich lande bei −8, also 8 m unter dem Start.\n\n**B. Höhe am Anfang**\nIch rechne von hinten und mache jede Bewegung rückgängig.\n\n1. +7 rückgängig: −4 − 7 = −11\n2. −16 rückgängig: −11 − (−16) = −11 + 16 = 5\n\nEr hing am Anfang auf **5 m**, also 5 m über der Wasseroberfläche.\nProbe: 5 + (−16) = −11 und −11 + 7 = −4. Passt.\n\nDie Zahl wird **nicht** jedes Mal kleiner. Im ersten Schritt sinkt sie von −4 auf −11, weil ich eine positive Zahl abziehe. Im zweiten Schritt steigt sie von −11 auf 5, weil ich eine negative Zahl abziehe, und das ist dasselbe wie 16 addieren.\n\n**C. Ein weiteres Paar**\nPaulas Paare (−8 und 15, 12 und −3, −20 und 5) haben alle verschiedene Vorzeichen. Deshalb wähle ich zwei Zahlen mit gleichem Vorzeichen: **−3 und −5**.\n\n−3 + (−5) = −8. Das ist kleiner als −3 und auch kleiner als −5, liegt also nicht dazwischen. Damit ist Paulas Behauptung widerlegt.\n\n**D. Geltungsbereich**\nDie Behauptung gilt nur unter einer Bedingung: **genau dann, wenn eine Zahl positiv und die andere negativ ist.**\n\nBegründung für alle Paare:\n- **Eine positiv, eine negativ:** Starte ich bei der negativen Zahl und addiere die positive, gehe ich nach rechts, die Summe ist also größer als die negative Zahl. Starte ich bei der positiven und addiere die negative, gehe ich nach links, die Summe ist also kleiner als die positive. Damit liegt sie dazwischen.\n- **Beide positiv:** Die Summe ist größer als beide Zahlen, also nicht dazwischen.\n- **Beide negativ:** Die Summe ist kleiner als beide Zahlen, also nicht dazwischen.\n- **Mindestens eine ist 0:** Die Summe ist gleich der anderen Zahl. Sie ist dann nicht echt größer oder kleiner als diese, also nicht dazwischen.\n\n**E. Maliks Behauptung**\n**Ja, sie stimmt für alle solchen Paare.** „Nicht größer als 0“ heißt, jede Zahl ist negativ oder 0.\n\nIch starte auf der Zahlengeraden bei der ersten Zahl, also bei 0 oder links davon. Dann addiere ich die zweite Zahl. Ist sie negativ, gehe ich weiter nach links. Ist sie 0, bleibe ich stehen. Ich komme also nie nach rechts, und die Summe kann nicht größer als 0 sein. Der Grenzfall 0 + 0 = 0 passt auch, denn 0 ist nicht größer als 0.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 15 von 15 Punkten, bestanden.** Die Prüfungsaufgabe ist **gemeistert und gespeichert.** 🎉\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---:|---|\n| **A** | 3 / 3 | $-8$ und $-9$ sind richtig, die Krake ist tiefer. Die Qualle hast du an der Zahlengeraden erklärt. |\n| **B** | 3 / 3 | Beide Schritte als Minusaufgaben, Ergebnis $5\\,\\mathrm{m}$ mit Probe. Du hast erklärt, warum die Zahl beim Abziehen von $-16$ wächst. |\n| **C** | 3 / 3 | $-3$ und $-5$ widerlegen Paula. Die Wahl ist begründet: Es ist eine Art von Paar, die sie nicht getestet hat. |\n| **D** | 3 / 3 | Die Bedingung ist eindeutig („genau dann, wenn“), alle Fälle samt $0$ sind abgedeckt. |\n| **E** | 3 / 3 | Ein allgemeiner Grund, der auch den Grenzfall mit $0$ erfasst. |\n\n**Zum Vergleich mit der Musterlösung:** In C nimmt sie zwei positive Zahlen ($4 + 7 = 11$), auch ein Paar mit $0$ wäre möglich. Dein negatives Paar ist genauso gut.\n\nAls Nächstes käme eine weitere, kürzere Prüfungsaufgabe: **„Aufgabe 2 (Jahrgangsstufe 5, 6 BE)“**.\n\nWillst du damit weitermachen, oder hast du noch Fragen zu dieser Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "0d53899b-5765-5aca-9bbb-31e9e4ffed1c",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "0d53899b-5765-5aca-9bbb-31e9e4ffed1c",
+      "expectedStateVersion": 39,
+      "language": "de",
+      "earnedPoints": 15
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "0d53899b-5765-5aca-9bbb-31e9e4ffed1c",
+      "savedMastery": 1,
+      "stateVersion": 40,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "306d5ced-cad9-5462-85fd-5a64221b3a21",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "306d5ced-cad9-5462-85fd-5a64221b3a21",
+    "masteredBlockGoals": 5,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.8,
+    "learner": 11.2
+   }
+  }
+ ]
+}

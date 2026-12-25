@@ -1,0 +1,1047 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+ "unitId": "2c432d09-74d6-581c-a49b-e9e92440c8d8",
+ "label": "finding-volume-from-dimensions-or-by-water-displacement",
+ "title": "Volumen durch Ausmessen oder Eintauchen bestimmen",
+ "taskId": "613098e9-222c-5cb6-94bb-5fdab1369d76",
+ "contentSha256": "sha256:dfe74f30b6305c33ca965da02f890d64196b3d4c50e9000b723b2ec6052c5e29",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendBuild": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:8250ef7b1b2d39e93ccf603717a3511bd7a6f5b63b7db99bce1ad304966143f6"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:417c4dd315fd928b9448c6a79bd8798a3b8cb445bf6dd30e6bed59eb373d0e00",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "6",
+  "focus": "Klasse 6",
+  "blocks": 4,
+  "sequence": [
+   "comparing-masses-using-a-balance",
+   "finding-volume-from-dimensions-or-by-water-displacement",
+   "temperature-and-how-warm-things-feel",
+   "temperature-and-expansion-in-the-particle-model"
+  ],
+  "leftOpen": [
+   "Prüfungsaufgabe: Thermische Ausdehnung aus Beobachtungen deuten"
+  ],
+  "status": "complete",
+  "turns": 50,
+  "conversations": 8,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/physik-6/manual/walk-manual-transcript-50.json",
+   "finalSha256": "sha256:5d8c3667b041df8c55689fd5ac2e17fe1afa1eefe84b8f515dacc2dd38096f27",
+   "sha256": "sha256:df8d9b03bed07443ac67c92642687280d334fb434ba083535cd614bbfc12a62b",
+   "bytes": 155506,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 31,
+  "restoredOpenings": [
+   "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 13,
+   "firstGoalId": "f827b00f-af7f-52de-84aa-2a2bbaa035bd",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 15
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "f827b00f-af7f-52de-84aa-2a2bbaa035bd",
+     "completed": true,
+     "turn": 17,
+     "conversation": 3,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "f92b5b8a-327f-50d2-8313-6a142399ebf0",
+     "completed": true,
+     "turn": 22,
+     "conversation": 4,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 19,
+   "conversation": 3,
+   "stoppedAtGoalId": "f92b5b8a-327f-50d2-8313-6a142399ebf0",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 4,
+   "turn": 20,
+   "newLearningSession": true,
+   "resumedAtGoalId": "f92b5b8a-327f-50d2-8313-6a142399ebf0",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "613098e9-222c-5cb6-94bb-5fdab1369d76",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:e3569b1dcd9f6d94aa631fda96ee05a5acd46ccf0d528abf68352614c95550c8",
+    "rubricRevision": "sha256:bc4488291cfbc2827720d9499ddcbeefff8dcea20463c621344052e415bede89",
+    "fingerprint": "sha256:350904508228897ce087c53047cd2837f72eadb500d86c6dcf4390d79ae867c9",
+    "passedAt": "2026-12-25T21:21:54.303310Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 24,
+   "taskCoverage": 0.964,
+   "handedInTurn": 25,
+   "evaluatedInTurn": 25,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 25,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 25,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:e3569b1dcd9f6d94aa631fda96ee05a5acd46ccf0d528abf68352614c95550c8",
+    "rubricRevision": "sha256:bc4488291cfbc2827720d9499ddcbeefff8dcea20463c621344052e415bede89",
+    "fingerprint": "sha256:350904508228897ce087c53047cd2837f72eadb500d86c6dcf4390d79ae867c9",
+    "passedAt": "2026-12-25T21:21:54.303310Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "940978fa-1f2d-4e54-9c28-081a6df9b76f",
+   "toTitle": "Temperatur und Wärme unterscheiden",
+   "to": {
+    "block": "temperature-and-how-warm-things-feel",
+    "unitId": "a76ccae0-47e1-5eac-8b92-9727c656f1af"
+   },
+   "turn": 26,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 15,
+   "goalId": "f827b00f-af7f-52de-84aa-2a2bbaa035bd",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 18,
+   "goalId": "f92b5b8a-327f-50d2-8313-6a142399ebf0",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 24,
+   "goalId": "613098e9-222c-5cb6-94bb-5fdab1369d76",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 26,
+   "goalId": "940978fa-1f2d-4e54-9c28-081a6df9b76f",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 3,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T21:19:32.676Z",
+   "endedAt": "2026-12-25T21:20:48.514Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 4,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T21:20:48.986Z",
+   "endedAt": "2026-12-25T21:22:10.282Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "f827b00f-af7f-52de-84aa-2a2bbaa035bd": "Volumen regelmäßiger Körper geometrisch bestimmen",
+  "f92b5b8a-327f-50d2-8313-6a142399ebf0": "Volumen unregelmäßiger Körper durch Flüssigkeitsverdrängung bestimmen",
+  "613098e9-222c-5cb6-94bb-5fdab1369d76": "Teile für ein Gleisbett",
+  "940978fa-1f2d-4e54-9c28-081a6df9b76f": "Temperatur und Wärme unterscheiden",
+  "d01eab0c-35d5-5b3f-b683-4e591dc19b00": "Lernkarten zum Grundwissen der Sekundarstufe I"
+ },
+ "cost": {
+  "coachUsd": 0.5352,
+  "learnerUsd": 0.0627,
+  "totalUsd": 0.5979
+ },
+ "startedAt": "2026-12-25T21:19:32.676Z",
+ "finishedAt": "2026-12-25T21:22:10.282Z",
+ "transcript": [
+  {
+   "index": 13,
+   "conversation": 3,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Prüfungsaufgabe: Gemeinsame SI-Bezüge sinnvoll nutzen\n\nDas ist eine Prüfung mit **maximal 8 Punkten**. Bearbeite beide Fälle selbstständig und gib alles zusammen in einer Abgabe ab. Vorher gebe ich keine Hinweise oder Rückmeldungen.\n\n**Zugelassene Berechnungshilfe:** Ein Einheitenrechner darf die konkrete Umrechnung und den Zahlenvergleich übernehmen. Größe, Einheitenbezug und Aussagegrenze erläuterst du selbst.\n\n### Fall A – Zwei Längenberichte\n\nGruppe A notiert für eine Schnur nur „80“, Gruppe B „Länge 0,80 m“. A klärt später: Gemeint waren Zentimeter. Die Umrechnung 100 cm = 1 m ist gegeben.\n\n1. Ergänze die Angaben eindeutig und vergleiche ihre nominalen Werte.\n2. Erkläre, warum Zahlenwerte ohne Größen- und Einheitenbezug nicht sinnvoll verglichen werden können und welche Funktion ein gemeinsames Einheitensystem dabei hat.\n3. Belegt die Übereinstimmung schon gleiche Messgenauigkeit?\n\n### Fall B – Neuer Messbogen\n\nDie Einträge eines Wagenversuchs lauten:\n- „Strecke 3“\n- „Zeitdauer 6“\n- „Masse 2“\n- „bereits bestimmte Geschwindigkeit 0,5“\n\nDie Zahlenwerte wurden in kohärenten SI-Einheiten erfasst: für diese Aufgabe ohne zusätzliche Präfixe, mit kg als Masseneinheit.\n\n**Information:** Geschwindigkeit bezeichnet hier zurückgelegte Strecke pro Zeit. Eine neue Geschwindigkeit ist nicht zu berechnen.\n\n1. Ergänze passende Einheiten und erläutere die Bedeutung der Geschwindigkeitsangabe.\n2. Begründe, warum Meter, Sekunde und Kilogramm nicht beliebig zwischen den Zeilen getauscht werden dürfen.\n3. Begründe, wie andere Gruppen die Angaben nachvollziehbar vergleichen können."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2ff1abd4-1399-5e5a-aa91-7c6948e77ed1",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "f827b00f-af7f-52de-84aa-2a2bbaa035bd"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2ff1abd4-1399-5e5a-aa91-7c6948e77ed1",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.6
+   }
+  },
+  {
+   "index": 15,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Volumen regelmäßiger Körper geometrisch bestimmen\n\nEin Holzklotz soll die unterste Stufe zum Baumhaus werden. **Wie viel Platz nimmt er ein?**\n\nEr ist ein Quader, und das Volumen eines Quaders aus Länge, Breite und Höhe hast du schon nachgewiesen. Neu ist, die Maße selbst richtig zu gewinnen und zu prüfen, ob das Ergebnis stimmen kann.\n\nDein Klotz:\n- Am Lineal beginnt die **lange Kante** bei 2 cm und endet bei 14 cm.\n- Er ist **5 cm** breit.\n- Er ist **35 mm** hoch.\n\n**Wie würdest du vorgehen, um sein Volumen zu bestimmen? Und woran könntest du erkennen, ob dein Ergebnis ungefähr stimmen kann?**\n\nProbier es einfach, es muss noch nicht perfekt sein. Wenn du lieber erst eine Erklärung möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "f827b00f-af7f-52de-84aa-2a2bbaa035bd",
+      "expectedStateVersion": 18,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 19
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f827b00f-af7f-52de-84aa-2a2bbaa035bd",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "f92b5b8a-327f-50d2-8313-6a142399ebf0"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "f827b00f-af7f-52de-84aa-2a2bbaa035bd",
+      "expectedStateVersion": 19,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f827b00f-af7f-52de-84aa-2a2bbaa035bd",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.6,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 16,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich würde erst die lange Kante als 14 cm − 2 cm = 12 cm bestimmen, die 35 mm in 3,5 cm umrechnen und dann 12 cm · 5 cm · 3,5 cm = 210 cm³ rechnen. Ungefähr stimmen kann das, weil es zwischen 12 · 5 · 3 = 180 cm³ und 12 · 5 · 4 = 240 cm³ liegen muss.",
+   "coach": [
+    "Das stimmt: **210 cm³**. Du hast die Länge als Unterschied der beiden Marken bestimmt, vor dem Rechnen auf eine gemeinsame Einheit gebracht und das Ergebnis sinnvoll eingegrenzt.\n\nJetzt ein neuer Fall, bei dem du eine fremde Rechnung prüfst:\n\n### Ein Stück Butter\n\nEin Stück Butter ist ein Quader. Am Lineal reicht die lange Kante von 2 cm bis 12 cm. Das Stück ist 75 mm breit und 35 mm hoch.\n\nLina rechnet 10 · 75 · 35 = 26 250 und schreibt: „Die Butter hat 26 250 cm³.“\n\n1. Woran merkst du sofort, dass das nicht stimmen kann? Vergleiche mit etwas aus dem Alltag.\n2. Welchen Fehler hat Lina gemacht?\n3. Bestimme das Volumen in cm³.\n4. Passen vier solche Stücke in eine Dose mit 1000 cm³?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f827b00f-af7f-52de-84aa-2a2bbaa035bd",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.1,
+    "learner": 3.4
+   }
+  },
+  {
+   "index": 17,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. 26 250 cm³ sind 26,25 Liter, also mehr als zwei volle 10-Liter-Eimer. Ein Stück Butter passt aber locker in die Hand und ist ungefähr so groß wie ein Viertelliter.\n\n2. Lina hat Zentimeter und Millimeter gemischt. Die 75 mm und 35 mm hätte sie erst in 7,5 cm und 3,5 cm umrechnen müssen. Deshalb ist ihr Ergebnis 100-mal zu groß.\n\n3. Länge: 12 cm − 2 cm = 10 cm  \nV = 10 cm · 7,5 cm · 3,5 cm = 75 cm² · 3,5 cm = **262,5 cm³**  \nKontrolle: Es liegt zwischen 10 · 7 · 3 = 210 cm³ und 10 · 8 · 4 = 320 cm³.\n\n4. 4 · 262,5 cm³ = 1050 cm³. Das ist mehr als 1000 cm³, also passen vier ganze Stücke **nicht** hinein, es sind 50 cm³ zu viel. Selbst wenn das Volumen gereicht hätte, müsste man noch prüfen, ob die Form der Dose passt.",
+   "coach": [
+    "**Alles richtig, damit ist das Lernziel gemeistert und gespeichert.**\n\n- **Plausibilität:** Mit dem Vergleich zu vollen Eimern sieht man sofort, dass 26 250 cm³ für ein Stück Butter viel zu viel sind.\n- **Fehler:** Du hast die gemischten Einheiten erkannt und auch erklärt, warum das Ergebnis 100-mal zu groß ist.\n- **Volumen:** 262,5 cm³ stimmt, mit richtig abgelesener Länge und passender Eingrenzung.\n- **Dose:** 1050 cm³ sind mehr als 1000 cm³, vier Stücke passen also nicht. Gut ist auch dein Hinweis, dass neben dem Volumen die Form passen muss.\n\nAls Nächstes käme **„Volumen unregelmäßiger Körper durch Flüssigkeitsverdrängung bestimmen“**, also das Volumen von Dingen, die man nicht einfach mit dem Lineal ausmessen kann. Ist es okay, damit weiterzumachen, oder hast du noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "f827b00f-af7f-52de-84aa-2a2bbaa035bd",
+      "expectedStateVersion": 19,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "f827b00f-af7f-52de-84aa-2a2bbaa035bd",
+      "savedMastery": 1,
+      "stateVersion": 20,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "f92b5b8a-327f-50d2-8313-6a142399ebf0"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.3,
+    "learner": 4.7
+   }
+  },
+  {
+   "index": 18,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Volumen unregelmäßiger Körper durch Flüssigkeitsverdrängung bestimmen\n\nEin **Stein fürs Aquarium** hat keine geraden Kanten. Mit dem Lineal kommst du hier nicht weiter, mit Wasser schon.\n\nDu hast einen **Messzylinder**, also ein schmales Glas mit Volumenstrichen. Darin stehen 60 ml Wasser. Der Stein passt ganz hinein.\n\n**Wie würdest du damit herausfinden, wie viel Platz der Stein einnimmt, und warum funktioniert das? Worauf würdest du beim Messen achten, damit nichts verfälscht wird?**\n\nSag einfach, was dir dazu einfällt. Wenn du lieber zuerst eine Erklärung möchtest, gib Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "f92b5b8a-327f-50d2-8313-6a142399ebf0",
+      "expectedStateVersion": 20,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 21
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 21,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f92b5b8a-327f-50d2-8313-6a142399ebf0",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "940978fa-1f2d-4e54-9c28-081a6df9b76f"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "f92b5b8a-327f-50d2-8313-6a142399ebf0",
+      "expectedStateVersion": 21,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f92b5b8a-327f-50d2-8313-6a142399ebf0",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.5,
+    "learner": 1.4
+   }
+  },
+  {
+   "index": 19,
+   "conversation": 3,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Pause. Deine zwei Erfolge von heute, die Prüfung zu den SI-Bezügen und das Volumen regelmäßiger Körper, sind gespeichert.\n\nZum Weitermachen starte am besten auf [skillpilot.com](https://skillpilot.com/) über „Lernen starten“ neu. Bis bald und schöne Weihnachten! 🎄"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f92b5b8a-327f-50d2-8313-6a142399ebf0",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.8
+   }
+  },
+  {
+   "index": 20,
+   "conversation": 4,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Volumen unregelmäßiger Körper durch Flüssigkeitsverdrängung bestimmen\n\nBei einem Quader kannst du die Kanten mit dem Lineal messen und daraus das Volumen berechnen. Ein Stein für das Aquarium hat aber keine geraden Kanten.\n\nVor dir stehen der Stein, ein Messzylinder (ein schmales Glas mit Milliliter-Strichen) und Wasser. Der Stein passt ganz in den Zylinder.\n\n**Wie würdest du herausfinden, wie viel Platz der Stein einnimmt? Und warum funktioniert das?**\n\nSchreib einfach deine erste Idee auf, auch wenn du noch unsicher bist. Wenn das Thema neu für dich ist, erkläre ich es dir auch gern zuerst an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 21,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f92b5b8a-327f-50d2-8313-6a142399ebf0",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "940978fa-1f2d-4e54-9c28-081a6df9b76f"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "f92b5b8a-327f-50d2-8313-6a142399ebf0",
+      "expectedStateVersion": 21,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f92b5b8a-327f-50d2-8313-6a142399ebf0",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.6
+   }
+  },
+  {
+   "index": 21,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich würde Wasser in den Messzylinder füllen, den Stand ablesen, dann den Stein hineinlegen und noch mal ablesen. Der Unterschied müsste das Volumen vom Stein sein, weil dort, wo der Stein ist, kein Wasser mehr sein kann und es deshalb nach oben ausweicht.",
+   "coach": [
+    "Genau, das ist das richtige Verfahren. Auch deine Begründung stimmt: Wo der Stein ist, kann kein Wasser sein, deshalb steigt es nach oben.\n\nJetzt wendest du das auf einen kniffligeren Fall an.\n\n**Die alte Glocke**\n\nVom Baumhaus stammt eine kleine Glocke aus Metall. Wie viel Platz nimmt das Metall ein?\n\nIn einem Messbecher stehen 250 ml Wasser. Die Glocke taucht mit der Öffnung nach unten ganz ein. Das Wasser steigt auf 286 ml. Unter Wasser wird die Glocke umgedreht, und eine große Blase steigt auf. Danach steht das Wasser bei 274 ml.\n\n1. Welches Volumen hat das Metall? Begründe, welchen Wasserstand du benutzt.\n2. Wie viel Luft war unter der Glocke?\n3. Cem liest bei seinem Versuch ab, während der Griff der Glocke noch aus dem Wasser ragt. Wird sein Ergebnis zu groß oder zu klein? Warum?\n4. Lotta schaut nur beim zweiten Wasserstand schräg von oben und liest ihn um 5 ml zu hoch ab. Wie falsch ist ihr Volumen? Was wäre, wenn sie beide Stände um 5 ml zu hoch abläse?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f92b5b8a-327f-50d2-8313-6a142399ebf0",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.8,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 22,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Das Metall hat **24 ml**, also 24 cm³.\nRechnung: 274 ml − 250 ml = 24 ml\nIch nehme die 274 ml, weil da die Luft raus ist. Bei 286 ml hat die Luft unter der Glocke auch noch Wasser verdrängt, obwohl sie nicht zum Metall gehört.\n\n2. Unter der Glocke waren **12 ml** Luft.\nRechnung: 286 ml − 274 ml = 12 ml\nProbe: 24 ml Metall + 12 ml Luft = 36 ml, und 286 − 250 = 36 ml. Das passt.\n\n3. Cems Ergebnis wird **zu klein**. Der Teil vom Griff, der rausragt, verdrängt kein Wasser. Deshalb steht das Wasser etwas zu niedrig.\n\n4. Wenn nur der zweite Stand 5 ml zu hoch ist, liest sie 279 ml statt 274 ml ab. Dann bekommt sie 279 − 250 = 29 ml, also **5 ml zu viel**.\nWenn beide Stände 5 ml zu hoch sind: 279 − 255 = **24 ml**. Das ist richtig, weil sich der Fehler beim Abziehen aufhebt.",
+   "coach": [
+    "Alle vier Antworten stimmen, und du hast sie gut begründet. **Das Lernziel „Volumen unregelmäßiger Körper durch Flüssigkeitsverdrängung bestimmen“ ist damit nach meiner Einschätzung geschafft und gespeichert.**\n\n- **Wasserstand:** Du hast erkannt, dass die Luft mitverdrängt und deshalb nicht zum Metall zählen darf. Deine Probe mit 24 ml + 12 ml = 36 ml ist eine schöne Kontrolle.\n- **Cem:** Richtig, der herausragende Griff verdrängt kein Wasser.\n- **Lotta:** Du hast sauber unterschieden: Ein Fehler bei nur einem Stand verfälscht das Ergebnis, der gleiche Fehler bei beiden fällt beim Abziehen heraus.\n\nAus dieser Einheit ist gerade **1 Lernkarte fällig**. Danach käme als Nächstes die Prüfungsaufgabe **„Teile für ein Gleisbett“**.\n\n**Möchtest du mit der Lernkarte weitermachen, oder hast du vorher noch Fragen?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "f92b5b8a-327f-50d2-8313-6a142399ebf0",
+      "expectedStateVersion": 21,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "f92b5b8a-327f-50d2-8313-6a142399ebf0",
+      "savedMastery": 1,
+      "stateVersion": 22,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "613098e9-222c-5cb6-94bb-5fdab1369d76"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.4,
+    "learner": 5.8
+   }
+  },
+  {
+   "index": 23,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Deine fällige Lernkarte ist bereit. Bearbeite sie im Kartenfenster und bewerte dort selbst, wie gut du sie wusstest.\n\nWenn du fertig bist, schreib einfach **„weiter“**. Dann geht es zum nächsten Schritt. Falls bei dir kein Kartenfenster erscheint, sag mir Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "d01eab0c-35d5-5b3f-b683-4e591dc19b00",
+      "practiceScopeId": "physics-j6",
+      "expectedStateVersion": 22,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 22,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.5,
+    "learner": 1.3
+   }
+  },
+  {
+   "index": 24,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Teile für ein Gleisbett\n\nDas ist eine **Prüfungsaufgabe mit höchstens 12 Punkten**. Bearbeite alle Teile selbstständig und gib sie **zusammen in einer Nachricht** ab. Vor der Abgabe gebe ich keine Hinweise und prüfe nichts. Text reicht, Stichworte genügen.\n\n---\n\nFür das Modell einer Bahnstrecke werden Volumen bestimmt. Dafür gibt es ein Lineal und einen Messzylinder mit Wasser.\n\n**A.** Eine Schwelle ist ein Balken unter den Schienen. Hier ist sie ein kleiner Quader aus Holz. Am Lineal reicht sie von 3 cm bis 11 cm. Sie ist 10 mm breit und 5 mm hoch. Jon gibt 400 cm³ an. Kann das stimmen? Begründe mit einem Größenvergleich. Gib dann das richtige Volumen an.\n\n**B.** Ein Stein sinkt ganz ins Wasser. Es steigt von 320 ml auf 385 ml. Der Stein kommt wieder heraus, und das Wasser steht erneut bei 320 ml. Nun sinkt eine Kopie des Steins aus Stahl hinein. Sie hat genau dieselbe Form und Größe, aber dreimal so viel Masse. Bis wohin steigt das Wasser jetzt? Begründe. Welches Volumen hat der Stein?\n\n**C.** Ein Klotz aus Metall ist ein Quader. Er ist 4 cm lang und 3 cm breit. Seine Höhe hat niemand gemessen. Ganz eingetaucht hebt er das Wasser von 150 ml auf 210 ml. Wie hoch ist er? Zeige deinen Weg und prüfe dein Ergebnis.\n\n**D.** Zwei Gruppen bestimmen das Volumen eines anderen Steins. In Neles Gruppe wird jeder Wasserstand am hochgezogenen Rand abgelesen, also beide Male um 1 ml zu hoch. In Karims Gruppe hängen nach dem Eintauchen Luftblasen am Stein. Wie wirkt sich das jeweils auf das Volumen aus? Begründe."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 23,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "613098e9-222c-5cb6-94bb-5fdab1369d76"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "613098e9-222c-5cb6-94bb-5fdab1369d76",
+      "expectedStateVersion": 23,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 24
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 24,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "613098e9-222c-5cb6-94bb-5fdab1369d76",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "940978fa-1f2d-4e54-9c28-081a6df9b76f"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "613098e9-222c-5cb6-94bb-5fdab1369d76",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.8,
+    "learner": 1.4
+   }
+  },
+  {
+   "index": 25,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A.** Länge: 11 cm − 3 cm = 8 cm. Breite: 10 mm = 1 cm. Höhe: 5 mm = 0,5 cm.\n\n400 cm³ kann nicht stimmen. Das wäre so viel wie ein Block von 10 cm · 10 cm · 4 cm, und die kleine Schwelle ist viel kleiner. Sie ist etwa so groß wie 4 Würfel mit 1 cm Kantenlänge.\n\nRichtig: V = 8 cm · 1 cm · 0,5 cm = **4 cm³**\n\nIch vermute, Jon hat 8 · 10 · 5 = 400 gerechnet und dabei cm und mm gemischt.\n\n**B.** Das Wasser steigt wieder **bis 385 ml**. Die Kopie hat dieselbe Form und Größe, also verdrängt sie genauso viel Wasser. Die Masse ist dafür egal, weil beide ganz untergehen.\n\nVolumen des Steins: 385 ml − 320 ml = 65 ml, also **65 cm³**.\n\n**C.** Volumen des Klotzes: 210 ml − 150 ml = 60 ml = 60 cm³\nGrundfläche: 4 cm · 3 cm = 12 cm²\nHöhe: 60 cm³ : 12 cm² = **5 cm**\n\nProbe: 4 cm · 3 cm · 5 cm = 60 cm³, und 150 ml + 60 ml = 210 ml. Das passt.\n\n**D.** Nele: Das Volumen ist **richtig**. Beide Stände sind um 1 ml zu hoch, und beim Abziehen hebt sich das auf. Zum Beispiel ist (b + 1 ml) − (a + 1 ml) = b − a.\n\nKarim: Das Volumen wird **zu groß**. Die Luftblasen verdrängen zusätzlich Wasser, obwohl sie nicht zum Stein gehören. Deshalb steht das Wasser nach dem Eintauchen zu hoch.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 12 von 12 Punkten, bestanden.** Die Prüfungsaufgabe „Teile für ein Gleisbett“ ist damit nach meiner Bewertung geschafft und gespeichert. Sehr starke Arbeit!\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** Größenvergleich | 3 / 3 | Du hast 400 cm³ mit einem großen Block verglichen, die Schwelle mit 4 Würfeln, und richtig 4 cm³ berechnet. |\n| **B** Kopie aus Stahl | 3 / 3 | Wieder 385 ml, weil nur Form und Größe zählen, nicht die Masse. Volumen 65 cm³. |\n| **C** Fehlende Höhe | 3 / 3 | Vom Anstieg 60 cm³ über die Grundfläche zur Höhe 5 cm, mit Probe. |\n| **D** Messfehler | 3 / 3 | Neles Fehler hebt sich auf, Karims Luftblasen machen das Volumen zu groß, beides begründet. |\n\n**Zum Vergleich mit der Musterlösung:**\n- Bei A nennt sie als anschaulichen Vergleich eine halbe Milchpackung: 400 cm³ sind fast ein halber Liter. Dein Vergleich ist genauso gültig.\n- Sie rechnet auch komplett in Millimetern: 80 · 10 · 5 = 4000 mm³ = 4 cm³. Deine Vermutung, dass Jon cm und mm gemischt hat, erklärt seine 400 gut.\n- Bei C denkt sie in Schichten: Jede 1 cm hohe Schicht hat 12 cm³, und 60 cm³ sind 5 solche Schichten. Das ist dasselbe wie deine Division, nur bildlicher.\n\nAls Nächstes käme **„Temperatur und Wärme unterscheiden“**. **Wollen wir damit weitermachen, oder hast du vorher noch Fragen zur Aufgabe?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "613098e9-222c-5cb6-94bb-5fdab1369d76",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "613098e9-222c-5cb6-94bb-5fdab1369d76",
+      "expectedStateVersion": 24,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "613098e9-222c-5cb6-94bb-5fdab1369d76",
+      "savedMastery": 1,
+      "stateVersion": 25,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "940978fa-1f2d-4e54-9c28-081a6df9b76f"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11.6,
+    "learner": 6.7
+   }
+  },
+  {
+   "index": 26,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Temperatur und Wärme unterscheiden\n\nAm Baumhaus hat die Tür einen Griff aus Metall und die Luke einen aus Holz. Beide hingen die ganze Nacht draußen. Am Morgen fasst du sie an, und der Metallgriff fühlt sich viel kälter an als der Holzgriff.\n\n**Was meinst du: Ist der Metallgriff wirklich kälter? Was würde ein Thermometer an den beiden Griffen anzeigen, und wie erklärst du dir, was deine Hand spürt?**\n\nSag einfach, was du vermutest. Es muss noch nicht richtig sein. Wenn du lieber zuerst eine Erklärung möchtest, was Temperatur und Wärme unterscheidet, gebe ich sie dir gern."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "940978fa-1f2d-4e54-9c28-081a6df9b76f",
+      "expectedStateVersion": 25,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 26
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 26,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "940978fa-1f2d-4e54-9c28-081a6df9b76f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "940978fa-1f2d-4e54-9c28-081a6df9b76f",
+      "expectedStateVersion": 26,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "940978fa-1f2d-4e54-9c28-081a6df9b76f",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 9.2,
+    "learner": 1.4
+   }
+  }
+ ]
+}
