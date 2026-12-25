@@ -86,8 +86,9 @@ Lessons are built: `goalLessons` in `curricula/unit-learning-materials.json`
 names the files (`materials/<subject>/lessons/`), each lesson with `de` and
 `en`. The coach gets the lesson appended to the description of the goal being
 taught (`CoachStateProjection`), never for goals on offer or an assessment.
-The Cockpit loads it when a goal is opened (`/api/ui/goal-lessons/{goalId}`),
-so lessons never enter the application bundle. A changed lesson changes the
+The Cockpit loads it when a goal is opened (`/api/ui/goal-lessons/{goalId}`)
+together with the shared exercise (`/api/ui/goal-exercises/{landscapeId}/{goalId}`),
+so neither enters the application bundle. A changed lesson changes the
 digest of its block.
 `npx tsx scripts/schoolBuildingBlockPacket.ts --out <dir> --block <id>` in
 `app/` writes the packets for an independent reader.
@@ -308,6 +309,9 @@ its cards. The backend sets the card step in coach chat and decides release;
 neither the coach nor the Cockpit does. Card state is one row per learner,
 deck goal and card (`learner_card_state`). See the product decision on card
 memorization at the top of `AGENTS.md`, §7.2 and §13.
+In Mathematics and Physics a card whose origins all lie outside the
+learner's curriculum is neither offered nor counted (24 December 2026,
+`SrsCardScope.withinCurriculum`).
 
 **Current execution mandate (15 November 2026; steering updated 12–13 December
 2026):** subject and unit work now follows the confirmed weekly sprint goals in

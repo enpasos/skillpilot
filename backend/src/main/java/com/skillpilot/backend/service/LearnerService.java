@@ -2393,6 +2393,10 @@ public class LearnerService {
         return first;
     }
 
+    /** Canonical Gymnasium Mathematics and Physics: their decks hold cards of goals that not every Land teaches. */
+    private static final Set<String> DECKS_WITHIN_CURRICULUM = Set.of(
+            "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced", "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a");
+
     private SrsCardScope baseCardScope(GoalProjection projection, String deck, LearningGoal goal, Set<String> cards) {
         var requiredOnly = projection.learningScope() == null ? Set.<String>of()
                 : projection.learningScope().requiredByPaths().keySet();
@@ -2414,7 +2418,11 @@ public class LearnerService {
             }
             scope = regularCardScope(projection, cards);
         }
-        return scope.forCourse(deck, national, origins, requiredOnly);
+        scope = scope.forCourse(deck, national, origins, requiredOnly);
+        if (national || !DECKS_WITHIN_CURRICULUM.contains(landscapeService.getLandscapeIdForGoal(deck))) return scope;
+        var known = new HashSet<>(projection.visibleGoals().keySet());
+        known.addAll(projection.canonicalPrerequisiteGoals().keySet());
+        return scope.withinCurriculum(known);
     }
 
     private SrsCardScope regularCardScope(GoalProjection projection, Set<String> cards) {

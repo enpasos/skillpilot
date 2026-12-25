@@ -296,7 +296,7 @@ export function createFullCockpitApi(data: FullCockpitData = fullCockpitData): F
       || path.startsWith('/api/public/goal-feedback/')) return json({
       error: 'local-preview-only', message: 'Lokale Vorschau: keine echte Coach-Verbindung oder Veröffentlichung.',
     }, 501)
-    if (method === 'GET' && path.startsWith('/api/ui/goal-lessons/')) return json(null, 204)
+    if (method === 'GET' && /^\/api\/ui\/goal-(lessons|exercises)\//.test(path)) return json(null, 204)
     const prefix = `/api/ui/learners/${encodeURIComponent(data.learnerId)}`
     if (!(path === prefix || path.startsWith(`${prefix}/`))) return reject('Unknown local API endpoint')
     const suffix = path.slice(prefix.length)

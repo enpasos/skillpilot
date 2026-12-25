@@ -4,6 +4,7 @@ from copy import deepcopy
 import hashlib
 import json
 
+from course_goal_additions import remove_course_goals
 from curriculum_learning_units import project_out_learning_units
 
 HARMONIC_ASSESSMENT = '2f4b2db0-c4e6-5229-bc51-6b6f189b21e3'
@@ -166,6 +167,15 @@ def _remove_course_tasks(catalog, layer):
         raise ValueError('Mathematics course tasks do not restore the previous catalog')
 
 
+def _remove_course_goals(catalog, layer):
+    """Leave out the ordinary goals the calendar never knew."""
+    if not isinstance(layer, dict) or set(layer) != {'goals', 'previousCatalogSha256WithoutLearningUnits'}:
+        raise ValueError('Invalid Mathematics course goals')
+    remove_course_goals(catalog, layer['goals'], _sha256)
+    if _sha256(project_out_learning_units(catalog)) != layer['previousCatalogSha256WithoutLearningUnits']:
+        raise ValueError('Mathematics course goals do not restore the previous catalog')
+
+
 def former_math_requires(root):
     """The prerequisites each edited goal had in the published Land courses."""
     replay = json.loads((root / 'app/scripts/config/math-course-prerequisite-replay-20261217.json').read_text())
@@ -296,6 +306,8 @@ def _before_path_b(catalog, delta):
         _remove_course_tasks(previous, delta['courseTasks'])
     if 'goalEditions' in delta:
         _restore_goal_editions(previous, delta['goalEditions'])
+    if 'courseGoals' in delta:
+        _remove_course_goals(previous, delta['courseGoals'])
     for layer in reversed(delta.get('assessmentEditions', [])):
         _restore_assessment_editions(previous, layer)
     if 'q3Assessments' in delta:

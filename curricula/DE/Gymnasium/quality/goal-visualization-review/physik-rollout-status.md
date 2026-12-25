@@ -8,7 +8,7 @@
 > Source of truth: `curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_PHYSIK.de.json`
 > Source of truth: `curricula/DE/Gymnasium/quality/goal-visualization-review`
 
-Generated: 2026-12-24T19:07:55.254Z
+Generated: 2026-12-24T22:21:33.675Z
 
 Scope: canonical `DE Gymnasium Physik`, atomic goal visualizations.
 
@@ -16,11 +16,11 @@ Scope: canonical `DE Gymnasium Physik`, atomic goal visualizations.
 
 | Metric | Value |
 | --- | --- |
-| Alle Ziele in der Landschaft | 1027 |
-| Atomare Ziele im Visualisierungs-Scope | 503 |
-| Ziele mit primaerem Visualisierungslink | 503 |
+| Alle Ziele in der Landschaft | 1040 |
+| Atomare Ziele im Visualisierungs-Scope | 509 |
+| Ziele mit primaerem Visualisierungslink | 509 |
 | Coverage | 100.0% |
-| Durch Asset oder dokumentierte Deferred-Entscheidung erfasste Ziele | 503 |
+| Durch Asset oder dokumentierte Deferred-Entscheidung erfasste Ziele | 509 |
 | Dokumentierte Coverage | 100.0% |
 | Coverage-Gate | bestanden |
 | Release-approved Visualisierungen | 0 |
@@ -30,7 +30,7 @@ Scope: canonical `DE Gymnasium Physik`, atomic goal visualizations.
 | Offene Provider-Quota-Ziele | 0 |
 | Provider-Quota-blockierte Ledger | 1 |
 | Regulaere unvisualisierte Ziele ohne Deferred-Status | 0 |
-| Verlinkt ohne akzeptierende Review-Entscheidung | 36 |
+| Verlinkt ohne akzeptierende Review-Entscheidung | 42 |
 | Akzeptierende Review-Entscheidung ohne Link | 0 |
 
 ## Linked Review Status
@@ -38,7 +38,7 @@ Scope: canonical `DE Gymnasium Physik`, atomic goal visualizations.
 | Status | Count |
 | --- | --- |
 | `accepted` | 91 |
-| `pilot` | 412 |
+| `pilot` | 418 |
 
 ## Ledger Decisions
 
@@ -141,9 +141,13 @@ Keine Eintraege.
 | `e1b21fe9-ab6f-58c4-a0b6-9895061fbabb` | Argumentationen zur Entstehung schwerer Elemente beurteilen | `accepted` | - |
 | `19872eeb-cfb0-5251-9a54-faaccb780fe1` | Aus zwei Geschwindigkeiten die mittlere Beschleunigung bestimmen | `pilot` | - |
 | `861ba00a-e89c-5b3d-8c76-8ff0bcb0f1cd` | Biologische Wirkungen ionisierender Strahlung einordnen | `pilot` | `deferred_provider_limitation` |
+| `e8a2f235-3702-573a-a305-d13231acc501` | Das Fadenpendel für kleine Winkel als harmonisch begründen | `pilot` | - |
 | `14fc5a25-0c9b-510f-8bdc-b3ec14704d07` | Den Widerstand aus einem Messwertpaar bestimmen | `pilot` | - |
+| `f76f047b-afb1-579e-8701-4a58a498ca65` | Die Ablenkung eines Elektronenstrahls im Querfeld berechnen | `pilot` | - |
+| `b1cd5ae5-035f-5ce6-8b85-1ac9755b3b8c` | Die Flussdichte in einer langen Spule untersuchen | `pilot` | - |
 | `68034218-8f3e-5f7f-ae4e-ed057dd4e44e` | Die Funktion eines thermischen Kernreaktors erklären | `accepted` | - |
 | `6d9cfc4f-2464-5ca6-9e50-361fa4cf658e` | Die Ladung aus einer Stromkurve schätzen | `pilot` | - |
+| `e5843313-d5b4-590c-95c0-e770c7d8ad67` | Die Periodendauer eines Federpendels bestimmen | `pilot` | - |
 | `9f265f49-1342-5ba7-9c5d-54e97fdb2f19` | Dotierung mit einem einfachen Ladungsträgermodell erklären | `accepted` | - |
 | `dc55adac-91a5-5cc3-ab47-be008480616f` | Durchlass- und Sperrverhalten einer Diode an einer Kennlinie erklären | `accepted` | - |
 | `bf8517a9-142b-5789-826a-767f3b277998` | Durchschnitts- und Momentangeschwindigkeit unterscheiden | `pilot` | `deferred_provider_limitation` |
@@ -157,19 +161,15 @@ Keine Eintraege.
 | `e0004439-ed34-5caf-858a-6107918224eb` | Fallhöhe und Fallzeit in einem Messprotokoll festhalten | `pilot` | - |
 | `2d3f849e-20b1-5b3e-90d0-63d98c6b2b1b` | Formel der kinetischen Energie aus der Beschleunigungsarbeit herleiten | `pilot` | - |
 | `f06c581a-7157-584e-a692-99bcd613cff9` | Frequenzspektren von Tönen und Klängen analysieren | `pilot` | `deferred_provider_limitation` |
+| `185bba34-05b8-5159-b26a-0f7fefe36c1e` | Geschwindigkeit nach einer Beschleunigungsspannung bestimmen | `pilot` | - |
 | `d61ea362-f6c3-5eab-ac30-2d0e265ac0f6` | Geschwindigkeitspfeile aus einer Video-Bildfolge bestimmen und vergleichen | `accepted` | - |
 | `16b94a12-ecc5-5b5c-85b6-87b4290bebf8` | Halbwertszeit radioaktiver Stoffe deuten | `pilot` | `deferred_provider_limitation` |
 | `25d91cc0-d84c-5522-86b5-fdff73264f08` | Ionisierende Strahlung mit geeigneten Detektoren nachweisen | `pilot` | `deferred_provider_limitation` |
+| `73d52175-f28e-5046-8193-9212da8d0ce9` | Laden und Entladen eines Kondensators mit Exponentialfunktionen beschreiben | `pilot` | - |
 | `13b338eb-f761-5817-9058-11043b9cb253` | Messwertänderungen pro Zeitintervall bestimmen | `accepted` | - |
 | `fb45c7a0-61e2-553b-aeac-5c815b1870b7` | Mögliche Geschwindigkeiten mit Grenzgeraden eingrenzen | `pilot` | - |
-| `f74c691b-0b76-54e0-8fd6-a22211994e0a` | Nuklidschreibweise deuten und Isotope unterscheiden | `pilot` | `deferred_provider_limitation` |
-| `71b51afd-c71b-506f-8128-d6de36b509d1` | Optische Risiken und Lasersicherheit beurteilen | `pilot` | `deferred_provider_limitation` |
-| `ec183d9d-9d14-534c-a106-b788f3c8844a` | Ort oder Ankunftszeit vorhersagen und die Abweichung beurteilen | `pilot` | - |
-| `b77a7e93-22f9-5722-a4cc-f18a149ab030` | Pfeile für gerichtete Größen lesen und zeichnen | `pilot` | - |
-| `9678afc1-44ca-54fb-b280-29336d45a928` | Richtungshören mit spektralen und binauralen Hinweisen untersuchen | `pilot` | `deferred_provider_limitation` |
-| `db47ac91-7bb0-5ba3-b39d-e2d6fc98396e` | Ruhepotenzial an einer selektiv permeablen Membran modellieren | `pilot` | `deferred_provider_limitation` |
 
-Weitere 6 Eintraege stehen in der JSON-Begleitdatei.
+Weitere 12 Eintraege stehen in der JSON-Begleitdatei.
 
 ### Accepted Review Without Link
 
