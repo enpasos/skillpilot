@@ -223,6 +223,35 @@ class MathematicsPathBReplayTest(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'Invalid Mathematics goal editions'):
                 restore(new, former, **override)
 
+    def test_a_corrected_exam_gets_back_its_former_wording_and_keeps_its_points(self):
+        from math_course_predecessor import _restore_goal_editions, _sha256
+
+        def exam(task, text, points=4, **override):
+            scoring = dict(maxPoints=4, steps=[dict(id='A', points=points, description=text)])
+            return dict(dict(id='exam', type='atomic', nodeKind='exam', contains=[], requires=['a'],
+                             examData=dict(reviewStatus='released', taskContent=task, scoring=scoring)), **override)
+
+        def restore(goal, wording):
+            rows = [copy.deepcopy(goal)]
+            _restore_goal_editions(dict(goals=rows), dict(
+                goals=dict(exam=dict(currentSha256=_sha256(goal), previous=dict(exam=wording))),
+                previousCatalogSha256WithoutLearningUnits=_sha256(dict(goals=[old]))))
+            return rows[0]
+
+        old, new = exam('Was?', 'Alt'), exam('Was? Begründe.', 'Neu')
+        former = dict(taskContent='Was?', scoring=old['examData']['scoring'])
+        self.assertEqual(restore(new, former), old)
+        for wording in ({}, dict(former, reviewStatus='draft'), dict(former, taskContent='Was? Begründe.'),
+                        dict(former, solutionContent='Weil'), dict(former, scoring=new['examData']['scoring'])):
+            with self.subTest(wording=wording), self.assertRaisesRegex(ValueError, 'Invalid Mathematics goal edition'):
+                restore(new, wording)
+        # Other points make a new edition with its own ID, and only an exam has a wording of this kind.
+        for goal in (exam('Was? Begründe.', 'Neu', points=3), dict(new, nodeKind=None), exam('', '', examData=None)):
+            with self.subTest(goal=goal), self.assertRaisesRegex(ValueError, 'Invalid Mathematics goal edition'):
+                restore(goal, former)
+        with self.assertRaisesRegex(ValueError, 'goal editions do not restore'):
+            restore(new, dict(taskContent='Was?'))
+
     def test_only_the_two_reviewed_applications_gain_their_preparations(self):
         from math_course_predecessor import _restore_application_preparations, _sha256
         late = 'da541e89-01bf-5d65-895d-c1bb86793e1f'

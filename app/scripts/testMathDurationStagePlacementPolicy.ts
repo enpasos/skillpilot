@@ -229,7 +229,8 @@ const covered = `srs-deck-rule:covered:math_seki_c13:${stochasticsDeck.goalId}:m
 const closings = ['first', late].map(id => ({
   requires: ['lesson'],
   id, type: 'atomic', nodeKind: 'exam', contains: [],
-  examData: { reviewStatus: 'released', coveredGoalIds: ['lesson', dimensions] },
+  examData: { reviewStatus: 'released', coveredGoalIds: ['lesson', dimensions], taskContent: 'Was?',
+    scoring: { maxPoints: 4, steps: [{ id: 'A', points: 4, description: 'Alt' }] } },
 }))
 const updated = live.goals.map(goal => {
   if (goal.id === rootId) return { ...root, contains: [...root.contains, ...closings.map(g => g.id)] }
@@ -425,6 +426,23 @@ assert.equal(recordMathGoalEditions(current, { goals: translated }, translation)
 for (const picture of [{ titleEn: null }, { url: null }, { altTextEn: 'Later' }]) {
   assert.throws(() => replayEdition({ picture }, undefined, translated, pictured), /Invalid Mathematics goal edition/); negatives++
 }
+
+// The wording of an exam may be corrected in place. Its steps and points stay, any other change needs a new edition.
+const formerExam = closings[0].examData
+const graded = (points: number, description: string) => ({ maxPoints: 4, steps: [{ id: 'A', points, description }] })
+const worded = (exam: object) => altered('first', { examData: { ...formerExam, ...exam } })
+const reworded = worded({ taskContent: 'Was? Begründe.', scoring: graded(4, 'Neu') })
+const wording = recordMathGoalEditions({ goals: reworded }, current, undefined)!
+assert.deepEqual(wording.goals.first.previous, { exam: { taskContent: 'Was?', scoring: formerExam.scoring } })
+assert.deepEqual(replayEdition(wording.goals.first.previous, undefined, reworded, 'first'), earlier)
+assert.equal(recordMathGoalEditions(current, { goals: reworded }, wording), undefined)
+for (const [exam, goals] of [
+  [{}, reworded], [{ reviewStatus: 'draft' }, reworded], [{ taskContent: 'Was? Begründe.' }, reworded], [{ solutionContent: 'Weil' }, reworded],
+  [{ scoring: graded(4, 'Neu') }, reworded], [{ scoring: formerExam.scoring }, worded({ scoring: graded(3, 'Neu') })],
+] as const) {
+  assert.throws(() => replayEdition({ exam }, undefined, goals, 'first'), /Invalid Mathematics goal edition/); negatives++
+}
+assert.throws(() => replayEdition({ exam: { taskContent: 'Was?' } }, undefined, reworded, 'first'), /goal editions do not restore/); negatives++
 
 // Pinning a changed result cannot bypass the caller's existing strict compiler.
 // This helper only transports authored tree operations; it does not approve goals.
