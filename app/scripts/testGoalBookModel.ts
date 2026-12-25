@@ -1296,7 +1296,7 @@ assert.ok(sekIPilotPage)
 assert.deepEqual(sekIPilotPage.externalPrerequisites.map(({ goalId }) => goalId), [PILOT_PREREQUISITE_ID])
 assert.equal(
   sekIPilotPage.visualization?.originalDigest,
-  'sha256:c016cda41bb13375f1ec5eec23ca3fdace458322e4bd174ce9b7601e7fca5cd2',
+  'sha256:48a273f60eb6503ac45c8309559824b9842f91b0d8541d76c1d41751b9338950',
 )
 assert.equal(sekIPilotPage.evidenceReview, null)
 
