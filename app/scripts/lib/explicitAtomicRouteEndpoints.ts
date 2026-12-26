@@ -35,7 +35,9 @@ export function resolveExplicitAtomicRouteEndpoints<T extends EndpointGoal>(
 
 /** An inventory entry is not a universal scope obligation. A selected task is
  * required; otherwise it must assess an actual selected curricular target and
- * all of its genuine preparation/content demand must belong to the scope. */
+ * all of its genuine preparation/content demand must belong to the scope. A
+ * complete paper samples a whole course and proves no single goal, so it closes
+ * only itself where the scope holds it. */
 export function explicitAtomicEndpointApplies(
   goal: EndpointGoal & { requires?: readonly string[] },
   selectedGoalIds: ReadonlySet<string>, learningGoalIds: ReadonlySet<string>,
@@ -44,7 +46,8 @@ export function explicitAtomicEndpointApplies(
   if (explicitlySelected) return true
   const exam = goal.examData as { coveredGoalIds?: unknown } | undefined
   const covered = exam?.coveredGoalIds
-  if (!Array.isArray(covered) || !covered.length || !covered.every(id => typeof id === 'string')) return false
+  if (!Array.isArray(covered) || !covered.every(id => typeof id === 'string')) return false
+  if (!covered.length) return selectedGoalIds.has(goal.id)
   return covered.some(id => selectedGoalIds.has(id))
     && [...(goal.requires ?? []), ...covered].every(id => learningGoalIds.has(id))
 }

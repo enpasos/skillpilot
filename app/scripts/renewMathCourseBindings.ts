@@ -80,12 +80,16 @@ const profiles = ['1.3', '1.5'].map(version =>
 const pinPath = 'app/scripts/config/math-course-prerequisite-replay-20261217.json'
 const delta = read(pinPath) as MathCoursePrerequisiteDelta
 const courseTasks = delta.courseTasks.tasks
-// A closing task that joined the course gets its row here. The replay below checks it like the earlier ones.
-for (const { goalId } of mathCourseTasks) {
-  if (courseTasks.some(row => row.goalId === goalId)) continue
+// A closing task that joined the course gets its row here. The replay below checks it like the earlier ones. A task that a
+// later edition replaced keeps its row and moves with it into the archive.
+for (const { goalId, alsoRequires } of mathCourseTasks) {
   const parent = catalog.goals.find(goal => goal.contains?.includes(goalId))
   if (!parent) throw new Error(`The catalog holds no closing task ${goalId}`)
-  courseTasks.push({ goalId, parentId: parent.id, currentSha256: '' })
+  const row = courseTasks.find(task => task.goalId === goalId) ?? { goalId, parentId: '', currentSha256: '' }
+  if (!row.parentId) courseTasks.push(row)
+  row.parentId = parent.id
+  delete row.alsoRequires
+  if (alsoRequires) row.alsoRequires = alsoRequires
 }
 // An ordinary goal that is missing in the catalog before the edits joined the course as well.
 const courseGoals = delta.courseGoals?.goals ?? []

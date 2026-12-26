@@ -110,7 +110,7 @@
         "title": "The smudged record",
         "prompt": "The West slip lists three parcels averaging $40$ grams. East lists five further parcels, but its mean is smudged. The overall mean was $45$ grams. Recover the entry and assign two people jobs that will allow a check of the joint result. If working with someone else, swap roles.",
         "hint": "What total mass remains after subtracting the western parcels?",
-        "solution": "Together the parcels weigh $8\\cdot45=360$ grams. West accounts for $3\\cdot40=120$ grams. East must supply $240$ grams across five parcels, a mean of $48$ grams. My instructions: “One person weighs the three West parcels, the other the five East parcels. Write down every single mass in grams, with the count and the total. Swap slips and work out the other person's total again from the single masses.” For the joint log I add masses and counts separately. The check is $(120+240)/(3+5)=45$ grams per parcel.",
+        "solution": "Together the parcels weigh $8\\cdot45=360$ grams. West accounts for $3\\cdot40=120$ grams. East must supply $240$ grams across five parcels, a mean of $48$ grams. My instructions: “One person weighs the three West parcels, the other the five East parcels. Write down each individual mass in grams, with the count and the total. Swap slips and recalculate the other person's total from the individual masses.” For the joint log I add masses and counts separately. The check is $(120+240)/(3+5)=45$ grams per parcel.",
         "evidenceCriteria": [
           "Weight the contributions by parcel count.",
           "Make the division of work and joint check clear."
@@ -144,22 +144,24 @@
       "goalId": "aeb947a2-2dd4-5017-a429-0d777e22db6a",
       "de": {
         "title": "Ein weiterer Messlauf",
-        "prompt": "Zwei Pumpen füllen in Millilitern $28,32$ beziehungsweise $29,31$ ab. Bei der zweiten Pumpe kommt ein Wert von $39$ hinzu. Vergleiche Mittelwerte und Varianzen vor und nach diesem Lauf. Was würdest du vor einem Urteil über die Pumpen prüfen?",
+        "prompt": "Zwei Pumpen füllen in Millilitern $28,32$ beziehungsweise $29,31$ ab. Bei der zweiten Pumpe kommt ein Wert von $39$ hinzu. Vergleiche Mittelwerte und Varianzen vor und nach diesem Lauf. Was würdest du vor einem Urteil über die Pumpen prüfen?\n\nEin Roboter arbeitet in zwei unabhängigen Schritten. Jeder Schritt dauert mit gleicher Wahrscheinlichkeit $14$ oder $15$ Sekunden. Eine Tabelle soll die gesamte Dauer nachbilden. In jeder Zeile steht dafür nur `=ZUFALLSBEREICH(28;30)`. Diese Formel zieht eine der ganzen Zahlen $28$, $29$ und $30$, jede mit gleicher Wahrscheinlichkeit. Ein Lauf mit $10\\,000$ Zeilen hat gerundet den Mittelwert $29{,}01$ Sekunden und die Varianz $0{,}66$ Sekunden zum Quadrat. Welchen Mittelwert und welche Varianz erwartest du für den Roboter? Entscheide mit beiden Kenngrößen, ob die Tabelle seine Dauer richtig nachbildet, und erkläre das Ergebnis an der Formel.",
         "hint": "Bestimme für die erweiterte Reihe zuerst die neue Mitte.",
-        "solution": "Anfangs liegen beide Mittelwerte bei $30$ Millilitern. Die Varianzen sind $4$ und $1$ in Millilitern zum Quadrat. Mit $39$ hat die zweite Reihe den Mittelwert $33$ und die Abweichungen $-4,-2,6$ in Millilitern. Ihre Varianz steigt auf $56/3$ Milliliter zum Quadrat. Nun streut die zweite Reihe stärker. Ich prüfe, ob der Lauf unter denselben Bedingungen stattfand und korrekt erfasst wurde. Ein großer Wert allein ist kein Grund zum Streichen.",
+        "solution": "Anfangs liegen beide Mittelwerte bei $30$ Millilitern. Die Varianzen sind $4$ und $1$ in Millilitern zum Quadrat. Mit $39$ hat die zweite Reihe den Mittelwert $33$ und die Abweichungen $-4,-2,6$ in Millilitern. Ihre Varianz steigt auf $56/3$ Milliliter zum Quadrat. Nun streut die zweite Reihe stärker. Ich prüfe, ob der Lauf unter denselben Bedingungen stattfand und korrekt erfasst wurde. Ein großer Wert allein ist kein Grund zum Streichen.\n\nDer Roboter hat vier gleich wahrscheinliche Fälle mit der gesamten Dauer $28,29,29,30$ in Sekunden. Der Mittelwert ist $29$ Sekunden, die Varianz $(1+0+0+1)/4=1/2$ Sekunden zum Quadrat. Der Mittelwert des Laufs passt dazu. Die Varianz $0{,}66$ ist für einen so langen Lauf deutlich zu groß. Das spricht stark gegen die Tabelle.\n\nDen Fehler selbst zeigt die Formel. Sie zieht $28$, $29$ und $30$ jeweils mit der Wahrscheinlichkeit $1/3$. Das ergibt die Varianz $(1+0+1)/3=2/3\\approx0{,}67$, und dazu passt der Lauf. Beim Roboter hat $29$ aber die Wahrscheinlichkeit $1/2$, denn zwei der vier Fälle führen dorthin. Die Zeiten $28$ und $30$ haben jeweils nur die Wahrscheinlichkeit $1/4$. Die Tabelle bildet seine Dauer also nicht richtig nach.",
         "evidenceCriteria": [
           "Berechne die Streuung jeweils um den passenden Mittelwert.",
-          "Vergleiche beide Rangfolgen und begründe den Umgang mit dem auffälligen Wert."
+          "Vergleiche beide Rangfolgen und begründe den Umgang mit dem auffälligen Wert.",
+          "Entscheide am Vergleich der Varianzen, ob die Tabelle die Dauer beim Roboter richtig nachbildet, und erkläre es an der Formel."
         ]
       },
       "en": {
         "title": "One further run",
-        "prompt": "Two pumps dispense $28,32$ and $29,31$ millilitres respectively. A further reading of $39$ is added for the second pump. Compare means and variances before and after that run. What would you check before judging the pumps?",
+        "prompt": "Two pumps dispense $28,32$ and $29,31$ millilitres respectively. A further reading of $39$ is added for the second pump. Compare means and variances before and after that run. What would you check before judging the pumps?\n\nA robot works in two independent steps. Each step takes $14$ or $15$ seconds with equal probability. A spreadsheet is meant to simulate the total time. Each row contains only `=RANDBETWEEN(28,30)`. This formula draws one of the whole numbers $28$, $29$ and $30$, each with the same probability. A run of $10\\,000$ rows has, after rounding, a mean of $29.01$ seconds and a variance of $0.66$ seconds squared. What mean and what variance do you expect for the robot? Use both measures to decide whether the spreadsheet simulates its total time correctly, and explain the result from the formula.",
         "hint": "Find the new centre of the extended series first.",
-        "solution": "Initially both means are $30$ millilitres. The variances are $4$ and $1$ in millilitres squared. With $39$ included the second series has mean $33$ and deviations of $-4,-2,6$ millilitres. Its variance rises to $56/3$ millilitres squared. The second series now varies more. I would check for a recording error or a change in conditions. The size of one reading alone is no reason to remove it.",
+        "solution": "Initially both means are $30$ millilitres. The variances are $4$ and $1$ in millilitres squared. With $39$ included the second series has mean $33$ and deviations of $-4,-2,6$ millilitres. Its variance rises to $56/3$ millilitres squared. The second series now varies more. I would check for a recording error or a change in conditions. The size of one reading alone is no reason to remove it.\n\nThe robot has four equally likely cases with total times of $28,29,29,30$ seconds. The mean is $29$ seconds and the variance is $(1+0+0+1)/4=1/2$ seconds squared. The mean of the run fits this. The variance of $0.66$ is clearly too large for such a long run. That is strong evidence against the spreadsheet.\n\nThe formula shows the fault itself. It draws $28$, $29$ and $30$ with probability $1/3$ each. That gives a variance of $(1+0+1)/3=2/3\\approx0.67$, which fits the run. With the robot, however, $29$ has probability $1/2$, because two of the four cases lead to it. The times $28$ and $30$ each have a probability of only $1/4$. So the spreadsheet does not simulate its total time correctly.",
         "evidenceCriteria": [
           "Calculate spread about the appropriate mean each time.",
-          "Compare the rankings and justify how you treat the unusual value."
+          "Compare the rankings and justify how you treat the unusual value.",
+          "Compare the variances to decide whether the spreadsheet simulates the robot's total time correctly, and explain this from the formula."
         ]
       }
     },
@@ -167,22 +169,24 @@
       "goalId": "8b635349-abc3-59e7-af93-ec28940bf690",
       "de": {
         "title": "Schreibe den Laborzettel neu",
-        "prompt": "„Die Messung ist gut. Beide haben acht.“ Im Protokoll stehen für Kanal Nord und Süd jeweils $8$ Volt als Mittelwert, als Standardabweichungen $1$ und $2$ Volt. Ein Sollwert fehlt. Benenne einen Mangel des Zettels und verbessere ihn so, dass Befund und Reichweite verständlich sind. Lass deinen Text, wenn möglich, von jemandem gegenlesen.",
+        "prompt": "„Die Messung ist gut. Beide haben acht.“ Im Protokoll stehen für Kanal Nord und Süd jeweils $8$ Volt als Mittelwert, als Standardabweichungen $1$ und $2$ Volt. Ein Sollwert fehlt. Benenne einen Mangel des Zettels und verbessere ihn so, dass Befund und Reichweite verständlich sind. Lies deinen eigenen Text danach wie jemand, der beim Messen nicht dabei war. Nenne eine Stelle, die du noch klarer machen kannst, und ändere sie.",
         "hint": "Welche Größe ist acht, und was soll „gut“ bedeuten?",
-        "solution": "„Gut“ nennt keinen Maßstab, „acht“ weder Größe noch Einheit. Besser: „Beide Kanäle zeigten im Mittel $8$ Volt. Nord streute mit einer Standardabweichung von $1$ Volt weniger als Süd mit $2$ Volt. Wie nah die Anzeigen am Sollwert lagen, können wir ohne Referenz nicht prüfen.“",
+        "solution": "„Gut“ nennt keinen Maßstab, „acht“ weder Größe noch Einheit. Besser: „Beide Kanäle zeigten im Mittel $8$ Volt. Nord streute mit einer Standardabweichung von $1$ Volt weniger als Süd mit $2$ Volt. Wie nah die Anzeigen am Sollwert lagen, können wir ohne Referenz nicht prüfen.“\n\nNun lese ich meinen Text wie jemand, der nicht dabei war. Der zweite Satz sagt nicht, was „streute weniger“ für die Anzeigen bedeutet. Ich ändere ihn: „Die Anzeigen von Nord lagen insgesamt enger um ihren Mittelwert als die von Süd. Die Standardabweichung betrug bei Nord $1$ Volt, bei Süd $2$ Volt.“ Auch eine andere Stelle ist richtig, wenn die Änderung den Text klarer macht.",
         "evidenceCriteria": [
           "Benenne mindestens einen konkreten sprachlichen Mangel.",
-          "Formuliere selbst eine klare, gegliederte Aussage mit passenden Fachbegriffen und begrenzter Deutung."
+          "Formuliere selbst eine klare, gegliederte Aussage mit passenden Fachbegriffen und begrenzter Deutung.",
+          "Nenne eine Stelle in deinem eigenen Text und zeige, wie du sie klarer machst."
         ]
       },
       "en": {
         "title": "Rewrite the lab note",
-        "prompt": "“The measurement is good. Both have eight.” The record gives mean readings of $8$ volts for both North and South and standard deviations of $1$ and $2$ volts respectively. There is no reference value. Identify a defect and revise the note so readers can see the finding and its limits. If possible, ask someone to read your revision.",
+        "prompt": "“The measurement is good. Both have eight.” The record gives mean readings of $8$ volts for both North and South and standard deviations of $1$ and $2$ volts respectively. There is no reference value. Identify a defect and revise the note so readers can see the finding and its limits. Then read your own text as someone who was not there for the measurements. Name one place that you can make clearer still, and change it.",
         "hint": "What quantity is eight, and what is “good” supposed to mean?",
-        "solution": "“Good” gives no criterion, while “eight” lacks both quantity and unit. A revision: “Both channels averaged $8$ volts. North varied less, with a standard deviation of $1$ volt compared with $2$ volts for South. Without a reference we cannot check how close the readings were to the target.”",
+        "solution": "“Good” gives no criterion, while “eight” lacks both quantity and unit. A revision: “Both channels averaged $8$ volts. North varied less, with a standard deviation of $1$ volt compared with $2$ volts for South. Without a reference we cannot check how close the readings were to the target.”\n\nNow I read my text as someone who was not there. The second sentence does not say what “varied less” means for the readings. I change it to: “Overall, North's readings were closer to their mean than South's. The standard deviation was $1$ volt for North and $2$ volts for South.” Choosing a different place is just as good, provided the change makes the text clearer.",
         "evidenceCriteria": [
           "Identify at least one specific flaw in the wording.",
-          "Write a clear, structured statement using suitable terms and limiting the interpretation."
+          "Write a clear, structured statement using suitable terms and limiting the interpretation.",
+          "Name one place in your own text and show how you make it clearer."
         ]
       }
     },

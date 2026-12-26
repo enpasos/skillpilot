@@ -197,6 +197,22 @@ class CanonicalSchoolCourseTest(unittest.TestCase):
                         self.assertIn(folder['closingBlockId'], folder['children'])
                         self.assertGreaterEqual(len(folder['children']), 2)
 
+    def test_a_task_needs_goals_of_other_blocks_only_where_it_closes_their_folder(self):
+        source = course('mathematik')
+        def blocks(folder):
+            return {b for child in folder['children'] for b in ([child] if isinstance(child, str) else blocks(child))}
+        owner = {goal: block['id'] for block in source.data['blocks'] for goal in block['goalIds']}
+        closes = {block['taskId']: block['id'] for block in source.data['blocks'] if block.get('taskId')}
+        rows = [row for row in read(CONFIG / 'mathematics-course-tasks.json')['tasks']
+                if row.get('alsoRequires') and not row.get('replacedBy')]
+        self.assertTrue(rows)
+        for row in rows:
+            block = closes[row['goalId']]
+            others = {b for folders in source.data['folders'].values() for folder in folders
+                      if folder['closingBlockId'] == block for b in blocks(folder)} - {block}
+            with self.subTest(source.blocks[block]['title']):
+                self.assertLessEqual({owner[goal] for goal in row['alsoRequires']}, others)
+
     def test_supervised_practice_follows_the_closing_task(self):
         """AutoPilot takes the first open goal of a section, so an exam only a laboratory allows must not come first."""
         source = course('chemie')

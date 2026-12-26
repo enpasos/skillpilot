@@ -15,6 +15,7 @@ from math_course_predecessor import Q3_ASSESSMENT_EDITIONS
 from normalize_mathematics_stage_views import Normalizer, ROOT, SCHEMA, VIEW_DIR, encode, parent_index, read, structure
 
 HARMONIC_TASK = '2f4b2db0-c4e6-5229-bc51-6b6f189b21e3'
+ARCHIVE = '72c22362-17b9-5b6a-804e-286819e380ef'
 PREVIOUS_Q3 = {current: former for former, current in Q3_ASSESSMENT_EDITIONS.items()}
 
 
@@ -162,20 +163,43 @@ class MathematicsPathBReplayTest(unittest.TestCase):
         listed = read(ROOT / 'scripts/config/mathematics-course-tasks.json')['tasks']
         self.assertEqual([task['goalId'] for task in listed], [task['goalId'] for task in layer['tasks']])
         _remove_course_tasks(copy.deepcopy(catalog), layer)
-        last = catalog['goals'][-1]
+        # The newest task that examines goals. A complete paper behind it examines none.
+        last = next(goal for goal in reversed(catalog['goals']) if goal['examData']['coveredGoalIds'])
         draft = dict(last, examData=dict(last['examData'], reviewStatus='draft'))
         # Even with a new pin a task examines only its prerequisites and what they build on.
         unrelated = dict(last, examData=dict(last['examData'], coveredGoalIds=[*last['examData']['coveredGoalIds'], 'extra']))
         unexamined = dict(last, examData=dict(last['examData'], coveredGoalIds=last['examData']['coveredGoalIds'][:-1]))
         for name, changed in (('draft', draft), ('unrelated goal', unrelated), ('unexamined prerequisite', unexamined)):
-            rows = [*layer['tasks'][:-1], dict(layer['tasks'][-1], currentSha256=_sha256(changed))]
+            rows = [dict(row, currentSha256=_sha256(changed)) if row['goalId'] == last['id'] else row for row in layer['tasks']]
             with self.subTest(name), self.assertRaisesRegex(ValueError, 'Invalid Mathematics course task: '):
-                _remove_course_tasks(dict(copy.deepcopy(catalog), goals=[*copy.deepcopy(catalog['goals'][:-1]), changed]),
-                                     dict(layer, tasks=rows))
+                _remove_course_tasks(dict(copy.deepcopy(catalog), goals=[
+                    changed if goal['id'] == last['id'] else copy.deepcopy(goal) for goal in catalog['goals']]), dict(layer, tasks=rows))
         used = copy.deepcopy(catalog)
         used['goals'][0]['requires'] = [*used['goals'][0].get('requires', []), last['id']]
         with self.assertRaisesRegex(ValueError, 'course tasks do not restore'):
             _remove_course_tasks(used, layer)
+
+    def test_a_complete_paper_requires_only_the_opening_of_its_stage(self):
+        from math_course_predecessor import COURSE_OPENINGS, _examines_what_it_requires
+        opening = min(COURSE_OPENINGS)
+        paper = lambda requires: dict(requires=requires, examData=dict(coveredGoalIds=[]))
+        self.assertTrue(_examines_what_it_requires(paper([opening]), {}))
+        for requires in ([], ['goal'], [opening, 'goal'], sorted(COURSE_OPENINGS), None):
+            with self.subTest(requires=requires):
+                self.assertFalse(_examines_what_it_requires(paper(requires), {}))
+
+    def test_a_folder_task_names_each_goal_it_needs_but_does_not_examine(self):
+        from math_course_predecessor import _examines_what_it_requires
+        goals = {'own': {'requires': ['basis']}, 'other': {'requires': ['beyond']}}
+        task = lambda requires, covered: dict(requires=requires, examData=dict(coveredGoalIds=covered))
+        self.assertTrue(_examines_what_it_requires(task(['own', 'other'], ['own', 'basis']), goals, ['other']))
+        for name, requires, covered, also in (
+                ('not named', ['own', 'other'], ['own'], []), ('not required', ['own'], ['own'], ['other']),
+                ('examined after all', ['own', 'other'], ['own', 'other'], ['other']),
+                ('no examined prerequisite', ['other'], ['own'], ['other']),
+                ('examined only through it', ['own', 'other'], ['own', 'beyond'], ['other'])):
+            with self.subTest(name):
+                self.assertFalse(_examines_what_it_requires(task(requires, covered), goals, also))
 
     def test_an_edited_goal_gets_back_only_its_former_text_prerequisites_and_picture(self):
         from math_course_predecessor import _restore_goal_editions, _sha256
@@ -410,9 +434,11 @@ class MathematicsStageViewsTest(unittest.TestCase):
         replay = read(ROOT / 'app/scripts/config/math-course-prerequisite-replay-20261217.json')
         released = {pin['goalId'] for pin in cls.path_b['assessments']}
         editions = {e['former']: e['current'] for layer in replay['assessmentEditions'] for e in layer['editions']}
-        cls.path_b_former = released & editions.keys()
         cls.path_b_tasks = {editions.get(task, task) for task in released}
-        cls.course_tasks = {row['goalId'] for row in replay['courseTasks']['tasks']}
+        # A closing task of the course that a later edition replaced keeps its row and moves into the archive.
+        rows = replay['courseTasks']['tasks']
+        cls.course_tasks = {row['goalId'] for row in rows if row['parentId'] != ARCHIVE}
+        cls.former_tasks = released & editions.keys() | {row['goalId'] for row in rows} - cls.course_tasks
         cls.course_goals = {row['goalId'] for row in replay['courseGoals']['goals']}
         # The tasks of an advanced block belong to the advanced course only.
         course = read(ROOT / 'scripts/config/canonical-course-mathematik.json')
@@ -421,6 +447,9 @@ class MathematicsStageViewsTest(unittest.TestCase):
         # The tasks of grades 5 to 10 stand in every national view that holds the lower stage.
         cls.lower_tasks = {task for block in course['blocks'] if str(block.get('term')) in {'5', '6', '7', '8', '9', '10'}
                            for task in [block.get('taskId'), *block.get('practiceIds', [])] if task}
+        # A complete paper stands only in the views of the course it is written for.
+        cls.papers = {task: {f'de-de-{profile}.view.json' for profile in row['profiles']}
+                      for row in course['practice'] for task in row['taskIds'] if task in cls.course_tasks}
         # Older tasks of the introductory phase left the course without a Land and stay in the Länder.
         cls.withdrawn = {task for rows in read(ROOT / 'backend/src/main/resources/curriculum-compatibility/'
                          'withdrawn-national-tasks-20261225.json').values() for task in rows}
@@ -437,18 +466,17 @@ class MathematicsStageViewsTest(unittest.TestCase):
             self.assertEqual(live.depths(root)[task], 1)
             self.assertEqual(live.parents[task], [root])
         prior = live.course_replay()
-        self.assertEqual(live.goals.keys() - prior.goals.keys(), additions | self.path_b_former)
-        self.assertTrue(self.path_b_former.isdisjoint(live.atoms(root)))
+        self.assertEqual(live.goals.keys() - prior.goals.keys(), additions | self.former_tasks)
+        self.assertTrue(self.former_tasks.isdisjoint(live.atoms(root)))
         self.assertEqual(prior.goals.keys(), published.goals.keys())
         self.assertEqual(prior.math_atoms, published.math_atoms)
-        self.assertFalse((additions | self.path_b_former).intersection(prior.parents))
+        self.assertFalse((additions | self.former_tasks).intersection(prior.parents))
         self.assertEqual(prior.atoms(root), published.atoms(root))
         self.assertEqual(prior.depths(root), published.depths(root))
         q3 = 'f24096c6-6ca0-5c15-a2f5-7bdaec789a8d'
-        archive = '72c22362-17b9-5b6a-804e-286819e380ef'
         for former, current in Q3_ASSESSMENT_EDITIONS.items():
             self.assertEqual(prior.parents[former], [q3])
-            self.assertEqual(live.parents[former], [archive])
+            self.assertEqual(live.parents[former], [ARCHIVE])
             self.assertEqual(live.parents[current], [q3])
             self.assertEqual(live.depths(root)[current], prior.depths(root)[former])
         self.assertEqual(live.atoms(root), (prior.atoms(root) - Q3_ASSESSMENT_EDITIONS.keys()) | additions)
@@ -3249,7 +3277,7 @@ class MathematicsStageViewsTest(unittest.TestCase):
         catalog = read(ROOT / 'curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_MATHEMATIK.de.json')
         prior, _ = math_course_editions(catalog, ROOT)
         first = copy.copy(n)
-        later = self.path_b_tasks | self.course_tasks | PREVIOUS_Q3.keys()
+        later = self.path_b_tasks | self.course_tasks | self.former_tasks | PREVIOUS_Q3.keys()
         first.goals = {k: row for k, row in n.goals.items() if k not in later}
         first.goals.update({row['id']: row for row in prior['goals']})
         first.math_atoms = n.math_atoms - later
@@ -3370,6 +3398,7 @@ class MathematicsStageViewsTest(unittest.TestCase):
             'bc1a4cba-a8a8-5e59-9f3f-1e8fe7918004': 32,  # Daten aus Sekundärquellen
         }
         self.assertEqual(retired_by_path, lower_course | {key: 2 for key in (
+            '2713980f-75d2-5455-a8cb-bcd3888c49a0',  # Analysisgrundlagen in Q1: products with e^x now name what they use
             '3b6fa042-af1e-5c48-a9d0-798a2ab876d0',  # Betrag in der Ebene
             '50eb5156-5046-5887-80dc-3128c5f8cbd6',  # Längen und Winkel einfacher Körper
             '68d4faef-1a56-5898-9c31-80b7d5d2e430',  # Abstand zweier Punkte im Raum
@@ -3494,7 +3523,7 @@ class MathematicsStageViewsTest(unittest.TestCase):
                 self.assertEqual(value.get('viewFormatVersion'), '1.2')
                 self.assertEqual(self.normalizer.normalize(value), value)
                 roles = self.normalizer.atomic_roles(value['rootNodes'])
-                self.assertTrue((Q3_ASSESSMENT_EDITIONS.keys() | self.path_b_former).isdisjoint(roles))
+                self.assertTrue((Q3_ASSESSMENT_EDITIONS.keys() | self.former_tasks).isdisjoint(roles))
                 harmonic = path.name in ('de-de-lk.view.json', 'de-de-sekii-lk.view.json')
                 if path.name.startswith('de-de-'):
                     for task in PREVIOUS_Q3:
@@ -3504,7 +3533,8 @@ class MathematicsStageViewsTest(unittest.TestCase):
                                                'de-de-gk.view.json', 'de-de-sekii-gk.view.json')
                 national_lower = path.name in ('de-de-lk.view.json', 'de-de-gk.view.json', 'de-de-seki.view.json')
                 for task in self.path_b_tasks | self.course_tasks:
-                    offered = (harmonic if task in self.advanced_tasks else
+                    offered = (path.name in self.papers[task] if task in self.papers else
+                               harmonic if task in self.advanced_tasks else
                                national_lower if task in self.lower_tasks else
                                national_upper and task not in self.withdrawn)
                     self.assertEqual(roles.get(task), 'target' if offered else None, task)

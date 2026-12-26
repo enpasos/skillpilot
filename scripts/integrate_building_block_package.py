@@ -12,10 +12,13 @@ An author writes the files outside the repository, laid out as inside it:
                                                                          both languages, {"<block id>": {"de", "en"}}
   image-texts.json                                                       optional, Physics: the texts of goal images,
                                                                          {"<goal id>": {"titleEn", "descriptionEn", …}}
+  replaced-tasks.json                                                    optional, Mathematics: the closing tasks a new
+                                                                         edition replaces, {"<former id>": "<new id>"}
 
 This copies them, names them in the registers and gives each building block its closing task. A task belongs to the
 building block whose goals it covers and applies in the Länder where all its prerequisites do. Running it again after a
-correction replaces the earlier edition of the same task. It issues no receipt and renews no view:
+correction replaces the earlier edition of the same task. A replaced task leaves the course and goes into the archive of
+the catalog with its text, so that a stored result keeps its meaning. The script issues no receipt and renews no view:
 docs/dev/m9-mathematik-physik.md and docs/dev/m9-chemie.md list the steps that follow.
 
   npm --prefix app run report:applicability
@@ -42,6 +45,8 @@ SUBJECTS = {
 }
 # "Pfeile für gerichtete Größen lesen und zeichnen", taught in grade 8. A task that asks for such arrows may name it.
 ARROWS = "b77a7e93-22f9-5722-a4cc-f18a149ab030"
+# Earlier editions of Mathematics tasks, kept for their stored results. They apply in no Land and belong to no course.
+ARCHIVE = "72c22362-17b9-5b6a-804e-286819e380ef"
 # Its address and its German alternative text bind the evidence of a goal image, so a package leaves them alone.
 IMAGE_TEXTS = {"description", "titleEn", "descriptionEn", "altTextEn"}
 PERIODS = {name: rank for rank, name in enumerate(
@@ -61,8 +66,9 @@ def read(path):
 
 
 def spaced(text):
-    """A displayed formula stands between two lines of its own, so that every reader sets it."""
-    return re.sub(r"\n*\$\$\n(.*?)\n\$\$\n*", lambda m: "\n\n$$\n" + m[1] + "\n$$\n\n", text, flags=re.S).strip()
+    """A displayed formula stands between two lines of its own, so that every reader sets it. Each formula is read from its
+    opening to its closing mark: `$$x$$` on one line and the marks on lines of their own may stand in the same text."""
+    return re.sub(r"\n*(\$\$.+?\$\$)\n*", lambda m: "\n\n" + m[1] + "\n\n", text, flags=re.S).strip()
 
 
 def period(goal):
@@ -116,6 +122,8 @@ def main():
     for kind, field, pattern in (("lessons", "goalLessons", "lessons/*.json"), ("exercises", "goalExercises", "*.json")):
         for path in sorted((source / GYM / "materials" / folder).glob(pattern)):
             data = read(path)
+            target = GYM / "materials" / folder / path.relative_to(source / GYM / "materials" / folder)
+            present = {row["goalId"]: row for row in read(ROOT / target)[kind]} if (ROOT / target).exists() else {}
             for row in data[kind]:
                 if row["goalId"] not in goals:
                     raise SystemExit(f"{path.name} names an unknown goal {row['goalId']}")
@@ -123,8 +131,9 @@ def main():
                     raise SystemExit(f"{path.name} has two {kind} for {row['goalId']}")
                 taught[kind].add(row["goalId"])
                 if kind == "lessons":
-                    row.update({language: spaced(row[language]) for language in ("de", "en")})
-            target = GYM / "materials" / folder / path.relative_to(source / GYM / "materials" / folder)
+                    # A lesson the package only carries along keeps every byte, and with it the evidence of its block.
+                    row.update({language: spaced(row[language]) for language in ("de", "en")
+                                if row[language] != present.get(row["goalId"], {}).get(language)})
             (ROOT / target).parent.mkdir(parents=True, exist_ok=True)
             (ROOT / target).write_text(encode(data), encoding="utf8")
             register(field, str(target.relative_to("curricula")))
@@ -138,7 +147,9 @@ def main():
     for path in (source / GYM / "assessments" / args.subject).glob("*/author-assessment.json"):
         task = read(path)
         block = blocks.get(frozenset(task["examData"]["coveredGoalIds"]))
-        if block is None or not set(task["requires"]) <= {*block["goalIds"], ARROWS}:
+        # A task that closes a folder may also need goals of the other building blocks whose answers it brings together.
+        # canonical_school_course.py refuses a course in which such a need runs in a circle.
+        if block is None or not set(task["requires"]) <= {goal for other in blocks for goal in other} | {ARROWS}:
             raise SystemExit(f"{path.parent.name} covers no building block of the course exactly")
         task["applicability"] = {"jurisdiction": sorted(set.intersection(*(applies[goal] for goal in task["requires"])))}
         # GVR-002 compares the period badges. Where a goal still carries the badge of an earlier course order, the task
@@ -194,6 +205,24 @@ def main():
         if asked:
             raise SystemExit(f"{questions.name} names an unknown building block {next(iter(asked))}")
 
+    retired = read(source / "replaced-tasks.json") if (source / "replaced-tasks.json").is_file() else {}
+    if retired:
+        if args.subject != "mathematik":
+            raise SystemExit("Only the Mathematics catalog has an archive for earlier editions")
+        if not set(retired.values()) <= {task_id for task_id, _ in listed} or not set(retired) <= set(goals):
+            raise SystemExit("replaced-tasks.json names a task that neither the package nor the catalog holds")
+        for former in retired:
+            goals[former].pop("applicability", None)
+            goals[former]["extendedData"] = {
+                "applicabilityProjection": "excluded", "applicabilityMappingInheritance": "boundary"}
+            for cluster in (parent_id, ARCHIVE):
+                goals[cluster]["contains"] = [goal for goal in goals[cluster]["contains"] if goal != former]
+            goals[ARCHIVE]["contains"].append(former)
+        for block in course["blocks"]:
+            if left := [task_id for task_id in block.pop("practiceIds", []) if task_id not in retired]:
+                block["practiceIds"] = left
+        print(f"{len(retired)} earlier editions went into the archive")
+
     former_texts = {}
     images = source / "image-texts.json"
     if images.is_file():
@@ -222,6 +251,10 @@ def main():
         # A building block may keep the task it has; then only the performances of that task are new.
         if not {task_id for task_id, _ in listed} <= set(new) <= {block.get("taskId") for block in course["blocks"]}:
             raise SystemExit("The performances belong to other tasks than the closing tasks of the course")
+        # A new edition takes the place of the earlier one, so that only its own lines change.
+        renewed = {former: current for former, current in retired.items() if current in new}
+        performances["assessments"] = {renewed.get(task_id, task_id): new[renewed[task_id]] if task_id in renewed else row
+                                       for task_id, row in performances["assessments"].items()}
         performances["assessments"].update(new)
         path.write_text(encode(performances), encoding="utf8")
 
@@ -230,6 +263,21 @@ def main():
         register_tasks = read(path)
         known = {row["goalId"] for row in register_tasks["tasks"]}
         register_tasks["tasks"] += [{"goalId": i, "source": name} for i, name in listed if i not in known]
+        # A task that closes a folder names the goals of the other blocks whose answers it brings together.
+        for row in register_tasks["tasks"]:
+            row.pop("alsoRequires", None)
+            task = goals[row["goalId"]]
+            covered = task["examData"]["coveredGoalIds"]
+            if covered and (also := [goal for goal in task["requires"] if goal not in covered]):
+                row["alsoRequires"] = also
+        # The replay of the calendar removes the tasks of the course from the end of both clusters, in this order.
+        for row in register_tasks["tasks"]:
+            if row["goalId"] in retired:
+                text = json.dumps(goals[row["goalId"]], ensure_ascii=False, separators=(",", ":"))
+                row.update(replacedBy=retired[row["goalId"]], archivedSha256=hashlib.sha256(text.encode("utf8")).hexdigest())
+        archived = [row["goalId"] for row in register_tasks["tasks"] if "replacedBy" in row]
+        goals[ARCHIVE]["contains"] = [goal for goal in goals[ARCHIVE]["contains"] if goal not in archived] + archived
+        catalog_path.write_text(encode(catalog), encoding="utf8")
         path.write_text(encode(register_tasks), encoding="utf8")
     elif args.subject == "physik":
         path = ROOT / "scripts/config/physics-course-assessment-replay-20261217.json"
